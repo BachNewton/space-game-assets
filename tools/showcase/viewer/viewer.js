@@ -45,7 +45,7 @@ function start(box, list) {
   scene.background = new THREE.Color('#080b12');
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
   const sun = new THREE.DirectionalLight('#fff4e6', 3), rim = new THREE.DirectionalLight(getComputedStyle(box).getPropertyValue('--light').trim() || '#9fb4c8', 1.6), lamp = new THREE.PointLight('#fff1dd', 0, 0, 1);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = .02;
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   scene.add(sun, sun.target, rim, rim.target, lamp);
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .022, .2, 1);
   const pass = bloom.materialHighPassFilter;                                     // a glint of sunlight glows no more than a lamp does
@@ -112,6 +112,7 @@ function start(box, list) {
     }
     sun.position.copy(c).add(new THREE.Vector3(.7, 1.1, .8).multiplyScalar(r * 2)); sun.target.position.copy(c);
     Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: r * .1, far: r * 6 }); sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.normalBias = r * .003; sun.shadow.bias = -.0003;                  // in step with the model's size, or big things shadow themselves in stripes
     rim.position.copy(c).add(new THREE.Vector3(-1, .4, -1.2).multiplyScalar(r * 2)); rim.target.position.copy(c);
     sun.intensity = inside ? 0 : deep ? 4 : who() ? 1.5 : 2.6; rim.intensity = inside || deep || list[now].kind === 'city' ? 0 : who() ? .9 : 1.6; lamp.intensity = inside ? 3 : 0;
     scene.environmentIntensity = deep ? .015 : inside ? .55 : who() ? .5 : .45;
