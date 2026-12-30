@@ -1,0 +1,21 @@
+// The host's list of models, and a loader for them. Large models come in pieces.
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+export const HOST = document.querySelector('meta[name=models]').content;
+export const LIST = fetch(HOST + 'models.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
+export const HIDE = /^(Collision|Trigger)(_|$)|_Light_Unsafe/;                   // helper shapes for the game, not for the eye
+
+export async function load(m, tell = () => {}) {
+  const files = m.pieces ? Array.from({ length: m.pieces }, (_, i) => `${m.file}.${i}`) : [m.file], out = new Uint8Array(m.size);
+  let at = 0;
+  for (const f of files) {
+    const r = await fetch(HOST + encodeURI(f));
+    if (!r.ok) throw Error(`${f}: ${r.status}`);
+    for (const rd = r.body.getReader(); ;) { const { done, value } = await rd.read(); if (done) break; out.set(value, at); at += value.length; tell(at / m.size); }
+  }
+  if (at !== m.size) throw Error(`${m.file}: ${at} of ${m.size} bytes`);
+  return new GLTFLoader().parseAsync(out.buffer, '');
+}
+
+export function dispose(root) {
+  root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); [o.material].flat().forEach(t => { for (const v of Object.values(t)) v?.isTexture && v.dispose(); t.dispose(); }); } });
+}

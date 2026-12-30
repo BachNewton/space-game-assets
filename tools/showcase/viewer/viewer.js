@@ -2,38 +2,23 @@
 // so new models appear without touching the page. A model loads only when someone opens it.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { HOST, LIST, HIDE, load, dispose } from './load.js';
 
-const HIDE = /^(Collision|Trigger)(_|$)|_Light_Unsafe/;                          // helper shapes for the game, not for the eye
-const REST = /^(Idle|Core_Idle|YardIdle|EVA_Float|Blink)$/;                      // runs from the start
-const LOOP = /^(Idle|Idle_Original|Walk|Run|Console|Talk|Seated|EVA_Float|EVA_Walk|EVA_Work|Work|Move|Rest|Docked|Blink|Mouth_Talk|Voice_Talk|Core_.*|YardIdle|.*Sweep)$/;
+const REST = /^(Idle|Core_Idle|EVA_Float|Blink)$/;                      // runs from the start
+const LOOP = /^(Idle|Walk|Run|Console|Talk|Seated|EVA_Float|EVA_Walk|EVA_Work|Work|Rest|Docked|Blink|Mouth_Talk|Core_.*|.*Sweep)$/;
 const FACE = /^(Blink|Mouth_|Voice_|Face_|Visor_|Grip_)/;                        // may run on top of a body movement
-const HOST = document.querySelector('meta[name=models]').content;
-const LIST = fetch(HOST + 'models.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
 const PHONE = matchMedia('(pointer: coarse)').matches;
 const DEEP = new Set(['world', 'nebula']);                                       // lit by one sun, or by nothing
 const mb = n => n < 1e6 ? '<1 MB' : Math.round(n / 1e6) + ' MB';
 const words = s => s.replace(/_/g, ' ').replace(/\b0(\d)\b/g, '$1');
 
-async function load(m, tell) {                                                    // large models come in pieces
-  const files = m.pieces ? Array.from({ length: m.pieces }, (_, i) => `${m.file}.${i}`) : [m.file], out = new Uint8Array(m.size);
-  let at = 0;
-  for (const f of files) {
-    const r = await fetch(HOST + encodeURI(f));
-    if (!r.ok) throw Error(`${f}: ${r.status}`);
-    for (const rd = r.body.getReader(); ;) { const { done, value } = await rd.read(); if (done) break; out.set(value, at); at += value.length; tell(at / m.size); }
-  }
-  if (at !== m.size) throw Error(`${m.file}: ${at} of ${m.size} bytes`);
-  return new GLTFLoader().parseAsync(out.buffer, '');
-}
-
 function start(box, list) {
-  const stage = box.querySelector('.stage'), say = box.querySelector('.say'), clips = box.querySelector('.clips'), pick = box.querySelector('.pick');
+  const stage = box.querySelector('.stage'), say = box.querySelector('.say'), name = box.querySelector('.title b'), clips = box.querySelector('.clips'), pick = box.querySelector('.pick');
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -53,6 +38,7 @@ function start(box, list) {
   composer.addPass(new RenderPass(scene, camera)); composer.addPass(bloom); composer.addPass(new OutputPass());
   controls.enableDamping = true;
   const timer = new THREE.Timer(), keys = new Set();
+  const middle = new THREE.Vector3();
   let model, mixer, looks, cards = [], inside = false, size = 1, body, rest, turn = 0, seen = true;
 
   function fit() {
@@ -98,7 +84,7 @@ function start(box, list) {
 
   function frame() {
     const b = bounds(model), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2;
-    size = r;
+    size = r; middle.copy(c);
     const deep = DEEP.has(list[now].kind);
     camera.near = inside ? .03 : r / 200; camera.far = r * 40; camera.fov = inside ? 65 : 34;
     controls.rotateSpeed = inside ? -.4 : 1; controls.enableZoom = controls.enablePan = !inside;
@@ -195,12 +181,12 @@ function start(box, list) {
     now = i;
     const mine = ++ticket, m = list[i];
     pick.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    say.textContent = `Loading ${m.name}, ${mb(m.size)}`;
+    name.textContent = m.name; say.textContent = `Loading, ${mb(m.size)}`;
     try {
-      const gltf = await load(m, p => { if (mine === ticket) say.textContent = `Loading ${m.name}, ${Math.round(p * 100)}% of ${mb(m.size)}`; });
+      const gltf = await load(m, p => { if (mine === ticket) say.textContent = `Loading, ${Math.round(p * 100)}% of ${mb(m.size)}`; });
       const people = m.people && await (await fetch(HOST + encodeURI(m.people))).json();
       if (mine !== ticket) return;
-      if (model) { scene.remove(model); mixer.stopAllAction(); model.traverse(o => { if (o.isMesh) { o.geometry.dispose(); [o.material].flat().forEach(t => { for (const v of Object.values(t)) v?.isTexture && v.dispose(); t.dispose(); }); } }); }
+      if (model) { scene.remove(model); mixer.stopAllAction(); dispose(model); }
       model = gltf.scene; inside = m.kind === 'room'; looks = people; cards = [];
       model.traverse(o => {
         if (HIDE.test(o.name) || (m.kind === 'city' && /^LOD[1-9]/.test(o.name))) o.visible = false;
@@ -210,7 +196,7 @@ function start(box, list) {
         if (o.isMesh) { o.castShadow = o.receiveShadow = !inside && !/world|nebula|city|effect/.test(m.kind) && !/^Soot/.test(o.name); if (m.kind === 'city') [o.material].flat().forEach(t => { t.emissiveIntensity = 0; }); if (o.isSkinnedMesh) o.frustumCulled = false; }
       });
       scene.add(model); buttons(gltf); if (looks) dress(); mixer.update(0); frame(); turn = who() || inside || m.kind === 'effect' ? 0 : 1;
-      say.textContent = inside ? 'Drag to look around. Scroll or use the arrow keys to walk.' : 'Drag to turn, scroll to zoom, right-drag to move.';
+      say.textContent = inside ? PHONE ? 'Drag to look around.' : 'Drag to look around. Scroll or use the arrow keys to walk.' : PHONE ? 'Drag to turn, pinch to zoom.' : 'Drag to turn, scroll to zoom, right-drag to move.';
       box.dataset.shown = m.file;
     } catch (e) { console.error(e); if (mine === ticket) say.textContent = `${m.name} could not be loaded. Try again, or pick another.`; }
   }
@@ -230,6 +216,10 @@ function start(box, list) {
     if (inside) { walk(((keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0)) * dt * 2.2 || 0); lamp.position.copy(camera.position); }
     controls.autoRotate = !!turn; controls.autoRotateSpeed = .7;
     controls.update(); for (const c of cards) c.quaternion.copy(camera.quaternion);
+    if (model && !inside) {                                                      // near and far hug the model, so close surfaces stay apart
+      const d = camera.position.distanceTo(middle);
+      camera.near = Math.max(d - size * 1.3, size * .004); camera.far = d + size * 1.6; camera.updateProjectionMatrix();
+    }
     composer.render(dt);
   });
   box.querySelector('.full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
@@ -249,9 +239,7 @@ for (const box of document.querySelectorAll('.live')) {
       if (m.group !== group) { group = m.group; row = document.createElement('div'); const b = document.createElement('b'); b.textContent = group; row.append(b); pick.append(row); }
       const b = document.createElement('button'); b.type = 'button'; b.textContent = m.name; b.title = mb(m.size); b.onclick = () => go(k); row.append(b);
     });
+    box.addEventListener('see', e => { const k = list.findIndex(m => new RegExp(e.detail, 'i').test(m.file)); if (k >= 0) go(k); });
     open.disabled = false; open.onclick = () => go(0); say.textContent = `${list.length} models`;
   }).catch(e => { console.error(e); open.hidden = true; say.textContent = 'The 3D models are out of reach right now. Try again later.'; });
-}
-for (const v of document.querySelectorAll('video.loop')) {                       // loops play while they are on screen
-  new IntersectionObserver(e => { e[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .25 }).observe(v);
 }
