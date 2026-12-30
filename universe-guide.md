@@ -23,7 +23,13 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 - Windows about 0.5 by 0.9 m, on decks 3 m apart. Hatches 2 m tall. Handrails 1 m.
 - Keep the ship length in Part 2, within 10%.
 
-**Shared technology** (the cultures trade, so these match everywhere)
+**How they get along**
+- Technology is never the enemy, and the human future is a hopeful one: no want, no money worries, a crew that trusts each other.
+- That is the human story, not everyone's. Between cultures there are alliances, trade, old grudges and open war.
+  `star-map.json` says who stands where, and why. Every side has its own good reasons; nobody is evil for its own sake.
+- Let it show in the work: patched battle scars, guarded gates, escorts, refugees, two flags sharing a shipyard.
+
+**Shared technology** (collars and signals follow one old standard that even enemies keep, because anyone may need rescue)
 - Docking collar: round, 2.4 m outer diameter, 1.6 m clear opening, 12 bolts, centered on each `Port_<nn>` empty.
   Style the hull around it freely. Any ship or craft can mate with any station's crew gangway.
 - Small-craft bays: at least 14 m wide and 7 m high, so visiting craft from other cultures also fit.

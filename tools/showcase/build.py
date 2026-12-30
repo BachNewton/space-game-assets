@@ -122,12 +122,37 @@ os.makedirs(OUT, exist_ok=True)
 MOVES = [("people_walk", "Away team walking"), ("people_talk", "The crew talking"), ("people_moves", "Every movement")]
 nice = lambda s: " ".join(w if w in SMALL and i else w.capitalize() for i, w in enumerate(s.split("_")))
 cards, places = [], {}
+sky = json.load(open(os.path.join(P, "star-map.json"), encoding="utf-8"))
+KINDS = {"ally": "Allies", "trade": "Trade", "rival": "Rivals", "conflict": "In conflict"}
+WHO = {s[0]: s[2] for s in SETS} | {"everyone": "Everyone"}
+WHERE = {s[0]: f"{i:02d} {s[1]} ({s[2]})" for i, s in enumerate(SETS, 1)}
+capital = lambda t: t[0].upper() + t[1:]
+
+
+def person(folder, up):
+    return f'<a href="{up}{esc(WHERE[folder])}/index.html">{esc(WHO[folder])}</a>' if folder in WHERE else WHO[folder]
+
+
+def relations(folder=None):
+    """How the cultures stand with each other: all of it, or one culture's share."""
+    s = ""
+    for kind, name in KINDS.items():
+        rows = ""
+        for b in sky["borders"]:
+            x, y = b["between"]
+            if b["kind"] == kind and (not folder or folder in (x, y) or (y == "everyone")):
+                other = f'{person(x, "")} and {person(y, "").replace("Everyone", "everyone")}' if not folder else person(y if folder == x else x, "../")
+                rows += f'<li><b>{other}</b> {esc(capital(b["state"]))}.</li>'
+        s += f'<div class="{kind}"><h3>{name}</h3><ul>{rows}</ul></div>' if rows else ""
+    return f'<section id="relations" class="relations"><h2>{"How they get along" if not folder else "Friends and enemies"}</h2><div>{s}</div></section>'
+
+
 for i, (folder, ship, species, culture, color, length, purpose, story, three, home) in enumerate(SETS, 1):
     films = [(three[0], f"{ship}, the ship"), (three[1], f"{nice(three[1])}, the small craft"), (three[2], f"{nice(three[2])}, the station"), *MOVES, ("home_world", f"{home}, day into night"), ("low_orbit", f"{home} from low orbit")]
     there, got, vids = collect(i, folder, f"{ship} ({species})", home, films)
     hero = next(f for f, t in got["Ship"] if t == "The ship")
     facts = "".join(f"<div><dt>{a}</dt><dd>{esc(b)}</dd></div>" for a, b in (("People", species), ("Culture", culture), ("Purpose", purpose), ("Length", length), ("Small craft", nice(three[1])), ("Station", nice(three[2])), ("Home world", home)) if b)
-    save(os.path.join(OUT, there, "index.html"), page(ship, f'<header class="set"><img src="Pictures/{esc(hero)}" alt="{esc(ship)}"><div><a class="back" href="../index.html">All cultures</a><h1>{esc(ship)}</h1><p>{esc(story)}</p></div></header><main><dl class="facts">{facts}</dl>{contents(got, vids)}{gallery(got, vids)}</main>', color))
+    save(os.path.join(OUT, there, "index.html"), page(ship, f'<header class="set"><img src="Pictures/{esc(hero)}" alt="{esc(ship)}"><div><a class="back" href="../index.html">All cultures</a><h1>{esc(ship)}</h1><p>{esc(story)}</p></div></header><main><dl class="facts">{facts}</dl>{contents(got, vids)}{relations(folder)}{gallery(got, vids)}</main>', color))
     cards.append(f'<a class="card" style="--light:{color}" href="{esc(there)}/index.html"><img loading="lazy" src="{esc(there)}/Thumbnails/{esc(hero)}" alt=""><b>{esc(ship)}</b><i>{esc(species)}. {esc(purpose)}.</i></a>')
     places[folder] = (ship, species, color, f"{there}/index.html")
 more = []
@@ -141,7 +166,7 @@ for i, (folder, name, sub, color, story) in enumerate(OTHERS, len(SETS) + 1):
     more.append(f'<a class="card" style="--light:{color}" href="{esc(there)}/index.html"><img loading="lazy" src="{esc(there)}/Thumbnails/{esc(hero)}" alt=""><b>{esc(name)}</b><i>{esc(sub)}.</i></a>')
 
 # ---- star map
-stars = json.load(open(os.path.join(P, "star-map.json"), encoding="utf-8"))["systems"]
+stars = sky["systems"]
 lo = [min(s["xyz"][k] - s["reach_ly"] for s in stars) - 1 for k in (0, 1)]
 hi = [max(s["xyz"][k] + s["reach_ly"] for s in stars) + 1 for k in (0, 1)]
 K = 1000 / (hi[0] - lo[0])
@@ -149,6 +174,11 @@ X, Y = lambda x: (x - lo[0]) * K, lambda y: (hi[1] - y) * K
 H = (hi[1] - lo[1]) * K
 below = {"second-memory", "open-horizon", "unspoken-answer", "long-winter", "common-resolve"}
 svg = f'<svg viewBox="0 0 1000 {H:.0f}" role="img" aria-label="Star map of the thirteen home systems">'
+at = {s["folder"]: (X(s["xyz"][0]), Y(s["xyz"][1])) for s in stars}
+for b in sky["borders"]:
+    if b["between"][1] in at:
+        (x1, y1), (x2, y2) = (at[f] for f in b["between"])
+        svg += f'<line class="{b["kind"]}" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"><title>{esc(WHO[b["between"][0]])} and {esc(WHO[b["between"][1]])}: {esc(b["state"])}</title></line>'
 for s in stars:
     ship, species, color, link = places[s["folder"]]
     x, y = X(s["xyz"][0]), Y(s["xyz"][1])
@@ -165,10 +195,12 @@ notes = "".join(f"<section><h2>{esc(t)}</h2><ul>" + "".join(f"<li>{n}</li>" for 
 save(os.path.join(OUT, "engineer-notes.html"), page("Notes for engineers", f'<header class="plain"><a class="back" href="index.html">All cultures</a><h1>Notes for engineers</h1><p>What to know before loading the models, including what is still rough.</p></header><main class="notes">{notes}</main>'))
 high = os.path.join(OUT, "Highlights.mp4")
 wanted.add(high)
-save(MARK, page("Starship Universe Showcase", f'''<header class="top"><h1>Thirteen cultures, one sky</h1><p>Ships, people, worlds and the things they carry, made to share one game. Pick a star to visit its people.</p></header>
+save(MARK, page("Starship Universe Showcase", f'''<header class="top"><h1>Thirteen cultures, one sky</h1><p>Ships, people, worlds and the things they carry, made to share one game. Some of them are allies, some trade, and some are at war. Pick a star to visit its people.</p></header>
 <main><div class="map">{svg}</div>
+<p class="key"><span class="ally">Allies</span><span class="trade">Trade</span><span class="rival">Rivals</span><span class="conflict">In conflict</span></p>
 {'<section><h2>Highlights</h2><video class="wide" controls preload="metadata" src="Highlights.mp4#t=2"></video></section>' if os.path.exists(high) else ''}
 <section><h2>The cultures</h2><div class="cards">{''.join(cards)}</div></section>
+{relations()}
 <section><h2>Shared by everyone</h2><div class="cards">{''.join(more)}</div></section>
 <section class="foot"><h2>Building the game</h2><p>{count[0]} pictures and {count[1]} films are here, sorted into one folder per culture. <a href="engineer-notes.html">Read the notes for engineers</a> before loading any models.</p></section></main>'''))
 with ThreadPoolExecutor(6) as ex:

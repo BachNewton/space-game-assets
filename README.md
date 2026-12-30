@@ -42,6 +42,16 @@ What a test on 30 December 2026 showed, rebuilding 35 models with their scripts:
 - `common-resolve/build_shuttle.py` exports the craft, then stops with an error while setting up its pictures.
 - Not tested: worlds, cities, people kits, interiors, damage, pictures and films. No script rebuilds everything in order.
 
+## Showcase website
+
+https://bachnewton.github.io/space-game-assets/ shows pictures, short looping films and every model live in 3D.
+
+    python tools/showcase/publish.py --check     # what is new or changed since the site was last published
+    python tools/showcase/publish.py             # rebuild and publish everything
+
+GitHub Pages holds the pages and pictures. Models and films are on a Cloudflare Worker that only holds files, which costs nothing
+on the free plan (20,000 files of 25 MiB; larger models are cut into pieces). None of it enters Git.
+
 ## Building
 
 Needs Windows, Blender 4.5, Python 3.12 with NumPy and Pillow, and ffmpeg for films. Always go through the queue, which

@@ -20,3 +20,4 @@ video/
 __pycache__/
 
 /downloads/
+.wrangler/

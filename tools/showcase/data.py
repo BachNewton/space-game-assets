@@ -75,6 +75,7 @@ NOTES = [
   "On Lamp Unbroken, a few rooms reach 2 to 9 cm past the hull. Load them only from inside.",
   "Of the civilian ships, only the ferry has a cockpit you can walk into."]),
  ("Worlds", [
+  "Turn on GPU texture compression (such as BC7) when you import the globes. The largest has four 8192 by 4096 pictures: about 800 MB in graphics memory without it, 200 MB with it. Load full detail only for the world being orbited.",
   "A globe alone goes soft in low orbit. <code>Shared/World shader recipe.md</code> explains the small shader that adds 13 ground, cloud and city layers up close. Every low-orbit picture here uses it.",
   "These worlds are made to be seen from orbit. There is no ground to land on.",
   "Capital cities come in several levels of detail stacked in one place. Show one at a time. City lights have their own channel, for the night side.",

@@ -17,15 +17,23 @@
     {"folder": "foregone-conclusion", "species": "Kesh", "culture": "The Provident Mandate", "xyz": [-70, 55, 11], "reach_ly": 26, "star": "hot white F, about 1.3 suns", "home": "warm, stormy world of orderly nursery-cities"}
   ],
   "borders": [
-    {"between": ["lamp-unbroken", "standing-order"], "state": "tense: the Directorate occupied the Kindled's home within living memory and still watches it"},
-    {"between": ["unspoken-answer", "oathkeepers-anvil"], "state": "old rivals with a fortified, disputed border"},
-    {"between": ["unspoken-answer", "second-memory"], "state": "quiet: scholars cross it, warships don't"},
-    {"between": ["common-resolve", "open-horizon"], "state": "open: allies with shared shipyards and rescue service"},
-    {"between": ["common-resolve", "still-reckoning"], "state": "open: the oldest friendship on the map"},
-    {"between": ["open-horizon", "long-winter"], "state": "open: the Rimewatch patrol the northern lanes for everyone"},
-    {"between": ["compound-interest", "standing-order"], "state": "strictly business: guarded trade gates"},
-    {"between": ["borrowed-fortune", "compound-interest"], "state": "busy and quarrelsome: rival traders, many unpaid debts"},
-    {"between": ["unanimous", "everyone"], "state": "no border: the Assent arrives, invites, and absorbs"},
-    {"between": ["foregone-conclusion", "standing-order"], "state": "advancing: the Mandate's scouts test the Directorate's outer gates"}
+    {"between": ["lamp-unbroken", "standing-order"], "kind": "conflict", "state": "the Directorate occupied the Kindled's home within living memory and still watches it"},
+    {"between": ["foregone-conclusion", "standing-order"], "kind": "conflict", "state": "open war at the edge: the Mandate's assaults break on the Directorate's outer gates, on schedule"},
+    {"between": ["foregone-conclusion", "lamp-unbroken"], "kind": "conflict", "state": "the Mandate takes worlds in its path, and Kindled ships go in under fire to carry people out"},
+    {"between": ["borrowed-fortune", "standing-order"], "kind": "conflict", "state": "Pellin smugglers run the Directorate's blockades, and it seizes every ship it catches"},
+    {"between": ["unanimous", "everyone"], "kind": "conflict", "state": "no border and no war declared: the Assent arrives, invites, and absorbs"},
+    {"between": ["unspoken-answer", "oathkeepers-anvil"], "kind": "rival", "state": "old enemies with a fortified, disputed border and a truce that both sides test"},
+    {"between": ["borrowed-fortune", "compound-interest"], "kind": "rival", "state": "rival traders, many unpaid debts"},
+    {"between": ["common-resolve", "standing-order"], "kind": "rival", "state": "a cold peace: humans shelter the Directorate's runaways, and it calls that theft"},
+    {"between": ["common-resolve", "oathkeepers-anvil"], "kind": "rival", "state": "they fought once, hard; now there is respect, a treaty, and very little trust"},
+    {"between": ["compound-interest", "standing-order"], "kind": "trade", "state": "strictly business, through guarded trade gates"},
+    {"between": ["compound-interest", "common-resolve"], "kind": "trade", "state": "steady trade, and a standing argument about the price of medicine"},
+    {"between": ["borrowed-fortune", "open-horizon"], "kind": "trade", "state": "Pellin goods land in every Marowen harbor, and nobody asks where they came from"},
+    {"between": ["unspoken-answer", "second-memory"], "kind": "trade", "state": "scholars cross this border freely, and warships don't"},
+    {"between": ["common-resolve", "open-horizon"], "kind": "ally", "state": "shared shipyards and rescue service"},
+    {"between": ["common-resolve", "still-reckoning"], "kind": "ally", "state": "the oldest friendship on the map"},
+    {"between": ["common-resolve", "second-memory"], "kind": "ally", "state": "the College hosts the talks that keep other people's wars short"},
+    {"between": ["open-horizon", "long-winter"], "kind": "ally", "state": "the Rimewatch patrol the northern lanes for everyone"},
+    {"between": ["common-resolve", "lamp-unbroken"], "kind": "ally", "state": "human escorts fly with the ships that carry people home"}
   ]
 }

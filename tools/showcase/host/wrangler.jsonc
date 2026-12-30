@@ -1,0 +1,9 @@
+// Holds the showcase's model files. Files only: no code, no R2, nothing that can be billed. Deployed by ../models.py --deploy
+{
+  "name": "space-game-assets",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": "../../../downloads/models" }
+}
