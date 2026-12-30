@@ -23,7 +23,7 @@ function start(box, list) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
-  renderer.domElement.tabIndex = 0;
+  renderer.domElement.tabIndex = 0; renderer.domElement.className = 'own';
   renderer.domElement.setAttribute('aria-label', '3D view. Drag to turn, scroll to move closer.');
   stage.replaceChildren(renderer.domElement);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .01, 100), controls = new OrbitControls(camera, renderer.domElement);
@@ -211,7 +211,7 @@ function start(box, list) {
   controls.addEventListener('start', () => { turn = 0; });
   renderer.setAnimationLoop(() => {
     timer.update(); const dt = Math.min(timer.getDelta(), .1);
-    if (!seen || !model) return;
+    if (!seen || !model || box.inert) return;
     mixer.update(dt);
     if (inside) { walk(((keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0)) * dt * 2.2 || 0); lamp.position.copy(camera.position); }
     controls.autoRotate = !!turn; controls.autoRotateSpeed = .7;

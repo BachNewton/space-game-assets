@@ -1,7 +1,8 @@
-// The flight: scrolling moves the camera from one home star to the next, past every culture's ship. The star chart is the same space seen from far outside, to turn and zoom.
+// The flight: every step moves the camera from one home star to the next, past every culture's ship. The star chart is the same space seen from far outside, to turn and zoom.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { steer } from './steer.js';
 import { LIST, HIDE, load, dispose } from '../viewer/load.js';
 
 const FAR = 5;                                                                   // units per light year
@@ -10,6 +11,7 @@ const stops = [...document.querySelectorAll('.stop')].map((el, i) => {
   return { el, name: el.dataset.set, at: new THREE.Vector3(x, z, -y).multiplyScalar(FAR), eye: new THREE.Vector3(Math.sin(a), .34, Math.cos(a)).normalize(),
     reach: +el.dataset.reach * FAR, light: new THREE.Color(el.dataset.light), sky: el.dataset.sky.split(',').map(c => new THREE.Color(c)) };
 });
+const views = [...document.querySelectorAll('.stop, .port')], launch = document.querySelector('.launch'), helm = document.querySelector('.helm');
 const canvas = document.querySelector('#sky'), chart = document.querySelector('#chart'), names = document.querySelector('#names');
 const phone = matchMedia('(pointer: coarse)').matches;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -116,15 +118,34 @@ for (const [i, s] of stops.entries()) {
 const away = new THREE.PerspectiveCamera(32, 1, 1, 9000), turn = new OrbitControls(away, canvas);
 turn.enableDamping = true; turn.enabled = false; turn.autoRotateSpeed = .35; turn.minDistance = 60; turn.maxDistance = 3200; turn.target.copy(hub);
 turn.addEventListener('start', () => { turn.autoRotate = false; });
+const timer = new THREE.Timer();
 let map = 0, wantMap = false;
 function open(v) {
   if (v && !wantMap) { const tallScreen = camera.aspect < 1, way = tallScreen ? new THREE.Vector3(1, 1.3, .1) : new THREE.Vector3(.25, .5, 1);           // the long side of the chart follows the long side of the screen
     away.position.copy(hub).add(way.normalize().multiplyScalar(tallScreen ? Math.max(reach.z / camera.aspect, reach.x) * 2.5 : Math.max(reach.x / camera.aspect, reach.z) * 2.75)); turn.target.copy(hub); turn.autoRotate = true; }
-  wantMap = turn.enabled = v; document.documentElement.classList.toggle('still', v);
+  wantMap = turn.enabled = v;
   document.body.classList.toggle('charted', v); chart.setAttribute('aria-pressed', v); chart.textContent = v ? 'Back to the flight' : 'Star chart'; }
-function fly(i) { const r = stops[i].el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) / 2, behavior: 'instant' }); }
+const dots = document.querySelector('.dots');
+stops.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.title = s.el.dataset.species; b.setAttribute('aria-label', s.el.dataset.species); b.style.setProperty('--light', s.el.dataset.light); b.onclick = () => { open(false); fly(i); }; dots.append(b); });
+let to = -1, t = -1, leg = { from: -1, start: -99, long: 1 };                  // -1 is the opening, then one number per ship, then the views after them
+function fly(i, atOnce) {
+  i = Math.max(-1, Math.min(views.length - 1, i));
+  const last = stops.length - 1, goal = Math.min(i, last);
+  if (Math.abs(goal - t) > 1.5) t = goal - Math.sign(goal - t);                  // a long way off: arrive from the star next door
+  if (atOnce) t = goal;
+  leg = { from: t, start: timer.getElapsed(), long: 1.1 + 1.3 * Math.min(1, Math.abs(goal - t)) };
+  to = i;
+  document.body.classList.toggle('ported', i > last);
+  views.forEach((v, k) => { const port = k > last; if (port) { v.classList.toggle('before', k < i); v.classList.toggle('after', k > i); v.querySelectorAll('video').forEach(f => k === i ? f.play().catch(() => {}) : f.pause()); } });
+  [...dots.children].forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  helm.querySelector('.back').disabled = i < 0; helm.querySelector('.on').disabled = i === views.length - 1;
+  history.replaceState(null, '', i < 0 ? location.pathname : '#' + views[i].id);
+}
 chart.onclick = () => open(!wantMap);
 addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+const named = atOnce => fly(views.findIndex(v => '#' + v.id === location.hash), atOnce);
+addEventListener('hashchange', () => named(false));
+steer(d => { if (!wantMap) fly(to + d); });
 
 // ships come aboard one stop ahead and leave two behind
 LIST.then(all => { for (const s of stops) s.model = all.find(m => m.set === s.name && m.name === 'Ship'); }).catch(console.error);
@@ -151,20 +172,13 @@ async function fetchShips(at) {
   busy = false;
 }
 
-const timer = new THREE.Timer(), eye = new THREE.Vector3(), aim = new THREE.Vector3(), last = new THREE.Vector3(), v = new THREE.Vector3(), mouse = new THREE.Vector2(), ease = new THREE.Vector2();
+const eye = new THREE.Vector3(), aim = new THREE.Vector3(), last = new THREE.Vector3(), v = new THREE.Vector3(), mouse = new THREE.Vector2(), ease = new THREE.Vector2();
 const smooth = t => t * t * t * (t * (6 * t - 15) + 10);
-let where = -1, shown = -1, wide = 1, tall = 1;
+let shown = -3, wide = 1, tall = 1;
 addEventListener('pointermove', e => mouse.set(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5));
 function fit() { wide = canvas.clientWidth; tall = canvas.clientHeight; renderer.setSize(wide, tall, false); camera.aspect = wide / tall; speed.size.value = renderer.getPixelRatio() * 1.5; }
 new ResizeObserver(fit).observe(canvas); fit();
 
-function target() {                                                              // 2.25 = a quarter of the way from stop 2 to stop 3; -1 = before the first
-  const y = innerHeight / 2, m = stops.map(s => { const r = s.el.getBoundingClientRect(); return r.top + r.height / 2; });
-  if (m[0] > y) return -Math.min(1, (m[0] - y) / (innerHeight * 1.1));
-  for (let i = 1; i < m.length; i++) if (m[i] > y) return i - 1 + (y - m[i - 1]) / (m[i] - m[i - 1]);
-  return m.length - 1 + Math.min(1, (y - m.at(-1)) / innerHeight);
-}
-const hold = t => { const i = Math.floor(t), f = t - i; return i + smooth(THREE.MathUtils.clamp((f - .24) / .52, 0, 1)); };   // rest at each ship, hurry between them
 function stand(s, i, time, out, look) {
   const turn = Math.sin(time * .06 + i) * .22 + ease.x * .5, far = camera.aspect < 1 ? 3.9 / camera.aspect : Math.max(3.3, 5 / camera.aspect);
   out.copy(s.eye).applyAxisAngle(v.set(0, 1, 0), turn).multiplyScalar(far).add(s.at); out.y += ease.y * -.9; look.copy(s.at);
@@ -172,11 +186,12 @@ function stand(s, i, time, out, look) {
 const e2 = new THREE.Vector3(), a2 = new THREE.Vector3();
 renderer.setAnimationLoop(now => {
   timer.update(now); const dt = Math.min(timer.getDelta(), .1), time = timer.getElapsed();
-  const to = target();
-  where = Math.abs(to - where) > 1.5 ? to : THREE.MathUtils.damp(where, to, 5, dt);
+  const goal = Math.min(to, stops.length - 1);
+  t = THREE.MathUtils.lerp(leg.from, goal, smooth(THREE.MathUtils.clamp((time - leg.start) / leg.long, 0, 1)));
   map = THREE.MathUtils.damp(map, wantMap ? 1 : 0, 3.2, dt); if (map < .001) map = 0;
   ease.lerp(mouse, 1 - Math.exp(-3 * dt));
-  const t = where < 0 ? where : hold(Math.min(where, stops.length - 1)), i = Math.max(0, Math.min(stops.length - 1, Math.floor(t))), n = Math.min(stops.length - 1, i + 1), f = t < 0 ? 0 : t - i;
+  if (to >= stops.length && Math.abs(t - goal) < .01 && !wantMap && !map) { launch.classList.remove('here'); return; }     // a film covers the sky
+  const i = Math.max(0, Math.min(stops.length - 1, Math.floor(t))), n = Math.min(stops.length - 1, i + 1), f = t < 0 ? 0 : t - i;
   stand(stops[i], i, time, eye, aim);
   if (f > 0) {
     stand(stops[n], n, time, e2, a2);
@@ -205,7 +220,7 @@ renderer.setAnimationLoop(now => {
     if (s.ship) {
       s.ship.visible = Math.abs(q - t) < 1.01 && map < .4; s.mixer.update(s.ship.visible ? dt : 0);
       s.ship.rotation.y = q * 2.4 + 1.35 + Math.sin(time * .11 + q) * .3; s.ship.rotation.z = Math.sin(time * .23 + q) * .03;
-      const go = q === i && where - q > .16, ftl = s.clips.FTL_Charge;                              // the drive charges as you leave
+      const go = q === i && t - q > .02 && to > q, ftl = s.clips.FTL_Charge;                              // the drive charges as you leave
       if (ftl && go !== !!s.away) { s.away = go; ftl.paused = false; ftl.enabled = true; ftl.timeScale = go ? 1.6 : -2; ftl.play(); }
     }
     if (map > .3) { v.copy(s.at).project(camera); s.tag.style.zIndex = Math.round((1 - v.z) * 1e5); s.tag.style.transform = `translate(${(v.x * .5 + .5) * wide}px,${(-v.y * .5 + .5) * tall}px)`;
@@ -214,10 +229,16 @@ renderer.setAnimationLoop(now => {
     s.star.position.lerpVectors(s.sunAt, s.at, map);
   }
   ties.visible = map > .1; for (const l of ties.children) { const o = Math.max(0, map - .3) * 1.4 * (l.userData.soft ?? 1); l.material.uniforms ? l.material.uniforms.show.value = o : l.material.opacity = o; }
-  const here = to < -.35 ? -1 : Math.max(0, Math.round(Math.min(to, stops.length - 1)));
-  if (here !== shown) { shown = here; stops.forEach((s, q) => s.el.classList.toggle('here', q === here)); document.body.style.setProperty('--light', stops[Math.max(0, here)].el.dataset.light); }
+  const here = Math.abs(t - to) < .1 ? to : -2;                                   // words wait until the ship is there
+  if (here !== shown) {
+    shown = here; stops.forEach((s, q) => s.el.classList.toggle('here', q === here)); launch.classList.toggle('here', here === -1);
+    if (here >= 0) document.body.style.setProperty('--light', stops[here].el.dataset.light);
+  }
   fetchShips(Math.max(0, to));
   renderer.render(scene, camera);
 });
-document.body.classList.add('live3d');
-window.flight = { fly, open, stops, scene, camera, get where() { return where; } };
+document.body.classList.add('live3d'); named(true);
+document.querySelector('.launch .go').onclick = e => { e.preventDefault(); fly(0); };
+document.querySelector('.bridge .all').onclick = e => { e.preventDefault(); open(false); fly(stops.length); };
+document.querySelector('.bridge a').onclick = e => { e.preventDefault(); open(false); fly(-1); };
+window.flight = { fly, open, stops, scene, camera, get where() { return t; } };
