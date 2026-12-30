@@ -18,3 +18,5 @@ video/
 /tools/slots/
 /tools/showcase/made.json
 __pycache__/
+
+/downloads/

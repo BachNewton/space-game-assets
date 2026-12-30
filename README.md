@@ -19,8 +19,19 @@ Start with `universe-guide.md` (the rules every set follows), `people-kits.md` (
 ## What Git holds, and what it doesn't
 
 Git holds the scripts, specs, data and notes. Models, Blender files, pictures and films are ignored: they are
-gigabytes, and Git would keep every old version forever. **Keep a copy of the finished models somewhere else. Don't
-count on rebuilding them all.**
+gigabytes, and Git would keep every old version forever. Don't count on rebuilding them all: the finished models and
+textures are saved as zips on this repo's **Releases** page, one per folder.
+
+To restore them, unzip every file of the newest release into the root of this repo, for example:
+
+    gh release download --dir downloads
+    # then, in PowerShell:
+    Get-ChildItem downloads/*.zip | ForEach-Object { tar -xf $_.FullName -C . }
+
+`third-party-makehuman.zip` in the release holds the original MakeHuman downloads. Pictures, films and Blender files are
+in neither place.
+
+A release is a snapshot. After changing models, publish a new one: `python tools/release.py <version>`.
 
 What a test on 30 December 2026 showed, rebuilding 35 models with their scripts:
 
@@ -47,4 +58,4 @@ Human-shaped bodies come from MakeHuman's base mesh, which isn't in Git. Unpack 
 | `mpfb2-latest.zip` (MPFB for Blender) | `blender/extensions/user_default/mpfb` |
 | `makehuman_system_assets_cc0.zip`, `visemes02.zip`, `faceunits01.zip` | `assets` |
 
-They come from the MakeHuman community site. A newer MPFB may change the bodies, so keep the original zips.
+They come from the MakeHuman community site. A newer MPFB may change the bodies, so use the original zips from the release.

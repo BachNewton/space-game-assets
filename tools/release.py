@@ -1,0 +1,100 @@
+"""Saves the finished models and textures as a GitHub release: one zip per folder, checked after the upload.
+
+    python tools/release.py v2 [--keep]     --keep leaves the zips in downloads/release-v2 afterwards
+
+Commit and push first: the release is tied to the latest pushed commit. It stays a draft until every zip is confirmed.
+Uses the BachNewton account of the GitHub command line without changing which account is active.
+Pictures, films and Blender files are left out. Run it again with the same version to finish a broken upload.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO, LIMIT = "BachNewton/space-game-assets", 1.95e9          # GitHub takes files under 2 GB
+SKIP = {".git", "renders", "test-renders", "video", "makehuman", "slots", "__pycache__", "downloads"}
+
+
+def folders():
+    found = {}
+    for a, ds, fs in os.walk(ROOT):
+        ds[:] = [d for d in ds if d not in SKIP]
+        for f in fs:
+            if f.endswith((".glb", ".png", ".jpg", ".npz")):
+                r = os.path.relpath(os.path.join(a, f), ROOT).replace(os.sep, "/")
+                found.setdefault(r.split("/")[0], []).append(r)
+    third = os.path.join(ROOT, "tools", "makehuman", "downloads")
+    if os.path.isdir(third):
+        found["third-party-makehuman"] = ["tools/makehuman/downloads/" + f for f in os.listdir(third)]
+    return found
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 22), b""):
+            h.update(b)
+    return "sha256:" + h.hexdigest()
+
+
+def pack(name, files, out):
+    path = os.path.join(out, name + ".zip")
+    if not os.path.exists(path):
+        part = path + ".part"
+        with zipfile.ZipFile(part, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as z:
+            for f in sorted(files):
+                z.write(os.path.join(ROOT, f), f)
+        os.replace(part, path)
+    with zipfile.ZipFile(path) as z:
+        assert z.testzip() is None and sorted(z.namelist()) == sorted(files), f"{name}: the zip doesn't match the folder, delete it and try again"
+    assert os.path.getsize(path) < LIMIT, f"{name}.zip is too large for GitHub"
+    return name + ".zip", digest(path)
+
+
+def main():
+    tag, keep = sys.argv[1], "--keep" in sys.argv
+    env = dict(os.environ, GH_TOKEN=subprocess.run(["gh", "auth", "token", "--user", REPO.split("/")[0]], capture_output=True, text=True, check=True).stdout.strip())
+    gh = lambda *a: subprocess.run(["gh", *a, "--repo", REPO], capture_output=True, text=True, encoding="utf-8", env=env)
+    out = os.path.join(ROOT, "downloads", "release-" + tag)
+    os.makedirs(out, exist_ok=True)
+    with ThreadPoolExecutor(4) as ex:
+        want = dict(ex.map(lambda kv: pack(*kv, out), folders().items()))
+    print("PACKED", len(want), "zips", round(sum(os.path.getsize(os.path.join(out, n)) for n in want) / 1e6), "MB", flush=True)
+
+    def have():
+        r = gh("release", "view", tag, "--json", "assets,isDraft")
+        return json.loads(r.stdout) if r.returncode == 0 else None
+    if have() is None:
+        r = gh("release", "create", tag, "--draft", "--target", "main", "--title", tag, "--notes",
+               "Finished models and textures, one zip per folder. Unzip them all into the root of the repo.\n\nPictures, films and Blender files are not included.")
+        assert r.returncode == 0, r.stderr
+    up = {a["name"]: a.get("digest") for a in have()["assets"]}
+
+    def send(n):
+        for _ in range(3):
+            r = gh("release", "upload", tag, os.path.join(out, n), "--clobber")
+            if r.returncode == 0:
+                print("UPLOADED", n, flush=True)
+                return
+        print("FAILED", n, r.stderr.strip()[-300:], flush=True)
+    with ThreadPoolExecutor(3) as ex:
+        list(ex.map(send, [n for n in want if up.get(n) != want[n]]))
+    up = {a["name"]: a.get("digest") for a in have()["assets"]}
+    bad = [n for n in want if up.get(n) != want[n]]
+    if bad:
+        sys.exit("NOT CONFIRMED, still a draft: " + ", ".join(bad))
+    r = gh("release", "edit", tag, "--draft=false")
+    assert r.returncode == 0, r.stderr
+    print("RELEASED", tag, len(want), "zips, every checksum confirmed", flush=True)
+    if not keep:
+        for n in want:
+            os.remove(os.path.join(out, n))
+        os.rmdir(out)
+
+
+if __name__ == "__main__":
+    main()
