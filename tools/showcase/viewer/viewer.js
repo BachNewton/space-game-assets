@@ -47,7 +47,9 @@ function start(box, list) {
   const sun = new THREE.DirectionalLight('#fff4e6', 3), rim = new THREE.DirectionalLight(getComputedStyle(box).getPropertyValue('--light').trim() || '#9fb4c8', 1.6), lamp = new THREE.PointLight('#fff1dd', 0, 0, 1);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = .02;
   scene.add(sun, sun.target, rim, rim.target, lamp);
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .28, .5, 1);
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .022, .2, 1);
+  const pass = bloom.materialHighPassFilter;                                     // a glint of sunlight glows no more than a lamp does
+  pass.fragmentShader = pass.fragmentShader.replace('mix( outputColor, texel, alpha )', 'mix( outputColor, min( texel, vec4( 2.5 ) ), alpha )');
   composer.addPass(new RenderPass(scene, camera)); composer.addPass(bloom); composer.addPass(new OutputPass());
   controls.enableDamping = true;
   const timer = new THREE.Timer(), keys = new Set();
@@ -101,7 +103,7 @@ function start(box, list) {
     camera.near = inside ? .03 : r / 200; camera.far = r * 40; camera.fov = inside ? 65 : 34;
     controls.rotateSpeed = inside ? -.4 : 1; controls.enableZoom = controls.enablePan = !inside;
     controls.minDistance = inside ? 0 : r * .08; controls.maxDistance = r * 8;
-    bloom.strength = deep ? .08 : who() ? .06 : .17;
+    bloom.strength = deep || who() ? .01 : .022;
     if (inside) standInside(b);
     else {
       const k = list[now].kind, tall = b.max.y - b.min.y, d = who() ? tall * .56 / Math.tan(THREE.MathUtils.degToRad(17)) + r * .3 : r / Math.sin(THREE.MathUtils.degToRad(17)) * ({ effect: 1.1, city: .5, world: .72, nebula: .8 }[k] ?? .66) * Math.max(1, 1.15 / camera.aspect);
