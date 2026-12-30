@@ -5,6 +5,7 @@ models.py --deploy puts on the free Cloudflare host. Every link is checked, with
 --local reads models and films from this computer (tools/showcase/serve.py). --upload saves the site as site.zip in the "showcase" release
 and starts the Pages workflow. Safe to run again.
 """
+import hashlib
 import html
 import os
 import re
@@ -63,6 +64,10 @@ def put(r):
 
 site = Site(HOST)
 made, films = site.pages(), site.films
+# browsers keep files for a while: the version in the address makes a page always load the script and style it was made with
+OWN = sorted(f"{part}/{f}" for part in ("viewer", "site") for f in every(os.path.join(HERE, part)) if f.endswith((".js", ".css")) and "three/" not in f)
+VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in OWN)).hexdigest()[:8]
+made = {r: re.sub(r'((?:href|src)="[^":]*(?:%s))"' % "|".join(map(re.escape, OWN)), rf'\1?v={VERSION}"', text) for r, text in made.items()}
 files = {f for f in every(SRC) if not f.endswith((".mp4", ".html"))} | set(made)
 for r, text in made.items():
     os.makedirs(os.path.dirname(os.path.join(OUT, r)), exist_ok=True)
@@ -72,6 +77,9 @@ with ThreadPoolExecutor(6) as ex:
     list(ex.map(film, films))
 for part in ("viewer", "site"):
     shutil.copytree(os.path.join(HERE, part), os.path.join(OUT, part), dirs_exist_ok=True)
+for f in OWN:
+    text = open(os.path.join(OUT, f), encoding="utf-8").read()
+    open(os.path.join(OUT, f), "w", encoding="utf-8", newline="\n").write(re.sub(r"""(['"]\.\.?/[^'"?]+\.js)(['"])""", rf"\1?v={VERSION}\2", text))
 keep = files | {f[2] for f in films} | {f"{part}/{f}" for part in ("viewer", "site") for f in every(os.path.join(HERE, part))}
 for r in every(OUT) - keep:
     os.remove(os.path.join(OUT, r))
@@ -81,7 +89,7 @@ have, hosted, links, bad = every(OUT), every(HOSTED), 0, []
 for r in have:
     if r.endswith(".html"):
         for u in re.findall(r'(?:href|src|poster)="([^"]+)"', open(os.path.join(OUT, r), encoding="utf-8").read()):
-            u = unquote(html.unescape(u)).split("#")[0]
+            u = unquote(html.unescape(u)).split("#")[0].split("?")[0]
             if u.startswith(HOST):
                 links += 1
                 bad += [] if u[len(HOST):] in hosted else [(r, u)]

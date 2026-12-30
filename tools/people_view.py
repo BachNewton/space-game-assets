@@ -258,6 +258,7 @@ rows = int(opt.get("rows", 1 if n <= 7 else 2 if n <= 14 else 3))
 per = math.ceil(n / rows)
 tall = max(v.co.z for v in part[next(iter(kit["outfits"].values()))["node"]].data.vertices) + .3
 side, front, back = reach()
+APART = float(opt.get("apart", .8))        # chat: how near they stand, as a share of the usual gap
 gap = max((.72 if not close else .42) * tall / 1.75, side * 2.12)
 deep = max((1.05 if not close else .7) * tall / 1.75, (front + back) * 1.06)
 arc = math.radians(100) / max(1, n - 1)
@@ -274,7 +275,7 @@ for i, p in enumerate(people):
     if WALK:                                             # a loose wedge, each with their own step
         clip, x, y = "Walk", x * 1.25, abs(x) * .55 + r.uniform(-.2, .2)
     if CHAT:
-        at, round_ = (i - (n - 1) / 2) * arc, gap * .8 / (2 * math.sin(arc / 2))
+        at, round_ = (i - (n - 1) / 2) * arc, gap * APART / (2 * math.sin(arc / 2))
         x, y, turn = round_ * math.sin(at), round_ * (math.cos(at) - 1), -.75 * at
         clip = "Talk" if i % 2 == 0 else "Idle"
     used += (live if FILM else assemble)(p, Vector((x, y, row * .34 * tall / 1.75)), turn, clip, r.randint(1, 50))
@@ -310,7 +311,7 @@ sc.collection.objects.link(cam)
 sc.camera = cam
 cam.data.lens = 70
 sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
-wide = (per + .7) * gap if not CHAT else 2 * gap * .8 / (2 * math.sin(arc / 2)) * math.sin(math.radians(50)) + gap * .5
+wide = (per + .7) * gap if not CHAT else 2 * gap * APART / (2 * math.sin(arc / 2)) * math.sin(math.radians(50)) + gap * .5
 high = (tall * .45 if close else tall * 1.06) + (rows - 1) * (.34 + .12) * tall / 1.75
 mid = Vector((0, (rows - 1) * deep / 2 - (gap * .6 if CHAT else 0), (tall * .86 if close else tall * .5) + (rows - 1) * .17 * tall / 1.75))
 far = max(wide / (36 / 70), high / (36 / 70 * 9 / 16)) * 1.04

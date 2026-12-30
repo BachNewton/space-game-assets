@@ -28,7 +28,7 @@ for kind in kinds:
         if kind == "moves":
             jobs.append((f"{d}/{one}", out, ["showcase_video.py", "person", f"{d}/{one}", out]))
         else:
-            more = ["group=away_team", "count=6", "seed=2", "walk", f"pace={pace}"] if kind == "walk" else ["group=crew", "count=5", "chat", "clip=Idle,Talk"]
+            more = ["group=away_team", "count=6", "seed=2", "walk", f"pace={pace}"] if kind == "walk" else ["group=crew", "count=5", "chat", f"apart={1 if s == 'foregone-conclusion' else .8}", "clip=Idle,Talk"]        # Kesh are broad
             jobs.append((glob.glob(f"{d}/{kit}/*_kit.glb")[0], out, ["people_view.py", f"{d}/{kit}", out, f"light={light}", *more]))
 
 
