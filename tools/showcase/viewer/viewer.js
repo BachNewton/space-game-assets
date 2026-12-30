@@ -64,7 +64,7 @@ function start(box, list) {
 
   function bounds(root) {
     const b = new THREE.Box3();
-    root.updateWorldMatrix(true, true);
+    root.updateMatrixWorld(true);                                                // skinned parts only take on the person's height here
     root.traverseVisible(o => { if (o.isMesh) { if (o.isSkinnedMesh) { o.computeBoundingBox(); b.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld)); } else b.expandByObject(o); } });
     return b;
   }
@@ -101,7 +101,7 @@ function start(box, list) {
     camera.near = inside ? .03 : r / 200; camera.far = r * 40; camera.fov = inside ? 65 : 34;
     controls.rotateSpeed = inside ? -.4 : 1; controls.enableZoom = controls.enablePan = !inside;
     controls.minDistance = inside ? 0 : r * .08; controls.maxDistance = r * 8;
-    bloom.strength = deep ? .08 : .17;
+    bloom.strength = deep ? .08 : who() ? .06 : .17;
     if (inside) standInside(b);
     else {
       const k = list[now].kind, tall = b.max.y - b.min.y, d = who() ? tall * .56 / Math.tan(THREE.MathUtils.degToRad(17)) + r * .3 : r / Math.sin(THREE.MathUtils.degToRad(17)) * ({ effect: 1.1, city: .5, world: .72, nebula: .8 }[k] ?? .66) * Math.max(1, 1.15 / camera.aspect);
@@ -111,8 +111,8 @@ function start(box, list) {
     sun.position.copy(c).add(new THREE.Vector3(.7, 1.1, .8).multiplyScalar(r * 2)); sun.target.position.copy(c);
     Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: r * .1, far: r * 6 }); sun.shadow.camera.updateProjectionMatrix();
     rim.position.copy(c).add(new THREE.Vector3(-1, .4, -1.2).multiplyScalar(r * 2)); rim.target.position.copy(c);
-    sun.intensity = inside ? 0 : deep ? 4 : 2.6; rim.intensity = inside || deep || list[now].kind === 'city' ? 0 : 1.6; lamp.intensity = inside ? 3 : 0;
-    scene.environmentIntensity = deep ? .015 : inside ? .55 : who() ? .75 : .45;
+    sun.intensity = inside ? 0 : deep ? 4 : who() ? 1.5 : 2.6; rim.intensity = inside || deep || list[now].kind === 'city' ? 0 : who() ? .9 : 1.6; lamp.intensity = inside ? 3 : 0;
+    scene.environmentIntensity = deep ? .015 : inside ? .55 : who() ? .5 : .45;
     camera.updateProjectionMatrix(); controls.update();
   }
 
