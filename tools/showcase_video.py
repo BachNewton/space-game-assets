@@ -67,18 +67,18 @@ def play(track, start, repeat=1.0, hold="HOLD"):
 
 captions = []
 if kind == "person":
-    ORDER = ["Idle", "Talk", "Greet", "Walk", "Run", "Turn_L", "Turn_R", "Console", "Sit", "Stand_Up", "Aim", "Hit", "Fall",
+    ORDER = ["Idle", "Talk", "Greeting", "Walk", "Run", "Turn_L", "Turn_R", "Console", "Sit", "Seated", "Stand_Up", "Aim", "Hit", "Fall",
              "EVA_Float", "EVA_Walk", "EVA_Reach", "Visor_Close"]
     WITH = {"Talk": ("Mouth_Talk", "Voice_Talk"), "Idle": ("Blink",)}         # face clips play along instead of getting a turn
     faces = {k: tracks.pop(k) for k in ("Mouth_Talk", "Voice_Talk", "Blink") if k in tracks}
-    place = lambda n: ORDER.index(n) if n in ORDER else 8.5 if "Seat" in n else 2.5       # seated between Sit and Stand_Up, gestures after Talk
+    place = lambda n: ORDER.index(n) if n in ORDER else 2.5       # gestures after Talk
     names = sorted((n for n in tracks if not n.endswith("_Original") or n[:-9] not in tracks), key=lambda n: (place(n), n))
     at = 1
     for n in names:
         o, t = tracks[n][0]
         length = max(t.strips[0].action_frame_end - t.strips[0].action_frame_start, 1)
         loops = max(1, round(FPS * 2.6 / length))
-        looping = n in ("Idle", "Talk", "Walk", "Run", "Console", "EVA_Float", "EVA_Walk")
+        looping = n in ("Idle", "Talk", "Walk", "Run", "Console", "Seated", "EVA_Float", "EVA_Walk")
         used = 0
         for _, track in tracks[n]:
             used = play(track, at, loops if looping else 1, "NOTHING")

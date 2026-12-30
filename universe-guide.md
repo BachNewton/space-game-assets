@@ -81,7 +81,7 @@ effect models. Style and invent all of it for your culture, including what each 
 
 **On the ship**
 - Main beam weapon: at least two emitters that together cover most directions. `Muzzle_<nn>` at each, with -Y as
-  the firing direction. If they stow away, give them a `Weapons_Deploy` clip.
+  the firing direction. `Weapons_Deploy` brings them out or makes them ready.
 - Guided torpedo launchers: at least two tubes, wide enough for your torpedo, with clear space ahead.
   `Launcher_<nn>` empties, -Y out of the tube.
 - Tractor beam: at least one obvious emitter, different from the weapons, placed to pull cargo or craft toward a
@@ -204,7 +204,10 @@ culture decides the rest. Render it as `28_airlock_inside.png`.
 
 ## 10. Movement
 
-Every character needs in-place clips: `Idle, Walk, Run, Turn_L, Turn_R, Sit, Stand_Up, Console, Talk, Aim, Hit, Fall`.
+Every kind of asset has a fixed list of clips that all cultures share: `MUST` in `tools/clips.py`. Use those names exactly, and let
+your culture show in how they move. Anything beyond the list is an extra.
+
+Characters need in-place clips: `Idle, Walk, Run, Turn_L, Turn_R, Sit, Seated, Stand_Up, Console, Talk, Greeting, Aim, Hit, Fall`.
 `tools/movement.py` (explained at the top of that file) makes them for a skeleton with the shared bone names. Tune its
 settings until the movement belongs to your species. Feet must not slide or sink.
 
@@ -216,7 +219,7 @@ Per culture, made by you:
   `damage/<ship>_wreck.glb` (broken into 4 to 8 named pieces `Piece_nn`, each with its own pivot and collision). Show
   real structure inside a breach: decks, frames, pipes. Never a hollow shell.
 - **Derelict**: `space/derelict.glb`, an older or smaller ship of yours, long abandoned, with one way in (`Entry_01`).
-- **Beacon**: `space/beacon.glb`, 6 to 20 m, with a `Beacon_Pulse` clip and `Interact_01`.
+- **Beacon**: `space/beacon.glb`, 6 to 20 m, with an `Idle` clip and `Interact_01`.
 - **Satellites**: `space/satellite_a.glb` and `satellite_b.glb`, 3 to 25 m, with different jobs.
 Renders: `31_damaged, 32_wreck, 33_derelict, 34_beacon, 35_satellites .png`.
 

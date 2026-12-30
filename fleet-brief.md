@@ -38,8 +38,11 @@ colors. Develop them well: this is a showpiece, judged on its looks.
 - One root empty named after the ship, clearly named child parts, moving parts on their own correct pivots.
 - 6 to 10 Principled BSDF materials: base color, metallic, roughness, emission. No textures or shader nodes
   that glTF can't carry on the exported ship. UVs on every mesh.
-- At least one looping idle animation and one signature animation (drive charge, unfolding, docking), using
-  plain transform keyframes only, each as its own named clip in the `.glb`.
+- Every clip that `MUST` in `tools/clips.py` lists for this kind of asset, under exactly those names, plus one signature
+  animation of its own. Plain transform keyframes only, each as its own named clip in the `.glb`.
+- No two surfaces of different materials at the same depth, or closer than a 50,000th of the model's size: they flicker in a
+  game. Raise a stripe, panel or window clear of the hull, or cut the hull away behind it.
+- Last of all, run `python tools/finish.py <your folder>` and look at the result.
 - Scale has to read: windows about 0.5 m, hatches about 2 m, decks about 3 m apart.
 
 ## Look

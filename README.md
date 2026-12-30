@@ -37,9 +37,15 @@ What a test on 30 December 2026 showed, rebuilding 35 models with their scripts:
 - 27 came out byte for byte identical. Seven had the same meshes, triangle counts and sizes but different bytes. One ship
   differed by a single triangle.
 - A character script gives only part of the finished file. `tools/movement.py` must run after it, and heads, people kits
-  and hand nodes have their own steps.
+  and hand nodes have their own steps. Every rebuilt model needs `tools/finish.py` last.
 - `common-resolve/build_shuttle.py` exports the craft, then stops with an error while setting up its pictures.
 - Not tested: worlds, cities, people kits, interiors, damage, pictures and films. No script rebuilds everything in order.
+
+## Animation names
+
+Assets of one kind share one set of clips: every ship has `Weapons_Deploy`, every person has `Greeting`, every station has
+`Berth_01_Clamps_Close`. A game wires up each kind once. `animations.json` lists what each kind always has, and for every model its clips,
+their length and whether they loop. Clips marked `extra` belong to that model alone.
 
 ## Showcase website
 

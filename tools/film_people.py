@@ -1,7 +1,7 @@
 """python film_people.py [kinds] [sets] : films people into each set's video/ folder, two at a time. Skips films newer than their model.
 
 walk   an away team from the people kit, walking      people_walk.mp4
-talk   ten of the crew up close, talking              people_talk.mp4
+talk   five of the crew in conversation               people_talk.mp4
 moves  one crew member going through every clip       people_moves.mp4
 """
 import glob, json, os, subprocess, sys
@@ -28,7 +28,7 @@ for kind in kinds:
         if kind == "moves":
             jobs.append((f"{d}/{one}", out, ["showcase_video.py", "person", f"{d}/{one}", out]))
         else:
-            more = ["group=away_team", "count=6", "seed=2", "walk", f"pace={pace}"] if kind == "walk" else ["group=crew", "count=10", "close", "clip=Idle,Talk"]
+            more = ["group=away_team", "count=6", "seed=2", "walk", f"pace={pace}"] if kind == "walk" else ["group=crew", "count=5", "chat", "clip=Idle,Talk"]
             jobs.append((glob.glob(f"{d}/{kit}/*_kit.glb")[0], out, ["people_view.py", f"{d}/{kit}", out, f"light={light}", *more]))
 
 

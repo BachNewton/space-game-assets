@@ -107,37 +107,38 @@ def check(path):
     return names, clips, len(fix)
 
 
-for ROOT in sys.argv[1:]:
-    ROOT = os.path.abspath(ROOT)
-    print("==", os.path.basename(ROOT))
-    all_names, all_clips, bad, moves = set(), set(), 0, set()
-    for d, _, files in os.walk(ROOT):
-        if os.path.basename(d) == "bodies":
-            files = files[:0] if "-v" not in sys.argv else files
-        for f in sorted(files):
-            if f.endswith(".glb"):
-                try:
-                    n, c, k = check(os.path.join(d, f))
-                except Exception as e:
-                    n, c, k = [], {}, 1
-                    print(f"  {f}: FIX can't be read: {e!r}")
-                all_names |= set(n)
-                all_clips |= set(c)
-                bad += k
-    want = {"crew-profile.md": "crew profile", "home-system/system_data.json": "home system", "capital/capital.glb": "capital city",
-            "effects/shield.glb": "shield", "space/derelict.glb": "derelict", "space/beacon.glb": "beacon",
-            "space/satellite_a.glb": "satellite A", "space/satellite_b.glb": "satellite B"}
-    for path, what in want.items():
-        if not os.path.exists(os.path.join(ROOT, path)):
-            print("  MISSING", what, path)
-    if not MOVES <= all_clips:
-        print("  MISSING movement clips:", sorted(MOVES - all_clips))
-    for word in ("RCS", "Main", "FTL", "Muzzle", "Launcher", "Tractor", "Dock", "Port", "Airlock", "Escape", "Grab", "Trigger"):
-        if not any(n.startswith(word + "_") for n in all_names):
-            print("  MISSING nodes", word + "_nn")
-    for word in ("_Inner_Open", "Beacon_Pulse", "EVA_Float", "EVA_Walk", "EVA_Reach"):
-        if not any(word in c for c in all_clips):
-            print("  MISSING clip", word)
-    have = set(re.match(r"\d+", f)[0] for f in os.listdir(os.path.join(ROOT, "renders")) if re.match(r"\d+", f)) if os.path.isdir(os.path.join(ROOT, "renders")) else set()
-    print("  pictures missing:", [n for n in map(str, [*range(1, 29), *range(31, 36), *range(50, 54)]) if n not in have] or "none")
-    print("  files needing fixes:", bad)
+if __name__ == "__main__":
+    for ROOT in sys.argv[1:]:
+        ROOT = os.path.abspath(ROOT)
+        print("==", os.path.basename(ROOT))
+        all_names, all_clips, bad, moves = set(), set(), 0, set()
+        for d, _, files in os.walk(ROOT):
+            if os.path.basename(d) == "bodies":
+                files = files[:0] if "-v" not in sys.argv else files
+            for f in sorted(files):
+                if f.endswith(".glb"):
+                    try:
+                        n, c, k = check(os.path.join(d, f))
+                    except Exception as e:
+                        n, c, k = [], {}, 1
+                        print(f"  {f}: FIX can't be read: {e!r}")
+                    all_names |= set(n)
+                    all_clips |= set(c)
+                    bad += k
+        want = {"crew-profile.md": "crew profile", "home-system/system_data.json": "home system", "capital/capital.glb": "capital city",
+                "effects/shield.glb": "shield", "space/derelict.glb": "derelict", "space/beacon.glb": "beacon",
+                "space/satellite_a.glb": "satellite A", "space/satellite_b.glb": "satellite B"}
+        for path, what in want.items():
+            if not os.path.exists(os.path.join(ROOT, path)):
+                print("  MISSING", what, path)
+        if not MOVES <= all_clips:
+            print("  MISSING movement clips:", sorted(MOVES - all_clips))
+        for word in ("RCS", "Main", "FTL", "Muzzle", "Launcher", "Tractor", "Dock", "Port", "Airlock", "Escape", "Grab", "Trigger"):
+            if not any(n.startswith(word + "_") for n in all_names):
+                print("  MISSING nodes", word + "_nn")
+        for word in ("_Inner_Open", "EVA_Float", "EVA_Walk", "EVA_Reach"):
+            if not any(word in c for c in all_clips):
+                print("  MISSING clip", word)
+        have = set(re.match(r"\d+", f)[0] for f in os.listdir(os.path.join(ROOT, "renders")) if re.match(r"\d+", f)) if os.path.isdir(os.path.join(ROOT, "renders")) else set()
+        print("  pictures missing:", [n for n in map(str, [*range(1, 29), *range(31, 36), *range(50, 54)]) if n not in have] or "none")
+        print("  files needing fixes:", bad)

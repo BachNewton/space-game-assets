@@ -63,6 +63,7 @@ ORDER = ["Ship", "Combat", "Bridge", "View from the bridge", "Engine room", "Med
 NOTES = [
  ("Start with these", [
   "Everything is glTF (.glb), in meters, with standard metal-and-roughness materials. Nothing depends on one engine, and nothing has been loaded in a game engine yet: these pictures come from Blender.",
+  "Assets of one kind share their animation names: wire up one ship and you have wired up all of them. <code>animations.json</code> lists every clip, its length and whether it loops. Anything marked <code>extra</code> belongs to that model alone.",
   "This folder holds pictures and films. The models are separate, several gigabytes in all, in the project folder <code>space-game-assets</code>, one folder per culture.",
   "Docking, flying, aiming and hits belong to the game. The models supply named points: <code>Port_</code> for docking, <code>Collision_</code> and <code>Trigger_</code> shapes, weapon mounts and thrusters."]),
  ("Ships and rooms", [
