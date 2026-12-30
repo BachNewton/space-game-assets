@@ -26,7 +26,7 @@ To restore them, unzip every file of the newest release into the root of this re
 
     gh release download --dir downloads
     # then, in PowerShell:
-    Get-ChildItem downloads/*.zip | ForEach-Object { tar -xf $_.FullName -C . }
+    Get-ChildItem downloads/*.zip | ForEach-Object { python -m zipfile -e $_.FullName . }
 
 `third-party-makehuman.zip` in the release holds the original MakeHuman downloads. Pictures, films and Blender files are
 in neither place.
