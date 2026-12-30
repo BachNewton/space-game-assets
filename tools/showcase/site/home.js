@@ -172,16 +172,41 @@ async function fetchShips(at) {
   busy = false;
 }
 
-const eye = new THREE.Vector3(), aim = new THREE.Vector3(), last = new THREE.Vector3(), v = new THREE.Vector3(), mouse = new THREE.Vector2(), ease = new THREE.Vector2();
+const eye = new THREE.Vector3(), aim = new THREE.Vector3(), last = new THREE.Vector3(), v = new THREE.Vector3();
 const smooth = t => t * t * t * (t * (6 * t - 15) + 10);
 let shown = -3, wide = 1, tall = 1;
-addEventListener('pointermove', e => mouse.set(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5));
+
+// drag a ship to turn it. A mouse may start anywhere on the sky; a finger has to start on the ship, because swipes elsewhere fly on
+for (const s of stops) { s.turned = new THREE.Quaternion(); s.sway = 0; }
+const spin = new THREE.Vector2(), step = new THREE.Quaternion(), ray = new THREE.Raycaster(), ball = new THREE.Sphere();
+let held = null;
+function turnShip(s, x, y) {
+  const m = camera.matrixWorld;
+  s.turned.premultiply(step.setFromAxisAngle(v.setFromMatrixColumn(m, 1), x)).premultiply(step.setFromAxisAngle(v.setFromMatrixColumn(m, 0), y)).normalize();
+}
+canvas.addEventListener('pointerdown', e => {
+  const s = stops[Math.max(0, to)];
+  if (wantMap || map || held || e.button || to >= stops.length || !s.ship) return;
+  if (e.pointerType !== 'mouse') {
+    ray.setFromCamera(new THREE.Vector2(e.clientX / wide * 2 - 1, 1 - e.clientY / tall * 2), camera);
+    if (!ray.ray.intersectsSphere(ball.set(s.at, .62))) return;
+  }
+  held = { s, id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp }; s.touched = true; spin.set(0, 0);
+  canvas.setPointerCapture(e.pointerId); document.body.classList.add('turning');
+});
+canvas.addEventListener('pointermove', e => {
+  if (held?.id !== e.pointerId) return;
+  const k = 5 / Math.min(wide, tall), x = (e.clientX - held.x) * k, y = (e.clientY - held.y) * k, gap = Math.max(4, e.timeStamp - held.at) / 1000;
+  turnShip(held.s, x, y); spin.lerp(v.set(x / gap, y / gap, 0), .4); held.x = e.clientX; held.y = e.clientY; held.at = e.timeStamp;
+});
+const letGo = e => { if (held?.id !== e.pointerId) return; if (e.timeStamp - held.at > 80) spin.set(0, 0); spin.clampLength(0, 8); held.s.rolling = true; held = null; setTimeout(() => document.body.classList.remove('turning')); };
+canvas.addEventListener('pointerup', letGo); canvas.addEventListener('pointercancel', letGo);
 function fit() { wide = canvas.clientWidth; tall = canvas.clientHeight; renderer.setSize(wide, tall, false); camera.aspect = wide / tall; speed.size.value = renderer.getPixelRatio() * 1.5; }
 new ResizeObserver(fit).observe(canvas); fit();
 
 function stand(s, i, time, out, look) {
-  const turn = Math.sin(time * .06 + i) * .22 + ease.x * .5, far = camera.aspect < 1 ? 3.9 / camera.aspect : Math.max(3.3, 5 / camera.aspect);
-  out.copy(s.eye).applyAxisAngle(v.set(0, 1, 0), turn).multiplyScalar(far).add(s.at); out.y += ease.y * -.9; look.copy(s.at);
+  const turn = Math.sin(time * .06 + i) * .22, far = camera.aspect < 1 ? 3.9 / camera.aspect : Math.max(3.3, 5 / camera.aspect);
+  out.copy(s.eye).applyAxisAngle(v.set(0, 1, 0), turn).multiplyScalar(far).add(s.at); look.copy(s.at);
 }
 const e2 = new THREE.Vector3(), a2 = new THREE.Vector3();
 renderer.setAnimationLoop(now => {
@@ -189,7 +214,8 @@ renderer.setAnimationLoop(now => {
   const goal = Math.min(to, stops.length - 1);
   t = THREE.MathUtils.lerp(leg.from, goal, smooth(THREE.MathUtils.clamp((time - leg.start) / leg.long, 0, 1)));
   map = THREE.MathUtils.damp(map, wantMap ? 1 : 0, 3.2, dt); if (map < .001) map = 0;
-  ease.lerp(mouse, 1 - Math.exp(-3 * dt));
+  const free = stops.find(s => s.rolling);
+  if (free && !held) { turnShip(free, spin.x * dt, spin.y * dt); spin.multiplyScalar(Math.exp(-3.5 * dt)); if (spin.length() < .01) free.rolling = false; }
   if (to >= stops.length && Math.abs(t - goal) < .01 && !wantMap && !map) { launch.classList.remove('here'); return; }     // a film covers the sky
   const i = Math.max(0, Math.min(stops.length - 1, Math.floor(t))), n = Math.min(stops.length - 1, i + 1), f = t < 0 ? 0 : t - i;
   stand(stops[i], i, time, eye, aim);
@@ -219,7 +245,8 @@ renderer.setAnimationLoop(now => {
     s.star.scale.setScalar(THREE.MathUtils.lerp(9, camera.position.distanceTo(s.at) * .045, map));
     if (s.ship) {
       s.ship.visible = Math.abs(q - t) < 1.01 && map < .4; s.mixer.update(s.ship.visible ? dt : 0);
-      s.ship.rotation.y = q * 2.4 + 1.35 + Math.sin(time * .11 + q) * .3; s.ship.rotation.z = Math.sin(time * .23 + q) * .03;
+      if (!s.touched) s.sway += dt;                                                                    // it drifts gently until someone takes hold of it
+      s.ship.rotation.set(0, q * 2.4 + 1.35 + Math.sin(s.sway * .11 + q) * .3, Math.sin(s.sway * .23 + q) * .03); s.ship.quaternion.premultiply(s.turned);
       const go = q === i && t - q > .02 && to > q, ftl = s.clips.FTL_Charge;                              // the drive charges as you leave
       if (ftl && go !== !!s.away) { s.away = go; ftl.paused = false; ftl.enabled = true; ftl.timeScale = go ? 1.6 : -2; ftl.play(); }
     }

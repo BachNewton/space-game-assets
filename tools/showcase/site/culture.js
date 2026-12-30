@@ -1,5 +1,5 @@
 // A page of full-screen views, one at a time. A scene shows one film or picture at full size and keeps the rest in the strip below it.
-import { steer } from './steer.js';
+import { spread, steer } from './steer.js';
 const views = [...document.querySelectorAll('.view')], tabs = [...document.querySelectorAll('.tabs a')], back = document.querySelector('.helm .back'), on = document.querySelector('.helm .on');
 let now = -1;
 
@@ -26,7 +26,7 @@ function pick(view, k) {
   const b = all[k], film = b.dataset.kind === 'film', el = document.createElement(film ? 'video' : 'img');
   if (film) { Object.assign(el, { muted: true, loop: true, playsInline: true, poster: b.dataset.poster }); el.src = b.dataset.href; el.play().catch(() => {}); } else { el.src = b.dataset.href; el.alt = b.title; }
   const box = view.querySelector('.media'), old = [...box.children];
-  box.append(el);
+  box.append(el); spread(box, film ? b.dataset.poster : b.dataset.href);
   const show = () => { el.classList.add('in'); setTimeout(() => old.forEach(o => o.remove()), 500); };
   film ? show() : (el.decode?.() ?? Promise.resolve()).then(show, show);
   all.forEach((x, n) => x.setAttribute('aria-pressed', n === k));

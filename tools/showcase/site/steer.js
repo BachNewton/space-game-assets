@@ -1,10 +1,14 @@
+// on a very wide screen a film or picture keeps its shape, and its outer edge is stretched to fill the sides
+export const spread = (box, src) => box.style.setProperty('--back', `url("${new URL(src, location.href).href}")`);
+for (const m of document.querySelectorAll('.view>:is(video,img)')) spread(m.parentElement, m.getAttribute('poster') || m.dataset.src || m.getAttribute('src'));
+
 // The site is steered, not scrolled: wheel, swipe, arrow keys and the two round buttons all come here.
 export function steer(step, side = step) {                                       // step(1 or -1) moves on or back, side(1 or -1) moves within a view
   let fired = 0, last = 0, size = 0, from = null;
   const room = (el, d) => {                                                      // text longer than a small screen moves first
     for (; el && el !== document.body; el = el.parentElement) if (el.matches?.('.long') && (d > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2)) return true;
   };
-  const taken = e => e.target.closest?.('canvas.own, .charted #sky, .pick, .clips');
+  const taken = e => document.body.classList.contains('turning') || e.target.closest?.('canvas.own, .charted #sky, .pick, .clips');
   addEventListener('wheel', e => {
     if (e.ctrlKey || e.defaultPrevented || taken(e) || room(e.target, e.deltaY)) return;
     const now = performance.now(), quiet = now - last > 110, power = Math.abs(e.deltaY) + Math.abs(e.deltaX), rise = power > size * 1.5 + 6;
