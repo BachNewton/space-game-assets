@@ -2,7 +2,7 @@
 
     python ..\\..\\tools\\run_blender.py build_crew.py [slate,moss,plum] [--from <folder with the plain officers>]
 
-Starts from the plain officers (..\\..\\early-designs\\crescent-ship unless told otherwise), reshapes the body a little, then new_head.py puts
+Starts from the plain officers (..\\officer-base unless told otherwise), reshapes the body a little, then new_head.py puts
 on the head and movement.py adds the clips. Coat, trousers, emblem, rank bars, skeleton and names stay as they were.
 """
 import json
@@ -22,7 +22,7 @@ import face_species
 import movement
 
 args = sys.argv[sys.argv.index("--") + 1:]
-SOURCE = args[args.index("--from") + 1] if "--from" in args else os.path.join(HERE, "..", "..", "early-designs", "crescent-ship")
+SOURCE = args[args.index("--from") + 1] if "--from" in args else os.path.join(HERE, "..", "officer-base")
 # height scale; body width as (height in metres, factor) before scaling; skin tone; hair color or None for the tone's own; head
 PEOPLE = {
     "slate": (.965, [(.80, 1.0), (.92, 1.02), (1.08, .92), (1.22, .97), (1.36, 1.0)], "brown", None,          # a woman with her hair in a bun

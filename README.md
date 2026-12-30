@@ -11,7 +11,6 @@ explosions. Assets only, for any engine: glTF (`.glb`), in meters.
 | `common-resolve`, `open-horizon` and eleven more | one culture each |
 | `made-people`, `civilian-ships`, `shared` | robots and androids, civilian ships, space itself |
 | `tools` | shared builders: heads, movement, people kits, star systems, cities, films, showcase |
-| `early-designs` | designs that were passed over. The human officers are still built from `crescent-ship` |
 
 Start with `universe-guide.md` (the rules every set follows), `people-kits.md` (how to assemble a random crew) and
 `shared/ground/README.md` (the shader that keeps worlds sharp from low orbit).

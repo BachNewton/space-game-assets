@@ -2,7 +2,7 @@
 
 New models appear on the page by themselves once this has run with --deploy. The host is a Cloudflare Worker that only holds files (no code,
 no R2), so it can't cost anything on the free plan. Its limits are 20,000 files of 25 MiB: larger models are cut into pieces the viewer joins.
-Left out: early designs, and the loose clothing parts the people kits were built from.
+Left out: the plain officers the human crew is built from, and the loose clothing parts of the people kits.
 """
 import hashlib
 import json
@@ -15,7 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "downloads", "models")
-SKIP = {".git", ".github", "tools", "early-designs", "downloads", "renders", "video", "raw", "parts", "clothes", "field", "__pycache__"}
+SKIP = {".git", ".github", "tools", "officer-base", "downloads", "renders", "video", "raw", "parts", "clothes", "field", "__pycache__"}
 PIECE, FILES = 24 * 2 ** 20, 20000
 sys.path.insert(0, HERE)
 from data import CIVIL, SETS                                        # noqa: E402

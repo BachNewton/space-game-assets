@@ -28,7 +28,7 @@ colors. Develop them well: this is a showpiece, judged on its looks.
 - Run: `blender --background --factory-startup --python-exit-code 1 --python build_ship.py`
 - Other agents run Blender on this machine at the same time, so run one instance at a time and keep renders
   to 64 samples or fewer. Stop only processes you started. Install and download nothing.
-- `early-designs\crescent-ship\build_ship.py` is a working example of the technical side:
+- `common-resolve\build_ship.py` is a working example of the technical side:
   lofted hulls, recessed seams, windows, materials, UVs, NLA clips, glTF export, lighting and starfield.
   Borrow technique from it, never its shape or palette.
 
@@ -100,7 +100,7 @@ spacefaring people would design, build, crew and repair. Where your prompt's sha
 ## Humanoid species
 - Also build one adult humanoid crew member of the original species named in your message: a rigged,
   animated character in the same subfolder. Finish the ship and companion craft first.
-- Style guide: `early-designs\crescent-ship\build_officer.py` and its `renders\officer_*.png`.
+- Style guide: `common-resolve\officer-base\build_officer.py` and its `renders\officer_*.png`.
   Match that simplicity: smooth clean shapes, plain dark oval eyes, a small nose, no lips, wrinkles or
   realistic features that could look creepy, and very little adornment. Reuse its rigging, weighting and clip
   technique, but not its body, face, hair or coat: the species must be clear from its silhouette.

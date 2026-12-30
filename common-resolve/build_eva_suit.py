@@ -78,7 +78,7 @@ def take_pictures():
 if "build" not in ONLY:
     take_pictures()
     sys.exit()
-SOURCE = open(os.path.join(HERE, "..", "early-designs", "crescent-ship", "build_officer.py"), encoding="utf-8").read()
+SOURCE = open(os.path.join(HERE, "officer-base", "build_officer.py"), encoding="utf-8").read()
 
 
 def section(start, end):
