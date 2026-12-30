@@ -152,7 +152,8 @@ function start(box, list) {
 
   const who = () => /person|kit/.test(list[now].kind);
 
-  function world(o) {                                                            // city lights only on the night side
+  function world(o) {                                                            // clouds, then air, then rings; city lights only on the night side
+    o.renderOrder = [/Cloud/i, /Atmos/i, /Ring/i].findIndex(n => n.test(o.name)) + 1;
     if (!/NightLights/i.test(o.name + o.parent?.name)) return;
     o.material.onBeforeCompile = s => {
       s.uniforms.toSun = { value: sun.position };
