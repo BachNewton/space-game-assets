@@ -1,0 +1,31 @@
+{
+  "units": "light-years; x and y lie in the galactic plane, z is above it",
+  "origin": "The Exchange, the open meeting point near the middle of settled space",
+  "systems": [
+    {"folder": "common-resolve", "species": "Human", "culture": "The Common Resolve crew's people", "system": "Meridian", "xyz": [-9, -6, 1], "reach_ly": 14, "star": "yellow G", "home": "temperate living planet with two moons"},
+    {"folder": "open-horizon", "species": "Marowen", "culture": "Concord of Harbors", "xyz": [6, -19, 3], "reach_ly": 16, "star": "white F, 1.2 to 1.3 suns", "home": "bright ocean planet of island chains; cities ring natural harbors"},
+    {"folder": "still-reckoning", "species": "Oshene", "culture": "Quiet Order", "xyz": [-25, -13, -4], "reach_ly": 13, "star": "orange K, about 0.75 suns", "home": "low-gravity high desert (about 0.6 g) with small salt seas; few, widely spaced cities"},
+    {"folder": "unspoken-answer", "species": "Selvane", "culture": "Veiled Assembly", "xyz": [31, 9, -5], "reach_ly": 18, "star": "red M dwarf, about 0.4 suns", "home": "tidally locked planet; everyone lives in the ring of permanent twilight"},
+    {"folder": "oathkeepers-anvil", "species": "Brannoc", "culture": "Hearth-Oath Clans", "xyz": [22, 28, 4], "reach_ly": 17, "star": "deep orange K, about 0.85 suns", "home": "heavy volcanic living planet (1.5 to 1.8 g); hold-cities near warm highlands"},
+    {"folder": "borrowed-fortune", "species": "Pellin", "culture": "Loose Tide", "xyz": [4, 13, -9], "reach_ly": 10, "star": "yellow-orange G or K", "home": "warm, green, low-gravity moon (about 0.5 g) of a blue ice giant, with sister moons filling the sky"},
+    {"folder": "compound-interest", "species": "Ombrey", "culture": "Ledger Houses", "xyz": [-12, 17, 6], "reach_ly": 13, "star": "yellow G with a distant orange companion star", "home": "mineral-rich canyon planet with narrow seas; very bright trading cities along rivers and canals"},
+    {"folder": "long-winter", "species": "Hallin", "culture": "Rimewatch", "xyz": [-17, -31, 8], "reach_ly": 12, "star": "orange K, about 0.7 suns", "home": "frozen moon of a gas giant, warmed by tides; sparse lights along warm cracks in the ice"},
+    {"folder": "standing-order", "species": "Stelk", "culture": "Directorate", "xyz": [-31, 24, -3], "reach_ly": 16, "star": "aging yellow-white G, about 1.05 suns", "home": "worked-out dry planet with shrunken seas; dense, orderly, very bright cities"},
+    {"folder": "lamp-unbroken", "species": "Amarit", "culture": "The Kindled", "xyz": [-39, 8, 5], "reach_ly": 7, "star": "warm golden G, about 0.9 suns", "home": "green planet with a bright ring left by a broken moon; many small towns, few big cities"},
+    {"folder": "second-memory", "species": "Lorune", "culture": "Palimpsest College", "xyz": [13, -2, 12], "reach_ly": 11, "star": "very old, dim orange K, about 0.6 suns", "home": "cool, misty planet of lakes and shallow seas; soft lights around the water"},
+    {"folder": "unanimous", "species": "none: people of every species, joined", "culture": "The Assent", "xyz": [62, -36, -14], "reach_ly": 22, "star": "dim red-orange K, half hidden behind a swarm of machines", "home": "a planet being taken apart and rebuilt as one machine"},
+    {"folder": "foregone-conclusion", "species": "Kesh", "culture": "The Provident Mandate", "xyz": [-70, 55, 11], "reach_ly": 26, "star": "hot white F, about 1.3 suns", "home": "warm, stormy world of orderly nursery-cities"}
+  ],
+  "borders": [
+    {"between": ["lamp-unbroken", "standing-order"], "state": "tense: the Directorate occupied the Kindled's home within living memory and still watches it"},
+    {"between": ["unspoken-answer", "oathkeepers-anvil"], "state": "old rivals with a fortified, disputed border"},
+    {"between": ["unspoken-answer", "second-memory"], "state": "quiet: scholars cross it, warships don't"},
+    {"between": ["common-resolve", "open-horizon"], "state": "open: allies with shared shipyards and rescue service"},
+    {"between": ["common-resolve", "still-reckoning"], "state": "open: the oldest friendship on the map"},
+    {"between": ["open-horizon", "long-winter"], "state": "open: the Rimewatch patrol the northern lanes for everyone"},
+    {"between": ["compound-interest", "standing-order"], "state": "strictly business: guarded trade gates"},
+    {"between": ["borrowed-fortune", "compound-interest"], "state": "busy and quarrelsome: rival traders, many unpaid debts"},
+    {"between": ["unanimous", "everyone"], "state": "no border: the Assent arrives, invites, and absorbs"},
+    {"between": ["foregone-conclusion", "standing-order"], "state": "advancing: the Mandate's scouts test the Directorate's outer gates"}
+  ]
+}

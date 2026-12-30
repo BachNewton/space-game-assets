@@ -1,0 +1,9 @@
+{
+  "stride": 0.96, "cadence": 0.94, "run_stride": 1.02,
+  "bounce": 0.55, "sway": 0.6, "hip_turn": 0.8, "arm_swing": 0.45,
+  "stoop": 0, "head_pitch": 2, "stance_width": 0.85, "toe_out": 4, "heel_strike": 12, "toe_off": 44,
+  "elbow": 20, "finger_curl": 22, "energy": 0.6,
+  "gesture": "restrained", "gesture_size": 0.8,
+  "seat_height": 0.43, "hem_fix": 0.9, "aim_hands": 2,
+  "clips": {"Run": {"lean": 5, "arm_swing": 0.8, "bounce": 0.8}}
+}

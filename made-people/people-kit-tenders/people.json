@@ -1,0 +1,2519 @@
+{
+ "crew": [
+  {
+   "face": "crumb",
+   "hair": "twin",
+   "hair_color": "marigold",
+   "skin_tone": "cream",
+   "face_extras": [
+    "stripe",
+    "mended"
+   ],
+   "outfit": "duty_barrel",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "turquoise",
+    "Right arm paint": "coral",
+    "Leg paint": "cream",
+    "Gear paint": "coral",
+    "Patch paint": "stone",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 3,
+   "gear": [
+    "arm_hose_L",
+    "hand_three_finger_L",
+    "arm_cuff_R",
+    "hand_three_finger_R",
+    "legs_boots",
+    "old_number_barrel",
+    "scuffs_barrel"
+   ],
+   "shape": {},
+   "height": 0.978
+  },
+  {
+   "face": "bess",
+   "hair": "arch",
+   "hair_color": "pewter",
+   "skin_tone": "slate",
+   "face_extras": [
+    "stripe",
+    "worn",
+    "mended"
+   ],
+   "outfit": "duty_bell",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "navy",
+    "Right arm paint": "marigold",
+    "Leg paint": "moss",
+    "Gear paint": "marigold",
+    "Patch paint": "cream",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "plum",
+    "Canvas": "canvas"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_shell_L",
+    "hand_mitten_L",
+    "arm_shell_R",
+    "hand_three_finger_R",
+    "legs_strut",
+    "stripes_bell",
+    "scuffs_bell"
+   ],
+   "shape": {},
+   "height": 0.977
+  },
+  {
+   "face": "tack",
+   "hair": "rope",
+   "hair_color": "turquoise",
+   "skin_tone": "butter",
+   "face_extras": [],
+   "outfit": "duty_drum",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "marigold",
+    "Right arm paint": "turquoise",
+    "Leg paint": "moss",
+    "Gear paint": "coral",
+    "Patch paint": "turquoise",
+    "Plate one": "cream",
+    "Plate two": "cream",
+    "Plate three": "navy",
+    "Canvas": "canvas"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_hose_L",
+    "hand_three_finger_L",
+    "arm_hose_R",
+    "hand_three_finger_R",
+    "legs_shell",
+    "number_drum"
+   ],
+   "shape": {},
+   "height": 1.014
+  },
+  {
+   "face": "pim",
+   "hair": "bar",
+   "hair_color": "navy",
+   "skin_tone": "sage",
+   "face_extras": [
+    "worn"
+   ],
+   "outfit": "duty_drum",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "coral",
+    "Right arm paint": "coral",
+    "Leg paint": "marigold",
+    "Gear paint": "turquoise",
+    "Patch paint": "turquoise",
+    "Plate one": "cream",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_hose_L",
+    "hand_mitten_L",
+    "arm_cuff_R",
+    "hand_mitten_R",
+    "legs_treads",
+    "patched_drum",
+    "belt_drum"
+   ],
+   "shape": {},
+   "height": 1.011
+  },
+  {
+   "face": "juno",
+   "hair": "bar",
+   "hair_color": "coral",
+   "skin_tone": "pearl",
+   "face_extras": [
+    "stripe",
+    "worn"
+   ],
+   "outfit": "duty_crate",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "coral",
+    "Right arm paint": "marigold",
+    "Leg paint": "marigold",
+    "Gear paint": "coral",
+    "Patch paint": "marigold",
+    "Plate one": "coral",
+    "Plate two": "moss",
+    "Plate three": "coral",
+    "Canvas": "olive"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_shell_L",
+    "hand_gripper_L",
+    "arm_shell_R",
+    "hand_three_finger_R",
+    "legs_treads",
+    "belt_crate"
+   ],
+   "shape": {},
+   "height": 0.987
+  },
+  {
+   "face": "otis",
+   "hair": "knob",
+   "hair_color": "pewter",
+   "skin_tone": "cream",
+   "face_extras": [
+    "antenna",
+    "side_lamp",
+    "stripe",
+    "worn"
+   ],
+   "outfit": "duty_slim",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "marigold",
+    "Right arm paint": "marigold",
+    "Leg paint": "stone",
+    "Gear paint": "turquoise",
+    "Patch paint": "stone",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_cuff_L",
+    "hand_mitten_L",
+    "arm_cuff_R",
+    "hand_mitten_R",
+    "legs_treads",
+    "number_slim"
+   ],
+   "shape": {},
+   "height": 0.963
+  },
+  {
+   "face": "dot",
+   "hair": "twin",
+   "hair_color": "turquoise",
+   "skin_tone": "butter",
+   "face_extras": [],
+   "outfit": "duty_barrel",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "marigold",
+    "Right arm paint": "moss",
+    "Leg paint": "marigold",
+    "Gear paint": "coral",
+    "Patch paint": "cream",
+    "Plate one": "coral",
+    "Plate two": "cream",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_piston_L",
+    "hand_driver_L",
+    "arm_cuff_R",
+    "hand_driver_R",
+    "legs_boots",
+    "scuffs_barrel"
+   ],
+   "shape": {},
+   "height": 1.019
+  },
+  {
+   "face": "maple",
+   "hair": "hoop",
+   "hair_color": "navy",
+   "skin_tone": "pearl",
+   "face_extras": [
+    "worn"
+   ],
+   "outfit": "duty_drum",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "marigold",
+    "Right arm paint": "coral",
+    "Leg paint": "navy",
+    "Gear paint": "coral",
+    "Patch paint": "stone",
+    "Plate one": "turquoise",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_piston_L",
+    "hand_mitten_L",
+    "arm_piston_R",
+    "hand_mitten_R",
+    "legs_treads"
+   ],
+   "shape": {},
+   "height": 1.04
+  },
+  {
+   "face": "tack",
+   "hair": "arch",
+   "hair_color": "navy",
+   "skin_tone": "rose",
+   "face_extras": [
+    "worn"
+   ],
+   "outfit": "duty_barrel",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "navy",
+    "Right arm paint": "turquoise",
+    "Leg paint": "moss",
+    "Gear paint": "marigold",
+    "Patch paint": "stone",
+    "Plate one": "cream",
+    "Plate two": "cream",
+    "Plate three": "navy",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_hose_L",
+    "hand_three_finger_L",
+    "arm_piston_R",
+    "hand_driver_R",
+    "legs_bellows",
+    "old_number_barrel",
+    "scuffs_barrel"
+   ],
+   "shape": {},
+   "height": 0.996
+  },
+  {
+   "face": "crumb",
+   "hair": "hoop",
+   "hair_color": "cream",
+   "skin_tone": "brick",
+   "face_extras": [
+    "antenna",
+    "mended"
+   ],
+   "outfit": "duty_bell",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "turquoise",
+    "Right arm paint": "coral",
+    "Leg paint": "stone",
+    "Gear paint": "marigold",
+    "Patch paint": "marigold",
+    "Plate one": "turquoise",
+    "Plate two": "cream",
+    "Plate three": "plum",
+    "Canvas": "olive"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_hose_L",
+    "hand_mitten_L",
+    "arm_hose_R",
+    "hand_three_finger_R",
+    "legs_strut",
+    "belt_bell"
+   ],
+   "shape": {},
+   "height": 1.027
+  },
+  {
+   "face": "dot",
+   "hair": "rope",
+   "hair_color": "marigold",
+   "skin_tone": "sky",
+   "face_extras": [
+    "mended"
+   ],
+   "outfit": "duty_barrel",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "navy",
+    "Right arm paint": "cream",
+    "Leg paint": "stone",
+    "Gear paint": "turquoise",
+    "Patch paint": "cream",
+    "Plate one": "coral",
+    "Plate two": "cream",
+    "Plate three": "plum",
+    "Canvas": "olive"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_hose_L",
+    "hand_mitten_L",
+    "arm_cuff_R",
+    "hand_gripper_R",
+    "legs_strut",
+    "stripes_barrel",
+    "belt_barrel"
+   ],
+   "shape": {},
+   "height": 1.0
+  },
+  {
+   "face": "bess",
+   "hair": "twin",
+   "hair_color": "brass",
+   "skin_tone": "cream",
+   "face_extras": [
+    "stripe",
+    "worn"
+   ],
+   "outfit": "duty_slim",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "marigold",
+    "Right arm paint": "marigold",
+    "Leg paint": "moss",
+    "Gear paint": "coral",
+    "Patch paint": "cream",
+    "Plate one": "cream",
+    "Plate two": "moss",
+    "Plate three": "plum",
+    "Canvas": "olive"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_hose_L",
+    "hand_mitten_L",
+    "arm_cuff_R",
+    "hand_driver_R",
+    "legs_strut",
+    "belt_slim"
+   ],
+   "shape": {},
+   "height": 0.975
+  },
+  {
+   "face": "maple",
+   "hair": "rope",
+   "hair_color": "turquoise",
+   "skin_tone": "rose",
+   "face_extras": [
+    "worn"
+   ],
+   "outfit": "duty_crate",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "cream",
+    "Right arm paint": "coral",
+    "Leg paint": "cream",
+    "Gear paint": "coral",
+    "Patch paint": "stone",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "navy",
+    "Canvas": "canvas"
+   },
+   "rank": 4,
+   "gear": [
+    "arm_hose_L",
+    "hand_gripper_L",
+    "arm_shell_R",
+    "hand_three_finger_R",
+    "legs_treads",
+    "number_crate"
+   ],
+   "shape": {},
+   "height": 1.023
+  },
+  {
+   "face": "otis",
+   "hair": "twin",
+   "hair_color": "brass",
+   "skin_tone": "sky",
+   "face_extras": [],
+   "outfit": "duty_bell",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "turquoise",
+    "Right arm paint": "moss",
+    "Leg paint": "cream",
+    "Gear paint": "marigold",
+    "Patch paint": "stone",
+    "Plate one": "turquoise",
+    "Plate two": "marigold",
+    "Plate three": "plum",
+    "Canvas": "canvas"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_cuff_L",
+    "hand_three_finger_L",
+    "arm_shell_R",
+    "hand_mitten_R",
+    "legs_treads",
+    "old_number_bell",
+    "scuffs_bell"
+   ],
+   "shape": {},
+   "height": 0.977
+  },
+  {
+   "face": "juno",
+   "hair": "knob",
+   "hair_color": "marigold",
+   "skin_tone": "brick",
+   "face_extras": [
+    "antenna"
+   ],
+   "outfit": "duty_drum",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "navy",
+    "Right arm paint": "cream",
+    "Leg paint": "stone",
+    "Gear paint": "turquoise",
+    "Patch paint": "marigold",
+    "Plate one": "coral",
+    "Plate two": "marigold",
+    "Plate three": "navy",
+    "Canvas": "olive"
+   },
+   "rank": 4,
+   "gear": [
+    "arm_shell_L",
+    "hand_mitten_L",
+    "arm_shell_R",
+    "hand_mitten_R",
+    "legs_shell"
+   ],
+   "shape": {},
+   "height": 0.988
+  },
+  {
+   "face": "dot",
+   "hair": "knob",
+   "hair_color": "marigold",
+   "skin_tone": "sky",
+   "face_extras": [
+    "side_lamp",
+    "worn"
+   ],
+   "outfit": "duty_slim",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "marigold",
+    "Right arm paint": "moss",
+    "Leg paint": "moss",
+    "Gear paint": "marigold",
+    "Patch paint": "turquoise",
+    "Plate one": "cream",
+    "Plate two": "moss",
+    "Plate three": "plum",
+    "Canvas": "olive"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_cuff_L",
+    "hand_three_finger_L",
+    "arm_shell_R",
+    "hand_gripper_R",
+    "legs_bellows"
+   ],
+   "shape": {},
+   "height": 1.023
+  },
+  {
+   "face": "pim",
+   "hair": "hoop",
+   "hair_color": "cream",
+   "skin_tone": "sage",
+   "face_extras": [],
+   "outfit": "duty_slim",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "turquoise",
+    "Right arm paint": "marigold",
+    "Leg paint": "moss",
+    "Gear paint": "turquoise",
+    "Patch paint": "marigold",
+    "Plate one": "coral",
+    "Plate two": "moss",
+    "Plate three": "navy",
+    "Canvas": "olive"
+   },
+   "rank": 3,
+   "gear": [
+    "arm_cuff_L",
+    "hand_three_finger_L",
+    "arm_cuff_R",
+    "hand_three_finger_R",
+    "legs_shell",
+    "number_slim",
+    "patched_slim"
+   ],
+   "shape": {},
+   "height": 0.993
+  },
+  {
+   "face": "bess",
+   "hair": "bar",
+   "hair_color": "pewter",
+   "skin_tone": "cream",
+   "face_extras": [
+    "side_lamp",
+    "mended"
+   ],
+   "outfit": "duty_bell",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "navy",
+    "Right arm paint": "marigold",
+    "Leg paint": "navy",
+    "Gear paint": "turquoise",
+    "Patch paint": "stone",
+    "Plate one": "cream",
+    "Plate two": "cream",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_cuff_L",
+    "hand_three_finger_L",
+    "arm_piston_R",
+    "hand_gripper_R",
+    "legs_strut"
+   ],
+   "shape": {},
+   "height": 0.983
+  },
+  {
+   "face": "crumb",
+   "hair": "knob",
+   "hair_color": "cream",
+   "skin_tone": "sage",
+   "face_extras": [
+    "side_lamp",
+    "mended"
+   ],
+   "outfit": "duty_crate",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "navy",
+    "Right arm paint": "marigold",
+    "Leg paint": "stone",
+    "Gear paint": "coral",
+    "Patch paint": "cream",
+    "Plate one": "cream",
+    "Plate two": "moss",
+    "Plate three": "plum",
+    "Canvas": "canvas"
+   },
+   "rank": 3,
+   "gear": [
+    "arm_shell_L",
+    "hand_gripper_L",
+    "arm_shell_R",
+    "hand_three_finger_R",
+    "legs_boots"
+   ],
+   "shape": {},
+   "height": 0.958
+  },
+  {
+   "face": "pim",
+   "hair": "rope",
+   "hair_color": "turquoise",
+   "skin_tone": "slate",
+   "face_extras": [
+    "antenna",
+    "stripe"
+   ],
+   "outfit": "duty_barrel",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "cream",
+    "Right arm paint": "turquoise",
+    "Leg paint": "cream",
+    "Gear paint": "turquoise",
+    "Patch paint": "stone",
+    "Plate one": "coral",
+    "Plate two": "cream",
+    "Plate three": "coral",
+    "Canvas": "olive"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_piston_L",
+    "hand_mitten_L",
+    "arm_hose_R",
+    "hand_three_finger_R",
+    "legs_treads",
+    "old_number_barrel"
+   ],
+   "shape": {},
+   "height": 0.975
+  },
+  {
+   "face": "juno",
+   "hair": "hoop",
+   "hair_color": "marigold",
+   "skin_tone": "brick",
+   "face_extras": [
+    "stripe",
+    "worn"
+   ],
+   "outfit": "duty_slim",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "coral",
+    "Right arm paint": "turquoise",
+    "Leg paint": "navy",
+    "Gear paint": "coral",
+    "Patch paint": "stone",
+    "Plate one": "cream",
+    "Plate two": "marigold",
+    "Plate three": "navy",
+    "Canvas": "canvas"
+   },
+   "rank": 3,
+   "gear": [
+    "arm_piston_L",
+    "hand_gripper_L",
+    "arm_hose_R",
+    "hand_mitten_R",
+    "legs_shell",
+    "belt_slim"
+   ],
+   "shape": {},
+   "height": 0.944
+  },
+  {
+   "face": "maple",
+   "hair": "arch",
+   "hair_color": "navy",
+   "skin_tone": "sage",
+   "face_extras": [],
+   "outfit": "duty_crate",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "navy",
+    "Right arm paint": "marigold",
+    "Leg paint": "cream",
+    "Gear paint": "marigold",
+    "Patch paint": "cream",
+    "Plate one": "cream",
+    "Plate two": "cream",
+    "Plate three": "navy",
+    "Canvas": "olive"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_piston_L",
+    "hand_driver_L",
+    "arm_hose_R",
+    "hand_mitten_R",
+    "legs_bellows",
+    "number_crate",
+    "belt_crate"
+   ],
+   "shape": {},
+   "height": 0.987
+  },
+  {
+   "face": "tack",
+   "hair": "hoop",
+   "hair_color": "turquoise",
+   "skin_tone": "pearl",
+   "face_extras": [
+    "side_lamp",
+    "stripe"
+   ],
+   "outfit": "duty_drum",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "marigold",
+    "Right arm paint": "marigold",
+    "Leg paint": "moss",
+    "Gear paint": "turquoise",
+    "Patch paint": "cream",
+    "Plate one": "cream",
+    "Plate two": "marigold",
+    "Plate three": "navy",
+    "Canvas": "canvas"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_hose_L",
+    "hand_three_finger_L",
+    "arm_hose_R",
+    "hand_mitten_R",
+    "legs_treads",
+    "stripes_drum"
+   ],
+   "shape": {},
+   "height": 0.991
+  },
+  {
+   "face": "juno",
+   "hair": "arch",
+   "hair_color": "turquoise",
+   "skin_tone": "slate",
+   "face_extras": [
+    "antenna",
+    "worn"
+   ],
+   "outfit": "duty_drum",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "cream",
+    "Right arm paint": "cream",
+    "Leg paint": "cream",
+    "Gear paint": "coral",
+    "Patch paint": "marigold",
+    "Plate one": "cream",
+    "Plate two": "cream",
+    "Plate three": "navy",
+    "Canvas": "olive"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_cuff_L",
+    "hand_gripper_L",
+    "arm_piston_R",
+    "hand_gripper_R",
+    "legs_shell",
+    "stripes_drum",
+    "scuffs_drum"
+   ],
+   "shape": {},
+   "height": 0.94
+  }
+ ],
+ "away_team": [
+  {
+   "face": "crumb",
+   "hair": "twin",
+   "hair_color": "marigold",
+   "skin_tone": "cream",
+   "face_extras": [
+    "stripe",
+    "mended"
+   ],
+   "outfit": "field",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "turquoise",
+    "Right arm paint": "coral",
+    "Leg paint": "cream",
+    "Gear paint": "coral",
+    "Patch paint": "stone",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_hose_L",
+    "hand_three_finger_L",
+    "arm_cuff_R",
+    "hand_three_finger_R",
+    "legs_boots",
+    "cargo",
+    "number_field",
+    "scuffs_field"
+   ],
+   "shape": {},
+   "height": 0.975
+  },
+  {
+   "face": "pim",
+   "hair": "hoop",
+   "hair_color": "turquoise",
+   "skin_tone": "slate",
+   "face_extras": [
+    "stripe"
+   ],
+   "outfit": "field",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "marigold",
+    "Right arm paint": "marigold",
+    "Leg paint": "navy",
+    "Gear paint": "marigold",
+    "Patch paint": "marigold",
+    "Plate one": "coral",
+    "Plate two": "marigold",
+    "Plate three": "navy",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_shell_L",
+    "hand_gripper_L",
+    "arm_shell_R",
+    "hand_three_finger_R",
+    "legs_shell",
+    "cargo",
+    "number_field"
+   ],
+   "shape": {},
+   "height": 0.984
+  },
+  {
+   "face": "otis",
+   "hair": "rope",
+   "hair_color": "brass",
+   "skin_tone": "pearl",
+   "face_extras": [
+    "antenna",
+    "stripe",
+    "worn"
+   ],
+   "outfit": "field",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "marigold",
+    "Right arm paint": "turquoise",
+    "Leg paint": "marigold",
+    "Gear paint": "turquoise",
+    "Patch paint": "cream",
+    "Plate one": "coral",
+    "Plate two": "marigold",
+    "Plate three": "navy",
+    "Canvas": "olive"
+   },
+   "rank": 4,
+   "gear": [
+    "arm_hose_L",
+    "hand_gripper_L",
+    "arm_hose_R",
+    "hand_gripper_R",
+    "legs_shell",
+    "mast",
+    "scuffs_field"
+   ],
+   "shape": {},
+   "height": 1.005
+  },
+  {
+   "face": "dot",
+   "hair": "knob",
+   "hair_color": "turquoise",
+   "skin_tone": "brick",
+   "face_extras": [
+    "side_lamp",
+    "worn"
+   ],
+   "outfit": "field",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "navy",
+    "Right arm paint": "moss",
+    "Leg paint": "navy",
+    "Gear paint": "coral",
+    "Patch paint": "turquoise",
+    "Plate one": "cream",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "olive"
+   },
+   "rank": 4,
+   "gear": [
+    "arm_cuff_L",
+    "hand_three_finger_L",
+    "arm_shell_R",
+    "hand_mitten_R",
+    "legs_bellows",
+    "mast",
+    "number_field"
+   ],
+   "shape": {},
+   "height": 0.994
+  },
+  {
+   "face": "tack",
+   "hair": "bar",
+   "hair_color": "coral",
+   "skin_tone": "slate",
+   "face_extras": [],
+   "outfit": "field",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "marigold",
+    "Right arm paint": "coral",
+    "Leg paint": "moss",
+    "Gear paint": "marigold",
+    "Patch paint": "cream",
+    "Plate one": "turquoise",
+    "Plate two": "cream",
+    "Plate three": "navy",
+    "Canvas": "olive"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_shell_L",
+    "hand_mitten_L",
+    "arm_shell_R",
+    "hand_mitten_R",
+    "legs_strut",
+    "thruster",
+    "stripes_field",
+    "scuffs_field"
+   ],
+   "shape": {},
+   "height": 1.023
+  },
+  {
+   "face": "bess",
+   "hair": "arch",
+   "hair_color": "pewter",
+   "skin_tone": "butter",
+   "face_extras": [],
+   "outfit": "field",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "turquoise",
+    "Right arm paint": "marigold",
+    "Leg paint": "cream",
+    "Gear paint": "marigold",
+    "Patch paint": "marigold",
+    "Plate one": "cream",
+    "Plate two": "cream",
+    "Plate three": "plum",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_cuff_L",
+    "hand_three_finger_L",
+    "arm_hose_R",
+    "hand_lantern_R",
+    "legs_boots",
+    "mast",
+    "stripes_field",
+    "scuffs_field"
+   ],
+   "shape": {},
+   "height": 0.997
+  },
+  {
+   "face": "maple",
+   "hair": "bar",
+   "hair_color": "marigold",
+   "skin_tone": "sky",
+   "face_extras": [
+    "stripe"
+   ],
+   "outfit": "field",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "navy",
+    "Right arm paint": "turquoise",
+    "Leg paint": "cream",
+    "Gear paint": "marigold",
+    "Patch paint": "stone",
+    "Plate one": "turquoise",
+    "Plate two": "marigold",
+    "Plate three": "navy",
+    "Canvas": "olive"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_hose_L",
+    "hand_mitten_L",
+    "arm_piston_R",
+    "hand_three_finger_R",
+    "legs_treads",
+    "cargo",
+    "number_field",
+    "scuffs_field",
+    "patched_field"
+   ],
+   "shape": {},
+   "height": 0.958
+  },
+  {
+   "face": "juno",
+   "hair": "arch",
+   "hair_color": "turquoise",
+   "skin_tone": "butter",
+   "face_extras": [
+    "stripe"
+   ],
+   "outfit": "field",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "cream",
+    "Right arm paint": "turquoise",
+    "Leg paint": "stone",
+    "Gear paint": "turquoise",
+    "Patch paint": "stone",
+    "Plate one": "cream",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "olive"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_cuff_L",
+    "hand_gripper_L",
+    "arm_hose_R",
+    "hand_gripper_R",
+    "legs_strut",
+    "number_field",
+    "scuffs_field"
+   ],
+   "shape": {},
+   "height": 1.019
+  },
+  {
+   "face": "maple",
+   "hair": "knob",
+   "hair_color": "navy",
+   "skin_tone": "sage",
+   "face_extras": [
+    "mended"
+   ],
+   "outfit": "field",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "navy",
+    "Right arm paint": "marigold",
+    "Leg paint": "stone",
+    "Gear paint": "coral",
+    "Patch paint": "cream",
+    "Plate one": "cream",
+    "Plate two": "moss",
+    "Plate three": "coral",
+    "Canvas": "olive"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_hose_L",
+    "hand_mitten_L",
+    "arm_hose_R",
+    "hand_driver_R",
+    "legs_boots",
+    "mast",
+    "number_field",
+    "scuffs_field"
+   ],
+   "shape": {},
+   "height": 0.986
+  },
+  {
+   "face": "dot",
+   "hair": "rope",
+   "hair_color": "coral",
+   "skin_tone": "cream",
+   "face_extras": [
+    "worn"
+   ],
+   "outfit": "field",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "marigold",
+    "Right arm paint": "cream",
+    "Leg paint": "moss",
+    "Gear paint": "turquoise",
+    "Patch paint": "turquoise",
+    "Plate one": "coral",
+    "Plate two": "marigold",
+    "Plate three": "navy",
+    "Canvas": "canvas"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_cuff_L",
+    "hand_three_finger_L",
+    "arm_cuff_R",
+    "hand_gripper_R",
+    "legs_strut",
+    "cargo",
+    "checks_field",
+    "scuffs_field",
+    "patched_field"
+   ],
+   "shape": {},
+   "height": 0.986
+  },
+  {
+   "face": "crumb",
+   "hair": "knob",
+   "hair_color": "cream",
+   "skin_tone": "rose",
+   "face_extras": [
+    "side_lamp"
+   ],
+   "outfit": "field",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "turquoise",
+    "Right arm paint": "moss",
+    "Leg paint": "marigold",
+    "Gear paint": "coral",
+    "Patch paint": "turquoise",
+    "Plate one": "coral",
+    "Plate two": "moss",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 3,
+   "gear": [
+    "arm_piston_L",
+    "hand_three_finger_L",
+    "arm_cuff_R",
+    "hand_mitten_R",
+    "legs_bellows",
+    "mast",
+    "checks_field"
+   ],
+   "shape": {},
+   "height": 1.003
+  },
+  {
+   "face": "bess",
+   "hair": "bar",
+   "hair_color": "pewter",
+   "skin_tone": "sage",
+   "face_extras": [],
+   "outfit": "field",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "coral",
+    "Right arm paint": "moss",
+    "Leg paint": "moss",
+    "Gear paint": "marigold",
+    "Patch paint": "turquoise",
+    "Plate one": "turquoise",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_piston_L",
+    "hand_lantern_L",
+    "arm_piston_R",
+    "hand_three_finger_R",
+    "legs_bellows",
+    "cargo",
+    "number_field"
+   ],
+   "shape": {},
+   "height": 0.982
+  },
+  {
+   "face": "otis",
+   "hair": "twin",
+   "hair_color": "brass",
+   "skin_tone": "sage",
+   "face_extras": [],
+   "outfit": "field",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "cream",
+    "Right arm paint": "turquoise",
+    "Leg paint": "cream",
+    "Gear paint": "coral",
+    "Patch paint": "cream",
+    "Plate one": "turquoise",
+    "Plate two": "marigold",
+    "Plate three": "navy",
+    "Canvas": "canvas"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_cuff_L",
+    "hand_mitten_L",
+    "arm_hose_R",
+    "hand_gripper_R",
+    "legs_bellows",
+    "cargo",
+    "number_field"
+   ],
+   "shape": {},
+   "height": 0.966
+  },
+  {
+   "face": "juno",
+   "hair": "hoop",
+   "hair_color": "navy",
+   "skin_tone": "cream",
+   "face_extras": [
+    "side_lamp",
+    "mended"
+   ],
+   "outfit": "field",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "coral",
+    "Right arm paint": "coral",
+    "Leg paint": "stone",
+    "Gear paint": "coral",
+    "Patch paint": "turquoise",
+    "Plate one": "turquoise",
+    "Plate two": "cream",
+    "Plate three": "navy",
+    "Canvas": "olive"
+   },
+   "rank": 2,
+   "gear": [
+    "arm_hose_L",
+    "hand_lantern_L",
+    "arm_cuff_R",
+    "hand_lantern_R",
+    "legs_treads",
+    "cargo"
+   ],
+   "shape": {},
+   "height": 0.993
+  },
+  {
+   "face": "tack",
+   "hair": "arch",
+   "hair_color": "marigold",
+   "skin_tone": "pearl",
+   "face_extras": [
+    "antenna",
+    "stripe"
+   ],
+   "outfit": "field",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "marigold",
+    "Right arm paint": "marigold",
+    "Leg paint": "stone",
+    "Gear paint": "marigold",
+    "Patch paint": "cream",
+    "Plate one": "cream",
+    "Plate two": "cream",
+    "Plate three": "navy",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_cuff_L",
+    "hand_gripper_L",
+    "arm_piston_R",
+    "hand_gripper_R",
+    "legs_shell",
+    "mast",
+    "stripes_field",
+    "scuffs_field"
+   ],
+   "shape": {},
+   "height": 0.955
+  },
+  {
+   "face": "pim",
+   "hair": "twin",
+   "hair_color": "coral",
+   "skin_tone": "pearl",
+   "face_extras": [
+    "antenna"
+   ],
+   "outfit": "field",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "navy",
+    "Right arm paint": "marigold",
+    "Leg paint": "navy",
+    "Gear paint": "turquoise",
+    "Patch paint": "turquoise",
+    "Plate one": "cream",
+    "Plate two": "moss",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_piston_L",
+    "hand_gripper_L",
+    "arm_piston_R",
+    "hand_gripper_R",
+    "legs_bellows",
+    "number_field",
+    "patched_field"
+   ],
+   "shape": {},
+   "height": 1.024
+  },
+  {
+   "face": "crumb",
+   "hair": "rope",
+   "hair_color": "coral",
+   "skin_tone": "sky",
+   "face_extras": [
+    "worn"
+   ],
+   "outfit": "field",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "coral",
+    "Right arm paint": "cream",
+    "Leg paint": "moss",
+    "Gear paint": "coral",
+    "Patch paint": "cream",
+    "Plate one": "coral",
+    "Plate two": "marigold",
+    "Plate three": "plum",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_shell_L",
+    "hand_mitten_L",
+    "arm_hose_R",
+    "hand_gripper_R",
+    "legs_treads",
+    "cargo",
+    "checks_field",
+    "scuffs_field"
+   ],
+   "shape": {},
+   "height": 0.973
+  },
+  {
+   "face": "dot",
+   "hair": "twin",
+   "hair_color": "turquoise",
+   "skin_tone": "rose",
+   "face_extras": [
+    "worn"
+   ],
+   "outfit": "field",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "marigold",
+    "Right arm paint": "turquoise",
+    "Leg paint": "moss",
+    "Gear paint": "coral",
+    "Patch paint": "marigold",
+    "Plate one": "coral",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_cuff_L",
+    "hand_gripper_L",
+    "arm_cuff_R",
+    "hand_gripper_R",
+    "legs_boots",
+    "cargo",
+    "number_field",
+    "patched_field"
+   ],
+   "shape": {},
+   "height": 1.001
+  },
+  {
+   "face": "otis",
+   "hair": "hoop",
+   "hair_color": "brass",
+   "skin_tone": "pearl",
+   "face_extras": [],
+   "outfit": "field",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "cream",
+    "Right arm paint": "marigold",
+    "Leg paint": "stone",
+    "Gear paint": "turquoise",
+    "Patch paint": "stone",
+    "Plate one": "coral",
+    "Plate two": "cream",
+    "Plate three": "plum",
+    "Canvas": "canvas"
+   },
+   "rank": 4,
+   "gear": [
+    "arm_shell_L",
+    "hand_three_finger_L",
+    "arm_piston_R",
+    "hand_gripper_R",
+    "legs_strut",
+    "cargo"
+   ],
+   "shape": {},
+   "height": 0.975
+  },
+  {
+   "face": "juno",
+   "hair": "knob",
+   "hair_color": "cream",
+   "skin_tone": "butter",
+   "face_extras": [
+    "stripe"
+   ],
+   "outfit": "field",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "cream",
+    "Right arm paint": "turquoise",
+    "Leg paint": "navy",
+    "Gear paint": "coral",
+    "Patch paint": "turquoise",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "coral",
+    "Canvas": "olive"
+   },
+   "rank": 3,
+   "gear": [
+    "arm_piston_L",
+    "hand_gripper_L",
+    "arm_shell_R",
+    "hand_driver_R",
+    "legs_boots",
+    "cargo",
+    "scuffs_field"
+   ],
+   "shape": {},
+   "height": 0.965
+  },
+  {
+   "face": "maple",
+   "hair": "rope",
+   "hair_color": "cream",
+   "skin_tone": "sky",
+   "face_extras": [],
+   "outfit": "field",
+   "role": "command",
+   "dyes": {
+    "Role paint": "plum",
+    "Left arm paint": "navy",
+    "Right arm paint": "cream",
+    "Leg paint": "navy",
+    "Gear paint": "marigold",
+    "Patch paint": "turquoise",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "coral",
+    "Canvas": "olive"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_piston_L",
+    "hand_gripper_L",
+    "arm_cuff_R",
+    "hand_gripper_R",
+    "legs_strut",
+    "mast",
+    "patched_field"
+   ],
+   "shape": {},
+   "height": 1.01
+  },
+  {
+   "face": "pim",
+   "hair": "arch",
+   "hair_color": "turquoise",
+   "skin_tone": "slate",
+   "face_extras": [
+    "stripe"
+   ],
+   "outfit": "field",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "coral",
+    "Right arm paint": "marigold",
+    "Leg paint": "cream",
+    "Gear paint": "marigold",
+    "Patch paint": "cream",
+    "Plate one": "cream",
+    "Plate two": "moss",
+    "Plate three": "plum",
+    "Canvas": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "arm_piston_L",
+    "hand_mitten_L",
+    "arm_hose_R",
+    "hand_lantern_R",
+    "legs_shell",
+    "cargo",
+    "number_field",
+    "patched_field"
+   ],
+   "shape": {},
+   "height": 0.947
+  },
+  {
+   "face": "juno",
+   "hair": "twin",
+   "hair_color": "cream",
+   "skin_tone": "brick",
+   "face_extras": [
+    "antenna",
+    "mended"
+   ],
+   "outfit": "field",
+   "role": "science",
+   "dyes": {
+    "Role paint": "moss",
+    "Left arm paint": "coral",
+    "Right arm paint": "turquoise",
+    "Leg paint": "navy",
+    "Gear paint": "coral",
+    "Patch paint": "marigold",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "navy",
+    "Canvas": "canvas"
+   },
+   "rank": 4,
+   "gear": [
+    "arm_shell_L",
+    "hand_three_finger_L",
+    "arm_shell_R",
+    "hand_mitten_R",
+    "legs_shell",
+    "old_number_field",
+    "patched_field"
+   ],
+   "shape": {},
+   "height": 0.981
+  },
+  {
+   "face": "bess",
+   "hair": "twin",
+   "hair_color": "pewter",
+   "skin_tone": "brick",
+   "face_extras": [
+    "antenna",
+    "stripe"
+   ],
+   "outfit": "field",
+   "role": "operations",
+   "dyes": {
+    "Role paint": "marigold",
+    "Left arm paint": "coral",
+    "Right arm paint": "coral",
+    "Leg paint": "marigold",
+    "Gear paint": "marigold",
+    "Patch paint": "turquoise",
+    "Plate one": "cream",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "olive"
+   },
+   "rank": 3,
+   "gear": [
+    "arm_shell_L",
+    "hand_three_finger_L",
+    "arm_hose_R",
+    "hand_gripper_R",
+    "legs_shell",
+    "cargo",
+    "old_number_field",
+    "scuffs_field"
+   ],
+   "shape": {},
+   "height": 0.996
+  }
+ ],
+ "civilians": [
+  {
+   "face": "crumb",
+   "hair": "twin",
+   "hair_color": "marigold",
+   "skin_tone": "cream",
+   "face_extras": [
+    "stripe",
+    "mended"
+   ],
+   "outfit": "barrel",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "turquoise",
+    "Right arm paint": "turquoise",
+    "Leg paint": "navy",
+    "Gear paint": "turquoise",
+    "Patch paint": "marigold",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "navy",
+    "Canvas": "canvas",
+    "Scarf wool": "plum"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_piston_L",
+    "hand_driver_L",
+    "arm_piston_R",
+    "hand_gripper_R",
+    "legs_treads"
+   ],
+   "shape": {},
+   "height": 0.941
+  },
+  {
+   "face": "pim",
+   "hair": "arch",
+   "hair_color": "cream",
+   "skin_tone": "sage",
+   "face_extras": [],
+   "outfit": "slim",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "navy",
+    "Right arm paint": "turquoise",
+    "Leg paint": "navy",
+    "Gear paint": "coral",
+    "Patch paint": "stone",
+    "Plate one": "cream",
+    "Plate two": "marigold",
+    "Plate three": "plum",
+    "Canvas": "canvas",
+    "Scarf wool": "marigold"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_shell_L",
+    "hand_mitten_L",
+    "arm_hose_R",
+    "hand_driver_R",
+    "legs_bellows"
+   ],
+   "shape": {},
+   "height": 0.979
+  },
+  {
+   "face": "maple",
+   "hair": "hoop",
+   "hair_color": "turquoise",
+   "skin_tone": "rose",
+   "face_extras": [],
+   "outfit": "drum",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "navy",
+    "Right arm paint": "cream",
+    "Leg paint": "marigold",
+    "Gear paint": "coral",
+    "Patch paint": "marigold",
+    "Plate one": "turquoise",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "olive",
+    "Scarf wool": "marigold"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_hose_L",
+    "hand_lantern_L",
+    "arm_cuff_R",
+    "hand_gripper_R",
+    "legs_strut",
+    "belt_drum"
+   ],
+   "shape": {},
+   "height": 1.004
+  },
+  {
+   "face": "otis",
+   "hair": "knob",
+   "hair_color": "brass",
+   "skin_tone": "butter",
+   "face_extras": [
+    "stripe"
+   ],
+   "outfit": "bell",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "marigold",
+    "Right arm paint": "moss",
+    "Leg paint": "moss",
+    "Gear paint": "coral",
+    "Patch paint": "stone",
+    "Plate one": "coral",
+    "Plate two": "marigold",
+    "Plate three": "navy",
+    "Canvas": "canvas",
+    "Scarf wool": "navy"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_cuff_L",
+    "hand_mitten_L",
+    "arm_shell_R",
+    "hand_gripper_R",
+    "legs_treads",
+    "number_bell",
+    "patched_bell",
+    "belt_bell"
+   ],
+   "shape": {},
+   "height": 0.972
+  },
+  {
+   "face": "dot",
+   "hair": "rope",
+   "hair_color": "coral",
+   "skin_tone": "pearl",
+   "face_extras": [
+    "mended"
+   ],
+   "outfit": "barrel",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "navy",
+    "Right arm paint": "coral",
+    "Leg paint": "moss",
+    "Gear paint": "marigold",
+    "Patch paint": "turquoise",
+    "Plate one": "cream",
+    "Plate two": "moss",
+    "Plate three": "plum",
+    "Canvas": "canvas",
+    "Scarf wool": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_shell_L",
+    "hand_three_finger_L",
+    "arm_shell_R",
+    "hand_gripper_R",
+    "legs_treads"
+   ],
+   "shape": {},
+   "height": 0.965
+  },
+  {
+   "face": "juno",
+   "hair": "bar",
+   "hair_color": "turquoise",
+   "skin_tone": "pearl",
+   "face_extras": [
+    "antenna"
+   ],
+   "outfit": "crate",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "cream",
+    "Right arm paint": "marigold",
+    "Leg paint": "navy",
+    "Gear paint": "turquoise",
+    "Patch paint": "marigold",
+    "Plate one": "coral",
+    "Plate two": "marigold",
+    "Plate three": "plum",
+    "Canvas": "canvas",
+    "Scarf wool": "navy"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_hose_L",
+    "hand_three_finger_L",
+    "arm_piston_R",
+    "hand_mitten_R",
+    "legs_shell"
+   ],
+   "shape": {},
+   "height": 1.005
+  },
+  {
+   "face": "bess",
+   "hair": "hoop",
+   "hair_color": "pewter",
+   "skin_tone": "slate",
+   "face_extras": [
+    "stripe"
+   ],
+   "outfit": "crate",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "turquoise",
+    "Right arm paint": "coral",
+    "Leg paint": "stone",
+    "Gear paint": "marigold",
+    "Patch paint": "cream",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "plum",
+    "Canvas": "canvas",
+    "Scarf wool": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_hose_L",
+    "hand_three_finger_L",
+    "arm_piston_R",
+    "hand_three_finger_R",
+    "legs_shell",
+    "scuffs_crate",
+    "belt_crate"
+   ],
+   "shape": {},
+   "height": 0.973
+  },
+  {
+   "face": "tack",
+   "hair": "arch",
+   "hair_color": "marigold",
+   "skin_tone": "brick",
+   "face_extras": [
+    "mended"
+   ],
+   "outfit": "bell",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "turquoise",
+    "Right arm paint": "coral",
+    "Leg paint": "cream",
+    "Gear paint": "turquoise",
+    "Patch paint": "turquoise",
+    "Plate one": "turquoise",
+    "Plate two": "cream",
+    "Plate three": "plum",
+    "Canvas": "canvas",
+    "Scarf wool": "marigold"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_piston_L",
+    "hand_three_finger_L",
+    "arm_hose_R",
+    "hand_mitten_R",
+    "legs_boots",
+    "stripes_bell"
+   ],
+   "shape": {},
+   "height": 0.986
+  },
+  {
+   "face": "maple",
+   "hair": "rope",
+   "hair_color": "marigold",
+   "skin_tone": "sky",
+   "face_extras": [
+    "stripe"
+   ],
+   "outfit": "drum",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "marigold",
+    "Right arm paint": "marigold",
+    "Leg paint": "cream",
+    "Gear paint": "coral",
+    "Patch paint": "turquoise",
+    "Plate one": "turquoise",
+    "Plate two": "cream",
+    "Plate three": "navy",
+    "Canvas": "olive",
+    "Scarf wool": "plum"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_cuff_L",
+    "hand_three_finger_L",
+    "arm_hose_R",
+    "hand_three_finger_R",
+    "legs_treads",
+    "daisy_drum",
+    "patched_drum"
+   ],
+   "shape": {},
+   "height": 0.973
+  },
+  {
+   "face": "dot",
+   "hair": "knob",
+   "hair_color": "turquoise",
+   "skin_tone": "rose",
+   "face_extras": [
+    "worn"
+   ],
+   "outfit": "slim",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "cream",
+    "Right arm paint": "marigold",
+    "Leg paint": "navy",
+    "Gear paint": "marigold",
+    "Patch paint": "cream",
+    "Plate one": "coral",
+    "Plate two": "moss",
+    "Plate three": "navy",
+    "Canvas": "canvas",
+    "Scarf wool": "coral"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_shell_L",
+    "hand_three_finger_L",
+    "arm_piston_R",
+    "hand_mitten_R",
+    "legs_bellows"
+   ],
+   "shape": {},
+   "height": 0.955
+  },
+  {
+   "face": "tack",
+   "hair": "bar",
+   "hair_color": "cream",
+   "skin_tone": "sky",
+   "face_extras": [
+    "side_lamp",
+    "worn"
+   ],
+   "outfit": "drum",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "turquoise",
+    "Right arm paint": "cream",
+    "Leg paint": "cream",
+    "Gear paint": "turquoise",
+    "Patch paint": "marigold",
+    "Plate one": "turquoise",
+    "Plate two": "cream",
+    "Plate three": "plum",
+    "Canvas": "canvas",
+    "Scarf wool": "navy"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_cuff_L",
+    "hand_gripper_L",
+    "arm_shell_R",
+    "hand_mitten_R",
+    "legs_treads",
+    "scarf",
+    "daisy_drum",
+    "scuffs_drum",
+    "belt_drum"
+   ],
+   "shape": {},
+   "height": 0.975
+  },
+  {
+   "face": "bess",
+   "hair": "twin",
+   "hair_color": "brass",
+   "skin_tone": "sage",
+   "face_extras": [
+    "worn"
+   ],
+   "outfit": "drum",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "turquoise",
+    "Right arm paint": "moss",
+    "Leg paint": "cream",
+    "Gear paint": "coral",
+    "Patch paint": "cream",
+    "Plate one": "cream",
+    "Plate two": "moss",
+    "Plate three": "navy",
+    "Canvas": "olive",
+    "Scarf wool": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_hose_L",
+    "hand_gripper_L",
+    "arm_hose_R",
+    "hand_three_finger_R",
+    "legs_boots",
+    "old_number_drum",
+    "patched_drum"
+   ],
+   "shape": {},
+   "height": 0.988
+  },
+  {
+   "face": "juno",
+   "hair": "arch",
+   "hair_color": "coral",
+   "skin_tone": "cream",
+   "face_extras": [
+    "antenna",
+    "mended"
+   ],
+   "outfit": "barrel",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "cream",
+    "Right arm paint": "cream",
+    "Leg paint": "moss",
+    "Gear paint": "turquoise",
+    "Patch paint": "turquoise",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "coral",
+    "Canvas": "olive",
+    "Scarf wool": "plum"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_shell_L",
+    "hand_mitten_L",
+    "arm_hose_R",
+    "hand_mitten_R",
+    "legs_boots",
+    "cargo",
+    "scarf",
+    "scuffs_barrel"
+   ],
+   "shape": {},
+   "height": 0.94
+  },
+  {
+   "face": "otis",
+   "hair": "twin",
+   "hair_color": "brass",
+   "skin_tone": "pearl",
+   "face_extras": [
+    "worn",
+    "mended"
+   ],
+   "outfit": "crate",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "coral",
+    "Right arm paint": "coral",
+    "Leg paint": "navy",
+    "Gear paint": "marigold",
+    "Patch paint": "stone",
+    "Plate one": "cream",
+    "Plate two": "cream",
+    "Plate three": "navy",
+    "Canvas": "olive",
+    "Scarf wool": "plum"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_cuff_L",
+    "hand_mitten_L",
+    "arm_piston_R",
+    "hand_driver_R",
+    "legs_treads"
+   ],
+   "shape": {},
+   "height": 0.958
+  },
+  {
+   "face": "crumb",
+   "hair": "knob",
+   "hair_color": "navy",
+   "skin_tone": "cream",
+   "face_extras": [
+    "worn"
+   ],
+   "outfit": "slim",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "turquoise",
+    "Right arm paint": "turquoise",
+    "Leg paint": "moss",
+    "Gear paint": "coral",
+    "Patch paint": "marigold",
+    "Plate one": "coral",
+    "Plate two": "moss",
+    "Plate three": "navy",
+    "Canvas": "canvas",
+    "Scarf wool": "plum"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_shell_L",
+    "hand_three_finger_L",
+    "arm_hose_R",
+    "hand_three_finger_R",
+    "legs_shell",
+    "scuffs_slim"
+   ],
+   "shape": {},
+   "height": 1.001
+  },
+  {
+   "face": "bess",
+   "hair": "knob",
+   "hair_color": "pewter",
+   "skin_tone": "butter",
+   "face_extras": [
+    "stripe",
+    "worn"
+   ],
+   "outfit": "slim",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "cream",
+    "Right arm paint": "moss",
+    "Leg paint": "moss",
+    "Gear paint": "marigold",
+    "Patch paint": "stone",
+    "Plate one": "cream",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "olive",
+    "Scarf wool": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_piston_L",
+    "hand_three_finger_L",
+    "arm_cuff_R",
+    "hand_gripper_R",
+    "legs_boots",
+    "cargo"
+   ],
+   "shape": {},
+   "height": 0.94
+  },
+  {
+   "face": "otis",
+   "hair": "hoop",
+   "hair_color": "brass",
+   "skin_tone": "brick",
+   "face_extras": [
+    "antenna"
+   ],
+   "outfit": "barrel",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "cream",
+    "Right arm paint": "marigold",
+    "Leg paint": "stone",
+    "Gear paint": "marigold",
+    "Patch paint": "marigold",
+    "Plate one": "coral",
+    "Plate two": "moss",
+    "Plate three": "navy",
+    "Canvas": "olive",
+    "Scarf wool": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_piston_L",
+    "hand_driver_L",
+    "arm_cuff_R",
+    "hand_mitten_R",
+    "legs_boots",
+    "scuffs_barrel",
+    "patched_barrel"
+   ],
+   "shape": {},
+   "height": 0.971
+  },
+  {
+   "face": "pim",
+   "hair": "knob",
+   "hair_color": "marigold",
+   "skin_tone": "sage",
+   "face_extras": [
+    "antenna",
+    "stripe",
+    "worn"
+   ],
+   "outfit": "crate",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "navy",
+    "Right arm paint": "cream",
+    "Leg paint": "cream",
+    "Gear paint": "coral",
+    "Patch paint": "marigold",
+    "Plate one": "cream",
+    "Plate two": "moss",
+    "Plate three": "plum",
+    "Canvas": "canvas",
+    "Scarf wool": "coral"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_hose_L",
+    "hand_three_finger_L",
+    "arm_hose_R",
+    "hand_three_finger_R",
+    "legs_bellows",
+    "planter"
+   ],
+   "shape": {},
+   "height": 0.984
+  },
+  {
+   "face": "dot",
+   "hair": "hoop",
+   "hair_color": "turquoise",
+   "skin_tone": "slate",
+   "face_extras": [
+    "stripe",
+    "mended"
+   ],
+   "outfit": "slim",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "cream",
+    "Right arm paint": "coral",
+    "Leg paint": "stone",
+    "Gear paint": "coral",
+    "Patch paint": "stone",
+    "Plate one": "cream",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "canvas",
+    "Scarf wool": "navy"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_hose_L",
+    "hand_gripper_L",
+    "arm_piston_R",
+    "hand_mitten_R",
+    "legs_strut",
+    "planter",
+    "scarf",
+    "old_number_slim",
+    "scuffs_slim"
+   ],
+   "shape": {},
+   "height": 0.978
+  },
+  {
+   "face": "pim",
+   "hair": "bar",
+   "hair_color": "turquoise",
+   "skin_tone": "pearl",
+   "face_extras": [
+    "stripe",
+    "mended"
+   ],
+   "outfit": "bell",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "cream",
+    "Right arm paint": "cream",
+    "Leg paint": "marigold",
+    "Gear paint": "turquoise",
+    "Patch paint": "cream",
+    "Plate one": "cream",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "olive",
+    "Scarf wool": "marigold"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_piston_L",
+    "hand_gripper_L",
+    "arm_piston_R",
+    "hand_three_finger_R",
+    "legs_boots",
+    "old_number_bell",
+    "scuffs_bell",
+    "patched_bell",
+    "belt_bell"
+   ],
+   "shape": {},
+   "height": 0.985
+  },
+  {
+   "face": "maple",
+   "hair": "twin",
+   "hair_color": "turquoise",
+   "skin_tone": "slate",
+   "face_extras": [],
+   "outfit": "drum",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "marigold",
+    "Right arm paint": "marigold",
+    "Leg paint": "navy",
+    "Gear paint": "marigold",
+    "Patch paint": "turquoise",
+    "Plate one": "coral",
+    "Plate two": "marigold",
+    "Plate three": "navy",
+    "Canvas": "canvas",
+    "Scarf wool": "coral"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_hose_L",
+    "hand_gripper_L",
+    "arm_hose_R",
+    "hand_three_finger_R",
+    "legs_strut",
+    "scarf"
+   ],
+   "shape": {},
+   "height": 0.982
+  },
+  {
+   "face": "juno",
+   "hair": "rope",
+   "hair_color": "navy",
+   "skin_tone": "butter",
+   "face_extras": [
+    "worn",
+    "mended"
+   ],
+   "outfit": "slim",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "coral",
+    "Right arm paint": "cream",
+    "Leg paint": "stone",
+    "Gear paint": "coral",
+    "Patch paint": "cream",
+    "Plate one": "coral",
+    "Plate two": "marigold",
+    "Plate three": "coral",
+    "Canvas": "olive",
+    "Scarf wool": "plum"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_shell_L",
+    "hand_gripper_L",
+    "arm_shell_R",
+    "hand_three_finger_R",
+    "legs_strut",
+    "scarf",
+    "daisy_slim"
+   ],
+   "shape": {},
+   "height": 1.035
+  },
+  {
+   "face": "otis",
+   "hair": "bar",
+   "hair_color": "pewter",
+   "skin_tone": "sky",
+   "face_extras": [
+    "mended"
+   ],
+   "outfit": "bell",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "coral",
+    "Right arm paint": "marigold",
+    "Leg paint": "moss",
+    "Gear paint": "turquoise",
+    "Patch paint": "marigold",
+    "Plate one": "cream",
+    "Plate two": "moss",
+    "Plate three": "plum",
+    "Canvas": "canvas",
+    "Scarf wool": "plum"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_shell_L",
+    "hand_gripper_L",
+    "arm_cuff_R",
+    "hand_gripper_R",
+    "legs_treads",
+    "planter",
+    "scarf",
+    "scuffs_bell"
+   ],
+   "shape": {},
+   "height": 0.975
+  },
+  {
+   "face": "tack",
+   "hair": "twin",
+   "hair_color": "turquoise",
+   "skin_tone": "cream",
+   "face_extras": [
+    "antenna",
+    "side_lamp"
+   ],
+   "outfit": "barrel",
+   "role": null,
+   "dyes": {
+    "Left arm paint": "marigold",
+    "Right arm paint": "cream",
+    "Leg paint": "marigold",
+    "Gear paint": "coral",
+    "Patch paint": "cream",
+    "Plate one": "turquoise",
+    "Plate two": "moss",
+    "Plate three": "navy",
+    "Canvas": "canvas",
+    "Scarf wool": "plum"
+   },
+   "rank": 0,
+   "gear": [
+    "arm_cuff_L",
+    "hand_gripper_L",
+    "arm_cuff_R",
+    "hand_gripper_R",
+    "legs_shell",
+    "cargo",
+    "scarf",
+    "old_number_barrel",
+    "belt_barrel"
+   ],
+   "shape": {},
+   "height": 0.996
+  }
+ ]
+}

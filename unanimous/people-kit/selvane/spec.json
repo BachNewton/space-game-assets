@@ -1,0 +1,835 @@
+{
+ "species": "selvane",
+ "name": "joined_selvane",
+ "base": "../../joined_selvane_crew.glb",
+ "skin": [
+  "Skin"
+ ],
+ "sink": 0.055,
+ "head": {
+  "brows": {
+   "tilt": 1.5
+  }
+ },
+ "build": {
+  "Slim": [
+   0.35,
+   0.3
+  ],
+  "Broad": [
+   0.2,
+   0.3
+  ],
+  "Curvy": [
+   0.25,
+   0.3
+  ],
+  "Belly": [
+   0.1,
+   0.2
+  ]
+ },
+ "height": [
+  0.9,
+  1.06
+ ],
+ "outfits": {
+  "garment": {
+   "file": "../../joined_selvane_crew.glb"
+  },
+  "mantle": {
+   "file": "../field/selvane_mantle.glb"
+  }
+ },
+ "faces": {
+  "ilia": {
+   "head": {
+    "width": 0.07,
+    "height": 0.118,
+    "jaw": 0.48,
+    "nose": {
+     "size": 0.013,
+     "wide": 7.5
+    },
+    "mouth": {
+     "wide": 10.5,
+     "lips": 0.0026,
+     "smile": 0.9
+    },
+    "eyes": {
+     "az": 26,
+     "w": 0.013,
+     "h": 0.0145
+    },
+    "brows": {
+     "arch": 1.4,
+     "thick": 1.2
+    }
+   },
+   "build": {
+    "Slim": [
+     0.5,
+     0.3
+    ],
+    "Broad": [
+     0,
+     0.1
+    ],
+    "Curvy": [
+     0.5,
+     0.3
+    ],
+    "Belly": [
+     0,
+     0.05
+    ]
+   },
+   "height": [
+    0.93,
+    1.01
+   ]
+  },
+  "sorrel": {
+   "head": {
+    "width": 0.077,
+    "height": 0.117,
+    "jaw": 0.66,
+    "nose": {
+     "size": 0.0165,
+     "wide": 10.5
+    },
+    "mouth": {
+     "wide": 13,
+     "lips": 0.0018,
+     "smile": 0.7
+    },
+    "eyes": {
+     "az": 26,
+     "w": 0.0118,
+     "h": 0.012,
+     "open_up": 30
+    },
+    "brows": {
+     "arch": 0.6,
+     "thick": 2.2,
+     "el": 19
+    },
+    "square": 2.5
+   },
+   "build": {
+    "Slim": [
+     0.1,
+     0.2
+    ],
+    "Broad": [
+     0.55,
+     0.3
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.15,
+     0.2
+    ]
+   },
+   "height": [
+    0.97,
+    1.05
+   ]
+  },
+  "nereth": {
+   "head": {
+    "width": 0.068,
+    "height": 0.1215,
+    "jaw": 0.55,
+    "nose": {
+     "size": 0.0175,
+     "wide": 7,
+     "up": 20
+    },
+    "mouth": {
+     "wide": 11,
+     "lips": 0.0012,
+     "smile": 0.6
+    },
+    "eyes": {
+     "az": 26,
+     "w": 0.0118,
+     "h": 0.0125
+    },
+    "brows": {
+     "arch": 0.8,
+     "thick": 1.6
+    }
+   },
+   "build": {
+    "Slim": [
+     0.7,
+     0.25
+    ],
+    "Broad": [
+     0,
+     0.1
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0,
+     0.05
+    ]
+   },
+   "height": [
+    0.99,
+    1.06
+   ]
+  },
+  "vael": {
+   "head": {
+    "width": 0.074,
+    "height": 0.111,
+    "jaw": 0.56,
+    "nose": {
+     "size": 0.0125,
+     "wide": 9.5,
+     "up": 11
+    },
+    "mouth": {
+     "wide": 12.5,
+     "lips": 0.0034,
+     "smile": 1.2
+    },
+    "eyes": {
+     "az": 26,
+     "w": 0.0136,
+     "h": 0.0155
+    },
+    "brows": {
+     "arch": 1.6,
+     "thick": 1.4
+    }
+   },
+   "build": {
+    "Slim": [
+     0.2,
+     0.3
+    ],
+    "Broad": [
+     0.15,
+     0.2
+    ],
+    "Curvy": [
+     0.6,
+     0.25
+    ],
+    "Belly": [
+     0.15,
+     0.2
+    ]
+   },
+   "height": [
+    0.9,
+    0.98
+   ]
+  },
+  "thessa": {
+   "head": {
+    "width": 0.071,
+    "height": 0.118,
+    "jaw": 0.52,
+    "nose": {
+     "size": 0.0165,
+     "wide": 8.5,
+     "up": 16,
+     "el": -15
+    },
+    "mouth": {
+     "wide": 11,
+     "lips": 0.0012,
+     "smile": 0.9
+    },
+    "eyes": {
+     "az": 26,
+     "w": 0.0118,
+     "h": 0.0112,
+     "open_up": 28
+    },
+    "brows": {
+     "arch": 0.9,
+     "thick": 1.1
+    }
+   },
+   "build": {
+    "Slim": [
+     0.4,
+     0.3
+    ],
+    "Broad": [
+     0.05,
+     0.1
+    ],
+    "Curvy": [
+     0.3,
+     0.3
+    ],
+    "Belly": [
+     0.15,
+     0.2
+    ]
+   },
+   "height": [
+    0.9,
+    0.98
+   ],
+   "age": "old"
+  },
+  "oren": {
+   "head": {
+    "width": 0.076,
+    "height": 0.1195,
+    "jaw": 0.64,
+    "nose": {
+     "size": 0.0195,
+     "wide": 10,
+     "up": 19,
+     "el": -15
+    },
+    "mouth": {
+     "wide": 12.5,
+     "lips": 0.001,
+     "smile": 0.7
+    },
+    "eyes": {
+     "az": 26,
+     "w": 0.0112,
+     "h": 0.011,
+     "open_up": 27
+    },
+    "brows": {
+     "arch": 0.5,
+     "thick": 2.4,
+     "el": 19
+    }
+   },
+   "build": {
+    "Slim": [
+     0.25,
+     0.3
+    ],
+    "Broad": [
+     0.2,
+     0.3
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.35,
+     0.3
+    ]
+   },
+   "height": [
+    0.93,
+    1.02
+   ],
+   "age": "old"
+  }
+ },
+ "hair": {
+  "joined": {
+   "hair": {
+    "front": 46,
+    "thick": 0.009,
+    "nape": -44
+   }
+  }
+ },
+ "hair_colors": {
+  "silver": [
+   0.8,
+   0.79,
+   0.82
+  ],
+  "lilac": [
+   0.52,
+   0.5,
+   0.62
+  ],
+  "ice": [
+   0.68,
+   0.76,
+   0.78
+  ],
+  "ink": [
+   0.05,
+   0.046,
+   0.075
+  ],
+  "frost": [
+   0.88,
+   0.88,
+   0.87
+  ],
+  "smoke": [
+   0.27,
+   0.27,
+   0.3
+  ]
+ },
+ "old_hair_colors": [
+  "frost",
+  "smoke"
+ ],
+ "tone_hair": {
+  "violet": [
+   "silver",
+   "lilac",
+   "ink",
+   "frost",
+   "smoke"
+  ],
+  "dusk": [
+   "lilac",
+   "silver",
+   "frost",
+   "smoke"
+  ],
+  "teal": [
+   "ice",
+   "silver",
+   "ink",
+   "frost",
+   "smoke"
+  ],
+  "ash": [
+   "ink",
+   "silver",
+   "frost",
+   "smoke"
+  ]
+ },
+ "face_extras": {
+  "joining_4": {
+   "chance": 0.15,
+   "slot": "joining",
+   "signs": [
+    {
+     "kind": "band",
+     "mat": "joined",
+     "path": [
+      [
+       66,
+       19
+      ],
+      [
+       68,
+       8
+      ],
+      [
+       66,
+       -8
+      ],
+      [
+       59,
+       -26
+      ],
+      [
+       51,
+       -44
+      ],
+      [
+       47,
+       -60
+      ]
+     ],
+     "size": 0.0024,
+     "flat": 0.6,
+     "mirror": false,
+     "raise": 0.35
+    },
+    {
+     "kind": "band",
+     "mat": "joined",
+     "path": [
+      [
+       66,
+       19
+      ],
+      [
+       57,
+       27
+      ],
+      [
+       44,
+       31
+      ]
+     ],
+     "size": 0.0017,
+     "flat": 0.6,
+     "mirror": false,
+     "raise": 0.35
+    },
+    {
+     "kind": "patch",
+     "mat": "shell",
+     "area": [
+      71,
+      82,
+      12,
+      27
+     ],
+     "high": 0.0028,
+     "n": 5,
+     "mirror": false
+    },
+    {
+     "kind": "band",
+     "mat": "joined",
+     "path": [
+      [
+       -66,
+       19
+      ],
+      [
+       -68,
+       8
+      ],
+      [
+       -66,
+       -8
+      ],
+      [
+       -59,
+       -26
+      ],
+      [
+       -51,
+       -44
+      ],
+      [
+       -47,
+       -60
+      ]
+     ],
+     "size": 0.0024,
+     "flat": 0.6,
+     "mirror": false,
+     "raise": 0.35
+    },
+    {
+     "kind": "band",
+     "mat": "joined",
+     "path": [
+      [
+       -66,
+       19
+      ],
+      [
+       -57,
+       27
+      ],
+      [
+       -44,
+       31
+      ]
+     ],
+     "size": 0.0017,
+     "flat": 0.6,
+     "mirror": false,
+     "raise": 0.35
+    },
+    {
+     "kind": "patch",
+     "mat": "shell",
+     "area": [
+      -82,
+      -71,
+      12,
+      27
+     ],
+     "high": 0.0028,
+     "n": 5,
+     "mirror": false
+    }
+   ]
+  },
+  "joining_3": {
+   "chance": 0.3,
+   "slot": "joining",
+   "signs": [
+    {
+     "kind": "band",
+     "mat": "joined",
+     "path": [
+      [
+       66,
+       19
+      ],
+      [
+       68,
+       8
+      ],
+      [
+       66,
+       -8
+      ],
+      [
+       59,
+       -26
+      ],
+      [
+       51,
+       -44
+      ],
+      [
+       47,
+       -60
+      ]
+     ],
+     "size": 0.0024,
+     "flat": 0.6,
+     "mirror": false,
+     "raise": 0.35
+    },
+    {
+     "kind": "band",
+     "mat": "joined",
+     "path": [
+      [
+       66,
+       19
+      ],
+      [
+       57,
+       27
+      ],
+      [
+       44,
+       31
+      ]
+     ],
+     "size": 0.0017,
+     "flat": 0.6,
+     "mirror": false,
+     "raise": 0.35
+    },
+    {
+     "kind": "patch",
+     "mat": "shell",
+     "area": [
+      71,
+      82,
+      12,
+      27
+     ],
+     "high": 0.0028,
+     "n": 5,
+     "mirror": false
+    }
+   ]
+  },
+  "joining_1": {
+   "chance": 0.32,
+   "slot": "joining",
+   "signs": [
+    {
+     "kind": "band",
+     "mat": "joined",
+     "path": [
+      [
+       66,
+       19
+      ],
+      [
+       68,
+       10
+      ],
+      [
+       67.5,
+       1
+      ]
+     ],
+     "size": 0.0021,
+     "flat": 0.6,
+     "mirror": false,
+     "raise": 0.35
+    }
+   ]
+  },
+  "joining_2": {
+   "chance": 1,
+   "slot": "joining",
+   "signs": [
+    {
+     "kind": "band",
+     "mat": "joined",
+     "path": [
+      [
+       66,
+       19
+      ],
+      [
+       68,
+       8
+      ],
+      [
+       66,
+       -8
+      ],
+      [
+       59,
+       -26
+      ],
+      [
+       51,
+       -44
+      ],
+      [
+       47,
+       -60
+      ]
+     ],
+     "size": 0.0024,
+     "flat": 0.6,
+     "mirror": false,
+     "raise": 0.35
+    }
+   ]
+  },
+  "earring": {
+   "chance": 0.1,
+   "slot": "leftover",
+   "signs": [
+    {
+     "kind": "dots",
+     "mat": "gold",
+     "path": [
+      [
+       -13,
+       -15
+      ]
+     ],
+     "size": 0.0026,
+     "tall": 0.7,
+     "mirror": false
+    }
+   ]
+  },
+  "scar": {
+   "chance": 0.09,
+   "slot": "leftover",
+   "signs": [
+    {
+     "kind": "band",
+     "mat": "scar",
+     "path": [
+      [
+       -37,
+       -9
+      ],
+      [
+       -45,
+       -20
+      ],
+      [
+       -49,
+       -32
+      ]
+     ],
+     "size": 0.0017,
+     "flat": 0.5,
+     "mirror": false,
+     "raise": 0.25
+    }
+   ]
+  },
+  "tattoo": {
+   "chance": 0.12,
+   "slot": "leftover",
+   "signs": [
+    {
+     "kind": "band",
+     "mat": "ink",
+     "path": [
+      [
+       -30,
+       34
+      ],
+      [
+       -38,
+       26
+      ],
+      [
+       -33,
+       19
+      ]
+     ],
+     "size": 0.0017,
+     "flat": 0.3,
+     "mirror": false,
+     "raise": 0.15
+    },
+    {
+     "kind": "band",
+     "mat": "ink",
+     "path": [
+      [
+       -37,
+       36
+      ],
+      [
+       -46,
+       27
+      ],
+      [
+       -41,
+       18
+      ]
+     ],
+     "size": 0.0017,
+     "flat": 0.3,
+     "mirror": false,
+     "raise": 0.15
+    }
+   ]
+  }
+ },
+ "gear": {
+  "listener": {
+   "file": "../field/listener.glb",
+   "bone": "chest",
+   "slot": "back"
+  },
+  "case": {
+   "file": "../field/case.glb",
+   "bone": "hips",
+   "slot": "waist"
+  },
+  "lamp": {
+   "file": "../field/lamp.glb",
+   "bone": "chest",
+   "slot": "shoulder"
+  }
+ },
+ "groups": {
+  "crew": {
+   "outfits": {
+    "garment": 1
+   }
+  },
+  "away_team": {
+   "outfits": {
+    "mantle": 1
+   },
+   "gear": {
+    "listener": 0.75,
+    "case": 0.6,
+    "lamp": 0.6
+   }
+  }
+ }
+}

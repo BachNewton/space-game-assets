@@ -1,0 +1,60 @@
+{
+  "name": "Tableside",
+  "about": "Capital of the Kindled on Mendhome. It grew back along both banks of a slow river after the occupation: many small quarters round shared courtyards, no tall downtown, broken places mended in gold and left visible.",
+  "seed": 23,
+  "setting": "lakes",
+  "layout": "rings",
+  "tile_km": 28,
+  "radius_km": 4.6,
+  "wobble": 0.5,
+  "twist": 0.35,
+  "edge": "soft",
+  "towns": 13,
+  "town_layout": "round",
+  "farmsteads": 620,
+  "centers": [
+    {"name": "Long Table", "at": [0, 0], "radius_km": 4.0, "height": 1.0},
+    {"name": "Kilnside", "at": [-5.1, 0.45], "radius_km": 1.5, "height": 0.6},
+    {"name": "Doorstep Quarter", "at": [4.9, 3.4], "radius_km": 1.6, "height": 0.6},
+    {"name": "Second Hearth", "at": [1.9, -5.4], "radius_km": 1.4, "height": 0.6}
+  ],
+  "districts": [
+    {"name": "The Long Table", "at": [0, 0.2], "kind": "civic"},
+    {"name": "Menders' Yards", "at": [-3.1, -1.5], "kind": "industry"},
+    {"name": "Kilnside", "at": [-5.1, 0.45], "kind": "homes"},
+    {"name": "Doorstep Quarter", "at": [4.9, 3.4], "kind": "homes"},
+    {"name": "Second Hearth", "at": [1.9, -5.4], "kind": "homes"},
+    {"name": "The Growing Side", "at": [2.7, 0.9], "kind": "garden"}
+  ],
+  "terrain": {"river": [[-14, -4.6], [-9.5, -3.2], [-5.6, -0.6], [-2.4, -1.0], [0.4, -1.5], [3.2, -0.5], [6.2, 0.7], [9.4, 0.1], [14, 2.6]], "river_m": 260, "relief_m": 150, "calm": 0.75, "growth": 0.6, "wet": 0.25},
+  "farm": {"share": 0.72, "style": "fields"},
+  "height_m": [9, 74],
+  "profile": "clusters",
+  "height_variety": 0.42,
+  "density": 0.84,
+  "buildings": {
+    "high": {"stepped": 3, "courtyards": 3, "domes": 1},
+    "mid": {"courtyards": 5, "stepped": 2, "houses": 1, "domes": 1},
+    "low": {"houses": 5, "courtyards": 3, "mounds": 1},
+    "industry": {"halls": 4, "domes": 1}
+  },
+  "roads": {"style": "avenues", "exits": 7, "water_cost": 4},
+  "parks": {"share": 0.16, "river": true, "places": [{"name": "Unlit Garden, where the garrison stood", "at": [2.3, 1.7], "size_km": [1.1, 0.8], "angle_deg": 20}]},
+  "spaceport": {"name": "Homecoming Field", "at": [-8.6, 5.4], "style": "field", "radius_km": 1.2, "pads": 16, "busy": 0.7},
+  "ships": "pod",
+  "palette": {
+    "walls": [[0.60, 0.50, 0.37], [0.50, 0.22, 0.11], [0.40, 0.36, 0.31]],
+    "roofs": [[0.42, 0.13, 0.055], [0.52, 0.44, 0.33], [0.075, 0.10, 0.26]],
+    "accent": [0.80, 0.50, 0.16],
+    "paved": [0.30, 0.25, 0.19],
+    "glow": [1.0, 0.50, 0.16],
+    "window": [1.0, 0.62, 0.30]
+  },
+  "lights": {"color": [1.0, 0.56, 0.24], "second": [0.36, 0.36, 1.0], "pattern": "soft", "strength": 1.0, "lit_windows": 0.5},
+  "landmarks": [
+    {"name": "The Long Table", "at": [0.0, 0.25], "radius_m": 430, "height_m": 120, "shape": "custom", "angle_deg": 14, "note": "An open hall 800 m long under seven curved bands. The whole city can sit down together."},
+    {"name": "The Mended Bridge", "at": [1.31, -1.47], "radius_m": 70, "height_m": 95, "shape": "custom", "angle_deg": 107, "note": "Broken by the Directorate, joined again with a golden middle span that was never painted over."},
+    {"name": "The Unlit Garden", "at": [2.3, 1.7], "radius_m": 190, "height_m": 34, "shape": "custom", "angle_deg": 20, "note": "Where the occupier's garrison stood. Dark on purpose: no lamps are ever placed here."}
+  ],
+  "sun_color": [1.0, 0.94, 0.84]
+}

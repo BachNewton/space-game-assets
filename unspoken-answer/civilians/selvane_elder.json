@@ -1,0 +1,21 @@
+{
+ "stride": 0.8,
+ "cadence": 0.85,
+ "bounce": 0.7,
+ "sway": 0.8,
+ "arm_swing": 0.6,
+ "energy": 0.4,
+ "gesture": "restrained",
+ "gesture_size": 0.8,
+ "stoop": 9,
+ "head_pitch": 2,
+ "lean": 2,
+ "run_stride": 0.85,
+ "run_cadence": 0.9,
+ "foot_lift": 0.8,
+ "turn_deg": 50,
+ "toe_off": 36,
+ "elbow": 24,
+ "hem_fix": 0.9,
+ "seat_height": 0.43
+}

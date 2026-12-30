@@ -1,0 +1,1518 @@
+{
+ "species": "stelk",
+ "name": "stelk",
+ "base": "../stelk_crew.glb",
+ "skin": [
+  "Stelk skin"
+ ],
+ "build": {
+  "Slim": [
+   0.3,
+   0.3
+  ],
+  "Broad": [
+   0.3,
+   0.3
+  ],
+  "Curvy": [
+   0.2,
+   0.3
+  ],
+  "Belly": [
+   0.1,
+   0.2
+  ]
+ },
+ "height": [
+  0.88,
+  1.06
+ ],
+ "outfits": {
+  "uniform": {
+   "file": "parts/uniform.glb",
+   "roles": {
+    "ship": {
+     "weight": 3,
+     "dyes": {
+      "Ochre": "ochre",
+      "Coat panel grey": "panel_grey"
+     }
+    },
+    "inspection": {
+     "weight": 3,
+     "dyes": {
+      "Ochre": "lamp_green",
+      "Coat panel grey": "panel_reed"
+     }
+    },
+    "custody": {
+     "weight": 2,
+     "dyes": {
+      "Ochre": "rust",
+      "Coat panel grey": "panel_rust"
+     }
+    },
+    "registry": {
+     "weight": 2,
+     "dyes": {
+      "Ochre": "paper",
+      "Coat panel grey": "panel_paper"
+     }
+    },
+    "gunnery": {
+     "weight": 1,
+     "dyes": {
+      "Ochre": "steel_blue",
+      "Coat panel grey": "panel_blue"
+     }
+    },
+    "medical": {
+     "weight": 1,
+     "dyes": {
+      "Ochre": "teal",
+      "Coat panel grey": "panel_teal"
+     }
+    }
+   },
+   "rank_choices": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4
+   ]
+  },
+  "field": {
+   "file": "parts/field.glb",
+   "rank_choices": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4
+   ]
+  },
+  "porter": {
+   "file": "../civilians/stelk_resident.glb",
+   "dyes": {
+    "Work jacket blue": [
+     "dock_blue",
+     "rust_cloth",
+     "reed",
+     "plum",
+     "ochre_cloth"
+    ],
+    "Canvas trousers": [
+     "canvas",
+     "charcoal",
+     "slate"
+    ],
+    "Linen": [
+     "linen",
+     "oat",
+     "sage"
+    ]
+   }
+  },
+  "river": {
+   "file": "../civilians/stelk_townsperson.glb",
+   "dyes": {
+    "Sand cotton": [
+     "sand",
+     "sage",
+     "clay_rose",
+     "sky",
+     "linen"
+    ],
+    "Reed sash": [
+     "reed",
+     "wine",
+     "dock_blue",
+     "ochre_cloth"
+    ],
+    "Loose trousers": [
+     "dust",
+     "slate",
+     "canvas"
+    ]
+   }
+  },
+  "wrap": {
+   "file": "../civilians/stelk_elder.glb",
+   "dyes": {
+    "Wine wool": [
+     "wine",
+     "dock_blue",
+     "reed",
+     "ochre_cloth",
+     "charcoal"
+    ],
+    "Grey dress": [
+     "dust",
+     "linen",
+     "slate"
+    ],
+    "Oat stole": [
+     "oat",
+     "sage",
+     "clay_rose"
+    ]
+   }
+  }
+ },
+ "dye_colors": {
+  "ochre": [
+   0.62,
+   0.3,
+   0.035
+  ],
+  "lamp_green": [
+   0.55,
+   0.66,
+   0.16
+  ],
+  "rust": [
+   0.42,
+   0.085,
+   0.035
+  ],
+  "paper": [
+   0.68,
+   0.67,
+   0.6
+  ],
+  "steel_blue": [
+   0.1,
+   0.21,
+   0.36
+  ],
+  "teal": [
+   0.07,
+   0.4,
+   0.34
+  ],
+  "panel_grey": [
+   0.21,
+   0.22,
+   0.205
+  ],
+  "panel_reed": [
+   0.185,
+   0.205,
+   0.115
+  ],
+  "panel_rust": [
+   0.2,
+   0.115,
+   0.085
+  ],
+  "panel_paper": [
+   0.36,
+   0.36,
+   0.32
+  ],
+  "panel_blue": [
+   0.1,
+   0.135,
+   0.175
+  ],
+  "panel_teal": [
+   0.105,
+   0.18,
+   0.16
+  ],
+  "dock_blue": [
+   0.105,
+   0.165,
+   0.215
+  ],
+  "rust_cloth": [
+   0.27,
+   0.095,
+   0.05
+  ],
+  "reed": [
+   0.085,
+   0.2,
+   0.15
+  ],
+  "plum": [
+   0.14,
+   0.07,
+   0.13
+  ],
+  "ochre_cloth": [
+   0.4,
+   0.235,
+   0.07
+  ],
+  "canvas": [
+   0.13,
+   0.115,
+   0.095
+  ],
+  "charcoal": [
+   0.05,
+   0.053,
+   0.055
+  ],
+  "slate": [
+   0.09,
+   0.105,
+   0.12
+  ],
+  "linen": [
+   0.46,
+   0.43,
+   0.36
+  ],
+  "oat": [
+   0.5,
+   0.45,
+   0.36
+  ],
+  "sage": [
+   0.24,
+   0.3,
+   0.2
+  ],
+  "sand": [
+   0.47,
+   0.4,
+   0.285
+  ],
+  "clay_rose": [
+   0.42,
+   0.22,
+   0.16
+  ],
+  "sky": [
+   0.24,
+   0.34,
+   0.38
+  ],
+  "wine": [
+   0.165,
+   0.05,
+   0.055
+  ],
+  "dust": [
+   0.235,
+   0.215,
+   0.175
+  ]
+ },
+ "faces": {
+  "orsa": {
+   "head": {
+    "width": 0.0725,
+    "height": 0.115,
+    "jaw": 0.76,
+    "square": 2.6,
+    "nose": {
+     "size": 0.0125,
+     "wide": 7,
+     "up": 18
+    },
+    "mouth": {
+     "wide": 11,
+     "smile": 0.2,
+     "lips": 0.0024
+    },
+    "eyes": {
+     "az": 25,
+     "w": 0.0135,
+     "h": 0.0145,
+     "open_up": 27,
+     "slant": 3
+    },
+    "brows": {
+     "thick": 1.2,
+     "arch": 1.6,
+     "tilt": 2,
+     "el": 20,
+     "wide": 15
+    },
+    "signs": [
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       46,
+       83,
+       -17,
+       -7
+      ],
+      "high": 0.005,
+      "skew": 3,
+      "wedge": 0.6,
+      "n": 9
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       30,
+       80,
+       -45,
+       -35
+      ],
+      "high": 0.0055,
+      "skew": 12,
+      "wedge": 0.6,
+      "n": 9
+     }
+    ]
+   },
+   "build": {
+    "Slim": [
+     0.35,
+     0.3
+    ],
+    "Broad": [
+     0.1,
+     0.15
+    ],
+    "Curvy": [
+     0.65,
+     0.25
+    ],
+    "Belly": [
+     0.05,
+     0.1
+    ]
+   },
+   "height": [
+    0.9,
+    0.98
+   ],
+   "hair": [
+    "regulation",
+    "close",
+    "knot",
+    "crown_knot",
+    "bob",
+    "tail",
+    "curls",
+    "mop"
+   ]
+  },
+  "brekt": {
+   "head": {
+    "width": 0.0835,
+    "height": 0.112,
+    "jaw": 1.05,
+    "square": 3.2,
+    "nose": {
+     "size": 0.0175,
+     "wide": 12,
+     "up": 14
+    },
+    "mouth": {
+     "wide": 16,
+     "smile": -0.4,
+     "lips": 0.001
+    },
+    "eyes": {
+     "az": 23,
+     "w": 0.0115,
+     "h": 0.0115,
+     "open_up": 20,
+     "slant": 0
+    },
+    "brows": {
+     "thick": 3.0,
+     "arch": 0,
+     "tilt": 1,
+     "el": 18,
+     "wide": 16
+    },
+    "signs": [
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       42,
+       83,
+       -19,
+       -5
+      ],
+      "high": 0.0055,
+      "skew": 3,
+      "wedge": 0.7,
+      "n": 9
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       27,
+       80,
+       -42,
+       -32
+      ],
+      "high": 0.007,
+      "skew": 11,
+      "wedge": 0.8,
+      "n": 9
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       25,
+       76,
+       -55,
+       -45
+      ],
+      "high": 0.0075,
+      "skew": 11,
+      "wedge": 0.8,
+      "n": 9
+     }
+    ]
+   },
+   "build": {
+    "Slim": [
+     0,
+     0.05
+    ],
+    "Broad": [
+     0.8,
+     0.2
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.25,
+     0.25
+    ]
+   },
+   "height": [
+    0.96,
+    1.03
+   ],
+   "hair": [
+    "regulation",
+    "close",
+    "knot",
+    "tail",
+    "mop",
+    "curls",
+    "receding"
+   ]
+  },
+  "tamsin": {
+   "head": {
+    "width": 0.0795,
+    "height": 0.11,
+    "jaw": 0.86,
+    "square": 2.8,
+    "nose": {
+     "size": 0.0145,
+     "wide": 10,
+     "up": 14
+    },
+    "mouth": {
+     "wide": 14,
+     "smile": 0.6,
+     "lips": 0.0026
+    },
+    "eyes": {
+     "az": 27,
+     "w": 0.0138,
+     "h": 0.015,
+     "open_up": 30,
+     "slant": 0
+    },
+    "brows": {
+     "thick": 1.7,
+     "arch": 1.2,
+     "tilt": 0,
+     "el": 21,
+     "wide": 14
+    },
+    "signs": [
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       46,
+       84,
+       -20,
+       -4
+      ],
+      "high": 0.0055,
+      "skew": 3,
+      "wedge": 0.7,
+      "n": 9
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       25,
+       50,
+       -54,
+       -40
+      ],
+      "high": 0.0065,
+      "skew": 6,
+      "wedge": 0.9,
+      "n": 5
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       55,
+       82,
+       -43,
+       -28
+      ],
+      "high": 0.0065,
+      "skew": 6,
+      "wedge": 0.8,
+      "n": 5
+     }
+    ]
+   },
+   "build": {
+    "Slim": [
+     0.1,
+     0.2
+    ],
+    "Broad": [
+     0.3,
+     0.3
+    ],
+    "Curvy": [
+     0.55,
+     0.25
+    ],
+    "Belly": [
+     0.2,
+     0.25
+    ]
+   },
+   "height": [
+    0.89,
+    0.97
+   ],
+   "hair": [
+    "regulation",
+    "close",
+    "knot",
+    "crown_knot",
+    "bob",
+    "tail",
+    "curls",
+    "mop"
+   ]
+  },
+  "joral": {
+   "head": {
+    "width": 0.0735,
+    "height": 0.12,
+    "jaw": 0.84,
+    "square": 2.9,
+    "nose": {
+     "size": 0.018,
+     "wide": 7,
+     "up": 24
+    },
+    "mouth": {
+     "wide": 12,
+     "smile": -0.6,
+     "lips": 0.0008
+    },
+    "eyes": {
+     "az": 24,
+     "w": 0.0118,
+     "h": 0.0118,
+     "open_up": 21,
+     "slant": -3
+    },
+    "brows": {
+     "thick": 1.7,
+     "arch": 0,
+     "tilt": 3,
+     "el": 19,
+     "wide": 16
+    },
+    "signs": [
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       40,
+       84,
+       -12,
+       -4
+      ],
+      "high": 0.005,
+      "skew": 4,
+      "wedge": 0.6,
+      "n": 9
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       44,
+       82,
+       -23,
+       -16
+      ],
+      "high": 0.005,
+      "skew": 4,
+      "wedge": 0.6,
+      "n": 9
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       24,
+       80,
+       -46,
+       -36
+      ],
+      "high": 0.006,
+      "skew": 13,
+      "wedge": 0.5,
+      "n": 9
+     }
+    ]
+   },
+   "build": {
+    "Slim": [
+     0.65,
+     0.25
+    ],
+    "Broad": [
+     0.05,
+     0.1
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.05,
+     0.1
+    ]
+   },
+   "height": [
+    1.0,
+    1.06
+   ],
+   "hair": [
+    "regulation",
+    "close",
+    "knot",
+    "tail",
+    "mop",
+    "curls",
+    "receding"
+   ]
+  },
+  "ilke": {
+   "head": {
+    "width": 0.083,
+    "height": 0.108,
+    "jaw": 0.84,
+    "square": 2.5,
+    "nose": {
+     "size": 0.012,
+     "wide": 9.5,
+     "up": 11
+    },
+    "mouth": {
+     "wide": 13,
+     "smile": 1.0,
+     "lips": 0.0026
+    },
+    "eyes": {
+     "az": 26,
+     "w": 0.0142,
+     "h": 0.016,
+     "open_up": 30,
+     "slant": 2
+    },
+    "brows": {
+     "thick": 1.5,
+     "arch": 1.8,
+     "tilt": -2,
+     "el": 22,
+     "wide": 13
+    },
+    "signs": [
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       44,
+       83,
+       -21,
+       -6
+      ],
+      "high": 0.006,
+      "skew": 2,
+      "wedge": 0.85,
+      "n": 5
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       28,
+       80,
+       -49,
+       -34
+      ],
+      "high": 0.0065,
+      "skew": 12,
+      "wedge": 0.95,
+      "n": 5
+     }
+    ]
+   },
+   "build": {
+    "Slim": [
+     0.1,
+     0.2
+    ],
+    "Broad": [
+     0.2,
+     0.25
+    ],
+    "Curvy": [
+     0.5,
+     0.25
+    ],
+    "Belly": [
+     0.4,
+     0.3
+    ]
+   },
+   "height": [
+    0.88,
+    0.95
+   ],
+   "hair": [
+    "regulation",
+    "close",
+    "knot",
+    "crown_knot",
+    "bob",
+    "tail",
+    "curls",
+    "mop"
+   ]
+  },
+  "dravik": {
+   "head": {
+    "width": 0.08,
+    "height": 0.1175,
+    "jaw": 0.98,
+    "square": 3.3,
+    "nose": {
+     "size": 0.0165,
+     "wide": 8,
+     "up": 22
+    },
+    "mouth": {
+     "wide": 14,
+     "smile": -0.2,
+     "lips": 0.0012
+    },
+    "eyes": {
+     "az": 24,
+     "w": 0.0122,
+     "h": 0.0125,
+     "open_up": 22,
+     "slant": 2
+    },
+    "brows": {
+     "thick": 2.4,
+     "arch": 0.4,
+     "tilt": 3,
+     "el": 18.5,
+     "wide": 18
+    },
+    "signs": [
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       42,
+       84,
+       -17,
+       -3
+      ],
+      "high": 0.006,
+      "skew": 4,
+      "wedge": 0.8,
+      "n": 14
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       24,
+       50,
+       -52,
+       -38
+      ],
+      "high": 0.007,
+      "skew": 6,
+      "wedge": 0.9,
+      "n": 9
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       54,
+       81,
+       -42,
+       -26
+      ],
+      "high": 0.007,
+      "skew": 6,
+      "wedge": 0.75,
+      "n": 9
+     }
+    ]
+   },
+   "build": {
+    "Slim": [
+     0.2,
+     0.25
+    ],
+    "Broad": [
+     0.45,
+     0.3
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.1,
+     0.15
+    ]
+   },
+   "height": [
+    0.97,
+    1.04
+   ],
+   "hair": [
+    "regulation",
+    "close",
+    "knot",
+    "tail",
+    "mop",
+    "curls",
+    "receding"
+   ]
+  },
+  "vessa": {
+   "age": "old",
+   "head": {
+    "width": 0.0745,
+    "height": 0.113,
+    "jaw": 0.84,
+    "square": 2.7,
+    "nose": {
+     "size": 0.0165,
+     "wide": 8,
+     "up": 19
+    },
+    "mouth": {
+     "wide": 11.5,
+     "smile": 0.1,
+     "lips": 0.001
+    },
+    "eyes": {
+     "az": 24,
+     "w": 0.0118,
+     "h": 0.0112,
+     "open_up": 20,
+     "slant": -4
+    },
+    "brows": {
+     "thick": 1.2,
+     "arch": 0.6,
+     "tilt": -3,
+     "el": 17.5,
+     "wide": 15
+    },
+    "signs": [
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       43,
+       83,
+       -19,
+       -7
+      ],
+      "high": 0.007,
+      "skew": 3,
+      "wedge": 0.6,
+      "n": 9
+     },
+     {
+      "kind": "dots",
+      "mat": "skin1",
+      "path": [
+       [
+        30,
+        -49
+       ],
+       [
+        44,
+        -43
+       ],
+       [
+        59,
+        -36
+       ],
+       [
+        74,
+        -29
+       ]
+      ],
+      "size": 0.0098,
+      "tall": 0.42
+     }
+    ]
+   },
+   "build": {
+    "Slim": [
+     0.35,
+     0.3
+    ],
+    "Broad": [
+     0.05,
+     0.1
+    ],
+    "Curvy": [
+     0.3,
+     0.25
+    ],
+    "Belly": [
+     0.2,
+     0.25
+    ]
+   },
+   "height": [
+    0.88,
+    0.95
+   ],
+   "hair": [
+    "regulation",
+    "close",
+    "knot",
+    "crown_knot",
+    "bob",
+    "tail"
+   ]
+  },
+  "korm": {
+   "age": "old",
+   "head": {
+    "width": 0.0825,
+    "height": 0.115,
+    "jaw": 1.0,
+    "square": 3.0,
+    "nose": {
+     "size": 0.0195,
+     "wide": 11,
+     "up": 19
+    },
+    "mouth": {
+     "wide": 14.5,
+     "smile": -0.5,
+     "lips": 0.0008
+    },
+    "eyes": {
+     "az": 23,
+     "w": 0.0112,
+     "h": 0.0105,
+     "open_up": 19,
+     "slant": -3
+    },
+    "brows": {
+     "thick": 3.1,
+     "arch": 0.3,
+     "tilt": -3,
+     "el": 17.5,
+     "wide": 17
+    },
+    "signs": [
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       41,
+       84,
+       -21,
+       -4
+      ],
+      "high": 0.009,
+      "skew": 3,
+      "wedge": 0.8,
+      "n": 14
+     },
+     {
+      "kind": "patch",
+      "mat": "skin1",
+      "area": [
+       25,
+       81,
+       -53,
+       -33
+      ],
+      "high": 0.01,
+      "skew": 12,
+      "wedge": 0.8,
+      "n": 14
+     }
+    ]
+   },
+   "build": {
+    "Slim": [
+     0.05,
+     0.1
+    ],
+    "Broad": [
+     0.45,
+     0.3
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.5,
+     0.3
+    ]
+   },
+   "height": [
+    0.93,
+    1.0
+   ],
+   "hair": [
+    "regulation",
+    "close",
+    "receding",
+    "tail"
+   ]
+  }
+ },
+ "hair": {
+  "regulation": {
+   "weight": 3,
+   "hair": {
+    "front": 46,
+    "temple": 42,
+    "thick": 0.009
+   }
+  },
+  "close": {
+   "weight": 2,
+   "hair": {
+    "front": 50,
+    "temple": 46,
+    "side": 8,
+    "nape": -28,
+    "thick": 0.0045
+   }
+  },
+  "knot": {
+   "weight": 2,
+   "hair": {
+    "front": 48,
+    "temple": 44,
+    "thick": 0.0065,
+    "bun": 0.022,
+    "bun_el": -10
+   }
+  },
+  "crown_knot": {
+   "weight": 2,
+   "no_hat": true,
+   "hair": {
+    "front": 47,
+    "temple": 40,
+    "thick": 0.01,
+    "bun": 0.034,
+    "bun_el": 54
+   }
+  },
+  "bob": {
+   "weight": 2,
+   "hair": {
+    "front": 38,
+    "temple": 26,
+    "side": 4,
+    "nape": -48,
+    "thick": 0.017
+   }
+  },
+  "tail": {
+   "weight": 2,
+   "hair": {
+    "front": 48,
+    "temple": 38,
+    "thick": 0.01,
+    "long": 0.15
+   }
+  },
+  "curls": {
+   "weight": 2,
+   "no_hat": true,
+   "hair": {
+    "front": 45,
+    "temple": 34,
+    "nape": -40,
+    "thick": 0.017,
+    "lumps": 0.45,
+    "lump_size": 24
+   }
+  },
+  "mop": {
+   "weight": 2,
+   "hair": {
+    "front": 36,
+    "temple": 28,
+    "side": 8,
+    "nape": -42,
+    "thick": 0.021
+   }
+  },
+  "receding": {
+   "weight": 1,
+   "hair": {
+    "front": 60,
+    "temple": 54,
+    "side": 8,
+    "nape": -36,
+    "thick": 0.006
+   }
+  }
+ },
+ "hair_colors": {
+  "black": [
+   0.018,
+   0.02,
+   0.022
+  ],
+  "slate": [
+   0.055,
+   0.065,
+   0.07
+  ],
+  "ash": [
+   0.13,
+   0.145,
+   0.15
+  ],
+  "brown": [
+   0.05,
+   0.036,
+   0.028
+  ],
+  "dun": [
+   0.125,
+   0.09,
+   0.06
+  ],
+  "grey": [
+   0.285,
+   0.3,
+   0.315
+  ],
+  "white": [
+   0.56,
+   0.58,
+   0.58
+  ]
+ },
+ "old_hair_colors": [
+  "grey",
+  "white"
+ ],
+ "face_extras": {
+  "spectacles": {
+   "chance": 0.18,
+   "slot": "face",
+   "signs": [
+    {
+     "kind": "band",
+     "mat": "dark",
+     "path": [
+      [
+       0,
+       6
+      ],
+      [
+       8,
+       7
+      ],
+      [
+       13,
+       10
+      ],
+      [
+       24,
+       11
+      ],
+      [
+       37,
+       10
+      ],
+      [
+       38,
+       2
+      ],
+      [
+       37,
+       -6
+      ],
+      [
+       24,
+       -7
+      ],
+      [
+       12,
+       -6
+      ],
+      [
+       11,
+       2
+      ],
+      [
+       13,
+       10
+      ]
+     ],
+     "size": 0.0013,
+     "mirror": true,
+     "raise": 3.0
+    },
+    {
+     "kind": "band",
+     "mat": "dark",
+     "path": [
+      [
+       37,
+       5
+      ],
+      [
+       60,
+       4
+      ],
+      [
+       88,
+       2
+      ]
+     ],
+     "size": 0.0013,
+     "mirror": true,
+     "raise": 2.4
+    }
+   ]
+  },
+  "chin_plate": {
+   "chance": 0.3,
+   "slot": "chin",
+   "signs": [
+    {
+     "kind": "patch",
+     "mat": "skin1",
+     "area": [
+      -10,
+      10,
+      -57,
+      -49
+     ],
+     "high": 0.005,
+     "skew": 0,
+     "wedge": 1,
+     "n": 9,
+     "mirror": false
+    }
+   ]
+  },
+  "brow_scar": {
+   "chance": 0.12,
+   "slot": "face",
+   "signs": [
+    {
+     "kind": "band",
+     "mat": "skin2",
+     "path": [
+      [
+       29,
+       33
+      ],
+      [
+       33,
+       24
+      ],
+      [
+       34,
+       15
+      ]
+     ],
+     "size": 0.0011,
+     "mirror": false,
+     "raise": 0.3,
+     "flat": 0.6
+    }
+   ]
+  },
+  "moles": {
+   "chance": 0.2,
+   "slot": "face",
+   "signs": [
+    {
+     "kind": "dots",
+     "mat": "skin2",
+     "path": [
+      [
+       33,
+       -24
+      ],
+      [
+       -29,
+       -15
+      ],
+      [
+       12,
+       34
+      ]
+     ],
+     "size": 0.0017,
+     "tall": 0.45,
+     "mirror": false
+    }
+   ]
+  }
+ },
+ "gear": {
+  "number_1": {
+   "file": "parts/number_1.glb",
+   "bone": "chest",
+   "slot": "number"
+  },
+  "number_2": {
+   "file": "parts/number_2.glb",
+   "bone": "chest",
+   "slot": "number"
+  },
+  "number_3": {
+   "file": "parts/number_3.glb",
+   "bone": "chest",
+   "slot": "number"
+  },
+  "number_4": {
+   "file": "parts/number_4.glb",
+   "bone": "chest",
+   "slot": "number"
+  },
+  "number_5": {
+   "file": "parts/number_5.glb",
+   "bone": "chest",
+   "slot": "number"
+  },
+  "number_6": {
+   "file": "parts/number_6.glb",
+   "bone": "chest",
+   "slot": "number"
+  },
+  "field_case": {
+   "file": "parts/field_case.glb",
+   "bone": "chest",
+   "slot": "back"
+  },
+  "belt_pouches": {
+   "file": "parts/belt_pouches.glb",
+   "bone": "hips",
+   "slot": "belt"
+  },
+  "shoulder_lamp": {
+   "file": "parts/shoulder_lamp.glb",
+   "bone": "chest",
+   "slot": "shoulder"
+  },
+  "tag_reader": {
+   "file": "parts/tag_reader.glb",
+   "bone": "thigh_R",
+   "slot": "thigh"
+  },
+  "sun_hat": {
+   "file": "parts/sun_hat.glb",
+   "bone": "head",
+   "slot": "head",
+   "hides_hair": true,
+   "hair_under": "close"
+  }
+ },
+ "groups": {
+  "crew": {
+   "outfits": {
+    "uniform": 1
+   },
+   "hair": [
+    "regulation",
+    "close",
+    "knot"
+   ]
+  },
+  "away_team": {
+   "outfits": {
+    "field": 1
+   },
+   "hair": [
+    "regulation",
+    "close",
+    "knot"
+   ],
+   "gear": {
+    "number_1": 0.167,
+    "number_2": 0.2,
+    "number_3": 0.25,
+    "number_4": 0.333,
+    "number_5": 0.5,
+    "number_6": 1.0,
+    "field_case": 0.6,
+    "belt_pouches": 0.8,
+    "shoulder_lamp": 0.6,
+    "tag_reader": 0.5,
+    "sun_hat": 0.5
+   }
+  },
+  "civilians": {
+   "outfits": {
+    "porter": 1,
+    "river": 1,
+    "wrap": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,310 @@
+{
+  "how": "Set the base color of the materials Livery and Livery_Trim, and the emission and base color of Drive_Light. Hide the part named Emblem to remove it. linear is for engines that work in linear light (glTF baseColorFactor, Blender); hex is the same paint in sRGB.",
+  "files_are_painted_as": {
+    "slow_and_certain": "compound-interest",
+    "the_scenic_route": "open-horizon",
+    "stubborn_ounce": "oathkeepers-anvil",
+    "kitchen_table": "borrowed-fortune",
+    "nearest_hand": "long-winter",
+    "every_half_hour": "second-memory"
+  },
+  "cultures": {
+    "common-resolve": {
+      "people": "Human",
+      "Livery": {
+        "linear": [
+          0.56,
+          0.6,
+          0.64
+        ],
+        "hex": "#c5cbd1"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.018,
+          0.065,
+          0.23
+        ],
+        "hex": "#244884"
+      },
+      "Drive_Light": {
+        "linear": [
+          0.05,
+          0.25,
+          1
+        ],
+        "hex": "#3f89ff"
+      }
+    },
+    "open-horizon": {
+      "people": "Concord of Harbors",
+      "Livery": {
+        "linear": [
+          0.82,
+          0.7,
+          0.52
+        ],
+        "hex": "#eadabf"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.8,
+          0.33,
+          0.03
+        ],
+        "hex": "#e79b30"
+      },
+      "Drive_Light": {
+        "linear": [
+          1,
+          0.3,
+          0.02
+        ],
+        "hex": "#ff9527"
+      }
+    },
+    "still-reckoning": {
+      "people": "Quiet Order",
+      "Livery": {
+        "linear": [
+          0.17,
+          0.155,
+          0.14
+        ],
+        "hex": "#736e69"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.62,
+          0.46,
+          0.21
+        ],
+        "hex": "#ceb57e"
+      },
+      "Drive_Light": {
+        "linear": [
+          1,
+          0.8,
+          0.5
+        ],
+        "hex": "#ffe7bc"
+      }
+    },
+    "unspoken-answer": {
+      "people": "Veiled Assembly",
+      "Livery": {
+        "linear": [
+          0.105,
+          0.028,
+          0.125
+        ],
+        "hex": "#5b2f63"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.44,
+          0.44,
+          0.5
+        ],
+        "hex": "#b1b1bc"
+      },
+      "Drive_Light": {
+        "linear": [
+          1,
+          0.05,
+          0.35
+        ],
+        "hex": "#ff3fa0"
+      }
+    },
+    "oathkeepers-anvil": {
+      "people": "Hearth-Oath Clans",
+      "Livery": {
+        "linear": [
+          0.58,
+          0.3,
+          0.035
+        ],
+        "hex": "#c89535"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.15,
+          0.014,
+          0.011
+        ],
+        "hex": "#6c1f1b"
+      },
+      "Drive_Light": {
+        "linear": [
+          1,
+          0.13,
+          0.02
+        ],
+        "hex": "#ff6527"
+      }
+    },
+    "borrowed-fortune": {
+      "people": "Loose Tide",
+      "Livery": {
+        "linear": [
+          0.065,
+          0.33,
+          0.32
+        ],
+        "hex": "#489b99"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.66,
+          0.15,
+          0.085
+        ],
+        "hex": "#d46c52"
+      },
+      "Drive_Light": {
+        "linear": [
+          0.02,
+          0.7,
+          1
+        ],
+        "hex": "#27daff"
+      }
+    },
+    "compound-interest": {
+      "people": "Ledger Houses",
+      "Livery": {
+        "linear": [
+          0.21,
+          0.014,
+          0.03
+        ],
+        "hex": "#7e1f30"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.76,
+          0.62,
+          0.41
+        ],
+        "hex": "#e2ceac"
+      },
+      "Drive_Light": {
+        "linear": [
+          1,
+          0.4,
+          0.025
+        ],
+        "hex": "#ffaa2c"
+      }
+    },
+    "long-winter": {
+      "people": "Rimewatch",
+      "Livery": {
+        "linear": [
+          0.8,
+          0.83,
+          0.86
+        ],
+        "hex": "#e7ebef"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.74,
+          0.06,
+          0.045
+        ],
+        "hex": "#df453c"
+      },
+      "Drive_Light": {
+        "linear": [
+          1,
+          0.2,
+          0.19
+        ],
+        "hex": "#ff7c79"
+      }
+    },
+    "standing-order": {
+      "people": "Directorate",
+      "Livery": {
+        "linear": [
+          0.29,
+          0.3,
+          0.275
+        ],
+        "hex": "#93958f"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.64,
+          0.32,
+          0.02
+        ],
+        "hex": "#d19927"
+      },
+      "Drive_Light": {
+        "linear": [
+          0.72,
+          0.9,
+          0.08
+        ],
+        "hex": "#ddf350"
+      }
+    },
+    "lamp-unbroken": {
+      "people": "The Kindled",
+      "Livery": {
+        "linear": [
+          0.5,
+          0.135,
+          0.05
+        ],
+        "hex": "#bc673f"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.035,
+          0.045,
+          0.22
+        ],
+        "hex": "#353c81"
+      },
+      "Drive_Light": {
+        "linear": [
+          1,
+          0.35,
+          0.06
+        ],
+        "hex": "#ffa045"
+      }
+    },
+    "second-memory": {
+      "people": "Palimpsest College",
+      "Livery": {
+        "linear": [
+          0.105,
+          0.2,
+          0.06
+        ],
+        "hex": "#5b7c45"
+      },
+      "Livery_Trim": {
+        "linear": [
+          0.74,
+          0.67,
+          0.5
+        ],
+        "hex": "#dfd6bc"
+      },
+      "Drive_Light": {
+        "linear": [
+          0.5,
+          0.25,
+          1
+        ],
+        "hex": "#bc89ff"
+      }
+    }
+  }
+}

@@ -1,0 +1,459 @@
+{
+ "name": "Meridine Court",
+ "world": "Tarrow",
+ "latitude_deg": 22.06,
+ "longitude_deg": 15.21,
+ "model": "capital.glb",
+ "units": "metres",
+ "tile_size_m": 28000.0,
+ "city_radius_m": 5200.0,
+ "highest_point_m": 289.0,
+ "layout": "grid",
+ "setting": "desert",
+ "axes": "glTF axes: +Y up, north is -Z, east is +X, origin at sea level in the city center. Put the origin on the planet's surface at the latitude and longitude above.",
+ "levels_of_detail": {
+  "LOD0": {
+   "triangles": 111666,
+   "use": "telescope and low orbit"
+  },
+  "LOD1": {
+   "triangles": 11180,
+   "use": "whole city in view"
+  },
+  "LOD2": {
+   "triangles": 2,
+   "use": "distant, flat picture"
+  },
+  "note": "All three sit in the file at once, on top of each other. Show exactly one of the nodes LOD0, LOD1 and LOD2."
+ },
+ "night_lights": {
+  "how": "Every material's emissive channel is the night layer. Multiply it by 0 in daylight and 1 at night, blending through dusk.",
+  "materials": [
+   "meridine_court buildings",
+   "meridine_court flat",
+   "meridine_court ground",
+   "meridine_court ground edge"
+  ],
+  "color_linear": [
+   0.8600000143051147,
+   1.0,
+   0.36000001430511475
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "The Standing Gate",
+   "position": [
+    0.0,
+    25.6,
+    450.0
+   ],
+   "lat": 22.05579,
+   "lon": 15.21,
+   "radius_m": 260.0,
+   "height_m": 420.0,
+   "node": "LOD0_Landmark_the_standing_gate",
+   "about": "Every arrival is processed beneath it."
+  },
+  {
+   "name": "Hall of Record",
+   "position": [
+    0.0,
+    22.9,
+    -450.0
+   ],
+   "lat": 22.06421,
+   "lon": 15.21,
+   "radius_m": 330.0,
+   "height_m": 190.0,
+   "node": "LOD0_Landmark_hall_of_record",
+   "about": "The archive of everything the Directorate has written down."
+  }
+ ],
+ "spaceport": {
+  "name": "Inspection Field",
+  "position": [
+   -5523.5,
+   90.4,
+   -2414.8
+  ],
+  "lat": 22.08257,
+  "lon": 15.15431,
+  "radius_m": 1200.0,
+  "pads": [
+   {
+    "name": "LandingPad_01",
+    "position": [
+     -6076.0,
+     95.4,
+     -1782.1
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 22.07665,
+    "lon": 15.14874
+   },
+   {
+    "name": "LandingPad_02",
+    "position": [
+     -5747.3,
+     95.4,
+     -1852.0
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 22.07731,
+    "lon": 15.15205
+   },
+   {
+    "name": "LandingPad_03",
+    "position": [
+     -5418.7,
+     95.4,
+     -1921.9
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 22.07796,
+    "lon": 15.15536
+   },
+   {
+    "name": "LandingPad_04",
+    "position": [
+     -5090.0,
+     95.4,
+     -1991.7
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 22.07861,
+    "lon": 15.15868
+   },
+   {
+    "name": "LandingPad_05",
+    "position": [
+     -4761.4,
+     95.4,
+     -2061.6
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 22.07926,
+    "lon": 15.16199
+   },
+   {
+    "name": "LandingPad_06",
+    "position": [
+     -6145.8,
+     95.4,
+     -2110.8
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 22.07972,
+    "lon": 15.14803
+   },
+   {
+    "name": "LandingPad_07",
+    "position": [
+     -5817.2,
+     95.4,
+     -2180.7
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 22.08038,
+    "lon": 15.15135
+   },
+   {
+    "name": "LandingPad_08",
+    "position": [
+     -5488.5,
+     95.4,
+     -2250.5
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 22.08103,
+    "lon": 15.15466
+   },
+   {
+    "name": "LandingPad_09",
+    "position": [
+     -5159.9,
+     95.4,
+     -2320.4
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 22.08168,
+    "lon": 15.15797
+   },
+   {
+    "name": "LandingPad_10",
+    "position": [
+     -4831.2,
+     95.4,
+     -2390.2
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 22.08234,
+    "lon": 15.16129
+   },
+   {
+    "name": "LandingPad_11",
+    "position": [
+     -6215.7,
+     95.4,
+     -2439.5
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 22.0828,
+    "lon": 15.14733
+   },
+   {
+    "name": "LandingPad_12",
+    "position": [
+     -5887.0,
+     95.4,
+     -2509.3
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 22.08345,
+    "lon": 15.15064
+   },
+   {
+    "name": "LandingPad_13",
+    "position": [
+     -5558.4,
+     95.4,
+     -2579.2
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 22.0841,
+    "lon": 15.15395
+   },
+   {
+    "name": "LandingPad_14",
+    "position": [
+     -5229.7,
+     95.4,
+     -2649.0
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 22.08475,
+    "lon": 15.15727
+   },
+   {
+    "name": "LandingPad_15",
+    "position": [
+     -4901.1,
+     95.4,
+     -2718.9
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 22.08541,
+    "lon": 15.16058
+   },
+   {
+    "name": "LandingPad_16",
+    "position": [
+     -6285.6,
+     95.4,
+     -2768.1
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 22.08587,
+    "lon": 15.14662
+   }
+  ]
+ },
+ "districts": [
+  {
+   "name": "Registry Quarter",
+   "kind": "civic",
+   "position": [
+    0.0,
+    24.6,
+    -0.0
+   ],
+   "lat": 22.06,
+   "lon": 15.21,
+   "blocks": 293
+  },
+  {
+   "name": "Transit Quarter",
+   "kind": "center",
+   "position": [
+    -3100.0,
+    42.7,
+    1500.0
+   ],
+   "lat": 22.04598,
+   "lon": 15.17874,
+   "blocks": 80
+  },
+  {
+   "name": "First Residence",
+   "kind": "homes",
+   "position": [
+    2900.0,
+    33.8,
+    -1900.0
+   ],
+   "lat": 22.07776,
+   "lon": 15.23924,
+   "blocks": 14
+  },
+  {
+   "name": "Second Residence",
+   "kind": "homes",
+   "position": [
+    -2600.0,
+    40.0,
+    -2400.0
+   ],
+   "lat": 22.08243,
+   "lon": 15.18378,
+   "blocks": 11
+  },
+  {
+   "name": "Works",
+   "kind": "industry",
+   "position": [
+    3400.0,
+    46.8,
+    2400.0
+   ],
+   "lat": 22.03757,
+   "lon": 15.24428,
+   "blocks": 3
+  },
+  {
+   "name": "Quiet Gardens",
+   "kind": "garden",
+   "position": [
+    400.0,
+    65.4,
+    -3600.0
+   ],
+   "lat": 22.09364,
+   "lon": 15.21403,
+   "blocks": 0
+  }
+ ],
+ "parks": [
+  {
+   "name": "Assembly Ground",
+   "position": [
+    0.0,
+    15.2,
+    -1150.0
+   ],
+   "lat": 22.07075,
+   "lon": 15.21,
+   "size_m": [
+    900.0,
+    550.0
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "name": "Town 1",
+   "position": [
+    5703.8,
+    12.7,
+    -8277.7
+   ],
+   "lat": 22.13735,
+   "lon": 15.26751,
+   "radius_m": 381
+  },
+  {
+   "name": "Town 2",
+   "position": [
+    979.7,
+    57.3,
+    7354.7
+   ],
+   "lat": 21.99127,
+   "lon": 15.21988,
+   "radius_m": 581
+  },
+  {
+   "name": "Town 3",
+   "position": [
+    -3271.1,
+    107.9,
+    3636.6
+   ],
+   "lat": 22.02602,
+   "lon": 15.17702,
+   "radius_m": 439
+  },
+  {
+   "name": "Town 4",
+   "position": [
+    -2875.4,
+    180.9,
+    -5008.0
+   ],
+   "lat": 22.1068,
+   "lon": 15.18101,
+   "radius_m": 323
+  },
+  {
+   "name": "Town 5",
+   "position": [
+    -7343.5,
+    196.9,
+    8091.7
+   ],
+   "lat": 21.98438,
+   "lon": 15.13596,
+   "radius_m": 644
+  },
+  {
+   "name": "Town 6",
+   "position": [
+    8686.5,
+    84.9,
+    -3674.6
+   ],
+   "lat": 22.09434,
+   "lon": 15.29759,
+   "radius_m": 621
+  },
+  {
+   "name": "Town 7",
+   "position": [
+    -8178.0,
+    24.6,
+    -8569.4
+   ],
+   "lat": 22.14008,
+   "lon": 15.12754,
+   "radius_m": 557
+  },
+  {
+   "name": "Town 8",
+   "position": [
+    -2813.7,
+    111.1,
+    7134.5
+   ],
+   "lat": 21.99333,
+   "lon": 15.18163,
+   "radius_m": 439
+  }
+ ],
+ "bridges": []
+}

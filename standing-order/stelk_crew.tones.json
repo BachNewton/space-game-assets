@@ -1,0 +1,41 @@
+{
+ "mid": {
+  "face_picture": "stelk_crew_tones/mid.png",
+  "skin_linear": [
+   0.33,
+   0.4,
+   0.35
+  ],
+  "hair_linear": [
+   0.055,
+   0.065,
+   0.07
+  ]
+ },
+ "light": {
+  "face_picture": "stelk_crew_tones/light.png",
+  "skin_linear": [
+   0.45,
+   0.52,
+   0.47
+  ],
+  "hair_linear": [
+   0.12,
+   0.135,
+   0.14
+  ]
+ },
+ "dark": {
+  "face_picture": "stelk_crew_tones/dark.png",
+  "skin_linear": [
+   0.21,
+   0.265,
+   0.23
+  ],
+  "hair_linear": [
+   0.03,
+   0.034,
+   0.038
+  ]
+ }
+}

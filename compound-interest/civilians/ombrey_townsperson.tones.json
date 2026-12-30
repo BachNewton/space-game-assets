@@ -1,0 +1,41 @@
+{
+ "mid": {
+  "face_picture": "ombrey_townsperson_tones/mid.png",
+  "skin_linear": [
+   0.42,
+   0.13,
+   0.15
+  ],
+  "hair_linear": [
+   0.8,
+   0.76,
+   0.68
+  ]
+ },
+ "light": {
+  "face_picture": "ombrey_townsperson_tones/light.png",
+  "skin_linear": [
+   0.55,
+   0.22,
+   0.23
+  ],
+  "hair_linear": [
+   0.86,
+   0.83,
+   0.77
+  ]
+ },
+ "dark": {
+  "face_picture": "ombrey_townsperson_tones/dark.png",
+  "skin_linear": [
+   0.27,
+   0.07,
+   0.09
+  ],
+  "hair_linear": [
+   0.6,
+   0.55,
+   0.48
+  ]
+ }
+}

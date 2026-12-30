@@ -1,0 +1,82 @@
+{
+  "species": "selvane", "name": "selvane", "base": "../selvane_crew.glb",
+  "skin": ["Selvane skin", "resident skin", "townsperson skin", "elder skin"],
+  "build": {"Slim": [0.35, 0.3], "Broad": [0.15, 0.3], "Curvy": [0.3, 0.35], "Belly": [0.12, 0.25]},
+  "height": [0.93, 1.06],
+  "outfits": {
+    "uniform": {"file": "../selvane_crew.glb", "rank_choices": [1, 1, 1, 2, 2, 3],
+      "roles": {
+        "listening": {"weight": 13, "dyes": {"Jacket plum": "deep indigo"}},
+        "running": {"weight": 16, "dyes": {"Jacket plum": "plum"}},
+        "keeping": {"weight": 5, "dyes": {"Jacket plum": "dark rust"}},
+        "mending": {"weight": 2, "dyes": {"Jacket plum": "slate teal"}}}},
+    "resident": {"file": "../civilians/selvane_resident.glb", "dyes": {"resident cloth": ["dusty rose", "moss gray", "smoke blue", "clay"], "resident second cloth": ["oat", "pale lilac", "stone"]}},
+    "townsperson": {"file": "parts/townsperson.glb", "dyes": {"townsperson cloth": ["coat red", "night blue", "pine", "umber"], "townsperson second cloth": ["oat", "stone", "smoke blue"]}},
+    "elder": {"file": "../civilians/selvane_elder.glb", "dyes": {"elder cloth": ["robe violet", "umber", "pine", "charcoal"], "elder second cloth": ["dusty rose", "stone", "clay"]}},
+    "ringwalker": {"file": "parts/ringwalker.glb", "not_hair": ["tail"], "dyes": {"Field cloth": ["rock dusk", "burnt sand", "cold ash", "night plum"], "Field trousers": ["charcoal", "umber"], "Field wraps": ["stone", "clay", "smoke blue"]}}
+  },
+  "dye_colors": {
+    "deep indigo": [0.040, 0.042, 0.135], "plum": [0.105, 0.034, 0.092], "dark rust": [0.150, 0.045, 0.030], "slate teal": [0.040, 0.095, 0.105],
+    "dusty rose": [0.150, 0.098, 0.112], "moss gray": [0.105, 0.115, 0.085], "smoke blue": [0.095, 0.115, 0.155], "clay": [0.190, 0.105, 0.075],
+    "oat": [0.300, 0.265, 0.215], "pale lilac": [0.230, 0.205, 0.270], "stone": [0.190, 0.180, 0.180],
+    "coat red": [0.130, 0.036, 0.050], "night blue": [0.032, 0.045, 0.095], "pine": [0.034, 0.070, 0.058], "umber": [0.080, 0.050, 0.040],
+    "robe violet": [0.066, 0.056, 0.092], "charcoal": [0.034, 0.032, 0.040],
+    "rock dusk": [0.105, 0.075, 0.085], "burnt sand": [0.170, 0.105, 0.080], "cold ash": [0.110, 0.110, 0.125], "night plum": [0.052, 0.034, 0.060]
+  },
+  "faces": {
+    "quill": {"age": "adult", "weight": 1, "build": {"Slim": [0.3, 0.25], "Curvy": [0.65, 0.2], "Broad": [0, 0.05], "Belly": [0.1, 0.2]}, "height": [0.93, 1.0],
+      "head": {"width": 0.0685, "height": 0.119, "jaw": 0.46, "nose": {"size": 0.0122, "wide": 7}, "mouth": {"wide": 10, "lips": 0.0027, "smile": 1.0}, "eyes": {"w": 0.0135, "h": 0.0152, "slant": -6}, "brows": {"thick": 1.0, "arch": 2.0, "tilt": 3},
+        "signs": [{"kind": "patch", "mat": "dark2", "area": [6, 46, -9, 14], "n": 2.5, "mirror": false}]}},
+    "hush": {"age": "adult", "weight": 1, "build": {"Slim": [0, 0.05], "Broad": [0.7, 0.2], "Curvy": [0, 0.05], "Belly": [0.2, 0.25]}, "height": [0.98, 1.06],
+      "head": {"width": 0.0765, "height": 0.116, "jaw": 0.74, "square": 2.5, "nose": {"size": 0.0172, "wide": 10}, "mouth": {"wide": 13, "lips": 0.0013, "smile": 0.6}, "eyes": {"h": 0.0118}, "brows": {"thick": 2.5, "tilt": 3, "arch": 0.5, "el": 18},
+        "signs": [{"kind": "patch", "mat": "dark2", "area": [-52, -8, -14, 12], "n": 3, "mirror": false}]}},
+    "lantern": {"age": "adult", "weight": 1, "build": {"Slim": [0.7, 0.2], "Broad": [0, 0.05], "Curvy": [0, 0.05], "Belly": [0, 0.1]}, "height": [1.0, 1.06],
+      "head": {"width": 0.0675, "height": 0.121, "jaw": 0.55, "nose": {"size": 0.0168, "wide": 7.5, "up": 23}, "mouth": {"wide": 10, "smile": 0.8}, "eyes": {"az": 25, "h": 0.0128}, "brows": {"thick": 1.7, "tilt": 6},
+        "signs": [{"kind": "patch", "mat": "dark2", "area": [10, 56, -4, 20], "n": 2, "mirror": false}]}},
+    "pebble": {"age": "adult", "weight": 1, "build": {"Slim": [0, 0.05], "Broad": [0.1, 0.15], "Curvy": [0.8, 0.2], "Belly": [0.4, 0.3]}, "height": [0.93, 0.98],
+      "head": {"width": 0.0755, "height": 0.109, "jaw": 0.66, "nose": {"size": 0.0115, "wide": 9.5}, "mouth": {"wide": 12, "lips": 0.0029, "smile": 1.8}, "eyes": {"az": 28, "w": 0.0138, "h": 0.0160, "slant": -4}, "brows": {"thick": 1.5, "arch": 2.4, "tilt": 0, "el": 22},
+        "signs": [{"kind": "patch", "mat": "dark2", "area": [-44, -10, -20, 9], "n": 2, "mirror": false}]}},
+    "thorn": {"age": "adult", "weight": 1, "build": {"Slim": [0.5, 0.25], "Broad": [0, 0.05], "Curvy": [0.35, 0.2], "Belly": [0, 0.05]}, "height": [0.97, 1.04],
+      "head": {"width": 0.0700, "height": 0.1195, "jaw": 0.38, "nose": {"size": 0.0152, "wide": 6.5, "up": 21}, "mouth": {"wide": 12, "lips": 0.0021, "smile": 0.5}, "eyes": {"h": 0.0112, "slant": -13}, "brows": {"thick": 1.4, "tilt": 8, "arch": 1.6},
+        "signs": [{"kind": "patch", "mat": "dark2", "area": [4, 38, -7, 24], "n": 1.6, "mirror": false}]}},
+    "ferry": {"age": "adult", "weight": 1, "build": {"Slim": [0.25, 0.25], "Broad": [0.35, 0.25], "Curvy": [0, 0.05], "Belly": [0.3, 0.3]}, "height": [0.95, 1.04],
+      "head": {"width": 0.0735, "height": 0.114, "jaw": 0.57, "nose": {"size": 0.0140, "wide": 10}, "mouth": {"wide": 14.5, "smile": 1.5}, "eyes": {"h": 0.0140, "slant": -5}, "brows": {"thick": 2.1, "tilt": 1, "arch": 1.4},
+        "signs": [{"kind": "patch", "mat": "dark2", "area": [-60, -14, -6, 13], "n": 2.5, "mirror": false}]}},
+    "ember": {"age": "old", "weight": 0.6, "hair": ["cropped", "thin", "low_knot", "high_knot", "tail"], "build": {"Slim": [0.3, 0.3], "Broad": [0, 0.05], "Curvy": [0.4, 0.25], "Belly": [0.35, 0.3]}, "height": [0.93, 0.98],
+      "head": {"width": 0.0695, "height": 0.117, "jaw": 0.50, "nose": {"size": 0.0155, "wide": 8.5}, "mouth": {"wide": 10.5, "lips": 0.0011, "smile": 1.0}, "eyes": {"h": 0.0110, "open_up": 26}, "brows": {"thick": 0.9, "tilt": 0, "arch": 1.4, "el": 17.5},
+        "signs": [{"kind": "patch", "mat": "dark2", "area": [-50, -12, -2, 17], "n": 2, "mirror": false}]}},
+    "gravel": {"age": "old", "weight": 0.6, "hair": ["cropped", "thin", "none"], "build": {"Slim": [0.15, 0.25], "Broad": [0.4, 0.25], "Curvy": [0, 0.05], "Belly": [0.5, 0.3]}, "height": [0.96, 1.03],
+      "head": {"width": 0.0745, "height": 0.1205, "jaw": 0.68, "nose": {"size": 0.0182, "wide": 10.5, "up": 21}, "mouth": {"wide": 12, "lips": 0.0011, "smile": 0.9}, "eyes": {"h": 0.0106, "open_up": 26}, "brows": {"thick": 2.6, "tilt": 0, "arch": 1.0, "el": 17},
+        "signs": [{"kind": "patch", "mat": "dark2", "area": [8, 50, -16, 8], "n": 3.5, "mirror": false}]}}
+  },
+  "hair": {
+    "cropped": {"weight": 1, "hair": {"front": 48, "thick": 0.0065, "nape": -40}},
+    "smooth": {"weight": 1.2, "hair": {"front": 44, "thick": 0.0115, "nape": -46}},
+    "low_knot": {"weight": 1, "no_hat": true, "hair": {"front": 47, "thick": 0.008, "nape": -44, "bun": 0.027, "bun_el": -12}},
+    "high_knot": {"weight": 0.9, "no_hat": true, "hair": {"front": 46, "temple": 36, "thick": 0.007, "nape": -36, "bun": 0.027, "bun_el": 66}},
+    "curls": {"weight": 1, "no_hat": true, "hair": {"front": 44, "temple": 32, "thick": 0.013, "nape": -42, "lumps": 0.9, "lump_size": 24}},
+    "tail": {"weight": 1, "no_hat": true, "hair": {"front": 47, "thick": 0.008, "nape": -44, "long": 0.17}},
+    "thin": {"weight": 0.4, "hair": {"front": 62, "temple": 40, "thick": 0.004, "nape": -40}},
+    "none": {"weight": 0.35, "hair": null}
+  },
+  "hair_colors": {"silver": [0.80, 0.79, 0.82], "steel": [0.36, 0.37, 0.44], "ink": [0.040, 0.036, 0.060], "wine": [0.140, 0.055, 0.095], "slate": [0.12, 0.11, 0.15], "frost": [0.88, 0.88, 0.90], "pewter": [0.52, 0.51, 0.54]},
+  "tone_hair": {"violet": ["silver", "steel", "ink", "frost", "pewter"], "dusk": ["silver", "steel", "wine", "frost", "pewter"], "teal": ["silver", "ink", "slate", "frost", "pewter"], "ash": ["slate", "wine", "ink", "frost", "pewter"]},
+  "old_hair_colors": ["frost", "pewter"],
+  "face_extras": {
+    "age_folds": {"chance": 1.0, "slot": "folds", "faces": ["ember", "gravel"], "signs": [{"kind": "band", "mat": "skin2", "path": [[13, -20], [19, -27], [23, -35]], "size": 0.0010, "raise": 0.1}]},
+    "old_scar": {"chance": 0.12, "slot": "scar", "faces": ["hush", "thorn", "lantern"], "signs": [{"kind": "band", "mat": "skin1", "path": [[-40, -16], [-46, -28], [-44, -38]], "size": 0.0014, "raise": 0.2, "mirror": false}]},
+    "temple_stud": {"chance": 0.22, "slot": "stud", "signs": [{"kind": "dots", "mat": "gold", "path": [[72, 4], [76, -2], [79, -8]], "size": 0.0024, "tall": 0.7, "mirror": false}]}
+  },
+  "gear": {
+    "shade_cap": {"file": "parts/shade_cap.glb", "bone": "head", "slot": "hat", "hides_hair": true, "hair_under": "cropped"},
+    "day_pack": {"file": "parts/day_pack.glb", "bone": "chest", "slot": "back"},
+    "belt_pouches": {"file": "parts/belt_pouches.glb", "bone": "hips", "slot": "belt"},
+    "hooded_lamp": {"file": "parts/hooded_lamp.glb", "bone": "chest", "slot": "shoulder"},
+    "sample_case": {"file": "parts/sample_case.glb", "bone": "thigh_R", "slot": "thigh"}
+  },
+  "groups": {
+    "crew": {"outfits": {"uniform": 1}},
+    "away_team": {"outfits": {"ringwalker": 1}, "hair": ["cropped", "smooth", "low_knot", "high_knot", "curls", "thin", "none"], "gear": {"shade_cap": 0.4, "day_pack": 0.6, "belt_pouches": 0.7, "hooded_lamp": 0.5, "sample_case": 0.45}},
+    "civilians": {"outfits": {"resident": 1, "townsperson": 1, "elder": 0.8}}
+  }
+}

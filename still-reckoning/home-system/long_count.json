@@ -1,0 +1,26 @@
+{
+  "system": "Long Count",
+  "seed": 47,
+  "star": {"name": "Remainder", "mass_sun": 0.75},
+  "home": "Stillmere",
+  "home_temperature_c": [2, 24],
+  "capital": {"name": "Evenfall", "lat": 27, "lon": -34},
+  "settlement": {"where": "highlands", "cities": 11, "towns": 60, "sprawl": 0.35, "brightness": 0.7, "comfort_c": 12, "comfort_range": 14, "light_color": [1.0, 0.80, 0.50]},
+  "bodies": [
+    {"name": "Premise", "kind": "lava", "mass_earth": 0.35, "au": 0.13, "ecc": 0.01, "tidally_locked": true},
+    {"name": "Caveat", "kind": "desert", "mass_earth": 0.8, "au": 0.36, "ecc": 0.03, "greenhouse_k": 45, "day_hours": 210, "tilt_deg": 4,
+     "look": {"clouds": 0.55, "cloud_color": [0.72, 0.66, 0.58], "air": [0.75, 0.62, 0.45], "palette": [[0.10, 0.08, 0.08], [0.16, 0.12, 0.11], [0.24, 0.18, 0.15], [0.33, 0.25, 0.20], [0.42, 0.34, 0.28], [0.60, 0.54, 0.47]]}},
+    {"name": "Stillmere", "kind": "living", "mass_earth": 0.28, "au": 0.60, "ecc": 0.01, "greenhouse_k": 36, "day_hours": 38, "tilt_deg": 7,
+     "look": {"water": 0.17, "clouds": 0.09, "air": [0.62, 0.60, 0.78], "continent_scale": 1.7, "desert_color": [0.36, 0.31, 0.30],
+              "palette": [[0.030, 0.050, 0.080], [0.16, 0.24, 0.26], [0.44, 0.40, 0.35], [0.30, 0.25, 0.26], [0.23, 0.19, 0.23], [0.40, 0.36, 0.38]]},
+     "moons": [{"name": "First Reader", "kind": "rock", "mass_earth": 0.0009, "orbit_km": 74000}, {"name": "Second Reader", "kind": "ice", "mass_earth": 0.0004, "orbit_km": 165000}]},
+    {"name": "Plumb", "kind": "rock", "mass_earth": 0.11, "au": 1.05, "ecc": 0.04, "day_hours": 27},
+    {"name": "Interval", "kind": "gas", "mass_earth": 120, "au": 2.9, "ecc": 0.02, "day_hours": 12, "tilt_deg": 26,
+     "rings": {"inner": 1.30, "outer": 2.45, "opacity": 0.85, "color": [0.80, 0.70, 0.55]},
+     "look": {"bands": [[0.34, 0.30, 0.30], [0.55, 0.48, 0.42], [0.68, 0.60, 0.48], [0.42, 0.36, 0.38]], "band_count": 22, "storms": 0},
+     "moons": [{"name": "Lemma", "kind": "lava", "mass_earth": 0.010, "orbit_km": 330000}, {"name": "Brinewell", "kind": "ocean", "mass_earth": 0.026, "orbit_km": 640000, "tidal_heat_k": 150},
+               {"name": "Quod", "kind": "ice", "mass_earth": 0.012, "orbit_km": 1250000}]},
+    {"name": "Unasked", "kind": "icegiant", "mass_earth": 13, "au": 7.6, "ecc": 0.03, "day_hours": 19, "tilt_deg": 71,
+     "moons": [{"name": "Longhand", "kind": "ice", "mass_earth": 0.002, "orbit_km": 290000}]}
+  ]
+}

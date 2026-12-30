@@ -1,0 +1,1255 @@
+{
+ "species": "oshene",
+ "name": "oshene",
+ "base": "../oshene_crew.glb",
+ "skin": [
+  "Oshene skin"
+ ],
+ "sink": 0.0,
+ "head": {
+  "neck_len": 0.16
+ },
+ "build": {
+  "Slim": [
+   0.35,
+   0.25
+  ],
+  "Broad": [
+   0.1,
+   0.15
+  ],
+  "Curvy": [
+   0.15,
+   0.15
+  ],
+  "Belly": [
+   0.1,
+   0.1
+  ]
+ },
+ "height": [
+  0.93,
+  1.04
+ ],
+ "outfits": {
+  "uniform": {
+   "file": "parts/uniform.glb",
+   "weight": 1,
+   "rank_choices": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    2
+   ],
+   "roles": {
+    "observer": {
+     "weight": 12,
+     "dyes": {
+      "Role cloth": "bone"
+     }
+    },
+    "engineer": {
+     "weight": 8,
+     "dyes": {
+      "Role cloth": "ochre"
+     }
+    },
+    "navigator": {
+     "weight": 6,
+     "dyes": {
+      "Role cloth": "slate"
+     }
+    },
+    "instrument_maker": {
+     "weight": 4,
+     "dyes": {
+      "Role cloth": "clay"
+     }
+    },
+    "physician_gardener": {
+     "weight": 3,
+     "dyes": {
+      "Role cloth": "moss"
+     }
+    },
+    "steward": {
+     "weight": 3,
+     "dyes": {
+      "Role cloth": "plum"
+     }
+    }
+   }
+  },
+  "field": {
+   "file": "parts/field.glb",
+   "weight": 1,
+   "dyes": {
+    "Mantle": [
+     "bone",
+     "ochre",
+     "slate",
+     "clay",
+     "moss"
+    ],
+    "Field canvas": [
+     "umber",
+     "drab",
+     "stone"
+    ]
+   }
+  },
+  "resident": {
+   "file": "parts/resident.glb",
+   "weight": 1,
+   "dyes": {
+    "Moss tunic": [
+     "moss",
+     "slate",
+     "clay",
+     "plum",
+     "drab"
+    ],
+    "Oat knit": [
+     "oat",
+     "bone",
+     "stone"
+    ],
+    "Wide trousers": [
+     "umber",
+     "charcoal",
+     "drab"
+    ],
+    "Rust sash": [
+     "rust",
+     "ochre",
+     "indigo"
+    ]
+   }
+  },
+  "townsperson": {
+   "file": "parts/townsperson.glb",
+   "weight": 1,
+   "dyes": {
+    "Rust coat": [
+     "rust",
+     "indigo",
+     "drab",
+     "ochre",
+     "plum"
+    ],
+    "Sand cloth": [
+     "sand",
+     "bone",
+     "stone"
+    ],
+    "Dark trousers": [
+     "charcoal",
+     "umber",
+     "slate"
+    ]
+   }
+  },
+  "elder": {
+   "file": "parts/elder.glb",
+   "weight": 0.7,
+   "dyes": {
+    "Undyed robe": [
+     "oat",
+     "stone",
+     "clay",
+     "slate"
+    ],
+    "Night-blue shawl": [
+     "indigo",
+     "charcoal",
+     "moss",
+     "plum"
+    ],
+    "Pale trim": [
+     "bone",
+     "sand",
+     "ochre"
+    ]
+   }
+  }
+ },
+ "dye_colors": {
+  "bone": [
+   0.6,
+   0.55,
+   0.45
+  ],
+  "ochre": [
+   0.4,
+   0.265,
+   0.11
+  ],
+  "slate": [
+   0.12,
+   0.148,
+   0.19
+  ],
+  "clay": [
+   0.3,
+   0.165,
+   0.11
+  ],
+  "moss": [
+   0.115,
+   0.135,
+   0.078
+  ],
+  "plum": [
+   0.135,
+   0.076,
+   0.108
+  ],
+  "umber": [
+   0.17,
+   0.11,
+   0.068
+  ],
+  "drab": [
+   0.225,
+   0.2,
+   0.13
+  ],
+  "stone": [
+   0.33,
+   0.31,
+   0.28
+  ],
+  "oat": [
+   0.47,
+   0.405,
+   0.305
+  ],
+  "charcoal": [
+   0.048,
+   0.046,
+   0.05
+  ],
+  "rust": [
+   0.225,
+   0.1,
+   0.06
+  ],
+  "indigo": [
+   0.045,
+   0.056,
+   0.11
+  ],
+  "sand": [
+   0.54,
+   0.42,
+   0.265
+  ]
+ },
+ "faces": {
+  "even": {
+   "age": "adult",
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0.35,
+     0.25
+    ],
+    "Broad": [
+     0.1,
+     0.15
+    ],
+    "Curvy": [
+     0.15,
+     0.15
+    ],
+    "Belly": [
+     0.1,
+     0.1
+    ]
+   },
+   "height": [
+    0.95,
+    1.02
+   ],
+   "head": {
+    "height": 0.15,
+    "signs": [
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        93,
+        -3
+       ]
+      ],
+      "size": 0.0045,
+      "tall": 0.3
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.1985,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2042,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2099,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2156,
+      "size": 0.0016,
+      "mirror": false
+     }
+    ],
+    "width": 0.072,
+    "jaw": 0.6,
+    "mouth": {
+     "wide": 8,
+     "smile": 0.8
+    }
+   }
+  },
+  "broad": {
+   "age": "adult",
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0,
+     0
+    ],
+    "Broad": [
+     0.8,
+     0.2
+    ],
+    "Curvy": [
+     0,
+     0
+    ],
+    "Belly": [
+     0.2,
+     0.2
+    ]
+   },
+   "height": [
+    0.96,
+    1.03
+   ],
+   "head": {
+    "height": 0.143,
+    "signs": [
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        93,
+        -3
+       ]
+      ],
+      "size": 0.0045,
+      "tall": 0.3
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.1894,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.1951,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2008,
+      "size": 0.0016,
+      "mirror": false
+     }
+    ],
+    "width": 0.08,
+    "jaw": 0.8,
+    "square": 2.55,
+    "nose": {
+     "size": 0.0105,
+     "wide": 10
+    },
+    "mouth": {
+     "el": -29,
+     "wide": 11.5,
+     "smile": 0.3,
+     "lips": 0.0016
+    },
+    "eyes": {
+     "az": 29,
+     "w": 0.012,
+     "h": 0.0165,
+     "open_up": 34
+    }
+   }
+  },
+  "narrow": {
+   "age": "adult",
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0.75,
+     0.2
+    ],
+    "Broad": [
+     0,
+     0
+    ],
+    "Curvy": [
+     0.1,
+     0.1
+    ],
+    "Belly": [
+     0.05,
+     0.05
+    ]
+   },
+   "height": [
+    0.99,
+    1.04
+   ],
+   "head": {
+    "height": 0.16,
+    "signs": [
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        93,
+        -3
+       ]
+      ],
+      "size": 0.0045,
+      "tall": 0.3
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2115,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2172,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2229,
+      "size": 0.0016,
+      "mirror": false
+     }
+    ],
+    "width": 0.065,
+    "jaw": 0.47,
+    "square": 2.1,
+    "nose": {
+     "size": 0.0095,
+     "wide": 6.5,
+     "up": 11
+    },
+    "mouth": {
+     "el": -29,
+     "wide": 6.4,
+     "smile": 0.2,
+     "lips": 0.0012
+    },
+    "eyes": {
+     "az": 25,
+     "w": 0.0118,
+     "h": 0.0165,
+     "slant": 7,
+     "open_up": 32
+    }
+   }
+  },
+  "young": {
+   "age": "young",
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0.25,
+     0.2
+    ],
+    "Broad": [
+     0,
+     0
+    ],
+    "Curvy": [
+     0.85,
+     0.15
+    ],
+    "Belly": [
+     0.05,
+     0.1
+    ]
+   },
+   "height": [
+    0.93,
+    0.99
+   ],
+   "head": {
+    "height": 0.143,
+    "signs": [
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        93,
+        -3
+       ]
+      ],
+      "size": 0.0045,
+      "tall": 0.3
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.1894,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.1951,
+      "size": 0.0016,
+      "mirror": false
+     }
+    ],
+    "width": 0.0755,
+    "jaw": 0.58,
+    "nose": {
+     "size": 0.0065,
+     "wide": 7.5
+    },
+    "mouth": {
+     "el": -27,
+     "wide": 8.6,
+     "smile": 2.8,
+     "lips": 0.0021
+    },
+    "eyes": {
+     "az": 28,
+     "w": 0.0145,
+     "h": 0.0225,
+     "open_up": 46
+    }
+   }
+  },
+  "watcher": {
+   "age": "adult",
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0.35,
+     0.25
+    ],
+    "Broad": [
+     0.1,
+     0.15
+    ],
+    "Curvy": [
+     0.15,
+     0.15
+    ],
+    "Belly": [
+     0.1,
+     0.1
+    ]
+   },
+   "height": [
+    0.95,
+    1.02
+   ],
+   "head": {
+    "height": 0.153,
+    "signs": [
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        93,
+        -3
+       ]
+      ],
+      "size": 0.0045,
+      "tall": 0.3
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2024,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2081,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2138,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2195,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2252,
+      "size": 0.0016,
+      "mirror": false
+     }
+    ],
+    "width": 0.074,
+    "jaw": 0.7,
+    "square": 2.35,
+    "nose": {
+     "size": 0.011,
+     "wide": 8,
+     "up": 12
+    },
+    "mouth": {
+     "el": -30,
+     "wide": 9.6,
+     "smile": -1.2,
+     "lips": 0.0011
+    },
+    "eyes": {
+     "az": 30,
+     "w": 0.0135,
+     "h": 0.0165,
+     "open_up": 19,
+     "open_down": 40
+    }
+   }
+  },
+  "bright": {
+   "age": "adult",
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0.25,
+     0.2
+    ],
+    "Broad": [
+     0,
+     0
+    ],
+    "Curvy": [
+     0.85,
+     0.15
+    ],
+    "Belly": [
+     0.05,
+     0.1
+    ]
+   },
+   "height": [
+    0.94,
+    1.0
+   ],
+   "head": {
+    "height": 0.152,
+    "signs": [
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        93,
+        -3
+       ]
+      ],
+      "size": 0.0045,
+      "tall": 0.3
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2011,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2068,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2125,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2182,
+      "size": 0.0016,
+      "mirror": false
+     }
+    ],
+    "width": 0.069,
+    "jaw": 0.52,
+    "nose": {
+     "size": 0.0075,
+     "wide": 7
+    },
+    "mouth": {
+     "el": -28,
+     "wide": 7.8,
+     "smile": 1.8,
+     "lips": 0.003
+    },
+    "eyes": {
+     "az": 27,
+     "w": 0.014,
+     "h": 0.0185,
+     "slant": -9,
+     "open_up": 36
+    }
+   }
+  },
+  "old_keeper": {
+   "age": "old",
+   "weight": 0.7,
+   "build": {
+    "Slim": [
+     0.75,
+     0.2
+    ],
+    "Broad": [
+     0,
+     0
+    ],
+    "Curvy": [
+     0.1,
+     0.1
+    ],
+    "Belly": [
+     0.05,
+     0.05
+    ]
+   },
+   "height": [
+    0.94,
+    1.0
+   ],
+   "head": {
+    "height": 0.158,
+    "signs": [
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        93,
+        -3
+       ]
+      ],
+      "size": 0.0045,
+      "tall": 0.3
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2089,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2146,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2203,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.226,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2317,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2374,
+      "size": 0.0016,
+      "mirror": false
+     }
+    ],
+    "width": 0.068,
+    "jaw": 0.5,
+    "crown": 0.9,
+    "nose": {
+     "size": 0.011,
+     "wide": 7,
+     "up": 13
+    },
+    "mouth": {
+     "el": -31,
+     "wide": 9,
+     "smile": -0.3,
+     "lips": 0.0008
+    },
+    "eyes": {
+     "az": 26,
+     "w": 0.0125,
+     "h": 0.0165,
+     "open_up": 16,
+     "open_down": 36,
+     "slant": -4
+    }
+   }
+  },
+  "old_warm": {
+   "age": "old",
+   "weight": 0.7,
+   "build": {
+    "Slim": [
+     0,
+     0
+    ],
+    "Broad": [
+     0.35,
+     0.2
+    ],
+    "Curvy": [
+     0.25,
+     0.2
+    ],
+    "Belly": [
+     0.8,
+     0.2
+    ]
+   },
+   "height": [
+    0.93,
+    0.98
+   ],
+   "head": {
+    "height": 0.145,
+    "signs": [
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        93,
+        -3
+       ]
+      ],
+      "size": 0.0045,
+      "tall": 0.3
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.192,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.1977,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2034,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2091,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2148,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2205,
+      "size": 0.0016,
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "mat": "gold",
+      "z": 0.2262,
+      "size": 0.0016,
+      "mirror": false
+     }
+    ],
+    "width": 0.0785,
+    "jaw": 0.74,
+    "square": 2.4,
+    "nose": {
+     "size": 0.0105,
+     "wide": 10.5
+    },
+    "mouth": {
+     "el": -29,
+     "wide": 11,
+     "smile": 3.0,
+     "lips": 0.0013
+    },
+    "eyes": {
+     "az": 28,
+     "w": 0.013,
+     "h": 0.0155,
+     "open_up": 24,
+     "open_down": 34,
+     "slant": -6
+    }
+   }
+  }
+ },
+ "hair": {
+  "bare": {
+   "weight": 3.2,
+   "hair": null
+  },
+  "close_cap": {
+   "weight": 1,
+   "hair": {
+    "thick": 0.005,
+    "front": 24,
+    "temple": 14,
+    "side": 4,
+    "nape": -30
+   }
+  },
+  "crown_cap": {
+   "weight": 1,
+   "hair": {
+    "thick": 0.0055,
+    "front": 54,
+    "temple": 46,
+    "side": 10,
+    "nape": 14
+   }
+  },
+  "quilted_cap": {
+   "weight": 0.9,
+   "hair": {
+    "thick": 0.0062,
+    "front": 34,
+    "temple": 22,
+    "side": 6,
+    "nape": -18,
+    "lumps": 0.42,
+    "lump_size": 20
+   }
+  },
+  "knotted_wrap": {
+   "weight": 0.9,
+   "hair": {
+    "thick": 0.0062,
+    "front": 30,
+    "temple": 26,
+    "side": 4,
+    "nape": -22,
+    "bun": 0.019,
+    "bun_el": -6
+   }
+  },
+  "tailed_wrap": {
+   "weight": 0.9,
+   "hair": {
+    "thick": 0.0058,
+    "front": 40,
+    "temple": 20,
+    "side": 4,
+    "nape": -26,
+    "long": 0.115
+   }
+  },
+  "sloped_wrap": {
+   "weight": 0.8,
+   "hair": {
+    "thick": 0.0068,
+    "front": 17,
+    "temple": 30,
+    "side": 12,
+    "nape": -34
+   }
+  }
+ },
+ "hair_colors": {
+  "bone": [
+   0.56,
+   0.5,
+   0.41
+  ],
+  "charcoal": [
+   0.05,
+   0.048,
+   0.053
+  ],
+  "slate": [
+   0.095,
+   0.125,
+   0.18
+  ],
+  "rust": [
+   0.235,
+   0.092,
+   0.05
+  ],
+  "moss": [
+   0.11,
+   0.13,
+   0.07
+  ],
+  "plum": [
+   0.13,
+   0.072,
+   0.105
+  ]
+ },
+ "face_extras": {
+  "flecks": {
+   "chance": 0.3,
+   "slot": "skin",
+   "signs": [
+    {
+     "kind": "dots",
+     "mat": "skin2",
+     "path": [
+      [
+       48,
+       -13
+      ],
+      [
+       -57,
+       -9
+      ]
+     ],
+     "size": 0.0034,
+     "tall": 0.16,
+     "mirror": false
+    },
+    {
+     "kind": "dots",
+     "mat": "skin2",
+     "path": [
+      [
+       59,
+       -8
+      ],
+      [
+       -46,
+       -16
+      ],
+      [
+       -66,
+       -15
+      ]
+     ],
+     "size": 0.0023,
+     "tall": 0.16,
+     "mirror": false
+    }
+   ]
+  },
+  "cheek_shade": {
+   "chance": 0.22,
+   "slot": "skin",
+   "signs": [
+    {
+     "kind": "patch",
+     "mat": "skin2",
+     "area": [
+      44,
+      72,
+      -25,
+      -13
+     ],
+     "n": 2.2,
+     "mirror": false
+    }
+   ]
+  },
+  "scar": {
+   "chance": 0.12,
+   "slot": "scar",
+   "signs": [
+    {
+     "kind": "band",
+     "mat": "skin2",
+     "path": [
+      [
+       39,
+       -14
+      ],
+      [
+       44,
+       -22
+      ],
+      [
+       45,
+       -31
+      ]
+     ],
+     "size": 0.0013,
+     "taper": 0.6,
+     "mirror": false
+    }
+   ]
+  }
+ },
+ "gear": {
+  "field_pack": {
+   "file": "parts/field_pack.glb",
+   "bone": "chest",
+   "slot": "back",
+   "not_with": [
+    "uniform",
+    "resident",
+    "townsperson",
+    "elder"
+   ]
+  },
+  "belt_kit": {
+   "file": "parts/belt_kit.glb",
+   "bone": "hips",
+   "slot": "belt",
+   "not_with": [
+    "uniform",
+    "resident",
+    "townsperson",
+    "elder"
+   ]
+  },
+  "chest_lamp": {
+   "file": "parts/chest_lamp.glb",
+   "bone": "chest",
+   "slot": "chest",
+   "not_with": [
+    "uniform",
+    "resident",
+    "townsperson",
+    "elder"
+   ]
+  },
+  "sun_brim": {
+   "file": "parts/sun_brim.glb",
+   "bone": "head",
+   "slot": "head",
+   "hides_hair": true
+  },
+  "sun_slits": {
+   "file": "parts/sun_slits.glb",
+   "bone": "head",
+   "slot": "head",
+   "hides_hair": true
+  }
+ },
+ "groups": {
+  "crew": {
+   "outfits": {
+    "uniform": 1
+   }
+  },
+  "away_team": {
+   "outfits": {
+    "field": 1
+   },
+   "gear": {
+    "belt_kit": 0.85,
+    "field_pack": 0.6,
+    "chest_lamp": 0.65,
+    "sun_brim": 0.45,
+    "sun_slits": 0.45
+   }
+  },
+  "civilians": {
+   "outfits": {
+    "resident": 1,
+    "townsperson": 1,
+    "elder": 0.7
+   },
+   "gear": {
+    "sun_brim": 0.12
+   }
+  }
+ }
+}

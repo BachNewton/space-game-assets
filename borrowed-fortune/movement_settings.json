@@ -1,0 +1,5 @@
+{
+  "stride": 1.08, "cadence": 0.94, "run_stride": 1.1, "bounce": 1.25, "sway": 1.35, "hip_turn": 1.2, "arm_swing": 1.25,
+  "toe_out": 11, "foot_lift": 1.1, "elbow": 20, "energy": 1.25, "gesture": "broad", "gesture_size": 1.15, "finger_curl": 24,
+  "clips": {"Run": {"stoop": 8, "bounce": 1.1}, "Aim": {"energy": 0.8}}
+}

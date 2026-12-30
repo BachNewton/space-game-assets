@@ -1,0 +1,393 @@
+{
+ "system": "Ember Reach",
+ "star": {
+  "name": "Ember",
+  "mass_kg": 1.3923e+30,
+  "radius_km": 522998.4904744367,
+  "luminosity_sun": 0.24009999999999995,
+  "temperature_k": 4659.9917350818,
+  "class": "K",
+  "habitable_zone_au": [
+   0.4654999999999999,
+   0.8182999999999998
+  ],
+  "lifetime_gyr": 29.154518950437325,
+  "model": "bodies/ember.glb"
+ },
+ "planets": [
+  {
+   "name": "Cairn",
+   "kind": "rock",
+   "orbits": "Ember",
+   "mass_kg": 6.5692e+23,
+   "radius_km": 3285.6811077364773,
+   "gravity_g": 0.4135776622790053,
+   "density_kg_m3": 4421.87060907618,
+   "escape_velocity_km_s": 5.167940755561395,
+   "mean_temperature_c": 129.1834014495659,
+   "orbit": {
+    "semi_major_axis_km": 31416000.0,
+    "eccentricity": 0.05,
+    "inclination_deg": 1.48,
+    "ascending_node_deg": 271.3,
+    "periapsis_deg": 167.5,
+    "mean_anomaly_deg": 37.3,
+    "period_days": 42.008081038908124
+   },
+   "tidally_locked": true,
+   "day_hours": 1008.193944933795,
+   "axial_tilt_deg": 1,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/cairn.glb"
+  },
+  {
+   "name": "Drywell",
+   "kind": "desert",
+   "orbits": "Ember",
+   "mass_kg": 3.2846000000000003e+24,
+   "radius_km": 5324.960761881905,
+   "gravity_g": 0.7873087457623338,
+   "density_kg_m3": 5194.012981305038,
+   "escape_velocity_km_s": 9.077307084777923,
+   "mean_temperature_c": 40.368244899076956,
+   "orbit": {
+    "semi_major_axis_km": 59840000.0,
+    "eccentricity": 0.03,
+    "inclination_deg": 1.93,
+    "ascending_node_deg": 115.5,
+    "periapsis_deg": 72.1,
+    "mean_anomaly_deg": 308.8,
+    "period_days": 110.43162889260287
+   },
+   "tidally_locked": false,
+   "day_hours": 44,
+   "axial_tilt_deg": 12,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/drywell.glb"
+  },
+  {
+   "name": "Old Warden",
+   "kind": "gas",
+   "orbits": "Ember",
+   "mass_kg": 1.55272e+27,
+   "radius_km": 69378.93064062535,
+   "gravity_g": 2.1924684618401615,
+   "density_kg_m3": 1110.146055263577,
+   "escape_velocity_km_s": 54.67726242524539,
+   "mean_temperature_c": -76.69448280288486,
+   "orbit": {
+    "semi_major_axis_km": 119680000.0,
+    "eccentricity": 0.01,
+    "inclination_deg": 1.03,
+    "ascending_node_deg": 64.5,
+    "periapsis_deg": 270.2,
+    "mean_anomaly_deg": 285.5,
+    "period_days": 312.17416018399354
+   },
+   "tidally_locked": false,
+   "day_hours": 13,
+   "axial_tilt_deg": 4,
+   "rings": null,
+   "moons": [
+    {
+     "name": "Kettle",
+     "kind": "lava",
+     "orbits": "Old Warden",
+     "mass_kg": 1.0749599999999999e+23,
+     "radius_km": 1908.9271578917483,
+     "gravity_g": 0.20049751858748066,
+     "density_kg_m3": 3689.725114244997,
+     "escape_velocity_km_s": 2.74268204435123,
+     "mean_temperature_c": 359.14456380159334,
+     "orbit": {
+      "semi_major_axis_km": 420000.0,
+      "eccentricity": 0.004,
+      "inclination_deg": 1.11,
+      "ascending_node_deg": 295.8,
+      "periapsis_deg": 219.9,
+      "mean_anomaly_deg": 156.1,
+      "period_days": 1.944398843339
+     },
+     "tidally_locked": true,
+     "day_hours": 46.665572240136,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/kettle.glb"
+    },
+    {
+     "name": "Hallinhold",
+     "kind": "ice",
+     "orbits": "Old Warden",
+     "mass_kg": 2.0304800000000002e+24,
+     "radius_km": 5439.178199568178,
+     "gravity_g": 0.46647411798752764,
+     "density_kg_m3": 3012.7884071021485,
+     "escape_velocity_km_s": 7.061658377648069,
+     "mean_temperature_c": -28.061650816748568,
+     "orbit": {
+      "semi_major_axis_km": 900000.0,
+      "eccentricity": 0.008,
+      "inclination_deg": 0.62,
+      "ascending_node_deg": 257.2,
+      "periapsis_deg": 324.8,
+      "mean_anomaly_deg": 69.7,
+      "period_days": 6.09545934646344
+     },
+     "tidally_locked": true,
+     "day_hours": 146.29102431512257,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/hallinhold.glb"
+    },
+    {
+     "name": "Stray",
+     "kind": "rock",
+     "orbits": "Old Warden",
+     "mass_kg": 3.5832e+22,
+     "radius_km": 1372.9444954307453,
+     "gravity_g": 0.12919940099556332,
+     "density_kg_m3": 3305.8404305947274,
+     "escape_velocity_km_s": 1.8671664025771972,
+     "mean_temperature_c": -67.01547219226202,
+     "orbit": {
+      "semi_major_axis_km": 1900000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 1.22,
+      "ascending_node_deg": 22.1,
+      "periapsis_deg": 198.4,
+      "mean_anomaly_deg": 40.5,
+      "period_days": 18.709054564720866
+     },
+     "tidally_locked": true,
+     "day_hours": 449.0173095533008,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/stray.glb"
+    }
+   ],
+   "model": "bodies/old_warden.glb"
+  },
+  {
+   "name": "Palisade",
+   "kind": "icegiant",
+   "orbits": "Ember",
+   "mass_kg": 1.13468e+26,
+   "radius_km": 27310.971488872732,
+   "gravity_g": 1.033938038742329,
+   "density_kg_m3": 1329.9390294767343,
+   "escape_velocity_km_s": 23.55820057813754,
+   "mean_temperature_c": -179.16760695320093,
+   "orbit": {
+    "semi_major_axis_km": 538560000.0,
+    "eccentricity": 0.02,
+    "inclination_deg": 1.51,
+    "ascending_node_deg": 343.5,
+    "periapsis_deg": 340.2,
+    "mean_anomaly_deg": 259.5,
+    "period_days": 2981.5360067826605
+   },
+   "tidally_locked": false,
+   "day_hours": 16,
+   "axial_tilt_deg": 27,
+   "rings": {
+    "inner": 1.4,
+    "outer": 2.6,
+    "opacity": 0.75,
+    "color": [
+     0.86,
+     0.8,
+     0.74
+    ]
+   },
+   "moons": [
+    {
+     "name": "Lastlight",
+     "kind": "ice",
+     "orbits": "Palisade",
+     "mass_kg": 5.3747999999999995e+22,
+     "radius_km": 1829.6261769911432,
+     "gravity_g": 0.10912719422122628,
+     "density_kg_m3": 2095.2941033969505,
+     "escape_velocity_km_s": 1.9809520401596266,
+     "mean_temperature_c": -188.9959314169153,
+     "orbit": {
+      "semi_major_axis_km": 520000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 1.46,
+      "ascending_node_deg": 250.9,
+      "periapsis_deg": 197.6,
+      "mean_anomaly_deg": 104.8,
+      "period_days": 9.906916562206
+     },
+     "tidally_locked": true,
+     "day_hours": 237.765997492944,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/lastlight.glb"
+    },
+    {
+     "name": "Tarn",
+     "kind": "ocean",
+     "orbits": "Palisade",
+     "mass_kg": 1.7916e+23,
+     "radius_km": 2625.584433027167,
+     "gravity_g": 0.17663814175878795,
+     "density_kg_m3": 2363.3762413652444,
+     "escape_velocity_km_s": 3.019127972984984,
+     "mean_temperature_c": 11.496620894342755,
+     "orbit": {
+      "semi_major_axis_km": 980000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 0.85,
+      "ascending_node_deg": 324.9,
+      "periapsis_deg": 358.0,
+      "mean_anomaly_deg": 306.4,
+      "period_days": 25.61726993668048
+     },
+     "tidally_locked": true,
+     "day_hours": 614.8144784803314,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/tarn.glb"
+    }
+   ],
+   "model": "bodies/palisade.glb"
+  },
+  {
+   "name": "Far Post",
+   "kind": "ice",
+   "orbits": "Ember",
+   "mass_kg": 2.3888000000000003e+23,
+   "radius_km": 2862.250301479891,
+   "gravity_g": 0.19818007202832738,
+   "density_kg_m3": 2432.3537615328337,
+   "escape_velocity_km_s": 3.3389512623739455,
+   "mean_temperature_c": -221.34584843631944,
+   "orbit": {
+    "semi_major_axis_km": 1421200000.0,
+    "eccentricity": 0.06,
+    "inclination_deg": 1.34,
+    "ascending_node_deg": 163.0,
+    "periapsis_deg": 233.5,
+    "mean_anomaly_deg": 311.4,
+    "period_days": 12781.722195020197
+   },
+   "tidally_locked": false,
+   "day_hours": 90,
+   "axial_tilt_deg": 31,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/far_post.glb"
+  }
+ ],
+ "home": "Hallinhold",
+ "how_to_use": "Distances in km, angles in degrees, times in days. Inclinations of planets are to the system plane, of moons to the planet's equator. Mean anomaly is at time zero and grows by 360 degrees every period. Scale sizes and distances separately if travel needs to feel shorter.",
+ "orbit_drift": 0.015654799253721485,
+ "cities": [
+  {
+   "name": "First Hearth",
+   "capital": true,
+   "relative_size": 1.35,
+   "lat": 11.51,
+   "lon": 41.4
+  },
+  {
+   "name": "City 001",
+   "capital": false,
+   "relative_size": 0.553,
+   "lat": 6.59,
+   "lon": -157.06
+  },
+  {
+   "name": "City 002",
+   "capital": false,
+   "relative_size": 0.452,
+   "lat": 4.13,
+   "lon": 98.0
+  },
+  {
+   "name": "City 003",
+   "capital": false,
+   "relative_size": 0.388,
+   "lat": 0.97,
+   "lon": -18.9
+  },
+  {
+   "name": "City 004",
+   "capital": false,
+   "relative_size": 0.344,
+   "lat": -53.53,
+   "lon": -161.98
+  },
+  {
+   "name": "City 005",
+   "capital": false,
+   "relative_size": 0.31,
+   "lat": 2.72,
+   "lon": 132.1
+  },
+  {
+   "name": "City 006",
+   "capital": false,
+   "relative_size": 0.284,
+   "lat": 43.15,
+   "lon": 167.61
+  },
+  {
+   "name": "City 007",
+   "capital": false,
+   "relative_size": 0.263,
+   "lat": -6.94,
+   "lon": 31.2
+  },
+  {
+   "name": "City 008",
+   "capital": false,
+   "relative_size": 0.246,
+   "lat": -48.25,
+   "lon": 35.6
+  },
+  {
+   "name": "City 009",
+   "capital": false,
+   "relative_size": 0.231,
+   "lat": -17.14,
+   "lon": 76.38
+  },
+  {
+   "name": "City 010",
+   "capital": false,
+   "relative_size": 0.219,
+   "lat": 38.06,
+   "lon": 15.91
+  },
+  {
+   "name": "City 011",
+   "capital": false,
+   "relative_size": 0.208,
+   "lat": 29.62,
+   "lon": 1.67
+  },
+  {
+   "name": "City 012",
+   "capital": false,
+   "relative_size": 0.198,
+   "lat": -1.85,
+   "lon": -6.24
+  },
+  {
+   "name": "City 013",
+   "capital": false,
+   "relative_size": 0.19,
+   "lat": -28.39,
+   "lon": -50.89
+  }
+ ]
+}

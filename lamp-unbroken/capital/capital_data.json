@@ -1,0 +1,691 @@
+{
+ "name": "Tableside",
+ "world": "Mendhome",
+ "latitude_deg": 29.09,
+ "longitude_deg": 31.73,
+ "model": "capital.glb",
+ "units": "metres",
+ "tile_size_m": 28000.0,
+ "city_radius_m": 4600.0,
+ "highest_point_m": 132.9,
+ "layout": "rings",
+ "setting": "lakes",
+ "axes": "glTF axes: +Y up, north is -Z, east is +X, origin at sea level in the city center. Put the origin on the planet's surface at the latitude and longitude above.",
+ "levels_of_detail": {
+  "LOD0": {
+   "triangles": 333248,
+   "use": "telescope and low orbit"
+  },
+  "LOD1": {
+   "triangles": 20142,
+   "use": "whole city in view"
+  },
+  "LOD2": {
+   "triangles": 2,
+   "use": "distant, flat picture"
+  },
+  "note": "All three sit in the file at once, on top of each other. Show exactly one of the nodes LOD0, LOD1 and LOD2."
+ },
+ "night_lights": {
+  "how": "Every material's emissive channel is the night layer. Multiply it by 0 in daylight and 1 at night, blending through dusk.",
+  "materials": [
+   "tableside buildings",
+   "tableside flat",
+   "tableside ground",
+   "tableside ground edge"
+  ],
+  "color_linear": [
+   1.0,
+   0.5600000023841858,
+   0.23999999463558197
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "The Long Table",
+   "position": [
+    0.0,
+    5.0,
+    -250.0
+   ],
+   "lat": 29.09234,
+   "lon": 31.73,
+   "radius_m": 430.0,
+   "height_m": 120.0,
+   "node": "LOD0_Landmark_the_long_table",
+   "about": "An open hall 800 m long under seven curved bands. The whole city can sit down together."
+  },
+  {
+   "name": "The Mended Bridge",
+   "position": [
+    1310.0,
+    10.4,
+    1470.0
+   ],
+   "lat": 29.07626,
+   "lon": 31.74401,
+   "radius_m": 70.0,
+   "height_m": 95.0,
+   "node": "LOD0_Landmark_the_mended_bridge",
+   "about": "Broken by the Directorate, joined again with a golden middle span that was never painted over."
+  },
+  {
+   "name": "The Unlit Garden",
+   "position": [
+    2300.0,
+    15.9,
+    -1700.0
+   ],
+   "lat": 29.10589,
+   "lon": 31.7546,
+   "radius_m": 190.0,
+   "height_m": 34.0,
+   "node": "LOD0_Landmark_the_unlit_garden",
+   "about": "Where the occupier's garrison stood. Dark on purpose: no lamps are ever placed here."
+  }
+ ],
+ "spaceport": {
+  "name": "Homecoming Field",
+  "position": [
+   -8600.0,
+   74.7,
+   -5400.0
+  ],
+  "lat": 29.14046,
+  "lon": 31.63803,
+  "radius_m": 1200.0,
+  "pads": [
+   {
+    "name": "LandingPad_01",
+    "position": [
+     -8708.8,
+     79.7,
+     -4568.6
+    ],
+    "radius_m": 90.0,
+    "occupied": true,
+    "lat": 29.13269,
+    "lon": 31.63687
+   },
+   {
+    "name": "LandingPad_02",
+    "position": [
+     -9219.5,
+     79.7,
+     -4835.0
+    ],
+    "radius_m": 90.0,
+    "occupied": true,
+    "lat": 29.13518,
+    "lon": 31.63141
+   },
+   {
+    "name": "LandingPad_03",
+    "position": [
+     -8604.8,
+     79.7,
+     -4768.1
+    ],
+    "radius_m": 90.0,
+    "occupied": true,
+    "lat": 29.13456,
+    "lon": 31.63798
+   },
+   {
+    "name": "LandingPad_04",
+    "position": [
+     -9115.5,
+     79.7,
+     -5034.5
+    ],
+    "radius_m": 90.0,
+    "occupied": true,
+    "lat": 29.13705,
+    "lon": 31.63252
+   },
+   {
+    "name": "LandingPad_05",
+    "position": [
+     -8500.7,
+     79.7,
+     -4967.6
+    ],
+    "radius_m": 90.0,
+    "occupied": true,
+    "lat": 29.13642,
+    "lon": 31.6391
+   },
+   {
+    "name": "LandingPad_06",
+    "position": [
+     -9011.4,
+     79.7,
+     -5233.9
+    ],
+    "radius_m": 90.0,
+    "occupied": true,
+    "lat": 29.13891,
+    "lon": 31.63363
+   },
+   {
+    "name": "LandingPad_07",
+    "position": [
+     -8396.7,
+     79.7,
+     -5167.1
+    ],
+    "radius_m": 90.0,
+    "occupied": false,
+    "lat": 29.13829,
+    "lon": 31.64021
+   },
+   {
+    "name": "LandingPad_08",
+    "position": [
+     -8907.4,
+     79.7,
+     -5433.4
+    ],
+    "radius_m": 90.0,
+    "occupied": true,
+    "lat": 29.14077,
+    "lon": 31.63475
+   },
+   {
+    "name": "LandingPad_09",
+    "position": [
+     -8292.6,
+     79.7,
+     -5366.6
+    ],
+    "radius_m": 90.0,
+    "occupied": false,
+    "lat": 29.14015,
+    "lon": 31.64132
+   },
+   {
+    "name": "LandingPad_10",
+    "position": [
+     -8803.3,
+     79.7,
+     -5632.9
+    ],
+    "radius_m": 90.0,
+    "occupied": true,
+    "lat": 29.14264,
+    "lon": 31.63586
+   },
+   {
+    "name": "LandingPad_11",
+    "position": [
+     -8188.6,
+     79.7,
+     -5566.1
+    ],
+    "radius_m": 90.0,
+    "occupied": false,
+    "lat": 29.14201,
+    "lon": 31.64243
+   },
+   {
+    "name": "LandingPad_12",
+    "position": [
+     -8699.3,
+     79.7,
+     -5832.4
+    ],
+    "radius_m": 90.0,
+    "occupied": false,
+    "lat": 29.1445,
+    "lon": 31.63697
+   },
+   {
+    "name": "LandingPad_13",
+    "position": [
+     -8084.5,
+     79.7,
+     -5765.5
+    ],
+    "radius_m": 90.0,
+    "occupied": true,
+    "lat": 29.14388,
+    "lon": 31.64355
+   },
+   {
+    "name": "LandingPad_14",
+    "position": [
+     -8595.2,
+     79.7,
+     -6031.9
+    ],
+    "radius_m": 90.0,
+    "occupied": true,
+    "lat": 29.14637,
+    "lon": 31.63808
+   },
+   {
+    "name": "LandingPad_15",
+    "position": [
+     -7980.5,
+     79.7,
+     -5965.0
+    ],
+    "radius_m": 90.0,
+    "occupied": false,
+    "lat": 29.14574,
+    "lon": 31.64466
+   },
+   {
+    "name": "LandingPad_16",
+    "position": [
+     -8491.2,
+     79.7,
+     -6231.4
+    ],
+    "radius_m": 90.0,
+    "occupied": false,
+    "lat": 29.14823,
+    "lon": 31.6392
+   }
+  ]
+ },
+ "districts": [
+  {
+   "name": "The Long Table",
+   "kind": "civic",
+   "position": [
+    0.0,
+    5.0,
+    -200.0
+   ],
+   "lat": 29.09187,
+   "lon": 31.73,
+   "blocks": 228
+  },
+  {
+   "name": "Menders' Yards",
+   "kind": "industry",
+   "position": [
+    -3100.0,
+    2.8,
+    1500.0
+   ],
+   "lat": 29.07598,
+   "lon": 31.69685,
+   "blocks": 124
+  },
+  {
+   "name": "Kilnside",
+   "kind": "homes",
+   "position": [
+    -5100.0,
+    7.8,
+    -450.0
+   ],
+   "lat": 29.09421,
+   "lon": 31.67546,
+   "blocks": 122
+  },
+  {
+   "name": "Doorstep Quarter",
+   "kind": "homes",
+   "position": [
+    4900.0,
+    11.0,
+    -3400.0
+   ],
+   "lat": 29.12177,
+   "lon": 31.7824,
+   "blocks": 153
+  },
+  {
+   "name": "Second Hearth",
+   "kind": "homes",
+   "position": [
+    1900.0,
+    63.6,
+    5400.0
+   ],
+   "lat": 29.03954,
+   "lon": 31.75032,
+   "blocks": 316
+  },
+  {
+   "name": "The Growing Side",
+   "kind": "garden",
+   "position": [
+    2700.0,
+    14.6,
+    -900.0
+   ],
+   "lat": 29.09841,
+   "lon": 31.75887,
+   "blocks": 256
+  }
+ ],
+ "parks": [
+  {
+   "name": "Unlit Garden, where the garrison stood",
+   "position": [
+    2300.0,
+    15.9,
+    -1700.0
+   ],
+   "lat": 29.10589,
+   "lon": 31.7546,
+   "size_m": [
+    1100.0,
+    800.0
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "name": "Town 1",
+   "position": [
+    2772.6,
+    26.6,
+    7278.6
+   ],
+   "lat": 29.02198,
+   "lon": 31.75965,
+   "radius_m": 348
+  },
+  {
+   "name": "Town 2",
+   "position": [
+    -8548.5,
+    41.8,
+    888.5
+   ],
+   "lat": 29.0817,
+   "lon": 31.63858,
+   "radius_m": 427
+  },
+  {
+   "name": "Town 3",
+   "position": [
+    -5226.1,
+    29.0,
+    6662.9
+   ],
+   "lat": 29.02774,
+   "lon": 31.67411,
+   "radius_m": 509
+  },
+  {
+   "name": "Town 4",
+   "position": [
+    9245.5,
+    28.2,
+    511.6
+   ],
+   "lat": 29.08522,
+   "lon": 31.82887,
+   "radius_m": 647
+  },
+  {
+   "name": "Town 5",
+   "position": [
+    -2288.0,
+    24.6,
+    7632.3
+   ],
+   "lat": 29.01868,
+   "lon": 31.70553,
+   "radius_m": 491
+  },
+  {
+   "name": "Town 6",
+   "position": [
+    9651.9,
+    58.3,
+    3743.1
+   ],
+   "lat": 29.05502,
+   "lon": 31.83322,
+   "radius_m": 629
+  },
+  {
+   "name": "Town 7",
+   "position": [
+    -2104.5,
+    20.6,
+    -8512.8
+   ],
+   "lat": 29.16955,
+   "lon": 31.70749,
+   "radius_m": 543
+  },
+  {
+   "name": "Town 8",
+   "position": [
+    5542.4,
+    34.2,
+    3589.8
+   ],
+   "lat": 29.05645,
+   "lon": 31.78927,
+   "radius_m": 613
+  },
+  {
+   "name": "Town 9",
+   "position": [
+    9681.8,
+    18.6,
+    6979.4
+   ],
+   "lat": 29.02478,
+   "lon": 31.83353,
+   "radius_m": 580
+  },
+  {
+   "name": "Town 10",
+   "position": [
+    -8508.2,
+    19.3,
+    8087.8
+   ],
+   "lat": 29.01442,
+   "lon": 31.63902,
+   "radius_m": 667
+  },
+  {
+   "name": "Town 11",
+   "position": [
+    8536.6,
+    30.4,
+    -6793.5
+   ],
+   "lat": 29.15348,
+   "lon": 31.82129,
+   "radius_m": 626
+  },
+  {
+   "name": "Town 12",
+   "position": [
+    6452.2,
+    15.7,
+    1123.0
+   ],
+   "lat": 29.07951,
+   "lon": 31.799,
+   "radius_m": 405
+  },
+  {
+   "name": "Town 13",
+   "position": [
+    -2898.7,
+    12.5,
+    -5089.5
+   ],
+   "lat": 29.13756,
+   "lon": 31.699,
+   "radius_m": 446
+  }
+ ],
+ "bridges": [
+  {
+   "name": "Bridge_01",
+   "position": [
+    -5597.8,
+    26.5,
+    763.0
+   ],
+   "length_m": 379
+  },
+  {
+   "name": "Bridge_02",
+   "position": [
+    8527.9,
+    27.0,
+    -276.4
+   ],
+   "length_m": 396
+  },
+  {
+   "name": "Bridge_03",
+   "position": [
+    -397.1,
+    44.2,
+    -2095.2
+   ],
+   "length_m": 1461
+  },
+  {
+   "name": "Bridge_04",
+   "position": [
+    -7884.6,
+    12.9,
+    -1271.8
+   ],
+   "length_m": 144
+  },
+  {
+   "name": "Bridge_05",
+   "position": [
+    6353.0,
+    42.3,
+    -9116.3
+   ],
+   "length_m": 703
+  },
+  {
+   "name": "Bridge_06",
+   "position": [
+    -502.3,
+    27.2,
+    707.1
+   ],
+   "length_m": 415
+  },
+  {
+   "name": "Bridge_07",
+   "position": [
+    -837.4,
+    22.0,
+    1311.2
+   ],
+   "length_m": 325
+  },
+  {
+   "name": "Bridge_08",
+   "position": [
+    -1088.6,
+    38.8,
+    1923.6
+   ],
+   "length_m": 632
+  },
+  {
+   "name": "Bridge_09",
+   "position": [
+    -196.0,
+    25.5,
+    1365.7
+   ],
+   "length_m": 361
+  },
+  {
+   "name": "Bridge_10",
+   "position": [
+    463.5,
+    24.1,
+    1414.0
+   ],
+   "length_m": 344
+  },
+  {
+   "name": "Bridge_11",
+   "position": [
+    1199.2,
+    27.2,
+    1207.1
+   ],
+   "length_m": 400
+  },
+  {
+   "name": "Bridge_12",
+   "position": [
+    2484.0,
+    39.5,
+    778.0
+   ],
+   "length_m": 666
+  },
+  {
+   "name": "Bridge_13",
+   "position": [
+    132.8,
+    23.4,
+    -742.8
+   ],
+   "length_m": 346
+  },
+  {
+   "name": "Bridge_14",
+   "position": [
+    -376.1,
+    14.7,
+    -751.0
+   ],
+   "length_m": 164
+  },
+  {
+   "name": "Bridge_15",
+   "position": [
+    702.8,
+    44.0,
+    1331.1
+   ],
+   "length_m": 745
+  },
+  {
+   "name": "Bridge_16",
+   "position": [
+    -3466.7,
+    38.9,
+    963.3
+   ],
+   "length_m": 649
+  },
+  {
+   "name": "Bridge_17",
+   "position": [
+    3540.9,
+    28.1,
+    382.2
+   ],
+   "length_m": 414
+  },
+  {
+   "name": "Bridge_18",
+   "position": [
+    4517.7,
+    27.7,
+    -10.1
+   ],
+   "length_m": 398
+  }
+ ]
+}

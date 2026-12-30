@@ -1,0 +1,287 @@
+{
+ "species": "brannoc",
+ "name": "brannoc",
+ "base": "../brannoc_crew.glb",
+ "skin": ["Skin"],
+ "outfits": {
+  "uniform": {
+   "file": "parts/uniform.glb",
+   "roles": {
+    "breacher": {"weight": 5, "dyes": {"Shirt": "oxblood"}},
+    "engines_and_armor": {"weight": 2, "dyes": {"Shirt": "scorched_blue"}},
+    "guns": {"weight": 1, "dyes": {"Shirt": "ember"}},
+    "boats": {"weight": 1, "dyes": {"Shirt": "verdigris"}},
+    "stores_and_kitchen": {"weight": 1, "dyes": {"Shirt": "peat"}},
+    "medicine": {"weight": 1, "dyes": {"Shirt": "ash_white"}},
+    "bridge": {"weight": 1, "dyes": {"Shirt": "brass_yellow"}}
+   },
+   "rank_choices": [0, 0, 0, 1, 1, 1, 2, 2, 3, 4]
+  },
+  "field": {
+   "file": "parts/field.glb",
+   "roles": {
+    "breacher": {"weight": 5, "dyes": {"Shoulder cloth": "oxblood"}},
+    "engines_and_armor": {"weight": 2, "dyes": {"Shoulder cloth": "scorched_blue"}},
+    "guns": {"weight": 1, "dyes": {"Shoulder cloth": "ember"}},
+    "boats": {"weight": 1, "dyes": {"Shoulder cloth": "verdigris"}},
+    "stores_and_kitchen": {"weight": 1, "dyes": {"Shoulder cloth": "peat"}},
+    "medicine": {"weight": 1, "dyes": {"Shoulder cloth": "ash_white"}},
+    "bridge": {"weight": 1, "dyes": {"Shoulder cloth": "brass_yellow"}}
+   },
+   "rank_choices": [0, 0, 1, 1, 2, 2, 3],
+   "dyes": {"Field coat": ["coat_ash", "coat_moss", "coat_iron"]},
+   "not_hair": ["Tail"]
+  },
+  "resident": {
+   "file": "parts/resident.glb",
+   "dyes": {
+    "Linen shirt": ["linen", "rust_cloth", "slate", "moss", "ember"],
+    "Leather apron": ["hide", "dark_hide", "tan_hide"],
+    "Oxblood ties": ["oxblood", "brass_yellow", "coal"]
+   }
+  },
+  "townsperson": {
+   "file": "parts/townsperson.glb",
+   "dyes": {"Felt coat": ["felt_brown", "slate", "moss", "coal", "oxblood"], "Woven scarf": ["ember", "brass_yellow", "verdigris", "linen"]},
+   "not_hair": ["Tail"]
+  },
+  "elder": {
+   "file": "parts/elder.glb",
+   "dyes": {"House robe": ["robe_red", "slate", "moss", "brass_yellow", "verdigris"], "Wool shawl": ["linen", "felt_brown", "rust_cloth", "coal"]},
+   "not_hair": ["Tail"]
+  }
+ },
+ "faces": {
+  "Dorrun": {
+   "build": {"Slim": [0, 0], "Broad": [0.7, 0.2], "Curvy": [0, 0], "Belly": [0.2, 0.2]},
+   "head": {
+    "width": 0.098,
+    "height": 0.107,
+    "jaw": 1.06,
+    "square": 3.4,
+    "nose": {"size": 0.0195, "wide": 18},
+    "mouth": {"wide": 18.5, "smile": 1.0},
+    "signs": [{"kind": "patch", "mat": "skin1", "area": [-56, 56, 9.5, 23], "high": 0.013, "bow": -3, "n": 10, "mirror": false}, {"kind": "patch", "mat": "skin1", "area": [-43, 43, 22, 33], "high": 0.0055, "bow": -2, "n": 10, "mirror": false}]
+   }
+  },
+  "Keth": {
+   "build": {"Slim": [0.35, 0.2], "Broad": [0, 0], "Curvy": [0, 0], "Belly": [0.05, 0.1]},
+   "head": {
+    "width": 0.083,
+    "height": 0.119,
+    "jaw": 0.92,
+    "square": 2.8,
+    "nose": {"size": 0.018, "wide": 11, "up": 24},
+    "mouth": {"wide": 13.5, "smile": 0.8},
+    "eyes": {"az": 22},
+    "signs": [{"kind": "patch", "mat": "skin1", "area": [-56, 56, 9.5, 23], "high": 0.011, "bow": -3, "n": 10, "mirror": false}, {"kind": "patch", "mat": "skin1", "area": [-43, 43, 22, 33], "high": 0.0055, "bow": -2, "n": 10, "mirror": false}]
+   },
+   "hair": ["Cropped", "Short", "Thick", "Knots", "NapeKnot", "HighKnot", "Tail"]
+  },
+  "Hessa": {
+   "build": {"Slim": [0.1, 0.15], "Broad": [0.1, 0.1], "Curvy": [0.75, 0.2], "Belly": [0.05, 0.08]},
+   "head": {
+    "width": 0.087,
+    "height": 0.11,
+    "jaw": 0.74,
+    "square": 2.4,
+    "nose": {"size": 0.012, "wide": 10.5, "up": 15},
+    "mouth": {"wide": 13, "smile": 1.9, "lips": 0.0042},
+    "eyes": {"az": 25, "w": 0.0138, "h": 0.0152, "el": -1},
+    "signs": [{"kind": "patch", "mat": "skin1", "area": [-56, 56, 11, 23], "high": 0.0098, "bow": -3, "n": 10, "mirror": false}, {"kind": "patch", "mat": "skin1", "area": [-43, 43, 22, 33], "high": 0.0055, "bow": -2, "n": 10, "mirror": false}]
+   },
+   "hair": ["Cropped", "Short", "Thick", "Knots", "NapeKnot", "HighKnot", "Tail"]
+  },
+  "Marra": {
+   "build": {"Slim": [0, 0], "Broad": [0.35, 0.2], "Curvy": [0.6, 0.2], "Belly": [0.4, 0.2]},
+   "head": {
+    "width": 0.0985,
+    "height": 0.101,
+    "jaw": 0.84,
+    "square": 2.3,
+    "nose": {"size": 0.014, "wide": 15, "up": 10},
+    "mouth": {"wide": 16.5, "smile": 2.5, "lips": 0.0038},
+    "eyes": {"az": 27, "w": 0.0132, "h": 0.0145, "el": -1},
+    "signs": [{"kind": "patch", "mat": "skin1", "area": [-56, 56, 11, 23], "high": 0.0102, "bow": -3, "n": 10, "mirror": false}, {"kind": "patch", "mat": "skin1", "area": [-43, 43, 22, 33], "high": 0.0055, "bow": -2, "n": 10, "mirror": false}]
+   },
+   "hair": ["Cropped", "Short", "Thick", "Knots", "NapeKnot", "HighKnot", "Tail"]
+  },
+  "Torv": {
+   "head": {
+    "width": 0.086,
+    "height": 0.113,
+    "jaw": 0.98,
+    "square": 3.0,
+    "nose": {"size": 0.0215, "wide": 12, "up": 20, "el": -13},
+    "mouth": {"wide": 15, "smile": 1.2},
+    "ears": {"long": 0.026, "wide": 0.018, "out": 20},
+    "eyes": {"az": 21},
+    "signs": [{"kind": "patch", "mat": "skin1", "area": [-56, 56, 9.5, 23], "high": 0.0115, "bow": -5, "n": 10, "mirror": false}, {"kind": "patch", "mat": "skin1", "area": [-43, 43, 22, 33], "high": 0.0055, "bow": -2, "n": 10, "mirror": false}]
+   },
+   "hair": ["Cropped", "Short", "Thick", "Knots", "NapeKnot", "HighKnot", "Tail"]
+  },
+  "Brugh": {
+   "build": {"Slim": [0, 0], "Broad": [0.5, 0.2], "Curvy": [0, 0], "Belly": [0.55, 0.2]},
+   "head": {
+    "width": 0.099,
+    "height": 0.115,
+    "jaw": 1.08,
+    "crown": 0.9,
+    "square": 2.9,
+    "nose": {"size": 0.014, "wide": 21, "up": 12},
+    "mouth": {"wide": 20, "smile": 1.4, "lips": 0.0024},
+    "eyes": {"az": 26},
+    "signs": [{"kind": "patch", "mat": "skin1", "area": [-56, 56, 9.5, 23], "high": 0.0122, "bow": -1, "n": 10, "mirror": false}, {"kind": "patch", "mat": "skin1", "area": [-43, 43, 22, 33], "high": 0.0055, "bow": -2, "n": 10, "mirror": false}]
+   }
+  },
+  "Sunna": {
+   "build": {"Slim": [0.45, 0.2], "Broad": [0, 0], "Curvy": [0.45, 0.2], "Belly": [0, 0]},
+   "head": {
+    "width": 0.08,
+    "height": 0.116,
+    "jaw": 0.8,
+    "square": 2.6,
+    "nose": {"size": 0.016, "wide": 10, "up": 22},
+    "mouth": {"wide": 14.5, "smile": 1.4, "lips": 0.004},
+    "eyes": {"az": 25, "w": 0.013, "h": 0.0148, "el": -1},
+    "ears": {"long": 0.018, "wide": 0.013},
+    "signs": [{"kind": "patch", "mat": "skin1", "area": [-56, 56, 11, 23], "high": 0.01, "bow": -4, "n": 10, "mirror": false}, {"kind": "patch", "mat": "skin1", "area": [-43, 43, 22, 33], "high": 0.0055, "bow": -2, "n": 10, "mirror": false}]
+   },
+   "hair": ["Cropped", "Short", "Thick", "Knots", "NapeKnot", "HighKnot", "Tail"]
+  },
+  "OldGarr": {
+   "age": "old",
+   "weight": 0.7,
+   "build": {"Slim": [0.1, 0.15], "Broad": [0.2, 0.2], "Curvy": [0, 0], "Belly": [0.6, 0.2]},
+   "head": {
+    "width": 0.092,
+    "height": 0.111,
+    "jaw": 1.04,
+    "square": 3.1,
+    "nose": {"size": 0.0215, "wide": 17},
+    "mouth": {"wide": 16, "smile": 1.3},
+    "eyes": {"h": 0.0102},
+    "ears": {"long": 0.027, "wide": 0.019, "out": 14},
+    "signs": [{"kind": "patch", "mat": "skin1", "area": [-56, 56, 8.3, 21.8], "high": 0.0125, "bow": -6, "n": 10, "mirror": false}, {"kind": "patch", "mat": "skin1", "area": [-43, 43, 20.8, 31.8], "high": 0.0055, "bow": -2, "n": 10, "mirror": false}, {"kind": "band", "mat": "skin2", "path": [[43, 1], [51, 3.5]], "size": 0.0009}]
+   }
+  },
+  "OldIssa": {
+   "age": "old",
+   "weight": 0.7,
+   "build": {"Slim": [0.3, 0.2], "Broad": [0, 0], "Curvy": [0.4, 0.2], "Belly": [0.25, 0.15]},
+   "head": {
+    "width": 0.085,
+    "height": 0.105,
+    "jaw": 0.84,
+    "square": 2.5,
+    "nose": {"size": 0.0175, "wide": 12, "up": 16},
+    "mouth": {"wide": 14, "smile": 2.0, "lips": 0.0032},
+    "eyes": {"h": 0.0125, "w": 0.0124},
+    "ears": {"long": 0.024, "wide": 0.016},
+    "signs": [{"kind": "patch", "mat": "skin1", "area": [-56, 56, 9.0, 22.2], "high": 0.0104, "bow": -5, "n": 10, "mirror": false}, {"kind": "patch", "mat": "skin1", "area": [-43, 43, 21.2, 32.2], "high": 0.0055, "bow": -2, "n": 10, "mirror": false}, {"kind": "band", "mat": "skin2", "path": [[43, 1], [51, 3.5]], "size": 0.0009}]
+   }
+  }
+ },
+ "hair": {
+  "Shaved": {"weight": 0.6, "hair": null},
+  "Cropped": {"weight": 1.1, "hair": {"front": 54, "temple": 47, "thick": 0.0045}},
+  "Short": {"weight": 1, "hair": {"front": 47, "temple": 42, "thick": 0.011}},
+  "Thick": {"weight": 1, "hair": {"front": 42, "temple": 38, "side": 4, "thick": 0.017, "nape": -42}},
+  "Knots": {"weight": 0.9, "hair": {"front": 48, "temple": 42, "thick": 0.0085, "lumps": 1.1, "lump_size": 26}},
+  "NapeKnot": {"weight": 1, "hair": {"front": 46, "temple": 42, "thick": 0.009, "bun": 0.036, "bun_el": 2}},
+  "HighKnot": {"weight": 1, "hair": {"front": 48, "temple": 42, "thick": 0.007, "bun": 0.036, "bun_el": 52}},
+  "Tail": {"weight": 0.9, "hair": {"front": 48, "temple": 42, "thick": 0.01, "long": 0.1}}
+ },
+ "hair_colors": {
+  "black": [0.018, 0.015, 0.015],
+  "soot": [0.045, 0.026, 0.018],
+  "umber": [0.095, 0.045, 0.022],
+  "russet": [0.17, 0.052, 0.018],
+  "straw": [0.36, 0.21, 0.085],
+  "iron_gray": [0.2, 0.19, 0.185],
+  "ash_white": [0.56, 0.53, 0.49]
+ },
+ "old_hair_colors": ["iron_gray", "ash_white"],
+ "tone_hair": {
+  "red": ["black", "soot", "straw", "iron_gray", "ash_white"],
+  "rust": ["black", "soot", "straw", "iron_gray", "ash_white"],
+  "iron": ["black", "russet", "straw", "iron_gray", "ash_white"],
+  "ochre": ["black", "soot", "umber", "russet", "iron_gray", "ash_white"]
+ },
+ "face_extras": {
+  "oaths_kept": {
+   "slot": "oaths",
+   "chance": 0.22,
+   "signs": [{"kind": "band", "mat": "mark", "path": [[-3.5, -52], [-3.5, -58]], "size": 0.0016, "flat": 0.6, "mirror": false}, {"kind": "band", "mat": "mark", "path": [[3.5, -52], [3.5, -58]], "size": 0.0016, "flat": 0.6, "mirror": false}, {"kind": "dots", "mat": "mark", "path": [[-7, -61.5]], "size": 0.0028, "tall": 0.35, "mirror": false}, {"kind": "dots", "mat": "mark", "path": [[0, -61.5]], "size": 0.0028, "tall": 0.35, "mirror": false}, {"kind": "dots", "mat": "mark", "path": [[7, -61.5]], "size": 0.0028, "tall": 0.35, "mirror": false}]
+  },
+  "oaths_cheek": {
+   "slot": "oaths",
+   "chance": 0.28,
+   "signs": [{"kind": "band", "mat": "mark", "path": [[48, -13], [52, -20]], "size": 0.0015, "flat": 0.6, "mirror": false}, {"kind": "band", "mat": "mark", "path": [[57, -13], [61, -20]], "size": 0.0015, "flat": 0.6, "mirror": false}, {"kind": "band", "mat": "mark", "path": [[0, -52], [0, -58]], "size": 0.0016, "flat": 0.6, "mirror": false}]
+  },
+  "oaths_one": {"slot": "oaths", "chance": 0.25, "signs": [{"kind": "band", "mat": "mark", "path": [[0, -50], [0, -60]], "size": 0.0016, "flat": 0.6, "mirror": false}]},
+  "oaths_three": {
+   "slot": "oaths",
+   "chance": 1,
+   "signs": [{"kind": "band", "mat": "mark", "path": [[-7.0, -52], [-7.0, -58]], "size": 0.0016, "flat": 0.6, "mirror": false}, {"kind": "band", "mat": "mark", "path": [[0.0, -52], [0.0, -58]], "size": 0.0016, "flat": 0.6, "mirror": false}, {"kind": "band", "mat": "mark", "path": [[7.0, -52], [7.0, -58]], "size": 0.0016, "flat": 0.6, "mirror": false}]
+  },
+  "beard_short": {
+   "slot": "beard",
+   "chance": 0.38,
+   "faces": ["Dorrun", "Keth", "Torv", "Brugh", "OldGarr"],
+   "signs": [{"kind": "patch", "mat": "hair", "area": [-86, 86, -64, -46.5], "high": 0.0075, "bow": 60, "bow_n": 2.3, "n": 16, "mirror": false}]
+  },
+  "beard_braided": {
+   "slot": "beard",
+   "chance": 0.4,
+   "faces": ["Dorrun", "Keth", "Torv", "Brugh", "OldGarr"],
+   "signs": [{"kind": "patch", "mat": "hair", "area": [-86, 86, -64, -46.5], "high": 0.0095, "bow": 60, "bow_n": 2.3, "n": 16, "mirror": false}, {"kind": "beads", "mat": "hair", "path": [[13, -56], [13.6, -61.5]], "size": 0.0145, "taper": 0.72}, {"kind": "beads", "mat": "gold", "path": [[14.0, -64.8]], "size": 0.01}]
+  },
+  "side_twist": {
+   "slot": "beard",
+   "chance": 0.35,
+   "faces": ["Keth", "Hessa", "Marra", "Torv", "Sunna"],
+   "signs": [{"kind": "horn", "mat": "hair", "path": [[60, 44], [84, 33], [112, 33], [138, 9], [160, -6]], "size": 0.0105, "taper": 0.7, "round": 0.15, "mirror": false, "raise": 1.25}, {"kind": "horn", "mat": "hair", "path": [[60, 36], [84, 41], [112, 25], [138, 17], [160, -14]], "size": 0.0105, "taper": 0.7, "round": 0.15, "mirror": false, "raise": 1.25}]
+  }
+ },
+ "gear": {
+  "pack": {"file": "parts/pack.glb", "bone": "chest", "slot": "back"},
+  "pouches": {"file": "parts/pouches.glb", "bone": "hips", "slot": "hips"},
+  "lamp": {"file": "parts/lamp.glb", "bone": "chest", "slot": "shoulder"},
+  "toolroll": {"file": "parts/toolroll.glb", "bone": "hips", "slot": "small_of_back"},
+  "mask": {"file": "parts/mask.glb", "bone": "chest", "slot": "collar", "not_with": ["townsperson", "elder", "resident"]}
+ },
+ "dye_colors": {
+  "oxblood": [0.12, 0.016, 0.014],
+  "scorched_blue": [0.075, 0.115, 0.175],
+  "ember": [0.46, 0.095, 0.018],
+  "verdigris": [0.05, 0.135, 0.11],
+  "peat": [0.15, 0.075, 0.034],
+  "ash_white": [0.5, 0.47, 0.42],
+  "brass_yellow": [0.38, 0.225, 0.06],
+  "coat_ash": [0.15, 0.135, 0.118],
+  "coat_moss": [0.085, 0.092, 0.055],
+  "coat_iron": [0.06, 0.062, 0.068],
+  "linen": [0.42, 0.3, 0.19],
+  "rust_cloth": [0.26, 0.085, 0.035],
+  "slate": [0.075, 0.095, 0.125],
+  "moss": [0.095, 0.11, 0.055],
+  "coal": [0.035, 0.034, 0.036],
+  "hide": [0.12, 0.05, 0.022],
+  "dark_hide": [0.045, 0.026, 0.018],
+  "tan_hide": [0.27, 0.145, 0.065],
+  "felt_brown": [0.11, 0.08, 0.06],
+  "robe_red": [0.15, 0.034, 0.026]
+ },
+ "build": {"Slim": [0.1, 0.2], "Broad": [0.4, 0.25], "Curvy": [0, 0], "Belly": [0.2, 0.2]},
+ "height": [0.94, 1.06],
+ "groups": {
+  "crew": {"outfits": {"uniform": 1}, "gear": {"pouches": 0.25}},
+  "away_team": {
+   "outfits": {"field": 1},
+   "hair": ["Shaved", "Cropped", "Short", "Thick", "Knots", "NapeKnot", "HighKnot"],
+   "gear": {"pack": 0.7, "pouches": 0.6, "lamp": 0.75, "toolroll": 0.4, "mask": 0.55}
+  },
+  "civilians": {"outfits": {"resident": 1, "townsperson": 1.2, "elder": 0.7}, "gear": {}}
+ }
+}

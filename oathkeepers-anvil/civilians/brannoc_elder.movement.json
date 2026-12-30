@@ -1,0 +1,1191 @@
+{
+ "fps": 30,
+ "forward": "+Z in glTF, -Y in Blender",
+ "settings": {
+  "stride": 0.78,
+  "cadence": 0.84,
+  "run_stride": 0.72,
+  "bounce": 0.5,
+  "sway": 1.3,
+  "hip_turn": 0.8,
+  "stance_width": 1.25,
+  "toe_out": 9,
+  "toe_off": 40,
+  "foot_lift": 0.85,
+  "arm_out": 12,
+  "elbow": 18,
+  "energy": 0.6,
+  "gesture": "broad",
+  "seat_height": 0.335,
+  "extra": [
+   {
+    "bones": [
+     "braid_1",
+     "braid_2",
+     "braid_3"
+    ],
+    "stiffness": 0.45,
+    "gravity": 1,
+    "limit": 40
+   }
+  ],
+  "clips": {
+   "Sit": {
+    "extra": [
+     {
+      "bones": [
+       "braid_1",
+       "braid_2",
+       "braid_3"
+      ],
+      "stiffness": 0.3,
+      "gravity": 2.5,
+      "limit": 30,
+      "clear": false
+     }
+    ]
+   },
+   "Stand_Up": {
+    "extra": [
+     {
+      "bones": [
+       "braid_1",
+       "braid_2",
+       "braid_3"
+      ],
+      "stiffness": 0.3,
+      "gravity": 2.5,
+      "limit": 30,
+      "clear": false
+     }
+    ]
+   },
+   "Hit": {
+    "extra": [
+     {
+      "bones": [
+       "braid_1",
+       "braid_2",
+       "braid_3"
+      ],
+      "stiffness": 0.3,
+      "gravity": 2.5,
+      "limit": 30,
+      "clear": false
+     }
+    ]
+   }
+  }
+ },
+ "sole_weights_adjusted": true,
+ "hem_weights_adjusted": 0.0,
+ "other_clips": [
+  "Mouth_Talk",
+  "Blink"
+ ],
+ "clips": {
+  "Idle": {
+   "length_s": 4.0,
+   "frames": 120,
+   "loops": true,
+   "measured": {
+    "feet_cm": {
+     "sink": 0.0,
+     "float": 0.0,
+     "slide": 0.0
+    },
+    "joints_deg": {
+     "knee": [
+      11,
+      17
+     ],
+     "ankle": [
+      -5,
+      -2
+     ],
+     "hip": [
+      4,
+      8
+     ],
+     "elbow": [
+      18,
+      19
+     ],
+     "wrist": [
+      0,
+      0
+     ],
+     "hand_roll": [
+      0,
+      0
+     ],
+     "neck": [
+      0,
+      1
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.27,
+       0.31
+      ],
+      "palm_down": [
+       0.27,
+       0.31
+      ],
+      "palm_inward": [
+       0.93,
+       0.94
+      ],
+      "fingertips_toward_palm_cm": [
+       1.7,
+       2.1
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       0.27,
+       0.31
+      ],
+      "palm_down": [
+       0.27,
+       0.31
+      ],
+      "palm_inward": [
+       0.93,
+       0.94
+      ],
+      "fingertips_toward_palm_cm": [
+       1.7,
+       2.1
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 14.2,
+    "stretch": 1.3,
+    "seam_cm": 0.0,
+    "seam_jerk_ratio": 0.65,
+    "seam_jerk_cm": 0.019,
+    "fastest_cm_per_frame": 0.1,
+    "check": []
+   }
+  },
+  "Walk": {
+   "length_s": 1.1333,
+   "frames": 34,
+   "loops": true,
+   "speed_mps": 0.6793,
+   "stride_m": 0.7699,
+   "steps_per_min": 105.9,
+   "foot_contact": {
+    "L": [
+     0.0,
+     0.62
+    ],
+    "R": [
+     0.5,
+     0.12
+    ]
+   },
+   "duty": 0.62,
+   "measured": {
+    "feet_cm": {
+     "sink": 0.05,
+     "float": 0.0,
+     "slide": 0.03
+    },
+    "joints_deg": {
+     "knee": [
+      14,
+      64
+     ],
+     "ankle": [
+      -18,
+      6
+     ],
+     "hip": [
+      5,
+      31
+     ],
+     "elbow": [
+      19,
+      35
+     ],
+     "wrist": [
+      0,
+      0
+     ],
+     "hand_roll": [
+      0,
+      0
+     ],
+     "neck": [
+      3,
+      3
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       -0.17,
+       0.69
+      ],
+      "palm_down": [
+       0.12,
+       0.33
+      ],
+      "palm_inward": [
+       0.92,
+       0.95
+      ],
+      "fingertips_toward_palm_cm": [
+       2.5,
+       2.5
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       -0.18,
+       0.69
+      ],
+      "palm_down": [
+       0.12,
+       0.33
+      ],
+      "palm_inward": [
+       0.92,
+       0.95
+      ],
+      "fingertips_toward_palm_cm": [
+       2.5,
+       2.5
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 17.0,
+    "stretch": 1.4,
+    "seam_cm": 0.0,
+    "seam_jerk_ratio": 0.73,
+    "seam_jerk_cm": 2.12,
+    "fastest_cm_per_frame": 7.0,
+    "check": []
+   }
+  },
+  "Run": {
+   "length_s": 0.6667,
+   "frames": 20,
+   "loops": true,
+   "speed_mps": 1.9205,
+   "stride_m": 1.2803,
+   "steps_per_min": 180.0,
+   "foot_contact": {
+    "L": [
+     0.0,
+     0.36
+    ],
+    "R": [
+     0.5,
+     0.86
+    ]
+   },
+   "duty": 0.36,
+   "measured": {
+    "feet_cm": {
+     "sink": 0.13,
+     "float": 0,
+     "slide": 0.07
+    },
+    "joints_deg": {
+     "knee": [
+      14,
+      117
+     ],
+     "ankle": [
+      -19,
+      17
+     ],
+     "hip": [
+      7,
+      69
+     ],
+     "elbow": [
+      76,
+      100
+     ],
+     "wrist": [
+      0,
+      0
+     ],
+     "hand_roll": [
+      0,
+      0
+     ],
+     "neck": [
+      9,
+      9
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.47,
+       0.9
+      ],
+      "palm_down": [
+       0.16,
+       0.51
+      ],
+      "palm_inward": [
+       0.86,
+       0.91
+      ],
+      "fingertips_toward_palm_cm": [
+       5.4,
+       5.4
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       0.47,
+       0.9
+      ],
+      "palm_down": [
+       0.16,
+       0.51
+      ],
+      "palm_inward": [
+       0.86,
+       0.9
+      ],
+      "fingertips_toward_palm_cm": [
+       5.4,
+       5.4
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 18.5,
+    "stretch": 1.71,
+    "seam_cm": 0.0,
+    "seam_jerk_ratio": 0.67,
+    "seam_jerk_cm": 3.775,
+    "fastest_cm_per_frame": 11.9,
+    "check": []
+   }
+  },
+  "Turn_L": {
+   "length_s": 1.2,
+   "frames": 36,
+   "loops": true,
+   "turn_deg_per_s": 58.333,
+   "turn_direction": "left (counter-clockwise from above)",
+   "duty": 0.62,
+   "measured": {
+    "feet_cm": {
+     "sink": 0.05,
+     "float": 0.0,
+     "slide": 0.03
+    },
+    "joints_deg": {
+     "knee": [
+      14,
+      51
+     ],
+     "ankle": [
+      -19,
+      4
+     ],
+     "hip": [
+      4,
+      33
+     ],
+     "elbow": [
+      20,
+      26
+     ],
+     "wrist": [
+      0,
+      0
+     ],
+     "hand_roll": [
+      0,
+      0
+     ],
+     "neck": [
+      1,
+      2
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.13,
+       0.42
+      ],
+      "palm_down": [
+       0.27,
+       0.31
+      ],
+      "palm_inward": [
+       0.95,
+       0.96
+      ],
+      "fingertips_toward_palm_cm": [
+       1.9,
+       1.9
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       0.26,
+       0.54
+      ],
+      "palm_down": [
+       0.3,
+       0.34
+      ],
+      "palm_inward": [
+       0.89,
+       0.91
+      ],
+      "fingertips_toward_palm_cm": [
+       1.9,
+       1.9
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 14.0,
+    "stretch": 1.64,
+    "seam_cm": 0.0,
+    "seam_jerk_ratio": 0.43,
+    "seam_jerk_cm": 0.751,
+    "fastest_cm_per_frame": 3.8,
+    "check": []
+   }
+  },
+  "Turn_R": {
+   "length_s": 1.2,
+   "frames": 36,
+   "loops": true,
+   "turn_deg_per_s": -58.333,
+   "turn_direction": "right (clockwise from above)",
+   "duty": 0.62,
+   "measured": {
+    "feet_cm": {
+     "sink": 0.05,
+     "float": 0.0,
+     "slide": 0.03
+    },
+    "joints_deg": {
+     "knee": [
+      14,
+      51
+     ],
+     "ankle": [
+      -19,
+      4
+     ],
+     "hip": [
+      4,
+      33
+     ],
+     "elbow": [
+      20,
+      26
+     ],
+     "wrist": [
+      0,
+      0
+     ],
+     "hand_roll": [
+      0,
+      0
+     ],
+     "neck": [
+      1,
+      2
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.26,
+       0.54
+      ],
+      "palm_down": [
+       0.29,
+       0.34
+      ],
+      "palm_inward": [
+       0.89,
+       0.91
+      ],
+      "fingertips_toward_palm_cm": [
+       1.9,
+       1.9
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       0.13,
+       0.42
+      ],
+      "palm_down": [
+       0.27,
+       0.32
+      ],
+      "palm_inward": [
+       0.95,
+       0.96
+      ],
+      "fingertips_toward_palm_cm": [
+       1.9,
+       1.9
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 14.0,
+    "stretch": 1.6,
+    "seam_cm": 0.0,
+    "seam_jerk_ratio": 0.37,
+    "seam_jerk_cm": 0.66,
+    "fastest_cm_per_frame": 3.8,
+    "check": []
+   }
+  },
+  "Sit": {
+   "length_s": 1.8667,
+   "frames": 56,
+   "loops": false,
+   "seat_height_m": 0.335,
+   "hips_xyz_m": {
+    "x": 0,
+    "y_blender": 0.272,
+    "z_blender": 0.563
+   },
+   "seat_front_edge_y_blender": 0.071,
+   "place": "seat centre is behind the character's origin, toward +Y in Blender (-Z in glTF)",
+   "measured": {
+    "feet_cm": {
+     "sink": 0.01,
+     "float": 0.0,
+     "slide": 0.0
+    },
+    "joints_deg": {
+     "knee": [
+      11,
+      69
+     ],
+     "ankle": [
+      -7,
+      0
+     ],
+     "hip": [
+      4,
+      84
+     ],
+     "elbow": [
+      4,
+      71
+     ],
+     "wrist": [
+      0,
+      34
+     ],
+     "hand_roll": [
+      0,
+      35
+     ],
+     "neck": [
+      0,
+      20
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.14,
+       0.74
+      ],
+      "palm_down": [
+       0.27,
+       0.84
+      ],
+      "palm_inward": [
+       0.19,
+       0.94
+      ],
+      "fingertips_toward_palm_cm": [
+       1.4,
+       1.9
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       0.14,
+       0.74
+      ],
+      "palm_down": [
+       0.27,
+       0.84
+      ],
+      "palm_inward": [
+       0.18,
+       0.94
+      ],
+      "fingertips_toward_palm_cm": [
+       1.4,
+       1.9
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 14.2,
+    "stretch": 1.92,
+    "check": []
+   }
+  },
+  "Stand_Up": {
+   "length_s": 1.7333,
+   "frames": 52,
+   "loops": false,
+   "seat_height_m": 0.335,
+   "hips_xyz_m": {
+    "x": 0,
+    "y_blender": 0.272,
+    "z_blender": 0.563
+   },
+   "seat_front_edge_y_blender": 0.071,
+   "place": "seat centre is behind the character's origin, toward +Y in Blender (-Z in glTF)",
+   "measured": {
+    "feet_cm": {
+     "sink": 0.01,
+     "float": 0.0,
+     "slide": 0.0
+    },
+    "joints_deg": {
+     "knee": [
+      11,
+      69
+     ],
+     "ankle": [
+      -11,
+      -1
+     ],
+     "hip": [
+      4,
+      87
+     ],
+     "elbow": [
+      4,
+      83
+     ],
+     "wrist": [
+      0,
+      38
+     ],
+     "hand_roll": [
+      0,
+      35
+     ],
+     "neck": [
+      0,
+      22
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.14,
+       0.78
+      ],
+      "palm_down": [
+       0.27,
+       0.84
+      ],
+      "palm_inward": [
+       0.19,
+       0.94
+      ],
+      "fingertips_toward_palm_cm": [
+       1.4,
+       1.9
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       0.14,
+       0.78
+      ],
+      "palm_down": [
+       0.27,
+       0.84
+      ],
+      "palm_inward": [
+       0.18,
+       0.94
+      ],
+      "fingertips_toward_palm_cm": [
+       1.4,
+       1.9
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 14.2,
+    "stretch": 1.95,
+    "check": []
+   }
+  },
+  "Console": {
+   "length_s": 4.8,
+   "frames": 144,
+   "loops": true,
+   "console_height_m": 0.804,
+   "hands_y_blender": -0.359,
+   "seated": false,
+   "place": "put the middle of the controls under the fingers, toward -Y in Blender (+Z in glTF)",
+   "measured": {
+    "feet_cm": {
+     "sink": 0.0,
+     "float": 0,
+     "slide": 0.0
+    },
+    "joints_deg": {
+     "knee": [
+      14,
+      17
+     ],
+     "ankle": [
+      -5,
+      -3
+     ],
+     "hip": [
+      9,
+      11
+     ],
+     "elbow": [
+      45,
+      81
+     ],
+     "wrist": [
+      1,
+      22
+     ],
+     "hand_roll": [
+      45,
+      48
+     ],
+     "neck": [
+      1,
+      15
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.13,
+       0.13
+      ],
+      "palm_down": [
+       0.96,
+       0.96
+      ],
+      "palm_inward": [
+       0.08,
+       0.08
+      ],
+      "fingertips_toward_palm_cm": [
+       1.7,
+       2.2
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       0.12,
+       0.12
+      ],
+      "palm_down": [
+       0.96,
+       0.96
+      ],
+      "palm_inward": [
+       0.07,
+       0.07
+      ],
+      "fingertips_toward_palm_cm": [
+       1.7,
+       2.2
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 14.6,
+    "stretch": 1.4,
+    "seam_cm": 0.0,
+    "seam_jerk_ratio": 0.47,
+    "seam_jerk_cm": 0.692,
+    "fastest_cm_per_frame": 1.6,
+    "check": []
+   }
+  },
+  "Talk": {
+   "length_s": 5.0,
+   "frames": 150,
+   "loops": true,
+   "gesture": "broad",
+   "measured": {
+    "feet_cm": {
+     "sink": 0.0,
+     "float": 0.0,
+     "slide": 0.0
+    },
+    "joints_deg": {
+     "knee": [
+      11,
+      19
+     ],
+     "ankle": [
+      -6,
+      -2
+     ],
+     "hip": [
+      4,
+      9
+     ],
+     "elbow": [
+      18,
+      73
+     ],
+     "wrist": [
+      0,
+      58
+     ],
+     "hand_roll": [
+      -97,
+      0
+     ],
+     "neck": [
+      0,
+      4
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.27,
+       0.98
+      ],
+      "palm_down": [
+       -0.92,
+       0.28
+      ],
+      "palm_inward": [
+       0.23,
+       1.0
+      ],
+      "fingertips_toward_palm_cm": [
+       0.6,
+       3.4
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       0.27,
+       0.98
+      ],
+      "palm_down": [
+       -0.92,
+       0.27
+      ],
+      "palm_inward": [
+       0.24,
+       1.0
+      ],
+      "fingertips_toward_palm_cm": [
+       0.6,
+       3.4
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 14.2,
+    "stretch": 1.39,
+    "seam_cm": 0.0,
+    "seam_jerk_ratio": 0.88,
+    "seam_jerk_cm": 1.238,
+    "fastest_cm_per_frame": 6.1,
+    "check": []
+   }
+  },
+  "Aim": {
+   "length_s": 3.0,
+   "frames": 90,
+   "loops": true,
+   "aim_height_m": 1.188,
+   "two_hands": true,
+   "aim_point_xyz_blender": [
+    0.015,
+    -0.384,
+    1.188
+   ],
+   "measured": {
+    "feet_cm": {
+     "sink": 0.0,
+     "float": 0.0,
+     "slide": 0.0
+    },
+    "joints_deg": {
+     "knee": [
+      31,
+      34
+     ],
+     "ankle": [
+      -17,
+      -4
+     ],
+     "hip": [
+      10,
+      24
+     ],
+     "elbow": [
+      39,
+      73
+     ],
+     "wrist": [
+      51,
+      61
+     ],
+     "hand_roll": [
+      -53,
+      -44
+     ],
+     "neck": [
+      2,
+      3
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.99,
+       0.99
+      ],
+      "palm_down": [
+       -0.11,
+       -0.11
+      ],
+      "palm_inward": [
+       0.99,
+       0.99
+      ],
+      "fingertips_toward_palm_cm": [
+       5.4,
+       5.4
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       1.0,
+       1.0
+      ],
+      "palm_down": [
+       -0.01,
+       -0.01
+      ],
+      "palm_inward": [
+       1.0,
+       1.0
+      ],
+      "fingertips_toward_palm_cm": [
+       6.1,
+       6.1
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 27.6,
+    "stretch": 1.69,
+    "seam_cm": 0.0,
+    "seam_jerk_ratio": 0.81,
+    "seam_jerk_cm": 0.002,
+    "fastest_cm_per_frame": 0.0,
+    "check": []
+   }
+  },
+  "Hit": {
+   "length_s": 1.0,
+   "frames": 30,
+   "loops": false,
+   "measured": {
+    "feet_cm": {
+     "sink": 0.07,
+     "float": 0.0,
+     "slide": 0.03
+    },
+    "joints_deg": {
+     "knee": [
+      11,
+      37
+     ],
+     "ankle": [
+      -13,
+      -2
+     ],
+     "hip": [
+      4,
+      25
+     ],
+     "elbow": [
+      18,
+      54
+     ],
+     "wrist": [
+      0,
+      0
+     ],
+     "hand_roll": [
+      0,
+      0
+     ],
+     "neck": [
+      0,
+      17
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.21,
+       0.63
+      ],
+      "palm_down": [
+       0.22,
+       0.55
+      ],
+      "palm_inward": [
+       0.83,
+       0.93
+      ],
+      "fingertips_toward_palm_cm": [
+       1.9,
+       3.5
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       0.16,
+       0.83
+      ],
+      "palm_down": [
+       0.23,
+       0.5
+      ],
+      "palm_inward": [
+       0.85,
+       0.94
+      ],
+      "fingertips_toward_palm_cm": [
+       1.9,
+       3.5
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 14.2,
+    "stretch": 1.44,
+    "check": []
+   }
+  },
+  "Fall": {
+   "length_s": 2.1667,
+   "frames": 65,
+   "loops": false,
+   "lands_at_s": 0.67,
+   "ends": "lying on the back, head toward +Y in Blender (-Z in glTF)",
+   "measured": {
+    "floor_cm": {
+     "deepest_point_below_floor": 0.1
+    },
+    "coat_hem_below_floor_cm": -1.1,
+    "joints_deg": {
+     "knee": [
+      11,
+      122
+     ],
+     "ankle": [
+      -26,
+      56
+     ],
+     "hip": [
+      4,
+      123
+     ],
+     "elbow": [
+      18,
+      58
+     ],
+     "wrist": [
+      0,
+      36
+     ],
+     "hand_roll": [
+      -34,
+      28
+     ],
+     "neck": [
+      0,
+      34
+     ]
+    },
+    "hands": {
+     "L": {
+      "thumb_up": [
+       0.22,
+       0.79
+      ],
+      "palm_down": [
+       0.27,
+       0.97
+      ],
+      "palm_inward": [
+       0.2,
+       0.94
+      ],
+      "fingertips_toward_palm_cm": [
+       1.9,
+       2.9
+      ]
+     },
+     "R": {
+      "thumb_up": [
+       0.2,
+       0.99
+      ],
+      "palm_down": [
+       -0.98,
+       0.55
+      ],
+      "palm_inward": [
+       0.13,
+       0.94
+      ],
+      "fingertips_toward_palm_cm": [
+       1.9,
+       2.9
+      ]
+     }
+    },
+    "arm_in_body_cm": 0,
+    "leg_gap_cm": 13.1,
+    "stretch": 2.43,
+    "check": []
+   }
+  }
+ }
+}

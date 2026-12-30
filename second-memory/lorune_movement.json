@@ -1,0 +1,26 @@
+{
+ "stride": 1.04,
+ "cadence": 0.88,
+ "run_stride": 0.95,
+ "run_cadence": 0.95,
+ "bounce": 0.7,
+ "sway": 0.8,
+ "arm_swing": 0.7,
+ "stoop": 7,
+ "head_pitch": 3,
+ "lean": 1,
+ "energy": 0.75,
+ "gesture": "precise",
+ "gesture_size": 1.0,
+ "toe_out": 8,
+ "finger_curl": 12,
+ "hem_fix": 0.6,
+ "fingers": {
+  "fingers_L": 1.25,
+  "fingertips_L": 1.2,
+  "thumb_L": 0.8,
+  "fingers_R": 1.25,
+  "fingertips_R": 1.2,
+  "thumb_R": 0.8
+ }
+}

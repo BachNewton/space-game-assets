@@ -1,0 +1,54 @@
+{
+ "violet": {
+  "face_picture": "joined_selvane_crew_tones/violet.png",
+  "skin_linear": [
+   0.4,
+   0.37,
+   0.58
+  ],
+  "hair_linear": [
+   0.8,
+   0.79,
+   0.82
+  ]
+ },
+ "dusk": {
+  "face_picture": "joined_selvane_crew_tones/dusk.png",
+  "skin_linear": [
+   0.16,
+   0.15,
+   0.29
+  ],
+  "hair_linear": [
+   0.62,
+   0.63,
+   0.7
+  ]
+ },
+ "teal": {
+  "face_picture": "joined_selvane_crew_tones/teal.png",
+  "skin_linear": [
+   0.22,
+   0.38,
+   0.42
+  ],
+  "hair_linear": [
+   0.74,
+   0.8,
+   0.8
+  ]
+ },
+ "ash": {
+  "face_picture": "joined_selvane_crew_tones/ash.png",
+  "skin_linear": [
+   0.46,
+   0.44,
+   0.47
+  ],
+  "hair_linear": [
+   0.12,
+   0.11,
+   0.15
+  ]
+ }
+}

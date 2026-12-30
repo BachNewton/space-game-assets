@@ -1,0 +1,382 @@
+{
+ "species": "selvane",
+ "file": "joined_selvane_kit.glb",
+ "build": {
+  "Slim": [
+   0.35,
+   0.3
+  ],
+  "Broad": [
+   0.2,
+   0.3
+  ],
+  "Curvy": [
+   0.25,
+   0.3
+  ],
+  "Belly": [
+   0.1,
+   0.2
+  ]
+ },
+ "height": [
+  0.9,
+  1.06
+ ],
+ "skin_tones": {
+  "violet": {
+   "weight": 1,
+   "skin_linear": [
+    0.4,
+    0.37,
+    0.58
+   ],
+   "hair_colors": {
+    "silver": 1,
+    "lilac": 1,
+    "ink": 1,
+    "frost": 1,
+    "smoke": 1
+   },
+   "pictures": {
+    "silver": "colors/violet_silver.png",
+    "lilac": "colors/violet_lilac.png",
+    "ink": "colors/violet_ink.png",
+    "frost": "colors/violet_frost.png",
+    "smoke": "colors/violet_smoke.png"
+   }
+  },
+  "dusk": {
+   "weight": 1,
+   "skin_linear": [
+    0.16,
+    0.15,
+    0.29
+   ],
+   "hair_colors": {
+    "lilac": 1,
+    "silver": 1,
+    "frost": 1,
+    "smoke": 1
+   },
+   "pictures": {
+    "lilac": "colors/dusk_lilac.png",
+    "silver": "colors/dusk_silver.png",
+    "frost": "colors/dusk_frost.png",
+    "smoke": "colors/dusk_smoke.png"
+   }
+  },
+  "teal": {
+   "weight": 1,
+   "skin_linear": [
+    0.22,
+    0.38,
+    0.42
+   ],
+   "hair_colors": {
+    "ice": 1,
+    "silver": 1,
+    "ink": 1,
+    "frost": 1,
+    "smoke": 1
+   },
+   "pictures": {
+    "ice": "colors/teal_ice.png",
+    "silver": "colors/teal_silver.png",
+    "ink": "colors/teal_ink.png",
+    "frost": "colors/teal_frost.png",
+    "smoke": "colors/teal_smoke.png"
+   }
+  },
+  "ash": {
+   "weight": 1,
+   "skin_linear": [
+    0.46,
+    0.44,
+    0.47
+   ],
+   "hair_colors": {
+    "ink": 1,
+    "silver": 1,
+    "frost": 1,
+    "smoke": 1
+   },
+   "pictures": {
+    "ink": "colors/ash_ink.png",
+    "silver": "colors/ash_silver.png",
+    "frost": "colors/ash_frost.png",
+    "smoke": "colors/ash_smoke.png"
+   }
+  }
+ },
+ "old_hair_colors": [
+  "frost",
+  "smoke"
+ ],
+ "faces": {
+  "ilia": {
+   "build": {
+    "Slim": [
+     0.5,
+     0.3
+    ],
+    "Broad": [
+     0,
+     0.1
+    ],
+    "Curvy": [
+     0.5,
+     0.3
+    ],
+    "Belly": [
+     0,
+     0.05
+    ]
+   },
+   "height": [
+    0.93,
+    1.01
+   ],
+   "node": "Face_ilia",
+   "triangles": 11480
+  },
+  "sorrel": {
+   "build": {
+    "Slim": [
+     0.1,
+     0.2
+    ],
+    "Broad": [
+     0.55,
+     0.3
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.15,
+     0.2
+    ]
+   },
+   "height": [
+    0.97,
+    1.05
+   ],
+   "node": "Face_sorrel",
+   "triangles": 11480
+  },
+  "nereth": {
+   "build": {
+    "Slim": [
+     0.7,
+     0.25
+    ],
+    "Broad": [
+     0,
+     0.1
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0,
+     0.05
+    ]
+   },
+   "height": [
+    0.99,
+    1.06
+   ],
+   "node": "Face_nereth",
+   "triangles": 11480
+  },
+  "vael": {
+   "build": {
+    "Slim": [
+     0.2,
+     0.3
+    ],
+    "Broad": [
+     0.15,
+     0.2
+    ],
+    "Curvy": [
+     0.6,
+     0.25
+    ],
+    "Belly": [
+     0.15,
+     0.2
+    ]
+   },
+   "height": [
+    0.9,
+    0.98
+   ],
+   "node": "Face_vael",
+   "triangles": 11480
+  },
+  "thessa": {
+   "build": {
+    "Slim": [
+     0.4,
+     0.3
+    ],
+    "Broad": [
+     0.05,
+     0.1
+    ],
+    "Curvy": [
+     0.3,
+     0.3
+    ],
+    "Belly": [
+     0.15,
+     0.2
+    ]
+   },
+   "height": [
+    0.9,
+    0.98
+   ],
+   "age": "old",
+   "node": "Face_thessa",
+   "triangles": 11480
+  },
+  "oren": {
+   "build": {
+    "Slim": [
+     0.25,
+     0.3
+    ],
+    "Broad": [
+     0.2,
+     0.3
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.35,
+     0.3
+    ]
+   },
+   "height": [
+    0.93,
+    1.02
+   ],
+   "age": "old",
+   "node": "Face_oren",
+   "triangles": 11480
+  }
+ },
+ "hair": {
+  "joined": {
+   "node": "Hair_joined_<face>",
+   "under_helmet": false
+  }
+ },
+ "face_extras": {
+  "joining_4": {
+   "chance": 0.15,
+   "slot": "joining",
+   "node": "Extra_joining_4_<face>"
+  },
+  "joining_3": {
+   "chance": 0.3,
+   "slot": "joining",
+   "node": "Extra_joining_3_<face>"
+  },
+  "joining_1": {
+   "chance": 0.32,
+   "slot": "joining",
+   "node": "Extra_joining_1_<face>"
+  },
+  "joining_2": {
+   "chance": 1,
+   "slot": "joining",
+   "node": "Extra_joining_2_<face>"
+  },
+  "earring": {
+   "chance": 0.1,
+   "slot": "leftover",
+   "node": "Extra_earring_<face>"
+  },
+  "scar": {
+   "chance": 0.09,
+   "slot": "leftover",
+   "node": "Extra_scar_<face>"
+  },
+  "tattoo": {
+   "chance": 0.12,
+   "slot": "leftover",
+   "node": "Extra_tattoo_<face>"
+  }
+ },
+ "outfits": {
+  "garment": {
+   "node": "Body_garment",
+   "ranks": 0,
+   "materials": [
+    "Joined cloth.001",
+    "Skin",
+    "Joined black.001",
+    "Joined seam.001"
+   ],
+   "triangles": 18596
+  },
+  "mantle": {
+   "node": "Body_mantle",
+   "ranks": 0,
+   "materials": [
+    "Mantle black",
+    "Mantle edge",
+    "Clasp porcelain",
+    "Joined cloth.002",
+    "Skin",
+    "Joined black.002",
+    "Joined seam.002"
+   ],
+   "triangles": 15440
+  }
+ },
+ "gear": {
+  "listener": {
+   "slot": "back",
+   "node": "Gear_listener",
+   "triangles": 1764
+  },
+  "case": {
+   "slot": "waist",
+   "node": "Gear_case",
+   "triangles": 1096
+  },
+  "lamp": {
+   "slot": "shoulder",
+   "node": "Gear_lamp",
+   "triangles": 672
+  }
+ },
+ "dye_colors": {},
+ "groups": {
+  "crew": {
+   "outfits": {
+    "garment": 1
+   }
+  },
+  "away_team": {
+   "outfits": {
+    "mantle": 1
+   },
+   "gear": {
+    "listener": 0.75,
+    "case": 0.6,
+    "lamp": 0.6
+   }
+  }
+ },
+ "different_heads": 108
+}

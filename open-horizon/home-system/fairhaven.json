@@ -1,0 +1,27 @@
+{
+  "system": "Fairhaven",
+  "seed": 23,
+  "star": {"name": "Fairhaven", "mass_sun": 1.25},
+  "home": "Islen",
+  "home_temperature_c": [10, 27],
+  "capital": {"name": "Longquay", "lat": 14, "lon": -30},
+  "settlement": {"where": "coast", "comfort_c": 21, "comfort_range": 16, "cities": 120, "towns": 1000, "brightness": 1.0, "light_color": [1.0, 0.62, 0.24]},
+  "bodies": [
+    {"name": "Shoal", "kind": "rock", "mass_earth": 0.16, "au": 0.48, "ecc": 0.06, "day_hours": 1400, "tilt_deg": 1},
+    {"name": "Kilnsand", "kind": "desert", "mass_earth": 0.7, "au": 0.98, "ecc": 0.03, "greenhouse_k": 25, "day_hours": 38, "tilt_deg": 12,
+     "look": {"clouds": 0.12, "cloud_color": [0.86, 0.72, 0.52], "air": [0.95, 0.70, 0.42], "palette": [[0.20, 0.09, 0.04], [0.34, 0.16, 0.07], [0.52, 0.28, 0.12], [0.62, 0.38, 0.18], [0.70, 0.48, 0.26], [0.82, 0.68, 0.48]]}},
+    {"name": "Islen", "kind": "living", "mass_earth": 0.88, "au": 1.62, "ecc": 0.015, "greenhouse_k": 40, "day_hours": 28, "tilt_deg": 11,
+     "look": {"water": 0.86, "clouds": 0.42, "continent_scale": 3.4, "palette": [[0.006, 0.060, 0.120], [0.020, 0.300, 0.330], [0.62, 0.50, 0.30], [0.10, 0.22, 0.05], [0.20, 0.26, 0.09], [0.52, 0.46, 0.36]]},
+     "moons": [{"name": "Pilot", "kind": "rock", "mass_earth": 0.009, "orbit_km": 210000, "look": {"palette": [[0.30, 0.24, 0.18], [0.36, 0.29, 0.21], [0.46, 0.38, 0.28], [0.54, 0.45, 0.34], [0.60, 0.51, 0.40], [0.72, 0.64, 0.52]]}},
+               {"name": "Little Wake", "kind": "ice", "mass_earth": 0.0009, "orbit_km": 640000}]},
+    {"name": "Second Harbor", "kind": "ocean", "mass_earth": 2.4, "au": 2.55, "ecc": 0.03, "greenhouse_k": 74, "day_hours": 19, "tilt_deg": 27,
+     "look": {"clouds": 0.5},
+     "moons": [{"name": "Moorstone", "kind": "rock", "mass_earth": 0.012, "orbit_km": 340000}]},
+    {"name": "Breakwater", "kind": "gas", "mass_earth": 340, "au": 6.2, "ecc": 0.03, "day_hours": 10, "tilt_deg": 6, "rings": {"inner": 1.4, "outer": 2.4, "opacity": 0.55, "color": [0.80, 0.62, 0.38]},
+     "look": {"storms": 5},
+     "moons": [{"name": "Hearthpool", "kind": "lava", "mass_earth": 0.014, "orbit_km": 440000}, {"name": "Under Ice", "kind": "ice", "mass_earth": 0.022, "orbit_km": 820000},
+               {"name": "Ropewalk", "kind": "rock", "mass_earth": 0.02, "orbit_km": 1500000}]},
+    {"name": "Leeward", "kind": "icegiant", "mass_earth": 14, "au": 15.0, "ecc": 0.02, "day_hours": 16, "tilt_deg": 64, "rings": {"inner": 1.6, "outer": 1.9, "opacity": 0.35},
+     "moons": [{"name": "Lastlight", "kind": "ice", "mass_earth": 0.002, "orbit_km": 330000}]}
+  ]
+}

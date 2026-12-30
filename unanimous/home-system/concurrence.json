@@ -1,0 +1,24 @@
+{
+  "system": "Concurrence",
+  "seed": 62,
+  "star": {"name": "Concurrence", "mass_sun": 0.66},
+  "home": "Entire",
+  "home_temperature_c": [-15, 25],
+  "capital": {"name": "The Remaking", "lat": 12, "lon": 24},
+  "settlement": {"where": "anywhere", "cities": 150, "towns": 1500, "sprawl": 2.2, "brightness": 1.5, "comfort_c": 5, "comfort_range": 60, "roads": true, "light_color": [1.0, 0.36, 0.46]},
+  "bodies": [
+    {"name": "First Yes", "kind": "lava", "mass_earth": 0.12, "au": 0.16, "ecc": 0.02, "tidally_locked": true, "tidal_heat_k": 60},
+    {"name": "Granted", "kind": "rock", "mass_earth": 0.34, "au": 0.27, "ecc": 0.03, "day_hours": 610, "tilt_deg": 1,
+     "look": {"craters": 1.0, "palette": [[0.03, 0.03, 0.035], [0.06, 0.055, 0.06], [0.16, 0.14, 0.14], [0.24, 0.21, 0.21], [0.34, 0.31, 0.30], [0.50, 0.47, 0.46]]}},
+    {"name": "Entire", "kind": "living", "mass_earth": 0.72, "au": 0.45, "ecc": 0.01, "greenhouse_k": 34, "day_hours": 30, "tilt_deg": 4,
+     "rings": {"inner": 1.55, "outer": 2.55, "opacity": 0.72, "color": [0.72, 0.66, 0.66]},
+     "look": {"water": 0.40, "clouds": 0.10, "cloud_color": [0.85, 0.80, 0.80], "air": [0.95, 0.72, 0.76], "continent_scale": 1.5,
+              "palette": [[0.006, 0.006, 0.009], [0.014, 0.012, 0.016], [0.50, 0.47, 0.46], [0.62, 0.59, 0.58], [0.72, 0.70, 0.69], [0.85, 0.83, 0.82]], "desert_color": [0.66, 0.60, 0.58]},
+     "moons": [{"name": "Remainder", "kind": "rock", "mass_earth": 0.0011, "orbit_km": 150000, "look": {"craters": 1.0}}]},
+    {"name": "Nobody's Garden", "kind": "ice", "mass_earth": 0.41, "au": 0.82, "ecc": 0.04, "day_hours": 41, "tilt_deg": 26},
+    {"name": "Patience Kept", "kind": "gas", "mass_earth": 96, "au": 2.3, "ecc": 0.02, "day_hours": 12, "tilt_deg": 9,
+     "look": {"bands": [[0.52, 0.40, 0.38], [0.70, 0.58, 0.55], [0.40, 0.28, 0.28], [0.80, 0.70, 0.68]], "storms": 0.2},
+     "moons": [{"name": "Holdout", "kind": "ice", "mass_earth": 0.014, "orbit_km": 610000}, {"name": "Siphon", "kind": "rock", "mass_earth": 0.006, "orbit_km": 320000}]},
+    {"name": "Unasked", "kind": "icegiant", "mass_earth": 13, "au": 6.4, "ecc": 0.05, "day_hours": 16, "tilt_deg": 71}
+  ]
+}

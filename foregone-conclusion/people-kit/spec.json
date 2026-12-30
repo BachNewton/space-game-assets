@@ -1,0 +1,3005 @@
+{
+ "species": "kesh",
+ "name": "kesh",
+ "base": "../kesh_crew.glb",
+ "skin": [
+  "Kesh skin"
+ ],
+ "build": {
+  "Slim": [
+   0,
+   0
+  ],
+  "Broad": [
+   0,
+   0
+  ],
+  "Curvy": [
+   0,
+   0
+  ],
+  "Belly": [
+   0,
+   0
+  ]
+ },
+ "height": [
+  1,
+  1
+ ],
+ "head": {
+  "signs": [
+   {
+    "path": [
+     [
+      27,
+      14
+     ],
+     [
+      40,
+      6
+     ],
+     [
+      36,
+      -9
+     ],
+     [
+      22,
+      -10
+     ],
+     [
+      13,
+      0
+     ],
+     [
+      16,
+      11
+     ],
+     [
+      27,
+      14
+     ]
+    ],
+    "width": 3.0,
+    "height": 0.0045
+   },
+   {
+    "kind": "dots",
+    "mat": "dark",
+    "path": [
+     [
+      3,
+      -17
+     ]
+    ],
+    "size": 0.002,
+    "tall": 0.3
+   },
+   {
+    "path": [
+     [
+      94.9,
+      -17.6
+     ],
+     [
+      96.8,
+      -24.4
+     ]
+    ],
+    "width": 7.6,
+    "height": 0.0022,
+    "edge": 0.8
+   },
+   {
+    "path": [
+     [
+      91.7,
+      -21.4
+     ],
+     [
+      94.3,
+      -31.6
+     ]
+    ],
+    "width": 11.3,
+    "height": 0.0022,
+    "edge": 0.8
+   },
+   {
+    "path": [
+     [
+      88.6,
+      -24.8
+     ],
+     [
+      91.6,
+      -38.1
+     ]
+    ],
+    "width": 14.7,
+    "height": 0.0022,
+    "edge": 0.8
+   },
+   {
+    "kind": "band",
+    "mat": "mark",
+    "path": [
+     [
+      93.5,
+      -15.7
+     ],
+     [
+      90.8,
+      -18.1
+     ],
+     [
+      88.5,
+      -20.3
+     ],
+     [
+      86.9,
+      -22.2
+     ],
+     [
+      85.8,
+      -23.9
+     ],
+     [
+      85.3,
+      -25.3
+     ],
+     [
+      85.4,
+      -26.5
+     ],
+     [
+      86.1,
+      -27.4
+     ],
+     [
+      87.4,
+      -28.2
+     ],
+     [
+      89.2,
+      -28.7
+     ],
+     [
+      91.5,
+      -29.1
+     ],
+     [
+      94.2,
+      -29.4
+     ],
+     [
+      97.3,
+      -29.5
+     ],
+     [
+      100.6,
+      -29.5
+     ]
+    ],
+    "size": 0.0021,
+    "flat": 0.55,
+    "raise": 0.12,
+    "taper": 0.75,
+    "round": 0.3
+   },
+   {
+    "kind": "band",
+    "mat": "mark",
+    "path": [
+     [
+      89.6,
+      -18.6
+     ],
+     [
+      85.2,
+      -22.2
+     ],
+     [
+      81.6,
+      -25.4
+     ],
+     [
+      78.7,
+      -28.3
+     ],
+     [
+      76.7,
+      -30.8
+     ],
+     [
+      75.6,
+      -32.9
+     ],
+     [
+      75.6,
+      -34.7
+     ],
+     [
+      76.5,
+      -36.1
+     ],
+     [
+      78.4,
+      -37.3
+     ],
+     [
+      81.3,
+      -38.1
+     ],
+     [
+      85.1,
+      -38.7
+     ],
+     [
+      89.6,
+      -39.0
+     ],
+     [
+      94.7,
+      -39.2
+     ],
+     [
+      100.3,
+      -39.2
+     ]
+    ],
+    "size": 0.0021,
+    "flat": 0.55,
+    "raise": 0.12,
+    "taper": 0.75,
+    "round": 0.3
+   },
+   {
+    "kind": "band",
+    "mat": "mark",
+    "path": [
+     [
+      85.9,
+      -21.1
+     ],
+     [
+      80.0,
+      -25.8
+     ],
+     [
+      74.8,
+      -30.0
+     ],
+     [
+      70.4,
+      -33.7
+     ],
+     [
+      67.2,
+      -37.0
+     ],
+     [
+      65.1,
+      -39.7
+     ],
+     [
+      64.5,
+      -42.0
+     ],
+     [
+      65.4,
+      -43.9
+     ],
+     [
+      67.9,
+      -45.3
+     ],
+     [
+      71.9,
+      -46.4
+     ],
+     [
+      77.3,
+      -47.2
+     ],
+     [
+      84.0,
+      -47.6
+     ],
+     [
+      91.6,
+      -47.8
+     ],
+     [
+      99.9,
+      -47.9
+     ]
+    ],
+    "size": 0.0021,
+    "flat": 0.55,
+    "raise": 0.12,
+    "taper": 0.75,
+    "round": 0.3
+   },
+   {
+    "kind": "band",
+    "mat": "skin2",
+    "path": [
+     [
+      14,
+      -13
+     ],
+     [
+      22,
+      -16.5
+     ],
+     [
+      32,
+      -15
+     ]
+    ],
+    "size": 0.0008,
+    "flat": 0.35,
+    "raise": 0.1,
+    "mirror": true
+   }
+  ]
+ },
+ "outfits": {
+  "uniform": {
+   "file": "parts/uniform.glb",
+   "roles": {
+    "assault": {
+     "weight": 6,
+     "dyes": {
+      "Role cloth": "assault"
+     }
+    },
+    "ship": {
+     "weight": 4,
+     "dyes": {
+      "Role cloth": "ship"
+     }
+    },
+    "guns": {
+     "weight": 2,
+     "dyes": {
+      "Role cloth": "guns"
+     }
+    },
+    "boats": {
+     "weight": 2,
+     "dyes": {
+      "Role cloth": "boats"
+     }
+    },
+    "medic": {
+     "weight": 1,
+     "dyes": {
+      "Role cloth": "medic"
+     }
+    },
+    "engineer": {
+     "weight": 1,
+     "dyes": {
+      "Role cloth": "engineer"
+     }
+    }
+   },
+   "dyes": {
+    "Issue tunic": [
+     "issue",
+     "issue",
+     "washed",
+     "sunworn"
+    ],
+    "Knotted cord": [
+     "ochre_cord",
+     "ochre_cord",
+     "rust_cord",
+     "green_cord",
+     "pale_cord",
+     "blue_cord"
+    ],
+    "Keepsake cloth": [
+     "ochre",
+     "rust",
+     "teal",
+     "moss",
+     "rose",
+     "bone"
+    ],
+    "Patch cloth": [
+     "old_violet",
+     "canvas",
+     "umber",
+     "rust",
+     "moss"
+    ]
+   },
+   "rank_choices": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  "first": {
+   "file": "parts/first.glb",
+   "dyes": {
+    "Role cloth": [
+     "assault"
+    ],
+    "Issue tunic": [
+     "issue"
+    ],
+    "Knotted cord": [
+     "ochre_cord",
+     "ochre_cord",
+     "rust_cord",
+     "green_cord",
+     "pale_cord",
+     "blue_cord"
+    ],
+    "Keepsake cloth": [
+     "ochre",
+     "rust",
+     "teal",
+     "moss",
+     "rose",
+     "bone"
+    ],
+    "Patch cloth": [
+     "old_violet",
+     "canvas",
+     "umber",
+     "rust",
+     "moss"
+    ]
+   },
+   "rank_choices": [
+    3
+   ]
+  },
+  "field": {
+   "file": "parts/field.glb",
+   "roles": {
+    "assault": {
+     "weight": 6,
+     "dyes": {
+      "Role cloth": "assault"
+     }
+    },
+    "ship": {
+     "weight": 4,
+     "dyes": {
+      "Role cloth": "ship"
+     }
+    },
+    "guns": {
+     "weight": 2,
+     "dyes": {
+      "Role cloth": "guns"
+     }
+    },
+    "boats": {
+     "weight": 2,
+     "dyes": {
+      "Role cloth": "boats"
+     }
+    },
+    "medic": {
+     "weight": 1,
+     "dyes": {
+      "Role cloth": "medic"
+     }
+    },
+    "engineer": {
+     "weight": 1,
+     "dyes": {
+      "Role cloth": "engineer"
+     }
+    }
+   },
+   "dyes": {
+    "Field cloth": [
+     "field",
+     "field_grey",
+     "field_dun"
+    ],
+    "Quilted vest": [
+     "vest",
+     "vest_worn"
+    ],
+    "Knotted cord": [
+     "ochre_cord",
+     "ochre_cord",
+     "rust_cord",
+     "green_cord",
+     "pale_cord",
+     "blue_cord"
+    ],
+    "Keepsake cloth": [
+     "ochre",
+     "rust",
+     "teal",
+     "moss",
+     "rose",
+     "bone"
+    ],
+    "Patch cloth": [
+     "old_violet",
+     "canvas",
+     "umber",
+     "rust",
+     "moss"
+    ]
+   },
+   "rank_choices": [
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  "resident": {
+   "file": "parts/resident.glb",
+   "dyes": {
+    "Minder's shirt": [
+     "mauve",
+     "moss",
+     "teal_soft",
+     "clay"
+    ],
+    "Apron cloth": [
+     "bone",
+     "oat",
+     "rose_pale"
+    ],
+    "Soft trousers": [
+     "dusk",
+     "umber",
+     "slate"
+    ],
+    "Knotted cord": [
+     "ochre_cord",
+     "ochre_cord",
+     "rust_cord",
+     "green_cord",
+     "pale_cord",
+     "blue_cord"
+    ],
+    "Keepsake cloth": [
+     "ochre",
+     "rust",
+     "teal",
+     "moss",
+     "rose",
+     "bone"
+    ],
+    "Patch cloth": [
+     "old_violet",
+     "canvas",
+     "umber",
+     "rust",
+     "moss"
+    ]
+   }
+  },
+  "townsperson": {
+   "file": "parts/townsperson.glb",
+   "dyes": {
+    "Work shirt": [
+     "work_ochre",
+     "clay",
+     "bone",
+     "teal_soft"
+    ],
+    "Heavy vest": [
+     "navy",
+     "umber",
+     "moss_dark",
+     "old_violet"
+    ],
+    "Neck cloth": [
+     "bone",
+     "rose",
+     "ochre"
+    ],
+    "Work trousers": [
+     "slate",
+     "umber"
+    ],
+    "Knotted cord": [
+     "ochre_cord",
+     "ochre_cord",
+     "rust_cord",
+     "green_cord",
+     "pale_cord",
+     "blue_cord"
+    ],
+    "Keepsake cloth": [
+     "ochre",
+     "rust",
+     "teal",
+     "moss",
+     "rose",
+     "bone"
+    ],
+    "Patch cloth": [
+     "old_violet",
+     "canvas",
+     "umber",
+     "rust",
+     "moss"
+    ]
+   }
+  },
+  "elder": {
+   "file": "parts/elder.glb",
+   "dyes": {
+    "Faded coat": [
+     "old_violet",
+     "slate_blue",
+     "dun",
+     "moss"
+    ],
+    "Heavy shawl": [
+     "shawl_ochre",
+     "rose",
+     "bone",
+     "teal_soft"
+    ],
+    "Dark cloth": [
+     "dusk",
+     "umber"
+    ],
+    "Knotted cord": [
+     "ochre_cord",
+     "ochre_cord",
+     "rust_cord",
+     "green_cord",
+     "pale_cord",
+     "blue_cord"
+    ],
+    "Keepsake cloth": [
+     "ochre",
+     "rust",
+     "teal",
+     "moss",
+     "rose",
+     "bone"
+    ],
+    "Patch cloth": [
+     "old_violet",
+     "canvas",
+     "umber",
+     "rust",
+     "moss"
+    ]
+   }
+  }
+ },
+ "dye_colors": {
+  "assault": [
+   0.46,
+   0.6,
+   0.045
+  ],
+  "ship": [
+   0.05,
+   0.23,
+   0.3
+  ],
+  "guns": [
+   0.36,
+   0.055,
+   0.03
+  ],
+  "boats": [
+   0.22,
+   0.13,
+   0.46
+  ],
+  "medic": [
+   0.6,
+   0.6,
+   0.5
+  ],
+  "engineer": [
+   0.01,
+   0.01,
+   0.012
+  ],
+  "issue": [
+   0.036,
+   0.026,
+   0.088
+  ],
+  "washed": [
+   0.06,
+   0.048,
+   0.12
+  ],
+  "sunworn": [
+   0.088,
+   0.07,
+   0.118
+  ],
+  "field": [
+   0.115,
+   0.11,
+   0.085
+  ],
+  "field_grey": [
+   0.09,
+   0.1,
+   0.105
+  ],
+  "field_dun": [
+   0.15,
+   0.12,
+   0.075
+  ],
+  "vest": [
+   0.05,
+   0.044,
+   0.07
+  ],
+  "vest_worn": [
+   0.08,
+   0.07,
+   0.075
+  ],
+  "ochre_cord": [
+   0.45,
+   0.31,
+   0.045
+  ],
+  "rust_cord": [
+   0.36,
+   0.09,
+   0.035
+  ],
+  "green_cord": [
+   0.12,
+   0.24,
+   0.07
+  ],
+  "pale_cord": [
+   0.55,
+   0.51,
+   0.38
+  ],
+  "blue_cord": [
+   0.07,
+   0.17,
+   0.34
+  ],
+  "ochre": [
+   0.42,
+   0.23,
+   0.045
+  ],
+  "rust": [
+   0.3,
+   0.075,
+   0.035
+  ],
+  "teal": [
+   0.035,
+   0.19,
+   0.2
+  ],
+  "moss": [
+   0.11,
+   0.15,
+   0.05
+  ],
+  "rose": [
+   0.36,
+   0.13,
+   0.14
+  ],
+  "bone": [
+   0.5,
+   0.46,
+   0.34
+  ],
+  "old_violet": [
+   0.11,
+   0.085,
+   0.19
+  ],
+  "canvas": [
+   0.17,
+   0.155,
+   0.115
+  ],
+  "umber": [
+   0.075,
+   0.052,
+   0.04
+  ],
+  "mauve": [
+   0.135,
+   0.095,
+   0.13
+  ],
+  "teal_soft": [
+   0.085,
+   0.17,
+   0.17
+  ],
+  "clay": [
+   0.22,
+   0.105,
+   0.065
+  ],
+  "oat": [
+   0.36,
+   0.29,
+   0.18
+  ],
+  "rose_pale": [
+   0.42,
+   0.29,
+   0.26
+  ],
+  "dusk": [
+   0.05,
+   0.046,
+   0.058
+  ],
+  "slate": [
+   0.06,
+   0.066,
+   0.076
+  ],
+  "work_ochre": [
+   0.34,
+   0.185,
+   0.05
+  ],
+  "navy": [
+   0.03,
+   0.036,
+   0.08
+  ],
+  "moss_dark": [
+   0.055,
+   0.075,
+   0.032
+  ],
+  "slate_blue": [
+   0.075,
+   0.11,
+   0.165
+  ],
+  "dun": [
+   0.2,
+   0.155,
+   0.095
+  ],
+  "shawl_ochre": [
+   0.33,
+   0.23,
+   0.105
+  ]
+ },
+ "faces": {
+  "new": {
+   "weight": 2,
+   "head": {
+    "signs": [
+     {
+      "path": [
+       [
+        27,
+        14
+       ],
+       [
+        40,
+        6
+       ],
+       [
+        36,
+        -9
+       ],
+       [
+        22,
+        -10
+       ],
+       [
+        13,
+        0
+       ],
+       [
+        16,
+        11
+       ],
+       [
+        27,
+        14
+       ]
+      ],
+      "width": 3.0,
+      "height": 0.0045
+     },
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        3,
+        -17
+       ]
+      ],
+      "size": 0.002,
+      "tall": 0.3
+     },
+     {
+      "path": [
+       [
+        94.2,
+        -18.4
+       ],
+       [
+        96.3,
+        -26.0
+       ]
+      ],
+      "width": 8.4,
+      "height": 0.0022,
+      "edge": 0.8
+     },
+     {
+      "path": [
+       [
+        90.6,
+        -22.6
+       ],
+       [
+        93.4,
+        -34.1
+       ]
+      ],
+      "width": 12.6,
+      "height": 0.0022,
+      "edge": 0.8
+     },
+     {
+      "kind": "band",
+      "mat": "mark",
+      "path": [
+       [
+        92.6,
+        -16.4
+       ],
+       [
+        89.6,
+        -19.0
+       ],
+       [
+        87.0,
+        -21.4
+       ],
+       [
+        85.1,
+        -23.6
+       ],
+       [
+        83.9,
+        -25.4
+       ],
+       [
+        83.3,
+        -27.0
+       ],
+       [
+        83.4,
+        -28.3
+       ],
+       [
+        84.2,
+        -29.4
+       ],
+       [
+        85.6,
+        -30.2
+       ],
+       [
+        87.7,
+        -30.8
+       ],
+       [
+        90.3,
+        -31.2
+       ],
+       [
+        93.3,
+        -31.5
+       ],
+       [
+        96.8,
+        -31.6
+       ],
+       [
+        100.5,
+        -31.6
+       ]
+      ],
+      "size": 0.0021,
+      "flat": 0.55,
+      "raise": 0.12,
+      "taper": 0.75,
+      "round": 0.3
+     },
+     {
+      "kind": "band",
+      "mat": "mark",
+      "path": [
+       [
+        88.2,
+        -19.5
+       ],
+       [
+        83.3,
+        -23.6
+       ],
+       [
+        79.1,
+        -27.2
+       ],
+       [
+        75.7,
+        -30.3
+       ],
+       [
+        73.3,
+        -33.1
+       ],
+       [
+        72.0,
+        -35.5
+       ],
+       [
+        71.7,
+        -37.5
+       ],
+       [
+        72.7,
+        -39.0
+       ],
+       [
+        74.8,
+        -40.3
+       ],
+       [
+        78.2,
+        -41.2
+       ],
+       [
+        82.5,
+        -41.9
+       ],
+       [
+        87.7,
+        -42.3
+       ],
+       [
+        93.7,
+        -42.4
+       ],
+       [
+        100.1,
+        -42.5
+       ]
+      ],
+      "size": 0.0021,
+      "flat": 0.55,
+      "raise": 0.12,
+      "taper": 0.75,
+      "round": 0.3
+     }
+    ],
+    "eyes": {
+     "open_up": 33
+    }
+   }
+  },
+  "served": {
+   "weight": 4,
+   "head": {
+    "signs": [
+     {
+      "path": [
+       [
+        27,
+        14
+       ],
+       [
+        40,
+        6
+       ],
+       [
+        36,
+        -9
+       ],
+       [
+        22,
+        -10
+       ],
+       [
+        13,
+        0
+       ],
+       [
+        16,
+        11
+       ],
+       [
+        27,
+        14
+       ]
+      ],
+      "width": 3.0,
+      "height": 0.0045
+     },
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        3,
+        -17
+       ]
+      ],
+      "size": 0.002,
+      "tall": 0.3
+     },
+     {
+      "path": [
+       [
+        94.9,
+        -17.6
+       ],
+       [
+        96.8,
+        -24.4
+       ]
+      ],
+      "width": 7.6,
+      "height": 0.0022,
+      "edge": 0.8
+     },
+     {
+      "path": [
+       [
+        91.7,
+        -21.4
+       ],
+       [
+        94.3,
+        -31.6
+       ]
+      ],
+      "width": 11.3,
+      "height": 0.0022,
+      "edge": 0.8
+     },
+     {
+      "path": [
+       [
+        88.6,
+        -24.8
+       ],
+       [
+        91.6,
+        -38.1
+       ]
+      ],
+      "width": 14.7,
+      "height": 0.0022,
+      "edge": 0.8
+     },
+     {
+      "kind": "band",
+      "mat": "mark",
+      "path": [
+       [
+        93.5,
+        -15.7
+       ],
+       [
+        90.8,
+        -18.1
+       ],
+       [
+        88.5,
+        -20.3
+       ],
+       [
+        86.9,
+        -22.2
+       ],
+       [
+        85.8,
+        -23.9
+       ],
+       [
+        85.3,
+        -25.3
+       ],
+       [
+        85.4,
+        -26.5
+       ],
+       [
+        86.1,
+        -27.4
+       ],
+       [
+        87.4,
+        -28.2
+       ],
+       [
+        89.2,
+        -28.7
+       ],
+       [
+        91.5,
+        -29.1
+       ],
+       [
+        94.2,
+        -29.4
+       ],
+       [
+        97.3,
+        -29.5
+       ],
+       [
+        100.6,
+        -29.5
+       ]
+      ],
+      "size": 0.0021,
+      "flat": 0.55,
+      "raise": 0.12,
+      "taper": 0.75,
+      "round": 0.3
+     },
+     {
+      "kind": "band",
+      "mat": "mark",
+      "path": [
+       [
+        89.6,
+        -18.6
+       ],
+       [
+        85.2,
+        -22.2
+       ],
+       [
+        81.6,
+        -25.4
+       ],
+       [
+        78.7,
+        -28.3
+       ],
+       [
+        76.7,
+        -30.8
+       ],
+       [
+        75.6,
+        -32.9
+       ],
+       [
+        75.6,
+        -34.7
+       ],
+       [
+        76.5,
+        -36.1
+       ],
+       [
+        78.4,
+        -37.3
+       ],
+       [
+        81.3,
+        -38.1
+       ],
+       [
+        85.1,
+        -38.7
+       ],
+       [
+        89.6,
+        -39.0
+       ],
+       [
+        94.7,
+        -39.2
+       ],
+       [
+        100.3,
+        -39.2
+       ]
+      ],
+      "size": 0.0021,
+      "flat": 0.55,
+      "raise": 0.12,
+      "taper": 0.75,
+      "round": 0.3
+     },
+     {
+      "kind": "band",
+      "mat": "mark",
+      "path": [
+       [
+        85.9,
+        -21.1
+       ],
+       [
+        80.0,
+        -25.8
+       ],
+       [
+        74.8,
+        -30.0
+       ],
+       [
+        70.4,
+        -33.7
+       ],
+       [
+        67.2,
+        -37.0
+       ],
+       [
+        65.1,
+        -39.7
+       ],
+       [
+        64.5,
+        -42.0
+       ],
+       [
+        65.4,
+        -43.9
+       ],
+       [
+        67.9,
+        -45.3
+       ],
+       [
+        71.9,
+        -46.4
+       ],
+       [
+        77.3,
+        -47.2
+       ],
+       [
+        84.0,
+        -47.6
+       ],
+       [
+        91.6,
+        -47.8
+       ],
+       [
+        99.9,
+        -47.9
+       ]
+      ],
+      "size": 0.0021,
+      "flat": 0.55,
+      "raise": 0.12,
+      "taper": 0.75,
+      "round": 0.3
+     },
+     {
+      "kind": "band",
+      "mat": "skin2",
+      "path": [
+       [
+        14,
+        -13
+       ],
+       [
+        22,
+        -16.5
+       ],
+       [
+        32,
+        -15
+       ]
+      ],
+      "size": 0.0008,
+      "flat": 0.35,
+      "raise": 0.1,
+      "mirror": true
+     }
+    ]
+   }
+  },
+  "long_served": {
+   "weight": 1.6,
+   "age": "old",
+   "head": {
+    "signs": [
+     {
+      "path": [
+       [
+        27,
+        14
+       ],
+       [
+        40,
+        6
+       ],
+       [
+        36,
+        -9
+       ],
+       [
+        22,
+        -10
+       ],
+       [
+        13,
+        0
+       ],
+       [
+        16,
+        11
+       ],
+       [
+        27,
+        14
+       ]
+      ],
+      "width": 3.0,
+      "height": 0.0045
+     },
+     {
+      "kind": "dots",
+      "mat": "dark",
+      "path": [
+       [
+        3,
+        -17
+       ]
+      ],
+      "size": 0.002,
+      "tall": 0.3
+     },
+     {
+      "path": [
+       [
+        96.0,
+        -16.3
+       ],
+       [
+        97.6,
+        -22.0
+       ]
+      ],
+      "width": 6.3,
+      "height": 0.0022,
+      "edge": 0.8
+     },
+     {
+      "path": [
+       [
+        93.2,
+        -19.7
+       ],
+       [
+        95.5,
+        -28.4
+       ]
+      ],
+      "width": 9.7,
+      "height": 0.0022,
+      "edge": 0.8
+     },
+     {
+      "path": [
+       [
+        90.2,
+        -23.1
+       ],
+       [
+        93.0,
+        -34.9
+       ]
+      ],
+      "width": 13.0,
+      "height": 0.0022,
+      "edge": 0.8
+     },
+     {
+      "path": [
+       [
+        87.4,
+        -26.0
+       ],
+       [
+        90.5,
+        -40.5
+       ]
+      ],
+      "width": 16.0,
+      "height": 0.0022,
+      "edge": 0.8
+     },
+     {
+      "kind": "band",
+      "mat": "mark",
+      "path": [
+       [
+        94.8,
+        -14.8
+       ],
+       [
+        92.5,
+        -16.8
+       ],
+       [
+        90.7,
+        -18.6
+       ],
+       [
+        89.4,
+        -20.2
+       ],
+       [
+        88.5,
+        -21.6
+       ],
+       [
+        88.2,
+        -22.7
+       ],
+       [
+        88.3,
+        -23.7
+       ],
+       [
+        88.9,
+        -24.5
+       ],
+       [
+        90.0,
+        -25.1
+       ],
+       [
+        91.5,
+        -25.6
+       ],
+       [
+        93.3,
+        -25.9
+       ],
+       [
+        95.5,
+        -26.1
+       ],
+       [
+        98.0,
+        -26.2
+       ],
+       [
+        100.6,
+        -26.2
+       ]
+      ],
+      "size": 0.0021,
+      "flat": 0.55,
+      "raise": 0.12,
+      "taper": 0.75,
+      "round": 0.3
+     },
+     {
+      "kind": "band",
+      "mat": "mark",
+      "path": [
+       [
+        91.3,
+        -17.3
+       ],
+       [
+        87.7,
+        -20.4
+       ],
+       [
+        84.8,
+        -23.2
+       ],
+       [
+        82.5,
+        -25.6
+       ],
+       [
+        80.9,
+        -27.7
+       ],
+       [
+        80.2,
+        -29.5
+       ],
+       [
+        80.2,
+        -31.0
+       ],
+       [
+        81.1,
+        -32.3
+       ],
+       [
+        82.7,
+        -33.2
+       ],
+       [
+        85.1,
+        -33.9
+       ],
+       [
+        88.2,
+        -34.4
+       ],
+       [
+        91.8,
+        -34.7
+       ],
+       [
+        95.9,
+        -34.9
+       ],
+       [
+        100.4,
+        -34.9
+       ]
+      ],
+      "size": 0.0021,
+      "flat": 0.55,
+      "raise": 0.12,
+      "taper": 0.75,
+      "round": 0.3
+     },
+     {
+      "kind": "band",
+      "mat": "mark",
+      "path": [
+       [
+        87.8,
+        -19.9
+       ],
+       [
+        82.6,
+        -24.0
+       ],
+       [
+        78.3,
+        -27.7
+       ],
+       [
+        74.7,
+        -31.0
+       ],
+       [
+        72.1,
+        -33.9
+       ],
+       [
+        70.7,
+        -36.3
+       ],
+       [
+        70.4,
+        -38.4
+       ],
+       [
+        71.3,
+        -40.0
+       ],
+       [
+        73.6,
+        -41.3
+       ],
+       [
+        77.0,
+        -42.3
+       ],
+       [
+        81.6,
+        -42.9
+       ],
+       [
+        87.0,
+        -43.3
+       ],
+       [
+        93.3,
+        -43.5
+       ],
+       [
+        100.1,
+        -43.6
+       ]
+      ],
+      "size": 0.0021,
+      "flat": 0.55,
+      "raise": 0.12,
+      "taper": 0.75,
+      "round": 0.3
+     },
+     {
+      "kind": "band",
+      "mat": "mark",
+      "path": [
+       [
+        84.5,
+        -22.1
+       ],
+       [
+        77.9,
+        -27.2
+       ],
+       [
+        72.0,
+        -31.7
+       ],
+       [
+        67.0,
+        -35.8
+       ],
+       [
+        63.1,
+        -39.3
+       ],
+       [
+        60.5,
+        -42.3
+       ],
+       [
+        59.5,
+        -44.8
+       ],
+       [
+        60.3,
+        -46.8
+       ],
+       [
+        63.0,
+        -48.4
+       ],
+       [
+        67.5,
+        -49.5
+       ],
+       [
+        73.6,
+        -50.4
+       ],
+       [
+        81.3,
+        -50.9
+       ],
+       [
+        90.1,
+        -51.1
+       ],
+       [
+        99.7,
+        -51.1
+       ]
+      ],
+      "size": 0.0021,
+      "flat": 0.55,
+      "raise": 0.12,
+      "taper": 0.75,
+      "round": 0.3
+     },
+     {
+      "path": [
+       [
+        15,
+        -18
+       ],
+       [
+        23,
+        -25
+       ],
+       [
+        25,
+        -35
+       ]
+      ],
+      "width": 3.4,
+      "height": 0.004,
+      "edge": 0.6
+     },
+     {
+      "path": [
+       [
+        0,
+        31
+       ],
+       [
+        14,
+        31.5
+       ],
+       [
+        27,
+        28
+       ]
+      ],
+      "width": 3,
+      "height": 0.0026,
+      "edge": 0.5
+     },
+     {
+      "path": [
+       [
+        0,
+        39
+       ],
+       [
+        12,
+        39.5
+       ],
+       [
+        23,
+        37
+       ]
+      ],
+      "width": 3,
+      "height": 0.0022,
+      "edge": 0.5
+     },
+     {
+      "path": [
+       [
+        14,
+        -12
+       ],
+       [
+        24,
+        -15
+       ],
+       [
+        35,
+        -13
+       ]
+      ],
+      "width": 3,
+      "height": 0.0022
+     }
+    ],
+    "eyes": {
+     "open_up": 23,
+     "open_down": 40
+    },
+    "mouth": {
+     "smile": -1.0
+    }
+   }
+  }
+ },
+ "hair": {
+  "bare": {
+   "weight": 1,
+   "hair": null
+  }
+ },
+ "hair_colors": {
+  "paint_white": [
+   0.66,
+   0.65,
+   0.56
+  ],
+  "paint_lime": [
+   0.48,
+   0.66,
+   0.05
+  ],
+  "paint_violet": [
+   0.2,
+   0.075,
+   0.42
+  ],
+  "paint_ochre": [
+   0.58,
+   0.27,
+   0.035
+  ],
+  "paint_teal": [
+   0.03,
+   0.28,
+   0.3
+  ],
+  "paint_rust": [
+   0.42,
+   0.065,
+   0.025
+  ],
+  "paint_black": [
+   0.016,
+   0.016,
+   0.02
+  ],
+  "faded_white": [
+   0.44,
+   0.46,
+   0.37
+  ],
+  "faded_ochre": [
+   0.37,
+   0.27,
+   0.12
+  ],
+  "faded_rust": [
+   0.33,
+   0.17,
+   0.11
+  ]
+ },
+ "old_hair_colors": [
+  "faded_white",
+  "faded_ochre",
+  "faded_rust"
+ ],
+ "face_extras": {
+  "paint_brow": {
+   "chance": 0.17,
+   "slot": "paint",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "band",
+     "mat": "hair",
+     "path": [
+      [
+       -56,
+       18
+      ],
+      [
+       -30,
+       22
+      ],
+      [
+       0,
+       23
+      ],
+      [
+       30,
+       22
+      ],
+      [
+       56,
+       18
+      ]
+     ],
+     "size": 0.006,
+     "flat": 0.1,
+     "raise": 0.03,
+     "mirror": false,
+     "round": 0.05
+    }
+   ]
+  },
+  "paint_crown": {
+   "chance": 0.2,
+   "slot": "paint",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "band",
+     "mat": "hair",
+     "path": [
+      [
+       0,
+       20
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       0,
+       80
+      ],
+      [
+       0,
+       110
+      ],
+      [
+       0,
+       140
+      ]
+     ],
+     "size": 0.0075,
+     "flat": 0.1,
+     "raise": 0.03,
+     "mirror": false,
+     "round": 0.05
+    }
+   ]
+  },
+  "paint_eye": {
+   "chance": 0.22,
+   "slot": "paint",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "band",
+     "mat": "hair",
+     "path": [
+      [
+       27,
+       52
+      ],
+      [
+       27,
+       34
+      ],
+      [
+       27,
+       17
+      ]
+     ],
+     "size": 0.0062,
+     "flat": 0.1,
+     "raise": 0.03,
+     "mirror": false,
+     "round": 0.05
+    },
+    {
+     "kind": "band",
+     "mat": "hair",
+     "path": [
+      [
+       27,
+       -13
+      ],
+      [
+       27,
+       -22
+      ],
+      [
+       26,
+       -30
+      ]
+     ],
+     "size": 0.0062,
+     "flat": 0.1,
+     "raise": 0.03,
+     "mirror": false,
+     "round": 0.05
+    }
+   ]
+  },
+  "paint_cheeks": {
+   "chance": 0.25,
+   "slot": "paint",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "band",
+     "mat": "hair",
+     "path": [
+      [
+       27,
+       -16
+      ],
+      [
+       39,
+       -19
+      ],
+      [
+       51,
+       -25
+      ]
+     ],
+     "size": 0.0062,
+     "flat": 0.1,
+     "raise": 0.03,
+     "mirror": true,
+     "round": 0.05
+    }
+   ]
+  },
+  "paint_count": {
+   "chance": 0.3,
+   "slot": "paint",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "dots",
+     "mat": "hair",
+     "path": [
+      [
+       -24,
+       33
+      ],
+      [
+       24,
+       33
+      ]
+     ],
+     "count": 5,
+     "size": 0.0056,
+     "tall": 0.12,
+     "mirror": false
+    }
+   ]
+  },
+  "paint_side": {
+   "chance": 0.35,
+   "slot": "paint",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "band",
+     "mat": "hair",
+     "path": [
+      [
+       -52,
+       8
+      ],
+      [
+       -70,
+       24
+      ],
+      [
+       -95,
+       34
+      ],
+      [
+       -130,
+       36
+      ]
+     ],
+     "size": 0.006,
+     "flat": 0.1,
+     "raise": 0.03,
+     "mirror": false,
+     "round": 0.05
+    },
+    {
+     "kind": "band",
+     "mat": "hair",
+     "path": [
+      [
+       -58,
+       -3
+      ],
+      [
+       -74,
+       11
+      ],
+      [
+       -98,
+       20
+      ],
+      [
+       -130,
+       22
+      ]
+     ],
+     "size": 0.005,
+     "flat": 0.1,
+     "raise": 0.03,
+     "mirror": false,
+     "round": 0.05
+    }
+   ]
+  },
+  "scar_brow": {
+   "chance": 0.13,
+   "slot": "scar",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "band",
+     "mat": "skin2",
+     "path": [
+      [
+       -44,
+       38
+      ],
+      [
+       -32,
+       24
+      ],
+      [
+       -27,
+       14
+      ]
+     ],
+     "size": 0.0021,
+     "flat": 0.35,
+     "raise": 0.1,
+     "mirror": false
+    },
+    {
+     "kind": "band",
+     "mat": "skin2",
+     "path": [
+      [
+       -29,
+       -12
+      ],
+      [
+       -31,
+       -22
+      ]
+     ],
+     "size": 0.0018,
+     "flat": 0.35,
+     "raise": 0.1,
+     "mirror": false
+    }
+   ]
+  },
+  "scar_cheek": {
+   "chance": 0.13,
+   "slot": "scar",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "band",
+     "mat": "skin2",
+     "path": [
+      [
+       -20,
+       -20
+      ],
+      [
+       -34,
+       -27
+      ],
+      [
+       -49,
+       -26
+      ]
+     ],
+     "size": 0.0021,
+     "flat": 0.35,
+     "raise": 0.1,
+     "mirror": false
+    },
+    {
+     "kind": "dots",
+     "mat": "dark",
+     "path": [
+      [
+       -26,
+       -20
+      ],
+      [
+       -25,
+       -27
+      ],
+      [
+       -34,
+       -23
+      ],
+      [
+       -34,
+       -31
+      ],
+      [
+       -43,
+       -23
+      ],
+      [
+       -42,
+       -31
+      ]
+     ],
+     "size": 0.0013,
+     "tall": 0.4,
+     "mirror": false
+    }
+   ]
+  },
+  "scar_crown": {
+   "chance": 0.13,
+   "slot": "scar",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "band",
+     "mat": "skin2",
+     "path": [
+      [
+       46,
+       34
+      ],
+      [
+       38,
+       50
+      ],
+      [
+       50,
+       66
+      ],
+      [
+       100,
+       72
+      ]
+     ],
+     "size": 0.0026,
+     "flat": 0.35,
+     "raise": 0.1,
+     "mirror": false
+    },
+    {
+     "kind": "band",
+     "mat": "skin2",
+     "path": [
+      [
+       38,
+       50
+      ],
+      [
+       22,
+       56
+      ]
+     ],
+     "size": 0.0018,
+     "flat": 0.35,
+     "raise": 0.1,
+     "mirror": false
+    }
+   ]
+  },
+  "scar_burn": {
+   "chance": 0.1,
+   "slot": "scar",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "patch",
+     "mat": "skin2",
+     "area": [
+      -104,
+      -56,
+      12,
+      52
+     ],
+     "n": 2.6,
+     "skew": 4,
+     "mirror": false
+    },
+    {
+     "kind": "band",
+     "mat": "dark2",
+     "path": [
+      [
+       -92,
+       40
+      ],
+      [
+       -78,
+       30
+      ],
+      [
+       -66,
+       34
+      ]
+     ],
+     "size": 0.0022,
+     "flat": 0.35,
+     "raise": 0.1,
+     "mirror": false
+    }
+   ]
+  },
+  "scar_lip": {
+   "chance": 0.15,
+   "slot": "scar",
+   "signs": [
+    {
+     "path": [
+      [
+       27,
+       14
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       36,
+       -9
+      ],
+      [
+       22,
+       -10
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "width": 3.0,
+     "height": 0.0045
+    },
+    {
+     "kind": "band",
+     "mat": "skin2",
+     "path": [
+      [
+       7,
+       -24
+      ],
+      [
+       9,
+       -34
+      ],
+      [
+       8,
+       -46
+      ]
+     ],
+     "size": 0.0019,
+     "flat": 0.35,
+     "raise": 0.1,
+     "mirror": false
+    }
+   ]
+  }
+ },
+ "gear": {
+  "pack": {
+   "file": "parts/pack.glb",
+   "bone": "chest",
+   "slot": "back"
+  },
+  "pouches": {
+   "file": "parts/pouches.glb",
+   "bone": "hips",
+   "slot": "belt"
+  },
+  "shoulder_lamp": {
+   "file": "parts/shoulder_lamp.glb",
+   "bone": "chest",
+   "slot": "strap"
+  },
+  "headset": {
+   "file": "parts/headset.glb",
+   "bone": "head",
+   "slot": "head"
+  },
+  "cap": {
+   "file": "parts/cap.glb",
+   "bone": "head",
+   "slot": "head"
+  },
+  "headwrap": {
+   "file": "parts/headwrap.glb",
+   "bone": "head",
+   "slot": "head"
+  },
+  "cord_short": {
+   "file": "parts/cord_short.glb",
+   "bone": "hips",
+   "slot": "cord",
+   "not_with": [
+    "resident",
+    "elder"
+   ]
+  },
+  "cord_loops": {
+   "file": "parts/cord_loops.glb",
+   "bone": "hips",
+   "slot": "cord",
+   "not_with": [
+    "resident",
+    "elder"
+   ]
+  },
+  "cord_ladder": {
+   "file": "parts/cord_ladder.glb",
+   "bone": "hips",
+   "slot": "cord",
+   "not_with": [
+    "resident",
+    "elder"
+   ]
+  },
+  "cord_token": {
+   "file": "parts/cord_token.glb",
+   "bone": "hips",
+   "slot": "cord",
+   "not_with": [
+    "resident",
+    "elder"
+   ]
+  },
+  "ribbon": {
+   "file": "parts/ribbon.glb",
+   "bone": "upper_arm_R",
+   "slot": "keepsake",
+   "not_with": [
+    "elder"
+   ]
+  },
+  "chest_patch": {
+   "file": "parts/chest_patch.glb",
+   "slot": "chest_patch",
+   "not_with": [
+    "field",
+    "resident",
+    "townsperson",
+    "elder"
+   ]
+  },
+  "back_patch": {
+   "file": "parts/back_patch.glb",
+   "slot": "back_patch",
+   "not_with": [
+    "field",
+    "townsperson",
+    "elder"
+   ]
+  },
+  "elbow_patch": {
+   "file": "parts/elbow_patch.glb",
+   "slot": "elbow_patch",
+   "not_with": [
+    "field",
+    "resident"
+   ]
+  },
+  "batch_bars": {
+   "file": "parts/batch_bars.glb",
+   "slot": "batch"
+  },
+  "batch_steps": {
+   "file": "parts/batch_steps.glb",
+   "slot": "batch"
+  },
+  "batch_twin": {
+   "file": "parts/batch_twin.glb",
+   "slot": "batch"
+  },
+  "batch_gate": {
+   "file": "parts/batch_gate.glb",
+   "slot": "batch"
+  },
+  "batch_five": {
+   "file": "parts/batch_five.glb",
+   "slot": "batch"
+  },
+  "batch_long": {
+   "file": "parts/batch_long.glb",
+   "slot": "batch"
+  }
+ },
+ "groups": {
+  "crew": {
+   "outfits": {
+    "uniform": 1
+   },
+   "gear": {
+    "batch_bars": 0.167,
+    "batch_steps": 0.2,
+    "batch_twin": 0.25,
+    "batch_gate": 0.333,
+    "batch_five": 0.5,
+    "batch_long": 1.0,
+    "cord_short": 0.25,
+    "cord_loops": 0.33,
+    "cord_ladder": 0.5,
+    "cord_token": 1,
+    "headset": 0.1,
+    "cap": 0.16,
+    "pouches": 0.2,
+    "ribbon": 0.25,
+    "chest_patch": 0.22,
+    "back_patch": 0.15,
+    "elbow_patch": 0.3
+   }
+  },
+  "away_team": {
+   "outfits": {
+    "field": 1
+   },
+   "gear": {
+    "batch_bars": 0.167,
+    "batch_steps": 0.2,
+    "batch_twin": 0.25,
+    "batch_gate": 0.333,
+    "batch_five": 0.5,
+    "batch_long": 1.0,
+    "cord_short": 0.25,
+    "cord_loops": 0.33,
+    "cord_ladder": 0.5,
+    "cord_token": 1,
+    "headwrap": 0.4,
+    "headset": 0.35,
+    "cap": 0.5,
+    "pack": 0.65,
+    "pouches": 0.75,
+    "shoulder_lamp": 0.6,
+    "ribbon": 0.35
+   }
+  },
+  "civilians": {
+   "outfits": {
+    "resident": 1,
+    "townsperson": 1,
+    "elder": 1
+   },
+   "gear": {
+    "batch_bars": 0.167,
+    "batch_steps": 0.2,
+    "batch_twin": 0.25,
+    "batch_gate": 0.333,
+    "batch_five": 0.5,
+    "batch_long": 1.0,
+    "cord_short": 0.25,
+    "cord_loops": 0.33,
+    "cord_ladder": 0.5,
+    "cord_token": 1,
+    "headwrap": 0.3,
+    "ribbon": 0.25,
+    "elbow_patch": 0.4,
+    "back_patch": 0.4
+   }
+  }
+ }
+}

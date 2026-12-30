@@ -1,0 +1,20 @@
+# Built by the scripts, and too large for Git. Finished copies are kept outside the repo: see README.md.
+*.glb
+*.blend
+*.blend1
+*.png
+*.jpg
+*.mp4
+*.npz
+renders/
+test-renders/
+video/
+
+# Third-party MakeHuman package. Our own scripts beside it are kept.
+/tools/makehuman/*
+!/tools/makehuman/*.py
+!/tools/makehuman/*.sh
+
+/tools/slots/
+/tools/showcase/made.json
+__pycache__/

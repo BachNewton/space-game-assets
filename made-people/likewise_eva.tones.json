@@ -1,0 +1,54 @@
+{
+ "tan": {
+  "face_picture": "likewise_eva_tones/tan.png",
+  "skin_linear": [
+   0.47,
+   0.25,
+   0.14
+  ],
+  "hair_linear": [
+   0.035,
+   0.02,
+   0.014
+  ]
+ },
+ "fair": {
+  "face_picture": "likewise_eva_tones/fair.png",
+  "skin_linear": [
+   0.7,
+   0.47,
+   0.36
+  ],
+  "hair_linear": [
+   0.28,
+   0.16,
+   0.07
+  ]
+ },
+ "brown": {
+  "face_picture": "likewise_eva_tones/brown.png",
+  "skin_linear": [
+   0.24,
+   0.115,
+   0.06
+  ],
+  "hair_linear": [
+   0.02,
+   0.014,
+   0.012
+  ]
+ },
+ "deep": {
+  "face_picture": "likewise_eva_tones/deep.png",
+  "skin_linear": [
+   0.095,
+   0.046,
+   0.028
+  ],
+  "hair_linear": [
+   0.42,
+   0.41,
+   0.4
+  ]
+ }
+}

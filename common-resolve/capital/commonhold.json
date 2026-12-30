@@ -1,0 +1,40 @@
+{
+  "name": "Commonhold",
+  "system_data": "../home-system/system_data.json",
+  "seed": 11,
+  "tile_km": 28,
+  "radius_km": 5.2,
+  "setting": "coast",
+  "layout": "crescent",
+  "spokes": 22,
+  "crescent_deg": 235,
+  "terrain": {"sea_deg": 215, "bay_km": 2.3, "river_turn_deg": 20, "relief_m": 300, "river_m": 210},
+  "centers": [
+    {"name": "Harborside", "at": [0.3, 0.3], "radius_km": 5.2, "height": 1.0},
+    {"name": "Lantern Hill", "at": [-3.6, 3.6], "radius_km": 1.9, "height": 0.5},
+    {"name": "Eastmarket", "at": [4.2, -2.4], "radius_km": 2.0, "height": 0.55}
+  ],
+  "districts": [
+    {"name": "Harborside", "at": [0.4, 0.5], "kind": "center"},
+    {"name": "Lantern Hill", "at": [-3.4, 3.4], "kind": "homes"},
+    {"name": "Eastmarket", "at": [3.9, -2.2], "kind": "homes"},
+    {"name": "The Orchards", "at": [2.6, 3.8], "kind": "garden"},
+    {"name": "Shipwrights", "at": [1.2, -4.2], "kind": "industry"},
+    {"name": "Westshore", "at": [-4.6, 0.4], "kind": "garden"}
+  ],
+  "height_m": [14, 360],
+  "buildings": {
+    "high": {"towers": 3, "stepped": 1},
+    "mid": {"courtyards": 2, "towers": 2, "slabs": 1},
+    "low": {"courtyards": 1, "houses": 3}
+  },
+  "parks": {"share": 0.17, "places": [
+    {"name": "The Long Commons", "at": [1.0, 1.55], "size_km": [2.6, 0.75], "angle_deg": 35}
+  ]},
+  "spaceport": {"name": "Commonhold Field", "style": "star", "at": [6.6, 2.6], "radius_km": 1.25, "pads": 16},
+  "lights": {"color": [1.0, 0.56, 0.22], "second": [0.55, 0.75, 1.0], "pattern": "streets"},
+  "landmarks": [
+    {"name": "The Open Hand", "shape": "custom", "at": [-1.35, -1.9], "radius_m": 360, "height_m": 620, "island": true,
+     "note": "The planetary assembly. Five leaning spires around an open bowl where anyone may speak."}
+  ]
+}

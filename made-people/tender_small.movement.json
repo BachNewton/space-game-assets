@@ -1,0 +1,43 @@
+{
+ "fps": 30,
+ "clips": {
+  "Idle": {
+   "length_s": 5,
+   "loops": true
+  },
+  "Move": {
+   "length_s": 1,
+   "loops": true,
+   "speed_mps": 0.9425
+  },
+  "Turn_L": {
+   "length_s": 1.2,
+   "loops": true,
+   "turn_deg_per_s": 101.12
+  },
+  "Turn_R": {
+   "length_s": 1.2,
+   "loops": true,
+   "turn_deg_per_s": -101.12
+  },
+  "Work": {
+   "length_s": 5,
+   "loops": true,
+   "tool_tip_in_front_m": 0.43,
+   "tool_height_m": 0.235
+  },
+  "Greet": {
+   "length_s": 2.5,
+   "loops": false
+  },
+  "Alert": {
+   "length_s": 2.5,
+   "loops": false
+  },
+  "Rest": {
+   "length_s": 4,
+   "loops": true
+  }
+ },
+ "note": "Move plays at any speed: scale the clip by speed / speed_mps so the wheels never slip. The wheel pattern repeats every 72 degrees, so the turn loops are seamless."
+}

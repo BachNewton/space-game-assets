@@ -1,0 +1,2355 @@
+{
+ "crew": [
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_eye",
+    "scar_brow"
+   ],
+   "outfit": "uniform",
+   "role": "guns",
+   "dyes": {
+    "Role cloth": "guns",
+    "Issue tunic": "issue",
+    "Knotted cord": "pale_cord",
+    "Keepsake cloth": "rose",
+    "Patch cloth": "rust"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_bars",
+    "cord_token",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_black",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow"
+   ],
+   "outfit": "uniform",
+   "role": "boats",
+   "dyes": {
+    "Role cloth": "boats",
+    "Issue tunic": "sunworn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "rust"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_five",
+    "cord_token",
+    "headset",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow"
+   ],
+   "outfit": "uniform",
+   "role": "medic",
+   "dyes": {
+    "Role cloth": "medic",
+    "Issue tunic": "issue",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "rust"
+   },
+   "rank": 2,
+   "gear": [
+    "batch_bars",
+    "cord_short",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks",
+    "scar_crown"
+   ],
+   "outfit": "uniform",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Issue tunic": "issue",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "rust"
+   },
+   "rank": 2,
+   "gear": [
+    "batch_steps",
+    "cord_loops",
+    "ribbon",
+    "chest_patch",
+    "back_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks"
+   ],
+   "outfit": "uniform",
+   "role": "guns",
+   "dyes": {
+    "Role cloth": "guns",
+    "Issue tunic": "sunworn",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_steps",
+    "cord_loops",
+    "cap"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow",
+    "scar_cheek"
+   ],
+   "outfit": "uniform",
+   "role": "boats",
+   "dyes": {
+    "Role cloth": "boats",
+    "Issue tunic": "washed",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_long",
+    "cord_ladder",
+    "back_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count",
+    "scar_brow"
+   ],
+   "outfit": "uniform",
+   "role": "ship",
+   "dyes": {
+    "Role cloth": "ship",
+    "Issue tunic": "washed",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "rust"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_steps",
+    "cord_loops",
+    "chest_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count"
+   ],
+   "outfit": "uniform",
+   "role": "medic",
+   "dyes": {
+    "Role cloth": "medic",
+    "Issue tunic": "washed",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_steps",
+    "cord_token",
+    "headset",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_crown",
+    "scar_lip"
+   ],
+   "outfit": "uniform",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Issue tunic": "washed",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "moss"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_steps",
+    "cord_token",
+    "pouches",
+    "chest_patch",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_black",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count"
+   ],
+   "outfit": "uniform",
+   "role": "boats",
+   "dyes": {
+    "Role cloth": "boats",
+    "Issue tunic": "issue",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "moss"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_steps",
+    "cord_token",
+    "pouches",
+    "ribbon",
+    "chest_patch",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "scar_crown"
+   ],
+   "outfit": "uniform",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Issue tunic": "sunworn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_twin",
+    "cord_loops"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_teal",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_eye"
+   ],
+   "outfit": "uniform",
+   "role": "medic",
+   "dyes": {
+    "Role cloth": "medic",
+    "Issue tunic": "washed",
+    "Knotted cord": "pale_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_bars",
+    "cord_loops",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks"
+   ],
+   "outfit": "uniform",
+   "role": "medic",
+   "dyes": {
+    "Role cloth": "medic",
+    "Issue tunic": "sunworn",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "moss"
+   },
+   "rank": 2,
+   "gear": [
+    "batch_five",
+    "cord_ladder",
+    "chest_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_black",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count",
+    "scar_burn"
+   ],
+   "outfit": "uniform",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Issue tunic": "washed",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "old_violet"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_gate",
+    "cord_token",
+    "pouches",
+    "ribbon",
+    "chest_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks",
+    "scar_brow"
+   ],
+   "outfit": "uniform",
+   "role": "ship",
+   "dyes": {
+    "Role cloth": "ship",
+    "Issue tunic": "issue",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_gate",
+    "cord_loops",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks",
+    "scar_burn"
+   ],
+   "outfit": "uniform",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Issue tunic": "issue",
+    "Knotted cord": "green_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_bars",
+    "cord_short"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_teal",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow",
+    "scar_cheek"
+   ],
+   "outfit": "uniform",
+   "role": "boats",
+   "dyes": {
+    "Role cloth": "boats",
+    "Issue tunic": "issue",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "teal",
+    "Patch cloth": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_bars",
+    "cord_loops",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_eye",
+    "scar_brow"
+   ],
+   "outfit": "uniform",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Issue tunic": "issue",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "moss",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_long",
+    "cord_loops",
+    "ribbon",
+    "chest_patch",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks",
+    "scar_burn"
+   ],
+   "outfit": "uniform",
+   "role": "boats",
+   "dyes": {
+    "Role cloth": "boats",
+    "Issue tunic": "sunworn",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "teal",
+    "Patch cloth": "rust"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_twin",
+    "cord_loops",
+    "cap"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_crown",
+    "scar_lip"
+   ],
+   "outfit": "uniform",
+   "role": "guns",
+   "dyes": {
+    "Role cloth": "guns",
+    "Issue tunic": "issue",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "moss",
+    "Patch cloth": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_long",
+    "cord_token",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_white",
+   "skin_tone": "issue",
+   "face_extras": [],
+   "outfit": "uniform",
+   "role": "guns",
+   "dyes": {
+    "Role cloth": "guns",
+    "Issue tunic": "sunworn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "rust"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_twin",
+    "cord_ladder"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count"
+   ],
+   "outfit": "uniform",
+   "role": "ship",
+   "dyes": {
+    "Role cloth": "ship",
+    "Issue tunic": "issue",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_long",
+    "cord_token"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_white",
+   "skin_tone": "issue",
+   "face_extras": [],
+   "outfit": "uniform",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Issue tunic": "washed",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "rose",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_twin",
+    "cord_short"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count"
+   ],
+   "outfit": "uniform",
+   "role": "medic",
+   "dyes": {
+    "Role cloth": "medic",
+    "Issue tunic": "issue",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "old_violet"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_bars",
+    "cord_loops"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  }
+ ],
+ "away_team": [
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_eye",
+    "scar_brow"
+   ],
+   "outfit": "field",
+   "role": "guns",
+   "dyes": {
+    "Role cloth": "guns",
+    "Field cloth": "field",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "old_violet"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_steps",
+    "cord_loops",
+    "headwrap",
+    "pack",
+    "pouches",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_eye"
+   ],
+   "outfit": "field",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Field cloth": "field_grey",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "old_violet"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_five",
+    "cord_short",
+    "headwrap",
+    "pack",
+    "pouches",
+    "shoulder_lamp",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_lime",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow",
+    "scar_brow"
+   ],
+   "outfit": "field",
+   "role": "medic",
+   "dyes": {
+    "Role cloth": "medic",
+    "Field cloth": "field_dun",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "old_violet"
+   },
+   "rank": 2,
+   "gear": [
+    "batch_bars",
+    "cord_short",
+    "headwrap",
+    "pack",
+    "shoulder_lamp",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow",
+    "scar_cheek"
+   ],
+   "outfit": "field",
+   "role": "ship",
+   "dyes": {
+    "Role cloth": "ship",
+    "Field cloth": "field_dun",
+    "Quilted vest": "vest",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "moss",
+    "Patch cloth": "moss"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_twin",
+    "cord_loops",
+    "headwrap",
+    "pack",
+    "pouches",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_teal",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow",
+    "scar_burn"
+   ],
+   "outfit": "field",
+   "role": "ship",
+   "dyes": {
+    "Role cloth": "ship",
+    "Field cloth": "field_grey",
+    "Quilted vest": "vest",
+    "Knotted cord": "pale_cord",
+    "Keepsake cloth": "teal",
+    "Patch cloth": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_twin",
+    "cord_loops",
+    "cap",
+    "pack",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_black",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks"
+   ],
+   "outfit": "field",
+   "role": "engineer",
+   "dyes": {
+    "Role cloth": "engineer",
+    "Field cloth": "field_dun",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "rose",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_bars",
+    "cord_loops",
+    "headset",
+    "pack",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "scar_brow"
+   ],
+   "outfit": "field",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Field cloth": "field",
+    "Quilted vest": "vest",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "moss",
+    "Patch cloth": "old_violet"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_five",
+    "cord_token",
+    "headwrap",
+    "pack",
+    "pouches",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks",
+    "scar_burn"
+   ],
+   "outfit": "field",
+   "role": "ship",
+   "dyes": {
+    "Role cloth": "ship",
+    "Field cloth": "field_grey",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_long",
+    "cord_token",
+    "headwrap",
+    "pack",
+    "pouches",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_black",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_crown"
+   ],
+   "outfit": "field",
+   "role": "ship",
+   "dyes": {
+    "Role cloth": "ship",
+    "Field cloth": "field_dun",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "pale_cord",
+    "Keepsake cloth": "rose",
+    "Patch cloth": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_long",
+    "cord_token",
+    "cap",
+    "pouches",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_eye",
+    "scar_brow"
+   ],
+   "outfit": "field",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Field cloth": "field_dun",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "rust"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_twin",
+    "cord_ladder",
+    "headwrap",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_violet",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_crown",
+    "scar_cheek"
+   ],
+   "outfit": "field",
+   "role": "guns",
+   "dyes": {
+    "Role cloth": "guns",
+    "Field cloth": "field_grey",
+    "Quilted vest": "vest",
+    "Knotted cord": "green_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "moss"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_gate",
+    "cord_ladder",
+    "headwrap",
+    "pouches",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_side"
+   ],
+   "outfit": "field",
+   "role": "boats",
+   "dyes": {
+    "Role cloth": "boats",
+    "Field cloth": "field_dun",
+    "Quilted vest": "vest",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "canvas"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_long",
+    "cord_token",
+    "headwrap",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_lime",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_side",
+    "scar_brow"
+   ],
+   "outfit": "field",
+   "role": "ship",
+   "dyes": {
+    "Role cloth": "ship",
+    "Field cloth": "field",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_long",
+    "cord_token",
+    "pack",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count"
+   ],
+   "outfit": "field",
+   "role": "medic",
+   "dyes": {
+    "Role cloth": "medic",
+    "Field cloth": "field_grey",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "teal",
+    "Patch cloth": "moss"
+   },
+   "rank": 2,
+   "gear": [
+    "batch_long",
+    "cord_short",
+    "pack",
+    "pouches",
+    "shoulder_lamp",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_black",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks",
+    "scar_cheek"
+   ],
+   "outfit": "field",
+   "role": "boats",
+   "dyes": {
+    "Role cloth": "boats",
+    "Field cloth": "field_dun",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "old_violet"
+   },
+   "rank": 2,
+   "gear": [
+    "batch_five",
+    "cord_short",
+    "pack",
+    "pouches",
+    "shoulder_lamp",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_teal",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count",
+    "scar_lip"
+   ],
+   "outfit": "field",
+   "role": "guns",
+   "dyes": {
+    "Role cloth": "guns",
+    "Field cloth": "field_dun",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_bars",
+    "cord_ladder",
+    "cap",
+    "pack",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow",
+    "scar_brow"
+   ],
+   "outfit": "field",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Field cloth": "field_grey",
+    "Quilted vest": "vest",
+    "Knotted cord": "green_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "moss"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_five",
+    "cord_ladder",
+    "cap",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "scar_lip"
+   ],
+   "outfit": "field",
+   "role": "medic",
+   "dyes": {
+    "Role cloth": "medic",
+    "Field cloth": "field_dun",
+    "Quilted vest": "vest",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "moss"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_steps",
+    "cord_short",
+    "headwrap",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow",
+    "scar_brow"
+   ],
+   "outfit": "field",
+   "role": "ship",
+   "dyes": {
+    "Role cloth": "ship",
+    "Field cloth": "field",
+    "Quilted vest": "vest",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_gate",
+    "cord_token",
+    "pack",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_teal",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_crown",
+    "scar_crown"
+   ],
+   "outfit": "field",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Field cloth": "field_grey",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "moss"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_five",
+    "cord_ladder",
+    "headset",
+    "pack",
+    "pouches",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_teal",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks"
+   ],
+   "outfit": "field",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Field cloth": "field",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "moss",
+    "Patch cloth": "moss"
+   },
+   "rank": 2,
+   "gear": [
+    "batch_bars",
+    "cord_token",
+    "headwrap",
+    "pack",
+    "pouches",
+    "shoulder_lamp",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_crown"
+   ],
+   "outfit": "field",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Field cloth": "field_grey",
+    "Quilted vest": "vest_worn",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "moss"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_bars",
+    "cord_loops",
+    "pouches",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_lime",
+   "skin_tone": "issue",
+   "face_extras": [],
+   "outfit": "field",
+   "role": "assault",
+   "dyes": {
+    "Role cloth": "assault",
+    "Field cloth": "field",
+    "Quilted vest": "vest",
+    "Knotted cord": "pale_cord",
+    "Keepsake cloth": "rose",
+    "Patch cloth": "moss"
+   },
+   "rank": 2,
+   "gear": [
+    "batch_twin",
+    "cord_token",
+    "pouches",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_eye"
+   ],
+   "outfit": "field",
+   "role": "guns",
+   "dyes": {
+    "Role cloth": "guns",
+    "Field cloth": "field_grey",
+    "Quilted vest": "vest",
+    "Knotted cord": "pale_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "umber"
+   },
+   "rank": 1,
+   "gear": [
+    "batch_bars",
+    "cord_token",
+    "headset",
+    "pack",
+    "pouches",
+    "shoulder_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  }
+ ],
+ "civilians": [
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_eye",
+    "scar_brow"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Minder's shirt": "mauve",
+    "Apron cloth": "rose_pale",
+    "Soft trousers": "slate",
+    "Knotted cord": "green_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "canvas"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_bars",
+    "back_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Work shirt": "clay",
+    "Heavy vest": "old_violet",
+    "Neck cloth": "rose",
+    "Work trousers": "umber",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "moss",
+    "Patch cloth": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_long",
+    "cord_short"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Faded coat": "moss",
+    "Heavy shawl": "bone",
+    "Dark cloth": "dusk",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "rust"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_long"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_violet",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_eye"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Minder's shirt": "clay",
+    "Apron cloth": "rose_pale",
+    "Soft trousers": "dusk",
+    "Knotted cord": "pale_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_steps",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow",
+    "scar_brow"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Work shirt": "clay",
+    "Heavy vest": "old_violet",
+    "Neck cloth": "bone",
+    "Work trousers": "slate",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "moss",
+    "Patch cloth": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_twin",
+    "cord_ladder"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks",
+    "scar_burn"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Minder's shirt": "clay",
+    "Apron cloth": "bone",
+    "Soft trousers": "dusk",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_five",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_black",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_crown",
+    "scar_brow"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Faded coat": "dun",
+    "Heavy shawl": "teal_soft",
+    "Dark cloth": "umber",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "rose",
+    "Patch cloth": "rust"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_steps"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks",
+    "scar_lip"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Faded coat": "dun",
+    "Heavy shawl": "shawl_ochre",
+    "Dark cloth": "umber",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "rose",
+    "Patch cloth": "canvas"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_five"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_black",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count",
+    "scar_lip"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Work shirt": "clay",
+    "Heavy vest": "navy",
+    "Neck cloth": "bone",
+    "Work trousers": "slate",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "old_violet"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_long",
+    "cord_ladder"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_lime",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_crown",
+    "scar_brow"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Work shirt": "bone",
+    "Heavy vest": "moss_dark",
+    "Neck cloth": "rose",
+    "Work trousers": "umber",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "moss",
+    "Patch cloth": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_gate",
+    "cord_loops",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow",
+    "scar_brow"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Minder's shirt": "teal_soft",
+    "Apron cloth": "bone",
+    "Soft trousers": "dusk",
+    "Knotted cord": "green_cord",
+    "Keepsake cloth": "rose",
+    "Patch cloth": "rust"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_twin",
+    "headwrap"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Minder's shirt": "clay",
+    "Apron cloth": "bone",
+    "Soft trousers": "umber",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "old_violet"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_five",
+    "headwrap"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_ochre",
+   "skin_tone": "issue",
+   "face_extras": [
+    "scar_brow"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Faded coat": "old_violet",
+    "Heavy shawl": "bone",
+    "Dark cloth": "umber",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "rust"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_bars",
+    "headwrap"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_lime",
+   "skin_tone": "issue",
+   "face_extras": [
+    "scar_brow"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Faded coat": "dun",
+    "Heavy shawl": "teal_soft",
+    "Dark cloth": "dusk",
+    "Knotted cord": "green_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_long",
+    "headwrap"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_black",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_side",
+    "scar_crown"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Minder's shirt": "moss",
+    "Apron cloth": "oat",
+    "Soft trousers": "slate",
+    "Knotted cord": "pale_cord",
+    "Keepsake cloth": "rust",
+    "Patch cloth": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_long"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Work shirt": "work_ochre",
+    "Heavy vest": "moss_dark",
+    "Neck cloth": "bone",
+    "Work trousers": "slate",
+    "Knotted cord": "green_cord",
+    "Keepsake cloth": "teal",
+    "Patch cloth": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_long",
+    "cord_ladder"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_white",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_eye"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Work shirt": "work_ochre",
+    "Heavy vest": "old_violet",
+    "Neck cloth": "bone",
+    "Work trousers": "slate",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "teal",
+    "Patch cloth": "moss"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_twin",
+    "cord_loops"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Faded coat": "slate_blue",
+    "Heavy shawl": "teal_soft",
+    "Dark cloth": "umber",
+    "Knotted cord": "green_cord",
+    "Keepsake cloth": "ochre",
+    "Patch cloth": "canvas"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_five",
+    "headwrap"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_lime",
+   "skin_tone": "issue",
+   "face_extras": [],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Work shirt": "teal_soft",
+    "Heavy vest": "old_violet",
+    "Neck cloth": "rose",
+    "Work trousers": "slate",
+    "Knotted cord": "ochre_cord",
+    "Keepsake cloth": "rose",
+    "Patch cloth": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_five",
+    "cord_short",
+    "ribbon"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_teal",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_cheeks"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Faded coat": "dun",
+    "Heavy shawl": "teal_soft",
+    "Dark cloth": "umber",
+    "Knotted cord": "rust_cord",
+    "Keepsake cloth": "teal",
+    "Patch cloth": "rust"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_twin",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_crown"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Faded coat": "moss",
+    "Heavy shawl": "teal_soft",
+    "Dark cloth": "dusk",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "bone",
+    "Patch cloth": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_steps",
+    "headwrap"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "long_served",
+   "hair": "bare",
+   "hair_color": "faded_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_count"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Minder's shirt": "mauve",
+    "Apron cloth": "rose_pale",
+    "Soft trousers": "dusk",
+    "Knotted cord": "pale_cord",
+    "Keepsake cloth": "moss",
+    "Patch cloth": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_five",
+    "headwrap"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "served",
+   "hair": "bare",
+   "hair_color": "paint_teal",
+   "skin_tone": "issue",
+   "face_extras": [],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Work shirt": "clay",
+    "Heavy vest": "old_violet",
+    "Neck cloth": "bone",
+    "Work trousers": "umber",
+    "Knotted cord": "pale_cord",
+    "Keepsake cloth": "moss",
+    "Patch cloth": "rust"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_gate",
+    "cord_loops",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  },
+  {
+   "face": "new",
+   "hair": "bare",
+   "hair_color": "paint_rust",
+   "skin_tone": "issue",
+   "face_extras": [
+    "paint_brow"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Faded coat": "moss",
+    "Heavy shawl": "bone",
+    "Dark cloth": "umber",
+    "Knotted cord": "blue_cord",
+    "Keepsake cloth": "teal",
+    "Patch cloth": "canvas"
+   },
+   "rank": 0,
+   "gear": [
+    "batch_steps",
+    "elbow_patch"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1
+  }
+ ]
+}

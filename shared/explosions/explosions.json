@@ -1,0 +1,105 @@
+{
+ "about": "Sprite sheets are 8 by 8 frames, frame 1 at the top left, reading right then down. PNG, sRGB color, straight alpha, emissive: do not light them. size_m is the width of one frame at the size of the mesh version. Mesh clips are all named Explode.",
+ "explosions": {
+  "hit_small": {
+   "mesh": "hit_small.glb",
+   "clip": "Explode",
+   "seconds": 0.9,
+   "sheet": "hit_small_sheet.png",
+   "columns": 8,
+   "rows": 8,
+   "frames": 64,
+   "frame_px": 256,
+   "fps": 71.1,
+   "loop": false,
+   "size_m": 10,
+   "blend": "alpha, or additive for a brighter look",
+   "facing": "camera",
+   "light": {
+    "color": [
+     1,
+     0.72,
+     0.42
+    ],
+    "peak_at_s": 0.03,
+    "gone_at_s": 0.63,
+    "range_m": 20
+   }
+  },
+  "system_blast": {
+   "mesh": "system_blast.glb",
+   "clip": "Explode",
+   "seconds": 1.8,
+   "sheet": "system_blast_sheet.png",
+   "columns": 8,
+   "rows": 8,
+   "frames": 64,
+   "frame_px": 512,
+   "fps": 35.6,
+   "loop": false,
+   "size_m": 60,
+   "blend": "alpha, or additive for a brighter look",
+   "facing": "camera",
+   "light": {
+    "color": [
+     1,
+     0.72,
+     0.42
+    ],
+    "peak_at_s": 0.05,
+    "gone_at_s": 1.26,
+    "range_m": 120
+   }
+  },
+  "ship_destroyed": {
+   "mesh": "ship_destroyed.glb",
+   "clip": "Explode",
+   "seconds": 3.6,
+   "sheet": "ship_destroyed_sheet.png",
+   "columns": 8,
+   "rows": 8,
+   "frames": 64,
+   "frame_px": 512,
+   "fps": 17.8,
+   "loop": false,
+   "size_m": 700,
+   "blend": "alpha, or additive for a brighter look",
+   "facing": "camera",
+   "light": {
+    "color": [
+     1,
+     0.72,
+     0.42
+    ],
+    "peak_at_s": 0.97,
+    "gone_at_s": 3.38,
+    "range_m": 1400
+   }
+  },
+  "shield_impact": {
+   "mesh": "shield_impact.glb",
+   "clip": "Explode",
+   "seconds": 1.1,
+   "sheet": "shield_impact_sheet.png",
+   "columns": 8,
+   "rows": 8,
+   "frames": 64,
+   "frame_px": 512,
+   "fps": 58.2,
+   "loop": false,
+   "size_m": 28,
+   "blend": "alpha, or additive for a brighter look",
+   "facing": "flat against the shield; -Y in Blender, +Z in glTF, points out toward the shooter",
+   "light": {
+    "color": [
+     0.45,
+     0.7,
+     1
+    ],
+    "peak_at_s": 0.03,
+    "gone_at_s": 0.77,
+    "range_m": 56
+   }
+  }
+ }
+}

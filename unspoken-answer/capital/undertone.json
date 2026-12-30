@@ -1,0 +1,271 @@
+{
+ "name": "Undertone",
+ "system_data": "../home-system/system_data.json",
+ "seed": 47,
+ "tile_km": 28,
+ "radius_km": 4.9,
+ "setting": "twilight",
+ "layout": "rings",
+ "spokes": 9,
+ "twist": 0.9,
+ "wobble": 0.05,
+ "terrain": {
+  "sea_deg": 268,
+  "bay_km": 1.7,
+  "river_turn_deg": -35,
+  "relief_m": 460,
+  "river_m": 130,
+  "dark_deg": 90
+ },
+ "centers": [
+  {
+   "name": "The Hush",
+   "at": [
+    0,
+    0
+   ],
+   "radius_km": 4.9,
+   "height": 1.0
+  },
+  {
+   "name": "Dayside Gate",
+   "at": [
+    4.6,
+    2.9
+   ],
+   "radius_km": 1.6,
+   "height": 0.45
+  },
+  {
+   "name": "Nightside Gate",
+   "at": [
+    -4.9,
+    2.4
+   ],
+   "radius_km": 1.6,
+   "height": 0.45
+  }
+ ],
+ "districts": [
+  {
+   "name": "The Hush",
+   "at": [
+    0,
+    0.2
+   ],
+   "kind": "garden"
+  },
+  {
+   "name": "Listeners' Row",
+   "at": [
+    2.1,
+    0.9
+   ],
+   "kind": "center"
+  },
+  {
+   "name": "Seconds",
+   "at": [
+    -2.0,
+    1.1
+   ],
+   "kind": "civic"
+  },
+  {
+   "name": "Half-Light",
+   "at": [
+    0.4,
+    3.1
+   ],
+   "kind": "homes"
+  },
+  {
+   "name": "Low Voices",
+   "at": [
+    -3.6,
+    -0.6
+   ],
+   "kind": "homes"
+  },
+  {
+   "name": "Coilworks",
+   "at": [
+    4.2,
+    -1.2
+   ],
+   "kind": "industry"
+  },
+  {
+   "name": "Dayside Gate",
+   "at": [
+    4.6,
+    2.9
+   ],
+   "kind": "homes"
+  },
+  {
+   "name": "Nightside Gate",
+   "at": [
+    -4.9,
+    2.4
+   ],
+   "kind": "homes"
+  }
+ ],
+ "profile": "ring",
+ "ring_at": 0.42,
+ "height_m": [
+  12,
+  390
+ ],
+ "height_variety": 0.45,
+ "buildings": {
+  "high": {
+   "blades": 3,
+   "facets": 2
+  },
+  "mid": {
+   "facets": 3,
+   "prisms": 2
+  },
+  "low": {
+   "facets": 2,
+   "prisms": 1,
+   "courtyards": 1
+  },
+  "industry": {
+   "halls": 2,
+   "vents": 1
+  }
+ },
+ "parks": {
+  "share": 0.14,
+  "places": [
+   {
+    "name": "The Unlit Garden",
+    "at": [
+     0.0,
+     0.0
+    ],
+    "size_km": [
+     1.9,
+     1.5
+    ],
+    "angle_deg": 20
+   }
+  ]
+ },
+ "palette": {
+  "walls": [
+   [
+    0.085,
+    0.06,
+    0.1
+   ],
+   [
+    0.145,
+    0.085,
+    0.14
+   ],
+   [
+    0.24,
+    0.215,
+    0.25
+   ]
+  ],
+  "glass": [
+   0.06,
+   0.04,
+   0.085
+  ],
+  "roofs": [
+   [
+    0.12,
+    0.08,
+    0.13
+   ],
+   [
+    0.06,
+    0.048,
+    0.075
+   ],
+   [
+    0.26,
+    0.24,
+    0.275
+   ]
+  ],
+  "accent": [
+   0.45,
+   0.16,
+   0.28
+  ],
+  "street": [
+   0.03,
+   0.026,
+   0.036
+  ],
+  "paved": [
+   0.13,
+   0.105,
+   0.135
+  ],
+  "park": [
+   0.075,
+   0.028,
+   0.06
+  ],
+  "pad": [
+   0.15,
+   0.14,
+   0.165
+  ],
+  "ship": [
+   0.11,
+   0.075,
+   0.125
+  ],
+  "glow": [
+   1.0,
+   0.3,
+   0.55
+  ]
+ },
+ "spaceport": {
+  "name": "The Quiet Field",
+  "style": "pits",
+  "at": [
+   6.4,
+   -0.2
+  ],
+  "radius_km": 1.2,
+  "pads": 13
+ },
+ "lights": {
+  "color": [
+   1.0,
+   0.58,
+   0.38
+  ],
+  "second": [
+   1.0,
+   0.32,
+   0.58
+  ],
+  "pattern": "soft"
+ },
+ "landmarks": [
+  {
+   "name": "The Kept Door",
+   "shape": "custom",
+   "at": [
+    0.0,
+    0.2
+   ],
+   "radius_m": 380,
+   "height_m": 560,
+   "note": "The Assembly's hall: two black folded masses that almost meet. The gap never closes, and nobody has ever said why. The towers around it all turn their lit side away."
+  }
+ ],
+ "ships": "facet"
+}

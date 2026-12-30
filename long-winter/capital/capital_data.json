@@ -1,0 +1,450 @@
+{
+ "name": "First Hearth",
+ "world": "Hallinhold",
+ "latitude_deg": 11.51,
+ "longitude_deg": 41.4,
+ "model": "capital.glb",
+ "units": "metres",
+ "tile_size_m": 28000.0,
+ "city_radius_m": 5200.0,
+ "highest_point_m": 515.7,
+ "layout": "linear",
+ "setting": "ice",
+ "axes": "glTF axes: +Y up, north is -Z, east is +X, origin at sea level in the city center. Put the origin on the planet's surface at the latitude and longitude above.",
+ "levels_of_detail": {
+  "LOD0": {
+   "triangles": 384750,
+   "use": "telescope and low orbit"
+  },
+  "LOD1": {
+   "triangles": 13230,
+   "use": "whole city in view"
+  },
+  "LOD2": {
+   "triangles": 2,
+   "use": "distant, flat picture"
+  },
+  "note": "All three sit in the file at once, on top of each other. Show exactly one of the nodes LOD0, LOD1 and LOD2."
+ },
+ "night_lights": {
+  "how": "Every material's emissive channel is the night layer. Multiply it by 0 in daylight and 1 at night, blending through dusk.",
+  "materials": [
+   "first_hearth buildings",
+   "first_hearth flat",
+   "first_hearth ground",
+   "first_hearth ground edge"
+  ],
+  "color_linear": [
+   1.0,
+   0.6000000238418579,
+   0.2800000011920929
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "The Long Lamp",
+   "position": [
+    350.0,
+    194.6,
+    -1050.0
+   ],
+   "lat": 11.52106,
+   "lon": 41.40376,
+   "radius_m": 260.0,
+   "height_m": 520.0,
+   "node": "LOD0_Landmark_the_long_lamp",
+   "about": "Lit every night since the first winter so that nobody lost on the ice stays lost"
+  },
+  {
+   "name": "The Common Roof",
+   "position": [
+    -1300.0,
+    84.9,
+    -550.0
+   ],
+   "lat": 11.51579,
+   "lon": 41.38602,
+   "radius_m": 430.0,
+   "height_m": 150.0,
+   "node": "LOD0_Landmark_the_common_roof",
+   "about": "One hall that can shelter the whole city, never locked"
+  }
+ ],
+ "spaceport": {
+  "name": "Open Door Field",
+  "position": [
+   1400.0,
+   147.2,
+   -5200.0
+  ],
+  "lat": 11.56478,
+  "lon": 41.41505,
+  "radius_m": 1150.0,
+  "pads": [
+   {
+    "name": "LandingPad_01",
+    "position": [
+     1710.1,
+     152.2,
+     -6066.2
+    ],
+    "radius_m": 155.2,
+    "occupied": true,
+    "lat": 11.5739,
+    "lon": 41.41838
+   },
+   {
+    "name": "LandingPad_02",
+    "position": [
+     1080.8,
+     152.2,
+     -6062.9
+    ],
+    "radius_m": 155.2,
+    "occupied": true,
+    "lat": 11.57387,
+    "lon": 41.41162
+   },
+   {
+    "name": "LandingPad_03",
+    "position": [
+     600.9,
+     152.2,
+     -5655.8
+    ],
+    "radius_m": 155.2,
+    "occupied": false,
+    "lat": 11.56958,
+    "lon": 41.40646
+   },
+   {
+    "name": "LandingPad_04",
+    "position": [
+     494.8,
+     152.2,
+     -5035.5
+    ],
+    "radius_m": 155.2,
+    "occupied": true,
+    "lat": 11.56304,
+    "lon": 41.40532
+   },
+   {
+    "name": "LandingPad_05",
+    "position": [
+     812.3,
+     152.2,
+     -4492.1
+    ],
+    "radius_m": 155.2,
+    "occupied": false,
+    "lat": 11.55732,
+    "lon": 41.40873
+   },
+   {
+    "name": "LandingPad_06",
+    "position": [
+     1404.8,
+     152.2,
+     -4280.0
+    ],
+    "radius_m": 155.2,
+    "occupied": false,
+    "lat": 11.55509,
+    "lon": 41.4151
+   },
+   {
+    "name": "LandingPad_07",
+    "position": [
+     1995.1,
+     152.2,
+     -4498.4
+    ],
+    "radius_m": 155.2,
+    "occupied": true,
+    "lat": 11.55739,
+    "lon": 41.42145
+   },
+   {
+    "name": "LandingPad_08",
+    "position": [
+     2306.8,
+     152.2,
+     -5045.0
+    ],
+    "radius_m": 155.2,
+    "occupied": false,
+    "lat": 11.56314,
+    "lon": 41.4248
+   },
+   {
+    "name": "LandingPad_09",
+    "position": [
+     2194.3,
+     152.2,
+     -5664.2
+    ],
+    "radius_m": 155.2,
+    "occupied": true,
+    "lat": 11.56967,
+    "lon": 41.42359
+   },
+   {
+    "name": "LandingPad_10",
+    "position": [
+     1248.3,
+     152.2,
+     -5718.8
+    ],
+    "radius_m": 155.2,
+    "occupied": true,
+    "lat": 11.57024,
+    "lon": 41.41342
+   },
+   {
+    "name": "LandingPad_11",
+    "position": [
+     859.7,
+     152.2,
+     -5216.0
+    ],
+    "radius_m": 155.2,
+    "occupied": true,
+    "lat": 11.56495,
+    "lon": 41.40924
+   },
+   {
+    "name": "LandingPad_12",
+    "position": [
+     1217.8,
+     152.2,
+     -4691.1
+    ],
+    "radius_m": 155.2,
+    "occupied": false,
+    "lat": 11.55942,
+    "lon": 41.41309
+   },
+   {
+    "name": "LandingPad_13",
+    "position": [
+     1827.7,
+     152.2,
+     -4869.5
+    ],
+    "radius_m": 155.2,
+    "occupied": false,
+    "lat": 11.56129,
+    "lon": 41.41965
+   },
+   {
+    "name": "LandingPad_14",
+    "position": [
+     1846.5,
+     152.2,
+     -5504.6
+    ],
+    "radius_m": 155.2,
+    "occupied": true,
+    "lat": 11.56798,
+    "lon": 41.41985
+   }
+  ]
+ },
+ "districts": [
+  {
+   "name": "Hearth Ring",
+   "kind": "center",
+   "position": [
+    0.0,
+    2.0,
+    -0.0
+   ],
+   "lat": 11.51,
+   "lon": 41.4,
+   "blocks": 197
+  },
+  {
+   "name": "Wardens' Hall",
+   "kind": "civic",
+   "position": [
+    1600.0,
+    152.9,
+    -1400.0
+   ],
+   "lat": 11.52475,
+   "lon": 41.4172,
+   "blocks": 115
+  },
+  {
+   "name": "Coldwater Works",
+   "kind": "industry",
+   "position": [
+    -2600.0,
+    125.7,
+    2000.0
+   ],
+   "lat": 11.48893,
+   "lon": 41.37205,
+   "blocks": 147
+  },
+  {
+   "name": "Lampside",
+   "kind": "homes",
+   "position": [
+    4600.0,
+    54.6,
+    -1900.0
+   ],
+   "lat": 11.53001,
+   "lon": 41.44945,
+   "blocks": 300
+  },
+  {
+   "name": "Far Shelter",
+   "kind": "homes",
+   "position": [
+    -4800.0,
+    221.8,
+    1800.0
+   ],
+   "lat": 11.49104,
+   "lon": 41.3484,
+   "blocks": 318
+  },
+  {
+   "name": "Moss Gardens",
+   "kind": "garden",
+   "position": [
+    2400.0,
+    77.3,
+    600.0
+   ],
+   "lat": 11.50368,
+   "lon": 41.4258,
+   "blocks": 93
+  }
+ ],
+ "parks": [
+  {
+   "name": "Moss Gardens",
+   "position": [
+    2400.0,
+    77.3,
+    600.0
+   ],
+   "lat": 11.50368,
+   "lon": 41.4258,
+   "size_m": [
+    1100.0,
+    700.0
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "name": "Town 1",
+   "position": [
+    -8053.7,
+    50.1,
+    -2562.0
+   ],
+   "lat": 11.53699,
+   "lon": 41.31342,
+   "radius_m": 712
+  },
+  {
+   "name": "Town 2",
+   "position": [
+    8982.0,
+    36.9,
+    -3449.3
+   ],
+   "lat": 11.54633,
+   "lon": 41.49656,
+   "radius_m": 383
+  },
+  {
+   "name": "Town 3",
+   "position": [
+    3372.4,
+    196.0,
+    -9657.7
+   ],
+   "lat": 11.61173,
+   "lon": 41.43625,
+   "radius_m": 388
+  },
+  {
+   "name": "Town 4",
+   "position": [
+    8901.5,
+    338.4,
+    3127.4
+   ],
+   "lat": 11.47706,
+   "lon": 41.49569,
+   "radius_m": 485
+  },
+  {
+   "name": "Town 5",
+   "position": [
+    -6055.8,
+    92.8,
+    -5579.2
+   ],
+   "lat": 11.56877,
+   "lon": 41.3349,
+   "radius_m": 379
+  },
+  {
+   "name": "Town 6",
+   "position": [
+    6231.3,
+    372.2,
+    4641.6
+   ],
+   "lat": 11.46111,
+   "lon": 41.46699,
+   "radius_m": 566
+  }
+ ],
+ "bridges": [
+  {
+   "name": "Bridge_01",
+   "position": [
+    10175.4,
+    47.4,
+    -2399.0
+   ],
+   "length_m": 594
+  },
+  {
+   "name": "Bridge_02",
+   "position": [
+    4541.9,
+    51.4,
+    -1383.4
+   ],
+   "length_m": 532
+  },
+  {
+   "name": "Bridge_03",
+   "position": [
+    4003.1,
+    52.0,
+    -1248.2
+   ],
+   "length_m": 688
+  },
+  {
+   "name": "Bridge_04",
+   "position": [
+    5282.3,
+    45.9,
+    -1437.4
+   ],
+   "length_m": 598
+  }
+ ]
+}

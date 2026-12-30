@@ -1,0 +1,407 @@
+{
+ "name": "Twelve Fires",
+ "world": "Deephold",
+ "latitude_deg": 28.39,
+ "longitude_deg": -31.2,
+ "model": "capital.glb",
+ "units": "metres",
+ "tile_size_m": 28000.0,
+ "city_radius_m": 5200.0,
+ "highest_point_m": 1491.7,
+ "layout": "radial",
+ "setting": "volcanic",
+ "axes": "glTF axes: +Y up, north is -Z, east is +X, origin at sea level in the city center. Put the origin on the planet's surface at the latitude and longitude above.",
+ "levels_of_detail": {
+  "LOD0": {
+   "triangles": 211477,
+   "use": "telescope and low orbit"
+  },
+  "LOD1": {
+   "triangles": 18204,
+   "use": "whole city in view"
+  },
+  "LOD2": {
+   "triangles": 2,
+   "use": "distant, flat picture"
+  },
+  "note": "All three sit in the file at once, on top of each other. Show exactly one of the nodes LOD0, LOD1 and LOD2."
+ },
+ "night_lights": {
+  "how": "Every material's emissive channel is the night layer. Multiply it by 0 in daylight and 1 at night, blending through dusk.",
+  "materials": [
+   "twelve_fires buildings",
+   "twelve_fires flat",
+   "twelve_fires ground",
+   "twelve_fires ground edge"
+  ],
+  "color_linear": [
+   1.0,
+   0.41999998688697815,
+   0.11999999731779099
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "The Twelve Fires",
+   "position": [
+    0.0,
+    272.0,
+    -0.0
+   ],
+   "lat": 28.39,
+   "lon": -31.2,
+   "radius_m": 620.0,
+   "height_m": 330.0,
+   "node": "LOD0_Landmark_the_twelve_fires",
+   "about": "Twelve open furnaces ring the oath ground, one for each founding hearth. None has gone out."
+  },
+  {
+   "name": "The First Door",
+   "position": [
+    0.0,
+    50.8,
+    4600.0
+   ],
+   "lat": 28.35978,
+   "lon": -31.2,
+   "radius_m": 190.0,
+   "height_m": 210.0,
+   "node": "LOD0_Landmark_the_first_door",
+   "about": "The gate of the first hold. Crews walk out through it, strongest first."
+  }
+ ],
+ "spaceport": {
+  "name": "The Slipway",
+  "position": [
+   -2134.7,
+   173.9,
+   -5414.5
+  ],
+  "lat": 28.42557,
+  "lon": -31.21594,
+  "radius_m": 1200.0,
+  "pads": [
+   {
+    "name": "LandingPad_01",
+    "position": [
+     -2026.3,
+     176.9,
+     -5537.5
+    ],
+    "radius_m": 173.2,
+    "occupied": true,
+    "lat": 28.42638,
+    "lon": -31.21513
+   },
+   {
+    "name": "LandingPad_02",
+    "position": [
+     -2454.8,
+     176.9,
+     -5380.2
+    ],
+    "radius_m": 173.2,
+    "occupied": true,
+    "lat": 28.42534,
+    "lon": -31.21833
+   },
+   {
+    "name": "LandingPad_03",
+    "position": [
+     -1792.6,
+     176.9,
+     -5162.5
+    ],
+    "radius_m": 173.2,
+    "occupied": true,
+    "lat": 28.42391,
+    "lon": -31.21339
+   },
+   {
+    "name": "LandingPad_04",
+    "position": [
+     -2232.6,
+     176.9,
+     -5912.2
+    ],
+    "radius_m": 173.2,
+    "occupied": false,
+    "lat": 28.42884,
+    "lon": -31.21667
+   },
+   {
+    "name": "LandingPad_05",
+    "position": [
+     -2435.5,
+     176.9,
+     -4920.9
+    ],
+    "radius_m": 173.2,
+    "occupied": false,
+    "lat": 28.42233,
+    "lon": -31.21819
+   },
+   {
+    "name": "LandingPad_06",
+    "position": [
+     -1518.9,
+     176.9,
+     -5592.7
+    ],
+    "radius_m": 173.2,
+    "occupied": true,
+    "lat": 28.42674,
+    "lon": -31.21134
+   },
+   {
+    "name": "LandingPad_07",
+    "position": [
+     -2760.5,
+     176.9,
+     -5724.4
+    ],
+    "radius_m": 173.2,
+    "occupied": true,
+    "lat": 28.42761,
+    "lon": -31.22061
+   },
+   {
+    "name": "LandingPad_08",
+    "position": [
+     -1863.4,
+     176.9,
+     -4713.8
+    ],
+    "radius_m": 173.2,
+    "occupied": true,
+    "lat": 28.42097,
+    "lon": -31.21392
+   },
+   {
+    "name": "LandingPad_09",
+    "position": [
+     -1843.4,
+     176.9,
+     -6160.4
+    ],
+    "radius_m": 173.2,
+    "occupied": true,
+    "lat": 28.43047,
+    "lon": -31.21377
+   },
+   {
+    "name": "LandingPad_10",
+    "position": [
+     -2895.1,
+     176.9,
+     -5040.7
+    ],
+    "radius_m": 173.2,
+    "occupied": true,
+    "lat": 28.42311,
+    "lon": -31.22162
+   },
+   {
+    "name": "LandingPad_11",
+    "position": [
+     -1279.0,
+     176.9,
+     -5164.0
+    ],
+    "radius_m": 173.2,
+    "occupied": false,
+    "lat": 28.42392,
+    "lon": -31.20955
+   },
+   {
+    "name": "LandingPad_12",
+    "position": [
+     -2618.2,
+     176.9,
+     -6213.1
+    ],
+    "radius_m": 173.2,
+    "occupied": true,
+    "lat": 28.43082,
+    "lon": -31.21955
+   }
+  ]
+ },
+ "districts": [
+  {
+   "name": "Oathground",
+   "kind": "civic",
+   "position": [
+    0.0,
+    272.0,
+    -0.0
+   ],
+   "lat": 28.39,
+   "lon": -31.2,
+   "blocks": 467
+  },
+  {
+   "name": "Hammerside",
+   "kind": "industry",
+   "position": [
+    5200.0,
+    341.9,
+    3400.0
+   ],
+   "lat": 28.36766,
+   "lon": -31.16117,
+   "blocks": 115
+  },
+  {
+   "name": "Bellows Row",
+   "kind": "industry",
+   "position": [
+    -3400.0,
+    364.7,
+    2800.0
+   ],
+   "lat": 28.37161,
+   "lon": -31.22539,
+   "blocks": 145
+  },
+  {
+   "name": "Hearthholds North",
+   "kind": "homes",
+   "position": [
+    400.0,
+    187.7,
+    -3600.0
+   ],
+   "lat": 28.41365,
+   "lon": -31.19701,
+   "blocks": 227
+  },
+  {
+   "name": "Hearthholds West",
+   "kind": "homes",
+   "position": [
+    -3600.0,
+    453.5,
+    -1200.0
+   ],
+   "lat": 28.39788,
+   "lon": -31.22688,
+   "blocks": 192
+  },
+  {
+   "name": "Warm Terraces",
+   "kind": "garden",
+   "position": [
+    3400.0,
+    235.2,
+    -2400.0
+   ],
+   "lat": 28.40577,
+   "lon": -31.17461,
+   "blocks": 100
+  }
+ ],
+ "parks": [],
+ "towns": [
+  {
+   "name": "Town 1",
+   "position": [
+    1922.9,
+    186.0,
+    9688.5
+   ],
+   "lat": 28.32635,
+   "lon": -31.18564,
+   "radius_m": 399
+  },
+  {
+   "name": "Town 2",
+   "position": [
+    -6716.9,
+    224.0,
+    -2805.3
+   ],
+   "lat": 28.40843,
+   "lon": -31.25016,
+   "radius_m": 645
+  },
+  {
+   "name": "Town 3",
+   "position": [
+    3750.3,
+    223.2,
+    -8812.8
+   ],
+   "lat": 28.44789,
+   "lon": -31.17199,
+   "radius_m": 572
+  },
+  {
+   "name": "Town 4",
+   "position": [
+    -5743.1,
+    188.3,
+    2561.2
+   ],
+   "lat": 28.37317,
+   "lon": -31.24289,
+   "radius_m": 401
+  },
+  {
+   "name": "Town 5",
+   "position": [
+    5707.1,
+    282.8,
+    -3815.7
+   ],
+   "lat": 28.41507,
+   "lon": -31.15738,
+   "radius_m": 503
+  },
+  {
+   "name": "Town 6",
+   "position": [
+    5415.9,
+    235.1,
+    8641.4
+   ],
+   "lat": 28.33323,
+   "lon": -31.15956,
+   "radius_m": 558
+  },
+  {
+   "name": "Town 7",
+   "position": [
+    -4808.1,
+    187.0,
+    5618.7
+   ],
+   "lat": 28.35309,
+   "lon": -31.2359,
+   "radius_m": 433
+  },
+  {
+   "name": "Town 8",
+   "position": [
+    7762.2,
+    80.6,
+    3790.1
+   ],
+   "lat": 28.3651,
+   "lon": -31.14204,
+   "radius_m": 332
+  },
+  {
+   "name": "Town 9",
+   "position": [
+    -9558.4,
+    432.0,
+    -4377.1
+   ],
+   "lat": 28.41875,
+   "lon": -31.27138,
+   "radius_m": 362
+  }
+ ],
+ "bridges": []
+}

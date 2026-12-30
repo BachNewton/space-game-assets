@@ -1,0 +1,29 @@
+{
+  "system": "Lowlight",
+  "seed": 47,
+  "history": "Halfword always shows its star the same face. The Selvane grew up in the ring between a day that burns and a night that freezes, trading what they knew of one side for what others knew of the other. Knowing first, and saying little, became their whole way of life.",
+  "star": {"name": "Umbrel", "mass_sun": 0.40},
+  "home": "Halfword",
+  "home_temperature_c": [5, 32],
+  "capital": {"name": "Undertone", "lat": 21, "lon": 91},
+  "settlement": {"where": "anywhere", "comfort_c": 5, "comfort_range": 7.5, "cities": 190, "towns": 4200, "sprawl": 0.9, "brightness": 0.95, "light_color": [1.0, 0.60, 0.42]},
+  "bodies": [
+    {"name": "First Rumor", "kind": "rock", "mass_earth": 0.31, "au": 0.075, "ecc": 0.02, "look": {"palette": [[0.10, 0.06, 0.06], [0.12, 0.07, 0.07], [0.20, 0.12, 0.11], [0.27, 0.17, 0.15], [0.34, 0.23, 0.20], [0.42, 0.33, 0.30]]}},
+    {"name": "Halfword", "kind": "living", "mass_earth": 0.88, "au": 0.185, "ecc": 0.01, "greenhouse_k": 54, "tidally_locked": true, "tilt_deg": 0,
+     "look": {"water": 0.42, "clouds": 0.40, "cloud_color": [0.88, 0.80, 0.84], "air": [0.72, 0.42, 0.66], "continent_scale": 1.9, "desert_color": [0.36, 0.17, 0.13],
+              "palette": [[0.010, 0.014, 0.045], [0.040, 0.045, 0.100], [0.060, 0.022, 0.055], [0.130, 0.055, 0.095], [0.210, 0.150, 0.180], [0.72, 0.74, 0.84]]},
+     "moons": [{"name": "Aside", "kind": "rock", "mass_earth": 0.0016, "orbit_km": 92000}]},
+    {"name": "Pretext", "kind": "desert", "mass_earth": 0.46, "au": 0.33, "ecc": 0.03, "day_hours": 73, "tilt_deg": 12, "greenhouse_k": 14, "look": {"clouds": 0.12, "cloud_color": [0.70, 0.56, 0.52], "air": [0.62, 0.40, 0.44], "desert_color": [0.30, 0.18, 0.17]}},
+    {"name": "The Confidant", "kind": "icegiant", "mass_earth": 13, "au": 0.72, "ecc": 0.02, "day_hours": 15, "tilt_deg": 27, "rings": {"inner": 1.5, "outer": 2.3, "opacity": 0.45, "color": [0.20, 0.16, 0.22]},
+     "look": {"bands": [[0.16, 0.10, 0.24], [0.24, 0.15, 0.32], [0.30, 0.20, 0.36], [0.19, 0.13, 0.29]], "storms": 3},
+     "moons": [{"name": "Stilltongue", "kind": "ice", "mass_earth": 0.0030, "orbit_km": 330000, "tidal_heat_k": 25}, {"name": "Cipher", "kind": "rock", "mass_earth": 0.0009, "orbit_km": 640000}]},
+    {"name": "Long Silence", "kind": "gas", "mass_earth": 95, "au": 1.9, "ecc": 0.03, "day_hours": 12, "tilt_deg": 6, "look": {"bands": [[0.30, 0.19, 0.21], [0.46, 0.33, 0.34], [0.22, 0.12, 0.17], [0.58, 0.46, 0.45]], "band_count": 9, "storms": 4},
+     "moons": [{"name": "Murmur", "kind": "lava", "mass_earth": 0.009, "orbit_km": 340000}, {"name": "The Vault", "kind": "ice", "mass_earth": 0.016, "orbit_km": 900000}, {"name": "Denial", "kind": "rock", "mass_earth": 0.002, "orbit_km": 1900000}]},
+    {"name": "Afterthought", "kind": "ice", "mass_earth": 0.04, "au": 4.6, "ecc": 0.17, "inclination_deg": 11, "day_hours": 210}
+  ],
+  "places_to_visit": {
+    "Stilltongue": "An ice moon with a warm hidden sea. The Assembly's oldest listening post hangs under the ice, where no one can scan it.",
+    "The Vault": "Tunnels in frozen rock hold every secret the Assembly has agreed never to use. The door needs two people who don't trust each other.",
+    "The far side of Halfword": "Permanent night, glaciers, and the first broken towers of a people who tried to live without the ring."
+  }
+}

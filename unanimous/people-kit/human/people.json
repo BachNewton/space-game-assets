@@ -1,0 +1,1094 @@
+{
+ "crew": [
+  {
+   "face": "cleo",
+   "hair": "joined",
+   "hair_color": "black",
+   "skin_tone": "tan",
+   "face_extras": [
+    "joining_1",
+    "earring"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.61,
+    "Curvy": 0.73,
+    "Belly": 0.25
+   },
+   "height": 0.897
+  },
+  {
+   "face": "greta",
+   "hair": "joined",
+   "hair_color": "white",
+   "skin_tone": "rose",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.37,
+    "Broad": 0,
+    "Curvy": 0.72,
+    "Belly": 0
+   },
+   "height": 0.943
+  },
+  {
+   "face": "bram",
+   "hair": "joined",
+   "hair_color": "black",
+   "skin_tone": "olive",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.7,
+    "Curvy": 0,
+    "Belly": 0.17
+   },
+   "height": 0.95
+  },
+  {
+   "face": "dov",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "deep",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.29,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.08
+   },
+   "height": 1.044
+  },
+  {
+   "face": "finn",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "brown",
+   "face_extras": [
+    "joining_2",
+    "tattoo"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.41,
+    "Curvy": 0,
+    "Belly": 0.31
+   },
+   "height": 0.96
+  },
+  {
+   "face": "esi",
+   "hair": "joined",
+   "hair_color": "copper",
+   "skin_tone": "fair",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.49,
+    "Curvy": 0.37,
+    "Belly": 0
+   },
+   "height": 0.935
+  },
+  {
+   "face": "hugo",
+   "hair": "joined",
+   "hair_color": "white",
+   "skin_tone": "olive",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.25,
+    "Curvy": 0.01,
+    "Belly": 0.28
+   },
+   "height": 0.973
+  },
+  {
+   "face": "ada",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "brown",
+   "face_extras": [
+    "joining_4",
+    "earring"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.19,
+    "Curvy": 0.73,
+    "Belly": 0.07
+   },
+   "height": 0.979
+  },
+  {
+   "face": "ada",
+   "hair": "joined",
+   "hair_color": "black",
+   "skin_tone": "deep",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.25,
+    "Broad": 0,
+    "Curvy": 0.7,
+    "Belly": 0.11
+   },
+   "height": 0.948
+  },
+  {
+   "face": "hugo",
+   "hair": "joined",
+   "hair_color": "gray",
+   "skin_tone": "tan",
+   "face_extras": [
+    "joining_3",
+    "scar"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.48,
+    "Curvy": 0.05,
+    "Belly": 0.63
+   },
+   "height": 0.953
+  },
+  {
+   "face": "cleo",
+   "hair": "joined",
+   "hair_color": "auburn",
+   "skin_tone": "fair",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 1,
+    "Curvy": 0.48,
+    "Belly": 0.48
+   },
+   "height": 0.94
+  },
+  {
+   "face": "esi",
+   "hair": "joined",
+   "hair_color": "blond",
+   "skin_tone": "rose",
+   "face_extras": [
+    "joining_4",
+    "earring"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.59,
+    "Broad": 0,
+    "Curvy": 0.4,
+    "Belly": 0
+   },
+   "height": 0.988
+  },
+  {
+   "face": "finn",
+   "hair": "joined",
+   "hair_color": "black",
+   "skin_tone": "deep",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.79,
+    "Curvy": 0,
+    "Belly": 0.36
+   },
+   "height": 1.001
+  },
+  {
+   "face": "dov",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "tan",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.63,
+    "Broad": 0,
+    "Curvy": 0.04,
+    "Belly": 0.22
+   },
+   "height": 1.001
+  },
+  {
+   "face": "bram",
+   "hair": "joined",
+   "hair_color": "blond",
+   "skin_tone": "fair",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.44,
+    "Curvy": 0,
+    "Belly": 0.88
+   },
+   "height": 1.015
+  },
+  {
+   "face": "greta",
+   "hair": "joined",
+   "hair_color": "gray",
+   "skin_tone": "brown",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.33,
+    "Broad": 0,
+    "Curvy": 0.19,
+    "Belly": 0.53
+   },
+   "height": 0.908
+  },
+  {
+   "face": "ada",
+   "hair": "joined",
+   "hair_color": "auburn",
+   "skin_tone": "rose",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.28,
+    "Curvy": 0.65,
+    "Belly": 0
+   },
+   "height": 0.951
+  },
+  {
+   "face": "cleo",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "olive",
+   "face_extras": [
+    "joining_2",
+    "tattoo"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.27,
+    "Broad": 0,
+    "Curvy": 0.31,
+    "Belly": 0
+   },
+   "height": 0.947
+  },
+  {
+   "face": "bram",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "brown",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.09,
+    "Curvy": 0.02,
+    "Belly": 0.03
+   },
+   "height": 0.988
+  },
+  {
+   "face": "hugo",
+   "hair": "joined",
+   "hair_color": "gray",
+   "skin_tone": "olive",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0.0,
+    "Belly": 0.41
+   },
+   "height": 0.969
+  },
+  {
+   "face": "greta",
+   "hair": "joined",
+   "hair_color": "gray",
+   "skin_tone": "fair",
+   "face_extras": [
+    "joining_2",
+    "scar"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.26,
+    "Broad": 0,
+    "Curvy": 0.24,
+    "Belly": 0.3
+   },
+   "height": 0.889
+  },
+  {
+   "face": "finn",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "rose",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.36,
+    "Broad": 0,
+    "Curvy": 0.06,
+    "Belly": 0.34
+   },
+   "height": 0.981
+  },
+  {
+   "face": "dov",
+   "hair": "joined",
+   "hair_color": "brown",
+   "skin_tone": "tan",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.53,
+    "Broad": 0,
+    "Curvy": 0.01,
+    "Belly": 0
+   },
+   "height": 0.999
+  },
+  {
+   "face": "esi",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "deep",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0.45,
+    "Belly": 0.06
+   },
+   "height": 0.968
+  }
+ ],
+ "away_team": [
+  {
+   "face": "cleo",
+   "hair": "joined",
+   "hair_color": "black",
+   "skin_tone": "tan",
+   "face_extras": [
+    "joining_1",
+    "earring"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.77,
+    "Curvy": 0.91,
+    "Belly": 0.07
+   },
+   "height": 0.89
+  },
+  {
+   "face": "esi",
+   "hair": "joined",
+   "hair_color": "auburn",
+   "skin_tone": "fair",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.28,
+    "Broad": 0,
+    "Curvy": 0.12,
+    "Belly": 0
+   },
+   "height": 0.962
+  },
+  {
+   "face": "greta",
+   "hair": "joined",
+   "hair_color": "gray",
+   "skin_tone": "deep",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0.19,
+    "Broad": 0,
+    "Curvy": 0.58,
+    "Belly": 0.08
+   },
+   "height": 0.922
+  },
+  {
+   "face": "dov",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "rose",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.69,
+    "Broad": 0,
+    "Curvy": 0.02,
+    "Belly": 0
+   },
+   "height": 1.042
+  },
+  {
+   "face": "ada",
+   "hair": "joined",
+   "hair_color": "black",
+   "skin_tone": "olive",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.19,
+    "Broad": 0,
+    "Curvy": 0.44,
+    "Belly": 0
+   },
+   "height": 0.946
+  },
+  {
+   "face": "bram",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "brown",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.57,
+    "Curvy": 0,
+    "Belly": 0.01
+   },
+   "height": 1.0
+  },
+  {
+   "face": "finn",
+   "hair": "joined",
+   "hair_color": "auburn",
+   "skin_tone": "fair",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.65,
+    "Curvy": 0,
+    "Belly": 0.25
+   },
+   "height": 0.944
+  },
+  {
+   "face": "greta",
+   "hair": "joined",
+   "hair_color": "gray",
+   "skin_tone": "deep",
+   "face_extras": [
+    "joining_2",
+    "scar"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.54,
+    "Curvy": 0.23,
+    "Belly": 0
+   },
+   "height": 0.924
+  },
+  {
+   "face": "hugo",
+   "hair": "joined",
+   "hair_color": "white",
+   "skin_tone": "fair",
+   "face_extras": [
+    "joining_1",
+    "scar"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.58,
+    "Curvy": 0,
+    "Belly": 0.51
+   },
+   "height": 0.956
+  },
+  {
+   "face": "hugo",
+   "hair": "joined",
+   "hair_color": "white",
+   "skin_tone": "brown",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.51,
+    "Broad": 0,
+    "Curvy": 0.05,
+    "Belly": 0.53
+   },
+   "height": 0.964
+  },
+  {
+   "face": "bram",
+   "hair": "joined",
+   "hair_color": "brown",
+   "skin_tone": "olive",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.84,
+    "Curvy": 0.07,
+    "Belly": 0.69
+   },
+   "height": 0.952
+  },
+  {
+   "face": "esi",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "tan",
+   "face_extras": [
+    "joining_2",
+    "earring"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.75,
+    "Curvy": 0.32,
+    "Belly": 0.13
+   },
+   "height": 0.947
+  },
+  {
+   "face": "cleo",
+   "hair": "joined",
+   "hair_color": "brown",
+   "skin_tone": "rose",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.25,
+    "Curvy": 0.98,
+    "Belly": 0.17
+   },
+   "height": 0.919
+  },
+  {
+   "face": "ada",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "brown",
+   "face_extras": [
+    "joining_3",
+    "tattoo"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.04,
+    "Curvy": 0.37,
+    "Belly": 0.19
+   },
+   "height": 0.953
+  },
+  {
+   "face": "dov",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "deep",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 1,
+    "Broad": 0,
+    "Curvy": 0.12,
+    "Belly": 0.23
+   },
+   "height": 1.009
+  },
+  {
+   "face": "finn",
+   "hair": "joined",
+   "hair_color": "blond",
+   "skin_tone": "rose",
+   "face_extras": [
+    "joining_4",
+    "scar"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.38,
+    "Curvy": 0,
+    "Belly": 0.46
+   },
+   "height": 0.987
+  },
+  {
+   "face": "greta",
+   "hair": "joined",
+   "hair_color": "gray",
+   "skin_tone": "tan",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.71,
+    "Broad": 0,
+    "Curvy": 0.28,
+    "Belly": 0.43
+   },
+   "height": 0.953
+  },
+  {
+   "face": "finn",
+   "hair": "joined",
+   "hair_color": "brown",
+   "skin_tone": "olive",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.29,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.941
+  },
+  {
+   "face": "ada",
+   "hair": "joined",
+   "hair_color": "black",
+   "skin_tone": "olive",
+   "face_extras": [
+    "joining_4",
+    "earring"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.98,
+    "Broad": 0,
+    "Curvy": 0.78,
+    "Belly": 0.12
+   },
+   "height": 0.924
+  },
+  {
+   "face": "dov",
+   "hair": "joined",
+   "hair_color": "black",
+   "skin_tone": "deep",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.13,
+    "Broad": 0,
+    "Curvy": 0.04,
+    "Belly": 0.2
+   },
+   "height": 1.002
+  },
+  {
+   "face": "hugo",
+   "hair": "joined",
+   "hair_color": "gray",
+   "skin_tone": "rose",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.32,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.973
+  },
+  {
+   "face": "bram",
+   "hair": "joined",
+   "hair_color": "black",
+   "skin_tone": "brown",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.74,
+    "Curvy": 0.02,
+    "Belly": 0.53
+   },
+   "height": 0.999
+  },
+  {
+   "face": "cleo",
+   "hair": "joined",
+   "hair_color": "dark_brown",
+   "skin_tone": "brown",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.1,
+    "Broad": 0,
+    "Curvy": 0.71,
+    "Belly": 0.15
+   },
+   "height": 0.92
+  },
+  {
+   "face": "esi",
+   "hair": "joined",
+   "hair_color": "brown",
+   "skin_tone": "fair",
+   "face_extras": [
+    "joining_3",
+    "tattoo"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.26,
+    "Curvy": 0.67,
+    "Belly": 0
+   },
+   "height": 0.981
+  }
+ ]
+}

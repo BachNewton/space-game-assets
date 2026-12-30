@@ -1,0 +1,26 @@
+{
+  "system": "Surety",
+  "seed": 47,
+  "star": {"name": "Surety", "mass_sun": 0.98},
+  "companion": {"name": "Pledge", "mass_sun": 0.66, "separation_au": 240},
+  "home": "Vaultmere",
+  "home_temperature_c": [8, 30],
+  "capital": {"name": "Highbalance", "lat": 21, "lon": 34},
+  "settlement": {"where": "rivers", "cities": 90, "towns": 1100, "sprawl": 2.1, "brightness": 2.4, "comfort_c": 19, "light_color": [1.0, 0.64, 0.24]},
+  "bodies": [
+    {"name": "Farthing", "kind": "rock", "mass_earth": 0.07, "au": 0.31, "ecc": 0.09, "day_hours": 1300, "tilt_deg": 1,
+     "look": {"palette": [[0.10, 0.08, 0.07], [0.16, 0.12, 0.09], [0.27, 0.20, 0.13], [0.38, 0.28, 0.17], [0.48, 0.37, 0.22], [0.62, 0.52, 0.36]]}},
+    {"name": "Crucible", "kind": "lava", "mass_earth": 0.78, "au": 0.58, "ecc": 0.02, "greenhouse_k": 160, "day_hours": 70, "tilt_deg": 6},
+    {"name": "Vaultmere", "kind": "living", "mass_earth": 1.12, "au": 0.97, "ecc": 0.02, "greenhouse_k": 35, "day_hours": 28, "tilt_deg": 14,
+     "look": {"water": 0.34, "clouds": 0.32, "continent_scale": 1.6, "desert_color": [0.46, 0.20, 0.10],
+              "palette": [[0.010, 0.050, 0.075], [0.030, 0.140, 0.150], [0.160, 0.150, 0.060], [0.340, 0.150, 0.080], [0.400, 0.200, 0.130], [0.640, 0.540, 0.420]]},
+     "moons": [{"name": "Counterweight", "kind": "rock", "mass_earth": 0.009, "orbit_km": 260000}, {"name": "Tare", "kind": "rock", "mass_earth": 0.0006, "orbit_km": 92000}]},
+    {"name": "Overdue", "kind": "desert", "mass_earth": 0.34, "au": 1.58, "ecc": 0.05, "greenhouse_k": 12, "day_hours": 22, "tilt_deg": 27},
+    {"name": "Magnate", "kind": "gas", "mass_earth": 430, "au": 5.1, "ecc": 0.03, "day_hours": 10, "tilt_deg": 24,
+     "rings": {"inner": 1.3, "outer": 2.5, "opacity": 0.85, "color": [0.78, 0.62, 0.38]},
+     "look": {"bands": [[0.40, 0.13, 0.08], [0.74, 0.52, 0.30], [0.55, 0.24, 0.13], [0.84, 0.70, 0.50]], "band_count": 9, "storms": 5},
+     "moons": [{"name": "Bellows", "kind": "lava", "mass_earth": 0.014, "orbit_km": 480000}, {"name": "Strongroom", "kind": "ice", "mass_earth": 0.024, "orbit_km": 900000}, {"name": "Ballast", "kind": "rock", "mass_earth": 0.019, "orbit_km": 1900000}]},
+    {"name": "Remittance", "kind": "icegiant", "mass_earth": 18, "au": 12.8, "ecc": 0.03, "day_hours": 16, "tilt_deg": 71,
+     "moons": [{"name": "Stub", "kind": "ice", "mass_earth": 0.002, "orbit_km": 340000}]}
+  ]
+}

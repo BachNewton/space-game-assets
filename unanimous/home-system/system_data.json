@@ -1,0 +1,1319 @@
+{
+ "system": "Concurrence",
+ "star": {
+  "name": "Concurrence",
+  "mass_kg": 1.31274e+30,
+  "radius_km": 498950.14341319,
+  "luminosity_sun": 0.18974736000000003,
+  "temperature_k": 4498.344204616032,
+  "class": "K",
+  "habitable_zone_au": [
+   0.41382,
+   0.727452
+  ],
+  "lifetime_gyr": 34.7830926343323,
+  "model": "bodies/concurrence.glb"
+ },
+ "planets": [
+  {
+   "name": "First Yes",
+   "kind": "lava",
+   "orbits": "Concurrence",
+   "mass_kg": 7.1664e+23,
+   "radius_km": 3372.5778151788877,
+   "gravity_g": 0.42822547366766467,
+   "density_kg_m3": 4460.513790147251,
+   "escape_velocity_km_s": 5.32774613439114,
+   "mean_temperature_c": 234.42907157608448,
+   "orbit": {
+    "semi_major_axis_km": 23936000.0,
+    "eccentricity": 0.02,
+    "inclination_deg": 1.22,
+    "ascending_node_deg": 269.2,
+    "periapsis_deg": 281.1,
+    "mean_anomaly_deg": 103.6,
+    "period_days": 28.771394447870737
+   },
+   "tidally_locked": true,
+   "day_hours": 690.5134667488977,
+   "axial_tilt_deg": 0,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/first_yes.glb"
+  },
+  {
+   "name": "Granted",
+   "kind": "rock",
+   "orbits": "Concurrence",
+   "mass_kg": 2.0304800000000002e+24,
+   "radius_km": 4609.473050481507,
+   "gravity_g": 0.6495185618858332,
+   "density_kg_m3": 4950.107762097856,
+   "escape_velocity_km_s": 7.670924486023599,
+   "mean_temperature_c": 61.399010516369,
+   "orbit": {
+    "semi_major_axis_km": 40392000.0,
+    "eccentricity": 0.03,
+    "inclination_deg": 1.39,
+    "ascending_node_deg": 333.4,
+    "periapsis_deg": 184.9,
+    "mean_anomaly_deg": 314.6,
+    "period_days": 63.070513376682705
+   },
+   "tidally_locked": true,
+   "day_hours": 1513.6923210403847,
+   "axial_tilt_deg": 1,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/granted.glb"
+  },
+  {
+   "name": "Entire",
+   "kind": "living",
+   "orbits": "Concurrence",
+   "mass_kg": 4.29984e+24,
+   "radius_km": 5773.077052537055,
+   "gravity_g": 0.8768655309731551,
+   "density_kg_m3": 5335.805758680673,
+   "escape_velocity_km_s": 9.974622314824607,
+   "mean_temperature_c": 11.482501185431374,
+   "orbit": {
+    "semi_major_axis_km": 67320000.0,
+    "eccentricity": 0.01,
+    "inclination_deg": 1.65,
+    "ascending_node_deg": 84.9,
+    "periapsis_deg": 297.7,
+    "mean_anomaly_deg": 7.6,
+    "period_days": 135.7060204483953
+   },
+   "tidally_locked": false,
+   "day_hours": 30,
+   "axial_tilt_deg": 4,
+   "rings": {
+    "inner": 1.55,
+    "outer": 2.55,
+    "opacity": 0.72,
+    "color": [
+     0.72,
+     0.66,
+     0.66
+    ]
+   },
+   "moons": [
+    {
+     "name": "Remainder",
+     "kind": "rock",
+     "orbits": "Entire",
+     "mass_kg": 6.5692e+21,
+     "radius_km": 825.3257792790627,
+     "gravity_g": 0.06554764214999766,
+     "density_kg_m3": 2790.01173713772,
+     "escape_velocity_km_s": 1.031139743556345,
+     "mean_temperature_c": -14.009450755986506,
+     "orbit": {
+      "semi_major_axis_km": 150000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 0.43,
+      "ascending_node_deg": 110.8,
+      "periapsis_deg": 42.7,
+      "mean_anomaly_deg": 158.1,
+      "period_days": 7.880472647934342
+     },
+     "tidally_locked": true,
+     "day_hours": 189.13134355042422,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/remainder.glb"
+    }
+   ],
+   "model": "bodies/entire.glb"
+  },
+  {
+   "name": "Nobody's Garden",
+   "kind": "ice",
+   "orbits": "Concurrence",
+   "mass_kg": 2.44852e+24,
+   "radius_km": 5753.402654741551,
+   "gravity_g": 0.5027470466845991,
+   "density_kg_m3": 3069.7225571164286,
+   "escape_velocity_km_s": 7.539862617293178,
+   "mean_temperature_c": -106.89858999831364,
+   "orbit": {
+    "semi_major_axis_km": 122672000.0,
+    "eccentricity": 0.04,
+    "inclination_deg": 1.27,
+    "ascending_node_deg": 155.8,
+    "periapsis_deg": 299.4,
+    "mean_anomaly_deg": 229.6,
+    "period_days": 333.8116037147751
+   },
+   "tidally_locked": false,
+   "day_hours": 41,
+   "axial_tilt_deg": 26,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/nobody_s_garden.glb"
+  },
+  {
+   "name": "Patience Kept",
+   "kind": "gas",
+   "orbits": "Concurrence",
+   "mass_kg": 5.73312e+26,
+   "radius_km": 40881.81241191728,
+   "gravity_g": 2.3314502947823135,
+   "density_kg_m3": 2003.4125348130908,
+   "escape_velocity_km_s": 43.28171241424367,
+   "mean_temperature_c": -163.90760801739026,
+   "orbit": {
+    "semi_major_axis_km": 344080000.0,
+    "eccentricity": 0.02,
+    "inclination_deg": 1.7,
+    "ascending_node_deg": 116.0,
+    "periapsis_deg": 220.3,
+    "mean_anomaly_deg": 9.1,
+    "period_days": 1567.754282771411
+   },
+   "tidally_locked": false,
+   "day_hours": 12,
+   "axial_tilt_deg": 9,
+   "rings": null,
+   "moons": [
+    {
+     "name": "Siphon",
+     "kind": "rock",
+     "orbits": "Patience Kept",
+     "mass_kg": 3.5832e+22,
+     "radius_km": 1372.9444954307453,
+     "gravity_g": 0.12919940099556332,
+     "density_kg_m3": 3305.8404305947274,
+     "escape_velocity_km_s": 1.8671664025771972,
+     "mean_temperature_c": -158.5254315012246,
+     "orbit": {
+      "semi_major_axis_km": 320000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 0.22,
+      "ascending_node_deg": 202.9,
+      "periapsis_deg": 224.3,
+      "mean_anomaly_deg": 157.6,
+      "period_days": 2.1280846781097513
+     },
+     "tidally_locked": true,
+     "day_hours": 51.074032274634035,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/siphon.glb"
+    },
+    {
+     "name": "Holdout",
+     "kind": "ice",
+     "orbits": "Patience Kept",
+     "mass_kg": 8.360800000000001e+22,
+     "radius_km": 2088.94989432202,
+     "gravity_g": 0.13022285112929358,
+     "density_kg_m3": 2189.946692553091,
+     "escape_velocity_km_s": 2.312245246838364,
+     "mean_temperature_c": -173.88221178223097,
+     "orbit": {
+      "semi_major_axis_km": 610000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 0.38,
+      "ascending_node_deg": 255.3,
+      "periapsis_deg": 294.0,
+      "mean_anomaly_deg": 287.9,
+      "period_days": 5.600677893166522
+     },
+     "tidally_locked": true,
+     "day_hours": 134.41626943599653,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/holdout.glb"
+    }
+   ],
+   "model": "bodies/patience_kept.glb"
+  },
+  {
+   "name": "Unasked",
+   "kind": "icegiant",
+   "orbits": "Concurrence",
+   "mass_kg": 7.7636e+25,
+   "radius_km": 23464.594283504248,
+   "gravity_g": 0.9583683519730627,
+   "density_kg_m3": 1434.807972271919,
+   "escape_velocity_km_s": 21.02321058281041,
+   "mean_temperature_c": -206.6910220597635,
+   "orbit": {
+    "semi_major_axis_km": 957440000.0,
+    "eccentricity": 0.05,
+    "inclination_deg": 1.63,
+    "ascending_node_deg": 146.7,
+    "periapsis_deg": 56.0,
+    "mean_anomaly_deg": 325.1,
+    "period_days": 7278.437798135166
+   },
+   "tidally_locked": false,
+   "day_hours": 16,
+   "axial_tilt_deg": 71,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/unasked.glb"
+  }
+ ],
+ "home": "Entire",
+ "how_to_use": "Distances in km, angles in degrees, times in days. Inclinations of planets are to the system plane, of moons to the planet's equator. Mean anomaly is at time zero and grows by 360 degrees every period. Scale sizes and distances separately if travel needs to feel shorter.",
+ "orbit_drift": 0.0032642399388657095,
+ "cities": [
+  {
+   "name": "The Remaking",
+   "capital": true,
+   "relative_size": 1.35,
+   "lat": 11.87,
+   "lon": 31.73
+  },
+  {
+   "name": "City 001",
+   "capital": false,
+   "relative_size": 0.553,
+   "lat": 0.26,
+   "lon": 162.86
+  },
+  {
+   "name": "City 002",
+   "capital": false,
+   "relative_size": 0.452,
+   "lat": -33.49,
+   "lon": 41.92
+  },
+  {
+   "name": "City 003",
+   "capital": false,
+   "relative_size": 0.388,
+   "lat": 9.93,
+   "lon": -179.91
+  },
+  {
+   "name": "City 004",
+   "capital": false,
+   "relative_size": 0.344,
+   "lat": -10.63,
+   "lon": 65.83
+  },
+  {
+   "name": "City 005",
+   "capital": false,
+   "relative_size": 0.31,
+   "lat": 17.67,
+   "lon": -31.2
+  },
+  {
+   "name": "City 006",
+   "capital": false,
+   "relative_size": 0.284,
+   "lat": 2.02,
+   "lon": -169.19
+  },
+  {
+   "name": "City 007",
+   "capital": false,
+   "relative_size": 0.263,
+   "lat": -9.4,
+   "lon": -156.88
+  },
+  {
+   "name": "City 008",
+   "capital": false,
+   "relative_size": 0.246,
+   "lat": -5.19,
+   "lon": 165.5
+  },
+  {
+   "name": "City 009",
+   "capital": false,
+   "relative_size": 0.231,
+   "lat": -40.69,
+   "lon": -161.98
+  },
+  {
+   "name": "City 010",
+   "capital": false,
+   "relative_size": 0.219,
+   "lat": 53.88,
+   "lon": -17.49
+  },
+  {
+   "name": "City 011",
+   "capital": false,
+   "relative_size": 0.208,
+   "lat": -19.25,
+   "lon": -58.97
+  },
+  {
+   "name": "City 012",
+   "capital": false,
+   "relative_size": 0.198,
+   "lat": -66.36,
+   "lon": 50.54
+  },
+  {
+   "name": "City 013",
+   "capital": false,
+   "relative_size": 0.19,
+   "lat": 39.99,
+   "lon": 21.53
+  },
+  {
+   "name": "City 014",
+   "capital": false,
+   "relative_size": 0.182,
+   "lat": 44.56,
+   "lon": 76.55
+  },
+  {
+   "name": "City 015",
+   "capital": false,
+   "relative_size": 0.175,
+   "lat": 68.99,
+   "lon": 63.54
+  },
+  {
+   "name": "City 016",
+   "capital": false,
+   "relative_size": 0.169,
+   "lat": 29.79,
+   "lon": -10.46
+  },
+  {
+   "name": "City 017",
+   "capital": false,
+   "relative_size": 0.163,
+   "lat": -6.59,
+   "lon": -87.28
+  },
+  {
+   "name": "City 018",
+   "capital": false,
+   "relative_size": 0.158,
+   "lat": -3.08,
+   "lon": -113.29
+  },
+  {
+   "name": "City 019",
+   "capital": false,
+   "relative_size": 0.153,
+   "lat": -18.72,
+   "lon": 54.76
+  },
+  {
+   "name": "City 020",
+   "capital": false,
+   "relative_size": 0.149,
+   "lat": -6.77,
+   "lon": -160.75
+  },
+  {
+   "name": "City 021",
+   "capital": false,
+   "relative_size": 0.145,
+   "lat": 28.74,
+   "lon": 18.02
+  },
+  {
+   "name": "City 022",
+   "capital": false,
+   "relative_size": 0.141,
+   "lat": -11.69,
+   "lon": -46.85
+  },
+  {
+   "name": "City 023",
+   "capital": false,
+   "relative_size": 0.137,
+   "lat": -9.76,
+   "lon": -150.56
+  },
+  {
+   "name": "City 024",
+   "capital": false,
+   "relative_size": 0.134,
+   "lat": 21.36,
+   "lon": -13.27
+  },
+  {
+   "name": "City 025",
+   "capital": false,
+   "relative_size": 0.131,
+   "lat": -26.28,
+   "lon": 128.41
+  },
+  {
+   "name": "City 026",
+   "capital": false,
+   "relative_size": 0.128,
+   "lat": 13.62,
+   "lon": -151.44
+  },
+  {
+   "name": "City 027",
+   "capital": false,
+   "relative_size": 0.125,
+   "lat": 38.23,
+   "lon": 121.2
+  },
+  {
+   "name": "City 028",
+   "capital": false,
+   "relative_size": 0.122,
+   "lat": -37.88,
+   "lon": 83.41
+  },
+  {
+   "name": "City 029",
+   "capital": false,
+   "relative_size": 0.12,
+   "lat": -38.76,
+   "lon": 44.56
+  },
+  {
+   "name": "City 030",
+   "capital": false,
+   "relative_size": 0.118,
+   "lat": 13.1,
+   "lon": 83.06
+  },
+  {
+   "name": "City 031",
+   "capital": false,
+   "relative_size": 0.115,
+   "lat": -7.65,
+   "lon": 75.67
+  },
+  {
+   "name": "City 032",
+   "capital": false,
+   "relative_size": 0.113,
+   "lat": 45.44,
+   "lon": 109.07
+  },
+  {
+   "name": "City 033",
+   "capital": false,
+   "relative_size": 0.111,
+   "lat": -26.98,
+   "lon": 159.7
+  },
+  {
+   "name": "City 034",
+   "capital": false,
+   "relative_size": 0.109,
+   "lat": -23.29,
+   "lon": -169.37
+  },
+  {
+   "name": "City 035",
+   "capital": false,
+   "relative_size": 0.107,
+   "lat": -0.79,
+   "lon": -42.8
+  },
+  {
+   "name": "City 036",
+   "capital": false,
+   "relative_size": 0.106,
+   "lat": -3.43,
+   "lon": 139.48
+  },
+  {
+   "name": "City 037",
+   "capital": false,
+   "relative_size": 0.104,
+   "lat": 26.46,
+   "lon": 38.06
+  },
+  {
+   "name": "City 038",
+   "capital": false,
+   "relative_size": 0.102,
+   "lat": 24.87,
+   "lon": 3.6
+  },
+  {
+   "name": "City 039",
+   "capital": false,
+   "relative_size": 0.101,
+   "lat": 30.67,
+   "lon": 140.19
+  },
+  {
+   "name": "City 040",
+   "capital": false,
+   "relative_size": 0.099,
+   "lat": -49.66,
+   "lon": 128.41
+  },
+  {
+   "name": "City 041",
+   "capital": false,
+   "relative_size": 0.098,
+   "lat": -7.47,
+   "lon": -133.51
+  },
+  {
+   "name": "City 042",
+   "capital": false,
+   "relative_size": 0.096,
+   "lat": -8.7,
+   "lon": -55.46
+  },
+  {
+   "name": "City 043",
+   "capital": false,
+   "relative_size": 0.095,
+   "lat": 20.83,
+   "lon": -7.29
+  },
+  {
+   "name": "City 044",
+   "capital": false,
+   "relative_size": 0.094,
+   "lat": 63.72,
+   "lon": 63.19
+  },
+  {
+   "name": "City 045",
+   "capital": false,
+   "relative_size": 0.092,
+   "lat": -0.79,
+   "lon": -169.72
+  },
+  {
+   "name": "City 046",
+   "capital": false,
+   "relative_size": 0.091,
+   "lat": -8.7,
+   "lon": 7.65
+  },
+  {
+   "name": "City 047",
+   "capital": false,
+   "relative_size": 0.09,
+   "lat": -29.27,
+   "lon": -164.09
+  },
+  {
+   "name": "City 048",
+   "capital": false,
+   "relative_size": 0.089,
+   "lat": 35.95,
+   "lon": -176.75
+  },
+  {
+   "name": "City 049",
+   "capital": false,
+   "relative_size": 0.088,
+   "lat": -46.14,
+   "lon": -178.51
+  },
+  {
+   "name": "City 050",
+   "capital": false,
+   "relative_size": 0.087,
+   "lat": -34.37,
+   "lon": 164.97
+  },
+  {
+   "name": "City 051",
+   "capital": false,
+   "relative_size": 0.086,
+   "lat": 5.01,
+   "lon": 179.91
+  },
+  {
+   "name": "City 052",
+   "capital": false,
+   "relative_size": 0.085,
+   "lat": -76.38,
+   "lon": 86.57
+  },
+  {
+   "name": "City 053",
+   "capital": false,
+   "relative_size": 0.084,
+   "lat": -21.88,
+   "lon": -172.53
+  },
+  {
+   "name": "City 054",
+   "capital": false,
+   "relative_size": 0.083,
+   "lat": -39.64,
+   "lon": 89.56
+  },
+  {
+   "name": "City 055",
+   "capital": false,
+   "relative_size": 0.082,
+   "lat": 10.81,
+   "lon": 121.2
+  },
+  {
+   "name": "City 056",
+   "capital": false,
+   "relative_size": 0.081,
+   "lat": 47.9,
+   "lon": -32.43
+  },
+  {
+   "name": "City 057",
+   "capital": false,
+   "relative_size": 0.08,
+   "lat": -28.21,
+   "lon": -159.87
+  },
+  {
+   "name": "City 058",
+   "capital": false,
+   "relative_size": 0.079,
+   "lat": -12.92,
+   "lon": -177.45
+  },
+  {
+   "name": "City 059",
+   "capital": false,
+   "relative_size": 0.078,
+   "lat": -22.24,
+   "lon": 34.19
+  },
+  {
+   "name": "City 060",
+   "capital": false,
+   "relative_size": 0.078,
+   "lat": 3.6,
+   "lon": -51.77
+  },
+  {
+   "name": "City 061",
+   "capital": false,
+   "relative_size": 0.077,
+   "lat": 66.88,
+   "lon": 96.24
+  },
+  {
+   "name": "City 062",
+   "capital": false,
+   "relative_size": 0.076,
+   "lat": 32.08,
+   "lon": 94.31
+  },
+  {
+   "name": "City 063",
+   "capital": false,
+   "relative_size": 0.075,
+   "lat": -25.93,
+   "lon": 93.96
+  },
+  {
+   "name": "City 064",
+   "capital": false,
+   "relative_size": 0.075,
+   "lat": -16.96,
+   "lon": 48.96
+  },
+  {
+   "name": "City 065",
+   "capital": false,
+   "relative_size": 0.074,
+   "lat": -4.83,
+   "lon": -108.37
+  },
+  {
+   "name": "City 066",
+   "capital": false,
+   "relative_size": 0.073,
+   "lat": -52.29,
+   "lon": 40.52
+  },
+  {
+   "name": "City 067",
+   "capital": false,
+   "relative_size": 0.073,
+   "lat": -68.64,
+   "lon": -162.86
+  },
+  {
+   "name": "City 068",
+   "capital": false,
+   "relative_size": 0.072,
+   "lat": 48.96,
+   "lon": 78.31
+  },
+  {
+   "name": "City 069",
+   "capital": false,
+   "relative_size": 0.071,
+   "lat": 26.98,
+   "lon": 14.15
+  },
+  {
+   "name": "City 070",
+   "capital": false,
+   "relative_size": 0.071,
+   "lat": 38.23,
+   "lon": 131.22
+  },
+  {
+   "name": "City 071",
+   "capital": false,
+   "relative_size": 0.07,
+   "lat": 76.73,
+   "lon": 50.71
+  },
+  {
+   "name": "City 072",
+   "capital": false,
+   "relative_size": 0.07,
+   "lat": -27.33,
+   "lon": -44.56
+  },
+  {
+   "name": "City 073",
+   "capital": false,
+   "relative_size": 0.069,
+   "lat": 32.26,
+   "lon": -26.63
+  },
+  {
+   "name": "City 074",
+   "capital": false,
+   "relative_size": 0.068,
+   "lat": -67.94,
+   "lon": 63.72
+  },
+  {
+   "name": "City 075",
+   "capital": false,
+   "relative_size": 0.068,
+   "lat": -41.04,
+   "lon": 174.99
+  },
+  {
+   "name": "City 076",
+   "capital": false,
+   "relative_size": 0.067,
+   "lat": 26.81,
+   "lon": 128.94
+  },
+  {
+   "name": "City 077",
+   "capital": false,
+   "relative_size": 0.067,
+   "lat": -59.85,
+   "lon": 116.81
+  },
+  {
+   "name": "City 078",
+   "capital": false,
+   "relative_size": 0.066,
+   "lat": 77.96,
+   "lon": 32.61
+  },
+  {
+   "name": "City 079",
+   "capital": false,
+   "relative_size": 0.066,
+   "lat": 22.59,
+   "lon": -72.16
+  },
+  {
+   "name": "City 080",
+   "capital": false,
+   "relative_size": 0.065,
+   "lat": 13.62,
+   "lon": 140.36
+  },
+  {
+   "name": "City 081",
+   "capital": false,
+   "relative_size": 0.065,
+   "lat": 0.26,
+   "lon": 160.58
+  },
+  {
+   "name": "City 082",
+   "capital": false,
+   "relative_size": 0.064,
+   "lat": -25.4,
+   "lon": 60.91
+  },
+  {
+   "name": "City 083",
+   "capital": false,
+   "relative_size": 0.064,
+   "lat": 57.39,
+   "lon": -23.29
+  },
+  {
+   "name": "City 084",
+   "capital": false,
+   "relative_size": 0.063,
+   "lat": -34.37,
+   "lon": 87.28
+  },
+  {
+   "name": "City 085",
+   "capital": false,
+   "relative_size": 0.063,
+   "lat": 22.76,
+   "lon": 128.41
+  },
+  {
+   "name": "City 086",
+   "capital": false,
+   "relative_size": 0.062,
+   "lat": -15.03,
+   "lon": -178.68
+  },
+  {
+   "name": "City 087",
+   "capital": false,
+   "relative_size": 0.062,
+   "lat": 26.46,
+   "lon": 109.95
+  },
+  {
+   "name": "City 088",
+   "capital": false,
+   "relative_size": 0.062,
+   "lat": 21.71,
+   "lon": 46.32
+  },
+  {
+   "name": "City 089",
+   "capital": false,
+   "relative_size": 0.061,
+   "lat": 69.52,
+   "lon": 124.37
+  },
+  {
+   "name": "City 090",
+   "capital": false,
+   "relative_size": 0.061,
+   "lat": -5.54,
+   "lon": -103.97
+  },
+  {
+   "name": "City 091",
+   "capital": false,
+   "relative_size": 0.06,
+   "lat": 22.06,
+   "lon": -131.92
+  },
+  {
+   "name": "City 092",
+   "capital": false,
+   "relative_size": 0.06,
+   "lat": -28.04,
+   "lon": 67.24
+  },
+  {
+   "name": "City 093",
+   "capital": false,
+   "relative_size": 0.06,
+   "lat": 23.12,
+   "lon": 143.35
+  },
+  {
+   "name": "City 094",
+   "capital": false,
+   "relative_size": 0.059,
+   "lat": 43.68,
+   "lon": -175.17
+  },
+  {
+   "name": "City 095",
+   "capital": false,
+   "relative_size": 0.059,
+   "lat": 28.74,
+   "lon": 146.16
+  },
+  {
+   "name": "City 096",
+   "capital": false,
+   "relative_size": 0.058,
+   "lat": -10.99,
+   "lon": -159.17
+  },
+  {
+   "name": "City 097",
+   "capital": false,
+   "relative_size": 0.058,
+   "lat": 26.46,
+   "lon": 81.83
+  },
+  {
+   "name": "City 098",
+   "capital": false,
+   "relative_size": 0.058,
+   "lat": 62.49,
+   "lon": -22.94
+  },
+  {
+   "name": "City 099",
+   "capital": false,
+   "relative_size": 0.057,
+   "lat": 35.24,
+   "lon": 32.26
+  },
+  {
+   "name": "City 100",
+   "capital": false,
+   "relative_size": 0.057,
+   "lat": 20.65,
+   "lon": -134.38
+  },
+  {
+   "name": "City 101",
+   "capital": false,
+   "relative_size": 0.057,
+   "lat": 67.06,
+   "lon": 150.91
+  },
+  {
+   "name": "City 102",
+   "capital": false,
+   "relative_size": 0.056,
+   "lat": 30.5,
+   "lon": -19.95
+  },
+  {
+   "name": "City 103",
+   "capital": false,
+   "relative_size": 0.056,
+   "lat": 10.28,
+   "lon": -121.73
+  },
+  {
+   "name": "City 104",
+   "capital": false,
+   "relative_size": 0.056,
+   "lat": 12.04,
+   "lon": 69.87
+  },
+  {
+   "name": "City 105",
+   "capital": false,
+   "relative_size": 0.055,
+   "lat": 13.62,
+   "lon": 135.62
+  },
+  {
+   "name": "City 106",
+   "capital": false,
+   "relative_size": 0.055,
+   "lat": 76.55,
+   "lon": -10.28
+  },
+  {
+   "name": "City 107",
+   "capital": false,
+   "relative_size": 0.055,
+   "lat": 58.62,
+   "lon": 80.42
+  },
+  {
+   "name": "City 108",
+   "capital": false,
+   "relative_size": 0.054,
+   "lat": -21.18,
+   "lon": 131.22
+  },
+  {
+   "name": "City 109",
+   "capital": false,
+   "relative_size": 0.054,
+   "lat": 61.61,
+   "lon": 52.12
+  },
+  {
+   "name": "City 110",
+   "capital": false,
+   "relative_size": 0.054,
+   "lat": -67.06,
+   "lon": 71.1
+  },
+  {
+   "name": "City 111",
+   "capital": false,
+   "relative_size": 0.053,
+   "lat": -27.51,
+   "lon": -172.18
+  },
+  {
+   "name": "City 112",
+   "capital": false,
+   "relative_size": 0.053,
+   "lat": -36.47,
+   "lon": 179.38
+  },
+  {
+   "name": "City 113",
+   "capital": false,
+   "relative_size": 0.053,
+   "lat": -0.26,
+   "lon": 76.73
+  },
+  {
+   "name": "City 114",
+   "capital": false,
+   "relative_size": 0.053,
+   "lat": -53.35,
+   "lon": 92.2
+  },
+  {
+   "name": "City 115",
+   "capital": false,
+   "relative_size": 0.052,
+   "lat": 43.33,
+   "lon": -10.99
+  },
+  {
+   "name": "City 116",
+   "capital": false,
+   "relative_size": 0.052,
+   "lat": -8.17,
+   "lon": 80.42
+  },
+  {
+   "name": "City 117",
+   "capital": false,
+   "relative_size": 0.052,
+   "lat": 18.37,
+   "lon": 71.46
+  },
+  {
+   "name": "City 118",
+   "capital": false,
+   "relative_size": 0.051,
+   "lat": 41.22,
+   "lon": 78.49
+  },
+  {
+   "name": "City 119",
+   "capital": false,
+   "relative_size": 0.051,
+   "lat": 39.29,
+   "lon": 53.7
+  },
+  {
+   "name": "City 120",
+   "capital": false,
+   "relative_size": 0.051,
+   "lat": -43.68,
+   "lon": 98.0
+  },
+  {
+   "name": "City 121",
+   "capital": false,
+   "relative_size": 0.051,
+   "lat": -34.54,
+   "lon": -138.6
+  },
+  {
+   "name": "City 122",
+   "capital": false,
+   "relative_size": 0.05,
+   "lat": -19.78,
+   "lon": -148.62
+  },
+  {
+   "name": "City 123",
+   "capital": false,
+   "relative_size": 0.05,
+   "lat": 19.07,
+   "lon": -5.36
+  },
+  {
+   "name": "City 124",
+   "capital": false,
+   "relative_size": 0.05,
+   "lat": 15.03,
+   "lon": 149.33
+  },
+  {
+   "name": "City 125",
+   "capital": false,
+   "relative_size": 0.05,
+   "lat": 81.3,
+   "lon": 99.93
+  },
+  {
+   "name": "City 126",
+   "capital": false,
+   "relative_size": 0.049,
+   "lat": 34.01,
+   "lon": 101.69
+  },
+  {
+   "name": "City 127",
+   "capital": false,
+   "relative_size": 0.049,
+   "lat": 54.76,
+   "lon": -176.57
+  },
+  {
+   "name": "City 128",
+   "capital": false,
+   "relative_size": 0.049,
+   "lat": -37.0,
+   "lon": 53.35
+  },
+  {
+   "name": "City 129",
+   "capital": false,
+   "relative_size": 0.049,
+   "lat": 15.38,
+   "lon": -63.19
+  },
+  {
+   "name": "City 130",
+   "capital": false,
+   "relative_size": 0.049,
+   "lat": 36.12,
+   "lon": 45.97
+  },
+  {
+   "name": "City 131",
+   "capital": false,
+   "relative_size": 0.048,
+   "lat": 27.69,
+   "lon": -54.76
+  },
+  {
+   "name": "City 132",
+   "capital": false,
+   "relative_size": 0.048,
+   "lat": 5.71,
+   "lon": 161.28
+  },
+  {
+   "name": "City 133",
+   "capital": false,
+   "relative_size": 0.048,
+   "lat": -47.72,
+   "lon": 105.73
+  },
+  {
+   "name": "City 134",
+   "capital": false,
+   "relative_size": 0.048,
+   "lat": 68.29,
+   "lon": 46.67
+  },
+  {
+   "name": "City 135",
+   "capital": false,
+   "relative_size": 0.047,
+   "lat": -5.89,
+   "lon": -68.99
+  },
+  {
+   "name": "City 136",
+   "capital": false,
+   "relative_size": 0.047,
+   "lat": 11.69,
+   "lon": -67.24
+  },
+  {
+   "name": "City 137",
+   "capital": false,
+   "relative_size": 0.047,
+   "lat": -7.29,
+   "lon": -46.32
+  },
+  {
+   "name": "City 138",
+   "capital": false,
+   "relative_size": 0.047,
+   "lat": 5.89,
+   "lon": 38.76
+  },
+  {
+   "name": "City 139",
+   "capital": false,
+   "relative_size": 0.047,
+   "lat": 39.64,
+   "lon": 161.81
+  },
+  {
+   "name": "City 140",
+   "capital": false,
+   "relative_size": 0.046,
+   "lat": -14.85,
+   "lon": -61.44
+  },
+  {
+   "name": "City 141",
+   "capital": false,
+   "relative_size": 0.046,
+   "lat": -4.48,
+   "lon": -153.19
+  },
+  {
+   "name": "City 142",
+   "capital": false,
+   "relative_size": 0.046,
+   "lat": 10.11,
+   "lon": 178.51
+  },
+  {
+   "name": "City 143",
+   "capital": false,
+   "relative_size": 0.046,
+   "lat": 24.35,
+   "lon": -51.77
+  },
+  {
+   "name": "City 144",
+   "capital": false,
+   "relative_size": 0.046,
+   "lat": 13.27,
+   "lon": -9.58
+  },
+  {
+   "name": "City 145",
+   "capital": false,
+   "relative_size": 0.045,
+   "lat": 80.6,
+   "lon": 15.21
+  },
+  {
+   "name": "City 146",
+   "capital": false,
+   "relative_size": 0.045,
+   "lat": 42.1,
+   "lon": -172.18
+  },
+  {
+   "name": "City 147",
+   "capital": false,
+   "relative_size": 0.045,
+   "lat": 41.75,
+   "lon": 83.94
+  },
+  {
+   "name": "City 148",
+   "capital": false,
+   "relative_size": 0.045,
+   "lat": 36.65,
+   "lon": 50.01
+  },
+  {
+   "name": "City 149",
+   "capital": false,
+   "relative_size": 0.045,
+   "lat": 4.66,
+   "lon": 75.67
+  }
+ ]
+}

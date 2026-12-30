@@ -1,0 +1,54 @@
+{
+ "gold": {
+  "face_picture": "amarit_elder_tones/gold.png",
+  "skin_linear": [
+   0.6,
+   0.33,
+   0.15
+  ],
+  "hair_linear": [
+   0.42,
+   0.41,
+   0.4
+  ]
+ },
+ "bronze": {
+  "face_picture": "amarit_elder_tones/bronze.png",
+  "skin_linear": [
+   0.36,
+   0.17,
+   0.07
+  ],
+  "hair_linear": [
+   0.42,
+   0.41,
+   0.4
+  ]
+ },
+ "night": {
+  "face_picture": "amarit_elder_tones/night.png",
+  "skin_linear": [
+   0.13,
+   0.06,
+   0.035
+  ],
+  "hair_linear": [
+   0.42,
+   0.41,
+   0.4
+  ]
+ },
+ "pearl": {
+  "face_picture": "amarit_elder_tones/pearl.png",
+  "skin_linear": [
+   0.74,
+   0.53,
+   0.37
+  ],
+  "hair_linear": [
+   0.42,
+   0.41,
+   0.4
+  ]
+ }
+}

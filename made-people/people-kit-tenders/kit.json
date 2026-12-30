@@ -1,0 +1,2408 @@
+{
+ "species": "tender",
+ "file": "tender_kit.glb",
+ "build": {},
+ "height": [
+  0.94,
+  1.04
+ ],
+ "skin_tones": {
+  "cream": {
+   "weight": 2,
+   "skin_linear": [
+    0.62,
+    0.58,
+    0.5
+   ],
+   "hair_colors": {
+    "marigold": 1,
+    "turquoise": 1,
+    "navy": 1,
+    "coral": 1,
+    "brass": 1,
+    "pewter": 1
+   },
+   "pictures": {
+    "marigold": "colors/cream_marigold.png",
+    "turquoise": "colors/cream_turquoise.png",
+    "navy": "colors/cream_navy.png",
+    "coral": "colors/cream_coral.png",
+    "brass": "colors/cream_brass.png",
+    "pewter": "colors/cream_pewter.png"
+   }
+  },
+  "sage": {
+   "weight": 1,
+   "skin_linear": [
+    0.27,
+    0.36,
+    0.24
+   ],
+   "hair_colors": {
+    "marigold": 1,
+    "cream": 1,
+    "navy": 1,
+    "brass": 1,
+    "pewter": 1
+   },
+   "pictures": {
+    "marigold": "colors/sage_marigold.png",
+    "cream": "colors/sage_cream.png",
+    "navy": "colors/sage_navy.png",
+    "brass": "colors/sage_brass.png",
+    "pewter": "colors/sage_pewter.png"
+   }
+  },
+  "sky": {
+   "weight": 1,
+   "skin_linear": [
+    0.25,
+    0.39,
+    0.47
+   ],
+   "hair_colors": {
+    "marigold": 1,
+    "cream": 1,
+    "coral": 1,
+    "brass": 1,
+    "pewter": 1
+   },
+   "pictures": {
+    "marigold": "colors/sky_marigold.png",
+    "cream": "colors/sky_cream.png",
+    "coral": "colors/sky_coral.png",
+    "brass": "colors/sky_brass.png",
+    "pewter": "colors/sky_pewter.png"
+   }
+  },
+  "butter": {
+   "weight": 1,
+   "skin_linear": [
+    0.62,
+    0.45,
+    0.17
+   ],
+   "hair_colors": {
+    "turquoise": 1,
+    "navy": 1,
+    "cream": 1,
+    "brass": 1,
+    "pewter": 1
+   },
+   "pictures": {
+    "turquoise": "colors/butter_turquoise.png",
+    "navy": "colors/butter_navy.png",
+    "cream": "colors/butter_cream.png",
+    "brass": "colors/butter_brass.png",
+    "pewter": "colors/butter_pewter.png"
+   }
+  },
+  "brick": {
+   "weight": 1,
+   "skin_linear": [
+    0.36,
+    0.115,
+    0.075
+   ],
+   "hair_colors": {
+    "cream": 1,
+    "turquoise": 1,
+    "marigold": 1,
+    "brass": 1,
+    "pewter": 1
+   },
+   "pictures": {
+    "cream": "colors/brick_cream.png",
+    "turquoise": "colors/brick_turquoise.png",
+    "marigold": "colors/brick_marigold.png",
+    "brass": "colors/brick_brass.png",
+    "pewter": "colors/brick_pewter.png"
+   }
+  },
+  "slate": {
+   "weight": 1,
+   "skin_linear": [
+    0.115,
+    0.135,
+    0.16
+   ],
+   "hair_colors": {
+    "marigold": 1,
+    "turquoise": 1,
+    "coral": 1,
+    "cream": 1,
+    "brass": 1,
+    "pewter": 1
+   },
+   "pictures": {
+    "marigold": "colors/slate_marigold.png",
+    "turquoise": "colors/slate_turquoise.png",
+    "coral": "colors/slate_coral.png",
+    "cream": "colors/slate_cream.png",
+    "brass": "colors/slate_brass.png",
+    "pewter": "colors/slate_pewter.png"
+   }
+  },
+  "pearl": {
+   "weight": 2,
+   "skin_linear": [
+    0.6,
+    0.62,
+    0.62
+   ],
+   "hair_colors": {
+    "marigold": 1,
+    "turquoise": 1,
+    "navy": 1,
+    "coral": 1,
+    "brass": 1,
+    "pewter": 1
+   },
+   "pictures": {
+    "marigold": "colors/pearl_marigold.png",
+    "turquoise": "colors/pearl_turquoise.png",
+    "navy": "colors/pearl_navy.png",
+    "coral": "colors/pearl_coral.png",
+    "brass": "colors/pearl_brass.png",
+    "pewter": "colors/pearl_pewter.png"
+   }
+  },
+  "rose": {
+   "weight": 1,
+   "skin_linear": [
+    0.52,
+    0.27,
+    0.23
+   ],
+   "hair_colors": {
+    "cream": 1,
+    "navy": 1,
+    "turquoise": 1,
+    "brass": 1,
+    "pewter": 1
+   },
+   "pictures": {
+    "cream": "colors/rose_cream.png",
+    "navy": "colors/rose_navy.png",
+    "turquoise": "colors/rose_turquoise.png",
+    "brass": "colors/rose_brass.png",
+    "pewter": "colors/rose_pewter.png"
+   }
+  }
+ },
+ "old_hair_colors": [
+  "brass",
+  "pewter"
+ ],
+ "faces": {
+  "maple": {
+   "node": "Face_maple",
+   "triangles": 4118
+  },
+  "dot": {
+   "node": "Face_dot",
+   "triangles": 4118
+  },
+  "crumb": {
+   "node": "Face_crumb",
+   "triangles": 4118
+  },
+  "pim": {
+   "node": "Face_pim",
+   "triangles": 4118
+  },
+  "juno": {
+   "node": "Face_juno",
+   "triangles": 4118
+  },
+  "tack": {
+   "node": "Face_tack",
+   "triangles": 4118
+  },
+  "bess": {
+   "age": "old",
+   "node": "Face_bess",
+   "triangles": 4426
+  },
+  "otis": {
+   "age": "old",
+   "node": "Face_otis",
+   "triangles": 4258
+  }
+ },
+ "hair": {
+  "arch": {
+   "weight": 3,
+   "node": "Hair_arch_<face>",
+   "under_helmet": true
+  },
+  "bar": {
+   "weight": 2,
+   "node": "Hair_bar_<face>",
+   "under_helmet": true
+  },
+  "hoop": {
+   "weight": 2,
+   "node": "Hair_hoop_<face>",
+   "under_helmet": true
+  },
+  "twin": {
+   "weight": 2,
+   "node": "Hair_twin_<face>",
+   "under_helmet": true
+  },
+  "rope": {
+   "weight": 2,
+   "node": "Hair_rope_<face>",
+   "under_helmet": true
+  },
+  "knob": {
+   "weight": 1.5,
+   "node": "Hair_knob_<face>",
+   "under_helmet": true
+  }
+ },
+ "face_extras": {
+  "antenna": {
+   "chance": 0.25,
+   "slot": "right side",
+   "node": "Extra_antenna_<face>"
+  },
+  "side_lamp": {
+   "chance": 0.2,
+   "slot": "left side",
+   "node": "Extra_side_lamp_<face>"
+  },
+  "stripe": {
+   "chance": 0.25,
+   "slot": "paint",
+   "node": "Extra_stripe_<face>"
+  },
+  "worn": {
+   "chance": 0.4,
+   "slot": "wear",
+   "node": "Extra_worn_<face>"
+  },
+  "mended": {
+   "chance": 0.25,
+   "slot": "mend",
+   "node": "Extra_mended_<face>"
+  }
+ },
+ "outfits": {
+  "drum": {
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ],
+    "Scarf wool": [
+     "coral",
+     "marigold",
+     "navy",
+     "moss",
+     "plum"
+    ]
+   },
+   "node": "Body_drum",
+   "ranks": 0,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Plate one",
+    "Plate two",
+    "Plate three"
+   ],
+   "triangles": 5092
+  },
+  "duty_drum": {
+   "roles": {
+    "command": {
+     "weight": 1,
+     "dyes": {
+      "Role paint": "plum"
+     }
+    },
+    "science": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "moss"
+     }
+    },
+    "operations": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "marigold"
+     }
+    }
+   },
+   "rank_choices": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ]
+   },
+   "node": "Body_duty_drum",
+   "ranks": 4,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Role paint",
+    "Plate one",
+    "Plate two",
+    "Plate three"
+   ],
+   "triangles": 5248
+  },
+  "crate": {
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ],
+    "Scarf wool": [
+     "coral",
+     "marigold",
+     "navy",
+     "moss",
+     "plum"
+    ]
+   },
+   "node": "Body_crate",
+   "ranks": 0,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Plate one",
+    "Plate two",
+    "Plate three"
+   ],
+   "triangles": 5076
+  },
+  "duty_crate": {
+   "roles": {
+    "command": {
+     "weight": 1,
+     "dyes": {
+      "Role paint": "plum"
+     }
+    },
+    "science": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "moss"
+     }
+    },
+    "operations": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "marigold"
+     }
+    }
+   },
+   "rank_choices": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ]
+   },
+   "node": "Body_duty_crate",
+   "ranks": 4,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Role paint",
+    "Plate one",
+    "Plate two",
+    "Plate three"
+   ],
+   "triangles": 5232
+  },
+  "barrel": {
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ],
+    "Scarf wool": [
+     "coral",
+     "marigold",
+     "navy",
+     "moss",
+     "plum"
+    ]
+   },
+   "node": "Body_barrel",
+   "ranks": 0,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Plate one",
+    "Plate two",
+    "Plate three"
+   ],
+   "triangles": 5404
+  },
+  "duty_barrel": {
+   "roles": {
+    "command": {
+     "weight": 1,
+     "dyes": {
+      "Role paint": "plum"
+     }
+    },
+    "science": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "moss"
+     }
+    },
+    "operations": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "marigold"
+     }
+    }
+   },
+   "rank_choices": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ]
+   },
+   "node": "Body_duty_barrel",
+   "ranks": 4,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Role paint",
+    "Plate one",
+    "Plate two",
+    "Plate three"
+   ],
+   "triangles": 5560
+  },
+  "slim": {
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ],
+    "Scarf wool": [
+     "coral",
+     "marigold",
+     "navy",
+     "moss",
+     "plum"
+    ]
+   },
+   "node": "Body_slim",
+   "ranks": 0,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Plate one",
+    "Plate two",
+    "Plate three"
+   ],
+   "triangles": 6140
+  },
+  "duty_slim": {
+   "roles": {
+    "command": {
+     "weight": 1,
+     "dyes": {
+      "Role paint": "plum"
+     }
+    },
+    "science": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "moss"
+     }
+    },
+    "operations": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "marigold"
+     }
+    }
+   },
+   "rank_choices": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ]
+   },
+   "node": "Body_duty_slim",
+   "ranks": 4,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Role paint",
+    "Plate one",
+    "Plate two",
+    "Plate three"
+   ],
+   "triangles": 6296
+  },
+  "bell": {
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ],
+    "Scarf wool": [
+     "coral",
+     "marigold",
+     "navy",
+     "moss",
+     "plum"
+    ]
+   },
+   "node": "Body_bell",
+   "ranks": 0,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Plate one",
+    "Plate two",
+    "Plate three"
+   ],
+   "triangles": 5076
+  },
+  "duty_bell": {
+   "roles": {
+    "command": {
+     "weight": 1,
+     "dyes": {
+      "Role paint": "plum"
+     }
+    },
+    "science": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "moss"
+     }
+    },
+    "operations": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "marigold"
+     }
+    }
+   },
+   "rank_choices": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ]
+   },
+   "node": "Body_duty_bell",
+   "ranks": 4,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Role paint",
+    "Plate one",
+    "Plate two",
+    "Plate three"
+   ],
+   "triangles": 5232
+  },
+  "field": {
+   "roles": {
+    "command": {
+     "weight": 1,
+     "dyes": {
+      "Role paint": "plum"
+     }
+    },
+    "science": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "moss"
+     }
+    },
+    "operations": {
+     "weight": 2,
+     "dyes": {
+      "Role paint": "marigold"
+     }
+    }
+   },
+   "rank_choices": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "dyes": {
+    "Left arm paint": [
+     "turquoise",
+     "navy",
+     "coral",
+     "marigold",
+     "cream"
+    ],
+    "Right arm paint": [
+     "marigold",
+     "turquoise",
+     "moss",
+     "cream",
+     "coral"
+    ],
+    "Leg paint": [
+     "navy",
+     "stone",
+     "moss",
+     "cream",
+     "marigold"
+    ],
+    "Gear paint": [
+     "coral",
+     "marigold",
+     "turquoise"
+    ],
+    "Patch paint": [
+     "stone",
+     "turquoise",
+     "cream",
+     "marigold"
+    ],
+    "Plate one": [
+     "turquoise",
+     "coral",
+     "cream"
+    ],
+    "Plate two": [
+     "marigold",
+     "cream",
+     "moss"
+    ],
+    "Plate three": [
+     "navy",
+     "plum",
+     "coral"
+    ],
+    "Canvas": [
+     "canvas",
+     "olive"
+    ]
+   },
+   "node": "Body_field",
+   "ranks": 4,
+   "materials": [
+    "Skin",
+    "Graphite",
+    "Steel",
+    "Tender light",
+    "Role paint",
+    "Gear paint",
+    "Plate one",
+    "Plate two",
+    "Plate three",
+    "Canvas"
+   ],
+   "triangles": 6904
+  }
+ },
+ "gear": {
+  "arm_shell_L": {
+   "slot": "arm_L",
+   "node": "Gear_arm_shell_L",
+   "triangles": 1596
+  },
+  "arm_cuff_L": {
+   "slot": "arm_L",
+   "node": "Gear_arm_cuff_L",
+   "triangles": 1572
+  },
+  "arm_piston_L": {
+   "slot": "arm_L",
+   "node": "Gear_arm_piston_L",
+   "triangles": 1668
+  },
+  "arm_hose_L": {
+   "slot": "arm_L",
+   "node": "Gear_arm_hose_L",
+   "triangles": 2804
+  },
+  "hand_three_finger_L": {
+   "slot": "hand_L",
+   "node": "Gear_hand_three_finger_L",
+   "triangles": 1384
+  },
+  "hand_gripper_L": {
+   "slot": "hand_L",
+   "node": "Gear_hand_gripper_L",
+   "triangles": 1120
+  },
+  "hand_mitten_L": {
+   "slot": "hand_L",
+   "node": "Gear_hand_mitten_L",
+   "triangles": 820
+  },
+  "hand_driver_L": {
+   "slot": "hand_L",
+   "node": "Gear_hand_driver_L",
+   "triangles": 768
+  },
+  "hand_lantern_L": {
+   "slot": "hand_L",
+   "node": "Gear_hand_lantern_L",
+   "triangles": 816
+  },
+  "arm_shell_R": {
+   "slot": "arm_R",
+   "node": "Gear_arm_shell_R",
+   "triangles": 1596
+  },
+  "arm_cuff_R": {
+   "slot": "arm_R",
+   "node": "Gear_arm_cuff_R",
+   "triangles": 1572
+  },
+  "arm_piston_R": {
+   "slot": "arm_R",
+   "node": "Gear_arm_piston_R",
+   "triangles": 1668
+  },
+  "arm_hose_R": {
+   "slot": "arm_R",
+   "node": "Gear_arm_hose_R",
+   "triangles": 2804
+  },
+  "hand_three_finger_R": {
+   "slot": "hand_R",
+   "node": "Gear_hand_three_finger_R",
+   "triangles": 1384
+  },
+  "hand_gripper_R": {
+   "slot": "hand_R",
+   "node": "Gear_hand_gripper_R",
+   "triangles": 1120
+  },
+  "hand_mitten_R": {
+   "slot": "hand_R",
+   "node": "Gear_hand_mitten_R",
+   "triangles": 820
+  },
+  "hand_driver_R": {
+   "slot": "hand_R",
+   "node": "Gear_hand_driver_R",
+   "triangles": 768
+  },
+  "hand_lantern_R": {
+   "slot": "hand_R",
+   "node": "Gear_hand_lantern_R",
+   "triangles": 816
+  },
+  "legs_shell": {
+   "slot": "legs",
+   "node": "Gear_legs_shell",
+   "triangles": 6112
+  },
+  "legs_boots": {
+   "slot": "legs",
+   "node": "Gear_legs_boots",
+   "triangles": 6304
+  },
+  "legs_strut": {
+   "slot": "legs",
+   "node": "Gear_legs_strut",
+   "triangles": 5760
+  },
+  "legs_bellows": {
+   "slot": "legs",
+   "node": "Gear_legs_bellows",
+   "triangles": 10384
+  },
+  "legs_treads": {
+   "slot": "legs",
+   "rolls": true,
+   "node": "Gear_legs_treads",
+   "triangles": 9080
+  },
+  "daisy_drum": {
+   "slot": "decal",
+   "not_with": [
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_daisy_drum",
+   "triangles": 572
+  },
+  "number_drum": {
+   "slot": "decal",
+   "not_with": [
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_number_drum",
+   "triangles": 432
+  },
+  "old_number_drum": {
+   "slot": "decal",
+   "not_with": [
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_old_number_drum",
+   "triangles": 608
+  },
+  "stripes_drum": {
+   "slot": "decal",
+   "not_with": [
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_stripes_drum",
+   "triangles": 468
+  },
+  "checks_drum": {
+   "slot": "decal",
+   "not_with": [
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_checks_drum",
+   "triangles": 572
+  },
+  "scuffs_drum": {
+   "slot": "wear",
+   "not_with": [
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_scuffs_drum",
+   "triangles": 980
+  },
+  "patched_drum": {
+   "slot": "mend",
+   "not_with": [
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_patched_drum",
+   "triangles": 984
+  },
+  "belt_drum": {
+   "slot": "belt",
+   "not_with": [
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_belt_drum",
+   "triangles": 696
+  },
+  "daisy_crate": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_daisy_crate",
+   "triangles": 572
+  },
+  "number_crate": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_number_crate",
+   "triangles": 652
+  },
+  "old_number_crate": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_old_number_crate",
+   "triangles": 608
+  },
+  "stripes_crate": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_stripes_crate",
+   "triangles": 468
+  },
+  "checks_crate": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_checks_crate",
+   "triangles": 572
+  },
+  "scuffs_crate": {
+   "slot": "wear",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_scuffs_crate",
+   "triangles": 980
+  },
+  "patched_crate": {
+   "slot": "mend",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_patched_crate",
+   "triangles": 984
+  },
+  "belt_crate": {
+   "slot": "belt",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_belt_crate",
+   "triangles": 696
+  },
+  "daisy_barrel": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_daisy_barrel",
+   "triangles": 572
+  },
+  "number_barrel": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_number_barrel",
+   "triangles": 476
+  },
+  "old_number_barrel": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_old_number_barrel",
+   "triangles": 608
+  },
+  "stripes_barrel": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_stripes_barrel",
+   "triangles": 468
+  },
+  "checks_barrel": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_checks_barrel",
+   "triangles": 572
+  },
+  "scuffs_barrel": {
+   "slot": "wear",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_scuffs_barrel",
+   "triangles": 980
+  },
+  "patched_barrel": {
+   "slot": "mend",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_patched_barrel",
+   "triangles": 984
+  },
+  "belt_barrel": {
+   "slot": "belt",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_belt_barrel",
+   "triangles": 696
+  },
+  "daisy_slim": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_daisy_slim",
+   "triangles": 572
+  },
+  "number_slim": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_number_slim",
+   "triangles": 344
+  },
+  "old_number_slim": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_old_number_slim",
+   "triangles": 520
+  },
+  "stripes_slim": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_stripes_slim",
+   "triangles": 468
+  },
+  "checks_slim": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_checks_slim",
+   "triangles": 572
+  },
+  "scuffs_slim": {
+   "slot": "wear",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_scuffs_slim",
+   "triangles": 980
+  },
+  "patched_slim": {
+   "slot": "mend",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_patched_slim",
+   "triangles": 984
+  },
+  "belt_slim": {
+   "slot": "belt",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "bell",
+    "duty_bell",
+    "field"
+   ],
+   "node": "Gear_belt_slim",
+   "triangles": 696
+  },
+  "daisy_bell": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "field"
+   ],
+   "node": "Gear_daisy_bell",
+   "triangles": 572
+  },
+  "number_bell": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "field"
+   ],
+   "node": "Gear_number_bell",
+   "triangles": 608
+  },
+  "old_number_bell": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "field"
+   ],
+   "node": "Gear_old_number_bell",
+   "triangles": 696
+  },
+  "stripes_bell": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "field"
+   ],
+   "node": "Gear_stripes_bell",
+   "triangles": 468
+  },
+  "checks_bell": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "field"
+   ],
+   "node": "Gear_checks_bell",
+   "triangles": 572
+  },
+  "scuffs_bell": {
+   "slot": "wear",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "field"
+   ],
+   "node": "Gear_scuffs_bell",
+   "triangles": 980
+  },
+  "patched_bell": {
+   "slot": "mend",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "field"
+   ],
+   "node": "Gear_patched_bell",
+   "triangles": 984
+  },
+  "belt_bell": {
+   "slot": "belt",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "field"
+   ],
+   "node": "Gear_belt_bell",
+   "triangles": 696
+  },
+  "daisy_field": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell"
+   ],
+   "node": "Gear_daisy_field",
+   "triangles": 572
+  },
+  "number_field": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell"
+   ],
+   "node": "Gear_number_field",
+   "triangles": 608
+  },
+  "old_number_field": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell"
+   ],
+   "node": "Gear_old_number_field",
+   "triangles": 564
+  },
+  "stripes_field": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell"
+   ],
+   "node": "Gear_stripes_field",
+   "triangles": 468
+  },
+  "checks_field": {
+   "slot": "decal",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell"
+   ],
+   "node": "Gear_checks_field",
+   "triangles": 572
+  },
+  "scuffs_field": {
+   "slot": "wear",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell"
+   ],
+   "node": "Gear_scuffs_field",
+   "triangles": 980
+  },
+  "patched_field": {
+   "slot": "mend",
+   "not_with": [
+    "drum",
+    "duty_drum",
+    "crate",
+    "duty_crate",
+    "barrel",
+    "duty_barrel",
+    "slim",
+    "duty_slim",
+    "bell",
+    "duty_bell"
+   ],
+   "node": "Gear_patched_field",
+   "triangles": 984
+  },
+  "cargo": {
+   "slot": "back",
+   "node": "Gear_cargo",
+   "triangles": 1632
+  },
+  "thruster": {
+   "slot": "back",
+   "node": "Gear_thruster",
+   "triangles": 5544
+  },
+  "mast": {
+   "slot": "back",
+   "node": "Gear_mast",
+   "triangles": 1000
+  },
+  "planter": {
+   "slot": "back",
+   "node": "Gear_planter",
+   "triangles": 2236
+  },
+  "scarf": {
+   "slot": "neck",
+   "not_with": [
+    "field",
+    "duty_drum",
+    "duty_crate",
+    "duty_barrel",
+    "duty_slim",
+    "duty_bell"
+   ],
+   "node": "Gear_scarf",
+   "triangles": 1388
+  }
+ },
+ "dye_colors": {
+  "marigold": [
+   0.72,
+   0.32,
+   0.04
+  ],
+  "turquoise": [
+   0.055,
+   0.34,
+   0.33
+  ],
+  "navy": [
+   0.03,
+   0.085,
+   0.24
+  ],
+  "coral": [
+   0.62,
+   0.13,
+   0.085
+  ],
+  "cream": [
+   0.62,
+   0.58,
+   0.5
+  ],
+  "moss": [
+   0.13,
+   0.2,
+   0.1
+  ],
+  "plum": [
+   0.155,
+   0.045,
+   0.115
+  ],
+  "stone": [
+   0.24,
+   0.23,
+   0.21
+  ],
+  "canvas": [
+   0.34,
+   0.27,
+   0.16
+  ],
+  "olive": [
+   0.15,
+   0.15,
+   0.08
+  ]
+ },
+ "groups": {
+  "crew": {
+   "outfits": {
+    "duty_drum": 1,
+    "duty_crate": 1,
+    "duty_barrel": 1,
+    "duty_slim": 1,
+    "duty_bell": 1
+   },
+   "gear": {
+    "arm_shell_L": 0.25,
+    "arm_cuff_L": 0.333,
+    "arm_piston_L": 0.5,
+    "arm_hose_L": 1.0,
+    "hand_driver_L": 0.07,
+    "hand_lantern_L": 0.06,
+    "hand_three_finger_L": 0.333,
+    "hand_gripper_L": 0.5,
+    "hand_mitten_L": 1.0,
+    "arm_shell_R": 0.25,
+    "arm_cuff_R": 0.333,
+    "arm_piston_R": 0.5,
+    "arm_hose_R": 1.0,
+    "hand_driver_R": 0.07,
+    "hand_lantern_R": 0.06,
+    "hand_three_finger_R": 0.333,
+    "hand_gripper_R": 0.5,
+    "hand_mitten_R": 1.0,
+    "legs_treads": 0.22,
+    "legs_shell": 0.25,
+    "legs_boots": 0.333,
+    "legs_strut": 0.5,
+    "legs_bellows": 1.0,
+    "number_drum": 0.16,
+    "old_number_drum": 0.18,
+    "stripes_drum": 0.2,
+    "scuffs_drum": 0.3,
+    "patched_drum": 0.15,
+    "belt_drum": 0.3,
+    "number_crate": 0.16,
+    "old_number_crate": 0.18,
+    "stripes_crate": 0.2,
+    "scuffs_crate": 0.3,
+    "patched_crate": 0.15,
+    "belt_crate": 0.3,
+    "number_barrel": 0.16,
+    "old_number_barrel": 0.18,
+    "stripes_barrel": 0.2,
+    "scuffs_barrel": 0.3,
+    "patched_barrel": 0.15,
+    "belt_barrel": 0.3,
+    "number_slim": 0.16,
+    "old_number_slim": 0.18,
+    "stripes_slim": 0.2,
+    "scuffs_slim": 0.3,
+    "patched_slim": 0.15,
+    "belt_slim": 0.3,
+    "number_bell": 0.16,
+    "old_number_bell": 0.18,
+    "stripes_bell": 0.2,
+    "scuffs_bell": 0.3,
+    "patched_bell": 0.15,
+    "belt_bell": 0.3
+   }
+  },
+  "away_team": {
+   "outfits": {
+    "field": 1
+   },
+   "gear": {
+    "arm_shell_L": 0.25,
+    "arm_cuff_L": 0.333,
+    "arm_piston_L": 0.5,
+    "arm_hose_L": 1.0,
+    "hand_driver_L": 0.07,
+    "hand_lantern_L": 0.06,
+    "hand_three_finger_L": 0.333,
+    "hand_gripper_L": 0.5,
+    "hand_mitten_L": 1.0,
+    "arm_shell_R": 0.25,
+    "arm_cuff_R": 0.333,
+    "arm_piston_R": 0.5,
+    "arm_hose_R": 1.0,
+    "hand_driver_R": 0.07,
+    "hand_lantern_R": 0.06,
+    "hand_three_finger_R": 0.333,
+    "hand_gripper_R": 0.5,
+    "hand_mitten_R": 1.0,
+    "legs_treads": 0.22,
+    "legs_shell": 0.25,
+    "legs_boots": 0.333,
+    "legs_strut": 0.5,
+    "legs_bellows": 1.0,
+    "cargo": 0.4,
+    "mast": 0.4,
+    "thruster": 0.3,
+    "number_field": 0.25,
+    "old_number_field": 0.3,
+    "daisy_field": 0.1,
+    "stripes_field": 0.25,
+    "checks_field": 0.3,
+    "scuffs_field": 0.5,
+    "patched_field": 0.3
+   }
+  },
+  "civilians": {
+   "outfits": {
+    "drum": 1,
+    "crate": 1,
+    "barrel": 1,
+    "slim": 1,
+    "bell": 1
+   },
+   "gear": {
+    "arm_shell_L": 0.25,
+    "arm_cuff_L": 0.333,
+    "arm_piston_L": 0.5,
+    "arm_hose_L": 1.0,
+    "hand_driver_L": 0.07,
+    "hand_lantern_L": 0.06,
+    "hand_three_finger_L": 0.333,
+    "hand_gripper_L": 0.5,
+    "hand_mitten_L": 1.0,
+    "arm_shell_R": 0.25,
+    "arm_cuff_R": 0.333,
+    "arm_piston_R": 0.5,
+    "arm_hose_R": 1.0,
+    "hand_driver_R": 0.07,
+    "hand_lantern_R": 0.06,
+    "hand_three_finger_R": 0.333,
+    "hand_gripper_R": 0.5,
+    "hand_mitten_R": 1.0,
+    "legs_treads": 0.22,
+    "legs_shell": 0.25,
+    "legs_boots": 0.333,
+    "legs_strut": 0.5,
+    "legs_bellows": 1.0,
+    "planter": 0.12,
+    "cargo": 0.12,
+    "scarf": 0.35,
+    "daisy_drum": 0.1,
+    "number_drum": 0.12,
+    "old_number_drum": 0.12,
+    "stripes_drum": 0.2,
+    "checks_drum": 0.15,
+    "scuffs_drum": 0.35,
+    "patched_drum": 0.2,
+    "belt_drum": 0.25,
+    "daisy_crate": 0.1,
+    "number_crate": 0.12,
+    "old_number_crate": 0.12,
+    "stripes_crate": 0.2,
+    "checks_crate": 0.15,
+    "scuffs_crate": 0.35,
+    "patched_crate": 0.2,
+    "belt_crate": 0.25,
+    "daisy_barrel": 0.1,
+    "number_barrel": 0.12,
+    "old_number_barrel": 0.12,
+    "stripes_barrel": 0.2,
+    "checks_barrel": 0.15,
+    "scuffs_barrel": 0.35,
+    "patched_barrel": 0.2,
+    "belt_barrel": 0.25,
+    "daisy_slim": 0.1,
+    "number_slim": 0.12,
+    "old_number_slim": 0.12,
+    "stripes_slim": 0.2,
+    "checks_slim": 0.15,
+    "scuffs_slim": 0.35,
+    "patched_slim": 0.2,
+    "belt_slim": 0.25,
+    "daisy_bell": 0.1,
+    "number_bell": 0.12,
+    "old_number_bell": 0.12,
+    "stripes_bell": 0.2,
+    "checks_bell": 0.15,
+    "scuffs_bell": 0.35,
+    "patched_bell": 0.2,
+    "belt_bell": 0.25,
+    "daisy_field": 0.1,
+    "number_field": 0.12,
+    "old_number_field": 0.12,
+    "stripes_field": 0.2,
+    "checks_field": 0.15,
+    "scuffs_field": 0.35,
+    "patched_field": 0.2
+   }
+  }
+ },
+ "always_one_of": [
+  "arm_L",
+  "arm_R",
+  "hand_L",
+  "hand_R",
+  "legs"
+ ],
+ "different_heads": 2064
+}

@@ -1,0 +1,516 @@
+{
+ "name": "Commonhold",
+ "world": "Verity",
+ "latitude_deg": 25.75,
+ "longitude_deg": 16.08,
+ "model": "capital.glb",
+ "units": "metres",
+ "tile_size_m": 28000.0,
+ "city_radius_m": 5200.0,
+ "highest_point_m": 397.3,
+ "layout": "crescent",
+ "setting": "coast",
+ "axes": "glTF axes: +Y up, north is -Z, east is +X, origin at sea level in the city center. Put the origin on the planet's surface at the latitude and longitude above.",
+ "levels_of_detail": {
+  "LOD0": {
+   "triangles": 384993,
+   "use": "telescope and low orbit"
+  },
+  "LOD1": {
+   "triangles": 20114,
+   "use": "whole city in view"
+  },
+  "LOD2": {
+   "triangles": 2,
+   "use": "distant, flat picture"
+  },
+  "note": "All three sit in the file at once, on top of each other. Show exactly one of the nodes LOD0, LOD1 and LOD2."
+ },
+ "night_lights": {
+  "how": "Every material's emissive channel is the night layer. Multiply it by 0 in daylight and 1 at night, blending through dusk.",
+  "materials": [
+   "commonhold buildings",
+   "commonhold flat",
+   "commonhold ground",
+   "commonhold ground edge"
+  ],
+  "color_linear": [
+   1.0,
+   0.5600000023841858,
+   0.2199999988079071
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "The Open Hand",
+   "position": [
+    -1350.0,
+    10.0,
+    1900.0
+   ],
+   "lat": 25.73259,
+   "lon": 16.06627,
+   "radius_m": 360.0,
+   "height_m": 620.0,
+   "node": "LOD0_Landmark_the_open_hand",
+   "about": "The planetary assembly. Five leaning spires around an open bowl where anyone may speak."
+  }
+ ],
+ "spaceport": {
+  "name": "Commonhold Field",
+  "position": [
+   6600.0,
+   44.8,
+   -2600.0
+  ],
+  "lat": 25.77382,
+  "lon": 16.14713,
+  "radius_m": 1250.0,
+  "pads": [
+   {
+    "name": "LandingPad_01",
+    "position": [
+     7579.7,
+     49.8,
+     -2800.6
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.77566,
+    "lon": 16.1571
+   },
+   {
+    "name": "LandingPad_02",
+    "position": [
+     7274.7,
+     49.8,
+     -3338.1
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.78058,
+    "lon": 16.154
+   },
+   {
+    "name": "LandingPad_03",
+    "position": [
+     6712.0,
+     49.8,
+     -3593.7
+    ],
+    "radius_m": 168.8,
+    "occupied": false,
+    "lat": 25.78292,
+    "lon": 16.14827
+   },
+   {
+    "name": "LandingPad_04",
+    "position": [
+     6106.5,
+     49.8,
+     -3469.7
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.78179,
+    "lon": 16.14211
+   },
+   {
+    "name": "LandingPad_05",
+    "position": [
+     5689.5,
+     49.8,
+     -3013.6
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.77761,
+    "lon": 16.13787
+   },
+   {
+    "name": "LandingPad_06",
+    "position": [
+     5620.3,
+     49.8,
+     -2399.4
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.77198,
+    "lon": 16.13717
+   },
+   {
+    "name": "LandingPad_07",
+    "position": [
+     5925.3,
+     49.8,
+     -1861.9
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.76706,
+    "lon": 16.14027
+   },
+   {
+    "name": "LandingPad_08",
+    "position": [
+     6488.0,
+     49.8,
+     -1606.3
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.76472,
+    "lon": 16.14599
+   },
+   {
+    "name": "LandingPad_09",
+    "position": [
+     7093.5,
+     49.8,
+     -1730.3
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.76585,
+    "lon": 16.15215
+   },
+   {
+    "name": "LandingPad_10",
+    "position": [
+     7510.5,
+     49.8,
+     -2186.4
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.77003,
+    "lon": 16.15639
+   },
+   {
+    "name": "LandingPad_11",
+    "position": [
+     7039.5,
+     49.8,
+     -2989.8
+    ],
+    "radius_m": 168.8,
+    "occupied": false,
+    "lat": 25.77739,
+    "lon": 16.1516
+   },
+   {
+    "name": "LandingPad_12",
+    "position": [
+     6482.2,
+     49.8,
+     -3175.6
+    ],
+    "radius_m": 168.8,
+    "occupied": false,
+    "lat": 25.77909,
+    "lon": 16.14594
+   },
+   {
+    "name": "LandingPad_13",
+    "position": [
+     6042.6,
+     49.8,
+     -2785.7
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.77552,
+    "lon": 16.14146
+   },
+   {
+    "name": "LandingPad_14",
+    "position": [
+     6160.5,
+     49.8,
+     -2210.2
+    ],
+    "radius_m": 168.8,
+    "occupied": false,
+    "lat": 25.77025,
+    "lon": 16.14266
+   },
+   {
+    "name": "LandingPad_15",
+    "position": [
+     6717.8,
+     49.8,
+     -2024.4
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.76855,
+    "lon": 16.14833
+   },
+   {
+    "name": "LandingPad_16",
+    "position": [
+     7157.4,
+     49.8,
+     -2414.3
+    ],
+    "radius_m": 168.8,
+    "occupied": true,
+    "lat": 25.77212,
+    "lon": 16.1528
+   }
+  ]
+ },
+ "districts": [
+  {
+   "name": "Harborside",
+   "kind": "center",
+   "position": [
+    400.0,
+    16.3,
+    -500.0
+   ],
+   "lat": 25.75458,
+   "lon": 16.08407,
+   "blocks": 465
+  },
+  {
+   "name": "Lantern Hill",
+   "kind": "homes",
+   "position": [
+    -3400.0,
+    48.9,
+    -3400.0
+   ],
+   "lat": 25.78115,
+   "lon": 16.04542,
+   "blocks": 502
+  },
+  {
+   "name": "Eastmarket",
+   "kind": "homes",
+   "position": [
+    3900.0,
+    20.3,
+    2200.0
+   ],
+   "lat": 25.72984,
+   "lon": 16.11967,
+   "blocks": 704
+  },
+  {
+   "name": "The Orchards",
+   "kind": "garden",
+   "position": [
+    2600.0,
+    19.5,
+    -3800.0
+   ],
+   "lat": 25.78481,
+   "lon": 16.10645,
+   "blocks": 519
+  },
+  {
+   "name": "Shipwrights",
+   "kind": "industry",
+   "position": [
+    1200.0,
+    31.7,
+    4200.0
+   ],
+   "lat": 25.71152,
+   "lon": 16.09221,
+   "blocks": 342
+  },
+  {
+   "name": "Westshore",
+   "kind": "garden",
+   "position": [
+    -4600.0,
+    10.1,
+    -400.0
+   ],
+   "lat": 25.75366,
+   "lon": 16.03321,
+   "blocks": 87
+  }
+ ],
+ "parks": [
+  {
+   "name": "The Long Commons",
+   "position": [
+    1000.0,
+    21.5,
+    -1550.0
+   ],
+   "lat": 25.7642,
+   "lon": 16.09017,
+   "size_m": [
+    2600.0,
+    750.0
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "name": "Town 1",
+   "position": [
+    8392.9,
+    132.1,
+    8419.8
+   ],
+   "lat": 25.67286,
+   "lon": 16.16537,
+   "radius_m": 355
+  },
+  {
+   "name": "Town 2",
+   "position": [
+    -7095.8,
+    54.2,
+    -5645.6
+   ],
+   "lat": 25.80172,
+   "lon": 16.00782,
+   "radius_m": 582
+  },
+  {
+   "name": "Town 3",
+   "position": [
+    961.9,
+    77.5,
+    -9425.9
+   ],
+   "lat": 25.83636,
+   "lon": 16.08978,
+   "radius_m": 386
+  },
+  {
+   "name": "Town 4",
+   "position": [
+    7868.0,
+    103.6,
+    5543.9
+   ],
+   "lat": 25.69921,
+   "lon": 16.16003,
+   "radius_m": 314
+  },
+  {
+   "name": "Town 5",
+   "position": [
+    9730.1,
+    56.0,
+    789.6
+   ],
+   "lat": 25.74277,
+   "lon": 16.17897,
+   "radius_m": 590
+  },
+  {
+   "name": "Town 6",
+   "position": [
+    -4740.4,
+    76.9,
+    -9374.7
+   ],
+   "lat": 25.83589,
+   "lon": 16.03178,
+   "radius_m": 695
+  },
+  {
+   "name": "Town 7",
+   "position": [
+    2472.2,
+    80.2,
+    6985.0
+   ],
+   "lat": 25.68601,
+   "lon": 16.10515,
+   "radius_m": 486
+  }
+ ],
+ "bridges": [
+  {
+   "name": "Bridge_01",
+   "position": [
+    -652.7,
+    47.3,
+    970.2
+   ],
+   "length_m": 1398
+  },
+  {
+   "name": "Bridge_02",
+   "position": [
+    -913.8,
+    20.8,
+    -378.2
+   ],
+   "length_m": 289
+  },
+  {
+   "name": "Bridge_03",
+   "position": [
+    -516.8,
+    22.4,
+    -1015.1
+   ],
+   "length_m": 295
+  },
+  {
+   "name": "Bridge_04",
+   "position": [
+    -101.4,
+    22.3,
+    -1639.6
+   ],
+   "length_m": 293
+  },
+  {
+   "name": "Bridge_05",
+   "position": [
+    292.8,
+    24.3,
+    -2278.1
+   ],
+   "length_m": 346
+  },
+  {
+   "name": "Bridge_06",
+   "position": [
+    762.4,
+    24.4,
+    -2866.2
+   ],
+   "length_m": 345
+  },
+  {
+   "name": "Bridge_07",
+   "position": [
+    1344.7,
+    22.3,
+    -3373.7
+   ],
+   "length_m": 289
+  },
+  {
+   "name": "Bridge_08",
+   "position": [
+    1942.1,
+    20.3,
+    -3863.3
+   ],
+   "length_m": 256
+  },
+  {
+   "name": "Bridge_09",
+   "position": [
+    2552.4,
+    22.6,
+    -4336.6
+   ],
+   "length_m": 309
+  }
+ ]
+}

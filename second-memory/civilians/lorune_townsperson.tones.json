@@ -1,0 +1,41 @@
+{
+ "mid": {
+  "face_picture": "lorune_townsperson_tones/mid.png",
+  "skin_linear": [
+   0.52,
+   0.4,
+   0.28
+  ],
+  "hair_linear": [
+   0.72,
+   0.71,
+   0.74
+  ]
+ },
+ "light": {
+  "face_picture": "lorune_townsperson_tones/light.png",
+  "skin_linear": [
+   0.65,
+   0.53,
+   0.4
+  ],
+  "hair_linear": [
+   0.82,
+   0.81,
+   0.83
+  ]
+ },
+ "dark": {
+  "face_picture": "lorune_townsperson_tones/dark.png",
+  "skin_linear": [
+   0.37,
+   0.27,
+   0.185
+  ],
+  "hair_linear": [
+   0.52,
+   0.51,
+   0.55
+  ]
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "bridge": "oathkeepers_anvil_bridge.glb",
+ "eye_height_standing": 1.45,
+ "hull_included": true,
+ "stations": {
+  "Seat_01": {
+   "eye": [
+    -2.2,
+    -1.8,
+    1.091
+   ],
+   "faces_deg_from_bow": 0,
+   "screen": 0.361,
+   "best": 0.448,
+   "best_turn_deg": -20,
+   "ahead": 0.781,
+   "around": 0.109
+  },
+  "Seat_02": {
+   "eye": [
+    0.0,
+    -1.8,
+    1.091
+   ],
+   "faces_deg_from_bow": 0,
+   "screen": 0.316,
+   "best": 0.321,
+   "best_turn_deg": -20,
+   "ahead": 0.597,
+   "around": 0.104
+  },
+  "Seat_03": {
+   "eye": [
+    2.2,
+    -1.8,
+    1.091
+   ],
+   "faces_deg_from_bow": 0,
+   "screen": 0.361,
+   "best": 0.432,
+   "best_turn_deg": 20,
+   "ahead": 0.781,
+   "around": 0.107
+  },
+  "Seat_04": {
+   "eye": [
+    -1.1,
+    1.32,
+    1.511
+   ],
+   "faces_deg_from_bow": 0,
+   "screen": 0.188,
+   "best": 0.188,
+   "best_turn_deg": 0,
+   "ahead": 0.524,
+   "around": 0.048
+  },
+  "Seat_05": {
+   "eye": [
+    1.1,
+    1.32,
+    1.511
+   ],
+   "faces_deg_from_bow": 0,
+   "screen": 0.186,
+   "best": 0.186,
+   "best_turn_deg": 0,
+   "ahead": 0.524,
+   "around": 0.046
+  },
+  "Seat_06": {
+   "eye": [
+    3.3,
+    1.32,
+    1.511
+   ],
+   "faces_deg_from_bow": 0,
+   "screen": 0.135,
+   "best": 0.184,
+   "best_turn_deg": -20,
+   "ahead": 0.53,
+   "around": 0.039
+  },
+  "Stand_01": {
+   "eye": [
+    4.1,
+    -2.2,
+    1.449
+   ],
+   "faces_deg_from_bow": 0,
+   "screen": 0.55,
+   "best": 0.615,
+   "best_turn_deg": 20,
+   "ahead": 0.599,
+   "around": 0.151
+  },
+  "Stand_02": {
+   "eye": [
+    -3.55,
+    1.17,
+    1.449
+   ],
+   "faces_deg_from_bow": 0,
+   "screen": 0.127,
+   "best": 0.181,
+   "best_turn_deg": 20,
+   "ahead": 0.561,
+   "around": 0.042
+  },
+  "Stand_03": {
+   "eye": [
+    0.0,
+    -3.12,
+    1.469
+   ],
+   "faces_deg_from_bow": 0,
+   "screen": 0.573,
+   "best": 0.634,
+   "best_turn_deg": -20,
+   "ahead": 1.0,
+   "around": 0.169
+  }
+ }
+}

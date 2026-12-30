@@ -1,0 +1,372 @@
+# Universe guide: one game, eleven cultures
+
+Every set must look like it ships in the same game, and no two may be mistaken for each other. Part 1 is shared
+by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and shields. Where this guide and
+`fleet-brief.md` differ, this guide wins.
+
+## 1. What everyone shares
+
+**Art style**
+- Clean, slightly stylized realism: smooth designed surfaces, crisp panel seams, light wear, no grime or noise.
+- Three sizes of detail, about 60% calm hull, 30% medium structure, 10% small detail. No area is evenly busy.
+- One shaped hull with curves, tapers and purposeful edges. A pile of boxes reads as unfinished.
+- Hull paint: metallic 0.2 to 0.4, roughness 0.35 to 0.55. Bare metal: metallic 0.9 or more, roughness 0.25 to 0.4.
+- Colors: about 70% main hull tone, 20% second tone, 10% accent.
+
+**Light**
+- Cabin windows are warm in every culture, base color near (1.0, 0.72, 0.42), emission strength about 2, because
+  every species in this game needs light to live by.
+- Drive, weapon and shield light uses your signature color from Part 2, emission strength 1.5 to 4. It must still
+  read as that color in the render, not as white.
+
+**Scale**
+- Windows about 0.5 by 0.9 m, on decks 3 m apart. Hatches 2 m tall. Handrails 1 m.
+- Keep the ship length in Part 2, within 10%.
+
+**Shared technology** (the cultures trade, so these match everywhere)
+- Docking collar: round, 2.4 m outer diameter, 1.6 m clear opening, 12 bolts, centered on each `Port_<nn>` empty.
+  Style the hull around it freely. Any ship or craft can mate with any station's crew gangway.
+- Small-craft bays: at least 14 m wide and 7 m high, so visiting craft from other cultures also fit.
+- Every bay has a force field across its opening that holds the air in while the doors are open, and craft fly through
+  it. Model it as a separate, nearly clear part named `BayField_<nn>`, brighter at its edges, set in a visible emitter
+  frame, in your signature color, with no collision mesh.
+- Every bay is a furnished working room: control room with a window, crew doors, gantry or service gear, cargo,
+  lighting, floor markings. Keep the flight path and landing area clear.
+- Reactor power, field-coil faster-than-light drives, separate sublight engines, thruster clusters.
+- Sides: with the bow along -Y in Blender, port is +X and starboard is -X.
+- Running lights: red to port, green to starboard, white at the stern, about 0.3 m. The only colors all ships share.
+
+**Characters**
+- Same simple faces: plain dark oval eyes, small nose, no lips, minimal adornment. Same level of detail, same
+  roughness for skin (about 0.6) and cloth (about 0.8), five to eight heads tall depending on species.
+- Same bone names as `build_officer.py`, so the game can share animations. Add bones only where your species needs them.
+
+**Presentation**
+- Dark blue-black starfield, warm key light from the upper left, cool rim light, AgX view transform with Medium High
+  Contrast, light bloom, 1600x900. The hero view looks at the bow from above, bow to the lower left.
+
+**Names in the files**
+- Exactly the empties, `Collision_`, `Trigger_` and clip names given in the brief and in Part 3.
+
+## 2. What makes you different
+
+Stay inside your row. Your signature light, hull tones and shape idea belong to you. If your work drifts toward
+another row, change yours. The purpose column is a suggestion: choose another if it fits your culture better, and
+say so in your report.
+
+| Ship | Culture | Shape idea | Hull tones and accent | Signature light | Length | Suggested purpose |
+|---|---|---|---|---|---|---|
+| Common Resolve | United human future | Broad chisel-nosed hull dividing into two arms around its drive | Pearl grey, deep blue, bronze | Sapphire blue | 240 m | Exploration, able to defend |
+| Open Horizon | Concord of Harbors | Three swept hulls joined by a glowing truss deck | Warm white, tan, marigold | Amber | 120 m | Exploration and sharing |
+| Still Reckoning | Quiet Order | Tall upright blades around one slit of light | Charcoal, warm grey, pale gold | Ivory | 140 m tall | Science and proof |
+| Unspoken Answer | Veiled Assembly | Sealed, sharp, asymmetrical facets that open | Black-violet, plum, dull silver | Rose-magenta | 100 m | Intelligence |
+| Oathkeeper's Anvil | Hearth-Oath Clans | Low, wide, forward-leaning armored mass | Black iron, oxblood, brass | Ember orange-red | 110 m | Combat |
+| Borrowed Fortune | Loose Tide | Lopsided keel with one oversized drive | Faded turquoise, coral, mustard | Cyan | 65 m | Smuggling and free trade |
+| Compound Interest | Ledger Houses | Grand octagonal trading hall with a clear bow and stern | Burgundy, brass, cream | Rich gold | 130 m | Trade |
+| Long Winter | Rimewatch | Staggered bundle of hexagonal prisms | Frost white, slate, coral red | Coral-pink | 115 m | Rescue and border watch |
+| Standing Order | Directorate | Huge regular gate on a long slab | Concrete grey, olive, hazard ochre | Sodium yellow-green | 150 m | Control and occupation |
+| Lamp Unbroken | The Kindled | Overlapping protective bands around a lit core | Terracotta, indigo, linen, gold seams | Candle orange with an indigo edge | 90 m | Refuge and carrying people home |
+| Second Memory | Palimpsest College | Two broad ribbon hulls spiralling around a spine | Moss green, cream, aged copper | Lilac | 125 m | Knowledge and diplomacy |
+
+## 3. Ship weapons, tractor beam and shield
+
+The game controls aiming, firing, movement and hits. You supply hardware on the ship, marked points, and separate
+effect models. Style and invent all of it for your culture, including what each weapon is called.
+
+**On the ship**
+- Main beam weapon: at least two emitters that together cover most directions. `Muzzle_<nn>` at each, with -Y as
+  the firing direction. If they stow away, give them a `Weapons_Deploy` clip.
+- Guided torpedo launchers: at least two tubes, wide enough for your torpedo, with clear space ahead.
+  `Launcher_<nn>` empties, -Y out of the tube.
+- Tractor beam: at least one obvious emitter, different from the weapons, placed to pull cargo or craft toward a
+  bay. `Tractor_<nn>` empties, -Y along the pull line.
+- Shield emitters: at least eight nodes spread over the hull, in your signature color.
+- Aggressive cultures carry more and show it. Peaceful cultures carry less and house it discreetly. None are unarmed.
+
+**Effect models**, each its own `.glb` in your `effects/` folder, with no more than 3,000 triangles
+- `beam.glb`: 1 m long from its origin along -Y, so the game can stretch it. Bright core, softer transparent outer layer.
+- `torpedo.glb`: a believable guided weapon, 2 to 6 m long, that fits your tube. Nose along -Y, `Exhaust` empty at the tail.
+- `tractor_beam.glb`: 1 m long along -Y, widening away from the origin, transparent, clearly not a weapon beam.
+- `shield.glb`: a thin skin of energy that follows the shape of the hull, 3 to 7 m out from its main surfaces, at
+  true scale, origin matching the ship's. It reads as flowing light: soft wisps and currents, brighter along the
+  outline, mostly clear so the ship shows through. Use two parts: `ShieldFlow` with a seamless, tileable texture the
+  game can scroll, and `ShieldEdge` with a soft edge glow. Vary the character of the flow to suit your culture.
+- Transparency is plain alpha on the Principled material, so it survives glTF. Energy effects may use embedded PNG
+  textures (1024 px or smaller) generated by your script. `common-resolve\build_ship.py`
+  shows a working method.
+
+**Render**: `21_combat.png`, the ship with its weapons out, a beam and a torpedo away, and the shield faintly visible.
+Check that no beam or torpedo path crosses your own hull and that the shield clears every part of the ship.
+
+## Order of work
+Ship first, reshaped and armed until it is excellent. Then craft, character, equipment, bridge and station. Finish
+each before starting the next. I compare every set side by side and send back anything that clashes or falls short.
+
+## 4. Crew profile: answer first, then make the design true
+
+Write `crew-profile.md` in your folder, under one page, before you go further with the ship. Answer from your
+culture's values and history, not from what is already modelled:
+1. The ship's complement: how many people live aboard, and in what roles. Give the normal number, the fewest that
+   can fly the ship, and the most it can carry in an emergency.
+2. The bridge: how many people run it on a normal watch, how many in a crisis, what each one does, and who decides.
+3. Who lives aboard: families, crew only, rotating teams, passengers, prisoners, pilgrims? Why does your culture do it
+   that way? How long are voyages, and what does daily life look like?
+
+Then check the design against the answers and change whatever doesn't match. Add the results as a table to the profile:
+- **Room**: estimate the pressurized volume from the real hull, taking off about half for machinery, tanks and structure.
+  Allow about 80 m3 a person for a short-haul streamlined crew, 150 for long voyages and 200 or more with families.
+- **Windows and decks**: living areas have them, in numbers that suit the complement. Families mean visible shared space.
+- **Escape**: lifeboats or pods with room for everyone plus 15%, each with a visible hatch marked `Escape_<nn>`.
+- **Docking and airlocks**: enough collars, crew airlocks and small craft for that many people.
+- **Bridge**: the number of `Seat_` and `Stand_` stations equals the crisis crew. This replaces the station minimum in
+  the brief, except that at least one seated and one standing place remain. Layout shows who decides.
+- **Station**: crew quarters, transfer routes and docking sized for two full ships' crews.
+
+Worked example: `common-resolve\crew-profile.md`.
+
+## 5. EVA suits and spacewalks
+
+Every species needs a sealed suit so players can leave the ship and explore its outside.
+- Build it on your own character: same body, proportions, skeleton and bone names, so animations carry over. It must
+  fit your species' head, hair, hands and build, with room to move. A rigged, separate `.glb`.
+- Style: your culture's shapes, hull tones and accent, clearly the same family as the ship. Practical first.
+- Working parts: helmet with a large clear visor and the face visible inside, neck and wrist seals, jointed shoulders,
+  elbows, hips and knees, gloves with the right number of fingers, life-support pack, chest or wrist controls, helmet
+  lamps, tether ring, tool loops, magnetic boots, and a small thruster pack.
+- Nodes: `RCS_<nn>` empties on the thruster pack (-Y along the exhaust) that can push and turn the wearer every way,
+  `Tether`, `Hand_R`, `Hand_L`, `Lamp_L`, `Lamp_R`, and a capsule-like `Collision_Suit`.
+- Clips, all in place with no travel, because the player controls movement: `EVA_Float` (loop), `EVA_Walk` (magnetic
+  boots, loop), `EVA_Reach` (grab a handhold), and `Visor_Close`, a sun shield sliding over the clear visor.
+- 12,000 to 35,000 triangles, 5 to 9 materials, UVs, at most four bone influences per vertex.
+- Files: `build_eva_suit.py`, `<species>_eva.glb`, and renders `22_eva_front.png`, `23_eva_back.png`,
+  `24_eva_spacewalk.png` (outside your ship, at true scale, beside an airlock).
+- On the ship: at least two crew airlocks a suited person fits through (1.2 m wide, 2.2 m high), marked `Airlock_<nn>`
+  with -Y pointing out, each with a door clip, and handrails leading from them to places worth exploring: weapons,
+  drive, sensors, bay. Mark useful holds with `Grab_<nn>`. Leave at least one route a player can walk with magnetic boots.
+
+## 6. Sharing this computer (required)
+
+Ten of you share one 8-core laptop, and its owner is using it too.
+- Start Blender only through the queue, from any folder:
+  `python tools\run_blender.py <script.py> [arguments]`
+  It waits its turn, limits threads, and prints how long it waited and ran. Arguments reach your script after `--`.
+  Run it in the background or with a 10-minute timeout, because it may wait. Never call `blender.exe` directly.
+- One Blender run at a time each. While you wait, write the next script or study finished renders.
+- Render with `BLENDER_EEVEE_NEXT`, never Cycles. Drafts: 800x450, 16 samples, only the views you changed. Full size,
+  all views and 48 samples only for the final pass.
+- Give your script options to build one asset or render named views, so a small change doesn't rebuild everything.
+- Vectorize heavy loops with numpy. A run over two minutes needs fixing before you run it again.
+- Stop only processes you started yourself.
+
+## 7. Home systems
+
+Every species has a home star system that players can explore. `star-map.json` (this folder) gives your star type, the
+character of your home world, your position and your neighbors. Keep those; everything else is yours to invent: names,
+planets, moons, rings, colors, history. Homes don't need to be planets.
+
+1. Write `<folder>/home-system/<system>.json`. Start from `common-resolve/home-system/meridian.json`.
+2. Check it in seconds, without Blender: `python ..\..\tools\star_system.py <system>.json`. It tests orbits, long-term
+   stability, temperature, gravity, air and the star's lifetime. Fix every PROBLEM.
+3. Build it: `python ..\..\tools\build_system.py <system>.json`. It paints on the graphics card, then goes through the queue by
+   itself. It writes `system_data.json`, `bodies/*.glb`, `bodies/*_ground.jpg` and renders 25 to 27. Cities keep their places.
+4. Look at the renders. The home world must match your culture and look unlike every other home.
+5. Every body must hold up from low orbit: `python ..\..\tools\run_blender.py ..\..\tools\orbit_view.py . renders\orbit <Name> ...`.
+   Close-up detail comes from `shared/ground`; its README has the recipe for the game's shader.
+
+Spec fields. Star: `mass_sun`, optional `luminosity_sun`, `radius_sun`. Optional `companion` star with `separation_au`.
+Bodies: `kind` (living, ocean, rock, desert, ice, lava, gas, icegiant), `mass_earth`, `au` (or `orbit_km` for moons), and
+optional `ecc`, `inclination_deg`, `day_hours`, `tilt_deg`, `greenhouse_k`, `tidal_heat_k`, `tidally_locked`, `albedo`,
+`radius_earth`, `rings` {inner, outer, opacity, color}, `moons`. Optional `look`: `water` (share of surface), `clouds`,
+`cloud_color`, `air`, `palette` (six colors, deep water to peaks), `desert_color`, `continent_scale`, `craters`,
+`temperature_swing`, and for giants `bands`, `band_count`, `storms`. Settlement: `where` (coast, rivers, highlands,
+anywhere, water), `cities`, `towns`, `sprawl`, `brightness`, `comfort_c`, `comfort_range`, `roads`, `light_color`.
+Colors are linear RGB. If the tool can't make what your world needs, tell the coordinator; don't edit the shared tool.
+Aim for 4 to 9 planets and at least one place, besides home, that a player would want to visit.
+
+## 8. Capital cities
+
+One detailed capital per home world, seen only from orbit: the overall shape, coastline, districts, main roads, parks,
+spaceport and night lights. Through a telescope: individual large buildings, landmarks and landed ships as simple 3D
+shapes. No people, doors or street-level detail. Tool and fields: `tools/capital_city.py`, explained at the top of that file.
+
+## 9. Airlock interiors
+
+Each crew airlock is a real room, not an empty box: suit racks holding your suits, a bench or its equivalent, handholds,
+pressure controls, status lights that read as safe or unsafe, a floor that boots can grip, and an inner door with its own
+clip (`Airlock_nn_Inner_Open`) leading to at least a short, finished stretch of corridor. Two suited people fit. Your
+culture decides the rest. Render it as `28_airlock_inside.png`.
+
+## 10. Movement
+
+Every character needs in-place clips: `Idle, Walk, Run, Turn_L, Turn_R, Sit, Stand_Up, Console, Talk, Aim, Hit, Fall`.
+`tools/movement.py` (explained at the top of that file) makes them for a skeleton with the shared bone names. Tune its
+settings until the movement belongs to your species. Feet must not slide or sink.
+
+## 11. Damage, derelicts, beacons and satellites
+
+Shared by everyone, in `shared/`: asteroids, nebulae, explosions, generic debris. Don't make your own.
+Per culture, made by you:
+- **Damage states** of your flagship: `damage/<ship>_damaged.glb` (scorched, breached, some systems dark) and
+  `damage/<ship>_wreck.glb` (broken into 4 to 8 named pieces `Piece_nn`, each with its own pivot and collision). Show
+  real structure inside a breach: decks, frames, pipes. Never a hollow shell.
+- **Derelict**: `space/derelict.glb`, an older or smaller ship of yours, long abandoned, with one way in (`Entry_01`).
+- **Beacon**: `space/beacon.glb`, 6 to 20 m, with a `Beacon_Pulse` clip and `Interact_01`.
+- **Satellites**: `space/satellite_a.glb` and `satellite_b.glb`, 3 to 25 m, with different jobs.
+Renders: `31_damaged, 32_wreck, 33_derelict, 34_beacon, 35_satellites .png`.
+
+## 12. What Kyle has already turned down, and picture standards
+
+- No solar panels, and nothing that reads as solar panels: dark gridded rectangles on a hull look like them. Make heat
+  radiators ribbed, finned or glowing.
+- No big sheets of exposed glass. Large windows sit behind thick frames, armored ribs or shutters that can close.
+- No thrusters, exhausts or guns in front of windows. No blocky, box-on-box shapes.
+- Pictures for the showcase: ships and places 1600x900; characters, suits and movement 900x1200, whole body, head to boots,
+  filling about 85% of the height, on a plain mid-gray studio floor. The subject is never cropped, and nothing important is
+  lost in black.
+- Delete your own test renders from `renders/` when your set is finished.
+
+## 13. Check these before you report
+
+Reviewers find these most often:
+- Airlock status lights merged into the room. Make them separate parts for each airlock, `Airlock_nn_Light_Safe` and
+  `Airlock_nn_Light_Unsafe`, with only one lit.
+- Doorways with hull skin or collision still across them. Move a person-sized box through every entrance, derelict included.
+- `Visor_Close` moves only the visor; no other suit clip touches it.
+- Things that open or extend and stick out through the shield. Keep every moving part about 2 m inside it all the way.
+- Dark flat plates or fins in a grid: they read as solar panels, which Kyle has turned down. The same goes for large sheets
+  of bare glass, also on wrecks and stations.
+- Less than 1.5 m of free space on any side of the small craft in a bay, or a door opening whose collision is smaller than it looks.
+- Rooms, wells and hull skin that cut through each other. Look along every wall and ceiling from inside.
+- Racked suits and other props that are crude beside the real item.
+- Broken ends and breaches that are flat walls: show decks, frames, pipes and cables.
+- Scorching that looks like camouflage: soot fades outward from a hole.
+- Hands that don't close around the grip, and boots that cut through ankles.
+- Pictures lost in black, or showing leftover parts of hidden objects.
+Run `python tools/check_set.py <folder>` last. It must list no FIX or MISSING lines that you can't explain.
+
+**Movement:** run `tools/movement.py` last, after any character export. Fix every CHECK flag it prints, or explain it in your
+report. Then look closely at the hands in Aim, Console, Sit and Talk, and at the weapon in `Aim`: it must sit upright in the hand.
+
+## 14. Civilians
+
+Most people in this universe don't serve on a ship. Each species has three civilians, all adults, in `civilians/`:
+- `<species>_resident.glb`: someone who lives aboard the ship, or at the station if the crew profile allows no families
+- `<species>_townsperson.glb`: someone who lives and works in the capital
+- `<species>_elder.glb`
+
+Reuse the crew character's body and skeleton, with a new head (section 18). Change build, face, hair and skin tone within the species, and dress each for
+the life they lead: work, home and weather, in the culture's materials. No uniform, rank or crew emblem. They should look like
+neighbors of the crew, not crew with other colors. Simple and friendly, with little ornament; the same triangle limit as crew.
+Run `tools/movement.py` on each. Civilians need no Aim, but leave it in. Give the elder a calmer `energy`.
+Pictures: `60_civilians.png` (1600x900, all three beside a crew member, whole bodies, gray studio) and `61_civilians_home.png`
+(the resident in a place they would really be, from your own models). Add a short "Civilians" part to `crew-profile.md`: who
+they are, what they do all day, and how many live aboard. It must agree with the rest of the profile.
+
+## 15. Engine room and medical bay
+
+Every flagship has both. Each is a separate scene like the bridge: `<ship>_engine_room.glb` and `<ship>_medical_bay.glb`, up to
+60,000 triangles, true to scale, walkable, with collision, `Entry_nn`, `Interact_nn`, and a door clip. Before building, find where the
+room fits in the hull, near what it serves, and write its place and size in `crew-profile.md`. It must fit inside that space.
+
+**Engine room.** The heart of the ship, and the room players remember. One great machine dominates it and is clearly the inside of
+the drive seen from outside: same light color, same shape language, lined up with the FTL cells or drive. People work around it at
+two or more levels where the hull allows, with railings, a control station, a spare parts and tool area, and a way to shut the
+drive off by hand. Heat, power and coolant visibly go somewhere. Clips: `Core_Idle` (loops), `Core_Charge`, `Core_Shutdown`, and
+`Core_Breach_Warning`, which changes lights and moving parts without gore or explosion.
+
+**Medical bay.** Calm, clean and kind, in the culture's own idea of care. Beds for about 1 in 50 aboard, at least two, sized for
+the species, plus one for visitors of other shapes. One treatment bed with a scanner (`Scanner_Sweep` clip), a small surgery or
+isolation space with a door, a medic's station, supplies, and somewhere for a friend to sit. No blood or wounds.
+
+Add a medic and an engineer to the crew profile's bridge and watch lists if they are missing.
+Pictures, 1600x900: `62_engine_room.png` (wide, with crew for scale), `63_engine_core.png` (the machine, charging),
+`64_medical_bay.png` (wide), `65_medical_bed.png` (the treatment bed in use).
+
+## 16. The view from the bridge
+
+A player spends most of the game here, so the view must work for fighting, mining, talks, science and exploring, and be
+worth stopping for. Windows are thick, framed and shuttered, never one huge bare pane.
+
+- Whoever flies: `screen` at least 30% and `ahead` at least 60%.
+- One place to stand and simply look: `screen` at least 50%.
+- Every other seat: `best` at least 10%. A post that works entirely from instruments may have less if the crew profile
+  says why.
+- The bridge file has an empty named `Ship_Origin`, placed and turned so that parenting the ship to it lines the ship up
+  with the bridge. The ship's own hull then counts, and the windows must match the ones on the outside of the hull.
+
+Measure in seconds with `run_blender.py bridge_view.py <set folder> measure`; the script's header explains the numbers.
+Then run it without `measure` for five pictures (66), and look at them: a number can pass while the view is dull, cut up
+by frames or lost behind a console.
+
+## 17. Telling species apart
+
+Color and hair are not enough: each species must be recognizable as a gray clay head, from the front and from the side.
+Every species has one **main sign**, readable across a room, and two or three quieter ones. Both stay within this row: if you
+want something that belongs to another species, choose something else. Signs are anatomy or custom, never decoration for its
+own sake; a face stays simple, friendly and free to move when it talks. Individuals differ in how strong each sign is.
+
+| Species | Main sign | Quieter signs | Marking or adornment |
+|---|---|---|---|
+| Human | none: the plain reference face | widest range of builds, skin and hair | none |
+| Marowen | a low padded ridge from the nose bridge back over the crown | wide-set eyes, small ears flat to the head | hair worn only along the ridge, in beads |
+| Oshene | very tall smooth skull, no outer ears, only a shallow slit | tiny nose, small mouth, long neck, no hair | fine rings on the neck, one per ten years |
+| Selvane | long ears swept back and down, close to the head | narrow chin, brows that run on to the temple | a darker patch of skin around one eye, a different shape on everyone |
+| Brannoc | heavy brow shelf, stepped like armor, with no gap in the middle | jaw as wide as the skull, broad nose, small eyes | short parallel lines on the chin, one per oath |
+| Pellin | large round ears that turn toward sound | wide head, big eyes, broad smile | raised pale freckles over nose and cheeks |
+| Ombrey | long flat-sided face with a high square forehead | long straight nose, heavy eyelids, tiny ears | a gold inlay on one eyebrow, for debts repaid |
+| Hallin | thick fur-like hair joining brow, cheeks and jaw | wide flat nose, deep-set eyes, small ears | none; the shape of the fur tells people apart |
+| Stelk | hard plates along cheekbone and jaw, with a seam between | thin straight mouth, narrow eyes, square chin | none; the plates are kept bare and clean |
+| Amarit | three soft folds fanning up from between the brows | long earlobes, pointed chin, full lower lip | dark hands and a dark band across the eyes, natural |
+| Lorune | two smooth low horns that follow the skull backward | long narrow face, large pale eyes, fine nose | fine lines of script along the hairline, added in life |
+| Kesh | overlapping shell plates at the hinge of the jaw, one more for every few years served | no hair or brows, flat nose with slits, ringed eyes | a batch mark on the neck |
+| The Joined | whatever they were born as | same calm expression on all, eyes that move together | a pale lit seam from temple to jaw |
+| Likewise | human, a little too even | fine seams, no pores or moles | soft light under the skin at the wrists |
+
+## 18. Heads, talking and skin tones
+
+Every person has a head from `tools/face_species.py`, with a mouth that moves for voice acting. The species' face is settled there;
+don't sculpt your own. The tools:
+
+- `new_head.py <in.glb> <out.glb> <species> [tone=...] [drop=Hair,Eyes] ...` takes the old head off a finished character and
+  fits the new one: same height, same skeleton, skin on the hands recolored. Read its first lines for all options. Give it
+  your **material names**: `skin=` for skin, `drop=` for old hair, eyes, brows and anything else the new head replaces.
+- Then `movement.py`, always last. Face clips, morph targets and older clips survive it.
+- `look_character.py <out.png> <a.glb> [b.glb ...]` makes a sheet with the head from four sides, neck, and whole body in five poses.
+- From a script: `head_model.build(species, dressed(species, tone))` and `attach(...)`.
+
+What the game gets: one head mesh with 27 morph targets, `viseme_sil PP FF TH DD kk CH SS nn RR aa E I O U` (the standard set lip-sync
+tools use), `blink smile frown brows_up brows_down brows_worried eyes_wide squint look_left look_right look_up look_down`, and
+the clips `Mouth_Talk` and `Blink`. All face colors sit in one small picture, so a game changes a person's skin and hair by
+swapping it; `<name>.tones.json` lists the pictures and the matching hand color. Export with `export_apply=False` or the
+morph targets are lost.
+
+**Skin tones.** Crowds and crews must show them. Use at least two tones between your crew member and your three civilians.
+
+| Species | Skin |
+|---|---|
+| Human, Likewise | the full natural range, fair to deep |
+| Marowen | amber, clay, umber, sand |
+| Pellin | brick, peach, cocoa, plum |
+| Hallin | dark, slate, russet, pale; fur color varies too |
+| Amarit | gold, bronze, night, pearl; the eye band is always darker than the skin |
+| Brannoc | red, rust, iron, ochre |
+| Selvane | violet, dusk, teal, ash; the patch around one eye differs on everyone |
+| Oshene, Ombrey, Stelk, Lorune | one color for all, only a little lighter or darker |
+| Kesh | exactly the same on every one: they are made to a pattern |
+| The Joined | the skin they were born with, any species |
+
+Tones never mean rank, job or character. No species uses them that way, and no text may suggest it.
+
+**Differences between people.** With `head=` you can change one person's width, height, jaw, nose, mouth, eyes, brows and hair: keep
+sizes within about 8% and never touch the species' main sign (section 17). An elder has thinner, lighter hair and lower
+brows. Hair kinds: a plain cap (`thick`, `front`, `temple`, `side`, `nape`), `lumps`, `bun`, `long`.
+
+**Check, and look closely.** Nothing may cut through anything else: hair, ears, horns, collar, hood, hat, scarf, helmet, visor.
+Run `look_character.py` on every person and suit. Neck and collar must meet without a gap from any side. In a suit the whole
+head, ears, horns and hair included, stays at least 5 mm inside the visor and helmet with the mouth wide open; enlarge the
+helmet, never squash the head. Limits: 40,000 triangles and 9 materials for a character, 45,000 for a suit.
+
+## 19. People kits
+
+Each species has a kit of faces, hair, extras, outfits and gear on one skeleton, from which a game assembles crews, away teams and crowds.
+`tools/people-kit-brief.md` says what to make and check; `people-kits.md` tells the engineers how to use it.

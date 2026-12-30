@@ -1,0 +1,838 @@
+{
+ "system": "Assize",
+ "star": {
+  "name": "Assize",
+  "mass_kg": 2.08845e+30,
+  "radius_km": 869625.0,
+  "luminosity_sun": 1.55,
+  "temperature_k": 5760.421205489744,
+  "class": "G",
+  "habitable_zone_au": [
+   1.1827404618089294,
+   2.079133232864118
+  ],
+  "lifetime_gyr": 6.774193548387097,
+  "model": "bodies/assize.glb"
+ },
+ "planets": [
+  {
+   "name": "Forfeit",
+   "kind": "lava",
+   "orbits": "Assize",
+   "mass_kg": 1.85132e+24,
+   "radius_km": 4483.489048049124,
+   "gravity_g": 0.6259572552252428,
+   "density_kg_m3": 4904.592516560497,
+   "escape_velocity_km_s": 7.426884660407358,
+   "mean_temperature_c": 387.3291373508828,
+   "orbit": {
+    "semi_major_axis_km": 31416000.0,
+    "eccentricity": 0.03,
+    "inclination_deg": 1.91,
+    "ascending_node_deg": 276.5,
+    "periapsis_deg": 45.3,
+    "mean_anomaly_deg": 297.7,
+    "period_days": 34.299447428768396
+   },
+   "tidally_locked": true,
+   "day_hours": 823.1867382904416,
+   "axial_tilt_deg": 0,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/forfeit.glb"
+  },
+  {
+   "name": "Slagwright",
+   "kind": "rock",
+   "orbits": "Assize",
+   "mass_kg": 1.07496e+24,
+   "radius_km": 3808.8104201620536,
+   "gravity_g": 0.5036269964912325,
+   "density_kg_m3": 4645.088708858164,
+   "escape_velocity_km_s": 6.140100269060927,
+   "mean_temperature_c": 123.12737368065956,
+   "orbit": {
+    "semi_major_axis_km": 82280000.0,
+    "eccentricity": 0.06,
+    "inclination_deg": 1.7,
+    "ascending_node_deg": 125.9,
+    "periapsis_deg": 184.1,
+    "mean_anomaly_deg": 216.9,
+    "period_days": 145.37920726981443
+   },
+   "tidally_locked": false,
+   "day_hours": 410,
+   "axial_tilt_deg": 3,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/slagwright.glb"
+  },
+  {
+   "name": "Tarrow",
+   "kind": "living",
+   "orbits": "Assize",
+   "mass_kg": 5.25536e+24,
+   "radius_km": 6131.297746374673,
+   "gravity_g": 0.9501519606468252,
+   "density_kg_m3": 5443.961296898221,
+   "escape_velocity_km_s": 10.700375585446036,
+   "mean_temperature_c": 18.070727240207475,
+   "orbit": {
+    "semi_major_axis_km": 189992000.0,
+    "eccentricity": 0.02,
+    "inclination_deg": 0.68,
+    "ascending_node_deg": 223.9,
+    "periapsis_deg": 263.7,
+    "mean_anomaly_deg": 310.0,
+    "period_days": 510.109496773593
+   },
+   "tidally_locked": false,
+   "day_hours": 29.5,
+   "axial_tilt_deg": 11,
+   "rings": null,
+   "moons": [
+    {
+     "name": "Docket",
+     "kind": "rock",
+     "orbits": "Tarrow",
+     "mass_kg": 5.3747999999999995e+22,
+     "radius_km": 1550.5306584670707,
+     "gravity_g": 0.15194870523363543,
+     "density_kg_m3": 3442.635261292497,
+     "escape_velocity_km_s": 2.151864717584926,
+     "mean_temperature_c": -12.367310290517366,
+     "orbit": {
+      "semi_major_axis_km": 200000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 0.68,
+      "ascending_node_deg": 154.5,
+      "periapsis_deg": 213.9,
+      "mean_anomaly_deg": 351.2,
+      "period_days": 10.927158388742985
+     },
+     "tidally_locked": true,
+     "day_hours": 262.2518013298316,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/docket.glb"
+    },
+    {
+     "name": "Writling",
+     "kind": "rock",
+     "orbits": "Tarrow",
+     "mass_kg": 7.1664e+21,
+     "radius_km": 847.1532453158073,
+     "gravity_g": 0.06786916380543177,
+     "density_kg_m3": 2814.3939360485924,
+     "escape_velocity_km_s": 1.0630251085671767,
+     "mean_temperature_c": -12.367310290517366,
+     "orbit": {
+      "semi_major_axis_km": 640000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 1.86,
+      "ascending_node_deg": 21.1,
+      "periapsis_deg": 275.4,
+      "mean_anomaly_deg": 56.7,
+      "period_days": 62.826930467704166
+     },
+     "tidally_locked": false,
+     "day_hours": 24,
+     "axial_tilt_deg": 15,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/writling.glb"
+    }
+   ],
+   "model": "bodies/tarrow.glb"
+  },
+  {
+   "name": "Remand",
+   "kind": "ice",
+   "orbits": "Assize",
+   "mass_kg": 2.3888000000000002e+24,
+   "radius_km": 5710.940162551141,
+   "gravity_g": 0.49780583392354677,
+   "density_kg_m3": 3062.151960866813,
+   "escape_velocity_km_s": 7.474980771725993,
+   "mean_temperature_c": -107.12353489913707,
+   "orbit": {
+    "semi_major_axis_km": 351560000.0,
+    "eccentricity": 0.04,
+    "inclination_deg": 0.56,
+    "ascending_node_deg": 210.1,
+    "periapsis_deg": 280.6,
+    "mean_anomaly_deg": 62.4,
+    "period_days": 1283.9849076905687
+   },
+   "tidally_locked": false,
+   "day_hours": 34,
+   "axial_tilt_deg": 21,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/remand.glb"
+  },
+  {
+   "name": "Tallywarden",
+   "kind": "gas",
+   "orbits": "Assize",
+   "mass_kg": 1.55272e+27,
+   "radius_km": 69378.93064062535,
+   "gravity_g": 2.1924684618401615,
+   "density_kg_m3": 1110.146055263577,
+   "escape_velocity_km_s": 54.67726242524539,
+   "mean_temperature_c": -159.74578663245148,
+   "orbit": {
+    "semi_major_axis_km": 912560000.0,
+    "eccentricity": 0.03,
+    "inclination_deg": 1.85,
+    "ascending_node_deg": 125.4,
+    "periapsis_deg": 301.5,
+    "mean_anomaly_deg": 322.9,
+    "period_days": 5367.743341395052
+   },
+   "tidally_locked": false,
+   "day_hours": 10.5,
+   "axial_tilt_deg": 5,
+   "rings": {
+    "inner": 1.4,
+    "outer": 2.4,
+    "opacity": 0.8,
+    "color": [
+     0.5,
+     0.5,
+     0.44
+    ]
+   },
+   "moons": [
+    {
+     "name": "Quarryhold",
+     "kind": "rock",
+     "orbits": "Tallywarden",
+     "mass_kg": 1.0749599999999999e+23,
+     "radius_km": 1908.9271578917483,
+     "gravity_g": 0.20049751858748066,
+     "density_kg_m3": 3689.725114244997,
+     "escape_velocity_km_s": 2.74268204435123,
+     "mean_temperature_c": -154.15856464889927,
+     "orbit": {
+      "semi_major_axis_km": 520000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 0.46,
+      "ascending_node_deg": 58.9,
+      "periapsis_deg": 316.2,
+      "mean_anomaly_deg": 52.7,
+      "period_days": 2.6786528541138726
+     },
+     "tidally_locked": true,
+     "day_hours": 64.28766849873294,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/quarryhold.glb"
+    },
+    {
+     "name": "Annex",
+     "kind": "ice",
+     "orbits": "Tallywarden",
+     "mass_kg": 1.55272e+23,
+     "radius_km": 2515.2526589569566,
+     "gravity_g": 0.1668112453208275,
+     "density_kg_m3": 2329.796962150785,
+     "escape_velocity_km_s": 2.8716384166039743,
+     "mean_temperature_c": -170.10039415317306,
+     "orbit": {
+      "semi_major_axis_km": 980000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 1.58,
+      "ascending_node_deg": 357.9,
+      "periapsis_deg": 29.4,
+      "mean_anomaly_deg": 204.0,
+      "period_days": 6.930169408598605
+     },
+     "tidally_locked": true,
+     "day_hours": 166.32406580636652,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/annex.glb"
+    },
+    {
+     "name": "Sealing",
+     "kind": "desert",
+     "orbits": "Tallywarden",
+     "mass_kg": 1.2541200000000002e+23,
+     "radius_km": 1999.2789504029622,
+     "gravity_g": 0.21324935089077646,
+     "density_kg_m3": 3747.0431232128403,
+     "escape_velocity_km_s": 2.894721852667701,
+     "mean_temperature_c": -154.15856464889927,
+     "orbit": {
+      "semi_major_axis_km": 1850000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 0.7,
+      "ascending_node_deg": 255.3,
+      "periapsis_deg": 316.8,
+      "mean_anomaly_deg": 116.0,
+      "period_days": 17.974900941996005
+     },
+     "tidally_locked": true,
+     "day_hours": 431.3976226079041,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/sealing.glb"
+    }
+   ],
+   "model": "bodies/tallywarden.glb"
+  },
+  {
+   "name": "Abeyance",
+   "kind": "icegiant",
+   "orbits": "Assize",
+   "mass_kg": 7.7636e+25,
+   "radius_km": 23464.594283504248,
+   "gravity_g": 0.9583683519730627,
+   "density_kg_m3": 1434.807972271919,
+   "escape_velocity_km_s": 21.02321058281041,
+   "mean_temperature_c": -198.50535912394741,
+   "orbit": {
+    "semi_major_axis_km": 2169200000.0,
+    "eccentricity": 0.03,
+    "inclination_deg": 0.66,
+    "ascending_node_deg": 90.1,
+    "periapsis_deg": 306.4,
+    "mean_anomaly_deg": 275.4,
+    "period_days": 19678.967350726907
+   },
+   "tidally_locked": false,
+   "day_hours": 19,
+   "axial_tilt_deg": 52,
+   "rings": null,
+   "moons": [
+    {
+     "name": "Lastfile",
+     "kind": "ice",
+     "orbits": "Abeyance",
+     "mass_kg": 1.1944e+22,
+     "radius_km": 1165.1949966211137,
+     "gravity_g": 0.059792675050407446,
+     "density_kg_m3": 1802.7011650868483,
+     "escape_velocity_km_s": 1.1701716747920499,
+     "mean_temperature_c": -206.31141434582247,
+     "orbit": {
+      "semi_major_axis_km": 330000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 1.72,
+      "ascending_node_deg": 200.6,
+      "periapsis_deg": 319.8,
+      "mean_anomaly_deg": 46.8,
+      "period_days": 6.055903612040354
+     },
+     "tidally_locked": true,
+     "day_hours": 145.34168668896848,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/lastfile.glb"
+    }
+   ],
+   "model": "bodies/abeyance.glb"
+  }
+ ],
+ "home": "Tarrow",
+ "how_to_use": "Distances in km, angles in degrees, times in days. Inclinations of planets are to the system plane, of moons to the planet's equator. Mean anomaly is at time zero and grows by 360 degrees every period. Scale sizes and distances separately if travel needs to feel shorter.",
+ "orbit_drift": 0.005063872473014097,
+ "cities": [
+  {
+   "name": "Meridine Court",
+   "capital": true,
+   "relative_size": 1.35,
+   "lat": 22.06,
+   "lon": 15.21
+  },
+  {
+   "name": "City 001",
+   "capital": false,
+   "relative_size": 0.553,
+   "lat": 43.15,
+   "lon": -96.24
+  },
+  {
+   "name": "City 002",
+   "capital": false,
+   "relative_size": 0.452,
+   "lat": -42.98,
+   "lon": 166.73
+  },
+  {
+   "name": "City 003",
+   "capital": false,
+   "relative_size": 0.388,
+   "lat": -21.71,
+   "lon": 60.73
+  },
+  {
+   "name": "City 004",
+   "capital": false,
+   "relative_size": 0.344,
+   "lat": 15.38,
+   "lon": -22.24
+  },
+  {
+   "name": "City 005",
+   "capital": false,
+   "relative_size": 0.31,
+   "lat": 47.37,
+   "lon": -94.66
+  },
+  {
+   "name": "City 006",
+   "capital": false,
+   "relative_size": 0.284,
+   "lat": -41.75,
+   "lon": -103.97
+  },
+  {
+   "name": "City 007",
+   "capital": false,
+   "relative_size": 0.263,
+   "lat": 16.08,
+   "lon": -155.48
+  },
+  {
+   "name": "City 008",
+   "capital": false,
+   "relative_size": 0.246,
+   "lat": 28.56,
+   "lon": -82.88
+  },
+  {
+   "name": "City 009",
+   "capital": false,
+   "relative_size": 0.231,
+   "lat": 5.01,
+   "lon": -32.78
+  },
+  {
+   "name": "City 010",
+   "capital": false,
+   "relative_size": 0.219,
+   "lat": 25.93,
+   "lon": 57.57
+  },
+  {
+   "name": "City 011",
+   "capital": false,
+   "relative_size": 0.208,
+   "lat": 39.46,
+   "lon": 173.58
+  },
+  {
+   "name": "City 012",
+   "capital": false,
+   "relative_size": 0.198,
+   "lat": 3.96,
+   "lon": -68.99
+  },
+  {
+   "name": "City 013",
+   "capital": false,
+   "relative_size": 0.19,
+   "lat": 30.15,
+   "lon": -113.82
+  },
+  {
+   "name": "City 014",
+   "capital": false,
+   "relative_size": 0.182,
+   "lat": -45.97,
+   "lon": -119.97
+  },
+  {
+   "name": "City 015",
+   "capital": false,
+   "relative_size": 0.175,
+   "lat": 24.35,
+   "lon": 25.05
+  },
+  {
+   "name": "City 016",
+   "capital": false,
+   "relative_size": 0.169,
+   "lat": 28.39,
+   "lon": -167.96
+  },
+  {
+   "name": "City 017",
+   "capital": false,
+   "relative_size": 0.163,
+   "lat": -39.29,
+   "lon": -110.3
+  },
+  {
+   "name": "City 018",
+   "capital": false,
+   "relative_size": 0.158,
+   "lat": -8.17,
+   "lon": 36.47
+  },
+  {
+   "name": "City 019",
+   "capital": false,
+   "relative_size": 0.153,
+   "lat": -15.73,
+   "lon": -35.95
+  },
+  {
+   "name": "City 020",
+   "capital": false,
+   "relative_size": 0.149,
+   "lat": -23.64,
+   "lon": -126.12
+  },
+  {
+   "name": "City 021",
+   "capital": false,
+   "relative_size": 0.145,
+   "lat": 35.6,
+   "lon": -146.51
+  },
+  {
+   "name": "City 022",
+   "capital": false,
+   "relative_size": 0.141,
+   "lat": -65.48,
+   "lon": -158.12
+  },
+  {
+   "name": "City 023",
+   "capital": false,
+   "relative_size": 0.137,
+   "lat": -29.97,
+   "lon": -153.19
+  },
+  {
+   "name": "City 024",
+   "capital": false,
+   "relative_size": 0.134,
+   "lat": 16.79,
+   "lon": -17.49
+  },
+  {
+   "name": "City 025",
+   "capital": false,
+   "relative_size": 0.131,
+   "lat": 2.2,
+   "lon": -156.01
+  },
+  {
+   "name": "City 026",
+   "capital": false,
+   "relative_size": 0.128,
+   "lat": 4.13,
+   "lon": -22.59
+  },
+  {
+   "name": "City 027",
+   "capital": false,
+   "relative_size": 0.125,
+   "lat": 20.83,
+   "lon": 48.6
+  },
+  {
+   "name": "City 028",
+   "capital": false,
+   "relative_size": 0.122,
+   "lat": -45.97,
+   "lon": -100.81
+  },
+  {
+   "name": "City 029",
+   "capital": false,
+   "relative_size": 0.12,
+   "lat": 24.7,
+   "lon": -130.34
+  },
+  {
+   "name": "City 030",
+   "capital": false,
+   "relative_size": 0.118,
+   "lat": 18.02,
+   "lon": 3.08
+  },
+  {
+   "name": "City 031",
+   "capital": false,
+   "relative_size": 0.115,
+   "lat": 42.28,
+   "lon": 139.83
+  },
+  {
+   "name": "City 032",
+   "capital": false,
+   "relative_size": 0.113,
+   "lat": 15.38,
+   "lon": -10.28
+  },
+  {
+   "name": "City 033",
+   "capital": false,
+   "relative_size": 0.111,
+   "lat": 62.49,
+   "lon": -172.53
+  },
+  {
+   "name": "City 034",
+   "capital": false,
+   "relative_size": 0.109,
+   "lat": 3.78,
+   "lon": -91.67
+  },
+  {
+   "name": "City 035",
+   "capital": false,
+   "relative_size": 0.107,
+   "lat": 23.64,
+   "lon": 105.73
+  },
+  {
+   "name": "City 036",
+   "capital": false,
+   "relative_size": 0.106,
+   "lat": -48.25,
+   "lon": 65.65
+  },
+  {
+   "name": "City 037",
+   "capital": false,
+   "relative_size": 0.104,
+   "lat": -22.94,
+   "lon": 16.61
+  },
+  {
+   "name": "City 038",
+   "capital": false,
+   "relative_size": 0.102,
+   "lat": -30.85,
+   "lon": -46.32
+  },
+  {
+   "name": "City 039",
+   "capital": false,
+   "relative_size": 0.101,
+   "lat": 8.0,
+   "lon": 94.83
+  },
+  {
+   "name": "City 040",
+   "capital": false,
+   "relative_size": 0.099,
+   "lat": -0.97,
+   "lon": -90.26
+  },
+  {
+   "name": "City 041",
+   "capital": false,
+   "relative_size": 0.098,
+   "lat": -29.27,
+   "lon": 43.33
+  },
+  {
+   "name": "City 042",
+   "capital": false,
+   "relative_size": 0.096,
+   "lat": 0.79,
+   "lon": -143.88
+  },
+  {
+   "name": "City 043",
+   "capital": false,
+   "relative_size": 0.095,
+   "lat": -35.6,
+   "lon": 163.04
+  },
+  {
+   "name": "City 044",
+   "capital": false,
+   "relative_size": 0.094,
+   "lat": -0.62,
+   "lon": -86.75
+  },
+  {
+   "name": "City 045",
+   "capital": false,
+   "relative_size": 0.092,
+   "lat": 51.06,
+   "lon": 156.88
+  },
+  {
+   "name": "City 046",
+   "capital": false,
+   "relative_size": 0.091,
+   "lat": 5.01,
+   "lon": -92.55
+  },
+  {
+   "name": "City 047",
+   "capital": false,
+   "relative_size": 0.09,
+   "lat": -0.79,
+   "lon": -94.48
+  },
+  {
+   "name": "City 048",
+   "capital": false,
+   "relative_size": 0.089,
+   "lat": 2.55,
+   "lon": -154.78
+  },
+  {
+   "name": "City 049",
+   "capital": false,
+   "relative_size": 0.088,
+   "lat": -24.17,
+   "lon": 92.2
+  },
+  {
+   "name": "City 050",
+   "capital": false,
+   "relative_size": 0.087,
+   "lat": 11.16,
+   "lon": -144.23
+  },
+  {
+   "name": "City 051",
+   "capital": false,
+   "relative_size": 0.086,
+   "lat": -32.43,
+   "lon": -92.37
+  },
+  {
+   "name": "City 052",
+   "capital": false,
+   "relative_size": 0.085,
+   "lat": -39.99,
+   "lon": 17.49
+  },
+  {
+   "name": "City 053",
+   "capital": false,
+   "relative_size": 0.084,
+   "lat": 3.08,
+   "lon": 46.85
+  },
+  {
+   "name": "City 054",
+   "capital": false,
+   "relative_size": 0.083,
+   "lat": -35.42,
+   "lon": 148.27
+  },
+  {
+   "name": "City 055",
+   "capital": false,
+   "relative_size": 0.082,
+   "lat": 20.48,
+   "lon": 54.58
+  },
+  {
+   "name": "City 056",
+   "capital": false,
+   "relative_size": 0.081,
+   "lat": 14.85,
+   "lon": -60.21
+  },
+  {
+   "name": "City 057",
+   "capital": false,
+   "relative_size": 0.08,
+   "lat": 0.97,
+   "lon": -112.94
+  },
+  {
+   "name": "City 058",
+   "capital": false,
+   "relative_size": 0.079,
+   "lat": -28.56,
+   "lon": -102.39
+  },
+  {
+   "name": "City 059",
+   "capital": false,
+   "relative_size": 0.078,
+   "lat": -6.59,
+   "lon": -148.27
+  },
+  {
+   "name": "City 060",
+   "capital": false,
+   "relative_size": 0.078,
+   "lat": 48.78,
+   "lon": -152.31
+  },
+  {
+   "name": "City 061",
+   "capital": false,
+   "relative_size": 0.077,
+   "lat": 21.36,
+   "lon": 114.87
+  },
+  {
+   "name": "City 062",
+   "capital": false,
+   "relative_size": 0.076,
+   "lat": 32.08,
+   "lon": -138.43
+  },
+  {
+   "name": "City 063",
+   "capital": false,
+   "relative_size": 0.075,
+   "lat": -33.31,
+   "lon": -159.7
+  },
+  {
+   "name": "City 064",
+   "capital": false,
+   "relative_size": 0.075,
+   "lat": 53.88,
+   "lon": 150.03
+  },
+  {
+   "name": "City 065",
+   "capital": false,
+   "relative_size": 0.074,
+   "lat": -11.34,
+   "lon": -127.88
+  },
+  {
+   "name": "City 066",
+   "capital": false,
+   "relative_size": 0.073,
+   "lat": -9.93,
+   "lon": 168.49
+  },
+  {
+   "name": "City 067",
+   "capital": false,
+   "relative_size": 0.073,
+   "lat": -9.58,
+   "lon": 23.64
+  },
+  {
+   "name": "City 068",
+   "capital": false,
+   "relative_size": 0.072,
+   "lat": -39.99,
+   "lon": -105.38
+  },
+  {
+   "name": "City 069",
+   "capital": false,
+   "relative_size": 0.071,
+   "lat": 25.58,
+   "lon": -72.69
+  }
+ ]
+}

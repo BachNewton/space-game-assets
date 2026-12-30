@@ -1,0 +1,17 @@
+{
+ "hem_fix": 1.0,
+ "energy": 0.55,
+ "sway": 0.5,
+ "bounce": 0.75,
+ "arm_swing": 0.55,
+ "gesture": "restrained",
+ "gesture_size": 0.75,
+ "seat_height": 0.48,
+ "aim_hands": 1,
+ "clips": {
+  "Aim": {
+   "finger_curl": 24,
+   "arm_out": 17
+  }
+ }
+}

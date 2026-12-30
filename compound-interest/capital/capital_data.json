@@ -1,0 +1,568 @@
+{
+ "name": "Highbalance",
+ "world": "Vaultmere",
+ "latitude_deg": 26.81,
+ "longitude_deg": 39.11,
+ "model": "capital.glb",
+ "units": "metres",
+ "tile_size_m": 28000.0,
+ "city_radius_m": 5200.0,
+ "highest_point_m": 437.1,
+ "layout": "grid",
+ "setting": "coast",
+ "axes": "glTF axes: +Y up, north is -Z, east is +X, origin at sea level in the city center. Put the origin on the planet's surface at the latitude and longitude above.",
+ "levels_of_detail": {
+  "LOD0": {
+   "triangles": 128009,
+   "use": "telescope and low orbit"
+  },
+  "LOD1": {
+   "triangles": 10850,
+   "use": "whole city in view"
+  },
+  "LOD2": {
+   "triangles": 2,
+   "use": "distant, flat picture"
+  },
+  "note": "All three sit in the file at once, on top of each other. Show exactly one of the nodes LOD0, LOD1 and LOD2."
+ },
+ "night_lights": {
+  "how": "Every material's emissive channel is the night layer. Multiply it by 0 in daylight and 1 at night, blending through dusk.",
+  "materials": [
+   "highbalance buildings",
+   "highbalance flat",
+   "highbalance ground",
+   "highbalance ground edge"
+  ],
+  "color_linear": [
+   1.0,
+   0.6299999952316284,
+   0.2199999988079071
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "The Balance",
+   "position": [
+    0.0,
+    77.7,
+    -0.0
+   ],
+   "lat": 26.81,
+   "lon": 39.11,
+   "radius_m": 330.0,
+   "height_m": 560.0,
+   "node": "LOD0_Landmark_the_balance",
+   "about": "Exchange of all Houses: a wide hall held up on a slim core, with two hanging courts of equal size"
+  },
+  {
+   "name": "First Vault",
+   "position": [
+    -2900.0,
+    204.4,
+    -1900.0
+   ],
+   "lat": 26.82657,
+   "lon": 39.08166,
+   "radius_m": 260.0,
+   "height_m": 210.0,
+   "node": "LOD0_Landmark_first_vault",
+   "about": "Four octagonal strongroom tiers, widest at the top, the oldest escrow vault"
+  },
+  {
+   "name": "Harbor Rate",
+   "position": [
+    4700.0,
+    9.5,
+    800.0
+   ],
+   "lat": 26.80302,
+   "lon": 39.15593,
+   "radius_m": 110.0,
+   "height_m": 330.0,
+   "node": "LOD0_Landmark_harbor_rate",
+   "about": "Light tower whose gold rings show the day's exchange rate to ships in the bay"
+  }
+ ],
+ "spaceport": {
+  "name": "Fairweight Field",
+  "position": [
+   1292.6,
+   162.8,
+   -5778.0
+  ],
+  "lat": 26.8604,
+  "lon": 39.12263,
+  "radius_m": 1200.0,
+  "pads": [
+   {
+    "name": "LandingPad_01",
+    "position": [
+     740.1,
+     167.8,
+     -5145.3
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 26.85488,
+    "lon": 39.11723
+   },
+   {
+    "name": "LandingPad_02",
+    "position": [
+     1068.8,
+     167.8,
+     -5215.1
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 26.85549,
+    "lon": 39.12044
+   },
+   {
+    "name": "LandingPad_03",
+    "position": [
+     1397.4,
+     167.8,
+     -5285.0
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 26.8561,
+    "lon": 39.12366
+   },
+   {
+    "name": "LandingPad_04",
+    "position": [
+     1726.1,
+     167.8,
+     -5354.9
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 26.85671,
+    "lon": 39.12687
+   },
+   {
+    "name": "LandingPad_05",
+    "position": [
+     2054.7,
+     167.8,
+     -5424.7
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 26.85732,
+    "lon": 39.13008
+   },
+   {
+    "name": "LandingPad_06",
+    "position": [
+     670.2,
+     167.8,
+     -5473.9
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 26.85774,
+    "lon": 39.11655
+   },
+   {
+    "name": "LandingPad_07",
+    "position": [
+     998.9,
+     167.8,
+     -5543.8
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 26.85835,
+    "lon": 39.11976
+   },
+   {
+    "name": "LandingPad_08",
+    "position": [
+     1327.6,
+     167.8,
+     -5613.7
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 26.85896,
+    "lon": 39.12297
+   },
+   {
+    "name": "LandingPad_09",
+    "position": [
+     1656.2,
+     167.8,
+     -5683.5
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 26.85957,
+    "lon": 39.12619
+   },
+   {
+    "name": "LandingPad_10",
+    "position": [
+     1984.9,
+     167.8,
+     -5753.4
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 26.86018,
+    "lon": 39.1294
+   },
+   {
+    "name": "LandingPad_11",
+    "position": [
+     600.4,
+     167.8,
+     -5802.6
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 26.86061,
+    "lon": 39.11587
+   },
+   {
+    "name": "LandingPad_12",
+    "position": [
+     929.0,
+     167.8,
+     -5872.5
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 26.86122,
+    "lon": 39.11908
+   },
+   {
+    "name": "LandingPad_13",
+    "position": [
+     1257.7,
+     167.8,
+     -5942.3
+    ],
+    "radius_m": 124.3,
+    "occupied": false,
+    "lat": 26.86183,
+    "lon": 39.12229
+   },
+   {
+    "name": "LandingPad_14",
+    "position": [
+     1586.4,
+     167.8,
+     -6012.2
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 26.86244,
+    "lon": 39.1255
+   },
+   {
+    "name": "LandingPad_15",
+    "position": [
+     1915.0,
+     167.8,
+     -6082.0
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 26.86305,
+    "lon": 39.12871
+   },
+   {
+    "name": "LandingPad_16",
+    "position": [
+     530.5,
+     167.8,
+     -6131.3
+    ],
+    "radius_m": 124.3,
+    "occupied": true,
+    "lat": 26.86348,
+    "lon": 39.11518
+   }
+  ]
+ },
+ "districts": [
+  {
+   "name": "The Scales",
+   "kind": "center",
+   "position": [
+    0.0,
+    77.7,
+    -0.0
+   ],
+   "lat": 26.81,
+   "lon": 39.11,
+   "blocks": 257
+  },
+  {
+   "name": "Arbiters' Row",
+   "kind": "civic",
+   "position": [
+    -1600.0,
+    13.4,
+    1800.0
+   ],
+   "lat": 26.7943,
+   "lon": 39.09436,
+   "blocks": 33
+  },
+  {
+   "name": "Bonded Quays",
+   "kind": "harbor",
+   "position": [
+    4000.0,
+    2.3,
+    -400.0
+   ],
+   "lat": 26.81349,
+   "lon": 39.14909,
+   "blocks": 19
+  },
+  {
+   "name": "Weighhouse Flats",
+   "kind": "industry",
+   "position": [
+    2600.0,
+    193.0,
+    -3400.0
+   ],
+   "lat": 26.83966,
+   "lon": 39.13541,
+   "blocks": 1
+  },
+  {
+   "name": "Vault Ward",
+   "kind": "civic",
+   "position": [
+    -2900.0,
+    204.4,
+    -1900.0
+   ],
+   "lat": 26.82657,
+   "lon": 39.08166,
+   "blocks": 51
+  },
+  {
+   "name": "House Gardens",
+   "kind": "garden",
+   "position": [
+    -3700.0,
+    32.1,
+    2600.0
+   ],
+   "lat": 26.78732,
+   "lon": 39.07384,
+   "blocks": 0
+  },
+  {
+   "name": "Copperline",
+   "kind": "homes",
+   "position": [
+    200.0,
+    132.3,
+    -3700.0
+   ],
+   "lat": 26.84227,
+   "lon": 39.11195,
+   "blocks": 1
+  },
+  {
+   "name": "Long Promise",
+   "kind": "homes",
+   "position": [
+    600.0,
+    54.3,
+    3900.0
+   ],
+   "lat": 26.77598,
+   "lon": 39.11586,
+   "blocks": 6
+  }
+ ],
+ "parks": [
+  {
+   "name": "Ledger Green",
+   "position": [
+    -1100.0,
+    141.4,
+    -1100.0
+   ],
+   "lat": 26.81959,
+   "lon": 39.09925,
+   "size_m": [
+    1100.0,
+    550.0
+   ]
+  },
+  {
+   "name": "House Gardens",
+   "position": [
+    -3900.0,
+    46.3,
+    2400.0
+   ],
+   "lat": 26.78907,
+   "lon": 39.07189,
+   "size_m": [
+    1200.0,
+    1000.0
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "name": "Town 1",
+   "position": [
+    160.8,
+    142.0,
+    -3349.7
+   ],
+   "lat": 26.83922,
+   "lon": 39.11157,
+   "radius_m": 533
+  },
+  {
+   "name": "Town 2",
+   "position": [
+    788.0,
+    256.7,
+    6800.4
+   ],
+   "lat": 26.75069,
+   "lon": 39.1177,
+   "radius_m": 397
+  },
+  {
+   "name": "Town 3",
+   "position": [
+    -7975.8,
+    10.1,
+    -7463.1
+   ],
+   "lat": 26.8751,
+   "lon": 39.03206,
+   "radius_m": 376
+  },
+  {
+   "name": "Town 4",
+   "position": [
+    -2742.0,
+    167.3,
+    6669.6
+   ],
+   "lat": 26.75183,
+   "lon": 39.0832,
+   "radius_m": 460
+  },
+  {
+   "name": "Town 5",
+   "position": [
+    -3884.3,
+    289.3,
+    -3219.6
+   ],
+   "lat": 26.83808,
+   "lon": 39.07204,
+   "radius_m": 414
+  },
+  {
+   "name": "Town 6",
+   "position": [
+    1738.7,
+    37.5,
+    2977.3
+   ],
+   "lat": 26.78403,
+   "lon": 39.12699,
+   "radius_m": 575
+  },
+  {
+   "name": "Town 7",
+   "position": [
+    -1491.0,
+    52.8,
+    3409.3
+   ],
+   "lat": 26.78026,
+   "lon": 39.09543,
+   "radius_m": 405
+  },
+  {
+   "name": "Town 8",
+   "position": [
+    6459.6,
+    21.3,
+    -8648.0
+   ],
+   "lat": 26.88543,
+   "lon": 39.17313,
+   "radius_m": 305
+  },
+  {
+   "name": "Town 9",
+   "position": [
+    -7914.0,
+    153.6,
+    6786.3
+   ],
+   "lat": 26.75081,
+   "lon": 39.03266,
+   "radius_m": 474
+  }
+ ],
+ "bridges": [
+  {
+   "name": "Bridge_01",
+   "position": [
+    -1200.5,
+    24.5,
+    1942.3
+   ],
+   "length_m": 343
+  },
+  {
+   "name": "Bridge_02",
+   "position": [
+    -4117.4,
+    29.8,
+    3540.3
+   ],
+   "length_m": 468
+  },
+  {
+   "name": "Bridge_03",
+   "position": [
+    -1463.5,
+    23.0,
+    2067.0
+   ],
+   "length_m": 324
+  },
+  {
+   "name": "Bridge_04",
+   "position": [
+    3931.3,
+    45.6,
+    669.2
+   ],
+   "length_m": 1339
+  },
+  {
+   "name": "Bridge_05",
+   "position": [
+    1988.1,
+    23.2,
+    1417.1
+   ],
+   "length_m": 330
+  }
+ ]
+}

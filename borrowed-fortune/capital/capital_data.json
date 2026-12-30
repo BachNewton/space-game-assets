@@ -1,0 +1,607 @@
+{
+ "name": "Tidefall",
+ "world": "Slackwater",
+ "latitude_deg": 12.04,
+ "longitude_deg": -34.54,
+ "model": "capital.glb",
+ "units": "metres",
+ "tile_size_m": 28000.0,
+ "city_radius_m": 5200.0,
+ "highest_point_m": 311.3,
+ "layout": "crescent",
+ "setting": "coast",
+ "axes": "glTF axes: +Y up, north is -Z, east is +X, origin at sea level in the city center. Put the origin on the planet's surface at the latitude and longitude above.",
+ "levels_of_detail": {
+  "LOD0": {
+   "triangles": 375087,
+   "use": "telescope and low orbit"
+  },
+  "LOD1": {
+   "triangles": 22068,
+   "use": "whole city in view"
+  },
+  "LOD2": {
+   "triangles": 2,
+   "use": "distant, flat picture"
+  },
+  "note": "All three sit in the file at once, on top of each other. Show exactly one of the nodes LOD0, LOD1 and LOD2."
+ },
+ "night_lights": {
+  "how": "Every material's emissive channel is the night layer. Multiply it by 0 in daylight and 1 at night, blending through dusk.",
+  "materials": [
+   "tidefall buildings",
+   "tidefall flat",
+   "tidefall ground",
+   "tidefall ground edge"
+  ],
+  "color_linear": [
+   1.0,
+   0.6000000238418579,
+   0.27000001072883606
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "The Tide Gate",
+   "position": [
+    1900.0,
+    10.0,
+    -200.0
+   ],
+   "lat": 12.04301,
+   "lon": -34.51078,
+   "radius_m": 420.0,
+   "height_m": 760.0,
+   "node": "LOD0_Landmark_the_tide_gate",
+   "about": "A dead ship's field hoop, stood on edge in the bay. Everything that comes home sails through it."
+  },
+  {
+   "name": "First Aground",
+   "position": [
+    -1300.0,
+    116.0,
+    -1700.0
+   ],
+   "lat": 12.06557,
+   "lon": -34.56,
+   "radius_m": 330.0,
+   "height_m": 330.0,
+   "node": "LOD0_Landmark_first_aground",
+   "about": "The hull that brought the first families down. It never flew again, so they built the city round it."
+  },
+  {
+   "name": "The Tally House",
+   "position": [
+    -1500.0,
+    40.1,
+    1000.0
+   ],
+   "lat": 12.02496,
+   "lon": -34.56307,
+   "radius_m": 190.0,
+   "height_m": 470.0,
+   "node": "LOD0_Landmark_the_tally_house",
+   "about": "Debts, favours and finds are written here, and read aloud at every high tide."
+  }
+ ],
+ "spaceport": {
+  "name": "No Questions Field",
+  "position": [
+   -5027.2,
+   25.6,
+   -3038.6
+  ],
+  "lat": 12.08571,
+  "lon": -34.61732,
+  "radius_m": 1300.0,
+  "pads": [
+   {
+    "name": "LandingPad_01",
+    "position": [
+     -5174.7,
+     30.6,
+     -2110.6
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.07175,
+    "lon": -34.61959
+   },
+   {
+    "name": "LandingPad_02",
+    "position": [
+     -5723.5,
+     30.6,
+     -2407.6
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.07622,
+    "lon": -34.62803
+   },
+   {
+    "name": "LandingPad_03",
+    "position": [
+     -5090.3,
+     30.6,
+     -2266.5
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.07409,
+    "lon": -34.6183
+   },
+   {
+    "name": "LandingPad_04",
+    "position": [
+     -5639.1,
+     30.6,
+     -2563.5
+    ],
+    "radius_m": 70.9,
+    "occupied": false,
+    "lat": 12.07856,
+    "lon": -34.62674
+   },
+   {
+    "name": "LandingPad_05",
+    "position": [
+     -5005.9,
+     30.6,
+     -2422.4
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.07644,
+    "lon": -34.617
+   },
+   {
+    "name": "LandingPad_06",
+    "position": [
+     -5554.7,
+     30.6,
+     -2719.4
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.08091,
+    "lon": -34.62544
+   },
+   {
+    "name": "LandingPad_07",
+    "position": [
+     -4921.5,
+     30.6,
+     -2578.3
+    ],
+    "radius_m": 70.9,
+    "occupied": false,
+    "lat": 12.07878,
+    "lon": -34.6157
+   },
+   {
+    "name": "LandingPad_08",
+    "position": [
+     -5470.3,
+     30.6,
+     -2875.3
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.08325,
+    "lon": -34.62414
+   },
+   {
+    "name": "LandingPad_09",
+    "position": [
+     -4837.2,
+     30.6,
+     -2734.2
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.08113,
+    "lon": -34.6144
+   },
+   {
+    "name": "LandingPad_10",
+    "position": [
+     -5385.9,
+     30.6,
+     -3031.2
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.0856,
+    "lon": -34.62284
+   },
+   {
+    "name": "LandingPad_11",
+    "position": [
+     -4752.8,
+     30.6,
+     -2890.1
+    ],
+    "radius_m": 70.9,
+    "occupied": false,
+    "lat": 12.08348,
+    "lon": -34.6131
+   },
+   {
+    "name": "LandingPad_12",
+    "position": [
+     -5301.5,
+     30.6,
+     -3187.1
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.08794,
+    "lon": -34.62154
+   },
+   {
+    "name": "LandingPad_13",
+    "position": [
+     -4668.4,
+     30.6,
+     -3046.0
+    ],
+    "radius_m": 70.9,
+    "occupied": false,
+    "lat": 12.08582,
+    "lon": -34.61181
+   },
+   {
+    "name": "LandingPad_14",
+    "position": [
+     -5217.2,
+     30.6,
+     -3343.0
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.09029,
+    "lon": -34.62025
+   },
+   {
+    "name": "LandingPad_15",
+    "position": [
+     -4584.0,
+     30.6,
+     -3201.9
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.08817,
+    "lon": -34.61051
+   },
+   {
+    "name": "LandingPad_16",
+    "position": [
+     -5132.8,
+     30.6,
+     -3498.9
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.09263,
+    "lon": -34.61895
+   },
+   {
+    "name": "LandingPad_17",
+    "position": [
+     -4499.6,
+     30.6,
+     -3357.8
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.09051,
+    "lon": -34.60921
+   },
+   {
+    "name": "LandingPad_18",
+    "position": [
+     -5048.4,
+     30.6,
+     -3654.8
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.09498,
+    "lon": -34.61765
+   },
+   {
+    "name": "LandingPad_19",
+    "position": [
+     -4415.2,
+     30.6,
+     -3513.7
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.09286,
+    "lon": -34.60791
+   },
+   {
+    "name": "LandingPad_20",
+    "position": [
+     -4964.0,
+     30.6,
+     -3810.7
+    ],
+    "radius_m": 70.9,
+    "occupied": false,
+    "lat": 12.09732,
+    "lon": -34.61635
+   },
+   {
+    "name": "LandingPad_21",
+    "position": [
+     -4330.9,
+     30.6,
+     -3669.6
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.0952,
+    "lon": -34.60661
+   },
+   {
+    "name": "LandingPad_22",
+    "position": [
+     -4879.6,
+     30.6,
+     -3966.6
+    ],
+    "radius_m": 70.9,
+    "occupied": true,
+    "lat": 12.09967,
+    "lon": -34.61506
+   }
+  ]
+ },
+ "districts": [
+  {
+   "name": "Hull Row",
+   "kind": "center",
+   "position": [
+    -1600.0,
+    78.1,
+    -400.0
+   ],
+   "lat": 12.04602,
+   "lon": -34.56461,
+   "blocks": 373
+  },
+  {
+   "name": "Slipways",
+   "kind": "harbor",
+   "position": [
+    400.0,
+    51.7,
+    -2900.0
+   ],
+   "lat": 12.08362,
+   "lon": -34.53385,
+   "blocks": 492
+  },
+  {
+   "name": "Breakers' Yard",
+   "kind": "industry",
+   "position": [
+    600.0,
+    48.3,
+    3600.0
+   ],
+   "lat": 11.98585,
+   "lon": -34.53077,
+   "blocks": 311
+  },
+  {
+   "name": "Lantern Steps",
+   "kind": "homes",
+   "position": [
+    -3800.0,
+    49.4,
+    -1800.0
+   ],
+   "lat": 12.06708,
+   "lon": -34.59845,
+   "blocks": 483
+  },
+  {
+   "name": "Softfield",
+   "kind": "garden",
+   "position": [
+    -3600.0,
+    23.2,
+    2200.0
+   ],
+   "lat": 12.00691,
+   "lon": -34.59537,
+   "blocks": 606
+  }
+ ],
+ "parks": [],
+ "towns": [
+  {
+   "name": "Town 1",
+   "position": [
+    -9152.4,
+    30.5,
+    -5450.6
+   ],
+   "lat": 12.12199,
+   "lon": -34.68078,
+   "radius_m": 621
+  },
+  {
+   "name": "Town 2",
+   "position": [
+    -2004.1,
+    76.9,
+    -8006.6
+   ],
+   "lat": 12.16044,
+   "lon": -34.57083,
+   "radius_m": 583
+  },
+  {
+   "name": "Town 3",
+   "position": [
+    1019.4,
+    137.2,
+    7976.9
+   ],
+   "lat": 11.92,
+   "lon": -34.52432,
+   "radius_m": 618
+  },
+  {
+   "name": "Town 4",
+   "position": [
+    -9585.4,
+    65.8,
+    -8197.3
+   ],
+   "lat": 12.16331,
+   "lon": -34.68744,
+   "radius_m": 456
+  },
+  {
+   "name": "Town 5",
+   "position": [
+    -2103.7,
+    25.7,
+    8409.2
+   ],
+   "lat": 11.9135,
+   "lon": -34.57236,
+   "radius_m": 523
+  },
+  {
+   "name": "Town 6",
+   "position": [
+    8737.9,
+    14.9,
+    6132.3
+   ],
+   "lat": 11.94775,
+   "lon": -34.4056,
+   "radius_m": 491
+  },
+  {
+   "name": "Town 7",
+   "position": [
+    -8102.8,
+    84.1,
+    9305.3
+   ],
+   "lat": 11.90002,
+   "lon": -34.66463,
+   "radius_m": 645
+  }
+ ],
+ "bridges": [
+  {
+   "name": "Bridge_01",
+   "position": [
+    842.7,
+    46.7,
+    -260.4
+   ],
+   "length_m": 1098
+  },
+  {
+   "name": "Bridge_02",
+   "position": [
+    -2924.8,
+    27.1,
+    1802.3
+   ],
+   "length_m": 403
+  },
+  {
+   "name": "Bridge_03",
+   "position": [
+    683.2,
+    17.8,
+    1235.6
+   ],
+   "length_m": 234
+  },
+  {
+   "name": "Bridge_04",
+   "position": [
+    -12.2,
+    18.1,
+    1522.8
+   ],
+   "length_m": 235
+  },
+  {
+   "name": "Bridge_05",
+   "position": [
+    -737.5,
+    18.1,
+    1744.4
+   ],
+   "length_m": 236
+  },
+  {
+   "name": "Bridge_06",
+   "position": [
+    -1499.8,
+    17.3,
+    1872.3
+   ],
+   "length_m": 220
+  },
+  {
+   "name": "Bridge_07",
+   "position": [
+    -2301.3,
+    16.0,
+    1874.1
+   ],
+   "length_m": 199
+  },
+  {
+   "name": "Bridge_08",
+   "position": [
+    -3917.2,
+    17.8,
+    1692.8
+   ],
+   "length_m": 236
+  },
+  {
+   "name": "Bridge_09",
+   "position": [
+    -4702.7,
+    17.2,
+    1618.7
+   ],
+   "length_m": 218
+  },
+  {
+   "name": "Bridge_10",
+   "position": [
+    -5464.6,
+    17.5,
+    1633.5
+   ],
+   "length_m": 219
+  },
+  {
+   "name": "Bridge_11",
+   "position": [
+    -6193.6,
+    16.3,
+    1813.7
+   ],
+   "length_m": 199
+  }
+ ]
+}

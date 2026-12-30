@@ -1,0 +1,93 @@
+{
+ "tan": {
+  "face_picture": "officer_plum_tones/tan.png",
+  "skin_linear": [
+   0.47,
+   0.25,
+   0.14
+  ],
+  "hair_linear": [
+   0.36,
+   0.35,
+   0.34
+  ]
+ },
+ "fair": {
+  "face_picture": "officer_plum_tones/fair.png",
+  "skin_linear": [
+   0.68,
+   0.39,
+   0.27
+  ],
+  "hair_linear": [
+   0.36,
+   0.35,
+   0.34
+  ]
+ },
+ "rose": {
+  "face_picture": "officer_plum_tones/rose.png",
+  "skin_linear": [
+   0.66,
+   0.37,
+   0.27
+  ],
+  "hair_linear": [
+   0.36,
+   0.35,
+   0.34
+  ]
+ },
+ "olive": {
+  "face_picture": "officer_plum_tones/olive.png",
+  "skin_linear": [
+   0.5,
+   0.31,
+   0.17
+  ],
+  "hair_linear": [
+   0.36,
+   0.35,
+   0.34
+  ]
+ },
+ "brown": {
+  "face_picture": "officer_plum_tones/brown.png",
+  "skin_linear": [
+   0.24,
+   0.115,
+   0.06
+  ],
+  "hair_linear": [
+   0.36,
+   0.35,
+   0.34
+  ]
+ },
+ "deep": {
+  "face_picture": "officer_plum_tones/deep.png",
+  "skin_linear": [
+   0.085,
+   0.04,
+   0.024
+  ],
+  "hair_linear": [
+   0.36,
+   0.35,
+   0.34
+  ]
+ },
+ "silver_elder": {
+  "face_picture": "officer_plum_tones/silver_elder.png",
+  "skin_linear": [
+   0.6,
+   0.36,
+   0.25
+  ],
+  "hair_linear": [
+   0.36,
+   0.35,
+   0.34
+  ]
+ }
+}

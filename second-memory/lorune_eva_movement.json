@@ -1,0 +1,42 @@
+{
+ "stride": 0.95,
+ "cadence": 0.8,
+ "run_stride": 0.85,
+ "run_cadence": 0.85,
+ "bounce": 0.7,
+ "sway": 1.0,
+ "arm_swing": 0.35,
+ "arm_out": 24,
+ "elbow": 20,
+ "stoop": 3,
+ "stance_width": 1.25,
+ "energy": 0.7,
+ "gesture": "precise",
+ "gesture_size": 1.0,
+ "toe_out": 8,
+ "finger_curl": 12,
+ "clips": {
+  "Run": {
+   "arm_out": 32
+  },
+  "Talk": {
+   "arm_out": 24,
+   "gesture": "open",
+   "gesture_size": 0.7
+  },
+  "Fall": {
+   "arm_out": 40
+  },
+  "Hit": {
+   "arm_out": 28
+  }
+ },
+ "fingers": {
+  "fingers_L": 1.25,
+  "fingertips_L": 1.2,
+  "thumb_L": 0.8,
+  "fingers_R": 1.25,
+  "fingertips_R": 1.2,
+  "thumb_R": 0.8
+ }
+}

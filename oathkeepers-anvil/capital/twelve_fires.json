@@ -1,0 +1,272 @@
+{
+  "name": "Twelve Fires",
+  "seed": 1212,
+  "setting": "volcanic",
+  "layout": "radial",
+  "spokes": 12,
+  "tile_km": 28,
+  "radius_km": 5.2,
+  "edge": "soft",
+  "centers": [
+    {
+      "name": "Oathground",
+      "at": [
+        0,
+        0
+      ],
+      "radius_km": 3.9,
+      "height": 1.0
+    },
+    {
+      "name": "Hammerside",
+      "at": [
+        5.6,
+        -3.6
+      ],
+      "radius_km": 1.3,
+      "height": 0.6
+    }
+  ],
+  "districts": [
+    {
+      "name": "Oathground",
+      "at": [
+        0,
+        0
+      ],
+      "kind": "civic"
+    },
+    {
+      "name": "Hammerside",
+      "at": [
+        5.2,
+        -3.4
+      ],
+      "kind": "industry"
+    },
+    {
+      "name": "Bellows Row",
+      "at": [
+        -3.4,
+        -2.8
+      ],
+      "kind": "industry"
+    },
+    {
+      "name": "Hearthholds North",
+      "at": [
+        0.4,
+        3.6
+      ],
+      "kind": "homes"
+    },
+    {
+      "name": "Hearthholds West",
+      "at": [
+        -3.6,
+        1.2
+      ],
+      "kind": "homes"
+    },
+    {
+      "name": "Warm Terraces",
+      "at": [
+        3.4,
+        2.4
+      ],
+      "kind": "garden"
+    }
+  ],
+  "towns": 9,
+  "farmsteads": 360,
+  "terrain": {
+    "relief_m": 620,
+    "calm": 0.9,
+    "growth": 0.3,
+    "wet": 0.25,
+    "lava_flows": 3,
+    "volcano_at": [
+      -10.5,
+      8.5
+    ],
+    "farm": {
+      "share": 0.25,
+      "style": "fields"
+    }
+  },
+  "height_m": [
+    16,
+    150
+  ],
+  "profile": "peak",
+  "height_variety": 0.3,
+  "density": 0.86,
+  "buildings": {
+    "high": {
+      "slabs": 2,
+      "prisms": 2,
+      "halls": 1
+    },
+    "mid": {
+      "courtyards": 3,
+      "slabs": 2,
+      "halls": 1
+    },
+    "low": {
+      "courtyards": 3,
+      "houses": 2,
+      "halls": 1
+    },
+    "industry": {
+      "halls": 3,
+      "vents": 2
+    }
+  },
+  "roads": {
+    "style": "avenues",
+    "exits": 6,
+    "avenue_m": 58,
+    "highway_m": 44
+  },
+  "parks": {
+    "share": 0.1
+  },
+  "harbor": false,
+  "spaceport": {
+    "name": "The Slipway",
+    "style": "pits",
+    "radius_km": 1.2,
+    "pads": 12,
+    "busy": 0.7
+  },
+  "ships": "slab",
+  "palette": {
+    "walls": [
+      [
+        0.1,
+        0.085,
+        0.078
+      ],
+      [
+        0.16,
+        0.125,
+        0.105
+      ],
+      [
+        0.24,
+        0.19,
+        0.155
+      ]
+    ],
+    "roofs": [
+      [
+        0.13,
+        0.018,
+        0.015
+      ],
+      [
+        0.06,
+        0.054,
+        0.052
+      ],
+      [
+        0.135,
+        0.092,
+        0.062
+      ]
+    ],
+    "accent": [
+      0.62,
+      0.36,
+      0.12
+    ],
+    "street": [
+      0.055,
+      0.05,
+      0.048
+    ],
+    "paved": [
+      0.17,
+      0.135,
+      0.115
+    ],
+    "ship": [
+      0.13,
+      0.11,
+      0.1
+    ],
+    "glow": [
+      1.0,
+      0.12,
+      0.01
+    ],
+    "window": [
+      1.0,
+      0.55,
+      0.22
+    ]
+  },
+  "lights": {
+    "color": [
+      1.0,
+      0.42,
+      0.12
+    ],
+    "second": [
+      1.0,
+      0.13,
+      0.02
+    ],
+    "pattern": "avenues",
+    "strength": 1.0,
+    "lit_windows": 0.4
+  },
+  "landmarks": [
+    {
+      "name": "The Twelve Fires",
+      "at": [
+        0,
+        0
+      ],
+      "radius_m": 620,
+      "height_m": 330,
+      "shape": "custom",
+      "note": "Twelve open furnaces ring the oath ground, one for each founding hearth. None has gone out."
+    },
+    {
+      "name": "The First Door",
+      "at": [
+        0,
+        -4.6
+      ],
+      "radius_m": 190,
+      "height_m": 210,
+      "shape": "arch",
+      "angle_deg": 0,
+      "note": "The gate of the first hold. Crews walk out through it, strongest first."
+    }
+  ],
+  "sun_color": [
+    1.0,
+    0.87,
+    0.72
+  ],
+  "views": {
+    "landmark": {
+      "target": [
+        0,
+        0
+      ],
+      "width_km": 2.4,
+      "elevation": 32
+    },
+    "telescope": {
+      "target": [
+        0,
+        0
+      ],
+      "width_km": 6.0,
+      "elevation": 48
+    }
+  }
+}

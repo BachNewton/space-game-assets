@@ -1,0 +1,54 @@
+{
+ "brick": {
+  "face_picture": "pellin_resident_tones/brick.png",
+  "skin_linear": [
+   0.4,
+   0.13,
+   0.08
+  ],
+  "hair_linear": [
+   0.78,
+   0.68,
+   0.5
+  ]
+ },
+ "peach": {
+  "face_picture": "pellin_resident_tones/peach.png",
+  "skin_linear": [
+   0.68,
+   0.32,
+   0.2
+  ],
+  "hair_linear": [
+   0.55,
+   0.26,
+   0.1
+  ]
+ },
+ "cocoa": {
+  "face_picture": "pellin_resident_tones/cocoa.png",
+  "skin_linear": [
+   0.17,
+   0.065,
+   0.04
+  ],
+  "hair_linear": [
+   0.8,
+   0.72,
+   0.58
+  ]
+ },
+ "plum": {
+  "face_picture": "pellin_resident_tones/plum.png",
+  "skin_linear": [
+   0.27,
+   0.085,
+   0.11
+  ],
+  "hair_linear": [
+   0.7,
+   0.6,
+   0.5
+  ]
+ }
+}

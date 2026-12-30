@@ -1,0 +1,16 @@
+{
+  "stride": 0.95,
+  "cadence": 0.97,
+  "sway": 1.1,
+  "hip_turn": 1.05,
+  "arm_swing": 0.9,
+  "head_pitch": 3,
+  "hem_fix": 0.9,
+  "energy": 0.95,
+  "gesture": "open",
+  "gesture_size": 0.95,
+  "seat_height": 0.40,
+  "console_seated": true,
+  "console_height": 0.78,
+  "clips": {"Run": {"stoop": 4, "arm_swing": 1.0}}
+}

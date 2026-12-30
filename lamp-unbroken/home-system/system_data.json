@@ -1,0 +1,357 @@
+{
+ "system": "Kindling",
+ "star": {
+  "name": "Kindling",
+  "mass_kg": 1.82988e+30,
+  "radius_km": 650807.0745165552,
+  "luminosity_sun": 0.7163929600000001,
+  "temperature_k": 5490.337206302386,
+  "class": "G",
+  "habitable_zone_au": [
+   0.80408,
+   1.413488
+  ],
+  "lifetime_gyr": 12.84211391468727,
+  "model": "bodies/kindling.glb"
+ },
+ "planets": [
+  {
+   "name": "Soot",
+   "kind": "rock",
+   "orbits": "Kindling",
+   "mass_kg": 3.5832e+23,
+   "radius_km": 2739.3844122769287,
+   "gravity_g": 0.3245342223199208,
+   "density_kg_m3": 4161.806525412274,
+   "escape_velocity_km_s": 4.180064894674174,
+   "mean_temperature_c": 176.8230718320084,
+   "orbit": {
+    "semi_major_axis_km": 43384000.0,
+    "eccentricity": 0.09,
+    "inclination_deg": 1.48,
+    "ascending_node_deg": 271.3,
+    "periapsis_deg": 167.5,
+    "mean_anomaly_deg": 37.3,
+    "period_days": 59.46426621732605
+   },
+   "tidally_locked": true,
+   "day_hours": 1427.1423892158252,
+   "axial_tilt_deg": 1,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/soot.glb"
+  },
+  {
+   "name": "Potter",
+   "kind": "desert",
+   "orbits": "Kindling",
+   "mass_kg": 3.2846000000000003e+24,
+   "radius_km": 5324.960761881905,
+   "gravity_g": 0.7873087457623338,
+   "density_kg_m3": 5194.012981305038,
+   "escape_velocity_km_s": 9.077307084777923,
+   "mean_temperature_c": 98.59141001003667,
+   "orbit": {
+    "semi_major_axis_km": 82280000.0,
+    "eccentricity": 0.01,
+    "inclination_deg": 1.93,
+    "ascending_node_deg": 115.5,
+    "periapsis_deg": 72.1,
+    "mean_anomaly_deg": 308.8,
+    "period_days": 155.31119248529927
+   },
+   "tidally_locked": false,
+   "day_hours": 74,
+   "axial_tilt_deg": 6,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/potter.glb"
+  },
+  {
+   "name": "Mendhome",
+   "kind": "living",
+   "orbits": "Kindling",
+   "mass_kg": 5.25536e+24,
+   "radius_km": 6131.297746374673,
+   "gravity_g": 0.9501519606468252,
+   "density_kg_m3": 5443.961296898221,
+   "escape_velocity_km_s": 10.700375585446036,
+   "mean_temperature_c": 13.112635362895162,
+   "orbit": {
+    "semi_major_axis_km": 130152000.0,
+    "eccentricity": 0.02,
+    "inclination_deg": 1.03,
+    "ascending_node_deg": 64.5,
+    "periapsis_deg": 270.2,
+    "mean_anomaly_deg": 285.5,
+    "period_days": 308.98497752435424
+   },
+   "tidally_locked": false,
+   "day_hours": 27.4,
+   "axial_tilt_deg": 23,
+   "rings": {
+    "inner": 1.55,
+    "outer": 2.35,
+    "opacity": 0.95,
+    "color": [
+     1.7,
+     1.52,
+     1.25
+    ]
+   },
+   "moons": [
+    {
+     "name": "Keepsake",
+     "kind": "rock",
+     "orbits": "Mendhome",
+     "mass_kg": 2.0902000000000003e+22,
+     "radius_km": 1167.9601316805538,
+     "gravity_g": 0.10414231266814439,
+     "density_kg_m3": 3132.373680615376,
+     "escape_velocity_km_s": 1.5461581074369815,
+     "mean_temperature_c": -13.357925849707158,
+     "orbit": {
+      "semi_major_axis_km": 310000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 1.11,
+      "ascending_node_deg": 295.8,
+      "periapsis_deg": 219.9,
+      "mean_anomaly_deg": 156.1,
+      "period_days": 21.152046328429297
+     },
+     "tidally_locked": true,
+     "day_hours": 507.64911188230315,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/keepsake.glb"
+    }
+   ],
+   "model": "bodies/mendhome.glb"
+  },
+  {
+   "name": "Thole",
+   "kind": "rock",
+   "orbits": "Kindling",
+   "mass_kg": 1.0152400000000001e+24,
+   "radius_km": 3744.055531193091,
+   "gravity_g": 0.4922430222531833,
+   "density_kg_m3": 4618.613853699732,
+   "escape_velocity_km_s": 6.018485367900923,
+   "mean_temperature_c": -78.51556688542294,
+   "orbit": {
+    "semi_major_axis_km": 231880000.0,
+    "eccentricity": 0.05,
+    "inclination_deg": 0.62,
+    "ascending_node_deg": 257.2,
+    "periapsis_deg": 324.8,
+    "mean_anomaly_deg": 69.7,
+    "period_days": 734.7786631305437
+   },
+   "tidally_locked": false,
+   "day_hours": 29,
+   "axial_tilt_deg": 17,
+   "rings": null,
+   "moons": [],
+   "model": "bodies/thole.glb"
+  },
+  {
+   "name": "Old Shelter",
+   "kind": "gas",
+   "orbits": "Kindling",
+   "mass_kg": 8.958e+26,
+   "radius_km": 67496.84874291377,
+   "gravity_g": 1.336409255761302,
+   "density_kg_m3": 695.5531863788106,
+   "escape_velocity_km_s": 42.10539733446169,
+   "mean_temperature_c": -159.09690306109349,
+   "orbit": {
+    "semi_major_axis_km": 613360000.0,
+    "eccentricity": 0.03,
+    "inclination_deg": 1.22,
+    "ascending_node_deg": 22.1,
+    "periapsis_deg": 198.4,
+    "mean_anomaly_deg": 40.5,
+    "period_days": 3160.302236857213
+   },
+   "tidally_locked": false,
+   "day_hours": 12.5,
+   "axial_tilt_deg": 9,
+   "rings": null,
+   "moons": [
+    {
+     "name": "Bellows",
+     "kind": "lava",
+     "orbits": "Old Shelter",
+     "mass_kg": 6.5692e+22,
+     "radius_km": 1646.7414249678366,
+     "gravity_g": 0.1646482329340246,
+     "density_kg_m3": 3512.416675086666,
+     "escape_velocity_km_s": 2.3084343407175263,
+     "mean_temperature_c": -149.90147631220836,
+     "orbit": {
+      "semi_major_axis_km": 360000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 1.51,
+      "ascending_node_deg": 343.5,
+      "periapsis_deg": 340.2,
+      "mean_anomaly_deg": 259.5,
+      "period_days": 2.03144619127192
+     },
+     "tidally_locked": true,
+     "day_hours": 48.75470859052608,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/bellows.glb"
+    },
+    {
+     "name": "Long Wait",
+     "kind": "ice",
+     "orbits": "Old Shelter",
+     "mass_kg": 1.1346800000000001e+23,
+     "radius_km": 2289.3684457949516,
+     "gravity_g": 0.1471422612055373,
+     "density_kg_m3": 2257.855270134865,
+     "escape_velocity_km_s": 2.5730773580217843,
+     "mean_temperature_c": -169.5107582456235,
+     "orbit": {
+      "semi_major_axis_km": 720000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 1.46,
+      "ascending_node_deg": 250.9,
+      "periapsis_deg": 197.6,
+      "mean_anomaly_deg": 104.8,
+      "period_days": 5.745644305951989
+     },
+     "tidally_locked": true,
+     "day_hours": 137.8954633428477,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/long_wait.glb"
+    },
+    {
+     "name": "Borrowed Room",
+     "kind": "rock",
+     "orbits": "Old Shelter",
+     "mass_kg": 9.5552e+22,
+     "radius_km": 1842.6531752900307,
+     "gravity_g": 0.1912704999580074,
+     "density_kg_m3": 3646.5213447963206,
+     "escape_velocity_km_s": 2.6319163405800765,
+     "mean_temperature_c": -153.47771174900402,
+     "orbit": {
+      "semi_major_axis_km": 1450000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 0.85,
+      "ascending_node_deg": 324.9,
+      "periapsis_deg": 358.0,
+      "mean_anomaly_deg": 306.4,
+      "period_days": 16.420876615931075
+     },
+     "tidally_locked": true,
+     "day_hours": 394.10103878234577,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/borrowed_room.glb"
+    }
+   ],
+   "model": "bodies/old_shelter.glb"
+  },
+  {
+   "name": "Far Door",
+   "kind": "icegiant",
+   "orbits": "Kindling",
+   "mass_kg": 8.3608e+25,
+   "radius_km": 24170.571698799034,
+   "gravity_g": 0.9726786880266562,
+   "density_kg_m3": 1413.6986537391545,
+   "escape_velocity_km_s": 21.49584122141127,
+   "mean_temperature_c": -198.28574639915684,
+   "orbit": {
+    "semi_major_axis_km": 1466080000.0,
+    "eccentricity": 0.02,
+    "inclination_deg": 1.34,
+    "ascending_node_deg": 163.0,
+    "periapsis_deg": 233.5,
+    "mean_anomaly_deg": 311.4,
+    "period_days": 11681.222652962713
+   },
+   "tidally_locked": false,
+   "day_hours": 16,
+   "axial_tilt_deg": 31,
+   "rings": null,
+   "moons": [
+    {
+     "name": "Doorstep",
+     "kind": "ice",
+     "orbits": "Far Door",
+     "mass_kg": 8.3608e+21,
+     "radius_km": 1046.955018721236,
+     "gravity_g": 0.05184265080449237,
+     "density_kg_m3": 1739.5364904359765,
+     "escape_velocity_km_s": 1.0328420127917506,
+     "mean_temperature_c": -206.11476789211343,
+     "orbit": {
+      "semi_major_axis_km": 290000.0,
+      "eccentricity": 0.01,
+      "inclination_deg": 1.88,
+      "ascending_node_deg": 347.9,
+      "periapsis_deg": 5.7,
+      "mean_anomaly_deg": 226.8,
+      "period_days": 4.80755642971543
+     },
+     "tidally_locked": true,
+     "day_hours": 115.38135431317032,
+     "axial_tilt_deg": 0,
+     "rings": null,
+     "moons": [],
+     "model": "bodies/doorstep.glb"
+    }
+   ],
+   "model": "bodies/far_door.glb"
+  }
+ ],
+ "home": "Mendhome",
+ "how_to_use": "Distances in km, angles in degrees, times in days. Inclinations of planets are to the system plane, of moons to the planet's equator. Mean anomaly is at time zero and grows by 360 degrees every period. Scale sizes and distances separately if travel needs to feel shorter.",
+ "orbit_drift": 0.002134635007705832,
+ "cities": [
+  {
+   "name": "Tableside",
+   "capital": true,
+   "relative_size": 1.35,
+   "lat": 29.09,
+   "lon": 31.73
+  },
+  {
+   "name": "City 001",
+   "capital": false,
+   "relative_size": 0.553,
+   "lat": 13.27,
+   "lon": 16.96
+  },
+  {
+   "name": "City 002",
+   "capital": false,
+   "relative_size": 0.452,
+   "lat": 8.88,
+   "lon": -35.6
+  },
+  {
+   "name": "City 003",
+   "capital": false,
+   "relative_size": 0.388,
+   "lat": 4.48,
+   "lon": -165.15
+  },
+  {
+   "name": "City 004",
+   "capital": false,
+   "relative_size": 0.344,
+   "lat": -57.39,
+   "lon": -170.07
+  }
+ ]
+}

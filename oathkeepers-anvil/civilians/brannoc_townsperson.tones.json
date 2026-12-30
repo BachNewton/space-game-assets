@@ -1,0 +1,54 @@
+{
+ "red": {
+  "face_picture": "brannoc_townsperson_tones/red.png",
+  "skin_linear": [
+   0.5,
+   0.1,
+   0.05
+  ],
+  "hair_linear": [
+   0.03,
+   0.022,
+   0.02
+  ]
+ },
+ "rust": {
+  "face_picture": "brannoc_townsperson_tones/rust.png",
+  "skin_linear": [
+   0.4,
+   0.15,
+   0.055
+  ],
+  "hair_linear": [
+   0.05,
+   0.025,
+   0.015
+  ]
+ },
+ "iron": {
+  "face_picture": "brannoc_townsperson_tones/iron.png",
+  "skin_linear": [
+   0.16,
+   0.06,
+   0.05
+  ],
+  "hair_linear": [
+   0.02,
+   0.017,
+   0.016
+  ]
+ },
+ "ochre": {
+  "face_picture": "brannoc_townsperson_tones/ochre.png",
+  "skin_linear": [
+   0.56,
+   0.27,
+   0.08
+  ],
+  "hair_linear": [
+   0.09,
+   0.04,
+   0.02
+  ]
+ }
+}

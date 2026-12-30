@@ -1,0 +1,404 @@
+{
+ "species": "explorer",
+ "file": "joined_explorer_kit.glb",
+ "build": {
+  "Slim": [
+   0.2,
+   0.3
+  ],
+  "Broad": [
+   0.3,
+   0.3
+  ],
+  "Curvy": [
+   0.2,
+   0.3
+  ],
+  "Belly": [
+   0.15,
+   0.2
+  ]
+ },
+ "height": [
+  0.88,
+  1.04
+ ],
+ "skin_tones": {
+  "amber": {
+   "weight": 1,
+   "skin_linear": [
+    0.55,
+    0.22,
+    0.08
+   ],
+   "hair_colors": {
+    "rust": 1,
+    "bark": 1,
+    "honey": 1,
+    "pewter": 1,
+    "chalk": 1
+   },
+   "pictures": {
+    "rust": "colors/amber_rust.png",
+    "bark": "colors/amber_bark.png",
+    "honey": "colors/amber_honey.png",
+    "pewter": "colors/amber_pewter.png",
+    "chalk": "colors/amber_chalk.png"
+   }
+  },
+  "clay": {
+   "weight": 1,
+   "skin_linear": [
+    0.42,
+    0.13,
+    0.055
+   ],
+   "hair_colors": {
+    "bark": 1,
+    "rust": 1,
+    "pewter": 1,
+    "chalk": 1
+   },
+   "pictures": {
+    "bark": "colors/clay_bark.png",
+    "rust": "colors/clay_rust.png",
+    "pewter": "colors/clay_pewter.png",
+    "chalk": "colors/clay_chalk.png"
+   }
+  },
+  "umber": {
+   "weight": 1,
+   "skin_linear": [
+    0.2,
+    0.075,
+    0.03
+   ],
+   "hair_colors": {
+    "pitch": 1,
+    "bark": 1,
+    "pewter": 1,
+    "chalk": 1
+   },
+   "pictures": {
+    "pitch": "colors/umber_pitch.png",
+    "bark": "colors/umber_bark.png",
+    "pewter": "colors/umber_pewter.png",
+    "chalk": "colors/umber_chalk.png"
+   }
+  },
+  "sand": {
+   "weight": 1,
+   "skin_linear": [
+    0.66,
+    0.36,
+    0.17
+   ],
+   "hair_colors": {
+    "honey": 1,
+    "rust": 1,
+    "chalk": 1
+   },
+   "pictures": {
+    "honey": "colors/sand_honey.png",
+    "rust": "colors/sand_rust.png",
+    "chalk": "colors/sand_chalk.png"
+   }
+  }
+ },
+ "old_hair_colors": [
+  "pewter",
+  "chalk"
+ ],
+ "faces": {
+  "ravi": {
+   "build": {
+    "Slim": [
+     0.2,
+     0.3
+    ],
+    "Broad": [
+     0.3,
+     0.3
+    ],
+    "Curvy": [
+     0.2,
+     0.3
+    ],
+    "Belly": [
+     0.1,
+     0.2
+    ]
+   },
+   "height": [
+    0.92,
+    1.0
+   ],
+   "node": "Face_ravi",
+   "triangles": 16320
+  },
+  "suri": {
+   "build": {
+    "Slim": [
+     0.4,
+     0.3
+    ],
+    "Broad": [
+     0.05,
+     0.1
+    ],
+    "Curvy": [
+     0.6,
+     0.25
+    ],
+    "Belly": [
+     0.05,
+     0.1
+    ]
+   },
+   "height": [
+    0.89,
+    0.97
+   ],
+   "node": "Face_suri",
+   "triangles": 16320
+  },
+  "tamo": {
+   "build": {
+    "Slim": [
+     0,
+     0.1
+    ],
+    "Broad": [
+     0.75,
+     0.25
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.3,
+     0.3
+    ]
+   },
+   "height": [
+    0.95,
+    1.03
+   ],
+   "node": "Face_tamo",
+   "triangles": 16320
+  },
+  "inej": {
+   "build": {
+    "Slim": [
+     0.05,
+     0.15
+    ],
+    "Broad": [
+     0.35,
+     0.3
+    ],
+    "Curvy": [
+     0.6,
+     0.25
+    ],
+    "Belly": [
+     0.3,
+     0.3
+    ]
+   },
+   "height": [
+    0.88,
+    0.96
+   ],
+   "node": "Face_inej",
+   "triangles": 16320
+  },
+  "kael": {
+   "build": {
+    "Slim": [
+     0.6,
+     0.3
+    ],
+    "Broad": [
+     0.1,
+     0.15
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.05,
+     0.1
+    ]
+   },
+   "height": [
+    0.97,
+    1.05
+   ],
+   "node": "Face_kael",
+   "triangles": 16320
+  },
+  "odis": {
+   "build": {
+    "Slim": [
+     0.1,
+     0.2
+    ],
+    "Broad": [
+     0.35,
+     0.3
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.5,
+     0.3
+    ]
+   },
+   "height": [
+    0.91,
+    0.99
+   ],
+   "age": "old",
+   "node": "Face_odis",
+   "triangles": 16320
+  },
+  "mirel": {
+   "build": {
+    "Slim": [
+     0.3,
+     0.3
+    ],
+    "Broad": [
+     0.1,
+     0.2
+    ],
+    "Curvy": [
+     0.4,
+     0.3
+    ],
+    "Belly": [
+     0.2,
+     0.25
+    ]
+   },
+   "height": [
+    0.87,
+    0.95
+   ],
+   "age": "old",
+   "node": "Face_mirel",
+   "triangles": 16320
+  }
+ },
+ "hair": {
+  "none": {
+   "node": null,
+   "under_helmet": true
+  }
+ },
+ "face_extras": {
+  "joining_4": {
+   "chance": 0.15,
+   "slot": "joining",
+   "node": "Extra_joining_4_<face>"
+  },
+  "joining_3": {
+   "chance": 0.3,
+   "slot": "joining",
+   "node": "Extra_joining_3_<face>"
+  },
+  "joining_1": {
+   "chance": 0.32,
+   "slot": "joining",
+   "node": "Extra_joining_1_<face>"
+  },
+  "joining_2": {
+   "chance": 1,
+   "slot": "joining",
+   "node": "Extra_joining_2_<face>"
+  },
+  "earring": {
+   "chance": 0.1,
+   "slot": "leftover",
+   "node": "Extra_earring_<face>"
+  },
+  "scar": {
+   "chance": 0.09,
+   "slot": "leftover",
+   "node": "Extra_scar_<face>"
+  },
+  "tattoo": {
+   "chance": 0.12,
+   "slot": "leftover",
+   "node": "Extra_tattoo_<face>"
+  }
+ },
+ "outfits": {
+  "garment": {
+   "node": "Body_garment",
+   "ranks": 0,
+   "materials": [
+    "Joined cloth.001",
+    "Skin",
+    "Joined black.001",
+    "Joined seam.001"
+   ],
+   "triangles": 18735
+  },
+  "mantle": {
+   "node": "Body_mantle",
+   "ranks": 0,
+   "materials": [
+    "Mantle black",
+    "Mantle edge",
+    "Clasp porcelain",
+    "Joined cloth.002",
+    "Skin",
+    "Joined black.002",
+    "Joined seam.002"
+   ],
+   "triangles": 15463
+  }
+ },
+ "gear": {
+  "listener": {
+   "slot": "back",
+   "node": "Gear_listener",
+   "triangles": 1764
+  },
+  "case": {
+   "slot": "waist",
+   "node": "Gear_case",
+   "triangles": 1096
+  },
+  "lamp": {
+   "slot": "shoulder",
+   "node": "Gear_lamp",
+   "triangles": 672
+  }
+ },
+ "dye_colors": {},
+ "groups": {
+  "crew": {
+   "outfits": {
+    "garment": 1
+   }
+  },
+  "away_team": {
+   "outfits": {
+    "mantle": 1
+   },
+   "gear": {
+    "listener": 0.75,
+    "case": 0.6,
+    "lamp": 0.6
+   }
+  }
+ },
+ "different_heads": 112
+}

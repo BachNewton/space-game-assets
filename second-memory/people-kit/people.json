@@ -1,0 +1,1835 @@
+{
+ "crew": [
+  {
+   "face": "cael",
+   "hair": "waves",
+   "hair_color": "silver",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "uniform",
+   "role": "engines",
+   "dyes": {
+    "Coat moss": "rust"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0.8,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.14
+   },
+   "height": 1.05
+  },
+  {
+   "face": "thea",
+   "hair": "high_brow",
+   "hair_color": "white",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "uniform",
+   "role": "records",
+   "dyes": {
+    "Coat moss": "dusk"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0.43,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.919
+  },
+  {
+   "face": "bero",
+   "hair": "tail",
+   "hair_color": "moon",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "uniform",
+   "role": "care",
+   "dyes": {
+    "Coat moss": "water"
+   },
+   "rank": 4,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.84,
+    "Curvy": 0,
+    "Belly": 0.32
+   },
+   "height": 1.05
+  },
+  {
+   "face": "ilo",
+   "hair": "low_bun",
+   "hair_color": "moon",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "uniform",
+   "role": "flight",
+   "dyes": {
+    "Coat moss": "moss"
+   },
+   "rank": 2,
+   "gear": [],
+   "shape": {
+    "Slim": 0.67,
+    "Broad": 0,
+    "Curvy": 0.09,
+    "Belly": 0.14
+   },
+   "height": 1.009
+  },
+  {
+   "face": "dessa",
+   "hair": "cropped",
+   "hair_color": "ash",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "uniform",
+   "role": "flight",
+   "dyes": {
+    "Coat moss": "moss"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.39,
+    "Curvy": 0.83,
+    "Belly": 0.12
+   },
+   "height": 0.949
+  },
+  {
+   "face": "anwe",
+   "hair": "crown_knot",
+   "hair_color": "ash",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "uniform",
+   "role": "engines",
+   "dyes": {
+    "Coat moss": "rust"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0.24,
+    "Broad": 0,
+    "Curvy": 0.29,
+    "Belly": 0
+   },
+   "height": 0.942
+  },
+  {
+   "face": "maren",
+   "hair": "cropped",
+   "hair_color": "moon",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "uniform",
+   "role": "records",
+   "dyes": {
+    "Coat moss": "dusk"
+   },
+   "rank": 4,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.05,
+    "Curvy": 0.1,
+    "Belly": 0.42
+   },
+   "height": 0.979
+  },
+  {
+   "face": "osk",
+   "hair": "high_brow",
+   "hair_color": "white",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "uniform",
+   "role": "flight",
+   "dyes": {
+    "Coat moss": "moss"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.44,
+    "Curvy": 0.03,
+    "Belly": 0.65
+   },
+   "height": 0.949
+  },
+  {
+   "face": "cael",
+   "hair": "nape_length",
+   "hair_color": "silver",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "uniform",
+   "role": "engines",
+   "dyes": {
+    "Coat moss": "rust"
+   },
+   "rank": 3,
+   "gear": [],
+   "shape": {
+    "Slim": 0.6,
+    "Broad": 0,
+    "Curvy": 0.02,
+    "Belly": 0.07
+   },
+   "height": 1.014
+  },
+  {
+   "face": "osk",
+   "hair": "tail",
+   "hair_color": "white",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "uniform",
+   "role": "records",
+   "dyes": {
+    "Coat moss": "dusk"
+   },
+   "rank": 4,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.78,
+    "Curvy": 0.01,
+    "Belly": 0.63
+   },
+   "height": 0.969
+  },
+  {
+   "face": "dessa",
+   "hair": "nape_length",
+   "hair_color": "silver",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "uniform",
+   "role": "records",
+   "dyes": {
+    "Coat moss": "dusk"
+   },
+   "rank": 3,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.11,
+    "Curvy": 0.67,
+    "Belly": 0.35
+   },
+   "height": 0.944
+  },
+  {
+   "face": "bero",
+   "hair": "crown_knot",
+   "hair_color": "ash",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "uniform",
+   "role": "care",
+   "dyes": {
+    "Coat moss": "water"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.44,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1.029
+  },
+  {
+   "face": "thea",
+   "hair": "crown_knot",
+   "hair_color": "pewter",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "uniform",
+   "role": "care",
+   "dyes": {
+    "Coat moss": "water"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.5,
+    "Curvy": 0.55,
+    "Belly": 0.1
+   },
+   "height": 0.914
+  },
+  {
+   "face": "ilo",
+   "hair": "waves",
+   "hair_color": "pewter",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "uniform",
+   "role": "records",
+   "dyes": {
+    "Coat moss": "dusk"
+   },
+   "rank": 2,
+   "gear": [],
+   "shape": {
+    "Slim": 0.99,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.09
+   },
+   "height": 1.006
+  },
+  {
+   "face": "anwe",
+   "hair": "tail",
+   "hair_color": "ash",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "uniform",
+   "role": "engines",
+   "dyes": {
+    "Coat moss": "rust"
+   },
+   "rank": 2,
+   "gear": [],
+   "shape": {
+    "Slim": 0.33,
+    "Broad": 0,
+    "Curvy": 1,
+    "Belly": 0
+   },
+   "height": 0.963
+  },
+  {
+   "face": "dessa",
+   "hair": "low_bun",
+   "hair_color": "pewter",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side",
+    "copper_beads"
+   ],
+   "outfit": "uniform",
+   "role": "flight",
+   "dyes": {
+    "Coat moss": "moss"
+   },
+   "rank": 2,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.16,
+    "Curvy": 0.67,
+    "Belly": 0.22
+   },
+   "height": 0.918
+  },
+  {
+   "face": "maren",
+   "hair": "bare",
+   "hair_color": "silver",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "uniform",
+   "role": "flight",
+   "dyes": {
+    "Coat moss": "moss"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.37,
+    "Curvy": 0.5,
+    "Belly": 0.25
+   },
+   "height": 0.988
+  },
+  {
+   "face": "osk",
+   "hair": "waves",
+   "hair_color": "white",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "uniform",
+   "role": "engines",
+   "dyes": {
+    "Coat moss": "rust"
+   },
+   "rank": 3,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.58,
+    "Curvy": 0.03,
+    "Belly": 0.56
+   },
+   "height": 0.947
+  },
+  {
+   "face": "ilo",
+   "hair": "high_brow",
+   "hair_color": "moon",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "uniform",
+   "role": "care",
+   "dyes": {
+    "Coat moss": "water"
+   },
+   "rank": 4,
+   "gear": [],
+   "shape": {
+    "Slim": 0.46,
+    "Broad": 0.0,
+    "Curvy": 0.08,
+    "Belly": 0.04
+   },
+   "height": 0.992
+  },
+  {
+   "face": "cael",
+   "hair": "bare",
+   "hair_color": "ash",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "uniform",
+   "role": "engines",
+   "dyes": {
+    "Coat moss": "rust"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0.66,
+    "Broad": 0,
+    "Curvy": 0.13,
+    "Belly": 0.21
+   },
+   "height": 1.025
+  },
+  {
+   "face": "thea",
+   "hair": "tail",
+   "hair_color": "white",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "uniform",
+   "role": "care",
+   "dyes": {
+    "Coat moss": "water"
+   },
+   "rank": 2,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.84,
+    "Curvy": 0.21,
+    "Belly": 0
+   },
+   "height": 0.904
+  },
+  {
+   "face": "anwe",
+   "hair": "cropped",
+   "hair_color": "pewter",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_one_side",
+    "copper_beads"
+   ],
+   "outfit": "uniform",
+   "role": "records",
+   "dyes": {
+    "Coat moss": "dusk"
+   },
+   "rank": 4,
+   "gear": [],
+   "shape": {
+    "Slim": 0.51,
+    "Broad": 0,
+    "Curvy": 0.68,
+    "Belly": 0
+   },
+   "height": 0.935
+  },
+  {
+   "face": "maren",
+   "hair": "high_brow",
+   "hair_color": "silver",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "uniform",
+   "role": "records",
+   "dyes": {
+    "Coat moss": "dusk"
+   },
+   "rank": 2,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.81,
+    "Curvy": 0.49,
+    "Belly": 0.85
+   },
+   "height": 0.989
+  },
+  {
+   "face": "maren",
+   "hair": "waves",
+   "hair_color": "moon",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "uniform",
+   "role": "flight",
+   "dyes": {
+    "Coat moss": "moss"
+   },
+   "rank": 3,
+   "gear": [],
+   "shape": {
+    "Slim": 0.37,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.22
+   },
+   "height": 0.971
+  }
+ ],
+ "away_team": [
+  {
+   "face": "cael",
+   "hair": "waves",
+   "hair_color": "silver",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "field",
+   "role": "engines",
+   "dyes": {
+    "Field role cloth": "rust",
+    "Handed-down cloth": "ochre"
+   },
+   "rank": 3,
+   "gear": [
+    "pack",
+    "lamp",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 1,
+    "Broad": 0,
+    "Curvy": 0.02,
+    "Belly": 0.03
+   },
+   "height": 1.0
+  },
+  {
+   "face": "osk",
+   "hair": "high_brow",
+   "hair_color": "pewter",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "field",
+   "role": "records",
+   "dyes": {
+    "Field role cloth": "dusk",
+    "Handed-down cloth": "oat"
+   },
+   "rank": 1,
+   "gear": [
+    "pack",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.62,
+    "Curvy": 0,
+    "Belly": 0.42
+   },
+   "height": 0.969
+  },
+  {
+   "face": "dessa",
+   "hair": "tail",
+   "hair_color": "ash",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "field",
+   "role": "flight",
+   "dyes": {
+    "Field role cloth": "moss",
+    "Handed-down cloth": "reed"
+   },
+   "rank": 1,
+   "gear": [
+    "pack",
+    "lamp",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.15,
+    "Curvy": 0.51,
+    "Belly": 0
+   },
+   "height": 0.968
+  },
+  {
+   "face": "bero",
+   "hair": "low_bun",
+   "hair_color": "pewter",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "field",
+   "role": "flight",
+   "dyes": {
+    "Field role cloth": "moss",
+    "Handed-down cloth": "clay"
+   },
+   "rank": 3,
+   "gear": [
+    "case",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.73,
+    "Curvy": 0.06,
+    "Belly": 0.63
+   },
+   "height": 1.013
+  },
+  {
+   "face": "anwe",
+   "hair": "crown_knot",
+   "hair_color": "moon",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "field",
+   "role": "care",
+   "dyes": {
+    "Field role cloth": "water",
+    "Handed-down cloth": "ochre"
+   },
+   "rank": 1,
+   "gear": [
+    "pack",
+    "lamp",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0.44,
+    "Broad": 0,
+    "Curvy": 0.48,
+    "Belly": 0
+   },
+   "height": 0.948
+  },
+  {
+   "face": "maren",
+   "hair": "cropped",
+   "hair_color": "moon",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "field",
+   "role": "records",
+   "dyes": {
+    "Field role cloth": "dusk",
+    "Handed-down cloth": "reed"
+   },
+   "rank": 2,
+   "gear": [
+    "pack",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.84,
+    "Curvy": 0.1,
+    "Belly": 0
+   },
+   "height": 1.01
+  },
+  {
+   "face": "thea",
+   "hair": "tail",
+   "hair_color": "white",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "field",
+   "role": "engines",
+   "dyes": {
+    "Field role cloth": "rust",
+    "Handed-down cloth": "reed"
+   },
+   "rank": 1,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0.41,
+    "Broad": 0,
+    "Curvy": 0.54,
+    "Belly": 0.0
+   },
+   "height": 0.897
+  },
+  {
+   "face": "ilo",
+   "hair": "bare",
+   "hair_color": "silver",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "field",
+   "role": "records",
+   "dyes": {
+    "Field role cloth": "dusk",
+    "Handed-down cloth": "clay"
+   },
+   "rank": 1,
+   "gear": [
+    "lamp",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0.38,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.05
+   },
+   "height": 1.003
+  },
+  {
+   "face": "ilo",
+   "hair": "nape_length",
+   "hair_color": "pewter",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "field",
+   "role": "flight",
+   "dyes": {
+    "Field role cloth": "moss",
+    "Handed-down cloth": "reed"
+   },
+   "rank": 3,
+   "gear": [
+    "case",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0.71,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.995
+  },
+  {
+   "face": "dessa",
+   "hair": "nape_length",
+   "hair_color": "silver",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "field",
+   "role": "care",
+   "dyes": {
+    "Field role cloth": "water",
+    "Handed-down cloth": "oat"
+   },
+   "rank": 1,
+   "gear": [
+    "pack",
+    "lamp",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 1,
+    "Curvy": 0.36,
+    "Belly": 0.15
+   },
+   "height": 0.928
+  },
+  {
+   "face": "thea",
+   "hair": "cropped",
+   "hair_color": "white",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_many",
+    "copper_beads"
+   ],
+   "outfit": "field",
+   "role": "engines",
+   "dyes": {
+    "Field role cloth": "rust",
+    "Handed-down cloth": "oat"
+   },
+   "rank": 3,
+   "gear": [],
+   "shape": {
+    "Slim": 0.67,
+    "Broad": 0,
+    "Curvy": 0.04,
+    "Belly": 0
+   },
+   "height": 0.9
+  },
+  {
+   "face": "anwe",
+   "hair": "low_bun",
+   "hair_color": "moon",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_one_side",
+    "copper_beads"
+   ],
+   "outfit": "field",
+   "role": "flight",
+   "dyes": {
+    "Field role cloth": "moss",
+    "Handed-down cloth": "clay"
+   },
+   "rank": 2,
+   "gear": [
+    "pack",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.23,
+    "Curvy": 0,
+    "Belly": 0.1
+   },
+   "height": 0.958
+  },
+  {
+   "face": "cael",
+   "hair": "cropped",
+   "hair_color": "moon",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "field",
+   "role": "flight",
+   "dyes": {
+    "Field role cloth": "moss",
+    "Handed-down cloth": "oat"
+   },
+   "rank": 1,
+   "gear": [
+    "pack",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0.67,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.03
+   },
+   "height": 1.035
+  },
+  {
+   "face": "maren",
+   "hair": "crown_knot",
+   "hair_color": "ash",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple",
+    "copper_beads"
+   ],
+   "outfit": "field",
+   "role": "records",
+   "dyes": {
+    "Field role cloth": "dusk",
+    "Handed-down cloth": "oat"
+   },
+   "rank": 2,
+   "gear": [
+    "pack",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.5,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.15
+   },
+   "height": 0.991
+  },
+  {
+   "face": "osk",
+   "hair": "cropped",
+   "hair_color": "ash",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "field",
+   "role": "flight",
+   "dyes": {
+    "Field role cloth": "moss",
+    "Handed-down cloth": "ochre"
+   },
+   "rank": 1,
+   "gear": [
+    "case",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.72,
+    "Curvy": 0.0,
+    "Belly": 0.75
+   },
+   "height": 0.976
+  },
+  {
+   "face": "bero",
+   "hair": "bare",
+   "hair_color": "pewter",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "field",
+   "role": "flight",
+   "dyes": {
+    "Field role cloth": "moss",
+    "Handed-down cloth": "ochre"
+   },
+   "rank": 2,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0.04,
+    "Belly": 0.46
+   },
+   "height": 1.05
+  },
+  {
+   "face": "cael",
+   "hair": "tail",
+   "hair_color": "ash",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "field",
+   "role": "care",
+   "dyes": {
+    "Field role cloth": "water",
+    "Handed-down cloth": "reed"
+   },
+   "rank": 2,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0.62,
+    "Broad": 0,
+    "Curvy": 0.0,
+    "Belly": 0
+   },
+   "height": 1.041
+  },
+  {
+   "face": "maren",
+   "hair": "waves",
+   "hair_color": "silver",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "field",
+   "role": "care",
+   "dyes": {
+    "Field role cloth": "water",
+    "Handed-down cloth": "oat"
+   },
+   "rank": 1,
+   "gear": [
+    "pack"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.93,
+    "Curvy": 0.55,
+    "Belly": 0
+   },
+   "height": 0.99
+  },
+  {
+   "face": "ilo",
+   "hair": "waves",
+   "hair_color": "pewter",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "field",
+   "role": "engines",
+   "dyes": {
+    "Field role cloth": "rust",
+    "Handed-down cloth": "reed"
+   },
+   "rank": 1,
+   "gear": [
+    "pack"
+   ],
+   "shape": {
+    "Slim": 0.92,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.03
+   },
+   "height": 0.986
+  },
+  {
+   "face": "anwe",
+   "hair": "nape_length",
+   "hair_color": "silver",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "field",
+   "role": "engines",
+   "dyes": {
+    "Field role cloth": "rust",
+    "Handed-down cloth": "clay"
+   },
+   "rank": 2,
+   "gear": [
+    "case",
+    "lamp",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0.41,
+    "Broad": 0,
+    "Curvy": 0.22,
+    "Belly": 0.04
+   },
+   "height": 0.982
+  },
+  {
+   "face": "thea",
+   "hair": "high_brow",
+   "hair_color": "white",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "field",
+   "role": "records",
+   "dyes": {
+    "Field role cloth": "dusk",
+    "Handed-down cloth": "ochre"
+   },
+   "rank": 2,
+   "gear": [
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0.25,
+    "Broad": 0,
+    "Curvy": 0.45,
+    "Belly": 0.16
+   },
+   "height": 0.906
+  },
+  {
+   "face": "cael",
+   "hair": "crown_knot",
+   "hair_color": "ash",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "field",
+   "role": "records",
+   "dyes": {
+    "Field role cloth": "dusk",
+    "Handed-down cloth": "clay"
+   },
+   "rank": 1,
+   "gear": [
+    "pack",
+    "lamp",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 1,
+    "Broad": 0,
+    "Curvy": 0.05,
+    "Belly": 0.06
+   },
+   "height": 1.022
+  },
+  {
+   "face": "anwe",
+   "hair": "bare",
+   "hair_color": "silver",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "field",
+   "role": "records",
+   "dyes": {
+    "Field role cloth": "dusk",
+    "Handed-down cloth": "ochre"
+   },
+   "rank": 1,
+   "gear": [
+    "pack",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.28,
+    "Broad": 0,
+    "Curvy": 1,
+    "Belly": 0.05
+   },
+   "height": 0.944
+  },
+  {
+   "face": "thea",
+   "hair": "low_bun",
+   "hair_color": "pewter",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "field",
+   "role": "care",
+   "dyes": {
+    "Field role cloth": "water",
+    "Handed-down cloth": "clay"
+   },
+   "rank": 2,
+   "gear": [
+    "pack",
+    "lamp",
+    "pouches"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.37,
+    "Curvy": 0.7,
+    "Belly": 0.13
+   },
+   "height": 0.917
+  }
+ ],
+ "civilians": [
+  {
+   "face": "cael",
+   "hair": "waves",
+   "hair_color": "silver",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "apron",
+   "role": null,
+   "dyes": {
+    "Second layer": "ink",
+    "Body cloth": "dusk",
+    "Sleeve cloth": "oat",
+    "Trousers": "bark"
+   },
+   "rank": 0,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0.28,
+    "Broad": 0,
+    "Curvy": 0.1,
+    "Belly": 0.1
+   },
+   "height": 1.005
+  },
+  {
+   "face": "anwe",
+   "hair": "bare",
+   "hair_color": "silver",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "letterboat",
+   "role": null,
+   "dyes": {
+    "Second layer": "water",
+    "Third layer": "dusk",
+    "Trousers": "ink"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.24,
+    "Broad": 0,
+    "Curvy": 0.7,
+    "Belly": 0
+   },
+   "height": 0.988
+  },
+  {
+   "face": "dessa",
+   "hair": "tail",
+   "hair_color": "silver",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "robe",
+   "role": null,
+   "dyes": {
+    "Body cloth": "reed",
+    "Second layer": "ink",
+    "Trousers": "smoke"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.44,
+    "Curvy": 0.93,
+    "Belly": 0
+   },
+   "height": 0.932
+  },
+  {
+   "face": "osk",
+   "hair": "cropped",
+   "hair_color": "white",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "letterboat",
+   "role": null,
+   "dyes": {
+    "Second layer": "water",
+    "Third layer": "moss",
+    "Trousers": "bark"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.15,
+    "Broad": 0,
+    "Curvy": 0.01,
+    "Belly": 0.62
+   },
+   "height": 1.0
+  },
+  {
+   "face": "ilo",
+   "hair": "low_bun",
+   "hair_color": "moon",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_temple",
+    "copper_beads"
+   ],
+   "outfit": "robe",
+   "role": null,
+   "dyes": {
+    "Body cloth": "dusk",
+    "Second layer": "ink",
+    "Trousers": "bark"
+   },
+   "rank": 0,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0.75,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.95
+  },
+  {
+   "face": "thea",
+   "hair": "high_brow",
+   "hair_color": "silver",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_many",
+    "copper_beads"
+   ],
+   "outfit": "letterboat",
+   "role": null,
+   "dyes": {
+    "Second layer": "rust",
+    "Third layer": "oat",
+    "Trousers": "bark"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.2,
+    "Broad": 0,
+    "Curvy": 0.45,
+    "Belly": 0.04
+   },
+   "height": 0.902
+  },
+  {
+   "face": "maren",
+   "hair": "nape_length",
+   "hair_color": "ash",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "apron",
+   "role": null,
+   "dyes": {
+    "Second layer": "ink",
+    "Body cloth": "reed",
+    "Sleeve cloth": "oat",
+    "Trousers": "bark"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.1,
+    "Curvy": 0.68,
+    "Belly": 0.12
+   },
+   "height": 0.973
+  },
+  {
+   "face": "cael",
+   "hair": "crown_knot",
+   "hair_color": "silver",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "apron",
+   "role": null,
+   "dyes": {
+    "Second layer": "deepmoss",
+    "Body cloth": "dusk",
+    "Sleeve cloth": "oat",
+    "Trousers": "smoke"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.65,
+    "Broad": 0,
+    "Curvy": 0.08,
+    "Belly": 0.23
+   },
+   "height": 1.038
+  },
+  {
+   "face": "bero",
+   "hair": "crown_knot",
+   "hair_color": "silver",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "robe",
+   "role": null,
+   "dyes": {
+    "Body cloth": "dusk",
+    "Second layer": "deepmoss",
+    "Trousers": "smoke"
+   },
+   "rank": 0,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.13,
+    "Curvy": 0.02,
+    "Belly": 0.4
+   },
+   "height": 1.041
+  },
+  {
+   "face": "dessa",
+   "hair": "cropped",
+   "hair_color": "moon",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "letterboat",
+   "role": null,
+   "dyes": {
+    "Second layer": "reed",
+    "Third layer": "moss",
+    "Trousers": "smoke"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.54,
+    "Curvy": 0.95,
+    "Belly": 0.6
+   },
+   "height": 0.942
+  },
+  {
+   "face": "maren",
+   "hair": "tail",
+   "hair_color": "silver",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "robe",
+   "role": null,
+   "dyes": {
+    "Body cloth": "cream",
+    "Second layer": "ink",
+    "Trousers": "smoke"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.17,
+    "Curvy": 0.26,
+    "Belly": 0.3
+   },
+   "height": 0.98
+  },
+  {
+   "face": "anwe",
+   "hair": "nape_length",
+   "hair_color": "moon",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple",
+    "copper_beads"
+   ],
+   "outfit": "apron",
+   "role": null,
+   "dyes": {
+    "Second layer": "deepmoss",
+    "Body cloth": "oat",
+    "Sleeve cloth": "oat",
+    "Trousers": "bark"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.37,
+    "Curvy": 0.12,
+    "Belly": 0.13
+   },
+   "height": 0.989
+  },
+  {
+   "face": "ilo",
+   "hair": "bare",
+   "hair_color": "silver",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "letterboat",
+   "role": null,
+   "dyes": {
+    "Second layer": "ochre",
+    "Third layer": "oat",
+    "Trousers": "ink"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 1,
+    "Broad": 0,
+    "Curvy": 0.23,
+    "Belly": 0.07
+   },
+   "height": 0.99
+  },
+  {
+   "face": "thea",
+   "hair": "crown_knot",
+   "hair_color": "white",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "apron",
+   "role": null,
+   "dyes": {
+    "Second layer": "deepmoss",
+    "Body cloth": "oat",
+    "Sleeve cloth": "oat",
+    "Trousers": "smoke"
+   },
+   "rank": 0,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0.34,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.897
+  },
+  {
+   "face": "bero",
+   "hair": "high_brow",
+   "hair_color": "moon",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side",
+    "copper_beads"
+   ],
+   "outfit": "robe",
+   "role": null,
+   "dyes": {
+    "Body cloth": "cream",
+    "Second layer": "deepmoss",
+    "Trousers": "bark"
+   },
+   "rank": 0,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.51,
+    "Curvy": 0,
+    "Belly": 0.56
+   },
+   "height": 1.02
+  },
+  {
+   "face": "thea",
+   "hair": "low_bun",
+   "hair_color": "white",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "letterboat",
+   "role": null,
+   "dyes": {
+    "Second layer": "reed",
+    "Third layer": "moss",
+    "Trousers": "ink"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.4,
+    "Curvy": 0.23,
+    "Belly": 0.5
+   },
+   "height": 0.88
+  },
+  {
+   "face": "maren",
+   "hair": "waves",
+   "hair_color": "silver",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "apron",
+   "role": null,
+   "dyes": {
+    "Second layer": "ink",
+    "Body cloth": "clay",
+    "Sleeve cloth": "oat",
+    "Trousers": "ink"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.05,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.06
+   },
+   "height": 1.012
+  },
+  {
+   "face": "osk",
+   "hair": "tail",
+   "hair_color": "pewter",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_many"
+   ],
+   "outfit": "robe",
+   "role": null,
+   "dyes": {
+    "Body cloth": "clay",
+    "Second layer": "rust",
+    "Trousers": "smoke"
+   },
+   "rank": 0,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.38,
+    "Curvy": 0.04,
+    "Belly": 0.7
+   },
+   "height": 0.96
+  },
+  {
+   "face": "dessa",
+   "hair": "bare",
+   "hair_color": "silver",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "robe",
+   "role": null,
+   "dyes": {
+    "Body cloth": "reed",
+    "Second layer": "rust",
+    "Trousers": "smoke"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.16,
+    "Curvy": 0.7,
+    "Belly": 0.34
+   },
+   "height": 0.962
+  },
+  {
+   "face": "ilo",
+   "hair": "nape_length",
+   "hair_color": "silver",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "apron",
+   "role": null,
+   "dyes": {
+    "Second layer": "ink",
+    "Body cloth": "reed",
+    "Sleeve cloth": "oat",
+    "Trousers": "ink"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.94,
+    "Broad": 0,
+    "Curvy": 0.15,
+    "Belly": 0.21
+   },
+   "height": 1.009
+  },
+  {
+   "face": "anwe",
+   "hair": "low_bun",
+   "hair_color": "moon",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "letterboat",
+   "role": null,
+   "dyes": {
+    "Second layer": "water",
+    "Third layer": "oat",
+    "Trousers": "smoke"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.14,
+    "Broad": 0,
+    "Curvy": 0.61,
+    "Belly": 0
+   },
+   "height": 0.983
+  },
+  {
+   "face": "cael",
+   "hair": "low_bun",
+   "hair_color": "silver",
+   "skin_tone": "light",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "robe",
+   "role": null,
+   "dyes": {
+    "Body cloth": "clay",
+    "Second layer": "ink",
+    "Trousers": "bark"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.91,
+    "Broad": 0,
+    "Curvy": 0.18,
+    "Belly": 0.09
+   },
+   "height": 1.037
+  },
+  {
+   "face": "anwe",
+   "hair": "waves",
+   "hair_color": "ash",
+   "skin_tone": "mid",
+   "face_extras": [
+    "script_temple"
+   ],
+   "outfit": "apron",
+   "role": null,
+   "dyes": {
+    "Second layer": "deepmoss",
+    "Body cloth": "dusk",
+    "Sleeve cloth": "oat",
+    "Trousers": "bark"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.49,
+    "Broad": 0,
+    "Curvy": 1,
+    "Belly": 0.16
+   },
+   "height": 0.966
+  },
+  {
+   "face": "cael",
+   "hair": "cropped",
+   "hair_color": "pewter",
+   "skin_tone": "dark",
+   "face_extras": [
+    "script_one_side"
+   ],
+   "outfit": "letterboat",
+   "role": null,
+   "dyes": {
+    "Second layer": "ochre",
+    "Third layer": "moss",
+    "Trousers": "bark"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.96,
+    "Broad": 0,
+    "Curvy": 0.09,
+    "Belly": 0.1
+   },
+   "height": 1.049
+  }
+ ]
+}

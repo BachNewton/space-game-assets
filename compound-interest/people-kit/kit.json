@@ -1,0 +1,792 @@
+{
+ "species": "ombrey",
+ "file": "ombrey_kit.glb",
+ "build": {
+  "Slim": [
+   0.25,
+   0.25
+  ],
+  "Broad": [
+   0.2,
+   0.2
+  ],
+  "Curvy": [
+   0.2,
+   0.2
+  ],
+  "Belly": [
+   0.15,
+   0.2
+  ]
+ },
+ "height": [
+  0.94,
+  1.04
+ ],
+ "skin_tones": {
+  "mid": {
+   "weight": 1,
+   "skin_linear": [
+    0.42,
+    0.13,
+    0.15
+   ],
+   "hair_colors": {
+    "pale": 1,
+    "flax": 1,
+    "honey": 1,
+    "ash": 1,
+    "silver": 1,
+    "white": 1
+   },
+   "pictures": {
+    "pale": "colors/mid_pale.png",
+    "flax": "colors/mid_flax.png",
+    "honey": "colors/mid_honey.png",
+    "ash": "colors/mid_ash.png",
+    "silver": "colors/mid_silver.png",
+    "white": "colors/mid_white.png"
+   }
+  },
+  "light": {
+   "weight": 1,
+   "skin_linear": [
+    0.55,
+    0.22,
+    0.23
+   ],
+   "hair_colors": {
+    "pale": 1,
+    "flax": 1,
+    "honey": 1,
+    "silver": 1,
+    "white": 1
+   },
+   "pictures": {
+    "pale": "colors/light_pale.png",
+    "flax": "colors/light_flax.png",
+    "honey": "colors/light_honey.png",
+    "silver": "colors/light_silver.png",
+    "white": "colors/light_white.png"
+   }
+  },
+  "dark": {
+   "weight": 1,
+   "skin_linear": [
+    0.27,
+    0.07,
+    0.09
+   ],
+   "hair_colors": {
+    "flax": 1,
+    "honey": 1,
+    "ash": 1,
+    "umber": 1,
+    "silver": 1,
+    "white": 1
+   },
+   "pictures": {
+    "flax": "colors/dark_flax.png",
+    "honey": "colors/dark_honey.png",
+    "ash": "colors/dark_ash.png",
+    "umber": "colors/dark_umber.png",
+    "silver": "colors/dark_silver.png",
+    "white": "colors/dark_white.png"
+   }
+  }
+ },
+ "old_hair_colors": [
+  "silver",
+  "white"
+ ],
+ "faces": {
+  "even": {
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0.2,
+     0.15
+    ],
+    "Broad": [
+     0.1,
+     0.15
+    ],
+    "Curvy": [
+     0,
+     0.05
+    ],
+    "Belly": [
+     0.15,
+     0.15
+    ]
+   },
+   "node": "Face_even",
+   "triangles": 11404
+  },
+  "broad": {
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0,
+     0
+    ],
+    "Broad": [
+     0.7,
+     0.2
+    ],
+    "Curvy": [
+     0,
+     0
+    ],
+    "Belly": [
+     0.35,
+     0.25
+    ]
+   },
+   "height": [
+    0.97,
+    1.05
+   ],
+   "node": "Face_broad",
+   "triangles": 11404
+  },
+  "narrow": {
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0.6,
+     0.2
+    ],
+    "Broad": [
+     0,
+     0
+    ],
+    "Curvy": [
+     0.35,
+     0.2
+    ],
+    "Belly": [
+     0,
+     0.05
+    ]
+   },
+   "height": [
+    0.95,
+    1.04
+   ],
+   "node": "Face_narrow",
+   "triangles": 11404
+  },
+  "hawk": {
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0.45,
+     0.2
+    ],
+    "Broad": [
+     0.1,
+     0.1
+    ],
+    "Curvy": [
+     0,
+     0
+    ],
+    "Belly": [
+     0,
+     0.1
+    ]
+   },
+   "height": [
+    0.98,
+    1.06
+   ],
+   "node": "Face_hawk",
+   "triangles": 11404
+  },
+  "soft": {
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0,
+     0.05
+    ],
+    "Broad": [
+     0.15,
+     0.15
+    ],
+    "Curvy": [
+     0.7,
+     0.2
+    ],
+    "Belly": [
+     0.25,
+     0.2
+    ]
+   },
+   "height": [
+    0.92,
+    1.0
+   ],
+   "node": "Face_soft",
+   "triangles": 11404
+  },
+  "keen": {
+   "weight": 1,
+   "build": {
+    "Slim": [
+     0.35,
+     0.2
+    ],
+    "Broad": [
+     0.05,
+     0.1
+    ],
+    "Curvy": [
+     0.45,
+     0.2
+    ],
+    "Belly": [
+     0,
+     0.1
+    ]
+   },
+   "node": "Face_keen",
+   "triangles": 11404
+  },
+  "old_factor": {
+   "age": "old",
+   "weight": 0.6,
+   "hair": [
+    "receding",
+    "short",
+    "horseshoe",
+    "swept",
+    "cropped"
+   ],
+   "build": {
+    "Slim": [
+     0.35,
+     0.25
+    ],
+    "Broad": [
+     0,
+     0.1
+    ],
+    "Curvy": [
+     0,
+     0
+    ],
+    "Belly": [
+     0.3,
+     0.25
+    ]
+   },
+   "height": [
+    0.93,
+    1.0
+   ],
+   "node": "Face_old_factor",
+   "triangles": 11404
+  },
+  "old_teacher": {
+   "age": "old",
+   "weight": 0.6,
+   "hair": [
+    "bun",
+    "knot",
+    "short",
+    "waves",
+    "cropped"
+   ],
+   "build": {
+    "Slim": [
+     0.1,
+     0.15
+    ],
+    "Broad": [
+     0.1,
+     0.1
+    ],
+    "Curvy": [
+     0.45,
+     0.2
+    ],
+    "Belly": [
+     0.3,
+     0.2
+    ]
+   },
+   "height": [
+    0.9,
+    0.97
+   ],
+   "node": "Face_old_teacher",
+   "triangles": 11404
+  }
+ },
+ "hair": {
+  "short": {
+   "weight": 2,
+   "node": "Hair_short_<face>",
+   "under_helmet": false
+  },
+  "swept": {
+   "weight": 1.5,
+   "node": "Hair_swept_<face>",
+   "under_helmet": false
+  },
+  "waves": {
+   "weight": 1.5,
+   "node": "Hair_waves_<face>",
+   "under_helmet": false
+  },
+  "curls": {
+   "weight": 1,
+   "node": "Hair_curls_<face>",
+   "under_helmet": false
+  },
+  "bun": {
+   "weight": 1.2,
+   "no_hat": true,
+   "node": "Hair_bun_<face>",
+   "under_helmet": false
+  },
+  "knot": {
+   "weight": 1.2,
+   "node": "Hair_knot_<face>",
+   "under_helmet": false
+  },
+  "tail": {
+   "weight": 1.2,
+   "node": "Hair_tail_<face>",
+   "under_helmet": false
+  },
+  "receding": {
+   "weight": 0.7,
+   "node": "Hair_receding_<face>",
+   "under_helmet": false
+  },
+  "cropped": {
+   "weight": 1,
+   "node": "Hair_cropped_<face>",
+   "under_helmet": false
+  },
+  "horseshoe": {
+   "weight": 0.7,
+   "node": "Hair_horseshoe_<face>",
+   "under_helmet": false
+  }
+ },
+ "face_extras": {
+  "ear_studs": {
+   "chance": 0.35,
+   "slot": "ears",
+   "node": "Extra_ear_studs_<face>"
+  },
+  "whiskers": {
+   "chance": 0.45,
+   "slot": "beard",
+   "faces": [
+    "even",
+    "broad",
+    "hawk",
+    "old_factor"
+   ],
+   "node": "Extra_whiskers_<face>"
+  },
+  "chin_beard": {
+   "chance": 0.35,
+   "slot": "beard",
+   "faces": [
+    "even",
+    "broad",
+    "hawk",
+    "old_factor"
+   ],
+   "node": "Extra_chin_beard_<face>"
+  },
+  "spectacles": {
+   "chance": 0.2,
+   "slot": "beard",
+   "node": "Extra_spectacles_<face>"
+  }
+ },
+ "outfits": {
+  "uniform": {
+   "rank_choices": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    3
+   ],
+   "roles": {
+    "watch": {
+     "weight": 2,
+     "dyes": {
+      "Department": "cream"
+     }
+    },
+    "drive": {
+     "weight": 3,
+     "dyes": {
+      "Department": "copper"
+     }
+    },
+    "care": {
+     "weight": 1,
+     "dyes": {
+      "Department": "teal"
+     }
+    },
+    "piers": {
+     "weight": 3,
+     "dyes": {
+      "Department": "slate_blue"
+     }
+    },
+    "guard": {
+     "weight": 2,
+     "dyes": {
+      "Department": "charcoal"
+     }
+    }
+   },
+   "node": "Body_uniform",
+   "ranks": 3,
+   "materials": [
+    "Skin",
+    "House jacket.001",
+    "Trousers.001",
+    "Boots.001",
+    "Brass.001",
+    "Department"
+   ],
+   "triangles": 8966
+  },
+  "field": {
+   "rank_choices": [
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "roles": {
+    "watch": {
+     "weight": 2,
+     "dyes": {
+      "Department": "cream"
+     }
+    },
+    "drive": {
+     "weight": 1,
+     "dyes": {
+      "Department": "copper"
+     }
+    },
+    "care": {
+     "weight": 1,
+     "dyes": {
+      "Department": "teal"
+     }
+    },
+    "piers": {
+     "weight": 2,
+     "dyes": {
+      "Department": "slate_blue"
+     }
+    },
+    "guard": {
+     "weight": 2,
+     "dyes": {
+      "Department": "charcoal"
+     }
+    }
+   },
+   "dyes": {
+    "Field canvas": {
+     "sand": 3,
+     "clay": 1,
+     "dust": 2,
+     "lichen": 1
+    }
+   },
+   "node": "Body_field",
+   "ranks": 3,
+   "materials": [
+    "Skin",
+    "Field canvas",
+    "Field cape",
+    "Field trousers",
+    "Field boots",
+    "Strap leather",
+    "Brass.002",
+    "Department.001"
+   ],
+   "triangles": 14510
+  },
+  "house_linen": {
+   "dyes": {
+    "Cream linen": [
+     "cream",
+     "blush",
+     "pale_sage",
+     "oat"
+    ],
+    "Ink apron": [
+     "ink",
+     "plum",
+     "moss",
+     "clay"
+    ],
+    "Ochre sash": [
+     "ochre",
+     "rose",
+     "teal",
+     "cream"
+    ]
+   },
+   "node": "Body_house_linen",
+   "ranks": 0,
+   "materials": [
+    "Skin",
+    "Cream linen",
+    "Ink apron",
+    "Ochre sash",
+    "Warm trousers",
+    "Tan shoes"
+   ],
+   "triangles": 10348
+  },
+  "quay_vest": {
+   "dyes": {
+    "Sand tunic": [
+     "oat",
+     "cream",
+     "dust",
+     "slate_blue"
+    ],
+    "Rust vest": [
+     "rust",
+     "ink",
+     "moss",
+     "ochre",
+     "plum"
+    ],
+    "Canyon trousers": [
+     "earth",
+     "charcoal",
+     "lichen"
+    ]
+   },
+   "node": "Body_quay_vest",
+   "ranks": 0,
+   "materials": [
+    "Skin",
+    "Sand tunic",
+    "Rust vest",
+    "Quilt lining",
+    "Canyon trousers",
+    "Work boots",
+    "Brass.003"
+   ],
+   "triangles": 12012
+  },
+  "long_coat": {
+   "dyes": {
+    "Sage wool": [
+     "sage",
+     "plum",
+     "ink",
+     "clay",
+     "dust"
+    ],
+    "Sage trim": [
+     "earth",
+     "charcoal"
+    ],
+    "Rose scarf": [
+     "rose",
+     "ochre",
+     "cream",
+     "teal"
+    ]
+   },
+   "node": "Body_long_coat",
+   "ranks": 0,
+   "materials": [
+    "Skin",
+    "Sage wool",
+    "Sage trim",
+    "Rose scarf",
+    "Grey trousers",
+    "Felt shoes"
+   ],
+   "triangles": 10208
+  }
+ },
+ "gear": {
+  "strongbox_pack": {
+   "slot": "back",
+   "node": "Gear_strongbox_pack",
+   "triangles": 1688
+  },
+  "belt_pouches": {
+   "slot": "belt",
+   "node": "Gear_belt_pouches",
+   "triangles": 456
+  },
+  "assay_roll": {
+   "slot": "small_of_back",
+   "node": "Gear_assay_roll",
+   "triangles": 652
+  },
+  "shoulder_lamp": {
+   "slot": "shoulder",
+   "node": "Gear_shoulder_lamp",
+   "triangles": 360
+  },
+  "sun_hat": {
+   "slot": "head",
+   "hides_hair": true,
+   "hair_under": "cropped",
+   "node": "Gear_sun_hat",
+   "triangles": 1864
+  }
+ },
+ "dye_colors": {
+  "cream": [
+   0.55,
+   0.47,
+   0.35
+  ],
+  "copper": [
+   0.46,
+   0.15,
+   0.045
+  ],
+  "teal": [
+   0.045,
+   0.2,
+   0.19
+  ],
+  "slate_blue": [
+   0.1,
+   0.155,
+   0.25
+  ],
+  "charcoal": [
+   0.03,
+   0.029,
+   0.032
+  ],
+  "sand": [
+   0.4,
+   0.29,
+   0.17
+  ],
+  "clay": [
+   0.29,
+   0.115,
+   0.062
+  ],
+  "dust": [
+   0.29,
+   0.265,
+   0.22
+  ],
+  "lichen": [
+   0.155,
+   0.16,
+   0.085
+  ],
+  "blush": [
+   0.5,
+   0.32,
+   0.26
+  ],
+  "pale_sage": [
+   0.36,
+   0.41,
+   0.32
+  ],
+  "oat": [
+   0.44,
+   0.35,
+   0.235
+  ],
+  "ink": [
+   0.03,
+   0.058,
+   0.085
+  ],
+  "plum": [
+   0.095,
+   0.03,
+   0.07
+  ],
+  "moss": [
+   0.075,
+   0.095,
+   0.04
+  ],
+  "ochre": [
+   0.48,
+   0.22,
+   0.045
+  ],
+  "rose": [
+   0.36,
+   0.085,
+   0.095
+  ],
+  "rust": [
+   0.27,
+   0.07,
+   0.026
+  ],
+  "earth": [
+   0.105,
+   0.078,
+   0.052
+  ],
+  "sage": [
+   0.165,
+   0.195,
+   0.165
+  ]
+ },
+ "groups": {
+  "crew": {
+   "outfits": {
+    "uniform": 1
+   },
+   "gear": {}
+  },
+  "away_team": {
+   "outfits": {
+    "field": 1
+   },
+   "gear": {
+    "strongbox_pack": 0.55,
+    "belt_pouches": 0.85,
+    "assay_roll": 0.5,
+    "shoulder_lamp": 0.6,
+    "sun_hat": 0.45
+   }
+  },
+  "civilians": {
+   "outfits": {
+    "house_linen": 1,
+    "quay_vest": 1,
+    "long_coat": 1
+   },
+   "gear": {}
+  }
+ },
+ "different_heads": 1190
+}

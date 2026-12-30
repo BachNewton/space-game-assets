@@ -1,0 +1,54 @@
+{
+ "dark": {
+  "face_picture": "hallin_crew_tones/dark.png",
+  "skin_linear": [
+   0.12,
+   0.05,
+   0.025
+  ],
+  "hair_linear": [
+   0.8,
+   0.74,
+   0.63
+  ]
+ },
+ "slate": {
+  "face_picture": "hallin_crew_tones/slate.png",
+  "skin_linear": [
+   0.195,
+   0.15,
+   0.125
+  ],
+  "hair_linear": [
+   0.75,
+   0.75,
+   0.74
+  ]
+ },
+ "russet": {
+  "face_picture": "hallin_crew_tones/russet.png",
+  "skin_linear": [
+   0.26,
+   0.1,
+   0.05
+  ],
+  "hair_linear": [
+   0.42,
+   0.22,
+   0.1
+  ]
+ },
+ "pale": {
+  "face_picture": "hallin_crew_tones/pale.png",
+  "skin_linear": [
+   0.52,
+   0.38,
+   0.32
+  ],
+  "hair_linear": [
+   0.3,
+   0.27,
+   0.25
+  ]
+ }
+}

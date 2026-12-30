@@ -1,0 +1,16 @@
+{
+ "stride": 0.78,
+ "cadence": 0.86,
+ "arm_swing": 0.5,
+ "sway": 0.8,
+ "gesture": "precise",
+ "gesture_size": 0.7,
+ "energy": 0.55,
+ "finger_curl": 20,
+ "toe_out": 4,
+ "console_seated": true,
+ "sole_fix": true,
+ "hem_fix": 0.9,
+ "stoop": 9,
+ "foot_lift": 0.8
+}

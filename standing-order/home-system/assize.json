@@ -1,0 +1,22 @@
+{
+  "system": "Assize",
+  "seed": 41,
+  "star": {"name": "Assize", "mass_sun": 1.05, "luminosity_sun": 1.55, "radius_sun": 1.25},
+  "home": "Tarrow",
+  "home_temperature_c": [12, 32],
+  "capital": {"name": "Meridine Court", "lat": 28, "lon": 15},
+  "settlement": {"where": "rivers", "cities": 70, "towns": 420, "sprawl": 1.4, "brightness": 1.6, "roads": 1.0, "comfort_c": 20, "light_color": [0.90, 1.0, 0.42]},
+  "bodies": [
+    {"name": "Forfeit", "kind": "lava", "mass_earth": 0.31, "au": 0.21, "ecc": 0.03, "tidally_locked": true, "tilt_deg": 0},
+    {"name": "Slagwright", "kind": "rock", "mass_earth": 0.18, "au": 0.55, "ecc": 0.06, "day_hours": 410, "tilt_deg": 3},
+    {"name": "Tarrow", "kind": "living", "mass_earth": 0.88, "au": 1.27, "ecc": 0.02, "greenhouse_k": 39, "day_hours": 29.5, "tilt_deg": 11,
+     "look": {"water": 0.16, "clouds": 0.22, "cloud_color": [0.80, 0.78, 0.70], "desert_color": [0.34, 0.32, 0.27], "continent_scale": 1.2,
+              "palette": [[0.030, 0.060, 0.055], [0.070, 0.120, 0.100], [0.17, 0.18, 0.115], [0.24, 0.235, 0.185], [0.31, 0.30, 0.26], [0.50, 0.50, 0.47]]},
+     "moons": [{"name": "Docket", "kind": "rock", "mass_earth": 0.009, "orbit_km": 200000}, {"name": "Writling", "kind": "rock", "mass_earth": 0.0012, "orbit_km": 640000}]},
+    {"name": "Remand", "kind": "ice", "mass_earth": 0.40, "au": 2.35, "ecc": 0.04, "day_hours": 34, "tilt_deg": 21},
+    {"name": "Tallywarden", "kind": "gas", "mass_earth": 260, "au": 6.1, "ecc": 0.03, "day_hours": 10.5, "tilt_deg": 5, "rings": {"inner": 1.4, "outer": 2.4, "opacity": 0.8, "color": [0.50, 0.50, 0.44]},
+     "moons": [{"name": "Quarryhold", "kind": "rock", "mass_earth": 0.018, "orbit_km": 520000}, {"name": "Annex", "kind": "ice", "mass_earth": 0.026, "orbit_km": 980000}, {"name": "Sealing", "kind": "desert", "mass_earth": 0.021, "orbit_km": 1850000}]},
+    {"name": "Abeyance", "kind": "icegiant", "mass_earth": 13, "au": 14.5, "ecc": 0.03, "day_hours": 19, "tilt_deg": 52,
+     "moons": [{"name": "Lastfile", "kind": "ice", "mass_earth": 0.002, "orbit_km": 330000}]}
+  ]
+}

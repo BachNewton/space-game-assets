@@ -1,0 +1,1785 @@
+{
+ "crew": [
+  {
+   "face": "narrow",
+   "hair": "quilted_cap",
+   "hair_color": "bone",
+   "skin_tone": "mid",
+   "face_extras": [
+    "scar"
+   ],
+   "outfit": "uniform",
+   "role": "observer",
+   "dyes": {
+    "Role cloth": "bone"
+   },
+   "rank": 2,
+   "gear": [],
+   "shape": {
+    "Slim": 0.68,
+    "Broad": 0,
+    "Curvy": 0.19,
+    "Belly": 0.08
+   },
+   "height": 1.021
+  },
+  {
+   "face": "bright",
+   "hair": "knotted_wrap",
+   "hair_color": "slate",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "uniform",
+   "role": "instrument_maker",
+   "dyes": {
+    "Role cloth": "clay"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0.91,
+    "Belly": 0.07
+   },
+   "height": 0.973
+  },
+  {
+   "face": "watcher",
+   "hair": "tailed_wrap",
+   "hair_color": "plum",
+   "skin_tone": "light",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "uniform",
+   "role": "physician_gardener",
+   "dyes": {
+    "Role cloth": "moss"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.33,
+    "Broad": 0,
+    "Curvy": 0.57,
+    "Belly": 0.08
+   },
+   "height": 1.009
+  },
+  {
+   "face": "young",
+   "hair": "bare",
+   "hair_color": "bone",
+   "skin_tone": "mid",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "uniform",
+   "role": "navigator",
+   "dyes": {
+    "Role cloth": "slate"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0.69,
+    "Belly": 0
+   },
+   "height": 0.968
+  },
+  {
+   "face": "even",
+   "hair": "close_cap",
+   "hair_color": "plum",
+   "skin_tone": "light",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "uniform",
+   "role": "engineer",
+   "dyes": {
+    "Role cloth": "ochre"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.2,
+    "Curvy": 0,
+    "Belly": 0.13
+   },
+   "height": 0.986
+  },
+  {
+   "face": "broad",
+   "hair": "crown_cap",
+   "hair_color": "plum",
+   "skin_tone": "dark",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "uniform",
+   "role": "observer",
+   "dyes": {
+    "Role cloth": "bone"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 1,
+    "Curvy": 0,
+    "Belly": 0.56
+   },
+   "height": 1.011
+  },
+  {
+   "face": "old_warm",
+   "hair": "bare",
+   "hair_color": "bone",
+   "skin_tone": "dark",
+   "face_extras": [],
+   "outfit": "uniform",
+   "role": "steward",
+   "dyes": {
+    "Role cloth": "plum"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.22,
+    "Curvy": 0.69,
+    "Belly": 0.87
+   },
+   "height": 0.952
+  },
+  {
+   "face": "old_keeper",
+   "hair": "close_cap",
+   "hair_color": "plum",
+   "skin_tone": "light",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "uniform",
+   "role": "instrument_maker",
+   "dyes": {
+    "Role cloth": "clay"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0.64,
+    "Broad": 0,
+    "Curvy": 0.07,
+    "Belly": 0.08
+   },
+   "height": 0.957
+  },
+  {
+   "face": "young",
+   "hair": "crown_cap",
+   "hair_color": "bone",
+   "skin_tone": "mid",
+   "face_extras": [],
+   "outfit": "uniform",
+   "role": "engineer",
+   "dyes": {
+    "Role cloth": "ochre"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.25,
+    "Broad": 0,
+    "Curvy": 0.85,
+    "Belly": 0.06
+   },
+   "height": 0.946
+  },
+  {
+   "face": "even",
+   "hair": "knotted_wrap",
+   "hair_color": "bone",
+   "skin_tone": "mid",
+   "face_extras": [
+    "scar"
+   ],
+   "outfit": "uniform",
+   "role": "navigator",
+   "dyes": {
+    "Role cloth": "slate"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.0,
+    "Broad": 0.18,
+    "Curvy": 0.31,
+    "Belly": 0.24
+   },
+   "height": 0.995
+  },
+  {
+   "face": "old_keeper",
+   "hair": "sloped_wrap",
+   "hair_color": "bone",
+   "skin_tone": "mid",
+   "face_extras": [],
+   "outfit": "uniform",
+   "role": "observer",
+   "dyes": {
+    "Role cloth": "bone"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.74,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.17
+   },
+   "height": 0.976
+  },
+  {
+   "face": "broad",
+   "hair": "sloped_wrap",
+   "hair_color": "bone",
+   "skin_tone": "light",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "uniform",
+   "role": "instrument_maker",
+   "dyes": {
+    "Role cloth": "clay"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.11,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.993
+  },
+  {
+   "face": "narrow",
+   "hair": "crown_cap",
+   "hair_color": "slate",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "uniform",
+   "role": "engineer",
+   "dyes": {
+    "Role cloth": "ochre"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0.54,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.0
+   },
+   "height": 1.002
+  },
+  {
+   "face": "young",
+   "hair": "tailed_wrap",
+   "hair_color": "rust",
+   "skin_tone": "dark",
+   "face_extras": [],
+   "outfit": "uniform",
+   "role": "physician_gardener",
+   "dyes": {
+    "Role cloth": "moss"
+   },
+   "rank": 1,
+   "gear": [],
+   "shape": {
+    "Slim": 0.31,
+    "Broad": 0,
+    "Curvy": 0.68,
+    "Belly": 0.14
+   },
+   "height": 0.99
+  },
+  {
+   "face": "watcher",
+   "hair": "close_cap",
+   "hair_color": "rust",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "uniform",
+   "role": "observer",
+   "dyes": {
+    "Role cloth": "bone"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.23,
+    "Broad": 0,
+    "Curvy": 0.34,
+    "Belly": 0.17
+   },
+   "height": 0.95
+  },
+  {
+   "face": "bright",
+   "hair": "tailed_wrap",
+   "hair_color": "charcoal",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "uniform",
+   "role": "navigator",
+   "dyes": {
+    "Role cloth": "slate"
+   },
+   "rank": 2,
+   "gear": [],
+   "shape": {
+    "Slim": 0.25,
+    "Broad": 0,
+    "Curvy": 1,
+    "Belly": 0.08
+   },
+   "height": 0.966
+  },
+  {
+   "face": "broad",
+   "hair": "bare",
+   "hair_color": "moss",
+   "skin_tone": "light",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "uniform",
+   "role": "engineer",
+   "dyes": {
+    "Role cloth": "ochre"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.35,
+    "Curvy": 0,
+    "Belly": 0.12
+   },
+   "height": 1.005
+  },
+  {
+   "face": "old_warm",
+   "hair": "knotted_wrap",
+   "hair_color": "slate",
+   "skin_tone": "mid",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "uniform",
+   "role": "observer",
+   "dyes": {
+    "Role cloth": "bone"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.28,
+    "Curvy": 0.14,
+    "Belly": 1
+   },
+   "height": 0.947
+  },
+  {
+   "face": "even",
+   "hair": "tailed_wrap",
+   "hair_color": "plum",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "uniform",
+   "role": "instrument_maker",
+   "dyes": {
+    "Role cloth": "clay"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.48,
+    "Broad": 0,
+    "Curvy": 0.31,
+    "Belly": 0.12
+   },
+   "height": 0.955
+  },
+  {
+   "face": "old_keeper",
+   "hair": "bare",
+   "hair_color": "plum",
+   "skin_tone": "mid",
+   "face_extras": [],
+   "outfit": "uniform",
+   "role": "physician_gardener",
+   "dyes": {
+    "Role cloth": "moss"
+   },
+   "rank": 2,
+   "gear": [],
+   "shape": {
+    "Slim": 0.7,
+    "Broad": 0,
+    "Curvy": 0.17,
+    "Belly": 0.11
+   },
+   "height": 0.965
+  },
+  {
+   "face": "bright",
+   "hair": "crown_cap",
+   "hair_color": "rust",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "uniform",
+   "role": "physician_gardener",
+   "dyes": {
+    "Role cloth": "moss"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.29,
+    "Broad": 0,
+    "Curvy": 0.77,
+    "Belly": 0.04
+   },
+   "height": 0.973
+  },
+  {
+   "face": "old_warm",
+   "hair": "quilted_cap",
+   "hair_color": "charcoal",
+   "skin_tone": "dark",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "uniform",
+   "role": "observer",
+   "dyes": {
+    "Role cloth": "bone"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.33,
+    "Curvy": 0.31,
+    "Belly": 0.45
+   },
+   "height": 0.956
+  },
+  {
+   "face": "bright",
+   "hair": "bare",
+   "hair_color": "bone",
+   "skin_tone": "mid",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "uniform",
+   "role": "navigator",
+   "dyes": {
+    "Role cloth": "slate"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.0,
+    "Broad": 0,
+    "Curvy": 0.66,
+    "Belly": 0
+   },
+   "height": 0.991
+  },
+  {
+   "face": "watcher",
+   "hair": "crown_cap",
+   "hair_color": "slate",
+   "skin_tone": "light",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "uniform",
+   "role": "physician_gardener",
+   "dyes": {
+    "Role cloth": "moss"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.73,
+    "Broad": 0,
+    "Curvy": 0.15,
+    "Belly": 0.03
+   },
+   "height": 1.011
+  }
+ ],
+ "away_team": [
+  {
+   "face": "narrow",
+   "hair": null,
+   "hair_color": "bone",
+   "skin_tone": "mid",
+   "face_extras": [
+    "scar"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "bone",
+    "Field canvas": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp",
+    "sun_brim"
+   ],
+   "shape": {
+    "Slim": 0.85,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1.004
+  },
+  {
+   "face": "young",
+   "hair": "bare",
+   "hair_color": "slate",
+   "skin_tone": "light",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "clay",
+    "Field canvas": "stone"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0.13,
+    "Broad": 0,
+    "Curvy": 0.78,
+    "Belly": 0
+   },
+   "height": 0.956
+  },
+  {
+   "face": "even",
+   "hair": "sloped_wrap",
+   "hair_color": "slate",
+   "skin_tone": "light",
+   "face_extras": [
+    "cheek_shade",
+    "scar"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "ochre",
+    "Field canvas": "drab"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0.61,
+    "Broad": 0,
+    "Curvy": 0.15,
+    "Belly": 0
+   },
+   "height": 0.997
+  },
+  {
+   "face": "old_warm",
+   "hair": "knotted_wrap",
+   "hair_color": "moss",
+   "skin_tone": "mid",
+   "face_extras": [],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "bone",
+    "Field canvas": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0.29,
+    "Belly": 0.7
+   },
+   "height": 0.953
+  },
+  {
+   "face": "bright",
+   "hair": null,
+   "hair_color": "charcoal",
+   "skin_tone": "dark",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "moss",
+    "Field canvas": "stone"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "chest_lamp",
+    "sun_slits"
+   ],
+   "shape": {
+    "Slim": 0.28,
+    "Broad": 0,
+    "Curvy": 0.61,
+    "Belly": 0.16
+   },
+   "height": 0.975
+  },
+  {
+   "face": "watcher",
+   "hair": "quilted_cap",
+   "hair_color": "rust",
+   "skin_tone": "dark",
+   "face_extras": [],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "ochre",
+    "Field canvas": "stone"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.11,
+    "Curvy": 0.3,
+    "Belly": 0.09
+   },
+   "height": 0.975
+  },
+  {
+   "face": "broad",
+   "hair": "tailed_wrap",
+   "hair_color": "moss",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "clay",
+    "Field canvas": "drab"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.7,
+    "Curvy": 0,
+    "Belly": 0.32
+   },
+   "height": 0.966
+  },
+  {
+   "face": "old_keeper",
+   "hair": "bare",
+   "hair_color": "moss",
+   "skin_tone": "light",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "moss",
+    "Field canvas": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack"
+   ],
+   "shape": {
+    "Slim": 0.74,
+    "Broad": 0,
+    "Curvy": 0.1,
+    "Belly": 0.1
+   },
+   "height": 0.99
+  },
+  {
+   "face": "watcher",
+   "hair": "crown_cap",
+   "hair_color": "rust",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks",
+    "scar"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "clay",
+    "Field canvas": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit"
+   ],
+   "shape": {
+    "Slim": 0.33,
+    "Broad": 0,
+    "Curvy": 0.29,
+    "Belly": 0.02
+   },
+   "height": 0.979
+  },
+  {
+   "face": "narrow",
+   "hair": "tailed_wrap",
+   "hair_color": "plum",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "bone",
+    "Field canvas": "drab"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack"
+   ],
+   "shape": {
+    "Slim": 0.99,
+    "Broad": 0,
+    "Curvy": 0.1,
+    "Belly": 0
+   },
+   "height": 1.013
+  },
+  {
+   "face": "old_keeper",
+   "hair": "crown_cap",
+   "hair_color": "moss",
+   "skin_tone": "dark",
+   "face_extras": [
+    "scar"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "slate",
+    "Field canvas": "stone"
+   },
+   "rank": 0,
+   "gear": [
+    "field_pack"
+   ],
+   "shape": {
+    "Slim": 0.79,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.15
+   },
+   "height": 0.957
+  },
+  {
+   "face": "broad",
+   "hair": null,
+   "hair_color": "plum",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "ochre",
+    "Field canvas": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "field_pack",
+    "sun_brim"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.7,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.998
+  },
+  {
+   "face": "even",
+   "hair": "crown_cap",
+   "hair_color": "slate",
+   "skin_tone": "mid",
+   "face_extras": [
+    "scar"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "clay",
+    "Field canvas": "stone"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0.53,
+    "Broad": 0,
+    "Curvy": 0.31,
+    "Belly": 0.0
+   },
+   "height": 0.981
+  },
+  {
+   "face": "young",
+   "hair": "tailed_wrap",
+   "hair_color": "rust",
+   "skin_tone": "mid",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "clay",
+    "Field canvas": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0.24,
+    "Broad": 0,
+    "Curvy": 0.95,
+    "Belly": 0.13
+   },
+   "height": 0.98
+  },
+  {
+   "face": "old_warm",
+   "hair": "close_cap",
+   "hair_color": "slate",
+   "skin_tone": "dark",
+   "face_extras": [],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "ochre",
+    "Field canvas": "stone"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.04,
+    "Curvy": 0.07,
+    "Belly": 0.46
+   },
+   "height": 0.956
+  },
+  {
+   "face": "even",
+   "hair": "bare",
+   "hair_color": "rust",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "ochre",
+    "Field canvas": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0.21,
+    "Broad": 0,
+    "Curvy": 0.2,
+    "Belly": 0.15
+   },
+   "height": 0.98
+  },
+  {
+   "face": "bright",
+   "hair": "knotted_wrap",
+   "hair_color": "plum",
+   "skin_tone": "mid",
+   "face_extras": [
+    "flecks",
+    "scar"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "moss",
+    "Field canvas": "stone"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0.66,
+    "Belly": 0
+   },
+   "height": 0.963
+  },
+  {
+   "face": "watcher",
+   "hair": "close_cap",
+   "hair_color": "moss",
+   "skin_tone": "mid",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "ochre",
+    "Field canvas": "drab"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0.26,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.11
+   },
+   "height": 1.02
+  },
+  {
+   "face": "broad",
+   "hair": "sloped_wrap",
+   "hair_color": "moss",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "ochre",
+    "Field canvas": "drab"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 1,
+    "Curvy": 0,
+    "Belly": 0.09
+   },
+   "height": 0.989
+  },
+  {
+   "face": "old_warm",
+   "hair": "crown_cap",
+   "hair_color": "moss",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "moss",
+    "Field canvas": "drab"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.04,
+    "Curvy": 0.3,
+    "Belly": 1
+   },
+   "height": 0.96
+  },
+  {
+   "face": "narrow",
+   "hair": "sloped_wrap",
+   "hair_color": "plum",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "clay",
+    "Field canvas": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack"
+   ],
+   "shape": {
+    "Slim": 0.57,
+    "Broad": 0,
+    "Curvy": 0.11,
+    "Belly": 0
+   },
+   "height": 1.025
+  },
+  {
+   "face": "broad",
+   "hair": "quilted_cap",
+   "hair_color": "charcoal",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "moss",
+    "Field canvas": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "chest_lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.65,
+    "Curvy": 0,
+    "Belly": 0.31
+   },
+   "height": 1.004
+  },
+  {
+   "face": "young",
+   "hair": null,
+   "hair_color": "rust",
+   "skin_tone": "mid",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "slate",
+    "Field canvas": "umber"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "sun_slits"
+   ],
+   "shape": {
+    "Slim": 0.31,
+    "Broad": 0,
+    "Curvy": 0.92,
+    "Belly": 0.2
+   },
+   "height": 0.965
+  },
+  {
+   "face": "old_keeper",
+   "hair": null,
+   "hair_color": "rust",
+   "skin_tone": "light",
+   "face_extras": [
+    "flecks",
+    "scar"
+   ],
+   "outfit": "field",
+   "role": null,
+   "dyes": {
+    "Mantle": "bone",
+    "Field canvas": "drab"
+   },
+   "rank": 0,
+   "gear": [
+    "belt_kit",
+    "field_pack",
+    "sun_brim"
+   ],
+   "shape": {
+    "Slim": 0.65,
+    "Broad": 0,
+    "Curvy": 0.17,
+    "Belly": 0.12
+   },
+   "height": 0.987
+  }
+ ],
+ "civilians": [
+  {
+   "face": "narrow",
+   "hair": "quilted_cap",
+   "hair_color": "bone",
+   "skin_tone": "mid",
+   "face_extras": [
+    "scar"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Rust coat": "rust",
+    "Sand cloth": "sand",
+    "Dark trousers": "umber"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.76,
+    "Broad": 0,
+    "Curvy": 0.22,
+    "Belly": 0.07
+   },
+   "height": 1.032
+  },
+  {
+   "face": "young",
+   "hair": "knotted_wrap",
+   "hair_color": "bone",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Undyed robe": "slate",
+    "Night-blue shawl": "charcoal",
+    "Pale trim": "sand"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.07,
+    "Broad": 0,
+    "Curvy": 1.0,
+    "Belly": 0.03
+   },
+   "height": 0.93
+  },
+  {
+   "face": "broad",
+   "hair": "bare",
+   "hair_color": "moss",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Moss tunic": "slate",
+    "Oat knit": "oat",
+    "Wide trousers": "drab",
+    "Rust sash": "indigo"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 1,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.998
+  },
+  {
+   "face": "bright",
+   "hair": "crown_cap",
+   "hair_color": "slate",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Undyed robe": "oat",
+    "Night-blue shawl": "moss",
+    "Pale trim": "bone"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.12,
+    "Broad": 0,
+    "Curvy": 0.75,
+    "Belly": 0.22
+   },
+   "height": 0.978
+  },
+  {
+   "face": "watcher",
+   "hair": "knotted_wrap",
+   "hair_color": "charcoal",
+   "skin_tone": "dark",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Moss tunic": "plum",
+    "Oat knit": "bone",
+    "Wide trousers": "umber",
+    "Rust sash": "ochre"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.99,
+    "Broad": 0,
+    "Curvy": 0.1,
+    "Belly": 0.1
+   },
+   "height": 1.001
+  },
+  {
+   "face": "even",
+   "hair": "sloped_wrap",
+   "hair_color": "plum",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Rust coat": "plum",
+    "Sand cloth": "bone",
+    "Dark trousers": "umber"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.71,
+    "Broad": 0,
+    "Curvy": 0.13,
+    "Belly": 0.11
+   },
+   "height": 0.983
+  },
+  {
+   "face": "broad",
+   "hair": "tailed_wrap",
+   "hair_color": "rust",
+   "skin_tone": "mid",
+   "face_extras": [],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Rust coat": "plum",
+    "Sand cloth": "stone",
+    "Dark trousers": "slate"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.69,
+    "Curvy": 0,
+    "Belly": 0.15
+   },
+   "height": 1.004
+  },
+  {
+   "face": "old_keeper",
+   "hair": "bare",
+   "hair_color": "bone",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Moss tunic": "slate",
+    "Oat knit": "oat",
+    "Wide trousers": "umber",
+    "Rust sash": "ochre"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 1.0,
+    "Broad": 0,
+    "Curvy": 0.12,
+    "Belly": 0.02
+   },
+   "height": 0.986
+  },
+  {
+   "face": "bright",
+   "hair": null,
+   "hair_color": "bone",
+   "skin_tone": "dark",
+   "face_extras": [],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Undyed robe": "clay",
+    "Night-blue shawl": "indigo",
+    "Pale trim": "ochre"
+   },
+   "rank": 0,
+   "gear": [
+    "sun_brim"
+   ],
+   "shape": {
+    "Slim": 0.63,
+    "Broad": 0,
+    "Curvy": 0.77,
+    "Belly": 0
+   },
+   "height": 0.96
+  },
+  {
+   "face": "young",
+   "hair": "tailed_wrap",
+   "hair_color": "bone",
+   "skin_tone": "mid",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Rust coat": "indigo",
+    "Sand cloth": "stone",
+    "Dark trousers": "umber"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.35,
+    "Broad": 0,
+    "Curvy": 1,
+    "Belly": 0.15
+   },
+   "height": 0.957
+  },
+  {
+   "face": "old_warm",
+   "hair": "sloped_wrap",
+   "hair_color": "bone",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Moss tunic": "slate",
+    "Oat knit": "bone",
+    "Wide trousers": "umber",
+    "Rust sash": "rust"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.52,
+    "Curvy": 0.18,
+    "Belly": 0.83
+   },
+   "height": 0.945
+  },
+  {
+   "face": "old_keeper",
+   "hair": "close_cap",
+   "hair_color": "plum",
+   "skin_tone": "mid",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Rust coat": "ochre",
+    "Sand cloth": "stone",
+    "Dark trousers": "slate"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.98,
+    "Broad": 0,
+    "Curvy": 0.12,
+    "Belly": 0.1
+   },
+   "height": 0.986
+  },
+  {
+   "face": "old_warm",
+   "hair": "crown_cap",
+   "hair_color": "charcoal",
+   "skin_tone": "light",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Moss tunic": "clay",
+    "Oat knit": "oat",
+    "Wide trousers": "umber",
+    "Rust sash": "indigo"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.22,
+    "Curvy": 0.26,
+    "Belly": 1
+   },
+   "height": 0.93
+  },
+  {
+   "face": "watcher",
+   "hair": "sloped_wrap",
+   "hair_color": "charcoal",
+   "skin_tone": "mid",
+   "face_extras": [
+    "scar"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Undyed robe": "slate",
+    "Night-blue shawl": "indigo",
+    "Pale trim": "bone"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.52,
+    "Broad": 0,
+    "Curvy": 0.35,
+    "Belly": 0.29
+   },
+   "height": 1.003
+  },
+  {
+   "face": "narrow",
+   "hair": "close_cap",
+   "hair_color": "slate",
+   "skin_tone": "dark",
+   "face_extras": [],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Rust coat": "drab",
+    "Sand cloth": "sand",
+    "Dark trousers": "slate"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.83,
+    "Broad": 0,
+    "Curvy": 0.22,
+    "Belly": 0.06
+   },
+   "height": 1.017
+  },
+  {
+   "face": "even",
+   "hair": "bare",
+   "hair_color": "charcoal",
+   "skin_tone": "dark",
+   "face_extras": [
+    "flecks"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Moss tunic": "plum",
+    "Oat knit": "oat",
+    "Wide trousers": "drab",
+    "Rust sash": "indigo"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.24,
+    "Curvy": 0.19,
+    "Belly": 0.19
+   },
+   "height": 0.957
+  },
+  {
+   "face": "broad",
+   "hair": null,
+   "hair_color": "moss",
+   "skin_tone": "mid",
+   "face_extras": [],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Undyed robe": "stone",
+    "Night-blue shawl": "indigo",
+    "Pale trim": "sand"
+   },
+   "rank": 0,
+   "gear": [
+    "sun_brim"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.32,
+    "Curvy": 0,
+    "Belly": 0.35
+   },
+   "height": 0.993
+  },
+  {
+   "face": "young",
+   "hair": "quilted_cap",
+   "hair_color": "plum",
+   "skin_tone": "mid",
+   "face_extras": [],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Undyed robe": "oat",
+    "Night-blue shawl": "moss",
+    "Pale trim": "sand"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.64,
+    "Broad": 0,
+    "Curvy": 0.7,
+    "Belly": 0.07
+   },
+   "height": 0.957
+  },
+  {
+   "face": "bright",
+   "hair": "close_cap",
+   "hair_color": "moss",
+   "skin_tone": "light",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Rust coat": "plum",
+    "Sand cloth": "bone",
+    "Dark trousers": "slate"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.54,
+    "Broad": 0,
+    "Curvy": 0.95,
+    "Belly": 0
+   },
+   "height": 0.94
+  },
+  {
+   "face": "watcher",
+   "hair": "tailed_wrap",
+   "hair_color": "charcoal",
+   "skin_tone": "dark",
+   "face_extras": [],
+   "outfit": "townsperson",
+   "role": null,
+   "dyes": {
+    "Rust coat": "ochre",
+    "Sand cloth": "stone",
+    "Dark trousers": "umber"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.23,
+    "Curvy": 0.27,
+    "Belly": 0
+   },
+   "height": 1.003
+  },
+  {
+   "face": "narrow",
+   "hair": null,
+   "hair_color": "bone",
+   "skin_tone": "light",
+   "face_extras": [],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Undyed robe": "clay",
+    "Night-blue shawl": "moss",
+    "Pale trim": "bone"
+   },
+   "rank": 0,
+   "gear": [
+    "sun_brim"
+   ],
+   "shape": {
+    "Slim": 0.57,
+    "Broad": 0,
+    "Curvy": 0.01,
+    "Belly": 0.04
+   },
+   "height": 1.015
+  },
+  {
+   "face": "bright",
+   "hair": "knotted_wrap",
+   "hair_color": "plum",
+   "skin_tone": "dark",
+   "face_extras": [],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Moss tunic": "drab",
+    "Oat knit": "bone",
+    "Wide trousers": "drab",
+    "Rust sash": "rust"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.35,
+    "Broad": 0,
+    "Curvy": 1,
+    "Belly": 0.02
+   },
+   "height": 0.966
+  },
+  {
+   "face": "old_keeper",
+   "hair": "knotted_wrap",
+   "hair_color": "rust",
+   "skin_tone": "light",
+   "face_extras": [
+    "scar"
+   ],
+   "outfit": "resident",
+   "role": null,
+   "dyes": {
+    "Moss tunic": "moss",
+    "Oat knit": "oat",
+    "Wide trousers": "drab",
+    "Rust sash": "ochre"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.71,
+    "Broad": 0,
+    "Curvy": 0.12,
+    "Belly": 0.08
+   },
+   "height": 1.0
+  },
+  {
+   "face": "old_keeper",
+   "hair": "crown_cap",
+   "hair_color": "plum",
+   "skin_tone": "dark",
+   "face_extras": [
+    "cheek_shade"
+   ],
+   "outfit": "elder",
+   "role": null,
+   "dyes": {
+    "Undyed robe": "slate",
+    "Night-blue shawl": "charcoal",
+    "Pale trim": "ochre"
+   },
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.63,
+    "Broad": 0,
+    "Curvy": 0.13,
+    "Belly": 0.12
+   },
+   "height": 0.994
+  }
+ ]
+}

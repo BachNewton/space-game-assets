@@ -1,0 +1,26 @@
+{
+  "system": "Emberwick",
+  "seed": 28,
+  "star": {"name": "Emberwick", "mass_sun": 0.6},
+  "home": "Vellmere",
+  "home_temperature_c": [2, 14],
+  "capital": {"name": "Firstline", "lat": 31, "lon": -24},
+  "settlement": {"where": "coast", "comfort_c": 9, "comfort_range": 13, "cities": 34, "towns": 420, "brightness": 0.75, "light_color": [0.80, 0.60, 0.92]},
+  "bodies": [
+    {"name": "Scrape", "kind": "rock", "mass_earth": 0.12, "au": 0.13, "ecc": 0.03, "tidally_locked": true},
+    {"name": "Pounce", "kind": "desert", "mass_earth": 0.5, "au": 0.25, "ecc": 0.02, "greenhouse_k": 20, "day_hours": 410, "tilt_deg": 3,
+     "look": {"clouds": 0.12, "cloud_color": [0.80, 0.72, 0.60], "air": [0.8, 0.6, 0.42]}},
+    {"name": "Vellmere", "kind": "living", "mass_earth": 0.82, "au": 0.46, "ecc": 0.01, "greenhouse_k": 60, "day_hours": 38, "tilt_deg": 11,
+     "look": {"water": 0.52, "continent_scale": 3.4, "clouds": 0.62, "cloud_color": [0.80, 0.79, 0.86], "air": [0.62, 0.60, 0.92], "temperature_swing": 17, "desert_color": [0.30, 0.29, 0.17],
+              "palette": [[0.030, 0.075, 0.105], [0.085, 0.215, 0.215], [0.105, 0.165, 0.055], [0.170, 0.205, 0.085], [0.290, 0.275, 0.190], [0.80, 0.80, 0.84]]},
+     "moons": [{"name": "Stylus", "kind": "rock", "mass_earth": 0.004, "orbit_km": 120000}, {"name": "Blot", "kind": "rock", "mass_earth": 0.0006, "orbit_km": 280000,
+                "look": {"palette": [[0.03, 0.03, 0.04], [0.04, 0.04, 0.05], [0.06, 0.055, 0.07], [0.08, 0.075, 0.09], [0.11, 0.10, 0.12], [0.16, 0.15, 0.17]]}}]},
+    {"name": "Recto", "kind": "ice", "mass_earth": 0.35, "au": 0.92, "ecc": 0.03, "day_hours": 22, "tilt_deg": 27},
+    {"name": "Folio", "kind": "gas", "mass_earth": 78, "au": 2.2, "ecc": 0.02, "day_hours": 13, "tilt_deg": 21, "rings": {"inner": 1.25, "outer": 2.45, "opacity": 0.85, "color": [0.72, 0.64, 0.50]},
+     "look": {"bands": [[0.46, 0.40, 0.30], [0.60, 0.55, 0.42], [0.36, 0.38, 0.24], [0.68, 0.62, 0.52], [0.44, 0.30, 0.22]], "band_count": 13, "storms": 3},
+     "moons": [{"name": "First Hand", "kind": "lava", "mass_earth": 0.006, "orbit_km": 330000}, {"name": "Second Hand", "kind": "ocean", "mass_earth": 0.019, "orbit_km": 640000, "tidal_heat_k": 150},
+               {"name": "Third Hand", "kind": "ice", "mass_earth": 0.011, "orbit_km": 1250000}]},
+    {"name": "Colophon", "kind": "icegiant", "mass_earth": 14, "au": 6.4, "ecc": 0.04, "day_hours": 18, "tilt_deg": 64,
+     "moons": [{"name": "Errata", "kind": "ice", "mass_earth": 0.0009, "orbit_km": 260000}]}
+  ]
+}

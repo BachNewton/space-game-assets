@@ -1,0 +1,313 @@
+{
+ "name": "Evenfall",
+ "seed": 23,
+ "setting": "desert",
+ "layout": "grid",
+ "layout_angle_deg": 68,
+ "aspect": 1.7,
+ "edge": "hard",
+ "tile_km": 28,
+ "radius_km": 4.2,
+ "towns": 5,
+ "town_layout": "grid",
+ "farmsteads": 120,
+ "terrain": {
+  "sea": true,
+  "sea_deg": 215,
+  "relief_m": 420,
+  "calm": 0.9,
+  "peaks": 0.25,
+  "growth": 0.12,
+  "river_m": 0,
+  "salt": 0.7,
+  "wind_deg": 68,
+  "farm": {
+   "share": 0.1,
+   "style": "pivots"
+  }
+ },
+ "height_m": [
+  18,
+  210
+ ],
+ "profile": "flat",
+ "height_variety": 0.18,
+ "density": 0.72,
+ "buildings": {
+  "high": {
+   "slabs": 3,
+   "blades": 2
+  },
+  "mid": {
+   "slabs": 3,
+   "courtyards": 1
+  },
+  "low": {
+   "courtyards": 3,
+   "houses": 1
+  },
+  "industry": {
+   "halls": 1
+  }
+ },
+ "blocks": {
+  "length_m": 260,
+  "depth_m": 120
+ },
+ "roads": {
+  "style": "avenues",
+  "exits": 3,
+  "avenue_m": 60,
+  "street_m": 14
+ },
+ "parks": {
+  "share": 0.12,
+  "places": [
+   {
+    "name": "The Long Walk",
+    "at": [
+     0.0,
+     0.0
+    ],
+    "size_km": [
+     7.0,
+     0.32
+    ],
+    "angle_deg": 68
+   }
+  ]
+ },
+ "harbor": false,
+ "spaceport": {
+  "name": "Patience Field",
+  "style": "grid",
+  "radius_km": 1.0,
+  "pads": 12,
+  "busy": 0.45,
+  "angle_deg": 68
+ },
+ "ships": "blade",
+ "palette": {
+  "walls": [
+   [
+    0.4,
+    0.37,
+    0.33
+   ],
+   [
+    0.24,
+    0.23,
+    0.23
+   ],
+   [
+    0.5,
+    0.46,
+    0.4
+   ]
+  ],
+  "roofs": [
+   [
+    0.36,
+    0.34,
+    0.31
+   ],
+   [
+    0.17,
+    0.17,
+    0.18
+   ],
+   [
+    0.45,
+    0.41,
+    0.36
+   ]
+  ],
+  "glass": [
+   0.1,
+   0.095,
+   0.095
+  ],
+  "accent": [
+   0.62,
+   0.46,
+   0.24
+  ],
+  "street": [
+   0.13,
+   0.12,
+   0.12
+  ],
+  "paved": [
+   0.34,
+   0.31,
+   0.29
+  ],
+  "park": [
+   0.12,
+   0.15,
+   0.1
+  ],
+  "ship": [
+   0.42,
+   0.39,
+   0.35
+  ],
+  "glow": [
+   1.0,
+   0.78,
+   0.47
+  ],
+  "window": [
+   1.0,
+   0.76,
+   0.46
+  ],
+  "low": [
+   0.4,
+   0.33,
+   0.29
+  ],
+  "mid": [
+   0.36,
+   0.29,
+   0.28
+  ],
+  "high": [
+   0.27,
+   0.22,
+   0.25
+  ],
+  "rock": [
+   0.2,
+   0.16,
+   0.18
+  ],
+  "peak": [
+   0.46,
+   0.42,
+   0.43
+  ],
+  "wild": [
+   0.21,
+   0.19,
+   0.15
+  ],
+  "fields": [
+   [
+    0.17,
+    0.18,
+    0.11
+   ],
+   [
+    0.26,
+    0.23,
+    0.16
+   ],
+   [
+    0.21,
+    0.2,
+    0.14
+   ]
+  ],
+  "shore": [
+   0.68,
+   0.64,
+   0.6
+  ]
+ },
+ "lights": {
+  "color": [
+   1.0,
+   0.8,
+   0.5
+  ],
+  "second": [
+   1.0,
+   0.72,
+   0.42
+  ],
+  "pattern": "avenues",
+  "strength": 0.8,
+  "lit_windows": 0.25
+ },
+ "landmarks": [
+  {
+   "name": "The First Measure",
+   "at": [
+    1.35,
+    3.35
+   ],
+   "radius_m": 260,
+   "height_m": 640,
+   "shape": "custom",
+   "angle_deg": 68,
+   "note": "Two slabs with one slit between them. At noon on the longest day light falls through it onto the Long Walk."
+  }
+ ],
+ "districts": [
+  {
+   "name": "The Readings",
+   "at": [
+    1.0,
+    1.0
+   ],
+   "kind": "center"
+  },
+  {
+   "name": "First Measure",
+   "at": [
+    1.35,
+    3.0
+   ],
+   "kind": "civic"
+  },
+  {
+   "name": "Lower Rows",
+   "at": [
+    3.0,
+    -3.0
+   ],
+   "kind": "homes"
+  },
+  {
+   "name": "South Rows",
+   "at": [
+    1.0,
+    -3.5
+   ],
+   "kind": "homes"
+  },
+  {
+   "name": "East Rows",
+   "at": [
+    5.0,
+    0.0
+   ],
+   "kind": "homes"
+  },
+  {
+   "name": "Long Gardens",
+   "at": [
+    -2.0,
+    3.5
+   ],
+   "kind": "garden"
+  },
+  {
+   "name": "Fieldside Works",
+   "at": [
+    -3.6,
+    2.6
+   ],
+   "kind": "industry"
+  },
+  {
+   "name": "Island Rows",
+   "at": [
+    -7.0,
+    -1.0
+   ],
+   "kind": "homes"
+  }
+ ]
+}

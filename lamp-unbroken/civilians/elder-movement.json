@@ -1,0 +1,26 @@
+{
+  "stride": 0.78,
+  "cadence": 0.86,
+  "sway": 1.15,
+  "hip_turn": 1.05,
+  "arm_swing": 0.65,
+  "head_pitch": 0,
+  "hem_fix": 0.9,
+  "energy": 0.7,
+  "gesture": "restrained",
+  "gesture_size": 0.95,
+  "seat_height": 0.4,
+  "console_seated": true,
+  "console_height": 0.78,
+  "clips": {
+    "Run": {
+      "stoop": 12
+    }
+  },
+  "run_stride": 0.75,
+  "run_cadence": 0.9,
+  "stoop": 9,
+  "foot_lift": 0.85,
+  "toe_off": 36,
+  "turn_deg": 55
+}

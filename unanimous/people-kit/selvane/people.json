@@ -1,0 +1,1090 @@
+{
+ "crew": [
+  {
+   "face": "sorrel",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_1",
+    "earring"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.81,
+    "Curvy": 0.03,
+    "Belly": 0.25
+   },
+   "height": 0.976
+  },
+  {
+   "face": "thessa",
+   "hair": "joined",
+   "hair_color": "smoke",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.52,
+    "Broad": 0,
+    "Curvy": 0.75,
+    "Belly": 0
+   },
+   "height": 0.963
+  },
+  {
+   "face": "vael",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0,
+    "Curvy": 0.33,
+    "Belly": 0.13
+   },
+   "height": 0.94
+  },
+  {
+   "face": "nereth",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.89,
+    "Broad": 0,
+    "Curvy": 0.03,
+    "Belly": 0
+   },
+   "height": 1.0
+  },
+  {
+   "face": "ilia",
+   "hair": "joined",
+   "hair_color": "ink",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.77,
+    "Broad": 0,
+    "Curvy": 0.76,
+    "Belly": 0
+   },
+   "height": 0.973
+  },
+  {
+   "face": "vael",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.44,
+    "Broad": 0,
+    "Curvy": 0.58,
+    "Belly": 0
+   },
+   "height": 0.966
+  },
+  {
+   "face": "oren",
+   "hair": "joined",
+   "hair_color": "smoke",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.33,
+    "Broad": 0,
+    "Curvy": 0.01,
+    "Belly": 0.18
+   },
+   "height": 0.99
+  },
+  {
+   "face": "ilia",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_4",
+    "earring"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.24,
+    "Broad": 0,
+    "Curvy": 0.6,
+    "Belly": 0.01
+   },
+   "height": 1.004
+  },
+  {
+   "face": "sorrel",
+   "hair": "joined",
+   "hair_color": "ink",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.88,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.984
+  },
+  {
+   "face": "oren",
+   "hair": "joined",
+   "hair_color": "frost",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_3",
+    "scar"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.39,
+    "Broad": 0,
+    "Curvy": 0.05,
+    "Belly": 0.53
+   },
+   "height": 0.967
+  },
+  {
+   "face": "thessa",
+   "hair": "joined",
+   "hair_color": "frost",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.26,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.94
+  },
+  {
+   "face": "nereth",
+   "hair": "joined",
+   "hair_color": "ink",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.62,
+    "Broad": 0,
+    "Curvy": 0.07,
+    "Belly": 0.07
+   },
+   "height": 1.017
+  },
+  {
+   "face": "nereth",
+   "hair": "joined",
+   "hair_color": "lilac",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_3",
+    "tattoo"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.36,
+    "Broad": 0,
+    "Curvy": 0.01,
+    "Belly": 0
+   },
+   "height": 1.024
+  },
+  {
+   "face": "oren",
+   "hair": "joined",
+   "hair_color": "smoke",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.62,
+    "Curvy": 0,
+    "Belly": 0.18
+   },
+   "height": 1.011
+  },
+  {
+   "face": "ilia",
+   "hair": "joined",
+   "hair_color": "ink",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.81,
+    "Broad": 0,
+    "Curvy": 0.82,
+    "Belly": 0.0
+   },
+   "height": 0.983
+  },
+  {
+   "face": "vael",
+   "hair": "joined",
+   "hair_color": "lilac",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.41,
+    "Broad": 0,
+    "Curvy": 0.84,
+    "Belly": 0.19
+   },
+   "height": 0.965
+  },
+  {
+   "face": "thessa",
+   "hair": "joined",
+   "hair_color": "smoke",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.24,
+    "Broad": 0,
+    "Curvy": 0.21,
+    "Belly": 0.24
+   },
+   "height": 0.937
+  },
+  {
+   "face": "sorrel",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.33,
+    "Broad": 0,
+    "Curvy": 0.06,
+    "Belly": 0.28
+   },
+   "height": 0.97
+  },
+  {
+   "face": "ilia",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.14,
+    "Broad": 0,
+    "Curvy": 0.59,
+    "Belly": 0
+   },
+   "height": 0.968
+  },
+  {
+   "face": "thessa",
+   "hair": "joined",
+   "hair_color": "frost",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.08,
+    "Curvy": 0,
+    "Belly": 0.45
+   },
+   "height": 0.963
+  },
+  {
+   "face": "oren",
+   "hair": "joined",
+   "hair_color": "frost",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_2",
+    "tattoo"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.68,
+    "Curvy": 0.07,
+    "Belly": 0.35
+   },
+   "height": 0.974
+  },
+  {
+   "face": "sorrel",
+   "hair": "joined",
+   "hair_color": "lilac",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.62,
+    "Curvy": 0,
+    "Belly": 0.15
+   },
+   "height": 1.005
+  },
+  {
+   "face": "nereth",
+   "hair": "joined",
+   "hair_color": "ink",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.64,
+    "Broad": 0,
+    "Curvy": 0.01,
+    "Belly": 0
+   },
+   "height": 1.015
+  },
+  {
+   "face": "vael",
+   "hair": "joined",
+   "hair_color": "ink",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "garment",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0.33,
+    "Broad": 0,
+    "Curvy": 0.98,
+    "Belly": 0.13
+   },
+   "height": 0.926
+  }
+ ],
+ "away_team": [
+  {
+   "face": "sorrel",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_1",
+    "earring"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.97,
+    "Curvy": 0.06,
+    "Belly": 0.07
+   },
+   "height": 0.97
+  },
+  {
+   "face": "vael",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.28,
+    "Broad": 0,
+    "Curvy": 0.41,
+    "Belly": 0
+   },
+   "height": 0.938
+  },
+  {
+   "face": "thessa",
+   "hair": "joined",
+   "hair_color": "frost",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0.34,
+    "Broad": 0,
+    "Curvy": 0.58,
+    "Belly": 0.01
+   },
+   "height": 0.942
+  },
+  {
+   "face": "nereth",
+   "hair": "joined",
+   "hair_color": "ice",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.76,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.0
+   },
+   "height": 1.038
+  },
+  {
+   "face": "ilia",
+   "hair": "joined",
+   "hair_color": "ice",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.44,
+    "Broad": 0,
+    "Curvy": 0.24,
+    "Belly": 0
+   },
+   "height": 0.973
+  },
+  {
+   "face": "oren",
+   "hair": "joined",
+   "hair_color": "frost",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.45,
+    "Curvy": 0,
+    "Belly": 0.38
+   },
+   "height": 0.974
+  },
+  {
+   "face": "thessa",
+   "hair": "joined",
+   "hair_color": "smoke",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "case"
+   ],
+   "shape": {
+    "Slim": 0.57,
+    "Broad": 0,
+    "Curvy": 0.21,
+    "Belly": 0
+   },
+   "height": 0.956
+  },
+  {
+   "face": "ilia",
+   "hair": "joined",
+   "hair_color": "ink",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.56,
+    "Broad": 0,
+    "Curvy": 1,
+    "Belly": 0.1
+   },
+   "height": 1.006
+  },
+  {
+   "face": "vael",
+   "hair": "joined",
+   "hair_color": "ink",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.31,
+    "Curvy": 0.86,
+    "Belly": 0.15
+   },
+   "height": 0.928
+  },
+  {
+   "face": "sorrel",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.61,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 1.036
+  },
+  {
+   "face": "nereth",
+   "hair": "joined",
+   "hair_color": "lilac",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener"
+   ],
+   "shape": {
+    "Slim": 0.9,
+    "Broad": 0,
+    "Curvy": 0.03,
+    "Belly": 0
+   },
+   "height": 1.034
+  },
+  {
+   "face": "oren",
+   "hair": "joined",
+   "hair_color": "frost",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.51,
+    "Broad": 0,
+    "Curvy": 0.02,
+    "Belly": 0.75
+   },
+   "height": 0.984
+  },
+  {
+   "face": "nereth",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.57,
+    "Broad": 0,
+    "Curvy": 0.07,
+    "Belly": 0
+   },
+   "height": 1.022
+  },
+  {
+   "face": "ilia",
+   "hair": "joined",
+   "hair_color": "ink",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_3",
+    "tattoo"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case"
+   ],
+   "shape": {
+    "Slim": 0.2,
+    "Broad": 0,
+    "Curvy": 0.17,
+    "Belly": 0.07
+   },
+   "height": 0.98
+  },
+  {
+   "face": "thessa",
+   "hair": "joined",
+   "hair_color": "smoke",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener"
+   ],
+   "shape": {
+    "Slim": 0.15,
+    "Broad": 0,
+    "Curvy": 0.87,
+    "Belly": 0.16
+   },
+   "height": 0.953
+  },
+  {
+   "face": "sorrel",
+   "hair": "joined",
+   "hair_color": "lilac",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_2"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.69,
+    "Curvy": 0,
+    "Belly": 0.07
+   },
+   "height": 1.025
+  },
+  {
+   "face": "oren",
+   "hair": "joined",
+   "hair_color": "frost",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.17,
+    "Curvy": 0.02,
+    "Belly": 0.12
+   },
+   "height": 0.96
+  },
+  {
+   "face": "vael",
+   "hair": "joined",
+   "hair_color": "ink",
+   "skin_tone": "violet",
+   "face_extras": [
+    "joining_3"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.25,
+    "Curvy": 0.51,
+    "Belly": 0.19
+   },
+   "height": 0.967
+  },
+  {
+   "face": "ilia",
+   "hair": "joined",
+   "hair_color": "ice",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_4",
+    "earring"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 1,
+    "Broad": 0,
+    "Curvy": 0.66,
+    "Belly": 0.04
+   },
+   "height": 0.953
+  },
+  {
+   "face": "nereth",
+   "hair": "joined",
+   "hair_color": "lilac",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_1",
+    "scar"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener"
+   ],
+   "shape": {
+    "Slim": 0.48,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0.06
+   },
+   "height": 1.01
+  },
+  {
+   "face": "thessa",
+   "hair": "joined",
+   "hair_color": "frost",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_2",
+    "earring"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0.5,
+    "Broad": 0,
+    "Curvy": 0,
+    "Belly": 0
+   },
+   "height": 0.959
+  },
+  {
+   "face": "vael",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "dusk",
+   "face_extras": [
+    "joining_1",
+    "tattoo"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener",
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.18,
+    "Curvy": 0.7,
+    "Belly": 0
+   },
+   "height": 0.9
+  },
+  {
+   "face": "sorrel",
+   "hair": "joined",
+   "hair_color": "silver",
+   "skin_tone": "ash",
+   "face_extras": [
+    "joining_4"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "case",
+    "lamp"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.23,
+    "Curvy": 0.02,
+    "Belly": 0.15
+   },
+   "height": 0.997
+  },
+  {
+   "face": "sorrel",
+   "hair": "joined",
+   "hair_color": "ice",
+   "skin_tone": "teal",
+   "face_extras": [
+    "joining_1"
+   ],
+   "outfit": "mantle",
+   "role": null,
+   "dyes": {},
+   "rank": 0,
+   "gear": [
+    "listener"
+   ],
+   "shape": {
+    "Slim": 0,
+    "Broad": 0.35,
+    "Curvy": 0.01,
+    "Belly": 0.33
+   },
+   "height": 1.007
+  }
+ ]
+}

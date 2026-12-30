@@ -1,0 +1,48 @@
+{
+  "name": "Meridine Court",
+  "seed": 41,
+  "system_data": "../home-system/system_data.json",
+  "setting": "desert",
+  "layout": "grid",
+  "layout_angle_deg": 12,
+  "tile_km": 28,
+  "radius_km": 5.2,
+  "aspect": 0.86,
+  "edge": "hard",
+  "centers": [
+    {"name": "Registry Quarter", "at": [0, 0], "radius_km": 1.9, "height": 1.0},
+    {"name": "Transit Quarter", "at": [-3.1, -1.5], "radius_km": 1.0, "height": 0.6}
+  ],
+  "districts": [
+    {"name": "Registry Quarter", "at": [0, 0], "kind": "civic"},
+    {"name": "Transit Quarter", "at": [-3.1, -1.5], "kind": "center"},
+    {"name": "First Residence", "at": [2.9, 1.9], "kind": "homes"},
+    {"name": "Second Residence", "at": [-2.6, 2.4], "kind": "homes"},
+    {"name": "Works", "at": [3.4, -2.4], "kind": "industry"},
+    {"name": "Quiet Gardens", "at": [0.4, 3.6], "kind": "garden"}
+  ],
+  "towns": 8,
+  "town_layout": "grid",
+  "farmsteads": 380,
+  "terrain": {"river_m": 260, "river_offset_km": -1.9, "river_turn_deg": 14, "relief_m": 130, "calm": 0.4, "peaks": 0.1, "growth": 0.45, "wet": 0.0, "salt": 0.0,
+              "farm": {"share": 0.55, "style": "fields"}},
+  "height_m": [26, 230],
+  "profile": "steps",
+  "height_variety": 0.10,
+  "density": 0.94,
+  "buildings": {"high": {"slabs": 1}, "mid": {"slabs": 3, "courtyards": 3}, "low": {"courtyards": 3, "houses": 1}, "industry": {"halls": 1}},
+  "blocks": {"length_m": 180, "depth_m": 140, "per_avenue": 4, "setback_m": 60},
+  "roads": {"style": "avenues", "exits": 6, "avenue_m": 64, "street_m": 18, "highway_m": 36, "water_cost": 5},
+  "parks": {"share": 0.07, "river": true, "places": [{"name": "Assembly Ground", "at": [0, 1.15], "size_km": [0.9, 0.55], "angle_deg": 12}]},
+  "harbor": false,
+  "spaceport": {"name": "Inspection Field", "style": "grid", "radius_km": 1.2, "pads": 16, "busy": 0.6, "angle_deg": 12},
+  "ships": "slab",
+  "palette": {"walls": [[0.36, 0.36, 0.33], [0.29, 0.29, 0.26], [0.42, 0.42, 0.39]], "roofs": [[0.33, 0.33, 0.30], [0.20, 0.22, 0.15], [0.40, 0.40, 0.37]], "accent": [0.52, 0.27, 0.035], "pad": [0.24, 0.25, 0.22], "ship": [0.36, 0.37, 0.34], "rock": [0.25, 0.245, 0.20], "shore": [0.29, 0.28, 0.22], "glow": [0.80, 1.0, 0.30], "window": [1.0, 0.78, 0.45],
+              "low": [0.15, 0.165, 0.10], "mid": [0.20, 0.20, 0.145], "high": [0.27, 0.265, 0.22], "wild": [0.075, 0.105, 0.045], "fields": [[0.17, 0.18, 0.08], [0.24, 0.22, 0.12], [0.12, 0.15, 0.07]]},
+  "lights": {"color": [0.86, 1.0, 0.36], "second": [1.0, 0.76, 0.42], "pattern": "blocks", "strength": 1.0, "lit_windows": 0.5},
+  "landmarks": [
+    {"name": "The Standing Gate", "at": [0, -0.45], "radius_m": 260, "height_m": 420, "shape": "custom", "angle_deg": 12, "note": "Every arrival is processed beneath it."},
+    {"name": "Hall of Record", "at": [0.0, 0.45], "radius_m": 330, "height_m": 190, "shape": "custom", "angle_deg": 12, "note": "The archive of everything the Directorate has written down."}
+  ],
+  "sun_color": [1.0, 0.96, 0.88]
+}

@@ -1,0 +1,210 @@
+{
+ "name": "Firstline",
+ "seed": 28,
+ "setting": "lakes",
+ "layout": "crescent",
+ "radius_km": 6.0,
+ "crescent_deg": 230,
+ "terrain": {
+  "sea_deg": 250,
+  "bay_km": 3.0,
+  "coast_rough_m": 300,
+  "river_m": 130,
+  "relief_m": 300,
+  "calm": 0.75,
+  "peaks": 0.15,
+  "growth": 0.8,
+  "wet": 0.3,
+  "shelf_m": 900,
+  "farm": {
+   "share": 0.35,
+   "style": "fields"
+  }
+ },
+ "districts": [
+  {
+   "name": "The Reading Rooms",
+   "at": [
+    0,
+    1.0
+   ],
+   "kind": "civic"
+  },
+  {
+   "name": "Copyists' Shore",
+   "at": [
+    3.4,
+    -1.5
+   ],
+   "kind": "homes"
+  },
+  {
+   "name": "Binders' Yards",
+   "at": [
+    -4.0,
+    -2.5
+   ],
+   "kind": "industry"
+  },
+  {
+   "name": "Moss Gardens",
+   "at": [
+    3.5,
+    4.2
+   ],
+   "kind": "garden"
+  },
+  {
+   "name": "Old Hand",
+   "at": [
+    -2.8,
+    1.8
+   ],
+   "kind": "homes"
+  }
+ ],
+ "height_m": [
+  12,
+  190
+ ],
+ "profile": "ring",
+ "ring_at": 0.35,
+ "height_variety": 0.4,
+ "density": 0.82,
+ "buildings": {
+  "high": {
+   "spires": 3,
+   "blades": 2,
+   "stepped": 2
+  },
+  "mid": {
+   "courtyards": 4,
+   "stepped": 2,
+   "domes": 1
+  },
+  "low": {
+   "courtyards": 2,
+   "houses": 4,
+   "halls": 1
+  },
+  "industry": {
+   "halls": 4,
+   "domes": 1
+  }
+ },
+ "roads": {
+  "style": "canals",
+  "exits": 6
+ },
+ "parks": {
+  "share": 0.24,
+  "river": true
+ },
+ "harbor": {
+  "piers": 6,
+  "arc_deg": [100, 158.333],
+  "sailing": 14
+ },
+ "spaceport": {
+  "name": "Open Stacks Landing",
+  "style": "field",
+  "pads": 12,
+  "busy": 0.5
+ },
+ "ships": "pod",
+ "palette": {
+  "walls": [
+   [
+    0.62,
+    0.56,
+    0.43
+   ],
+   [
+    0.52,
+    0.48,
+    0.38
+   ],
+   [
+    0.42,
+    0.4,
+    0.33
+   ]
+  ],
+  "glass": [
+   0.1,
+   0.09,
+   0.13
+  ],
+  "roofs": [
+   [
+    0.115,
+    0.18,
+    0.07
+   ],
+   [
+    0.36,
+    0.2,
+    0.12
+   ],
+   [
+    0.5,
+    0.46,
+    0.36
+   ]
+  ],
+  "accent": [
+   0.5,
+   0.245,
+   0.135
+  ],
+  "ship": [
+   0.55,
+   0.5,
+   0.38
+  ],
+  "glow": [
+   0.36,
+   0.12,
+   1.0
+  ],
+  "window": [
+   1.0,
+   0.76,
+   0.52
+  ]
+ },
+ "lights": {
+  "color": [
+   1.0,
+   0.62,
+   0.36
+  ],
+  "second": [
+   0.5,
+   0.22,
+   1.0
+  ],
+  "pattern": "streets",
+  "strength": 0.9,
+  "lit_windows": 0.5
+ },
+ "landmarks": [
+  {
+   "name": "The Unbroken Page",
+   "at": [
+    -0.3,
+    -0.9
+   ],
+   "radius_m": 420,
+   "height_m": 640,
+   "shape": "custom",
+   "island": true,
+   "note": "Two ribbons of reading rooms climb a lit core. Every generation adds a turn and none is ever taken down."
+  }
+ ],
+ "sun_color": [
+  1.0,
+  0.86,
+  0.7
+ ]
+}

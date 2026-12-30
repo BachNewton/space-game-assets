@@ -1,0 +1,54 @@
+{
+ "amber": {
+  "face_picture": "marowen_elder_tones/amber.png",
+  "skin_linear": [
+   0.55,
+   0.22,
+   0.08
+  ],
+  "hair_linear": [
+   0.1,
+   0.035,
+   0.018
+  ]
+ },
+ "clay": {
+  "face_picture": "marowen_elder_tones/clay.png",
+  "skin_linear": [
+   0.42,
+   0.13,
+   0.055
+  ],
+  "hair_linear": [
+   0.05,
+   0.02,
+   0.012
+  ]
+ },
+ "umber": {
+  "face_picture": "marowen_elder_tones/umber.png",
+  "skin_linear": [
+   0.2,
+   0.075,
+   0.03
+  ],
+  "hair_linear": [
+   0.025,
+   0.012,
+   0.008
+  ]
+ },
+ "sand": {
+  "face_picture": "marowen_elder_tones/sand.png",
+  "skin_linear": [
+   0.66,
+   0.36,
+   0.17
+  ],
+  "hair_linear": [
+   0.16,
+   0.07,
+   0.03
+  ]
+ }
+}
