@@ -4,6 +4,10 @@
 station, crew, equipment, home system and capital city, plus robots, androids, civilian ships, asteroids, nebulae and
 explosions. Assets only, for any engine: glTF (`.glb`), in meters.
 
+## Using these assets
+
+Ask first: using any of this in a game or other project needs permission. `LICENSE.md` says how to ask and what is covered.
+
 ## What is where
 
 | Folder | Holds |

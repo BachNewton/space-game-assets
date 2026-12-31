@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 REPO = "https://github.com/BachNewton/space-game-assets"
 HOME = "https://bachnewton.github.io/space-game-assets/"             # shared links need the full address of their picture
-ABOUT = "Ships, people and worlds made to share one game, to explore in 3D and free to download."
+ABOUT = "Ships, people and worlds made to share one game, to explore in 3D."
 esc = html.escape
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 KINDS = {"ally": ("Allies", "#6fe0a4"), "trade": ("Trade", "#f2cf78"), "rival": ("Rivals", "#ff9a52"), "conflict": ("At war", "#ff4d5e")}
@@ -110,7 +110,7 @@ class Site:
             film = film if film in [f for f, _ in s["films"]] else s["films"][0][0]
             ports += (f'<section class="port view after" id="{folder}">{self.video(s, film)}<div><h2>{esc(s["name"])}</h2><p class="tale">{esc(s["story"])}</p>'
                       f'<a class="go" href="{esc(s["there"])}/index.html">Go and see</a></div></section>')
-        ports += (f'<section class="port view plain after" id="download"><div><h2>Take it with you</h2><p class="tale">Every model is free to download and works in any engine. The models and the scripts that build them are on GitHub.</p>'
+        ports += (f'<section class="port view plain after" id="download"><div><h2>Take it with you</h2><p class="tale">The models and the scripts that build them are on GitHub, in a format any engine can read. You may download them to try them out. To use them in a game or anything else, <a href="{REPO}/blob/main/LICENSE.md">ask for permission first</a>.</p>'
                   f'<p class="cue"><a class="go" href="{REPO}/releases/latest">Download the models</a><a class="go quiet" href="engineer-notes.html">Notes for engineers</a></p></div></section>')
         key = "".join(f'<span style="--c:{c};--dash:{d}">{n}</span>' for (n, c), d in zip(KINDS.values(), ("solid", "dotted", "dashed", "solid")))
         ties = json.dumps([{"between": b["between"], "kind": b["kind"]} for b in self.sky["borders"]])

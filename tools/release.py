@@ -73,7 +73,8 @@ def main():
         return json.loads(r.stdout) if r.returncode == 0 else None
     if have() is None:
         r = gh("release", "create", tag, "--draft", "--target", "main", "--title", tag, "--notes",
-               "Finished models and textures, one zip per folder. Unzip them all into the root of the repo.\n\nPictures, films and Blender files are not included.")
+               "Finished models and textures, one zip per folder. Unzip them all into the root of the repo.\n\nPictures, films and Blender files are not included.\n\n"
+               "Using these in a game or other project needs permission first: https://github.com/BachNewton/space-game-assets/blob/main/LICENSE.md")
         assert r.returncode == 0, r.stderr
     up = {a["name"]: a.get("digest") for a in have()["assets"]}
 
