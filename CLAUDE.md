@@ -22,6 +22,8 @@ New models and pictures in a culture's folder appear on the site by themselves. 
 
 ## Rules
 
+- **Nothing is final.** Until Kyle says otherwise, change, replace or drop anything in this repo, whenever that makes the game better:
+  models, designs, guides and standards alike.
 - **Hosting must stay free.** Never use Cloudflare R2, a paid plan or anything that can bill. If a free limit is reached, stop and ask.
 - Everything released or published is public. Keep personal details, local paths and secrets out of files, names and pictures.
 - **No flickering surfaces.** Two surfaces of different materials never lie at the same depth: a stripe, panel, window or sign stands
