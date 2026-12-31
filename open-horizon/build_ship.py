@@ -995,7 +995,7 @@ empty("Dock_01_Approach", root, CRAFT_AT + Vector((0, 36, 0)))
 empty("Dock_01_Hold", root, CRAFT_AT + Vector((0, 68, -14)))
 collision("Trigger_01", root, -BW, BW, BY0, BY1 + 6, BZ0, BZ1)
 for i, p in enumerate(ports, 1):                                     # collars in the ship's own axes: 1-2 port, 3-4 starboard
-    empty(f"Port_{i:02d}", root, p)
+    empty(f"Port_{i:02d}", root, p, R(90 if i < 3 else -90, "Z"))
 for i, (p, d) in enumerate(jets, 1):
     aim_marker(f"RCS_{i:02d}", root, p, d)
 for i, (p, _) in enumerate(mains, 1):

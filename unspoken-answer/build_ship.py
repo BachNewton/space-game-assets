@@ -1903,12 +1903,12 @@ trigger("Trigger_01", root, deck @ T(0, HD / 2, 3.5), (HL - .6, HD - .6, 6.6))
 
 
 def port_frame(fr, reach=.26):
-    """Vehicle axes, placed at the face of a docking collar."""
-    return T(*(fr.translation + fr.col[2].xyz * reach))
+    """The middle of a docking collar's face, and the way out of it."""
+    return fr.translation + fr.col[2].xyz * reach, fr.col[2].xyz
 
 
-new_empty("Port_01", root, port_frame(PORT1), 1.5, "ARROWS")
-new_empty("Port_02", root, port_frame(PORT2), 1.5, "ARROWS")
+exhaust_empty("Port_01", root, *port_frame(PORT1), 1.5)
+exhaust_empty("Port_02", root, *port_frame(PORT2), 1.5)
 
 # ================================================================ the Sealed Note
 note_root = new_empty("SealedNote", None, size=1.5)
@@ -2006,8 +2006,8 @@ for i, w in enumerate(wells):                        # landing legs fold flat in
     keys("Gear_Deploy", strut, "rotation_euler", [(t, (ys * math.radians(a), 0, 0)) for t, a in ((1, 0), (4, 0), (36, 75))])
     pads.append(leg.matrix_basis @ Matrix.Rotation(ys * A75, 4, "X") @ (Vector((0, ys * 1.52, 0)) + normal * .045))
 print("PADS", [tuple(round(c, 3) for c in p) for p in pads])
-new_empty("Port_01", note_root, T(sum(p.x for p in pads) / 3, sum(p.y for p in pads) / 3, pads[0].z), .5, "ARROWS")
-new_empty("Port_02", note_root, port_frame(NOTE_PORT), .5, "ARROWS")
+new_empty("Gear_Contact", note_root, T(sum(p.x for p in pads) / 3, sum(p.y for p in pads) / 3, pads[0].z), .5, "ARROWS")
+exhaust_empty("Port_01", note_root, *port_frame(NOTE_PORT), .5)
 hollow("Note_Hull", note_root, note, [(port_hatch, (-.625, .625, -1.175, 1.175, -.80, 2))])     # the side lock stays open to walk into
 
 # ---- docking data and deck clamps, placed from the landing gear. -Y is the vehicle's forward, +Z up

@@ -1770,7 +1770,7 @@ nozzle_marks("Tractor", tractor_marks, root, 2)
 # ================================================================ GAME DATA: ports, docking, collision, triggers
 ship_ports.sort(key=lambda p: (p.y, -p.x))
 for k, p in enumerate(ship_ports):
-    empty(f"Port_{k + 1:02d}", root, p, 3)
+    empty(f"Port_{k + 1:02d}", root, p, 3, 90 if p.x > 0 else -90)
 hb = lambda name, lo, hi, parent=root: helper_box("Collision_" + name, lo, hi, parent)
 
 
@@ -2057,8 +2057,8 @@ for j in range(3):
 craft_rcs = [(p - CO, d) for p, d in craft_rcs]
 nozzle_marks("RCS", craft_rcs, craft, .5)
 nozzle_marks("Main", craft_main, craft, .5)
-empty("Port_01", craft, Vector((0, -.6, CH + .5)) - CO, 1)     # roof docking collar
-empty("Port_02", craft, (0, 0, CRAFT_LOW), 1)                  # landing gear contact plane
+empty("Port_01", craft, Vector((0, -.6, CH + .5)) - CO, 1).rotation_euler = (-math.pi / 2, 0, math.pi)     # roof docking collar
+empty("Gear_Contact", craft, (0, 0, CRAFT_LOW), 1)                  # landing gear contact plane
 hb("Craft_Sled", Vector((-4.4, -4.45, -1.65)) - CO, Vector((4.4, 4.2, .55)) - CO, craft)
 hb("Craft_Cabin", Vector((-2.2, -3.8, .5)) - CO, Vector((2.2, 1.4, 4.25)) - CO, craft)
 hb("Craft_Aft", Vector((-4.05, 1.2, .5)) - CO, Vector((4.05, 4.65, 2.75)) - CO, craft)

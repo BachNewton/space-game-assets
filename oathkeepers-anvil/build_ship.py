@@ -200,8 +200,8 @@ for name, lps in (("Nose", [section(1.9, -1.30, .60, .3, -5.1), section(2.65, -1
 helper_hull("Collision_Craft_Engine", [section(1.9, -1.85, 1.95, .8, 3.0), section(1.7, -1.65, 1.75, .8, 4.95)], craft)
 for s, t in SIDE.items():
     helper_box(f"Collision_Craft_Armour_{t}", (s * 2.75, s * 3.55), (-4.15, .30), (-1.5, 1.15), craft)
-empty("Port_01", 1, craft, (0, 0, -FOOT))                                      # landing gear contact plane, fore-and-aft
-empty("Port_02", 1, craft, rake((0, .2, 1.95), CK) + Vector((0, 0, COLLAR)), (math.radians(-90), 0, 0))    # roof collar, -Y out of it
+empty("Gear_Contact", 1, craft, (0, 0, -FOOT))                                      # landing gear contact plane, fore-and-aft
+empty("Port_01", 1, craft, rake((0, .2, 1.95), CK) + Vector((0, 0, COLLAR)), (math.radians(-90), 0, 0))    # roof collar, -Y out of it
 craft_main = [(Vector((0, 4.95, .05)), Y)]
 nozzle_empties("RCS", craft_rcs, craft, .5)
 nozzle_empties("Main", craft_main, craft, 1)

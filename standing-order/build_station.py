@@ -199,6 +199,7 @@ for g, gx in enumerate(GATE_X):
     gang = place(f"Gangway_{g + 1:02d}", gang_mesh, root, (P.x - GANG_TRAVEL, P.y, 0))
     gang.rotation_euler.z = math.pi
     gangways.append((gang, g))
+    empty(f"Port_{g + 1:02d}", gang, (0, 0, 0), 3, -90)
     sl = place(f"GangwaySleeve_{g + 1:02d}", sleeve_mesh, root, (P.x - GANG_TRAVEL - 1.2, P.y, 0))
     sl.rotation_euler.z = math.pi
     for s in (1, -1):

@@ -288,7 +288,7 @@ for bi, (name, M) in enumerate(BERTHS):
         go = (full - z_out) if st else (travel - stow) / 2
         keys(f"{name}_Gangway_Extend", g, "location", [(1, tuple(p0)), (6, tuple(p0)), (100, tuple(p0 + out * go))])
         if st:
-            exhaust_empty(f"Gangway_{bi + 1:02d}", g, (0, 0, 0), Z, 1)
+            exhaust_empty(f"Port_{bi + 1:02d}", g, (0, 0, 0), Z, 1)
 
     # ---- clamps: booms that slide out of the wall; each pad is cut to the angle of the hull where it lands
     for ci, (hit, n, _) in enumerate(SPOTS):
@@ -613,11 +613,11 @@ for i, (name, M) in enumerate(BERTHS):
             if (p - near).dot(n_) < 0:
                 deep[part] = max(deep.get(part, 0), dist)
     print("  DEPTH", name, {k: round(v, 2) for k, v in sorted(deep.items())})
-    g = bpy.data.objects[f"Gangway_{i + 1:02d}"].matrix_world
+    g = bpy.data.objects[f"Port_{i + 1:02d}"].matrix_world
     reach = (g.translation - M @ PORT).length
     print("  gangway face to Port_01", round(reach, 3), "m, facing", round((-(g.col[1].xyz)).dot(M.col[0].xyz), 3))
 stamp("checked")
-STRAY = [n for i, (n, M) in enumerate(BERTHS) if (bpy.data.objects[f"Gangway_{i + 1:02d}"].matrix_world.translation - M @ PORT).length > .05]
+STRAY = [n for i, (n, M) in enumerate(BERTHS) if (bpy.data.objects[f"Port_{i + 1:02d}"].matrix_world.translation - M @ PORT).length > .05]
 print("GANGWAYS MATE" if not STRAY else f"PROBLEM gangway misses the port at {STRAY}")
 
 # ================================================================ presentation

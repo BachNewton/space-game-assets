@@ -330,7 +330,6 @@ def pads(root):
         empty(f"Dock_{i + 3:02d}_Rest", root, 3, rest)
         empty(f"Dock_{i + 3:02d}_Approach", root, 3, rest + Vector((0, 0, 30)))
         empty(f"Dock_{i + 3:02d}_Hold", root, 3, rest + Vector((40, 25 if i else -25, 45)))
-        empty(f"Port_{i + 3:02d}", root, 2, (cx, y - .7, z + .012))
         solid(f"Trigger_{i + 3:02d}", root, (cx - 7, y - 7, z + .1), (cx + 7, y + 7, z + 16))
         solid(f"Collision_Pad_{i + 1}", root, (x0, y - 9, z - 2.2), (cx + 10, y + 9, z))
         cb = bmesh.new()                   # low cradle that rises to the keel skids
@@ -390,6 +389,7 @@ def berth_gear(root):
             tube(bm, c, c + Vector((0, 0, .04)), .05, .05, GOLD, inner, 6)
         ob = finish(bm, f"Gangway_{n:02d}", root, (x0 + out, port.y, port.z), smooth_shade=True)
         solid(f"Collision_Gangway_{n:02d}", ob, (-tube_len, -2.2, -2.2), (0, 2.2, 2.2))
+        empty(f"Port_{n:02d}", ob, 3, exhaust=(1, 0, 0))
         gangs.append((ob, run, f"Gangway_{n:02d}_Extend"))
         solid(f"Collision_GangwayRoot_{n:02d}", root, (x0, port.y - 2.8, port.z - 4.4), (x0 + half + .2, port.y + 2.8, port.z + 5))
         # service arm: folded flat against the wall, swings out over the ship's crown
@@ -415,7 +415,6 @@ def berth_gear(root):
         empty(f"Dock_{n:02d}_Rest", root, 8, rest)
         empty(f"Dock_{n:02d}_Approach", root, 8, rest + Vector((0, 190, 0)))
         empty(f"Dock_{n:02d}_Hold", root, 8, rest + Vector((0, 340, 60)))
-        empty(f"Port_{n:02d}", root, 3, port, exhaust=None)
         solid(f"Trigger_{n:02d}", root, (bx - 15, -80, SHIP_Z - 16), (bx + 15, 85, SHIP_Z + 17))
     finish(fixed, "BerthGear", root, smooth_shade=True)
     return masts, gangs, arms
@@ -488,7 +487,7 @@ def check(root, ships):
 
     body, new = ships["still_reckoning"]
     port = next(o for o in new if o.name.split(".")[0] == "Port_01").matrix_world.translation - body.matrix_world.translation
-    keel = [next(o for o in new if o.name.split(".")[0] == n).matrix_world.translation - body.matrix_world.translation for n in ("Port_02", "Port_03")]
+    keel = [next(o for o in new if o.name.split(".")[0] == n).matrix_world.translation - body.matrix_world.translation for n in ("Clamp_Point_01", "Clamp_Point_02")]
     print("CHECK ship ports", [round(c, 2) for c in port], [[round(c, 2) for c in k] for k in keel], "expected", list(PORT), [list(k) for k in KEEL])
     station = [o for o in root.children_recursive]
     here = body.matrix_world.translation.copy()

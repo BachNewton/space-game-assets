@@ -1484,7 +1484,7 @@ FOOT = legs[0][0].location.z - .72
 finish(bm, "Ember_Hull", craft)
 pointer("Port_01", craft, cab @ Vector((0, 0, 2.35)), (0, 0, 1), (0, -1, 0))
 gear_y = sum(HOOPS) / 2 + CO.y
-pointer("Port_02_Gear", craft, (0, gear_y, FOOT), (0, -1, 0))
+pointer("Gear_Contact", craft, (0, gear_y, FOOT), (0, -1, 0))
 hull("Collision_Ember_Cabin", [cab @ Vector((r * math.cos(TAU * k / 12), r * math.sin(TAU * k / 12), z)) for k in range(12) for r, z in ((1.9, -1.95), (2.4, -1.1), (2.4, .3), (1.3, 2.4))], craft)
 for i, y in enumerate(HOOPS):
     hull(f"Collision_Ember_Band_{i + 1}", [hoop(math.radians(a), y + dy, .4) for a in range(-212, 34, 20) for dy in (-.45, .45)], craft)

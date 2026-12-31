@@ -443,7 +443,6 @@ def main():
         for label, d, up in (("Rest", 0, 0), ("Over", 0, 1.35), ("Approach", 45, 1.35), ("Hold", 110, 1.35)):       # level in to Over, then down to Rest
             empty(f"Dock_{n:02d}_{label}", root, 4, rest + back * d + Vector((0, 0, up)), rz)
         hull(f"Trigger_{n:02d}", ob, corners(-7.6, 7.6, -19, 0, -4.4, 4.4))
-        empty(f"Port_{n + 2:02d}", ob, 2, (0, -11.3, -4.42), forward=(0, 0, 1))
     bm = bmesh.new()                                 # cargo carriers that shuttle along the rails
     box(bm, I, (0, 0, 1.1), (4.6, 9, .7), STEEL)
     for y in (-3, 0, 3):

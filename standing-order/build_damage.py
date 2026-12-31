@@ -202,6 +202,7 @@ if ONLY is None or "31_damaged" in ONLY:
         bpy.data.objects[f"DriveGlow_{k:02d}"].scale = (.01, 1, .01)
     for k, (c, r) in enumerate(HITS):
         empty(f"Breach_{k + 1:02d}", root, c, 4)
+    bpy.data.objects.remove(bpy.data.objects["Port_03"])                          # its collar is blown off, so nothing docks there
     export("damage/standing_order_damaged.glb", root, 1)
     print("BUILD damaged triangles", triangles(visible(root.children_recursive)))
     space_scene()

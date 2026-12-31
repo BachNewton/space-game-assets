@@ -23,10 +23,12 @@ New models and pictures in a culture's folder appear on the site by themselves. 
 ## Rules
 
 - **Nothing is final.** Until Kyle says otherwise, change, replace or drop anything in this repo, whenever that makes the game better:
-  models, designs, guides and standards alike. The engineering interface is the one exception.
-- **Old wiring keeps working.** If an engineer has wired up an asset, its next version must work with the same wiring. File paths, node
-  names, markers and what they mean (such as which way one points), bones, clips, face shapes, units and axes never change or disappear
-  without Kyle's approval. Parts may move and names may be added. `tools/interface.py` checks the names against `interface.json`.
+  models, designs, guides and standards alike.
+- **Wiring is free to change until a game uses these assets.** The wiring is what engineers connect to: file paths, node names, markers
+  and what they mean (such as which way one points), bones, clips, face shapes, units and axes. No game uses it yet, and Kyle has given
+  full permission to change any of it, so make it as simple and consistent as possible now. Once Kyle says that a game uses the assets,
+  ask before each change that would break existing wiring. `tools/interface.py` catches lost names by comparing with `interface.json`,
+  so none disappears by accident; record an intended change with its `--approved`.
 - **Hosting must stay free.** Never use Cloudflare R2, a paid plan or anything that can bill. If a free limit is reached, stop and ask.
 - Everything released or published is public. Keep personal details, local paths and secrets out of files, names and pictures.
 - **No flickering surfaces.** Two surfaces of different materials never lie at the same depth: a stripe, panel, window or sign stands

@@ -66,9 +66,9 @@ from places that have no pad, within range, but never through raised shields.
 | `axes` | optional, for ships whose decks lie across the hull: `x`, `y` and `z` of the plan as unit vectors in the ship's Blender axes. Normally x is port, y is aft, z is up |
 | `decks` | `id` (`Deck_01` ...), `name`, `floor` (height of the floor) |
 | `rooms` | `id`, `kind`, `deck`, `outline` (corner points `[x, y]`, in order), `height`, and `source`: `model` (a finished room file, named in `file`), `rebuilt` (that file, once it is changed to match), `ship` (already part of the ship's model) or `new`. Optional `floor`, if it isn't the deck's; `craft` for the cargo bay; `note` |
-| `connectors` | `id`, `kind` (`hallway`, `lift`, `ladder`), `outline`, `height`; `deck` for a hallway, `stops` (deck ids) for the others. Optional `floor`, and `source` as for rooms. A hallway slopes or steps between the floors of its doors, and its own `floor` is the lowest |
+| `connectors` | `id`, `kind` (`hallway`, `lift`, `ladder`), `outline`, `height`; `deck` for a hallway, `stops` (deck ids) for the others. Optional `floor`, and `source` as for rooms. A hallway that slopes or steps has a `slope`: two points `[x, y, floor]`, its two ends. Its `height` is then the headroom |
 | `doors` | `id`, `between` (two ids), `at` (`[x, y]`), `deck`. Optional `width`, `height`, and `floor` if it isn't the deck's |
-| `ports` | the docking ports that open into the ship: `id` (the marker's name in the ship's model, such as `Port_01`), `opens_to` (a hallway or room), `at` (`[x, y]` on that wall), `deck`, and `floor` if it isn't the deck's |
+| `ports` | the docking ports that open into the ship: `id` (the marker's name in the ship's model, such as `Port_01`), `opens_to` (a hallway or room), `at` (`[x, y]` on that wall), `deck`, and `floor` if it isn't the deck's. A medium or large port that is still to be built names the small port in its middle: `around` |
 | `hull_changes` | `part`, `room`, `change`: hull parts that cut into a room and what to do about each |
 
 `kind` of a room is its name in small letters without `Room_`: `bridge`, `crew_quarters`.

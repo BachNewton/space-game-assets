@@ -32,10 +32,22 @@ def volumes(plan):
         if "stops" in r:
             z = [floors[s] for s in r["stops"]]
             low, high = min(z), max(z) + r["height"]
+        elif "slope" in r:
+            z = [q[2] for q in r["slope"]]
+            low, high = min(z), max(z) + r["height"]
         else:
             low = r.get("floor", floors[r["deck"]])
             high = low + r["height"]
         yield r, np.array(r["outline"], float), low, high
+
+
+def rise(r, P, low):
+    """How far the floor lies above the room's lowest point: 0, except in a hallway that slopes."""
+    if "slope" not in r:
+        return np.zeros(len(P))
+    a, b = np.array(r["slope"], float)
+    t = np.clip((P[:, :2] - a[:2]) @ (b - a)[:2] / ((b - a)[:2] @ (b - a)[:2]), 0, 1)
+    return a[2] + t * (b[2] - a[2]) - low
 
 
 def inside(P, poly):
@@ -132,10 +144,12 @@ def measure(ship, task, out):
     i = np.arange(48) + .5
     z = 1 - 2 * i / 48
     rays = [Vector(d) for d in zip(np.sqrt(1 - z * z) * np.cos(i * 2.399963), np.sqrt(1 - z * z) * np.sin(i * 2.399963), z)]
-    result = {"rooms": {}, "slices": {}, "ports": {o.name: (A @ np.array(o.matrix_world.translation)).tolist() for o in hull if o.name.startswith(("Port", "Collar")) and o.type == "EMPTY"}}
+    result = {"rooms": {}, "slices": {}, "ports": {o.name: (A @ np.array(o.matrix_world.translation)).tolist() for o in hull if o.name.startswith("Port") and o.type == "EMPTY"}}
     for r, poly, low, high in volumes(plan):
         P = [p for a, b in zip(poly, np.roll(poly, -1, axis=0)) for p in a + np.linspace(0, 1, max(2, int(np.linalg.norm(b - a))), endpoint=False)[:, None] * (b - a)]
-        P = np.array([(*p, z) for z in np.linspace(low + .1, high - .1, max(3, min(12, int((high - low) / 1.5)))) for p in P])
+        tall = r["height"] if "slope" in r else high - low
+        P = np.array([(*p, z) for z in np.linspace(low + .1, low + tall - .1, max(3, min(12, int(tall / 1.5)))) for p in P])
+        P[:, 2] += rise(r, P, low)
         away = np.mean([[tree.ray_cast(Vector(p), d)[0] is None for d in rays] for p in P], axis=1)
         out_of = P[away > .3]
         near = ((T.min(1) < [*poly.max(0), high]) & (T.max(1) > [*poly.min(0), low])).all(1)
@@ -147,7 +161,7 @@ def measure(ship, task, out):
             u, v = rng.random((2, 20000))
             u, v = np.where(u + v > 1, 1 - u, u), np.where(u + v > 1, 1 - v, v)
             Q = t[k, 0] + u[:, None] * (t[k, 1] - t[k, 0]) + v[:, None] * (t[k, 2] - t[k, 0])
-            deep = np.minimum(np.minimum(Q[:, 2] - low, high - Q[:, 2]), np.where(inside(Q[:, :2], poly), edge_distance(Q[:, :2], poly), -1))
+            deep = np.minimum(np.minimum(Q[:, 2] - low - rise(r, Q, low), low + rise(r, Q, low) + tall - Q[:, 2]), np.where(inside(Q[:, :2], poly), edge_distance(Q[:, :2], poly), -1))
             for part in set(n[k[deep > .15]]):
                 mine = (n[k] == part) & (deep > .15)
                 m2 = mine.sum() / 20000 * area.sum()
@@ -196,7 +210,7 @@ def check(plan, hull):
                 both[both] = np.minimum(edge_distance(G[both], p), edge_distance(G[both], o)) > .1
                 if both.any():
                     wrong.append(f"{r['id']} and {q['id']} overlap by {both.sum() * .04:.1f} m2, near {G[both][0].round(1).tolist()}")
-        if r.get("kind") == "hallway" and b - a < 2.2:
+        if r.get("kind") == "hallway" and r["height"] < 2.2:
             wrong.append(f"{r['id']} is under 2.2 m high")
     links = {i: {} for i in V}
     for d in plan["doors"]:
@@ -217,7 +231,8 @@ def check(plan, hull):
                         fits = True
                 if not fits:
                     wrong.append(f"{d['id']} is wider than the piece of wall it sits on in {i}")
-            if z < low - .05 or z + d.get("height", 2.2) > high + .05:
+            up = rise(r, at, low)[0]
+            if z < low + up - .05 or z + d.get("height", 2.2) > (low + up + r["height"] if "slope" in r else high) + .05:
                 wrong.append(f"{d['id']} is at the wrong height for {i}")
             if "stops" in r and d["deck"] not in r["stops"]:
                 wrong.append(f"{d['id']} opens onto {i} at a deck where it doesn't stop")
@@ -246,11 +261,12 @@ def check(plan, hull):
     onward, todo = set(), []                                               # from the docking ports, through connecting pieces only
     for q in plan.get("ports", []):
         i, z, at = q["opens_to"], q.get("floor", floors[q["deck"]]), np.array([q["at"]], float)
-        if i not in V or q["id"] not in hull["ports"]:
+        marker = q.get("around", q["id"])                                  # a planned port is built around one that exists
+        if i not in V or marker not in hull["ports"]:
             wrong.append(f"{q['id']} opens to {i}: one of them doesn't exist")
             continue
         r, p, low, high = V[i]
-        m = np.array(hull["ports"][q["id"]])
+        m = np.array(hull["ports"][marker])
         if edge_distance(at, p)[0] > .4 or not low - .05 <= z <= high - 1.6:
             wrong.append(f"{q['id']} doesn't touch the wall of {i}")
         if np.linalg.norm(m[:2] - at[0]) > 4 or not .5 <= m[2] - z <= 1.6:   # the collar's tunnel, pulled in, is at most 4 m long

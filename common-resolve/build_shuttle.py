@@ -1315,8 +1315,8 @@ for a in (.6, 2.2, 3.8, 5.4):
     tube(bm, m @ Vector((.36 * math.cos(a), .36 * math.sin(a), .15)), m @ Vector((.60 * math.cos(a), .60 * math.sin(a), .16)), .022, .022, BRONZE, 8)
 finish(bm, "CollarHatch_Panel", port_hatch)
 clip("CollarHatch_Open", port_hatch, "rotation_euler", [(1, (0, 0, 0)), (40, (0, 0, math.radians(-88)))])
-empty("Port_01", (0, 0, GROUND), (0, -1, 0))
-empty("Port_02", (0, sy + .60, CZ), (0, 1, 0))
+empty("Gear_Contact", (0, 0, GROUND), (0, -1, 0))
+empty("Port_01", (0, sy + .60, CZ), (0, 1, 0))
 
 # ================================================================ maneuvering thrusters
 bm = bmesh.new()

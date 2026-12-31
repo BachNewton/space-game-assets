@@ -343,6 +343,7 @@ for z, b in BERTHS:
     marker(f"Berth_{b}_Entry", berth, (0, -76.6, -.95), (0, -1, 0))
     s_ = put(sleeve, f"Berth_{b}_GangwaySleeve", berth, Matrix.Translation((0, -73.4, 0)))
     t_ = put(tube, f"Berth_{b}_GangwayTube", berth, Matrix.Translation((0, -73.2, 0)))
+    marker(f"Port_{b}", t_, (0, 0, 0), (0, 1, 0))
     for ob, reach in ((s_, 7.0), (t_, SHIP_PORT + 73.2)):
         p = ob.location.copy()
         animate(ob, "location", [(0, p), (90, p + Vector((0, reach, 0)))], f"Berth_{b}_Gangway")

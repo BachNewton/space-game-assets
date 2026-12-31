@@ -760,9 +760,9 @@ def main():
 
     solid("Collision_SmallProof_Cabin", craft, (-1.25, -4.9, -1.62), (1.25, 1.6, 1.45))
     solid("Collision_SmallProof_Drive", craft, (-1.0, 1.6, -1.4), (1.0, 5.0, 1.4))
-    empty("Port_01", craft, 1, (0, -.6, 1.40 + COLLAR))        # dorsal docking collar
-    empty("Port_02", craft, 1, (0, 0, -1.62))                  # keel skids, held by clamps
-    empty("Port_03", craft, 1, (0, -.7, -3.22))                # ground plane when the feet are down
+    empty("Port_01", craft, 1, (0, -.6, 1.40 + COLLAR), (0, 0, 1))        # dorsal docking collar
+    empty("Clamp_Point_01", craft, 1, (0, 0, -1.62))                  # keel skids, held by clamps
+    empty("Gear_Contact", craft, 1, (0, -.7, -3.22))                # ground plane when the feet are down
 
     for ob in [o for o in craft.children_recursive if o.type == "MESH"]:
         unwrap(ob)
@@ -1426,9 +1426,9 @@ def main():
     empty("Dock_01_Rest", root, 2, (CX, CY, CZ))
     empty("Dock_01_Approach", root, 2, (CX + 30, CY, CZ))
     empty("Dock_01_Hold", root, 2, (CX + 45, CY - 30, CZ))
-    empty("Port_01", root, 2, P1.translation + Vector((-COLLAR, 0, 0)))        # crew hull docking collar
-    empty("Port_02", root, 2, (3.9, 3, WORKS.at(3)[0] - .42))                  # berthing hard points under the works hull
-    empty("Port_03", root, 2, (3.9, 47.5, WORKS.at(47.5)[0] - .42))
+    empty("Port_01", root, 2, P1.translation + Vector((-COLLAR, 0, 0)), (-1, 0, 0))        # crew hull docking collar
+    empty("Clamp_Point_01", root, 2, (3.9, 3, WORKS.at(3)[0] - .42))                  # berthing hard points under the works hull
+    empty("Clamp_Point_02", root, 2, (3.9, 47.5, WORKS.at(47.5)[0] - .42))
 
     for ob in [o for o in root.children_recursive if o.type == "MESH"]:
         unwrap(ob)

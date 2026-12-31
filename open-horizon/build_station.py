@@ -183,7 +183,7 @@ for i, p in enumerate(CONTACT["ports"], 1):
     ob = soften(finish(bm, f"Gangway_{i}", wing, loc=(-3.15, p.y, p.z)), 35)
     convex(f"Collision_Gangway_{i}", ob, [Vector((x, 1.4 * math.cos(a), 1.4 * math.sin(a))) for x in (-11.6, 0) for a in [k * math.pi / 4 for k in range(8)]])
     rig.setdefault("Gangway", []).append((ob, "location", 0, -3.15, p.x - .06, 4))
-    empty(f"Gangway_{i}_Collar", ob, (0, 0, 0), R(90, "Z"))
+    empty(f"Port_{i:02d}", ob, (0, 0, 0), R(90, "Z"))
 for i, q in enumerate(CONTACT["clamps"], 1):
     reach = q.x + 4.6 - .02
     bm = bmesh.new()
@@ -397,6 +397,9 @@ for ob in first:
     twin(ob, south)
 for ob, new in twins.items():
     base_name = ob.name
+    if base_name.startswith("Port_"):                                # collars count on: 1-2 north, 3-4 south
+        new.name = f"Port_{int(base_name[5:7]) + 2:02d}"
+        continue
     ob.name = base_name + "_N"
     new.name = base_name + "_S"
 special = {"BayField": "BayField_{:02d}", "Trigger_Ship": "Trigger_{:02d}", "Trigger_Craft": "Trigger_{:02d}"}

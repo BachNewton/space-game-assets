@@ -193,7 +193,7 @@ def build():
     docking_collar(g, T(0, 1.15, 1.93), .5)
     g.obj("Fittings", root)
     facing("Port_01", root, (0, 1.15, 1.93), (0, 0, 1), (0, -1, 0))
-    facing("Port_02", root, (0, 0, -2.0), (0, 0, -1), (0, -1, 0))
+    facing("Gear_Contact", root, (0, 0, -2.0), (0, -1, 0))
 
     # door that becomes the way in
     hinge = V((side_x(0, FLOOR) - .05, 0, FLOOR))

@@ -184,8 +184,8 @@ for sx, sy, label in ((1, -1.35, "FwdPort"), (-1, -1.35, "FwdStbd"), (1, 2.35, "
         ob.rotation_euler = (turn * k, 0, 0)
         animate(ob, "Gear_Deploy", "rotation_euler", [(1, (turn * k, 0, 0)), (40, (0, 0, 0))])
 
-empty("Port_01", craft, (0, -.6, CAB / 2 + .02 + COLLAR))      # roof collar mating face
-empty("Port_02", craft, (0, 0, -STAND))                           # deck contact with the gear down
+nozzle_empty("Port_01", craft, (0, -.6, CAB / 2 + .02 + COLLAR), (0, 0, 1))      # roof collar mating face
+empty("Gear_Contact", craft, (0, 0, -STAND))                           # deck contact with the gear down
 empty("Hatch_Exit", craft, (0, 4.6, -STAND), 180)
 collider("Collision_Cabin", craft, [Vector(p) for r in ([raked(p) for p in hexring(1.55, -4.8)], hexring(CAB + .1, -3.3), hexring(CAB + .1, 2.6)) for p in r])
 for s, n in ((1, "Port"), (-1, "Stbd")):

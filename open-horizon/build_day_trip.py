@@ -215,7 +215,7 @@ for sx in (-1, 1):
 finish(bm, "LegBrackets", root)
 
 # ---------------------------------------------------------------- markers and collision
-empty("Port_01", root, (0, CY, 1.92))
+aim_marker("Port_01", root, (0, CY, 1.92), (0, 0, 1))
 aim_marker("Main_01", root, (0, 4.6, 0), (0, 1, 0))
 for i, (p, d) in enumerate(jets, 1):
     aim_marker(f"RCS_{i:02d}", root, p, d)

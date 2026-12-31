@@ -489,8 +489,7 @@ for n, s in ((1, 1), (2, -1)):
     empty(f"Dock_{n:02d}_Approach", root, SHIP[n] + Vector((0, 60, 0)), 0, 4)
     empty(f"Dock_{n:02d}_Hold", root, SHIP[n] + Vector((s * 25, 170, 0)), 0, 4)
     collider(f"Trigger_{n:02d}", root, box_points(SHIP[n] + Vector((0, 0, -2)), (50, 124, 52)))
-    nozzle_empty(f"Port_{n:02d}", root, (X, TIP, BOW_PORT.z), (0, 1, 0))
-    nozzle_empty(f"Port_{n + 2:02d}", root, top, (0, 0, -1))
+    nozzle_empty(f"Port_{n:02d}", tunnel, Vector((X, TIP, BOW_PORT.z)) - out, (0, 1, 0))
     collider(f"Collision_Berth_{n:02d}_Boom", root, box_points((X, (THICK + top.y + 5) / 2, Z + .4), (8, top.y + 5 - THICK, 8)))
     shape = [gate @ Vector((q * math.cos(math.radians(60 * k)), q * math.sin(math.radians(60 * k)), z)) for k in range(6) for q, z in ((11.5, 0), (8.0, 5.2))]
     mid = gate.translation

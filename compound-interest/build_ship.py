@@ -995,9 +995,9 @@ def build():
             for sz in (-1, 1):
                 hull(f"Collision_PettyCash_Drive_{'Port' if sx > 0 else 'Stbd'}{'Up' if sz > 0 else 'Low'}", croot,
                      corners(sx * 2.5 - .7, sx * 2.5 + .7, .62, 5.08, sz * 1.62 - .7, sz * 1.62 + .7))
-        empty("Port_01", croot, 1, (0, 0, -3.0))         # landing gear footprint, gear down
-        empty("Port_02", croot, 1, (0, -1.2, 2.02), forward=(0, 0, 1))               # roof docking collar
-        empty("Port_03", croot, 1, (1.92, -1.185, -.95), forward=(1, 0, 0))          # crew hatch sill
+        empty("Gear_Contact", croot, 1, (0, 0, -3.0))       # landing gear footprint, gear down
+        empty("Port_01", croot, 1, (0, -1.2, 2.02), forward=(0, 0, 1))               # roof docking collar
+        empty("Port_02", croot, 1, (1.92, -1.185, -.95), forward=(1, 0, 0))          # crew hatch sill
         return croot, hatch, feet, glows, jets, mains
 
 

@@ -196,7 +196,7 @@ for label, x, y, d in (("ForePort", 1.2, -2.3, 1), ("ForeStbd", -1.2, -2.3, 1), 
 # ---------------------------------------------------------------- data, clips, export
 marker("Seat_01", craft, (.28, -1.62, -.45), size=.3)
 marker("Port_01", craft, (.28, .45, 1.78), (0, 0, 1), (0, 1, 0), .5)      # transfer collar
-marker("Port_02", craft, (0, 0, -2.30), size=.5)                          # deck contact with the feet down
+marker("Gear_Contact", craft, (0, 0, -2.30), size=.5)                          # deck contact with the feet down
 marker("Main_01", craft, E @ V((0, 0, 1.95)), (0, 1, 0))
 marker("Tractor_01", craft, (0, -3.9, -.76))
 for i, (p, d) in enumerate(rcs):
