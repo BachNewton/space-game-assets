@@ -32,5 +32,6 @@ New models and pictures in a culture's folder appear on the site by themselves. 
   slowing everything else down. When Kyle needs the computer at the same time, throttle it: create an empty file `tools/slots/gentle`,
   and delete it when he is done. A file named `tools/slots/pause` keeps new runs from starting.
 - **Use the eGPU (an RTX 4070) when it is connected.** It is much faster, and Blender picks it by itself. Before a big batch, check
-  with `nvidia-smi`; if it isn't there, ask Kyle to turn it on. Tell him when the renders are done and it can be unplugged.
+  that `Get-CimInstance Win32_VideoController` in PowerShell lists it; if not, ask Kyle to turn it on. Tell him when the renders are
+  done and it can be unplugged.
 - The site plays its motion for everyone, on purpose. Don't add reduced-motion checks.
