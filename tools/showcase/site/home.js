@@ -7,8 +7,8 @@ import { LIST, HIDE, load, dispose } from '../viewer/load.js';
 
 const FAR = 5;                                                                   // units per light year
 const stops = [...document.querySelectorAll('.stop')].map((el, i) => {
-  const [x, y, z] = el.dataset.at.split(',').map(Number), a = i * 2.4 + .6;
-  return { el, name: el.dataset.set, at: new THREE.Vector3(x, z, -y).multiplyScalar(FAR), eye: new THREE.Vector3(Math.sin(a), .34, Math.cos(a)).normalize(),
+  const [x, y, z] = el.dataset.at.split(',').map(Number), a = .6 + Math.sin(i * 2.4) * .2;
+  return { el, name: el.dataset.set, pose: a + .75, at: new THREE.Vector3(x, z, -y).multiplyScalar(FAR), eye: new THREE.Vector3(Math.sin(a), .34, Math.cos(a)).normalize(),
     reach: +el.dataset.reach * FAR, light: new THREE.Color(el.dataset.light), sky: el.dataset.sky.split(',').map(c => new THREE.Color(c)) };
 });
 const views = [...document.querySelectorAll('.stop, .port')], launch = document.querySelector('.launch'), helm = document.querySelector('.helm');
@@ -204,11 +204,12 @@ canvas.addEventListener('pointerup', letGo); canvas.addEventListener('pointercan
 function fit() { wide = canvas.clientWidth; tall = canvas.clientHeight; renderer.setSize(wide, tall, false); camera.aspect = wide / tall; speed.size.value = renderer.getPixelRatio() * 1.5; }
 new ResizeObserver(fit).observe(canvas); fit();
 
-function stand(s, i, time, out, look) {
-  const turn = Math.sin(time * .06 + i) * .22, far = camera.aspect < 1 ? 3.9 / camera.aspect : Math.max(3.3, 5 / camera.aspect);
+// the camera faces almost the same way at every ship, so flying on is a glide and never a swing
+function stand(s, time, out, look) {
+  const turn = Math.sin(time * .06) * .22, far = camera.aspect < 1 ? 3.9 / camera.aspect : Math.max(3.3, 5 / camera.aspect);
   out.copy(s.eye).applyAxisAngle(v.set(0, 1, 0), turn).multiplyScalar(far).add(s.at); look.copy(s.at);
 }
-const e2 = new THREE.Vector3(), a2 = new THREE.Vector3();
+const d2 = new THREE.Vector3(), e2 = new THREE.Vector3(), a2 = new THREE.Vector3();
 renderer.setAnimationLoop(now => {
   timer.update(now); const dt = Math.min(timer.getDelta(), .1), time = timer.getElapsed();
   const goal = Math.min(to, stops.length - 1);
@@ -218,11 +219,11 @@ renderer.setAnimationLoop(now => {
   if (free && !held) { turnShip(free, spin.x * dt, spin.y * dt); spin.multiplyScalar(Math.exp(-3.5 * dt)); if (spin.length() < .01) free.rolling = false; }
   if (to >= stops.length && Math.abs(t - goal) < .01 && !wantMap && !map) { launch.classList.remove('here'); return; }     // a film covers the sky
   const i = Math.max(0, Math.min(stops.length - 1, Math.floor(t))), n = Math.min(stops.length - 1, i + 1), f = t < 0 ? 0 : t - i;
-  stand(stops[i], i, time, eye, aim);
+  stand(stops[i], time, eye, aim);
   if (f > 0) {
-    stand(stops[n], n, time, e2, a2);
-    const lift = Math.sin(f * Math.PI) * eye.distanceTo(e2) * .06;
-    aim.lerp(a2, smooth(Math.min(1, f * 1.7))); eye.lerp(e2, f); eye.y += lift; aim.y += lift * .5;
+    stand(stops[n], time, e2, a2);
+    const way = v.copy(e2).sub(eye), long = way.length(), clear = d2.copy(eye).sub(aim).addScaledVector(way, -d2.dot(way) / (long * long)).normalize().multiplyScalar(Math.sin(f * Math.PI) * long * .14);   // bows out around the ships
+    aim.lerp(a2, f).add(clear); eye.lerp(e2, f).add(clear);
   } else if (t < 0) { eye.sub(aim).multiplyScalar(1 - t * .3).add(aim); eye.y -= t * .5; }
   const flat = v.copy(eye).sub(last); if (last.lengthSq() && dt) speed.go.value.lerp(flat.length() > 200 ? flat.set(0, 0, 0) : flat.multiplyScalar(.045 / Math.max(dt, .008)), 1 - Math.exp(-9 * dt)); last.copy(eye);
   if (map > 0) {
@@ -234,7 +235,7 @@ renderer.setAnimationLoop(now => {
   camera.setViewOffset(wide, tall, -side * wide, up * tall, wide, tall);
   camera.near = map > .02 ? 1 : .05; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); sky.position.copy(eye); speed.eye.value.copy(eye);
   const A = stops[i], B = stops[n], k = smooth(f);
-  sky.material.uniforms.a.value.copy(A.sky[0]).lerp(B.sky[0], k); sky.material.uniforms.b.value.copy(A.sky[1]).lerp(B.sky[1], k); sky.rotation.y = t * .5 + 2;
+  sky.material.uniforms.a.value.copy(A.sky[0]).lerp(B.sky[0], k); sky.material.uniforms.b.value.copy(A.sky[1]).lerp(B.sky[1], k); sky.rotation.y = t * .35 + 2;
   sky.material.uniforms.a.value.multiplyScalar(1 - .6 * map); sky.material.uniforms.b.value.multiplyScalar(1 - .6 * map);
   speed.tint.value.copy(A.light).lerp(B.light, k);
   const near = f < .5 ? i : n, S = stops[near];
@@ -246,7 +247,7 @@ renderer.setAnimationLoop(now => {
     if (s.ship) {
       s.ship.visible = Math.abs(q - t) < 1.01 && map < .4; s.mixer.update(s.ship.visible ? dt : 0);
       if (!s.touched) s.sway += dt;                                                                    // it drifts gently until someone takes hold of it
-      s.ship.rotation.set(0, q * 2.4 + 1.35 + Math.sin(s.sway * .11 + q) * .3, Math.sin(s.sway * .23 + q) * .03); s.ship.quaternion.premultiply(s.turned);
+      s.ship.rotation.set(0, s.pose + Math.sin(s.sway * .11 + q) * .3, Math.sin(s.sway * .23 + q) * .03); s.ship.quaternion.premultiply(s.turned);
       const go = q === i && t - q > .02 && to > q, ftl = s.clips.FTL_Charge;                              // the drive charges as you leave
       if (ftl && go !== !!s.away) { s.away = go; ftl.paused = false; ftl.enabled = true; ftl.timeScale = go ? 1.6 : -2; ftl.play(); }
     }

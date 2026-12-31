@@ -110,11 +110,11 @@ class Site:
         key = "".join(f'<span style="--c:{c};--dash:{d}">{n}</span>' for (n, c), d in zip(KINDS.values(), ("solid", "dotted", "dashed", "solid")))
         ties = json.dumps([{"between": b["between"], "kind": b["kind"]} for b in self.sky["borders"]])
         body = (f'<canvas id="sky" aria-hidden="true"></canvas>'
-                f'<header class="launch"><div><h1>Thirteen cultures, one sky</h1><p>Ships, people and worlds made to share one game. Some are allies, some trade, and some are at war.</p><p class="cue"><a class="go" href="#{SETS[0][0]}">Fly out</a></p></div></header>'
+                f'<header class="launch"><div><h1>Neighboring Stars</h1><p>Ships, people and worlds made to share one game. Some are allies, some trade, and some are at war.</p><p class="cue"><a class="go" href="#{SETS[0][0]}">Fly out</a></p></div></header>'
                 f'<main>{stops}{ports}</main><div id="names"></div><div class="key">{key}<p>Drag to turn, scroll or pinch to zoom, pick a star to fly there. The positions are provisional and may move once the game has an engine.</p></div>'
-                f'<nav class="bridge"><a href="index.html">Thirteen cultures</a><div><a class="all" href="#made-people">Everything else</a><button type="button" id="chart" aria-pressed="false">Star chart</button></div></nav>'
+                f'<nav class="bridge"><a href="index.html">Neighboring Stars</a><div><a class="all" href="#made-people">Everything else</a><button type="button" id="chart" aria-pressed="false">Star chart</button></div></nav>'
                 f'<div class="dots"></div>{HELM}<script type="application/json" id="ties">{ties}</script>')
-        return shell("Thirteen cultures, one sky", body, self.host, scripts=("site/home.js",), kind="home app")
+        return shell("Neighboring Stars", body, self.host, scripts=("site/home.js",), kind="home app")
 
     def scene(self, s, tab, chapter, shots, films, names):
         """One full-screen view: films first, then pictures, each a button in the strip."""
