@@ -6,6 +6,12 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 
 ## 1. What everyone shares
 
+**The aesthetic**
+- The look and feel of the Star Trek universe, with its many species, cultures and technologies: a hopeful, lived-in future that people
+  could believe in. Ships are places where crews live and work, and the technology looks like it has a job.
+- Each species' history, values and technology shape its ships, rooms, clothes, tools and wear. One look for everyone is wrong.
+- Every design is our own: no ship, emblem, uniform, species or name from Star Trek or any other series.
+
 **Art style**
 - Everything looks real under a game engine's lighting: ships, rooms, people, clothes and gear. The shapes are designed, the materials are
   true to life.
