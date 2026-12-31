@@ -299,6 +299,8 @@ def fix(path):
     m = Model(path)
     rename(m, kind)
     lack = lambda: [c for c in MUST[kind] if c not in m.names()]
+    if kind in ("person", "spacesuit") and "Seated" in lack() and "Sit" in m.names():
+        seated(m)
     if kind in ("person", "spacesuit", "damaged ship") and (kind == "damaged ship" or lack()):
         for g in model_like(path, kind):
             other = Model(g)
@@ -313,8 +315,6 @@ def fix(path):
             borrow(m, ship, "Drive_Ignite")
     if kind == "damaged ship" and lack():
         clips_own.flat_borrow(m, ship, mul, inv, spin)
-    if kind in ("person", "spacesuit") and "Seated" in lack() and "Sit" in m.names():
-        seated(m)
     if kind in ("satellite", "derelict") and "Idle" in lack():
         drift(m, kind == "derelict")
     if lack():

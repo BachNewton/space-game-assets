@@ -275,26 +275,27 @@ def city():
 
 
 ALL = [mountains, hills, forest, dunes, craters, ice, snow, lava, sea, clouds, streamers, granules, city]
-want = sys.argv[1:]
-sheet = []
-for f in ALL:
-    if want and f.__name__ not in want:
-        continue
-    h, tone, steep = f()
-    h = h.clamp(0, 1)
-    if f is not city:
-        tone = tone - tone.mean() + .5
-    nx, ny = (torch.roll(h, 1, 1) - torch.roll(h, -1, 1)) * steep / 2, (torch.roll(h, 1, 0) - torch.roll(h, -1, 0)) * steep / 2
-    z = torch.sqrt(1 + nx ** 2 + ny ** 2)
-    px = torch.stack([nx / z * .5 + .5, ny / z * .5 + .5, h, tone.clamp(0, 1)], -1)
-    a = (px.flip(0) * 255 + .5).clamp(0, 255).byte().cpu().numpy()
-    Image.fromarray(a, "RGBA").save(os.path.join(OUT, f.__name__ + ".png"))
-    lit = ((nx * -.5 + ny * .5 + .75) / z).clamp(0, 1) * (tone.clamp(0, 1) * 1.6)
-    sheet.append(Image.fromarray((lit.flip(0).clamp(0, 1) * 255).byte().cpu().numpy()).resize((640, 640)))
-    print("TILE", f.__name__, f"tone {tone.mean():.2f} height {h.mean():.2f}", flush=True)
-c = 5
-im = Image.new("L", (640 * c, 640 * -(-len(sheet) // c)))
-for i, s in enumerate(sheet):
-    im.paste(s, (i % c * 640, i // c * 640))
-if not want:
-    im.save(os.path.join(OUT, "preview.jpg"))
+if __name__ == "__main__":
+    want = sys.argv[1:]
+    sheet = []
+    for f in ALL:
+        if want and f.__name__ not in want:
+            continue
+        h, tone, steep = f()
+        h = h.clamp(0, 1)
+        if f is not city:
+            tone = tone - tone.mean() + .5
+        nx, ny = (torch.roll(h, 1, 1) - torch.roll(h, -1, 1)) * steep / 2, (torch.roll(h, 1, 0) - torch.roll(h, -1, 0)) * steep / 2
+        z = torch.sqrt(1 + nx ** 2 + ny ** 2)
+        px = torch.stack([nx / z * .5 + .5, ny / z * .5 + .5, h, tone.clamp(0, 1)], -1)
+        a = (px.flip(0) * 255 + .5).clamp(0, 255).byte().cpu().numpy()
+        Image.fromarray(a, "RGBA").save(os.path.join(OUT, f.__name__ + ".png"))
+        lit = ((nx * -.5 + ny * .5 + .75) / z).clamp(0, 1) * (tone.clamp(0, 1) * 1.6)
+        sheet.append(Image.fromarray((lit.flip(0).clamp(0, 1) * 255).byte().cpu().numpy()).resize((640, 640)))
+        print("TILE", f.__name__, f"tone {tone.mean():.2f} height {h.mean():.2f}", flush=True)
+    c = 5
+    im = Image.new("L", (640 * c, 640 * -(-len(sheet) // c)))
+    for i, s in enumerate(sheet):
+        im.paste(s, (i % c * 640, i // c * 640))
+    if not want:
+        im.save(os.path.join(OUT, "preview.jpg"))

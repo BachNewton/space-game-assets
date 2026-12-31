@@ -17,7 +17,13 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
   true to life.
 - Every material shows what it is made of through roughness that varies, surface relief (a normal map) and fine detail that holds up at
   arm's length. A wall or a floor is never one even color. Paint shows its coat, metal its grain, cloth its weave and skin its pores.
-- Rooms and gear share tiling material sets, so that detail costs little file size.
+- It holds up close. From where a player can stand or sit, no curve shows its corners, edges catch the light on a small bevel, and
+  screens and labels are sharp at arm's length.
+- Everything makes sense. A control sits where a hand reaches it, is mounted the way it would be built, and does a job that its station
+  needs. If nobody could say what a thing is for or how it is attached, redesign it or leave it out.
+- Whoever makes an asset finds what falls short: look at every part from the closest place a player can reach, and fix it before
+  calling the asset done.
+- Rooms and gear share the tiling material sets of `tools/materials.py` (paint, metals, cloth, wood, deck, panels), so that detail costs little file size. Its first lines say how to use and add to them.
 - Wear belongs to the culture, and it follows use: hands, boots, hatches, engines.
 
   | Wear | Cultures |
@@ -353,7 +359,12 @@ own sake; a face stays believable and free to move when it talks. Individuals di
 
 ## 18. Heads, talking and skin tones
 
-Every person has a head from `tools/face_species.py`, with a mouth that moves for voice acting. The species' face is settled there;
+**Realistic people.** `tools/make_person.py` makes a person from a description in one file: a natural body, skin with pores, layered hair,
+a uniform that is cut, sewn and draped as cloth, and hands with three bones in every finger. The captain in `common-resolve/crew/` is
+the example and sets the bar for everyone. Look at every person with `tools/look_person.py`, close up and in motion. The limits are
+100,000 triangles and 22 MB. The other people below still have to be remade this way.
+
+Every other person has a head from `tools/face_species.py`, with a mouth that moves for voice acting. The species' face is settled there;
 don't sculpt your own. The tools:
 
 - `new_head.py <in.glb> <out.glb> <species> [tone=...] [drop=Hair,Eyes] ...` takes the old head off a finished character and
@@ -393,7 +404,7 @@ brows. Hair kinds: a plain cap (`thick`, `front`, `temple`, `side`, `nape`), `lu
 **Check, and look closely.** Nothing may cut through anything else: hair, ears, horns, collar, hood, hat, scarf, helmet, visor.
 Run `look_character.py` on every person and suit. Neck and collar must meet without a gap from any side. In a suit the whole
 head, ears, horns and hair included, stays at least 5 mm inside the visor and helmet with the mouth wide open; enlarge the
-helmet, never squash the head. Limits: 40,000 triangles and 9 materials for a character, 45,000 for a suit.
+helmet, never squash the head. Limits: 40,000 triangles and 9 materials for a character made this way, 45,000 for a suit.
 
 ## 19. People kits
 

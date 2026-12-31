@@ -35,9 +35,11 @@ SETTINGS (all optional; 1.0 means "as a person of this build would"; lengths sca
             partly bound to the shin smear and sink. Only skin weights change, never shape.
   hem_fix   0    0 to 1: how closely the front of a coat below the hips follows the thighs. Use 0.9 for any coat;
             legs hidden under the coat then move with it, so they stop coming through. Leave 0 for tight clothing.
+  fall_back 0    metres further behind the feet that Fall sits down; raise it when the hips or ankles bend too far
+  greeting  false  true also makes Greeting: an open right hand raised beside the shoulder, with a nod
   bones     {"thigh_L": "LeftUpLeg", ...}  shared name to your name, for skeletons named differently
-  fingers   extra finger bones that curl, as {"thumb_L": 0.5}: share of finger_curl. Bones called finger*, fingertip*
-            and thumb* are found without help. Use a negative share if one curls the wrong way.
+  fingers   extra finger bones that curl, as {"thumb_L": 0.5}: share of finger_curl. Bones called finger*, fingertip*,
+            thumb*, index*, middle*, ring* and little* are found without help. Use a negative share if one curls the wrong way.
   extra     loose chains such as a tail, braid or scarf, root first:
             [{"bones": ["braid_1", "braid_2"], "stiffness": 0.3, "gravity": 1, "limit": 50, "wag": 0, "wag_axis": "z"}]
             stiffness 0 limp to 1 rigid; gravity 0 for a held tail, 1 for hair; limit = degrees a joint may bend;
@@ -45,7 +47,7 @@ SETTINGS (all optional; 1.0 means "as a person of this build would"; lengths sca
   clips     {"Run": {"bounce": 1.4, "stoop": 10}}  any setting above, for one clip only
 
 BONES   needed: hips, chest, head, and with _L/_R: upper_arm, forearm, hand, thigh, shin, foot.
-        used when present: spine, neck, shoulder_, fingers_. Others keep the pose they have in the file.
+        used when present: spine, neck, shoulder_, fingers_ or thumb/index/middle/ring/little_01 to _03. Others keep the pose they have in the file.
 
 READING THE REPORT   sink: deepest sole point below the floor. float: gap under a planted foot. slide: drift of a planted
   sole point against the ground at the stated speed. in body: deepest arm point inside the torso (coat folds of a
@@ -66,13 +68,14 @@ import sys
 import numpy as np
 
 FPS = 30
+DIGITS = ("finger", "thumb", "index", "middle", "ring", "little")            # how the names of finger bones start
 CLIPS = ["Idle", "Walk", "Run", "Turn_L", "Turn_R", "Sit", "Stand_Up", "Console", "Talk", "Aim", "Hit", "Fall"]
 LOOPS = {"Idle", "Walk", "Run", "Turn_L", "Turn_R", "Console", "Talk", "Aim"}
 DEFAULTS = dict(stride=1.0, cadence=1.0, run_stride=1.0, run_cadence=1.0, bounce=1.0, sway=1.0, hip_turn=1.0, arm_swing=1.0,
                 stoop=0.0, head_pitch=0.0, lean=0.0, crouch=0.0, stance_width=1.0, toe_out=6.0, toe_off=48.0, heel_strike=18.0,
                 foot_lift=1.0, elbow=14.0, arm_out=7.0, finger_curl=18.0, energy=1.0, gesture="open", gesture_size=1.0,
                 turn_deg=70.0, seat_height=None, console_height=None, console_seated=False, aim_hands=2, sole_fix=True,
-                hem_fix=0.0, bones={}, fingers={}, extra=[], clips={})
+                hem_fix=0.0, greeting=False, fall_back=0.0, bones={}, fingers={}, extra=[], clips={})
 LIMITS = dict(knee=(-2, 155), elbow=(-2, 150), ankle=(-35, 60), hip=(-40, 130), wrist=(0, 80), neck=(0, 65), hand_roll=(-100, 110))
 C = np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])            # glTF (Y up) to the working frame (Z up, facing -Y)
 SIDE = {"L": 1.0, "R": -1.0}
@@ -268,7 +271,7 @@ class Rig:
 
     def _mesh(self, nodes, k_of):
         """Every skinned vertex at rest, with its joints and weights."""
-        V, J, W, E, self.sources, base, seen = [], [], [], [], [], 0, set()
+        V, J, W, E, self.sources, base, seen, loose = [], [], [], [], [], 0, set(), []
         for n in nodes:
             if "mesh" not in n or "skin" not in n or n["mesh"] in seen:
                 continue
@@ -280,11 +283,13 @@ class Rig:
                     raise SystemExit("movement: more than four bones per vertex. Limit it to four.")
                 v = self.glb.floats(a["POSITION"]) @ C.T
                 V.append(v), J.append(joints[self.glb.array(a["JOINTS_0"]).astype(int)]), W.append(self.glb.floats(a["WEIGHTS_0"]))
+                loose.append(np.full(len(v), "trouser" in self.glb.j.get("materials", [{}])[prim.get("material", 0)].get("name", "").lower()))
                 self.sources.append((a["JOINTS_0"], a["WEIGHTS_0"], joints, len(v)))
                 tri = self.glb.array(prim["indices"]).astype(int).reshape(-1, 3)
                 E.append(np.concatenate([tri[:, :2], tri[:, 1:]]) + base)
                 base += len(v)
         self.V, self.J, self.W, self.E = np.concatenate(V), np.concatenate(J), np.concatenate(W), np.concatenate(E)
+        self.loose = np.concatenate(loose)                    # trouser legs hang over the shoe and don't move with it
         self.W /= np.maximum(self.W.sum(1, keepdims=True), 1e-9)
 
     def weight(self, *names):
@@ -304,7 +309,7 @@ class Rig:
                 has = (J == foot).any(1)
                 empty = ~has & (W.min(1) <= 0)                                 # give an unused slot to the foot
                 slot = np.where(has, f_slot, W.argmin(1))
-                go = (has | empty) & (share > 0) & ((J == shin) & (W > 0)).any(1)
+                go = ~self.loose & (has | empty) & (share > 0) & ((J == shin) & (W > 0)).any(1)
                 J[go, slot[go]] = foot
                 take = np.where(J == shin, W, 0) * (share * go)[:, None]
                 W -= take
@@ -351,25 +356,29 @@ class Rig:
         self.hip_h, self.height = P("thigh_L")[2], self.V[:, 2].max()
         self.size = self.hip_h / .94                                          # 1.0 for the human officer
         self.eye = P("head")[2] + .45 * (self.V[self.main("head")][:, 2].max() - P("head")[2])
-        self.dir, self.palm, self.thumb, self.tips = {}, {}, {}, {}
+        self.dir, self.along, self.palm, self.thumb, self.tips = {}, {}, {}, {}, {}   # dir: along the arm, along: along the hand
         for t, s in SIDE.items():
             d = self.dir[t] = unit(P(f"hand_{t}") - P(f"upper_arm_{t}"))
-            self.thumb[t], self.tips[t] = self._hand(t, d)
+            whole = f"middle_01_{t}" in self.at and f"thumb_03_{t}" in self.at       # whole fingers say themselves where the hand points
+            a = self.along[t] = unit(P(f"middle_01_{t}") - P(f"hand_{t}")) if whole else d
+            self.thumb[t], self.tips[t] = [np.where(self.weight(f"{f}_03_{t}") > .6)[0] for f in ("thumb", "middle")] if whole else self._hand(t, d)
             th = self.V[self.thumb[t]].mean(0) - P(f"hand_{t}")
-            th = unit(th - d * (th @ d))
+            if whole:
+                th = P(f"index_01_{t}") - P(f"little_01_{t}")
+            th = unit(th - a * (th @ a))
             if th[1] < -.85:                                                  # straight ahead, give or take the modelling
                 th = np.array([0, -1., 0])
-            self.palm[t] = s * unit(np.cross(d, th))                          # a left hand's palm is fingers x thumb, a right one's the opposite
+            self.palm[t] = s * unit(np.cross(a, th))                          # a left hand's palm is fingers x thumb, a right one's the opposite
         v = self.V[self.main("thigh_L")]
         knee, hip = P("shin_L"), P("thigh_L")
         band = v[(v[:, 2] > knee[2] + .1 * self.L1) & (v[:, 2] < knee[2] + .45 * self.L1)]
         self.thigh_r = np.percentile(np.abs(band[:, 1] - knee[1]), 95) if len(band) else .08 * self.size
         self.trunk = self.weight("hips", "spine", "chest") > .3
-        self.armpart = np.where((self.weight("forearm_L", "hand_L", "fingers_L", "forearm_R", "hand_R", "fingers_R") > .7))[0][::3]
+        self.armpart = np.where((self.weight(*[n for n in self.names if n.startswith(("forearm", "hand", *DIGITS))]) > .7))[0][::3]
 
     def _hand(self, t, d):
         """Thumb tip and fingertip vertices, found in the mesh: the thumb is what sticks out furthest beside the palm."""
-        idx = np.where(self.weight(*[n for n in self.names if n.startswith(("hand", "finger", "thumb")) and n.endswith("_" + t)]) > .6)[0]
+        idx = np.where(self.weight(*[n for n in self.names if n.startswith(("hand", *DIGITS)) and n.endswith("_" + t)]) > .6)[0]
         v = self.V[idx] - self.p(f"hand_{t}")
         a = v @ d
         side = v - a[:, None] * d
@@ -382,7 +391,7 @@ class Rig:
 
     def hands_apart(self, pose):
         """Smallest distance between points of the two hands, in metres."""
-        a, b = (pose.skin(np.where(self.weight(*[n for n in self.names if n.startswith(("hand", "finger", "thumb")) and n.endswith("_" + t)]) > .6)[0][::2])[::3] for t in "LR")
+        a, b = (pose.skin(np.where(self.weight(*[n for n in self.names if n.startswith(("hand", *DIGITS)) and n.endswith("_" + t)]) > .6)[0][::2])[::3] for t in "LR")
         best = 9.0
         for u, v in zip(a, b):
             if (np.maximum(u.min(0), v.min(0)) - np.minimum(u.max(0), v.max(0))).max() < .01:
@@ -472,6 +481,13 @@ class Rig:
 
 
 # ================================================================ a pose for every frame of a clip
+def swing(a, b):
+    """The smallest turn that takes direction a to direction b."""
+    v = np.cross(a, b)
+    K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + K + K @ K / (1 + a @ b)
+
+
 class Pose:
     """Q[bone]: rotation from rest inside its parent, in world axes, one matrix a frame. root: hips position."""
 
@@ -571,13 +587,15 @@ class Pose:
     def hang(self, t, forward, out, bend, inward=12.0, wrist=0.0):
         """Relaxed arm: degrees swung forward, held away from the body, bent at the elbow."""
         r, s = self.rig, SIDE[t]
-        d = r.dir[t]
+        upper, fore = unit(r.p(f"forearm_{t}") - r.p(f"upper_arm_{t}")), unit(r.p(f"hand_{t}") - r.p(f"forearm_{t}"))
+        bent = upper @ fore < .97                              # an arm made with a bent elbow is straightened first
+        d = upper if bent else r.dir[t]
         rest = math.degrees(math.atan2(d[0] * s, -d[2]))
         upright = .85 * self.pitch                             # arms hang from gravity, not from a stooped back
         self.turn(f"upper_arm_{t}", rx(-np.asarray(forward, float) - upright) @ ry(s * (rest - np.asarray(out, float))) @ rot(d, s * np.asarray(inward, float)))
         h = np.cross([0, 1., 0], d)
-        self.turn(f"forearm_{t}", rot(h, bend))
-        self.turn(f"hand_{t}", rot(h, wrist))
+        self.turn(f"forearm_{t}", rot(h, bend) @ (swing(fore, upper) if bent else np.eye(3)))
+        self.turn(f"hand_{t}", rot(h, wrist) @ (swing(r.along[t], fore) if bent else np.eye(3)))
 
     def reach(self, t, wrist, point, palm, elbow, sleeve=.6):
         """Arm that puts the wrist at a place, fingers along `point`, palm facing `palm`, elbow toward `elbow`."""
@@ -586,7 +604,7 @@ class Pose:
         h, t0, s0, t1, s1 = self.two_bone(f"upper_arm_{t}", f"forearm_{t}", f"hand_{t}", wrist, unit(np.asarray(elbow, float)), 148)
         h0 = np.cross(back, d)
         fore = frame(s1, h) @ T(frame(s0, h0))
-        hand = frame(np.broadcast_to(point, s1.shape), np.broadcast_to(palm, s1.shape)) @ T(frame(d, r.palm[t]))
+        hand = frame(np.broadcast_to(point, s1.shape), np.broadcast_to(palm, s1.shape)) @ T(frame(r.along[t], r.palm[t]))
         q = to_quat(T(fore) @ hand)                            # share the wrist's roll with the sleeve
         q = np.where(q[:, :1] < 0, -q, q)
         roll = np.degrees(2 * np.arctan2(q[:, 1:] @ d, q[:, 0]))
@@ -597,14 +615,28 @@ class Pose:
         self.aim(f"hand_{t}", hand)
 
     def curl(self, t, deg, s):
-        r, ax = self.rig, np.cross(self.rig.dir[t], self.rig.palm[t])
+        r, ax = self.rig, np.cross(self.rig.along[t], self.rig.palm[t])
         shares = {f"fingers_{t}": 1.0}
         for n in r.names:
-            if n.endswith(f"_{t}") and n not in shares and n.startswith(("finger", "thumb")):
-                shares[n] = .45 if n.startswith("thumb") else 1.0
+            if n.endswith(f"_{t}") and n not in shares and n.startswith(DIGITS):
+                f, k = n.split("_")[0], n.split("_")[1]
+                if k in ("01", "02", "03"):                                   # whole fingers: the little one curls most, as in a resting hand
+                    shares[n] = {"thumb": (.15, .30, .45), "index": (.70, .95, .60), "middle": (.85, 1.05, .65), "ring": (.95, 1.12, .70)}.get(f, (1.05, 1.15, .72))[int(k) - 1]
+                else:
+                    shares[n] = .45 if f == "thumb" else 1.0
         shares.update({k: v for k, v in s["fingers"].items() if k.endswith(f"_{t}")})
         for n, k in shares.items():
-            self.turn(n, rot(ax, np.asarray(deg, float) * k))
+            if n.startswith("thumb_0") and f"thumb_03_{t}" in r.at:           # the thumb folds across the palm
+                along = unit(r.p(f"thumb_03_{t}") - r.p(f"thumb_01_{t}"))
+                self.turn(n, rot(unit(np.cross(along, unit(r.palm[t] - .8 * unit(r.p(f"index_01_{t}") - r.p(f"little_01_{t}"))))), np.asarray(deg, float) * k))
+                continue
+            close = np.eye(3)
+            if "_01_" in n and f"middle_01_{t}" in r.at:                      # fingers draw together as they curl
+                f = unit(r.p(n.replace("_01_", "_02_")) - r.p(n))
+                side = np.cross(r.palm[t], r.along[t])
+                fan = np.degrees(np.arctan2(f @ side, f @ r.along[t]))
+                close = rot(r.palm[t], -fan * np.clip(.35 + np.asarray(deg, float) / 90, 0, 1))
+            self.turn(n, rot(ax, np.asarray(deg, float) * k) @ close)
 
     def mix(self, other, w, names):
         """Blend named bones toward another pose, w from 0 to 1 a frame."""
@@ -618,7 +650,7 @@ class Pose:
         return o
 
 
-ARM = lambda t, n=None: [f"shoulder_{t}", f"upper_arm_{t}", f"forearm_{t}", f"hand_{t}"] + [b for b in (n or []) if b.startswith(("finger", "thumb")) and b.endswith(f"_{t}")]
+ARM = lambda t, n=None: [f"shoulder_{t}", f"upper_arm_{t}", f"forearm_{t}", f"hand_{t}"] + [b for b in (n or []) if b.startswith(DIGITS) and b.endswith(f"_{t}")]
 
 
 # ================================================================ the clips
@@ -897,7 +929,7 @@ class Mover:
         w = abs(r.p("upper_arm_L")[0])
         spots = {"L": [(0, (1.00, 0, 0)), (.16, (1.0, 0, 0)), (.23, (1.38, -.05, 0)), (.36, (1.38, -.05, 0)), (.46, (.72, -.02, 0)), (.62, (.72, -.02, 0)), (.72, (1.12, -.08, 0)), (.90, (1.12, -.08, 0))],
                  "R": [(0, (.80, -.06, 0)), (.08, (.80, -.06, 0)), (.17, (1.25, -.02, 0)), (.33, (1.25, -.02, 0)), (.42, (1.0, -.09, 0)), (.50, (1.0, -.09, 0)), (.60, (1.35, -.01, 0)), (.78, (1.35, -.01, 0)), (.88, (.80, -.06, 0))]}
-        hands = {t: np.where(r.weight(*[n for n in r.names if n.startswith(("hand", "finger", "thumb")) and n.endswith("_" + t)]) > .7)[0] for t in "LR"}
+        hands = {t: np.where(r.weight(*[n for n in r.names if n.startswith(("hand", *DIGITS)) and n.endswith("_" + t)]) > .7)[0] for t in "LR"}
         for t, sd in SIDE.items():
             pos = curve(spots[t], u, True)
             speed = np.linalg.norm(np.gradient(pos, axis=0), axis=1)
@@ -980,9 +1012,31 @@ class Mover:
         p.curl("R", 82, s)
         if two:                                                               # the left palm meets the right fingertips, its fingers wrap in front
             p.turn("shoulder_L", rz(8) @ ry(4))
-            p.reach("L", vec(x + .108 * k + .001 * drift, y - .034 * k, z - .026 * k), vec(0, -1, .02), vec(-1, 0, .10), vec(.75, .1, -.7))
+            p.reach("L", vec(x + (.086 if "middle_01_L" in r.at else .108) * k + .001 * drift, y - .034 * k, z - .026 * k), vec(0, -1, .02), vec(-1, 0, .10), vec(.75, .1, -.7))
             p.curl("L", 62, s)
         return p, dict(aim_height_m=round(float(z.mean()), 3), two_hands=two, aim_point_xyz_blender=[round(float(v), 3) for v in (x + .029 * k, (y - .072 * k).mean(), z.mean())])
+
+    def Greeting(self):
+        """The open right hand rises beside the shoulder, palm forward, with a small nod, and settles again."""
+        r, s, F = self.r, self.s, 91
+        t = np.arange(F) / FPS
+        up = smooth(t, .12, .78) * (1 - smooth(t, 1.95, 2.85))
+        lag = smooth(t, .20, .95) * (1 - smooth(t, 1.90, 2.70))
+        p = self.stand(F)
+        nod = curve([(0, 0), (.9, 0), (1.18, 9), (1.55, 0), (3, 0)], t)
+        self.trunk(p, (0, 0, .6 * up), (2.5 * up, 1.0 * up + .3 * nod, 0), (-2.5 * up, nod - 1.5 * up, 2.5 * lag))
+        self.feet_down(p)
+        self.arms_down(p)
+        q = p.copy()
+        sh = p.world("upper_arm_R")[1]
+        sway = .010 * np.sin(2 * math.pi * 1.1 * (t - .9)) * lag
+        wrist = sh + vec(-.36 * r.arm - sway, -.40 * r.arm, .13 * r.arm)
+        q.turn("shoulder_R", ry(-3))
+        q.reach("R", wrist, vec(-.10 - sway * 3, -.06, 1), vec(.12, -1, -.04), vec(-.55, .35, -1))
+        q.curl("R", 6, s)
+        p.mix(q, up, ["shoulder_R", "upper_arm_R", "forearm_R"])
+        p.mix(q, lag, [n for n in ARM("R", r.names) if n not in ("shoulder_R", "upper_arm_R", "forearm_R")])
+        return p, {}
 
     # ---- taking damage
     def Hit(self):
@@ -1015,7 +1069,7 @@ class Mover:
         stoop = s["stoop"] * (1 - smooth(u, .6, 1.15))
         tilt = curve([(0, 0), (1.05, 0), (1.45, 16), (2.2, 18)], u)            # the head rolls to one side
         a = np.array([self.hip_off[1] + self.y0 * .3, self.stand_z()])
-        y = curve([(0, a[0]), (.18, a[0] + .02 * r.size), (.72, a[0] + .88 * r.L1 + .08 * r.size), (1.1, a[0] + .95 * r.L1 + .10 * r.size), (2.2, a[0] + .95 * r.L1 + .10 * r.size)], u)
+        y = curve([(0, a[0]), (.18, a[0] + .02 * r.size), (.72, a[0] + .88 * r.L1 + (.08 + s["fall_back"]) * r.size), (1.1, a[0] + .95 * r.L1 + (.10 + s["fall_back"]) * r.size), (2.2, a[0] + .95 * r.L1 + (.10 + s["fall_back"]) * r.size)], u)
         drop = curve([(0, a[1]), (.12, a[1] - .012 * r.size), (.70, .03 * r.size), (.8, -.3), (2.2, -.3)], u)
         hem = r.hem()
         body = np.where((r.weight("hips", "spine", "chest", "thigh_L", "thigh_R") > .9) & (r.V[:, 2] > r.hip_h - .12 * r.size) & ~hem)[0]
@@ -1039,7 +1093,7 @@ class Mover:
                 goal_y = hip[:, 1] - np.sqrt(np.maximum(far ** 2 - (hip[:, 2] - .07 * r.size) ** 2, .01))
                 x = sd * (self.half * (1 - d) + (self.half + (.07 if t == "L" else .16) * r.size) * d)
                 yy = self.y0 * (1 - d) + goal_y * d
-                pitch = curve([(0, 0), (.30, 0), (.58, 14 if t == "L" else 20), (.80 + lag, -6), (1.4 + lag, -58), (2.2, -60)], u)
+                pitch = curve([(0, 0), (.30, 0), (.58, 9 if t == "L" else 15), (.80 + lag, -6), (1.4 + lag, -54), (2.2, -56)], u)
                 p.foot(t, x, yy, yaw, pitch, .028 * r.size * np.sin(math.pi * d) ** 2, yaw * .9)
 
         torso(0)
@@ -1069,7 +1123,7 @@ class Mover:
             ang = math.radians(max(38 if t == "L" else 56, self.arm_out + 14) + 2 * self.more)
             thick = {k: r.V[r.main(f"{k}_{t}")] for k in ("hand",)}
             z = .058 * r.size
-            low_arm = np.where(r.weight(*[n for n in r.names if n.endswith("_" + t) and n.startswith(("forearm", "hand", "finger", "thumb", "upper_arm"))]) > .8)[0][::2]
+            low_arm = np.where(r.weight(*[n for n in r.names if n.endswith("_" + t) and n.startswith(("forearm", "hand", *DIGITS, "upper_arm"))]) > .8)[0][::2]
             base = np.full(F, z)
             for _ in range(4):
                 flat = np.sqrt(np.maximum((.95 * r.arm) ** 2 - (sh[:, 2] - base) ** 2, .01))
@@ -1283,20 +1337,21 @@ def measure(rig, anim, name, note):
         ang.setdefault("hip", []).append(np.degrees(np.arctan2(-fwd[:, 1], -fwd[:, 2])))
         ua, fa = P[f"forearm_{t}"] - P[f"upper_arm_{t}"], P[f"hand_{t}"] - P[f"forearm_{t}"]
         ang.setdefault("elbow", []).append(bend(ua, fa))
-        hd = act(p.world(f"hand_{t}")[0], rig.dir[t])
+        hd = act(p.world(f"hand_{t}")[0], rig.along[t])
         ang.setdefault("wrist", []).append(bend(fa, hd))
     # ---- hands, judged by where the thumb and the fingertips really are, not by what the clips asked for
     hands, roll = {}, []
     for t, sd in SIDE.items():
         d, D = rig.dir[t], p.world(f"hand_{t}")[0]
         w = P[f"hand_{t}"]
-        th = p.skin(rig.thumb[t]).mean(1) - w
-        fingers = act(D, d)
+        whole = f"middle_01_{t}" in rig.at                                     # the hand's own upper edge, wherever the thumb is folded
+        th = act(D, rig.p(f"index_01_{t}") - rig.p(f"little_01_{t}")) if whole else p.skin(rig.thumb[t]).mean(1) - w
+        fingers = act(D, rig.along[t])
         th = unit(th - fingers * np.sum(th * fingers, -1, keepdims=True))
         palm = sd * np.cross(fingers, th)
         flat = w + act(D, rig.V[rig.tips[t]].mean(0) - rig.p(f"hand_{t}"))    # where the tips would be on a flat hand
         tips = p.skin(rig.tips[t]).mean(1)
-        hands[t] = dict(thumb=th, palm=palm, fingers=fingers, curl=np.sum((tips - flat) * palm, -1))
+        hands[t] = dict(thumb=th, palm=palm, fingers=fingers, curl=np.sum((tips - (w if whole and name == "Aim" else flat)) * palm, -1))    # a fist brings the tips back over the palm
         for m in (T(p.world(f"upper_arm_{t}")[0]) @ D,):                      # turn of the hand about the arm: 0 is thumb forward
             q = to_quat(m)
             roll.append((np.degrees(2 * np.arctan2(q[:, 1:] @ d, q[:, 0])) * sd + 180) % 360 - 180)
@@ -1386,7 +1441,7 @@ def build(source, target, settings=None, only=None):
     rig.soles()
     rig.torso()
     mover = Mover(rig, s)
-    names = [c for c in CLIPS if not only or c in only]
+    names = [c for c in CLIPS + ["Greeting"] * s["greeting"] if not only or c in only]
     anims = j.setdefault("animations", [])
     for a in anims:
         if a["name"] in names:

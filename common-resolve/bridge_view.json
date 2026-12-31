@@ -10,11 +10,11 @@
     1.654
    ],
    "faces_deg_from_bow": 0,
-   "screen": 0.424,
-   "best": 0.425,
+   "screen": 0.427,
+   "best": 0.431,
    "best_turn_deg": -20,
    "ahead": 0.757,
-   "around": 0.157
+   "around": 0.158
   },
   "Seat_02": {
    "eye": [
@@ -24,10 +24,10 @@
    ],
    "faces_deg_from_bow": 0,
    "screen": 0.613,
-   "best": 0.618,
+   "best": 0.62,
    "best_turn_deg": -40,
    "ahead": 0.835,
-   "around": 0.276
+   "around": 0.278
   },
   "Seat_03": {
    "eye": [
@@ -37,10 +37,10 @@
    ],
    "faces_deg_from_bow": 0,
    "screen": 0.613,
-   "best": 0.618,
+   "best": 0.62,
    "best_turn_deg": 40,
    "ahead": 0.835,
-   "around": 0.278
+   "around": 0.28
   },
   "Seat_04": {
    "eye": [
@@ -49,7 +49,7 @@
     1.294
    ],
    "faces_deg_from_bow": -56,
-   "screen": 0.264,
+   "screen": 0.266,
    "best": 0.569,
    "best_turn_deg": 60,
    "ahead": 0.615,
@@ -62,11 +62,11 @@
     1.294
    ],
    "faces_deg_from_bow": 56,
-   "screen": 0.264,
+   "screen": 0.266,
    "best": 0.569,
    "best_turn_deg": -60,
    "ahead": 0.615,
-   "around": 0.283
+   "around": 0.287
   },
   "Seat_06": {
    "eye": [
@@ -75,10 +75,10 @@
     1.294
    ],
    "faces_deg_from_bow": -70,
-   "screen": 0.113,
+   "screen": 0.111,
    "best": 0.321,
    "best_turn_deg": 60,
-   "ahead": 0.533,
+   "ahead": 0.531,
    "around": 0.074
   },
   "Stand_01": {
@@ -88,10 +88,10 @@
     1.719
    ],
    "faces_deg_from_bow": 70,
-   "screen": 0.109,
-   "best": 0.311,
+   "screen": 0.108,
+   "best": 0.312,
    "best_turn_deg": -60,
-   "ahead": 0.639,
+   "ahead": 0.637,
    "around": 0.072
   },
   "Stand_02": {
