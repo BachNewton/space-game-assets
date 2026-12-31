@@ -15,6 +15,9 @@ video/
 !/tools/makehuman/*.py
 !/tools/makehuman/*.sh
 
+# The website's own icon and link picture
+!/tools/showcase/site/*
+
 /tools/slots/
 /tools/showcase/made.json
 __pycache__/

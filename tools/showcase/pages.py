@@ -9,6 +9,8 @@ from data import NOTES, OTHERS, SETS
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 REPO = "https://github.com/BachNewton/space-game-assets"
+HOME = "https://bachnewton.github.io/space-game-assets/"             # shared links need the full address of their picture
+ABOUT = "Ships, people and worlds made to share one game, to explore in 3D and free to download."
 esc = html.escape
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 KINDS = {"ally": ("Allies", "#6fe0a4"), "trade": ("Trade", "#f2cf78"), "rival": ("Rivals", "#ff9a52"), "conflict": ("At war", "#ff4d5e")}
@@ -53,6 +55,9 @@ def shell(name, body, host, up="", look=None, scripts=(), kind="", day=False):
     maps = f'<script type="importmap">{{"imports":{{"three":"./{up}viewer/three/three.module.js","three/addons/":"./{up}viewer/three/addons/"}}}}</script>'
     run = "".join(f'<script type="module" src="{up}{s}"></script>' for s in scripts)
     return (f'<!DOCTYPE html><html lang="en"{" class=day" if day else ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(name)}</title>'
+            f'<link rel="icon" href="{up}site/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}site/icon.png"><meta name="description" content="{ABOUT}">'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Space Game Assets"><meta property="og:title" content="{esc(name)}"><meta property="og:description" content="{ABOUT}">'
+            f'<meta property="og:image" content="{HOME}site/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A long white starship in front of a blue nebula"><meta name="twitter:card" content="summary_large_image">'
             f'<meta name="models" content="{host}">{FONTS}<link rel="stylesheet" href="{up}site/style.css">{colors}{maps}{run}</head><body class="{kind}">{body}</body></html>')
 
 
