@@ -21,7 +21,7 @@ Every ship has all twelve. A small crew gets small rooms, not fewer.
 | `Room_Airlock` | Airlock, with spacesuits and tools |
 | `Room_Security` | Brig and weapons storage in one security room |
 | `Room_Science_Lab` | Science lab |
-| `Room_Transporter` | Transporter room |
+| `Room_Transporter` | Transporter room, where guests are welcomed aboard, whether they beam in or come through the docking port |
 
 A second room of a kind adds a number: `Room_Airlock_02`. One crew quarters and one officer quarters stand for the rest of the
 cabins on a large ship. Extra rooms of a culture's own are welcome, with `other` as their kind.
@@ -34,6 +34,13 @@ cabins on a large ship. Extra rooms of a culture's own are welcome, with `other`
 - If a ship has a lift, a ladder or stairs also reach every deck, for when the power is out.
 - Hallways are at least 1.2 m wide everywhere and 2.2 m high. Doors are 1.2 m wide and 2.2 m high unless the layout file says otherwise.
 - Lifts are closed cars, so a ride may cover any distance.
+
+## Coming aboard
+
+- At least one docking port has a walkable route into the ship, and that route leads to the transporter room. It may use hallways,
+  lifts and ladders, but guests never cross another room on the way.
+- Shorter is better: put the transporter room near the port where the hull allows.
+- Other ports may open wherever they are useful, such as a cargo port into the cargo bay.
 
 ## Maps on the walls
 
@@ -61,6 +68,7 @@ from places that have no pad, within range, but never through raised shields.
 | `rooms` | `id`, `kind`, `deck`, `outline` (corner points `[x, y]`, in order), `height`, and `source`: `model` (a finished room file, named in `file`), `ship` (already part of the ship's model) or `new`. Optional `floor`, if it isn't the deck's; `craft` for the cargo bay; `note` |
 | `connectors` | `id`, `kind` (`hallway`, `lift`, `ladder`), `outline`, `height`; `deck` for a hallway, `stops` (deck ids) for the others. Optional `floor`, and `source` as for rooms. A hallway slopes or steps between the floors of its doors, and its own `floor` is the lowest |
 | `doors` | `id`, `between` (two ids), `at` (`[x, y]`), `deck`. Optional `width`, `height`, and `floor` if it isn't the deck's |
+| `ports` | the docking ports that open into the ship: `id` (the marker's name in the ship's model, such as `Port_01`), `opens_to` (a hallway or room), `at` (`[x, y]` on that wall), `deck`, and `floor` if it isn't the deck's |
 | `hull_changes` | `part`, `room`, `change`: hull parts that cut into a room and what to do about each |
 
 `kind` of a room is its name in small letters without `Room_`: `bridge`, `crew_quarters`.
@@ -71,4 +79,4 @@ from places that have no pad, within range, but never through raised shields.
     python tools/floor_plan.py <ship folder> --rooms    # where the finished rooms, doors, airlocks and bays already are
 
 It draws `floor-plans/<ship folder>.png` and stops with an error if a room is missing or can't be reached, if rooms overlap or stick out of the hull,
-if a door touches only one side, if a hallway is too narrow, or if a hull part cuts into a room and isn't listed in `hull_changes`.
+if no docking port leads to the transporter room, if a door touches only one side, if a hallway is too narrow, or if a hull part cuts into a room and isn't listed in `hull_changes`.

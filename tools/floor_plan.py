@@ -132,7 +132,7 @@ def measure(ship, task, out):
     i = np.arange(48) + .5
     z = 1 - 2 * i / 48
     rays = [Vector(d) for d in zip(np.sqrt(1 - z * z) * np.cos(i * 2.399963), np.sqrt(1 - z * z) * np.sin(i * 2.399963), z)]
-    result = {"rooms": {}, "slices": {}}
+    result = {"rooms": {}, "slices": {}, "ports": {o.name: (A @ np.array(o.matrix_world.translation)).tolist() for o in hull if o.name.startswith("Port") and o.type == "EMPTY"}}
     for r, poly, low, high in volumes(plan):
         P = [p for a, b in zip(poly, np.roll(poly, -1, axis=0)) for p in a + np.linspace(0, 1, max(2, int(np.linalg.norm(b - a))), endpoint=False)[:, None] * (b - a)]
         P = np.array([(*p, z) for z in np.linspace(low + .1, high - .1, max(3, min(12, int((high - low) / 1.5)))) for p in P])
@@ -243,6 +243,27 @@ def check(plan, hull):
         walk = [np.linalg.norm(np.subtract(links[bridge][h]["at"], links[briefing][h]["at"])) for h in links[bridge] if h in links[briefing] and V[h][0]["kind"] == "hallway"]
         if not walk or min(walk) > 15:
             wrong.append("Room_Briefing isn't next to the bridge: join them by a door, or one hallway with at most 15 m between the doors")
+    onward, todo = set(), []                                               # from the docking ports, through connecting pieces only
+    for q in plan.get("ports", []):
+        i, z, at = q["opens_to"], q.get("floor", floors[q["deck"]]), np.array([q["at"]], float)
+        if i not in V or q["id"] not in hull["ports"]:
+            wrong.append(f"{q['id']} opens to {i}: one of them doesn't exist")
+            continue
+        r, p, low, high = V[i]
+        m = np.array(hull["ports"][q["id"]])
+        if edge_distance(at, p)[0] > .4 or not low - .05 <= z <= high - 1.6:
+            wrong.append(f"{q['id']} doesn't touch the wall of {i}")
+        if np.linalg.norm(m[:2] - at[0]) > 4 or not .5 <= m[2] - z <= 1.6:   # the collar's tunnel, pulled in, is at most 4 m long
+            wrong.append(f"{q['id']} opens {np.linalg.norm(m[:2] - at[0]):.1f} m from its collar, whose middle is {m[2] - z:.1f} m above the floor (at most 4 m, and 0.5 to 1.6 m)")
+        todo.append(i)
+    while todo:
+        i = todo.pop()
+        if i not in onward:
+            onward.add(i)
+            if V[i][0]["kind"] in ("hallway", "lift", "ladder"):
+                todo += links[i]
+    if "Room_Transporter" not in onward:
+        wrong.append("no docking port leads to Room_Transporter without crossing another room")
     for r, p, a, b in items:                                               # 1.2 m wide all the way between its doors
         if r.get("kind") == "hallway":
             lo, step = p.min(0) - .5, .1
@@ -252,7 +273,7 @@ def check(plan, hull):
             zones, _ = ndimage.label(wide, np.ones((3, 3)))
             W, Z = C[zones.ravel() > 0], zones.ravel()[zones.ravel() > 0]
             seen = set()
-            for d in links[r["id"]].values():
+            for d in [*links[r["id"]].values(), *(q for q in plan.get("ports", []) if q["opens_to"] == r["id"])]:
                 gap = np.linalg.norm(W - d["at"], axis=1) if len(W) else np.array([9])
                 seen.add(int(Z[gap.argmin()]) if gap.min() < 1.1 else -1)
             if len(seen) > 1 or -1 in seen:
@@ -302,6 +323,11 @@ def draw(plan, hull, path):
             if q["deck"] == d["id"]:
                 x, y = at(q["at"])
                 g.ellipse([x - 5, y - 5, x + 5, y + 5], fill="#ffffff", outline="#1c222b", width=2)
+        for q in plan.get("ports", []):
+            if q["deck"] == d["id"]:
+                x, y = at(q["at"])
+                g.rectangle([x - 7, y - 7, x + 7, y + 7], fill="#e0483e", outline="#1c222b", width=2)
+                g.text((x, y - 18), q["id"].replace("_", " "), fill="#a32a22", font=font(15), anchor="mm", stroke_width=2, stroke_fill="#ffffff")
         for r, p in shown:
             label = r["id"].replace("Room_", "").replace("_", " ")
             size = 22 if r["id"].startswith("Room_") else 13
