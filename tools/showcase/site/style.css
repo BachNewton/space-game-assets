@@ -16,6 +16,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus
 .ready .view,.live3d .view{transition:transform .75s cubic-bezier(.3,.8,.2,1),visibility 0s}.ready .view:is(.before,.after),.live3d .view:is(.before,.after){transition:transform .75s cubic-bezier(.3,.8,.2,1),visibility 0s .75s}
 .view>:is(video,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .long{overflow-y:auto;touch-action:pan-y}
+/* until the script has put the page in order, only its first view shows */
+.home:not(.live3d) :is(.stop,.port,.key),.deck:not(.ready) .view~.view{visibility:hidden}
 .helm{position:absolute;z-index:6;right:var(--edge);bottom:26px;display:flex;gap:10px}.helm button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--glass);box-shadow:inset 0 0 0 1.5px #ffffff38;transition:background .2s,color .2s}.helm button:hover{background:var(--light);color:#0a0c12}.helm button:disabled{opacity:.35;pointer-events:none}.helm svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* home: the flight */

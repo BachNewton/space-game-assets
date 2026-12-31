@@ -177,7 +177,7 @@ notes = "".join(f"<section><h2>{esc(t)}</h2><ul>" + "".join(f"<li>{n}</li>" for 
 save(os.path.join(OUT, "engineer-notes.html"), page("Notes for engineers", f'<header class="plain"><a class="back" href="index.html">All cultures</a><h1>Notes for engineers</h1><p>What to know before loading the models, including what is still rough.</p></header><main class="notes">{notes}</main>'))
 high = os.path.join(OUT, "Highlights.mp4")
 wanted.add(high)
-save(MARK, page("Starship Universe Showcase", f'''<header class="top"><h1>Neighboring Stars</h1><p>Ships, people, worlds and the things they carry, made to share one game. Some of them are allies, some trade, and some are at war. Pick a culture to meet its people.</p></header>
+save(MARK, page("Starship Universe Showcase", f'''<header class="top"><h1>Space Game Assets</h1><p>Ships, people, worlds and the things they carry, made to share one game. Some of them are allies, some trade, and some are at war. Pick a culture to meet its people.</p></header>
 <main>
 {'<section><h2>Highlights</h2><video class="wide" controls preload="metadata" src="Highlights.mp4#t=2"></video></section>' if os.path.exists(high) else ''}
 <section><h2>The cultures</h2><div class="cards">{''.join(cards)}</div></section>
