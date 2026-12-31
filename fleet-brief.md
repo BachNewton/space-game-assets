@@ -36,8 +36,8 @@ colors. Develop them well: this is a showpiece, judged on its looks.
 - Real-world meters, bow along -Y in Blender (+Z forward in glTF), origin at the ship's center.
 - 30,000 to 90,000 triangles. Applied transforms where possible, no negative scales, outward normals.
 - One root empty named after the ship, clearly named child parts, moving parts on their own correct pivots.
-- 6 to 10 Principled BSDF materials: base color, metallic, roughness, emission. No textures or shader nodes
-  that glTF can't carry on the exported ship. UVs on every mesh.
+- 6 to 10 Principled BSDF materials, each with color, roughness and normal maps that make it look real under a game's lighting.
+  Use only textures and settings that glTF can carry. UVs on every mesh.
 - Every clip that `MUST` in `tools/clips.py` lists for this kind of asset, under exactly those names, plus one signature
   animation of its own. Plain transform keyframes only, each as its own named clip in the `.glb`.
 - No two surfaces of different materials at the same depth, or closer than a 50,000th of the model's size: they flicker in a

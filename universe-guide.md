@@ -7,7 +7,20 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 ## 1. What everyone shares
 
 **Art style**
-- Clean, slightly stylized realism: smooth designed surfaces, crisp panel seams, light wear, no grime or noise.
+- Everything looks real under a game engine's lighting: ships, rooms, people, clothes and gear. The shapes are designed, the materials are
+  true to life.
+- Every material shows what it is made of through roughness that varies, surface relief (a normal map) and fine detail that holds up at
+  arm's length. A wall or a floor is never one even color. Paint shows its coat, metal its grain, cloth its weave and skin its pores.
+- Rooms and gear share tiling material sets, so that detail costs little file size.
+- Wear belongs to the culture, and it follows use: hands, boots, hatches, engines.
+
+  | Wear | Cultures |
+  |---|---|
+  | Spotless | Unanimous, Compound Interest (polished daily) |
+  | Well kept: small signs of use, always cared for | Common Resolve, Open Horizon, Still Reckoning, Second Memory, Unspoken Answer |
+  | Worked hard: scuffs, rubbed edges, frost or dust | Long Winter, Standing Order, Foregone Conclusion |
+  | Scrappy or gritty: patches, mends, soot, bare metal | Borrowed Fortune, Lamp Unbroken (every mend on show), Oathkeeper's Anvil (forge black and heat marks) |
+
 - Three sizes of detail, about 60% calm hull, 30% medium structure, 10% small detail. No area is evenly busy.
 - One shaped hull with curves, tapers and purposeful edges. A pile of boxes reads as unfinished.
 - Hull paint: metallic 0.2 to 0.4, roughness 0.35 to 0.55. Bare metal: metallic 0.9 or more, roughness 0.25 to 0.4.
@@ -43,8 +56,9 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 - Running lights: red to port, green to starboard, white at the stern, about 0.3 m. The only colors all ships share.
 
 **Characters**
-- Same simple faces: plain dark oval eyes, small nose, no lips, minimal adornment. Same level of detail, same
-  roughness for skin (about 0.6) and cloth (about 0.8), five to eight heads tall depending on species.
+- Believable living people, human or not: real anatomy, skin with pores and variation, eyes with an iris and a wet shine, hair made of
+  strands, hands with knuckles and nails. Never a toy or a cartoon. Five to eight heads tall depending on species.
+- Every finger has its own bones, and movement has weight: a body shifts, breathes and reacts.
 - Same bone names as `build_officer.py`, so the game can share animations. Add bones only where your species needs them.
 
 **Presentation**
@@ -265,7 +279,7 @@ Most people in this universe don't serve on a ship. Each species has three civil
 
 Reuse the crew character's body and skeleton, with a new head (section 18). Change build, face, hair and skin tone within the species, and dress each for
 the life they lead: work, home and weather, in the culture's materials. No uniform, rank or crew emblem. They should look like
-neighbors of the crew, not crew with other colors. Simple and friendly, with little ornament; the same triangle limit as crew.
+neighbors of the crew, not crew with other colors. As real as the crew, with little ornament; the same triangle limit as crew.
 Run `tools/movement.py` on each. Civilians need no Aim, but leave it in. Give the elder a calmer `energy`.
 Pictures: `60_civilians.png` (1600x900, all three beside a crew member, whole bodies, gray studio) and `61_civilians_home.png`
 (the resident in a place they would really be, from your own models). Add a short "Civilians" part to `crew-profile.md`: who
@@ -312,7 +326,7 @@ by frames or lost behind a console.
 Color and hair are not enough: each species must be recognizable as a gray clay head, from the front and from the side.
 Every species has one **main sign**, readable across a room, and two or three quieter ones. Both stay within this row: if you
 want something that belongs to another species, choose something else. Signs are anatomy or custom, never decoration for its
-own sake; a face stays simple, friendly and free to move when it talks. Individuals differ in how strong each sign is.
+own sake; a face stays believable and free to move when it talks. Individuals differ in how strong each sign is.
 
 | Species | Main sign | Quieter signs | Marking or adornment |
 |---|---|---|---|
