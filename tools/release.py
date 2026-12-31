@@ -58,7 +58,7 @@ def pack(name, files, out):
 def main():
     tag, keep = sys.argv[1], "--keep" in sys.argv
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "showcase", "models.py")], check=True, env=dict(os.environ, PYTHONUTF8="1"))
-    if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["clips.py"], ["zfight.py", "--published"])]):
+    if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["clips.py"], ["interface.py"], ["zfight.py", "--published"])]):
         sys.exit("NOT RELEASED: run tools/finish.py on the models above, then try again")
     env = dict(os.environ, GH_TOKEN=subprocess.run(["gh", "auth", "token", "--user", REPO.split("/")[0]], capture_output=True, text=True, check=True).stdout.strip())
     gh = lambda *a: subprocess.run(["gh", *a, "--repo", REPO], capture_output=True, text=True, encoding="utf-8", env=env)

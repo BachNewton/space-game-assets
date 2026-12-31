@@ -27,4 +27,5 @@ run("build.py")
 run("web.py")                                                       # films first go beside the models, then everything is uploaded
 run("models.py", "--deploy")
 run("web.py", "--upload")
+run(os.path.join("..", "interface.py"), "--add")                     # what is public may be wired up, so from now on it has to stay
 print("PUBLISHED. The page is live once the 'Showcase website' workflow on GitHub has finished.")

@@ -1,6 +1,7 @@
 """The last step for every new, rebuilt or changed model:  python tools/finish.py <file or folder> ...
 
-Gives it the clips that its kind of asset must have (clips.py), parts surfaces that would flicker (zfight.py), then checks both.
+Gives it the clips that its kind of asset must have (clips.py), parts surfaces that would flicker (zfight.py), then checks both,
+and checks that everything an engineer may have wired up is still there (interface.py).
 Nothing can be published or released until every model passes. Safe to run again.
 """
 import glob
@@ -13,5 +14,5 @@ files = [f for a in sys.argv[1:] for f in (glob.glob(os.path.join(a, "**", "*.gl
 if not files:
     sys.exit(__doc__)
 run = lambda name, *a: subprocess.run([sys.executable, os.path.join(HERE, name), *a]).returncode
-bad = run("clips.py", "--fix", *files) + run("zfight.py", "--fix", *files)
-sys.exit(f"NOT FINISHED: {bad} of 2 checks failed" if bad else 0)
+bad = run("clips.py", "--fix", *files) + run("zfight.py", "--fix", *files) + run("interface.py", *files)
+sys.exit(f"NOT FINISHED: {bad} of 3 checks failed" if bad else 0)

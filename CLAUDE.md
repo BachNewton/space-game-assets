@@ -6,10 +6,10 @@ Models, art and animations for a non-commercial space game: assets only, no game
 ## After adding or changing an asset
 
 1. **Finish the models**: `python tools/finish.py <file or folder>`. It gives each one the clips that its kind must have and parts
-   surfaces that would flicker. Publishing and releasing stop if a model fails either check.
+   surfaces that would flicker. It also checks that old wiring still works. Publishing and releasing stop if a model fails any check.
 2. **Put it on the showcase site.** Run `python tools/showcase/publish.py --check`. If it lists anything, run
    `python tools/showcase/publish.py`, then open the live page and look at what you added.
-3. **Commit and push** the scripts and notes. Models, pictures and films are ignored by Git.
+3. **Commit and push** the scripts, notes and `interface.json`. Models, pictures and films are ignored by Git.
 4. **At a milestone**, save the models themselves with `python tools/release.py v<next number>`. It is the only remote copy that
    holds everything needed to continue, so don't skip it for long.
 
@@ -23,7 +23,10 @@ New models and pictures in a culture's folder appear on the site by themselves. 
 ## Rules
 
 - **Nothing is final.** Until Kyle says otherwise, change, replace or drop anything in this repo, whenever that makes the game better:
-  models, designs, guides and standards alike.
+  models, designs, guides and standards alike. The engineering interface is the one exception.
+- **Old wiring keeps working.** If an engineer has wired up an asset, its next version must work with the same wiring. File paths, node
+  names, markers and what they mean (such as which way one points), bones, clips, face shapes, units and axes never change or disappear
+  without Kyle's approval. Parts may move and names may be added. `tools/interface.py` checks the names against `interface.json`.
 - **Hosting must stay free.** Never use Cloudflare R2, a paid plan or anything that can bill. If a free limit is reached, stop and ask.
 - Everything released or published is public. Keep personal details, local paths and secrets out of files, names and pictures.
 - **No flickering surfaces.** Two surfaces of different materials never lie at the same depth: a stripe, panel, window or sign stands

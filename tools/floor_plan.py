@@ -132,7 +132,7 @@ def measure(ship, task, out):
     i = np.arange(48) + .5
     z = 1 - 2 * i / 48
     rays = [Vector(d) for d in zip(np.sqrt(1 - z * z) * np.cos(i * 2.399963), np.sqrt(1 - z * z) * np.sin(i * 2.399963), z)]
-    result = {"rooms": {}, "slices": {}, "ports": {o.name: (A @ np.array(o.matrix_world.translation)).tolist() for o in hull if o.name.startswith("Port") and o.type == "EMPTY"}}
+    result = {"rooms": {}, "slices": {}, "ports": {o.name: (A @ np.array(o.matrix_world.translation)).tolist() for o in hull if o.name.startswith(("Port", "Collar")) and o.type == "EMPTY"}}
     for r, poly, low, high in volumes(plan):
         P = [p for a, b in zip(poly, np.roll(poly, -1, axis=0)) for p in a + np.linspace(0, 1, max(2, int(np.linalg.norm(b - a))), endpoint=False)[:, None] * (b - a)]
         P = np.array([(*p, z) for z in np.linspace(low + .1, high - .1, max(3, min(12, int((high - low) / 1.5)))) for p in P])
