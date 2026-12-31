@@ -17,8 +17,8 @@ from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "civilians"))
-from build_civilians import ARM_DIR, FRONT, H, SKIRT, TRUNK, Person, at_z, band, catmull, clamp, lerp, neckline, surf
+sys.path.insert(0, HERE)
+from clothes_body import ARM_DIR, FRONT, H, SKIRT, TRUNK, Person, at_z, band, catmull, clamp, lerp, neckline, surf
 
 OUT = os.path.join(HERE, "field")
 os.makedirs(OUT, exist_ok=True)

@@ -1,8 +1,8 @@
-"""Shared picture helpers for the human characters, and the three crew pictures.
+"""Shared picture helpers for the human characters, and the pictures of crew and civilians.
 
-    python ..\\..\\tools\\run_blender.py pictures.py [--draft --out <folder>] [9 10 11]
+    python ..\\..\\tools\\run_blender.py pictures.py [--draft --out <folder>] [9 10 11 60 61]
 
-Imported by civilians\\build_civilians.py and build_eva_suit.py.
+Imported by build_eva_suit.py.
 """
 import math
 import os
@@ -15,6 +15,7 @@ SET = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 DRAFT = "--draft" in args
 OUT = args[args.index("--out") + 1] if "--out" in args else os.path.join(SET, "renders")
+person = lambda who: os.path.join(SET, "civilians", f"human_{who}.glb")
 crew = lambda color: os.path.join(SET, "crew", f"officer_{color}.glb")
 
 
@@ -115,7 +116,8 @@ def shoot(name, loc, target, lens):
 
 
 if __name__ == "__main__":
-    jobs = [a for a in args if a in ("9", "10", "11")] or ["9", "10", "11"]
+    every = ("9", "10", "11", "60", "61")
+    jobs = [a for a in args if a in every] or every
     if "9" in jobs:
         studio()
         for c, x, t, smile in (("slate", -.95, 8, .5), ("plum", 0, 0, .35), ("moss", .95, -8, .6)):
@@ -125,10 +127,26 @@ if __name__ == "__main__":
         studio()
         for c, x, y, t, smile in (("slate", -.36, .10, 14, .5), ("plum", 0, -.05, 0, .3), ("moss", .36, .10, -14, .7)):
             load(crew(c), (x * 1.25, y, 0), t, "Idle", .1, smile=smile)
-        shoot("10_crew_face", (0, -2.6, 1.66), (0, 0, 1.60), 78)
+        shoot("10_crew_face", (0, -2.9, 1.60), (0, 0, 1.56), 74)
     if "11" in jobs:
         studio()
         for c, x, t, p, smile, mouth in (("slate", -1.05, -30, .42, .6, .0), ("plum", 0, -34, .55, .5, .35), ("moss", 1.05, -38, .36, .8, .0)):
             load(crew(c), (x, 0, 0), t, "Greeting", p, smile=smile, viseme_E=mouth)
         shoot("11_crew_greeting", (0, -7.2, 1.25), (-.08, 0, .93), 66)
+    if "60" in jobs:
+        studio()
+        load(crew("slate"), (-1.42, .10, 0), 10, "Idle", .1, smile=.4)
+        load(person("resident"), (-.48, -.05, 0), 6, "Talk", .27, smile=.5, viseme_E=.4)
+        load(person("townsperson"), (.50, .05, 0), -4, "Idle", .3, smile=.4)
+        load(person("elder"), (1.42, -.05, 0), -12, "Talk", .5, smile=.7)
+        shoot("60_civilians", (0, -7.4, 1.18), (0, 0, .915), 69)
+    if "61" in jobs:                                                              # tending the planters on the bridge, with an officer off watch
+        scene_for((.075, .085, .105))
+        load(os.path.join(SET, "common_resolve_bridge.glb"))
+        step = .16
+        load(person("resident"), (1.72, 4.40, step), 42, "Talk", .27, smile=.5, viseme_E=.5)
+        load(crew("moss"), (3.45, 4.22, step), -60, "Idle", .1, smile=.6)
+        for loc, e, size, col, to in (((.6, 2.6, 2.7), 60, 1.4, (1, .93, .84), (2.2, 4.5, 1.1)), ((4.4, 3.3, 2.5), 34, 1.2, (1, .93, .84), (2.2, 4.6, 1.0)), ((-3, 3.6, 2.5), 40, 1.6, (1, .95, .88), (0, 5, 1))):
+            light("AREA", loc, e, size, col, to)
+        shoot("61_civilians_home", (.30, 3.05, 1.68), (2.28, 4.55, .98), 20)
     print("PICTURES OK")

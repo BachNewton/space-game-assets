@@ -373,6 +373,12 @@ class Rig:
         knee, hip = P("shin_L"), P("thigh_L")
         band = v[(v[:, 2] > knee[2] + .1 * self.L1) & (v[:, 2] < knee[2] + .45 * self.L1)]
         self.thigh_r = np.percentile(np.abs(band[:, 1] - knee[1]), 95) if len(band) else .08 * self.size
+        legs = self.V[self.weight("thigh_L", "shin_L") > .6]
+        self.thigh_front = []                    # how far the leg and its cloth reach forward of the bone, from hip (0) to knee (1)
+        for k in np.linspace(0, 1, 11):
+            c = hip + (knee - hip) * k
+            near = legs[(np.abs(legs[:, 2] - c[2]) < .03 * self.size) & (np.abs(legs[:, 0] - c[0]) < .05 * self.size)]
+            self.thigh_front.append(max(self.thigh_r, np.percentile(c[1] - near[:, 1], 97)) if len(near) else self.thigh_r)
         self.trunk = self.weight("hips", "spine", "chest") > .3
         self.armpart = np.where((self.weight(*[n for n in self.names if n.startswith(("forearm", "hand", *DIGITS))]) > .7))[0][::3]
 
@@ -842,7 +848,17 @@ class Mover:
         drop = z - self.hip_off[2] - knee_z
         return np.array([0, knee_y + math.sqrt(max(r.L1 ** 2 - drop ** 2, .01)) + self.hip_off[1], z])
 
-    def lap(self, p, part):
+    def sunk(self, p, t):
+        """How far the hand of a seated pose reaches below the top of the legs under it, metres."""
+        r = self.r
+        hand = r.weight(*[n for n in r.names if n.endswith(f"_{t}") and n.startswith(("hand", *DIGITS))]) > .7
+        legs = r.weight("thigh_L", "thigh_R", "shin_L", "shin_R") > .5
+        h, g = p.skin(np.where(hand)[0])[0], p.skin(np.where(legs)[0])[0]
+        near = np.hypot(h[:, None, 0] - g[None, :, 0], h[:, None, 1] - g[None, :, 1]) < .012 * r.size
+        top = np.where(near, g[None, :, 2], -9).max(1)
+        return float(np.percentile(top - h[:, 2], 99))
+
+    def lap(self, p, part, lift=None):
         """Hands resting on the thighs of the pose as it stands; part 0 is at the hip, 1 at the knee."""
         r = self.r
         for t, sd in SIDE.items():
@@ -851,7 +867,9 @@ class Mover:
             at = hip + along * r.L1 * np.reshape(part, (-1, 1))
             up = unit(np.cross(np.cross(along, [0, 0, 1.]), along))
             hand = np.linalg.norm(r.p(f"fingers_{t}") - r.p(f"hand_{t}")) if f"fingers_{t}" in r.at else .08 * r.size
-            wrist = at + up * (r.thigh_r + .030 * r.size) + vec(sd * .012 * r.size, 0, 0)
+            thick = np.reshape(np.interp(np.ravel(part), np.linspace(0, 1, 11), r.thigh_front), (-1, 1))
+            wrist = at + up * (np.minimum(thick, 1.6 * r.thigh_r) + .030 * r.size) + vec(sd * .012 * r.size, 0, 0)
+            wrist = wrist + up * (lift or {}).get(t, 0)
             p.reach(t, wrist, along * 1.0 + vec(-sd * .12, 0, -.10 - .1 * hand), -up + vec(-sd * .1, 0, 0), vec(sd * .75, .65, -.35))
             p.curl(t, 13, self.s)
 
@@ -881,8 +899,14 @@ class Mover:
             self.lap(end, part)
             if r.inside(end, r.armpart).max() < .003:
                 break
+        lift = dict(L=0., R=0.)
+        for _ in range(3):                                                    # out of the cloth, but touching it
+            for t in "LR":
+                lift[t] = float(np.clip(lift[t] + self.sunk(end, t) - .002, -.02, .06))
+            self.lap(end, part, lift)
+        print("hands on the lap: lifted cm", {t: round(100 * v, 1) for t, v in lift.items()}, "still sunk cm", {t: round(100 * self.sunk(end, t), 1) for t in "LR"})
         q = p.copy()
-        self.lap(q, part + (.94 - min(part, .94)) * np.clip(lean / 30, 0, 1))  # leaning over, they slide toward the knees
+        self.lap(q, part + (.94 - min(part, .94)) * np.clip(lean / 30, 0, 1), lift)  # leaning over, they slide toward the knees
         w = smooth(u, .22, .62) if not back else smooth(u, .28, .60)
         for t in "LR":
             p.mix(q, w, ARM(t, r.names))
@@ -1141,6 +1165,10 @@ class Mover:
                 up = np.degrees(np.maximum(sink, 0) / r.arm) * 1.3
                 up = np.maximum.reduce([np.r_[up[k:], np.zeros(k)] * f for k, f in ((0, 1), (1, .7), (2, .4))] + [np.r_[np.zeros(k), up[:-k]] * f for k, f in ((1, .7), (2, .4))])
                 p.aim(f"upper_arm_{t}", rx(-up) @ p.world(f"upper_arm_{t}")[0])
+        every = np.arange(0, len(r.V), 2)                                     # shoes and hems stay above the floor while the legs fold
+        lift = np.maximum(-p.skin(every)[..., 2].min(1), 0)
+        lift = np.maximum.reduce([lift, np.r_[lift[1:], 0] * .7, np.r_[0, lift[:-1]] * .7])
+        p.root[:, 2] += lift
         return p, dict(lands_at_s=round(land / FPS, 2), ends="lying on the back, head toward +Y in Blender (-Z in glTF)")
 
     # ---- tails, braids, scarves

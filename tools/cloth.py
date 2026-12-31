@@ -1,7 +1,11 @@
 """Paints a garment: weave, seams, piping, panels and wear, over the folds that uniform_bake.py measured.
 
     python tools/cloth.py <person.json> <folder> tunic|trousers|leather
+
+The officer's tunic is the default. "cut": {"kind": ...} in the uniform makes other clothes: "sweater" (coarse knit, ribbed edges),
+"cardigan" (fine knit with a button band, over a shirt in the color "shirt") or "jacket" (canvas with a covered closure and a yoke).
 """
+import glob
 import json
 import os
 import sys
@@ -16,6 +20,7 @@ from skin import D, blur, cells, noise, save
 
 WHO, FOLDER, PIECE = sys.argv[1:4]
 who = json.load(open(WHO, encoding="utf8"))["uniform"]
+KIND = who.get("cut", {}).get("kind")
 out = os.path.join(FOLDER, "skin")
 ramp = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(((v - a) / (b - a)).clamp(0, 1))
 srgb = lambda c: torch.where(c <= .0031308, c * 12.92, 1.055 * c.clamp(min=1e-6) ** (1 / 2.4) - .055)
@@ -28,7 +33,8 @@ def slope(h):
 
 
 if PIECE == "leather":                           # the shoes' own picture, with a grain and creases of its own; the belt uses its plain part
-    src = skin.load(os.path.join(skin.ASSETS, "clothes", "shoes03", "shoes03_diffuse.png"))
+    shoes = json.load(open(WHO, encoding="utf8")).get("shoes", "shoes03")
+    src = skin.load(glob.glob(os.path.join(skin.ASSETS, "clothes", shoes, "*diffuse*.png"))[0])
     src = F.interpolate(src, (2048, 2048), mode="bicubic").clamp(0, 1)
     g = src.mean(1, keepdim=True)
     g[..., int(.885 * 2048):] = g.mean()           # the shoes leave this strip free: smooth, tight leather for the belt
@@ -82,7 +88,103 @@ tone = torch.ones(1, 1, N, N, device=D)
 trim = torch.zeros(1, 1, N, N, device=D)
 run = (u + v)[None, None] / MM * .72
 diag = lambda pitch: torch.sin((u + v)[None, None] / MM * 2 * np.pi / pitch)
-if PIECE == "tunic":
+shirt = torch.zeros(1, 1, N, N, device=D)        # where another garment shows
+knit = None
+
+
+def upright():
+    """Millimeters across and along the cloth for each pixel: every piece's own up and down, however it lies in the picture."""
+    s = torch.where(x > 0, 1., -1.)
+    el, wr = (torch.tensor(J[b + "L"], device=D, dtype=torch.float32) for b in ("forearm_", "hand_"))
+    ax = (el - wr) / (el - wr).norm()
+    sleeve = x.abs() * ax[0] + z * ax[2]
+    long = torch.where(x.abs() > .235, sleeve, z)
+    gx, gy = (torch.roll(long, -4, 3) - torch.roll(long, 4, 3)), (torch.roll(long, -4, 2) - torch.roll(long, 4, 2))
+    count, label = cv2.connectedComponents(cover)
+    a, b = torch.zeros_like(x), torch.zeros_like(x)
+    lab = torch.tensor(label, device=D)[None, None]
+    calm = torch.hypot(gx, gy) < .02
+    for k_ in range(1, count):
+        m = lab == k_
+        if m.sum() < 400:
+            continue
+        w = m & calm
+        dx, dy = gx[w].mean(), gy[w].mean()
+        n_ = torch.hypot(dx, dy)
+        dx, dy = dx / n_, dy / n_
+        a = torch.where(m, (-dy * u + dx * v) / MM, a)
+        b = torch.where(m, (dx * u + dy * v) / MM, b)
+    return a, b
+
+
+def stitched(a, b, wide, tall):
+    """Knitting: columns of leaning loops, height 0 to 1."""
+    q = (a / wide) % 1
+    q = (q - .5) * 2
+    best = torch.zeros_like(a)
+    v_ = b / tall
+    for k_ in (-1, 0, 1):
+        e = v_ - v_.floor() - k_ - .5
+        dx = q.abs() - .50 - .26 * e
+        best = torch.maximum(best, (1 - (dx / .52) ** 2 - (e / .86) ** 2).clamp(min=0).sqrt() * (1 + .18 * e))
+    return best
+
+
+if PIECE == "tunic" and KIND:
+    front = (y < J["chest"][1] - .02).float()
+    pad, cuff = torch.zeros_like(x), torch.full_like(x, 999.)
+    for s, t in ((1, "L"), (-1, "R")):
+        el, wr = (torch.tensor(J[b + t], device=D, dtype=torch.float32) for b in ("forearm_", "hand_"))
+        ax = (wr - el) / (wr - el).norm()
+        p = at[:, :3]
+        along = ((p - el[None, :, None, None]) * ax[None, :, None, None]).sum(1, keepdim=True)
+        far_ = ((p - el[None, :, None, None] - ax[None, :, None, None] * along)).norm(dim=1, keepdim=True)
+        cuff = torch.where((x * s > .16) & (far_ < .14), ((wr - el).norm() - along) * 1000, cuff)
+    trunk = (x.abs() < .27) & (cuff > 900)
+    hem = torch.where(trunk, (z - z[(on > 0) & trunk].min()) * 1000, torch.full_like(z, 999.))
+    top = (z - (J["neck"][2] - .008)) * 1000
+    neck_ = (x.abs() < .1) * ramp(-2, 2, top)
+    base = who["cloth"]
+    if KIND in ("sweater", "cardigan"):
+        a, b = upright()
+        wide, tall = (5.2, 3.9) if KIND == "sweater" else (3.6, 2.8)
+        knit = stitched(a, b, wide, tall)
+        ribbed = torch.maximum(ramp(62, 58, hem), ramp(62, 58, cuff) * (cuff > -60))
+        if KIND == "sweater":
+            ribbed = torch.maximum(ribbed, neck_)
+        else:
+            # the neckline runs round the throat, with a ribbed edge
+            throat = torch.hypot(x, (y - J["neck"][1]) * .85)
+            open_ = (z - J["neck"][2]) * 700 + (.090 - throat) * 900 + 32 * ((y - J["neck"][1]) / .05).clamp(0, 1)      # the shirt shows further down inside the back
+            neck_ = shirt = (x.abs() < .15) * ramp(-1, 1, open_)
+            edge_ = (x.abs() < .15) * ramp(-15, -14, open_) * (1 - neck_)
+            h += edge_ * (.9 + .5 * torch.sin(torch.atan2(x, J["neck"][1] - y) * 2 * np.pi * 24)) - (x.abs() < .15) * line(open_, 0, 1.2) * 1.2
+            knit = knit * (1 - edge_)
+            band_ = front * ramp(23, 21, (x * 1000).abs()) * trunk * (1 - neck_)
+            ribbed = torch.maximum(ribbed, band_ * .0)
+            knit = knit * (1 - band_) + band_ * (.55 + .45 * torch.sin(b * 2 * np.pi / 3.4))
+            h += band_ * 1.1 - front * trunk * line((x * 1000).abs(), 23, 1.6) * .9
+            h -= front * trunk * line(x * 1000, -21, 1.0) * 1.0
+        rib = torch.sin(a * 2 * np.pi / (wide * 4)).clamp(-.35, .6)
+        h += ribbed * rib * 2.0 - line(hem, 61, 2.0) * .7 - line(cuff, 61, 2.0) * .7
+        tone = tone * (1 + .10 * ribbed * rib)
+        wool, pitch, rough = 0., 2., .92
+    else:                                         # jacket
+        cx = x * 1000
+        flap = front * trunk * (1 - neck_)
+        h += flap * ramp(33, 31, cx) * ramp(-33, -31, cx) * 1.7 - flap * (line(cx.abs(), 33.5, 1.3)) * .9
+        for q in (27, 21):
+            h += flap * stitches(cx.abs(), q, z * 1000) * .4
+        yoke = (z - (J["upper_arm_L"][2] - .055)) * 1000
+        body_ = trunk.float() * (1 - flap * (cx.abs() < 34))
+        h += body_ * (ramp(-1, 1, yoke) * .8 - line(yoke, -1, 1.2) * .8 + stitches(yoke, 4, x * 1000) * .4 + stitches(yoke, 9, x * 1000) * .4)
+        for q in (6, 26, 32):
+            h += stitches(hem, q, run) * .4 + stitches(cuff, q, run) * .4
+        h -= line(hem, 29, 3) * .3 + line(cuff, 58, 1.6) * 1.0
+        h += stitches(cuff, 63, run) * .4 - line(top, 0, 1.6) * (x.abs() < .1) * 1.2
+        tone = tone * (1 - .07 * (torch.rand(1, device=D) * 0 + ramp(30, 0, hem) + ramp(24, 0, cuff) * (cuff > -40)))        # worn paler or darker where it rubs
+        wool, pitch, rough = .8, 1.1, .74
+elif PIECE == "tunic":
     front = (y < J["chest"][1] - .02).float()
     arm = torch.zeros_like(x)
     cuff = torch.full_like(x, 999.)
@@ -149,6 +251,9 @@ else:
         sewn((y - J["shin_" + t][1] - .012) * 1000, ((x - kx * s_) * s_ > .02).float() * (x * s_ > 0), z * 1000)
 # twill, uneven yarn, and the fuzz of wool
 yarn = noise(N, N, 3, 41) * .35 + noise(N, N, 9, 42) * .25
+if knit is not None:
+    h = h + knit * (1.0 if KIND == "sweater" else .7) * (1 - shirt)
+    wool = .9 * shirt                            # the shirt is plain woven cloth
 weave = (diag(pitch) * .5 + torch.sin((u - v)[None, None] / MM * 2 * np.pi / (pitch * .62)) * .22) * (1 + yarn)
 fuzz = noise(N, N, 1.6, 43) * .25
 h = h + (weave * .20 + fuzz * .09) * wool * (1 - trim)
@@ -162,7 +267,10 @@ save(n / n.norm(dim=1, keepdim=True) * .5 + .5, os.path.join(out, PIECE + "_norm
 occ = shade[:, 0:1].clamp(.35, 1)
 occ = torch.where(on > 0, occ, torch.ones_like(occ))
 seen = blur(h - blur(h, 2.5 * MM * 2), .6)
-c = rgb(base) * tone * (1 + .20 * weave + .24 * fuzz + .05 * noise(N, N, 60 * MM, 44) + .035 * noise(N, N, 8 * MM, 45)) * (1 + .22 * seen.clamp(-1, .6)) * (.72 + .28 * occ)
+base_ = rgb(base) if KIND is None or PIECE != "tunic" else rgb(base) * (1 - shirt) + rgb(who.get("shirt", base)) * shirt
+if knit is not None:
+    tone = tone * (1 - (1 - shirt) * (.30 - .34 * knit))
+c = base_ * tone * (1 + .20 * weave + .24 * fuzz + .05 * noise(N, N, 60 * MM, 44) + .035 * noise(N, N, 8 * MM, 45)) * (1 + .22 * seen.clamp(-1, .6)) * (.72 + .28 * occ)
 c = c * (1 - trim) + rgb(who["trim"]) * trim * (1 + .1 * weave)
 col = srgb(c.clamp(0, 1))
 ro = (rough + .06 * noise(N, N, 30 * MM, 46) - .05 * weave) * (1 - trim) + .42 * trim

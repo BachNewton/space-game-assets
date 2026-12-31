@@ -1,0 +1,107 @@
+{
+ "species": "human",
+ "body": {
+  "gender": 0.05,
+  "age": 0.48,
+  "muscle": 0.45,
+  "weight": 0.55,
+  "height": 0.52,
+  "proportions": 0.7,
+  "cupsize": 0.5,
+  "firmness": 0.55
+ },
+ "origin": {
+  "asian": 0.02,
+  "caucasian": 0.06,
+  "african": 0.92
+ },
+ "skin": "young_african_female",
+ "hair": [
+  0.16,
+  0.13,
+  0.11
+ ],
+ "style": {
+  "kind": "curls",
+  "length": 0.04,
+  "lift": 0.024,
+  "wave": 0.0038,
+  "turns": 1.7,
+  "cards": 440,
+  "fine": 420,
+  "width": 0.0125,
+  "part": 0,
+  "hairline": 0.004
+ },
+ "brows": "eyebrow001",
+ "brow_color": [
+  0.05,
+  0.04,
+  0.035
+ ],
+ "eyes": "brown",
+ "warm": [
+  0.92,
+  0.9,
+  0.88
+ ],
+ "lashes": "eyelashes01",
+ "face": {
+  "*head/head-round": 0.35,
+  "cheek/cheek-bones-incr": 0.25,
+  "*mouth/mouth-angles-up": 0.45,
+  "*nose/nose-scale-horiz-incr": 0.12
+ },
+ "shoes": "shoes01",
+ "uniform": {
+  "cut": {
+   "kind": "sweater",
+   "hem": 0.035,
+   "collar": 0.03,
+   "ease": 0.013,
+   "wide": 0.9
+  },
+  "cloth": [
+   0.6,
+   0.5,
+   0.36
+  ],
+  "trousers": [
+   0.105,
+   0.055,
+   0.032
+  ],
+  "trim": [
+   0.42,
+   0.25,
+   0.12
+  ],
+  "leather": [
+   0.3,
+   0.24,
+   0.17
+  ]
+ },
+ "wears": [
+  {
+   "what": "apron",
+   "color": [
+    0.05,
+    0.105,
+    0.205
+   ]
+  }
+ ],
+ "fine_hands": false,
+ "movement": {
+  "hem_fix": 0.9,
+  "stride": 0.98,
+  "cadence": 1.02,
+  "sway": 1.15,
+  "gesture": "open",
+  "greeting": true,
+  "stance_width": 0.76,
+  "fall_back": 0.05
+ },
+ "hair_length": 0.004
+}

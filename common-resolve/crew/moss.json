@@ -1,0 +1,90 @@
+{
+ "species": "human",
+ "body": {
+  "gender": 0.96,
+  "age": 0.4,
+  "muscle": 0.52,
+  "weight": 0.44,
+  "height": 0.66,
+  "proportions": 0.72,
+  "cupsize": 0.5,
+  "firmness": 0.5
+ },
+ "origin": {
+  "asian": 0.02,
+  "caucasian": 0.96,
+  "african": 0.02
+ },
+ "skin": "young_caucasian_male",
+ "hair": [
+  0.52,
+  0.35,
+  0.2
+ ],
+ "hair_length": 0.004,
+ "brows": "eyebrow012",
+ "brow_color": [
+  0.34,
+  0.21,
+  0.11
+ ],
+ "eyes": "green",
+ "warm": [
+  1,
+  1,
+  1
+ ],
+ "lashes": "eyelashes01",
+ "face": {
+  "*chin/chin-prominent-incr": 0.15,
+  "*nose/nose-hump-incr": 0.15,
+  "ears/ear-scale-incr": 0.15,
+  "*chin/chin-width-incr": 0.45,
+  "*chin/chin-bones-incr": 0.4,
+  "*head/head-rectangular": 0.3
+ },
+ "uniform": {
+  "cloth": [
+   0.055,
+   0.085,
+   0.022
+  ],
+  "trousers": [
+   0.02,
+   0.021,
+   0.026
+  ],
+  "trim": [
+   0.42,
+   0.25,
+   0.12
+  ],
+  "leather": [
+   0.018,
+   0.014,
+   0.013
+  ]
+ },
+ "fine_hands": false,
+ "style": {
+  "kind": "curls",
+  "length": 0.07,
+  "lift": 0.022,
+  "wave": 0.005,
+  "turns": 1.2,
+  "part": 0.5,
+  "cards": 520,
+  "width": 0.0135,
+  "hairline": -0.004,
+  "fine": 420
+ },
+ "movement": {
+  "hem_fix": 0.9,
+  "greeting": true,
+  "stance_width": 0.76,
+  "fall_back": 0.05,
+  "stride": 1.02,
+  "bounce": 1.1,
+  "energy": 1.05
+ }
+}

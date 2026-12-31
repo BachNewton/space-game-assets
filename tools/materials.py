@@ -218,7 +218,34 @@ def make(names):
         t = .86 + .10 * vein + .09 * fb(X, Y, 3, 102, 6) + .03 * grain(.05, .004, 103)
         return .3, 512, torch.stack([t * (1 + .10 * vein), t, t * .95], -1), -.10 * vein + .03 * grain(.03, .01, 104), .5 + .06 * fb(X, Y, 4, 105, 5), one, "living leaf, veins along U"
 
-    recipes = [painted, brushed, cast, composite, cloth, deck, carpet, wall_panel, ceiling, wood, leaf]
+    def knit():
+        across, down = 24, 32                    # stitches in the tile: columns of leaning loops that look like a V
+        wob = .03 * grain(.06, .06, 111)
+        a = ((X * across + wob) % 1 - .5) * 2     # -1 to 1 over a column, loops lean towards its middle
+        h, tone = torch.full_like(X, -.2), torch.zeros_like(X)
+        r = torch.Generator(device=D).manual_seed(112)
+        rand = torch.rand(down, across * 2, generator=r, device=D)
+        col = (((X * across + wob).floor().long() % across) * 2 + (a > 0).long())
+        v = Y * down + torch.roll(wob, 99, 1)
+        for k in (-1, 0, 1):
+            row = v.floor() + k
+            q = v - row - .5                      # along the wale, from the loop's middle
+            dx, dy = a.abs() - .50 - .26 * q, q
+            z = (1 - (dx / .52) ** 2 - (dy / .86) ** 2).clamp(min=0).sqrt()
+            ply = .05 * torch.cos((dy * 2.6 + dx * 1.7) * math.tau)
+            z = torch.where(z > 0, z + .18 * q + ply * z, torch.full_like(z, -.2))
+            tone = torch.where(z > h, rand[row.long() % down, col], tone)
+            h = torch.maximum(h, z)
+        t = .74 + .20 * h.clamp(0, 1) + .08 * (tone - .5) + .05 * grain(.004, .004, 113)
+        return .1, 1024, rgb(t), .42 * h.clamp(min=0) + .015 * grain(.004, .004, 114), .92 - .05 * h.clamp(0, 1), one * 0, "knitted wool, 4 mm stitches, wales along V: sweaters, caps, cardigans"
+
+    def canvas():
+        h, tone, top = weave(150, 121, .1)
+        slub = grain(.06, .003, 122) * top + grain(.003, .06, 123) * ~top
+        t = .84 + .12 * (tone - .5) + .10 * h + .03 * slub + .04 * grain(.12, .12, 124)
+        return .1, 1024, rgb(t), .16 * h + .012 * slub, .86 - .05 * h, one * 0, "tight cotton canvas, 0.7 mm threads: aprons, work jackets, bags"
+
+    recipes = [painted, brushed, cast, composite, cloth, deck, carpet, wall_panel, ceiling, wood, leaf, knit, canvas]
     path = os.path.join(OUT, "sets.json")
     table = json.load(open(path)) if os.path.exists(path) else {}
     for f in recipes:
@@ -246,7 +273,7 @@ def make(names):
                            steepest=round(float(torch.hypot(sx, sy)[::4, ::4].reshape(-1).quantile(.99)), 3))
         print(name, table[name], round(sum(os.path.getsize(os.path.join(OUT, f"{name}_{k}.jpg")) for k in ("color", "normal", "orm")) / 2 ** 20, 2), "MB", flush=True)
     json.dump(table, open(path, "w"), indent=1)
-    sheet = Image.new("RGB", (4 * 420, 3 * 420))                                  # lit from the top left, each repeated twice
+    sheet = Image.new("RGB", (4 * 420, 4 * 420))                                  # lit from the top left, each repeated twice
     for k, name in enumerate(table):
         c, n, o = (np.asarray(Image.open(os.path.join(OUT, f"{name}_{q}.jpg")).resize((512, 512), Image.LANCZOS), float) / 255 for q in ("color", "normal", "orm"))
         lit = np.clip(((n * 2 - 1) @ (np.array([-.55, .5, .67]))), 0, 1)[..., None] * c ** 2.2 * .9 * o[..., :1]

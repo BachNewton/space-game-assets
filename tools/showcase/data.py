@@ -26,7 +26,7 @@ SETS = [
  ("foregone-conclusion", "Foregone Conclusion", "Kesh", "The Provident Mandate", "#c8f04a", "", "Assault, on schedule",
   "Bred from one face and raised in twelves. Their founders planned everything and then stopped appearing. The sealed orders still open on time.", ("foregone_conclusion", "settled_matter", "ample_provision"), "Tenet"),
  ("unanimous", "Unanimous", "The Joined", "The Assent", "#f4f6ff", "", "To take in whole ships, with every courtesy",
-  "About 41,000 people of every species, thinking together. They aren't in pain. They'd tell you they are happy, all in the same words.", ("unanimous", "every_courtesy", "the_threshold"), "Entire"),
+  "About 41,000 people of every species, thinking together. They aren't in pain. They'd tell you they are happy, all in the same words. They ask before they take you in, and the answer makes no difference.", ("unanimous", "every_courtesy", "the_threshold"), "Entire"),
 ]
 OTHERS = [
  ("made-people", "Tenders and Likewise", "Robots and androids", "#5fe39a", "Two peoples who were made rather than born. Tenders repair themselves with parts from every ship they have served on, so no two match. The Likewise look nearly human by choice."),
@@ -71,6 +71,7 @@ NOTES = [
   "Each docking berth has moving arms. Check them against the docked ship's collision shape, because ships differ.",
   "Damaged ships and wrecks are heavier than whole ones: most are above 90,000 triangles, and the largest are above 200,000. They need simpler copies for distance.",
   "Soot is stored as vertex color, multiplied over the paint. Turn shadows off for the <code>Soot_</code> parts.",
+  "The Common Resolve engine room has about 1,200 separate pieces to draw. Most are repeats of a few shapes, so draw the repeats as instances. A few parts are mirrored copies with a scale of -1.",
   "Rooms use many small lamps. Bake them, or keep only the nearest few live. Warning states swap materials; animation clips can't change a lamp.",
   "Still Reckoning's bridge looks out to starboard. Its bow view is a screen that needs a live picture from <code>Camera_Bow</code>.",
   "On Lamp Unbroken, a few rooms reach 2 to 9 cm past the hull. Load them only from inside.",

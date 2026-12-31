@@ -21,7 +21,7 @@
     {"between": ["foregone-conclusion", "standing-order"], "kind": "conflict", "state": "open war at the edge: the Mandate's assaults break on the Directorate's outer gates, on schedule"},
     {"between": ["foregone-conclusion", "lamp-unbroken"], "kind": "conflict", "state": "the Mandate takes worlds in its path, and Kindled ships go in under fire to carry people out"},
     {"between": ["borrowed-fortune", "standing-order"], "kind": "conflict", "state": "Pellin smugglers run the Directorate's blockades, and it seizes every ship it catches"},
-    {"between": ["unanimous", "everyone"], "kind": "conflict", "state": "no border and no war declared: the Assent arrives, invites, and absorbs"},
+    {"between": ["unanimous", "everyone"], "kind": "conflict", "state": "no border and no war declared: the Assent arrives, invites, and absorbs, whatever the answer. An enemy of every people that values its freedom"},
     {"between": ["unspoken-answer", "oathkeepers-anvil"], "kind": "rival", "state": "old enemies with a fortified, disputed border and a truce that both sides test"},
     {"between": ["borrowed-fortune", "compound-interest"], "kind": "rival", "state": "rival traders, many unpaid debts"},
     {"between": ["common-resolve", "standing-order"], "kind": "rival", "state": "a cold peace: humans shelter the Directorate's runaways, and it calls that theft"},

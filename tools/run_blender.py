@@ -1,9 +1,11 @@
 """Takes a turn, then runs Blender. Use this for every Blender run on this machine.
 
     python run_blender.py my_script.py [arguments for the script]
+    python run_blender.py --python my_script.py [arguments]     the same turn-taking for a Python script that uses the graphics card
 
 SLOTS copies always may run at once. Up to EXTRA more start only while the processor and memory have room, because
-rendering waits on the graphics chip and leaves the processor partly idle. Each is held to THREADS threads and
+rendering waits on the graphics chip and leaves the processor partly idle. Next to other runs, one starts only while the graphics
+card has GPU_MB free: once its memory overflows, every run crawls. Each is held to THREADS threads and
 below-normal priority, so the computer stays usable. While a file named slots/pause exists, nothing new starts.
 While slots/gentle exists, for when someone is working at the computer, only GENTLE copies run, on GENTLE threads each and at
 the lowest priority. A slot frees itself when its run ends, even after a crash. Prints how long it waited and ran.
@@ -18,6 +20,7 @@ import msvcrt
 SLOTS, EXTRA, THREADS = 4, 3, 4
 GENTLE = 2
 BUSY, FREE_GB = 82, 8          # an extra copy needs the processor below this percentage and this much free memory
+GPU_MB, SETTLE = 3600, 8       # what a large run takes on the graphics card, and the seconds a new run gets to claim it
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slots")
 os.makedirs(HERE, exist_ok=True)
@@ -46,6 +49,37 @@ def has_room(seconds=8):
     return 100 * (1 - idle / (kernel + user)) < BUSY
 
 
+def gpu_has_room():
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=10).stdout
+        return int(out.split()[0]) >= GPU_MB
+    except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
+        return True                                          # no such card: nothing to watch
+
+
+def alone():
+    """True if no other run holds a slot."""
+    for name in os.listdir(HERE):
+        if name.startswith("slot_"):
+            with open(os.path.join(HERE, name), "a+") as f:
+                try:
+                    f.seek(0)
+                    msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                    f.seek(0)
+                    msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+                except OSError:
+                    return False
+    return True
+
+
+def settled():
+    """True once the last run that started has had time to claim its graphics memory."""
+    try:
+        return time.time() - os.path.getmtime(os.path.join(HERE, "last_start")) > SETTLE
+    except OSError:
+        return True
+
+
 def take_slot():
     """Oldest request goes first: each waiter holds a locked ticket, and dead waiters' tickets are skipped."""
     ticket = os.path.join(HERE, f"wait_{time.time_ns()}_{os.getpid()}")
@@ -64,14 +98,16 @@ def take_slot():
                     ahead += 1
             paused = os.path.exists(os.path.join(HERE, "pause"))
             most, extra = (GENTLE, 0) if gentle() else (SLOTS, EXTRA)
-            if ahead < most and not paused:
+            if ahead == 0 and not paused and (alone() or settled() and gpu_has_room()):
                 for i in range(most + extra):
-                    if i == most and (ahead or not has_room()):     # only the first in line may take an extra slot
+                    if i == most and not has_room():     # only the first in line may take an extra slot
                         break
                     f = open(os.path.join(HERE, f"slot_{i}"), "a+")
                     try:
                         f.seek(0)
                         msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                        with open(os.path.join(HERE, "last_start"), "w"):
+                            pass
                         return f, time.time() - start
                     except OSError:
                         f.close()
@@ -89,7 +125,8 @@ def take_slot():
 
 slot, waited = take_slot()
 begun = time.time()
-code = subprocess.call([BLENDER, "--background", "--factory-startup", "-t", str(GENTLE if gentle() else THREADS), "--python-exit-code", "1",
+plain = sys.argv[1] == "--python"
+code = subprocess.call([sys.executable, *sys.argv[2:]] if plain else [BLENDER, "--background", "--factory-startup", "-t", str(GENTLE if gentle() else THREADS), "--python-exit-code", "1",
                         "--python", os.path.join(os.path.dirname(HERE), "soft_glow.py"), "--python", sys.argv[1], "--", *sys.argv[2:]], creationflags=subprocess.IDLE_PRIORITY_CLASS if gentle() else subprocess.BELOW_NORMAL_PRIORITY_CLASS)
 print(f"[queue] waited {waited:.0f} s, ran {time.time() - begun:.0f} s, exit {code}", flush=True)
 slot.close()

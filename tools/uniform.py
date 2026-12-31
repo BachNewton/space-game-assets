@@ -6,6 +6,7 @@ Reads <folder>/fit.npz (body and base garment, written by person.py) and writes 
 at the fine level, the faces of the light mesh, its UVs and bone weights. The light mesh is the fine one's own first points, so
 they fit each other exactly and the folds can be baked from one to the other.
 """
+import json
 import math
 import os
 import sys
@@ -20,6 +21,8 @@ OPT = dict(a.split("=") for a in REST)
 FRAMES, LEVEL = int(OPT.get("frames", 50)), int(OPT.get("level", 1))
 d = np.load(os.path.join(FOLDER, "fit.npz"), allow_pickle=True)
 BONES = list(d["bones"])
+CUT = json.loads(str(d["cut"])) if "cut" in d else {}      # how these clothes differ from the officer's: kind, hem, wide, collar, ease
+BELT = "kind" not in CUT
 ease = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -103,7 +106,7 @@ if PIECE == "tunic":
     hem = [r for r in rings if max(v.co.z for v in r) < WAIST][0]
     neck = min((r for r in rings if r is not hem), key=lambda r: abs(np.mean([v.co.x for v in r])))
     cx, cy = np.mean([v.co.x for v in hem]), np.mean([v.co.y for v in hem])
-    HEM = float(J["thigh_L"][2]) - .235
+    HEM = float(J["thigh_L"][2]) - CUT.get("hem", .235)
     n = 9
 
     def skirt(k):
@@ -112,7 +115,8 @@ if PIECE == "tunic":
         def f(i, v):
             q = v.co
             a = math.atan2((q.y - cy) / .115, (q.x - cx) / .165)
-            r = Vector(((.205 + .046 * t) * math.cos(a), (.152 + .036 * t) * math.sin(a), 0))
+            wide = CUT.get("wide", 1.0) if not BELT else 1.0
+            r = Vector(((.205 + .046 * t) * wide * math.cos(a), (.152 + .036 * t) * wide * math.sin(a), 0))
             p = Vector((q.x - cx, q.y - cy, 0)).lerp(r, ease(0, .55, t))
             z = q.z + (HEM - q.z) * t
             s = ease(-.07, .07, q.x)
@@ -122,16 +126,19 @@ if PIECE == "tunic":
         return f
     grow(hem, [skirt(k) for k in range(1, n + 1)])
     c = sum((v.co for v in neck), Vector()) / len(neck)
+    throat = d["body"][(np.abs(d["body"][:, 2] - c.z - .035) < .012) & (np.abs(d["body"][:, 0]) < .09)]
+    slim = float(np.clip((throat[:, 0].max() - throat[:, 0].min()) / 2 + .013, .050, .070)) if len(throat) else .070
+    print("throat", slim)
 
     def collar(k):
         def f(i, v):
             q = v.co
             out_ = Vector((q.x - c.x, q.y - c.y, 0)).normalized()
             front = max(0, -out_.y)
-            up = (.052 - .018 * front ** 6) * k / 4
+            up = (CUT.get("collar", .052) - .018 * front ** 6) * k / 4
             w = {"neck": .55, "chest": .45} if k > 2 else {"neck": .35, "chest": .65}
             flat_ = Vector((q.x - c.x, q.y - c.y, 0))
-            want = flat_.normalized() * (.070 + .010 * abs(out_.y))
+            want = flat_.normalized() * (slim + .010 * abs(out_.y))
             return Vector((c.x, c.y, 0)) + flat_.lerp(want, min(1, k / 2.5)) + Vector((0, 0, q.z + (c.z + .004 - q.z) * .55 * k / 4 + up)), w
         return f
     grow(neck, [collar(k) for k in range(1, 5)])
@@ -160,7 +167,7 @@ up = [f for f in bm.faces if f.calc_center_median().z > J["chest"][2] - .05 and 
 if sum(f.normal.dot(Vector((0, -1 if f.calc_center_median().y < 0 else 1, 0))) for f in up) < 0:
     bmesh.ops.reverse_faces(bm, faces=bm.faces)
     bm.normal_update()
-gap = .010 if PIECE == "tunic" else .004
+gap = CUT.get("ease", .010) if PIECE == "tunic" else .004
 for v, p in [(v, v.co + v.normal * gap) for v in bm.verts]:
     v.co = p
 bm.to_mesh(me)
@@ -244,7 +251,7 @@ ARM = sum(grp[b] for b in BONES if b.startswith(("upper_arm", "forearm", "hand")
 pin, loose = np.zeros(len(start)), np.zeros(len(start))
 if PIECE == "tunic":
     body_ = ARM < .5
-    pin = np.where(body_, np.exp(-((z - WAIST) / .012) ** 2) * .9, 0)
+    pin = np.where(body_, np.exp(-((z - WAIST) / .012) ** 2) * (.9 if BELT else .0), 0)
     pin = np.maximum(pin, np.where(body_, ease(J["neck"][2] - .055, J["neck"][2] - .02, z) * (x < .11), 0))
     for s in "LR":
         h = np.linalg.norm(start - J["hand_" + s], axis=1)

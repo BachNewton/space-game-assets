@@ -17,6 +17,12 @@ They wake when a body is needed, walk where the ship wants hands, and lie down a
 through the same black channels that carry the current. They aren't in pain and aren't lonely. They'd tell you they are
 happy, all in the same words. A person is still in there: a joined face sometimes looks at its own old shoes a little long.
 
+## What they are to everyone else
+
+An enemy of anyone who values independence and freedom, and no treaty changes that. They ask first, gently, and the answer makes no
+difference: a refusal is only a mind that hasn't understood yet, so they take it in and it agrees. They feel no hatred and see no war.
+Those they come for can fight, run or be joined. Talking to them buys time, never peace.
+
 ## What a joined person looks like
 
 Themselves. A joined human, Marowen or Selvane keeps the face, skin and hair they were born with, and nothing about any of
@@ -34,7 +40,7 @@ asks them to give it up, and nobody asks what it was for.
 
 Those who go ashore put a black mantle over the garment. It parts along the light, so that anyone can see who is coming. They
 carry little: a Listener on the back, which keeps a small party within the thought; a case at the waist with one clean folded
-garment, for whoever says yes; and a lamp at the shoulder, turned on the person they are speaking to.
+garment, for whoever is next; and a lamp at the shoulder, turned on the person they are speaking to.
 
 ## Who decides
 

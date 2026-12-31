@@ -94,7 +94,7 @@
     },
     "arm_in_body_cm": 0,
     "leg_gap_cm": 8.9,
-    "stretch": 1.34,
+    "stretch": 1.33,
     "seam_cm": 0.0,
     "seam_jerk_ratio": 0.32,
     "seam_jerk_cm": 0.021,
@@ -199,8 +199,8 @@
     "stretch": 2.06,
     "seam_cm": 0.0,
     "seam_jerk_ratio": 0.36,
-    "seam_jerk_cm": 2.657,
-    "fastest_cm_per_frame": 11.9,
+    "seam_jerk_cm": 2.66,
+    "fastest_cm_per_frame": 12.0,
     "check": []
    }
   },
@@ -298,10 +298,10 @@
     },
     "arm_in_body_cm": 0,
     "leg_gap_cm": 5.8,
-    "stretch": 2.87,
+    "stretch": 2.86,
     "seam_cm": 0.0,
     "seam_jerk_ratio": 0.46,
-    "seam_jerk_cm": 5.681,
+    "seam_jerk_cm": 5.758,
     "fastest_cm_per_frame": 16.5,
     "check": []
    }
@@ -391,8 +391,8 @@
     "leg_gap_cm": 2.5,
     "stretch": 2.06,
     "seam_cm": 0.0,
-    "seam_jerk_ratio": 0.85,
-    "seam_jerk_cm": 1.177,
+    "seam_jerk_ratio": 0.86,
+    "seam_jerk_cm": 1.178,
     "fastest_cm_per_frame": 3.4,
     "check": []
    }
@@ -482,9 +482,9 @@
     "leg_gap_cm": 2.5,
     "stretch": 2.11,
     "seam_cm": 0.0,
-    "seam_jerk_ratio": 0.64,
-    "seam_jerk_cm": 0.855,
-    "fastest_cm_per_frame": 3.3,
+    "seam_jerk_ratio": 0.59,
+    "seam_jerk_cm": 0.812,
+    "fastest_cm_per_frame": 3.4,
     "check": []
    }
   },
@@ -521,7 +521,7 @@
      ],
      "elbow": [
       14,
-      96
+      100
      ],
      "wrist": [
       0,
@@ -613,7 +613,7 @@
      ],
      "elbow": [
       14,
-      106
+      109
      ],
      "wrist": [
       0,
@@ -668,7 +668,7 @@
     },
     "arm_in_body_cm": 0,
     "leg_gap_cm": 8.9,
-    "stretch": 2.43,
+    "stretch": 2.42,
     "check": []
    }
   },
@@ -756,9 +756,9 @@
     },
     "arm_in_body_cm": 0,
     "leg_gap_cm": 8.9,
-    "stretch": 1.32,
+    "stretch": 1.31,
     "seam_cm": 0.0,
-    "seam_jerk_ratio": 0.62,
+    "seam_jerk_ratio": 0.63,
     "seam_jerk_cm": 1.768,
     "fastest_cm_per_frame": 2.2,
     "check": []
@@ -848,7 +848,7 @@
     "stretch": 1.44,
     "seam_cm": 0.0,
     "seam_jerk_ratio": 0.08,
-    "seam_jerk_cm": 0.074,
+    "seam_jerk_cm": 0.073,
     "fastest_cm_per_frame": 4.8,
     "check": []
    }
@@ -940,9 +940,9 @@
     },
     "arm_in_body_cm": 0,
     "leg_gap_cm": 26.4,
-    "stretch": 2.45,
+    "stretch": 2.42,
     "seam_cm": 0.0,
-    "seam_jerk_ratio": 0.71,
+    "seam_jerk_ratio": 0.7,
     "seam_jerk_cm": 0.002,
     "fastest_cm_per_frame": 0.0,
     "check": []
@@ -1040,7 +1040,7 @@
    "ends": "lying on the back, head toward +Y in Blender (-Z in glTF)",
    "measured": {
     "floor_cm": {
-     "deepest_point_below_floor": 0.8
+     "deepest_point_below_floor": 0.08
     },
     "joints_deg": {
      "knee": [

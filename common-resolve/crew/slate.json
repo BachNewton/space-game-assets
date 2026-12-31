@@ -1,0 +1,92 @@
+{
+ "species": "human",
+ "body": {
+  "gender": 0.04,
+  "age": 0.42,
+  "muscle": 0.55,
+  "weight": 0.46,
+  "height": 0.5,
+  "proportions": 0.75,
+  "cupsize": 0.42,
+  "firmness": 0.6
+ },
+ "origin": {
+  "asian": 0.3,
+  "caucasian": 0.35,
+  "african": 0.35
+ },
+ "skin": [
+  "young_african_female",
+  "young_african_female",
+  "young_asian_female"
+ ],
+ "hair": [
+  0.022,
+  0.016,
+  0.013
+ ],
+ "hair_length": 0.004,
+ "brows": "eyebrow005",
+ "brow_color": [
+  0.03,
+  0.022,
+  0.018
+ ],
+ "eyes": "brown",
+ "warm": [
+  0.98,
+  0.97,
+  0.94
+ ],
+ "lashes": "eyelashes01",
+ "face": {
+  "*head/head-oval": 0.4,
+  "*chin/chin-width-decr": 0.15,
+  "cheek/cheek-bones-incr": 0.3,
+  "*nose/nose-scale-horiz-decr": 0.15
+ },
+ "uniform": {
+  "cloth": [
+   0.018,
+   0.075,
+   0.155
+  ],
+  "trousers": [
+   0.02,
+   0.021,
+   0.026
+  ],
+  "trim": [
+   0.42,
+   0.25,
+   0.12
+  ],
+  "leather": [
+   0.018,
+   0.014,
+   0.013
+  ]
+ },
+ "fine_hands": false,
+ "style": {
+  "kind": "bun",
+  "lift": 0.006,
+  "cards": 470,
+  "width": 0.0135,
+  "knot": [
+   0.098,
+   0.052,
+   0.034
+  ],
+  "hairline": 0.004
+ },
+ "movement": {
+  "hem_fix": 0.9,
+  "greeting": true,
+  "stance_width": 0.76,
+  "fall_back": 0.05,
+  "stride": 0.98,
+  "cadence": 1.03,
+  "sway": 1.12
+ }
+}

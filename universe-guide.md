@@ -217,7 +217,7 @@ Aim for 4 to 9 planets and at least one place, besides home, that a player would
 
 ## 8. Capital cities
 
-One detailed capital per home world, seen only from orbit: the overall shape, coastline, districts, main roads, parks,
+One detailed capital per home world, seen from orbit (section 20 covers the part players walk through): the overall shape, coastline, districts, main roads, parks,
 spaceport and night lights. Through a telescope: individual large buildings, landmarks and landed ships as simple 3D
 shapes. No people, doors or street-level detail. Tool and fields: `tools/capital_city.py`, explained at the top of that file.
 
@@ -284,7 +284,7 @@ report. Then look closely at the hands in Aim, Console, Sit and Talk, and at the
 
 ## 14. Civilians
 
-Most people in this universe don't serve on a ship. Each species has three civilians, all adults, in `civilians/`:
+Most people in this universe don't serve on a ship. Each species has three civilians in `civilians/`, all adults. Children and the full range of ages are in section 24.
 - `<species>_resident.glb`: someone who lives aboard the ship, or at the station if the crew profile allows no families
 - `<species>_townsperson.glb`: someone who lives and works in the capital
 - `<species>_elder.glb`
@@ -300,7 +300,7 @@ they are, what they do all day, and how many live aboard. It must agree with the
 ## 15. Engine room and medical bay
 
 Every flagship has both. Each is a separate scene like the bridge: `<ship>_engine_room.glb` and `<ship>_medical_bay.glb`, up to
-60,000 triangles, true to scale, walkable, with collision, `Entry_nn`, `Interact_nn`, and a door clip. Before building, find where the
+400,000 triangles and 22 MB, true to scale, walkable, with collision, `Entry_nn`, `Interact_nn`, and a door clip. Before building, find where the
 room fits in the hull, near what it serves, and write its place and size in `crew-profile.md`. It must fit inside that space.
 
 **Engine room.** The heart of the ship, and the room players remember. One great machine dominates it and is clearly the inside of
@@ -362,7 +362,7 @@ own sake; a face stays believable and free to move when it talks. Individuals di
 **Realistic people.** `tools/make_person.py` makes a person from a description in one file: a natural body, skin with pores, layered hair,
 a uniform that is cut, sewn and draped as cloth, and hands with three bones in every finger. The captain in `common-resolve/crew/` is
 the example and sets the bar for everyone. Look at every person with `tools/look_person.py`, close up and in motion. The limits are
-100,000 triangles and 22 MB. The other people below still have to be remade this way.
+120,000 triangles and 22 MB. The other people below still have to be remade this way.
 
 Every other person has a head from `tools/face_species.py`, with a mouth that moves for voice acting. The species' face is settled there;
 don't sculpt your own. The tools:
@@ -410,3 +410,101 @@ helmet, never squash the head. Limits: 40,000 triangles and 9 materials for a ch
 
 Each species has a kit of faces, hair, extras, outfits and gear on one skeleton, from which a game assembles crews, away teams and crowds.
 `tools/people-kit-brief.md` says what to make and check; `people-kits.md` tells the engineers how to use it.
+
+## 20. City quarters
+
+One part of each capital can be explored on foot, about 200 by 200 m, beside a landmark. The same place serves whatever the story needs:
+exploring, dialogue, diplomacy, and fights of up to 5 against 5. No vehicles to drive and no large battles.
+
+- **The place**: a main square or waterfront with open ground to beam down to, 3 or 4 streets, alleys and stairs, and 15 to 25 buildings.
+  Three or four can be entered: a gathering place, an official building with a room fit for negotiations, and a home or workshop. Include
+  one thing found nowhere else in the game.
+- **Fights**: at least two routes between any two places, cover that belongs there (planters, stalls, low walls), and no spot that
+  sees the whole quarter. Without a fight, none of it should look like an arena.
+- **Edges**: water, walls, cliffs or transit lines show where the quarter ends, never an invisible wall.
+- **Detail**: the quarter is as real at arm's length as a ship's rooms. The next 300 m are simpler buildings that nobody reaches. Beyond
+  them stands the skyline, simplified from the capital seen from orbit, so that both show the same city.
+- **Built as a kit**: about 40 to 60 pieces (walls, doors, roofs, paving, stalls, lamps, plants) and a layout file that places them.
+- **People**: civilians from the species' people kit fill it, varied in build, face, hair, clothes and work, so that it feels lived in.
+  Ages and genders follow section 24.
+  The layout marks where they stand, sit, work and walk. People share textures and have lighter versions for a distance, so that a crowd can run.
+
+## 21. The wild
+
+Each home world also has a quiet place outside the city to walk through, about 300 by 300 m. It shows what the city can't: the land, the
+plants, the animals, the weather and the sky. It serves the same uses as the city quarter (section 20), with the same limits on fights.
+
+- **The world decides**: gravity, temperature, length of day, light and air come from `home-system/system_data.json`, and everything
+  follows from them. Low gravity grows tall, thin plants; high gravity grows low, thick ones. On a world that always shows its star one
+  face, the light never moves. The land matches what orbit shows at that spot.
+- **One reason to go**: a view, a landform or a living thing that a player remembers and that exists on no other world.
+- **Land**: real height differences, rock, soil and water, with at least two routes through and one high place to look out from. Ridges,
+  water, cliffs or thick growth mark the edges, and distant land continues to the horizon.
+- **Plants**: 8 to 12 kinds that belong together, from ground cover to the largest, each in several shapes and ages, moving in the wind.
+- **Animals**: 2 or 3 kinds, such as one that grazes, one that flies or swims, and one small one near the ground. Each has clips to stand,
+  move, feed, look up and flee.
+- **Weather**: the usual state and one other, such as rain, snow, fog or blowing dust, given as particles, wet or snowy materials and
+  light settings that a game can switch.
+- **Traces of the people**: a path, a marker, a shelter or a small ruin that says how this culture treats its land. Few or no people.
+- **Built as a kit**: ground pieces, rocks and plants, and a layout file that places them, like the city quarter.
+
+## 22. Systems that are nobody's home
+
+Besides the 13 home systems, the map has about five that belong to no single species. They use the same tools and files as a home system
+(section 7), and their places in `star-map.json` agree with the borders there.
+
+- **The Exchange**: neutral ground near the middle of settled space, with a shared station for trade and diplomacy. Every ship docks there,
+  and it shows the hands of many cultures without belonging to one.
+- **A contested border system**: the Provident Mandate and the Directorate both want it. The reason is something a player can see there,
+  and both sides have left traces: outposts, wrecks, beacons.
+- **Two or three unexplored systems**: strange worlds, ruins of someone unknown, or a living world without a civilization, for away missions
+  and first contact. Each has at least one place to walk through, made like the wild (section 21), and one question that it leaves open.
+
+## 23. Points of interest
+
+Every planet and moon that someone could land on and explore has at least one place worth an away mission. Gas giants and ice giants have
+no ground, so they have none. Home worlds have their city quarter and their wild (sections 20 and 21).
+
+- **Where people can stand**: a suit copes with vacuum, cold and up to about 200 C. On a hotter world the place is somewhere cooler, such as the
+  night side, a pole or a cave, and that is part of what makes it interesting.
+- **One idea each**, in a sentence that no other place in the game could have: a ruin, a wreck, a mine, an outpost, a strange natural
+  thing, a living thing, a signal. Mix them within a system, with about half of them natural. It fits the world's own facts and the
+  people of that system.
+- **Size**: about 100 by 100 m around one landmark, with open ground for landing or beaming down and at least two ways to approach.
+  A few that matter most to the story may be larger.
+- **Shared ground, one of a kind center**: ground, rocks and light come from one kit for each kind of surface (rock, desert, ice, lava,
+  ocean, living), tinted to match the world from orbit. The landmark and what lies around it are made for that place alone.
+- **Something to do**: one thing to find out and at least one `Interact_nn`, so that the place can serve science, a rescue, talks or a fight.
+- **On the record**: the world's entry in `system_data.json` gets a `points_of_interest` list with the name, latitude and longitude, kind, one
+  sentence and the model file.
+
+## 24. Who is there: ages and genders
+
+Who walks past, and who is missing, tells players about a culture before anyone speaks. Each species needs people of different ages, and
+each ship and city has its own mix.
+
+- **Ages**: child (like a human of 8 to 10), youth (14 to 16), young adult, middle-aged and old. Leave out an age only where the table says so.
+- **A child is not a small adult**: a larger head for the body, softer features, and a walk, run and way of sitting of their own. The
+  species' main sign (section 17) is there but not finished. Show how it grows.
+- **Age shows in the whole body**: posture, pace, hands, skin and hair, not only the face.
+- **Gender** follows the table. Clothes, rank and work never follow human habits by default: where a culture ties something to gender, it is a
+  decision with a reason.
+- **What people do together matters as much as numbers**: who carries the child, who sits with the old, who eats alone.
+- Children never fight and are never targets. When a fight starts, the layout of a quarter has somewhere for them to go.
+
+| Culture | Aboard ship | In the city | Gender |
+|---|---|---|---|
+| Common Resolve | every age; 90 of 310 are family | every age together, and grandparents with small children | even, in every job and rank |
+| Marowen | 10 of 44 are children and elders; children sit in on surveys | children wander far from any parent, because every adult looks after them | even; nobody remarks on it |
+| Oshene | adults only, mostly middle-aged and old | few children, each with several old people around them | hard for outsiders to see; they give their rings, never their gender |
+| Selvane | adults only | children seen at windows and indoors, and hurried past strangers | not told to strangers, who are expected not to ask |
+| Brannoc | sworn adults only | loud with children who play at oaths; the old have the best seats | even; the oath is the same for all |
+| Pellin | young, few over 40, no children | the harbor has mostly children and old people; those between are away | even; berths are shared by whoever gets on |
+| Ombrey | three generations, from infants to retired factors | families walk and bargain together, the oldest speaking last | even; the eldest child inherits, whichever gender |
+| Hallin | 8 children and two elders among 42 | nobody lives alone; children and old people always near a fire | even; whoever is home keeps the hearth |
+| Stelk | adults of working age only | ages sorted by timetable: school groups in lines, workers by shift, the old in their own courts | exactly half and half on every watch, by regulation |
+| Amarit | three of 12 are children or elders | the most children of any city, because a people that was nearly lost is growing again; the few old are treasured | even; households form around whoever survived |
+| Lorune | readers aged from youths to the old | the old and the young in pairs, sharing a book; those between are at work | even; a teacher and reader are paired by temper |
+| Kesh | adults of 4 to 19 years, all one build | the newly grown in groups with a minder, and hardly anyone old | none: they are made, not born, and use "they" |
+| The Joined | adults of every species | the same; no child is ever seen, and nobody there can say why | whatever they were born as; it no longer means anything to them |
+| Tenders and Likewise | anywhere; Tenders have no age | the Likewise age their one body a little on purpose | Tenders have none; the Likewise choose |

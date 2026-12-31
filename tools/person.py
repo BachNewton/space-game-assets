@@ -93,13 +93,14 @@ def picture(path, data=False):
     return im
 
 
-def material(name, color=None, normal=None, orm=None, alpha=None, flat=None, rough=.6, metal=0.0, relief=1.0, cut=None, tint=None):
+def material(name, color=None, normal=None, orm=None, alpha=None, flat=None, rough=.6, metal=0.0, relief=1.0, cut=None, tint=None, shine=.5):
     """A material that glTF carries whole."""
     m = bpy.data.materials.new(name)
     m.use_nodes, m.use_fake_user = True, True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
     b.inputs["Roughness"].default_value, b.inputs["Metallic"].default_value = rough, metal
+    b.inputs["Specular IOR Level"].default_value = shine
     if flat:
         b.inputs["Base Color"].default_value = (*flat, 1)
     if color:
@@ -204,12 +205,19 @@ class Person:
         inside = lambda r: (cen_uv[:, 0] > r[0]) & (cen_uv[:, 0] < r[2]) & (1 - cen_uv[:, 1] > r[1]) & (1 - cen_uv[:, 1] < r[3])
         mid = np.array([body[full.of[list(f)]].mean(0) for f in full.faces])
         self.neck_z = body[np.unique(np.concatenate([full.of[list(f)] for f, k in zip(full.faces, on & inside(PLACES["head"][0])) if k]))][:, 2].min()
-        head = Part(self.base, on & (inside(PLACES["head"][0]) | (mid[:, 2] > self.neck_z + .02) & (np.abs(mid[:, 0]) < .10)) & (mid[:, 2] > self.who.get("neck_cut", 1.50)))
-        grip = np.abs(mid[:, 0]) > .47
+        head = Part(self.base, on & (inside(PLACES["head"][0]) | (mid[:, 2] > self.neck_z - .07) & (np.abs(mid[:, 0]) < .115)) & (mid[:, 2] > self.who.get("neck_cut", rest["eyes"][:, 2].mean() * .859) - .012 - .055 * np.clip((mid[:, 1] - rest["eyes"][:, 1].mean() - .075) / .05, 0, 1)))    # lower at the nape, which shows when leaning over
+        tall = rest["eyes"][:, 2].mean() / 1.747   # against the captain
+        grip = np.abs(mid[:, 0]) > .47 * tall
         if hasattr(self, "weights"):             # everything the hand and finger bones move, and a little wrist inside the cuff
             hand = self.weights[:, [i for i, b in enumerate(self.bones) if b.startswith("hand") or b.split("_")[0] in ("thumb", "index", "middle", "ring", "little")]].sum(1)
             grip = np.array([hand[full.of[list(f)]].max() > .04 for f in full.faces])
-        hands = Part(self.base, on & grip & (mid[:, 2] > .8))
+            for s in "LR":                       # and more wrist, so that a bent hand never shows its end
+                e, w = self.joints["forearm_" + s][0], self.joints["hand_" + s][0]
+                ax = (w - e) / np.linalg.norm(w - e)
+                q = mid - w
+                along = q @ ax
+                grip |= (along > -.060 * tall) & (along < .03) & (np.linalg.norm(q - np.outer(along, ax), axis=1) < .06)
+        hands = Part(self.base, on & grip & (mid[:, 2] > (.60 if hasattr(self, "weights") else .8) * tall))
         V, F, U, M, OF = [], [], [], [], []
 
         self.pieces, self.rest_all, self.hand_part = [], rest, hands
@@ -233,7 +241,7 @@ class Person:
         # hair in layers: the scalp's own faces, a little further out each time
         H, W = self.mask.shape
         look = lambda u: self.mask[np.clip(((1 - u[:, 1]) * H).astype(int), 0, H - 1), np.clip((u[:, 0] * W).astype(int), 0, W - 1)]
-        hairy = np.array([look(u).max() > .12 and (u[:, 0] < SCALP[2]).all() for u in head.uv])
+        hairy = np.array([look(u).max() > .12 and (u[:, 0] < (.892 if self.who.get("style") else SCALP[2])).all() for u in head.uv])
         scalp = [f for f, h in zip(head.faces, hairy) if h]
         suv = [u for u, h in zip(head.uv, hairy) if h]
         P = body[head.of]
@@ -256,8 +264,22 @@ class Person:
         for _ in range(2):
             thick = np.array([thick[list(near[i])].mean() * .5 + thick[i] * .5 if i in near else thick[i] for i in range(len(P))])
         thick = np.clip(thick[used] * 1.05, .10, 1)
-        self.shells = []
-        for k in range(LAYERS):
+        self.shells, self.lit, style = [], None, self.who.get("style")
+        if style:                                # longer hair stands on the skin; the head shapes move each strip by its root
+            import hair
+            full_ = np.zeros(len(P))
+            full_[used] = thick
+            hv, hn, hf, hu, root = hair.grow(P, head.faces, scalp, full_, rest["eyes"].mean(0), style)
+            at = sum(len(v) for v in V)
+            V.append(hv)
+            F.extend(tuple(int(i) + at for i in f) for f in hf)
+            U.extend(hu)
+            M.extend([3] * len(hf))
+            OF.append(("body", head.of[root]))
+            layer = type("Layer", (), {})()
+            layer.of, layer.faces, layer.points, layer.normals = head.of[root], hf, hv, hn
+            self.pieces.append(("strips", layer, hu, 3, None))
+        for k in range(0 if style else LAYERS):
             at = sum(len(v) for v in V)
             off = nrm[used] * (self.who["hair_length"] * (k + .4) / LAYERS * thick)[:, None]
             V.append(P[used] + off)
@@ -272,14 +294,14 @@ class Person:
         pic = lambda n: os.path.join(self.pics, n)
         skin = material("Skin", pic("color.jpg"), pic("normal.jpg"), pic("orm.jpg"))
         mats = [skin, material("Brows", pic("brows.png"), alpha=True, rough=.7), material("Lashes", pic("lashes.png"), alpha=True, rough=.6),
-                material("Hair", pic("hair.png"), alpha=True, cut=.5, rough=.85)]
-        self.mats = mats
+                material("Hair", pic("strands.png"), pic("strands_normal.jpg"), alpha=True, cut=.5, rough=.68, shine=.2) if style else material("Hair", pic("hair.png"), alpha=True, cut=.5, rough=.85)]
+        self.mats, self.on_head = mats, body[head.of]
         ob = mesh("HeadPreview", np.concatenate(V), F, U, mats, M)
         self.of, self.rest = OF, np.concatenate(V)
         hob = mesh("HandsPreview", body[hands.of], hands.faces, [move_uv("hands", u) for u in hands.uv], [skin])
         self.hands_of = hands.of
         count = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
-        print("TRIANGLES head", count(ob), "of which hair", LAYERS * sum(len(f) - 2 for f in scalp), "hands", count(hob), "neck bottom", round(self.neck_z, 3))
+        print("TRIANGLES head", count(ob), "of which hair", 2 * len(hf) if style else LAYERS * sum(len(f) - 2 for f in scalp), "hands", count(hob), "neck bottom", round(self.neck_z, 3))
         return ob, hob
 
 
@@ -328,7 +350,7 @@ def fit(p, out):
         for i, f in enumerate(fs):
             F[i, :len(f)] = new[list(f)]
         data[key], data[key + "_faces"], data[key + "_weights"] = body[used], F, p.weights[used]
-    np.savez(os.path.join(out, "fit.npz"), bones=np.array(bones), joint_names=np.array(bones), joints=np.array([joints[b][0] for b in bones]), tails=np.array([joints[b][1] for b in bones]), **data)
+    np.savez(os.path.join(out, "fit.npz"), cut=json.dumps(p.who["uniform"].get("cut", {})), bones=np.array(bones), joint_names=np.array(bones), joints=np.array([joints[b][0] for b in bones]), tails=np.array([joints[b][1] for b in bones]), **data)
     print("FIT", len(bones), "bones")
 
 
@@ -580,7 +602,7 @@ def dress(p, folder, out):
             for f in F:
                 n[list(f)] += np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]])
             n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-            V -= n * .014 * np.clip((V[:, 2] - cloth["tunic"][0][:, 2].min() - .02) / .08, 0, 1)[:, None]
+            V -= n * .014 * np.clip((V[:, 2] - cloth["tunic"][0][np.abs(cloth["tunic"][0][:, 0]) < .27][:, 2].min() - .02) / .08, 0, 1)[:, None]
             crotch = np.abs(V[:, 0]) < .03
             top_ = float(J["thigh_L"][2])        # the hips of the trousers bend exactly as the skirt does
             soft = lambda x: (lambda q: q * q * (3 - 2 * q))(np.clip(x, 0, 1))
@@ -608,6 +630,8 @@ def dress(p, folder, out):
         if key == "trousers":                    # above the belt nothing of them ever shows
             keep = [i for i, f in enumerate(F) if V[list(f)][:, 2].min() < float(cloth["tunic"][2]["waist"]) - .03]
             F, uv = [F[i] for i in keep], [uv[i] for i in keep]
+        if key == "trousers":
+            legs = BVHTree.FromPolygons([tuple(v) for v in V], [tuple(f) for f in F])
         V, F, uv, W = hems(V, F, uv, W)
         used = np.unique(np.concatenate([list(f) for f in F]))
         new = np.full(len(V), -1)
@@ -617,7 +641,7 @@ def dress(p, folder, out):
         made.append(ob)
     # shoes: MakeHuman's, fitted to these feet
     from bl_ext.user_default.mpfb.entities.clothes.mhclo import Mhclo
-    path = os.path.join(ASSETS, "clothes", "shoes03", "shoes03.mhclo")
+    path = os.path.join(ASSETS, "clothes", p.who.get("shoes", "shoes03"), p.who.get("shoes", "shoes03") + ".mhclo")
     before = set(bpy.data.objects)
     p.H.add_mhclo_asset(path, p.base, asset_type="Clothes", subdiv_levels=0, material_type="MAKESKIN", set_up_rigging=False)
     shoe = (set(bpy.data.objects) - before).pop()
@@ -630,10 +654,24 @@ def dress(p, folder, out):
         kd.insert(v, i)
     kd.balance()
     near = [[i for _, i, _ in kd.find_n(P[j], 4)] for j in q.of]
-    ob = mesh("Shoes", P[q.of], q.faces, q.uv, [leather])
+    for s, t in ((1, "L"), (-1, "R")):           # the top of the shoe stays inside the trouser leg
+        low, high = J["foot_" + t], J["shin_" + t]
+        for i in np.flatnonzero((P[:, 0] * s > 0) & (P[:, 2] > .050)):
+            c = low + (high - low) * (P[i, 2] - low[2]) / (high[2] - low[2])
+            d = (P[i] - c) * [1, 1, 0]
+            far = np.linalg.norm(d)
+            if far > 1e-5:
+                for up in (0, .010, .020, .030):          # just under the hem, look a little higher
+                    hit = legs.ray_cast(Vector(c + [0, 0, up]), Vector(d / far), .2)
+                    if hit[0] is not None:
+                        P[i] = c + d * min(1, max(.02, hit[3] - .008 + up * .3) / far)
+                        break
+    show = [k for k, f in enumerate(q.faces) if P[q.of][list(f)][:, 2].min() < .135]
+    ob = mesh("Shoes", P[q.of], [q.faces[k] for k in show], [q.uv[k] for k in show], [leather])
     bind(ob, rig, np.array([bw[n].mean(0) for n in near]), bones)
     made.append(ob)
     bpy.data.objects.remove(shoe)
+    belt_at = len(made)
     # belt: a strap that follows the draped waist
     TV, TF, td = cloth["tunic"]
     zw = float(td["waist"])
@@ -653,6 +691,7 @@ def dress(p, folder, out):
     run_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(prof), axis=0), axis=1))]
     run_ /= run_[-1]
     U = [np.array([[.90 + .09 * run_[j_], i_ / m * 2] for i_, j_ in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]) for i in range(m) for j in range(k - 1)]
+    officer = "kind" not in p.who["uniform"].get("cut", {})      # belt, buckle, emblem and rank belong to the uniform
     ob = mesh("Belt", V, F, U, [leather])
     wt = td["weights"]                           # the strap goes where the cloth under it goes, evenly across its width
     at_ = [np.argsort(np.linalg.norm(TV - [c[0] + rad[i] * math.cos(g), c[1] + rad[i] * math.sin(g), zw], axis=1))[:10] for i, g in enumerate(ang)]
@@ -726,6 +765,13 @@ def dress(p, folder, out):
             lay = flat_on(mid, out_, th * .015, ax * .0040)
             shapes.append(bevelled("r", rrect(.030, .0052, .0024), .0018, lay, metal, .0007))
         badge(f"RankBar_{n}", shapes)
+    if not officer:
+        for o in made[belt_at:]:
+            bpy.data.objects.remove(o)
+        del made[belt_at:]
+    if p.who.get("wears"):
+        import garments
+        made += garments.dress(p.who["wears"], dict(J=J, bones=bones, rig=rig, mesh=mesh, bind=bind, hems=hems, cloth=cloth, eyes=p.rest_all["eyes"], head=p.on_head))
     # head and hands
     hw = np.zeros(len(bones))
     hw[bones.index("head")] = 1
@@ -738,7 +784,7 @@ def dress(p, folder, out):
         Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
         Rx = np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]])
         turn[n] = Rz @ Rx
-    D = {n: [] for n in SHAPES}
+    D, lit = {n: [] for n in SHAPES}, None
     for kind, part, uv, mat, offs in parts:
         if kind == "skin":
             v, f, u, w = finer(rest["body"][part.of], part.faces, uv, p.weights[part.of])
@@ -748,6 +794,12 @@ def dress(p, folder, out):
         elif kind == "hair":
             v, f, u = smooth_skin[part.used] + offs * (1 + .0006 / np.maximum(np.linalg.norm(offs, axis=1, keepdims=True), 1e-5)), part.faces, uv
             w = np.tile(hw, (len(v), 1))
+            for n in SHAPES:
+                D[n].append((shapes[n]["body"] - rest["body"])[part.of])
+        elif kind == "strips":
+            v, f, u = part.points, part.faces, uv
+            w = np.tile(hw, (len(v), 1))
+            lit = (sum(len(x) for x in V), part.normals)
             for n in SHAPES:
                 D[n].append((shapes[n]["body"] - rest["body"])[part.of])
         else:
@@ -775,6 +827,10 @@ def dress(p, folder, out):
         d = np.concatenate(D[n])
         d[np.linalg.norm(d, axis=1) < 2e-5] = 0
         head.shape_key_add(name=n).data.foreach_set("co", (V + d).ravel())
+    if lit:                                      # long hair is lit like the round head under it
+        N_ = np.zeros((len(V), 3))
+        N_[lit[0]:lit[0] + len(lit[1])] = lit[1]
+        head.data.normals_split_custom_set_from_vertices([tuple(x) for x in N_])
     bind(head, rig, np.concatenate(W), bones)
     from head_model import clip, talk
     bpy.context.scene.render.fps = 30

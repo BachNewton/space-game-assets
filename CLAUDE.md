@@ -1,5 +1,8 @@
 # space-game-assets
 
+**The goal: this repo provides every asset that a space game needs.** Engineers build the engine and plug these in; they create nothing
+of their own. `asset-list.md` lists what is ready and what is missing. Keep it up to date.
+
 Models, art and animations for a non-commercial space game: assets only, no game code, for any engine. Read `README.md` first, then
 `universe-guide.md` before making anything. It holds the style, the scale and how the cultures get along.
 

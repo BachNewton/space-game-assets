@@ -130,5 +130,29 @@
   "mean_rough": 0.5,
   "what": "living leaf, veins along U",
   "steepest": 0.233
+ },
+ "knit": {
+  "tile_m": 0.1,
+  "pixels": 1024,
+  "mean_color": [
+   0.8447,
+   0.8447,
+   0.8447
+  ],
+  "mean_rough": 0.8822,
+  "what": "knitted wool, 4 mm stitches, wales along V: sweaters, caps, cardigans",
+  "steepest": 1.443
+ },
+ "canvas": {
+  "tile_m": 0.1,
+  "pixels": 1024,
+  "mean_color": [
+   0.8496,
+   0.8496,
+   0.8496
+  ],
+  "mean_rough": 0.8263,
+  "what": "tight cotton canvas, 0.7 mm threads: aprons, work jackets, bags",
+  "steepest": 0.66
  }
 }

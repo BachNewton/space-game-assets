@@ -1,0 +1,134 @@
+{
+ "species": "human",
+ "body": {
+  "gender": 0.03,
+  "age": 0.93,
+  "muscle": 0.38,
+  "weight": 0.5,
+  "height": 0.4,
+  "proportions": 0.55,
+  "cupsize": 0.45,
+  "firmness": 0.25
+ },
+ "origin": {
+  "asian": 0.05,
+  "caucasian": 0.92,
+  "african": 0.03
+ },
+ "skin": "old_caucasian_female",
+ "hair": [
+  0.86,
+  0.85,
+  0.83
+ ],
+ "style": {
+  "kind": "swept",
+  "length": 0.085,
+  "lift": 0.016,
+  "wave": 0.0022,
+  "turns": 0.8,
+  "cards": 560,
+  "fine": 420,
+  "width": 0.013,
+  "part": 0.6,
+  "back": 1.0
+ },
+ "brows": "eyebrow010",
+ "brow_color": [
+  0.55,
+  0.53,
+  0.5
+ ],
+ "eyes": "lightblue",
+ "warm": [
+  1,
+  0.99,
+  0.98
+ ],
+ "lashes": "eyelashes01",
+ "face": {
+  "*head/head-oval": 0.3,
+  "*mouth/mouth-laugh-lines-in": 0.5,
+  "*mouth/mouth-angles-up": 0.4,
+  "eyes/eye-bag-incr": 0.3
+ },
+ "shoes": "shoes01",
+ "uniform": {
+  "cut": {
+   "kind": "cardigan",
+   "hem": 0.3,
+   "collar": 0.042,
+   "ease": 0.015,
+   "wide": 0.94
+  },
+  "cloth": [
+   0.15,
+   0.205,
+   0.28
+  ],
+  "shirt": [
+   0.66,
+   0.6,
+   0.5
+  ],
+  "trousers": [
+   0.048,
+   0.034,
+   0.027
+  ],
+  "trim": [
+   0.42,
+   0.25,
+   0.12
+  ],
+  "leather": [
+   0.2,
+   0.085,
+   0.04
+  ]
+ },
+ "wears": [
+  {
+   "what": "glasses"
+  },
+  {
+   "what": "buttons",
+   "count": 6
+  },
+  {
+   "what": "pockets",
+   "kind": "knit",
+   "color": [
+    0.15,
+    0.205,
+    0.28
+   ],
+   "z": 0.12,
+   "half": 0.07,
+   "high": 0.15,
+   "at": 0.12
+  }
+ ],
+ "fine_hands": false,
+ "movement": {
+  "hem_fix": 0.9,
+  "energy": 0.6,
+  "stride": 0.8,
+  "cadence": 0.84,
+  "run_stride": 0.74,
+  "run_cadence": 0.86,
+  "bounce": 0.75,
+  "sway": 1.1,
+  "arm_swing": 0.65,
+  "stoop": 9,
+  "head_pitch": -2,
+  "toe_out": 9,
+  "toe_off": 38,
+  "gesture": "precise",
+  "gesture_size": 0.9,
+  "greeting": true,
+  "stance_width": 0.76,
+  "fall_back": 0.05
+ },
+ "hair_length": 0.004
+}

@@ -2,7 +2,10 @@
 
 3D models, art and animations for a non-commercial space game. Thirteen cultures, each with a ship, small craft,
 station, crew, equipment, home system and capital city, plus robots, androids, civilian ships, asteroids, nebulae and
-explosions. Assets only, for any engine: glTF (`.glb`), in meters.
+explosions. For any engine: glTF (`.glb`), in meters.
+
+**The goal:** every asset that the game needs is here. Engineers build the engine and plug these in, and make nothing of their own.
+`asset-list.md` says what is ready and what is still to be made.
 
 ## Using these assets
 
