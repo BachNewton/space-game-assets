@@ -30,8 +30,8 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 - Let it show in the work: patched battle scars, guarded gates, escorts, refugees, two flags sharing a shipyard.
 
 **Shared technology** (collars and signals follow one old standard that even enemies keep, because anyone may need rescue)
-- Docking collar: round, 2.4 m outer diameter, 1.6 m clear opening, 12 bolts, centered on each `Port_<nn>` empty.
-  Style the hull around it freely. Any ship or craft can mate with any station's crew gangway.
+- Small docking collar: round, 2.4 m outer diameter, 1.6 m clear opening, 12 bolts, centered on each `Port_<nn>` empty.
+  `docking-standard.md` has the rules for ports, ships and stations.
 - Small-craft bays: at least 14 m wide and 7 m high, so visiting craft from other cultures also fit.
 - Every bay has a force field across its opening that holds the air in while the doors are open, and craft fly through
   it. Model it as a separate, nearly clear part named `BayField_<nn>`, brighter at its edges, set in a visible emitter

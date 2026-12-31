@@ -26,6 +26,7 @@ New models and pictures in a culture's folder appear on the site by themselves. 
 - Everything released or published is public. Keep personal details, local paths and secrets out of files, names and pictures.
 - **No flickering surfaces.** Two surfaces of different materials never lie at the same depth: a stripe, panel, window or sign stands
   clear of what is behind it, or replaces it. `tools/zfight.py` measures this.
+- **Everything docks.** Every starship can connect to every other starship and dock at every space station: `docking-standard.md`.
 - **Same kind, same clips.** Every ship has the clips of every other ship, and so on for each kind, under the same names. `MUST` in
   `tools/clips.py` is the list. A culture shows in how a clip moves, not in what it is called. Extras are welcome.
 - **Run Blender only through `tools/run_blender.py`.** By default it uses as much of the computer as it can without saturating it and

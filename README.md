@@ -14,6 +14,7 @@ Ask first: using any of this in a game or other project needs permission. `LICEN
 |---|---|
 | `common-resolve`, `open-horizon` and eleven more | one culture each |
 | `made-people`, `civilian-ships`, `shared` | robots and androids, civilian ships, space itself |
+| `floor-plans` | what is where inside each ship, as a file the game reads: see `interior-standard.md` |
 | `tools` | shared builders: heads, movement, people kits, star systems, cities, films, showcase |
 
 Start with `universe-guide.md` (the rules every set follows), `people-kits.md` (how to assemble a random crew) and

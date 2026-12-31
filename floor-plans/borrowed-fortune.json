@@ -1,0 +1,69 @@
+{
+  "ship": "borrowed-fortune",
+  "decks": [
+    {"id": "Deck_01", "name": "Lower deck", "floor": -3.5},
+    {"id": "Deck_02", "name": "Crew deck", "floor": -0.35},
+    {"id": "Deck_03", "name": "Bridge deck", "floor": 3.0}
+  ],
+  "rooms": [
+    {"id": "Room_Bridge", "kind": "bridge", "deck": "Deck_03", "outline": [[8.02, -21.89], [10.98, -21.89], [12.44, -19.83], [12.44, -14.15], [12.12, -13.71], [9.05, -13.71], [9.05, -17.2], [6.56, -17.2], [6.56, -19.83]], "height": 2.5, "source": "model", "file": "borrowed_fortune_bridge.glb", "note": "The outline leaves out the walled-off ladderway corner. The galley corner by the after wall stays."},
+    {"id": "Room_Briefing", "kind": "briefing", "deck": "Deck_03", "outline": [[6.6, -13.4], [12.05, -13.4], [11.0, -12.1], [10.5, -10.8], [6.7, -10.8]], "height": 2.2, "source": "new", "note": "In the fairing behind the wheelhouse. Takes the place of the short passage modeled behind the bridge's after door."},
+    {"id": "Room_Commons", "kind": "commons", "deck": "Deck_02", "outline": [[6.3, -11.5], [13.6, -11.5], [13.6, -7.6], [6.3, -7.6]], "height": 2.5, "source": "new", "note": "Dining and recreation for five, and the way from the cabins to the bay."},
+    {"id": "Room_Bay_Control", "kind": "other", "deck": "Deck_02", "outline": [[6.75, -7.35], [10.0, -7.35], [10.0, -5.2], [6.75, -5.2]], "height": 3.5, "source": "ship", "note": "The existing control booth, looking down into the bay."},
+    {"id": "Room_Crew_Quarters", "kind": "crew_quarters", "deck": "Deck_02", "outline": [[7.6, -11.55], [13.6, -11.55], [13.5, -14.9], [7.6, -14.9]], "height": 2.3, "source": "new", "note": "Four bunks and a shared sitting corner."},
+    {"id": "Room_Security", "kind": "security", "deck": "Deck_02", "outline": [[8.95, -14.95], [13.45, -14.95], [12.85, -18.0], [7.6, -18.0], [7.6, -16.35], [8.95, -16.35]], "height": 2.3, "source": "new", "note": "One cell in the after port corner beside the ladder, weapons lockers in the rest."},
+    {"id": "Room_Science_Lab", "kind": "science_lab", "deck": "Deck_02", "outline": [[7.6, -18.05], [12.8, -18.05], [11.45, -21.75], [7.6, -21.75]], "height": 2.3, "source": "new", "note": "Hatch in the floor down to the belly airlock, for samples brought in from outside."},
+    {"id": "Room_Officer_Quarters", "kind": "officer_quarters", "deck": "Deck_02", "outline": [[5.95, -21.8], [11.4, -21.8], [10.0, -24.3], [9.4, -24.9], [5.9, -24.9]], "height": 2.3, "source": "new", "note": "Living space by the door, bedroom forward behind a partition."},
+    {"id": "Room_Transporter", "kind": "transporter", "deck": "Deck_01", "outline": [[6.75, -19.3], [11.9, -19.3], [12.7, -15.0], [8.95, -15.0], [8.95, -16.35], [6.75, -16.35]], "height": 3.0, "source": "new", "note": "On the lower deck so that patients go straight to the medical bay. Platform forward, console in the after port part."},
+    {"id": "Room_Airlock", "kind": "airlock", "deck": "Deck_01", "outline": [[9.9, -14.1], [12.1, -14.1], [12.1, -14.75], [13.65, -14.75], [13.65, -12.25], [12.1, -12.25], [12.1, -12.9], [9.9, -12.9]], "height": 2.3, "source": "ship", "floor": -2.7, "note": "The existing Airlock_01 with its corridor. Its floor is 0.8 m above the lower deck. The hatch at the corridor's end becomes a doorway."},
+    {"id": "Room_Medical", "kind": "medical", "deck": "Deck_01", "outline": [[6.8, -12.05], [13.1, -12.05], [13.1, -7.65], [6.8, -7.65]], "height": 2.55, "source": "model", "file": "borrowed_fortune_medical_bay.glb", "note": "The outline follows the floor; the port wall leans out to x 13.45 above it."},
+    {"id": "Room_Cargo", "kind": "cargo", "deck": "Deck_01", "outline": [[6.5, -4.95], [12.75, -4.95], [12.75, 9.35], [12.25, 9.35], [12.25, 10.85], [6.75, 10.85], [6.75, 9.35], [6.5, 9.35]], "height": 7.0, "source": "ship", "floor": -3.6, "craft": "loose_change.glb", "note": "The hidden bay with the stores room at its after end."},
+    {"id": "Room_Engine", "kind": "engine", "deck": "Deck_01", "outline": [[6.7, 11.3], [13.1, 11.3], [13.1, 16.9], [6.7, 16.9]], "height": 6.0, "source": "model", "file": "borrowed_fortune_engine_room.glb", "note": "The outline follows the floor; the port wall leans out to x 13.6 above it and the ceiling rises to 7.0 m in the middle. The upper gallery and its stair are part of the finished room."}
+  ],
+  "connectors": [
+    {"id": "Hallway_01", "kind": "hallway", "deck": "Deck_01", "outline": [[6.75, -14.9], [10.2, -14.9], [10.2, -14.2], [9.85, -14.2], [9.85, -12.2], [6.75, -12.2]], "height": 3.0, "note": "Four steps on the port side lead up to the airlock."},
+    {"id": "Hallway_02", "kind": "hallway", "deck": "Deck_01", "floor": -3.6, "outline": [[6.75, -7.35], [10.15, -7.35], [10.15, -6.25], [12.2, -6.25], [12.2, -5.05], [6.75, -5.05]], "height": 3.05, "note": "The space under the control booth, open to the bay."},
+    {"id": "Hallway_03", "kind": "hallway", "deck": "Deck_02", "outline": [[6.3, -11.55], [6.3, -17.5], [6.15, -19.5], [5.95, -21.75], [7.55, -21.75], [7.55, -11.55]], "height": 2.3},
+    {"id": "Ladder_01", "kind": "ladder", "stops": ["Deck_01", "Deck_02", "Deck_03"], "outline": [[7.6, -16.3], [8.9, -16.3], [8.9, -14.95], [7.6, -14.95]], "height": 2.2, "note": "Opens aft on the lower deck, to starboard on the crew deck and to port on the bridge."},
+    {"id": "Ladder_02", "kind": "ladder", "stops": ["Deck_01", "Deck_02"], "outline": [[10.2, -7.35], [12.2, -7.35], [12.2, -6.3], [10.2, -6.3]], "height": 2.2, "note": "Links the control booth to the bay."}
+  ],
+  "doors": [
+    {"id": "Door_01", "between": ["Room_Bridge", "Room_Briefing"], "at": [11.4, -13.55], "deck": "Deck_03", "width": 0.96, "height": 1.98},
+    {"id": "Door_02", "between": ["Room_Bridge", "Ladder_01"], "at": [8.98, -15.62], "deck": "Deck_03", "width": 0.96},
+    {"id": "Door_03", "between": ["Ladder_01", "Hallway_03"], "at": [7.58, -15.62], "deck": "Deck_02"},
+    {"id": "Door_04", "between": ["Ladder_01", "Hallway_01"], "at": [8.25, -14.92], "deck": "Deck_01"},
+    {"id": "Door_05", "between": ["Hallway_03", "Room_Commons"], "at": [6.95, -11.52], "deck": "Deck_02"},
+    {"id": "Door_06", "between": ["Hallway_03", "Room_Crew_Quarters"], "at": [7.58, -12.9], "deck": "Deck_02"},
+    {"id": "Door_07", "between": ["Hallway_03", "Room_Security"], "at": [7.58, -17.2], "deck": "Deck_02"},
+    {"id": "Door_08", "between": ["Hallway_03", "Room_Science_Lab"], "at": [7.58, -19.8], "deck": "Deck_02"},
+    {"id": "Door_09", "between": ["Hallway_03", "Room_Officer_Quarters"], "at": [6.76, -21.78], "deck": "Deck_02"},
+    {"id": "Door_10", "between": ["Room_Commons", "Room_Bay_Control"], "at": [8.4, -7.48], "deck": "Deck_02"},
+    {"id": "Door_11", "between": ["Room_Bay_Control", "Ladder_02"], "at": [10.1, -6.83], "deck": "Deck_02", "width": 1.0},
+    {"id": "Door_12", "between": ["Ladder_02", "Hallway_02"], "at": [11.2, -6.28], "deck": "Deck_01"},
+    {"id": "Door_13", "between": ["Hallway_01", "Room_Transporter"], "at": [9.55, -14.95], "deck": "Deck_01"},
+    {"id": "Door_14", "between": ["Hallway_01", "Room_Airlock"], "at": [9.87, -13.5], "deck": "Deck_01", "floor": -2.7, "width": 1.0},
+    {"id": "Door_15", "between": ["Hallway_01", "Room_Medical"], "at": [8.95, -12.12], "deck": "Deck_01", "width": 0.96, "height": 1.95},
+    {"id": "Door_16", "between": ["Room_Medical", "Hallway_02"], "at": [7.7, -7.5], "deck": "Deck_01", "width": 0.96, "height": 1.95},
+    {"id": "Door_17", "between": ["Hallway_02", "Room_Cargo"], "at": [9.45, -5.0], "deck": "Deck_01", "width": 5.0},
+    {"id": "Door_18", "between": ["Room_Cargo", "Room_Engine"], "at": [7.6, 11.08], "deck": "Deck_01", "width": 0.96, "height": 1.95}
+  ],
+  "hull_changes": [
+    {"part": "Wheelhouse", "room": "Room_Bridge", "change": "The outer wheelhouse is closed by plates at z 3.7 and 5.3 that run straight through the finished bridge, with fake lit panels behind its glass. Remove both plates, the panels and the wheelhouse's own glass and posts, so that the finished bridge room shows in their place. The roof on top stays."},
+    {"part": "Hull_Fore", "room": "Room_Bridge", "change": "The hull's top skin runs on under the wheelhouse and stands up to 1 m above the bridge floor. Cut it away inside the wheelhouse walls. Nothing changes from outside."},
+    {"part": "Hull_Fore", "room": "Room_Briefing", "change": "The hull's top skin runs on under the fairing behind the wheelhouse, about 1 m above the new floor. Cut it away inside the fairing, from y -13.4 to -10.8. Nothing changes from outside."},
+    {"part": "Hull_Fore", "room": "Ladder_01", "change": "Cut a shaft opening of 1.3 x 1.35 m through the hull's top skin under the wheelhouse."},
+    {"part": "Wheelhouse", "room": "Ladder_01", "change": "Cut the same shaft opening through the wheelhouse's bottom plate (z 2.0) and the plate at z 3.7."},
+    {"part": "AirlockRoom_02", "room": "Room_Science_Lab", "change": "The belly airlock lies on its back and its passage comes up 1 m through the crew deck. Cut the passage off level with the floor and move its end hatch there, as a hatch 1.3 x 2.3 m in the lab floor. The rest of the airlock stays."},
+    {"part": "Hull_Fore", "room": "Room_Science_Lab", "change": "This is the hole lined into Hull_Fore for the belly airlock's passage. Trim it level with the floor together with AirlockRoom_02. The outer skin isn't touched."},
+    {"part": "Turret_02", "room": "Hallway_01", "change": "The stowed gun stands 0.5 m above the floor, with its lift column up to z -1.4, between the medical bay's fore door and the bow airlock. Move the gun with its well, muzzle marker and clip forward to the empty nose belly at about x 8.0, y -25.2, and shorten the lift column by 0.6 m so that it stays below the crew deck."},
+    {"part": "Turret_01", "room": "Room_Engine", "change": "The gun itself (down to z 2.8) and its lift column (down to z 1.2) hang through the ceiling over the upper gallery. Make the column telescopic so that it ends at z 2.7, and box in the gun from below. That leaves over 3 m of headroom on the gallery."},
+    {"part": "ThrustFrame", "room": "Room_Engine", "change": "The port ends of the two cross beams, at z 1.35 and -1.35, reach 1.7 m into the after starboard corner. End them at the hull's starboard side (x 6.1) and bolt them to a frame there."},
+    {"part": "Bay_ControlRoom", "room": "Hallway_02", "change": "Remove the ladder on the bay side of the booth, since Ladder_02 replaces it, and make the painted hatch in the fore wall a real doorway to the medical bay."},
+    {"part": "Bay_ControlRoom", "room": "Ladder_02", "change": "Remove the tool bench and the wall lockers beside the booth, and cut a doorway 1.0 m wide through the booth's port wall at booth level."},
+    {"part": "Bay_ControlRoom", "room": "Room_Commons", "change": "Cut a doorway through the booth's fore wall at x 8.4, where a wall display hangs now."},
+    {"part": "Hull_Fore", "room": "Room_Commons", "change": "Cut the same doorway through the closed end of the hull's lining at y -7.4."},
+    {"part": "Hull_Fore", "room": "Room_Medical", "change": "Cut a doorway at x 7.7 through the closed end of the hull's lining at y -7.4."},
+    {"part": "Hull_Aft", "room": "Room_Engine", "change": "Cut a doorway at x 7.6 through the closed end of the hull's lining at y 10.9."},
+    {"part": "Bay_StoresRoom", "room": "Room_Engine", "change": "Make the painted hatch in the after wall a real doorway to the engine room."}
+  ]
+}

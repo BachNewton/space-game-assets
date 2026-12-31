@@ -1,0 +1,74 @@
+# Interior standard
+
+Players walk around the inside of every starship. Engineers wire up one ship, and the same code runs all of them. So the rooms,
+their names and the way they connect are the same everywhere, while the layout, shapes and style belong to each culture.
+Where another guide in this project differs on interiors, this file wins.
+
+## The rooms
+
+Every ship has all twelve. A small crew gets small rooms, not fewer.
+
+| Name | What it is |
+|---|---|
+| `Room_Bridge` | The bridge |
+| `Room_Briefing` | Briefing room, next to the bridge: one shared door, or one short hallway |
+| `Room_Engine` | Engine room |
+| `Room_Medical` | Medical bay |
+| `Room_Commons` | Common area: dining and recreation in one room |
+| `Room_Crew_Quarters` | Shared bunks, with a shared living space |
+| `Room_Officer_Quarters` | For an officer or the captain: a private bedroom and a private living space |
+| `Room_Cargo` | Cargo bay, where the shuttlecraft is kept beside other cargo |
+| `Room_Airlock` | Airlock, with spacesuits and tools |
+| `Room_Security` | Brig and weapons storage in one security room |
+| `Room_Science_Lab` | Science lab |
+| `Room_Transporter` | Transporter room |
+
+A second room of a kind adds a number: `Room_Airlock_02`. One crew quarters and one officer quarters stand for the rest of the
+cabins on a large ship. Extra rooms of a culture's own are welcome, with `other` as their kind.
+
+## Getting around
+
+- A player can walk from any room to every other room.
+- The connecting pieces are `Hallway_nn`, `Lift_nn`, `Ladder_nn` and `Door_nn`. Use the ones the ship needs: a ship with one deck
+  needs no lift. Each kind of piece behaves the same on every ship.
+- If a ship has a lift, a ladder or stairs also reach every deck, for when the power is out.
+- Hallways are at least 1.2 m wide everywhere and 2.2 m high. Doors are 1.2 m wide and 2.2 m high unless the layout file says otherwise.
+- Lifts are closed cars, so a ride may cover any distance.
+
+## Maps on the walls
+
+Crew and players find their way with maps of the ship, drawn from its layout file so that they always match.
+
+- A map hangs in every hallway, and beside every lift and ladder on each deck. Its frame is a part named `Map_nn`, with a flat
+  screen named `Map_nn_Screen` that the game can draw on.
+- It shows every deck, with the rooms named and a "you are here" mark on the deck and at the spot where it hangs.
+- The look is the culture's own: its colors, lettering, frame and way of drawing. The room names stay readable to the player.
+
+## Transporters
+
+They work as in Star Trek. The room has a raised platform with marked pads and an operator's console. People and cargo beam to and
+from places that have no pad, within range, but never through raised shields.
+
+## The layout file
+
+`floor-plans/<ship folder>.json` says what is where. The game reads it, so no layout is written into code. Meters.
+
+| Field | Holds |
+|---|---|
+| `ship` | the ship's folder |
+| `axes` | optional, for ships whose decks lie across the hull: `x`, `y` and `z` of the plan as unit vectors in the ship's Blender axes. Normally x is port, y is aft, z is up |
+| `decks` | `id` (`Deck_01` ...), `name`, `floor` (height of the floor) |
+| `rooms` | `id`, `kind`, `deck`, `outline` (corner points `[x, y]`, in order), `height`, and `source`: `model` (a finished room file, named in `file`), `ship` (already part of the ship's model) or `new`. Optional `floor`, if it isn't the deck's; `craft` for the cargo bay; `note` |
+| `connectors` | `id`, `kind` (`hallway`, `lift`, `ladder`), `outline`, `height`; `deck` for a hallway, `stops` (deck ids) for the others. Optional `floor`, and `source` as for rooms. A hallway slopes or steps between the floors of its doors, and its own `floor` is the lowest |
+| `doors` | `id`, `between` (two ids), `at` (`[x, y]`), `deck`. Optional `width`, `height`, and `floor` if it isn't the deck's |
+| `hull_changes` | `part`, `room`, `change`: hull parts that cut into a room and what to do about each |
+
+`kind` of a room is its name in small letters without `Room_`: `bridge`, `crew_quarters`.
+
+## The check
+
+    python tools/floor_plan.py <ship folder>            # checks the layout inside the real hull and draws it
+    python tools/floor_plan.py <ship folder> --rooms    # where the finished rooms, doors, airlocks and bays already are
+
+It draws `floor-plans/<ship folder>.png` and stops with an error if a room is missing or can't be reached, if rooms overlap or stick out of the hull,
+if a door touches only one side, if a hallway is too narrow, or if a hull part cuts into a room and isn't listed in `hull_changes`.

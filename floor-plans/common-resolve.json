@@ -1,0 +1,71 @@
+{
+ "ship": "common-resolve",
+ "decks": [
+  {"id": "Deck_01", "name": "Bridge deck", "floor": 10.36},
+  {"id": "Deck_02", "name": "Cabin deck", "floor": 3.6},
+  {"id": "Deck_03", "name": "Main deck", "floor": -1.0},
+  {"id": "Deck_04", "name": "Engineering deck", "floor": -5.6}
+ ],
+ "rooms": [
+  {"id": "Room_Bridge", "kind": "bridge", "deck": "Deck_01", "outline": [[0, -61.4], [2.29, -61.27], [3.83, -60.89], [5.21, -60.15], [6.26, -59.05], [6.89, -57.73], [7.15, -56.35], [7.2, -55], [7.18, -53.5], [7, -52.23], [6.41, -50.97], [5.19, -50.02], [3.57, -49.56], [1.53, -49.41], [-1.53, -49.41], [-3.57, -49.56], [-5.19, -50.02], [-6.41, -50.97], [-7, -52.23], [-7.18, -53.5], [-7.2, -55], [-7.15, -56.35], [-6.89, -57.73], [-6.26, -59.05], [-5.21, -60.15], [-3.83, -60.89], [-2.29, -61.27]], "height": 3.6, "source": "model", "file": "common_resolve_bridge.glb", "floor": 10.2, "note": "The visitors' deck and the door are at 10.36, one step above the main floor."},
+  {"id": "Room_Briefing", "kind": "briefing", "deck": "Deck_01", "outline": [[4.6, -34.7], [6, -33.3], [6, -27.5], [3.6, -24.5], [-3.6, -24.5], [-6, -27.5], [-6, -33.3], [-4.6, -34.7]], "height": 2.5, "source": "new", "note": "In the ridge of the hull behind the bridge."},
+  {"id": "Room_Officer_Quarters", "kind": "officer_quarters", "deck": "Deck_02", "outline": [[0.2, -51.9], [10, -51.9], [10, -61.6], [4.9, -61.6], [4.9, -57.9], [0.2, -57.9]], "height": 2.6, "source": "new", "note": "Living space inside the door; the bedroom is the fore end, y -61.6 to -57.9."},
+  {"id": "Room_Crew_Quarters", "kind": "crew_quarters", "deck": "Deck_02", "outline": [[-0.2, -51.9], [-12, -51.9], [-14, -53.9], [-14, -61], [-11.5, -63.5], [-4.9, -63.5], [-4.9, -57.9], [-0.2, -57.9]], "height": 2.6, "source": "new", "note": "Shared living space inside the door; bunks at the fore end."},
+  {"id": "Room_Medical", "kind": "medical", "deck": "Deck_03", "outline": [[13.22, -51.33], [13.94, -52.57], [15.22, -53.22], [17.37, -53.47], [24.63, -53.47], [26.78, -53.22], [28.06, -52.57], [28.78, -51.33], [29, -49], [29, -45], [28.78, -42.67], [28.06, -41.43], [26.78, -40.78], [24.63, -40.53], [17.37, -40.53], [15.22, -40.78], [13.94, -41.43], [13.22, -42.67], [13, -45], [13, -49]], "height": 3.3, "source": "model", "file": "common_resolve_medical_bay.glb", "floor": 0, "note": "Its floor is 1 m above the deck: Hallway_03 climbs to it."},
+  {"id": "Room_Transporter", "kind": "transporter", "deck": "Deck_03", "outline": [[25.2, -39.9], [31.2, -39.9], [34, -37.1], [34, -33.1], [31.2, -30.3], [25.2, -30.3]], "height": 3.4, "source": "new", "floor": 0, "note": "Level with the medical bay, for stretchers. The platform stands at the outboard end."},
+  {"id": "Room_Science_Lab", "kind": "science_lab", "deck": "Deck_03", "outline": [[-12.95, -50.2], [-21, -50.2], [-25, -46.2], [-25, -40], [-22.3, -37.3], [-12.95, -37.3]], "height": 3.2, "source": "new"},
+  {"id": "Room_Commons", "kind": "commons", "deck": "Deck_03", "outline": [[9.9, -20.5], [9.9, -37], [22.1, -37], [22.1, -16.5], [17.4, -11.8], [-17.4, -11.8], [-22.1, -16.5], [-22.1, -37], [-9.9, -37], [-9.9, -20.5]], "height": 6.8, "source": "new", "note": "Two wings under the skylights, joined behind the engine room. Light wells lead up to the skylights."},
+  {"id": "Room_Security", "kind": "security", "deck": "Deck_03", "outline": [[25.1, -9.7], [37, -9.7], [37, -1], [34.5, 1.5], [25.1, 1.5]], "height": 3.2, "source": "new"},
+  {"id": "Room_Airlock", "kind": "airlock", "deck": "Deck_03", "outline": [[40.15, -12.15], [43.2, -12.15], [43.2, -12.9], [46.8, -12.9], [46.8, -9.5], [43.2, -9.5], [43.2, -10.25], [40.15, -10.25]], "height": 2.53, "source": "ship", "floor": -1.21, "note": "Airlock_01 with its inner passage."},
+  {"id": "Room_Cargo", "kind": "cargo", "deck": "Deck_03", "outline": [[22, 17], [42.2, 17], [42.2, 45], [22, 45]], "height": 8.76, "source": "ship", "floor": -3.84, "craft": "good_errand.glb", "note": "The port hangar, on two levels. Its gallery is at 0.16."},
+  {"id": "Room_Engine", "kind": "engine", "deck": "Deck_04", "outline": [[-9.41, -46], [9.41, -46], [9.41, -20.97], [-9.41, -20.97]], "height": 12.6, "source": "model", "file": "common_resolve_engine_room.glb", "note": "On two levels: the lower door opens on Deck_04, the gallery door on Deck_03."}
+ ],
+ "connectors": [
+  {"id": "Hallway_01", "kind": "hallway", "deck": "Deck_01", "outline": [[1.35, -49.2], [1.35, -34.9], [-1.35, -34.9], [-1.35, -49.2]], "height": 2.4},
+  {"id": "Hallway_02", "kind": "hallway", "deck": "Deck_03", "outline": [[1.35, -46.2], [1.35, -49], [10, -49], [10, -37.2], [12.7, -37.2], [12.7, -50], [11.1, -51.6], [-11.1, -51.6], [-12.7, -50], [-12.7, -37.2], [-10, -37.2], [-10, -49], [-1.35, -49], [-1.35, -46.2]], "height": 2.6},
+  {"id": "Hallway_03", "kind": "hallway", "deck": "Deck_03", "outline": [[12.9, -40.25], [24.9, -40.25], [24.9, -37.3], [12.9, -37.3]], "height": 3.4, "note": "Climbs 1 m, from -1.0 at its inboard end to 0.0 at x 19.5, then level."},
+  {"id": "Hallway_04", "kind": "hallway", "deck": "Deck_03", "outline": [[22.4, -37.1], [24.9, -37.1], [24.9, -6.8], [22.4, -6.8]], "height": 3.4, "note": "Comes down from 0.0 at the fore end to -1.0 at y -27, then level."},
+  {"id": "Hallway_05", "kind": "hallway", "deck": "Deck_03", "outline": [[25.1, -12.45], [39.95, -12.45], [39.95, -9.95], [25.1, -9.95]], "height": 2.6, "floor": -1.21, "note": "Falls 0.2 m to the airlock's floor."},
+  {"id": "Hallway_06", "kind": "hallway", "deck": "Deck_03", "outline": [[22.4, -6.7], [24.9, -6.7], [24.9, 8.5], [21.75, 15.5], [21.75, 22.9], [19.2, 22.9], [19.2, 15], [22.4, 8]], "height": 5.24, "floor": -3.84, "note": "A ramp from -1.0 at the fore end to the hangar floor, -3.84, at y 18."},
+  {"id": "Hallway_07", "kind": "hallway", "deck": "Deck_02", "outline": [[1.35, -46.2], [1.35, -49], [7, -49], [7, -51.7], [-7, -51.7], [-7, -49], [-1.35, -49], [-1.35, -46.2]], "height": 2.6},
+  {"id": "Hallway_08", "kind": "hallway", "deck": "Deck_04", "outline": [[1.35, -46.2], [1.35, -49], [4, -49], [4, -51.4], [-4, -51.4], [-4, -49], [-1.35, -49], [-1.35, -46.2]], "height": 2.6},
+  {"id": "Lift_01", "kind": "lift", "stops": ["Deck_01", "Deck_02", "Deck_03", "Deck_04"], "outline": [[1.55, -48.8], [4.05, -48.8], [4.05, -46.3], [1.55, -46.3]], "height": 2.4},
+  {"id": "Ladder_01", "kind": "ladder", "stops": ["Deck_01", "Deck_02", "Deck_03", "Deck_04"], "outline": [[-1.55, -48.8], [-3.45, -48.8], [-3.45, -46.3], [-1.55, -46.3]], "height": 2.4}
+ ],
+ "doors": [
+  {"id": "Door_01", "between": ["Room_Bridge", "Hallway_01"], "at": [0, -49.3], "deck": "Deck_01", "width": 1.7},
+  {"id": "Door_02", "between": ["Hallway_01", "Room_Briefing"], "at": [0, -34.8], "deck": "Deck_01"},
+  {"id": "Door_03", "between": ["Hallway_01", "Lift_01"], "at": [1.45, -47.55], "deck": "Deck_01"},
+  {"id": "Door_04", "between": ["Hallway_01", "Ladder_01"], "at": [-1.45, -47.55], "deck": "Deck_01"},
+  {"id": "Door_05", "between": ["Hallway_07", "Lift_01"], "at": [1.45, -47.55], "deck": "Deck_02"},
+  {"id": "Door_06", "between": ["Hallway_07", "Ladder_01"], "at": [-1.45, -47.55], "deck": "Deck_02"},
+  {"id": "Door_07", "between": ["Hallway_02", "Lift_01"], "at": [1.45, -47.55], "deck": "Deck_03"},
+  {"id": "Door_08", "between": ["Hallway_02", "Ladder_01"], "at": [-1.45, -47.55], "deck": "Deck_03"},
+  {"id": "Door_09", "between": ["Hallway_08", "Lift_01"], "at": [1.45, -47.55], "deck": "Deck_04"},
+  {"id": "Door_10", "between": ["Hallway_08", "Ladder_01"], "at": [-1.45, -47.55], "deck": "Deck_04"},
+  {"id": "Door_11", "between": ["Hallway_07", "Room_Officer_Quarters"], "at": [4, -51.8], "deck": "Deck_02"},
+  {"id": "Door_12", "between": ["Hallway_07", "Room_Crew_Quarters"], "at": [-4, -51.8], "deck": "Deck_02"},
+  {"id": "Door_13", "between": ["Hallway_02", "Room_Engine"], "at": [0, -46.1], "deck": "Deck_03", "width": 1.7},
+  {"id": "Door_14", "between": ["Hallway_02", "Room_Science_Lab"], "at": [-12.82, -43.5], "deck": "Deck_03"},
+  {"id": "Door_15", "between": ["Hallway_02", "Room_Commons"], "at": [-11.35, -37.1], "deck": "Deck_03", "width": 1.8},
+  {"id": "Door_16", "between": ["Hallway_02", "Room_Commons"], "at": [11.35, -37.1], "deck": "Deck_03", "width": 1.8},
+  {"id": "Door_17", "between": ["Hallway_02", "Hallway_03"], "at": [12.8, -38.75], "deck": "Deck_03", "width": 2.2},
+  {"id": "Door_18", "between": ["Hallway_03", "Room_Medical"], "at": [21, -40.38], "deck": "Deck_03", "floor": 0, "width": 1.8},
+  {"id": "Door_19", "between": ["Hallway_03", "Room_Transporter"], "at": [25.05, -38.6], "deck": "Deck_03", "floor": 0, "width": 1.8},
+  {"id": "Door_20", "between": ["Hallway_03", "Hallway_04"], "at": [23.65, -37.2], "deck": "Deck_03", "floor": 0, "width": 2.2},
+  {"id": "Door_21", "between": ["Hallway_04", "Room_Commons"], "at": [22.25, -24], "deck": "Deck_03", "width": 1.8},
+  {"id": "Door_22", "between": ["Hallway_04", "Hallway_05"], "at": [25, -11.2], "deck": "Deck_03", "width": 2.2},
+  {"id": "Door_23", "between": ["Hallway_05", "Room_Airlock"], "at": [40.05, -11.2], "deck": "Deck_03", "floor": -1.21, "width": 1.4},
+  {"id": "Door_24", "between": ["Hallway_04", "Room_Security"], "at": [25, -8.3], "deck": "Deck_03"},
+  {"id": "Door_25", "between": ["Hallway_04", "Hallway_06"], "at": [23.65, -6.75], "deck": "Deck_03", "width": 2.2},
+  {"id": "Door_26", "between": ["Hallway_06", "Room_Cargo"], "at": [21.9, 21.5], "deck": "Deck_03", "floor": -3.84, "width": 1.4},
+  {"id": "Door_27", "between": ["Hallway_08", "Room_Engine"], "at": [0, -46.1], "deck": "Deck_04", "width": 2.2}
+ ],
+ "hull_changes": [
+  {"part": "Bridge", "room": "Room_Bridge", "change": "No change to the hull. This is the sloping outer shell of the bridge housing. The finished bridge's own walls and windows lean in under it; only this layout's straight-sided box reaches it, above 2.4 m."},
+  {"part": "Bridge", "room": "Hallway_01", "change": "The rear skin of the bridge housing, where it dives into the hull. Cut an opening the size of the hallway, 2.7 m wide, at y -37 to -35. It lies under the main hull skin there, so it doesn't show from outside."},
+  {"part": "Hull", "room": "Hallway_01", "change": "The top skin of the main hull, which runs on under the bridge housing and rises through the hallway. Remove it across the hallway's width, 2.7 m, at y -46 to -39. The housing covers it, so it doesn't show from outside."},
+  {"part": "Hull", "room": "Lift_01", "change": "The top skin of the main hull under the bridge housing, just below the bridge deck's floor. Cut a hole the size of the shaft, 2.5 x 2.5 m. The housing covers it."},
+  {"part": "Hull", "room": "Ladder_01", "change": "The top skin of the main hull under the bridge housing, just below the bridge deck's floor. Cut a hole the size of the shaft, 1.9 x 2.5 m. The housing covers it."}
+ ]
+}
