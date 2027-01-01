@@ -53,6 +53,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | Background sound of every room, city, wild place and nebula | Later |
 | Music: a main theme, one for each culture, and calm, tense and battle versions | Later |
 | Voices: every line of the story, crew reports, computer voices, greetings, crowds. Spoken by a text-to-speech model, with one voice for each character. Every line already has an id, a speaker and the mark `spoken` in `catalog/text/en.json`. Still to do: choose the model and its license, give each character a voice, and write how the names are pronounced | Later |
+| An accent of its own for each people, the same in every voice and every line | To explore later: can a text-to-speech model hold a made-up accent? Ways to try: a reference recording for each people, spelling out the sounds, a model trained on a few voices. Test one people with two voices and twenty lines, and listen for drift. `language` in `catalog/entries/culture/` already says how each people sounds (`sound`) and how its words are said (`say`) |
 
 ## On the screen
 
