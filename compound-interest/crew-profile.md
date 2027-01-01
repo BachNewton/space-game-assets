@@ -104,7 +104,7 @@ work; only the ship's crew wear the burgundy jacket with the brass closure.
 |---|---|---|
 | `ombrey_resident.glb` | A family member who keeps the kitchen of the House gallery | Feeds the galleries and the watch, and hears what the guests say at table. The Principal asks for her opinion before signing. Linen with rolled sleeves, a long apron, an ochre sash |
 | `ombrey_townsperson.glb` | A weigher on the Bonded Quays of Highbalance | Checks cargo against the public scales from first boat to last, in the wind off the harbor. Has refused bribes from two Houses and lost a post for it once. Quilted vest, wide trousers, a pouch of test weights |
-| `ombrey_elder.glb` | A retired factor who came home to Copperline | Called in debts for thirty years. Now argues in public that some of them should be forgiven, and teaches the neighborhood's children to read a contract before they sign it. Long wool coat, soft scarf, felt shoes |
+| `ombrey_elder.glb` | A retired factor who came home to Copperline | Was sent wherever a contract had broken, to find what both sides could still keep, for thirty years. Now argues in public that a guarantee nobody can afford protects nobody, and teaches the neighborhood's children to read a contract before they sign it. Long wool coat, soft scarf, felt shoes |
 
 All Ombrey share one skin color, a little lighter or darker from person to person, and it means nothing more than that. The
 gold on one eyebrow is set when a debt is repaid; most adults have one.
