@@ -23,6 +23,7 @@ from tailor import FRONT, LEG, CROTCH, NECK, SIDE, SLEEVE, UP, Body, Skin, ease,
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PATTERN = os.path.join(HERE, "garment_pattern.npz")
+CROUCH = (.72, 1.05)                                            # how far a thigh is up, from 0 standing to 1 on a chair, where Fold_Crouch begins and where it is whole
 SHEET = {"tunic": 1.44, "trousers": 1.46}                     # meters of cloth across the whole picture
 PLACKET = (FRONT // 2 + 4, FRONT // 2 + 12)                     # columns of the button band: its open edge and its seam
 CUFF, YOKE_F, YOKE_B = 11, 9, 11                                # rows of a cuff, and rows from the shoulder seam to the yoke's seam
@@ -353,7 +354,7 @@ def fit(body, cut, W, base, shapes, t_, moves, faces, A, left, free, k):
         for t, o in ("LR", "RL"):
             w["Fold_Half_" + t], w["Fold_Sit_" + t] = max(0, 1 - abs(2 * s[t] - 1)), np.clip(2 * s[t] - 1, 0, 1.15)
             w["Fold_Step_" + t], w["Fold_Deep_" + t] = np.clip(s[t] - s[o], 0, 1.1), np.clip((s[t] - 1.05) / .45, 0, 1.1)
-        crouch = {t: np.clip((s[t] - 1.05) / .45, 0, 1.1) * np.clip((s[t] - s[o]) / .5, 0, 1) for t, o in ("LR", "RL")}
+        crouch = {t: np.clip((s[t] - CROUCH[0]) / (CROUCH[1] - CROUCH[0]), 0, 1.1) * np.clip((s[t] - s[o]) / .5, 0, 1) for t, o in ("LR", "RL")}
         known.append((M, Skin(skin(under, t_["W"], M), faces), w, crouch))
     on = np.flatnonzero(free > .02)              # only the skirt is worked on: the rest of the tunic is far from the legs
     near, w_, free_ = A[on][:, on], W[on], free[on]
@@ -364,6 +365,15 @@ def fit(body, cut, W, base, shapes, t_, moves, faces, A, left, free, k):
     c = np.linspace(-1, 1, front.shape[1])
     apron[front] = (ease(1, .55, np.abs(c)))[None, :]
     apron = (apron * free)[on]
+    middle = np.zeros(len(W))
+    middle[front] = ease(.62, .25, np.abs(c))[None, :]
+    middle = (middle * free)[on]
+    belted = body.cut.get("belt", True)
+    edge = np.maximum(cut["waist"] - .034 * k, flat[:, 2] + .002)
+
+    def sink(p, d, beside):
+        """What lies on no thigh hangs: it never stands up in front of the belt."""
+        return np.clip(p[:, 2] - edge, 0, .006) * np.maximum(ease(.006, .020, d), ease(.006, .020, beside)) * belted
     for turn in range(6):
         bad, deep = 0, 0
         for M, s_, w, _ in known:
@@ -388,6 +398,8 @@ def fit(body, cut, W, base, shapes, t_, moves, faces, A, left, free, k):
         for n in own:                            # what one pose asked for is shared with the neighbors
             for i in range(3):
                 own[n] += (near @ own[n] - own[n]) * (.35 * np.minimum(1, free_ * 3))[:, None]
+            for i in range(12):                  # between the thighs both sides push against each other: no knot forms there
+                own[n] += (near @ own[n] - own[n]) * (.5 * np.minimum(1, middle * 3))[:, None]
     # a crouch: between the thighs the front sags round instead of ending in a stiff point. Shapes of their own learn this, so nothing changes for who sits or walks
     limit = lambda v, most: v * np.minimum(1, most / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9))
     learned = {t: np.zeros_like(flat) for t in "LR"}
@@ -401,6 +413,9 @@ def fit(body, cut, W, base, shapes, t_, moves, faces, A, left, free, k):
             soft = p.copy()
             for i in range(50):
                 soft += (near @ soft - soft) * (.5 * apron)[:, None]
+                if belted:
+                    d, N, beside = s_.off(soft, True)
+                    soft[:, 2] -= sink(soft, d, beside) * apron
                 if i % 10 == 9:
                     d, N, beside = s_.off(soft, True)
                     soft += N * (np.clip(.006 * k - d, 0, .01) * ease(.03, .012, beside) * (d > -.05) * apron)[:, None]

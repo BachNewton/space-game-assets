@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 800" width="940" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="940" height="800" fill="#050A15"/>
+<g id="quiet">
+<path d="M395 70A150 150 0 1 0 545 290A125 125 0 0 1 395 70z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="470" y="480" font-size="84" font-weight="700" fill="#CEE8FF" text-anchor="middle">Urgent calls only</text>
+</g>
+<g id="wake">
+<path d="M640 250q0 -70 60 -74q60 4 60 74v34l18 28h-156l18 -28zM680 334q20 18 40 0" fill="none" stroke="#265CB0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M130 642a46 46 0 1 0 .1 0" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192.0 688.0L212.0 688.0" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173.8 731.8L188.0 746.0" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130.0 750.0L130.0 770.0" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86.2 731.8L72.0 746.0" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68.0 688.0L48.0 688.0" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86.2 644.2L72.0 630.0" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130.0 626.0L130.0 606.0" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173.8 644.2L188.0 630.0" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270.0 688.0L840.0 688.0" fill="none" stroke="#102854" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="lamp">
+<path d="M270.0 688.0L490.0 688.0" fill="none" stroke="#4A9CFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490.0 654.0L490.0 722.0" fill="none" stroke="#CEE8FF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

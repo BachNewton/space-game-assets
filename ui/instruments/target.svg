@@ -1,14 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
-<path d="M840 100l120 130v340l-60 120h-120l-60 -120v-340z" fill="#102854" stroke="#FF7A59" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M720 360h240M720 530h240" fill="none" stroke="#265CB0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M640 200V580" fill="none" stroke="#FF7A59" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M592 200V580" fill="none" stroke="#FF7A59" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M544 200V580" fill="none" stroke="#FF7A59" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1040 200V580" fill="none" stroke="#FF7A59" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1088 200V580" fill="none" stroke="#FF7A59" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1136 200V580" fill="none" stroke="#FF7A59" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1400 400l-200 190h-560l-210 -96v-188l210 -96h560z" fill="#102854" stroke="#FF7A59" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M940 210v380M640 210v380" fill="none" stroke="#265CB0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="their_shield_port">
+<path d="M420 162H1260" fill="none" stroke="#FF7A59" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460 112H1220" fill="none" stroke="#FF7A59" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500 62H1180" fill="none" stroke="#FF7A59" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="their_shield_starboard">
+<path d="M420 638H1260" fill="none" stroke="#FF7A59" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460 688H1220" fill="none" stroke="#102854" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500 738H1180" fill="none" stroke="#102854" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
 <g id="aim">
-<path d="M730 540h220v28l-56 112h-108l-56 -112z" fill="#FFB85C" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M650 590v-80h80M1030 590v-80h-80M650 650v80h80M1030 650v80h-80" fill="none" stroke="#CEE8FF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M628 222l-186 84v188l186 84z" fill="#FFB85C" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400 290v-100h100M400 510v100h100M680 290v-100h-100M680 510v100h-100" fill="none" stroke="#CEE8FF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>

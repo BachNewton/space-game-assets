@@ -12,7 +12,7 @@
   "build": "standard",
   "split": {"shield": 40, "hull": 38, "beams": 22},
   "beam": {"name": "Threshold beams", "range_m": 5000, "interval_s": 2},
-  "people": {"live": 900, "guests": 620},
+  "people": {"live": 950, "guests": 620},
   "berths": 2,
   "bays": 2,
   "services": ["repair", "fuel", "medical", "refuge", "talks"],

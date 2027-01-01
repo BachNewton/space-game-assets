@@ -1,0 +1,30 @@
+{
+ "about": "Where a waiting piece of lore might fit, in a few words: an idea, and never a story. tools/lore_told.py shows them in stories/lore-waiting.md. Delete an idea that is used or turned down.",
+ "ideas": {
+  "event_nine_thousand:long": "The College's advice cost nine thousand people. Someone asks it for advice again, and asks the player whether to trust it",
+  "lorune_elder:long": "The one who gave that advice. She could be the face of it",
+  "lorune_crew:long": "The page before the page that ended a war: who is told, now that the peace holds?",
+  "lorune:word.velloun": "His confession: how long he has known",
+  "human_planet_6_moon_1_site:secret": "Somebody inside the Assent answers for herself. Go in for her, or keep her safe by silence",
+  "human_planet_3_moon_1_site:secret": "The mine at the treaty line. Two fleets want a name, and the true one may be of their own",
+  "brannoc_elder:long": "An oath keeper who says aloud that some oaths should never have been sworn",
+  "brannoc:word.dragh": "Said by him, or by the young ones who ask",
+  "brannoc_townsperson:long": "Her son won't swear. What she hasn't told the hearth, the player learns first",
+  "brannoc:transporter": "Fits \"Fetched against their will\" in stories/ideas.md",
+  "brannoc_derelict:long": "Fits \"Fetched against their will\": a ship whose people decided not to turn back",
+  "hallin_elder:long": "He chose between two calls. The player meets him before having to choose between two of their own",
+  "hallin:word.hennul": "Trusted to the player by a watch-keeper, after such a choice",
+  "kesh_planet_6_moon_1_site:secret": "An Idrin has read an order too early. What the player does with it, she pays for",
+  "kesh:body": "A few Kesh ask whether fifteen years are an illness. The ship's doctor could find out, and then somebody has to answer",
+  "selvane_elder:long": "The city that was not warned. She may say how many, and not where; the player finds the where",
+  "selvane_derelict:long": "The warning that didn't arrive, and so the where",
+  "marowen_townsperson:long": "Published plans built a raider's boat. Should everything hang in the harbor hall?",
+  "marowen:body": "The same quarrel, about a recipe that was used to breed soldiers",
+  "amarit:word.marrit": "Fits \"The perfect copy\" in stories/ideas.md",
+  "lorune:word.orrene": "Fits \"The perfect copy\" in stories/ideas.md",
+  "ombrey:transporter": "Fits \"The perfect copy\": a beamed vase is no original, and a daughter is",
+  "human:transporter": "Somebody aboard who always takes the shuttlecraft. Seen on the first landing, and asked about much later",
+  "human_officer_b:long": "The drill in the dark, as something that the player takes part in",
+  "human:word.sisu": "Koskinen could say it about the coil, or about herself"
+ }
+}

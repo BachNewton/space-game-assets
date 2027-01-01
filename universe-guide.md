@@ -44,14 +44,14 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 
 **Lighter versions for a distance (LOD)**
 - Anything that appears in numbers, or can be seen from far away, comes with lighter versions made by us: starships, shuttlecraft, stations, civilian
-  ships, torpedoes, satellites, asteroids, debris, people, animals, plants, buildings, cities and worlds. Rooms and what stays inside them need none.
+  ships, torpedoes, satellites, asteroids, debris, people, animals, plants, buildings, cargo containers, mineral deposits, cities and worlds. Rooms and what stays inside them need none.
 - The full model is `<name>.glb`. The lighter ones are files beside it, `<name>_LOD1.glb` and so on, with the same origin, axes and scale:
 
   | Version | Triangles, against the full model | Show it when the thing fills less than | For |
   |---|---|---|---|
   | `LOD1` | about a quarter | 30% of the screen's height | Everything above |
-  | `LOD2` | about 3%, one or two materials, small textures | 8% | Everything above |
-  | `LOD3` | a few flat pictures of it from around | 2% | Crowds, trees, city buildings |
+  | `LOD2` | about 3%, one or two materials (up to four on ships whose paint can be changed), small textures | 8% | Everything above |
+  | `LOD3` | 60 to 150: one simple closed shape with a small texture, or a few thick pieces for an open frame; what is flat is one flat picture | 2% | Crowds, trees, city buildings |
 
 - The switch can't be seen at those sizes: the same outline, colors and brightness, and the same lit windows and engine glow. Detail that is lost in shape goes
   into the normal map. What gives a thing its character goes last.
@@ -59,6 +59,7 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 - Moving parts that change the outline, such as petals, wings and berths, still move in `LOD1`. Markers and collision are only in the full model.
 - Worlds get smaller pictures instead of fewer triangles.
 - Compare each version with the full model side by side at the size where it takes over, before calling the asset done.
+  `tools/lod.py` makes the versions and the pictures, and measures both.
 
 **Shape and gravity**
 - A starship is not an airplane, a boat or a car. Nothing pushes against it in space, so it needs no wings, fins, pointed nose or smooth
@@ -568,17 +569,17 @@ own sake; a face stays believable and free to move when it talks. Individuals di
 | Species | Main sign | Quieter signs | Marking or adornment |
 |---|---|---|---|
 | Human | none: the plain reference face | widest range of builds, skin and hair | none |
-| Marowen | a low padded ridge from the nose bridge back over the crown | wide-set eyes, small ears flat to the head | hair worn only along the ridge, in beads |
-| Oshene | very tall smooth skull, no outer ears, only a shallow slit | tiny nose, small mouth, long neck, no hair | fine rings on the neck, one per ten years |
-| Selvane | long ears swept back and down, close to the head | narrow chin, brows that run on to the temple | a darker patch of skin around one eye, a different shape on everyone |
-| Brannoc | heavy brow shelf, stepped like armor, with no gap in the middle | jaw as wide as the skull, broad nose, small eyes | short parallel lines on the chin, one per oath |
-| Pellin | large round ears that turn toward sound | wide head, big eyes, broad smile | raised pale freckles over nose and cheeks |
-| Ombrey | long flat-sided face with a high square forehead | long straight nose, heavy eyelids, tiny ears | a gold inlay on one eyebrow, for debts repaid |
-| Hallin | thick fur-like hair joining brow, cheeks and jaw | wide flat nose, deep-set eyes, small ears | none; the shape of the fur tells people apart |
-| Stelk | hard plates along cheekbone and jaw, with a seam between | thin straight mouth, narrow eyes, square chin | none; the plates are kept bare and clean |
-| Amarit | three soft folds fanning up from between the brows | long earlobes, pointed chin, full lower lip | dark hands and a dark band across the eyes, natural |
-| Lorune | two smooth low horns that follow the skull backward | long narrow face, large pale eyes, fine nose | fine lines of script along the hairline, added in life |
-| Kesh | two large plates of horn on each side, rising out of the skin and lying back along the skull, the last one where an ear would be | forehead and low broad nose in one level plane, level bar-shaped pupils, a hearing dish for an ear, fine scales, no hair | a batch mark on the neck |
+| Marowen | a rounded ridge, about three fingers wide, from between the brows back over the crown, its foot spreading into the forehead | a broad low head, wide-set level eyes, small ears flat to the head, a little web between the fingers | two-toned skin, slate-blue above; full hair on both sides of the ridge |
+| Oshene | broad low skull in two soft swells with a shallow saddle between them, carried on a very long neck | large wide-set eyes, a long middle of the face, small mouth, no hair, a slit for an ear | small gold pins along the hem of a tall collar, one per ten years |
+| Selvane | long ears swept back and down, close to the head | narrow chin, brows that run on to the temple, level eyes | a darker patch of skin around one eye, a different shape on everyone |
+| Brannoc | the whole skull wide, low and short; one frame of bone under the skin around the eyes and down the nose, without an edge | a straight level-sided nose, firm narrow lips, neck as wide as the head, ash-pale hair | none worn; skin speckled dark with iron |
+| Pellin | two bands of fine moss-green freckles on each side of the face, over the brow to the temple and under the eye to the ear | small fine-boned head that runs back long, narrow straight nose, short upper lip, large pupils with a bright gold ring, narrow ears close to the head | none; the bands differ a little on everyone |
+| Ombrey | a flat-sided head whose forehead and nose are one level plane | open level eyes with a crescent pupil, short nose that hardly rises, tiny high ears, level bands on the sides of head and neck | a fine healed notch in one brow, filled with pale stone dust, for a debt repaid |
+| Hallin | dense flat fur that frames a flat bare face like a hood, from forehead and cheeks to under the jaw | narrow nose with two upright slits that close, pale eyes with a clear inner lid, thin lips, ears hidden | none; the shape of the fur tells people apart |
+| Stelk | bone that comes up through thinning skin along cheekbone and jaw, pale and smooth, without a border | a long hard shaved skull: cheekbones like a shelf under narrow temples, square jaw, level brow over narrow deep eyes, thin straight mouth | none; the bared bone is kept clean |
+| Amarit | three soft folds fanning up from between the brows | long earlobes that run into the jaw, pointed chin | a natural dark band across the eyes, its color again in soft stripes on the forearms |
+| Lorune | a ribbed fan of thin skin on each side, from behind the ear down to the nape, lying back along the neck | long narrow face, large pale eyes, short straight nose | one fine pale line along a rib of the fan for each promise to remember |
+| Kesh | two large plates of horn on each side, rising out of the skin and lying back along the skull, the last one where an ear would be | forehead and low narrow nose in one level plane, level bar-shaped pupils, a hearing dish for an ear, fine scales, no hair | a batch mark on the neck |
 | The Joined | whatever they were born as | same calm expression on all, eyes that move together | a pale lit seam from temple to jaw |
 | Likewise | human, a little too even | fine seams, no pores or moles | soft light under the skin at the wrists |
 
@@ -605,18 +606,20 @@ the clips `Mouth_Talk` and `Blink`. All face colors sit in one small picture, so
 swapping it; `<name>.tones.json` lists the pictures and the matching hand color. Export with `export_apply=False` or the
 morph targets are lost.
 
-**Skin tones.** Crowds and crews must show them. Use at least two tones between your crew member and your three civilians.
+**Skin tones.** Only humans and Likewise have human skin colors. Crowds and crews must show the whole range. Use at least two tones between your crew member and your three civilians.
 
 | Species | Skin |
 |---|---|
 | Human, Likewise | the full natural range, fair to deep |
-| Marowen | amber, clay, umber, sand |
-| Pellin | brick, peach, cocoa, plum |
-| Hallin | dark, slate, russet, pale; fur color varies too |
-| Amarit | gold, bronze, night, pearl; the eye band is always darker than the skin |
-| Brannoc | ochre, sand, umber, iron grey |
+| Marowen | slate-blue above, clay-rose, coral or pale shell below |
+| Pellin | lichen green, grey-green, straw, lichen gold; greener when young |
+| Hallin | slate, blue-grey, russet, pale grey; fur color varies too |
+| Amarit | moss gold, green bronze, petrol green, pearl; the eye band is always darker than the skin |
+| Brannoc | ochre yellow, sulfur sand, rust red, iron grey |
 | Selvane | violet, dusk, teal, ash; the patch around one eye differs on everyone |
-| Oshene, Ombrey, Stelk, Lorune | one color for all, only a little lighter or darker |
+| Lorune | cool pearl grey on everyone, violet where the skin is thin: lids, lips, ears, throat, fan |
+| Ombrey | deep rose-madder on everyone, only lighter or darker, banded at the sides |
+| Oshene, Stelk | one color for all, only a little lighter or darker |
 | Kesh | exactly the same on every one: they are made to a pattern |
 | The Joined | the skin they were born with, any species |
 

@@ -17,6 +17,8 @@ single thing by name, so new content is a new entry.
 | `balance.json`, `balance.md` | The few numbers from which ships and weapons follow, and why |
 | `versions.json` | The version, what changed in it, and the retired ids |
 | `duels.py` | Simple fights that test the balance |
+| `performance.json` | What the face does for each expression and each sound, and how far eyes and head turn. `catalog.json` holds it under `performance` |
+| `examples/<kind>/<id>.json` | How something is written, checked like an entry. Never in `catalog.json` |
 
 ## An entry in `catalog.json`
 
@@ -91,9 +93,9 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | Kind | What it is |
 |---|---|
 | `fact` | One thing that the story remembers: yes or no, a number, or one of several words. A saved game stores its value, under its id |
-| `character` | Somebody with a name: their role, where they usually are, whose model they use (`stand_in` says that it is only borrowed), and how much they trust the player at the start, 0 to 100 |
+| `character` | Somebody with a name: their role, where they usually are, whose model they use (`stand_in` says that it is only borrowed), how much they trust the player at the start, 0 to 100, and how they spend their `day` |
 | `dialogue` | Nodes that lead to each other, starting with `first`. A node has a speaker and a line, and then `next`, or `answers` for the player, or neither: then it ends |
-| `scene` | Acts on a timeline, in seconds, seen through the player's own eyes. It never asks the player to be quick, and never decides anything for them |
+| `scene` | Acts in order, seen through the player's own eyes. It never asks the player to be quick, and never decides anything for them |
 | `quest` | Steps. A step is done when its `done_when` is true. Then comes `next`, the first of its `branches` that is true, or an ending (`ends`) |
 
 **Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `has`, `quest` (with `is`), `did` (with `to`, and `at_least` or `at_most`), `supply` (with `in` and `is`) or `trade_with` (with `is`).
@@ -138,6 +140,74 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 - An answer whose `needs` isn't met isn't shown. `means` tells the player roughly what they would be doing.
 - **Text:** every line has an id of its own in `catalog/text/en.json`, such as `<dialogue>.<node>.answer_2`, with its speaker and whether it is spoken. A translation is a copy with the same ids. Recordings get the same ids as names.
 - `draft: true` means that the words aren't accepted yet. Build with them, but don't record or translate them.
+
+### Directing people
+
+What people do while they talk, listen, wait and live. The words stand in `line`; how they are played stands beside them and can be replaced without touching a word. How to direct well is in `story-guide.md`, and how an engine plays it in `building-a-game.md`,
+"Making people speak and move". A whole conversation with its scene and its people is in `examples/`.
+
+    "why": {
+     "who": "example_captain",
+     "line": "I've read your file. It tells me what you have done. It doesn't tell me why you asked for this ship.",
+     "intent": "She needs to know whom she will be leaning on. She asks as if it were a gap in the paperwork.",
+     "performance": [{"on": "It doesn't tell me", "mark": "ask", "gesture": "Idle"}],
+     "waiting": [{"look": "player"}],
+     "answers": [...]
+    }
+
+- **`intent`**: what the speaker wants and what they keep back. It is for whoever directs and voices the line, and never reaches the game. A line with a `performance` must have one.
+- **`performance`** is a list of cues. **A cue is one thing that one person does.** `who` is left out for the speaker; a listener's reaction is a cue with their `who`.
+
+| Cue | What it does, and how long it lasts |
+|---|---|
+| `face` | An expression from `performance.json`, as `strength`: `hint` (the usual), `clear` or `full`. Until their next `face`, or the end of the node |
+| `gesture` | A clip for the upper body. Once; a looping one until their next gesture or the end of the line. `Idle` keeps the hands still |
+| `look` | At `player`, somebody who is there, a marker of the room, or `away`, `up`, `down`. Until their next `look`, or the end of the node |
+| `turn_to`, `walk_to`, `sit`, `lie`, `stand`, `use` | Where they are and what they work at. It stays so until something else moves them |
+| `hold`, `hand_over` with `to`, `put_down` | A thing from the catalog in their hand, given away, or laid down |
+| `pause`, `voice` | Silence (`breath`, `beat`, `long`), and the tone from here to the end of the line |
+
+- **When:** together with the line, if nothing is said. `"when": "before"`: the line waits for it. `"when": "after"`: once the last word is spoken. Several `before` or `after` come one after another, as they stand in the list. **No cue knows how long a line is.**
+- **On a word:** `on` copies the words with which it begins, and `mark` names that place. The script checks that they stand in the line exactly once, and writes the line with its marks into `marked`: `[ask]It doesn't tell me why…`, in `catalog.json` and `text/en.json`.
+  A translation has its own `marked`, with the same marks where the same thoughts are, and the script compares them. Nobody speaks or shows what stands in the brackets.
+- **`waiting`**, beside `answers`: what people do once each while the player thinks. Then the default goes on, except that a last `look` stays until the answer. `meanwhile` is for a battle around a decision, and comes again and again.
+- **`setting`** of a dialogue: where people are when it begins. **`if_left`**: what they do if the player walks away in the middle.
+- **A scene** is a list of acts. Each begins when the one before it is done, `with` another, or `after` another; `wait_s` is quiet before it. `say` is done when the voice is, `cue` when the person has arrived or finished (a look, a face and a looping gesture count as done at once).
+  Only fades, effects and looping gestures may have seconds (`for_s`).
+
+**The default.** Most lines need no cue. Without one:
+
+- The speaker looks at whoever they talk to, lets go for a moment while thinking and comes back. They play `Talk`, or `Talk_Firm` when the voice is `firm`, with the larger movements on stressed words. Somebody who sits, carries or works keeps doing so.
+- Listeners look at the speaker, play `Listen` if they have it and `Idle` if not, and now and then look at each other or at the one who was asked. Whoever is at work (`use`) listens with their eyes on it.
+- Everybody blinks, breathes, shifts their weight and glances about at uneven moments.
+- While the player thinks, whoever asked looks at them, then lets them be: at the room, at their work, and back. Nobody repeats the question, taps a foot or sighs.
+- If the player walks away, people look after them once and go back to what they were doing. When the player returns, the one who asked looks up and the answers are open again. A line that wasn't heard to its end is said again from its beginning.
+- **Each species does this in its own measure.** `performance.manner` in `catalog.json` has two numbers for each: `life` for how often they blink, glance and shift, `gesture` for how large and how frequent their gestures are, both against a human's 1. They come from the table in
+  `universe-guide.md`, section 10. A species without a row moves like a human. It is a measure for a people, and a person may break it with a cue.
+
+**A day.** `day` of a character says where they are and what they do when no story needs them. The first that fits counts.
+
+- `watch` is `day` (from 08:00), `evening` (from 16:00) or `night` (from 00:00), and `when` is a condition, so a life can follow the state of the world: an empty ward, a promise that was broken. For each watch the last one has no `when`.
+- The hour of the ship moves only through `pass_hours`, so nobody walks out on a player who lingers. `cues` are played in changing order, with long uneven pauses and without an end; `about` says what somebody sees who stays and watches, and stays out of the game.
+- It is part of the character because one person has one day. Nothing in it starts a story: what does is a dialogue or scene with `starts_when`.
+
+### Lore and its way to the player
+
+All lore reaches the player one day (`story-guide.md`, "No lore without a way to the player"). Nobody flags what doesn't yet: the script counts it, and lists it in `stories/lore-waiting.md`, by people and place.
+
+**Whoever tells a piece says so, in the entry that tells it.** Nothing is written beside the lore itself:
+
+    "tells": [{"lore": "hallin:word.hennul", "at": "the_list", "how": "She says the word once and turns the list over. From then on the player has been trusted with it."}]
+
+- `lore` is the address of the piece: the id, a colon, and what it is, such as `brannoc:fears`, `kesh_planet_2:history.91`, `human_officer_b:long`. The list shows them, and `python tools/lore_told.py brannoc oath` prints the full text of every waiting piece that holds the word.
+- `at` is the place where it happens: a node of a dialogue, the `id` of a spoken act, a step of a quest, `day_1` of a character, or a marker of a room, ship, place or thing that has a model. So something that is only read on a screen is told by the room where that screen hangs.
+- `how` says what the player sees, hears or does there, and what it changes for them.
+- **The script checks** that the piece and the place exist, that a name or word is really spoken there, and that no text about a thing counts as its own way to the player. Whether it is felt, only a reader can judge. While the telling entry is a `draft` or isn't `ready`, the piece counts as told in a draft.
+- **What counts as lore:** of a people everything in `values` but its colors, money and numbers, with each name and each untranslated word a piece of its own; of a world each line of history, `people`, `geology`, `name_origin` and names; every `secret`; and `long` of events, persons, characters,
+  capitals, stations, derelicts, ships, rooms, goods, clothes, tools, containers and the like, because it says how people live.
+- **What doesn't:** numbers; `short` and `look`; `long` of worlds, places, effects, debris, asteroids, nebulae and anomalies, which says what one sees there; `scan`, which the player hears by scanning; `hail`, which is spoken already.
+- **Crew profiles** stay where they are. Each heading of a `crew-profile.md` is a piece, as `long-winter/crew-profile.md:life_aboard`, except those that hold measures, the bridge and other rooms. Renaming a heading changes its address.
+- A first idea for a waiting piece goes into `stories/lore-ideas.json`, in a few words.
 
 ## Flight
 
@@ -191,6 +261,8 @@ only repeated words, so read the secret yourself too.
 For stories (`tools/story_check.py`): conversations that nobody can leave, parts that nobody can reach, a choice where every answer may be closed, steps and optional tasks that can't be finished with what the player can do by then, endings
 nobody reaches, two things starting at once, rooms, markers, clips and people that don't exist, and facts that nothing ever asks for.
 It checks logic and never the writing.
+
+For directing (`tools/performance.py`): clips that a person's model lacks, markers that a room lacks, cues for people who aren't there, words that the line doesn't hold, marks that a translation lacks, a performance without an intent, scenes that guess at seconds, and a day with a watch that nothing fits.
 
 It remembers what it measured in `.cache.json`, so only changed models are read again. A model that is missing or half written keeps its last
 measurements. `--check` writes nothing. `--show <id>` prints one finished entry.

@@ -34,6 +34,9 @@
   "notes": {
    "$ref": "story.json#/$defs/notes"
   },
+  "tells": {
+   "$ref": "common.json#/$defs/tells"
+  },
   "values": {
    "type": "object",
    "properties": {
@@ -74,6 +77,66 @@
      "minLength": 20,
      "maxLength": 240,
      "description": "How they talk, for writers, actors and translators"
+    },
+    "habit": {
+     "type": "string",
+     "minLength": 20,
+     "maxLength": 240,
+     "description": "One thing that their body does, when, and what it covers. For whoever directs them. Never in catalog.json"
+    },
+    "day": {
+     "type": "array",
+     "minItems": 1,
+     "description": "Where they are and what they do when no story needs them. The first that fits counts. Left out: they are in room",
+     "items": {
+      "type": "object",
+      "properties": {
+       "watch": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "$ref": "story.json#/$defs/watch"
+        },
+        "description": "Left out: any watch"
+       },
+       "when": {
+        "$ref": "story.json#/$defs/condition",
+        "description": "A state of the world or the story. Left out: always"
+       },
+       "room": {
+        "type": "string",
+        "pattern": "^(Room|Hallway|Lift|Ladder)_[A-Za-z0-9_]+$",
+        "description": "Id of a room in the floor plan of their place"
+       },
+       "about": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 200,
+        "description": "What a player sees who stays and watches. For whoever builds and directs it"
+       },
+       "with": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "$ref": "common.json#/$defs/id"
+        },
+        "description": "Who should be there as well"
+       },
+       "cues": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "$ref": "story.json#/$defs/cue"
+        },
+        "description": "In changing order, with long uneven pauses and without an end"
+       }
+      },
+      "required": [
+       "room",
+       "about"
+      ],
+      "additionalProperties": false
+     }
     }
    },
    "required": [

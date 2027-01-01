@@ -1,5 +1,7 @@
 """python tools/run_blender.py tools/windows.py <ship folder> ... : how big a ship's windows are, and what is in front of and behind them.
 
+A station, or any model that isn't in a folder of its own name: give its floor plan and its file, as in open_door=common-resolve/open_door.glb.
+
 Takes every separate pane of window glass or cabin light on the outside of the hull. Reports sizes, panes larger than a person could carry, panes that look
 onto the ship itself within 6 m, and panes with a room or hallway of the floor plan within 4 m behind them. Cabins that the floor plan
 leaves out also have windows, so the last number is a hint and not a fault.
@@ -12,8 +14,9 @@ from mathutils.bvhtree import BVHTree
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PANE = re.compile(r"window|cabin|lit pane|warm light|glass", re.I)
 for ship in sys.argv[sys.argv.index("--") + 1:]:
+    ship, _, model = ship.partition("=")
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(ROOT, ship, ship.replace("-", "_") + ".glb"))
+    bpy.ops.import_scene.gltf(filepath=os.path.join(ROOT, model or os.path.join(ship, ship.replace("-", "_") + ".glb")))
     V, F, panes, mats = [], [], [], Counter()
     for o in bpy.context.scene.objects:
         if o.type != "MESH" or re.match(r"Collision|Trigger|Icosphere|LOD|BayField|Shield", o.name): continue

@@ -241,8 +241,27 @@ For both:
 - **Purpose first.** Before a piece of lore is written down, say what it does for a story: it makes a choice harder, explains what somebody wants, hides something, or shows two people the same thing differently.
 - **Then its way to the player:** a quest, a conversation, something a person does, a place, an object, a sign, a name that somebody explains. Not an entry to look up: the game has no encyclopedia.
 - **Lore that has no way yet stays, flagged as not yet serving the story.** The flag is a promise: it gets its quest, conversation, place or object one day. Whoever plans a story looks through the flagged pieces first, before inventing anything new.
+- **Where the flagged pieces are:** `stories/lore-waiting.md`. The catalog lists them by itself, and a piece leaves the list when an entry names it under `tells` (`catalog/README.md`, "Lore and its way to the player").
 - **Told means felt.** A player who was there could say what it changed. A line that a character only recites is still a textbook.
 - Measures of bodies and machines (mass, gravity, air, speeds) are data for the engine, not lore.
+
+## Directing people
+
+**Kyle and Claude write the words together. Claude then directs them:** face, voice, hands, looks and steps, from its reading of the scene and of what each person wants. The format is in `catalog/README.md`, "Directing people". A performance can be replaced at any time, and the words stay.
+
+- **Read before you direct.** For every line write down the `intent`: what they want from the other one, and what they keep back. If you can't, the line isn't understood yet, or isn't finished.
+- **Play what they want, and never the words.** "I'm fine" needs no sad face. Somebody who wants to be left alone looks at their work.
+- **The face answers before the mouth.** What the other one said arrives first, in the eyes, then comes the reply. It is the one moment in which nobody controls themself.
+- **Less.** One cue for a line is much, and none is often right. Show a feeling at the strength of a `hint`; `full` belongs in few scenes of the whole game. If the words say it already, the face doesn't.
+- **Silence is a performance.** A pause has a reason: somebody decides, or doesn't say something. It is the most expensive cue there is.
+- **Looking away says as much as looking.** People look away to think, to lie, to spare somebody, and come back to see how it landed.
+- **Listeners are in the scene.** Of all who listen, at most one reacts to a line, and it is the one whom it concerns.
+- **Hands have work.** Somebody who mends, pours or folds while talking tells more than one who stands and gestures. When the hands stop, the line matters.
+- **A habit for each person,** written in their `habit`: one thing that the body does, and what it covers. Use it seldom, and once where it is missing.
+- **A culture shapes the gesture, and a person breaks the pattern.** How large and how lively comes from the default, so never direct "like a Brannoc". Direct this one, today. A gesture from Earth may mean nothing to them, or something else.
+- **Waiting isn't pressure.** While the player thinks, people go on living: one glance, and back to what they were doing. Nobody looks impatient unless that is who they are, and then only once.
+- **The way out is part of it.** The player can leave in any line. What people do then follows from what they wanted.
+- **Then cut.** Read the scene again as the actor: would I be embarrassed to do this? Take that cue out, and see whether anything is missing.
 
 ## When something was noted
 

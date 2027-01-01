@@ -40,6 +40,9 @@
   "scan": {
    "$ref": "common.json#/$defs/scan"
   },
+  "tells": {
+   "$ref": "common.json#/$defs/tells"
+  },
   "values": {
    "type": "object",
    "properties": {

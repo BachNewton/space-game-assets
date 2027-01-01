@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 800" width="960" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="960" height="800" fill="#050A15"/>
+<g id="dock">
+<rect x="40" y="40" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(140 100) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M3 3V21M3 12H8"/><path d="M21 5H15V19H21"/></g><g fill="currentColor"><path d="M8 7.5L13 12L8 16.5z"/></g></g>
+</g>
+<g id="course">
+<rect x="490" y="40" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(590 100) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M7 17.5L10 14.5M12 12.5L15 9.5"/></g><g fill="currentColor"><circle cx="4.5" cy="19.5" r="2.5"/><path d="M14.5 3.5H20.5V9.5z"/></g></g>
+</g>
+<g id="jump">
+<rect x="40" y="410" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(140 470) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M3 6H10M3 12H13M3 18H10"/></g><g fill="currentColor"><path d="M13 3.5L22 12L13 20.5L15.5 12z"/></g></g>
+</g>
+<g id="hold">
+<rect x="490" y="410" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(590 470) scale(9.583)"><g fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></g></g>
+</g>
+</svg>

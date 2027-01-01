@@ -1,13 +1,13 @@
 """Builds the bridge of the Common Resolve as a walkable room, true to scale.
 
-Run through the queue:  python ..\\tools\\run_blender.py build_bridge.py [draft] [views=12,13] [norender]
+Run through the queue:  python ..\\tools\\run_blender.py build_bridge.py [draft] [views=12,13] [norender] [power_loss]
 
 Seven stations (crew-profile.md): command two steps up in the middle, helm and operations low and to either
 side of the view ahead, and sciences, communications, tactical and engineering turned inwards, so the crew see each other.
 Visitors stand behind the rail. Nine tall windows sweep round the front inside the crown that build_ship.py puts over the room.
 Origin on the floor in the middle of the room, forward along -Y, metres. Ship position: see SHIP_AT below.
-What the surfaces are made of comes from tools/materials.py, and what the screens show from console_pictures.py.
-Writes common_resolve_bridge.blend, common_resolve_bridge.glb and renders 12 to 14.
+What the surfaces are made of comes from tools/materials.py, and what the screens show from console_pictures.py. Each pane of glass is a part of its own: tools/glass.py.
+Writes common_resolve_bridge.blend, common_resolve_bridge.glb and renders 12 to 14. With power_loss it takes only the picture of the bridge without power.
 """
 import math
 import os
@@ -29,9 +29,10 @@ OFFICERS = os.path.join(HERE, "crew")
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import materials
 import duty_kit
+import glass
 import room_lamps
 import solid_room
-from console_pictures import RECTS, SIZE
+from console_pictures import INSTRUMENTS, RECTS, SHAPE, SHOWS, SIZE
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 DRAFT = "draft" in ARGS
 ONLY = next((a[6:].split(",") for a in ARGS if a.startswith("views=")), None)
@@ -622,12 +623,14 @@ DISPLAY = None
 
 
 def displays(glow=1.5):
-    """One material for every screen: dark glass over the pictures of console_pictures.py."""
+    """One material for every screen: black glass over the pictures of console_pictures.py. Only what it shows is light: with any color of its
+    own, the glass turns milky under the work lights."""
     global DISPLAY
-    sheet, source = os.path.join(HERE, "console_pictures.jpg"), os.path.join(HERE, "console_pictures.py")
-    if not os.path.exists(sheet) or os.path.getmtime(sheet) < os.path.getmtime(source):
-        subprocess.run(["python", source], check=True)
-    DISPLAY = extra("Displays", (.006, .008, .012), 0, .16, glow=glow)
+    sheet, source = os.path.join(OUT, "console_pictures.jpg"), os.path.join(HERE, "console_pictures.py")
+    made_of = [source] + [q for q in (os.path.join(INSTRUMENTS, v + ".png") for v in SHOWS.values()) if os.path.exists(q)]
+    if not os.path.exists(sheet) or os.path.getmtime(sheet) < max(os.path.getmtime(q) for q in made_of):
+        subprocess.run(["python", source, sheet], check=True)
+    DISPLAY = extra("Displays", (0, 0, 0), 0, .16, glow=glow)
     nt = MATS[DISPLAY].node_tree
     tex, b = nt.nodes.new("ShaderNodeTexImage"), nt.nodes["Principled BSDF"]
     tex.image = bpy.data.images.load(sheet)
@@ -637,6 +640,15 @@ def displays(glow=1.5):
 def picture_uv(k, u, v):
     x, y, w, h = RECTS[k]
     return (x + 3 + (w - 6) * u) / SIZE, 1 - (y + h - 3 - (h - 6) * v) / SIZE
+
+
+FULL = (0, 0, 1, 1)
+
+
+def fitting(k, w, h):
+    """The part of picture k that a pane of this size shows, so that circles stay round: a narrow pane loses the empty ends."""
+    lost = max(0, 1 - w / h / SHAPE[k]) / 2
+    return lost, 0, 1 - lost, 1
 
 
 def ring_of(at, u0, u1, v0, v1, grow, lift, r, n=9, m=10):
@@ -651,9 +663,10 @@ def ring_of(at, u0, u1, v0, v1, grow, lift, r, n=9, m=10):
     return [at(u, v, lift) for u, v in out]
 
 
-def framed(bm, at, w, h, k=None, r=.008, rim=.009, high=.007, mat=None, bend=11, crop=(0, 0, 1, 1), fill=None):
+def framed(bm, at, w, h, k=None, r=.008, rim=.009, high=.007, mat=None, bend=11, crop=None, fill=None):
     """A screen set in its frame: a rounded metal rim stands around glass that lies a little lower. at(u, v, lift) gives points, u 0 to w to
     the viewer's right, v 0 to h upward. crop shows part of picture k; without k it is a plate of material `fill`."""
+    crop = crop or (fitting(k, w, h) if k is not None else FULL)
     rows = [ring_of(at, 0, w, 0, h, g, l, r, m=bend) for g, l in ((-.0005, .0005), (.0005, high - .0015), (.002, high), (rim - .002, high), (rim, high - .002), (rim + .0005, -.006))]
     loft(bm, rows, SHADE if mat is None else mat, cap=False)
     lay = bm.loops.layers.uv.verify()
@@ -1357,22 +1370,77 @@ def throttle(bm, m):
         sweep(bm, bar, lambda t: .0118 * (1 - abs(2 * t - 1) ** 5 * .35), EDGE, 28)
 
 
+def breakers(bm, m):
+    """Operations: who in the ship has power. Six large switches, each with its light."""
+    for i in range(6):
+        rocker(bm, m @ Matrix.Translation(((i % 3 - 1) * .078, (.5 - i // 3) * .086, 0)) @ Matrix.Scale(1.9, 4), i != 4)
+
+
+def ball_control(bm, m):
+    """Sciences: a ball under the palm that turns the world on the glass, and a button for either thumb."""
+    revolve(bm, [(.060, -.001), (.060, .004), (.056, .007), (.046, .007), (.0445, .003)], SHADE, m, 72, closed=False)
+    revolve(bm, [(.0435 * math.cos(q), -.012 + .0435 * math.sin(q)) for q in np.linspace(.3, math.pi / 2, 18)], EDGE, m, 72, closed=False)
+    for x in (-.100, .100):
+        button(bm, m @ Matrix.Translation((x, -.012, 0)), .014, PALE)
+
+
+def dial(bm, m):
+    """Communications: one large wheel for finding a faint voice, and a small one for how wide to listen."""
+    for k in range(25):
+        q = math.radians(-135 + 270 * k / 24)
+        box(bm, m @ Matrix.Translation((-.045 + .060 * math.sin(q), .060 * math.cos(q), .0006)) @ Matrix.Rotation(-q, 4, "Z"), (.0016, .011 if k % 6 == 0 else .006, .0012), PALE)
+    knob(bm, m @ Matrix.Translation((-.045, 0, 0)) @ Matrix.Rotation(-.5, 4, "Z"), .036, .026)
+    knob(bm, m @ Matrix.Translation((.085, -.020, 0)) @ Matrix.Rotation(.4, 4, "Z"), .019, .020)
+
+
+def guarded(bm, m):
+    """Tactical: two switches that nobody can touch by mistake. Each lies under a cover that has to be lifted by its red lip."""
+    for x in (-.060, .060):
+        o = m @ Matrix.Translation((x, 0, 0))
+        box(bm, o @ Matrix.Translation((0, 0, .002)), (.074, .122, .004), SHADE, .002)
+        rocker(bm, o @ Matrix.Translation((0, -.004, .004)) @ Matrix.Scale(1.7, 4), False)
+        for s in (-1, 1):
+            box(bm, o @ Matrix.Translation((s * .0265, .002, .0165)), (.005, .094, .025), DARK, .0015)
+        box(bm, o @ Matrix.Translation((0, .012, .0305)), (.058, .074, .004), DARK, .0015)
+        box(bm, o @ Matrix.Translation((0, -.0275, .0335)) @ Matrix.Rotation(.5, 4, "X"), (.030, .016, .004), RED, .0015)
+        sweep(bm, [o @ Vector((dx, .052, .024)) for dx in (-.033, .033)], .0042, BRONZE, 16)
+
+
+CONTROLS = bmesh.new()
+HAND = dict(stick=(.36, .36, stick), throttle=(.64, .36, throttle), breakers=(.5, .5, breakers), ball=(.5, .46, ball_control), dial=(.5, .5, dial), guarded=(.5, .5, guarded), levers=(.5, .46, throttle))
+
+
+def part_of(at, u, v):
+    return lambda a, b, up=0: at(u + a, v + b, up)
+
+
 def dress(bm, K, R, face, spots, lift=0.0, squeeze=1.0):
-    """spots: (angle, half its width in degrees, picture on the slope, what lies on the flat part: a picture, "stick" or "throttle")."""
+    """spots: (angle, half its width in degrees, picture on the slope, what lies on the flat part). On the flat: a number for four keys, with the
+    desk's sliders beside them when it stands in a tuple; a name from HAND for something to take hold of; None for a free place to write or to rest a hand."""
     for a, half, top, flat in spots:
         w, h, at = top_at(K, R, face, a - half, a + half, .352, .8013, .583, .9724, lift, squeeze)
         framed(bm, at, w, h, top)
         w, h, at = top_at(K, R, face, a - half * .86, a + half * .86, .086, .7543, .282, .7641, lift, squeeze)
-        if isinstance(flat, int):
-            framed(bm, at, w, h, flat)
-        else:                                    # a sunk plate carries the hand control
+        if flat is None:
+            framed(bm, at, w, h, fill=EDGE, r=.02)
+        elif isinstance(flat, (int, tuple)):
+            keys, more = (flat, ()) if isinstance(flat, int) else (flat[0], flat[1:])
+            wide = [h * SHAPE[k] for k in (keys, *more)]
+            gap = .027
+            u = (w - sum(wide) - gap * len(more)) / 2
+            for k, wk in zip((keys, *more), wide):
+                framed(bm, part_of(at, u, 0), wk, h, k)
+                u += wk + gap
+        else:                                    # a sunk plate carries the hand control. The pilot's lie on the side and edge nearest to the body, so that short arms reach them too
             framed(bm, at, w, h, fill=DARK, r=.02)
-            (stick if flat == "stick" else throttle)(HANDS, spot(at, w * .5, h * .46, .0015))
-            for x in (.10, .90):
+            x_, y_, make = HAND[flat]
+            pilot = flat in ("stick", "throttle")
+            make(HANDS if pilot else CONTROLS, spot(at, w * x_, h * y_, .0015))
+            for x in (.05, .95) if not pilot else (.10, .90):
                 for y in (.14, .86):
                     fastener(bm, spot(at, w * x, h * y, .0015), .0045)
-            for k in range(3):
-                button(bm, spot(at, w * (.80 if flat == "throttle" else .20), h * (.32 + .18 * k), .0015), .006, (LIT, PALE, PALE)[k])
+            for k in range(3 if pilot else 0):
+                button(bm, spot(at, w * (.20 if flat == "throttle" else .80), h * (.32 + .18 * k), .0015), .006, (LIT, PALE, PALE)[k])
     for (a, ha, *_), (b, hb, *_) in zip(spots, spots[1:]):       # between two screens: switches on the slope, turning controls on the flat
         w, h, at = top_at(K, R, face, a + ha, b - hb, .352, .8013, .583, .9724, lift, squeeze)
         for k in range(6):
@@ -1396,19 +1464,20 @@ def station(name, seat_at, face, screens, lift=0.0, gap=.31, R=.66, sweep_=50):
 
 
 HELM, HANDS = Vector((-2.40, -3.35, 0)), bmesh.new()
-station("Helm", HELM[:2], -90, [(-33, 14.4, 13, "stick"), (0, 14.4, 9, 15), (33, 14.4, 10, "throttle")])
+station("Helm", HELM[:2], -90, [(-33, 14.4, 13, "stick"), (0, 14.4, 9, (14, 24)), (33, 14.4, 10, "throttle")], gap=.29)
 finish(HANDS, "HelmControls")
-station("Operations", (-HELM.x, HELM.y), -90, [(-33, 14.4, 11, 14), (0, 14.4, 3, 15), (33, 14.4, 1, 14)])
+station("Operations", (-HELM.x, HELM.y), -90, [(-33, 14.4, 11, "breakers"), (0, 14.4, 3, (15, 24)), (33, 14.4, 1, None)], gap=.29)
 SIDE = [(4.75, -2.05, 214), (4.95, .95, 200)]
-station("Sciences", SIDE[0][:2], SIDE[0][2], [(-33, 14.4, 8, 14), (0, 14.4, 7, 15), (33, 14.4, 10, 14)])
-station("Communications", SIDE[1][:2], SIDE[1][2], [(-33, 14.4, 11, 14), (0, 14.4, 6, 15), (33, 14.4, 2, 14)])
-station("Tactical", (-SIDE[0][0], SIDE[0][1]), 180 - SIDE[0][2], [(-33, 14.4, 12, 14), (0, 14.4, 4, 15), (33, 14.4, 16, 14)])
-station("Engineering", (-SIDE[1][0], SIDE[1][1]), 180 - SIDE[1][2], [(-33, 14.4, 2, 14), (0, 14.4, 5, 15), (33, 14.4, 1, 14)], lift=.30, gap=.27)
+station("Sciences", SIDE[0][:2], SIDE[0][2], [(-33, 14.4, 8, "ball"), (0, 14.4, 7, (18, 24)), (33, 14.4, 6, None)])
+station("Communications", SIDE[1][:2], SIDE[1][2], [(-33, 14.4, 11, "dial"), (0, 14.4, 6, (19, 24)), (33, 14.4, 2, None)])
+station("Tactical", (-SIDE[0][0], SIDE[0][1]), 180 - SIDE[0][2], [(-33, 14.4, 12, "guarded"), (0, 14.4, 4, (20, 24)), (33, 14.4, 16, None)])
+station("Engineering", (-SIDE[1][0], SIDE[1][1]), 180 - SIDE[1][2], [(-33, 14.4, 3, "levers"), (0, 14.4, 5, (21, 24)), (33, 14.4, 1, None)], lift=.30, gap=.27)
+finish(CONTROLS, "DeskControls")
 bm = bmesh.new()                                 # command: two small wings, nothing between the seat and the crew
 for s in (1, -1):
     face = -90 + s * 62
     desk(bm, (0, CMD.y + .02, CMD.z), .47, face, -17, 17, squeeze=.62, n=17, sectors=1)
-    dress(bm, (0, CMD.y + .02, CMD.z), .47, face, [(0, 13.5, 1 if s > 0 else 4, 14)], squeeze=.62)
+    dress(bm, (0, CMD.y + .02, CMD.z), .47, face, [(0, 13.5, *((1, (22, 24)) if s > 0 else (4, 23)))], squeeze=.62)
     duty_kit.armour(bm, (0, CMD.y + .02, CMD.z), .47, face, -17, 17, squeeze=.62, thick=.030)
 finish(bm, "Console_Command")
 bm = bmesh.new()                                 # battery lamps on the outside of the wings, which show the floor round the middle of the room
@@ -1544,7 +1613,7 @@ for n, (key, label) in enumerate(ORDER, 1):
         instance(chair, f"Chair_{n:02d}_{label}", parent=hold)
     e = empty(f"Seat_{n:02d}", p, (math.cos(math.radians(face)), math.sin(math.radians(face)), 0))
     a0 = math.radians(face + 90)
-    turn = math.radians(-75 if p.x > .1 else 75)
+    turn = math.radians(70 if key in ("Helm", "Operations") else 75) * (-1 if p.x > .1 else 1)      # where the desk is nearer, the arm rest would touch it beyond 70
     clip(f"Seat_{n:02d}_Turn", hold, "rotation_euler", [(1, (0, 0, a0)), (30, (0, 0, a0 + turn))])
     c = p + Vector((0, 0, .5))
     solid(f"Collision_Chair_{n:02d}", (0, .1, .7), (.52, .6, 1.4), hold)
@@ -1553,6 +1622,8 @@ empty("Stand_01", p, (math.cos(math.radians(face)), math.sin(math.radians(face))
 
 for n, s in ((2, 1), (3, -1)):                   # two places to stand at the glass and simply look
     empty(f"Stand_{n:02d}", (s * 4.15, -3.95, 0), (s * .42, -.91, 0))
+
+empty("Stand_04", (T.x, T.y + .90, 0), (0, -1, 0))      # at the plot table, where its chart reads the right way up
 
 # ================================================================ rail, emergency lockers, jump seats, wall displays
 bm = bmesh.new()
@@ -1629,7 +1700,7 @@ for s in (1, -1):                                # door panels, both sides: touc
     m = wall_frame(.42, v_rear(s * 1.24), .03)
     box(bm, m, (.205, .345, .04), PALE)
     soften(bm, .008, 3)
-    framed(bm, flat_at(m @ Matrix.Translation((-.080, -.085, .0216))), .160, .230, 14, crop=(.01, .01, .335, .99), rim=.006, high=.005)
+    framed(bm, flat_at(m @ Matrix.Translation((-.080, -.085, .0216))), .160, .230, 17, rim=.006, high=.005)
     button(bm, m @ Matrix.Translation((0, -.130, .0195)), .017, LIT)
     for x in (-.075, .075):
         fastener(bm, m @ Matrix.Translation((x, -.130, .020)), .005)
@@ -1695,6 +1766,7 @@ for s in (1, -1):
 hidden(solid("Trigger_01", (0, REAR - .2, STEP + 1.1), (1.8, 2.0, 2.2)))
 tidy(root)
 solid_room.close(root, also=[(0, REAR + 1.6, STEP + 1.5)])
+glass.part(root, {**{"Console_" + k: k for k in STATIONS}, "PlotTable": "PlotTable!", "WallFittings": lambda shows: "Door" if shows == "door" else "Wall"}, glass.on_sheet(RECTS, SIZE, SHOWS))
 lamps, LAMP = room_lamps.Lamps(root), "Cabin light"
 aims = [STATIONS[k][0] + Z * .85 - Vector((math.cos(math.radians(STATIONS[k][1])), math.sin(math.radians(STATIONS[k][1])), 0)) * -.25 for k in STATIONS if k != "Command"]
 aims += [Vector((s * 2.6, 4.75, 1.0)) for s in (1, -1)] + [Vector((0, 4.6, .9)), Vector((0, CMD.y - .1, .9)), Vector((0, 1.65, .8))]
@@ -1710,9 +1782,9 @@ lamps.add("Cove", room_lamps.round_(room_lamps.glowing("Walls", "Signal light")[
 lamps.add("Spot", [p for p in room_lamps.glowing("CeilingFittings", LAMP) if p.area > .005], 18 * 265, shape="disc", toward=nearest, cone=56)
 for key in list(STATIONS):
     p, face = STATIONS[key]
-    screens = room_lamps.joined(room_lamps.glowing("Console_" + key, "Displays"))
-    lamps.add("Screens", screens, 6, color=(.50, .70, 1), shape="panel", power_loss="dim", sizes=(.25, 1.2 if key != "Command" else .5), toward=p + Z * 1.2 - Vector(screens.middle))
-lamps.add("PlotTable", room_lamps.glowing("PlotTable", "Displays"), 5, color=(.50, .70, 1), shape="disc", power_loss="dim", toward=Z)
+    screens = room_lamps.joined([q for o in root.children if o.name.startswith(f"Screen_{key}_") for q in room_lamps.glowing(o.name, "Displays")])
+    lamps.add("Screens", screens, 6, surface=f"Screen_{key}_*/Displays", color=(.50, .70, 1), shape="panel", power_loss="dim", sizes=(.25, 1.2 if key != "Command" else .5), toward=p + Z * 1.2 - Vector(screens.middle))
+lamps.add("PlotTable", room_lamps.glowing("Screen_PlotTable", "Displays"), 5, color=(.50, .70, 1), shape="disc", power_loss="dim", toward=Z)
 lamps.add("Dais", room_lamps.round_(room_lamps.glowing("CommandDais", LAMP)[0], 4, CMD), 3, shape="point", power_loss="same")
 lamps.add("Step", room_lamps.row(room_lamps.glowing("Floor", LAMP)[0], 2), 4, power_loss="same")
 battery = dict(color=(.70, .84, 1), normal="off", alert="off", power_loss="on")
@@ -1778,6 +1850,9 @@ scene.cycles.max_bounces, scene.render.use_persistent_data = 6, True
 scene.cycles.transparent_max_bounces = 32               # light passes every layer of hair
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "common_resolve_bridge.blend"))
+if "norender" in ARGS and "crew" not in ARGS:    # the crew, the planet and its pictures are only for the camera
+    print("DONE")
+    sys.exit()
 
 
 crew = {}
@@ -1797,6 +1872,9 @@ if "norender" not in ARGS or "crew" in ARGS:
         under = P[(R0[:, 2] > .60) & (R0[:, 2] < .72) & (np.abs(R0[:, 0]) < .19)]
         knees = P[(R0[:, 2] > .45) & (R0[:, 2] < .66)]
         print(f"{label}: soles {P[:, 2].min():+.3f}, underside {under[:, 2].min() if len(under) else 0:.3f} (cushion .455), hands lowest {hands[:, 2].min() if len(hands) else 0:.3f}, knee top {knees[:, 2].max() if len(knees) else 0:.3f} (desk underside .60 to .665), head {P[:, 2].max():.2f}")
+if "power_loss" in ARGS:
+    room_lamps.setting([ob for ob, _ in lamps.made], "power_loss")
+    ONLY = ["13_bridge_power_loss"]
 room_lamps.as_area([ob for ob, _ in lamps.made])
 room_lamps.glow_for_the_eye()
 scene.view_settings.exposure = .35
@@ -1842,6 +1920,10 @@ p, face = STATIONS["Helm"]
 only("Helm")
 shot("13_bridge_helm", (p.x + 1.55, p.y - .35, 1.42), (p.x + .0, p.y - .30, .84), 30)
 only(None)
+if "power_loss" in ARGS:
+    shot("13_bridge_power_loss", (1.9, 4.9, 2.45), (-.25, -2.6, 1.25), 17)
+shot("13_bridge_captain", (0, CMD.y - .08, CMD.z + 1.294), (1.0, CMD.y - .62, CMD.z + .55), 20)      # what the captain sees on the left
+shot("13_bridge_plot_table", (T.x + .45, T.y + 1.10, 1.72), (T.x, T.y - .12, .80), 24)
 shot("14_bridge_view", (0, CMD.y - .08, CMD.z + 1.274), (0, -6.4, CMD.z + 1.20), 18)
 shot("14_bridge_view_visitor", (.55, deck_edge(.55) + .30, STEP + 1.66), (.3, -6, 1.30), 26)
 shot("14_bridge_view_helm", (p.x, p.y - .03, 1.25), (p.x + .5, -6.4, 1.32), 20)

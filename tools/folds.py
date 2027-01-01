@@ -23,8 +23,9 @@ RULES = {"elbow": "angle between upper arm and forearm, from `from_deg` (0) to `
          "sit": "how far the thigh points forward from straight down, seen from the hips, likewise",
          "half": "1 - |2 s - 1|, where s is the same leg's `sit` from 0 to 1. A garment with a half shape takes 2 s - 1 (never below 0) as its `sit`", "step": "s of this leg minus s of the other, 0 to 1.1",
          "deep": "how far s goes on from `from_s` (0) to `to_s` (1), for a thigh raised higher than in a chair",
-         "crouch": "the same as deep, times (s of this leg minus s of the other) / `apart`, 0 to 1: one knee high and the other low",
+         "crouch": "the same as deep, with its own `from_s` and `to_s`, times (s of this leg minus s of the other) / `apart`, 0 to 1: one knee high and the other low",
          "arm": "the upper arm's direction seen from the chest (glTF axes: x his left, y up, z forward); see folds.py for the sum"}
+CROUCH = (.72, 1.05)                            # the same as in sew.py
 DEEP = (1.05, 1.5)
 APART = .5
 SPREAD = np.radians(42)                          # how near the arm has to be to a pose to take on its folds
@@ -150,7 +151,7 @@ def weights(names, j, at):
             out.append(np.maximum(0, 2 * a - 1).clip(0, 1.15) if f"Fold_Half_{s}" in names else a)
         elif kind in ("Half", "Step", "Deep", "Crouch"):
             a, b = (line("sit_" + q, "idle", "sit", 9) for q in (s, "R" if s == "L" else "L"))
-            out.append(np.maximum(0, 1 - np.abs(2 * a - 1)) if kind == "Half" else np.clip(a - b, 0, 1.1) if kind == "Step" else np.clip((a - DEEP[0]) / (DEEP[1] - DEEP[0]), 0, 1.1) * (np.clip((a - b) / APART, 0, 1) if kind == "Crouch" else 1))
+            out.append(np.maximum(0, 1 - np.abs(2 * a - 1)) if kind == "Half" else np.clip(a - b, 0, 1.1) if kind == "Step" else np.clip((a - DEEP[0]) / (DEEP[1] - DEEP[0]), 0, 1.1) if kind == "Deep" else np.clip((a - CROUCH[0]) / (CROUCH[1] - CROUCH[0]), 0, 1.1) * np.clip((a - b) / APART, 0, 1))
         elif kind in ("Reach", "Raise"):
             c = np.stack([at[m]["arm_" + s][0] for m in ("idle", "reach", "raised")])
             near = lambda d: np.exp(-(np.arccos(np.clip(d @ c.T, -1, 1)) / SPREAD) ** 2)
@@ -194,7 +195,7 @@ def main(path):
             clothes[i] = names
             light(g, m)
             m["extras"]["folds"] = {x: (dict(rule=x[5:-2].lower(), from_deg=round(float(at["idle"][x[5:-2].lower() + x[-2:]][0]), 1), to_deg=round(float(at["sit"][x[5:-2].lower() + x[-2:]][0]), 1)) if x[5:-2] in ("Elbow", "Knee", "Sit")
-                                        else dict(rule=x[5:-2].lower(), **(dict(from_s=DEEP[0], to_s=DEEP[1]) if "Deep" in x or "Crouch" in x else {}), **(dict(apart=APART) if "Crouch" in x else {})) if x[5:-2] in ("Half", "Step", "Deep", "Crouch") else dict(rule="arm", at=[round(float(v), 3) for v in C.T @ at["reach" if "Reach" in x else "raised"]["arm_" + x[-1]][0]], rest=[round(float(v), 3) for v in C.T @ at["idle"]["arm_" + x[-1]][0]], spread_deg=42)) for x in names}
+                                        else dict(rule=x[5:-2].lower(), **(dict(from_s=(DEEP if "Deep" in x else CROUCH)[0], to_s=(DEEP if "Deep" in x else CROUCH)[1]) if "Deep" in x or "Crouch" in x else {}), **(dict(apart=APART) if "Crouch" in x else {})) if x[5:-2] in ("Half", "Step", "Deep", "Crouch") else dict(rule="arm", at=[round(float(v), 3) for v in C.T @ at["reach" if "Reach" in x else "raised"]["arm_" + x[-1]][0]], rest=[round(float(v), 3) for v in C.T @ at["idle"]["arm_" + x[-1]][0]], spread_deg=42)) for x in names}
     if not clothes:
         raise SystemExit(f"{path}: no clothes with folds")
     hips = rig.ids[rig.at["hips"]]

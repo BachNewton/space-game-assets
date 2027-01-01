@@ -1,6 +1,6 @@
 {
  "about": "Sample asteroid field. Meters, glTF axes (Y up). rotation is a quaternion x, y, z, w. spin_axis is in world space. Real belts are thousands of times emptier; this one is packed for play.",
- "lod_switch": "Show LOD1 beyond 8 sizes away, LOD2 beyond 25, hide beyond 600.",
+ "lod_switch": "Lighter versions are files beside each asteroid: show _LOD1 when it fills less than 30% of the screen's height, _LOD2 below 8%, _LOD3 below 2%.",
  "extent_m": [
   18000,
   4000,

@@ -34,6 +34,9 @@
   "notes": {
    "$ref": "story.json#/$defs/notes"
   },
+  "tells": {
+   "$ref": "common.json#/$defs/tells"
+  },
   "values": {
    "type": "object",
    "properties": {
@@ -53,6 +56,14 @@
      },
      "description": "Characters who must be there"
     },
+    "setting": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "story.json#/$defs/cue"
+     },
+     "description": "Where people are and what they hold when it begins. Whoever isn't there yet goes there first, and the first line doesn't wait"
+    },
     "starts_when": {
      "$ref": "story.json#/$defs/condition"
     },
@@ -62,6 +73,14 @@
     "again": {
      "type": "boolean",
      "description": "Whether it can be held more than once"
+    },
+    "if_left": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "story.json#/$defs/cue"
+     },
+     "description": "What people do if the player walks away in the middle. Left out: they look after the player once and go back to what they were doing"
     },
     "first": {
      "type": "string",
@@ -84,21 +103,19 @@
         "maxLength": 320,
         "description": "What is said. Two subtitle lines at most"
        },
-       "clip": {
-        "type": "string",
-        "minLength": 2,
-        "maxLength": 40,
-        "description": "Animation while speaking"
+       "intent": {
+        "$ref": "story.json#/$defs/intent"
        },
-       "face": {
-        "enum": [
-         "neutral",
-         "glad",
-         "stern",
-         "worried",
-         "sad",
-         "surprised"
-        ]
+       "performance": {
+        "$ref": "story.json#/$defs/performance"
+       },
+       "waiting": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "$ref": "story.json#/$defs/cue"
+        },
+        "description": "With answers: what people do once each, in this order and with long uneven pauses, while the player thinks. Then the default goes on"
        },
        "does": {
         "type": "array",

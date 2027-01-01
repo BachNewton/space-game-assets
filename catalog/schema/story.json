@@ -243,6 +243,168 @@
    "minLength": 20,
    "maxLength": 400,
    "description": "How a deed of the player led here, and how whoever acts on it came to know. Needed when starts_when asks for a deed. For people who build and test, never shown"
+  },
+  "intent": {
+   "type": "string",
+   "minLength": 15,
+   "maxLength": 240,
+   "description": "What the speaker wants with this line and what they keep back, in one sentence. For whoever directs and voices it. Never in catalog.json, never shown"
+  },
+  "cue": {
+   "type": "object",
+   "properties": {
+    "who": {
+     "$ref": "common.json#/$defs/id",
+     "description": "Whose it is. Left out: the one who speaks the line, or whose day it is"
+    },
+    "on": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 80,
+     "description": "The words of the line with which it begins, copied from it. They must stand there exactly once. Goes with mark"
+    },
+    "mark": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]{0,19}$",
+     "description": "The name of that place. Translations put the same mark where the same thought is"
+    },
+    "when": {
+     "enum": [
+      "before",
+      "after"
+     ],
+     "description": "before: the line waits for it. after: once the last word is spoken. Neither when nor on: it begins with the line"
+    },
+    "face": {
+     "enum": [
+      "neutral",
+      "attentive",
+      "glad",
+      "amused",
+      "polite",
+      "stern",
+      "guarded",
+      "thoughtful",
+      "worried",
+      "sad",
+      "tired",
+      "surprised"
+     ],
+     "description": "An expression from catalog/performance.json"
+    },
+    "strength": {
+     "enum": [
+      "hint",
+      "clear",
+      "full"
+     ],
+     "description": "face: how much of it can be seen. Left out: hint"
+    },
+    "gesture": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 40,
+     "description": "A clip of this person, for the upper body. Idle: the hands stay still"
+    },
+    "look": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 60,
+     "description": "Eyes and head turn to player, a character who is there, or a marker of the room; or away, up, down"
+    },
+    "turn_to": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 60,
+     "description": "The whole body turns to player, a character who is there, or a marker of the room"
+    },
+    "walk_to": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 60,
+     "description": "A marker Stand_, Interact_ or Pad_. They face the way it points"
+    },
+    "sit": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 60,
+     "description": "A marker Seat_"
+    },
+    "lie": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 60,
+     "description": "A marker Bed_"
+    },
+    "stand": {
+     "const": true,
+     "description": "Gets up and stays there"
+    },
+    "use": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 60,
+     "description": "A marker Interact_: goes there if needed, and works at what is there"
+    },
+    "hold": {
+     "$ref": "common.json#/$defs/id",
+     "description": "Takes this thing into the hand"
+    },
+    "hand_over": {
+     "$ref": "common.json#/$defs/id",
+     "description": "Gives this thing out of the hand. Goes with to"
+    },
+    "to": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 60,
+     "description": "hand_over: a character or player"
+    },
+    "put_down": {
+     "$ref": "common.json#/$defs/id",
+     "description": "Lays this thing down where they are"
+    },
+    "pause": {
+     "enum": [
+      "breath",
+      "beat",
+      "long"
+     ],
+     "description": "Nothing is said. On a mark it is for whoever makes the voice; before and after, the game waits"
+    },
+    "voice": {
+     "enum": [
+      "plain",
+      "quiet",
+      "firm",
+      "warm",
+      "dry",
+      "hurried",
+      "strained",
+      "breaking"
+     ],
+     "description": "Tone from here to the end of the line, for whoever makes the voice"
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "description": "One thing that somebody does: exactly one of face, gesture, look, turn_to, walk_to, sit, lie, stand, use, hold, hand_over, put_down, pause, voice"
+  },
+  "performance": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "story.json#/$defs/cue"
+   },
+   "description": "How it is played, by the speaker and by those who listen. Left out: everybody does what catalog/README.md describes as the default"
+  },
+  "watch": {
+   "enum": [
+    "day",
+    "evening",
+    "night"
+   ],
+   "description": "One of the three watches of a day"
   }
  }
 }

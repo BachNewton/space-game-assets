@@ -1,0 +1,46 @@
+{
+ "id": "example_captain",
+ "kind": "character",
+ "culture": "human",
+ "name": "Captain Marta Oyelaran",
+ "short": "Captain of the human ship.",
+ "long": "She has commanded the ship for six years. She meets every new member of her crew in person, and she remembers what they say.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "An example of directing, and not part of the game: the words are from an early draft that stories/first-day.md has replaced, and stand here exactly as they were."
+ ],
+ "values": {
+  "species": "human",
+  "role": "Captain",
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "person": "human_officer_a",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Quiet and exact. Asks more than she tells. Never raises her voice, and never repeats an order.",
+  "habit": "Her hands stay still, above all when something matters to her. She lets a silence stand and looks at the other one, until they fill it.",
+  "day": [
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Bridge",
+    "about": "She sits in the middle seat and reads, and hears everything that is said around her.",
+    "cues": [
+     {
+      "sit": "Seat_01"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "room": "Room_Officer_Quarters",
+    "about": "She is in her quarters. Whoever calls at the door finds her awake."
+   }
+  ]
+ }
+}

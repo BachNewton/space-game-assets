@@ -6,7 +6,8 @@ that file in with add_to(). To see the room alone, as common_resolve_counsel.glb
 
 Axes as in the ship: bow -Y, port +X, up +Z, with the origin on the floor in the middle.
 Both guests look past the counselor to the plants, have the cloths and the lamp between them, and walk to the door without passing anybody.
-Door_34 of common_resolve_hallways.glb closes the opening in the +Y wall. The only clock hangs where the counselor alone can read it.
+Door_34 of common_resolve_hallways.glb closes the opening in the +Y wall. The only clock hangs where the counselor alone can read it:
+Clock_Hour and Clock_Minute turn round their own axis. Each plant is a part of its own, Plant_<kind>_<nn>, and can be exchanged.
 Nothing in here says who has been here, or why.
 """
 import math
@@ -25,7 +26,8 @@ import numpy as np  # noqa: E402
 import build_officer_quarters as home  # noqa: E402
 import interior_kit as kit  # noqa: E402
 import room_lamps  # noqa: E402
-from interior_kit import T3, Matrix, Vector, X, Y, Z, block, empty, facing, finish, flat_at, loft, revolve, rounded, smooth, sweep  # noqa: E402
+import solid_room  # noqa: E402
+from interior_kit import T3, Matrix, Vector, X, Y, Z, block, empty, facing, finish, flat_at, loft, pivot, revolve, rounded, smooth, sweep  # noqa: E402
 
 SHIP_AT = Vector((20.10, -67.95, -1.0))
 PATH = os.path.join(os.environ.get("ROOMS_OUT", HERE) if __name__ == "__main__" else tempfile.gettempdir(), "common_resolve_counsel.glb")
@@ -172,14 +174,27 @@ rounded(b, N @ T3(0, -d + .070, 2.088), (w - .24, .050, .018), kit.LIT, .006)
 e = [tuple((N @ Vector((x, y, 0))).xy) for x, y in ((-w / 2 + .06, -d + .026), (w / 2 - .06, -d + .026), (w / 2 - .06, -.055), (-w / 2 + .06, -.055))]
 kit.sheet(b, e, BED, kit.SOIL)
 rng = random.Random(4)
-kit.pebbles(b, [(*(N @ Vector((rng.uniform(-w / 2 + .08, w / 2 - .08), rng.uniform(-d + .045, -.075), 0))).xy, BED + .004) for _ in range(620)], rng, .011)
+kit.pebbles(b, [(*(N @ Vector((rng.uniform(-w / 2 + .08, w / 2 - .08), rng.uniform(-d + .045, -.075), 0))).xy, BED + .004) for _ in range(330)], rng, .013)
 for k in range(5):                               # wires for what wants to climb
     x = -1.10 + .55 * k
     sweep(b, [N @ Vector((x, -.064, .62)), N @ Vector((x, -.064, 2.08))], .0016, kit.BRONZE, 6)
 lean = lambda q: N @ Vector((max(-w / 2 + .075, min(w / 2 - .075, q.x)), min(max(q.y, -.62), -.070), q.z))     # noqa: E731  leaves stay in the frame
-grown = [(-1.17, -.20, 1.95, False), (-.83, -.28, .78, True), (-.38, -.17, 1.20, False), (.52, -.19, 1.62, True), (.92, -.30, .62, False), (1.22, -.17, 1.45, False)]
-for x, y, k, broad in grown:
-    kit.plant(b, Vector((x, y, BED - .004)), broad, rng, k, lean)
+finish(b, "Planter")                    # what holds the plants. Each plant is a part of its own, its origin where it leaves the soil
+
+
+
+def stubs(p):                                    # cut back a week ago, and already two new leaves
+    for q in range(9):
+        a, r_ = q * 2.4, .012 + .0045 * q
+        s_ = Vector((.06 + r_ * math.cos(a), -.20 + r_ * math.sin(a), BED - .004))
+        sweep(p, [N @ s_, N @ (s_ + Vector((.25 * r_ * math.cos(a), .25 * r_ * math.sin(a), young.uniform(.060, .130))))], .0052, kit.LEAF, 8)
+
+
+young = random.Random(9)
+grown = [("pothos", -1.17, -.20, 1.95, False), ("lily", -.83, -.28, .78, True), ("aspidistra", -.38, -.17, 1.20, False), ("pothos", .52, -.19, 1.62, True), ("aspidistra", .92, -.30, .62, False), ("aspidistra", 1.22, -.17, 1.45, False)]
+for kind, x, y, k, broad in grown:
+    home.grow(kind, Vector((x, y, BED - .004)), broad, rng, k, lean)
+b = bmesh.new()                                  # labels, a pot, and what is needed to care for them
 
 
 def label(b, x, y, turn, lines):
@@ -195,15 +210,10 @@ def label(b, x, y, turn, lines):
 
 for x, y, turn, n in ((-1.02, -.395, 8, 2), (-.60, -.385, -12, 2), (.02, -.390, 5, 1), (.70, -.395, -6, 2), (1.10, -.390, 10, 2)):
     label(b, x, y, turn, n)
-for k in range(9):                               # cut back a week ago, and already two new leaves
-    a, r_ = k * 2.4, .012 + .0045 * k
-    p = Vector((.06 + r_ * math.cos(a), -.20 + r_ * math.sin(a), BED - .004))
-    sweep(b, [N @ p, N @ (p + Vector((.25 * r_ * math.cos(a), .25 * r_ * math.sin(a), rng.uniform(.060, .130))))], .0052, kit.LEAF, 8)
-young = random.Random(9)
-kit.plant(b, Vector((.06, -.20, BED + .01)), False, young, .30, lean)
+home.grow("violet", Vector((.06, -.20, BED + .01)), False, young, .30, lean, stubs)
 c = N @ T3(.335, -.335, BED + .004)               # a cutting in its first pot, pressed into the bed
 revolve(b, [(.040, -.012), (.058, .088), (.064, .088), (.065, .112), (.058, .113), (.054, .096), (0, .094)], [kit.UMBER] * 5 + [kit.SOIL], c, 40, closed=False)
-kit.plant(b, Vector((.335, -.335, BED + .094)), True, young, .42, lean)
+home.grow("violet", Vector((.335, -.335, BED + .094)), True, young, .42, lean)
 m = N @ T3(w / 2 - .0605, -.235, 1.16) @ facing((0, 0, 0), -X)          # shears and a cloth on the side of the frame, held by clips
 rounded(b, m @ T3(0, .050, .004), (.085, .020, .010), kit.DARK, .003, 2)
 for s in (1, -1):
@@ -214,7 +224,7 @@ revolve(b, [(0, .001), (.062, .001), (.066, .006), (.066, .120), (.060, .134), (
 revolve(b, [(.0665, .040), (.0740, .040), (.0740, .052), (.0665, .052)], kit.DARK, c, 48)
 sweep(b, smooth([c @ Vector(q) for q in ((.062, 0, .030), (.110, 0, .060), (.160, 0, .130), (.205, 0, .165))], 6), .0085, kit.BRONZE, 14)
 sweep(b, smooth([c @ Vector(q) for q in ((-.064, 0, .030), (-.110, 0, .050), (-.115, 0, .130), (-.055, 0, .175), (.020, 0, .165), (.030, 0, .139))], 6), .0055, kit.BRONZE, 12)
-finish(b, "Plants")
+finish(b, "Planter_Tools")
 block("Collision_Plants", N @ T3(0, -d / 2, 1.1), (w, d + .03, 2.2))
 
 # ================================================================ what people have left here, each thing with its own place
@@ -326,10 +336,10 @@ block("Collision_Stool", c @ T3(0, 0, .235), (.34, .34, .47))
 
 b = bmesh.new()                                  # the weaving: bands of land, water and sky, thinner where it has been folded for years
 W = D @ facing((0, 0, 1.545), -Y)
-w, h, N_ = .86, .96, 84
+w, h, N_ = .86, .96, 72
 yarn = lambda u, v: (LEATHER, RUBBED, kit.UMBER, kit.CLOTH, kit.BLANKET, kit.PALE, kit.GREY)[     # noqa: E731
     0 if v < .07 or v > .955 else 2 if v < .24 + .06 * abs(2 * ((u * 3) % 1) - 1) else 1 if v < .33 + .10 * abs(2 * ((u * 1.5 + .3) % 1) - 1) else 4 if v < .47 else 3 if v < .58 + .03 * round(3 * math.sin(u * 5)) / 3 else 6 if v < .70 else 5 if v < .80 + .09 * abs(2 * ((u * 1.0 + .1) % 1) - 1) else 3]
-us = np.linspace(0, 1, 73)
+us = np.linspace(0, 1, 61)
 rounded(b, W @ T3(0, 0, .0085), (w - .030, h - .030, .005), kit.DARK, .001, 1)
 for j in range(N_):
     v, tall = (j + .5) / N_, h / N_
@@ -338,7 +348,7 @@ for j in range(N_):
         lift = .0155 + .0016 * math.cos(math.pi * (i + j)) + .0020 * math.sin(u * 4 + v * 3) - .0022 * math.exp(-((v - .5) / .012) ** 2)
         x, y = (u - .5) * (w + .006 * math.sin(v * 21) + .004 * math.sin(j * 2.3)), (v - .5) * h + .002 * math.sin(u * 7 + v * 2)
         loops.append([W @ Vector((x, y + dy * tall, lift + dz)) for dy, dz in ((-.56, -.0030), (-.30, 0), (.30, 0), (.56, -.0030))])
-    loft(b, loops, lambda i, k, v=v: yarn(us[min(i, 71)], v), closed=False, cap=False)
+    loft(b, loops, lambda i, k, v=v: yarn(us[min(i, 59)], v), closed=False, cap=False)
 for k in range(44):                              # its fringe; some threads have gone
     if k in (6, 7, 19, 30, 31, 32):
         continue
@@ -350,13 +360,20 @@ for s in (1, -1):
     rounded(b, W @ T3(s * (w / 2 - .010), -h / 2 + .014, .0145), (.030, .012, .016), kit.BRONZE, .003, 2)          # and it stays flat when the ship has no weight
 finish(b, "Weaving")
 
-b = bmesh.new()                                  # the one clock, behind both guests
-m = S.at(A, .17) @ facing((0, 0, 1.72), -Y)
-revolve(b, [(.118, 0), (.118, .022), (.112, .028), (.104, .028), (.100, .020), (0, .020)], [WOOD] * 4 + [kit.PEARL], m, 56, closed=False)
-for a, l, t in ((62, .060, .0070), (172, .085, .0045)):
-    rounded(b, m @ T3(0, 0, .0235) @ kit.RZ(a) @ T3(0, l / 2), (t, l, .002), kit.DARK, .0008, 1)
+clock = S.at(A, .17) @ facing((0, 0, 1.72), -Y)   # the one clock, behind both guests
+dial = pivot("Clock", clock.translation, rot=clock.to_euler())
+b = bmesh.new()
+revolve(b, [(.118, 0), (.118, .022), (.112, .028), (.104, .028), (.100, .020), (0, .020)], [WOOD] * 4 + [kit.PEARL], Matrix(), 56, closed=False)
 for k in range(12):
-    rounded(b, m @ T3(0, 0, .0215) @ kit.RZ(30 * k) @ T3(0, .088), (.003, .012, .002), kit.DARK, .0006, 1)
+    rounded(b, T3(0, 0, .0215) @ kit.RZ(30 * k) @ T3(0, .088), (.003, .012, .002), kit.DARK, .0006, 1)
+finish(b, "Clock_Dial", dial)
+for name, l, t, z, turned in (("Hour", .060, .0070, .0235, 305), ("Minute", .085, .0045, .0262, 60)):       # without a turn of its own, a hand points up. It turns round its own Z, clockwise is negative
+    b = bmesh.new()
+    rounded(b, T3(0, l / 2 - .008, z), (t, l + .016, .002), kit.DARK, .0008, 1)
+    revolve(b, [(0, z - .001), (.0085, z - .001), (.0085, z + .0011), (0, z + .0011)][::-1], kit.DARK, Matrix(), 20, closed=False)
+    hand = pivot("Clock_" + name, (0, 0, 0), dial, (0, 0, math.radians(-turned)))
+    finish(b, f"Clock_{name}_Hand", hand)
+b = bmesh.new()
 m = S.at(1.06, B) @ facing((0, 0, 1.22), -Y)     # by the door: a dial for the light, which a guest may turn down too
 rounded(b, m @ T3(0, 0, .010), (.13, .24, .022), kit.PEARL, .008, 3)
 revolve(b, [(.040, .021), (.040, .040), (.034, .046), (0, .046)], kit.BRONZE, m @ T3(0, .030), 40, closed=False)
@@ -375,6 +392,7 @@ finish(b, "Carpet", recalc=False)
 home.canopy("Canopy", T3(-.02, -.35), 1.70, 1.60)
 spots = home.down([(0, -.68, (.02, -.72, .44), 9, 2.32), (0, 1.72, (0, 1.9, 0), 14)], H)
 kit.tidy(root)
+solid_room.close(root, also=[(x, y, z) for x, y in ((0, 1.6), (0, .6), (.1, -.1), (-.5, -1.3), (.75, -1.45), (1.85, .17)) for z in (1.2, 1.7)])
 kit.ceiling(lamps, "Room_Walls", "Ceiling", S, .9)
 kit.strips(lamps, "Room_Walls", "Ceiling", "Cabin light", 72, 10.5, shell=S, color=home.HOME, alert="dim")
 for p, to, watts, *low in spots:
@@ -384,11 +402,13 @@ p = room_lamps.joined(room_lamps.glowing("Canopy", "Cabin light"))
 p.middle = np.array([-.02, -.35, 2.29])
 lamps.add("Canopy", p, 32, color=home.HOME, shape="panel", toward=-Z, sizes=(1.2, 1.3), alert="dim")
 p = room_lamps.joined(room_lamps.glowing("SideTable", "Cabin light"))
-p.middle = p.mids.mean(0)
-lamps.add("Talk", p, 17, color=home.HOME, shape="point", sizes=(.11, .11), alert="same", power_loss="dim")
-lamps.add("Desk", room_lamps.glowing("Desk", "Cabin light")[0], 5, color=home.HOME, shape="disc", toward=(.35, 0, -1), cone=120, alert="same")
+c = p.mids.mean(0)
+p.normals = np.stack([p.mids[:, 0] - c[0], p.mids[:, 1] - c[1], 0 * p.mids[:, 0]], 1)
+p.normals /= np.linalg.norm(p.normals, axis=1)[:, None]      # away from the lamp, all round its shade
+lamps.add("Talk", room_lamps.round_(p, 3, center=c[:2]), 28, color=home.HOME, shape="panel", sizes=(.12, .12), cone=170, alert="same", power_loss="same")      # it has a battery of its own: nobody is left alone in the dark here
+lamps.add("Desk", room_lamps.glowing("Desk", "Cabin light")[0], 5, color=home.HOME, shape="disc", toward=(.35, 0, -1), cone=120, alert="same", power_loss="off")
 lamps.add("Niche", room_lamps.glowing("Shelf", "Cabin light"), 24, color=home.HOME, toward=(0, 0, -1), alert="same", power_loss="off")
-lamps.add("Plants", room_lamps.glowing("Plants", "Cabin light"), 46, color=(1, .93, .82), toward=(0, .55, -1), alert="same", power_loss="dim")
+lamps.add("Plants", room_lamps.glowing("Planter", "Cabin light"), 46, color=(1, .93, .82), toward=(0, .55, -1), alert="same", power_loss="off")
 lamps.add("Emergency", room_lamps.glowing("Fittings", "Emergency light"), 22, toward=lambda p_: (p_.normal[0], p_.normal[1], -.15), **home.battery)
 LOW = dict(Ceiling="off", Work="off", Canopy="dim", Talk="same", Desk="same", Niche="dim", Plants="dim", Emergency="off")          # turned down at the dial
 for o in root.children_recursive:

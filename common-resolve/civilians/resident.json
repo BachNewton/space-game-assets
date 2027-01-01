@@ -58,8 +58,7 @@
    "kind": "sweater",
    "hem": 0.035,
    "collar": 0.03,
-   "ease": 0.013,
-   "wide": 0.9
+   "ease": 1.15
   },
   "cloth": [
    0.6,

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 720" width="1680" height="720"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="720" fill="#050A15"/>
+<g id="duty_1">
+<circle cx="140.0" cy="105.0" r="42.0" fill="#FFB85C" stroke="#FFB85C" stroke-width="12"/>
+<text x="240" y="139" font-size="98" font-weight="700" fill="#FFB85C" text-anchor="start">Hull survey, deck 2</text>
+</g>
+<path d="M240.0 190.0L1580.0 190.0" fill="none" stroke="#102854" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="duty_2">
+<circle cx="140.0" cy="275.0" r="42.0" fill="none" stroke="#4A9CFF" stroke-width="12"/>
+<text x="240" y="309" font-size="98" font-weight="700" fill="#CEE8FF" text-anchor="start">Pressure drill, deck 3</text>
+</g>
+<path d="M240.0 360.0L1580.0 360.0" fill="none" stroke="#102854" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="duty_3">
+<circle cx="140.0" cy="445.0" r="42.0" fill="none" stroke="#4A9CFF" stroke-width="12"/>
+<text x="240" y="479" font-size="98" font-weight="700" fill="#CEE8FF" text-anchor="start">Look in at the medical bay</text>
+</g>
+<path d="M240.0 530.0L1580.0 530.0" fill="none" stroke="#102854" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="duty_4">
+<circle cx="140.0" cy="615.0" r="42.0" fill="none" stroke="#265CB0" stroke-width="12"/>
+<path d="M118 617l16 18l30 -38" fill="none" stroke="#265CB0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240" y="649" font-size="98" font-weight="700" fill="#265CB0" text-anchor="start">Count the spare suits</text>
+</g>
+</svg>

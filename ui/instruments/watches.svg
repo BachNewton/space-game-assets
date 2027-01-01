@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<g id="now">
+<rect x="1005" y="45" width="270" height="710" rx="40" fill="#265CB0" fill-opacity=".55"/>
+</g>
+<g id="place_1">
+<text x="95" y="160" font-size="86" font-weight="700" fill="#CEE8FF" text-anchor="start">Bridge</text>
+<circle cx="802.0" cy="100.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M770.0 170v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="878.0" cy="100.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M846.0 170v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1064.0" cy="100.0" r="18.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<path d="M1032.0 170v-18a32 30 0 0 1 64 0v18z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1140.0" cy="100.0" r="18.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<path d="M1108.0 170v-18a32 30 0 0 1 64 0v18z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1216.0" cy="100.0" r="18.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<path d="M1184.0 170v-18a32 30 0 0 1 64 0v18z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1402.0" cy="100.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M1370.0 170v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1478.0" cy="100.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M1446.0 170v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M95.0 220.0L1585.0 220.0" fill="none" stroke="#102854" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="place_2">
+<text x="95" y="340" font-size="86" font-weight="700" fill="#CEE8FF" text-anchor="start">Engine room</text>
+<circle cx="802.0" cy="280.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M770.0 350v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="878.0" cy="280.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M846.0 350v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1102.0" cy="280.0" r="18.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<path d="M1070.0 350v-18a32 30 0 0 1 64 0v18z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1178.0" cy="280.0" r="18.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<path d="M1146.0 350v-18a32 30 0 0 1 64 0v18z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1402.0" cy="280.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M1370.0 350v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1478.0" cy="280.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M1446.0 350v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M95.0 400.0L1585.0 400.0" fill="none" stroke="#102854" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="place_3">
+<text x="95" y="520" font-size="86" font-weight="700" fill="#CEE8FF" text-anchor="start">Medical bay</text>
+<circle cx="840.0" cy="460.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M808.0 530v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1102.0" cy="460.0" r="18.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<path d="M1070.0 530v-18a32 30 0 0 1 64 0v18z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1178.0" cy="460.0" r="18.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<path d="M1146.0 530v-18a32 30 0 0 1 64 0v18z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1440.0" cy="460.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M1408.0 530v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M95.0 580.0L1585.0 580.0" fill="none" stroke="#102854" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="place_4">
+<text x="95" y="700" font-size="86" font-weight="700" fill="#CEE8FF" text-anchor="start">Security</text>
+<circle cx="840.0" cy="640.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M808.0 710v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1140.0" cy="640.0" r="18.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<path d="M1108.0 710v-18a32 30 0 0 1 64 0v18z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1440.0" cy="640.0" r="18.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M1408.0 710v-18a32 30 0 0 1 64 0v18z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

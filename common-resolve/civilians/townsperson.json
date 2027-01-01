@@ -56,8 +56,7 @@
    "kind": "jacket",
    "hem": 0.105,
    "collar": 0.058,
-   "ease": 0.022,
-   "wide": 1.04
+   "ease": 1.5
   },
   "cloth": [
    0.52,

@@ -1,10 +1,10 @@
-"""Builds the shared asteroids: 3 levels of detail, collision and baked textures each, plus a sample field layout.
+"""Builds the shared asteroids: collision and baked textures each, plus a sample field layout. tools/lod.py makes their lighter versions.
 
-    python ..\\tools\\run_blender.py build_asteroids.py [--only name,name] [--draft] [--render group,lods,binary,mined,tunnel,field]
+    python ..\\tools\\run_blender.py build_asteroids.py [--only name,name] [--draft] [--render group,binary,mined,tunnel,field]
 
 --only builds those asteroids and nothing else, --render alone only renders from the finished .glb files, and no
 arguments does everything. Meters, origin at the center. Shapes are computed twice from the same function: densely
-for the textures and coarsely, without the detail too fine for the mesh, for each level of detail.
+for the textures and coarsely, without the detail too fine for the mesh, for the shape.
 """
 import json
 import math
@@ -27,23 +27,23 @@ value = lambda flag: ARGS[ARGS.index(flag) + 1].split(",") if flag in ARGS else 
 DRAFT = "--draft" in ARGS
 POOL = ThreadPoolExecutor(4)
 
-# size: longest side in meters. tile: texture pixels per cube face. n: mesh cells per cube face side, LOD0 to LOD2.
+# size: longest side in meters. tile: texture pixels per cube face. n: mesh cells per cube face side.
 # planes: how many flat cuts shape the body, and how sharp. The rest are heights relative to a body about 1 across.
 ROCKS = {
-    "rocky_boulder": dict(kind="rock", size=5, tile=512, n=(26, 11, 5), seed=3, axes=(1, .82, .70), planes=(13, 16), lumps=.10, rough=.055, ridge=.05, craters=0, boulders=()),
-    "rocky_slab": dict(kind="rock", size=28, tile=512, n=(30, 13, 5), seed=11, axes=(1, .66, .33), planes=(17, 22), lumps=.08, rough=.05, ridge=.05, craters=3, tint=(.80, .86, .95), boulders=((9, .5),)),
-    "rocky_shard": dict(kind="rock", size=90, tile=1024, n=(38, 16, 6), seed=23, axes=(1, .42, .36), planes=(12, 26), lumps=.10, rough=.05, ridge=.07, craters=7, tint=(1.08, .90, .78), boulders=((14, .4),)),
-    "rocky_potato": dict(kind="rock", size=420, tile=1024, n=(48, 20, 7), seed=31, axes=(1, .56, .48), planes=(9, 7), lumps=.12, rough=.016, ridge=.0, craters=80, pox=.055, tint=(.92, .95, 1.0), boulders=((16, .35), (34, .4)), bend=.22),
-    "rocky_giant": dict(kind="rock", size=2000, tile=1024, n=(56, 22, 8), seed=47, axes=(1, .86, .77), planes=(8, 6), lumps=.07, rough=.011, ridge=.0, craters=230, pox=.030, tint=(1.0, 1.03, 1.10), boulders=((44, .25),), big_crater=.52),
-    "metal_nugget": dict(kind="metal", size=8, tile=512, n=(28, 12, 5), seed=5, axes=(1, .74, .62), planes=(8, 9), lumps=.16, rough=.012, ridge=.0, craters=0, boulders=(), dimples=.055),
-    "metal_cleft": dict(kind="metal", size=140, tile=1024, n=(42, 18, 6), seed=17, axes=(1, .62, .55), planes=(11, 20), lumps=.12, rough=.018, ridge=.10, craters=10, boulders=(), dimples=.022, cleft=.20),
-    "metal_giant": dict(kind="metal", size=900, tile=1024, n=(50, 21, 7), seed=29, axes=(1, .84, .68), planes=(10, 10), lumps=.09, rough=.014, ridge=.016, craters=90, pox=.042, boulders=(), dimples=.006, big_crater=.42),
-    "ice_shard": dict(kind="ice", size=15, tile=512, n=(28, 12, 5), seed=8, axes=(1, .52, .46), planes=(12, 34), lumps=.05, rough=.018, ridge=.03, craters=0, boulders=()),
-    "ice_comet": dict(kind="ice", size=1200, tile=1024, n=(52, 21, 7), seed=41, axes=(1, .70, .62), planes=(9, 9), lumps=.11, rough=.018, ridge=.018, craters=8, boulders=((30, .3),), pits=.034, bend=.14),
-    "carbon_rubble": dict(kind="carbon", size=60, tile=1024, n=(44, 19, 6), seed=13, axes=(1, .80, .72), planes=(7, 6), lumps=.10, rough=.030, ridge=.0, craters=0, boulders=((3.2, .75), (6.5, .7), (14, .6))),
-    "carbon_top": dict(kind="carbon", size=500, tile=1024, n=(48, 20, 7), seed=37, axes=(1, .97, .86), planes=(7, 5), lumps=.05, rough=.014, ridge=.0, craters=40, pox=.040, boulders=((11, .35), (22, .5), (46, .5)), top=.17),
-    "contact_binary": dict(kind="carbon", size=700, tile=1024, n=(56, 23, 8), seed=53, axes=(1, 1, 1), planes=(0, 1), lumps=.035, rough=.014, ridge=.0, craters=55, pox=.040, boulders=((15, .35), (36, .45)), binary=True),
-    "mined_out": dict(kind="rock", size=350, tile=1024, n=(68, 26, 9), seed=61, axes=(1, .80, .74), planes=(9, 9), lumps=.09, rough=.018, ridge=.012, craters=45, pox=.045, boulders=((20, .35),), mined=True),
+    "rocky_boulder": dict(kind="rock", size=5, tile=512, n=26, seed=3, axes=(1, .82, .70), planes=(13, 16), lumps=.10, rough=.055, ridge=.05, craters=0, boulders=()),
+    "rocky_slab": dict(kind="rock", size=28, tile=512, n=30, seed=11, axes=(1, .66, .33), planes=(17, 22), lumps=.08, rough=.05, ridge=.05, craters=3, tint=(.80, .86, .95), boulders=((9, .5),)),
+    "rocky_shard": dict(kind="rock", size=90, tile=1024, n=38, seed=23, axes=(1, .42, .36), planes=(12, 26), lumps=.10, rough=.05, ridge=.07, craters=7, tint=(1.08, .90, .78), boulders=((14, .4),)),
+    "rocky_potato": dict(kind="rock", size=420, tile=1024, n=48, seed=31, axes=(1, .56, .48), planes=(9, 7), lumps=.12, rough=.016, ridge=.0, craters=80, pox=.055, tint=(.92, .95, 1.0), boulders=((16, .35), (34, .4)), bend=.22),
+    "rocky_giant": dict(kind="rock", size=2000, tile=1024, n=56, seed=47, axes=(1, .86, .77), planes=(8, 6), lumps=.07, rough=.011, ridge=.0, craters=230, pox=.030, tint=(1.0, 1.03, 1.10), boulders=((44, .25),), big_crater=.52),
+    "metal_nugget": dict(kind="metal", size=8, tile=512, n=28, seed=5, axes=(1, .74, .62), planes=(8, 9), lumps=.16, rough=.012, ridge=.0, craters=0, boulders=(), dimples=.055),
+    "metal_cleft": dict(kind="metal", size=140, tile=1024, n=42, seed=17, axes=(1, .62, .55), planes=(11, 20), lumps=.12, rough=.018, ridge=.10, craters=10, boulders=(), dimples=.022, cleft=.20),
+    "metal_giant": dict(kind="metal", size=900, tile=1024, n=50, seed=29, axes=(1, .84, .68), planes=(10, 10), lumps=.09, rough=.014, ridge=.016, craters=90, pox=.042, boulders=(), dimples=.006, big_crater=.42),
+    "ice_shard": dict(kind="ice", size=15, tile=512, n=28, seed=8, axes=(1, .52, .46), planes=(12, 34), lumps=.05, rough=.018, ridge=.03, craters=0, boulders=()),
+    "ice_comet": dict(kind="ice", size=1200, tile=1024, n=52, seed=41, axes=(1, .70, .62), planes=(9, 9), lumps=.11, rough=.018, ridge=.018, craters=8, boulders=((30, .3),), pits=.034, bend=.14),
+    "carbon_rubble": dict(kind="carbon", size=60, tile=1024, n=44, seed=13, axes=(1, .80, .72), planes=(7, 6), lumps=.10, rough=.030, ridge=.0, craters=0, boulders=((3.2, .75), (6.5, .7), (14, .6))),
+    "carbon_top": dict(kind="carbon", size=500, tile=1024, n=48, seed=37, axes=(1, .97, .86), planes=(7, 5), lumps=.05, rough=.014, ridge=.0, craters=40, pox=.040, boulders=((11, .35), (22, .5), (46, .5)), top=.17),
+    "contact_binary": dict(kind="carbon", size=700, tile=1024, n=56, seed=53, axes=(1, 1, 1), planes=(0, 1), lumps=.035, rough=.014, ridge=.0, craters=55, pox=.040, boulders=((15, .35), (36, .45)), binary=True),
+    "mined_out": dict(kind="rock", size=350, tile=1024, n=68, seed=61, axes=(1, .80, .74), planes=(9, 9), lumps=.09, rough=.018, ridge=.012, craters=45, pox=.045, boulders=((20, .35),), mined=True),
 }
 
 
@@ -718,14 +718,13 @@ def carve(me, cutter_me, mat, turn):
     return done
 
 
-def dig(me, rock, k, mats):
-    """Both pits, then the tunnel between them, at level of detail k."""
+def dig(me, rock, mats):
+    """Both pits, then the tunnel between them."""
     F, unit_ = axis_frame(), rock.scale
     ground = lambda sign: float((rock.base(MINE[None] * sign)[0] + rock.shift) @ MINE) * sign * unit_
-    sides, fine = (96, 40, 16)[k], k == 0
-    me = carve(me, pit(ground(1) - .15 * unit_, MINE_R * unit_, MINE_D * unit_, STEPS, sides, fine, 71), mats[0], F)
-    me = carve(me, pit(ground(-1) - .05 * unit_, BACK_R * unit_, BACK_D * unit_, BACK_STEPS, sides, fine, 72), mats[0], F @ Matrix.Rotation(math.pi, 4, "X"))
-    me = carve(me, tube(rock.spec["size"] * .75, (40, 16, 8)[k], (40, 24, 12)[k]), mats[1], F)
+    me = carve(me, pit(ground(1) - .15 * unit_, MINE_R * unit_, MINE_D * unit_, STEPS, 96, True, 71), mats[0], F)
+    me = carve(me, pit(ground(-1) - .05 * unit_, BACK_R * unit_, BACK_D * unit_, BACK_STEPS, 96, True, 72), mats[0], F @ Matrix.Rotation(math.pi, 4, "X"))
+    me = carve(me, tube(rock.spec["size"] * .75, 40, 40), mats[1], F)
     bm = bmesh.new()
     bm.from_mesh(me)
     for e in bm.edges:                           # benches keep their edges; the weathered skin stays smooth
@@ -1043,20 +1042,16 @@ def build(name):
     tile = 256 if DRAFT else spec["tile"]
     rock = Rock(name, spec)
     root = link(f"Asteroid_{name}", None)
-    meshes = [make_mesh(rock, f"{name}_LOD{k}", n, tile) for k, n in enumerate(spec["n"])]
-    mat = textured(f"{name}", *bake(rock, tile, spec["n"][0], meshes[0][1]))
-    mats = [pit_material(), bore_material()] if spec.get("mined") else None
-    lods = []
-    for k, (me, _) in enumerate(meshes):
-        me.materials.append(mat)
-        if mats:
-            me = dig(me, rock, k, mats)
-            me.name = f"{name}_LOD{k}"
-        lods.append(link(f"{name}_LOD{k}", me, root))
-    top = lods[0].data
+    me, seen = make_mesh(rock, name, spec["n"], tile)
+    me.materials.append(textured(name, *bake(rock, tile, spec["n"], seen)))
+    if spec.get("mined"):
+        me = dig(me, rock, [pit_material(), bore_material()])
+        me.name = name
+    body = link(name, me, root)
+    top = body.data
     size, tolerance = spec["size"], min(.02 * spec["size"], 8)
     most = 250 if size >= 1000 else 90 if size >= 100 else 40 if size >= 50 else 28
-    if mats:
+    if spec.get("mined"):
         mine_gear(top, root)
         pieces = shell(name, top, root, tunnel_groups(top), 3, 120)
     else:
@@ -1075,7 +1070,7 @@ def build(name):
     path = os.path.join(OUT, name + ".glb")
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True, export_animations=False, export_lights=True)
-    print("BUILT", name, spec["kind"], [round(v, 1) for v in lods[0].dimensions], "tris", [tris(o) for o in lods], "collision", pieces,
+    print("BUILT", name, spec["kind"], [round(v, 1) for v in body.dimensions], "tris", tris(body), "collision", pieces,
           f"{os.path.getsize(path) / 1e6:.1f} MB {time.time() - began:.0f} s", flush=True)
 
 
@@ -1102,7 +1097,7 @@ def field():
         placed.append(dict(asset=name, position=[round(v, 1) for v in p], rotation=[round(v, 4) for v in (q.x, q.y, q.z, q.w)], scale=round(size / ROCKS[name]["size"], 4),
                            size_m=round(size, 1), spin_axis=[round(v, 4) for v in axis], spin_deg_per_s=round(360 / period, 4)))
     data = dict(about="Sample asteroid field. Meters, glTF axes (Y up). rotation is a quaternion x, y, z, w. spin_axis is in world space. Real belts are thousands of times emptier; this one is packed for play.",
-                lod_switch="Show LOD1 beyond 8 sizes away, LOD2 beyond 25, hide beyond 600.", extent_m=[18000, 4000, 9000], count=len(placed), asteroids=placed)
+                lod_switch="Lighter versions are files beside each asteroid: show _LOD1 when it fills less than 30% of the screen's height, _LOD2 below 8%, _LOD3 below 2%.", extent_m=[18000, 4000, 9000], count=len(placed), asteroids=placed)
     with open(os.path.join(HERE, "asteroid_field.json"), "w") as f:
         f.write(json.dumps(data, indent=1).replace("\n    ", " ").replace("\n   }", " }").replace("[\n   ", "[ "))
     print("FIELD", len(placed))
@@ -1169,7 +1164,7 @@ def load(name):
     parts = {}
     for o in set(bpy.data.objects) - before:
         parts[o.name.split(".")[0]] = o
-        o.hide_render = o.name.startswith("Collision_") or "_LOD1" in o.name or "_LOD2" in o.name
+        o.hide_render = o.name.startswith("Collision_")
     return parts
 
 
@@ -1196,30 +1191,6 @@ def pictures(which):
             turn = (0, 0, 0) if name in ("contact_binary", "mined_out") else (r.uniform(-.4, .4), r.uniform(-.3, .3), r.uniform(-.7, .7))
             root.matrix_world = Matrix.Translation((i % 5 * 2.35 - (4.7 if i < 10 else 3.52), 0, 2.05 - i // 5 * 1.95)) @ Matrix.Rotation(turn[2], 4, "Z") @ Matrix.Rotation(turn[0], 4, "X") @ Matrix.Scale(s, 4)
         shot(sc, cam, "asteroids", (0, -24, .1), (0, 0, .1), 68, 200)
-    if "lods" in which:
-        sc, cam = stage(KEY, 4.5)
-        for row, name in enumerate(("rocky_giant", "ice_comet")):
-            parts, s = load(name), 2.0 / ROCKS[name]["size"]
-            wire = bpy.data.materials.new("Wire")
-            for k in range(3):
-                for j in range(2):
-                    o = bpy.data.objects.new("show", parts[f"{name}_LOD{k}"].data.copy())
-                    sc.collection.objects.link(o)
-                    o.matrix_world = Matrix.Translation(((k * 2 + j) * 2.15 - 5.4, 0, 1.15 - row * 2.3)) @ Matrix.Rotation(math.pi / 2, 4, "X") @ Matrix.Scale(s, 4)
-                    if j:
-                        o.data.materials.clear()
-                        grey = bpy.data.materials.get("Grey") or plain("Grey", (.25, .27, .30), 0, .8)
-                        o.data.materials.append(grey)
-                        w = bpy.data.objects.new("wire", o.data.copy())
-                        sc.collection.objects.link(w)
-                        w.matrix_world = o.matrix_world
-                        w.data.materials.clear()
-                        w.data.materials.append(bpy.data.materials.get("Line") or plain("Line", (.15, .6, .9), 0, .6, 1.0))
-                        mod = w.modifiers.new("w", "WIREFRAME")
-                        mod.thickness, mod.offset = .009 / s, 1
-            for o in parts.values():
-                o.hide_render = True
-        shot(sc, cam, "asteroid_lods", (0, -24, 0), (0, 0, 0), 66, 200)
     if "binary" in which:
         sc, cam = stage((-.6, -.6, .6), 13, 3.0)
         load("contact_binary")
@@ -1249,7 +1220,7 @@ def pictures(which):
             q = a["rotation"]
             m = turn @ Matrix.Translation((x, y, z)) @ Quaternion((q[3], *q[:3])).to_matrix().to_4x4() @ Matrix.Scale(a["scale"], 4) @ turn.inverted()
             for part, o in parts[a["asset"]].items():
-                if part.endswith("_LOD0") or part == "Mining_Gear":
+                if part in (a["asset"], "Mining_Gear"):
                     c = bpy.data.objects.new("rock", o.data)
                     sc.collection.objects.link(c)
                     c.matrix_world = m @ Matrix.Identity(4)
@@ -1265,5 +1236,5 @@ if not wanted or only:
 if not only or "--field" in ARGS:
     field()
 if wanted or not only:
-    pictures(wanted or ("group", "lods", "binary", "mined", "tunnel", "field"))
+    pictures(wanted or ("group", "binary", "mined", "tunnel", "field"))
 print("ASTEROIDS OK")

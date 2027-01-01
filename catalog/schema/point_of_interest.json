@@ -37,6 +37,9 @@
   "look": {
    "$ref": "common.json#/$defs/look"
   },
+  "tells": {
+   "$ref": "common.json#/$defs/tells"
+  },
   "values": {
    "type": "object",
    "properties": {

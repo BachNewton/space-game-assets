@@ -1,6 +1,6 @@
 """Shared picture helpers for the human characters, and the pictures of crew and civilians.
 
-    python ..\\..\\tools\\run_blender.py pictures.py [--draft --out <folder>] [9 10 11 60 61]
+    python ..\\..\\tools\\run_blender.py pictures.py [--draft --out <folder>] [9 11 60 61]
 
 Imported by build_eva_suit.py.
 """
@@ -15,14 +15,17 @@ SET = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 DRAFT = "--draft" in args
 OUT = args[args.index("--out") + 1] if "--out" in args else os.path.join(SET, "renders")
+sys.path.insert(0, os.path.join(SET, "..", "tools"))
+import room_lamps  # noqa: E402
+
 person = lambda who: os.path.join(SET, "civilians", f"human_{who}.glb")
 crew = lambda color: os.path.join(SET, "crew", f"officer_{color}.glb")
 
 
 def quiet_face(objects, **mood):
-    """Stops the talking and blinking clips and sets an expression, such as smile=.5."""
+    """Stops the talking and blinking clips and sets an expression, such as smile=.5. The folds of the clothes stay: they belong to the pose."""
     for o in objects:
-        if o.type == "MESH" and o.data.shape_keys:
+        if o.type == "MESH" and o.data.shape_keys and "blink" in o.data.shape_keys.key_blocks:
             o.data.shape_keys.animation_data_clear()
             for key in o.data.shape_keys.key_blocks[1:]:
                 key.value = mood.get(key.name, 0)
@@ -46,10 +49,21 @@ def load(path, at=(0, 0, 0), turn=0, clip=None, part=0.0, **mood):
         rig.animation_data.action, rig.animation_data.action_slot = st.action, st.action_slot
         for pb in rig.pose.bones:
             pb.matrix_basis = Matrix()
+        cloth = [o.data.shape_keys for o in new if o.type == "MESH" and o.data.shape_keys and any(key.name.startswith("Fold_") for key in o.data.shape_keys.key_blocks)]
+        for keys in cloth:                                                    # the same clip also moves the folds
+            for t in keys.animation_data.nla_tracks if keys.animation_data else ():
+                t.mute = True
+                if t.name.split(".")[0] == clip:
+                    keys.animation_data.action, keys.animation_data.action_slot = t.strips[0].action, t.strips[0].action_slot
         a, b = st.action.frame_range
         now = a + (b - a) * part
         bpy.context.scene.frame_set(int(now), subframe=now % 1)
         held = {pb.name: pb.matrix_basis.copy() for pb in rig.pose.bones}
+        folds = [[key.value for key in keys.key_blocks] for keys in cloth]
+        for keys, values in zip(cloth, folds):
+            keys.animation_data_clear()
+            for key, value in zip(keys.key_blocks, values):
+                key.value = value
         rig.animation_data_clear()                                            # keep the pose while others are set
         for pb in rig.pose.bones:
             pb.matrix_basis = held[pb.name]
@@ -116,23 +130,24 @@ def shoot(name, loc, target, lens):
 
 
 if __name__ == "__main__":
-    every = ("9", "10", "11", "60", "61")
+    every = ("9", "11", "60", "61")
     jobs = [a for a in args if a in every] or every
-    if "9" in jobs:
-        studio()
-        for c, x, t, smile in (("slate", -.95, 8, .5), ("plum", 0, 0, .35), ("moss", .95, -8, .6)):
-            load(crew(c), (x, 0, 0), t, "Idle", .1, smile=smile)
-        shoot("9_crew_front", (0, -7.2, 1.15), (0, 0, .91), 68)
-    if "10" in jobs:
-        studio()
-        for c, x, y, t, smile in (("slate", -.36, .10, 14, .5), ("plum", 0, -.05, 0, .3), ("moss", .36, .10, -14, .7)):
-            load(crew(c), (x * 1.25, y, 0), t, "Idle", .1, smile=smile)
-        shoot("10_crew_face", (0, -2.9, 1.60), (0, 0, 1.56), 74)
+    floor, along = -1.0, -96.0                                                    # a clear stretch of the main street, which runs along Y
+
+    def street():
+        scene_for((.010, .014, .024))
+        room_lamps.as_area(load(os.path.join(SET, "common_resolve_hallways.glb")))
+        light("AREA", (-.8, along - 3.2, floor + 2.3), 95, 1.4, (1, .95, .89), (0, along, floor + 1.4))         # a little more on the faces than the lamps of the street give
+    if "9" in jobs:                                                               # as a player meets them: 3 m away, at eye height
+        street()
+        for c, x, y, t, smile in (("slate", -.78, .10, 10, .45), ("plum", 0, 0, 0, .3), ("moss", .78, .10, -10, .5)):
+            load(crew(c), (x, along + y, floor), t, "Idle", .1, smile=smile)
+        shoot("9_crew_front", (0, along - 3.0, floor + 1.45), (0, along, floor + 1.02), 29)
     if "11" in jobs:
-        studio()
-        for c, x, t, p, smile, mouth in (("slate", -1.05, -30, .42, .6, .0), ("plum", 0, -34, .55, .5, .35), ("moss", 1.05, -38, .36, .8, .0)):
-            load(crew(c), (x, 0, 0), t, "Greeting", p, smile=smile, viseme_E=mouth)
-        shoot("11_crew_greeting", (0, -7.2, 1.25), (-.08, 0, .93), 66)
+        street()
+        load(crew("slate"), (-.50, along + .05, floor), 52, "Greeting", .42, smile=.6)
+        load(crew("moss"), (.50, along - .05, floor), -52, "Greeting", .45, smile=.7)
+        shoot("11_crew_greeting", (0, along - 2.7, floor + 1.45), (0, along, floor + 1.20), 42)
     if "60" in jobs:
         studio()
         load(crew("slate"), (-1.42, .10, 0), 10, "Idle", .1, smile=.4)
@@ -140,13 +155,12 @@ if __name__ == "__main__":
         load(person("townsperson"), (.50, .05, 0), -4, "Idle", .3, smile=.4)
         load(person("elder"), (1.42, -.05, 0), -12, "Talk", .5, smile=.7)
         shoot("60_civilians", (0, -7.4, 1.18), (0, 0, .915), 69)
-    if "61" in jobs:                                                              # tending the planters on the bridge, with an officer off watch
-        scene_for((.075, .085, .105))
-        load(os.path.join(SET, "common_resolve_bridge.glb"))
-        step = .16
-        load(person("resident"), (1.72, 4.40, step), 42, "Talk", .27, smile=.5, viseme_E=.5)
-        load(crew("moss"), (3.45, 4.22, step), -60, "Idle", .1, smile=.6)
-        for loc, e, size, col, to in (((.6, 2.6, 2.7), 60, 1.4, (1, .93, .84), (2.2, 4.5, 1.1)), ((4.4, 3.3, 2.5), 34, 1.2, (1, .93, .84), (2.2, 4.6, 1.0)), ((-3, 3.6, 2.5), 40, 1.6, (1, .95, .88), (0, 5, 1))):
-            light("AREA", loc, e, size, col, to)
-        shoot("61_civilians_home", (.30, 3.05, 1.68), (2.28, 4.55, .98), 20)
+    if "61" in jobs:                                                              # the gardener brings the air and food reserves to whoever plots the next jump
+        scene_for((.010, .014, .024))
+        room_lamps.as_area(load(os.path.join(SET, "common_resolve_bridge.glb")))
+        load(person("resident"), (.98, 1.98, 0), -72, "Talk", .27, smile=.15, viseme_E=.5)
+        load(crew("moss"), (-.12, 2.60, 0), 10, "Press", .5)
+        for at, power, size in (((-2.2, .1, 2.3), 110, 1.0), ((2.2, .4, 2.6), 80, 1.2), ((0, 2.4, 3.1), 170, 3.5)):     # a little more on faces and deck than the room gives
+            light("AREA", at, power, size, (1, .94, .87), (.4, 2.3, 1.2))
+        shoot("61_civilians_home", (-2.05, .10, 1.58), (.38, 2.20, 1.05), 30)
     print("PICTURES OK")

@@ -1,0 +1,39 @@
+{
+ "about": "How a face makes an expression and a sound, the same for everybody. tools/catalog.py checks it and puts it into catalog.json under performance, together with manner, which it reads from the movement table. All numbers are starting values, never seen in an engine yet.",
+ "expressions": {
+  "neutral": {},
+  "attentive": {"brows_up": 0.25, "eyes_wide": 0.12},
+  "glad": {"smile": 0.7, "squint": 0.35},
+  "amused": {"smile": 0.35, "squint": 0.3},
+  "polite": {"smile": 0.45},
+  "stern": {"brows_down": 0.6, "squint": 0.2},
+  "guarded": {"brows_down": 0.25, "squint": 0.3},
+  "thoughtful": {"brows_down": 0.3, "squint": 0.15},
+  "worried": {"brows_worried": 0.7, "frown": 0.2},
+  "sad": {"brows_worried": 0.5, "frown": 0.5},
+  "tired": {"blink": 0.2, "frown": 0.15},
+  "surprised": {"brows_up": 0.8, "eyes_wide": 0.5}
+ },
+ "strengths": {"hint": 0.35, "clear": 0.7, "full": 1.0},
+ "pauses_s": {"breath": 0.4, "beat": 1.0, "long": 2.5},
+ "visemes": {
+  "viseme_sil": [],
+  "viseme_PP": ["p", "b", "m"],
+  "viseme_FF": ["f", "v"],
+  "viseme_TH": ["θ", "ð"],
+  "viseme_DD": ["t", "d"],
+  "viseme_kk": ["k", "ɡ", "ŋ", "x"],
+  "viseme_CH": ["tʃ", "dʒ", "ʃ", "ʒ"],
+  "viseme_SS": ["s", "z"],
+  "viseme_nn": ["n", "l"],
+  "viseme_RR": ["ɹ", "r", "ɝ"],
+  "viseme_aa": ["ɑ", "a", "æ", "ʌ", "ə"],
+  "viseme_E": ["ɛ", "e"],
+  "viseme_I": ["ɪ", "i", "j"],
+  "viseme_O": ["ɔ", "o", "ɒ"],
+  "viseme_U": ["u", "ʊ", "w"]
+ },
+ "mixing": {"mouth_shapes_while_speaking": 0.4, "smile_while_speaking": 0.6, "greatest_sum_of_visemes": 1.0},
+ "look": {"eyes_deg": {"look_left": 24, "look_right": 24, "look_up": 18, "look_down": 20}, "head_deg": {"side": 55, "up": 25, "down": 35}, "eyes_alone_below_deg": 12},
+ "distance_m": {"mouth_and_eyes": 12, "expression": 25}
+}

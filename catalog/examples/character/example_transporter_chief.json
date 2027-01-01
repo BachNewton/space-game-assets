@@ -1,0 +1,55 @@
+{
+ "id": "example_transporter_chief",
+ "kind": "character",
+ "culture": "human",
+ "name": "Jonas Brandt",
+ "short": "The first face that anyone coming aboard sees.",
+ "long": "He has brought four thousand people aboard this ship and lost none. He knows the number because he checks it.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "An example of directing, and not part of the game: the words are from an early draft that stories/first-day.md has replaced, and stand here exactly as they were."
+ ],
+ "values": {
+  "species": "human",
+  "role": "Transporter chief",
+  "place": "human_ship",
+  "room": "Room_Transporter",
+  "person": "human_officer_b",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Brief and correct on duty. Dry when the captain is out of the room.",
+  "habit": "He goes on working while he listens, and looks up only for what surprises him.",
+  "day": [
+   {
+    "watch": [
+     "day"
+    ],
+    "room": "Room_Transporter",
+    "about": "He checks the desk, pad by pad. Between two checks he looks over at the platform.",
+    "cues": [
+     {
+      "use": "Interact_01"
+     },
+     {
+      "look": "Pad_07"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "room": "Room_Commons",
+    "about": "He eats, and stays at the table after the others have gone."
+   },
+   {
+    "room": "Room_Crew_Quarters",
+    "about": "He sleeps."
+   }
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 800" width="420" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="420" height="800" fill="#050A15"/>
+<g transform="translate(75 712) scale(.92)">
+<path d="M-46 -32H46V32H-46zM-10 0H10" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M75.0 70.0L75.0 600.0" fill="none" stroke="#102854" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="glass">
+<path d="M75.0 218.4L75.0 600.0" fill="none" stroke="#4A9CFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43.0 218.4L107.0 218.4" fill="none" stroke="#CEE8FF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(210 712) scale(.92)">
+<path d="M-20 -40H20L46 6H-46zM-30 24L-36 44M0 24V44M30 24L36 44" fill="none" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M210.0 70.0L210.0 600.0" fill="none" stroke="#102854" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="lamp">
+<path d="M210.0 361.5L210.0 600.0" fill="none" stroke="#4A9CFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178.0 361.5L242.0 361.5" fill="none" stroke="#CEE8FF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(345 712) scale(.92)">
+<path d="M-46 -16H-26L2 -40V40L-26 16H-46zM20 -24Q36 0 20 24M36 -40Q62 0 36 40" fill="#4A9CFF" stroke="#4A9CFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M345.0 70.0L345.0 600.0" fill="none" stroke="#102854" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="voices">
+<path d="M345.0 282.0L345.0 600.0" fill="none" stroke="#4A9CFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M313.0 282.0L377.0 282.0" fill="none" stroke="#CEE8FF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

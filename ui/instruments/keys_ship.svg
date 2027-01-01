@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 800" width="960" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="960" height="800" fill="#050A15"/>
+<g id="stations">
+<rect x="40" y="40" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(140 100) scale(9.583)"><g fill="currentColor"><path d="M12 1L23 12L12 23L1 12zM10.6 6L11.1 13.5H12.9L13.4 6zM12 15.2A1.4 1.4 0 1 0 12 18A1.4 1.4 0 0 0 12 15.2z"/></g></g>
+</g>
+<g id="whole_ship">
+<rect x="490" y="40" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(590 100) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M3 9V15H7L12 20V4L7 9z"/><path d="M15.5 8.5A5 5 0 0 1 15.5 15.5M18.5 5A10 10 0 0 1 18.5 19"/></g></g>
+</g>
+<g id="petals">
+<rect x="40" y="410" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(140 470) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M7 21C1 17 1 8 6 3M17 21C23 17 23 8 18 3"/><path d="M12 17V22"/></g><g fill="currentColor"><circle cx="12" cy="10" r="4"/></g></g>
+</g>
+<g id="repair">
+<rect x="490" y="410" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(590 470) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M20.5 7L16.5 11L13 7.5L17 3.5A5.7 5.7 0 0 0 9.7 11L3 17.7L6.3 21L13 14.3A5.7 5.7 0 0 0 20.5 7z"/></g></g>
+</g>
+</svg>

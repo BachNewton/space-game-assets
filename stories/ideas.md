@@ -2,6 +2,8 @@
 
 Seeds, not plans. Nothing here is decided except what Kyle has written. An idea that is picked up goes through the steps in `story-guide.md`, "How a story is made".
 
+**Before inventing anything new,** look through [lore-waiting.md](lore-waiting.md): everything that is written about the galaxy and hasn't reached the player yet, with the people and places it belongs to. Each piece is a promise. An idea that uses some of it names the addresses.
+
 ## The perfect copy
 
 **Kyle's idea:** the ship carries a sacred object of another people from one place to another. Something happens that nobody could have prevented, and the object is damaged or destroyed. The ship can rebuild it down to the last molecule. No test could ever tell the

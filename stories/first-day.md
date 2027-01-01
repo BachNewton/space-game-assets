@@ -121,9 +121,3 @@ What changes before the third round:
 - **Sarkis on nights isn't simply wrong.** He sleeps badly too, and in the engine room he is calm for the first time. He asks for the day because he thinks that a father must. The counselor no longer says "not nights", but: "Ask him what he does when she wakes."
 - **Koskinen isn't simply convenient.** Two weeks ago she missed a trip. Ruiz put it right and wrote nothing down, out of kindness.
 - **Brandt at night** leaves the day to somebody who has never said no to the harbor.
-
-## For Kyle
-
-1. Is the silence in the engine room the right thing to find beneath the list?
-2. Nare's hearing is real: children hear higher tones than adults. Is it welcome, or too neat?
-3. Should anything here be harder on the player?

@@ -6,6 +6,7 @@ import glob
 import json
 import math
 import os
+import re
 
 import bpy
 import numpy as np
@@ -48,7 +49,10 @@ def pixels(img):
     return px.reshape(img.size[1], img.size[0], 4)
 
 
+lighter = [p for p in sorted(glob.glob(os.path.join(HERE, "*", "*.glb"))) if re.search(r"_LOD\d\.glb$", p)]
 for path in sorted(glob.glob(os.path.join(HERE, "*", "*.glb"))):
+    if path in lighter:                              # tools/lod.py compares those with the full model when it makes them
+        continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=path)
     bpy.context.view_layer.update()
@@ -68,9 +72,12 @@ for path in sorted(glob.glob(os.path.join(HERE, "*", "*.glb"))):
     need(images, f"{name}: no textures")
     line = [f"{os.path.getsize(path) / 1e6:.1f} MB", "tris", tris, "images", sorted({tuple(i.size) for i in images}), "collision", len(solid)]
     if kind in ("asteroids", "debris"):
+        lack = [k for k in (1, 2, 3) if f"{path[:-4]}_LOD{k}.glb" not in lighter]
+        if lack:
+            print("WARNING", f"{name}: no lighter version {lack}: run tools/lod.py")
         need(solid, f"{name}: no collision")
         need(not [i for i in images if "normal" in i.name and i.colorspace_settings.name != "Non-Color"], f"{name}: a normal map is read as color")
-        body = [o for o in shown if o.name.endswith("LOD0") or kind == "debris"]
+        body = [o for o in shown if o.name == name or kind == "debris"]
         pts = np.array([o.matrix_world @ v.co for o in body for v in o.data.vertices])
         line += ["size", np.ptp(pts, axis=0).round(1).tolist()]
         sizes[name] = float(np.ptp(pts, axis=0).max())
@@ -82,10 +89,9 @@ for path in sorted(glob.glob(os.path.join(HERE, "*", "*.glb"))):
             hp = np.array([o.matrix_world @ v.co for o in solid for v in o.data.vertices])
             need((np.abs(np.ptp(hp, axis=0) - np.ptp(pts, axis=0)) < .16 * np.ptp(pts, axis=0).max()).all(), f"{name}: collision size {np.ptp(hp, axis=0).round(1)} is far from {np.ptp(pts, axis=0).round(1)}")
     if kind == "asteroids":
-        n = [tris[f"{name}_LOD{k}"] for k in range(3)]
-        need(n[0] > 2 * n[1] > 4 * n[2] * .9, f"{name}: levels of detail {n}")
+        need(name in tris and not [k for k in tris if "_LOD" in k], f"{name}: should hold one body named {name}, not {sorted(tris)}")
         need(len(images) >= 3, f"{name}: {len(images)} textures")
-        o = bpy.data.objects[f"{name}_LOD0"]         # an invisible wall far from the rock ruins flying close to it
+        o = bpy.data.objects[name]         # an invisible wall far from the rock ruins flying close to it
         p, m = np.array([o.matrix_world @ v.co for v in o.data.vertices], np.float32), o.matrix_world.to_3x3()
         normal, far, t = np.array([m @ v.normal for v in o.data.vertices], np.float32), sizes[name] * .25, tree(o)
         hits = [t.ray_cast(Vector(a.tolist()) + Vector(b.tolist()) * far * 1e-3, Vector(b.tolist())) for a, b in zip(p, normal)]
@@ -102,8 +108,6 @@ for path in sorted(glob.glob(os.path.join(HERE, "*", "*.glb"))):
         a, b = (bpy.data.objects[f"Tunnel_Entry_{k:02d}"].matrix_world.translation for k in (1, 2))
         d, side = (b - a).normalized(), (b - a).orthogonal().normalized()
         for o in shown + solid:
-            if "_LOD" in o.name and not o.name.endswith("LOD0"):
-                continue
             t = tree(o)
             for k in range(16):
                 q = side * math.cos(k * math.pi / 8) * 7 + d.cross(side) * math.sin(k * math.pi / 8) * 7

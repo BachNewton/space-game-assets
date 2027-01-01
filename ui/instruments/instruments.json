@@ -1,5 +1,9 @@
 {
- "about": "What each glass in a ship shows. A part is the group with that id in <id>.svg. Redraw it in the engine, or move the groups.",
+ "about": "What each glass in a ship shows. A part is the group with that id in <id>.svg. Redraw it in the engine, or move the groups. A touch panel (keys_<desk>, sliders, door) has one part for each key.",
+ "draw": {
+  "2D": "Draw the picture flat on the pane, over TEXCOORD_1. It glows, and the pane itself is black.",
+  "3D": "The pane is a window into a small dark box behind it, as wide and high as the pane and `depth.behind` times its height deep. Draw the real models in there, in the colors of `look`, with the player's own camera, so that near things move against far ones when the head moves. Draw only where the pane is visible: what stands in front of the pane hides the picture, and everything behind the pane (the console's inside, wires, the wall) is ignored, so clear the depth there first (a stencil, or a second camera that draws into a texture). The lamps of the room don't light it. Keep the whole thing inside the box, with its middle half way back, and nothing in front of the pane. Where `depth.above_m` is there, the pane lies flat and the picture stands above it instead, up to that height in meters: draw it in the room, and let people and things hide it as they would hide a real one. Far away, or when nobody looks at it, show the flat picture."
+ },
  "look": {
   "human": {
    "ink": "#CEE8FF",
@@ -17,7 +21,7 @@
    "asks": "Where does the ship really go, and when must I brake?",
    "where": "helm, in the middle",
    "format": "2D",
-   "because": "Only the direction against the bow counts, and that is flat",
+   "because": "A direction is a place on the view ahead. Depth would add nothing",
    "size": [
     1680,
     800
@@ -28,8 +32,8 @@
      "moves": "stands still: it is the ship"
     },
     "drift": {
-     "shows": "the direction that the ship moves in, seen from the bow",
-     "moves": "goes from the middle toward that side; the rim is 90 degrees"
+     "shows": "the direction that the ship really moves in, on the view ahead",
+     "moves": "goes to that side and height; the edges are 90 degrees to the side and 30 up and down, and it waits at the edge when it is farther off"
     },
     "way": {
      "shows": "the distance to where we are going",
@@ -47,6 +51,9 @@
    "where": "tactical, and a shuttlecraft's second glass",
    "format": "3D",
    "because": "Ships stand above and below us too. Flat, a near one overhead looks like a far one ahead",
+   "depth": {
+    "behind": 1
+   },
    "size": [
     1680,
     800
@@ -58,7 +65,7 @@
     },
     "contact_1": {
      "shows": "another ship: a diamond for an enemy, a circle for a friend, a square for anybody else",
-     "moves": "sits where the ship is, bow up; a stem shows above or below"
+     "moves": "sits over the place where the ship is; the stem is how far above or below us, the dashed ring how far its weapons reach"
     },
     "contact_2": {
      "shows": "another ship",
@@ -72,6 +79,9 @@
    "where": "helm, beside the throttle",
    "format": "3D",
    "because": "A path bends round worlds and out of their plane",
+   "depth": {
+    "behind": 1
+   },
    "size": [
     1680,
     800
@@ -114,14 +124,21 @@
    "where": "engineering, operations and the captain's seat",
    "format": "3D",
    "because": "One finds the place at once on the ship's own shape, and the far side by turning it",
+   "depth": {
+    "behind": 1
+   },
    "size": [
     1680,
     800
    ],
    "parts": {
+    "areas": {
+     "shows": "the ship, in the areas that can be hurt: sphere (homes and bridge), petals, tanks, engines, coil",
+     "moves": "the group of an area turns amber when it is hurt and orange when it is lost; petals close round the sphere when the real ones do"
+    },
     "hurt": {
-     "shows": "a damaged part: bow, core, port, starboard or stern",
-     "moves": "fills that part; orange when it is lost"
+     "shows": "where exactly it was hit",
+     "moves": "lies over that place on the ship"
     },
     "team": {
      "shows": "where a repair team works",
@@ -135,6 +152,9 @@
    "where": "tactical",
    "format": "3D",
    "because": "There are six sides, and over and under are the ones that one forgets",
+   "depth": {
+    "behind": 1
+   },
    "size": [
     1680,
     800
@@ -164,11 +184,22 @@
    "where": "tactical",
    "format": "3D",
    "because": "One aims at a part of their ship as it lies right now, and sees what is turned away",
+   "depth": {
+    "behind": 1
+   },
    "size": [
     1680,
     800
    ],
    "parts": {
+    "their_shield_port": {
+     "shows": "how strong their shield is on that side",
+     "moves": "three bars when full, none when it is open"
+    },
+    "their_shield_starboard": {
+     "shows": "how strong their shield is on that side",
+     "moves": "three bars when full, none when it is open"
+    },
     "aim": {
      "shows": "the part that we aim at",
      "moves": "frames that part"
@@ -281,6 +312,9 @@
    "where": "communications and sciences",
    "format": "3D",
    "because": "A call comes from somewhere on the whole sky, not from a compass",
+   "depth": {
+    "behind": 1
+   },
    "size": [
     1680,
     800
@@ -288,7 +322,7 @@
    "parts": {
     "caller": {
      "shows": "where the caller is",
-     "moves": "turns round the ship"
+     "moves": "turns round the ship, and climbs or sinks when the caller is above or below"
     }
    }
   },
@@ -298,6 +332,9 @@
    "where": "sciences",
    "format": "3D",
    "because": "A globe to look round: the far side and the edge of night belong to the question",
+   "depth": {
+    "behind": 1
+   },
    "size": [
     1680,
     800
@@ -372,6 +409,118 @@
     }
    }
   },
+  "duties": {
+   "name": "Duties",
+   "asks": "What is still to be done?",
+   "where": "the desk of an officer, and a wall in the quarters",
+   "format": "2D",
+   "because": "A few words in a list",
+   "size": [
+    1680,
+    720
+   ],
+   "parts": {
+    "duty_1": {
+     "shows": "one duty, the most urgent first",
+     "moves": "its words; amber when somebody waits for it, dim with a tick when it is done"
+    },
+    "duty_2": {
+     "shows": "one duty",
+     "moves": "its words; amber when somebody waits for it, dim with a tick when it is done"
+    },
+    "duty_3": {
+     "shows": "one duty",
+     "moves": "its words; amber when somebody waits for it, dim with a tick when it is done"
+    },
+    "duty_4": {
+     "shows": "one duty",
+     "moves": "its words; amber when somebody waits for it, dim with a tick when it is done"
+    }
+   }
+  },
+  "watches": {
+   "name": "Watches",
+   "asks": "Who is on watch?",
+   "where": "a wall in the quarters",
+   "format": "2D",
+   "because": "A table: places down, watches across",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "now": {
+     "shows": "the watch that is on duty",
+     "moves": "stands over the first, second or third watch"
+    },
+    "place_1": {
+     "shows": "how many are on watch there, in each of the three watches",
+     "moves": "one person more or fewer; a name when the game wants one"
+    },
+    "place_2": {
+     "shows": "how many are on watch there, in each of the three watches",
+     "moves": "one person more or fewer; a name when the game wants one"
+    },
+    "place_3": {
+     "shows": "how many are on watch there, in each of the three watches",
+     "moves": "one person more or fewer; a name when the game wants one"
+    },
+    "place_4": {
+     "shows": "how many are on watch there, in each of the three watches",
+     "moves": "one person more or fewer; a name when the game wants one"
+    }
+   }
+  },
+  "rest": {
+   "name": "Rest",
+   "asks": "May anybody wake me?",
+   "where": "the wall beside a bed",
+   "format": "2D",
+   "because": "Two switches and a level, read with half an eye from a pillow",
+   "size": [
+    940,
+    800
+   ],
+   "parts": {
+    "quiet": {
+     "shows": "whether calls come through: nobody, or only what can't wait",
+     "moves": "the moon is full for nobody, a crescent for what can't wait"
+    },
+    "wake": {
+     "shows": "the hour to get up",
+     "moves": "a bell until a game writes the hour here; dim when none is set"
+    },
+    "lamp": {
+     "shows": "how bright the lamp over the bed is",
+     "moves": "the handle slides from left to right"
+    }
+   }
+  },
+  "room": {
+   "name": "This room",
+   "asks": "Is the air good in here?",
+   "where": "beside doors and on the walls of every room",
+   "format": "2D",
+   "because": "Three levels against what people need",
+   "size": [
+    1000,
+    800
+   ],
+   "parts": {
+    "air": {
+     "shows": "air in this room",
+     "moves": "its length; orange below the mark"
+    },
+    "pressure": {
+     "shows": "pressure in this room",
+     "moves": "its length; orange below the mark"
+    },
+    "warmth": {
+     "shows": "warmth in this room",
+     "moves": "its length; orange below the mark"
+    }
+   }
+  },
   "air": {
    "name": "Air",
    "asks": "How far can I go?",
@@ -399,6 +548,10 @@
    "where": "the chart table on the bridge, and the briefing table",
    "format": "3D",
    "because": "The stars lie at different heights, and flat a far one can look like a neighbor. The flat picture is for walls and paper",
+   "depth": {
+    "behind": 0,
+    "above_m": 1.2
+   },
    "size": [
     1600,
     1600
@@ -451,6 +604,284 @@
     "course": {
      "shows": "the course that is set",
      "moves": "from the ship to the goal"
+    }
+   }
+  },
+  "keys_helm": {
+   "name": "Keys: helm",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: helm",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "dock": {
+     "shows": "dock there",
+     "moves": "lights up while it is under way"
+    },
+    "course": {
+     "shows": "follow the course that is set",
+     "moves": "lights up while it is under way"
+    },
+    "jump": {
+     "shows": "jump",
+     "moves": "lights up while it is under way"
+    },
+    "hold": {
+     "shows": "stop here and hold still",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "keys_operations": {
+   "name": "Keys: operations",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: operations",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "repair": {
+     "shows": "send a repair team to what is lit",
+     "moves": "lights up while it is under way"
+    },
+    "power": {
+     "shows": "move power to what is lit",
+     "moves": "lights up while it is under way"
+    },
+    "doors": {
+     "shows": "close the pressure doors",
+     "moves": "lights up while it is under way"
+    },
+    "lifeboats": {
+     "shows": "make the lifeboats ready",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "keys_sciences": {
+   "name": "Keys: sciences",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: sciences",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "scan": {
+     "shows": "scan what is ahead",
+     "moves": "lights up while it is under way"
+    },
+    "compare": {
+     "shows": "compare it with what is known",
+     "moves": "lights up while it is under way"
+    },
+    "land": {
+     "shows": "look for a place to land",
+     "moves": "lights up while it is under way"
+    },
+    "mark": {
+     "shows": "show it to everybody on the bridge",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "keys_communications": {
+   "name": "Keys: communications",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: communications",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "call": {
+     "shows": "call them, or answer",
+     "moves": "lights up while it is under way"
+    },
+    "translate": {
+     "shows": "translate",
+     "moves": "lights up while it is under way"
+    },
+    "whole_ship": {
+     "shows": "speak to the whole ship",
+     "moves": "lights up while it is under way"
+    },
+    "end": {
+     "shows": "end the call",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "keys_tactical": {
+   "name": "Keys: tactical",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: tactical",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "shields": {
+     "shows": "raise the shields",
+     "moves": "lights up while it is under way"
+    },
+    "next": {
+     "shows": "aim at the next one",
+     "moves": "lights up while it is under way"
+    },
+    "fire": {
+     "shows": "fire",
+     "moves": "lights up while it is under way"
+    },
+    "hold_fire": {
+     "shows": "hold fire",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "keys_engineering": {
+   "name": "Keys: engineering",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: engineering",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "cool": {
+     "shows": "cool the drive",
+     "moves": "lights up while it is under way"
+    },
+    "charge": {
+     "shows": "charge the jump drive",
+     "moves": "lights up while it is under way"
+    },
+    "repair": {
+     "shows": "send a repair team to what is lit",
+     "moves": "lights up while it is under way"
+    },
+    "stop": {
+     "shows": "shut the drive down",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "keys_ship": {
+   "name": "Keys: the captain's wing, ship",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: the captain's wing under `ship`",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "stations": {
+     "shows": "everybody to their stations",
+     "moves": "lights up while it is under way"
+    },
+    "whole_ship": {
+     "shows": "speak to the whole ship",
+     "moves": "lights up while it is under way"
+    },
+    "petals": {
+     "shows": "close the petals over the sphere, or open them",
+     "moves": "lights up while it is under way"
+    },
+    "repair": {
+     "shows": "send a repair team to what is lit",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "keys_contact": {
+   "name": "Keys: the captain's wing, contact",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: the captain's wing under `around`",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "call": {
+     "shows": "call the ship that is lit",
+     "moves": "lights up while it is under way"
+    },
+    "shields": {
+     "shows": "raise the shields",
+     "moves": "lights up while it is under way"
+    },
+    "shuttle": {
+     "shows": "send the shuttlecraft",
+     "moves": "lights up while it is under way"
+    },
+    "hold_fire": {
+     "shows": "hold fire",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "sliders": {
+   "name": "This desk",
+   "asks": "Is it too bright, or too loud?",
+   "where": "the flat of every desk, once",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    420,
+    800
+   ],
+   "parts": {
+    "glass": {
+     "shows": "how bright the glass is",
+     "moves": "the handle slides up and down"
+    },
+    "lamp": {
+     "shows": "how bright the lamp over the desk is",
+     "moves": "the handle slides up and down"
+    },
+    "voices": {
+     "shows": "how loud voices from the glass are",
+     "moves": "the handle slides up and down"
+    }
+   }
+  },
+  "door": {
+   "name": "Door",
+   "asks": "May I go through?",
+   "where": "beside a door, over a real button that opens it without power",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    560,
+    800
+   ],
+   "parts": {
+    "open": {
+     "shows": "open or close the door",
+     "moves": "lit while it can be opened"
+    },
+    "lock": {
+     "shows": "lock it",
+     "moves": "lit while it is locked"
     }
    }
   }

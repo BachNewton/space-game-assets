@@ -9,8 +9,8 @@ ceiling, a screen, a strip) it guesses, and a surface drawn as the outside of a 
 drawn from both sides hide this in pictures. So close() looks: from many places where people can be, it sees which side of each connected
 sheet is in view, and turns the whole sheet to match. Closed bodies nobody sees are turned outwards by their volume.
 
-An outer sheet is an open one with nothing behind it. Its back lies `thick` meters away from the room, has few triangles, and is joined to
-every edge of the front, so doorways and window openings are closed too. Where two outer sheets meet, such as wall and floor, their backs
+An outer sheet is an open one with nothing behind it. Its back lies at most `thick` meters away from the room, and closer where a groove, a
+recess or the next room leaves less space behind the surface. It has few triangles and is joined to every edge of the front, so doorways and window openings are closed too. Where two outer sheets meet, such as wall and floor, their backs
 overlap so that no light comes through the corner. Nothing is added on the side of the room. tools/inside_out.py measures the result.
 
 Works on finished objects: any mesh under `root`, one UV map, no shape keys or bones. Names, materials and positions stay as they are.
@@ -25,6 +25,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import tessellate_polygon
+from mathutils.kdtree import KDTree
 
 HELPERS = ("Collision", "Trigger", "Icosphere")
 MARKERS = ("Stand_", "Interact_", "Seat_", "Entry_", "Visitor_")
@@ -105,12 +106,12 @@ class Sheet:
 
     def geometry(self):
         """Area vector and middle of each face."""
-        N, C = np.zeros((len(self.tot), 3)), np.zeros((len(self.tot), 3))
-        for f, (s, t) in enumerate(zip(self.start, self.tot)):
-            p = self.co[self.vi[s:s + t]]
-            d = p - p[0]
-            N[f], C[f] = np.cross(d, np.roll(d, -1, 0)).sum(0) / 2, p.mean(0)
-        return N, C
+        face = np.repeat(np.arange(len(self.tot)), self.tot)
+        after = np.arange(len(self.vi)) + 1      # the next corner of the same face; a mesh keeps its corners in the order of its faces
+        after[self.start + self.tot - 1] = self.start
+        p = self.co[self.vi]
+        d = p - p[self.start][face]
+        return np.add.reduceat(np.cross(d, d[after]), self.start) / 2, np.add.reduceat(p, self.start) / self.tot[:, None]
 
     def geometry_of(self, f):
         return np.round(self.co[self.vi[self.start[f]:self.start[f] + self.tot[f]]].mean(0), 2).tolist()
@@ -229,11 +230,12 @@ def look_closely(view, obs, sheets, places, front, seen, rnd):
         if not len(weak):
             continue
         N, C = s.geometry()
+        size = np.linalg.norm(N, axis=1)
         m = np.array(o.matrix_world)
         C, N = C @ m[:3, :3].T + m[:3, 3], N @ np.linalg.inv(m[:3, :3])
         N /= np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]
         faces = defaultdict(list)
-        for f in np.argsort(-np.linalg.norm(s.geometry()[0], axis=1)).tolist():
+        for f in np.argsort(-size).tolist():
             if len(faces[s.piece[f]]) < 3:
                 faces[s.piece[f]].append(f)
         for k in weak:
@@ -262,45 +264,81 @@ def look_closely(view, obs, sheets, places, front, seen, rnd):
                     seen[n][f] += 3
 
 
-def backing(s, k, thick, hidden, touches, space, world):
-    """The back of open piece k of sheet s: points, faces and normals. space: distance between its points, away from the edges.
-    hidden(points): which of these world points nobody in the room can see. touches(points, to): which lie on other outer sheets, with the
-    points `to` behind all of those."""
-    tri = []
-    for f in np.flatnonzero(s.piece == k):
-        loop = s.vi[s.start[f]:s.start[f] + s.tot[f]]
-        if len(loop) == 3:
-            tri.append(loop)
-        elif len(loop) == 4:
-            tri += [loop[[0, 1, 2]], loop[[0, 2, 3]]]
-        else:
-            cut = np.array(tessellate_polygon([[Vector(p) for p in s.co[loop]]]))
-            p = s.co[loop]
-            want, got = np.cross(p - p[0], np.roll(p - p[0], -1, 0)).sum(0), np.cross(p[cut[:, 1]] - p[cut[:, 0]], p[cut[:, 2]] - p[cut[:, 0]]).sum(0)
-            tri += [loop[c if want @ got > 0 else c[::-1]] for c in cut]
-    tri = np.array(tri)
-    first = np.zeros(s.at.max() + 1, int)
-    first[s.at] = np.arange(len(s.at))
-    T = s.at[tri]
-    T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 2] != T[:, 0])]
-    ids, T = np.unique(T, return_inverse=True)
-    T = T.reshape(-1, 3)
-    P = s.co[first[ids]]
-    N = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]) / 2
-    C = P[T].mean(1)
-    size = np.linalg.norm(N, axis=1)
-    unit = N / np.maximum(size, 1e-12)[:, None]
-    near = np.zeros_like(P)                      # which way the surface faces around each point, so that grooves don't count
-    np.add.at(near, T.ravel(), np.repeat(N, 3, 0))
-    for c in range(0, len(P), 400):
-        w = np.linalg.norm(P[c:c + 400, None] - C[None], axis=2) < thick * 1.2
-        near[c:c + 400] += w @ N
-    near /= np.maximum(np.linalg.norm(near, axis=1), 1e-12)[:, None]
-    square = np.zeros(len(P))                    # a corner goes out further, so that both sides keep their thickness
-    np.add.at(square, T.ravel(), np.repeat(size, 3) * np.einsum("ij,ij->i", np.repeat(unit, 3, 0), near[T.ravel()]))
-    total = np.zeros(len(P))
-    np.add.at(total, T.ravel(), np.repeat(size, 3))
-    back = P - near * (thick * np.minimum(1.4, 1 / np.maximum(square / np.maximum(total, 1e-12), .5)))[:, None]
+def near_by(points):
+    tree = KDTree(len(points))
+    for i, p in enumerate(points):
+        tree.insert(p, i)
+    tree.balance()
+    return tree
+
+
+class Front:
+    """An open piece k of sheet s, and how deep its back may lie behind each of its points. deep(points, directions): the depth that the
+    surroundings allow. Finding this out once is enough: later only the surroundings of a tight spot change."""
+
+    def __init__(self, s, k, thick, world, deep):
+        tri = []
+        for f in np.flatnonzero(s.piece == k):
+            loop = s.vi[s.start[f]:s.start[f] + s.tot[f]]
+            if len(loop) == 3:
+                tri.append(loop)
+            elif len(loop) == 4:
+                tri += [loop[[0, 1, 2]], loop[[0, 2, 3]]]
+            else:
+                cut = np.array(tessellate_polygon([[Vector(p) for p in s.co[loop]]]))
+                p = s.co[loop]
+                want, got = np.cross(p - p[0], np.roll(p - p[0], -1, 0)).sum(0), np.cross(p[cut[:, 1]] - p[cut[:, 0]], p[cut[:, 2]] - p[cut[:, 0]]).sum(0)
+                tri += [loop[c if want @ got > 0 else c[::-1]] for c in cut]
+        tri = np.array(tri)
+        first = np.zeros(s.at.max() + 1, int)
+        first[s.at] = np.arange(len(s.at))
+        T = s.at[tri]
+        T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 2] != T[:, 0])]
+        ids, T = np.unique(T, return_inverse=True)
+        self.T = T = T.reshape(-1, 3)
+        self.P = P = s.co[first[ids]]
+        N = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]) / 2
+        size = np.linalg.norm(N, axis=1)
+        self.unit = unit = N / np.maximum(size, 1e-12)[:, None]
+        near = np.zeros_like(P)                  # which way the surface faces around each point, so that grooves don't count
+        np.add.at(near, T.ravel(), np.repeat(N, 3, 0))
+        middles = near_by(P[T].mean(1))
+        for i, p in enumerate(P):
+            near[i] += N[[f for _, f, _ in middles.find_range(p, thick * 1.2)]].sum(0)
+        self.near = near = near / np.maximum(np.linalg.norm(near, axis=1), 1e-12)[:, None]
+        square = np.zeros(len(P))                # a corner goes out further, so that both sides keep their thickness
+        np.add.at(square, T.ravel(), np.repeat(size, 3) * np.einsum("ij,ij->i", np.repeat(unit, 3, 0), near[T.ravel()]))
+        total = np.zeros(len(P))
+        np.add.at(total, T.ravel(), np.repeat(size, 3))
+        self.wider = np.minimum(1.4, 1 / np.maximum(square / np.maximum(total, 1e-12), .5))
+        self.thick, self.world, self.points = thick, world, near_by(P)
+        self.depth = np.full(len(P), thick)
+        self.limit(range(len(P)), deep(self.out(P), -near @ world[:3, :3].T))
+
+    def out(self, q):
+        return q @ self.world[:3, :3].T + self.world[:3, 3]
+
+    def limit(self, which, most):
+        """The surroundings of a shallow place are shallow too, as the back runs straight between its points."""
+        for i, m in zip(which, most):
+            if m < self.thick:
+                for _, j, d in self.points.find_range(self.P[i], .05 + 2 * (self.thick - m)):
+                    self.depth[j] = min(self.depth[j], m + max(d - .05, 0) * .5)
+
+    def tighten(self, spots, reach=.35, most=.004):
+        """spots: where the back has to be thin, for a reason that deep() did not see."""
+        w = self.out(self.P)
+        for at in spots:
+            which = np.flatnonzero(np.linalg.norm(w - np.array(at), axis=1) < reach)
+            self.limit(which, [most] * len(which))
+
+
+def backing(front, hidden, touches, space):
+    """The back of a front: points, faces and normals. space: distance between its points, away from the edges. hidden(points): which of
+    these world points nobody in the room can see. touches(points, to): which lie on other outer sheets, with the points `to` behind all of
+    those."""
+    P, T, near, depth, W = front.P, front.T, front.near, front.depth, front.out
+    back = P - near * (depth * front.wider)[:, None]
 
     half = defaultdict(int)
     for a, b in np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]).tolist():
@@ -317,8 +355,7 @@ def backing(s, k, thick, hidden, touches, space, world):
             away[[a, b]] += o / max(np.linalg.norm(o), 1e-12)
         e = np.array(edge)
         away = away[e] / np.maximum(np.linalg.norm(away[e], axis=1), 1e-12)[:, None]
-        W = lambda q: q @ world[:3, :3].T + world[:3, 3]     # noqa: E731
-        wide = back[e] + away * thick
+        wide = back[e] + away * depth[e][:, None]
         meets, slot = hidden(W(wide)) & hidden(W((wide + P[e]) / 2 + away * .01)), {p: n for n, p in enumerate(edge)}
         for a, b in rim:                         # all along the edge, not just at its ends
             a_, b_ = slot[a], slot[b]
@@ -326,7 +363,7 @@ def backing(s, k, thick, hidden, touches, space, world):
                 q = np.linspace(.05, .95, 2 + min(18, int(np.linalg.norm(P[b] - P[a]) / .2)))[:, None]
                 if not touches(W(P[a] + (P[b] - P[a]) * q), W(wide[a_] + (wide[b_] - wide[a_]) * q)).all():
                     meets[[a_, b_]] = False
-        back[e] = np.where(meets[:, None], wide, back[e] - away * thick * .12)
+        back[e] = np.where(meets[:, None], wide, back[e] - away * depth[e][:, None] * .12)
 
     rnd = np.random.default_rng(1)               # few points: every edge point, and some in between. Each other point joins the nearest along the surface
     kept, free = [], set(range(len(P))) - set(edge)
@@ -345,7 +382,9 @@ def backing(s, k, thick, hidden, touches, space, world):
     for a, b in half:
         links[a].append((b, float(np.linalg.norm(P[a] - P[b]))))
     choose(sorted(free), space)
-    for turn in range(9):
+    least = depth.copy()                         # a face of the back may not stray further than its shallowest corner allows
+    np.minimum.at(least, T.ravel(), np.repeat(depth[T].min(1), 3))
+    for turn in range(14):
         own, far = np.arange(len(P)), np.full(len(P), np.inf)
         far[edge] = -1
         heap = [(0.0, i, i) for i in kept] + [(space * .35 + d, j, int(i)) for i in edge for j, d in links[i]]      # edge points reach less far
@@ -357,8 +396,10 @@ def backing(s, k, thick, hidden, touches, space, world):
                 for j, q in links[i]:
                     if d + q < far[j]:
                         heapq.heappush(heap, (d + q, j, o))
-        off = np.abs(np.einsum("ij,ij->i", back - back[own], near))      # bends need more points, or the back would cut the corner
-        bad = np.flatnonzero(off > thick * .5)
+        gone = back - back[own]                  # bends need more points, or the back would cut the corner and come through one of the faces beside it
+        off = np.abs(np.einsum("ij,ij->i", gone, near))
+        np.maximum.at(off, T.ravel(), np.abs(np.einsum("ij,ij->i", gone[T.ravel()], np.repeat(front.unit, 3, 0))))
+        bad = np.flatnonzero(off > np.minimum(least, depth[own]) * .5)
         if not len(bad):
             break
         choose(bad, space / (2 + turn) if turn < 7 else 1e-4)
@@ -390,9 +431,9 @@ def backing(s, k, thick, hidden, touches, space, world):
     return pts, F, nrm
 
 
-def close(root, thick=.10, space=.45, rays=1500, also=(), skip=()):
+def close(root, thick=.10, space=.45, rays=1500, also=(), skip=(), turns=4):
     """Turns what shows its back, and gives the outer sheets a back. also: more places to look from, such as behind a closed door.
-    skip: names of objects that stay open on purpose."""
+    skip: names of objects that stay open on purpose. turns: how often to look for backs that reach into the room, at most."""
     bpy.context.view_layer.update()
     obs, rnd = drawn(root), random.Random(7)
     sheets = {o.data.name: Sheet(o.data) for o in obs}
@@ -433,39 +474,120 @@ def close(root, thick=.10, space=.45, rays=1500, also=(), skip=()):
         print(f"    seen from both sides: {n} / {m}, {share:.0%} front, {h} looks")
 
     where = {o.data.name: np.array(o.matrix_world) for o in obs}
-    flat = {}
+    view = View(obs, sheets)                     # as everything lies now
+    flat, box = {}, {}
     for n, k, _ in outer:
         s, m = sheets[n], where[n]
-        flat[n, k] = BVHTree.FromPolygons((s.co @ m[:3, :3].T + m[:3, 3]).tolist(), [s.vi[s.start[f]:s.start[f] + s.tot[f]].tolist() for f in np.flatnonzero(s.piece == k)])
-    some = places[::max(1, len(places) // 50)]
-    hidden = lambda q: np.array([not any(view.free(Vector(p), e) for e in some) for p in q])     # noqa: E731
-    added = 0
-    for n, k, most in outer:
-        others = [t for key, t in flat.items() if key != (n, k)]
+        co, loops = s.co @ m[:3, :3].T + m[:3, 3], [s.vi[s.start[f]:s.start[f] + s.tot[f]].tolist() for f in np.flatnonzero(s.piece == k)]
+        flat[n, k] = BVHTree.FromPolygons(co.tolist(), loops)
+        own = co[np.unique(np.concatenate(loops))]
+        box[n, k] = own.min(0) - .02, own.max(0) + .02
+    around, seen_, met_ = near_by(places), {}, {}
+
+    def hidden(points):
+        out = []
+        for p in points:
+            key = tuple(np.round(p, 5))
+            if key not in seen_:
+                p = Vector(p)
+                seen_[key] = not any(view.free(p, places[i]) for _, i, _ in around.find_n(p, len(places) if len(places) <= 100 else 50))
+            out.append(seen_[key])
+        return np.array(out)
+
+    def deep(points, ways):
+        out = np.full(len(points), thick)
+        for i, (p, w) in enumerate(zip(points, ways)):
+            p, w, gone = Vector(p), Vector(w).normalized(), .0015
+            for _ in range(12):                  # from inside the wall, the first surface met from behind is where the next hollow begins
+                at, nor, _, d = view.tree.ray_cast(p + w * gone, w, thick * 1.5 - gone)
+                if at is None:
+                    break
+                gone += d + .0005
+                if nor.dot(w) > .2:
+                    out[i] = max(gone * .45, .004)
+                    break
+        return out
+
+    def back_of(n, k):
+        others = [t for key, t in flat.items() if key != (n, k) and (box[key][0] <= box[n, k][1]).all() and (box[key][1] >= box[n, k][0]).all()]
 
         def touches(q, to):
             out = np.zeros(len(q), bool)
             for i, (p, w) in enumerate(zip(q, to)):
-                met = [x for x in (t.find_nearest(Vector(p), .03) for t in others) if x[0] is not None]
-                out[i] = bool(met) and all((Vector(w) - x[0]).dot(x[1]) < .001 for x in met)
+                key = (n, k, *np.round(p, 5), *np.round(w, 5))
+                if key not in met_:
+                    met = [x for x in (t.find_nearest(Vector(p), .03) for t in others) if x[0] is not None]
+                    met_[key] = bool(met) and all((Vector(w) - x[0]).dot(x[1]) < .001 for x in met)
+                out[i] = met_[key]
             return out
-        P, F, N = backing(sheets[n], k, thick, hidden, touches, space, where[n])
+        return backing(fronts[n, k], hidden, touches, space)
+
+    fronts = {(n, k): Front(sheets[n], k, thick, where[n], deep) for n, k, _ in outer}
+    backs = {key: back_of(*key) for key in fronts}
+    def some_way():
+        return Vector([rnd.gauss(0, 1) for _ in range(3)]).normalized()
+
+    todo = list(backs)                           # somebody who stepped out through an open door sees much of nothing, and rightly the outside of walls
+    outdoors = {tuple(p) for p in places if sum(view.tree.ray_cast(p, some_way())[0] is None for _ in range(100)) > 30} if backs else set()
+    looks = [(eye, some_way(), None, False) for eye in places if tuple(eye) not in outdoors for _ in range(rays)] if backs else []
+    for turn in range(turns):                        # where backs reach into the room, make them thin, and look there again
+        V, T, who = [], [], []
+        for n, k in todo:
+            P, F, _ = backs[n, k]
+            T += [[len(V) + i for i in f] for f in F]
+            V += (P @ where[n][:3, :3].T + where[n][:3, 3]).tolist()
+            who += [(n, k)] * len(F)
+        if not T:
+            break
+        tree, found = BVHTree.FromPolygons(V, T), defaultdict(list)
+        for eye, d, before, same in looks:
+            at, nor, i, gone = tree.ray_cast(eye, d)
+            if at is not None and nor.dot(d) < 0:
+                hits = list(view.through(eye, d, gone + .01))
+                if not hits or view.clear[hits[-1][2]] or (hits[-1][0] - eye).length > gone + .0005:
+                    found[tuple(eye)].append((who[i], at, d, before, same))
+        if not turn:
+            outdoors |= {eye for eye, f in found.items() if len(f) > rays * .12}
+        # thin now, and still in the same look: that is the outside of the wall, seen through an opening, and no reason to search on beside it
+        outside = {before for f in found.values() for _, _, _, before, same in f if same}
+        new, looks = defaultdict(list), []
+        for eye, f in found.items():
+            for key, at, d, before, _ in f if eye not in outdoors else ():
+                if before not in outside and all((at - q).length > .15 for q in new[key]):
+                    new[key].append(at)
+                    spot = (key, tuple(at))
+                    looks += [(Vector(eye), d, spot, True)] + [(Vector(eye), (d + some_way() * .05).normalized(), spot, False) for _ in range(8)]
+        todo = [key for key in backs if new[key]]
+        if not todo:
+            break
+        print(f"    turn {turn + 1}: a back shows at {sum(map(len, new.values()))} new spots")
+        for key in todo:
+            fronts[key].tighten(new[key])
+            backs[key] = back_of(*key)
+    added = 0
+    for n, k, most in outer:
+        P, F, N = backs[n, k]
         sheets[n].extra.append((P, F, N, most))
         count = sum(len(f) - 2 for f in F)
         added += count
         print(f"    a back for {n} / {sheets[n].me.materials[most].name}: {count} triangles")
     for s in sheets.values():
         s.write()
-    print(f"CLOSE {len(outer)} outer sheets are solid now, {thick * 100:.0f} cm, with {added} more triangles")
+    print(f"CLOSE {len(outer)} outer sheets are solid now, up to {thick * 100:.0f} cm, with {added} more triangles")
     if outer:                                    # the backs must never show in the room
         now = {o.data.name: Sheet(o.data) for o in obs}
         first = {n: len(s.tot) for n, s in sheets.items()}
         shown = defaultdict(int)
         total = 0
         where_ = {}
-        for n, f, ok, _ in look(View(obs, now), places, 400, rnd):
-            total += 1
-            if f >= first[n]:
+        last = View(obs, now)
+        for eye in [p for p in places if tuple(p) not in outdoors]:
+            met = [(n, f) for n, f, _, _ in look(last, [eye], 400, rnd)]
+            backs_ = [(n, f) for n, f in met if f >= first[n]]
+            if len(backs_) > 400 * .12:          # a place inside the wall itself, such as in a doorway
+                continue
+            total += len(met)
+            for n, f in backs_:
                 shown[n] += 1
                 where_[n] = now[n].geometry_of(f)
         for n, c in shown.items():

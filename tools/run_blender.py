@@ -17,7 +17,13 @@ import os
 import subprocess
 import sys
 import time
-import msvcrt
+
+if os.environ.get("BLENDER_EXE"):                            # on a runner of GitHub (farm_run.py), which has no one to take turns with
+    how = sys.argv.pop(1) if sys.argv[1:2] in (["--shape"], ["--python"]) else ""
+    sys.exit(subprocess.call([sys.executable, *sys.argv[1:]] if how == "--python" else [os.environ["BLENDER_EXE"], "--background", "--factory-startup", "-t", "1" if how else "4", "--python-exit-code", "1",
+                             "--python", os.path.join(os.path.dirname(os.path.abspath(__file__)), "soft_glow.py"), "--python", sys.argv[1], "--", *sys.argv[2:]]))
+
+import msvcrt  # noqa: E402
 
 SLOTS, EXTRA, THREADS = 4, 5, 5
 SHAPES = 9                     # runs at once that don't use the graphics card, about one thread each; all but the first two need the processor below BUSY.

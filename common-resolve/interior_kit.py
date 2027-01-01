@@ -32,9 +32,11 @@ SIGNS = ["Bridge", "Briefing", "Medical bay", "Science lab", "Airlock", "Lift", 
          "Drinking water", "Arrivals", "IN USE", "Cargo", "Cargo 2", "Airlock 2"]
 RECTS = {name: (k % 4 * 1024, k // 4 * 192, 1024, 192) for k, name in enumerate(SIGNS)}
 RECTS["IN USE"] = (*RECTS["IN USE"][:2], 307, 192)
+RECTS["WHITE"] = (RECTS["IN USE"][0] + 500, RECTS["IN USE"][1] + 60, 60, 60)
 RECTS.update(WATCH=(0, 1536, 2048, 816), STATUS=(2048, 1536, 1024, 816), Lift_01=(3072, 1536, 512, 816), Lift_02=(3584, 1536, 512, 816), MEMORIAL=(0, 2352, 2048, 1024), PLAQUE=(2048, 2352, 1024, 816),
              DRILL=(3072, 2352, 1024, 816), GLYPHS=(2048, 3168, 2048, 128), PADS=(0, 3376, 1024, 720), TARGET=(1024, 3376, 1024, 720), GUESTS=(2048, 3376, 1024, 720), KEYS=(3072, 3376, 1024, 720))
 GLYPHS = "0123456789DF-BP "
+ROOMS_BY_LIFT = {"Deck_01": "Supply port", "Deck_02": "Commons", "Deck_03": "Bridge, Medical bay, Science lab", "Deck_04": "Officer and crew quarters", "Deck_05": "Transporter, Security, Docking port", "Deck_06": "Engine room, lower floor"}
 DECK_HUE = {"Deck_01": (150, 164, 184), "Deck_02": (72, 168, 152), "Deck_03": (74, 146, 236), "Deck_04": (204, 142, 88), "Deck_05": (92, 190, 236), "Deck_06": (226, 122, 58)}
 
 
@@ -130,11 +132,11 @@ def draw_sheet(path):
         warm = n in ("Breathing masks", "Lift", "Ladder")
         p.dot(.52, .5, .36, cp.GOLD if warm else cp.SKY)
         icon(p, n, .52, .5, .36)
-        size = .40
-        while font(size * p.s).getlength(n) / p.s > p.w - 1.30:
+        size = .60                               # as large as it goes: people read these while they walk
+        while font(size * p.s).getlength(n) / p.s > p.w - 1.22:
             size -= .01
-        p.text(1.08, .42, n, size)
-        p.words(1.09, .74, min(p.w - 1.4, 2.6), c=(84, 128, 190), h=.105)
+        p.text(1.04, .43, n, size)
+        p.words(1.06, .80, min(p.w - 1.4, 2.2), c=(84, 128, 190), h=.085)
         p.put(n, .2)
 
     decks = sorted(plan["decks"], key=lambda d: -d["floor"])
@@ -148,7 +150,7 @@ def draw_sheet(path):
             p.rect(.04, yy, p.w - .08, .122, cp.PANEL, cp.MID)
             p.rect(.052, yy + .014, .016, .094, DECK_HUE[d["id"]], r=.006)
             p.text(.09, yy + .045, d["name"], .040)
-            p.words(.092, yy + .078, .36, h=.022)
+            p.text(.091, yy + .089, ROOMS_BY_LIFT[d["id"]], .0245, (150, 190, 236))
         p.put(name)
 
     p = Pen(307, 192, 10)                        # outside a room where somebody may be talking: only whether it is free
@@ -156,6 +158,8 @@ def draw_sheet(path):
         p.rect(.06, .07 + i * .45, p.w - .12, .41, cp.PANEL, cp.MID)
         p.text(p.w / 2, .275 + i * .45, n, .24, anchor="mm")
     p.put("IN USE")
+    x, y, w, h = RECTS["WHITE"]
+    sheet.paste(cp.ICE, (x - 30, y - 30, x + w + 30, y + h + 30))      # for the arrows, which shine like the names beside them
 
     p = Pen(2048, 816, 31)                       # the watch board: who has the duty, and what the ship is doing
     p.text(.05, .07, "Watch", .070)
@@ -336,6 +340,7 @@ from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.geometry import delaunay_2d_cdt  # noqa: E402
 
 import duty_kit  # noqa: E402
+import lamp_priority  # noqa: E402
 import materials  # noqa: E402
 
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
@@ -752,6 +757,7 @@ def export(top, path):
         ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True,
                               export_animations=bool(CLIPS), export_animation_mode="NLA_TRACKS", export_lights=True, export_extras=True)
+    lamp_priority.rank(path)
     for name in CLIPS:
         for ob, prop, keys in CLIPS[name]:
             for tr in ob.animation_data.nla_tracks:
@@ -779,13 +785,13 @@ def ring_of(at, u0, u1, v0, v1, grow, lift, r, n=None, m=10):
 
 
 def framed(bm, at, w, h, k=None, r=.008, rim=.009, high=.007, mat=None, bend=11, crop=(0, 0, 1, 1), fill=None):
-    """A screen set in its frame: a rounded metal rim stands around glass that lies a little lower. at(u, v, lift) gives points, u 0 to w to
+    """A screen set in its frame: a rounded metal rim stands around glass that lies a little lower, 3 mm over what is behind it, so that nothing flickers far down a hallway. at(u, v, lift) gives points, u 0 to w to
     the viewer's right, v 0 to h upward. crop shows part of picture k; without k it is a plate of material `fill`."""
     rows = [ring_of(at, 0, w, 0, h, g, l, r, m=bend) for g, l in ((-.0005, .0005), (.001, high - .0005), (rim - .0015, high), (rim, high - .002), (rim + .0005, -.006))]
     loft(bm, rows, SHADE if mat is None else mat, cap=False)
     lay = bm.loops.layers.uv.verify()
     us, vs = np.linspace(0, w, bend + 1), np.linspace(0, h, 3 if bend < 20 else 9)
-    grid = [[bm.verts.new(at(u, v, .0015)) for v in vs] for u in us]
+    grid = [[bm.verts.new(at(u, v, .0032)) for v in vs] for u in us]
     for i in range(len(us) - 1):
         for j in range(len(vs) - 1):
             f = bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
@@ -1411,7 +1417,7 @@ def leaf(w, h, s, kind):
                 rounded(b, m @ T3(0, y, .0015), (k - .10, .050, .006), SHADE, .002, 1)
             framed(b, flat_at(m @ T3(-.13, 1.22)), .26, .40, r=.05, rim=.020, high=.0062, fill=TINT, bend=1)
             for y in (.10, .145, .19):
-                rounded(b, m @ T3(0, y, .0008), (k - .10, .022, .003), BLUE, .001, 1)
+                rounded(b, m @ T3(0, y, .0015), (k - .10, .022, .003), BLUE, .001, 1)
             for x in (-k / 2 + .05, k / 2 - .05):
                 for y in (.34, 1.02, 1.78):
                     fastener(b, m @ T3(x * .86, y, .0046), .007)
@@ -1420,12 +1426,12 @@ def leaf(w, h, s, kind):
                 framed(b, flat_at(m @ T3(-.10 if w < 1.5 else -.16, 1.06)), .20 if w < 1.5 else .32, .62, r=.05, rim=.016, high=.0062, fill=TINT, bend=1)
             if kind == "street":
                 for y in (.38, .42, .46):
-                    rounded(b, m @ T3(0, y, .0010), (k - .09, .020, .003), BLUE, .001, 1)
+                    rounded(b, m @ T3(0, y, .0015), (k - .09, .020, .003), BLUE, .001, 1)
                 for y in (.20, .72, 1.92):
-                    rounded(b, m @ T3(0, y, .0010), (k - .07, .010, .003), SHADE, .001, 1)
+                    rounded(b, m @ T3(0, y, .0015), (k - .07, .010, .003), SHADE, .001, 1)
             else:
                 for y in (.16, .86, h - .14):
-                    rounded(b, m @ T3(0, y, .0010), (k - .06, .012, .003), BRONZE, .001, 1)
+                    rounded(b, m @ T3(0, y, .0015), (k - .06, .012, .003), BRONZE, .001, 1)
         g = m @ T3(u * (k / 2 - .060), 1.0, 0)   # a sunk pull, so that the leaf can slide into the wall
         framed(b, flat_at(g @ T3(-.021, -.11, .0005)), .042, .22, r=.020, rim=.006, high=.0055, fill=DARK, bend=1, mat=BRONZE)
     ob = finish(b, f"DoorLeaf_{kind}_{len(LEAVES):02d}")
@@ -1565,8 +1571,40 @@ def in_use(bm, name, m, parent, w=.24):
     b = bmesh.new()
     loft(b, [ring_of(flat_at(T3(0, 0, 0)), -u / 2, u / 2, -v / 2, v / 2, g, l, .008, m=1) for g, l in ((.004, .0), (.004, .003), (.000, .003), (.000, .0))], LIT, cap=False)
     ob = finish(b, name, parent)
-    ob.matrix_basis = m @ T3(0, h / 2 - .275 * h, .0175)
+    ob.matrix_basis = m @ T3(0, h / 2 - .275 * h, .0192)
     ob["row_m"], ob["states"] = round(.45 * h, 5), ["free", "in use"]
+
+
+def overhead(bm, F, ahead, back=(), w=.84, up=2.33):
+    """Direction signs across a hallway, where the way divides. F: on the floor in the middle of the hallway. Whoever walks along its +Y reads
+    `ahead`, whoever comes the other way `back`: up to two (name, way), with way "left", "ahead" or "right". hang() gives it its rods."""
+    h, box_ = w * 192 / 1024, .185
+    n = max(len(ahead), len(back))
+    wide = n * (w + box_) + .05
+    m = F @ facing((0, 0, up), -Y)
+    rounded(bm, m, (wide, h + .05, .044), SHADE, .012)
+    for turn, names in ((0, ahead), (math.pi, back)):
+        q = m @ Matrix.Rotation(turn, 4, "Y")
+        for i, (name, way) in enumerate(names):
+            x = (i - (len(names) - 1) / 2) * (w + box_)
+            s = 1 if way == "right" else -1          # the arrow stands on the side that it points to
+            framed(bm, flat_at(q @ T3(x - s * box_ / 2 - w / 2, -h / 2, .022)), w, h, name, r=.010, rim=.007, high=.006, bend=1, mat=BRONZE)
+            a = q @ T3(x + s * w / 2, 0, .022) @ Matrix.Rotation({"ahead": 0, "right": -math.pi / 2, "left": math.pi / 2}[way], 4, "Z")
+            shape = [(0, .052), (-.050, -.002), (-.017, -.002), (-.017, -.050), (.017, -.050), (.017, -.002), (.050, -.002)]
+            loft(bm, [[a @ Vector((u, v, d)) for u, v in shape] for d in (-.004, .0034)], SHADE, cap=False)
+            f = bm.faces.new([bm.verts.new(a @ Vector((u, v, .0034))) for u, v in shape])
+            f.material_index = DISPLAY
+            for l, (u, v) in zip(f.loops, shape):
+                l[bm.loops.layers.uv.verify()].uv = picture_uv("WHITE", u * 8 + .5, v * 8 + .5)
+    return m, wide, h
+
+
+def hang(bm, F, wide, h, top, up=2.33):
+    """The two rods that hold an overhead sign, from its upper edge to the ceiling at `top`."""
+    for s in (1, -1):
+        x = s * (wide / 2 - .22)
+        sweep(bm, [F @ Vector((x, 0, up + h / 2 + .015)), F @ Vector((x, 0, top + .01))], .009, BRONZE, 12)
+        revolve(bm, [(.030, 0), (.030, -.005), (.024, -.010), (0, -.010)], BRONZE, F @ T3(x, 0, top), 20, closed=False)
 
 
 def flag(bm, m, name, w=.56):
@@ -1583,7 +1621,7 @@ def flag(bm, m, name, w=.56):
 
 
 def wall_map(name, F, mat, here, place, parent=None, w=1.20, z=1.52, title=None):
-    """Map_nn: a cast frame with the flat screen Map_nn_Screen (its UVs run 0 to 1 over the picture) and the mark Map_nn_Here.
+    """Map_nn: a cast frame with the flat screen Map_nn_Screen (its UVs run 0 to 1 over the picture, and so does the TEXCOORD_1 that a game draws with) and the mark Map_nn_Here.
     F: wall frame on the floor. here: from maps.json, where the ship's places lie on the picture. place: (x, y) of this map."""
     h = w * 1500 / 2400
     top = pivot(name, F @ Vector((0, 0, z)), parent, F.to_euler())
@@ -1634,7 +1672,7 @@ def stencil(bm, m, text, h=.075):
     w = h * .68
     W = w * len(text)
     rounded(bm, m @ T3(0, 0, .002), (W + .024, h + .024, .008), DARK, .003)
-    at = flat_at(m @ T3(-W / 2, -h / 2, .0068))
+    at = flat_at(m @ T3(-W / 2, -h / 2, .0088))
     lay = bm.loops.layers.uv.verify()
     for k, c in enumerate(text):
         f = bm.faces.new([bm.verts.new(at(u, v, 0)) for u, v in ((k * w, 0), (k * w + w, 0), (k * w + w, h), (k * w, h))])
@@ -1678,7 +1716,7 @@ def stores(bm, F, name, parent, open_=False):
 
 def battery(bm, m, w=.40, h=.050):
     """A lamp that waits for a power loss. m: its middle on the wall."""
-    duty_kit.battery_lamp(bm, flat_at(m @ T3(-w / 2, -h / 2)), w, h, .006)
+    duty_kit.battery_lamp(bm, flat_at(m @ T3(-w / 2, -h / 2, .001)), w, h, .006)
 
 
 def water(bm, F):
@@ -1861,7 +1899,7 @@ def deck_list(bm, name, m, pic, decks, rest, w, parent):
     u, v = w - .07 * k, k * .122
     loft(b, [ring_of(at, -u / 2, u / 2, -v / 2, v / 2, g, l, .010, m=1) for g, l in ((.006, .0), (.006, .004), (.001, .004), (.001, .0))], LIT, cap=False)
     ob = finish(b, name, parent)
-    ob.matrix_basis = m @ T3(0, y(order.index(rest)), .029)
+    ob.matrix_basis = m @ T3(0, y(order.index(rest)), .0305)
     ob["decks"], ob["row_m"], ob["at"] = order, round(row, 5), rest
 
 
@@ -1901,10 +1939,10 @@ def lift(name, outline, decks, rest, H=2.6, parent=None, hall_x=None):
     b = bmesh.new()                              # the car's outside, which only the shaft sees
     box(b, (0, 0, -.075), (2 * a, 2 * c, .10), DARK, .01)
     box(b, (0, 0, H + .055), (2 * a, 2 * c, .09), DARK, .01)
-    for x, y, u, v in ((s * (a - .006), 0, .012, 2 * c), (0, c - .006, 2 * a, .012), (0, -c + .006, 2 * a, .012)):
+    for x, y, u, v in ((s * (a - .012), 0, .012, 2 * c - .012), (0, c - .012, 2 * a - .012, .012), (0, -c + .012, 2 * a - .012, .012)):
         box(b, (x, y, H / 2), (u, v, H + .1), SHADE)
     for t in (-1, 1):
-        box(b, (-s * (a - .006), t * (c + .70) / 2, H / 2), (.012, c - .70, H + .1), SHADE)
+        box(b, (-s * (a - .012), t * (c + .69) / 2, H / 2), (.012, c - .71, H + .1), SHADE)
         rounded(b, T3(0, t * (c + .018), .4), (.14, .04, .22), BRONZE, .01)
         rounded(b, T3(0, t * (c + .018), H - .4), (.14, .04, .22), BRONZE, .01)
     finish(b, name + "_Car_Outside", car)

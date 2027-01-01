@@ -1645,6 +1645,28 @@ for n, (x, y) in enumerate(WARD, 1):             # at the head of each bed: read
     head_wall.from_mesh(me)
     bpy.data.meshes.remove(me)
 finish(head_wall, "BedsideWalls")
+b = bmesh.new()                                  # somebody brought a flower. Beside a sickbed it stands in a closed glass, held by a ring
+x, y = WARD[2]
+at = on_wall(1.45, near(8 * math.copysign(1, x), y), W_, H_, .004)
+foot = Vector(at(1.885, .3555, .115))
+revolve(b, [(.0445, .004), (.0480, .004), (.0480, .012), (.0445, .012)], BRONZE, T3(*foot), 36)
+finish(b, "FlowerRing")
+b = bmesh.new()
+revolve(b, [(0, .001), (.040, .001), (.043, .005), (.043, .185), (.041, .190)], CLEAR, Matrix(), 36, closed=False)
+revolve(b, [(.0435, .186), (.0455, .188), (.0455, .200), (.043, .203), (.010, .204), (.009, .212), (0, .213)], BRONZE, Matrix(), 36, closed=False)
+stem = [Vector(q) for q in smooth([Vector(q) for q in ((.004, .002, .006), (-.004, 0, .060), (-.002, .002, .105), (.006, .002, .135))], 5)]
+sweep(b, stem, .0016, LEAF, 8)
+for a, z, l in ((.6, .050, .045), (2.9, .074, .038), (4.9, .030, .034)):           # three leaves, and a bloom that has begun to drop its petals
+    out, side = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
+    loft(b, [[Vector((-.002, .001, z)) + out * (l * t * .8) + Z * (l * (.9 * t - .7 * t * t)) + side * (s * .24 * l * math.sin(math.pi * min(.97, t * .93 + .05))) for s in (-1, 0, 1)] for t in np.linspace(0, 1, 9)], LEAF, closed=False, cap=False)
+for k in range(8):
+    if k == 2:
+        continue
+    a = k * math.tau / 8
+    out, side = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
+    loft(b, [[stem[-1] + out * (.003 + .021 * t) + Z * (.010 * t - .008 * t * t) + side * (s * .0075 * math.sin(math.pi * (.12 + .80 * t)) ** .7) + Z * (.0015 * abs(s)) for s in (-1, 0, 1)] for t in np.linspace(0, 1, 8)], RED, closed=False, cap=False)
+revolve(b, [(.0055, -.002), (.0062, .002), (.004, .0052), (0, .006)], BRONZE, T3(*stem[-1]), 18, closed=False)
+finish(b, "Plant_daisy_01", recalc=False, loc=foot)
 CHAIRS = [(s * 6.75, y, s) for s, y in ((1, -2.83), (1, -.42), (1, 2.02), (1, 4.45), (-1, 2.2), (-1, .02))]
 
 
@@ -2303,15 +2325,14 @@ pebbles(b, [q for q in spots_ if rng.uniform() < .92], rng, .0180)
 patch = finish(b, "GardenLedge_Pebbles_01", loc=(-2.38, -B + .235, .806))
 for k in range(1, 12):
     instance(patch, f"GardenLedge_Pebbles_{k + 1:02d}", (-2.38 + k * .379, -B + .235, .806), (0, 0, math.pi * (k % 2)))
-kinds = []
+kinds, KIND, NUMBER = [], ("aspidistra", "lily", "aspidistra"), dict(aspidistra=2, lily=1)
 for k, (broad, seed) in enumerate(((False, 3), (True, 4), (False, 9))):
     b = bmesh.new()
     plant(b, Vector((0, 0, 0)), broad, np.random.default_rng(seed), (.82, 1.0, .66)[k])
-    kinds.append(finish(b, f"Plant_{k + 1:02d}", recalc=False, sharp=62, loc=((-2.28, 1.55, -1.78)[k], -B + .27, .806)))
-n = 3
+    kinds.append(finish(b, f"Plant_{KIND[k]}_{(1, 1, 2)[k]:02d}", recalc=False, sharp=62, loc=((-2.28, 1.55, -1.78)[k], -B + .27, .806)))
 for k, x in ((2, -2.02), (1, -1.42), (0, -1.12), (2, -.84), (0, -.44), (1, -.12), (2, .20), (0, .46), (1, .80), (2, 1.14), (0, 1.80)):
-    n += 1
-    ob = instance(kinds[k], f"Plant_{n:02d}", (x, -B + .25 + .06 * math.sin(x * 7), .806), (0, 0, x * 2.1))
+    NUMBER[KIND[k]] += 1
+    ob = instance(kinds[k], f"Plant_{KIND[k]}_{NUMBER[KIND[k]]:02d}", (x, -B + .25 + .06 * math.sin(x * 7), .806), (0, 0, x * 2.1))
 
 
 def standing(s_, out=0.0):
@@ -2517,7 +2538,7 @@ aims = [Vector((x - math.copysign(.15, x), y, .7)) for x, y in WARD] + [Vector((
 nearest = lambda p: min((a - Vector(p.middle) for a in aims), key=lambda d: d.to_2d().length)     # noqa: E731
 battery = dict(color=(.70, .84, 1), normal="off", alert="off", power_loss="on")
 lamps.add("Ceiling", room_lamps.round_(glow("Walls")[0], 6), 380, color=WHITE, lift=.09, alert="dim")
-lamps.add("Cove", room_lamps.round_(glow("Walls", mat="Signal light")[0], 4), 20, color=(.45, .65, 1), alert="red")
+lamps.add("Cove", room_lamps.round_(glow("Walls", mat="Signal light")[0], 12), 20, color=(.45, .65, 1), alert="red")
 spots_ = glow("CeilingFittings")
 lamps.add("Spot", spots_, len(spots_) * 75, color=WHITE, shape="disc", toward=nearest, cone=64)
 lamps.add("CarePanel", glow("CareRoom_Fittings", .3), 64, color=WHITE, shape="panel", power_loss="dim")

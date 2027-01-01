@@ -1,0 +1,11 @@
+{
+ "id": "human_officer_quarters",
+ "kind": "room",
+ "culture": "human",
+ "name": "Human officer's quarters",
+ "state": "ready",
+ "short": "A room to live in and a room to sleep in, for one officer.",
+ "long": "The desk faces the door, because people come with things that can't wait. Beside it hang the names of those who didn't come home. The medal lies in a drawer. On the shelf stands the ship in small, built by hand.",
+ "model": "common-resolve/common_resolve_officer_quarters.glb",
+ "values": {"place": "human_ship", "room": "officer_quarters", "beds": 1}
+}

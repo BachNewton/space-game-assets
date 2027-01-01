@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
-<circle cx="840.0" cy="400.0" r="300.0" fill="none" stroke="#265CB0" stroke-width="6"/>
-<circle cx="840.0" cy="400.0" r="210.0" fill="none" stroke="#CEE8FF" stroke-width="12"/>
-<circle cx="1086.3" cy="466.0" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="1020.3" cy="580.3" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="906.0" cy="646.3" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="774.0" cy="646.3" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="659.7" cy="580.3" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="593.7" cy="466.0" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="593.7" cy="334.0" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="659.7" cy="219.7" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="774.0" cy="153.7" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="906.0" cy="153.7" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="1020.3" cy="219.7" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
-<circle cx="1086.3" cy="334.0" r="9.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="840.0" cy="400.0" r="340.0" fill="none" stroke="#265CB0" stroke-width="6"/>
+<circle cx="840.0" cy="400.0" r="236.0" fill="none" stroke="#CEE8FF" stroke-width="14"/>
+<circle cx="1118.2" cy="474.5" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="1043.6" cy="603.6" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="914.5" cy="678.2" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="765.5" cy="678.2" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="636.4" cy="603.6" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="561.8" cy="474.5" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="561.8" cy="325.5" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="636.4" cy="196.4" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="765.5" cy="121.8" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="914.5" cy="121.8" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="1043.6" cy="196.4" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="1118.2" cy="325.5" r="11.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
 <g id="our_collar">
-<circle cx="906.0" cy="356.0" r="210.0" fill="none" stroke="#FFB85C" stroke-width="12"/>
-<path d="M906 118l26 -44h-52z" fill="#FFB85C" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="914.0" cy="354.0" r="236.0" fill="none" stroke="#FFB85C" stroke-width="14"/>
+<path d="M914 88l30 -50h-60z" fill="#FFB85C" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g id="nearer">
-<path d="M70.0 400.0L300.0 400.0" fill="none" stroke="#4A9CFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1610.0 400.0L1380.0 400.0" fill="none" stroke="#4A9CFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90.0 400.0L400.0 400.0" fill="none" stroke="#4A9CFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1590.0 400.0L1280.0 400.0" fill="none" stroke="#4A9CFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>

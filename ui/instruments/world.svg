@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
-<circle cx="840.0" cy="400.0" r="320.0" fill="#102854" stroke="#4A9CFF" stroke-width="9"/>
-<path d="M590 202C720 250 680 380 800 370S900 560 810 718A320 320 0 0 1 590 202z" fill="#265CB0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="840.0" cy="400.0" r="350.0" fill="#102854" stroke="#4A9CFF" stroke-width="9"/>
+<path d="M567 183C709 236 665 378 796 367S906 575 807 746A350 350 0 0 1 567 183z" fill="#265CB0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
 <g id="place_1">
-<circle cx="960.0" cy="310.0" r="20.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
-<circle cx="960.0" cy="310.0" r="50.0" fill="none" stroke="#CEE8FF" stroke-width="10"/>
+<circle cx="970.0" cy="300.0" r="26.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<circle cx="970.0" cy="300.0" r="64.0" fill="none" stroke="#CEE8FF" stroke-width="13"/>
 </g>
 <g id="place_2">
-<circle cx="750.0" cy="510.0" r="20.0" fill="#FFB85C" stroke="none" stroke-width="0"/>
+<circle cx="740.0" cy="520.0" r="28.0" fill="#FFB85C" stroke="none" stroke-width="0"/>
 </g>
 <g id="orbit">
-<ellipse cx="840" cy="400" rx="470" ry="120" transform="rotate(-18 840 400)" fill="none" stroke="#4A9CFF" stroke-width="5" stroke-dasharray="4 20"/>
-<path d="M1286 210l24 56l-24 -12l-24 12z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="840" cy="400" rx="700" ry="150" transform="rotate(-14 840 400)" fill="none" stroke="#4A9CFF" stroke-width="8" stroke-dasharray="4 24"/>
+<path d="M1520 178l38 92l-38 -20l-38 20z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>

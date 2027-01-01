@@ -5,7 +5,7 @@
  "name": "Human bridge",
  "state": "ready",
  "short": "The bridge of the Human ship.",
- "long": "Open to everyone who serves there, with one seat kept for a guest. The first station by the door is for somebody who can talk.",
+ "long": "Open to everyone who serves there, with one seat kept for a guest. The first station by the door is for somebody who can talk. Each desk has one thing that its officer's hand knows in the dark: a stick, a ball, a wheel, a switch under a cover.",
  "model": "common-resolve/common_resolve_bridge.glb",
  "values": {"place": "human_ship", "room": "bridge", "stations": 7}
 }

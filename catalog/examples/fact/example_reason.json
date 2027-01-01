@@ -1,0 +1,18 @@
+{
+ "id": "example_reason",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Why you came",
+ "short": "What the player told the captain about why they took this post.",
+ "state": "ready",
+ "values": {
+  "type": "choice",
+  "start": "unsaid",
+  "choices": [
+   "unsaid",
+   "to_learn",
+   "to_protect",
+   "to_be_honest"
+  ]
+ }
+}

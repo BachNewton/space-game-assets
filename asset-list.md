@@ -19,6 +19,8 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Idrin person, the Mandate's administrator: model | Missing |
 | First-person arms and hands for every species, bare, in uniform and in a spacesuit | Missing |
 | Movements for playing: hand to hand attacks, block, dodge and stagger, aim and shoot from cover, climb a ladder, press, pull, pick up, carry, use a tool, scan, mine | Missing or being made; `tools/clips.py` has the list |
+| Gestures for talking, for the upper body, on top of standing, sitting and walking (list below) | Missing |
+| Small things that hands hold in a scene: cup, tray, folder, letter, drawing, knitting | Missing; without an entry in the catalog nobody can hold or hand them over |
 | Player characters: a choice of faces, bodies, hair and clothes, so that two players on one ship look different | Partly: the people's kits |
 | Shuttlecraft cockpits that hold up in first person, with working controls | Missing; cabins are simple |
 | Bridge, medical bay, engine room | At the new standard on the Common Resolve; the other 12 ships are to follow |
@@ -42,6 +44,28 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Torpedo and beam hits on a hull, venting air, burning torn sections, damage marks (dent, scorch, molten hole), sparks, electrical arcs, stun, room smoke, fire with and without gravity, steam, extinguisher, breath, dust motes (`effects/`) | Ready as shaders; untested in a game engine |
 | Mining beam, drill, breaking rock, tractor beam, scan, rain, snow, sandstorm, ash, fog, lightning (with the weather of 69 worlds), glass, holograms, bay field, a star's surface and corona, thruster puffs (`effects/`) | Ready as shaders; untested in a game engine |
 | Landing effects: dust, snow, spray, and dust without air (`effects/`) | Ready as shaders; untested in a game engine |
+
+### Gestures
+
+Everybody has `Talk`, `Talk_Firm` and `Listen` once they are remade; the rest of acting is missing. Most are additive: made as the difference to the first pose of `Idle`, from the chest up, and played over standing, sitting and walking. Not additive, because the whole body or a second person takes part: `Hand_Over`, `Take`, `Touch_Shoulder`, `Shoulder_Touched`, `Lean_On_Table` and `Lean_On_Wall`. A few small variants of the
+first five matter more than any single one further down. "Elsewhere" names only what follows from what is already written about a people; where it is empty, nobody has decided, and whoever makes the clip for another people asks first.
+
+| Clip | For | Priority | Elsewhere |
+|---|---|---|---|
+| `Nod` | Yes; I heard you; go on. Small, once | 1 | |
+| `Shake_Head` | No; I can't believe it. Small | 1 | |
+| `Shrug` | I don't know; it's not up to me | 1 | |
+| `Open_Hands` | I have nothing to hide; that's all I know | 1 | |
+| `Look_Over_Shoulder` | Is anybody listening? Somebody who was called | 1 | |
+| `Hand_Over`, `Take` | A thing passes from one person to another. Two people, one height | 1 | Hand to hand is how the Brannoc swear a price, so it binds them |
+| `Point`, `Point_Seated` | That one, over there, or on a chart | 2 | |
+| `Arms_Crossed` | Waiting, closed, cold. Loops | 2 | |
+| `Hand_To_Face` | Thinking, tired, ashamed. Variants: brow, mouth, neck | 2 | |
+| `Wipe_Hands` | Coming from work; buying a moment. Loops | 2 | |
+| `Lean_On_Table` | Over a chart; worn out; taking up space. Loops, fitted to the height of the table | 2 | |
+| `Hand_On_Chest` | I mean it; thank you. Different from `Greeting`: without the bow | 3 | The Brannoc do it when they speak of an oath |
+| `Touch_Shoulder`, `Shoulder_Touched` | I'm here. Two people | 3 | From one of the Joined it is a threat, whatever they mean by it |
+| `Lean_On_Wall` | Off duty, listening from the side. Loops | 3 | |
 
 ## Heard
 

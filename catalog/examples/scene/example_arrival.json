@@ -1,0 +1,106 @@
+{
+ "id": "example_arrival",
+ "kind": "scene",
+ "culture": "human",
+ "name": "Arrival",
+ "short": "You arrive aboard, seen through your own eyes.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "An example of directing, and not part of the game: the words are from an early draft that stories/first-day.md has replaced, and stand here exactly as they were."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Transporter",
+  "player_can_look": true,
+  "can_be_skipped": true,
+  "cast": [
+   "example_captain",
+   "example_transporter_chief"
+  ],
+  "acts": [
+   {
+    "do": "stand_at",
+    "who": "player",
+    "spot": {
+     "room": "Room_Transporter",
+     "marker": "Pad_07"
+    }
+   },
+   {
+    "do": "stand_at",
+    "who": "example_captain",
+    "spot": {
+     "room": "Room_Transporter",
+     "marker": "Stand_02"
+    }
+   },
+   {
+    "do": "stand_at",
+    "who": "example_transporter_chief",
+    "spot": {
+     "room": "Room_Transporter",
+     "marker": "Stand_01"
+    }
+   },
+   {
+    "do": "cue",
+    "cue": {
+     "who": "example_transporter_chief",
+     "use": "Interact_01"
+    }
+   },
+   {
+    "do": "cue",
+    "cue": {
+     "who": "example_captain",
+     "look": "player"
+    }
+   },
+   {
+    "id": "beam",
+    "do": "effect",
+    "who": "player",
+    "effect": "effect_transporter",
+    "variant": "in",
+    "for_s": 4
+   },
+   {
+    "do": "fade_in",
+    "with": "beam",
+    "for_s": 2
+   },
+   {
+    "id": "complete",
+    "do": "say",
+    "after": "beam",
+    "who": "example_transporter_chief",
+    "line": "Arrival complete. Welcome aboard.",
+    "intent": "The count has to be right before he is friendly: the first half is a report to the captain, the second is for the newcomer.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "on": "Welcome aboard",
+      "mark": "welcome",
+      "look": "player"
+     }
+    ]
+   },
+   {
+    "do": "cue",
+    "after": "complete",
+    "cue": {
+     "who": "example_captain",
+     "gesture": "Greeting"
+    }
+   }
+  ],
+  "at_end": [
+   {
+    "start": "example_welcome"
+   }
+  ]
+ }
+}

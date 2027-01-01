@@ -79,7 +79,7 @@ The node's `extras` hold what glTF has no place for:
 |---|---|
 | `shape` | `strip`, `panel`, `disc` or `point` |
 | `width_m`, `length_m`, `length_axis` | its real size, and the local axis (`X` or `Y`) that the length runs along |
-| `surface` | what glows there, as `node/material`. Its glow is this lamp's light, so count only one of them |
+| `surface` | what glows there, as `node/material`. Its glow is this lamp's light, so count only one of them. `Screen_Helm_*/Displays` means every node whose name starts like that |
 | `alert`, `power_loss` | what it does in these two settings, in one word from the table below |
 | `full_cd` | only on a lamp that is dark in the normal setting: its candela for `on` and `flash` |
 
@@ -98,6 +98,14 @@ What glows at a lamp (`surface`) changes with it. A ready but dark lamp shows 5%
 In an alert, general light falls and the thin line high on the walls turns red, but the work lights stay: people have to see what they do. In a power loss,
 only what has a battery is left: screens, the lights in steps and stairs, the lamps over a patient, and a few emergency lamps by the ways out and the
 emergency gear. They must be enough to walk by.
+
+## Glass that shows something
+
+**Every pane is a part of its own,** so that a game can draw on it: `Screen_<station>_<nn>`, numbered as its user reads: upper row first, left to right. A single one, such as a table, has no number. `TEXCOORD_1` runs from 0 to 1 over the whole
+pane, left to right and top to bottom; `TEXCOORD_0` shows the baked picture until the game draws its own. Its `extras` say what the picture is (`shows`, an id of `ui/instruments/instruments.json`), whether it is flat or has depth (`format`, `2D` or `3D`) and how large the pane is
+(`width_m`, `height_m`). `glass.part()` in `tools/glass.py` does this in a build script, and `python tools/glass.py <room.glb>` checks that each pane can be read from its seat. Nothing stands in front of a pane, nor within 1.2 m over a table that shows a 3D picture. Glass that shows something is black and only its picture
+glows, or it turns gray under the work lights. What the pictures look like is in `ui/style.md`, and how an engine draws one on a pane, flat or with depth, in `draw` of `instruments.json`.
+A desk has four keys for its own work (`keys_<desk>`), the three `sliders` once, and something to take hold of that no other desk has.
 
 ## Coming aboard
 
@@ -177,7 +185,7 @@ from places that have no pad, within range, but never through raised shields.
 | `rooms` | `id`, `kind`, `deck`, `outline` (corner points `[x, y]`, in order), `height`, and `source`: `model` (a finished room file, named in `file`), `rebuilt` (that file, once it is changed to match), `ship` (already part of the ship's model) or `new`. Optional `floor`, if it isn't the deck's; `craft` for the cargo bay; `note` |
 | `connectors` | `id`, `kind` (`hallway`, `lift`, `ladder`), `outline`, `height`; `deck` for a hallway, `stops` (deck ids) for the others. Optional `floor`, and `source` as for rooms. A hallway that slopes or steps has a `slope`: two points `[x, y, floor]`, its two ends. Its `height` is then the headroom |
 | `doors` | `id`, `between` (two ids), `at` (`[x, y]`), `deck`. Optional `width`, `height`, and `floor` if it isn't the deck's |
-| `ports` | the docking ports that open into the ship: `id` (the marker's name in the ship's model, such as `Port_01`), `opens_to` (a hallway or room), `at` (`[x, y]` on that wall), `deck`, and `floor` if it isn't the deck's. A medium or large port that is still to be built names the small port in its middle: `around` |
+| `ports` | the docking ports that open into the ship: `id` (the marker's name in the ship's model, such as `Port_01`), `opens_to` (a hallway or room), `at` (`[x, y]` on that wall), `deck`, and `floor` if it isn't the deck's. A medium or large port that is still to be built names the small port in its middle: `around`. A port whose collar lies more than 4 m from the wall has a `gangway`: `part` (the gangway's name in the ship's model), `length` in meters, and `reason`, why it is that long. `tools/floor_plan.py` then checks that a crouching person gets through and can stand upright inside |
 | `hull_changes` | `part`, `room`, `change`: hull parts that cut into a room and what to do about each |
 
 `kind` of a room is its name in small letters without `Room_`: `bridge`, `crew_quarters`.

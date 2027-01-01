@@ -20,6 +20,8 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lore  # noqa: E402
+import lore_told  # noqa: E402
+import performance  # noqa: E402
 import story_check  # noqa: E402
 import world_facts  # noqa: E402
 
@@ -34,7 +36,7 @@ NOT_ALONE = re.compile(r"_LOD\d\.glb$|_sections\.glb$|_shield\.glb$|/effects/|/d
 PICTURES = {"starship": "1_hero", "shuttlecraft": "6_craft", "station": "15_station_hero", "beacon": "34_beacon", "satellite": "35_satellites", "derelict": "33_derelict", "system": "25_system",
             "capital": "50_capital_orbit", "spacesuit": "22_eva_front", "ranged_weapon": "19_equipment", "melee_weapon": "19_equipment", "scanner": "19_equipment", "tool": "19_equipment",
             "people_kit": "67_people_crew", "clothing": "67_people_crew"}
-ROOM_PICTURES = {"bridge": "12_bridge_wide", "engine_room": "62_engine_room", "medical_bay": "64_medical_bay", "airlock": "28_airlock_inside", "briefing": "20_briefing_door", "security": "21_security_door"}
+ROOM_PICTURES = {"bridge": "12_bridge_wide", "engine_room": "62_engine_room", "medical_bay": "64_medical_bay", "airlock": "28_airlock_inside", "briefing": "20_briefing_door", "security": "21_security_door", "officer_quarters": "22_officer_living", "crew_quarters": "23_crew_door"}
 # Which way a marker's own +Z points (that is -Y in Blender). +Y is up. Only kinds on which the guides or all of today's models agree
 MARKERS = {"axis": [0, 0, 1], "up": [0, 1, 0], "kinds": {
     "Port": "straight out of the docking collar", "PortMedium": "straight out of the docking collar", "PortLarge": "straight out of the docking collar", "Airlock": "out of the ship",
@@ -472,8 +474,8 @@ def glance(e, v):
 
 
 # ================================================================ building
-def load_entries():
-    entries, folder = {}, os.path.join(HOME, "entries")
+def load_entries(of="entries"):
+    entries, folder = {}, os.path.join(HOME, of)
     for a, ds, fs in os.walk(folder):
         ds.sort()
         for f in sorted(fs):
@@ -573,7 +575,7 @@ def build(entries, B, models, before):
             except (OSError, ValueError, KeyError):
                 problem(i, f"{e.get('data')} can't be read")
     for i, e in entries.items():
-        kind, b = e["kind"], {k: v for k, v in e.items() if k not in ("files", "data", "orbit", "picture", "notes")}
+        kind, b = e["kind"], {k: v for k, v in e.items() if k not in ("files", "data", "orbit", "picture", "notes", "tells")}
         v = dict(e.get("values", {}))
         world, files = None, {}
         if kind == "world":
@@ -692,6 +694,8 @@ def build(entries, B, models, before):
         built[i] = b
     for i, b in built.items():                                         # names last, when all are known
         built[i] = {k: everywhere(x, lambda t, i=i: fill(t, entries, i)) if k not in ("files", "markers", "clips") else x for k, x in b.items()}
+        if b["kind"] in ("dialogue", "scene", "character"):
+            performance.ready(built[i])
     return built
 
 
@@ -787,6 +791,16 @@ def check(entries, B, models):
             notes.append(f"{p} has no entry yet")
 
 
+def check_examples(examples, entries, built):
+    """catalog/examples shows how something is written. It is checked like everything else, and the game never gets it."""
+    for i, e in examples.items():
+        if i in entries:
+            problem(i, "is an example and an entry. Delete the example, or give it another id")
+        for t in conform(e, read_json(os.path.join(HOME, "schema", f"{e['kind']}.json")), f"{e['kind']}.json"):
+            problem(i, t)
+    story_check.check({**entries, **examples}, built, problem, notes.append, set(examples))
+
+
 def check_ids(entries, past, old):
     """An id lives as long as there are saved games: it may end only in the list of retired ids, and never comes back. True if catalog.json may be written."""
     good, gone = True, {}
@@ -838,9 +852,13 @@ def main(args):
     except (OSError, ValueError, KeyError):
         old, before = {}, {}
     if args[:1] == ["--show"]:
-        print(json.dumps(before.get(args[1], "no such id in catalog.json"), indent=1, ensure_ascii=False))
+        found = before.get(args[1]) or load_entries("examples").get(args[1])
+        if found and args[1] not in before:                             # an example, as the game would read it
+            found = performance.ready({k: everywhere(x, lambda t: fill(t, before, args[1])) for k, x in found.items() if k != "notes"})
+        print(json.dumps(found or "no such id in catalog.json", indent=1, ensure_ascii=False))
         return
     B = read_json(os.path.join(HOME, "balance.json"))
+    examples = load_entries("examples")
     last = {b["files"]["model"]: {k: b[k] for k in MEASURED if k in b} for b in before.values() if b.get("files", {}).get("model")}
     entries, models = load_entries(), Models(last)
     if not models.here:
@@ -858,6 +876,8 @@ def main(args):
         problem("build", f"stopped ({type(err).__name__}: {err}). Fix what is listed above first")
     if built is not None:
         story_check.check(entries, built, problem, notes.append)
+        check_examples(examples, entries, built)
+        found, told, ideas = lore_told.check(entries, built, problem, notes.append)
         noted_deeds = story_check.remembered(built)
         for i, e in built.items():
             for n, x in e["values"].get("nodes", {}).items() if e["kind"] == "dialogue" else ():
@@ -866,6 +886,8 @@ def main(args):
                         (notes.append if e.get("draft") else lambda w, i=i: problem(i, w))(f"{i}: answer {k} of {n} is asked about later, so it needs a note for the player's own notes")
                     if not answer["noted"] and "note" in answer:
                         problem(i, f"answer {k} of {n} has a note, and nothing ever asks about it: that promises something that won't come")
+        performance.translations(story_check.lines(built), problem, notes.append)
+    played = performance.table(problem, notes.append, old.get("performance", {}))
     counts = {}
     for e in entries.values():
         counts[e.get("kind")] = counts.get(e.get("kind"), 0) + 1
@@ -879,10 +901,13 @@ def main(args):
     elif "--check" not in args and built is not None:
         models.save()
         head = {"about": "Built by tools/catalog.py from catalog/entries. Don't edit. README.md explains it. Meters, seconds, kilograms, degrees Celsius; positions in the model's glTF axes (Y up).", "version": past["version"],
-                "counts": dict(sorted(counts.items())), "retired": past["retired"], "marker_directions": MARKERS, "noted_deeds": noted_deeds}
+                "counts": dict(sorted(counts.items())), "retired": past["retired"], "marker_directions": MARKERS, "noted_deeds": noted_deeds, "performance": played}
         text = json.dumps(head, ensure_ascii=False)[:-1] + ', "entries": {\n' + ",\n".join(f"{json.dumps(i)}: {json.dumps(built[i], ensure_ascii=False, separators=(',', ':'))}" for i in sorted(built)) + "\n}}\n"
         write_json(os.path.join(HOME, "text", "en.json"), json.dumps({"about": "Every line of the story. Built by tools/catalog.py, so don't edit. A translation is a copy with the same ids: text/de.json", "lines": story_check.lines(built)}, indent=1, ensure_ascii=False) + "\n")
+        write_json(lore_told.LIST, lore_told.page(entries, found, told, ideas))
         wrote = "catalog.json written. " if write_json(OUT, text) else "catalog.json was up to date. "
+    if built is not None:
+        print(lore_told.summary(found, told))
     print(f"{len(entries)} entries of {len(counts)} kinds, {models.read} models measured, {len(problems)} problems, {len(notes)} notes. {wrote}{time.time() - start:.1f} s")
     sys.exit(1 if problems else 0)
 

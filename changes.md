@@ -30,7 +30,16 @@ For engineers who already load these assets. The notes of release v3 come from t
   and Brinewell have weather now.
 - **New culture** `idrin`, the administrators of the Mandate: planned, no model yet.
 - **Co-op:** a player who joins a friend's world is the captain of a different ship, and may come aboard the friend's ship.
-- **Instruments have a `format`,** 2D or 3D, and the reason for it.
+- **Instruments have a `format`,** 2D or 3D, and the reason for it. `draw` says how an engine puts each on a pane, and `depth` how deep a 3D one is.
+- **Touch panels are instruments now:** `keys_<desk>` for eight desks, `sliders` and `door`, with one part for each key.
+- **Instruments drawn larger.** `ship` is the real outline of the Common Resolve, lying with her bow to the right, with the new parts `areas` (`sphere`, `petals`, `tanks`, `engines`, `coil`). `target` has `their_shield_port` and `their_shield_starboard`.
+  On `flight`, `drift` lies on the view ahead: 90 degrees to the side, 30 up and down. `around`, `shields` and `bearing` are seen from behind and above, bow away from the viewer.
+- **Bridge of the Common Resolve**: every pane of glass is a node of its own, `Screen_<station>_<nn>`, with `shows`, `format`, `width_m` and `height_m` in its extras and its own `TEXCOORD_1` (`interior-standard.md`, "Glass that shows something").
+  The material `Displays` is no longer part of the consoles, the wall fittings and the plot table. `surface` of a lamp can hold a `*`: `Screen_Helm_*/Displays` means all panes of that station.
+  New: `DeskControls`, and `Stand_04` at the plot table. The chairs at the helm and at operations turn by 70 degrees, the others by 75.
+- **People are directed** (`catalog/README.md`, "Directing people"; `building-a-game.md`, "Making people speak and move"). In a dialogue, `clip` and `face` of a node are gone. New: `performance` (cues), `waiting`, `setting`, `if_left`, and `marked`, the line with its marks.
+  A scene has no `length_s` and no `at_s` any more: acts come in order, with `with`, `after` and `wait_s`, and a spoken act has an `id`, which is also the id of its line. `walk_to`, `play` and `look_at` are now one act, `cue`. `day` of a character says where they are by watch.
+  `performance` in `catalog.json` has expressions, mouth shapes by sound, limits for eyes and head, and how lively each species is.
 - **`noted`, `note` and `noted_deeds`:** what a later story asks about. The player gets a quiet sign for it.
 - **Transporters:** each `culture` says in `transporter` whether it uses them and who the pads are for. With `pads: none` the room `Room_Transporter` has no `Pad_nn`.
 - **Genes and implants:** each `culture` says in `body` what may be changed in a person, and how it shows.
@@ -40,7 +49,9 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **First person only.** There is no camera behind the ship or the person, and the HUD is small (`ui/style.md`, "Through your own eyes"). Flight, battle, docking, scans, maps, cargo and trade have no screens:
   they happen in the world, on the glass of consoles, tables, wrists and beds (`ui/instruments/instruments.json`).
 - **Effects** (`effects/README.md`) and **menus, instruments, icons and fonts** (`ui/style.md`) are new. None has been tried in a game engine.
-- **Trade** (`trade/README.md`) is new: 39 goods, 14 kinds of money, 33 crate loads, a shop counter, a price board, and 58 containers. Each of 13 peoples builds its crates in four sizes that all stack on each other.
+- **Lighter versions for a distance**: asteroids, containers, deposits, loose ore, debris, torpedoes, satellites, beacons, derelicts and civilian ships have `<name>_LOD1.glb`, `_LOD2` and some `_LOD3` beside the full
+  model. An asteroid no longer holds its versions inside: its node `<name>_LOD0` is now `<name>`, and `<name>_LOD1` and `<name>_LOD2` are files.
+- **Trade** (`trade/README.md`) is new: 39 goods, 14 kinds of money, 38 crate loads, a shop counter, a price board, and 58 containers. Each of 13 peoples builds its crates in four sizes that all stack on each other.
   Every container has the clip `Open`, its place for cargo is the marker `Load_01`, and the next crate stands at `Stack_01`.
   **Tags** (`trade/tags/`) hang on the markers `Tag_01` and `Tag_02` of every container: their materials `Field_Owner`, `Field_Contents` and `Field_Handling` take a picture each (`trade/README.md`, "Tags").
 - **Mining** (`mining/README.md`) is new: 75 deposits, each material whole, half mined and used up, in the ground and in asteroids (sulfur only in the ground), 13 packed materials, loose pieces of each, and five tools.

@@ -1,0 +1,12 @@
+{
+ "id": "example_captain_told",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Captain told",
+ "short": "The captain has given the player the first day's order.",
+ "state": "ready",
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

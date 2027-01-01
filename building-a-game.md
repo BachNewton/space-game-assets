@@ -55,7 +55,12 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Not every people uses the transporter,** and some ships have no pads: `transporter` of a `culture` (`use`, `pads`). The room exists on every ship all the same.
 - **What a people thinks of changed genes and of implants:** `body` of a `culture` (`genes`, `implants`, each with `use` and `view`; `with_guests`, `doubt`, `seen`).
 - **Tell the player that something was noted, and never what follows.** After an answer with `noted: true`, or a deed from `noted_deeds` of the catalog, play the sound of a pen and add `note` to the player's notes.
-- **Some glass is 3D** (`format` in `ui/instruments/instruments.json`): draw the real models there, in their lighter versions, in the colors of the glass.
+- **Glass you can draw on.** In the bridge of the Common Resolve each pane is a node `Screen_<station>_<nn>` (`Screen_PlotTable`, `Screen_Door_nn`, `Screen_Wall_nn`). `shows` in its extras is an id of
+  `ui/instruments/instruments.json`, and `TEXCOORD_1` runs from 0 to 1 over the whole pane, left to right and top to bottom. Until you draw there, it shows a picture of that instrument through `TEXCOORD_0`. `width_m` and `height_m` are its real size:
+  a pane narrower than the drawing shows the middle of it, never a squeezed one.
+- **Some glass is 3D** (`format` in the same file): draw the real models there, in their lighter versions, in the colors of the glass. `draw` in that file says how: the pane is a window into a small dark box behind it,
+  `depth.behind` times the pane's height deep, and the console behind the pane is ignored. On the plot table the stars stand above the glass, up to `depth.above_m`.
+- **Keys on a desk** are glass too: `keys_<desk>`, `sliders` and `door`. Each has one part for each key, and `shows` of that part says what the key does.
 - **No cursor.** Looking at a thing and pressing one button is the whole of it. On charts and targets each push of the stick jumps to the next thing (`ui/style.md`, "Controller first").
 - **The world never freezes, and nothing rushes the player.** People go about their day without end, also during a talk. The story moves only when the player decides something, never because time went by: its hours and days pass
   through the effect `pass_hours`. No timers. Battles run in real time: the player gives a few large orders or takes the controls, and
@@ -78,7 +83,8 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Import blend shapes and their animation for people.** The body clips also move shapes named `Fold_…` on the clothes. Without them, cloth doesn't fold and thighs come through the
   tunic. To bend a joint yourself, work out the weights from `extras.folds` of the mesh.
 - **Triangles are counted for a modern dedicated graphics card.** Where `files` has `lod`, switch by the share of the screen's height: `_LOD1` below 30%, `_LOD2` below 8%,
-  `_LOD3` below 2%. Only the full model has markers and collision.
+  `_LOD3` below 2%. Only the full model has markers and collision. Parts that change the outline still move, under the same node and clip
+  names; a clip whose parts are too small to see is left out.
 - **Textures:** turn on GPU compression such as BC7. The largest worlds need about 800 MB of graphics memory without it.
 
 ## Landing on the rogue planet
@@ -116,6 +122,50 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
 | `Ship_Origin` in a room | Where the ship's own origin lies. Line the two up and the room sits in its hull. A room without it hasn't been fitted yet |
 
 `marker_directions` in the catalog says which way each kind points: along its own +Z, with +Y up. Markers move with the clips, so read the node while the game runs.
+
+## Making people speak and move
+
+What is played when stands in the data (`catalog/README.md`, "Directing people"). `performance` in `catalog/catalog.json` holds the numbers named here. None has been tried in an engine, so change what looks wrong.
+
+**The mouth.** Every head has 15 mouth shapes, `viseme_sil` to `viseme_U`.
+
+- Drive them from the timing of the voice, which comes with the sound or is worked out from it: sounds or visemes, each with its time. Nothing about mouths is stored in the lines. `visemes` says which sounds (IPA) belong to which shape; `h` has none and takes the shape of the next sound.
+- Fade each shape in a little before its sound and out into the next one, and keep their sum at 1 or below. `viseme_PP` and `viseme_FF` must be reached fully, because everybody sees lips that don't close.
+- No voice yet: guess the sounds from the text. `Mouth_Talk` is only for people too far away to be understood.
+- A translation has another voice and its own timing. Nothing else changes.
+
+**The marks.** Where a line has `marked`, take out the brackets before anyone speaks or reads it, and keep their places. A text-to-speech service usually reports the time of a mark (`<mark name="ask"/>` in SSML). For a recording, find the word. Failing both, take the share of the letters before the mark. If a mark is
+missing, play its cue in the middle of the line.
+
+**The face,** from the bottom up:
+
+1. The expression: `expressions` times `strengths`, faded over about a third of a second. An expression that jumps looks like a mask.
+2. While speaking, multiply `smile` and `frown` by the values in `mixing`, or the lips can't close.
+3. The blink goes over everything. For the lids take the larger of `blink` and the blink of the expression, and reduce `eyes_wide` and `squint` by as much as the eye is closed. No shape above 1. People also blink when their eyes jump far and at the end of a thought.
+4. Hair and extras of the people's kits have the same shapes. Drive all parts together.
+
+**Eyes and head.**
+
+- The eyes go first, the head follows a moment later. Below `look.eyes_alone_below_deg` only the eyes move. One `look_…` shape at 1 is `look.eyes_deg`; people who haven't been remade turn a little less.
+- The neck and head turn up to `look.head_deg` from the chest, on top of the clip. Beyond that the whole person turns with `Turn_L` or `Turn_R`, and who sits lets it go. Nobody looks through their own shoulder.
+- `player` is the one who is spoken to: their eyes, not the middle of their body. In co-op it is the one who answered last, and others who listen look at whoever speaks.
+
+**The body.**
+
+- Legs and hips play where somebody is: `Idle`, `Seated`, `Walk`. Gestures go on top, from `chest` to the fingers, neck and head, as the **difference** to the first pose of `Idle`, so that they also fit somebody seated. Blend the `Fold_…` shapes of the clothes by the same share.
+- A gesture that has begun may end. To cut it short, fade out over about 0.3 s. If a hand holds something, only the other arm gestures.
+- `manner` gives each species its measure: multiply how often people blink, glance and shift by `life`, and how often and how far default gestures go by `gesture`. The clips themselves already have the right size for their species, so don't shrink a clip that a cue names.
+- To a marker: find a way, walk at the speed of the clip (`speed_mps` in the file that the person's `files.movement` names), stop in front, and turn the way the marker points. `sit` begins `stand_in_front_m` before the seat. If the place is taken, use the nearest free one of its kind.
+  A person whom nobody can see may simply be there.
+- Skip a cue that can't be played, and log it. The line goes on.
+
+**Breaking off.** The player may walk away, interrupt, or lose the connection, at any word.
+
+- The voice ends at the end of the word, the mouth goes to `viseme_sil`, faces ease to neutral, and a gesture fades out. People who walk or hand something over finish that.
+- Then `if_left`, or the default. Keep the node, and whether its line was heard to the end.
+- All of this belongs to the picture. What a node `does` counts once, when its line begins, and never depends on a cue.
+
+**How far.** Beyond `distance_m.mouth_and_eyes` drop mouth, blinks and eyes; beyond `distance_m.expression` the whole face. Gestures, looks of the head and where people stand matter as far as a person can be seen. Whoever speaks to the player always has a full face.
 
 ## Mistakes that are easy to make
 

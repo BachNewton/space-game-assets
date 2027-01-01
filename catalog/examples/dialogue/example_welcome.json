@@ -1,0 +1,201 @@
+{
+ "id": "example_welcome",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Welcome aboard",
+ "short": "The captain meets her new first officer on the transporter platform.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "An example of directing, and not part of the game: the words are from an early draft that stories/first-day.md has replaced, and stand here exactly as they were.",
+  "order has no cues: the default behavior carries it. Nothing says what happens if the player walks off, because the default is right here, too."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Transporter",
+  "with": [
+   "example_captain",
+   "example_transporter_chief"
+  ],
+  "setting": [
+   {
+    "who": "example_captain",
+    "walk_to": "Stand_02"
+   },
+   {
+    "who": "example_transporter_chief",
+    "use": "Interact_01"
+   }
+  ],
+  "again": false,
+  "first": "welcome",
+  "nodes": {
+   "welcome": {
+    "who": "example_captain",
+    "line": "Welcome aboard the {human_ship}, First Officer. I'm Marta Oyelaran. You're early. I like that.",
+    "intent": "She puts them at ease, and takes their measure while she does it.",
+    "performance": [
+     {
+      "on": "I like that",
+      "mark": "like",
+      "face": "amused"
+     }
+    ],
+    "next": "why"
+   },
+   "why": {
+    "who": "example_captain",
+    "line": "I've read your file. It tells me what you have done. It doesn't tell me why you asked for this ship.",
+    "intent": "She needs to know whom she will be leaning on. She asks as if it were a gap in the paperwork.",
+    "performance": [
+     {
+      "on": "It doesn't tell me",
+      "mark": "ask",
+      "gesture": "Idle"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I want to see what's out there.”",
+      "means": "She has heard it before, and has believed it before",
+      "does": [
+       {
+        "set": "example_reason",
+        "to": "to_learn"
+       },
+       {
+        "trust": "example_captain",
+        "by": 3
+       }
+      ],
+      "next": "learn"
+     },
+     {
+      "text": "“You carry families. Somebody has to get them home.”",
+      "means": "She will hold you to it",
+      "does": [
+       {
+        "set": "example_reason",
+        "to": "to_protect"
+       },
+       {
+        "trust": "example_captain",
+        "by": 3
+       }
+      ],
+      "next": "protect"
+     },
+     {
+      "text": "“I'm not sure yet. I'd rather say that than make something up.”",
+      "means": "Honest, on a day when most people aren't",
+      "does": [
+       {
+        "set": "example_reason",
+        "to": "to_be_honest"
+       },
+       {
+        "trust": "example_captain",
+        "by": 5
+       }
+      ],
+      "next": "honest"
+     }
+    ]
+   },
+   "learn": {
+    "who": "example_captain",
+    "line": "So did I. Most days it is work. Then one day it isn't, and you'll want to have slept.",
+    "intent": "She recognizes herself in the answer. The one day she is thinking of is nothing to talk about here.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "glad"
+     },
+     {
+      "on": "Then one day",
+      "mark": "that_day",
+      "face": "neutral"
+     },
+     {
+      "on": "Then one day",
+      "mark": "that_day",
+      "look": "away"
+     },
+     {
+      "on": "you'll want",
+      "mark": "back",
+      "look": "player"
+     }
+    ],
+    "next": "order"
+   },
+   "protect": {
+    "who": "example_captain",
+    "line": "Ninety of them. You will learn their names. It makes the decisions harder, and it should.",
+    "intent": "She agrees, and makes sure that it was more than a fine sentence.",
+    "performance": [
+     {
+      "gesture": "Idle"
+     }
+    ],
+    "next": "order"
+   },
+   "honest": {
+    "who": "example_captain",
+    "line": "Good. Tell me when you know. I'll ask again.",
+    "intent": "It is the answer that she trusts most. She hides how much by being short.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "glad"
+     },
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "Tell me",
+      "mark": "hide",
+      "face": "neutral"
+     },
+     {
+      "on": "I'll ask again",
+      "mark": "again",
+      "who": "example_transporter_chief",
+      "look": "player"
+     }
+    ],
+    "next": "order"
+   },
+   "order": {
+    "who": "example_captain",
+    "line": "Your quarters are one deck up. Put your bag down. Then walk the ship and meet the people who run it, before you need something from them.",
+    "intent": "The last half sentence is the one piece of advice that she cares about. She passes it on as an errand.",
+    "next": "bridge"
+   },
+   "bridge": {
+    "who": "example_captain",
+    "line": "We leave at the end of this watch. I want you beside me when we do.",
+    "intent": "She offers a place at her side, and would rather have it sound like a timetable.",
+    "performance": [
+     {
+      "on": "I want you",
+      "mark": "beside",
+      "gesture": "Idle"
+     }
+    ],
+    "does": [
+     {
+      "set": "example_captain_told",
+      "to": true
+     }
+    ]
+   }
+  }
+ }
+}

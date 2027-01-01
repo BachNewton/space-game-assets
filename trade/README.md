@@ -33,6 +33,7 @@ Everyone's crates stack on everyone else's. The outer size is exact, and nothing
   them out one by one. Without a load the crate is empty.
 - **Special:** `crate_cold` (m, cooled), `crate_fragile` (m, hung on springs), `crate_live` (l, air, water and a day lamp), `crate_dangerous` (m, a bolted drum in a cage), `tank_liquid`
   (l, 600 liters), `tank_gas` (l, six bottles). Same grid, same corners.
+- **Many at once:** every container has `_LOD1`, `_LOD2` and `_LOD3` beside it. Lids and doors still open in the first two.
 
 ## Tags
 

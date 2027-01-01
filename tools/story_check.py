@@ -6,6 +6,8 @@ open, and every step of a quest can be finished with what the player can do by t
 import json
 import os
 
+import performance
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("quest", "dialogue", "scene", "character", "fact")
 ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "has", "quest", "did", "supply", "trade_with")
@@ -18,7 +20,7 @@ DEEDS = {"attacked": SHIPS + ("character", "satellite"), "destroyed": SHIPS + ("
          "searched": PLACES, "scanned": PLACES + ("character", "satellite", "debris", "asteroid"), "hours_with": ("character",), "hours_at": PLACES + ("room",),
          "traded_with": ("character", "station", "civilian_ship"), "mined_at": PLACES + ("asteroid",),
          "brought_to": PLACES + ("character",), "stole_from": ("character",) + SHIPS, "sent": ("character",)}   # what each can be done to, besides a culture
-NEEDS = {"walk_to": "spot", "stand_at": "spot", "play": "clip", "open": "clip", "look_at": "at", "say": "line", "effect": "effect", "change": "does"}
+NEEDS = {"stand_at": "spot", "cue": "cue", "play": "clip", "open": "clip", "say": "line", "effect": "effect", "change": "does"}
 
 
 def conditions(c):
@@ -48,9 +50,9 @@ def fits(f, v):
     return isinstance(v, bool) if t == "yes_no" else isinstance(v, (int, float)) and not isinstance(v, bool) if t == "number" else v in f["values"].get("choices", [])
 
 
-def check(entries, built, problem, note):
-    """built has the clips and markers of models; it may be empty."""
-    mine = {i: e for i, e in entries.items() if e.get("kind") in KINDS}
+def check(entries, built, problem, note, only=None):
+    """built has the clips and markers of models; it may be empty. only: ids of examples, which are checked alone and needn't be part of a story."""
+    mine = {i: e for i, e in entries.items() if e.get("kind") in KINDS and (only is None or i in only)}
     kind = lambda i: entries.get(i, {}).get("kind")
     plans, files = {}, {}
 
@@ -104,9 +106,10 @@ def check(entries, built, problem, note):
                 problem(i, f"person is {v['person']!r}, which is no person")
             if "room" in v:
                 spot(i, e, {"room": v["room"]})
-            continue
-        if "room" in v:
+        elif "room" in v:
             spot(i, e, {"room": v["room"]})
+        if e["kind"] in ("dialogue", "scene", "character"):
+            performance.check(i, v, kind, clip, lambda m, room, i=i, e=e: spot(i, e, {"room": room or e["values"].get("room"), **({"marker": m} if m else {})}) if room or "room" in e["values"] else None, problem)
         for k, o in walk(v):
             if k in ("done_when", "starts_when", "needs", "when", "not", "all", "any"):
                 asks = [a for a in ASKS if a in o]
@@ -184,26 +187,19 @@ def check(entries, built, problem, note):
         if e["kind"] == "dialogue":
             talk(i, v, problem, clip, kind)
         elif e["kind"] == "scene":
-            last = 0
-            for a in v["acts"]:
-                need = NEEDS.get(a["do"])
+            for n, a in enumerate(v["acts"], 1):
+                need, who = NEEDS.get(a["do"]), a.get("who")
                 if need and need not in a:
-                    problem(i, f"{a['do']} at {a['at_s']} s needs {need}")
-                if a["at_s"] < last or a["at_s"] + a.get("for_s", 0) > v["length_s"]:
-                    problem(i, f"{a['do']} at {a['at_s']} s is out of order, or runs past the end")
-                last = a["at_s"]
-                who = a.get("who")
+                    problem(i, f"act {n}: {a['do']} needs {need}")
                 if who and who != "player" and who not in v["cast"]:
                     problem(i, f"{who} acts, but isn't in the cast")
-                if a["do"] in ("walk_to", "stand_at", "play", "say", "look_at") and not who:
-                    problem(i, f"{a['do']} at {a['at_s']} s doesn't say who")
+                if a["do"] in ("stand_at", "say") and not who or a["do"] == "say" and who == "player":
+                    problem(i, f"act {n}: {a['do']} needs who, and nobody speaks for the player")
                 if "spot" in a:
                     spot(i, e, a["spot"])
-                if a["do"] == "play" and who != "player" and "clip" in a:
-                    clip(i, who, a["clip"])
                 if "effect" in a and kind(a["effect"]) != "effect":
                     problem(i, f"shows {a['effect']}, which is no effect")
-    for i, e in mine.items():
+    for i, e in mine.items() if only is None else ():
         if e["kind"] == "fact" and i not in read:
             problem(i, "nothing ever asks for it, so it changes nothing")
         if e["kind"] in ("dialogue", "scene", "quest") and i not in started and "starts_when" not in e["values"]:
@@ -223,8 +219,6 @@ def talk(i, v, problem, clip, kind):
             problem(i, f"{n} has both answers and next")
         if "answers" in x and all("needs" in a for a in x["answers"]):
             problem(i, f"{n}: every answer needs something, so a player may have none")
-        if "clip" in x:
-            clip(i, x["who"], x["clip"])
         around = x.get("meanwhile", [])
         if around and "answers" not in x:
             problem(i, f"{n} has meanwhile, but nothing to decide")
@@ -352,7 +346,7 @@ def remembered(built):
     Writes `noted` into each answer of a dialogue, and returns the deeds that count."""
     asked, deeds = {}, {}                                                              # what is asked for: by which entries
     for i, e in built.items():
-        for k, o in walk(e["values"]) if e["kind"] in ("dialogue", "scene", "quest") else ():
+        for k, o in walk(e["values"]) if e["kind"] in ("dialogue", "scene", "quest", "character") else ():
             if k in ("done_when", "starts_when", "needs", "when", "not", "all", "any"):
                 for a in ("fact", "trust", "has", "quest", "supply", "trade_with"):
                     if a in o:
@@ -383,7 +377,7 @@ def lines(built):
         v, k = e["values"], e["kind"]
         if k == "dialogue":
             for n, x in v["nodes"].items():
-                out[f"{i}.{n}"] = {"who": x["who"], "text": x["line"], "spoken": True}
+                out[f"{i}.{n}"] = {"who": x["who"], "text": x["line"], "spoken": True, **({"marked": x["marked"]} if "marked" in x else {})}
                 for m, a in enumerate(x.get("meanwhile", []), 1):
                     if a["do"] == "say":
                         out[f"{i}.{n}.meanwhile_{m}"] = {"who": a["who"], "text": a["line"], "spoken": True}
@@ -394,9 +388,9 @@ def lines(built):
                     if "means" in a:
                         out[f"{i}.{n}.answer_{m}.means"] = {"who": None, "text": a["means"], "spoken": False}
         elif k == "scene":
-            for m, a in enumerate(v["acts"], 1):
+            for a in v["acts"]:
                 if a["do"] == "say":
-                    out[f"{i}.act_{m}"] = {"who": a["who"], "text": a["line"], "spoken": True}
+                    out[f"{i}.{a['id']}"] = {"who": a["who"], "text": a["line"], "spoken": True, **({"marked": a["marked"]} if "marked" in a else {})}
         elif k == "quest":
             for s in v["steps"]:
                 for key in ("goal", "hint"):

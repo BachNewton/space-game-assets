@@ -31,6 +31,35 @@ def grab(bm, points, r=.0135, mat=None):
 CHEEK = [(-.040, .700), (-.046, .735), (-.040, .772), (-.015, .790), (.29, .806), (.345, .840), (.585, 1.020), (.640, 1.040), (.700, 1.036), (.738, 1.005), (.742, .955), (.728, .055), (.715, .010), (.400, .010), (.375, .040), (.330, .520), (.250, .610), (.02, .668)]
 
 
+def rounded(poly, r, n=4):
+    """The closed outline with each corner drawn as an arc of radius r, or as large as its sides allow."""
+    out, q = [], [Vector(p) for p in poly]
+    for i, p in enumerate(q):
+        a, b = q[i - 1] - p, q[(i + 1) % len(q)] - p
+        half = a.angle(b) / 2
+        if half > math.pi / 2 - .01:
+            out.append(p)
+            continue
+        d = min(r / math.tan(half), a.length * .49, b.length * .49)
+        mid = p + (a.normalized() + b.normalized()).normalized() * d / math.cos(half)
+        s, e = p + a.normalized() * d - mid, p + b.normalized() * d - mid
+        turn = s.angle_signed(e)
+        out += [mid + Matrix.Rotation(-turn * k / n, 2) @ s for k in range(n + 1)]
+    return out
+
+
+def inset(poly, d):
+    """The closed outline, d further in all round."""
+    n = len(poly)
+    way = 1 if sum(poly[i - 1].x * poly[i].y - poly[i].x * poly[i - 1].y for i in range(n)) > 0 else -1
+    out = []
+    for i, p in enumerate(poly):
+        a, b = (p - poly[i - 1]).normalized(), (poly[(i + 1) % n] - p).normalized()
+        t = (a + b).normalized()
+        out.append(p + Vector((-t.y, t.x)) * way * d / max(t.dot(a), .5))
+    return out
+
+
 def armour(bm, K, R, face, a0, a1, lift=0.0, squeeze=1.0, thick=.058):
     """What a console keeps its crew behind: a heavy cheek at either end with a light that tells how the station is, and a rail to hold on to
     along the outside."""
@@ -40,12 +69,10 @@ def armour(bm, K, R, face, a0, a1, lift=0.0, squeeze=1.0, thick=.058):
         t = math.radians(face + a)
         out, side = Vector((math.cos(t), math.sin(t), 0)), Vector((-math.sin(t), math.cos(t), 0)) * s
         at = lambda d, z, o: turned(K, R, face, a, d, up(z), 0, squeeze) + side * o     # noqa: E731
-        mid = Vector((.35, .55))
-        rows = []
-        for o, k in ((-.004, 1), (thick * .30, 1), (thick * .30, .988), (thick * .42, .988), (thick * .42, 1), (thick, 1)):        # a thin bronze line lets into the edge
-            rows.append([at(mid.x + (d - mid.x) * k, mid.y + (z - mid.y) * k, o) for d, z in CHEEK])
-        loft(bm, rows, lambda i, k: BRONZE if i == 2 else EDGE)
-        soften(bm, .006, 3)
+        shape, r, bend = rounded([(d * squeeze, z) for d, z in CHEEK], .022), .0085 if thick < .04 else .012, [math.radians(30 * k) for k in range(4)]
+        rows = [(-.004 + r * (1 - math.sin(q)), r * (1 - math.cos(q))) for q in bend[::-1]] + [(thick - r * (1 - math.sin(q)), r * (1 - math.cos(q))) for q in bend]      # one plain piece with a round edge
+        loft(bm, [[at(p.x / squeeze, p.y, o) for p in inset(shape, in_)] for o, in_ in rows], EDGE)
+        soften(bm, 0)
         m = Matrix.Translation(at(.53, .47, thick)) @ Matrix((side.cross(Z) * -1, Z, side)).transposed().to_4x4()
         if m.to_3x3().determinant() < 0:
             m = m @ Matrix.Diagonal((-1, 1, 1, 1))

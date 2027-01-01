@@ -1,0 +1,11 @@
+{
+ "id": "human_crew_quarters",
+ "kind": "room",
+ "culture": "human",
+ "name": "Human crew quarters",
+ "state": "ready",
+ "short": "Twelve bunks, one table and a bench where gear is mended.",
+ "long": "Somebody is always asleep here, so the talk stays at the table behind the lockers. A curtain is all the privacy there is, and nobody opens one that isn't theirs. Swapped watches are written on the paper on the wall.",
+ "model": "common-resolve/common_resolve_crew_quarters.glb",
+ "values": {"place": "human_ship", "room": "crew_quarters", "beds": 12}
+}

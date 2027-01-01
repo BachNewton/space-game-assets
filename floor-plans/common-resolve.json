@@ -9,13 +9,14 @@
   {"id": "Deck_06", "name": "Engine floor", "floor": -5.6}
  ],
  "rooms": [
-  {"id": "Room_Bridge", "kind": "bridge", "deck": "Deck_03", "outline": [[0, -118.0], [2.29, -117.87], [3.83, -117.49], [5.21, -116.75], [6.26, -115.65], [6.89, -114.33], [7.15, -112.95], [7.2, -111.6], [7.18, -110.1], [7, -108.83], [6.41, -107.57], [5.19, -106.62], [3.57, -106.16], [1.53, -106.01], [-1.53, -106.01], [-3.57, -106.16], [-5.19, -106.62], [-6.41, -107.57], [-7, -108.83], [-7.18, -110.1], [-7.2, -111.6], [-7.15, -112.95], [-6.89, -114.33], [-6.26, -115.65], [-5.21, -116.75], [-3.83, -117.49], [-2.29, -117.87]], "height": 3.6, "source": "model", "file": "common_resolve_bridge.glb", "floor": -1.16, "note": "The finished room, moved by (0, -56.6, -11.36): its Ship_Origin follows. It fills the bow crown, so its windows look forward and to both sides past the petal tips, open or closed. The visitors' deck and the door are at -1.0."},
+  {"id": "Room_Bridge", "kind": "bridge", "deck": "Deck_03", "outline": [[0, -118.0], [2.29, -117.87], [3.83, -117.49], [5.21, -116.75], [6.26, -115.65], [6.89, -114.33], [7.15, -112.95], [7.2, -111.6], [7.18, -110.1], [7, -108.83], [6.41, -107.57], [5.19, -106.62], [3.57, -106.16], [1.53, -106.01], [-1.53, -106.01], [-3.57, -106.16], [-5.19, -106.62], [-6.41, -107.57], [-7, -108.83], [-7.18, -110.1], [-7.2, -111.6], [-7.15, -112.95], [-6.89, -114.33], [-6.26, -115.65], [-5.21, -116.75], [-3.83, -117.49], [-2.29, -117.87]], "height": 3.6, "source": "model", "file": "common_resolve_bridge.glb", "floor": -1.16, "note": "The finished room. Its Ship_Origin is the ship's origin. It fills the bow crown, so its windows look forward and to both sides past the petal tips, open or closed. The visitors' deck and the door are at -1.0."},
   {"id": "Room_Briefing", "kind": "briefing", "deck": "Deck_03", "outline": [[1.6, -100.4], [9.8, -100.4], [9.8, -92], [1.6, -92]], "height": 2.8, "source": "new", "note": "On the main street, a few steps behind the bridge."},
-  {"id": "Room_Medical", "kind": "medical", "deck": "Deck_03", "outline": [[1.92, -76.48], [2.64, -77.72], [3.92, -78.37], [6.07, -78.62], [13.33, -78.62], [15.48, -78.37], [16.76, -77.72], [17.48, -76.48], [17.7, -74.15], [17.7, -70.15], [17.48, -67.82], [16.76, -66.58], [15.48, -65.93], [13.33, -65.68], [6.07, -65.68], [3.92, -65.93], [2.64, -66.58], [1.92, -67.82], [1.7, -70.15], [1.7, -74.15]], "height": 3.3, "source": "model", "file": "common_resolve_medical_bay.glb", "note": "The finished room, moved by (-11.3, -25.15, -1.0), not turned. Near the center of the sphere, its door on the cross street."},
+  {"id": "Room_Medical", "kind": "medical", "deck": "Deck_03", "outline": [[1.92, -76.48], [2.64, -77.72], [3.92, -78.37], [6.07, -78.62], [13.33, -78.62], [15.48, -78.37], [16.76, -77.72], [17.48, -76.48], [17.7, -74.15], [17.7, -70.15], [17.48, -67.82], [16.76, -66.58], [15.48, -65.93], [13.33, -65.68], [6.07, -65.68], [3.92, -65.93], [2.64, -66.58], [1.92, -67.82], [1.7, -70.15], [1.7, -74.15]], "height": 3.3, "source": "model", "file": "common_resolve_medical_bay.glb", "note": "The finished room. Its Ship_Origin is the ship's origin. Near the center of the sphere, its door on the cross street."},
+  {"id": "Room_Counsel", "kind": "counsel", "deck": "Deck_03", "outline": [[17.95, -70.2], [22.25, -70.2], [22.25, -65.7], [17.95, -65.7]], "height": 2.6, "source": "new", "file": "common_resolve_medical_bay.glb", "note": "Where the ship's counselor sees people: a part of the medical bay's model, with a door of its own on the cross street, so that nobody passes the beds. No outer wall is near, so it has no window. The bay's wall beside it holds the heads of four beds, so there is no door between them."},
   {"id": "Room_Science_Lab", "kind": "science_lab", "deck": "Deck_03", "outline": [[-14, -65.7], [-14, -82], [-30.2, -82], [-30.9, -74], [-30.2, -65.7]], "height": 3.2, "source": "new", "note": "Windows to starboard, in the gap between two petals."},
   {"id": "Room_Commons", "kind": "commons", "deck": "Deck_02", "outline": [[30.4, -78.3], [30.4, -69.3], [28.4, -65.8], [-28.4, -65.8], [-30.4, -69.3], [-30.4, -78.3], [-28.4, -81.8], [28.4, -81.8]], "height": 6.0, "source": "new", "note": "One hall through the heart of the sphere, from a great framed window to port to one to starboard. Dining, garden, school and stage. Two decks high. Its middle is the shelter: the point farthest from the hull and the drive."},
-  {"id": "Room_Officer_Quarters", "kind": "officer_quarters", "deck": "Deck_04", "outline": [[16, -87], [28.2, -87], [23.0, -95], [16, -95]], "height": 2.6, "source": "new", "note": "Living space inside the door, bedroom at the fore end. Windows on the port bow."},
-  {"id": "Room_Crew_Quarters", "kind": "crew_quarters", "deck": "Deck_04", "outline": [[-10, -87], [-10, -96.6], [-21.6, -96.6], [-28.2, -87]], "height": 2.6, "source": "new", "note": "Shared living space inside the door, bunks inboard. Windows on the starboard bow."},
+  {"id": "Room_Officer_Quarters", "kind": "officer_quarters", "deck": "Deck_04", "outline": [[16, -87], [29.2, -87], [27.80, -89.85], [22.6, -96.6], [16, -96.6]], "height": 2.6, "source": "new", "note": "Living space inside the door, bedroom at the fore end. Windows on the port bow."},
+  {"id": "Room_Crew_Quarters", "kind": "crew_quarters", "deck": "Deck_04", "outline": [[-10, -87], [-10, -96.6], [-22.6, -96.6], [-27.80, -89.85], [-29.2, -87]], "height": 2.6, "source": "new", "note": "Shared living space inside the door, bunks inboard. Windows on the starboard bow."},
   {"id": "Room_Transporter", "kind": "transporter", "deck": "Deck_05", "outline": [[1.6, -100.8], [10.8, -100.8], [10.8, -91.5], [1.6, -91.5]], "height": 3.0, "source": "new", "note": "The first door to port after the docking port."},
   {"id": "Room_Security", "kind": "security", "deck": "Deck_05", "outline": [[-1.6, -100.8], [-10.8, -100.8], [-10.8, -91.5], [-1.6, -91.5]], "height": 3.0, "source": "new", "note": "Faces the transporter room across the arrivals hall."},
   {"id": "Room_Cargo", "kind": "cargo", "deck": "Deck_03", "outline": [[1.7, 17], [15.4, 17], [21.3, 21.0], [21.3, 41], [1.7, 41]], "height": 8.4, "source": "ship", "floor": -4.3, "craft": "good_errand.glb", "note": "The port hangar, mouth 16 x 7.6 m. The street door opens on its gallery at -1.0; stairs and a hoist lead down to the floor at -4.3."},
@@ -24,11 +25,11 @@
   {"id": "Room_Airlock_02", "kind": "airlock", "deck": "Deck_03", "outline": [[-17.2, 44], [-21.2, 44], [-21.2, 46.8], [-17.2, 46.8]], "height": 2.5, "source": "new", "note": "Airlock_02, to starboard."},
   {"id": "Room_Airlock_03", "kind": "airlock", "deck": "Deck_03", "outline": [[26.8, -65.4], [31.0, -65.4], [30.7, -62.6], [26.8, -62.6]], "height": 2.5, "source": "new", "note": "Airlock_03, at the port end of the cross street. It opens beside the petal hinges, where the sky is clear in both positions."},
   {"id": "Room_Airlock_04", "kind": "airlock", "deck": "Deck_03", "outline": [[-26.8, -65.4], [-31.0, -65.4], [-30.7, -62.6], [-26.8, -62.6]], "height": 2.5, "source": "new", "note": "Airlock_04, to starboard."},
-  {"id": "Room_Engine", "kind": "engine", "deck": "Deck_06", "outline": [[-9.41, 47.1], [9.41, 47.1], [9.41, 72.13], [-9.41, 72.13]], "height": 12.6, "source": "model", "file": "common_resolve_engine_room.glb", "note": "The finished room, moved by (0, 93.1, 0): the axis of its core is the axis of the ship and of the drive coil behind it. The gallery door is on Deck_03, the lower door on Deck_06."}
+  {"id": "Room_Engine", "kind": "engine", "deck": "Deck_06", "outline": [[-9.41, 47.1], [9.41, 47.1], [9.41, 72.13], [-9.41, 72.13]], "height": 12.6, "source": "model", "file": "common_resolve_engine_room.glb", "note": "The finished room. Its Ship_Origin is the ship's origin: the axis of its core is the axis of the ship and of the drive coil behind it. The gallery door is on Deck_03, the lower door on Deck_06."}
  ],
  "connectors": [
   {"id": "Hallway_01", "kind": "hallway", "deck": "Deck_03", "outline": [[1.35, -105.8], [1.35, -65.5], [26.6, -65.5], [26.6, -62.5], [1.35, -62.5], [1.35, -42.9], [-1.35, -42.9], [-1.35, -62.5], [-26.6, -62.5], [-26.6, -65.5], [-1.35, -65.5], [-1.35, -105.8]], "height": 2.8, "note": "The main street, from the bridge to the back of the sphere, and the cross street to two airlocks."},
-  {"id": "Hallway_02", "kind": "hallway", "deck": "Deck_03", "outline": [[1.35, -42.7], [1.35, 13.3], [-1.35, 13.3], [-1.35, -42.7]], "height": 2.6, "note": "The long walk, inside the spine: 56 m between the homes and the drive, with a pressure door at each end."},
+  {"id": "Hallway_02", "kind": "hallway", "deck": "Deck_03", "outline": [[1.35, -42.7], [1.35, -34.9], [4.2, -34.9], [4.2, -30.5], [1.35, -30.5], [1.35, -13.3], [2.25, -13.3], [2.25, -8.7], [1.35, -8.7], [1.35, 7.9], [4.2, 7.9], [4.2, 12.3], [1.35, 12.3], [1.35, 13.3], [-1.35, 13.3], [-1.35, 12.3], [-4.2, 12.3], [-4.2, 7.9], [-1.35, 7.9], [-1.35, -8.7], [-2.25, -8.7], [-2.25, -13.3], [-1.35, -13.3], [-1.35, -30.5], [-4.2, -30.5], [-4.2, -34.9], [-1.35, -34.9], [-1.35, -42.7]], "height": 2.6, "note": "The long walk, inside the spine: 56 m between the homes and the drive, with a pressure door at each end. Two pairs of lookouts with windows, and a bay for gear on each side halfway."},
   {"id": "Hallway_03", "kind": "hallway", "deck": "Deck_03", "outline": [[1.35, 13.5], [1.35, 43.9], [17, 43.9], [17, 46.9], [-17, 46.9], [-17, 43.9], [-1.35, 43.9], [-1.35, 13.5]], "height": 2.6, "note": "Between the hangars, and the cross hall in front of the engine room."},
   {"id": "Hallway_04", "kind": "hallway", "deck": "Deck_06", "outline": [[1.35, 41.2], [1.35, 43.9], [4, 43.9], [4, 46.9], [-4, 46.9], [-4, 43.9], [-1.35, 43.9], [-1.35, 41.2]], "height": 2.6, "note": "In front of the lower door of the engine room."},
   {"id": "Hallway_05", "kind": "hallway", "deck": "Deck_02", "outline": [[1.35, -105.8], [1.35, -82], [-1.35, -82], [-1.35, -105.8]], "height": 2.6},
@@ -41,7 +42,7 @@
   {"id": "Ladder_02", "kind": "ladder", "stops": ["Deck_03", "Deck_06"], "outline": [[-1.55, 41.2], [-3.45, 41.2], [-3.45, 43.7], [-1.55, 43.7]], "height": 2.4}
  ],
  "doors": [
-  {"id": "Door_01", "between": ["Room_Bridge", "Hallway_01"], "at": [0, -105.9], "deck": "Deck_03", "width": 1.7},
+  {"id": "Door_01", "between": ["Room_Bridge", "Hallway_01"], "at": [0, -105.9], "deck": "Deck_03", "width": 1.7, "height": 2.12},
   {"id": "Door_02", "between": ["Hallway_01", "Lift_01"], "at": [1.45, -103.65], "deck": "Deck_03"},
   {"id": "Door_03", "between": ["Hallway_01", "Ladder_01"], "at": [-1.45, -103.65], "deck": "Deck_03"},
   {"id": "Door_04", "between": ["Hallway_05", "Lift_01"], "at": [1.45, -103.65], "deck": "Deck_02"},
@@ -53,7 +54,7 @@
   {"id": "Door_10", "between": ["Hallway_08", "Lift_01"], "at": [1.45, -103.65], "deck": "Deck_01"},
   {"id": "Door_11", "between": ["Hallway_08", "Ladder_01"], "at": [-1.45, -103.65], "deck": "Deck_01"},
   {"id": "Door_12", "between": ["Hallway_01", "Room_Briefing"], "at": [1.48, -96.5], "deck": "Deck_03"},
-  {"id": "Door_13", "between": ["Hallway_01", "Room_Medical"], "at": [9.7, -65.58], "deck": "Deck_03", "width": 1.8},
+  {"id": "Door_13", "between": ["Hallway_01", "Room_Medical"], "at": [9.7, -65.58], "deck": "Deck_03", "width": 1.8, "height": 2.15},
   {"id": "Door_14", "between": ["Hallway_01", "Room_Science_Lab"], "at": [-20, -65.6], "deck": "Deck_03"},
   {"id": "Door_15", "between": ["Hallway_01", "Room_Airlock_03"], "at": [26.7, -64], "deck": "Deck_03"},
   {"id": "Door_16", "between": ["Hallway_01", "Room_Airlock_04"], "at": [-26.7, -64], "deck": "Deck_03"},
@@ -73,13 +74,33 @@
   {"id": "Door_30", "between": ["Hallway_06", "Room_Officer_Quarters"], "at": [18.5, -86.9], "deck": "Deck_04"},
   {"id": "Door_31", "between": ["Hallway_06", "Room_Crew_Quarters"], "at": [-18.5, -86.9], "deck": "Deck_04"},
   {"id": "Door_32", "between": ["Hallway_07", "Room_Transporter"], "at": [1.48, -97.5], "deck": "Deck_05", "width": 1.8},
-  {"id": "Door_33", "between": ["Hallway_07", "Room_Security"], "at": [-1.48, -97.5], "deck": "Deck_05"}
+  {"id": "Door_33", "between": ["Hallway_07", "Room_Security"], "at": [-1.48, -97.5], "deck": "Deck_05"},
+  {"id": "Door_34", "between": ["Hallway_01", "Room_Counsel"], "at": [20.1, -65.6], "deck": "Deck_03"}
  ],
  "ports": [
-  {"id": "Port_01", "opens_to": "Hallway_07", "at": [0, -111.3], "deck": "Deck_05"},
+  {"id": "Port_01", "opens_to": "Hallway_07", "at": [0, -111.3], "deck": "Deck_05", "gangway": {"part": "PortGangway_01", "length": 6.1, "reason": "The collar lies 6.1 m from the lobby, because it reaches out 7 m past the open petals and its nested tubes need that room when pulled in. This gangway fills the way between them at rest and stretches with Port_01_Extend."}},
   {"id": "PortMedium_01", "around": "Port_01", "opens_to": "Hallway_07", "at": [0, -111.3], "deck": "Deck_05"},
-  {"id": "Port_02", "opens_to": "Hallway_08", "at": [0, -111.3], "deck": "Deck_01"},
+  {"id": "Port_02", "opens_to": "Hallway_08", "at": [0, -111.3], "deck": "Deck_01", "gangway": {"part": "PortGangway_02", "length": 6.1, "reason": "The collar lies 6.1 m from the lobby, because it reaches out 7 m past the open petals and its nested tubes need that room when pulled in. This gangway fills the way between them at rest and stretches with Port_02_Extend."}},
   {"id": "PortMedium_02", "around": "Port_02", "opens_to": "Hallway_08", "at": [0, -111.3], "deck": "Deck_01"}
  ],
- "hull_changes": []
+ "hull_changes": [
+  {"part": "View_Room_Commons", "room": "Room_Commons", "change": "The painted view behind the windows, for when the ship is seen from outside. It is a part of its own: hide it where the finished room is shown."},
+  {"part": "View_Room_Science_Lab", "room": "Room_Science_Lab", "change": "The painted view behind the windows, for when the ship is seen from outside. It is a part of its own: hide it where the finished room is shown."},
+  {"part": "View_Room_Officer_Quarters", "room": "Room_Officer_Quarters", "change": "The painted view behind the windows, for when the ship is seen from outside. It is a part of its own: hide it where the finished room is shown."},
+  {"part": "View_Room_Crew_Quarters", "room": "Room_Crew_Quarters", "change": "The painted view behind the windows, for when the ship is seen from outside. It is a part of its own: hide it where the finished room is shown."},
+  {"part": "View_Hallway_02", "room": "Hallway_02", "change": "The painted view behind the windows, for when the ship is seen from outside. It is a part of its own: hide it where the finished room is shown."},
+  {"part": "Bridge_Windows", "room": "Room_Bridge", "change": "The ship's own frames and glass. The finished bridge brings its own: hide this part where it is shown."},
+  {"part": "Hull", "room": "Room_Airlock", "change": "The airlock is finished inside the ship's own model: its bench, rails and racks. Nothing needs to change."},
+  {"part": "SuitOnRack_01", "room": "Room_Airlock", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
+  {"part": "SuitOnRack_02", "room": "Room_Airlock", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
+  {"part": "Hull", "room": "Room_Airlock_02", "change": "The airlock is finished inside the ship's own model: its bench, rails and racks. Nothing needs to change."},
+  {"part": "SuitOnRack_03", "room": "Room_Airlock_02", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
+  {"part": "SuitOnRack_04", "room": "Room_Airlock_02", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
+  {"part": "Hull", "room": "Room_Airlock_03", "change": "The airlock is finished inside the ship's own model: its bench, rails and racks. Nothing needs to change."},
+  {"part": "SuitOnRack_05", "room": "Room_Airlock_03", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
+  {"part": "SuitOnRack_06", "room": "Room_Airlock_03", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
+  {"part": "Hull", "room": "Room_Airlock_04", "change": "The airlock is finished inside the ship's own model: its bench, rails and racks. Nothing needs to change."},
+  {"part": "SuitOnRack_07", "room": "Room_Airlock_04", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
+  {"part": "SuitOnRack_08", "room": "Room_Airlock_04", "change": "A suit that waits on its rack. A game hides it when someone puts it on."}
+ ]
 }
