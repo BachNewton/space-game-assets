@@ -130,11 +130,15 @@ def take_slot():
 shape = "--shape" in sys.argv[1:2]
 if shape:
     del sys.argv[1]
-slot, waited = take_slot()
+turn = "shape" if shape else "card"
+inside = os.environ.get("BLENDER_TURN")                     # the turn that this run was started in, if any
+slot, waited = (None, 0) if inside in ("card", turn) else take_slot()       # never waits for a second turn while holding one: that could block the line for good
+env = dict(os.environ, BLENDER_TURN=inside if slot is None else turn)
 begun = time.time()
 plain = sys.argv[1] == "--python"
 code = subprocess.call([sys.executable, *sys.argv[2:]] if plain else [BLENDER, "--background", "--factory-startup", "-t", str(GENTLE if gentle() else THREADS), "--python-exit-code", "1",
-                        "--python", os.path.join(os.path.dirname(HERE), "soft_glow.py"), "--python", sys.argv[1], "--", *sys.argv[2:]], creationflags=subprocess.IDLE_PRIORITY_CLASS if gentle() else subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+                        "--python", os.path.join(os.path.dirname(HERE), "soft_glow.py"), "--python", sys.argv[1], "--", *sys.argv[2:]], env=env, creationflags=subprocess.IDLE_PRIORITY_CLASS if gentle() else subprocess.BELOW_NORMAL_PRIORITY_CLASS)
 print(f"[queue] waited {waited:.0f} s, ran {time.time() - begun:.0f} s, exit {code}", flush=True)
-slot.close()
+if slot:
+    slot.close()
 sys.exit(code)
