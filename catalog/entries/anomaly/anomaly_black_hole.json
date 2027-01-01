@@ -1,0 +1,117 @@
+{
+ "id": "anomaly_black_hole",
+ "kind": "anomaly",
+ "culture": "none",
+ "name": "The Undertow",
+ "state": "ready",
+ "short": "A quiet black hole with a thin disk. Nobody sees it until the stars beside it move.",
+ "long": "Ten suns of matter in a space that a ship could fly around in minutes. It feeds on so little gas that no telescope on any home world has noticed it. It lies below the edge that {stelk} and {kesh} fight over. Ships have been lost there, and each side has the other's name for the reason. The wrecks are still in orbit, and their clocks don't agree.",
+ "files": {
+  "shader": "shared/sky/anomalies/black_hole.glsl",
+  "shared_shader": "shared/sky/anomalies/glow.glsl",
+  "numbers": "shared/sky/anomalies/anomalies.json",
+  "star_paths": "shared/sky/anomalies/black_hole_paths.bin"
+ },
+ "picture": "shared/sky/anomalies/renders/black_hole.png",
+ "values": {
+  "type": "black_hole",
+  "size_km": 760,
+  "mass_suns": 10,
+  "temperature_c": 4900,
+  "light_sun": {
+   "usual": 0
+  },
+  "dangers": [
+   {
+    "what": "tides",
+    "within_km": 300,
+    "true_within_km": 30000,
+    "effect": "1 g of pull between the middle and each end of the ship. Joints complain, loose things slide fore and aft"
+   },
+   {
+    "what": "tides",
+    "within_km": 140,
+    "true_within_km": 13900,
+    "effect": "10 g at each end. The hull breaks"
+   },
+   {
+    "what": "heat",
+    "within_km": 380,
+    "effect": "Inside the disk: gas at up to 4,900 °C"
+   },
+   {
+    "what": "tides",
+    "within_km": 118,
+    "effect": "Inside this, no orbit holds. Without thrust, a ship falls in"
+   },
+   {
+    "what": "drift",
+    "within_km": 77,
+    "effect": "The dark middle as seen from afar. Light that comes closer than this doesn't return"
+   }
+  ],
+  "differs_from_nature": [
+   {
+    "what": "Where tides break a ship",
+    "nature": "13,900 km from the middle",
+    "game": "140 km",
+    "times": 100
+   },
+   {
+    "what": "One turn of the inner edge of the disk",
+    "nature": "4.5 thousandths of a second",
+    "game": "45 seconds",
+    "times": 10000
+   },
+   {
+    "what": "Brightness of the disk",
+    "nature": "the inner edge is hundreds of times brighter than the outer",
+    "game": "squeezed, so that both can be seen"
+   }
+  ],
+  "evidence": [
+   {
+    "do": "Watch the stars beside the dark place while the ship moves",
+    "see": "Each star slides around it and shows a second time on the other side"
+   },
+   {
+    "do": "Send a probe down and watch its lamp and its signal",
+    "see": "The lamp turns red, its signals come slower and slower, and it never seems to arrive"
+   },
+   {
+    "do": "Compare the clock of a wreck with the ship's",
+    "see": "It is behind, by more the lower its orbit is"
+   },
+   {
+    "do": "Follow the orbits of the wrecks back",
+    "see": "They were on courses of their own, years apart, and none of them was hit by anything"
+   }
+  ],
+  "reasons_to_go": [
+   "Wrecks in orbit, with logs that two peoples would like to read",
+   "The disk holds heavy elements in reach of a ship that dares to skim it",
+   "A close orbit is the only place where a crew can watch its own time run slow"
+  ],
+  "clock": [
+   {
+    "at_km": 600,
+    "rate": 0.96
+   },
+   {
+    "at_km": 300,
+    "rate": 0.92
+   },
+   {
+    "at_km": 118,
+    "rate": 0.79
+   }
+  ],
+  "turn_s": 45
+ },
+ "scan": {
+  "glance": "A dark spot with a thin ring of light that runs over and under it. The stars beside it are out of place.",
+  "scan": "Mass of ten suns, 59 km across. Gas in the disk at up to 4,900 °C. Several metal objects in orbit. Tides grow fast below 300 km.",
+  "study": "The ring above the dark middle is the far side of the disk, its light bent over the top. The bright side is the one that turns toward us. Time in the lowest orbit runs a fifth slower than here."
+ },
+ "secret": "None of the wrecks was shot. The ships came out of their jumps years apart, on courses that pass too close, and the hole pulled them off. The times in their last messages look wrong only because their clocks ran slow. Whoever compares clocks, orbits and logs can show both sides that neither sank the other's ships."
+}

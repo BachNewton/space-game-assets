@@ -13,7 +13,7 @@ single thing by name, so new content is a new entry.
 | `entries/<kind>/<id>.json` | What people write: names, text and choices. One file for each thing. The script never changes these |
 | `catalog.json` | What the game reads. The script builds it: the same entries, plus what it measured in the models and worked out. Don't edit it |
 | `schema/<kind>.json` | A JSON Schema for the files in `entries/`: every field of a kind, with its limits and what it means |
-| `schema/built/<kind>.json` | The same for `values` in `catalog.json`, which the game reads. Worlds have one so far |
+| `schema/built/<kind>.json` | The same for `values` in `catalog.json`, which the game reads. Worlds and anomalies have one so far |
 | `balance.json`, `balance.md` | The few numbers from which ships, prices and weapons follow, and why |
 | `versions.json` | The version, what changed in it, and the retired ids |
 | `duels.py` | Simple fights that test the balance |
@@ -40,6 +40,8 @@ A field that is missing doesn't exist for that thing. Some kinds have more:
 - **World:** `system`, `orbit` and facts from the system's data. Its model has a radius of 1; use `radius_km`. `materials` says how rich the
   ground is, from 0 to 1. `hazards` and `can_land` are ready to use.
 - **Event:** something that matters to more than one world. `years_ago` is when it began, `lasted_years` how long it took, `peoples` whom it happened to. It has no model.
+- **Anomaly:** one of six places in space, drawn by a shader instead of a model: `files.shader`, `files.numbers`, and `shared/sky/anomalies/README.md`. `dangers` says what harms a ship within how many km, and
+  `differs_from_nature` where the game departs from nature. `evidence` is how a player finds out each thing. `position_ly` and `neighbors` come from `star-map.json`. The Still Field's `field` is its rule, ready to program.
 - **Point of interest:** `secret` is what there is to find out. Nothing else in the catalog gives it away, so show it only when it is earned.
 - **Culture:** `hail` (first words over the radio: friendly, wary, hostile) and `relations` with every neighbor, from `star-map.json`.
 - **Ship, craft, station:** see "Flight" below. `shield`, `hull` with its `sections`, `beam`, `torpedo`, `tractor`, `flight`, `crew`, `rooms`. `damage` is for one

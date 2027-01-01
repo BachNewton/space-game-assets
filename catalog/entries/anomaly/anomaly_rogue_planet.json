@@ -1,0 +1,90 @@
+{
+ "id": "anomaly_rogue_planet",
+ "kind": "anomaly",
+ "culture": "none",
+ "name": "The Unlit",
+ "state": "ready",
+ "short": "A frozen world without a sun, in the middle of settled space. Nobody had noticed.",
+ "long": "It belongs to no star. Its air fell as snow long ago and covers the ground, pale frost that no light falls on. Only where its moon pulls hardest is the crust open, in two long systems of cracks, and there vapor rises, glows red from below, and comes down again as snow. Ships have passed within a light year of it for as long as there have been ships here.",
+ "files": {
+  "shader": "shared/sky/anomalies/rogue_planet.glsl",
+  "shared_shader": "shared/sky/anomalies/glow.glsl",
+  "numbers": "shared/sky/anomalies/anomalies.json"
+ },
+ "picture": "shared/sky/anomalies/renders/rogue_planet.png",
+ "values": {
+  "type": "rogue_planet",
+  "size_km": 15800,
+  "mass_suns": 6.3e-06,
+  "temperature_c": -233,
+  "light_sun": {
+   "usual": 0
+  },
+  "dangers": [
+   {
+    "what": "collision",
+    "within_km": 7900,
+    "effect": "No light and no beacon. A ship on the wrong course sees nothing but missing stars"
+   },
+   {
+    "what": "cold",
+    "within_km": 7900,
+    "effect": "On the ground -233 °C. Warmth melts frozen air, and what stands on it sinks"
+   },
+   {
+    "what": "heat",
+    "within_km": 7960,
+    "effect": "Over the cracks: vapor, and rock at 1,100 °C"
+   }
+  ],
+  "differs_from_nature": [
+   {
+    "what": "Starlight on the frost",
+    "nature": "about 100 times too dark to see beside the stars",
+    "game": "bright enough to make out the ground",
+    "times": 100
+   },
+   {
+    "what": "Width of the cracks",
+    "nature": "some hundreds of meters",
+    "game": "10 to 40 km",
+    "times": 60
+   },
+   {
+    "what": "Height of the vapor",
+    "nature": "a few km",
+    "game": "up to 400 km",
+    "times": 100
+   }
+  ],
+  "evidence": [
+   {
+    "do": "Watch the stars and wait",
+    "see": "Some go out and come back: something dark passes before them"
+   },
+   {
+    "do": "Look at the scan in infrared",
+    "see": "Two bright lines, on a world that should have none"
+   },
+   {
+    "do": "See where the lines lie",
+    "see": "Under the moon and opposite it, where its pull kneads the ground"
+   },
+   {
+    "do": "Use the ship's lamps near the cracks",
+    "see": "The snow beside them is whiter and thicker than anywhere else: it fell lately"
+   }
+  ],
+  "reasons_to_go": [
+   "Water, air and metal that belong to nobody, in the middle of the trade routes",
+   "Liquid water under the ice beside the cracks",
+   "It was never on a map, so nobody looks for a ship that waits here"
+  ]
+ },
+ "scan": {
+  "glance": "There is a place here without stars.",
+  "scan": "A solid world, 15,800 km across, 1.4 g, -233 °C. No star. Infrared shows two long lines of heat, 1,100 °C at the bottom. One moon.",
+  "study": "The moon's pull heats the rock, and nearly all of that heat leaves through the cracks. It has kept two strips of this world warm since it lost its sun. Beside them, under the ice, the water is liquid."
+ },
+ "secret": "The ice beside the cracks holds layers, one for each thaw, like the rings of a tree. Deep down lies a layer of salt from an open sea. This world once had a sun, and was warm. The direction in which it travels leads back to where it was thrown out."
+}

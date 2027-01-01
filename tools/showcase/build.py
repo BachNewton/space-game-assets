@@ -77,7 +77,7 @@ def collect(n, folder, name, home):
     if folder == "effects":                                           # the page's stills: tools/effect_view/shoot.py --page
         src = sorted(glob.glob(root("effects/renders/page/*.png")))
     if folder == "shared":                                            # nebulae as the volumes show them: tools/sky_view/shoot.py --pictures
-        src = [f for f in src if not os.path.basename(f).startswith("nebula_")] + sorted(glob.glob(root("shared/sky/renders/*.png")))
+        src = [f for f in src if not os.path.basename(f).startswith("nebula_")] + sorted(glob.glob(root("shared/sky/renders/*.png"))) + sorted(glob.glob(root("shared/sky/anomalies/renders/*.png")))
     got = {}
     for f in src:
         b = os.path.basename(f)[:-4]

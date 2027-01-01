@@ -35,6 +35,7 @@ A release's zips hold only models and textures. The data, shaders, screens, font
 | Quests, conversations, scenes, and saving what was decided | `catalog/README.md` ("Stories"), `catalog/schema/story.json` |
 | Worlds seen from orbit | `shared/ground/README.md` |
 | Stars, nebulae | `shared/sky/README.md` |
+| Black hole, pulsar and the other four anomalies: drawn by shaders, without models | `shared/sky/anomalies/README.md`, kind `anomaly` in the catalog |
 | Asteroids, debris | `shared/README.md` |
 | Fire, beams, engines, transporter, weather | `effects/README.md` |
 | Menus, HUD, icons, fonts | `ui/style.md`, `ui/screens/*.json`, `ui/tokens.json` |

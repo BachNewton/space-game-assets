@@ -635,6 +635,15 @@ def build(entries, B, models, before):
             b["name"] = e["name"]
             if s["system"] != e["name"]:
                 problem(i, f"is called {e['name']}, but its data says {s['system']}")
+        if kind == "anomaly":
+            at = next((a for a in starmap.get("anomalies", []) if a["id"] == i), None)
+            if not at:
+                problem(i, "has no place under anomalies in star-map.json")
+                continue
+            near = sorted((math.dist(s["xyz"], at["xyz"]), who[f]) for f, s in places.items() if f in who)[:4]
+            seen = lambda key, d, light: {key: round(4.83 - 2.5 * math.log10(light) + 5 * math.log10(d / 32.616), 1)} if light else {}
+            v.update(position_ly=at["xyz"], reach_ly=at["reach_ly"], neighbors=[{"system": next(x["id"] for x in entries.values() if x["kind"] == "system" and x["culture"] == c), "distance_ly": r3(d),
+                     **seen("magnitude", d, v["light_sun"]["usual"]), **seen("flare_magnitude", d, v["light_sun"].get("flare"))} for d, c in near])
         if kind == "capital":
             try:
                 c = read_json(os.path.join(ROOT, os.path.dirname(e["model"]), "capital_data.json"))

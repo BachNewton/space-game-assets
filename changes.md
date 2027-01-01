@@ -15,6 +15,8 @@ For engineers who already load these assets. The notes of release v3 come from t
   15 items changed. The Brannoc crew's hand markers still point the old way.
 - **Catalog**: format version 3. Every planet and moon has its whole orbit, tilt, seasons, light, air, ground and composition, described in `catalog/schema/built/world.json`. `values.model_faults` names known faults of a model, such as a blocked marker.
 - **Sky**: 48,505 stars, each with its own place in space, and nebulae to fly into (`shared/sky/README.md`), without bloom. The stars are invented and spread like those near the Sun.
+- **Anomalies** (`shared/sky/anomalies/README.md`) are new: a black hole, a pulsar, two stars that share gas, a planet without a sun, a young system, and the Still Field. Each is a shader and an entry of the
+  new kind `anomaly`, with its dangers and what a player can find out. `star-map.json` has their places under `anomalies`. The Still Field's `values.field` is a rule of motion to program.
 - **Story**: quests, conversations, scenes, characters and remembered facts have their format now, as kinds of the catalog with their schemas (`catalog/README.md`, section "Stories"). Every line of text has its own id
   in `catalog/text/en.json`. There are no stories in it yet, so build the reader against the schemas.
 - **History**: every world has `lore` (history, people, geology, name_origin), and events that several worlds share are entries of the kind `event`.

@@ -1,0 +1,497 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "anomaly",
+ "description": "A place in space that is worth a journey. There is exactly one of each",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "anomaly"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "scan": {
+   "$ref": "common.json#/$defs/scan"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "enum": [
+      "black_hole",
+      "pulsar",
+      "close_pair",
+      "rogue_planet",
+      "young_system",
+      "unexplained"
+     ]
+    },
+    "size_km": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 1000000.0,
+     "description": "How wide the whole of it is in the game, to where nothing of it can be seen any more"
+    },
+    "true_size_km": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 1000000000000.0,
+     "description": "The same in nature"
+    },
+    "mass_suns": {
+     "type": "number",
+     "minimum": 1e-06,
+     "maximum": 1000
+    },
+    "temperature_c": {
+     "type": "number",
+     "minimum": -273,
+     "maximum": 100000000.0,
+     "description": "Of the part that shines most. For a planet: the mean of its surface"
+    },
+    "moves_km_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000,
+     "description": "How fast the whole place moves past the stars around it. The star map keeps it where it is"
+    },
+    "light_sun": {
+     "type": "object",
+     "properties": {
+      "usual": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000
+      },
+      "flare": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000
+      },
+      "flare_days": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000
+      },
+      "between_flares_days": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 10000
+      }
+     },
+     "required": [
+      "usual"
+     ],
+     "additionalProperties": false,
+     "description": "Visible light that leaves it, sun = 1. 0: no eye sees it from another system"
+    },
+    "dangers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "what": {
+        "enum": [
+         "tides",
+         "heat",
+         "radiation",
+         "collision",
+         "drift",
+         "braking",
+         "blinding",
+         "cold"
+        ]
+       },
+       "within_km": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000.0,
+        "description": "From its middle, in the game"
+       },
+       "true_within_km": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000000000.0,
+        "description": "The same in nature, where the game differs"
+       },
+       "effect": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 240,
+        "description": "What it does to a ship of 200 m and its crew"
+       }
+      },
+      "required": [
+       "what",
+       "within_km",
+       "effect"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1
+    },
+    "differs_from_nature": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "what": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 80
+       },
+       "nature": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 160
+       },
+       "game": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 160
+       },
+       "times": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1e+30,
+        "description": "How many times more, or less, than in nature"
+       }
+      },
+      "required": [
+       "what",
+       "nature",
+       "game"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 0,
+     "description": "Where the game departs from nature, and by how much"
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "do": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 200,
+        "description": "What a player can look at or measure"
+       },
+       "see": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 300,
+        "description": "What is then there to see, without any text"
+       }
+      },
+      "required": [
+       "do",
+       "see"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 2,
+     "description": "How a player finds things out"
+    },
+    "reasons_to_go": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+     },
+     "minItems": 2
+    },
+    "clock": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "at_km": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1000000.0
+       },
+       "rate": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "1 = as far away"
+       }
+      },
+      "required": [
+       "at_km",
+       "rate"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1,
+     "description": "How fast time runs for a ship in orbit there"
+    },
+    "turn_s": {
+     "type": "number",
+     "minimum": 0.01,
+     "maximum": 10000000.0,
+     "description": "One turn in the game, seconds"
+    },
+    "field": {
+     "$ref": "#/$defs/field"
+    }
+   },
+   "required": [
+    "type",
+    "size_km",
+    "light_sun",
+    "dangers",
+    "differs_from_nature",
+    "evidence",
+    "reasons_to_go"
+   ],
+   "additionalProperties": false
+  },
+  "secret": {
+   "type": "string",
+   "minLength": 20,
+   "maxLength": 800,
+   "description": "What there is to find out. Show it only when the player has seen or measured what evidence names"
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "files",
+  "picture",
+  "scan",
+  "values"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "field": {
+   "type": "object",
+   "properties": {
+    "radius_km": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 1000
+    },
+    "rule": {
+     "type": "string",
+     "minLength": 20,
+     "maxLength": 300
+    },
+    "drag_per_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "a in: slowing = a * v + b * v * v, v in m/s against the Field"
+    },
+    "drag_per_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "b in the same rule"
+    },
+    "rest": {
+     "type": "string",
+     "minLength": 20,
+     "maxLength": 300,
+     "description": "What counts as standing still"
+    },
+    "drift_km_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000,
+     "description": "How fast everything around it moves past it"
+    },
+    "drift_direction": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "description": "The way everything around it moves, seen from the Field, axes of star-map.json, length 1"
+    },
+    "map_drift_ly_per_year": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "entry_speed_limit_m_s": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10000,
+     "description": "Faster than this against the Field, a hull breaks at its edge"
+    },
+    "stops": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "what": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 80
+       },
+       "speed_m_s": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000000.0
+       },
+       "comes_to_rest_after_m": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000.0
+       },
+       "slows_at_first_m_s2": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1e+18
+       }
+      },
+      "required": [
+       "what",
+       "speed_m_s",
+       "comes_to_rest_after_m",
+       "slows_at_first_m_s2"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 3
+    },
+    "thrust": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "thrust_m_s2": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000
+       },
+       "holds_speed_m_s": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000
+       }
+      },
+      "required": [
+       "thrust_m_s2",
+       "holds_speed_m_s"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1,
+     "description": "The speed that a steady push keeps up"
+    },
+    "acts_on": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "what": {
+        "enum": [
+         "ship",
+         "crew",
+         "thrown_object",
+         "air",
+         "torpedo",
+         "beam",
+         "light",
+         "radio",
+         "turning",
+         "heat",
+         "shield",
+         "dust"
+        ]
+       },
+       "happens": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 300
+       }
+      },
+      "required": [
+       "what",
+       "happens"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 8
+    },
+    "entering": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 260
+     },
+     "minItems": 3,
+     "description": "How a ship gets in, step by step"
+    },
+    "left_inside": {
+     "type": "string",
+     "minLength": 20,
+     "maxLength": 400
+    },
+    "open": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 240
+     },
+     "minItems": 1,
+     "description": "What nobody knows, in any text. Never answer it"
+    }
+   },
+   "required": [
+    "radius_km",
+    "rule",
+    "drag_per_s",
+    "drag_per_m",
+    "rest",
+    "drift_km_s",
+    "drift_direction",
+    "map_drift_ly_per_year",
+    "entry_speed_limit_m_s",
+    "stops",
+    "thrust",
+    "acts_on",
+    "entering",
+    "left_inside",
+    "open"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "id": "anomaly_pulsar",
+ "kind": "anomaly",
+ "culture": "none",
+ "name": "The Far Clock",
+ "state": "ready",
+ "short": "A dead star the size of a city, with two beams that sweep past every ship that comes near.",
+ "long": "What is left of a star that blew up long ago and far from here: more than a sun, 24 km across, flying through the dark at 400 km a second. Its beams turn so evenly that ships have set their clocks by them for centuries. It lies far out, beyond the space that {joined} moves through, and no living world is near enough to be harmed.",
+ "files": {
+  "shader": "shared/sky/anomalies/pulsar.glsl",
+  "shared_shader": "shared/sky/anomalies/glow.glsl",
+  "numbers": "shared/sky/anomalies/anomalies.json"
+ },
+ "picture": "shared/sky/anomalies/renders/pulsar.png",
+ "values": {
+  "type": "pulsar",
+  "size_km": 12000,
+  "true_size_km": 1000000000000.0,
+  "mass_suns": 1.4,
+  "temperature_c": 600000,
+  "moves_km_s": 400,
+  "light_sun": {
+   "usual": 9e-07
+  },
+  "dangers": [
+   {
+    "what": "radiation",
+    "within_km": 3000,
+    "effect": "In a beam: shields fall within seconds, and sensors see nothing for a while. One of the two beams passes every 5.9 seconds"
+   },
+   {
+    "what": "blinding",
+    "within_km": 3000,
+    "effect": "Every beam that passes hides everything else from the sensors"
+   },
+   {
+    "what": "tides",
+    "within_km": 156,
+    "true_within_km": 15600,
+    "effect": "1 g at each end of the ship"
+   },
+   {
+    "what": "tides",
+    "within_km": 72,
+    "true_within_km": 7200,
+    "effect": "10 g at each end. The hull breaks"
+   }
+  ],
+  "differs_from_nature": [
+   {
+    "what": "The beams",
+    "nature": "only seen by an observer whom they hit",
+    "game": "glow faintly where they cross the gas of the wind"
+   },
+   {
+    "what": "The tail",
+    "nature": "a large part of a light year long",
+    "game": "some thousands of km"
+   },
+   {
+    "what": "Where tides break a ship",
+    "nature": "7,200 km",
+    "game": "72 km",
+    "times": 100
+   }
+  ],
+  "evidence": [
+   {
+    "do": "Count the time between flashes",
+    "see": "5.9 seconds, always, to more decimals than the ship's own clock can give"
+   },
+   {
+    "do": "Look where the red front is brightest",
+    "see": "On the side it flies toward. The tail points back to where it came from"
+   },
+   {
+    "do": "Draw the tail's line on the star map",
+    "see": "It leads out of settled space"
+   }
+  ],
+  "reasons_to_go": [
+   "A receiver on the spot sets a clock that is good enough for the longest journeys",
+   "Gas of a dead star, rich in elements that no mine holds",
+   "Pilots measure themselves by the flight between two beams"
+  ],
+  "turn_s": 11.8
+ },
+ "scan": {
+  "glance": "A hard blue point that flashes every six seconds, with a red arc ahead of it and torn blue gas behind.",
+  "scan": "Neutron star, 24 km across, 600,000 °C. One turn in 11.8 seconds, two beams. Radiation in a beam is deadly for a ship without shields.",
+  "study": "Its gravity bends its own light: we see a third of its far side. It was born in an explosion far from here, and has crossed more space than all of our ships together."
+ },
+ "secret": "Its turn lengthens by the same tiny amount each year, so it tells not only the time of day but the date. Any two records of its beat, however old and whoever made them, can be set in order."
+}

@@ -16,6 +16,14 @@
     {"folder": "unanimous", "species": "none: people of every species, joined", "culture": "The Assent", "xyz": [62, -36, -14], "reach_ly": 22, "star": "dim red-orange K, half hidden behind a swarm of machines", "home": "a planet being taken apart and rebuilt as one machine"},
     {"folder": "foregone-conclusion", "species": "Kesh", "culture": "The Provident Mandate", "xyz": [-70, 55, 11], "reach_ly": 26, "star": "hot white F, about 1.3 suns", "home": "warm, stormy world of orderly nursery-cities"}
   ],
+  "anomalies": [
+    {"id": "anomaly_black_hole", "xyz": [-46, 58, -34], "reach_ly": 1, "why_here": "below the edge that the Directorate and the Mandate fight over: ships vanish there, and each side suspects the other"},
+    {"id": "anomaly_pulsar", "xyz": [74, -74, 40], "reach_ly": 1, "why_here": "far out, beyond the Assent, where its beams harm no living world: the clock for long journeys"},
+    {"id": "anomaly_twin_stars", "xyz": [2, 38, -26], "reach_ly": 1, "why_here": "in the skies of both the Pellin and the Ombrey, who trade near it: a star that comes and goes"},
+    {"id": "anomaly_rogue_planet", "xyz": [-26, -8, 18], "reach_ly": 0.5, "why_here": "in the middle of settled space, between three homes, and unnoticed"},
+    {"id": "anomaly_young_system", "xyz": [28, -26, -16], "reach_ly": 1, "why_here": "within reach of the explorers, and of the Assent"},
+    {"id": "anomaly_still_field", "xyz": [-52, -22, -2], "reach_ly": 0.5, "why_here": "next door to the people who measure everything twice"}
+  ],
   "borders": [
     {"between": ["lamp-unbroken", "standing-order"], "kind": "conflict", "state": "the Directorate occupied the Kindled's home within living memory and still watches it"},
     {"between": ["foregone-conclusion", "standing-order"], "kind": "conflict", "state": "open war at the edge: the Mandate's assaults break on the Directorate's outer gates, on schedule"},

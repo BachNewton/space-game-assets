@@ -1,0 +1,91 @@
+{
+ "id": "anomaly_young_system",
+ "kind": "anomaly",
+ "culture": "none",
+ "name": "The Unfinished",
+ "state": "ready",
+ "short": "A star two million years old in a disk of dust, where worlds are still being made.",
+ "long": "The star is half hidden behind what it was made from. Around it turns a wide disk of dust and gas, with three dark gaps where planets gather what they can reach. Inside the gaps there is room to fly, between clumps the size of mountains. Things strike each other here every day. Explorers come from every people, {marowen} first. Some of them are afraid of what {joined} would do with a place like this.",
+ "files": {
+  "shader": "shared/sky/anomalies/young_system.glsl",
+  "shared_shader": "shared/sky/anomalies/glow.glsl",
+  "numbers": "shared/sky/anomalies/anomalies.json"
+ },
+ "picture": "shared/sky/anomalies/renders/young_system.png",
+ "values": {
+  "type": "young_system",
+  "size_km": 7200,
+  "true_size_km": 43000000000.0,
+  "mass_suns": 1.1,
+  "temperature_c": 4000,
+  "light_sun": {
+   "usual": 0.16
+  },
+  "dangers": [
+   {
+    "what": "collision",
+    "within_km": 3000,
+    "effect": "In the gaps: boulders on courses of their own. In the walls: gravel that wears shields down"
+   },
+   {
+    "what": "blinding",
+    "within_km": 3000,
+    "effect": "In the walls sensors reach a few ship lengths"
+   },
+   {
+    "what": "heat",
+    "within_km": 60,
+    "effect": "Close to the star the dust itself glows"
+   },
+   {
+    "what": "radiation",
+    "within_km": 400,
+    "effect": "The young star throws out flares, several a day"
+   }
+  ],
+  "differs_from_nature": [
+   {
+    "what": "Size",
+    "nature": "240 times as wide as the way from Earth to its sun, 36 thousand million km",
+    "game": "6,000 km",
+    "times": 6000000.0
+   },
+   {
+    "what": "Density",
+    "nature": "a ship would hardly notice the dust",
+    "game": "thick enough to hide in"
+   },
+   {
+    "what": "One turn at the outer edge",
+    "nature": "about 1,300 years",
+    "game": "about 4 minutes"
+   }
+  ],
+  "evidence": [
+   {
+    "do": "Fly along a gap and measure the rocks",
+    "see": "They all turn the same way, and each gap has one large body in it"
+   },
+   {
+    "do": "Follow the red glow",
+    "see": "A cloud of hot dust around two bodies that have just struck each other, and are becoming one"
+   },
+   {
+    "do": "Look at the shafts of light",
+    "see": "They all point away from the star, even where the star can't be seen"
+   }
+  ],
+  "reasons_to_go": [
+   "Water and metals lie open, before any world has buried them",
+   "Collisions show what is inside a planet",
+   "The dust hides ships better than any nebula of its size"
+  ],
+  "turn_s": 250
+ },
+ "scan": {
+  "glance": "A wide ring of dust, brightest in the middle, with dark lanes cut into it.",
+  "scan": "Star of 1.1 suns, two million years old. Dust and gas out to the edge, three gaps, each with a body that glows from within. Many objects on crossing courses.",
+  "study": "The star will settle in about thirty million years. Two of the three worlds are heavy enough to last. The third will meet one of them."
+ },
+ "secret": "The middle gap is clean because its planet is taking almost everything. The orbits show that it drifts inward, a little with every rock it throws out. The innermost of the three won't be a world of its own. What will be there instead may have the right size and the right place for seas."
+}

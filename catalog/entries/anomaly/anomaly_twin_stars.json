@@ -1,0 +1,88 @@
+{
+ "id": "anomaly_twin_stars",
+ "kind": "anomaly",
+ "culture": "none",
+ "name": "The Lending Stars",
+ "state": "ready",
+ "short": "Two stars in each other's arms. One takes the other's gas, and flares when it has taken enough.",
+ "long": "A white star no larger than a world pulls gas from a red one beside it. The stream lands on a turning disk and sets it alight. Every seven weeks or so the disk flares for a week, and a new star stands in the skies of {pellin_system} and {ombrey_system}. Traders of both peoples bet on the day, and collect gas here while the disk is quiet.",
+ "files": {
+  "shader": "shared/sky/anomalies/twin_stars.glsl",
+  "shared_shader": "shared/sky/anomalies/glow.glsl",
+  "numbers": "shared/sky/anomalies/anomalies.json"
+ },
+ "picture": "shared/sky/anomalies/renders/twin_stars.png",
+ "values": {
+  "type": "close_pair",
+  "size_km": 18000,
+  "true_size_km": 1800000,
+  "mass_suns": 1.3,
+  "temperature_c": 30000,
+  "light_sun": {
+   "usual": 0.065,
+   "flare": 1.56,
+   "flare_days": 7,
+   "between_flares_days": 49
+  },
+  "dangers": [
+   {
+    "what": "heat",
+    "within_km": 3600,
+    "true_within_km": 360000,
+    "effect": "In the disk: gas at 3,000 to 12,000 °C. Shields hold for a minute at its edge, seconds farther in"
+   },
+   {
+    "what": "radiation",
+    "within_km": 1500,
+    "true_within_km": 150000,
+    "effect": "Near the white star, and in a flare as far out as 11,000 km"
+   },
+   {
+    "what": "collision",
+    "within_km": 3500,
+    "true_within_km": 350000,
+    "effect": "Where the stream lands, gas strikes the disk at hundreds of km a second"
+   }
+  ],
+  "differs_from_nature": [
+   {
+    "what": "Size",
+    "nature": "1.1 million km from star to star",
+    "game": "11,000 km",
+    "times": 100
+   },
+   {
+    "what": "One turn around each other",
+    "nature": "5 hours",
+    "game": "20 minutes",
+    "times": 15
+   }
+  ],
+  "evidence": [
+   {
+    "do": "Watch the disk over some days",
+    "see": "It grows thicker and brighter at its rim before it flares"
+   },
+   {
+    "do": "Measure how much gas the stream brings and how much the disk passes on",
+    "see": "More arrives than leaves. The difference piles up"
+   },
+   {
+    "do": "Fly behind the landing spot",
+    "see": "The stream keeps the radiation off: there is a quiet lane"
+   }
+  ],
+  "reasons_to_go": [
+   "Hot gas to collect where the stream lands, the best of it just before a flare",
+   "Whoever can tell the day of the flare can sell it",
+   "The only place in settled space to watch one star feed on another"
+  ],
+  "turn_s": 1200
+ },
+ "scan": {
+  "glance": "An orange star drawn out to a point, and a bright disk beside it, joined by a stream.",
+  "scan": "White dwarf, 14,000 km across, 0.8 suns. Red star, 0.5 suns. A thin stream of hydrogen between them. The disk is filling.",
+  "study": "The disk holds gas back until it is hot enough to let go, and then it all falls at once. That is the flare. It has done this for longer than anybody has watched."
+ },
+ "secret": "The gas that stays on the white star is never given back. In some thousands of years it will be enough, and the whole surface will burn in one night. From thirty light years that is a bright star in the sky and no more. What the flares can tell is how full the star already is."
+}

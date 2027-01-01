@@ -1,0 +1,147 @@
+{
+ "about": "What the shaders of this folder need: README.md says how to use them. The axes are those of the models, y up: a place (x, y, z) in star-map.json is (x, z, -y) here",
+ "anomalies": {
+  "black_hole": {
+   "shader": "black_hole.glsl",
+   "function": "blackHole",
+   "unit_m": 29500,
+   "unit": "1 = the horizon's radius",
+   "picture_share": 1,
+   "lighter": "#define HOLE_FAR",
+   "uniforms": {
+    "uDisk": [3, 13, 5200, 0.94],
+    "uDiskLook": [0.62, 0.62, 0.02222]
+   },
+   "star_paths": {
+    "file": "black_hole_paths.bin",
+    "type": "float32, little endian",
+    "columns": 1024,
+    "rows": 96,
+    "channels": 4,
+    "nearest": 2,
+    "farthest": 400
+   }
+  },
+  "pulsar": {
+   "shader": "pulsar.glsl",
+   "function": "pulsar",
+   "unit_m": 1000000.0,
+   "unit": "1 = 1,000 km",
+   "picture_share": 0.5,
+   "lighter": "#define PULSAR_FAR",
+   "uniforms": {
+    "uSpin": [0.35125, 0.80286, 0.48171],
+    "uBeam": [0.90757, 0.04538, 0.08475, 1.6],
+    "uWind": [0.9, 0.55, 0.34, 6]
+   }
+  },
+  "twin_stars": {
+   "shader": "twin_stars.glsl",
+   "function": "twinStars",
+   "unit_m": 11000000.0,
+   "unit": "1 = the distance between the two stars, which the game draws 100 times smaller than it is",
+   "picture_share": 1,
+   "lighter": "#define TWIN_FAR",
+   "uniforms": {
+    "uTwins": [0.625, -3.236, 3700],
+    "uRing": [0.012, 0.33, 3500, 0.55],
+    "uFlow": [
+     [0.5442, 0],
+     [0.516, 0.009],
+     [0.4884, 0.0198],
+     [0.4607, 0.0304],
+     [0.4329, 0.0407],
+     [0.4049, 0.0507],
+     [0.3768, 0.0602],
+     [0.3486, 0.0693],
+     [0.3201, 0.0777]
+    ],
+    "uDwarf": [0.0066, 30000, 0]
+   }
+  },
+  "rogue_planet": {
+   "shader": "rogue_planet.glsl",
+   "function": "roguePlanet",
+   "unit_m": 7900000.0,
+   "unit": "1 = the planet's radius",
+   "picture_share": 1,
+   "lighter": "#define ROGUE_FAR",
+   "uniforms": {
+    "uStarlight": [0.052, 0.054, 0.059, 0.92],
+    "uSkyWay": [0.75173, 0.45104, 0.48111],
+    "uCracks": [1370, 1, 0.003, 0.06],
+    "uRifts": [
+     [0.45007, 0.86013, -0.24004, 1.05],
+     [0.61778, -0.11957, 0.77721, 1],
+     [-0.8029, 0.42152, 0.42152, 0.4],
+     [0.29931, -0.3492, 0.88796, 0.7]
+    ],
+    "uMoon": [0.7, 1.05, -3.15, 0.27],
+    "uLampAt": [0, 0, 0, 0],
+    "uScan": 0
+   }
+  },
+  "young_system": {
+   "shader": "young_system.glsl",
+   "function": "youngSystem",
+   "unit_m": 3000000.0,
+   "unit": "1 = from the star to the outer edge of the disk, which the game draws about 6 million times smaller than it is",
+   "picture_share": 0.42,
+   "lighter": "#define YOUNG_FAR",
+   "uniforms": {
+    "uYoung": [20, 1, 0.075, 0.004],
+    "uGaps": [
+     [0.1, 0.025, 2.2, 0.985],
+     [0.29, 0.05, 5.1, 0.985],
+     [0.58, 0.072, 0.9, 0.97]
+    ],
+    "uCrash": [0.168, 0.006, 0.247, 0.013],
+    "uLampAt": [0, 0, 0, 0],
+    "uLampWay": [0, 0, -1, 0.96]
+   }
+  },
+  "still_field": {
+   "shader": "still_field.glsl",
+   "function": "stillField",
+   "unit_m": 1000,
+   "unit": "1 = 1 km",
+   "picture_share": 0.42,
+   "lighter": "#define FIELD_FAR",
+   "uniforms": {
+    "uField": [30, 1.3, 0.42, 10.3],
+    "uDrift": [0.80076, 0.1001, -0.59056],
+    "uBand": [0.99381, 0.04969, 0.09938],
+    "uPaths": [
+     [6, 2, 34, 0.36],
+     [1, 0.6, 22, 0.36],
+     [-9, -2, 14, 0.36],
+     [-15, -3.5, 13, 0.36],
+     [-18, -4.2, 15, 0],
+     [6, 31, 24, 1.0],
+     [5.33, 22.44, 14.69, 1.0],
+     [2.76, 17.92, 18.05, 1.0],
+     [0.42, 12.68, 20.38, 1.0],
+     [-1.58, 6.95, 21.58, 1.0],
+     [-3.16, 0.96, 21.6, 1.0],
+     [-4.25, -5.02, 20.44, 1.0],
+     [-4.81, -10.75, 18.15, 1.0],
+     [-4.8, -15.97, 14.82, 1.0],
+     [-4.24, -20.47, 10.61, 1.0],
+     [-9, -33, 18, 0],
+     [22, -9, 34, 0.8],
+     [13.1, -2.56, 23.27, 0.8],
+     [8.84, -0.23, 23.84, 0.8],
+     [4.57, 2.13, 23.62, 0.8],
+     [0.4, 4.46, 22.61, 0.8],
+     [-3.57, 6.71, 20.84, 0.8],
+     [-7.22, 8.8, 18.35, 0]
+    ],
+    "uBurst": [15, 9, 14, 6.5],
+    "uLampAt": [1.52, 0.74, 23.15],
+    "uLampWay": [-0.37945, -0.10984, -0.91867],
+    "uLamp": [0.35, 0]
+   },
+   "define": "#define FIELD_PATHS 23"
+  }
+ }
+}
