@@ -20,7 +20,7 @@ import time
 import msvcrt
 
 SLOTS, EXTRA, THREADS = 4, 5, 5
-SHAPES = 4                     # runs at once that don't use the graphics card; all but the first need the processor below BUSY
+SHAPES = 4                     # runs at once that don't use the graphics card; all but the first two need the processor below BUSY
 GENTLE = 2
 BUSY, FREE_GB = 92, 6          # an extra copy needs the processor below this percentage and this much free memory
 GPU_MB, SETTLE = 3600, 8       # what a large run takes on the graphics card, and the seconds a new run gets to claim it
@@ -101,7 +101,7 @@ def take_slot():
                 except OSError:
                     ahead += 1
             paused = os.path.exists(os.path.join(HERE, "pause"))
-            most, extra = (GENTLE, 0) if gentle() else (1, SHAPES - 1) if shape else (SLOTS, EXTRA)
+            most, extra = (GENTLE, 0) if gentle() else (2, SHAPES - 2) if shape else (SLOTS, EXTRA)
             if ahead == 0 and not paused and (shape or alone() or settled() and gpu_has_room()):
                 for i in range(most + extra):
                     if i == most and not has_room():     # only the first in line may take an extra slot
