@@ -1,0 +1,20 @@
+{
+ "id": "effect_stun",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Stun",
+ "state": "ready",
+ "short": "A person who is stunned, and not hurt.",
+ "long": "Current creeps over the body from the place of the hit and dies away while the person goes stiff and falls. It leaves no mark, which tells it from a wound.",
+ "files": {
+  "data": "effects/stun.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/stun.glsl"
+  ]
+ },
+ "picture": "effects/renders/stun.png",
+ "values": {
+  "use": "Hand weapons that are set to stun."
+ }
+}

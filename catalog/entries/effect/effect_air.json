@@ -1,0 +1,20 @@
+{
+ "id": "effect_air",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Dust in the air",
+ "state": "ready",
+ "short": "Motes that show where light falls through a room.",
+ "long": "Fine dust that hangs in the air and shows only in the light. It makes a room look old, large or abandoned.",
+ "files": {
+  "data": "effects/air.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/fall.glsl"
+  ]
+ },
+ "picture": "effects/renders/air.png",
+ "values": {
+  "use": "Wrecks, caves, holds and old rooms."
+ }
+}

@@ -4,7 +4,7 @@
 uniform vec4 uBlow;        // seconds since the jet first reached the ground, strength now (0 to 1), seconds since it stopped (below 0: still blowing), reach (m)
 uniform vec4 uSheet;       // thickness of the sheet (m), height of the roll at its front (m), rays (0 a cloud in air, 1 straight rays in a vacuum), seconds it hangs in the air
 uniform vec3 uGrainColor;  // color of the dust, snow or spray
-uniform float uThick;      // how much it hides: 1.0 for dust
+uniform vec2 uThick;       // how much it hides (1.0 for dust), and how dark its own shadow is (3 for dust, 9 for snow: its grains are white, so only shadow gives it shape)
 uniform vec3 uSunDir, uSun, uSky;   // toward the sun; its light; light from the sky
 uniform vec3 uGlow;        // light of the engines on the dust, near the middle
 
@@ -63,9 +63,9 @@ vec4 dust(vec3 from, vec3 dir, float solid, float jitter) {
     vec3 p = from + dir * (span.x + (float(i) + jitter) * stride);
     float d = dustAt(p, true);
     if (d < 0.004) continue;
-    float shade = exp(-dustAt(p + uSunDir * 1.6, false) * 3.1 * uThick);
-    float pass = exp(-d * uThick * 0.55 * stride), r2 = dot(p, p);
-    vec3 lit = uGrainColor * (uSun * (shade * 0.95 + 0.05) * glance * 0.52 + uSky * 0.75 * (0.3 + 0.7 * clamp(p.y / uSheet.y, 0.0, 1.0)) * mix(1.0, shade, 0.4) + uGlow / (1.0 + r2 * 0.10));
+    float shade = exp(-dustAt(p + uSunDir * 1.6, false) * uThick.y);
+    float pass = exp(-d * uThick.x * 0.55 * stride), r2 = dot(p, p);
+    vec3 lit = uGrainColor * (uSun * (shade * 0.95 + 0.05) * glance * 0.52 + uSky * 0.75 * (0.3 + 0.7 * clamp(p.y / uSheet.y, 0.0, 1.0)) * mix(1.0, shade, 0.55) + uGlow / (1.0 + r2 * 0.10));
     light += through * (1.0 - pass) * lit;
     through *= pass;
   }

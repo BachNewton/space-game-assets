@@ -1,0 +1,22 @@
+{
+ "id": "effect_arc",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Electrical arc",
+ "state": "ready",
+ "short": "Current that jumps from a torn cable or console.",
+ "long": "A thin, branching channel of light that strikes again and again, with the flashes that it throws on the room and the sparks that fall from it.",
+ "files": {
+  "data": "effects/arc.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/arc.glsl",
+   "effects/shaders/sparks.glsl",
+   "effects/shaders/puff.glsl"
+  ]
+ },
+ "picture": "effects/renders/arc.png",
+ "values": {
+  "use": "Torn cables, broken consoles, flooded decks."
+ }
+}

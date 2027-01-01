@@ -1,0 +1,20 @@
+{
+ "id": "effect_marks",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Damage marks",
+ "state": "ready",
+ "short": "Dents, scorches, holes and cuts for any surface.",
+ "long": "Nine kinds of marks: dents, scorch, holes with a molten rim that show what lies behind, cuts of beams, and the small marks of hand weapons.",
+ "files": {
+  "data": "effects/marks.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/mark.glsl"
+  ]
+ },
+ "picture": "effects/renders/marks.png",
+ "values": {
+  "use": "Any surface that is hit."
+ }
+}

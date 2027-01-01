@@ -11,6 +11,15 @@ and nothing paints a halo: light comes from volumes, surfaces and sparks that ar
 | Transporter: out and in, for people and things | `transporter.json` | `transporter.glsl`, `puff.glsl` | marker `Pad_nn`, clip `Transporter_Energize` |
 | Shot of a hand weapon: muzzle, flight, impact on metal, rock, cloth and shield | `shot.json` | `shot.glsl`, `sparks.glsl`, `mark.glsl`, `puff.glsl`, `exhaust.glsl`, `shield.glsl` | marker `Muzzle`, clip `Shoot` |
 | Landing: dust, dust in a vacuum, snow, spray, heat on the ground | `landing.json` | `dust.glsl`, `mark.glsl`, `sparks.glsl` | marker `LandingPath_05` |
+| Hit on a hull: torpedo, beam | `hull_hit.json` | `blast.glsl`, `beam.glsl`, `jet.glsl`, `sparks.glsl`, `mark.glsl` | the shot that meets the hull |
+| Torn section: air, fire, hot edges, sparks, arcs | `breach.json` | `jet.glsl`, `ember.glsl`, `sparks.glsl`, `arc.glsl` | a section that breaks off |
+| Damage marks: dent, scorch, hole, cut, bullet and more | `marks.json` | `mark.glsl` | any hit |
+| Fire, on a deck and in free fall | `fire.json` | `fire.glsl`, `jet.glsl`, `sparks.glsl` | the game |
+| Smoke that fills a room | `smoke.json` | `smoke.glsl` | a fire in a room |
+| Electrical arcs | `arc.json` | `arc.glsl`, `sparks.glsl` | a torn cable or console |
+| Stun | `stun.json` | `stun.glsl` | clips `Hit`, then `Fall` |
+| Steam, extinguisher, breath | `gas.json` | `jet.glsl` | a burst pipe, a marker, each breath |
+| Dust in the air | `air.json` | `fall.glsl` | the room |
 
 To see them, serve the root of this repo (`python -m http.server 8123 --bind 127.0.0.1`) and open `/tools/effect_view/`. That page is also a complete example in
 three.js: `tools/effect_view/effects.js`. `tools/effect_view/shoot.py` takes pictures of it and measures it.
@@ -28,7 +37,7 @@ three.js: `tools/effect_view/effects.js`. `tools/effect_view/shoot.py` takes pic
 
 ### Volumes
 
-`exhaust`, `dust` and `puff` march along the line of sight. Draw them like this:
+`exhaust`, `dust`, `puff`, `jet`, `blast`, `fire` and `smoke` march along the line of sight. Draw them like this:
 
 1. Draw everything solid, and keep its depth.
 2. Draw each volume's box, back faces only and without depth test, into a picture of half the width and height. The shader needs the distance to the nearest
@@ -50,6 +59,13 @@ Milliseconds on an RTX 4070 at 2560 x 1440, when the effect fills much of the pi
 | Shot with its impact | 0.16 | 0.03 |
 | Landing in dust, snow | 2.5, 3.0 | 1.4, 1.6 |
 | Landing in spray, a vacuum | 1.0, 0.6 | 0.5, 0.3 |
+| Torpedo or beam on a hull | 0.6, 0.45 | 0.2 |
+| Torn section with four streams and four fires | 0.9 | 0.3 |
+| Damage marks | 0.25 to 0.4 | falls with their size on the screen |
+| Fire, in free fall | 0.85, 0.4 | 0.35, 0.2 |
+| Smoke in a room | 0.5 | 0.2 |
+| Steam, extinguisher, breath | 0.3, 0.7, 0.1 | 0.15, 0.25, 0.05 |
+| Arcs, stun, dust in the air | 0.1 or less | the same |
 
 ## Engine exhaust
 
@@ -71,14 +87,16 @@ In a vacuum a stream has no smoke and no wobble. It spreads, cools and goes dark
 ## The jump
 
 Coils fold space around the ship into a pocket. Nobody outside sees the ship race away: the stars behind it bend, the ship grows small inside its pocket, its light turns red, and
-the place is empty. It arrives the other way round, and the light that the pocket gathered on its way leaves ahead of it.
+the place is empty. It arrives the other way round.
 
 - `jumpBend` and `jumpLight` need the picture of the world without the ship. Draw the sky, bend it, then draw the ship over it. `ring` is the pocket's radius on the
   screen: radius / distance / (2 * tan(field of view / 2)). `pull` is 0 for flat space and 1 for a closed pocket. `jumpBend` returns the place to
   read the sky (`xy`) and how much of it gets through (`z`).
 - The game scales the ship from 1 to 0 and moves it ahead. `tools/effect_view/effects.js` has the timing in `START.jump`.
 - While travelling, `jumpStar` moves each star toward the bow and `jumpShift` colors it. `jumpGalaxy` does the same for a picture of the sky. There are no streaks: the sky gathers
-  ahead of the ship, blue and dense, and the rest goes dark.
+  ahead of the ship, blue and dense, and the rest goes dark. `jumpWall` adds a faint glow ahead.
+- `jumpFront` marks the one moment of leaving and of arriving: a thin, flat ring of light that runs outward, across the way that the ship flies. Leaving, it is orange
+  like all light from what flees. Arriving, it has the culture's color, and the light that the pocket gathered leaves ahead of the ship.
 - `jump.pulses` and `jump.seconds` are each culture's rhythm.
 
 ## The shield
@@ -99,12 +117,56 @@ where `w` is 0. Draw both sides of each surface while it runs: the back sides cl
 `flight` has five kinds, and `weapons` says which one each culture's weapon fires. The impact depends on the surface. Sparks and chips need no simulation: `sparkAt` gives the place of
 spark number `id` after `t` seconds, with gravity and drag. In free fall set `uDown` to zero; in a vacuum set the drag to zero and leave out the puff.
 
-`mark` gives color, cover, glow and depth for a decal. Keep it a few millimeters clear of the surface, or project it.
+The marks that shots leave are described below, under Damage marks.
 
 ## Landing
 
-One volume around the landing place. `rays` is 0 where there is air: the dust rolls outward, curls up at its front and hangs. On a world without air it is 1: grains fly in
+One volume around the landing place. `uThick.y` is how dark its own shadow is: 3 for dust, 9 for snow, whose white grains show their shape only through shadow. `rays` is 0 where there is air: the dust rolls outward, curls up at its front and hangs. On a world without air it is 1: grains fly in
 straight, low rays and fall at once when the engines stop.
 
 A shuttlecraft comes down on the thrusters that point down: the `RCS_nn` whose +Z has y below -0.6. Each gets a small `bell` stream (`jets`) and a hot spot on the ground.
 
+## Hits on a hull and torn sections
+
+In a vacuum an explosion doesn't roll or rise. `blast` is a flash, then a shell of hot gas that only grows, thins and cools, with threads of molten metal in it. Turn its box so that
++Z points away from the hull. The marks it leaves are a dent, scorch and a hole, in this order.
+
+`beam` is drawn on a flat strip that faces the viewer and is as wide as the beam itself. Where it touches the hull, `jet` carries metal vapor away from it, sparks fly, and a mark of the kind
+`trail` grows along its path.
+
+A torn section needs no model of its own. Put these along the torn edge, at rooms, pipes and cables:
+
+- `jet` with `reach` 0, for air that nothing slows. A room's air lasts about nine seconds. Where it burns, use the numbers of `fire` in `breach.json`.
+- `ember` in the material of the torn frames, not of the decks: thin metal is what stays hot. It takes up to four places with their reach.
+- `sparks` that fly again and again (`sparkAgain`), and an `arc` between two torn ends.
+
+The viewer shows this on the Common Resolve with one section torn off (`torn()` in `tools/effect_view/damage.js`), with the places found along its bare faces.
+
+## Damage marks
+
+`mark(kind, at, size, age, seed, core)` returns color, cover, glow, height and depth for a place in the plane of the surface, in meters from the middle. `markTrail` does the same for the cut of
+a beam. Two ways to use them:
+
+- **In the surface's own material**, which is best. `markNormal` turns three heights into a normal, so that dents bend the light. Keep the eight newest marks of each ship in its material.
+- **As a decal** a few millimeters clear of the surface, or projected onto it. Use this for everything older, and bake it where the engine can.
+
+Where `deep` is above 0 there is a hole: show `markInside`, which draws frames and pipes in the dark behind the plates. No part of the model has to be cut. A mark is its kind, place, size, age and
+seed, so a saved game keeps all damage in a few bytes each.
+
+## Gas that streams
+
+`jet` is one function for everything that leaves an opening: air into space, steam, powder, breath. The box is as long as `jetLong()` and as wide as `jetWide()` there. Air slows a stream until
+it stands at `reach`, and then it drifts with `lift`. `uJetTime.y` lets a stream end cleanly: the gas that is out flies on, and no more follows.
+
+## Fire and smoke
+
+`fire` counts in radii of what burns, +Y up. `uFire.z` goes from 1 on a deck to 0 in free fall. Without gravity nothing rises: the flame is a dim blue ball that lives only on moving air.
+Multiply the point light by `firePower()`, or by any slow flicker that suits: larger fires flicker more slowly, by 1 / square root of the radius.
+
+`smoke` fills the box of a room, so give each room its own. It is lit by up to four lamps, which matters more than its density: give it the fire, the emergency lights and the players' hand lamps.
+
+## Arcs, stun and dust in the air
+
+- An `arc` strikes some times a second. `arc.json` says under `now` how to count the strikes. The game sends the number and the brightness of the present one, and sets the point light to the same.
+- `stun` goes into the person's own materials, in the space of the body at rest or in the world. Current creeps outward from the hit in thin lines. It leaves no mark.
+- `fall` places small things in a box that travels with the viewer and repeats, so a few thousand fill a world.

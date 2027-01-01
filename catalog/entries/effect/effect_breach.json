@@ -1,0 +1,23 @@
+{
+ "id": "effect_breach",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Torn section",
+ "state": "ready",
+ "short": "Air, fire and hot edges where a hull is torn open.",
+ "long": "Air streams out and freezes, torn frames still glow, sparks fly, live cables arc, and fires burn for as long as air feeds them.",
+ "files": {
+  "data": "effects/breach.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/jet.glsl",
+   "effects/shaders/ember.glsl",
+   "effects/shaders/sparks.glsl",
+   "effects/shaders/arc.glsl"
+  ]
+ },
+ "picture": "effects/renders/breach.png",
+ "values": {
+  "use": "Every torn end of a broken ship or station."
+ }
+}

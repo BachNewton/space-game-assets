@@ -36,7 +36,8 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Day and night on the ground: sky, sun, clouds and stars for each world, and lit windows, lamps and signs in cities | Planned with the cities and wild places |
 | Explosions, and the starships' shields, beams, torpedoes and tractor beams | Ready |
 | Engine exhaust, faster-than-light jump, shield hits, transporter, hand weapon fire with impacts (`effects/`) | Ready as shaders; untested in a game engine |
-| Sparks, smoke, fire, hull breaches, weather | Being made |
+| Torpedo and beam hits on a hull, venting air, burning torn sections, damage marks (dent, scorch, molten hole), sparks, electrical arcs, stun, room smoke, fire with and without gravity, steam, extinguisher, breath, dust motes (`effects/`) | Ready as shaders; untested in a game engine |
+| Mining and scanning beams, weather, glass, holograms, force fields, the surface of a sun, thruster puffs | Being made |
 | Landing effects: dust, snow, spray, and dust without air (`effects/`) | Ready as shaders; untested in a game engine |
 | Scanning and mining effects: scan beam, outline of a scanned thing, drill dust, rock breaking, tractor pull | Missing |
 

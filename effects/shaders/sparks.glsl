@@ -28,3 +28,11 @@ vec3 sparkGlow(float id, float t) {
   float k = t / sparkLife(id);
   return k > 1.0 ? vec3(0.0) : fxHeat((1.05 - 0.75 * k) * (0.75 + 0.25 * fxRandom(id + 5.0).y));
 }
+
+// For sparks that keep coming (a beam that cuts, a torn cable). Every spark flies again and again, each time as another one.
+// since: seconds since the source began. every: seconds between two flights of one spark, at least the longest life.
+// Returns: x = seconds since this flight began, y = the number to use as id, z = when it began. Leave it out if z is below 0 or after the source has stopped.
+vec3 sparkAgain(float id, float since, float every) {
+  float own = fxRandom(id + 41.0).x * every, turn = floor((since - own) / every), t = since - own - turn * every;
+  return vec3(t, id + mod(turn, 64.0) * 733.0, since - t);
+}

@@ -1,0 +1,20 @@
+{
+ "id": "effect_smoke",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Smoke in a room",
+ "state": "ready",
+ "short": "Smoke that fills a room from the ceiling down.",
+ "long": "With gravity smoke gathers under the ceiling, and who crouches still sees and breathes. In free fall it spreads from its source to all sides. Lamps light it.",
+ "files": {
+  "data": "effects/smoke.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/smoke.glsl"
+  ]
+ },
+ "picture": "effects/renders/smoke.png",
+ "values": {
+  "use": "Rooms with a fire or a burned-out machine."
+ }
+}

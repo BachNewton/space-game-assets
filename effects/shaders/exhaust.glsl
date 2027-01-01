@@ -47,8 +47,8 @@ vec3 exhaustAt(vec3 p) {
     dens *= mix(jet, 0.85, join); core = body * jet * exp(-z / (across * 2.0)) * 0.8;
   } else if (kind < 3.5) { dens *= 0.42 * smoothstep(-0.5, 3.0, z / size); core = body * exp(-z / (size * 0.3)) * 0.25 * smoothstep(0.0, 0.5, z / size); }
   else {
-    float ring = fract(z / (size * 0.75) - uTime * uJet.y / 4.0), edge = (r - 0.88 + 0.6 * k) / 0.06;
-    dens = exp(-edge * edge) * exp(-abs(ring - 0.5) * 9.0) * (1.0 - k) * 3.4;
+    float ring = fract(z / (size * 0.75) - uTime * uJet.y / 4.0), edge = (r - 0.92 + 0.5 * k) / 0.085;
+    dens = exp(-edge * edge) * exp(-abs(ring - 0.5) * 9.0) * (1.0 - k) * 7.0;
     color = uLight;
   }
   return (color * dens + uCore * core) * smoothstep(-0.5, -0.1, p.z / size);

@@ -15,9 +15,9 @@ const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canva
 const gl = renderer.getContext(), clock = gl.getExtension('EXT_disjoint_timer_query_webgl2');
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.autoClear = false; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-const names = ['common', 'exhaust', 'jump', 'shield', 'transporter', 'shot', 'sparks', 'mark', 'dust', 'puff'];
+const names = ['common', 'exhaust', 'jump', 'shield', 'transporter', 'shot', 'sparks', 'mark', 'dust', 'puff', 'jet', 'blast', 'beam', 'arc', 'ember', 'fire', 'smoke', 'stun', 'fall'];
 const G = Object.fromEntries(await Promise.all(names.map(async n => [n, await text(F + `shaders/${n}.glsl`)])));
-const D = Object.fromEntries(await Promise.all(['exhaust', 'jump', 'shield_hit', 'transporter', 'shot', 'landing', 'cultures', 'engines'].map(async n => [n, await json(F + n + '.json')])));
+const D = Object.fromEntries(await Promise.all(['exhaust', 'jump', 'shield_hit', 'transporter', 'shot', 'landing', 'cultures', 'engines', 'hull_hit', 'breach', 'marks', 'fire', 'smoke', 'arc', 'stun', 'gas', 'air'].map(async n => [n, await json(F + n + '.json')])));
 const cat = (await json(R + 'catalog/catalog.json')).entries, people = D.cultures.cultures;
 const [map, starData] = await Promise.all([json(R + 'shared/sky/stars.json'), bytes(R + 'shared/sky/stars.bin')]);
 const noise = new THREE.Data3DTexture(await bytes(R + 'shared/nebulae/volumes/detail.raw'), 128, 128, 128);
@@ -72,10 +72,10 @@ const out = new OutputPass(); out.renderToScreen = true;
 
 // a volume: a box in the scene whose shader marches from the eye to the nearest solid thing. call gives light (rgb) and what still shows through (a)
 const VOLV = 'out vec3 at; void main() { at = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
-function volume(shaders, call, uniforms, defines = {}) {
+function volume(shaders, call, uniforms, defines = {}, head = '') {
   const u = { ...U, back: { value: new THREE.Matrix4() }, scale: { value: 1 }, ...uniforms }, m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.ShaderMaterial({ uniforms: u, defines, side: THREE.BackSide, depthTest: false, depthWrite: false, transparent: true,
     blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.SrcAlphaFactor, vertexShader: VOLV,
-    fragmentShader: `${glsl(...shaders)} ${AHEAD} in vec3 at; uniform mat4 back; uniform float scale;
+    fragmentShader: `${glsl(...shaders)} ${AHEAD} ${head} in vec3 at; uniform mat4 back; uniform float scale;
       void main() { vec3 from = (back * vec4(cameraPosition, 1.)).xyz, dir = at - from; float l = length(dir); dir /= l;
         float z = ahead(textureLod(depth, gl_FragCoord.xy * small, 0.).r), zb = 1. / gl_FragCoord.w, solid = z > farz * .9 ? 1e6 : l * z / zb, jitter = fxJitter(gl_FragCoord.xy); gl_FragColor = ${call}; }` }));
   m.frustumCulled = false; m.onBeforeRender = () => u.back.value.copy(m.matrixWorld).invert(); m.u = u;
@@ -103,9 +103,10 @@ function exhausts(m, craft, look) {
 function light(color, cd, range = 0) { const l = new THREE.PointLight(C(color), cd, range, 2); scene.add(l); return l; }
 function sparks(count, grain, fly, cold) {
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = count;
-  const u = { uNoise, uFrom: { value: V() }, uNormal: { value: V(0, 0, 1) }, uAlong: { value: V(0, 0, -1) }, uDown: { value: V(0, -9.8, 0) }, uFly: { value: new THREE.Vector4(...fly, 0) }, uGrain: { value: new THREE.Vector4(...grain) }, uFloor: { value: 0 }, view: { value: new THREE.Vector2() }, tint: { value: C(cold ?? [1, 1, 1]) } };
-  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: u, transparent: !cold, blending: cold ? THREE.NoBlending : THREE.AdditiveBlending, depthWrite: !!cold, side: THREE.DoubleSide, vertexShader: `${glsl('sparks')} uniform vec2 view; uniform float uFloor; out vec3 c; out vec2 q; uniform vec3 tint;
-    void main() { float id = float(gl_InstanceID) + 1., t = uFly.w; vec3 a = sparkAt(id, max(t - .022, 0.)), b = sparkAt(id, t); ${''}
+  const u = { uNoise, uFrom: { value: V() }, uNormal: { value: V(0, 0, 1) }, uAlong: { value: V(0, 0, -1) }, uDown: { value: V(0, -9.8, 0) }, uFly: { value: new THREE.Vector4(...fly, 0) }, uGrain: { value: new THREE.Vector4(...grain) }, uFloor: { value: 0 }, again: { value: V(0, 1e9, 0) }, move: { value: V() }, view: { value: new THREE.Vector2() }, tint: { value: C(cold ?? [1, 1, 1]) } };
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: u, transparent: !cold, blending: cold ? THREE.NoBlending : THREE.AdditiveBlending, depthWrite: !!cold, side: THREE.DoubleSide, vertexShader: `${glsl('sparks')} uniform vec2 view; uniform float uFloor; uniform vec3 again, move; out vec3 c; out vec2 q; uniform vec3 tint;
+    void main() { float id = float(gl_InstanceID) + 1., t = uFly.w; vec3 shift = vec3(0.);
+      if (again.x > 0.) { vec3 g = sparkAgain(id, t, again.x); t = g.z < 0. || g.z > again.y || fxRandom(floor(g.z * 5.) + 3.).x < again.z ? -1. : g.x; id = g.y; shift = move * g.z; } vec3 a = shift + sparkAt(id, max(t - .022, 0.)), b = shift + sparkAt(id, t);
       a.y = a.y < uFloor ? uFloor + (uFloor - a.y) * .22 : a.y; b.y = b.y < uFloor ? uFloor + (uFloor - b.y) * .22 : b.y; c = uGrain.z > .5 ? sparkGlow(id, t) : tint * (.5 + .7 * fxRandom(id).x); q = position.xy;
       float size = uGrain.x * (.5 + fxRandom(id + 3.).x); if (uGrain.z < .5) { vec3 r = fxRandom(id + 9.) - .5; b = a + normalize(r) * size * 2.4; }
       vec4 A = projectionMatrix * viewMatrix * vec4(a, 1.), B = projectionMatrix * viewMatrix * vec4(b, 1.); vec2 d = (B.xy / B.w - A.xy / A.w) * view; float l = length(d); d = l > 1e-4 ? d / l : vec2(1., 0.);
@@ -114,9 +115,9 @@ function sparks(count, grain, fly, cold) {
   m.frustumCulled = false; m.u = u; m.onBeforeRender = () => u.view.value.copy(U.full.value); scene.add(m); return m;
 }
 function mark(kind, size, core, seed = .37) {
-  const u = { uNoise, uSurface: { value: kind }, uAge: { value: 0 }, uSize: { value: size }, uSeed: { value: seed }, uCore: { value: C(core) }, lit: { value: 1 } };
+  const u = { uNoise, kind: { value: kind }, uAge: { value: 0 }, uSize: { value: size }, seed: { value: seed }, uCore: { value: C(core) }, lit: { value: 1 } };
   const m = new THREE.Mesh(new THREE.PlaneGeometry(size * 4, size * 4), new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
-    vertexShader: 'out vec2 q; void main() { q = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `${glsl('mark')} in vec2 q; uniform float lit; void main() { Mark m = mark(q); float e = 1. - smoothstep(1.7, 2., length(q) / uSize); gl_FragColor = vec4((m.color * lit * m.cover + m.glow) * e, m.cover * e); }` }));
+    vertexShader: 'out vec2 q; void main() { q = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `${glsl('mark')} in vec2 q; uniform float lit, uAge, uSize, seed; uniform int kind; uniform vec3 uCore; void main() { Mark m = mark(kind, q, uSize, uAge, seed, uCore); float e = 1. - smoothstep(1.7, 2., length(q) / uSize); gl_FragColor = vec4((m.color * lit * m.cover + m.glow) * e, m.cover * e); }` }));
   m.u = u; scene.add(m); return m;
 }
 function puff(look, seed = 0) {
@@ -130,7 +131,48 @@ function shieldOn(mesh, colors, scale) {
 }
 const sunny = (dir, power = 3, sky = .35, box = 200) => { const l = new THREE.DirectionalLight('#fff4e6', power); l.position.copy(V(...dir).normalize().multiplyScalar(box * 2)); l.castShadow = true; l.shadow.mapSize.set(4096, 4096); Object.assign(l.shadow.camera, { left: -box, right: box, top: box, bottom: -box, far: box * 5 }); l.shadow.bias = -.0005; l.shadow.normalBias = box * .0008; scene.add(l, l.target); scene.environment = room; scene.environmentIntensity = sky; return l; };
 
-// ---------------------------------------------------------------- the six
+// puts shader code into the material that a model already has, for marks, hot edges or a stun
+function into(o, head, uniforms, spots) { [o.material].flat().forEach(x => { if (!x.isMeshStandardMaterial) return; const old = x.onBeforeCompile, oldKey = x.customProgramCacheKey?.(); x.onBeforeCompile = (s, r) => { old?.call(x, s, r); Object.assign(s.uniforms, uniforms);
+  if (!s.vertexShader.includes('vFx;')) { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFx; varying vec3 vFn;').replace('#include <project_vertex>', '#include <project_vertex>\nvFx = (modelMatrix * vec4(transformed, 1.)).xyz; vFn = mat3(modelMatrix) * objectNormal;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFx; varying vec3 vFn;'); }
+  s.fragmentShader = s.fragmentShader.replace('varying vec3 vFn;', `varying vec3 vFn;\n${head}`); for (const [at, code, before] of spots) s.fragmentShader = s.fragmentShader.replace(`#include <${at}>`, before ? `${code}\n#include <${at}>` : `#include <${at}>\n${code}`); }; x.customProgramCacheKey = () => (oldKey ?? '') + head.length + spots.map(k => k[1].length).join(); x.needsUpdate = true; }); }
+const MARKS = 8;
+// list: { kind, at, n, x (along), size, age, seed, far }. Draws them in the surface's own material, so that dents bend the light and holes show what is behind
+function marked(root, list, core, filter = () => true) {
+  const u = { uNoise, mAt: { value: Array.from({ length: MARKS }, () => new THREE.Vector4()) }, mN: { value: Array.from({ length: MARKS }, () => V(0, 0, 1)) }, mX: { value: Array.from({ length: MARKS }, () => V(1, 0, 0)) }, mK: { value: Array.from({ length: MARKS }, () => new THREE.Vector4(-1, 0, 0, 0)) }, mS: { value: new Float32Array(MARKS).fill(1) }, mC: { value: C(core) } };
+  const set = () => list.forEach((m, i) => { u.mAt.value[i].set(m.at.x, m.at.y, m.at.z, m.size); u.mN.value[i].copy(m.n); u.mX.value[i].copy(m.x).addScaledVector(m.n, -m.x.dot(m.n)).normalize(); u.mK.value[i].set(m.on === false ? -1 : m.kind, m.age ?? 0, m.seed ?? .37, m.far ?? 0); u.mS.value[i] = m.speed ?? 1; }); set();
+  const head = `${glsl('mark')}\nuniform vec4 mAt[${MARKS}], mK[${MARKS}]; uniform vec3 mN[${MARKS}], mX[${MARKS}], mC; uniform float mS[${MARKS}];
+    Mark fxOne(int i, vec2 q) { if (int(mK[i].x) == MARK_TRAIL) return markTrail(q, mAt[i].w, mK[i].w, mS[i], mK[i].y, mK[i].z, mC); return mark(int(mK[i].x), q, mAt[i].w, mK[i].y, mK[i].z, mC); }
+    vec3 fxGlow = vec3(0.), fxTilt = vec3(0.); float fxHole = 0.; vec4 fxInk = vec4(0.);
+    void fxMarks(vec3 eye) { for (int i = 0; i < ${MARKS}; i++) { if (mK[i].x < 0.) continue; vec3 d = vFx - mAt[i].xyz, n = mN[i], x = mX[i], y = cross(n, x); vec2 q = vec2(dot(d, x), dot(d, y)); float s = mAt[i].w, deep = dot(d, n), reach = int(mK[i].x) == MARK_TRAIL ? mK[i].w + s * 3. : s * 1.7;
+      if (abs(deep) > s * 1.6 + reach * .15 || max(abs(q.x), abs(q.y)) > reach || dot(normalize(vFn), n) < .25) continue; float e = max(s * .012, length(eye) * .0008); Mark m = fxOne(i, q), a = fxOne(i, q + vec2(e, 0.)), b = fxOne(i, q + vec2(0., e)); float edge = 1. - smoothstep(reach * .85, reach, max(abs(q.x), abs(q.y)));
+      vec3 t = vec3(m.height - a.height, m.height - b.height, 0.) / e; fxTilt += (x * t.x + y * t.y) * edge; fxInk = mix(fxInk, vec4(m.color, 1.), m.cover * edge); fxGlow = fxGlow * (1. - m.cover * edge * .5) + m.glow * edge;
+      if (m.deep > .01) { vec3 v = normalize(-eye); v = vec3(dot(v, x), dot(v, y), dot(v, n)); fxGlow = mix(fxGlow, int(mK[i].x) == MARK_HOLE ? markInside(q, v, s, mK[i].y, mK[i].z, vec3(.9)) : vec3(.002), m.deep); fxHole = max(fxHole, m.deep); } } }`;
+  root.traverse(o => { if (o.isMesh && filter(o)) { o.material = Array.isArray(o.material) ? o.material.map(x => x.clone()) : o.material.clone(); into(o, head, u, [['map_fragment', 'fxMarks(cameraPosition - vFx); diffuseColor.rgb = mix(diffuseColor.rgb, fxInk.rgb, fxInk.a);'], ['roughnessmap_fragment', 'roughnessFactor = mix(roughnessFactor, .75, fxInk.a);'], ['metalnessmap_fragment', 'metalnessFactor = mix(metalnessFactor, .35, fxInk.a);'], ['normal_fragment_maps', 'normal = normalize(normal + (viewMatrix * vec4(fxTilt, 0.)).xyz);'], ['opaque_fragment', 'outgoingLight = outgoingLight * (1. - fxHole) + fxGlow;', true]]); } });
+  return { list, set };
+}
+// gas that streams out of an opening at a place, along a way
+function jet(o) {
+  const long = o.reach ?? o.speed * o.life, wide = (o.radius + long * o.spread) * 1.7, lift = V(...(o.lift ?? [0, 0, 0])), q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), o.way.clone().normalize()), back = q.clone().invert(), L = lift.clone().applyQuaternion(back), sun = (o.sun ?? V(.4, .8, .45)).clone().normalize().applyQuaternion(back), drift = L.clone().multiplyScalar(.5 * (o.reach ? Math.min(o.life, 4) : o.life) ** 2);
+  const lo = V(-wide, -wide, 0).min(V(-wide, -wide, 0).add(drift)), hi = V(wide, wide, long).max(V(wide, wide, long).add(drift)), m = volume(['jet'], 'jet(from, dir, uLo, uHi, solid, jitter)', { uJetShape: { value: new THREE.Vector4(o.radius, o.spread, o.speed, o.reach ?? 0) }, uJetTime: { value: new THREE.Vector4(0, -1, o.life, o.ragged ?? 1) }, uJetLift: { value: new THREE.Vector4(L.x, L.y, L.z, o.hides) }, uGrainColor: { value: C(o.color) }, uSunDir: { value: sun }, uSun: { value: C(o.light ?? [2, 1.95, 1.85]) }, uSky: { value: C(o.sky ?? [.05, .055, .065]) }, uGlow: { value: C(o.glow ?? [0, 0, 0]) }, uLo: { value: lo }, uHi: { value: hi } }, flag ? { JET_FAR: 1 } : {}, 'uniform vec3 uLo, uHi;');
+  m.box(lo.toArray(), hi.toArray()); m.position.copy(o.at); m.quaternion.copy(q); m.show = (since, stopped = -1) => { m.visible = since > 0 && (stopped < 0 || stopped < o.life); m.u.uJetTime.value.x = since; m.u.uJetTime.value.y = stopped; }; return m;
+}
+// a strip between two places that faces the viewer
+function strip(call, uniforms, shaders, half, head = '') {
+  const u = { uNoise, uTime: U.time, a: { value: V() }, b: { value: V(0, 0, 1) }, half_: { value: half }, view: { value: new THREE.Vector2() }, ...uniforms };
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 2, 1, 1).translate(.5, 0, 0), new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, vertexShader: `uniform vec3 a, b; uniform float half_; uniform vec2 view; out vec2 q; out float W; void main() { vec3 d = b - a, p = mix(a, b, position.x), s = normalize(cross(d, cameraPosition - p)); vec4 c = projectionMatrix * viewMatrix * vec4(p, 1.); W = max(half_, .8 * c.w * 2. / (view.y * projectionMatrix[1][1])); q = vec2(position.x * length(d), position.y); gl_Position = projectionMatrix * viewMatrix * vec4(p + s * position.y * W, 1.); }`,
+    fragmentShader: `${glsl(...shaders)} ${head} in vec2 q; in float W; uniform vec3 a, b; uniform float half_; void main() { gl_FragColor = vec4(${call} * half_ / W, 1.); }` })); m.frustumCulled = false; m.onBeforeRender = () => u.view.value.copy(U.full.value); m.u = u; scene.add(m); return m;
+}
+function arcs(from, to, o, colors) {
+  const N = 48, g = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1, 2, N, 1).translate(.5, 0, 0)); g.instanceCount = o.branches + 1;
+  const u = { uNoise, uTime: U.time, uFrom: { value: from }, uTo: { value: to }, uArc: { value: new THREE.Vector2(o.stray, o.seed ?? .2) }, uNow: { value: new THREE.Vector2() }, uLight: { value: C(colors.light) }, uCore: { value: C(colors.core) }, uGain: { value: o.gain ?? 1 }, half_: { value: o.width_m / 2 }, view: { value: new THREE.Vector2() } };
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, vertexShader: `${glsl('arc')} uniform float half_; uniform vec2 view; out vec2 q; flat out float id; out float k; void main() { id = float(gl_InstanceID); float x = position.x, e = .5 / ${N}.; vec3 p = arcAt(id, x), d = arcAt(id, min(x + e, 1.)) - arcAt(id, max(x - e, 0.)), s = normalize(cross(d, cameraPosition - p)); vec4 c = projectionMatrix * viewMatrix * vec4(p, 1.); float w = half_ * (id < .5 ? 1. : .6 * (1. - .6 * x)), W = max(w, .9 * c.w * 2. / (view.y * projectionMatrix[1][1])); k = w / W; q = vec2(x, position.y); gl_Position = projectionMatrix * viewMatrix * vec4(p + s * position.y * W, 1.); }`,
+    fragmentShader: `${glsl('arc')} in vec2 q; flat in float id; in float k; void main() { gl_FragColor = vec4(arcLight(id, q.x, q.y) * k, 1.); }` })); m.frustumCulled = false; m.onBeforeRender = () => u.view.value.copy(U.full.value); m.u = u; scene.add(m);
+  const rnd = n => { const f = k => k - Math.floor(k); return [f(Math.sin(n * 12.9898) * 43758.5453), f(Math.sin((n + 71.7) * 78.233) * 24634.6345)]; }; m.power = t => { const s = t * o.strikes_per_s + rnd((o.seed ?? .2) * 91)[0], k = s - Math.floor(s), b = rnd(Math.floor(s) + (o.seed ?? .2) * 31)[1] <= o.burns ? Math.exp(-k * 5) + .35 * Math.exp(-(((k - .4) / .08) ** 2)) : 0; u.uNow.value.set(Math.floor(s) % 997, b); return b; }; return m;
+}
+// how many of the room's lamps the page can carry: the nearest ones, at its exposure
+function lamps(r, near, count, share = .001) { const l = []; r.updateMatrixWorld(true); r.traverse(o => { if (o.isLight) { o.userData.cd ??= o.intensity; l.push([o, o.getWorldPosition(V()).distanceTo(near)]); } }); l.sort((a, b) => a[1] - b[1]).forEach(([o], i) => { o.visible = i < count; o.intensity = o.userData.cd * share; }); return l.slice(0, count).map(x => x[0]); }
+
+// ---------------------------------------------------------------- the first
 const START = {
   async exhaust(c, kind, lim) {
     const craft = kind === 'shuttle' ? `${c}_shuttle` : `${c}_ship`, e = D.engines.craft[craft], look = people[c], m = await model(e.model); scene.add(m); m.updateMatrixWorld(true);
@@ -153,17 +195,19 @@ const START = {
       J.middle.value.set((p.x * .5 + .5) * J.aspect.value, p.y * .5 + .5); J.ring.value = ring * k; J.power.value = power; J.wave.value.set(wave[0] * k, wave[1]); J.dot_.value.set(dot * J.pixel.value * U.full.value.y / 1080, dot ? 1.25 : 0);
       m.visible = s > .004; m.scale.setScalar(Math.max(s, .004)); m.position.copy(rest);
     }
+    const fu = { uNoise, front: { value: 0 }, thin: { value: 1 }, power: { value: 0 }, time: U.time, uLight: { value: C(look.light) }, uCore: { value: C(look.core) } }, front = new THREE.Mesh(new THREE.PlaneGeometry(size * 9, size * 9), new THREE.ShaderMaterial({ uniforms: fu, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, vertexShader: 'out vec2 q; void main() { q = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `${glsl('jump')} in vec2 q; uniform float front, thin, power, time; uniform vec3 uLight, uCore; void main() { vec2 f = fwidth(q); gl_FragColor = vec4(jumpFront(q, front, max(thin, max(f.x, f.y) * 1.3), power, time, uLight, uCore), 1.); }` })); front.frustumCulled = front.visible = false; scene.add(front);
+    const ringAt = (w, z, tone) => { const k = w / j.front.seconds; front.visible = k > 0 && k < 1; front.position.z = z; fu.front.value = size * j.front.lengths_per_s * w * (1 - .25 * k); fu.thin.value = size * .006; fu.power.value = 3.2 * (1 - k) ** 2; fu.uLight.value.copy(C(tone)); fu.uCore.value.copy(C(tone)).lerp(C([1, 1, 1]), .6); };
     const views = { side: [V(size * 2.1, size * .55, size * .9), V(0, 0, size * .3)], behind: [V(size * .9, size * .55, -size * 2.1), V(0, 0, size * .5)], front: [V(-size * 1.0, size * .35, size * 2.9), V(0, 0, size * .2)] };
     const tidy = () => { tint([1, 1, 1], 0); J.ring.value = 0; J.wave.value.set(0, 0); J.dot_.value.set(0, 0); S.fast.value = S.wall.value = 0; };
     if (kind === 'travelling') return { seconds: 8, loop: true, tidy, views: { behind: [V(size * .35, size * .32, -size * 1.5), V(0, 0, size * .9)], side: [V(size * 1.5, size * .3, size * .2), V(0, 0, size * .25)], ahead: [V(0, size * .3, -size * .9), V(0, size * .3, size * 9)] }, at(t) {
       const k = ramp(0, j.travel.rise_s, t); S.fast.value = j.travel.fast * k; S.wall.value = k; sun.intensity = 2.8 * (1 - k * .55); sun.position.set(size * .6, size, size * 2.5).multiplyScalar(2); rest.set(0, 0, 0); m.position.copy(rest); m.visible = true; m.scale.setScalar(1); } };
     if (kind === 'arriving') { const a = j.arrive, a0 = .3; return { seconds: 4, tidy, views, at(t) {
       const bulge = ramp(a0, a0 + a.bulge_s, t), o = clamp((t - a0 - a.bulge_s) / a.open_s, 0, 1), open = 1 - (1 - o) ** 3, w = t - a0 - a.bulge_s - a.open_s * .6, gone = ramp(0, 1.1, w);
-      rest.set(0, 0, (open - 1) * L * 1.2); pocketAt(pocket * (.10 * bulge + .9 * open) * (1 + .25 * gone), 1 - gone, bulge * (1 - gone) ** 2, open, w > 0 && w < a.wave_s ? [pocket + size * a.wave_lengths * (w / a.wave_s), .03 * (1 - w / a.wave_s) ** 2] : [0, 0], o > 0 && o < .25 ? 3 : bulge > 0 && o === 0 ? 1.4 * bulge : 0);
-      tint(j.ship.coming, (1 - ramp(0, .9, w)) * .85); const q = V(0, 0, L * .5 * open).add(rest); swept.position.copy(q); swept.u.uGain.value = .7; swept.power(o > 0 ? open * Math.exp(-Math.max(w, 0) / a.swept.seconds * 2.6) : 0); } }; }
+      rest.set(0, 0, (open - 1) * L * 1.2); pocketAt(pocket * (.10 * bulge + .9 * open) * (1 + .25 * gone), 1 - gone, bulge * (1 - gone) ** 2, open, w > 0 && w < a.wave_s ? [pocket + size * a.wave_lengths * (w / a.wave_s), .03 * (1 - w / a.wave_s) ** 2] : [0, 0], o > 0 && o < .3 ? 7 * (1 - o * 2) : bulge > 0 && o === 0 ? 1.4 * bulge : 0);
+      tint(j.ship.coming, (1 - ramp(0, .9, w)) * .85); const q = V(0, 0, L * .5 * open).add(rest); swept.position.copy(q); swept.u.uGain.value = 2.2; ringAt(t - a0 - a.bulge_s, L * -.2, look.light); swept.power(o > 0 ? open * Math.exp(-Math.max(w, 0) / a.swept.seconds * 2.6) : 0); } }; }
     const l = j.leave, t1 = .4 + T; return { seconds: t1 + close + l.wave_s + .5, tidy, views, at(t) {
       charge(t - .4); const q = clamp((t - .4) / T, 0, 1), beat = .5 + .5 * Math.sin((q * P.pulses - .25) * Math.PI * 2), k = clamp((t - t1) / close, 0, 1), s = 1 - k * k * (1.6 - .6 * k), w = t - t1 - close;
-      rest.set(0, 0, L * l.ahead_lengths * k * k); pocketAt(w > 0 ? 0 : pocket * (1.25 - .25 * ramp(0, 1, q)) * (1 - .03 * beat * (1 - k)) * Math.max(s, 0) ** .8, ramp(0, 1, q), (q * q * l.charge.light * (.55 + .6 * beat) + k * .7) * (w > 0 ? 0 : 1), w > 0 ? 0 : Math.max(s, 0), w > 0 && w < l.wave_s ? [size * l.wave_lengths * (w / l.wave_s), .03 * (1 - w / l.wave_s) ** 2] : [0, 0], w > -.03 && w < l.flash_s ? 3.2 * (1 - Math.max(w, 0) / l.flash_s) : 0);
+      rest.set(0, 0, L * l.ahead_lengths * k * k); pocketAt(w > 0 ? 0 : pocket * (1.25 - .25 * ramp(0, 1, q)) * (1 - .03 * beat * (1 - k)) * Math.max(s, 0) ** .8, ramp(0, 1, q), (q * q * l.charge.light * (.55 + .6 * beat) + k * .7) * (w > 0 ? 0 : 1), w > 0 ? 0 : Math.max(s, 0), w > 0 && w < l.wave_s ? [size * l.wave_lengths * (w / l.wave_s), .03 * (1 - w / l.wave_s) ** 2] : [0, 0], w > -.03 && w < l.flash_s ? 9 * (1 - Math.max(w, 0) / l.flash_s) ** .5 : 0); ringAt(w, L * l.ahead_lengths, j.front.gone);
       tint(j.ship.gone, ramp(.25, 1, k)); } };
   },
   async shield(c, kind) {
@@ -223,13 +267,13 @@ const START = {
   async landing(c, kind) {
     const j = D.landing, g = j.grounds[kind], look = people[c], e = D.engines.craft[`${c}_shuttle`], m = await model(e.model), vac = g.rays > 0; scene.add(m); play(m, 'Gear_Deploy')(99); m.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(m), low = named(m, /^Gear_Contact/)[0]?.getWorldPosition(V()).y ?? box.min.y, w = box.getSize(V()).x, sunDir = V(-.55, .38, .62).normalize(), sky = vac ? [.02, .022, .026] : kind === 'dust' ? [.30, .315, .33] : [.26, .32, .40];
-    const sun = sunny(sunDir.toArray(), vac ? 3.6 : 2.3, vac ? .05 : .3, 30); const look2 = { dust: ['#5f4632', '#7d5f45'], dust_vacuum: ['#6b6866', '#8b8885'], snow: ['#8f9cab', '#b9c5d1'], spray: ['#16303a', '#1f4450'] }[kind];
+    const sun = sunny(sunDir.toArray(), vac ? 3.6 : 2.3, vac ? .05 : .3, 30); const look2 = { dust: ['#5f4632', '#7d5f45'], dust_vacuum: ['#6b6866', '#8b8885'], snow: ['#6f8096', '#9fb0c2'], spray: ['#16303a', '#1f4450'] }[kind];
     const gm = new THREE.MeshStandardMaterial({ color: '#fff', roughness: kind === 'spray' ? .12 : .96, metalness: 0 }); gm.onBeforeCompile = s => { Object.assign(s.uniforms, { uNoise, gA: { value: new THREE.Color(look2[0]) }, gB: { value: new THREE.Color(look2[1]) }, wet: { value: +(kind === 'spray') }, gT: U.time, air: { value: C(sky) }, haze: { value: vac ? 0 : 1 / 900 } });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 gp;').replace('#include <project_vertex>', '#include <project_vertex>\ngp = (modelMatrix * vec4(transformed, 1.)).xyz;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 gp; uniform vec3 gA, gB, air; uniform float wet, gT, haze; ${G.common}\nfloat gh(vec2 p) { return wet > .5 ? fxNoise(vec3(p * .045, gT * .05)).x * .5 + fxNoise(vec3(p.yx * .16, gT * .12)).x * .18 : fxNoise(vec3(p * .012, .3)).x * 1.6 + fxNoise(vec3(p * .055, .6)).y * .5 + fxNoise(vec3(p * .31, .1)).x * .10; }`)
         .replace('#include <map_fragment>', 'vec2 gn = fxNoise(vec3(gp.xz * .03, .1)); diffuseColor.rgb = mix(gA, gB, smoothstep(.3, .75, gn.x * .6 + fxNoise(vec3(gp.xz * .21, .5)).y * .4));').replace('#include <normal_fragment_maps>', 'float e = .06 + length(vViewPosition) * .002, h0 = gh(gp.xz); vec3 gN = normalize(vec3((h0 - gh(gp.xz + vec2(e, 0.))) / e, 1.4, (h0 - gh(gp.xz + vec2(0., e))) / e)); normal = normalize((viewMatrix * vec4(gN, 0.)).xyz);').replace('#include <opaque_fragment>', 'outgoingLight = mix(outgoingLight, air, 1. - exp(-length(vViewPosition) * haze));\n#include <opaque_fragment>'); };
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-Math.PI / 2), gm); ground.receiveShadow = true; scene.add(ground); if (!vac) scene.background = C(sky);
-    const du = { uBlow: { value: new THREE.Vector4(0, 0, -1, g.reach_m) }, uSheet: { value: new THREE.Vector4(g.sheet_m, g.roll_m, g.rays, g.hang_s) }, uGrainColor: { value: C(g.color) }, uThick: { value: g.hides }, uSunDir: { value: sunDir }, uSun: { value: C([1, .95, .87]).multiplyScalar(vac ? 3.6 : 2.6) }, uSky: { value: C(sky).multiplyScalar(vac ? 1 : .9) }, uGlow: { value: C([0, 0, 0]) } };
+    const du = { uBlow: { value: new THREE.Vector4(0, 0, -1, g.reach_m) }, uSheet: { value: new THREE.Vector4(g.sheet_m, g.roll_m, g.rays, g.hang_s) }, uGrainColor: { value: C(g.color) }, uThick: { value: new THREE.Vector2(g.hides, g.shadow) }, uSunDir: { value: sunDir }, uSun: { value: C([1, .95, .87]).multiplyScalar(vac ? 3.6 : 2.6) }, uSky: { value: C(sky).multiplyScalar(vac ? 1 : .9) }, uGlow: { value: C([0, 0, 0]) } };
     const dv = volume(['dust'], 'dust(from, dir, solid, jitter)', du, flag ? { DUST_FAR: 1 } : {}), W = g.reach_m * 1.35; dv.box([-W, 0, -W], [W, g.roll_m * 2.3 + .5, W]);
     const under = named(m, /^RCS_/).filter(o => V(0, 0, 1).transformDirection(o.matrixWorld).y < -.6), spots = (under.length ? under : named(m, /^Main_\d+$/)).map(o => o.getWorldPosition(V())), feet = spots.slice(0, 4), hot = kind.startsWith('dust') ? feet.map((p, i) => { const k = mark(3, j.heat.radius_m, look.core, i); k.rotation.x = -Math.PI / 2; k.position.set(p.x, .01, p.z); return k; }) : [];
     const jets = feet.map(p => { const x = exhaust({ shape: 'round', half: [.17, .17] }, { ...look.engine, length: 13, drive: 'bell' }, look); x.rotation.x = Math.PI / 2; x.at = p; return x; }), lamp = light(look.light, 0, 40), drops = g.drops ? [sparks(g.drops, [.028, 2.5, 0, 0], [g.drop_speed_m_s, .75, .25], [.75, .82, .88])] : [];
@@ -240,6 +284,8 @@ const START = {
       lamp.position.set(0, Math.max(y - .5, .8), 0); lamp.intensity = 55 * on; for (const d of drops) { const k = (t - 2) % .9; d.u.uFrom.value.set(0, .1, -.5); d.u.uNormal.value.set(0, 1, 0); d.u.uFly.value.w = t > 2 && on > .5 ? k + .15 : 9; d.u.uFloor.value = -50; } } };
   } };
 const KINDS = { exhaust: ['ship', 'shuttle'], jump: ['leaving', 'travelling', 'arriving'], shield: ['hit', 'failing'], transporter: ['person_out', 'person_in', 'crate_out', 'crate_in'], shot: ['metal', 'rock', 'cloth', 'shield'], landing: Object.keys(D.landing.grounds) };
+const kit = { THREE, V, C, D, R, G, U, S, J, scene, room, people, cat, clamp, ramp, flag, model, play, named, sunny, light, sparks, mark, marked, into, puff, jet, strip, arcs, lamps, volume, glsl, uNoise, exhaust, shieldOn, camera, join, renderer, AT };
+for (const f of ['damage', 'onfoot']) { const x = (await import(`./${f}.js`)).default(kit); Object.assign(START, x.start); Object.assign(KINDS, x.kinds); }
 
 // ---------------------------------------------------------------- drawing
 const state = { effect: 'exhaust', culture: 'human', kind: 'ship', view: '' }, waiting = [], took = {}; let now = null, busy = Promise.resolve();
@@ -267,7 +313,7 @@ await go(Object.fromEntries(['effect', 'culture', 'kind', 'view'].filter(k => as
 if (!ask.has('bare')) renderer.setAnimationLoop(n => { const d = Math.min((n - last) / 1000, .1); last = n; if (!now) return; if (run) { t = (t + d) % now.seconds; form.time.value = t / now.seconds; } orbit.update(); frame(t); });
 
 const gpu = gl.getExtension('WEBGL_debug_renderer_info');                       // for shoot.py
-window.fx = { go, frame, state, KINDS, people: Object.keys(people), renderer, get now() { return { seconds: now.seconds, views: Object.keys(now.views), hit: now.hit ?? 0 }; }, card: gpu ? gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL) : '?',
+window.fx = { scene, go, frame, state, KINDS, people: Object.keys(people), renderer, get now() { return { seconds: now.seconds, views: Object.keys(now.views), hit: now.hit ?? 0 }; }, card: gpu ? gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL) : '?',
   async measure(at, count = 30) { const one = async bare => { state.bare = bare; for (let i = 0; i < 4; i++) frame(at); gl.finish(); state.measure = true; for (const k in took) delete took[k]; for (let i = 0; i < count; i++) { frame(at); gl.flush(); await new Promise(r => setTimeout(r, 10)); }
       for (let i = 0; i < 100 && waiting.length; i++) { await new Promise(r => setTimeout(r, 20)); while (waiting.length && gl.getQueryParameter(waiting[0][1], gl.QUERY_RESULT_AVAILABLE)) { const [k, q] = waiting.shift(); (took[k] ??= []).push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6); } } state.measure = state.bare = false; return Object.fromEntries(Object.entries(took).map(([k, a]) => [k, +a.sort((x, y) => x - y)[a.length >> 1].toFixed(3)])); };
     return one(false); },

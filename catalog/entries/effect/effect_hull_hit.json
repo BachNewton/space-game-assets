@@ -1,0 +1,24 @@
+{
+ "id": "effect_hull_hit",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Hit on a hull",
+ "state": "ready",
+ "short": "A torpedo or a beam that meets the bare hull.",
+ "long": "A torpedo bursts into a shell of hot gas and throws molten metal. A beam walks along the hull and leaves a glowing cut. Both leave lasting marks.",
+ "files": {
+  "data": "effects/hull_hit.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/blast.glsl",
+   "effects/shaders/sparks.glsl",
+   "effects/shaders/mark.glsl",
+   "effects/shaders/jet.glsl",
+   "effects/shaders/beam.glsl"
+  ]
+ },
+ "picture": "effects/renders/hull_hit.png",
+ "values": {
+  "use": "A ship or station that is hit while its shield is down."
+ }
+}

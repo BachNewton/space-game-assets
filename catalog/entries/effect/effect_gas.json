@@ -1,0 +1,20 @@
+{
+ "id": "effect_gas",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Steam, extinguisher and breath",
+ "state": "ready",
+ "short": "Gas that streams where there is air.",
+ "long": "Steam from a burst pipe, the white powder of a fire extinguisher, and breath in the cold.",
+ "files": {
+  "data": "effects/gas.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/jet.glsl"
+  ]
+ },
+ "picture": "effects/renders/gas.png",
+ "values": {
+  "use": "Burst pipes, extinguishers, cold places."
+ }
+}

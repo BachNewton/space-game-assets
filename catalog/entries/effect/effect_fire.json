@@ -1,0 +1,23 @@
+{
+ "id": "effect_fire",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Fire",
+ "state": "ready",
+ "short": "Flames on a deck, and a blue ball in free fall.",
+ "long": "With gravity flames lick upward and smoke rises. In free fall the flame stands around its fuel as a dim blue ball, and starves when the air stands still.",
+ "files": {
+  "data": "effects/fire.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/fire.glsl",
+   "effects/shaders/sparks.glsl",
+   "effects/shaders/smoke.glsl",
+   "effects/shaders/jet.glsl"
+  ]
+ },
+ "picture": "effects/renders/fire.png",
+ "values": {
+  "use": "Rooms that burn, and camp fires."
+ }
+}

@@ -51,14 +51,17 @@ vec3 jumpShift(vec3 color, float shift) {
   return mix(color, sum * to, min(abs(s) * 0.45, 0.85)) * clamp(exp2(s * 0.95), 0.0, 2.6);
 }
 
-// dir: line of sight. The gas that the pocket sweeps up glows where it meets the wall, and streams back along it.
+// dir: line of sight. What little gas the pocket sweeps up glows in front of it, and faintly all around.
 vec3 jumpWall(vec3 dir, vec3 ahead, float time, vec3 light, vec3 core) {
-  float c = dot(dir, ahead), away = acos(clamp(c, -1.0, 1.0));
-  vec3 side = normalize(dir - ahead * c + vec3(1e-5));
-  float run = log(tan(clamp(away, 0.02, 3.0) * 0.5) + 0.02);                       // even steps along the wall, seen from its middle
-  vec2 a = fxNoise(side * 0.34 + ahead * (run * 0.055 - time * 0.060)), b = fxNoise(side.zxy * 1.25 + ahead.zxy * (run * 0.11 - time * 0.17));
-  float thread = smoothstep(0.50, 0.86, a.y * 0.62 + b.y * 0.42), veil = smoothstep(0.35, 0.8, a.x);
-  float where = exp(-pow((away - 0.62) / 0.42, 2.0)) + 0.16 * exp(-away * 0.9);
-  float front = exp(-away * away * 90.0);
-  return light * where * (thread * thread * 0.045 + veil * 0.018) + core * front * 0.05 * (0.7 + 0.6 * b.x);
+  float away = acos(clamp(dot(dir, ahead), -1.0, 1.0)), n = fxNoise(dir * 0.18 + ahead * time * 0.02).x;
+  return light * (exp(-away * 2.2) * 0.045 * (0.4 + 1.2 * n) + 0.0015) + core * exp(-away * away * 160.0) * 0.16 * (0.7 + 0.6 * n);
+}
+
+// The moment when the pocket closes or opens: a thin front of light runs outward, flat, across the way that the ship flies. Draw it on a square that lies across the way,
+// around the place where the ship was last or is first. at: meters from that place. front: radius now (m). thin: thickness of the line (m), at least 1.5 pixels
+vec3 jumpFront(vec2 at, float front, float thin, float power, float time, vec3 light, vec3 core) {
+  float r = length(at), x = (r - front) / thin, k = r / max(front, 1e-4);
+  vec2 way = at / max(r, 1e-4), n = fxNoise(vec3(way * 0.45, 0.2)), m = fxNoise(vec3(way * 1.1, 0.7));
+  float some = smoothstep(0.34, 0.70, n.y * 0.6 + m.x * 0.4), line = exp(-x * x) * (0.25 + 2.4 * some), after = step(r, front) * exp(-max(1.0 - k, 0.0) * 22.0) * (0.25 + 0.3 * some) * 0.35;
+  return (mix(light, core, 0.7) * line + light * after) * power;
 }

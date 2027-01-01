@@ -1,0 +1,12 @@
+{"id": "stun",
+ "about": "A hand weapon set to stun: the person is caught, goes stiff, and falls. Alive.",
+ "shaders": ["shaders/common.glsl", "shaders/stun.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw", "cultures": "cultures.json"},
+ "starts_with": {"event": "A shot set to stun hits"},
+ "duration_s": 1.5,
+ "loop": false,
+ "clips": [{"clip": "Hit", "at_s": 0.0, "cut_s": 0.28, "about": "Hold its last moment until the fall"}, {"clip": "Fall", "at_s": 0.42}],
+ "light": {"about": "A point light 0.4 m in front of the hit, in the culture's light color", "cd": 0.7, "seconds": 0.35, "flickers_per_s": 22},
+ "after": "Lying for 30 to 120 s. No mark, no burn: that is how players tell it from a wound",
+ "far": {"about": "Beyond 60 m leave it out. The clip tells it"},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560 x 1440. In the materials of one person. The point light costs more", "near": 0.1, "far": null}}
