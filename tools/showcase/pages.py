@@ -4,7 +4,7 @@ import json
 import os
 import re
 
-from data import NOTES, OTHERS, SETS
+from data import EFFECT_ROOMS, NOTES, OTHERS, SETS, effects_shown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -33,6 +33,7 @@ LOOK = {
     "made-people": ("#0a2b22", "#ebfff5", "#5fe39a", "#2f9a6a", "#0a2b33"),
     "civilian-ships": ("#1a2430", "#f1f5fa", "#ffc05e", "#5b7690", "#1a2430"),
     "shared": ("#160c30", "#f3efff", "#ff8fc7", "#8c4fe0", "#140c33"),
+    "effects": ("#170d08", "#fff3e8", "#ffb36b", "#c8641e", "#170d08"),
     "ui": ("#0a1017", "#f5f2eb", "#84c5ff", "#2d5e8c", "#0a1017"),
 }
 DAY = {"still-reckoning", "long-winter", "second-memory", "unanimous"}
@@ -94,7 +95,7 @@ class Site:
             stops += (f'<section class="stop" id="{folder}" data-set="{folder}" data-species="{esc(species)}" data-at="{",".join(map(str, p["xyz"]))}" data-reach="{p["reach_ly"]}" data-light="{color}" data-sky="{look[3]},{look[4]}" style="--light:{color}"><div>'
                       f'<p class="who">{esc(species)}, {esc(culture)}</p><h2>{esc(name)}</h2><p class="tale">{esc(story)}</p><p class="ties">{ties}.</p><a class="go" href="{esc(s["there"])}/index.html">Go aboard</a></div></section>')
         ports = ""
-        for folder in ("made-people", "civilian-ships", "shared", "ui"):
+        for folder in ("made-people", "civilian-ships", "shared", "effects", "ui"):
             s = self.by[folder]
             ports += (f'<section class="port view after" id="{folder}"><img loading="lazy" src="{esc(s["there"])}/Pictures/{esc(s["hero"])}" alt=""><div><h2>{esc(s["name"])}</h2><p class="tale">{esc(s["story"])}</p>'
                       f'<a class="go" href="{esc(s["there"])}/index.html">Go and see</a></div></section>')
@@ -111,14 +112,26 @@ class Site:
 
     def scene(self, s, tab, chapter, shots, names):
         """One full-screen view: pictures, each a button in the strip."""
-        see = MODEL.get(chapter)
-        if s["folder"] not in names["cultures"]:
+        see = "{effect}" if s["folder"] == "effects" else MODEL.get(chapter)
+        if s["folder"] == "effects":                                 # plays the one whose picture is up
+            names = {"effect": slug(chapter)}
+        elif s["folder"] not in names["cultures"]:
             see = {"Crew": "tender_crew", "Civilians": "likewise_civilian", "Away team and people": "likewise_kit", "Spacesuit": "tender_eva"}.get(chapter)
-        button = f'<button type="button" class="go" data-see="{esc(see.format(**names))}">See it in 3D</button>' if see else ""
+        button = f'<button type="button" class="go" data-see="{esc(see.format(**names))}">{"Play it" if s["folder"] == "effects" else "See it in 3D"}</button>' if see else ""
         strip = ""
         for f, t in shots:
             strip += f'<button type="button" data-href="Pictures/{esc(f)}" title="{esc(t)}"><img data-src="Thumbnails/{esc(f)}" alt=""></button>'
         return (f'<section class="view scene" id="{slug(chapter)}" data-tab="{slug(tab)}"><div class="media"></div><div class="over"><div class="say"><h2>{esc(chapter)}</h2><p class="what"></p></div>{button}</div><div class="strip">{strip}</div></section>')
+
+    def effects(self, s):
+        """What the page of effects plays: its choices, the still of each, and the rooms around them."""
+        craft = json.load(open(os.path.join(ROOT, "effects", "engines.json"), encoding="utf-8"))["craft"]
+        species = {x[0]: x[2] for x in SETS}
+        who = lambda c: species[craft[f"{c}_ship"]["model"].split("/")[0]]
+        groups, transporter = effects_shown(ROOT)
+        stills = {(g, t): f for g, shots in s["got"].items() for f, t in shots}
+        out = [dict(name=g, effects=[dict(id=i, name=n, text=t, kinds=ks, view=still[1], cultures=[[c, who(c)] for c in cs], still=stills.get((g, n), s["hero"])) for i, n, t, ks, cs, still in l]) for g, l in groups]
+        return dict(rooms=EFFECT_ROOMS, transporterRoom=transporter, groups=out)
 
     def culture(self, n, s):
         folder, got = s["folder"], s["got"]
@@ -130,6 +143,8 @@ class Site:
             acts = [(a, [(c, got[c]) for c in cs if c in got]) for a, cs in ACTS]
         elif folder == "made-people":
             acts = [("The people", [(c, got[c]) for c in ACTS[2][1] if c in got])]
+        elif folder == "effects":
+            acts = [(g, [(g, got[g])]) for g, _ in effects_shown(ROOT)[0] if g in got]
         elif folder == "ui":
             signs = ("Icons", "Emblems", "Drafts of a mark", "Lettering")
             acts = [("Screens", [(c, x) for c, x in got.items() if c not in signs]), ("Signs and letters", [(c, got[c]) for c in signs if c in got])]
@@ -144,10 +159,13 @@ class Site:
             facts = "<dl>" + "".join(f"<div><dt>{a}</dt><dd>{esc(b)}</dd></div>" for a, b in (("Purpose", one[6]), ("Length", one[5]), ("Small craft", nice(one[8][1])), ("Station", nice(one[8][2])), ("Home world", one[9])) if b) + "</dl>"
         body = f'<section class="view arrive" id="arrive" data-tab="about">{hero}<div>{who}<h1>{esc(name)}</h1></div></section>'
         body += f'<section class="view about long" id="about" data-tab="about"><p class="tale">{esc(s["story"])}</p>{facts}</section>'
+        play = folder == "effects"
         lamp = look[2] if folder not in DAY else look[3]
         models = folder != "ui"
-        body += "" if not models else (f'<section class="view live" id="live" data-tab="live" data-set="{folder}" style="--lamp:{lamp};--light:{one[4] if one else look[2]}"><div class="stage"><img data-src="Pictures/{esc(s["hero"])}" alt=""><button type="button" class="go open" disabled>Open the hangar</button></div>'
-                 '<div class="title"><b></b><span class="say" role="status">Finding the models</span></div><button type="button" class="full">Full screen</button><div class="desk"><div class="clips" hidden></div><div class="pick"></div></div></section>')
+        body += "" if not models else (f'<section class="view live" id="live" data-tab="live" data-set="{folder}" style="--lamp:{lamp};--light:{one[4] if one else look[2]}"><div class="stage"><img data-src="Pictures/{esc(s["hero"])}" alt=""><button type="button" class="go open" disabled>{"Play the effects" if play else "Open the hangar"}</button></div>'
+                 '<div class="title"><b></b><span class="say" role="status">{"" if play else "Finding the models"}</span></div><button type="button" class="full">Full screen</button><div class="desk"><div class="clips" hidden></div>' + '<div class="clips who" hidden></div>' * play + '<div class="pick"></div></div></section>')
+        if play:
+            body += f'<script type="application/json" id="effects">{json.dumps(self.effects(s), ensure_ascii=False).replace("</", "<\\/")}</script>'
         for a, cs in acts:
             body += "".join(self.scene(s, a, c, shots, names) for c, shots in cs)
         if one:
@@ -159,7 +177,7 @@ class Site:
         to = self.sets[(n + 1) % len(self.sets)]
         body += f'<a class="view next" id="next" data-tab="next" href="../{esc(to["there"])}/index.html"><img data-src="../{esc(to["there"])}/Pictures/{esc(to["hero"])}" alt=""><div><p>Fly on to</p><b>{esc(to["name"])}</b></div></a>'
         links = [("About", "about")] + [("In 3D", "live")] * models + [(a, slug(a)) for a, _ in acts] + ([("Allies and enemies", "relations")] if one else [])
-        return shell(name, self.bar(f"../index.html#{folder}", "All cultures", links) + f"<main>{body}</main>{HELM}", self.host, "../", look, ("site/culture.js", "viewer/viewer.js")[:1 + models], kind="app deck" if models else "app deck sheets", day=folder in DAY)
+        return shell(name, self.bar(f"../index.html#{folder}", "All cultures", links) + f"<main>{body}</main>{HELM}", self.host, "../", look, ("site/culture.js", "viewer/effects.js" if play else "viewer/viewer.js")[:1 + models], kind="app deck" if models else "app deck sheets", day=folder in DAY)
 
     def bar(self, to, text, links):
         tabs = "".join(f'<a href="#{i}" data-tab="{i}">{esc(a)}</a>' for a, i in links)

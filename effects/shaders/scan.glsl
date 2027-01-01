@@ -9,12 +9,12 @@ uniform vec3 uLight, uCore;
 float scanLine(float x, float wide) { float w = max(fwidth(x), 1e-5), d = abs(fract(x - 0.5) - 0.5) / w; return smoothstep(wide + 0.7, wide - 0.3, d) * smoothstep(0.55, 0.15, w); }    // wide: half width in pixels. Lines that crowd together fade out
 
 vec3 scanSurface(vec3 p, vec3 n, vec3 eye) {
-  float s = dot(p, uScanWay.xyz) - uScanWay.w, behind = -s; if (s > uScanLook.x * 3.0) return vec3(0.0);
-  float front = exp(-s * s / (uScanLook.x * uScanLook.x)), left = behind > 0.0 ? exp(-behind / uScanLook.z * 3.0) : 0.0;
+  float s = dot(p, uScanWay.xyz) - uScanWay.w, behind = -s, wide = max(uScanLook.x, fwidth(s) * 1.6); if (s > wide * 3.0) return vec3(0.0);      // never thinner than about three pixels, so that it shows on a large ship too
+  float front = exp(-s * s / (wide * wide)), wake = behind > 0.0 ? exp(-behind / uScanLook.z * 14.0) : 0.0, left = behind > 0.0 ? exp(-behind / uScanLook.z * 3.0) : 0.0;
   vec3 up = abs(uScanWay.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0), side = normalize(cross(up, uScanWay.xyz)); up = cross(uScanWay.xyz, side);
   float lines = max(scanLine(dot(p, uScanWay.xyz) / uScanLook.y, 0.55), 0.6 * scanLine(dot(p, up) / uScanLook.y, 0.4));
   float grain = fxNoise(p / uScanLook.y * 0.31).y;
-  return ((uLight + uCore * 0.6) * front * (1.0 + 1.5 * grain) * 1.6 + uLight * lines * left * 0.9 + uLight * left * (0.03 + 0.20 * pow(1.0 - abs(dot(n, eye)), 2.0))) * uScanLook.w;
+  return ((uLight + uCore) * front * (1.5 + 1.5 * grain) * 2.0 + uLight * wake * (0.30 + 0.30 * grain) + uLight * lines * left * 0.9 + uLight * left * (0.03 + 0.20 * pow(1.0 - abs(dot(n, eye)), 2.0))) * uScanLook.w;
 }
 // The outline. mask: 1 where the thing is. at: place in that picture (0 to 1). pixel: size of one pixel there. wide: thickness in pixels. Returns how much line is here
 float scanEdge(sampler2D mask, vec2 at, vec2 pixel, float wide) {

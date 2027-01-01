@@ -74,14 +74,16 @@ def collect(n, folder, name, home):
         os.makedirs(os.path.join(d, k), exist_ok=True)
     src = sorted(glob.glob(os.path.join(root(folder), "renders", "*.png")), key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", os.path.basename(f))])
     src += sorted(glob.glob(os.path.join(root(folder), "home-system", "renders", "*.png"))) + sorted(glob.glob(os.path.join(root(folder), "home-system", "renders", "orbit", "*.png")))
+    if folder == "effects":                                           # the page's stills: tools/effect_view/shoot.py --page
+        src = sorted(glob.glob(root("effects/renders/page/*.png")))
     if folder == "shared":                                            # nebulae as the volumes show them: tools/sky_view/shoot.py --pictures
         src = [f for f in src if not os.path.basename(f).startswith("nebula_")] + sorted(glob.glob(root("shared/sky/renders/*.png")))
     got = {}
     for f in src:
         b = os.path.basename(f)[:-4]
-        c = chapter(b) if folder not in ("civilian-ships", "shared", "ui") else name
+        c = chapter(b) if folder not in ("civilian-ships", "shared", "effects", "ui") else name
         t = title(b, home)
-        if folder == "ui":                                            # <number>_<chapter>--<title>, from ui/build/sheets.py
+        if folder in ("ui", "effects"):                               # <number>_<chapter>--<title>, from ui/build/sheets.py and tools/effect_view/shoot.py
             c, t = b.split("_", 1)[1].replace("_", " ").split("--")
         file = re.sub(r'[\\/:*?"<>|]', "", t if c == name or t.lower().startswith(c.split()[0].lower()[:5]) else f"{c} - {t}") + ".jpg"
         if any(file == x[0] for x in got.get(c, [])):
@@ -144,7 +146,7 @@ more = []
 for i, (folder, name, sub, color, story) in enumerate(OTHERS, len(SETS) + 1):
     there, got = collect(i, folder, name, "")
     allp = [x for c in got.values() for x in c]
-    lead = {"made-people": "Tenders, no two", "civilian-ships": "All six at true scale", "shared": "Nebula emission", "ui": "All together"}[folder]
+    lead = {"made-people": "Tenders, no two", "civilian-ships": "All six at true scale", "shared": "Nebula emission", "effects": "Hit on the hull", "ui": "All together"}[folder]
     hero = next((f for f, t in allp if lead.lower() in t.lower()), allp[0][0])
     save(os.path.join(OUT, there, "index.html"), page(name, f'<header class="set"><img src="Pictures/{esc(hero)}" alt=""><div><a class="back" href="../index.html">All cultures</a><h1>{esc(name)}</h1><p>{esc(story)}</p></div></header><main>{contents(got)}{gallery(got)}</main>', color))
     content.append(dict(folder=folder, there=there, name=name, species=name, story=story, hero=hero, got=got))

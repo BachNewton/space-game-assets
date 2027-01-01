@@ -7,6 +7,7 @@ and starts the Pages workflow. Safe to run again.
 """
 import hashlib
 import html
+import json
 import os
 import re
 import shutil
@@ -39,11 +40,26 @@ def put(r):
         shutil.copy2(s, d)
 
 
+def engine():
+    """The engine that plays the effects, as the page of effects loads it: tools/effect_view's scripts, and what they read from effects/ and the catalog as one script."""
+    view, read = os.path.join(ROOT, "tools", "effect_view"), lambda *a: open(os.path.join(ROOT, *a), encoding="utf-8").read()
+    names, cat = json.loads(read("tools", "effect_view", "names.json")), json.loads(read("catalog", "catalog.json"))["entries"]
+    used = {k: {a: v[a] for a in ("kind", "culture", "size_m", "files", "clips") if a in v} for k, v in cat.items() if v.get("kind") == "person" or re.search(r"_(ship|shuttle|ranged_weapon)$", k)}
+    for v in used.values():
+        v["files"] = {"model": v["files"]["model"]} if v.get("files", {}).get("model") else {}
+        v["clips"] = {"FTL_Charge": v["clips"]["FTL_Charge"]} if "FTL_Charge" in v.get("clips", {}) else {}
+    data = dict(shaders={n: read("effects", "shaders", n + ".glsl") for n in names["shaders"]}, data={n: json.loads(read("effects", n + ".json")) for n in names["data"]}, cat=used)
+    out = {f"viewer/effect/{f}": read("tools", "effect_view", f) for f in sorted(os.listdir(view)) if f.endswith(".js") and f != "effects.js"}
+    return out | {"viewer/effect/data.js": "export default " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"}
+
+
+ENGINE = engine()
+SURFACES = [f"viewer/effect/{n}_{k}.jpg" for n in ("painted", "cast", "canvas") for k in ("color", "normal")]      # what the effects hit, in their plain scenes
 site = Site(HOST)
 made = site.pages()
 # browsers keep files for a while: the version in the address makes a page always load the script and style it was made with
 OWN = sorted(f"{part}/{f}" for part in ("viewer", "site") for f in every(os.path.join(HERE, part)) if f.endswith((".js", ".css")) and "three/" not in f)
-VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in OWN)).hexdigest()[:8]
+VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in OWN) + "".join(ENGINE.values()).encode()).hexdigest()[:8]
 made = {r: re.sub(r'((?:href|src)="[^":]*(?:%s))"' % "|".join(map(re.escape, OWN)), rf'\1?v={VERSION}"', text) for r, text in made.items()}
 files = {f for f in every(SRC) if not f.endswith((".mp4", ".html"))} | set(made)
 for r, text in made.items():
@@ -53,10 +69,14 @@ with ThreadPoolExecutor(6) as ex:
     list(ex.map(put, [f for f in files if not f.endswith(".html")]))
 for part in ("viewer", "site"):
     shutil.copytree(os.path.join(HERE, part), os.path.join(OUT, part), dirs_exist_ok=True)
-for f in OWN:
-    text = open(os.path.join(OUT, f), encoding="utf-8").read()
+for f in SURFACES:
+    os.makedirs(os.path.dirname(os.path.join(OUT, f)), exist_ok=True)
+    shutil.copy2(os.path.join(ROOT, "shared", "materials", os.path.basename(f)), os.path.join(OUT, f))
+for f in OWN + list(ENGINE):
+    text = ENGINE.get(f) or open(os.path.join(HERE, f), encoding="utf-8").read()
+    os.makedirs(os.path.dirname(os.path.join(OUT, f)), exist_ok=True)
     open(os.path.join(OUT, f), "w", encoding="utf-8", newline="\n").write(re.sub(r"""(['"]\.\.?/[^'"?]+\.js)(['"])""", rf"\1?v={VERSION}\2", text))
-keep = files | {f"{part}/{f}" for part in ("viewer", "site") for f in every(os.path.join(HERE, part))}
+keep = files | set(ENGINE) | set(SURFACES) | {f"{part}/{f}" for part in ("viewer", "site") for f in every(os.path.join(HERE, part))}
 for r in every(OUT) - keep:
     os.remove(os.path.join(OUT, r))
 have, hosted, links, bad = every(OUT), every(HOSTED), 0, []

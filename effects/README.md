@@ -33,7 +33,10 @@ and nothing paints a halo: light comes from volumes, surfaces and sparks that ar
 | Thruster puffs | `thruster.json` | `jet.glsl`, `exhaust.glsl` | marker `RCS_nn` |
 
 To see them, serve the root of this repo (`python -m http.server 8123 --bind 127.0.0.1`) and open `/tools/effect_view/`. That page is also a complete example in
-three.js: `tools/effect_view/effects.js` and the files beside it. `tools/effect_view/shoot.py` takes pictures of it and measures it.
+three.js: `tools/effect_view/engine.js` and the files beside it. `tools/effect_view/shoot.py` takes pictures of it and measures it.
+
+The showcase site's page "Effects" plays them with the same engine, in the lighter versions. `EFFECTS` in `tools/showcase/data.py` lists what it offers.
+To add one there: a line in that list, then `python tools/effect_view/shoot.py --page <effect>` for its still image. Models named in `tools/slots/hold` stay off it.
 
 ## The same for all
 
@@ -113,7 +116,7 @@ the place is empty. It arrives the other way round.
 - `jumpBend` and `jumpLight` need the picture of the world without the ship. Draw the sky, bend it, then draw the ship over it. `ring` is the pocket's radius on the
   screen: radius / distance / (2 * tan(field of view / 2)). `pull` is 0 for flat space and 1 for a closed pocket. `jumpBend` returns the place to
   read the sky (`xy`) and how much of it gets through (`z`).
-- The game scales the ship from 1 to 0 and moves it ahead. `tools/effect_view/effects.js` has the timing in `START.jump`.
+- The game scales the ship from 1 to 0 and moves it ahead. `tools/effect_view/engine.js` has the timing in `START.jump`.
 - While travelling, `jumpStar` moves each star toward the bow and `jumpShift` colors it. `jumpGalaxy` does the same for a picture of the sky. There are no streaks: the sky gathers
   ahead of the ship, blue and dense, and the rest goes dark. `jumpWall` adds a faint glow ahead.
 - `jumpFront` marks the one moment of leaving and of arriving: a thin, flat ring of light that runs outward, across the way that the ship flies. Leaving, it is orange

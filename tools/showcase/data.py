@@ -33,7 +33,57 @@ OTHERS = [
  ("civilian-ships", "Civilian ships", "Six working ships anyone may own", "#9fb4c8", "A bulk freighter, a liner, a miner, a family trader, a rescue ship and a ferry. They keep worlds alive across borders and wars that aren't theirs, and most of them are unarmed."),
  ("shared", "Space itself", "Asteroids, nebulae, debris and explosions", "#8c7bff", "What the ships fly through, mine, hide in and leave behind."),
  ("ui", "On screen", "Screens, icons, emblems and lettering", "#84c5ff", "Everything that the player reads: every screen from the main menu to a boarding fight, the icons, an emblem and a writing for each people, and lettering that can be read from a sofa. Each gauge shows its limit, so a player sees how much is left before it matters."),
+ ("effects", "Effects", "Engines, weapons, damage and weather", "#ffb36b", "What light, fire, gas and air do when something happens: a ship jumps, a shield takes a hit, a console burns, a storm rolls in. Each one plays live, drawn by the same shaders and numbers that a game uses."),
 ]
+# The rooms of tools/effect_view/stages.js that stand around the effects on the page: without and with a person. ["hallway", "hallway"] plays them in the ship's hallway.
+EFFECT_ROOMS = ["bridge", "ward"]
+# group: (effect, name, text, kinds, cultures, still). kinds: (kind, name, and the start of the path of a model it needs, if tools/slots/hold may hold it back).
+# cultures: every people by default, a list for some, () where it makes no difference; the first one plays first. still: kind, view, seconds, and a culture if not the first.
+ALL = ("human", "marowen", "oshene", "selvane", "brannoc", "pellin", "ombrey", "hallin", "stelk", "amarit", "lorune", "kesh", "joined")
+EFFECTS = [
+ ("In space", [
+  ("exhaust", "Engine exhaust", "Each people's engines burn in their own color and shape.", [("ship", "Ship"), ("shuttle", "Shuttle")], ALL, ("ship", "side", 3)),
+  ("jump", "Faster than light", "The ship folds space around itself, and the stars behind it bend.", [("leaving", "Leaving"), ("travelling", "On the way"), ("arriving", "Arriving")], ALL, ("leaving", "side", 3.4)),
+  ("thruster", "Steering thrusters", "Short puffs of gas turn a ship where there is no air to push against.", [("shuttle", "Shuttle"), ("ship", "Ship")], ALL, ("shuttle", "side", .55)),
+  ("bay_field", "Force field of a bay", "It keeps the air in and lets a shuttle through.", [("passing", "Passing through")], ALL, ("passing", "side", 5.2)),
+  ("tractor", "Tractor beam", "It takes hold of drifting things and brings them in.", [("rock", "Rock"), ("cargo", "Cargo")], ALL, ("rock", "side", 4)),
+  ("scan", "Scan", "A front of light sweeps over the target. The outline says that it is known.", [("ship", "Ship"), ("rock", "Ore", "mining/")], ALL, ("ship", "side", 3)),
+  ("sun", "A star from close by", "Boiling gas, dark spots and loops of fire along magnetic lines.", [("surface", "Surface"), ("covered", "Covered by a moon")], ALL, ("surface", "rim", 8))]),
+ ("Battle damage", [
+  ("shield", "Shield", "It lights up where it is hit, and shatters when it fails.", [("hit", "Hit"), ("failing", "Failing")], ALL, ("hit", "side", .5)),
+  ("hull_hit", "Hit on the hull", "A torpedo tears the plates open. A beam burns a line.", [("torpedo", "Torpedo"), ("beam", "Beam")], ALL, ("torpedo", "side", .8)),
+  ("breach", "Hull breach", "Air, fire and loose things rush out of the torn hull.", [("burning", "Burning"), ("venting", "Losing air")], ("human", "oshene", "brannoc", "kesh", "joined"), ("burning", "side", 3)),
+  ("marks", "Marks that stay", "Scorches, dents, holes and bullet marks in any surface.", [("hull", "On a hull"), ("small", "On a wall")], (), ("hull", "slant", 1.5))]),
+ ("On foot", [
+  ("transporter", "Transporter", "Each people has its own way of taking a person apart.", [("person_out", "Person leaves"), ("person_in", "Person arrives"), ("crate_out", "Crate leaves", "trade/"), ("crate_in", "Crate arrives", "trade/")], ALL, ("person_out", "front", 1.5)),
+  ("shot", "Weapons fire", "Bolts, beams, slugs and rings, and what they do to what they hit.", [("metal", "Metal"), ("rock", "Rock"), ("cloth", "Cloth"), ("shield", "Personal shield")], ALL, ("metal", "impact", .5)),
+  ("stun", "Stunned", "The charge runs over the body, and the person falls.", [("person", "Person")], ALL, ("person", "near", .85)),
+  ("fire", "Fire", "It climbs what it burns, blackens it and fills the room with smoke. In free fall it is a quiet ball.", [("console", "Console"), ("wall", "Wall"), ("spill", "Spilled fuel"), ("crate", "Crate", "trade/"), ("free_fall", "Free fall")], (), ("console", "near", 2)),
+  ("smoke", "Smoke", "It gathers under the ceiling and sinks until nobody can see.", [("deck", "On a deck"), ("free_fall", "Free fall")], (), ("deck", "hall", 9)),
+  ("arc", "Electric arc", "A torn cable or a broken console sparks.", [("cable", "Cable"), ("console", "Console")], (), ("console", "near", .54)),
+  ("gas", "Steam and gas", "A burst pipe, a fire extinguisher, breath in the cold.", [("steam", "Steam"), ("extinguisher", "Extinguisher"), ("breath", "Breath")], (), ("steam", "hall", 3)),
+  ("air", "Dust in the light", "Motes drift through the beam of a lamp.", [("motes", "Motes")], (), ("motes", "hall", 3)),
+  ("glass", "Glass", "From clean to worn, cracked and broken.", [("cracked", "Cracked"), ("broken", "Broken"), ("worn", "Worn"), ("clean", "Clean")], (), ("cracked", "front", 3)),
+  ("hologram", "Hologram", "A table builds a ship or a person out of thin slices of light.", [("ship", "Ship"), ("person", "Person")], ALL, ("ship", "front", 6))]),
+ ("On worlds", [
+  ("landing", "Landing", "The engines blow up whatever lies on the ground.", [("dust", "Dust"), ("dust_vacuum", "Dust without air"), ("snow", "Snow"), ("spray", "Water")], ALL, ("dust", "side", 5)),
+  ("weather", "Weather", "What the sky does on the worlds of the home systems.", [("rain", "Rain"), ("snow", "Snow"), ("sandstorm", "Sandstorm"), ("wall", "Wall of sand"), ("ash", "Ash"), ("fog", "Fog"), ("lightning", "Lightning")], ALL, ("sandstorm", "wide", 4)),
+  ("drill", "Hand drill", "The bit grinds into the stone and throws out dust.", [("ground", "On a world", "mining/"), ("vacuum", "In a vacuum", "mining/")], (), ("ground", "side", 3)),
+  ("mining_beam", "Mining beam", "A ship's beam cuts a rock apart.", [("asteroid", "Asteroid", "mining/")], ALL, ("asteroid", "side", 4)),
+  ("rock_break", "Breaking rock", "A charge splits the rock and lets the ore out.", [("ground", "On a world", "mining/"), ("asteroid", "Asteroid", "mining/")], (), ("ground", "side", 2))]),
+]
+
+
+def effects_shown(root):
+    """EFFECTS without the kinds whose models are still held back, and whether the human transporter room may show."""
+    import os
+    f = os.path.join(root, "tools", "slots", "hold")
+    held = tuple(open(f, encoding="utf-8").read().split()) if os.path.exists(f) else ()
+    free = lambda k: len(k) < 3 or not any(h.startswith(k[2]) or k[2].startswith(h) for h in held)
+    groups = [(g, [(i, n, t, [k[:2] for k in ks if free(k)], c, s) for i, n, t, ks, c, s in l]) for g, l in EFFECTS]
+    return [(g, [x for x in l if x[3]]) for g, l in groups], not any("common-resolve/common_resolve_transporter.glb".startswith(h) for h in held)
+
+
 CIVIL = {"slow_and_certain": "Slow and Certain, bulk freighter", "the_scenic_route": "The Scenic Route, passenger liner", "stubborn_ounce": "Stubborn Ounce, mining and salvage",
          "kitchen_table": "Kitchen Table, family trader", "nearest_hand": "Nearest Hand, rescue and hospital", "every_half_hour": "Every Half Hour, shuttle-ferry"}
 # first matching word in a picture's name decides its chapter
@@ -91,6 +141,7 @@ NOTES = [
   "Long coats, aprons and skirts are stiff in the lap. Give seated people short clothes, and take off their packs.",
   "Kit heads are not fitted to the spacesuit helmets. Use the head that comes with each suit."]),
  ("Effects", [
+  "The page Effects plays what lies in the folder <code>effects</code>: GLSL functions without an engine of their own, and JSON with sizes, colors and times. <code>effects/README.md</code> says what starts each one and what it costs.",
   "Nebulae are volumes to fly through, with a shader to draw them: <code>shared/sky/README.md</code> explains it, and the real stars and the galaxy's band too. Draw them without bloom.",
   "Explosions are animated meshes with up to 342 parts. They are good references, but a particle system will be cheaper when many go off at once."]),
  ("On screen", [
