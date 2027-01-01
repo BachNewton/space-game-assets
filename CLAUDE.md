@@ -50,7 +50,8 @@ New models and pictures in a culture's folder appear on the site by themselves. 
 - **Hosting must stay free.** Never use Cloudflare R2, a paid plan or anything that can bill. If a free limit is reached, stop and ask.
 - Everything released or published is public. Keep personal details, local paths and secrets out of files, names and pictures.
 - **No flickering surfaces.** Two surfaces of different materials never lie at the same depth: a stripe, panel, window or sign stands
-  clear of what is behind it, or replaces it. `tools/zfight.py` measures this.
+  clear of what is behind it, or replaces it. In a build script, say what a part lies on and let `tools/layers.py` set the distance; never type one by
+  hand. It also stops the build where the mistake is made. `tools/zfight.py` checks the finished file. Above 200,000 triangles it works on GitHub's runners (`tools/farm.py`).
 - **Everything docks.** Every starship can connect to every other starship and dock at every space station: `docking-standard.md`.
 - **Same kind, same clips.** Every ship has the clips of every other ship, and so on for each kind, under the same names. `MUST` in
   `tools/clips.py` is the list. A culture shows in how a clip moves, not in what it is called. Extras are welcome.

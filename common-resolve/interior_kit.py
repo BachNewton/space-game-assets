@@ -341,6 +341,7 @@ from mathutils.geometry import delaunay_2d_cdt  # noqa: E402
 
 import duty_kit  # noqa: E402
 import lamp_priority  # noqa: E402
+import layers  # noqa: E402
 import materials  # noqa: E402
 
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
@@ -353,8 +354,10 @@ ripple = lambda x, y, k=0: math.sin(7.1 * x + 2.3 * y + k) * .5 + math.sin(-4.3 
 
 # ================================================================ materials: the same as in the bridge, the medical bay and the engine room
 def start():
-    """An empty scene with the ship's materials and the sheet of pictures. Call it once, first."""
+    """An empty scene with the ship's materials and the sheet of pictures. Call it once, first. Whatever is made afterwards is checked for flicker (layers.py), as in a room of 25 m:
+    layers.begin(size) after this sets another size, and stops the build at the first mistake."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    layers.begin(25, stop=False)
     bpy.context.scene.render.fps = 30
     plain = (("PEARL", "Armor pearl", "painted", (.45, .48, .52), .44, 0, 1), ("PALE", "Armor pale", "painted", (.37, .40, .44), .46, 0, 1), ("SHADE", "Armor shade", "cast", (.33, .37, .42), .42, .75, 1),
              ("BLUE", "Deep blue", "painted", (.022, .070, .17), .36, 0, 1), ("DARK", "Dark machinery", "composite", (.028, .032, .040), .55, 0, 1), ("BRONZE", "Bronze fittings", "brushed", (.60, .42, .26), .32, 1, 0),
@@ -453,7 +456,7 @@ def finish(bm, name, parent=None, loc=(0, 0, 0), sharp=35, recalc=True, rot=None
         ob.modifiers.clear()
         bpy.data.meshes.remove(mesh)
         ob.data.name = name
-    return ob
+    return layers.placed(ob)
 
 
 def soften(bm, width=.003, segments=2, angle=40):
@@ -472,7 +475,7 @@ def instance(src, name, loc=(0, 0, 0), rot=(0, 0, 0), parent=None):
     ob = bpy.data.objects.new(name, src.data)
     ob.location, ob.rotation_euler, ob.parent = loc, rot, parent or root
     bpy.context.collection.objects.link(ob)
-    return ob
+    return layers.placed(ob)
 
 
 def pivot(name, loc=(0, 0, 0), parent=None, rot=(0, 0, 0)):
@@ -758,6 +761,7 @@ def export(top, path):
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True,
                               export_animations=bool(CLIPS), export_animation_mode="NLA_TRACKS", export_lights=True, export_extras=True)
     lamp_priority.rank(path)
+    layers.summary()
     for name in CLIPS:
         for ob, prop, keys in CLIPS[name]:
             for tr in ob.animation_data.nla_tracks:
@@ -1753,7 +1757,8 @@ def again(name, make):
     if name not in SHARED:
         b = bmesh.new()
         make(b)
-        ob = finish(b, name)
+        with layers.apart():
+            ob = finish(b, name)
         SHARED[name] = ob.data
         bpy.data.objects.remove(ob)
     return SHARED[name]
@@ -1763,7 +1768,7 @@ def place(name, mesh, m, parent=None):
     ob = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(ob)
     ob.parent, ob.matrix_basis = parent or root, m
-    return ob
+    return layers.placed(ob)
 
 
 COUNT = {}

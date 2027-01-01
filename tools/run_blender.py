@@ -4,6 +4,8 @@
     python run_blender.py --python my_script.py [arguments]     the same turn-taking for a Python script that uses the graphics card
     python run_blender.py --shape my_script.py [arguments]      for a run that renders and bakes nothing: building, converting, measuring
 
+Any run goes to GitHub's runners instead with --farm among the arguments; AWAY names those that do by themselves, and --here keeps them here.
+
 Runs that only build shapes have a line of their own, with up to SHAPES at once, so they never wait for the graphics card.
 SLOTS copies always may run at once. Up to EXTRA more start only while the processor and memory have room, because
 rendering waits on the graphics chip and leaves the processor partly idle. Next to other runs, one starts only while the graphics
@@ -20,8 +22,16 @@ import time
 
 if os.environ.get("BLENDER_EXE"):                            # on a runner of GitHub (farm_run.py), which has no one to take turns with
     how = sys.argv.pop(1) if sys.argv[1:2] in (["--shape"], ["--python"]) else ""
-    sys.exit(subprocess.call([sys.executable, *sys.argv[1:]] if how == "--python" else [os.environ["BLENDER_EXE"], "--background", "--factory-startup", "-t", "1" if how else "4", "--python-exit-code", "1",
+    sys.exit(subprocess.call([sys.executable, *sys.argv[1:]] if how == "--python" else [os.environ["BLENDER_EXE"], "--background", "--factory-startup", "-t", os.environ.get("FARM_THREADS", "4"), "--python-exit-code", "1",
                              "--python", os.path.join(os.path.dirname(os.path.abspath(__file__)), "soft_glow.py"), "--python", sys.argv[1], "--", *sys.argv[2:]]))
+
+AWAY = "inside_out.py", "walk_test.py", "drape.py"           # goes to GitHub's runners by itself (farm.py): much processor work, and nothing that needs a graphics card
+if "--farm" in sys.argv or "--here" not in sys.argv and os.path.basename(next((a for a in sys.argv[1:] if a.endswith(".py")), "")) in AWAY:
+    import farm
+    how = [a for a in sys.argv[1:] if a not in ("--farm", "--shape", "--python")]
+    sys.exit(farm.command(os.path.relpath(how[0], farm.ROOT), how[1:], "--python" not in sys.argv[1:3], each=how[0].endswith("inside_out.py")))
+if "--here" in sys.argv[2:] and os.path.basename(next((a for a in sys.argv[1:] if a.endswith(".py")), "")) in AWAY:
+    sys.argv.remove("--here")
 
 import msvcrt  # noqa: E402
 

@@ -71,6 +71,9 @@ window and door openings have closed edges. In the build script, before the expo
 `python tools/run_blender.py tools/inside_out.py <room.glb>` measures it: less than 1% may show its back. Run Blender's `recalc_face_normals` only on closed
 bodies. It guesses on open sheets, and double-sided materials hide a wrong guess.
 
+**Nothing flickers, from the first build.** Whatever lies on a surface says so: `with layers.on(bm, wall):` or `layers.lay(sign, on=wall)`, and `layers.step()` where a helper
+takes a distance. `tools/layers.py` knows how far is enough for the size of the model. `interior_kit.py` checks each part as it is made and names both parts and the line that made it.
+
 **Every lamp that a room visibly has shines.** Each is a standard glTF light (`KHR_lights_punctual`) named `Lamp_<area>_<nn>`, at most about 40 lit at once in a room, with long
 rows summed up. It shines along its -Z, in candela, with a range in meters. `tools/room_lamps.py` makes them from the glowing parts of the model and says how.
 The node's `extras` hold what glTF has no place for:

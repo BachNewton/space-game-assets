@@ -767,5 +767,9 @@ def collar(mesh, body, d, W, base, B, k):
     mesh.add(make, np.concatenate(ww), np.concatenate(FF), np.concatenate(UU))
 
 
+# farm below: *.npz *.json
 if __name__ == "__main__":
+    if "--farm" in sys.argv:
+        import farm
+        sys.exit(farm.command("tools/sew.py", [a for a in sys.argv[1:] if a != "--farm"], False))
     main(sys.argv[1], sys.argv[2], "pattern" in sys.argv[3:])

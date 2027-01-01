@@ -615,7 +615,7 @@ def work_there(files, to, more, *how):
                         return "the model changed here in the meantime"
         jobs = [dict(script="tools/lod.py", args=["--there", "--more", more, *how, rel(f)], files={rel(f): f, **(made(f) if there else {})}, cost=triangles(f) + 20000,
                      out={**made(f), **({} if only_holes else {"downloads/lod/report.json": os.path.join(tmp, f"{i}.json"), pictures + picture(f): os.path.join(to or OUT, "pictures", picture(f))})}) for i, f in enumerate(files)]
-        bad = {files[i]: [what] for i, what in farm.run("lighter", jobs, wrong).items()}
+        bad = {files[i]: [what] for i, what in farm.run("lighter", jobs, wrong, long=len(jobs) > 12).items()}
         for i, f in enumerate(files):
             if f not in bad and only_holes:
                 much = {k: read_note(beside(f, k, to), "holes") for k in MOST}

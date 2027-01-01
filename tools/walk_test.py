@@ -12,6 +12,8 @@ Lifts and ladders join the decks at their markers <name>_Stop_<deck>. A room wit
     ports        where the plan gives a port a gangway, a crouching person (1.3 m tall) gets through it to the collar, pulled in and extended
 Ends with exit code 1 if anything is wrong.
 """
+# farm below: *.glb
+# farm also: floor-plans/*.json
 import json
 import math
 import os

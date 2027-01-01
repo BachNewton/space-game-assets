@@ -5,7 +5,7 @@
     python tools/docking.py --pairs                                 hull against hull: every ship at every station, or the ones named
     python tools/docking.py --meet --ship new.glb                   hull against hull: that ship with every other ship and with its twin
 
-Put long runs through the queue: python tools/run_blender.py --python tools/docking.py ...
+More than 4 models are compared on GitHub's runners (farm.py): --farm does that for any, --here for none.
 The docking space is one round shape around the line through a port. A station leaves it free in front of a collar in each berth, also while its own ship lies in the
 others. A ship fits into it behind one of its collars, reached out 6 m. So whatever passes alone also fits with everything else that passes.
 KNOWN names the old models that don't pass, and why. Any other failure stops the test, and so does a name on that list that passes: take it off.
@@ -40,7 +40,7 @@ CELL, GAPS, REACH, TURNS = .75, (0, 3, 6, 10, 20, 40, 80), 6, 24
 ENVELOPE = ((0, 20), (5, 75), (10, 90), (400, 90))                     # meters behind the two faces that meet, and the radius that is free or filled there
 OLD = "built before the docking space, waits to be built anew"
 KNOWN = {**dict.fromkeys("""finders_wharf open_door fair_exchange ample_provision returning_place near_shelter common_hearth common_harbor open_stacks central_registry
-                         long_proof the_threshold quiet_address common_resolve""".split(), OLD),
+                         long_proof the_threshold quiet_address""".split(), OLD),
          "foregone_conclusion": "its collars lie 7 m deep between parts of the hull", "standing_order": "its free collars sit at one end of a 190 m hull",
          "unanimous": "2 km long, and its collars lie deep between its parts"}
 ESCAPE = 2.2                                                           # the collars themselves, and the tunnel between them, may touch
@@ -245,6 +245,8 @@ if __name__ == "__main__":
     asked = {"--ship": [], "--station": [], "--full": [], "--pairs": [], "--meet": []}
     key, given = None, set()
     for a in sys.argv[1:]:
+        if a in ("--farm", "--here"):
+            continue
         key = a if a in asked else key
         given.add(key)
         if a not in asked:
@@ -263,8 +265,12 @@ if __name__ == "__main__":
             if alone and not homes[s]:
                 sys.exit(f"{s}: name the ship that lies in its berths with --full")
         others = find(HOME, True) if "--meet" in given else []
+        models = dict.fromkeys(ships + stations + others + [h for h in homes.values() if h])
+        import farm
+        if not farm.there() and "--here" not in sys.argv and ("--farm" in sys.argv or len(models) > 4):
+            sys.exit(farm.command("tools/docking.py", [a for a in sys.argv[1:] if a != "--farm"], False, also=models))
         kept = {p: os.path.join(tmp, f"{i}.npz") for i, p in enumerate(dict.fromkeys(ships + stations + others + [h for h in homes.values() if h]))}
-        with ProcessPoolExecutor(3) as pool:
+        with ProcessPoolExecutor(4 if farm.there() else 3) as pool:
             list(pool.map(sample, kept.items()))
             if alone:
                 jobs = [(p, p in ships, homes.get(p), kept) for p in stations + ships]

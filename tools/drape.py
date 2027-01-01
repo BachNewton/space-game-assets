@@ -6,6 +6,7 @@ The cloth starts as it was cut, the body moves into each pose of garment_poses.j
 <folder>/<piece>_hung.npz: where every point lies in each pose. sew.py turns that into the shape of the clothes
 and into shapes for the joints. quality, stretch, shear, bend, loose and self can be given as name=value, for other cloth.
 """
+# farm below: *.npz *.json
 import os
 import struct
 import sys
