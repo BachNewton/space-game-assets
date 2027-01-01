@@ -22,6 +22,7 @@ from mathutils import Matrix, Vector
 from mathutils.geometry import delaunay_2d_cdt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get("ROOMS_OUT", HERE)
 sys.path.insert(0, HERE)
 OFFICERS = os.path.join(HERE, "crew")
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
@@ -467,16 +468,18 @@ class Skin:
                 at = lambda o: [self.fn(*p) + self.normal(*p) * o for p in outline]
                 loft(bm, [at(a), at(b)], mat, cap=False)
 
-    def trim(self, bm, name, mat, w=.05, h=.03, seg=12):
-        """A rounded frame around an outline."""
+    def trim(self, bm, name, mat, w=.05, h=.03, seg=12, out=0):
+        """A rounded frame around an outline. out: how far its middle lies outside it, so that the frame of a door leaves the whole width free."""
         for n, outline, _ in self.areas:
             if n == name:
                 pts = [(self.fn(*p), self.normal(*p)) for p in outline]
+                middle = sum((p for p, _ in pts), Vector()) / len(pts)
                 loops = []
                 for i, (p, nn) in enumerate(pts):
                     t = (pts[(i + 1) % len(pts)][0] - pts[i - 1][0]).normalized()
                     o = t.cross(nn)
-                    loops.append([p + o * (w * math.cos(2 * math.pi * k / seg)) + nn * (h * math.sin(2 * math.pi * k / seg)) for k in range(seg)])
+                    side = out if o.dot(p - middle) > 0 else -out
+                    loops.append([p + o * (side + w * math.cos(2 * math.pi * k / seg)) + nn * (h * math.sin(2 * math.pi * k / seg)) for k in range(seg)])
                 loft(bm, loops, mat, ring=True)
 
 
@@ -1365,7 +1368,7 @@ def bulkhead(y, sign, doors, joints, name):
     w.emit(b, pick=["Room", "Dado"])
     for i in range(1, len(doors) + 1):
         w.jamb(b, f"Door{i}", BRONZE, 0, .34)
-        w.trim(b, f"Door{i}", BRONZE, .05, .035, 12)
+        w.trim(b, f"Door{i}", BRONZE, .05, .035, 12, out=.048)
     return b
 
 
@@ -2976,7 +2979,7 @@ lamps.add("Emergency", [p for p in glow("SafetyGear", "Emergency light") if p.mi
 lamps.add("Emergency", on_ends, 2 * 22, toward=(0, 1, -.1), **battery)
 lamps.report()
 bpy.context.view_layer.update()
-export(root, os.path.join(HERE, "common_resolve_engine_room.glb"))
+export(root, os.path.join(OUT, "common_resolve_engine_room.glb"))
 
 # ================================================================ pictures
 scene.world = bpy.data.worlds.new("Studio")
@@ -2994,7 +2997,7 @@ scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.denoiser = 32 if 
 scene.cycles.max_bounces, scene.render.use_persistent_data = 6, True
 scene.cycles.transparent_max_bounces = 32        # light passes every layer of hair
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "common_resolve_engine_room.blend"))
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "common_resolve_engine_room.blend"))
 
 
 LAMP_OF = lambda area: [ob for ob, _ in lamps.made if ob.name.startswith(f"Lamp_{area}_")]     # noqa: E731

@@ -34,11 +34,17 @@ def smooth(pts, per=6, closed=True):
 
 
 class Sheet(cp.Sheet):
+    WORDS = ("to of on in at no up by", "air day low rib arm leg eye one two", "calm rest dose food skin bone care pain last next", "blood heart pulse sleep water brain lungs fever clear",
+             "breath normal stable saline muscle health steady", "patient warning healing samples comfort routine")
+    UNITS = ("ml", "mg", "kg", "hz", "pa")
+    TITLES = {0: "heart and breath", 1: "look in on", 2: "whole patient", 3: "the bay", 4: "body layers", 5: "samples", 6: "care today", 9: "guest comfort", 11: "heart and breath", 12: "helping arms", 13: "brain activity"}
+
     def __init__(self):
         cp.np_, self.Image, self.rng = np, Image, np.random.default_rng(21)
         sheet = Image.new("RGB", SHEET)
         self.w, self.s = W, 1300
         for k, (x, y, w, h) in RECTS.items():
+            self.page = k
             self.im = Image.new("RGB", (round(self.w * self.s), self.s), BACK)
             self.d = ImageDraw.Draw(self.im)
             getattr(self, f"p{k}")()
@@ -357,7 +363,7 @@ class Sheet(cp.Sheet):
             self.arc(x, y, .017, c=c, w=.002)
         for k in range(11):
             y = .165 + k * .072
-            self.write(.86, y - .012, 3, .018, ICE)
+            self.write(.86, y - .012, self.figure(3), .018, ICE)
             self.traces(y, .026, GOLD if k in (3, 7) else SKY if k % 2 else ICE, 50 + k, .94, 1.62, .0022, 1.8)
 
 

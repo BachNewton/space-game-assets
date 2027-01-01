@@ -22,7 +22,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Player characters: a choice of faces, bodies, hair and clothes, so that two players on one ship look different | Partly: the people's kits |
 | Shuttlecraft cockpits that hold up in first person, with working controls | Missing; cabins are simple |
 | Bridge, medical bay, engine room | At the new standard on the Common Resolve; the other 12 ships are to follow |
-| Briefing room | Ready on the Common Resolve; missing on the other 12 ships |
+| Briefing room, security room | Ready on the Common Resolve; missing on the other 12 ships |
 | The other rooms, hallways and lifts (`interior-standard.md`) | Planned |
 | Walkable space stations, eleven rooms each (`interior-standard.md`) | Planned, *Open Door* first. Stations have bays on the outside today, not yet measured against the cargo bay rule |
 | Airlocks and handholds on the outside of stations | On *Quiet Address* (airlocks only) and *Returning Place*; missing on the other 11 |
@@ -30,7 +30,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Star systems and capitals from orbit | Ready; worlds need sharper detail in low orbit |
 | City quarters, wild places, systems that are nobody's home, points of interest (`universe-guide.md` 20 to 24), each with a landing spot and flight path for a shuttlecraft | Planned |
 | People of all ages, and crowds (`universe-guide.md` 25) | Planned |
-| Star backdrop: 48,505 stars with real positions, and a picture of the galaxy's band (`shared/sky/`) | Ready; untested in a game engine |
+| Star backdrop: 48,505 invented stars, each with its own place in space, and a picture of the galaxy's band (`shared/sky/`) | Ready; untested in a game engine |
 | Nebulae to fly into, as 3D clouds: four kinds (`shared/nebulae/volumes/`) | Ready; untested in a game engine, and without a place on the star map |
 | Mining: 13 raw materials in the ground and in asteroids, whole and broken, a hand drill, a ship's mining beam and its collector | Described in the catalog; models being made |
 | Trade: 39 goods with their crates and containers, 14 kinds of money, shop counters and price boards | Described in the catalog; models being made |

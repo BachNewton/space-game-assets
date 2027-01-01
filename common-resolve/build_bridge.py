@@ -23,6 +23,7 @@ from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get("ROOMS_OUT", HERE)
 sys.path.insert(0, HERE)
 OFFICERS = os.path.join(HERE, "crew")
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
@@ -467,16 +468,18 @@ class Skin:
                 at = lambda o: [self.fn(*p) + self.normal(*p) * o for p in outline]
                 loft(bm, [at(a), at(b)], mat, cap=False)
 
-    def trim(self, bm, name, mat, w=.05, h=.03, seg=12):
-        """A rounded frame around an outline."""
+    def trim(self, bm, name, mat, w=.05, h=.03, seg=12, out=0):
+        """A rounded frame around an outline. out: how far its middle lies outside it, so that the frame of a door leaves the whole width free."""
         for n, outline, _ in self.areas:
             if n == name:
                 pts = [(self.fn(*p), self.normal(*p)) for p in outline]
+                middle = sum((p for p, _ in pts), Vector()) / len(pts)
                 loops = []
                 for i, (p, nn) in enumerate(pts):
                     t = (pts[(i + 1) % len(pts)][0] - pts[i - 1][0]).normalized()
                     o = t.cross(nn)
-                    loops.append([p + o * (w * math.cos(2 * math.pi * k / seg)) + nn * (h * math.sin(2 * math.pi * k / seg)) for k in range(seg)])
+                    side = out if o.dot(p - middle) > 0 else -out
+                    loops.append([p + o * (side + w * math.cos(2 * math.pi * k / seg)) + nn * (h * math.sin(2 * math.pi * k / seg)) for k in range(seg)])
                 loft(bm, loops, mat, ring=True)
 
 
@@ -1053,7 +1056,7 @@ for w in PANES:
     room.jamb(bm, w, SHADE, 0, SKIN)
     room.trim(bm, w, DARK, .028, .03, 12)
 room.jamb(bm, "Door", BRONZE, 0, .30)
-room.trim(bm, "Door", BRONZE, .05, .035, 14)
+room.trim(bm, "Door", BRONZE, .05, .035, 14, out=.048)
 ends = [wall(1.0, v) for v in room.vs[:-1]]      # ceiling, rising to a calm oval over the middle
 centre = Vector((0, .55, 0))
 
@@ -1721,7 +1724,7 @@ lamps.report()
 
 # ================================================================ checks
 bpy.context.view_layer.update()
-export(root, os.path.join(HERE, "common_resolve_bridge.glb"))
+export(root, os.path.join(OUT, "common_resolve_bridge.glb"))
 
 CROWN = [(1.06, -2.0), (1.02, -.4), (1.0, .10), (.99, .28), (.86, 3.34), (.835, 3.62), (.76, 3.95), (.62, 4.13), (.30, 4.24), (.02, 4.25)]     # share of the outline, height
 CROWN_X, CROWN_BOW, CROWN_AFT = 7.95, 7.1, 20.0
@@ -1774,7 +1777,7 @@ scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.denoiser = 24 if 
 scene.cycles.max_bounces, scene.render.use_persistent_data = 6, True
 scene.cycles.transparent_max_bounces = 32               # light passes every layer of hair
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "common_resolve_bridge.blend"))
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "common_resolve_bridge.blend"))
 
 
 crew = {}

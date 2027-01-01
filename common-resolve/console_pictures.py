@@ -2,7 +2,7 @@
 
 Ordinary Python with Pillow; build_bridge.py runs it when the sheet is missing or older than this file. Pictures are drawn 2.1 wide
 and 1 high, the shape of a console screen; number 0, the plot table's chart, is square. RECTS says where each one lies.
-Writing is the ship's own script: `GLYPHS`, invented for this ship and not readable. Sapphire and ice, with gold for what needs a look.
+Writing is real words and figures in the human alphabet, ui/fonts/scripts/human.ttf, as on goods, crates and the game's own screens. Sapphire and ice, with gold for what needs a look.
 """
 import math
 import os
@@ -13,13 +13,19 @@ CELLS = [(c, r) for r in range(5) for c in range(4) if not (c < 2 and r < 2)]
 RECTS = {0: (0, 0, 2 * CW, 2 * CH), **{k + 1: (c * CW, r * CH, CW, CH) for k, (c, r) in enumerate(CELLS)}}      # x, y, width, height in px
 ICE, SKY, MID, DEEP, GOLD, BACK = (206, 232, 255), (74, 156, 255), (38, 92, 176), (16, 40, 84), (255, 184, 92), (5, 10, 21)
 PANEL = (9, 20, 42)
-# strokes on a grid 2 wide and 4 high, built from the emblem's arc-over-a-line
-GLYPHS = ["04 00 20", "00 20 24 04", "00 04 24 M12 22", "10 14 M02 22", "00 24 M20 11", "04 02 11 22 24", "00 20 22 02 04", "00 04 M20 24 M02 22", "20 00 04 24",
-          "00 22 04", "04 00 22 20 24", "10 12 04 M12 24", "00 20 M10 14", "20 02 24", "00 02 22 M20 24", "04 24 M02 11 22", "00 04 24 20", "20 24 M00 02 22",
-          "00 20 24 M12 04", "10 14 24", "00 02 20 M02 24", "04 13 24 M10 12"]
+FONT, CAP = os.path.join(HERE, "..", "ui", "fonts", "scripts", "human.ttf"), .70      # CAP: how high its signs are, as a part of the font's size
+STEP = .78                                       # from one sign to the next, as a part of their height: their foot lines just don't touch
+FONTS = {}
 
 
 class Sheet:
+    WORDS = ("to of on in at no up by", "air ion arc run low set bay fed aft sum", "hull deck flow heat coil mass rate load fore port feed lock", "power level field range drift phase ready spare cargo course",
+             "shield stable sensor supply normal signal steady", "reserve primary channel section station current cooling heading")
+    TITLES = {1: "ship systems", 2: "sensor traces", 3: "power by section", 4: "space around us", 5: "drive cells", 6: "carrier wave", 7: "world survey", 8: "spectrum", 9: "attitude and speed", 10: "system course",
+              12: "range to contact", 13: "docking guide", 16: "shields"}
+    UNITS = ("km", "kg", "kn", "mw", "kv", "pa", "hz")
+    page = None
+
     def __init__(self):
         import numpy as np
         from PIL import Image, ImageDraw, ImageFilter
@@ -29,7 +35,7 @@ class Sheet:
         self.rng = np.random.default_rng(3)
         sheet = Image.new("RGB", (SIZE, SIZE))
         for k, (x, y, w, h) in RECTS.items():
-            self.w = 1.0 if k == 0 else W
+            self.page, self.w = k, 1.0 if k == 0 else W
             self.s = 3200 if k == 0 else 1300
             self.im = Image.new("RGB", (round(self.w * self.s), self.s), BACK)
             self.d = ImageDraw.Draw(self.im)
@@ -60,35 +66,51 @@ class Sheet:
         if edge:
             self.line(list(pts) + [pts[0]], edge, w)
 
-    def write(self, x, y, n, h=.022, c=MID, right=False):
-        """One word of n signs, h high."""
-        step = h * .72
+    def write(self, x, y, text, h=.022, c=MID, right=False):
+        """One word, h high: a text, or the number of signs for any word of that length."""
+        if not isinstance(text, str):
+            known = [w for row in self.WORDS for w in row.split() if len(w) == text]
+            text = known[int(self.rng.integers(len(known)))] if known else self.figure(text)
+        step, font = h * STEP, self.font(h)
         if right:
-            x -= n * step
-        for _ in range(n):
-            for part in GLYPHS[int(self.rng.integers(len(GLYPHS)))].split("M"):
-                p = [(x + int(a[0]) * h * .24, y + int(a[1]) * h / 4) for a in part.split()]
-                self.line(p, c, max(h * .11, .0016))
+            x -= len(text) * step
+        for sign in text:
+            self.d.text(((x + step / 2) * self.s, (y + h) * self.s), sign, font=font, fill=c, anchor="ms")
             x += step
         return x
 
+    def font(self, h):
+        from PIL import ImageFont
+        size = max(4, round(h * self.s / CAP))
+        if size not in FONTS:
+            FONTS[size] = ImageFont.truetype(FONT, size)
+        return FONTS[size]
+
+    def figure(self, n):
+        """A number of n digits."""
+        return "".join(str(int(self.rng.integers(1 if k == 0 else 0, 10))) for k in range(n))
+
     def words(self, x, y, w, rows=1, c=MID, h=.018, gap=None):
-        """Lines of writing, w wide."""
+        """Lines of writing, w wide. rows: how many, or a text for one line."""
+        if isinstance(rows, str):
+            for word in rows.split():
+                x = self.write(x, y, word, h, c) + h * .5
+            return
         for k in range(rows):
             at, end = x, x + w * (1 if k < rows - 1 or rows == 1 else self.rng.uniform(.4, .9))
-            while end - at > h * 1.4:
-                n = min(int(self.rng.integers(2, 8)), int((end - at) / (h * .72)))
+            while end - at > h * 1.6:
+                n = min(int(self.rng.integers(2, 8)), int((end - at) / (h * STEP)))
                 at = self.write(at, y + k * (gap or h * 1.75), n, h, c) + h * .5
 
     def number(self, x, y, h=.03, c=ICE):
-        """A reading: large signs with a small unit behind them."""
-        self.write(self.write(x, y, 3, h, c) + h * .2, y + h * .45, 2, h * .55, MID)
+        """A reading: large figures with a small unit behind them."""
+        self.write(self.write(x, y, self.figure(3), h, c) + h * .2, y + h * .45, self.UNITS[int(self.rng.integers(len(self.UNITS)))], h * .55, MID)
 
     def frame(self, side=True):
         """Title, a scale along the foot and the column of readings that every working screen shares."""
         self.arc(.055, .060, .020, 180, 360, GOLD, .006)
         self.line([(.030, .070), (.080, .070)], GOLD, .006)
-        self.words(.105, .035, .46, c=ICE, h=.032)
+        self.words(.105, .035, .46, self.TITLES.get(self.page, 1), ICE, .032)
         self.words(self.w - .42, .043, .39, h=.020)
         self.line([(.03, .092), (self.w - .03, .092)], MID, .0025)
         for k in range(61):

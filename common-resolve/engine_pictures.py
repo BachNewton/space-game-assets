@@ -26,6 +26,9 @@ LABELS = {k: (X0 + x, Y0 + y, w, h) for k, (x, y, w, h) in LABELS.items()}
 
 
 class Engine(cp.Sheet):
+    TITLES = {0: "the whole core", 1: "core flow", 2: "coil load", 3: "shield plates", 4: "coolant", 5: "drive cells", 6: "power supply", 7: "core heat", 8: "sensor traces", 9: "power by section",
+              11: "range to contact", 14: "core level"}
+
     def __init__(self):
         from PIL import Image, ImageDraw, ImageFilter
         cp.np_ = np
@@ -33,7 +36,7 @@ class Engine(cp.Sheet):
         self.rng = np.random.default_rng(17)
         sheet = Image.new("RGB", (SIZE, SIZE))
         for k, (x, y, w, h) in RECTS.items():
-            self.w, self.s = W, 2000 if k == 0 else 1300
+            self.page, self.w, self.s = k, W, 2000 if k == 0 else 1300
             self.im = Image.new("RGB", (round(self.w * self.s), self.s), BACK)
             self.d = ImageDraw.Draw(self.im)
             getattr(self, f"e{k}")()
@@ -89,7 +92,7 @@ class Engine(cp.Sheet):
             self.words(1.62, .135 + j * .059, .13, c=ICE, h=.015)
             self.rect(1.77, .138 + j * .059, .21, .013, DEEP, r=.006)
             self.rect(1.77, .138 + j * .059, .21 * f, .013, GOLD if j == 5 else SKY, r=.006)
-            self.write(2.05, .135 + j * .059, 3, .017, GOLD if j == 5 else ICE, right=True)
+            self.write(2.05, .135 + j * .059, self.figure(3), .017, GOLD if j == 5 else ICE, right=True)
         for k in range(4):
             x0 = .04 + k * .512
             self.rect(x0, .72, .49, .205, PANEL, MID, t=.0018)
@@ -117,7 +120,7 @@ class Engine(cp.Sheet):
             for j in range(7):
                 self.arc(x0, y0, .24 + j * .018, t0 + 2, t0 + 28, c if j < f * 7 else DEEP, .012)
             q = math.radians(t0 + 15)
-            self.write(x0 + .395 * math.cos(q) - .022, y0 + .395 * math.sin(q) - .010, 3, .020, GOLD if f > .92 else ICE)
+            self.write(x0 + .395 * math.cos(q) - .022, y0 + .395 * math.sin(q) - .010, self.figure(3), .020, GOLD if f > .92 else ICE)
         for r in (.19, .372):
             self.arc(x0, y0, r, c=ICE, w=.0022)
         for k in range(6):                       # the strakes
@@ -192,7 +195,7 @@ class Engine(cp.Sheet):
             self.words(.965, y, .20, c=ICE, h=.016)
             for j in range(20):
                 self.rect(1.19 + j * .0155, y + .004, .011, .034, (GOLD if k == 4 else SKY) if j < f * 20 else DEEP, r=.002)
-            self.write(1.595, y + .010, 3, .020, ICE, right=True)
+            self.write(1.595, y + .010, self.figure(3), .020, ICE, right=True)
 
     def e7(self):                                # heat along the core
         self.frame()
@@ -237,8 +240,8 @@ class Engine(cp.Sheet):
     def e14(self):                               # hand meters and small panels: one reading and its trace
         self.frame(False)
         self.words(.06, .14, .9, c=ICE, h=.05)
-        self.write(.06, .25, 5, .22, ICE)
-        self.write(1.02, .36, 3, .10, SKY)
+        self.write(.06, .25, self.figure(5), .22, ICE)
+        self.write(1.02, .36, "mw", .10, SKY)
         self.grid(.06, .54, 2.04, .90, .06)
         self.traces(.72, .14, SKY, 81, .06, 2.04, .009, .4)
         self.traces(.74, .08, GOLD, 82, .06, 2.04, .006, .3)
@@ -296,7 +299,7 @@ class Engine(cp.Sheet):
         self.rect(.03, .05, 1.94, .90, None, INK, .05, .016)
         self.arc(.24, .36, .13, 180, 360, INK, .04)
         self.line([(.08, .42), (.40, .42)], INK, .04)
-        self.write(.52, .16, 7, .26, INK)
+        self.write(.52, .17, "coolant", .24, INK)
         self.words(.52, .52, 1.36, 2, INK, .075, .13)
         for k in range(46):
             if self.rng.uniform() > .4:
@@ -307,7 +310,7 @@ class Engine(cp.Sheet):
             y = .04 + k * .023
             self.line([(.0, y), (.075 if k % 10 == 0 else .05 if k % 5 == 0 else .03, y)], ICE, .003)
             if k % 10 == 0:
-                self.write(.085, y - .014, 2, .030, ICE)
+                self.write(.085, y - .014, str(90 - k * 2), .030, ICE)
 
     def sign(self, c):
         self.rect(.04, .04, .92, .92, c, None, .12)
@@ -350,14 +353,14 @@ class Engine(cp.Sheet):
         for a in range(150, 391, 8):
             q = math.radians(a)
             self.line([(.5 + .33 * math.cos(q), .5 + .33 * math.sin(q)), (.5 + .38 * math.cos(q), .5 + .38 * math.sin(q))], PAPER, .008)
-        self.write(.12, .70, 4, .05, ICE)
-        self.write(.74, .70, 4, .05, (240, 150, 130))
+        self.write(.17, .68, "open", .05, ICE)
+        self.write(.68, .68, "shut", .05, (240, 150, 130))
 
     def l_frame(self, k):
         self.rect(.04, .08, 2.38, .84, None, ICE, .10, .03)
         self.arc(.34, .56, .20, 180, 360, GOLD, .06)
         self.line([(.10, .66), (.58, .66)], GOLD, .06)
-        self.write(.80, .26, 4, .48, ICE)
+        self.write(.80, .26, "core", .48, ICE)
 
     def l_tag(self, k):
         c = (INK, (20, 66, 130), RED, INK)[k % 4]

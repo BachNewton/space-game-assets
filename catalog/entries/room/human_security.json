@@ -1,0 +1,11 @@
+{
+ "id": "human_security",
+ "kind": "room",
+ "culture": "human",
+ "name": "Human security room",
+ "state": "ready",
+ "short": "Two cells, the weapons lockers and a watch desk in one room.",
+ "long": "Whoever is held here is searched, written down and told their rights, in that order. The list on the wall says what they may ask for. The watch desk faces the cells, so that nobody in them is ever out of sight or alone.",
+ "model": "common-resolve/common_resolve_security.glb",
+ "values": {"place": "human_ship", "room": "security"}
+}

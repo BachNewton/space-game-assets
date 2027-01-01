@@ -29,8 +29,9 @@ sys.path[:0] = [HERE, TOOLS]
 SHEET = (4096, 4096)
 SIGNS = ["Bridge", "Briefing", "Medical bay", "Science lab", "Airlock", "Lift", "Ladder", "Commons", "Engine room", "Hangar", "Crew quarters", "Officer quarters", "Transporter", "Security",
          "Docking port", "Supply port", "Main street", "Arrivals deck", "Commons deck", "Home deck", "Supply port deck", "Engine floor", "Spine", "Forward", "Aft", "Breathing masks",
-         "Drinking water", "Arrivals", "Fuel", "Cargo", "Cargo 2", "Airlock 2"]
+         "Drinking water", "Arrivals", "IN USE", "Cargo", "Cargo 2", "Airlock 2"]
 RECTS = {name: (k % 4 * 1024, k // 4 * 192, 1024, 192) for k, name in enumerate(SIGNS)}
+RECTS["IN USE"] = (*RECTS["IN USE"][:2], 307, 192)
 RECTS.update(WATCH=(0, 1536, 2048, 816), STATUS=(2048, 1536, 1024, 816), Lift_01=(3072, 1536, 512, 816), Lift_02=(3584, 1536, 512, 816), MEMORIAL=(0, 2352, 2048, 1024), PLAQUE=(2048, 2352, 1024, 816),
              DRILL=(3072, 2352, 1024, 816), GLYPHS=(2048, 3168, 2048, 128), PADS=(0, 3376, 1024, 720), TARGET=(1024, 3376, 1024, 720), GUESTS=(2048, 3376, 1024, 720), KEYS=(3072, 3376, 1024, 720))
 GLYPHS = "0123456789DF-BP "
@@ -92,7 +93,7 @@ def draw_sheet(path):
                 for a in (-1, 0, 1):
                     p.poly([(x + (.34 * a + .17 * math.sin(q)) * r, y + (-.15 + .05 * abs(a) - .46 * math.cos(q)) * r) for q in np.linspace(0, math.tau, 30)], c)
                 L([(-.34, .2), (0, .66), (.34, .2)], .8), L([(0, .2), (0, .7)], .8)
-        elif n in ("Engine room", "Engine floor", "Fuel"):
+        elif n in ("Engine room", "Engine floor"):
             p.arc(x, y, .60 * r, c=c, w=t)
             for a in range(0, 360, 60):
                 L([(.16 * math.cos(math.radians(a)), .16 * math.sin(math.radians(a))), (.56 * math.cos(math.radians(a + 22)), .56 * math.sin(math.radians(a + 22)))], .9)
@@ -123,6 +124,8 @@ def draw_sheet(path):
             L([(-.64, .34), (.64, .34)], 1.3)
 
     for k, n in enumerate(SIGNS):
+        if n == "IN USE":                        # a plate of its own, below
+            continue
         p = Pen(1024, 192, 40 + k, (10, 24, 48))
         warm = n in ("Breathing masks", "Lift", "Ladder")
         p.dot(.52, .5, .36, cp.GOLD if warm else cp.SKY)
@@ -147,6 +150,12 @@ def draw_sheet(path):
             p.text(.09, yy + .045, d["name"], .040)
             p.words(.092, yy + .078, .36, h=.022)
         p.put(name)
+
+    p = Pen(307, 192, 10)                        # outside a room where somebody may be talking: only whether it is free
+    for i, n in enumerate(("Free", "In use")):
+        p.rect(.06, .07 + i * .45, p.w - .12, .41, cp.PANEL, cp.MID)
+        p.text(p.w / 2, .275 + i * .45, n, .24, anchor="mm")
+    p.put("IN USE")
 
     p = Pen(2048, 816, 31)                       # the watch board: who has the duty, and what the ship is doing
     p.text(.05, .07, "Watch", .070)
@@ -1389,7 +1398,7 @@ def leaf(w, h, s, kind):
     if key in LEAVES:
         return LEAVES[key]
     b, k = bmesh.new(), w / 2 + .010
-    body = {"street": PALE, "home": PEARL, "pressure": PEARL}[kind]
+    body = PALE if kind == "street" else PEARL    # "private" is a home's door without a window
     t = .040
     box(b, (s * (k / 2 + .004), 0, h / 2 + .006), (k - .008, t, h + .010), body)
     soften(b, .005, 3)
@@ -1407,7 +1416,8 @@ def leaf(w, h, s, kind):
                 for y in (.34, 1.02, 1.78):
                     fastener(b, m @ T3(x * .86, y, .0046), .007)
         else:
-            framed(b, flat_at(m @ T3(-.10 if w < 1.5 else -.16, 1.06)), .20 if w < 1.5 else .32, .62, r=.05, rim=.016, high=.0062, fill=TINT, bend=1)
+            if kind != "private":
+                framed(b, flat_at(m @ T3(-.10 if w < 1.5 else -.16, 1.06)), .20 if w < 1.5 else .32, .62, r=.05, rim=.016, high=.0062, fill=TINT, bend=1)
             if kind == "street":
                 for y in (.38, .42, .46):
                     rounded(b, m @ T3(0, y, .0010), (k - .09, .020, .003), BLUE, .001, 1)
@@ -1544,6 +1554,19 @@ def sign(bm, m, name, w=.56):
     h = w * 192 / 1024
     rounded(bm, m @ T3(0, 0, .008), (w + .030, h + .030, .016), SHADE, .007)
     framed(bm, flat_at(m @ T3(-w / 2, -h / 2, .016)), w, h, name, r=.010, rim=.007, high=.005, bend=1, mat=BRONZE)
+
+
+def in_use(bm, name, m, parent, w=.24):
+    """Says only whether a room is free. The lit frame `name` stands around "Free", and a game moves it down by row_m when the room is in use."""
+    h = w * 192 / 307
+    rounded(bm, m @ T3(0, 0, .008), (w + .030, h + .030, .016), SHADE, .007)
+    framed(bm, flat_at(m @ T3(-w / 2, -h / 2, .016)), w, h, "IN USE", r=.010, rim=.007, high=.005, bend=1, mat=BRONZE)
+    u, v = w - .12 * h, .41 * h
+    b = bmesh.new()
+    loft(b, [ring_of(flat_at(T3(0, 0, 0)), -u / 2, u / 2, -v / 2, v / 2, g, l, .008, m=1) for g, l in ((.004, .0), (.004, .003), (.000, .003), (.000, .0))], LIT, cap=False)
+    ob = finish(b, name, parent)
+    ob.matrix_basis = m @ T3(0, h / 2 - .275 * h, .0175)
+    ob["row_m"], ob["states"] = round(.45 * h, 5), ["free", "in use"]
 
 
 def flag(bm, m, name, w=.56):
@@ -1894,6 +1917,7 @@ def lift(name, outline, decks, rest, H=2.6, parent=None, hall_x=None):
     side = T3(-s * .20, s * (c - .05), 0) @ RZ(0 if s > 0 else 180)          # and to the right of whoever steps in and turns round
     b = bmesh.new()
     deck_list(b, name + "_Here_02", side @ facing((0, 0, 1.45), -Y), name, decks, rest, .34, car)
+    battery(b, T3(0, -s * (c - .05), 0) @ RZ(180 if s > 0 else 0) @ facing((0, 0, .56), -Y))
     finish(b, name + "_Car_Panel", car)
     for t, n in ((1, "Up"), (-1, "Down")):       # which way it is about to push
         b = bmesh.new()

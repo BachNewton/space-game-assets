@@ -4,6 +4,7 @@ Run through the queue:  python ..\\tools\\run_blender.py build_medical_bay.py [d
 
 Six ward beds and one in the closed care room serve 310 people, with a wide low bed for visitors of other shapes, a treatment
 bed under a travelling scanner, and a chair for a friend beside every ward bed.
+The counselor's room, with its own door on the cross street, is part of this model: build_counsel.py, nodes Counsel_*.
 Origin on the floor in the middle of the room, forward along -Y, metres. Ship position: see SHIP_AT below.
 What the surfaces are made of comes from tools/materials.py, and what the screens show from medical_pictures.py.
 Writes common_resolve_medical_bay.blend, common_resolve_medical_bay.glb and renders 64 and 65.
@@ -21,9 +22,13 @@ from mathutils import Matrix, Vector
 from mathutils.geometry import delaunay_2d_cdt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get("ROOMS_OUT", HERE)
 sys.path.insert(0, HERE)
 OFFICERS = os.path.join(HERE, "crew")
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+import build_counsel as counsel                  # the counselor's room beside the bay is part of this model. It is built first, in a scene of its own
+for name_ in [n_ for n_, m_ in sys.modules.items() if m_ is not counsel and n_ != "__main__" and os.path.dirname(os.path.abspath(getattr(m_, "__file__", None) or "-")) in (HERE, os.path.abspath(os.path.join(HERE, "..", "tools")))]:
+    del sys.modules[name_]                       # the tools start afresh, without the materials of that scene
 import materials
 import duty_kit
 import room_lamps
@@ -468,16 +473,18 @@ class Skin:
                 at = lambda o: [self.fn(*p) + self.normal(*p) * o for p in outline]
                 loft(bm, [at(a), at(b)], mat, cap=False)
 
-    def trim(self, bm, name, mat, w=.05, h=.03, seg=12):
-        """A rounded frame around an outline."""
+    def trim(self, bm, name, mat, w=.05, h=.03, seg=12, out=0):
+        """A rounded frame around an outline. out: how far its middle lies outside it, so that the frame of a door leaves the whole width free."""
         for n, outline, _ in self.areas:
             if n == name:
                 pts = [(self.fn(*p), self.normal(*p)) for p in outline]
+                middle = sum((p for p, _ in pts), Vector()) / len(pts)
                 loops = []
                 for i, (p, nn) in enumerate(pts):
                     t = (pts[(i + 1) % len(pts)][0] - pts[i - 1][0]).normalized()
                     o = t.cross(nn)
-                    loops.append([p + o * (w * math.cos(2 * math.pi * k / seg)) + nn * (h * math.sin(2 * math.pi * k / seg)) for k in range(seg)])
+                    side = out if o.dot(p - middle) > 0 else -out
+                    loops.append([p + o * (side + w * math.cos(2 * math.pi * k / seg)) + nn * (h * math.sin(2 * math.pi * k / seg)) for k in range(seg)])
                 loft(bm, loops, mat, ring=True)
 
 
@@ -1235,7 +1242,7 @@ room.solve()
 bm = bmesh.new()
 room.emit(bm)
 room.jamb(bm, "Door", BRONZE, 0, .30)
-room.trim(bm, "Door", BRONZE, .05, .035, 14)
+room.trim(bm, "Door", BRONZE, .05, .035, 14, out=.048)
 ends = [wall(1.0, v) for v in room.vs[:-1]]      # ceiling, rising to a calm oval over the middle
 centre = Vector((0, 0, 0))
 
@@ -2447,7 +2454,7 @@ for v in RIBS:                                   # the wall panels hang on faste
 for x, y in ((A, -.42), (-A, 2.20), (1.60, -B), (A, 2.60)):       # battery lamps low on the wall
     duty_kit.battery_lamp(bm, on_wall(.70, near(x, y), .46, .060, .002))
 for s in (1, -1):                                # and a handle beside the way out
-    m = wall_frame(u_at(1.30), near(s * 1.02, B), 0)
+    m = wall_frame(u_at(1.30), near(s * 1.035, B), 0)
     duty_kit.grab(bm, [m @ Vector(q) for q in ((0, -.26, .002), (0, -.25, .060), (0, .25, .060), (0, .26, .002))], .015)
 finish(bm, "WallFittings")
 
@@ -2531,7 +2538,8 @@ for s in (1, -1):
 lamps.add("Emergency", glow("WallFittings", mat="Emergency light"), 120, **battery)
 lamps.report()
 bpy.context.view_layer.update()
-export(root, os.path.join(HERE, "common_resolve_medical_bay.glb"))
+counsel.add_to(root, SHIP_AT)
+export(root, os.path.join(OUT, "common_resolve_medical_bay.glb"))
 
 # ================================================================ pictures
 studio()
@@ -2546,7 +2554,7 @@ scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.denoiser = 24 if 
 scene.cycles.max_bounces, scene.render.use_persistent_data = 6, True
 scene.cycles.transparent_max_bounces = 32               # light passes every layer of hair
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "common_resolve_medical_bay.blend"))
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "common_resolve_medical_bay.blend"))
 crew = {}
 if "norender" not in ARGS:                       # one officer, at one place in each picture
     crew["desk"] = officer("plum", MK + Vector((0, .36, 0)), 180, "Console", 3)

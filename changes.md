@@ -8,6 +8,8 @@ For engineers who already load these assets. The notes of release v3 come from t
   The stand-in corridors are gone as well, because the ship gets real hallways: `Corridor` (`Corridors` in the engine room), `Lamp_Corridor_01` and `Lamp_Corridor_02`. `Ship_Origin` moved in all
   three, so place them by that marker. Doors slide about 5.5 cm further.
 - **New room**: `common_resolve_briefing`, next to the bridge, with the clip `Hologram_Off`.
+- **New room**: `common_resolve_security`, with two cells, lockers and a watch desk. Whoever is searched stands at `Stand_05`, and whoever writes it down uses `Interact_04`.
+  The engine room has new lamps at its desk, `Lamp_Desk_01` to `_03`, on `DeskLight`.
 - **The three officers** have 48 body movements. `Hand_L` and `Hand_R` sit inside the closed fist. `Talk` begins and ends in the pose of `Idle`.
 - **Weapons, scanners and tools**: `Grip_Main` and `Grip_Off` follow one rule (`universe-guide.md`, section 10). Put an item under `Hand_R` so that its `Grip_Main` lies exactly on it.
   15 items changed. The Brannoc crew's hand markers still point the old way.
@@ -27,5 +29,5 @@ For engineers who already load these assets. The notes of release v3 come from t
 ## Coming next, not in the repo yet
 
 - **Common Resolve**: a new hull with petals of armor that open and close, a shield to match, and sections that break away. Node names and places change.
-- **More rooms for it**: security, officer quarters, crew quarters, transporter room, hallways and lifts. The places in `Ship_Origin` belong to the new hull.
+- **More rooms for it**: officer quarters, crew quarters, transporter room, hallways and lifts. The places in `Ship_Origin` belong to the new hull.
 - **File names**: eleven ships and places get new names, among them `good_errand` (First Duty), `day_trip` (Landfall) and `slow_and_certain` (Long Haul).
