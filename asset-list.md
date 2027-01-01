@@ -62,7 +62,8 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 |---|---|
 | The same names, clips and markers on everything of one kind | Ready |
 | Collision shapes | On 276 of 737 files; check which of the rest need one |
-| Lighter versions for a distance | Capitals and a few others; missing on ships, people and rooms |
+| Lighter versions for a distance (`universe-guide.md`, section 1) | Only asteroids, capitals and *Unanimous* have them, in three older arrangements. Missing on all other ships, stations, people, satellites, debris and worlds |
+| A tool that makes lighter versions and compares them with the full model | Missing; to be made with the new Common Resolve |
 | Where people can walk, sit, take cover and appear | Partly: markers exist in rooms |
 | Shaders: worlds, stars, nebulae, shields, holograms, glass | Partly: a recipe for worlds |
 | Lamps in every room, with color, strength and size | Missing |

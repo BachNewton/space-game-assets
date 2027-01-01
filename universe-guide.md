@@ -35,11 +35,29 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 
 - **Made for a modern, dedicated graphics card.** The players are serious gamers, and the picture comes first. Spend triangles, parts, materials and
   texture wherever a player can see the difference, and nowhere else. The triangle and file sizes in this guide are starting points, not limits:
-  go over one when the result looks better for it, and say so. Only a measurement in a game is a reason to hold back. Big things and crowds still get lighter versions for a distance.
+  go over one when the result looks better for it, and say so. Only a measurement in a game is a reason to hold back.
 - Three sizes of detail, about 60% calm hull, 30% medium structure, 10% small detail. No area is evenly busy.
 - A designed shape with a clear idea. A pile of boxes reads as unfinished.
 - Hull paint: metallic 0.2 to 0.4, roughness 0.35 to 0.55. Bare metal: metallic 0.9 or more, roughness 0.25 to 0.4.
 - Colors: about 70% main hull tone, 20% second tone, 10% accent.
+
+**Lighter versions for a distance (LOD)**
+- Anything that appears in numbers, or can be seen from far away, comes with lighter versions made by us: starships, shuttlecraft, stations, civilian
+  ships, torpedoes, satellites, asteroids, debris, people, animals, plants, buildings, cities and worlds. Rooms and what stays inside them need none.
+- The full model is `<name>.glb`. The lighter ones are files beside it, `<name>_LOD1.glb` and so on, with the same origin, axes and scale:
+
+  | Version | Triangles, against the full model | Show it when the thing fills less than | For |
+  |---|---|---|---|
+  | `LOD1` | about a quarter | 30% of the screen's height | Everything above |
+  | `LOD2` | about 3%, one or two materials, small textures | 8% | Everything above |
+  | `LOD3` | a few flat pictures of it from around | 2% | Crowds, trees, city buildings |
+
+- The switch can't be seen at those sizes: the same outline, colors and brightness, and the same lit windows and engine glow. Detail that is lost in shape goes
+  into the normal map. What gives a thing its character goes last.
+- People and animals keep the same skeleton in `LOD1` and `LOD2`, so that the full model's clips play on them. Fingers and face may stop moving in `LOD2`.
+- Moving parts that change the outline, such as petals, wings and berths, still move in `LOD1`. Markers and collision are only in the full model.
+- Worlds get smaller pictures instead of fewer triangles.
+- Compare each version with the full model side by side at the size where it takes over, before calling the asset done.
 
 **Shape and gravity**
 - A starship is not an airplane, a boat or a car. Nothing pushes against it in space, so it needs no wings, fins, pointed nose or smooth
