@@ -110,23 +110,29 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 
 ## 2. What makes you different
 
+A ship's shape follows from its people: how they live, what they fear, what they are proud of, how they fight and how they make gravity. Work it
+out from the crew profile and the tables here, and be able to give the reason in a sentence. A shape chosen only because it looks good is the wrong one.
+
 Stay inside your row. Your signature light, hull tones and shape idea belong to you. If your work drifts toward
 another row, change yours. The purpose column is a suggestion: choose another if it fits your culture better, and
 say so in your report.
 
 | Ship | Culture | Shape idea | Hull tones and accent | Signature light | Length | Suggested purpose |
 |---|---|---|---|---|---|---|
-| Common Resolve | United human future | Broad chisel-nosed hull dividing into two arms around its drive | Pearl grey, deep blue, bronze | Sapphire blue | 240 m | Exploration, able to defend |
-| Open Horizon | Concord of Harbors | Three swept hulls joined by a glowing truss deck | Warm white, tan, marigold | Amber | 120 m | Exploration and sharing |
+| Common Resolve | United human future | A sphere of homes at the heart, behind six armor petals that open to greet and close to protect; fuel and drive kept far behind the families | Pearl grey, deep blue, bronze | Sapphire blue | 240 m | Exploration, able to defend |
+| Open Horizon | Concord of Harbors | Three equal blunt hulls moored side by side round one shared garden, like boats rafted together at anchor; each can cast off and fly alone | Warm white, tan, marigold | Amber | 120 m | Exploration and sharing |
 | Still Reckoning | Quiet Order | Tall upright blades around one slit of light | Charcoal, warm grey, pale gold | Ivory | 140 m tall | Science and proof |
-| Unspoken Answer | Veiled Assembly | Sealed, sharp, asymmetrical facets that open | Black-violet, plum, dull silver | Rose-magenta | 100 m | Intelligence |
-| Oathkeeper's Anvil | Hearth-Oath Clans | Low, wide, forward-leaning armored mass | Black iron, oxblood, brass | Ember orange-red | 110 m | Combat |
-| Borrowed Fortune | Loose Tide | Lopsided keel with one oversized drive | Faded turquoise, coral, mustard | Cyan | 65 m | Smuggling and free trade |
-| Compound Interest | Ledger Houses | Grand octagonal trading hall with a clear bow and stern | Burgundy, brass, cream | Rich gold | 130 m | Trade |
+| Unspoken Answer | Veiled Assembly | A closed seed of uneven plates, blank from every side, that opens along its seams onto fine, lit work inside | Black-violet, plum, dull silver | Rose-magenta | 100 m | Intelligence |
+| Oathkeeper's Anvil | Hearth-Oath Clans | One great forged ram, the same from every side, with twelve hearth-blocks ringed in its shelter; the strongest part always goes first | Black iron, oxblood, brass | Ember orange-red | 110 m | Combat |
+| Borrowed Fortune | Loose Tide | Parts of other ships lashed to one oversized drive, with the cargo swung out on a long cable as the counterweight | Faded turquoise, coral, mustard | Cyan | 65 m | Smuggling and free trade |
+| Compound Interest | Ledger Houses | An octagonal trading hall with a show front on all eight sides, the vault at its center and the families living around the vault | Burgundy, brass, cream | Rich gold | 130 m | Trade |
 | Long Winter | Rimewatch | Staggered bundle of hexagonal prisms | Frost white, slate, coral red | Coral-pink | 115 m | Rescue and border watch |
 | Standing Order | Directorate | Huge regular gate on a long slab | Concrete grey, olive, hazard ochre | Sodium yellow-green | 150 m | Control and occupation |
-| Lamp Unbroken | The Kindled | Overlapping protective bands around a lit core | Terracotta, indigo, linen, gold seams | Candle orange with an indigo edge | 90 m | Refuge and carrying people home |
+| Lamp Unbroken | The Kindled | Two mended halves in overlapping protective bands, swinging on one tether, with the lit core where they meet | Terracotta, indigo, linen, gold seams | Candle orange with an indigo edge | 90 m | Refuge and carrying people home |
 | Second Memory | Palimpsest College | Two broad ribbon hulls spiralling around a spine | Moss green, cream, aged copper | Lilac | 125 m | Knowledge and diplomacy |
+
+The Provident Mandate's *Foregone Conclusion* is a twelve-sided closed pod, built in twelve equal segments to the founders' drawing, one for each of a
+Kesh twelve. The front segments open to let the assault out.
 
 **Beauty or function**
 
