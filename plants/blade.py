@@ -1,7 +1,7 @@
 """Paints the sheet of a kind without wood: seven blades and a strip of stalks.  python blade.py <kind>
 
 Cells, from the upper left: 0 and 1 grown, 2 old with a dry tip, 3 yellowing, then 4 young, 5 dead, 6 what the kind has of its own (`own`), 7 stalks in four upright strips: fresh, old, dead, own.
-Each blade fills its cell in width and height, its foot down, its upper side to the viewer. Gives textures/<kind>_leaf_color.png, _normal.jpg, _orm.jpg, and <kind>_leaf.json with the width of each blade at 33 heights.
+Each blade fills its cell in width and height, its foot down, its upper side to the viewer. A kind with flowers lists its own cells in `cells`; petal.py paints its petals. Gives textures/<kind>_leaf_color.png, _normal.jpg, _orm.jpg, and <kind>_leaf.json with the width of each blade at 33 heights.
 """
 import json
 import os
@@ -15,7 +15,7 @@ from paint import HERE, cells, fbm, mix, normal, perlin, save, srgb, step
 
 W, H, S = 512, 1024, 2
 EDGE = .012                                                            # empty border of a cell
-LIFE = [dict(age=.45), dict(age=.6, torn=1, spots=.25), dict(age=.85, tip=1, spots=.5), dict(age=.9, yellow=1, tip=.5, spots=.5), dict(age=.05), dict(dead=1, torn=.6), dict(own=1), None]
+LIFE = [dict(age=.45), dict(age=.6, torn=1, spots=.15), dict(age=.85, tip=1, spots=.2), dict(age=.9, yellow=1, tip=.5, spots=.3), dict(age=.05), dict(dead=1, torn=3), dict(own=1), None]
 
 
 def outline(k, c):
@@ -91,12 +91,18 @@ def blade(k, q, seed):
         brown = np.float32(k.get("dry_color", (.155, .096, .046))) * (1 + .45 * big + .35 * small + .30 * grain - .25 * groove)[..., None]
         C, R = mix(C, brown, .96 * dry), R * (1 - dry) + .82 * dry
         height = height + dry * deep * (2.5 * small + .5 * grain + .6 * groove)
-    if q.get("torn"):
-        a, _, g = cells(un, vn, 3, 9, seed + 31)
-        nick = (.16 + .9 * q["torn"] * np.maximum(0, g - .72) - a - .22 * small - .10 * grain) * .05 * (g > .72)     # bites at the edge
-        bite = np.where(np.abs(u) > wide * .60, -nick, 1)
-        edge = np.minimum(edge, np.where(g > .72, bite, 1))
-        C = mix(C, (.12, .075, .03), .9 * step(.008, .001, np.abs(edge)) * (g > .72) * (e < .97))
+    if q.get("dead"):                                                  # dry edges crumble
+        edge = edge - .012 * np.clip(.3 + small + grain, 0, 1)
+    for a, where in ((1, .46), (0, .70), (1, .30))[:q.get("torn", 0)]:       # a tear runs in from the edge between two veins
+        if kk["run"] == "along":
+            slit = np.abs(f - (round(n * where) + .5)) * wide * kk["wide"] / 2 / n - .012 * (t - .68) / .32 * (1 + .3 * small)
+            there = (side == a) & (t > .68)
+        else:
+            slit = np.abs(f - .5 * a - (round(n * where) + .5)) / n * .8 - .016 * (e - .38) / .62 * (1 + .4 * small)
+            there = (side == a) & (e > .38)
+        slit = np.where(there, slit, 1)
+        edge = np.minimum(edge, slit)
+        C = mix(C, (.15, .105, .04), .85 * step(.006, .0, slit))
     C = C * (1 - .25 * step(.006, .0, edge))[..., None]                # the rim is a little darker and turns down
     height = height - deep * 2 * step(.010, 0, edge)
     alpha = np.clip(edge / (1.2 / h) + .5, 0, 1)
@@ -124,11 +130,14 @@ def stalks(k, seed):
 
 
 def sheet(kind):
+    import petal
     k = kinds.KINDS[kind]
+    global W, H
+    W, H = k.get("px", (W, H))
     C, A, N, O = (np.zeros((2 * H, 4 * W) + s, np.float32) for s in ((3,), (), (3,), (3,)))
     wide, seed = [], k.get("paint_seed", 300)
-    for i, q in enumerate(LIFE[:7]):
-        c, a, h, r, o, kk = blade(k, q, seed + 60 * i)
+    for i, q in enumerate(k.get("cells", LIFE)[:7]):
+        c, a, h, r, o, kk = (getattr(petal, q["paint"]) if "paint" in q else blade)(k, q, seed + 60 * i)
         at = np.s_[(i // 4) * H:(i // 4 + 1) * H, (i % 4) * W:(i % 4 + 1) * W]
         ins = tuple(distance_transform_edt(a < .9, return_distances=False, return_indices=True))
         px = (kk["size"] / H, kk["size"] * kk["wide"] / W)
@@ -151,4 +160,5 @@ def sheet(kind):
 
 
 if __name__ == "__main__":
-    sheet(sys.argv[1])
+    import blade
+    blade.sheet(sys.argv[1])                                           # as the module that petal.py knows

@@ -19,6 +19,8 @@ from paint import HERE
 
 UP = np.array((0, 0, 1.0))
 SOIL = .004
+POT = .010, .0135                                                     # the rim of a pot is this much wider than its soil, and stands this far above it
+FRONT, RIM = .19, .05                                                  # a planter's front stands this far before the plant, and its rim this far above the soil
 
 
 def turn(v, axis, a):
@@ -38,6 +40,7 @@ class Herb:
         sheet = json.load(open(os.path.join(HERE, "textures", s.q["kind"] + "_leaf.json")))
         s.edge, s.wide, s.w = sheet["edge"], np.array(sheet["wide"]), Wood()
         s.size, s.wall, s.free = s.q.get("scale", 1.0), s.q.get("wall", 9), s.q.get("free", (-9, 9))
+        s.boxed = s.k["form"] == "clump" and not s.q.get("pot")
         getattr(s, s.k["form"])()
 
     # ------------------------------------------------------------ parts
@@ -48,19 +51,26 @@ class Herb:
             g = give * (1 + tip * i / n) / n
             d = unit(d - UP * g * (1 - .5 * max(0, -d[2])))
             q = p + d * h
-            if s.soil(q) and q[2] < SOIL + .004 and p[2] > -.01:                                     # it comes to lie on the soil
-                d = unit(np.array((d[0], d[1], max(d[2], (SOIL + .004 - p[2]) / h))) + 1e-6)
+            low = s.low(q[0], q[1]) + .004
+            if q[2] < low and p[2] > -.01:                             # it comes to lie on the soil, or on the rim of its pot
+                d = unit(np.array((d[0], d[1], max(d[2], (low - p[2]) / h))) + 1e-6)
                 q = p + d * h
             if q[1] > s.wall - .012:
                 d = unit(np.array((d[0] * 1.2, min(0, (s.wall - .012 - p[1]) / h), d[2])) + 1e-6)
+                q = p + d * h
+            if s.boxed and q[1] < .012 - FRONT and q[2] < RIM:         # the front of the planter holds it back
+                d = unit(np.array((d[0] * 1.2, max(0, (.012 - FRONT - p[1]) / h), d[2])) + 1e-6)
                 q = p + d * h
             p = q
             P.append(p), D.append(d)
         return np.array(P), np.array(D)
 
-    def soil(s, p):
-        pot = s.q.get("pot")
-        return s.ground and (p[0] ** 2 + p[1] ** 2 < pot * pot if pot else p[1] > -.20)
+    def low(s, x, y):
+        """How low a part may hang here: on the soil, over the rim of a pot, and free beyond it."""
+        pot, far = s.q.get("pot"), np.hypot(x, y)
+        if not s.ground:
+            return np.full(np.shape(x), -9.)
+        return np.full(np.shape(x), SOIL) if not pot else np.where(far < pot * .94, SOIL, np.where(far < pot + POT[0], POT[1], -9))
 
     def tube(s, P, r0, r1, strip, tint, far, sides=5, flutter=(0, .15)):
         D = norm(np.gradient(P, axis=0))
@@ -86,10 +96,10 @@ class Herb:
         n = V.shape[0] * V.shape[1]
         V = V.reshape(-1, 3).copy()
         if s.ground:
-            pot = s.q.get("pot")
-            over = V[:, 0] ** 2 + V[:, 1] ** 2 < pot * pot if pot else V[:, 1] > -.20
-            low = np.where(over & (V[:, 2] > -.03), SOIL, -.12 if pot else -9)
+            low = np.maximum(np.where(V[:, 2] > -.03, s.low(V[:, 0], V[:, 1]), -9), -.12 if s.q.get("pot") else -9)
             V[:, 2] = np.where(V[:, 2] < low, low + .15 * (V[:, 2] - low).clip(-.01, 0), V[:, 2])
+            if s.boxed:
+                V[:, 1] = np.where(V[:, 2] < RIM, np.maximum(V[:, 1], .004 - FRONT), V[:, 1])
         V[:, 1] = np.minimum(V[:, 1], s.wall - .004)
         V[:, 0] = np.clip(V[:, 0], *s.free)
         W = np.broadcast_to(W[:, None] if W.ndim == 2 else W, (*U.shape[:2], 4)).reshape(-1, 4).copy()
@@ -98,17 +108,26 @@ class Herb:
 
     ground, tall = True, .6
 
-    def blade(s, p, d, roll, size, cell, give, cup, twist, ripple, tint, far, phase, tip=1.5, wide=1.0):
-        """A leaf from its foot p on, in direction d, its upper side to the light as far as it can turn."""
+    def blade(s, p, d, roll, size, cell, give, cup, twist, ripple, tint, far, phase, tip=1.5, wide=1.0, face=None, crease=None):
+        """A leaf from its foot p on, in direction d, its upper side to the light as far as it can turn, or to `face`. crease: (where, how far) it has been bent over."""
         k, rows = s.k, s.k["rows"]
         notch = 0 if cell == 6 else k.get("notch", 0)
         p = p - d * notch * size
         t = np.linspace(0, 1, rows + 1) ** .92
         P, D = s.bend(p, d, size, rows, give, tip)
-        flat = np.cross(UP, d)
+        if crease:
+            i, a = int(crease[0] * rows), crease[1]
+            ax = unit(np.cross(UP, D[i]) + 1e-6)
+            for q in range(i, rows + 1):                               # two steps long: a fold, and not a cut
+                b = a * min(1, (q - i + 1) / 2)
+                D[q] = turn(D[q], ax, b)
+                if q > i:
+                    P[q] = P[q - 1] + D[q] * size / rows
+        flat = np.cross(UP, d) if face is None else np.cross(face, d)
         side = unit(flat) if flat @ flat > 1e-4 else unit(np.cross((0, 1, 0.1), d))
         ext = np.stack([np.interp(t, np.linspace(0, 1, 33), s.wide[cell][:, j]) for j in (0, 1)], 1)
-        cols = np.array((-1, -.5, 0, .5, 1.0))
+        cols = np.array((-1, -.5, 0, .5, 1.0) if rows > 3 else (-1, 0, 1.0))
+        m = len(cols)
         half = (k["own"]["wide"] if cell == 6 and "own" in k and "wide" in k["own"] else k["wide"]) * size / 2 * wide
         V, N, U = [], [], []
         old = side
@@ -123,12 +142,12 @@ class Herb:
             c = cup * (1 - .35 * t[i])
             lift = np.abs(x) * np.sin(c * (.6 + .4 * np.abs(cols))) + ripple * size * np.sin(2 * math.pi * (t[i] * 2.3 + phase + .31 * (cols > 0))) * cols ** 2 * min(1, 4 * t[i] * (1.2 - t[i]))
             V.append(P[i] + sd * (x * np.cos(c * (.6 + .4 * np.abs(cols))))[:, None] + n * lift[:, None])
-            U.append(np.stack([(cell % 4 + .5 + u / 2 * 1.0) / 4, np.full(5, (cell // 4 + 1 - (s.edge + t[i] * (1 - 2 * s.edge))) / 2)], 1))
+            U.append(np.stack([(cell % 4 + .5 + u / 2 * 1.0) / 4, np.full(m, (cell // 4 + 1 - (s.edge + t[i] * (1 - 2 * s.edge))) / 2)], 1))
         V, U = np.array(V), np.array(U)
         du, dv = np.gradient(V, axis=1), np.gradient(V, axis=0)
         N = norm(np.cross(du, dv))
-        i = (np.arange(rows)[:, None] * 5 + np.arange(4)).reshape(-1)
-        F = np.concatenate([np.stack([i, i + 1, i + 6], 1), np.stack([i, i + 6, i + 5], 1)])
+        i = (np.arange(rows)[:, None] * m + np.arange(m - 1)).reshape(-1)
+        F = np.concatenate([np.stack([i, i + 1, i + m + 1], 1), np.stack([i, i + m + 1, i + m], 1)])
         s.add(V, N, U, tint, far + np.stack([0 * t, .03 * t, 0 * t, .15 + .85 * t], 1), F)
         return P, D
 
@@ -169,14 +188,18 @@ class Herb:
         up = np.cross(d, side)
         roll = max(-.9, min(.9, .55 * math.atan2(-(s.light @ side), max(.15, s.light @ up)))) + .18 * rolls[0]
         cup = k["cup"] * (1 + .25 * rolls[1]) * (1 + .7 * min(1, slack)) + (.55 * r.random() if dead else 0)
-        if flower:
-            cup, roll = .75, .2 * rolls[0]
+        fold = (.35 + .35 * (phase * 31 % 1), math.radians(35 + 50 * (phase * 57 % 1))) if phase * 7.3 % 1 < .09 and .1 < age and not flower else None
+        face = None
+        if flower:                                                     # the white leaf stands behind its spike, which looks to the light
+            cup, roll = .60, .2 * rolls[0]
+            face = unit(s.light * (1, 1, 0) + .30 * rolls[1] * np.array((1., 0, 0)))
+            stem_, d = d, unit(d - .30 * face)
         Q, E = s.blade(P[-1], d, roll, size, cell, (give[1] if not flower else .25) * (1 + .6 * k["slack"] * slack * (.5 if flower else 1)), cup, .25 * rolls[2] + (1.6 * r.normal() if dead else .5 * slack * rolls[3]),
-                       k["ripple"] * (1 + 1.4 * slack), tint, W0 + np.array((0, 0, 0, .15)), phase)
+                       k["ripple"] * (1 + 1.4 * slack), tint, W0 + np.array((0, 0, 0, .15)), phase, face=face, crease=fold)
         if flower:                                                     # the spike that carries its tiny flowers
-            e = unit(E[1] * .9 + np.cross(E[1], side) * .30)
-            L = .48 * size
-            C = np.array([Q[0] + e * L * x for x in np.linspace(0, 1, 8)])
+            e, L = unit(stem_ + .16 * face), .44 * size
+            s.tube(np.array([P[-1] + e * .05 * size * x for x in (0, .5, 1)]), r0 * .62, r0 * .7, brown, np.ones(3), W0)      # on a short stalk of its own
+            C = np.array([P[-1] + e * (.045 * size + L * x) for x in np.linspace(0, 1, 8)])
             s.tube(C, .0050 * s.size ** .5, .0032 * s.size ** .5, 3 if not dead else 2, np.ones(3), W0 + np.array((0, 0, 0, .15)), 9)
             s.tube(C[-1] + e * np.array([0, .0015, .0026])[:, None] * 1., .0032 * s.size ** .5, .0004, 3 if not dead else 2, np.ones(3), W0 + np.array((0, 0, 0, .15)), 9)
         return P, Q
@@ -186,7 +209,7 @@ class Herb:
         k, rng, n = s.k, s.rng, s.q["leaves"]
         s.tall = s.size * (k["stalk"] + k["size"])
         face = math.atan2(s.light[1], s.light[0])
-        full = n + s.q.get("flowers", 0)
+        full = n + (s.q.get("flowers", 0) if "own" in k else 0)
         for i in range(full):
             flower = i >= n
             age = (i + .5) / n if not flower else .3 + .5 * (i - n) / max(1, full - n)
@@ -200,7 +223,7 @@ class Herb:
             else:
                 p = out * k["crown"][0] * (.25 + .75 * age ** .5) * s.size
             p[1] = min(p[1], s.wall - .02)
-            p[2] = -.008
+            p[2] = k.get("heart", -.008) * (1 - .6 * age)
             lean = math.radians(k["hold"][0] + (k["hold"][1] - k["hold"][0]) * age ** 1.2 + 5 * rng.normal())
             if out[1] > .2 and s.wall < 1:                             # what leans to the wall has less room
                 lean *= np.clip(s.wall / (.30 * s.size), .25, 1)
@@ -280,14 +303,16 @@ class Herb:
 
 
 def write(kind, path):
-    g, k = Glb(), kinds.KINDS[kind]
+    g, k, form = Glb(), kinds.KINDS[kind], Herb
+    if "cells" in k:
+        from flower import Flower as form
     g.j["materials"] = [leaf_material(g, kind)]
     g.j["extensionsUsed"] = ["KHR_materials_specular", "KHR_materials_diffuse_transmission"]
     nodes = g.j["nodes"]
     nodes.append(dict(name=kind.title(), children=[]))
     for x, shape in enumerate(s for s, q in kinds.SHAPES.items() if q["kind"] == kind):
         for y, state in enumerate(kinds.STATES):
-            a = clean(*Herb(shape, state).w.all())
+            a = clean(*form(shape, state).w.all())
             name = f"{shape}_{state}"
             nodes[0]["children"].append(len(nodes))
             nodes.append(dict(name=name, translation=[round(x * 1.2, 2), 0, round(y * 1.2, 2)], children=[len(nodes) + 1], extras=dict(kind=kind, state=state, wind="COLOR_1: r stem, g branch, b time offset, a leaf")))

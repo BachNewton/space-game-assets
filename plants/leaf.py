@@ -15,9 +15,9 @@ from paint import HERE, cells, fbm, mix, normal, perlin, save, srgb, step
 
 W, H, S = 512, 1024, 2                                                 # size of a cell, and how much finer it is worked out
 STEM, TIP = .085, .985                                                 # where the blade begins and ends in its cell
-# what each is: age 0 just opened to 1 late in its life; holes, brown edge, spots: 0 to 1; yellow
-LEAVES = [dict(age=.45), dict(age=.55, wide=.92, lean=.09), dict(age=.65, spots=.3, lean=-.10), dict(age=.75, wide=1.03, holes=.18, lean=.03),
-          dict(age=.08, wide=.90, lean=.04), dict(age=.60, holes=1, spots=.5), dict(age=.90, edge=1, spots=.8), dict(age=1, yellow=1, spots=.6, edge=.4)]
+# what each is: age 0 just opened to 1 late in its life; brown edge, spots: 0 to 1; torn, yellow
+LEAVES = [dict(age=.45), dict(age=.55, wide=.92, lean=.09), dict(age=.65, spots=.3, lean=-.10), dict(age=.75, wide=1.03, lean=.03),
+          dict(age=.08, wide=.90, lean=.04), dict(age=.60, torn=1, spots=.3), dict(age=.90, edge=1, spots=.8), dict(age=1, yellow=1, spots=.6, edge=.4)]
 
 
 def one(k, q, seed):
@@ -77,7 +77,7 @@ def one(k, q, seed):
     stalk = stem > blade
     C[stalk] = np.array((.16, .15, .05)) * (1 + .2 * perlin(x / w, y / h, 30, 9, seed)[stalk][:, None])
     R = .57 + .10 * (1 - dome) + .07 * fbm(x / w, y / h, 6, 12, 3, seed + 19) - .06 * mid + .05 * third
-    # --- a life: spots, a dry edge, holes that something ate
+    # --- a life: spots, a dry edge, a tear
     if q.get("spots"):
         a, _, g = cells(x / w, y / h, 11, 22, seed + 21)
         s = step(.30, .16, a + .15 * perlin(x / w, y / h, 30, 60, seed + 23)) * (g < .22 * q["spots"])
@@ -88,14 +88,10 @@ def one(k, q, seed):
         s = step(.05, -.05, (1 - e) * .5 + .10 * fbm(x / w, y / h, 4, 8, 4, seed + 25) * 1.6 - .07 * q["edge"] - .12 * step(.7, 1, t)) * (t > .05)
         C, R = mix(C, (.145, .078, .032), .92 * s), R + .22 * s
         height = height + .0004 * s * perlin(x / w, y / h, 16, 32, seed + 27)
-    if q.get("holes"):
-        a, _, g = cells(x / w, y / h, 6, 12, seed + 29)
-        a = a + .28 * fbm(x / w, y / h, 12, 24, 3, seed + 31)
-        size = .17 + .23 * g / (.30 * q["holes"])
-        chosen = (g < .30 * q["holes"]) & (mid < .1)
-        hole = np.where(chosen, (a - size) * .5 * H / H / 6, 1.)
-        C = mix(C, (.13, .075, .03), .9 * step(.012, .003, hole))
-        sd = np.minimum(sd, hole)
+    if q.get("torn"):
+        slit = np.where((side > 0) & (e > .34), np.abs(f - round(n * .48) - .5) / n * .8 - .020 * (e - .34) / .66, 1.)
+        C = mix(C, (.15, .105, .04), .85 * step(.006, .0, slit))
+        sd = np.minimum(sd, slit)
     alpha = np.clip(sd / (1.2 / h) + .5, 0, 1)
     occ = 1 - .30 * second * (1 - e * .5) - .22 * third * .6 - .30 * mid
     small = lambda z: z.reshape(H, S, W, S, *z.shape[2:]).mean((1, 3))     # noqa: E731

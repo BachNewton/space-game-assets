@@ -2,10 +2,10 @@
 
 _LOD1: four leaves of five, a little larger, each a flat card of two triangles; branches down to 4 mm thick.
 _LOD2: fewer and larger leaves without a cut-out edge, one triangle each, which cover as much as all leaves did; stem and limbs.
-_LOD3: pictures of the tree from three sides on crossed cards, and one from above.
+_LOD3: as _LOD2 with a tenth of the leaves left, and colored by its points alone: one draw call and no pictures.
 Nodes have the names of the full model. No collision.
 
-Measured at the size where each takes over (30, 8 and 2% of a screen of 1440 lines) from four sides (the flat version from eight), as an engine with antialiasing shows it, with the smaller copies of the pictures that it would choose:
+Measured at the size where each takes over (30, 8 and 2% of a screen of 1440 lines) from eight sides, as an engine with antialiasing shows it, with the smaller copies of the pictures that it would choose:
   covered: pixels that the tree covers; outline: how much of both outlines is shared; gaps: share of the crown inside its outline where more of the background shows than of the tree.
 """
 import math
@@ -14,7 +14,7 @@ import sys
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import distance_transform_edt, gaussian_filter
+from scipy.ndimage import gaussian_filter
 
 import kinds
 import mesh
@@ -22,12 +22,12 @@ from bark import COLUMNS, GUTTER
 from mesh import Glb, Wood, clean, foot_radius, frames, leaf_material, norm, simplify
 from paint import HERE
 
-SIDES_OF = {1: ((.03, 10), (.012, 6), (.005, 4), (0, 3)), 2: ((.03, 6), (.012, 4), (0, 3))}
-THIN = {1: .0021, 2: .0085}                                            # branches that start thinner than this are left out
-LOOSE_ = {1: .006, 2: .025}
+SIDES_OF = {1: ((.03, 10), (.012, 6), (.005, 4), (0, 3)), 2: ((.03, 6), (.012, 4), (0, 3)), 3: ((.03, 4), (0, 3))}
+THIN = {1: .0021, 2: .0085, 3: .013}                                            # branches that start thinner than this are left out
+LOOSE_ = {1: .006, 2: .025, 3: .06}
 SHADE = {1: 1., 2: .90, 3: .80}                                       # fewer and larger leaves shade each other less than all of them did: this stands for it
 SCREEN = {1: .30, 2: .08, 3: .02}
-AROUND = {1: (20, 110, 200, 290), 2: (20, 110, 200, 290), 3: tuple(range(10, 360, 45))}
+AROUND = tuple(range(10, 360, 45))
 
 
 def tex(name):
@@ -77,7 +77,7 @@ def leaves(L, level, rng, fit=1.):
     """Fewer leaves, each larger, so that together they cover what all of them did."""
     V, N, U, C, W = (a.reshape(-1, 11, a.shape[1]) for a in L[:5])
     n = len(V)
-    share = {1: .80, 2: .235}[level]
+    share = {1: .80, 2: .235, 3: .05}[level]
     i = np.sort(rng.permutation(n)[:round(n * share)])
     foot, tip, mid = V[i, 0], V[i, 10], V[i, 5]
     Y = tip - foot
@@ -180,48 +180,14 @@ def compare(full, light):
     return light.sum() / full.sum(), (a & b).sum() / (a | b).sum(), (full[a] < .5).mean(), (light[b] < .5).mean()
 
 
-# ---------------------------------------------------------------- the flat version
-CELL = 128
-CARDS = (0, 60, 120)
-
-
-def pictures(parts, high):
-    """The tree from three sides and from above: color and cover, four points to a point of the sheet."""
-    return [view(parts, a or 0, CELL * 4 / (high * 1.1), high, 2, a is None) for a in (*CARDS, None)]
-
-
-def flat(shots, high, thin):
-    """The cards, and the pictures on them. thin: how much of what the tree covers each card keeps."""
-    size = high * 1.1
-    sheet = np.zeros((2 * CELL, 2 * CELL, 4), np.float32)
-    V, N, U, F = [], [], [], []
-    for i, (a, (k, c)) in enumerate(zip((*CARDS, None), shots)):
-        n = CELL * 4
-        k, c = k[:n, :n], c[:n, :n]
-        big = c.reshape(CELL, 4, CELL, 4).mean((1, 3))
-        color = (k * c[..., None]).reshape(CELL, 4, CELL, 4, 3).mean((1, 3)) / np.maximum(big, 1e-3)[..., None]
-        want = big.sum() * thin * (.6 if a is None else 1)             # the cut at one half keeps as many points as the tree covers
-        edge = np.sort(big.reshape(-1))[::-1][min(CELL * CELL - 1, int(want))]
-        alpha = np.clip(.5 + (big - edge) * 1.6, 0, 1) * (big > .02)
-        near = distance_transform_edt(big < .05, return_indices=True)[1]
-        color = color[near[0], near[1]]                                # no dark edge when the picture is made smaller
-        x0, y0 = i % 2 * CELL, i // 2 * CELL
-        sheet[y0:y0 + CELL, x0:x0 + CELL] = np.dstack([color, alpha])
-        h = size / 2
-        if a is None:
-            z = high * .68
-            P = np.array([(-h, -h, z), (h, -h, z), (h, h, z), (-h, h, z)])
-            n_ = np.tile((0, 0, 1.), (4, 1))
-        else:
-            r, low = np.array((math.cos(math.radians(a)), math.sin(math.radians(a)), 0)), np.array((0, 0, -.03 * size))
-            P = np.array([low - r * h, low + r * h, low + r * h + (0, 0, size), low - r * h + (0, 0, size)])
-            n_ = norm(P - (0, 0, high * .45))                          # lit like a round crown and not like a board
-        u0, u1, v0, v1 = (x0 + .5) / (2 * CELL), (x0 + CELL - .5) / (2 * CELL), (y0 + .5) / (2 * CELL), (y0 + CELL - .5) / (2 * CELL)
-        V.append(P), N.append(n_), U.append(np.array([(u0, v1), (u1, v1), (u1, v0), (u0, v0)])), F.append(np.array([(0, 1, 2), (0, 2, 3)]) + 4 * i)
-    V, N, U, F = map(np.concatenate, (V, N, U, F))
-    W = np.zeros((len(V), 4))
-    W[:, 0] = np.clip(V[:, 2] / high, 0, 1) ** 2
-    return [V, N, U, np.tile((*[SHADE[3]] * 3, 1.), (len(V), 1)), W, F], sheet
+def plain(a, pic):
+    """Takes the color of its picture into the points, so that it needs none."""
+    a, im = list(a), pic[max(0, len(pic) - 6)]                         # the copy of 32 points: the mean color around each place
+    U = a[2]
+    at = im[np.floor(U[:, 1] * len(im)).astype(int) % len(im), np.floor(U[:, 0] * len(im)).astype(int) % len(im), :3]
+    linear = np.where(at <= .04045, at / 12.92, ((at + .055) / 1.055) ** 2.4)
+    a[3] = np.c_[np.clip(linear * a[3][:, :3], 0, 1), np.ones(len(U))]
+    return a
 
 
 def write(kind):
@@ -231,9 +197,9 @@ def write(kind):
     pic = lambda n: copies(np.asarray(Image.open(tex(n)).convert("RGBA")))     # noqa: E731
     full_pics = pic(f"{kind}_bark_color.jpg"), pic(f"{kind}_leaf_color.png")
     light_pics = {1: (pic(f"{kind}_LOD1_bark_color.jpg"), pic(f"{kind}_LOD1_leaf_color.png")), 2: (pic(f"{kind}_LOD2_bark_color.jpg"), pic(f"{kind}_LOD2_leaf_color.jpg"))}
+    light_pics[3] = light_pics[2]
     drawn = lambda a, im, cut: (a[0], a[2], a[3], a[5], im, cut)     # noqa: E731
     files = {n: Glb() for n in (1, 2, 3)}
-    sheets = []
     for g in files.values():
         g.j["nodes"].append(dict(name=kind.title(), children=[]))
         g.j["extensionsUsed"] = ["KHR_materials_specular", "KHR_materials_diffuse_transmission"]
@@ -244,31 +210,27 @@ def write(kind):
         high, total = float(L_[0][:, 2].max()), len(w[5]) + len(L_[5])
         for n, g in files.items():
             scale = SCREEN[n] * 1440 / high
-            seen = [view(parts, a, scale, high)[1] for a in AROUND[n]]
-            shots = pictures(parts, high) if n == 3 else None
+            seen = [view(parts, a, scale, high)[1] for a in AROUND]
             fit, best = 1., None
             for _ in range(5):                                         # as large as it takes to cover the same number of pixels
-                a, sheet = None, None
-                if n < 3:
-                    a, b = wood(t, n, high), list(clean(*leaves(L, n, np.random.default_rng(900 + s), fit)))
-                    mine = [drawn(a, light_pics[n][0], False), drawn(b, light_pics[n][1], n == 1)]
-                else:
-                    b, sheet = flat(shots, high, fit)
-                    mine = [drawn(b, copies((sheet * 255).round()), True)]
-                got = np.array([compare(f, view(mine, x, scale, high)[1]) for f, x in zip(seen, AROUND[n])])
+                a, b = wood(t, n, high), list(clean(*leaves(L, n, np.random.default_rng(900 + s), fit)))
+                mine = [drawn(a, light_pics[n][0], False), drawn(b, light_pics[n][1], n == 1)]
+                got = np.array([compare(f, view(mine, x, scale, high)[1]) for f, x in zip(seen, AROUND)])
                 ratio = got[:, 0].mean()
                 if best is None or abs(ratio - 1) < abs(best[0] - 1):
-                    best = ratio, a, b, got, sheet
+                    best = ratio, a, b, got
                 if abs(ratio - 1) < .01:
                     break
-                fit *= (1 / ratio) ** (1 if n == 3 else .7)
-            _, a, b, got, sheet = best
+                fit *= (1 / ratio) ** .7
+            _, a, b, got = best
             nodes, me = g.j["nodes"], []
             nodes[0]["children"].append(len(nodes))
             nodes.append(dict(name=shape, translation=[6. * s, 0, 0], children=me, extras=dict(kind=kind, age=t["year"], wind="COLOR_1: r stem, g branch, b time offset, a leaf")))
-            if n == 3:
-                sheets.append(sheet)
-                b[2] = (b[2] + (s % 2, s // 2)) / 2                    # the pictures of four shapes in one
+            if n == 3:                                                 # both in one
+                w_ = Wood()
+                for q in (plain(a, light_pics[3][0]), plain(b, light_pics[3][1])):
+                    w_.add(*q)
+                a, b = None, w_.all()
             for part, q, mat in (("Wood", a, 0), ("Leaves", b, 1 if n < 3 else 0)):
                 if q is not None:
                     me.append(len(nodes))
@@ -276,10 +238,6 @@ def write(kind):
             count = sum(len(q[5]) for q in (a, b) if q is not None)
             print(f"{shape} LOD{n}: {count} triangles ({100 * count / total:.1f}% of {total}); {SCREEN[n] * 1440:.0f} pixels high: covers {100 * got[:, 0].mean():.0f}% of what the full one does ({100 * got[:, 0].min():.0f} to {100 * got[:, 0].max():.0f}), "
                   f"shares {100 * got[:, 1].mean():.0f}% of its outline, gaps {100 * got[:, 3].mean():.0f}% of the crown against {100 * got[:, 2].mean():.0f}%", flush=True)
-    big = np.zeros((4 * CELL, 4 * CELL, 4), np.float32)
-    for s, a in enumerate(sheets):
-        big[s // 2 * 2 * CELL:(s // 2 + 1) * 2 * CELL, s % 2 * 2 * CELL:(s % 2 + 1) * 2 * CELL] = a
-    Image.fromarray((big * 255).round().astype(np.uint8)).save(tex(f"{kind}_LOD3_color.png"), optimize=True)
     for n, g in files.items():
         name = kinds.KINDS[kind]["name"].title()
         pic_ = lambda f: dict(index=g.image(tex(f)))     # noqa: E731, B023
@@ -297,7 +255,9 @@ def write(kind):
                 leaf.pop("alphaMode"), leaf.pop("alphaCutoff")
             g.j["materials"] = [bark, leaf]
         else:
-            pbr["baseColorTexture"], pbr["roughnessFactor"] = pic_(f"{kind}_LOD3_color.png"), .8
+            pbr["roughnessFactor"] = .8
+            leaf["name"] = name
+            leaf.pop("alphaMode"), leaf.pop("alphaCutoff")
             g.j["materials"] = [leaf]
         leaf["pbrMetallicRoughness"] = pbr
         path = os.path.join(HERE, kind, f"{kind}_LOD{n}.glb")

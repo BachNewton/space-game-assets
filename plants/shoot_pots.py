@@ -1,9 +1,9 @@
 """Pictures of small plants on a table, or in a real room.
 
-    python ../tools/run_blender.py shoot_pots.py table <out.png> <node>=<x>,<y>[,<turn>] ... [--at x,y,z] [--to x,y,z] [--fov 40] [--size 1920x1080] [--samples 64]
+    python ../tools/run_blender.py shoot_pots.py table <out.png> <node>=<x>,<y>[,<turn>[,<pot>]] ... [--at x,y,z] [--to x,y,z] [--fov 40] [--size 1920x1080] [--samples 64]
     python ../tools/run_blender.py shoot_pots.py <room.glb> <out folder> [--swap <json>] [--views <json>]
 
-A node is a top-level node of a kind's file, such as lily_a_fresh. --swap: {"Plant_01": "lily_a_fresh:180", ...} puts plants at nodes of the room, turned by so many degrees; null only hides what is there; --views: {"name": [[x, y, z], [x, y, z], fov], ...}
+A pot is a node of pots/pots.glb, or `bed` for bare soil all over the table; without one the plant gets a plain bucket. --back 1 puts the lamp behind. A node is a top-level node of a kind's file, such as lily_a_fresh. --swap: {"Plant_01": "lily_a_fresh:180", ...} puts plants at nodes of the room, turned by so many degrees; null only hides what is there; --views: {"name": [[x, y, z], [x, y, z], fov], ...}
 """
 import json
 import math
@@ -33,6 +33,7 @@ def opt(name, d):
 vec = lambda t: tuple(float(x) for x in t.split(","))     # noqa: E731
 AT, TO, FOV = vec(opt("--at", "0,-2.2,1.35")), vec(opt("--to", "0,0,.95")), float(opt("--fov", "40"))
 SIZE, SAMPLES, SWAP, VIEWS, LIGHT = opt("--size", "1920x1080"), int(opt("--samples", "64")), opt("--swap", ""), opt("--views", ""), float(opt("--light", "1"))
+BACK = opt("--back", "")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 S.render.engine = "BLENDER_EEVEE_NEXT"
@@ -123,7 +124,26 @@ if A[0] == "table":
     T = .74
     for a in A[2:]:
         node, where = a.split("=")
-        x, y, *turn = vec(where)
+        x, y, *turn = where.split(",")
+        x, y, pot = float(x), float(y), turn[1] if len(turn) > 1 else ""
+        if pot and pot != "bed":
+            if "pots" not in MADE:
+                new, _ = load(os.path.join(HERE, "pots", "pots.glb"))
+                MADE["pots"] = {o.name: [(c.data, c.matrix_local.copy()) for c in o.children if c.type == "MESH"] for o in new if o.type == "EMPTY" and not o.name.startswith("Soil_")}
+                MADE["soil"] = {o.name[5:]: o.location.z for o in new if o.name.startswith("Soil_")}
+                for o in new:
+                    bpy.data.objects.remove(o)
+            for me, m in MADE["pots"][pot]:
+                o = bpy.data.objects.new(pot, me)
+                bpy.context.collection.objects.link(o)
+                o.matrix_world = Matrix.Translation((x, y, T)) @ m
+            put(node, Matrix.Translation((x, y, T + MADE["soil"][pot])) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))
+            continue
+        if pot == "bed":
+            if "bed" not in MADE:
+                MADE["bed"] = box(-1.88, 1.88, -.40, .34, T, T + .02, soil)
+            put(node, Matrix.Translation((x, y, T + .016)) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))
+            continue
         q = .5 if "small" in node or "hang" in node else 1.
         h, r = .15 * q + .03, .145 * q + .01
         for r0, r1, z0, z1, m in ((r * .82, r, T, T + h, rim), (r * .965, r * .965, T + h - .006, T + h + .001, soil)):
@@ -136,8 +156,11 @@ if A[0] == "table":
             bpy.ops.mesh.primitive_cylinder_add(radius=.0016, depth=1.5, location=(x + wire[0], y + wire[1], T + h + .72))
             bpy.context.object.data.materials.append(rim)
             box(x - .30, x + .40, y + wire[1] + .01, y + wire[1] + .03, T, T + h + 1.5, wall, .003)
-        put(node, Matrix.Translation((x, y, T + h - .004)) @ Matrix.Rotation(math.radians(turn[0]) if turn else 0, 4, "Z"))
-    area((-1.4, -1.6, 3.2), (0, 0, .9), 95, .5, .5, (1, .95, .87)), area((2.4, -.6, 2.6), (0, 0, 1), 26, 1.2, 1.2, (.9, .95, 1)), area((0, .9, 2.9), (0, .2, .9), 22, 2.4, .2, (1, .97, .92))
+        put(node, Matrix.Translation((x, y, T + h - .004)) @ Matrix.Rotation(math.radians(float(turn[0])) if turn else 0, 4, "Z"))
+    if BACK:
+        area((-.1, .9, 1.35), (0, 0, 1.1), 40, 1.6, 1.0, (1, .97, .92)), area((1.5, -2.2, 2.6), (0, 0, 1), 12, 1.2, 1.2, (.9, .95, 1))
+    else:
+        area((-1.4, -1.6, 3.2), (0, 0, .9), 95, .5, .5, (1, .95, .87)), area((2.4, -.6, 2.6), (0, 0, 1), 26, 1.2, 1.2, (.9, .95, 1)), area((0, .9, 2.9), (0, .2, .9), 22, 2.4, .2, (1, .97, .92))
     shoot(os.path.abspath(A[1]), AT, TO, FOV)
 else:
     new, mats = load(os.path.abspath(A[0]))

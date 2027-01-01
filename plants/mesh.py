@@ -651,6 +651,9 @@ def leaf_material(g, kind):
     o = tex("leaf_orm.jpg")
     sheet["pbrMetallicRoughness"]["metallicRoughnessTexture"], sheet["occlusionTexture"] = o, o
     sheet["extensions"] = dict(KHR_materials_specular=dict(specularFactor=.6), KHR_materials_diffuse_transmission=dict(diffuseTransmissionFactor=share, diffuseTransmissionColorFactor=(np.array(k["leaf_color"]) * k["through"]).round(3).tolist()))
+    if "cells" in k:                                                   # petals and leaves in one picture: light takes its color from the picture
+        sheet["extensions"]["KHR_materials_diffuse_transmission"] = dict(diffuseTransmissionFactor=share, diffuseTransmissionColorTexture=sheet["pbrMetallicRoughness"]["baseColorTexture"],
+                                                                         diffuseTransmissionColorFactor=np.clip(k["through"], 0, 1).tolist())
     back = list(k["back"]) if "back" in k else (np.array(k["back_color"]) / np.array(k["leaf_color"])).round(3).tolist()
     sheet["extras"] = dict(through=share, through_color=list(k["through"]), back_color_factor=back, back_roughness=.78)
     return sheet
