@@ -92,7 +92,7 @@
    "rings": null,
    "moons": [
     {
-     "name": "Kindling",
+     "name": "Firstfire",
      "kind": "lava",
      "orbits": "Deephold",
      "mass_kg": 5.972000000000001e+22,
@@ -115,7 +115,7 @@
      "axial_tilt_deg": 0,
      "rings": null,
      "moons": [],
-     "model": "bodies/kindling.glb"
+     "model": "bodies/firstfire.glb"
     },
     {
      "name": "Watchman",

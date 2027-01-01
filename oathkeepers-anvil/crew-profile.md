@@ -3,6 +3,13 @@
 **Purpose: combat, as a breaching ship.** The Hearth-Oath Clans hold that whoever is strongest goes through the door first,
 so that others don't have to. The Anvil opens the way into a besieged station or a crippled hull, takes the fire, and brings people out.
 
+**What they strive for.** To be the people whose word never needs a guarantee. When a clan swears to hold a door, those
+behind it stop being afraid.
+
+**What stands in the way.** An oath can't be taken back, even a bad one. Clans are still bound to fight the Selvane by
+people who died centuries ago, and many of the young would rather not. The treaty with the humans was sworn by only eleven
+of the twelve founding hearths. The heaviest loss always falls on the strongest, so each generation buries its best first.
+
 ## Who is aboard
 - **144 people: twelve hearths of twelve.** A hearth eats, sleeps, trains and stands watch together, and swears one oath.
   Six hearths work the ship (two for engines and armor, one each for guns, boats, stores and kitchen, medicine), five are
@@ -40,12 +47,15 @@ shared meal that nobody misses. Each hearth paints one armor module its own way,
 ## Civilians
 **None live aboard.** At Common Hearth 900 residents keep the station and raise the families of two crews. They may visit while the ship
 is docked, and the Warm Room keeps a seat for them. Three of the neighbors:
-- **The resident** runs one of the kitchens at Common Hearth: up before first watch to set the bread, serving until the last, then
-  feeding whoever comes off a ship at the wrong hour. Rolled sleeves, a leather apron, soft shoes.
-- **The townsperson** keeps the heat mains running in Twelve Fires, walking the ridge tunnels by day and drinking tea in Hammerside
-  by night. A felt coat with a leather yoke for carrying, high boots, and a scarf against ash and highland wind.
-- **The elder** keeps the oath records of a hold above the city, and hears new oaths spoken before they are written down. A quilted house robe,
-  a wool shawl, slippers.
+- **The resident** runs one of the kitchens at Common Hearth: serving from first watch until the last, then feeding
+  whoever comes off a ship at the wrong hour. Lays a place for everyone who went out, and is the first to know how many
+  come back. Rolled sleeves, a leather apron, soft shoes.
+- **The townsperson** keeps the heat mains running in Twelve Fires, walking the ridge tunnels by day. By night in
+  Hammerside, speaks for those who want the truce with the Selvane made into a peace, and has been struck for it. A felt
+  coat with a leather yoke for carrying, high boots, and a scarf against ash and highland wind.
+- **The elder** keeps the oath records of a hold above the city, and hears new oaths spoken before they are written down.
+  May ask once, "Are you sure?", and has been refusing to write oaths of revenge. A quilted house robe, a wool shawl,
+  indoor shoes.
 
 Every line on a chin is one oath sworn, to a hearth, a trade or a person. Skin runs from red and rust to iron and ochre in every
 hold and every hearth, and nobody reads anything into it.
