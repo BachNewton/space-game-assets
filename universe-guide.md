@@ -427,6 +427,14 @@ shoulder bone, room at the elbow, folds where a body bends, and no shine on wool
   ends in a point: in front it begins hair by hair.
 - **A built hand** is `built_hand` in the description: `side`, and the colors `shell`, `grip` and `metal` (`tools/built_hand.py`). It is shaped from the person's own hand, so it grips and moves
   like a grown one in every clip. Whether a people shows such a thing openly is in `body` of its catalog entry.
+- **What hangs loose can move by physics in the game:** long hair, a tail or bun's loose ends, open coats, skirts, scarves, capes, sleeves that hang, earrings, tools on a belt, straps of a suit. Fitted clothes and cropped
+  hair don't need it. Two things prepare it, both plain glTF:
+  - **Hair and things that dangle** hang on chains of bones `Sway_<what>_<nn>`, from the root outward, with `stiffness`, `drag`, `weight` and `radius_m` in their `extras`. Engines have ready parts for such chains, and they cost little.
+  - **Loose cloth** has its looseness in the vertex colors `COLOR_1`, red: 0 follows the body, 1 is free, and `extras` say how many meters that is, and how the fabric bends and stretches. The head, neck, trunk, arms and legs have
+    capsules for it to lie on (`extras.sway_body`).
+  - **Without physics everything still looks right:** the folds and clips that are in the file play as they are. Physics is an addition for people nearby, and crowds do without.
+  - **In a clip the cloth stays close to its fold shapes.** Looseness is small where a fold shape works (a few centimeters), and large only at hems and ends.
+  - **Without weight** hair and cloth drift, slowly and in every direction. It is the first thing by which one sees that the gravity has failed.
 - **Order.** `tools/retarget.py` rewrites the clips and drops those weights, so always run `tools/folds.py <person.glb>` after it.
 
 ## 11. Damage, derelicts, beacons and satellites

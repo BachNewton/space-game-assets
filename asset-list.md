@@ -119,6 +119,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | A catalog of every asset that a game can read: name, kind, culture, files, size, markers, clips, values, text (`catalog/`) | Ready |
 | Templates and a check, so that somebody new can add a ship, item, person, place or mission | Partly: the guides and tools |
 | Plants and trees for gardens on ships and stations, city quarters and nature areas (`universe-guide.md`, section 21) | Planters in rooms are ready. Trees are missing: those in the gardens of the Open Horizon and the Open Door are posts with balls, and go with the rebuild |
+| Loose cloth and hair that an engine can move by physics: bones `Sway_…` for hair, and how loose each point of the cloth is (`universe-guide.md`, section 10) | Missing. Folds and hair of the remade officers are shaped by a cloth simulation when they are made, and follow the clips |
 | Lanes and holding places for ship traffic, and walking routes for people | Missing |
 | Collision shapes | On 276 of 737 files; check which of the rest need one |
 | Lighter versions for a distance (`universe-guide.md`, section 1) | Partly: asteroids, debris, torpedoes, satellites, beacons, derelicts and civilian ships have them. Missing on starships, stations, shuttlecraft, people, capitals, animals, plants, buildings and worlds: `python tools/lod.py --missing` lists them |
