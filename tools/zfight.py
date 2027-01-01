@@ -7,7 +7,9 @@
 Reads finished .glb files, without Blender. Two faces fight when they are nearly parallel, face the same way, cover each other and
 lie closer together than a graphics card can tell apart: GAP times the model's size, and never less than GAP_MIN meters.
 The fix moves flat patches out by three such gaps, a few millimeters to a few centimeters. Lights go on top, then whatever already sits
-higher, then the smaller object. Nothing else in the file changes: names, clips, materials and triangle counts stay as they are.
+higher, then the smaller object. Hallways and landing spots (INSIDE) count as 20 m at most, however large they are: inside a ship the distance is set by what somebody
+can see there, like in its rooms, and a player must never find a step that wasn't designed. Their build script itself keeps 2.5 mm under
+whatever is large and seen from far along a hallway. Nothing else in the file changes: names, clips, materials and triangle counts stay as they are.
 """
 import glob
 import hashlib
@@ -27,7 +29,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_set import KIND, load, values
 
 GAP, GAP_MIN, LIMIT = 2e-5, .0003, 24                                  # LIMIT: no point ever moves further than this many gaps
+TURN, MIX = .125, np.array([73856093, 19349663, 83492791, 1000003 * 7919, 15485863 * 101, 32452843 * 911], np.int64) | 1       # MIX makes one number of six; a chance match is sorted out later
 FOLDED = 20                                                            # parts that a clip grows this many times over are left alone: a hair here is a long way there
+INSIDE, ROOM = re.compile(r"(_hallways|rogue_planet_crack)\.glb$"), 20        # the hallways of a whole ship and a landing spot, seen from up close, and the size they count as at most
 HIDE = re.compile(r"^(Collision|Trigger|Icosphere)|_Light_Unsafe|LOD[1-9]")
 KIT = re.compile(r"_kit\.glb$")                                      # a wardrobe: parts share a place but are never worn together
 GRID = np.array([(a, b, 9 - a - b) for a in range(10) for b in range(10 - a)], float)
@@ -75,16 +79,16 @@ def triangles(j, blob):
 
 
 def cells(lo, hi, size):
-    """Every grid cell each box touches (at most 8, as no box is larger than a cell): keys and which box."""
-    a, b = np.floor(lo / size).astype(np.int64), np.floor(hi / size).astype(np.int64)
-    K, I = [], []
-    for c in range(8):
-        pick = np.array([(c >> s) & 1 for s in range(3)])
-        ok = ((pick == 0) | (b > a)).all(1)
-        q = np.where(pick, b, a)[ok] + 2 ** 20
-        K.append(q[:, 0] << 42 | q[:, 1] << 21 | q[:, 2])
-        I.append(np.flatnonzero(ok))
-    return np.concatenate(K), np.concatenate(I)
+    """Every grid cell each box touches: keys and which box. The first three sides are measured in cells of this size and no box is larger than one. The others
+    are the way it faces, in steps of TURN, so that the thousands of small parts on a large ship only meet what faces as they do."""
+    step = np.array([size] * 3 + [TURN] * 3)
+    a, b = np.floor(lo / step).astype(np.int64), np.floor(hi / step).astype(np.int64)
+    of = np.arange(len(a))
+    for s in range(6):                                                # a box that reaches over an edge is listed on both sides of it
+        over = np.flatnonzero(b[:, s] > a[:, s])
+        a, b, of = np.concatenate([a, a[over]]), np.concatenate([b, b[over]]), np.concatenate([of, of[over]])
+        a[len(a) - len(over):, s] += 1
+    return ((a + 2 ** 20) * MIX).sum(1), of
 
 
 def candidates(T, N, gap, one):
@@ -92,10 +96,11 @@ def candidates(T, N, gap, one):
     lo, hi = T.min(1) - gap, T.max(1) + gap
     lo, hi = lo - T.min((0, 1)), hi - T.min((0, 1))
     level = np.ceil(np.log2(np.maximum((hi - lo).max(1), 1e-4))).astype(int)
+    lo6, hi6 = np.column_stack([lo, N - .016]), np.column_stack([hi, N + .016])         # two that face the same way (see below) differ by .0317 at most
     for L in np.unique(level):
         big, small = np.flatnonzero(level == L), np.flatnonzero(level <= L)
-        kb, ib = cells(lo[big], hi[big], 2.0 ** L)
-        ks, i_s = cells(lo[small], hi[small], 2.0 ** L)
+        kb, ib = cells(lo6[big], hi6[big], 2.0 ** L)
+        ks, i_s = cells(lo6[small], hi6[small], 2.0 ** L)
         o = np.argsort(kb)
         kb, ib = kb[o], big[ib[o]]
         a, b = np.searchsorted(kb, ks), np.searchsorted(kb, ks, "right")
@@ -167,14 +172,15 @@ def close_pairs(T, reach, one):
     return np.unique(np.concatenate(out), axis=0) if out else np.zeros((0, 2), int)
 
 
-def size_of(T):
-    return float(np.linalg.norm(T.max((0, 1)) - T.min((0, 1)))) if len(T) else 0
+def size_of(T, path=""):
+    size = float(np.linalg.norm(T.max((0, 1)) - T.min((0, 1)))) if len(T) else 0
+    return min(size, ROOM) if INSIDE.search(path) else size
 
 
 def look(path, gap=None):
     j, blob = load(path)
     T, W = triangles(j, blob)
-    size = size_of(T)
+    size = size_of(T, path)
     gap = gap or max(GAP * size, GAP_MIN)
     R = overlaps(T, gap, W[:, 0] if KIT.search(path) else None)
     p, q = R[:, 0].astype(int), R[:, 1].astype(int)
@@ -205,7 +211,7 @@ def fix(path, turns=12):
     T, W = triangles(j, blob)
     if not len(T):
         return
-    size = size_of(T)
+    size = size_of(T, path)
     gap = max(GAP * size, GAP_MIN)
     glow = np.array([max(m.get("emissiveFactor", [0])) > 0 for m in j.get("materials", [])] + [False])
     mats = {}
@@ -222,6 +228,9 @@ def fix(path, turns=12):
     for i, n in enumerate(j["nodes"]):
         if "mesh" in n:
             copies.setdefault(n["mesh"], []).append(np.eye(3) if "skin" in n else world(i)[:3, :3])
+    R = overlaps(T, gap * 1.2, W[:, 0] if KIT.search(path) else None)              # most files are clean already, and then there is nothing to prepare
+    if (W[R[:, 0].astype(int), 4] == W[R[:, 1].astype(int), 4]).all():
+        return
     pairs = close_pairs(T, gap * LIMIT, W[:, 0] if KIT.search(path) else None)
     pairs = pairs[W[pairs[:, 0], 4] != W[pairs[:, 1], 4]]
     for turn in range(turns + 1):
@@ -372,7 +381,7 @@ def main(args):
         old = set(json.load(open(memory))) if os.path.exists(memory) else set()
         files = [f for f, s in sums.items() if f"{rule} {s}" not in old]
     else:
-        files = [f for a in args if not a.startswith("--") for f in (sorted(glob.glob(os.path.join(a, "**", "*.glb"), recursive=True)) if os.path.isdir(a) else [a])]
+        files = [f for a in args if not a.startswith("--") for f in ([f for f in sorted(glob.glob(os.path.join(a, "**", "*.glb"), recursive=True)) if not re.search(r"_LOD\d\.glb$", f)] if os.path.isdir(a) else [a])]
     failed = 0
     files.sort(key=os.path.getsize, reverse=True)                      # the slow ones first
     with ProcessPoolExecutor(min(6, len(files) or 1)) as ex:
