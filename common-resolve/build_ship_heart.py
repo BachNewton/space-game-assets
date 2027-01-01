@@ -94,6 +94,7 @@ CORE = "Heart"
 GEO = defaultdict(lambda: ([], [], [], [], []))  # (section, node) -> points, faces, materials, picture places of each face, tone of each point
 NODES = {}                                       # movable node -> section, pivot, parent, and how it rests
 MARKS = []                                       # name, place, direction, section, parent node
+TELLS = {}                                       # what a marker or part tells a game besides its place
 LAMPS = []                                       # name, place, section, watts, width, length, and what carries it: the lamps of the rooms that are part of the ship
 
 
@@ -120,7 +121,7 @@ def mover(name, sec, pivot, parent=None, rest=None):
 
 
 def solid(key, loops, mats, cap=True):
-    """A closed body through loops of equal length. mats: one, or one for each band."""
+    """A closed body through loops of equal length. mats: one, or one for each band. cap="top": without its first end, which is sunk in something."""
     n, V, F, M = len(loops[0]), [p for l in loops for p in l], [], []
     for k in range(len(loops) - 1):
         for i in range(n):
@@ -132,6 +133,8 @@ def solid(key, loops, mats, cap=True):
         M += [mats[0], mats[-1]] if isinstance(mats, (list, tuple)) else [mats] * 2
     o = Vector(V[0])
     vol = sum((Vector(V[q[0]]) - o).dot((Vector(V[q[i]]) - o).cross(Vector(V[q[i + 1]]) - o)) for q in F for i in range(1, len(q) - 1))
+    if cap == "top":
+        F.pop(-2), M.pop(-2)
     add(key, V, F if vol > 0 else [q[::-1] for q in F], M)
 
 
@@ -185,6 +188,8 @@ def block(key, M, w, d, h, mat, c=.08, r=.3):
         W, D, q = w / 2 - i, d / 2 - i, max(r - i, min(.02, r))
         return [M @ Vector((sx * (W - q) + q * cos(a), sy * (D - q) + q * sin(a), z))
                 for sx, sy, a0 in ((1, 1, 0), (-1, 1, 1), (-1, -1, 2), (1, -1, 3)) for a in (T / 4 * (a0 + t / k) for t in range(k + 1))]
+    if h < .05 and not isinstance(key, str) and key[1].startswith("Near_"):      # a plate on the hull: nobody sees its underside
+        return solid(key, [loop(0, 0), loop(0, h - c), loop(c, h)], mat, "top")
     solid(key, [loop(c, 0), loop(0, c), loop(0, h - c), loop(c, h)], mat)
 
 
@@ -309,7 +314,9 @@ def plate(key, P, us, vs, mat, ref, holes=(), gap=.05, deep=.30, step=1.5, flang
         return frame(mid_ + flat_ * max(abs((x - mid_).dot(flat_)) for x in (p, q, r, s_)) * .5, flat_, q - p)
     on_petal = not isinstance(key, str) and key[1].startswith("Petal_")
     g = small(key)
-    if mat in (PEARL, PALE) and not holes and not skip and (flange or on_petal) and lu * (us[1] - us[0]) > 3 and lv * (vs[1] - vs[0]) > 2.2 and pick.random() < (.4 if on_petal else .6):
+    armor = on_petal and lay >= 0 and N(um, vm).dot(P(um, vm) - C) > 0
+    busy = armor and (ARMOR[key] + 1) % 6 in (0, 2, 3, 4)                       # a number or a hook stands there
+    if not busy and mat in (PEARL, PALE) and not holes and not skip and (flange or on_petal) and lu * (us[1] - us[0]) > 3 and lv * (vs[1] - vs[0]) > 2.2 and pick.random() < .6:
         box = spot(us[0] + (us[1] - us[0]) * pick.uniform(.25, .75), vs[0] + (vs[1] - vs[0]) * pick.uniform(.3, .7))                               # a cover over a valve or a test point
         wide, long_ = pick.uniform(.26, .44), pick.uniform(.20, .30)
         block(g, box @ Matrix.Translation((0, 0, -.03)), wide, long_, .042, mat, .005, .03)
@@ -317,7 +324,7 @@ def plate(key, P, us, vs, mat, ref, holes=(), gap=.05, deep=.30, step=1.5, flang
         for x in (-1, 1):
             for y in (-1, 1):
                 screw(g, box @ Matrix.Translation((x * (wide / 2 - .03), y * (long_ / 2 - .03), .012)), .009)
-    if on_petal and lay >= 0 and N(um, vm).dot(P(um, vm) - C) > 0:              # out on the armor there is no rail: every sixth plate has a point to hook on to, and every second says which it is
+    if armor:              # out on the armor there is no rail: every sixth plate has a point to hook on to, and every second says which it is
         ARMOR[key] += 1
         M_ = spot(us[0] + (us[1] - us[0]) * .3, vs[0] + (vs[1] - vs[0]) * .3)
         if ARMOR[key] % 6 == 3:
@@ -325,7 +332,7 @@ def plate(key, P, us, vs, mat, ref, holes=(), gap=.05, deep=.30, step=1.5, flang
             block(g, M_ @ Matrix.Translation((0, 0, -.03)), .17, .17, .042, GUN, .005, .02)
             ring(g, at + out_ * .012, out_, along)
         elif ARMOR[key] % 2 == 0:
-            sign(g, M_, f"{key[1][-1]}-{ARMOR[key]:02d}", .07, screws=False)
+            sign(g, M_ @ Matrix.Translation((0, 0, .010)), f"{key[1][-1]}-{ARMOR[key]:02d}", .07, screws=False)
     add(key, V, F, M, Q, tones + [1.0] * (len(V) - len(tones)))
 
 
@@ -1352,8 +1359,11 @@ def letters(key, text, P, size, mat, lift=.012):
     bpy.data.objects.remove(o)
 
 
-def lamp(sec, at, out, mat):
-    M = frame(at, out)
+def lamp(sec, at, out, mat, rhythm=None):
+    """A running light, and a marker in it that tells a game what to draw where the lamp itself is smaller than a pixel."""
+    M, name = frame(at, out), f"RunningLight_{sum(m[0].startswith('RunningLight') for m in MARKS) + 1:02d}"
+    mark(name, M @ Vector((0, 0, .36)), out, sec)
+    TELLS[name] = dict(color={RED: [1, .03, .02], GREEN: [.02, 1, .12], WHITE: [1, .95, .85]}[mat], candela=5000 if rhythm else 1000, **(dict(seconds_on=rhythm[0], seconds_off=rhythm[1]) if rhythm else {}))
     rev(sec, [(.42, -.05), (.42, .1), (.3, .16)], M, SHADE, 20)
     rev(sec, [(.3, .1), (.28, .25), (.16, .36), (0, .4)], M, mat, 20)
 
@@ -1460,6 +1470,27 @@ def petal(k):
         p, q = inn(0, th - 5), (C - inn(0, th - 5)).normalized()                # work lights along the keel, lit when the petals are open
         rev(key, [(.34, .6), (.34, 1.25 + .2), (.24, 1.55)], frame(p, q), GUN, 16)
         rev(key, [(.24, 1.45), (.2, 1.62), (0, 1.68)], frame(p, q), LIT, 16)
+    # what people see from their windows when a petal stands before them: lamps along the ribs, the lines that feed them, and where it is
+    low = lambda u, th, h: inn(u, th) + (C - inn(u, th)).normalized() * h       # noqa: E731
+    on_rib = lambda f, th: th - 11 * f ** .8                                    # noqa: E731
+    for r_, th in enumerate((110, 98, 85, 72, 59, 46)):
+        for sd in (-1, 1):
+            for f in (.30, .55, .80):
+                a_, b_ = (low(sd * .945 * g, on_rib(g, th), .58 - .384 * f) for g in (f - .035, f + .035))
+                M = frame((a_ + b_) / 2, C - a_, b_ - a_)
+                solid(key, [[M @ Vector((x * W, y * w, z)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for W, w, z in ((.62, .11, -.06), (.62, .11, .05), (.60, .09, .07))], GUN, "top")
+                solid(key, [[M @ Vector((x * .56, y * .055, z)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z in (.05, .10)], LIT, "top")
+            if r_:
+                M = frame(low(sd * .16, th - 7.2, 0), C - low(sd * .16, th - 7.2, 0), low(sd * .16, th - 8.2, 0) - low(sd * .16, th - 7.2, 0))
+                block(key, M, 1.1, .7, .28, (PALE, SHADE)[r_ % 2], .03, .03)     # a valve chest at the foot of each rib
+                if sd > 0 and ang % 180:
+                    o_ = low(.42, th - 8.6, .07)                                # which petal and which rib this is, for whoever reports damage from a window
+                    sign(small(key), frame(o_, C - o_, low(.42, th - 9.6, .07) - o_), f"{n}-{r_}", .8, screws=False)
+        if r_ < 5:
+            for u in (-.075, .075):                                              # two lines along the keel, held at each rib
+                ways = [low(u, th - 13.05 * g / 3, .34) for g in range(4)]
+                for a_, b_ in zip(ways, ways[1:]):
+                    tube(key, a_, b_ + (b_ - a_) * .02, .075, (BRONZE, SHADE)[u > 0], 8)
     # hinge: the petal's lug turns between the two cheeks of the rib
     a, r = HINGE
     t = rad(TH1)
@@ -1559,9 +1590,10 @@ def spine():
     ys = [-35.4, -30.05, -23.0, -15.9, -8.8, -1.7, 6.0, 7.6, 12.7, 13.2]
     for y0, y1 in zip(ys, ys[1:]):
         for k in range(6):
-            if k in (0, 3) and any(y0 < (a + b) / 2 < y1 for a, b in LOOKOUTS):
+            wide = any(y0 < (a + b) / 2 < y1 for a, b in LOOKOUTS)            # above a lookout, the tube ends over its ceiling
+            if k in (0, 3) and wide:
                 continue
-            plate(sec, lambda a, y: Vector((WALK_R * cos(rad(a)), y, WALK_R * sin(rad(a)))), (60 * k - 30, 60 * k + 30), (y0, y1), PEARL if k in (0, 3) else shade_of("spine", y0, k),
+            plate(sec, lambda a, y: Vector((WALK_R * cos(rad(a)), y, WALK_R * sin(rad(a)))), (60 * k - 30 + 7 * (wide and k == 1), 60 * k + 30 - 7 * (wide and k == 2)), (y0, y1), PEARL if k in (0, 3) else shade_of("spine", y0, k),
                   (0, (y0 + y1) / 2, 0), step=(.35, 2))
         if y1 - y0 < 2:
             continue
@@ -1850,7 +1882,7 @@ def hangar(a, sec):
             y = y0 + .6 + (y1 - y0 - 1.2) * i / 20
             quad(K, *[(s * (x1 - .128), y + dy, half * z) for dy, z in ((0, .10), (.38, .10), (.58, .34), (.20, .34))], HAZARD, (s * (x1 + 9), y, 0))
         crate(f"Collision_BayDoor_{n:02d}_{z_}", sec, (min(s * (x1 - .5), s * (x1 - .1)), y0, min(half * .02, half * 3.8)), (max(s * (x1 - .5), s * (x1 - .1)), y1, max(half * .02, half * 3.8)), K[1])
-    K = sec
+    K = I = mover("View_Room_Cargo" + ("" if n == 1 else "_02"), sec, (0, 0, 0))      # the room itself is a part of its own, to hide once the finished one is loaded
     f, h = -4.3, 4.1
     o = [Vector(p) for p in ROOMS["Room_Cargo"]["outline"]]
     mid = (s * 11.5, 29, 0)
@@ -1872,7 +1904,7 @@ def hangar(a, sec):
     for y in (21.8, 26.5, 31.2, 35.9):
         for x in (6.5, 13.5):
             block(K, frame((s * x, y, h - .02), (0, 0, -1)), .5, 4.5, .12, LIT, .02, .1)
-            LAMPS.append((f"Lamp_Bay_{n:02d}_{sum(l[0].startswith(f'Lamp_Bay_{n:02d}') for l in LAMPS) + 1:02d}", Vector((s * x, y, h - .2)), sec, 75, .5, 4.5))
+            LAMPS.append((f"Lamp_Bay_{n:02d}_{sum(l[0].startswith(f'Lamp_Bay_{n:02d}') for l in LAMPS) + 1:02d}", Vector((s * x, y, h - .2)), sec, 75, .5, 4.5, I[1]))
     block(K, frame((s * 3.0, 29, -1.25), (0, 0, 1)), 24, 2.5, .25, SHADE, .04, .05)     # the gallery at street level
     for z in (0.0, -.5):
         rod(K, (s * 4.15, 17.3, z), (s * 4.15, 35.4, z), .03, HAZARD, 8)
@@ -1891,8 +1923,8 @@ def hangar(a, sec):
         for k in range(8):
             block(K, frame((s * (6.5 + 1.9 * k), y if k < 5 or y > 30 else 21.6, f - .07), (0, 0, 1)), .18, .9, .135, FIELD, .01, .05)
     for dy in (-1, 1):
-        block(K, frame((s * 13, 30.4 + dy * 5.2, f), (0, 0, 1)), .30, 11, .03, HAZARD, .005, .05)
-        for x in (10, 16):                                                      # clamps that hold the craft's gear
+        block(K, frame((s * 12.6, 30.4 + dy * 5.2, f), (0, 0, 1)), .30, 11, .03, HAZARD, .005, .05)
+        for x in (9.6, 15.6):                                                      # clamps that hold the craft's gear
             block(K, frame((s * x, 30.4 + dy * 1.6, f), (0, 0, 1)), .55, .8, .22, SHADE, .04, .08)
             block(K, frame((s * x, 30.4 + dy * 1.6, f + .2), (0, 0, 1)), .2, .5, .14, GUN, .02, .05)
     rod(K, (s * 5.5, 20.2, 3.3), (s * 20.6, 21.1, 3.3), .14, GUN, 10)           # a crane on a beam over the crates
@@ -1904,14 +1936,14 @@ def hangar(a, sec):
         block(K, M @ Matrix.Translation((0, 0, .03)), w, w, w - .03, m, .05, .08)
         for e in (-1, 1):
             block(K, M @ Matrix.Translation((e * w * .36, 0, 0)), .12, w + .05, w + .03, GUN, .015, .03)
-        crate(f"Collision_Bay_{n:02d}_Crate_{i + 1:02d}", K, (s * x - w / 2, y - w / 2, f + z), (s * x + w / 2, y + w / 2, f + z + w))
+        crate(f"Collision_Bay_{n:02d}_Crate_{i + 1:02d}", sec, (s * x - w / 2, y - w / 2, f + z), (s * x + w / 2, y + w / 2, f + z + w), I[1])
     block(K, frame((s * 14.5, 40.55, f), (0, 0, 1)), .7, 2.4, .9, PALE, .03, .05)                     # workbench, tools on the wall
     block(K, frame((s * 14.5, 40.95, -2.9), (0, -1, 0), (0, 0, 1)), 1.1, 2.2, .06, BLUE, .01, .05)
     for k in range(7):
         rod(K, (s * (13.7 + .26 * k), 40.86, -2.5), (s * (13.7 + .26 * k), 40.86, -2.9 - .07 * (k % 3)), .025, GUN if k % 2 else PALE, 6)
     rev(K, [(.5, 0), (.5, .1), (.32, .2), (.32, 1.5), (.2, 1.6), (0, 1.6)], frame((s * 19.6, 40.0, f), (0, 0, 1)), [GUN, BLUE, BLUE, GUN, GUN], 20)     # the post that fuels and charges the craft
     block(K, frame((s * 19.6, 39.67, f + 1.15), (0, -1, 0), (0, 0, 1)), .3, .36, .04, FIELD, .01, .04)
-    for t, x in (("Rest", 13), ("Approach", 62), ("Hold", 130)):
+    for t, x in (("Rest", 12.6), ("Approach", 62), ("Hold", 130)):
         mark(f"Dock_{n:02d}_{t}", (s * x, 30.4, f + 2.3), (-s, 0, 0), sec)
     M = frame(on_block(a + 23.5, 30.4), Vector((s, 0, 0)))                        # the tractor beam looks out over the mouth, clear of the open door
     if s < 0:
@@ -1931,10 +1963,10 @@ def hangar(a, sec):
                              ("Back_b", (1.3, 1.7), (door[1], 41.3), (f, h)), ("Back_c", (1.3, 1.7), door, (f, -1.0)), ("Back_d", (1.3, 1.7), door, (1.2, h)), ("Side_b", (1.4, 21.9), (41, 41.4), (f, h)),
                              ("Front_a", (21.3, 21.9), (20.8, y0), (f, h)), ("Front_b", (21.3, 21.9), (y1, 41.3), (f, h)), ("Front_c", (21.3, 21.9), (y0, y1), (f, -3.8)), ("Front_d", (21.3, 21.9), (y0, y1), (3.8, h))):
         (xa, xb) = X(*xs)
-        crate(B + name, sec, (xa, ys[0], zs[0]), (xb, ys[1], zs[1]))
-    body(B + "Side_a", sec, [(s * x, y, z) for x, y in ((1.4, 16.6), (15.5, 16.6), (1.4, 17), (15.4, 17)) for z in (f, h)])
-    body(B + "Side_c", sec, [(s * x, y, z) for x, y in ((15.4, 17), (15.6, 16.6), (21.3, 21), (21.9, 20.9)) for z in (f, h)])
-    body(B + "Stairs", sec, [(s * x, y, z) for y in (35.5, 37.1) for x, z in ((4.2, -1.02), (8.0, f), (4.2, f))])
+        crate(B + name, sec, (xa, ys[0], zs[0]), (xb, ys[1], zs[1]), I[1])
+    body(B + "Side_a", sec, [(s * x, y, z) for x, y in ((1.4, 16.6), (15.5, 16.6), (1.4, 17), (15.4, 17)) for z in (f, h)], I[1])
+    body(B + "Side_c", sec, [(s * x, y, z) for x, y in ((15.4, 17), (15.6, 16.6), (21.3, 21), (21.9, 20.9)) for z in (f, h)], I[1])
+    body(B + "Stairs", sec, [(s * x, y, z) for y in (35.5, 37.1) for x, z in ((4.2, -1.02), (8.0, f), (4.2, f))], I[1])
     xa, xb = X(8, 21)
     crate(f"Trigger_{n:02d}", sec, (xa, 23, f + .1), (xb, 37.8, 3.6))
 
@@ -2139,6 +2171,10 @@ def coil():
         node_light(end, d * 13.7 + Vector((0, y + .95, 0)), d)
     for a in (0, 180):
         lamp(end, Vector((11.9 * cos(rad(a)), y + 2.1, 0)), (0, 1, 0), WHITE)
+    for a in (80, 260):                                                         # two that flash, above and below: here is a ship
+        p, q, r = (on_block(a + i, 66 + j) for i, j in ((0, 0), (1, 0), (0, 1)))
+        out = (q - p).cross(r - p).normalized()
+        lamp(block_part(a, 66), p, out if out.dot(p - Vector((0, 66, 0))) > 0 else -out, WHITE, (.15, 1.35))
     mark("FTL_01", (0, COIL1 + 2.6, 0), (0, 1, 0), end)
 
 
@@ -2511,8 +2547,10 @@ def glowing(m, img, strength, alpha):
         m.surface_render_method = "BLENDED"
 
 
-def materials(pictures):
+def materials(out):
+    """The paint. Its pictures lie beside this script (hull_pictures.py, window_views.py), or already in the folder that the ship goes to."""
     import materials as sets
+    pictures = out if os.path.exists(f"{out}/cabins.jpg") else os.path.dirname(os.path.abspath(__file__))
     out = []
     for name, (pic, color, metal, rough, *more) in MATS.items():
         m = bpy.data.materials.new(name)
@@ -2697,6 +2735,10 @@ def moving(mats, home, sub):
         e = node(name, up, at - base)
         e.rotation_mode = "QUATERNION"
         e.rotation_quaternion = d.to_track_quat("-Y", "Z")
+        for k, v in TELLS.get(name, {}).items():
+            e[k] = v
+    for n in range(1, 5):                        # the drive is seen from far behind
+        made[f"EngineLight_{n:02d}"]["color"], made[f"EngineLight_{n:02d}"]["candela"] = [.35, .55, 1.0], 400000
     for name, at, sec, power, w, l, *parent in LAMPS:                                    # real lights for the hangars, airlocks and ports, straight down
         up, base = (made[parent[0]], NODES[parent[0]]["pivot"]) if parent else sub(sec)
         d = bpy.data.lights.new(name, "SPOT")

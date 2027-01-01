@@ -27,6 +27,11 @@
     {
      "fact": "kettle_arrangement",
      "is": "open"
+    },
+    {
+     "watch": [
+      "evening"
+     ]
     }
    ]
   },
@@ -45,10 +50,43 @@
     ],
     "answers": [
      {
-      "text": "“It's the coil. You can hear when something is wrong with it.”",
+      "text": "“It's the coil you hear. Here's your drawing back.”",
       "needs": {
-       "fact": "kettle_found",
-       "is": true
+       "all": [
+        {
+         "fact": "kettle_found",
+         "is": true
+        },
+        {
+         "fact": "nare_drawing_lent",
+         "is": true
+        }
+       ]
+      },
+      "does": [
+       {
+        "set": "nare_drawing_lent",
+        "to": false
+       }
+      ],
+      "next": "knew",
+      "note": "Gave Nare her drawing back."
+     },
+     {
+      "text": "“It's the coil you hear. You can hear when something is wrong with it.”",
+      "needs": {
+       "all": [
+        {
+         "fact": "kettle_found",
+         "is": true
+        },
+        {
+         "not": {
+          "fact": "nare_drawing_lent",
+          "is": true
+         }
+        }
+       ]
       },
       "next": "knew"
      },
@@ -60,7 +98,7 @@
    },
    "okay": {
     "who": "crew_technician_daughter",
-    "line": "Okay. It was there again. Medium.",
+    "line": "Okay. It was there again. Not very loud.",
     "intent": "She reports, as agreed.",
     "performance": [
      {

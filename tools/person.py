@@ -22,6 +22,7 @@ ASSETS, TARGETS = os.path.join(MH, "assets"), os.path.join(MH, "blender", "exten
 N = 4096
 # the same places as in skin.py, which needs torch and so runs outside Blender
 PLACES = {"head": ((.632, .172, .998, .866), True, (0, 0, 4096, 2160)), "hands": ((.355, .792, .772, .998), False, (0, 2184, 2456, 1213)),
+          "arm_L": ((.626, .124, .754, .242), False, (1770, 3410, 744, 686)), "arm_R": ((.006, .124, .134, .242), False, (2530, 3410, 744, 686)),
           "neck": ((.10, .018, .67, .242), False, (0, 3410, 1746, 686)),
           "eyes": ((0, 0, 1, 1), False, (2480, 2184, 796, 796)), "teeth": ((0, 0, 1, 1), False, (3300, 2184, 796, 796))}
 SWAY = 4                                         # bones in a tail of hair
@@ -34,6 +35,11 @@ def move_uv(part, uv):
     if turned:
         a, c = c, a
     return np.stack([(x + a * w) / N, 1 - (y + c * h) / N], 1)
+
+
+def hand_uv(uv):
+    """A face of a hand, or of the forearm above it."""
+    return move_uv("hands" if uv[:, 1].mean() < .4 else "arm_L" if uv[:, 0].mean() > .4 else "arm_R", uv)
 
 
 def scalp_uv(layer, uv):
@@ -186,7 +192,17 @@ class Person:
     def fitted(self, part):
         ob = self.extra[part]
         self.C.fit_clothes_to_human(ob, self.base, mhclo=self.clo[part])
-        return points(ob)
+        out = points(ob)
+        if part == "lashes" and self.who.get("lash_length", 1) != 1:             # shorter: every point closer to the lid it grows on
+            skin = points(self.base)
+            if not hasattr(self, "lid"):
+                d = np.linalg.norm(out[:, None] - skin[None], axis=2)
+                self.lid = np.argsort(d, 1)[:, :4]
+                w = 1 / np.maximum(np.take_along_axis(d, self.lid, 1), 1e-4) ** 2
+                self.lid_w = (w / w.sum(1, keepdims=True))[:, :, None]
+            root = (skin[self.lid] * self.lid_w).sum(1)
+            out = root + (out - root) * self.who["lash_length"]
+        return out
 
     def shape(self, mix):
         """The face with some of MakeHuman's face shapes added: body points and each part's points."""
@@ -228,7 +244,8 @@ class Person:
                 ax = (w - e) / np.linalg.norm(w - e)
                 q = mid - w
                 along = q @ ax
-                grip |= (along > -.060 * tall) & (along < .03) & (np.linalg.norm(q - np.outer(along, ax), axis=1) < .06)
+                bare = max(0, 1 - self.who.get("uniform", {}).get("cut", {}).get("sleeve", 1)) * np.linalg.norm(w - e)          # sleeves pushed up
+                grip |= (along > -.060 * tall - bare) & (along < .03) & (np.linalg.norm(q - np.outer(along, ax), axis=1) < .06)
         hands = Part(self.base, on & grip & (mid[:, 2] > (.60 if hasattr(self, "weights") else .8) * tall))
         V, F, U, M, OF = [], [], [], [], []
 
@@ -292,7 +309,11 @@ class Person:
         head.hidden = [bool(hidden(f, u)) for f, u in zip(head.faces, head.uv)]
         if style:                                # longer hair stands on the skin; the head shapes move each strip by its root
             import hair
-            hv, hn, hf, hu, root = hair.grow(P, head.faces, scalp, full_, rest["eyes"].mean(0), style)
+            hv, hn, hf, hu, root = hair.grow(P, head.faces, scalp, full_, rest["eyes"].mean(0), style) if style["kind"] != "bald" else (np.zeros((0, 3)), np.zeros((0, 3)), [], [], np.zeros(0, int))
+            if self.who.get("beard"):
+                import skin_places
+                bv, bn, bf, bu, br = hair.beard(P, head.faces, skin_places.beard(skin_places.load()[0][head.of], self.who["beard"].get("kind", "full")), self.who["beard"])
+                hf, hv, hn, hu, root = [*hf, *(tuple(int(i) + len(hv) for i in f) for f in bf)], np.concatenate([hv, bv]), np.concatenate([hn, bn]), [*hu, *bu], np.concatenate([root, br])
             at = sum(len(v) for v in V)
             V.append(hv)
             F.extend(tuple(int(i) + at for i in f) for f in hf)
@@ -300,9 +321,9 @@ class Person:
             M.extend([3] * len(hf))
             OF.append(("body", head.of[root]))
             layer = type("Layer", (), {})()
-            layer.of, layer.faces, layer.points, layer.normals, layer.sway = head.of[root], hf, hv, hn, hair.grow.sway
+            layer.of, layer.faces, layer.points, layer.normals, layer.sway = head.of[root], hf, hv, hn, getattr(hair.grow, "sway", None)
             self.pieces.append(("strips", layer, hu, 3, None))
-        close = not style or style["kind"] == "short"            # clipped hair: layers over the whole scalp, and for a short cut the strips of the top grow out of them
+        close = not style or style["kind"] in ("short", "bald")            # clipped hair: layers over the whole scalp, and for a short cut the strips of the top grow out of them
         for k in range(LAYERS if close else 0):
             at = sum(len(v) for v in V)
             off = nrm[used] * (self.who["hair_length"] * (k + .4) / LAYERS * thick)[:, None]
@@ -324,7 +345,7 @@ class Person:
         self.mats, self.on_head = mats, body[head.of]
         ob = mesh("HeadPreview", np.concatenate(V), F, U, mats, M)
         self.of, self.rest = OF, np.concatenate(V)
-        hob = mesh("HandsPreview", body[hands.of], hands.faces, [move_uv("hands", u) for u in hands.uv], [skin])
+        hob = mesh("HandsPreview", body[hands.of], hands.faces, [hand_uv(u) for u in hands.uv], [skin])
         self.hands_of = hands.of
         count = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
         print("TRIANGLES head", count(ob), "of which hair", (2 * len(hf) if style else 0) + (LAYERS * sum(len(f) - 2 for f in scalp) if close else 0), "hands", count(hob), "neck bottom", round(self.neck_z, 3))
@@ -687,7 +708,7 @@ def dress(p, folder, out):
         new[used] = np.arange(len(used))
         show = d["kind"] == 0
         order = np.r_[np.flatnonzero(show), np.flatnonzero(~show)]
-        ob = mesh(name, V[used], [tuple(int(i) for i in new[F[i]]) for i in order], [d["uv"][i] for i in order], [mat, cord] if (~show).any() else [mat], [int(not show[i]) for i in order])
+        ob = mesh(name, V[used], [tuple(int(i) for i in new[F[i]]) for i in order], [d["uv"][i] for i in order], [mat, cord, *([woven("Shirt", "shirt", look["shirt"], .07)] if (d["kind"] == 2).any() else [])] if (~show).any() else [mat], [int(d["kind"][i]) for i in order])
         if len(ob.data.vertices) != len(used):
             raise SystemExit(name + ": points were lost")
         ob.shape_key_add(name="Basis")
@@ -806,7 +827,7 @@ def dress(p, folder, out):
         ob.data.polygons.foreach_set("use_smooth", [len(f) == 4 for f in F])
         W = np.zeros((len(V), len(bones)))
         if fixed is not None:
-            W[:] = fixed
+            W[:, :len(fixed)] = fixed
         else:                                    # it moves and folds with the cloth round each point, so that parts next to each other stay together
             near = [kt.find_n(Vector(v), 40) for v in V]
             share = np.array([[math.exp(-((d - q[0][2]) / .008) ** 2) for _, _, d in q] for q in near])
@@ -848,7 +869,7 @@ def dress(p, folder, out):
     plate = lambda q, lift: np.array([c[0] + q[0], yb - lift + (q[0] / .05) ** 2 * .002, zw + sag[int(m * .75)] + q[1]])
     badge("Buckle", [bevelled("p", rrect(.058, .048, .007), .0064, plate, metal, .0012),
                      bevelled("a", [(x, z - .002) for x, z in arch(.0085, .0115)], .0080, plate, metal, .0006), bevelled("b", [(x, z - .0075) for x, z in rrect(.036, .003, .0014)], .0080, plate, metal, .0006)], fixed=around[int(m * .75)])
-    for n in range(1, 5):                        # rank: bars across the outside of both cuffs
+    for n in range(1, 5 if look.get("cut", {}).get("sleeve", 1) > .9 else 1):       # rank: bars across the outside of both cuffs
         shapes = []
         for s in "LR":
             e, w = J["forearm_" + s], J["hand_" + s]
@@ -947,7 +968,7 @@ def dress(p, folder, out):
     clip(head, "Mouth_Talk", talk())
     clip(head, "Blink", {"blink": [(1, 0), (60, 0), (62, 1), (63, 1), (66, 0), (96, 0)]})
     h = p.hand_part
-    v, f, u, w = finer(rest["body"][h.of], h.faces, [move_uv("hands", x) for x in h.uv], p.weights[h.of]) if p.who.get("fine_hands", True) else (rest["body"][h.of], h.faces, [move_uv("hands", x) for x in h.uv], p.weights[h.of])
+    v, f, u, w = finer(rest["body"][h.of], h.faces, [hand_uv(x) for x in h.uv], p.weights[h.of]) if p.who.get("fine_hands", True) else (rest["body"][h.of], h.faces, [hand_uv(x) for x in h.uv], p.weights[h.of])
     which, mats = [0] * len(f), [p.mats[0]]
     if p.who.get("built_hand"):                  # one of them was lost, and built again
         import built_hand

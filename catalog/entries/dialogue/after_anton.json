@@ -1,0 +1,138 @@
+{
+ "id": "after_anton",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "At breakfast",
+ "short": "Anton Koskinen, after that night.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Crew_Quarters",
+  "with": [
+   "crew_night_engineer_husband"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_night_engineer_husband"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    }
+   ]
+  },
+  "again": false,
+  "first": "still_six",
+  "begins": [
+   {
+    "when": {
+     "fact": "koskinen_ear_hurt",
+     "is": true
+    },
+    "next": "twice"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "any": [
+        {
+         "fact": "night_watch_leader",
+         "is": "koskinen"
+        },
+        {
+         "fact": "night_watch_leader",
+         "is": "none"
+        }
+       ]
+      },
+      {
+       "not": {
+        "fact": "koskinen_ear_hurt",
+        "is": true
+       }
+      }
+     ]
+    },
+    "next": "still_six"
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "fact": "night_watch_leader",
+       "is": "brandt"
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "sarkis"
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "ruiz"
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "shared"
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "by_day"
+      }
+     ]
+    },
+    "next": "eggs"
+   }
+  ],
+  "nodes": {
+   "twice": {
+    "who": "crew_night_engineer_husband",
+    "line": "Forty years she's let me talk. Now I have to say everything twice, and I notice how much of it isn't worth saying once.",
+    "intent": "He makes a joke of it, and it gets away from him.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "Now I",
+      "mark": "now_i",
+      "look": "down"
+     }
+    ]
+   },
+   "eggs": {
+    "who": "crew_night_engineer_husband",
+    "line": "She's here in the mornings. We don't know what to say to each other yet. Isn't that something? I've bought eggs.",
+    "intent": "He is happy, and doesn't trust it.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "glad"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "still_six": {
+    "who": "crew_night_engineer_husband",
+    "line": "Six evenings of seven. I'm not complaining. I say it to hear whether it's still true.",
+    "intent": "He does complain, and is ashamed of it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "I say",
+      "mark": "i_say",
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

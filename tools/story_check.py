@@ -10,7 +10,7 @@ import performance
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("quest", "dialogue", "scene", "character", "fact", "thing")
-ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "speaks_to", "talked", "has", "quest", "did", "supply", "trade_with")
+ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "watch", "speaks_to", "talked", "has", "quest", "did", "supply", "trade_with")
 CHANGES = ("set", "add", "trust", "give", "take", "start", "appear", "leave", "supply", "trade_with", "pass_hours", "pass_until")
 SUPPLY, TRADE = ("none", "short", "enough", "plenty"), ("open", "strained", "closed")
 SHIPS = ("starship", "shuttlecraft", "station", "civilian_ship")
@@ -239,7 +239,7 @@ def held(i, e, entries, mine, kind, problem):
         if k in v and k not in PACE[v["story"]]:
             problem(i, f"{k} doesn't belong to the kind {v['story']}")
     deeds = [d for x in mine.values() for n in list(x["values"].get("nodes", {}).values()) + [{"answers": x["values"].get("uses", [])}] for a in n.get("answers", []) if "needs" not in a for d in a.get("does", [])]
-    steps = [] if "holds" not in v else [("the quest", v, v["steps"][-1]["done_when"])]
+    steps = [] if "holds" not in v else [("the quest", v, {"any": [s["done_when"] for s in v["steps"] if "ends" in s]})]
     if v["story"] == "crossing" and "minutes" not in v.get("holds", {"minutes": 1}):
         problem(i, "a crossing says in minutes roughly how long it holds the player")
     for s in v["steps"]:
@@ -280,6 +280,10 @@ def talk(i, v, problem, clip, kind):
     nodes, out = v["nodes"], {}
     for n, x in nodes.items():
         out[n] = [a.get("next") for a in x["answers"]] if "answers" in x else [x.get("next")] + [b["next"] for b in x.get("branches", [])]
+        if "answers_of" in x:
+            out[n] = [None, x["answers_of"]]
+            if "answers" in x or "next" in x or "answers" not in nodes.get(x["answers_of"], {}):
+                problem(i, f"{n} offers the answers of {x['answers_of']}, which has none, or also has its own way on")
         if "answers" in x and ("next" in x or "branches" in x) or "branches" in x and "next" not in x:
             problem(i, f"{n} has both answers and next, or branches without a next")
         if "answers" in x and all("needs" in a for a in x["answers"]):

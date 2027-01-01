@@ -1,0 +1,324 @@
+{
+ "id": "casting_on_first",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Something useless",
+ "short": "Ilse Koskinen at her window, with a second pair of needles.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The player's hands hold two needles and a few rows. What one sees: two pairs of hands, and stars going by."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_02",
+  "with": [
+   "crew_night_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_night_engineer",
+    "look": "down"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_night_engineer"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "not": {
+      "fact": "bond_evenings",
+      "at_least": 1
+     }
+    },
+    {
+     "watch": [
+      "evening"
+     ]
+    }
+   ]
+  },
+  "again": true,
+  "first": "off_nights",
+  "begins": [
+   {
+    "when": {
+     "fact": "koskinen_ear_hurt",
+     "is": true
+    },
+    "next": "ear_side"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "any": [
+        {
+         "fact": "night_watch_leader",
+         "is": "koskinen"
+        },
+        {
+         "fact": "night_watch_leader",
+         "is": "none"
+        }
+       ]
+      },
+      {
+       "not": {
+        "fact": "koskinen_ear_hurt",
+        "is": true
+       }
+      }
+     ]
+    },
+    "next": "still_nights"
+   }
+  ],
+  "nodes": {
+   "ear_side": {
+    "who": "crew_night_engineer",
+    "line": "On this side. No, this one. I hear you on this one.",
+    "intent": "She has said it so often in the last days that it has become short.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "hands"
+   },
+   "hands": {
+    "who": "crew_night_engineer",
+    "line": "They've told me to stay away from engines for a month. My hands don't know that. Do you want to learn something useless?",
+    "intent": "She asks because she can't bear the quiet side alone.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "on": "Do you",
+      "mark": "do_you",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes.”",
+      "means": "Two hours at the window",
+      "does": [
+       {
+        "pass_hours": 2,
+        "with": "crew_night_engineer"
+       },
+       {
+        "add": "bond_evenings",
+        "by": 1
+       },
+       {
+        "trust": "crew_night_engineer",
+        "by": 10
+       }
+      ],
+      "next": "loop",
+      "note": "Sat down with Ilse and two needles."
+     },
+     {
+      "text": "“Another evening.”"
+     }
+    ]
+   },
+   "still_nights": {
+    "who": "crew_night_engineer",
+    "line": "I've an hour before my watch. Do you want to learn something useless?",
+    "intent": "She has wondered for three days whether to ask.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes.”",
+      "means": "Two hours at the window",
+      "does": [
+       {
+        "pass_hours": 2,
+        "with": "crew_night_engineer"
+       },
+       {
+        "add": "bond_evenings",
+        "by": 1
+       },
+       {
+        "trust": "crew_night_engineer",
+        "by": 10
+       }
+      ],
+      "next": "loop",
+      "note": "Sat down with Ilse and two needles."
+     },
+     {
+      "text": "“Another evening.”"
+     }
+    ]
+   },
+   "off_nights": {
+    "who": "crew_night_engineer",
+    "line": "I have evenings now. I don't know what people do with them. Do you want to learn something useless?",
+    "intent": "She isn't joking about the evenings.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes.”",
+      "means": "Two hours at the window",
+      "does": [
+       {
+        "pass_hours": 2,
+        "with": "crew_night_engineer"
+       },
+       {
+        "add": "bond_evenings",
+        "by": 1
+       },
+       {
+        "trust": "crew_night_engineer",
+        "by": 10
+       }
+      ],
+      "next": "loop",
+      "note": "Sat down with Ilse and two needles."
+     },
+     {
+      "text": "“Another evening.”"
+     }
+    ]
+   },
+   "loop": {
+    "who": "crew_night_engineer",
+    "line": "First you make a loop. Then another one. It isn't knitting yet. It's called casting on.",
+    "intent": "She shows it with her own hands, and slowly.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "next": "tight"
+   },
+   "tight": {
+    "who": "crew_night_engineer",
+    "line": "Not so tight. It won't run away.",
+    "intent": "She has looked at the player's hands, and not at their face.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“What will it be?”",
+      "next": "square_"
+     },
+     {
+      "text": "“Who taught you?”",
+      "next": "first_ship"
+     }
+    ]
+   },
+   "square_": {
+    "who": "crew_night_engineer",
+    "line": "A square. It's always a square, the first time.",
+    "intent": "She has one of her own, somewhere.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "next": "dropped"
+   },
+   "first_ship": {
+    "who": "crew_night_engineer",
+    "line": "Nobody. I had eight months alone with an engine, and a book with pictures.",
+    "intent": "It was her first post.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "next": "dropped"
+   },
+   "dropped": {
+    "who": "crew_night_engineer",
+    "line": "You've dropped one. There, four rows down. You can undo it back to there, or go on and leave the hole.",
+    "intent": "She doesn't say which is better, because she doesn't think that one is.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I'll go back.”",
+      "means": "Undo four rows",
+      "does": [
+       {
+        "set": "dropped_stitch",
+        "to": "went_back"
+       }
+      ],
+      "next": "back_",
+      "note": "Undid four rows for one stitch."
+     },
+     {
+      "text": "“I'll leave it.”",
+      "means": "Go on",
+      "does": [
+       {
+        "set": "dropped_stitch",
+        "to": "left_it"
+       }
+      ],
+      "next": "leave_",
+      "note": "Left a hole, four rows down."
+     }
+    ]
+   },
+   "back_": {
+    "who": "crew_night_engineer",
+    "line": "Then pull. All of it. It looks worse than it is.",
+    "intent": "She approves of it, and would of the other.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "leave_": {
+    "who": "crew_night_engineer",
+    "line": "Then go on.",
+    "intent": "She approves of it, and would of the other.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

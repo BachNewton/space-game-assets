@@ -1,0 +1,21 @@
+{
+ "id": "second_call",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The second call",
+ "short": "What the player did when the Hallin asked for ten minutes.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "waiting",
+  "choices": [
+   "waiting",
+   "passed",
+   "coming",
+   "send_it",
+   "his_own",
+   "no_answer"
+  ]
+ }
+}

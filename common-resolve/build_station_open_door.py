@@ -133,7 +133,7 @@ def materials():
             k.inputs[1].default_value = min(1, rough / .48)
             link(picture(f"{fine}_fine_orm", "Non-Color", times), s.inputs[0]), link(s.outputs["Green"], k.inputs[0]), link(k.outputs[0], b.inputs["Roughness"])
             link(picture(f"{fine}_fine_normal", "Non-Color", times), n.inputs["Color"]), link(n.outputs["Normal"], b.inputs["Normal"])
-            n.inputs["Strength"].default_value = .25 if metal else 1
+            n.inputs["Strength"].default_value = .25 if metal else .7 if fine == "hull" else .35      # the coat is nearly smooth: any stronger, and the steps of an 8-bit picture show as rings in a highlight
         elif pic:
             sets.dress(m, pic, color, rough, metal)
             TILE[i] = sets.tile(pic)
@@ -803,8 +803,8 @@ def hatch(sec, n, p, d):
     M = frame(p, d, (0, 0, 1))
     shared(sec, "LifeboatHatch", M, build)
     F = upright(p, d)
-    block(small(sec), F @ Matrix.Translation((0, -2.75, -.10)), 1.5, .42, .135, SHADE, .006, .04)
-    sign(small(sec), F @ Matrix.Translation((0, -2.75, .045)), f"LIFEBOAT {n}|STAND CLEAR", .11)
+    block(small(sec), F @ Matrix.Translation((0, -2.75, -.10)), 1.5, .42, .185, SHADE, .006, .04)
+    sign(small(sec), F @ Matrix.Translation((0, -2.75, .095)), f"LIFEBOAT {n}|STAND CLEAR", .11)
     mark(f"Escape_{n:02d}", M @ Vector((0, 0, .52)), d, sec)
 
 
@@ -949,12 +949,12 @@ def heart():
                 LAYOUT.append(dict(at=p, out=hall_out(p), kind=kind, n=len(holes), lit=lit, sec=homes(mid, (z0 + z1) / 2), f=f, top=top - .3, a=(a0, a1),
                                    place=lambda a, z, d, r=r: on_hall(a, 0, r - d) + Vector((0, 0, z))))
             if lock:
-                holes = [(135 - .8 / rho(9.3) * 57.2958, 135 + .8 / rho(9.3) * 57.2958, 8.23, 10.48, "bare")]
+                holes = [(135 - .85 / rho(9.3) * 57.2958, 135 + .85 / rho(9.3) * 57.2958, 8.18, 10.53, "bare")]
             elif not promenade:
                 holes = [h for h in holes if min(abs((h[0] + h[1]) / 2 - b) for b in BUTTRESS) > 3.2 + (h[1] - h[0]) / 2]
             mat = {0: PEARL if random.Random(f"h{z0}{k}").random() < .86 else PALE, 1: PALE, 2: BLUE}[tone]
             plate(homes(mid, (z0 + z1) / 2), on_hall, (a0, a1), (z0, z1), mat, (0, 0, HALL_Z), holes, trim=(SHADE, .045, .05) if promenade else (SHADE, .12, .1) if kind.startswith("Room") and "Guest" not in kind else None,
-                  step=1.9, skip=lambda p: near_road(p, 3.7) or in_sill(p), reveal=.13 if promenade else .34)
+                  step=1.9, skip=lambda p: near_road(p, 3.7) or in_sill(p, -1.0), reveal=.13 if promenade else .34)
     for s in (1, -1):                            # the two ends
         z = ROWS[-1][1] if s > 0 else ROWS[0][0]
         sec = "Crown" if s > 0 else "Foot_Fore"
@@ -1150,49 +1150,63 @@ def arrivals(K):
         doors(f"BlastDoor_{i + 1:02d}", frame((0, yy, f), (0, d, 0), (1, 0, 0)) @ (Matrix() if d < 0 else Matrix.Rotation(T / 2, 4, "Z")), 2.5, 2.6, "BlastDoors_Close", CORE if i != 3 else "Berth_Aft")
 
 
-def wall_uv(k, a=0.0, b=1.0):
-    """The picture of a back wall, or a stretch of it."""
-    x, y = k % 4 / 4, 1 - k // 4 * 576 / 4096
-    return (x + a / 4, y - 576 / 4096), (x + b / 4, y - 576 / 4096), (x + b / 4, y), (x + a / 4, y)
+def cell_uv(k, x, y, w, h):
+    """A rectangle of cell k in cabins.jpg, in pixels from its upper left: the picture places of its corners, lower left first, against the clock. window_views.py takes
+    these views from finished rooms."""
+    x, y = k % 4 * 1024 + x + 1.5, k // 4 * 1024 + y + 1.5
+    a, b, c, d = x / 4096, (x + w - 3) / 4096, 1 - (y + h - 3) / 4096, 1 - y / 4096
+    return (a, c), (b, c), (b, d), (a, d)
 
 
 def tone_uv(k, lo=.08, hi=.92):
     """One of the plain tones, darker below than above."""
-    x, y, d = (k % 8 + .5) / 8, 1 - (2880 + k // 8 * 608) / 4096, 608 / 4096
-    return (x - .03, y - d * (1 - lo)), (x + .03, y - d * (1 - lo)), (x + .03, y - d * (1 - hi)), (x - .03, y - d * (1 - hi))
+    return cell_uv(15, k % 8 * 128 + 40, 400 + k // 8 * 192 + 192 * (1 - hi), 48, 192 * (hi - lo))
 
 
-def furniture(key, M, w, d, h, tone, mat):
-    lo, hi = ([M @ Vector((x * w / 2, y * d / 2, z)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z in (0, h))
-    add(key, lo + hi, [[i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i] for i in range(4)] + [[4, 5, 6, 7]], mat, [list(tone_uv(tone, .05, .6))] * 4 + [list(tone_uv(tone, .8, .95))])
+FACES = {"back": (0, 0, 1, 352), "floor": (0, 352, 1, 224), "ceiling": (0, 576, 1, 160), "left": (0, 736, .5, 288), "right": (.5, 736, .5, 288)}      # where each side of a room lies in its cell
 
 
 def cell(K, place, a, f, top, lit, kind):
-    """The rooms behind one set of windows, painted: walls, a bed or a couch, a table, a chair. place(along, height, depth)."""
+    """The rooms behind one set of windows: a real room, seen from its window and cast onto the five sides of a box. place(along, height, depth)."""
     mid = (a[0] + a[1]) / 2
+    up = Vector((0, 0, 1))
     for i, (p, q) in enumerate(((a[0], mid), (mid, a[1]))):
         mat = CABIN if lit[i] else UNLIT
         r = random.Random(f"{f:.1f} {p:.4f} {i}")
         w = (place(q, f, 4) - place(p, f, 4)).length
-        s = min(1, w / 5.1)
-        u0 = r.uniform(0, 1 - s)
-        k = r.randrange(16) if r.random() < .85 else 16 + r.randrange(4)
-        wall, floor = r.choice((0, 10, 11, 5)), r.choice((1, 2, 4, 11))
-        for pts, uv in ((((p, f, 4), (q, f, 4), (q, top, 4), (p, top, 4)), wall_uv(k, u0, u0 + s)), (((p, f, 0), (q, f, 0), (q, f, 4), (p, f, 4)), tone_uv(floor, .3, .8)),
-                        (((p, top, 0), (q, top, 0), (q, top, 4), (p, top, 4)), tone_uv(10, .5, .9)), (((p, f, 0), (p, f, 4), (p, top, 4), (p, top, 0)), tone_uv(wall)), (((q, f, 0), (q, f, 4), (q, top, 4), (q, top, 0)), tone_uv(wall))):
+        if (place(q, f, 2) - place(p, f, 2)).cross(up).dot(place(p, f, 4) - place(p, f, 0)) < 0:
+            p, q = q, p                                                            # from left to right, as somebody sees it who looks in
+        if w < 4.3:
+            n = r.randrange(10)
+            k, x0, wide = 9 + n // 2, 512 * (n % 2), 512
+        else:
+            k, x0, wide = 2 + r.randrange(7), 0, 1024
+
+        def side(name, v0=0.0, v1=1.0):
+            x, y, w_, h_ = FACES[name]
+            c = cell_uv(k, x0 + wide * x, y + h_ * v0, wide * w_, h_ * (v1 - v0))  # noqa: B023
+            return list(c)
+        centre = (place(p, f, 2) + place(q, top, 2)) / 2
+
+        def lay(pts, uv):
             V = [place(*c) for c in pts]
-            inside = (place(p, f, 2) + place(q, top, 2)) / 2
-            flip = (V[1] - V[0]).cross(V[2] - V[1]).dot(inside - V[0]) < 0
-            add(K, V, [[3, 2, 1, 0] if flip else [0, 1, 2, 3]], mat, [list(uv)[::-1] if flip else list(uv)])
-        along, up = (place(q, f, 2) - place(p, f, 2)).normalized(), Vector((0, 0, 1))
-        at = lambda m, d: frame(place(p + (q - p) * m / w, f + .01, d), up, along)                                 # noqa: E731,B023
-        narrow = w < 4.3
-        furniture(K, at(.75 if narrow else 1.25, 3.0 if narrow else 3.4), .95 if narrow else 2.0, 1.9 if narrow else .95, .48, r.choice((4, 5, 5, 6, 12, 12, 9)), mat)
-        furniture(K, at(w - .8, 2.5), 1.1, .7, .74, r.choice((1, 2, 3)), mat)
-        furniture(K, at(w - .9, 1.8), .48, .48, .9, r.choice((3, 4, 5, 2)), mat)
-        if lit[i]:
-            c, e = (p + q) / 2, (q - p) * .2
-            add(K, [place(c - e, top - .05, 1.6), place(c + e, top - .05, 1.6), place(c + e, top - .05, 2.1), place(c - e, top - .05, 2.1)], [[0, 1, 2, 3]], LIT)
+            flip = (V[1] - V[0]).cross(V[2] - V[1]).dot(centre - V[0]) < 0         # noqa: B023
+            add(K, V, [[3, 2, 1, 0] if flip else [0, 1, 2, 3]], mat, [uv[::-1] if flip else uv])                   # noqa: B023
+        lay([(p, f, 4), (q, f, 4), (q, top, 4), (p, top, 4)], side("back"))
+        lay([(p, f, 0), (q, f, 0), (q, f, 4), (p, f, 4)], side("floor"))
+        lay([(p, top, 0), (q, top, 0), (q, top, 4), (p, top, 4)], side("ceiling"))
+        for e, name in ((p, "left"), (q, "right")):
+            c = side(name)
+            if name == "right":                                                    # this one runs from the back wall to the window
+                c = [c[1], c[0], c[3], c[2]]
+            lay([(e, f, 0), (e, f, 4), (e, top, 4), (e, top, 0)], c)
+        if r.random() < (.30 if lit[i] else .6):                                   # a curtain, drawn as people like it
+            part, e = r.choice((.18, .30, .48)), r.random() < .5
+            c0, c1 = (p, p + (q - p) * part) if e else (q - (q - p) * part, q)
+            V = [place(c0, f + .02, .16), place(c1, f + .02, .16), place(c1, top - .02, .16), place(c0, top - .02, .16)]
+            uv = list(cell_uv(15, 256 * r.choice((0, 1, 2, 2, 3)), 784, 256, 240))
+            flip = (V[1] - V[0]).cross(V[2] - V[1]).dot(centre - V[0]) > 0         # its outer side is the one that shows
+            add(K, V, [[3, 2, 1, 0] if flip else [0, 1, 2, 3]], mat, [uv[::-1] if flip else uv])
 
 
 # ---------------------------------------------------------------- berths
@@ -1552,8 +1566,8 @@ def threshold():
                 s = 1 if p.y > 0 else -1
                 zc = p.z
                 LAYOUT.append(dict(at=p, out=Vector((0, s, 0)), kind=kind, n=4, lit=lit, sec=sec, f=zc - 1.5, top=zc + 1.4, a=(x0, x1), place=lambda x, z, q, s=s: Vector((x, s * (table(SILL, x, 7)[2] * .985 - .5 - q), z))))
-            plate(sec, sill, (u0, u1), (x0, x1), BLUE if k in (2, 8, 12, 18) else PEARL if random.Random(f"t{i}{k}").random() < .86 else PALE, (mid, 0, -14), holes, step=2.3,
-                  skip=lambda q: math.hypot(q.x, q.y) < rho(q.z) - .6 and q.z > -28.6 or in_post(q, -.5))
+            plate(sec, sill, (u0, u1), (x0, x1), BLUE if k in (2, 8, 12, 18) else PEARL if random.Random(f"t{i}{k}").random() < .86 else PALE, (mid, 0, -14), holes, step=1.2 if abs(mid) < 42 else 2.3,
+                  skip=lambda q: math.hypot(q.x, q.y) < rho(q.z) - 1.3 and q.z > -28.6 or in_post(q, -.5))
     for x in (-62, 64):                                                            # frames, where the beam's bulkheads are
         pts = [sill(i / 72, x) for i in range(73)]
         mid = Vector((x, 0, -14))
@@ -1736,7 +1750,8 @@ def shells(part, P, runs, lift=(.45, 1.9), pick=None):
         number = int(abs(P(um, vm, 0).y) * 3 + vm * 7) % 900 + 100                 # every plate has its own number, as it has its own place
         s = 1 if Vector((0, 0, 1)).cross(n).dot(a) > 0 else -1                     # which way the writing runs
         at = lambda x, y: L(um + s * x / lu, vm + y)                               # noqa: E731,B023
-        text(sec, None, f"{number}", 1.1, DARK if m != BLUE else WHITE_PAINT, lambda x, y, h: at(x - wide / 2 + 5.2, y - high / 2 + 1.5) + n * h)      # noqa: B023
+        out = lambda x, y: (P(um + s * x / lu, vm + y, 1) - P(um + s * x / lu, vm + y, 0)).normalized()                                   # noqa: E731,B023
+        text(sec, None, f"{number}", 1.1, DARK if m != BLUE else WHITE_PAINT, lambda x, y, h: at(x - wide / 2 + 5.2, y - high / 2 + 1.5) + out(x - wide / 2 + 5.2, y - high / 2 + 1.5) * h)      # noqa: B023
         for x in (-.22, .22):                                                      # eyes to lift it by
             p = at(wide * x, high / 2 - 1.5)
             rev(sec, [(.55, -.05), (.55, .1), (.4, .16), (.3, .16), (.26, .04), (0, .04)], frame(p, n), [SHADE, SHADE, SHADE, DARK, DARK], 12)
@@ -2051,7 +2066,7 @@ def heel():
             rod(sec, (111.0, y + 4.6, a + 1), (111.0, y + 4.6, b - 1), .5, BRONZE, 12)
         for y in (29.2, 43.8, 58.2, 73.4)[:4 if Y1 > 70 else 3]:
             girder(sec, (109, y, a), (109, y, b), (-1, 0, 0), 1.9, 2.4, PALE, .3)
-            girder(sec, (109, y, a + 3), (134, y, a + 3), (0, 0, 1), 1.4, 2.0, SHADE, .2)
+            girder(sec, (109, y, a + 3), (132, y, a + 3), (0, 0, 1), 1.4, 2.0, SHADE, .2)
         for z in (a + (b - a) / 2,):
             rail(sec, [Vector((110.2, y, z)) for y in (30.5, 42.5)], [Vector((-1, 0, 0))] * 2, 1.0, 2)
             girder(sec, (110.0, 21, z), (110.0, Y1 - 2, z), (-1, 0, 0), 1.6, 1.2, PALE, .2)
@@ -2301,8 +2316,8 @@ def beds(key, high, level):
         V = [Vector((x, y_, h - .05 + .012 * sin(x * 5.1 + y_ * 9) * sin(y_ * 7 + x))) for x in ((i / n - .5) * (L - .16) for i in range(n + 1)) for y_ in (y - deep / 2 + .08, y, y + deep / 2 - .08)]
         add(key, V, [[i * 3 + j, (i + 1) * 3 + j, (i + 1) * 3 + j + 1, i * 3 + j + 1] for i in range(n) for j in (0, 1)], SOIL)
         for s in (-1, 1):                                                          # two hoses lie on the soil, and a riser feeds them
-            rod(key, (-L / 2 + .1, y + s * deep * .2, h - .030), (L / 2 - .1, y + s * deep * .2, h - .030), .012, GUN, 6)
-        rod(key, (L / 2 - .2, y - deep * .2, h - .030), (L / 2 - .2, y + deep * .2, h - .030), .014, GUN, 6)
+            rod(key, (-L / 2 + .62, y + s * deep * .2, h - .030), (L / 2 - .62, y + s * deep * .2, h - .030), .012, GUN, 6)
+        rod(key, (L / 2 - .66, y - deep * .2, h - .030), (L / 2 - .66, y + deep * .2, h - .030), .014, GUN, 6)
     bed(.85, .90, FRONT)
     block(key, at(0, .85, high - .16), MODULE * .84, .16, .06, GUN, .01, .03)      # lamps over the front bed
     block(key, at(0, .85, high - .175), MODULE * .82, .10, .02, WORK, .004, .02)
@@ -2312,16 +2327,16 @@ def beds(key, high, level):
         for z in (.4, .75, 1.08):
             rod(key, (-MODULE / 2, 1.95, z), (MODULE / 2, 1.95, z), .018 if z < 1 else .026, GUN, 8)
         for y in (2.7, 3.7):
-            block(key, at(0, y, high - .16), MODULE * .90, .30, .12, GUN, .02, .05)
-            block(key, at(0, y, high - .175), MODULE * .87, .22, .02, WORK, .004, .04)
+            block(key, at(0, y, high - .24), MODULE * .90, .30, .12, GUN, .02, .05)
+            block(key, at(0, y, high - .255), MODULE * .87, .22, .02, WORK, .004, .04)
     else:
         bed(3.35, 1.60, BACK)
-        rod(key, (MODULE * .46, 4.195, 0), (MODULE * .46, 4.195, high), .035, GUN, 10)                            # the main that waters both beds
-        rod(key, (MODULE * .46, 4.18, BACK + .10), (MODULE * .46, 3.6, BACK + .10), .025, GUN, 8)
+        rod(key, (MODULE * .39, 4.184, 0), (MODULE * .39, 4.184, high), .025, GUN, 10)                            # the main that waters both beds
+        rod(key, (MODULE * .39, 4.16, BACK + .10), (MODULE * .39, 3.6, BACK + .10), .025, GUN, 8)
     if level == "one":
         for y in (2.9, 3.8):
-            block(key, at(0, y, high - .16), MODULE * .90, .30, .12, GUN, .02, .05)
-            block(key, at(0, y, high - .175), MODULE * .87, .22, .02, WORK, .004, .04)
+            block(key, at(0, y, high - .24), MODULE * .90, .30, .12, GUN, .02, .05)
+            block(key, at(0, y, high - .255), MODULE * .87, .22, .02, WORK, .004, .04)
 
 
 def along_leaf(t, d, f):

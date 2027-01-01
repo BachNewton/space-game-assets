@@ -100,7 +100,7 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | `scene` | Acts in order, seen through the player's own eyes. It never asks the player to be quick, and never decides anything for them |
 | `quest` | Steps. A step is done when its `done_when` is true. Then comes the first of its `branches` that is true, or else `next`, or an ending (`ends`). `story` says how it holds the player (below) |
 
-**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `speaks_to`, `talked`, `has`, `quest` (with `is`), `did` (with `to`, and `at_least` or `at_most`), `supply` (with `in` and `is`) or `trade_with` (with `is`).
+**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `watch`, `speaks_to`, `talked`, `has`, `quest` (with `is`), `did` (with `to`, and `at_least` or `at_most`), `supply` (with `in` and `is`) or `trade_with` (with `is`).
 **Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave`, `supply` (with `in` and `to`) or `trade_with` (with `to`), `pass_hours` (with `with` and `at`) or `pass_until` (the next `day`, `evening` or `night` watch). Both are the same everywhere, in `catalog/schema/story.json`.
 
 **Deeds** (`did`) are what the player does in the world, without a word. The engine keeps a diary of them in the saved game: what, to which id, where, and when (in days of the game). It writes down
@@ -138,7 +138,7 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 
 - A dialogue or scene with `starts_when` begins as soon as that is true and the player is in its `room`. Without it, something has to `start` it, and then the player is brought to its room. It runs once, unless `again` is true.
 - `speaks_to` in `starts_when` means that it begins when the player goes up to that person, whose `day` has to place them there. If several fit, the one that can be held only once comes first. `talked` asks whether a dialogue was held before, so that nobody introduces themself twice.
-- A talk that the player left in the middle can be taken up again at the same node, in the same room, for as long as its `starts_when` is still true.
+- A talk that the player left in the middle can be taken up again at the same node, in the same room, for as long as its `starts_when` is still true and those who speak are there. Then the last line is said again.
 - `by_voice`: of those who speak, who is only heard, over the intercom or from a recording.
 - A goal is written into the player's notes when its step begins, unless the step is done at that moment already. A fact with `silent` only keeps the order of things: nothing is noted when it changes.
 - A new game begins where `new_game` at the top of `catalog.json` says: `place`, `room`, `marker` and `hour`, on day 1. No first quest is named: what starts there by itself starts.
@@ -156,7 +156,7 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 - **Conditions about places** mean the `place` of the quest, dialogue or scene that asks; without one, `human_ship`. `in_room`: the player is in that room. `at`: within 1 m of that marker. `used`: they have used what is there, and it stays true.
 - `has` is true for what `give` gave and `take` hasn't taken. `did` without a number means at least once. `talked` is true from the first line on.
 - **Time** is hours since 00:00 of day 1, and a day begins at 00:00. `pass_hours` adds `hours_with` and `hours_at` only for the `with` and `at` that it names.
-- **Who is where:** the first entry of `day` whose `watch` and `when` fit; else `room`. `appear` and `leave` win over both.
+- **Who is where:** the first entry of `day` whose `watch` and `when` fit; else `room`. An entry without `room` means their own cabin, where nobody can go. `appear` and `leave` win over both.
 - **`again`** with a `starts_when` that asks for no `speaks_to`: once for each time that the condition becomes true, not again while it stays true.
 - **Someone in `by_voice`** needn't be in the room. Everybody else who speaks has to be; put them there before the first line.
 - **Notes:** an answer's or use's `note` is the line that is written. A noted deed without one shows only the sign that something was noted.
@@ -174,8 +174,8 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 | `mystery` | `noticed_when` | Nothing stands in the player's notes before this is true. Nobody gives it, and nothing points at it |
 | `echo` | `echo_of`, `because` | Follows from one of these deeds or facts |
 
-- **`holds`**: the player has heard the line `threshold` (`<entry>.<node>`) before they are held, and `way_out` is something that they can always bring about. Whoever wants out early gets out by a deed, never by a menu.
-- **A step that holds nobody** says in `away` how things stand while the player is elsewhere, for however long. If they come back after a day or more, the person in `back` says its one or two sentences when they first meet. Nothing changes meanwhile: the hours of a story move only through what the player does.
+- **`holds`**: the player has heard the line `threshold` (`<entry>.<node>`) before they are held, and `way_out` is something that they can always bring about. Whoever wants out early gets out by a deed, never by a menu. With `stays` the player has promised not to leave the room until then.
+- **A step that holds nobody** says in `away` how things stand while the player is elsewhere, for however long. If they come back after a day or more, the person in `back` says its one or two sentences when they first meet, once for each step. Nothing changes meanwhile: the hours of a story move only through what the player does.
 - **Try it:** `python tools/play.py` plays all of it in the terminal, by these rules alone. `--all` walks through it by itself and finds dead ends, lines that nobody can hear, answers that do the same, and steps that can't be left and taken up again. It is short enough to be read as an example of a reader.
 
 - **Text:** every line has an id of its own in `catalog/text/en.json`, such as `<dialogue>.<node>.answer_2`, with its speaker and whether it is spoken. A translation is a copy with the same ids. Recordings get the same ids as names.

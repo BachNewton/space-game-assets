@@ -1,0 +1,148 @@
+{
+ "id": "tray_captain",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The second watch of the night",
+ "short": "The captain sits on the floor of the hallway.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "He sits on the floor with his back to the wall, and has eaten half of it."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "with": [
+   "crew_captain"
+  ],
+  "again": false,
+  "first": "caught",
+  "nodes": {
+   "caught": {
+    "who": "crew_captain",
+    "line": "Ah. First Officer. Sit down. There's only the one fork, I'm afraid.",
+    "intent": "He could get up, and decides not to.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "signed"
+   },
+   "signed": {
+    "who": "crew_captain",
+    "line": "Her name is Ines Aalto. I signed the order that sent her out there. One year, alone. I told her that she was the right person for it.",
+    "intent": "He tells it like a report.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "I told",
+      "mark": "i_told",
+      "voice": "quiet"
+     }
+    ],
+    "does": [
+     {
+      "set": "tray_eater_known",
+      "to": true
+     }
+    ],
+    "answers": [
+     {
+      "text": "“And so you eat her supper.”",
+      "next": "full"
+     },
+     {
+      "text": "“Was she?”",
+      "next": "was_she"
+     }
+    ]
+   },
+   "was_she": {
+    "who": "crew_captain",
+    "line": "I thought so. I still think so.",
+    "intent": "He has gone over it often, and it doesn't change.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "next": "full"
+   },
+   "full": {
+    "who": "crew_captain",
+    "line": "The first night I was only on my way to bed, and there it stood, stone cold. I thought of the young man who would have to carry it away again in the morning, and so I sat down and ate it. It was beans.",
+    "intent": "He has said him, and lets it stand.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Do you know who brings it?”",
+      "next": "of_course"
+     },
+     {
+      "text": "“Does he know that it's you?”",
+      "needs": {
+       "fact": "tray_keeper_known",
+       "is": true
+      },
+      "next": "again_"
+     }
+    ]
+   },
+   "again_": {
+    "who": "crew_captain",
+    "line": "No. If he knew, he'd have every right to ask whether I would send her again. And I would, First Officer.",
+    "intent": "It is the sentence that he sits here with.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     },
+     {
+      "on": "And I",
+      "mark": "and_i",
+      "voice": "quiet"
+     }
+    ],
+    "next": "tell_him"
+   },
+   "tell_him": {
+    "who": "crew_captain",
+    "line": "You may tell him, if you think that it would help him. I can't judge that.",
+    "intent": "He hands it over, and means it.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "of_course": {
+    "who": "crew_captain",
+    "line": "Of course I know. I've never told him. You may, if you think that it would help him. I can't judge that.",
+    "intent": "He hands it over, and means it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "You may",
+      "mark": "you_may",
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

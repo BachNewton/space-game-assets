@@ -1,0 +1,86 @@
+{
+ "id": "the_tray",
+ "kind": "quest",
+ "culture": "human",
+ "name": "The tray",
+ "short": "Food at a door that nobody lives behind.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Nothing points at it. Whoever walks past in the evening can see it.",
+  "It opens the way to the Listening Watch, and that is a later voyage."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "detour",
+  "starts_when": {
+   "fact": "tray_noticed",
+   "is": true
+  },
+  "steps": [
+   {
+    "id": "who",
+    "goal": "Food stands at a door on the main street. Nobody lives there.",
+    "hint": "It is warm in the evening and gone in the morning.",
+    "done_when": {
+     "fact": "late_tone",
+     "is": true
+    },
+    "away": "Every evening it stands there, and every morning it's gone. Nobody aboard speaks of it, and nobody steps on the spot.",
+    "back": {
+     "who": "crew_technician_daughter",
+     "line": "The tray is still there every evening. I looked.",
+     "intent": "She walks past it each day, and has noticed who else does."
+    },
+    "next": "late"
+   },
+   {
+    "id": "late",
+    "goal": "Every day at noon a tone comes from the Listening Watch. It comes late.",
+    "done_when": {
+     "not": {
+      "fact": "late_tone_choice",
+      "is": "open"
+     }
+    },
+    "away": "Each day at noon Joon writes down one more number. Nobody else knows what it means.",
+    "back": {
+     "who": "crew_scientist",
+     "line": "Seven seconds, yesterday. Two, today. I thought that you'd want to know.",
+     "intent": "It is the only news that he has, and he has nobody else to tell it to."
+    },
+    "branches": [
+     {
+      "when": {
+       "fact": "late_tone_choice",
+       "is": "captain_told"
+      },
+      "ends": "captain_told"
+     },
+     {
+      "when": {
+       "fact": "late_tone_choice",
+       "is": "we_go"
+      },
+      "ends": "we_go"
+     }
+    ],
+    "ends": "kept"
+   }
+  ],
+  "endings": [
+   {
+    "id": "captain_told",
+    "text": "The captain knows about the late tone. The Listening Watch is on my chart now."
+   },
+   {
+    "id": "we_go",
+    "text": "Told Joon that we'll fly to the Listening Watch. I haven't said when."
+   },
+   {
+    "id": "kept",
+    "text": "Somebody at the Listening Watch is awake. Joon knows it, and I do."
+   }
+  ]
+ }
+}

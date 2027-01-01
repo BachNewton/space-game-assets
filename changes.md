@@ -12,9 +12,20 @@ For engineers who already load these assets. The notes of release v3 come from t
   `Collision_Tub_S`, `Tub_Pebbles_01`, `Tub_Pebbles_02` and `Plant_15` to `Plant_20`.
   The stand-in corridors are gone as well, because the ship gets real hallways: `Corridor` (`Corridors` in the engine room), `Lamp_Corridor_01` and `Lamp_Corridor_02`. `Ship_Origin` moved in all
   three, so place them by that marker. Doors slide about 5.5 cm further.
-- **New room**: `common_resolve_briefing`, next to the bridge, with the clip `Hologram_Off`.
+- **New room**: `common_resolve_briefing`, next to the bridge, with the clip `Hologram_Off`. Its glass is `Screen_Display` (the wall), `Screen_Place_01` to `_09` (one before each `Seat_nn` at the table), `Screen_Map`,
+  `Screen_Slate_nn`, `Screen_Presenter_nn`, `Screen_Wall_nn` and `Screen_Door_01`, with the new ids `mission` and `keys_briefing` of `ui/instruments/instruments.json`.
 - **New room**: `common_resolve_security`, with two cells, lockers and a watch desk. Whoever is searched stands at `Stand_05`, and whoever writes it down uses `Interact_04`.
+  Its glass is `Screen_Watch_nn` (the desk), `Screen_Cell_01` and `_02` (inside the cells), `Screen_Record_01` and `_02`, `Screen_Slate`, `Screen_Wall_nn` and `Screen_Door_nn`, with the new ids `cells`, `weapons`, `record`, `cell_call` and `keys_security`.
   The engine room has new lamps at its desk, `Lamp_Desk_01` to `_03`, on `DeskLight`.
+- **New rooms**: `common_resolve_officer_quarters` and `common_resolve_crew_quarters`, with `Ship_Origin` to place them by. Hide `View_Room_Officer_Quarters` and `View_Room_Crew_Quarters` of the ship where they are shown. Doors `Door_30` and `Door_31` of the hallways close them.
+  Clips: `Shutters_Close` in both; `Bedroom_Door_Open` and `Seat_01_Turn` to `Seat_03_Turn` in the officer's; `Bunk_01_Open` to `Bunk_12_Open` (the curtains) and `Washroom_Door_Open` in the crew's.
+  Markers: `Seat_01` to `_15` and `Bed_01`, or `Seat_01` to `_19` and `Bed_01` to `_12`; `Entry_01` and `Interact_01` to `_03` in both. Their glass is `Screen_Desk_nn`, `Screen_Bed_nn`, `Screen_Wall_nn` and `Screen_Door_nn`,
+  with the new ids `duties`, `watches`, `rest` and `room` of `ui/instruments/instruments.json`.
+- **The counselor's room** is part of `common_resolve_medical_bay`, as nodes `Counsel_…`, with `Seat_Counselor`, `Seat_Guest_01` and `_02`, lamps of its own and `Door_34` of the hallways. In the floor plan it is `Room_Counsel`. Its clock has hands to turn,
+  `Counsel_Clock_Hour` and `Counsel_Clock_Minute`. The bay's cove light has twelve lamps, `Lamp_Cove_01` to `_12`; the first four are shorter and moved.
+- **Plants in rooms** are named for their kind, `Plant_<kind>_<nn>`, and carry the name of their shape in the extra `plant`. In the medical bay these replace `Plant_01` to `Plant_14`. New there: a daisy in a closed glass beside a bed (`Plant_daisy_01`, `Glass_daisy_01`).
+  One part, `GardenLedge_Pebbles`, replaces `GardenLedge_Pebbles_01` to `_12`.
+- **`night`** is a fourth light setting on the lamps of both quarters and of the counselor's room.
 - **The three officers** have 48 body movements. `Hand_L` and `Hand_R` sit inside the closed fist. `Talk` begins and ends in the pose of `Idle`.
   New clothes, hair, faces and bodies; Moss is clearly a woman now, with hair to the jaw. `Tunic`, `Trousers` and some badges have blend shapes named `Fold_…`, which every body clip moves, so import blend shapes and their weights. Short hair has a
   material of its own, `HairClose`. Cloth uses `KHR_materials_sheen`, and bone weights are 16-bit normalized numbers.
@@ -113,10 +124,17 @@ For engineers who already load these assets. The notes of release v3 come from t
   `View_Room_Commons`, `View_Room_Cargo` and `View_Room_Cargo_02` (the insides of the hangars, with their lamps and `Collision_Bay_nn_…` below them), `View_Hallway_02`, `View_Airlock_01` to `_04` (with `AirlockInnerDoor_nn` below it), `Lamp_Airlock_nn`, `Lamp_Bay_nn_mm`, `Lamp_Port_nn_mm`, and collision for petals, ports and hangar crates.
   More of: `Escape_nn` (28) and `Grab_nn` (254).
 
+- **The Common Resolve can be walked from end to end.** New: `common_resolve_hallways` (all hallways, lifts, ladders, doors, signs and wall maps) and the rooms `common_resolve_transporter`, `common_resolve_airlock` (one for all four airlocks), `common_resolve_science_lab`,
+  `common_resolve_commons` and `common_resolve_cargo` (the port hangar). Lift and ladder stops, port passages and pressure doors are nodes of their own (`building-a-game.md`, "Names that mean something"). What a story can show, hide or turn over in the rooms is
+  in `building-a-game.md`, "What a story can change in a room".
+- **Lamps have a `priority`** and, where it is 1, `alone_cd`, in the hallways and these rooms: which lamps to keep when an engine can't burn them all, and how bright they are then (`interior-standard.md`).
+- **Floor plan of the Common Resolve:** `Door_01` is 2.12 m high and `Door_13` 2.15 m, as in the finished rooms. `Hallway_02` has its bays in the outline. `hull_changes` has the line for `View_Room_Cargo`.
+- **Wall maps** for any ship come from its floor plan: `tools/ship_map.py`.
+- **The first stories** are in the catalog, all of them drafts. A new game begins with them, at 16:00 in the transporter room: `the_watch_list` (voyage), `the_kettle` (mystery), `the_day_that_is_missing` (detour) and `first_night` (crossing). Later come `the_tray` (detour), `the_second_call` (encounter),
+  `casting_on` (bond), `the_quiet_sheet` and `the_other_ship` (echoes). `python tools/play.py` plays them in the terminal.
+  New in the format: the kind `thing`; `story` in every quest, with `holds`, `away` and `back`, `meets`, `if_passed`, `bond`, `noticed_when` and `echo_of`; `begins`, `branches` and `answers_of` in dialogues; an ending in a `branch` of a quest; `by_voice`; the conditions `speaks_to`, `talked` and `watch`;
+  the effect `pass_until`; the deed `nights_under_way`; `silent` facts; `stays` in `holds`, when the player can't leave the room either; an entry of `day` without `room`, when somebody is in their own cabin and not to be seen. What an engine does for each of the seven kinds of stories is in `building-a-game.md`.
+
 ## Coming next, not in the repo yet
 
-- **More rooms for it**: officer quarters, crew quarters, transporter room, hallways and lifts. The places in `Ship_Origin` belong to the new hull.
 - **File names**: eleven ships and places get new names, among them `good_errand` (First Duty), `day_trip` (Landfall) and `slow_and_certain` (Long Haul).
-- **The first stories** are in the catalog, all of them drafts: the quests `the_watch_list`, `the_kettle`, `the_day_that_is_missing` and `first_night`, with their people, conversations, scenes, facts and things. A new game begins with them, at 16:00 in the transporter room. `python tools/play.py` plays them in the terminal.
-  New in the format: the kind `thing`; `story` in every quest, with `holds`, `away` and `back`, `meets`, `if_passed`, `bond`, `noticed_when` and `echo_of`; `begins` and `branches` in dialogues; an ending in a `branch` of a quest; `by_voice`; the conditions `speaks_to` and `talked`; the effect `pass_until`; the deed
-  `nights_under_way`; `silent` facts. What an engine does for each of the seven kinds of stories is in `building-a-game.md`.

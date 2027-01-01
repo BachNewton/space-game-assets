@@ -1,0 +1,171 @@
+{
+ "id": "other_ship_after",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "A month",
+ "short": "Wen Ruiz, after the letter.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_young_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_young_engineer"
+    },
+    {
+     "not": {
+      "fact": "ruiz_other_ship",
+      "is": "open"
+     }
+    }
+   ]
+  },
+  "again": false,
+  "first": "is_it",
+  "begins": [
+   {
+    "when": {
+     "fact": "sarkis_secret",
+     "is": "told_by_player"
+    },
+    "next": "he_told_you"
+   },
+   {
+    "when": {
+     "fact": "ruiz_other_ship",
+     "is": "write_it"
+    },
+    "next": "told_her"
+   }
+  ],
+  "nodes": {
+   "he_told_you": {
+    "who": "crew_young_engineer",
+    "line": "The captain told you, didn't he? I wanted to tell you myself. But you tell the chief things. Davit's girl, you told her that in a day.",
+    "intent": "They aren't angry. They had weighed it, and decided against it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "But you",
+      "mark": "but_you",
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "ruiz_other_ship",
+       "is": "signed"
+      },
+      "next": "three_weeks"
+     }
+    ],
+    "next": "is_it"
+   },
+   "three_weeks": {
+    "who": "crew_young_engineer",
+    "line": "They're picking me up at the next harbor. I've started to write down everything I know about this coil. It's for whoever comes.",
+    "intent": "They write it all in, this time.",
+    "performance": [
+     {
+      "look": "Interact_01"
+     },
+     {
+      "face": "glad"
+     }
+    ]
+   },
+   "told_her": {
+    "who": "crew_young_engineer",
+    "line": "I told her. She said, good, and went to look at a pump. Then she came back and asked what I'd need over there.",
+    "intent": "They still can't quite believe the second half.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "Interact_02"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "face": "glad"
+     }
+    ]
+   },
+   "is_it": {
+    "who": "crew_young_engineer",
+    "line": "You said a month. So is something going to change? I have to answer them.",
+    "intent": "They want to stay, if there is something to stay for.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“You'll lead the nights next month.”",
+      "means": "Brandt will have to let go of them",
+      "does": [
+       {
+        "set": "ruiz_gets",
+        "to": "nights"
+       }
+      ],
+      "next": "who_tells",
+      "note": "Promised Wen the nights, from next month on."
+     },
+     {
+      "text": "“I can't promise you anything.”",
+      "means": "They'll probably go",
+      "does": [
+       {
+        "set": "ruiz_gets",
+        "to": "nothing"
+       }
+      ],
+      "next": "then_i_write",
+      "note": "Told Wen that I can't promise them anything."
+     }
+    ]
+   },
+   "who_tells": {
+    "who": "crew_young_engineer",
+    "line": "Really? Does the chief... No. I'll tell her. I'll tell her today. Before I change my mind.",
+    "intent": "They have learned something about telling people things.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised"
+     },
+     {
+      "on": "I'll tell her today",
+      "mark": "i_ll_tell_her_to",
+      "face": "glad"
+     }
+    ]
+   },
+   "then_i_write": {
+    "who": "crew_young_engineer",
+    "line": "Okay. Then I'll write to them. Thank you for not saying maybe.",
+    "intent": "They mean the thanks.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "tray_bridge",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Eleven seconds",
+ "short": "Joon shows the captain his numbers.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_scientist",
+   "crew_captain"
+  ],
+  "setting": [
+   {
+    "who": "crew_captain",
+    "walk_to": "Stand_04"
+   }
+  ],
+  "again": false,
+  "first": "numbers",
+  "nodes": {
+   "numbers": {
+    "who": "crew_scientist",
+    "line": "Captain. It's about Ines Aalto. I have a list.",
+    "intent": "He holds it out before he has finished.",
+    "performance": [
+     {
+      "look": "crew_captain"
+     }
+    ],
+    "next": "reads"
+   },
+   "reads": {
+    "who": "crew_captain",
+    "line": "Three. Eleven. Two. These are seconds?",
+    "intent": "He needs only one look to understand, and asks anyway.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "crew_scientist"
+     }
+    ],
+    "next": "by_hand"
+   },
+   "by_hand": {
+    "who": "crew_scientist",
+    "line": "By hand. Every day.",
+    "intent": "That is all there is to say.",
+    "next": "chart"
+   },
+   "chart": {
+    "who": "crew_captain",
+    "line": "First Officer, put the Listening Watch on your chart. I won't say when. I'm the last person who should say when.",
+    "intent": "He wants to leave this minute, and knows what his orders did the last time.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "voice": "firm"
+     }
+    ],
+    "does": [
+     {
+      "set": "late_tone_choice",
+      "to": "captain_told"
+     }
+    ]
+   }
+  }
+ }
+}

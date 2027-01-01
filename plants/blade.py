@@ -35,6 +35,11 @@ def blade(k, q, seed):
     own = k.get("own", {}) if q.get("own") else {}
     kk = dict(k, **own)
     wide = outline(kk, t) * (1 + .035 * perlin(vn, un * .2 + .4, 6, 3, seed))
+    if kk.get("frill"):                                                # an edge in small waves
+        wide = wide * (1 - kk["frill"] * (.5 + .5 * np.sin(np.pi * 2 * 13 * t + 3 * np.sin(9 * t + seed)) * np.where(u < 0, 1, -1)) * step(.10, .4, t)) * (1 + .6 * kk["frill"] * perlin(vn, un * .2 + .4, 40, 3, seed + 8))
+    if kk.get("lobes"):                                                # lobes that end between the side veins
+        g = kk["veins"] * (t * 1.02 - kk["rise"] - kk["sweep"]) + .5 * (u < 0) + .5
+        wide = wide * (1 - kk["lobes"] * (1 - np.sin(np.pi * (g - np.floor(g))) ** .55) * step(.04, .15, t) * step(1., .9, t))
     notch = kk.get("notch", 0)                                         # a heart: two lobes reach back beside the stalk
     edge = (wide - np.abs(u)) * (kk["wide"] / 2)                       # in blade lengths, as everything below
     if notch:
@@ -58,7 +63,7 @@ def blade(k, q, seed):
         groove = np.sin(np.pi * p) ** .7
     thick = .0016 * (1 - .6 * e)
     second = (1 - step(thick * .5, thick * 1.4, gap)) * step(1.03, .9, e) * (.55 if kk["run"] == "along" else 1)
-    mid = 1 - step(.5, 1.2, np.abs(u) * kk["wide"] / 2 / (.0058 * (1 - .8 * np.clip(t, 0, 1)) + .0010))
+    mid = 1 - step(.5, 1.2, np.abs(u) * kk["wide"] / 2 / kk.get("mid_wide", 1) / (.0058 * (1 - .8 * np.clip(t, 0, 1)) + .0010))
     big, small, grain = fbm(un, vn, 2, 4, 4, seed + 15), fbm(un, vn, 9, 18, 4, seed + 16), fbm(un, vn, 60, 120, 3, seed + 17)
     deep = kk["relief"]
     height = deep * (.9 * groove * step(0, .1, e) - .35 * second - .8 * mid - .12 * cross + .05 * grain) + 1.6 * deep * gaussian_filter(small, 5)
@@ -67,6 +72,8 @@ def blade(k, q, seed):
     C = np.broadcast_to(np.float32(col), (h, w, 3)) * (1 + .20 * big + .10 * small + .07 * groove + .05 * grain)[..., None]
     pale = np.array(kk["young_color"]) * 1.15 + np.array((.03, .03, .02))
     C = mix(C, pale, np.clip(kk["pale"] * (.5 * second + 1.0 * mid + .15 * cross), 0, 1))
+    if kk.get("mid_color"):
+        C = mix(C, kk["mid_color"], np.clip(.95 * mid + .75 * second * (1 - .5 * e), 0, 1))
     if kk.get("marble") and q.get("age", 1) < .8 and not q.get("dead"):
         m = step(.10, .30, fbm((f / 24) % 1, e * .5 + .1, 24, 3, 4, seed + 41, .6) + .25 * big)     # paler marks that follow the veins
         C = mix(C, kk["marble"], .8 * m * step(0, .08, e))

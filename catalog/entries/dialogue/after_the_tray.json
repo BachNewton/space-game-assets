@@ -1,0 +1,85 @@
+{
+ "id": "after_the_tray",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "On the chart",
+ "short": "The captain, about the Listening Watch.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The voyage itself isn't written yet. Until then nobody presses for it."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_captain"
+    },
+    {
+     "any": [
+      {
+       "fact": "late_tone_choice",
+       "is": "captain_told"
+      },
+      {
+       "fact": "late_tone_choice",
+       "is": "we_go"
+      }
+     ]
+    }
+   ]
+  },
+  "again": false,
+  "first": "on_chart",
+  "nodes": {
+   "on_chart": {
+    "who": "crew_captain",
+    "line": "The Listening Watch is on your chart. It's a long way, and we'd be alone out there. Plan it when the ship is ready for it.",
+    "intent": "He says ship and means himself as well.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "look": "Seat_01"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Will you be ready?”",
+      "next": "no_idea"
+     },
+     {
+      "text": "“Joon wants to come along.”",
+      "next": "of_course_"
+     }
+    ]
+   },
+   "no_idea": {
+    "who": "crew_captain",
+    "line": "No. Don't wait for that.",
+    "intent": "He is glad that somebody asked it straight out.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "of_course_": {
+    "who": "crew_captain",
+    "line": "Then he'll need a better coat. It's cold in those stations.",
+    "intent": "He has thought further ahead than he lets on."
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "id": "tray_keeper_known",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Who sets it down",
+ "short": "The player has met Joon at the door.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

@@ -40,7 +40,9 @@ class Herb:
         sheet = json.load(open(os.path.join(HERE, "textures", s.q["kind"] + "_leaf.json")))
         s.edge, s.wide, s.w = sheet["edge"], np.array(sheet["wide"]), Wood()
         s.size, s.wall, s.free = s.q.get("scale", 1.0), s.q.get("wall", 9), s.q.get("free", (-9, 9))
-        s.boxed = s.k["form"] == "clump" and not s.q.get("pot")
+        s.boxed = s.k["form"] == "clump" and not s.q.get("pot") and not s.k.get("bed")
+        if s.far and "lod" in s.k:
+            s.k = dict(s.k, rows=s.k["lod"])
         getattr(s, s.k["form"])()
 
     # ------------------------------------------------------------ parts
@@ -73,6 +75,9 @@ class Herb:
         return np.full(np.shape(x), SOIL) if not pot else np.where(far < pot * .94, SOIL, np.where(far < pot + POT[0], POT[1], -9))
 
     def tube(s, P, r0, r1, strip, tint, far, sides=5, flutter=(0, .15)):
+        if s.far and "lod" in s.k:
+            i = np.unique(np.linspace(0, len(P) - 1, min(len(P), 4)).round().astype(int))
+            P, far, sides = P[i], far[i] if np.ndim(far) == 2 else far, 3
         D = norm(np.gradient(P, axis=0))
         a = np.cross(D[0], (.3, 1, .2))
         A = [unit(a)]
@@ -96,7 +101,7 @@ class Herb:
         n = V.shape[0] * V.shape[1]
         V = V.reshape(-1, 3).copy()
         if s.ground:
-            low = np.maximum(np.where(V[:, 2] > -.03, s.low(V[:, 0], V[:, 1]), -9), -.12 if s.q.get("pot") else -9)
+            low = np.maximum(np.where((V[:, 2] > -.03) | bool(s.k.get("bed")), s.low(V[:, 0], V[:, 1]), -9), -.12 if s.q.get("pot") else -9)
             V[:, 2] = np.where(V[:, 2] < low, low + .15 * (V[:, 2] - low).clip(-.01, 0), V[:, 2])
             if s.boxed:
                 V[:, 1] = np.where(V[:, 2] < RIM, np.maximum(V[:, 1], .004 - FRONT), V[:, 1])
@@ -107,6 +112,7 @@ class Herb:
         s.w.add(V, N.reshape(-1, 3), U.reshape(-1, 2), np.broadcast_to(np.r_[np.clip(tint, 0, 1), 1], (n, 4)), W, F)
 
     ground, tall = True, .6
+    far = False                                                        # the lighter version: thinner meshes along the same curves
 
     def blade(s, p, d, roll, size, cell, give, cup, twist, ripple, tint, far, phase, tip=1.5, wide=1.0, face=None, crease=None):
         """A leaf from its foot p on, in direction d, its upper side to the light as far as it can turn, or to `face`. crease: (where, how far) it has been bent over."""
@@ -140,7 +146,7 @@ class Herb:
             u = np.where(cols < 0, -cols * ext[i, 0], cols * ext[i, 1])
             x = u * half
             c = cup * (1 - .35 * t[i])
-            lift = np.abs(x) * np.sin(c * (.6 + .4 * np.abs(cols))) + ripple * size * np.sin(2 * math.pi * (t[i] * 2.3 + phase + .31 * (cols > 0))) * cols ** 2 * min(1, 4 * t[i] * (1.2 - t[i]))
+            lift = np.abs(x) * np.sin(c * (.6 + .4 * np.abs(cols))) + ripple * size * np.sin(2 * math.pi * (t[i] * k.get("waves", 2.3) + phase + .31 * (cols > 0))) * cols ** 2 * min(1, 4 * t[i] * (1.2 - t[i]))
             V.append(P[i] + sd * (x * np.cos(c * (.6 + .4 * np.abs(cols))))[:, None] + n * lift[:, None])
             U.append(np.stack([(cell % 4 + .5 + u / 2 * 1.0) / 4, np.full(m, (cell // 4 + 1 - (s.edge + t[i] * (1 - 2 * s.edge))) / 2)], 1))
         V, U = np.array(V), np.array(U)
@@ -304,6 +310,7 @@ class Herb:
 
 def write(kind, path, far=False):
     g, k, form = Glb(), kinds.KINDS[kind], Herb
+    form.far = far
     if "cells" in k:
         from flower import Flower as form
         form.far = far
@@ -327,5 +334,5 @@ def write(kind, path, far=False):
 if __name__ == "__main__":
     out = os.path.join(HERE, sys.argv[1], sys.argv[1])
     write(sys.argv[1], out + ".glb")
-    if kinds.KINDS[sys.argv[1]]["form"] == "cover":
+    if kinds.KINDS[sys.argv[1]]["form"] == "cover" or "lod" in kinds.KINDS[sys.argv[1]]:
         write(sys.argv[1], out + "_LOD1.glb", True)

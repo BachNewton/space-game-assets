@@ -28,7 +28,7 @@
   "nodes": {
    "wrong": {
     "who": "crew_young_engineer",
-    "line": "Chief, the log's wrong. Twelve days ago. I mean, I made it wrong.",
+    "line": "Chief, the log's wrong. There's a night missing. I mean, I made it wrong.",
     "intent": "They decided on the way to begin with the log, because it is easiest.",
     "performance": [
      {

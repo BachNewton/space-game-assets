@@ -1,0 +1,109 @@
+{
+ "id": "the_second_call",
+ "kind": "quest",
+ "culture": "human",
+ "name": "The second call",
+ "short": "An old Hallin asks for ten minutes.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "No verdict, from nobody. He doesn't ask for one, and doesn't get one.",
+  "If the player flies on, it ends there, and nobody mentions it again."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "encounter",
+  "meets": "second_call_hail",
+  "if_passed": "passed",
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 2
+    },
+    {
+     "in_room": "Room_Bridge"
+    },
+    {
+     "watch": [
+      "day",
+      "evening"
+     ]
+    }
+   ]
+  },
+  "because": "The ship is under way, and the Rimewatch goes where ships go. Naehal has looked for somebody who isn't Hallin, and who will be gone again afterward.",
+  "steps": [
+   {
+    "id": "asked",
+    "goal": "An old Hallin asks for ten minutes.",
+    "done_when": {
+     "not": {
+      "fact": "second_call",
+      "is": "waiting"
+     }
+    },
+    "on_start": [
+     {
+      "start": "second_call_hail"
+     }
+    ],
+    "away": "His ship flies beside this one for as long as the lanes are the same. He doesn't ask a second time.",
+    "branches": [
+     {
+      "when": {
+       "fact": "second_call",
+       "is": "passed"
+      },
+      "ends": "passed"
+     }
+    ],
+    "next": "listen"
+   },
+   {
+    "id": "listen",
+    "goal": "To the end, he asked.",
+    "holds": {
+     "stays": true,
+     "threshold": "second_call_hail.to_the_end",
+     "way_out": {
+      "fact": "second_call",
+      "is": "no_answer"
+     }
+    },
+    "done_when": {
+     "any": [
+      {
+       "fact": "second_call",
+       "is": "send_it"
+      },
+      {
+       "fact": "second_call",
+       "is": "his_own"
+      },
+      {
+       "fact": "second_call",
+       "is": "no_answer"
+      }
+     ]
+    },
+    "ends": "heard"
+   }
+  ],
+  "endings": [
+   {
+    "id": "passed",
+    "text": "An old Hallin wanted to talk to somebody. We flew on."
+   },
+   {
+    "id": "heard",
+    "text": "Listened to a call with Naehal. It was thirty-eight years old."
+   }
+  ]
+ }
+}

@@ -82,8 +82,19 @@
     ]
    },
    {
+    "watch": [
+     "day"
+    ],
     "room": "Room_Crew_Quarters",
-    "about": "He washes up two plates, one of which was clean."
+    "about": "He washes up two plates, one of which was clean.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "about": "He is asleep."
    }
   ]
  }

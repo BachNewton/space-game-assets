@@ -49,14 +49,64 @@ def sparse(g, full):
     on = np.flatnonzero(np.abs(full).max(1) > 0)
     on = on if len(on) else np.array([0])
     views = []
-    for arr in (on.astype(np.uint32), full[on].astype(np.float32)):
+    short = len(full) < 65536
+    for arr in (on.astype(np.uint16 if short else np.uint32), full[on].astype(np.float32)):
         g.bin += b"\0" * (-len(g.bin) % 4)
         g.j["bufferViews"].append(dict(buffer=0, byteOffset=len(g.bin), byteLength=arr.nbytes))
         g.bin += arr.tobytes()
         views.append(len(g.j["bufferViews"]) - 1)
     g.j["accessors"].append(dict(componentType=5126, count=len(full), type="VEC3", min=[float(x) for x in full.min(0)], max=[float(x) for x in full.max(0)],
-                                 sparse=dict(count=len(on), indices=dict(bufferView=views[0], componentType=5125), values=dict(bufferView=views[1]))))
+                                 sparse=dict(count=len(on), indices=dict(bufferView=views[0], componentType=5123 if short else 5125), values=dict(bufferView=views[1]))))
     return len(g.j["accessors"]) - 1
+
+
+def slim(g, least=5e-5):
+    """Makes the file smaller without a visible change: shapes keep only the points that they move by more than `least` meters, with indices of two bytes where
+    those suffice, and data that nothing refers to any more is left out."""
+    for m in g.j["meshes"]:
+        for p in m["primitives"]:
+            for t in p.get("targets", []):
+                keep = np.linalg.norm(read(g, t["POSITION"]), axis=1) > least if "POSITION" in t else None
+                for k, i in t.items():
+                    full = read(g, i)
+                    if keep is not None and k == "POSITION":
+                        full[~keep] = 0
+                    t[k] = sparse(g, full)
+    j = g.j
+    used = {}
+    fresh = lambda i: used.setdefault(i, len(used))
+    for m in j["meshes"]:
+        for p in m["primitives"]:
+            p["attributes"] = {k: fresh(i) for k, i in p["attributes"].items()}
+            p["indices"] = fresh(p["indices"])
+            for t in p.get("targets", []):
+                t.update({k: fresh(i) for k, i in t.items()})
+    for a in j.get("animations", []):
+        for s in a["samplers"]:
+            s["input"], s["output"] = fresh(s["input"]), fresh(s["output"])
+    for s in j.get("skins", []):
+        if "inverseBindMatrices" in s:
+            s["inverseBindMatrices"] = fresh(s["inverseBindMatrices"])
+    j["accessors"] = [j["accessors"][i] for i in used]
+    views, seen, data = [], {}, bytearray()
+
+    def moved(i):
+        if i not in seen:
+            v = dict(j["bufferViews"][i])
+            at = v.get("byteOffset", 0)
+            data.extend(b"\0" * (-len(data) % 4))
+            v["byteOffset"], seen[i] = len(data), len(views)
+            data.extend(g.bin[at:at + v["byteLength"]])
+            views.append(v)
+        return seen[i]
+    for a in j["accessors"]:
+        for d in (a, *([a["sparse"]["indices"], a["sparse"]["values"]] if "sparse" in a else [])):
+            if "bufferView" in d:
+                d["bufferView"] = moved(d["bufferView"])
+    for i in j.get("images", []):
+        if "bufferView" in i:
+            i["bufferView"] = moved(i["bufferView"])
+    j["bufferViews"], g.bin = views, data
 
 
 def normals(P, T):

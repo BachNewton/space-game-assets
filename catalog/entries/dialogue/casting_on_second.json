@@ -1,0 +1,238 @@
+{
+ "id": "casting_on_second",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Counting",
+ "short": "The second evening at the window.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_02",
+  "with": [
+   "crew_night_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_night_engineer",
+    "look": "down"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_night_engineer"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "fact": "bond_evenings",
+     "at_least": 1
+    },
+    {
+     "not": {
+      "fact": "bond_evenings",
+      "at_least": 2
+     }
+    },
+    {
+     "did": "hours_with",
+     "to": "crew_night_engineer",
+     "at_least": 1,
+     "days_since": 0.5
+    },
+    {
+     "watch": [
+      "evening"
+     ]
+    }
+   ]
+  },
+  "because": "The player sat with her on another day. She has kept their needles since, and nobody else knows about it but Anton.",
+  "again": true,
+  "first": "here",
+  "nodes": {
+   "here": {
+    "who": "crew_night_engineer",
+    "line": "I've kept your needles. Sit.",
+    "intent": "She has kept them in her own bag.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "(Sit down.)",
+      "means": "Two hours at the window",
+      "does": [
+       {
+        "pass_hours": 2,
+        "with": "crew_night_engineer"
+       },
+       {
+        "add": "bond_evenings",
+        "by": 1
+       },
+       {
+        "trust": "crew_night_engineer",
+        "by": 10
+       }
+      ],
+      "next": "count",
+      "note": "A second evening at the window with Ilse."
+     },
+     {
+      "text": "“Another evening.”"
+     }
+    ]
+   },
+   "count": {
+    "who": "crew_night_engineer",
+    "line": "I count. In my head, the whole time. As long as I count, I hear everything else.",
+    "intent": "She has never told anybody, because nobody asked what she does up there.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "koskinen_ear_hurt",
+       "is": true
+      },
+      "next": "louder"
+     },
+     {
+      "when": {
+       "not": {
+        "fact": "missed_trip",
+        "is": "unknown"
+       }
+      },
+      "next": "that_night"
+     }
+    ],
+    "next": "your_nights"
+   },
+   "louder": {
+    "who": "crew_night_engineer",
+    "line": "Now I count, and there's nothing there on the left. I turn my head, every time. Like a dog.",
+    "intent": "She hasn't said that to the doctor. She hasn't said it to Anton.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "next": "your_nights"
+   },
+   "that_night": {
+    "who": "crew_night_engineer",
+    "line": "The night it tripped, I'd got to four hundred. Then I know nothing until morning.",
+    "intent": "It is the first time that she tells it without a number of years in front.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "next": "your_nights"
+   },
+   "your_nights": {
+    "who": "crew_night_engineer",
+    "line": "What do you do, when you can't sleep?",
+    "intent": "She has never before asked the player anything.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I walk.”",
+      "does": [
+       {
+        "trust": "crew_night_engineer",
+        "by": 2
+       }
+      ],
+      "next": "walk_"
+     },
+     {
+      "text": "“I go through the day again.”",
+      "does": [
+       {
+        "trust": "crew_night_engineer",
+        "by": 3
+       }
+      ],
+      "next": "the_day"
+     },
+     {
+      "text": "“I can always sleep.”",
+      "does": [
+       {
+        "trust": "crew_night_engineer",
+        "by": 1
+       }
+      ],
+      "next": "lucky"
+     }
+    ]
+   },
+   "walk_": {
+    "who": "crew_night_engineer",
+    "line": "I know. I've heard you go by.",
+    "intent": "It is a piece of her day that she gives away.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "the_day": {
+    "who": "crew_night_engineer",
+    "line": "Does it get any better?",
+    "intent": "She would like to know.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "lucky": {
+    "who": "crew_night_engineer",
+    "line": "Then don't tell anybody.",
+    "intent": "She means it kindly.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

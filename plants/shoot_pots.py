@@ -3,7 +3,7 @@
     python ../tools/run_blender.py shoot_pots.py table <out.png> <node>=<x>,<y>[,<turn>[,<pot>]] ... [--at x,y,z] [--to x,y,z] [--fov 40] [--size 1920x1080] [--samples 64]
     python ../tools/run_blender.py shoot_pots.py <room.glb> <out folder> [--swap <json>] [--views <json>]
 
-A pot is a node of pots/pots.glb, or `bed` for bare soil all over the table; without one the plant gets a plain bucket. --back 1 puts the lamp behind. A node is a top-level node of a kind's file, such as lily_a_fresh. --swap: {"Plant_01": "lily_a_fresh:180", ...} puts plants at nodes of the room, turned by so many degrees; null only hides what is there; --views: {"name": [[x, y, z], [x, y, z], fov], ...}
+A pot is a node of pots/pots.glb, or `bed` for bare soil all over the table; without one the plant gets a plain bucket. --back 1 puts the lamp behind, --grow 1 hangs the lamps of a greenhouse over the bed. A node is a top-level node of a kind's file, such as lily_a_fresh. --swap: {"Plant_01": "lily_a_fresh:180", ...} puts plants at nodes of the room, turned by so many degrees; null only hides what is there; --views: {"name": [[x, y, z], [x, y, z], fov], ...}
 """
 import json
 import math
@@ -34,6 +34,7 @@ vec = lambda t: tuple(float(x) for x in t.split(","))     # noqa: E731
 AT, TO, FOV = vec(opt("--at", "0,-2.2,1.35")), vec(opt("--to", "0,0,.95")), float(opt("--fov", "40"))
 SIZE, SAMPLES, SWAP, VIEWS, LIGHT = opt("--size", "1920x1080"), int(opt("--samples", "64")), opt("--swap", ""), opt("--views", ""), float(opt("--light", "1"))
 BACK = opt("--back", "")
+GROW = opt("--grow", "")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 S.render.engine = "BLENDER_EEVEE_NEXT"
@@ -167,7 +168,9 @@ if A[0] == "table":
             bpy.context.object.data.materials.append(rim)
             box(x - .30, x + .40, y + wire[1] + .01, y + wire[1] + .03, T, T + h + 1.5, wall, .003)
         put(node, Matrix.Translation((x, y, T + h - .004)) @ Matrix.Rotation(math.radians(float(turn[0])) if turn else 0, 4, "Z"))
-    if BACK:
+    if GROW:
+        area((0, -.1, 3.3), (0, -.1, 0), 150, 2.6, 1.4, (1, .97, .92)), area((-1.0, -2.6, 2.4), (0, 0, 1), 16, 1.6, 1.6, (.9, .95, 1))
+    elif BACK:
         area((-.1, .9, 1.35), (0, 0, 1.1), 40, 1.6, 1.0, (1, .97, .92)), area((1.5, -2.2, 2.6), (0, 0, 1), 12, 1.2, 1.2, (.9, .95, 1))
     else:
         area((-1.4, -1.6, 3.2), (0, 0, .9), 95, .5, .5, (1, .95, .87)), area((2.4, -.6, 2.6), (0, 0, 1), 26, 1.2, 1.2, (.9, .95, 1)), area((0, .9, 2.9), (0, .2, .9), 22, 2.4, .2, (1, .97, .92))

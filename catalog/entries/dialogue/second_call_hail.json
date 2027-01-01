@@ -1,0 +1,92 @@
+{
+ "id": "second_call_hail",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Ten minutes",
+ "short": "A Rimewatch ship asks for somebody.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain"
+  ],
+  "setting": [
+   {
+    "who": "crew_captain",
+    "walk_to": "Stand_04"
+   }
+  ],
+  "again": false,
+  "first": "beside_us",
+  "nodes": {
+   "beside_us": {
+    "who": "crew_captain",
+    "line": "A Rimewatch ship has come alongside. Nothing's wrong, they say. An old man aboard asks for ten minutes with one of us. He won't say what for.",
+    "intent": "He passes it on word for word.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "to_the_end"
+   },
+   "to_the_end": {
+    "who": "crew_captain",
+    "line": "He asks that it's somebody who isn't Hallin. And that whoever comes stays to the end.",
+    "intent": "The second sentence has made him thoughtful.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "And that",
+      "mark": "and_that",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Bring him to my quarters.”",
+      "means": "Ten minutes, and you'll stay to the end",
+      "does": [
+       {
+        "set": "second_call",
+        "to": "coming"
+       },
+       {
+        "start": "second_call_table"
+       }
+      ],
+      "next": "bring",
+      "note": "Had an old Hallin brought over, who asks for ten minutes."
+     },
+     {
+      "text": "“Not today. Give him my regards.”",
+      "means": "Fly on",
+      "does": [
+       {
+        "set": "second_call",
+        "to": "passed"
+       }
+      ],
+      "next": "regards",
+      "note": "Sent an old Hallin my regards, and no more than that."
+     }
+    ]
+   },
+   "bring": {
+    "who": "crew_captain",
+    "line": "I'll have him brought over.",
+    "intent": "He had hoped so."
+   },
+   "regards": {
+    "who": "crew_captain",
+    "line": "I'll tell him.",
+    "intent": "He does that, and no more is said about it."
+   }
+  }
+ }
+}

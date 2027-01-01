@@ -25,6 +25,8 @@ N = 4096
 PLACES = {"head": ("skin", (.632, .172, .998, .866), True, (0, 0, 4096, 2160)),
           "hands": ("skin", (.355, .792, .772, .998), False, (0, 2184, 2456, 1213)),
           "neck": ("skin", (.10, .018, .67, .242), False, (0, 3410, 1746, 686)),
+          "arm_L": ("skin", (.626, .124, .754, .242), False, (1770, 3410, 744, 686)),
+          "arm_R": ("skin", (.006, .124, .134, .242), False, (2530, 3410, 744, 686)),
           "eyes": ("eyes", (0, 0, 1, 1), False, (2480, 2184, 796, 796)),
           "teeth": ("teeth", (0, 0, 1, 1), False, (3300, 2184, 796, 796))}
 SCALP = (.632, .172, .868, .866)                 # the part of the skin where hair layers may grow
@@ -108,22 +110,29 @@ def normal_of(h, strength):
     return n / n.norm(dim=1, keepdim=True)
 
 
-def save(x, path, mode="RGB", quality=82):
+def save(x, path, mode="RGB", quality=82, most=0):
+    """most: the largest the file may become, in MiB. Old skin has so much detail that it would outgrow the person's budget."""
     Image.fromarray((x[0].permute(1, 2, 0).clamp(0, 1) * 255 + .5).byte().cpu().numpy(), mode).save(path, **({"quality": quality, "subsampling": 0 if "normal" in path else 2} if path.endswith("jpg") else {}))
+    if most and os.path.getsize(path) > most * 2 ** 20 and quality > 56:
+        save(x, path, mode, quality - 4, most)
 
 
 def recolor(path, to, out):
-    """Brows and lashes keep their hairs' light and dark, in another color."""
+    """Brows and lashes keep their hairs' light and dark, in another color. A fourth number below 1 makes them thinner."""
     b = np.array(Image.open(path).convert("RGBA"), np.float32)
     g = b[..., :3].mean(-1, keepdims=True)
-    b[..., :3] = (g / max(1, g[b[..., 3] > 60].mean())).clip(.35, 1.9) * np.array(to) * 255
+    b[..., :3] = (g / max(1, g[b[..., 3] > 60].mean())).clip(.35, 1.9) * np.array(to[:3]) * 255
+    b[..., 3] *= to[3] if len(to) > 3 else 1
     Image.fromarray(b.clip(0, 255).astype("uint8")).save(out)
 
 
-def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="eyebrow012", brow_color=(.20, .19, .18), lashes="eyelashes02", hairline=None, cut=True, part=None, freckles=0.0, pores=1.0, young=0.0, lash_color=(.03, .025, .02)):
+def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="eyebrow012", brow_color=(.20, .19, .18), lashes="eyelashes02", hairline=None, cut=True, part=None, freckles=0.0, pores=1.0, young=0.0, lash_color=(.03, .025, .02), lips=1.0, beard=0.0, beard_kind="full", bald=False):
     """hairline: for hair that is combed, how much further down the forehead it starts. cut: it is clipped short at the sides and the nape, so it fades out there.
     part: where longer hair is parted, in meters to his left: the skin shows there. freckles: 0 to 1. pores: how coarse the skin is close up, 1 for an adult and about .35 for a child.
-    young: 1 for a child's hairline, which runs round over the temples instead of drawing back there."""
+    young: 1 for a child's hairline, which runs round over the temples instead of drawing back there.
+    lips: how much of their own color the lips keep, 0 for the skin around them.
+    bald: clipped hair grows only in a ring from ear to ear round the back.
+    beard: how dark the roots of a beard are, 0 to 1. Its hairs are strips of hair.py."""
     os.makedirs(out, exist_ok=True)
     recolor(os.path.join(ASSETS, "eyebrows", brows, brows + ".png"), brow_color, os.path.join(out, "brows.png"))
     recolor(os.path.join(ASSETS, "eyelashes", lashes, lashes + ".png"), lash_color, os.path.join(out, "lashes.png"))
@@ -148,12 +157,15 @@ def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="e
     dark = F.interpolate((dark * torch.tensor([.3, .6, .1], device=D)[None, :, None, None]).sum(1, keepdim=True), (H, W), mode="bicubic")
     mask = ramp(.225, .14, blur(dark, 4)) * ramp(.006, -.006, x - low)[None, None] * ((x > .634) & (y > .174) & (y < .864))[None, None]
     if hairline is not None:                      # longer hair: its own hairline, a little ragged, and `hairline` further down the forehead
-        at, to = (0, .030, .055, .080, .100, .125, .150, .172, .188, .34), (.775, .768, .767, .778, .799, .822, .818, .814, .872, .876)
+        at, to = (0, .030, .055, .080, .100, .125, .150, .172, .188, .34), (.775 - .010 * young, .768 - .002 * young, .767, .778, .799, .822, .818, .814, .872, .876)
         line = torch.tensor(np.interp(side.cpu().numpy(), at, to).astype("float32"), device=D) + hairline * ramp(.19, .15, side) + young * .020 * torch.exp(-((side - .088) / .036) ** 2)
         hairs = F.interpolate(noise(H, W // 12, 1.1 * H / 2048, 51), (H, W), mode="bilinear")[0, 0]      # single hairs, across the edge
         ragged = hairs * .0018 + noise(H, W, 28 * H / 2048, 52)[0, 0] * .0022 + noise(H, W, 70 * H / 2048, 56)[0, 0] * .0042
         thin = ramp(.070, .100, side) * ramp(.190, .165, side) * (1 - .6 * young)            # at the temples it thins out over a longer way
         mask = (ramp(.010 + .003 * thin, -.015 - .018 * thin, x - line - ragged) * ((x > .634) & (y > .174) & (y < .864)))[None, None]
+    if bald:                                     # the crown and the forehead are bare: the ring lies low behind, and reaches forward over the ears
+        edge_ = torch.tensor(np.interp(side.cpu().numpy(), (0, .078, .095, .120, .150, .20, .27, .34), (.90, .90, .790, .755, .735, .718, .710, .708)).astype("float32"), device=D) + noise(H, W, 30 * H / 2048, 57)[0, 0] * .006
+        mask = mask * ramp(-.020, .034, x - edge_)[None, None]
     if cut:                                      # clipped hair fades out over the last centimeters of the nape
         mask = mask * ramp(.866, .838, x + noise(H, W, 9 * H / 2048, 53)[0, 0] * .0035)[None, None]
     mask = blur(mask, 7 if cut else .8)
@@ -246,6 +258,18 @@ def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="e
                 where = (near([0, .712, .15], (.055, .020, .05)) + .35 * near([0, .78, .12], (.05, .03, .05))).clamp(0, 1)
                 spot = torch.exp(-(f1 / (.14 + .20 * ((fw * 7.7) % 1))) ** 2)[None, None] * (fw[None, None] < .50 * where).float()
                 c = c * (1 - freckles * blur(spot, 1.2) * tint(.16, .30, .38))
+            if beard and part != "hands":
+                b_ = torch.tensor(skin_places.beard(xyz.permute(1, 2, 0).cpu().numpy(), beard_kind).astype("float32"), device=D)
+                r1, _, rw = cells(h, w, 5.5 if part == "head" else 2.6, 61)
+                root = torch.exp(-(r1 / .30) ** 2) * (rw < b_ * (.80 + .25 * on_skin(55, 62)[0, 0])).float()
+                dusk = (b_ * .20 + blur(root[None, None], .7)[0, 0] * .75 * b_.clamp(min=.3)) * beard
+                c = c * (1 - dusk) + grey * .7 * dusk
+            if lips < 1 and part == "head":
+                lip = ramp(1.45, .95, torch.sqrt((xyz[0] / .0265) ** 2 + ((xyz[1] - .6675) / .0118) ** 2))[None, None]
+                rim = ((xyz[0].abs() < .05) & (xyz[1] > .645) & (xyz[1] < .692))[None, None].float() * (1 - lip).clamp(0, 1).round()
+                own = (c * rim).sum((2, 3), keepdim=True) / rim.sum().clamp(min=1)
+                mine = (c * lip).sum((2, 3), keepdim=True) / lip.sum().clamp(min=1)
+                c = c * (1 - lip * (1 - lips) * (1 - own / mine))
             hairy = grey * ((.55 + .30 * curl.clamp(-1, 1.2)) if hairline is not None else (.74 + .14 * curl.clamp(-1, 1.2)))
             c = c * (1 - m) + ((c * .25 + hairy * (.50 + .40 * m * m)) if hairline is None else (c * .12 + hairy * .62)) * m
             ro = .50 + .05 * on_skin(120, 15) + (pore + net)[None, None] * -.05 + .30 * m
@@ -265,8 +289,8 @@ def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="e
                 c = c * (1 - iris) * torch.tensor([.90, .86, .82], device=D)[None, :, None, None] + iris * (g * torch.tensor([1.45, .92, .55], device=D)[None, :, None, None] if eyes.startswith("brown") else (c * .62 + g * .38) * .74)
         col[:, :, py:py + h, px:px + w], height[:, :, py:py + h, px:px + w] = c, hgt
         rough[:, :, py:py + h, px:px + w], occ[:, :, py:py + h, px:px + w] = ro, oc
-    save(col, os.path.join(out, "color.jpg"))
-    save(normal_of(height, .50) * .5 + .5, os.path.join(out, "normal.jpg"), quality=76)
+    save(col, os.path.join(out, "color.jpg"), most=1.45)
+    save(normal_of(height, .50) * .5 + .5, os.path.join(out, "normal.jpg"), quality=76, most=1.6)
     rough = torch.where(rough > .3, rough + .06, rough)          # skin is not wet
     save(F.interpolate(torch.cat([occ, rough.clamp(.05, 1), torch.zeros_like(rough)], 1), (2048, 2048), mode="area"), os.path.join(out, "orm.jpg"))
     # ---- short curly hair as eight layers: each one holds the curls that reach that high
@@ -329,7 +353,8 @@ if __name__ == "__main__":
     import json
     w = json.load(open(sys.argv[1], encoding="utf8"))
     st = w.get("style") or {}
-    make(w["skin"], sys.argv[2], w["hair"], w["eyes"], w["warm"], w["brows"], w["brow_color"], w["lashes"], st.get("hairline", 0) if st else None, not st or st["kind"] == "short",
-         st["part"] * .055 if "part" in st and st["kind"] != "short" else None, w.get("freckles", 0), w.get("pores", 1), st.get("young", 0), w.get("lash_color", (.03, .025, .02)))
+    make(w["skin"], sys.argv[2], w["hair"], w["eyes"], w["warm"], w["brows"], w["brow_color"], w["lashes"], st.get("hairline", 0) if st else None, not st or st["kind"] in ("short", "bald"),
+         st["part"] * .055 if "part" in st and st["kind"] != "short" else None, w.get("freckles", 0), w.get("pores", 1), st.get("young", 0), w.get("lash_color", (.03, .025, .02)), w.get("lips", 1), (w.get("beard") or {}).get("roots", .8 if w.get("beard") else 0),
+         (w.get("beard") or {}).get("kind", "full"), st.get("kind") == "bald")
     if w.get("style"):
         strands(sys.argv[2], w["hair"])

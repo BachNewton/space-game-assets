@@ -107,14 +107,24 @@
       "text": "“Not Sarkis. He has a reason, and I can't tell you.”",
       "means": "Keep his secret, and say that there is one",
       "needs": {
-       "any": [
+       "all": [
         {
-         "fact": "sarkis_secret",
-         "is": "told"
+         "any": [
+          {
+           "fact": "sarkis_secret",
+           "is": "told"
+          },
+          {
+           "fact": "sarkis_secret",
+           "is": "promised"
+          }
+         ]
         },
         {
-         "fact": "sarkis_secret",
-         "is": "promised"
+         "not": {
+          "fact": "night_watch_leader",
+          "is": "sarkis"
+         }
         }
        ]
       },
@@ -309,8 +319,43 @@
    },
    "list_koskinen": {
     "who": "crew_chief_engineer",
-    "line": "Ilse again. Did you ask her? She never says no, you know.",
-    "intent": "She has put Ilse down herself, more than once.",
+    "line": "Ilse again. Did you ask her?",
+    "intent": "She has put Ilse down herself, more than once, and never asked.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes. She said three weeks.”",
+      "needs": {
+       "fact": "koskinen_was_asked",
+       "is": true
+      },
+      "next": "she_said"
+     },
+     {
+      "text": "“No.”",
+      "next": "never_no"
+     }
+    ]
+   },
+   "she_said": {
+    "who": "crew_chief_engineer",
+    "line": "Three weeks. All right. I'll hold her to that. I'll hold us to that.",
+    "intent": "She writes it on the edge of a drawing.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "answers_of": "what"
+   },
+   "never_no": {
+    "who": "crew_chief_engineer",
+    "line": "Then ask her. She never says no, but ask her.",
+    "intent": "It is advice to herself as well.",
     "performance": [
      {
       "look": "player"
@@ -544,7 +589,7 @@
    },
    "missing": {
     "who": "crew_chief_engineer",
-    "line": "Twelve days ago. That was Ilse's night.",
+    "line": "That week in dock. Those were Ilse's nights.",
     "intent": "She counts back.",
     "performance": [
      {

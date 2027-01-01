@@ -7,6 +7,8 @@ A person file asks for it with "style": {"kind": "short" | "bob" | "bun" | "swep
     back            0 combs forward and down, 1 combs straight back
     end             for a bob: how far below the eyes it ends, in meters; its front lies behind the cheeks      wisps     loose single hairs at ears and nape
     fringe          for a bob: hair combed down over the forehead, and how far above the eyes it ends, in meters
+    ragged          for a bob: how much its locks differ in length, in meters. A short cut with an uneven edge has .02
+    bushy           how wide the tail is, 1 for smooth hair and up to 2 for curls        stray     long strands that came out of the tie, at the temples and ears
     young           1 for the round hairline of a child
     single          for a bun: fine single hairs along the hairline in front
     knot            for a bun: [back, up, size] in meters from the middle of the head      tail      hangs down this long from there instead of a knot, in "locks" strips
@@ -29,13 +31,13 @@ class Cards:
         self.V, self.N, self.F, self.U, self.root = [], [], [], [], []
         self.n = 0
 
-    def strip(self, path, side, up, width, tex, root, flat=.75, start=0):
+    def strip(self, path, side, up, width, tex, root, flat=.75, start=0, across=(-1, 0, 1)):
         """One strip along `path`: its sides bend down a little, and it is lit like the head under it. start: how
         far down the picture it begins, so that short hair is as fine as long hair and still ends in tips."""
         k = len(path)
         s = np.linspace(0, 1, k)
         w = (width * (1 - .45 * s ** 2) if np.isscalar(width) else width)[:, None] if not np.isscalar(width) else (width * (1 - .45 * s ** 2))[:, None]
-        for j, e in enumerate((-1, 0, 1)):
+        for j, e in enumerate(across):
             self.V.append(path + side * w * .5 * e - up * w * (.07 * abs(e)))
             self.N.append(unit(up * flat + unit(up + side * e * .6) * (1 - flat)))
         u0, u1 = (tex + .03) / STRIPS, (tex + .97) / STRIPS
@@ -43,13 +45,13 @@ class Cards:
         way = np.cross(side, np.gradient(path, axis=0))          # the face looks out like its lighting does, or it turns black
         turned = 1 if (way * up).sum() > 0 else -1
         for i in range(k - 1):
-            for j in range(2):
+            for j in range(len(across) - 1):
                 self.F.append((at(i, j), at(i, j + 1), at(i + 1, j + 1), at(i + 1, j))[::turned])
                 v0, v1 = 1 - start - (1 - start) * s[i], 1 - start - (1 - start) * s[i + 1]
-                ua, ub = u0 + (u1 - u0) * j / 2, u0 + (u1 - u0) * (j + 1) / 2
+                ua, ub = (u0 + (u1 - u0) * (across[q] + 1) / 2 for q in (j, j + 1))
                 self.U.append(np.array([[ua, v0], [ub, v0], [ub, v1], [ua, v1]])[::turned])
-        self.root += [root] * (3 * k)
-        self.n += 3 * k
+        self.root += [root] * (len(across) * k)
+        self.n += len(across) * k
 
     def done(self):
         return np.concatenate(self.V), np.concatenate(self.N), self.F, self.U, np.array(self.root)
@@ -130,7 +132,7 @@ def bob(out, style, rng, roots, ground, c, part, eyes):
         if over_brow and abs(p[0]) < .063 + .018 * smooth(-.30, -.05, r[1]) * rng.random() and r[1] < -.12 + .30 * rng.random() ** 2 and r[2] > .2:            # combed down over the forehead
             level, lock = rng.random(), int(np.argmin(((locks - p) ** 2).sum(1)))
             pos, n = ground(p)
-            stop = eyes[2] + over_brow - .013 * (abs(p[0]) / .06) ** 3 + rng.uniform(-.0035, .0045) + swing[lock, 0] * .0008
+            stop = eyes[2] + over_brow - .013 * (abs(p[0]) / .06) ** 3 + rng.uniform(-.0035, .0045) + swing[lock, 0] * .0008 + style.get("ragged", 0) * (.5 * swing[lock, 1] + .35 * rng.normal()) * .5
             path, ups = [], []
             for i in range(60):
                 g, n = ground(pos)
@@ -156,7 +158,7 @@ def bob(out, style, rng, roots, ground, c, part, eyes):
         lock = int(np.argmin(((locks - p) ** 2).sum(1)))
         over = 1.0 if p[0] > part else -1.0
         front = smooth(-.15, -.75, r[1])
-        last = end + rng.uniform(-.004, .011) + swing[lock, 0] * .003 + .012 * smooth(.3, .9, r[1]) + (.030 * rng.random() if fine else 0) + .018 * (1 - level) * (rng.random() < .25)
+        last = end + rng.uniform(-.004, .011) + swing[lock, 0] * .003 + .012 * smooth(.3, .9, r[1]) + (.030 * rng.random() if fine else 0) + .018 * (1 - level) * (rng.random() < .25) + style.get("ragged", 0) * (.5 * swing[lock, 1] + .6 * rng.random())
         q, n = ground(p)
         pos, d = q + n * .0004, None
         path, ups = [], []
@@ -164,6 +166,8 @@ def bob(out, style, rng, roots, ground, c, part, eyes):
             g, n = ground(pos)
             rr = unit(pos - c)
             top = smooth(.35, .85, rr[2])
+            if not over_brow:                    # without a fringe the front is combed to the side too, and none of it falls over the brow
+                top = max(top, smooth(-.30, -.60, rr[1]) * smooth(.0, .25, rr[2]))
             crown = smooth(-.10, .30, rr[1])     # behind the parting it runs out from the crown to all sides
             side_ = over * (1 - crown) + np.clip(rr[0] * 2.2, -1, 1) * crown
             behind = smooth(.30, -.35, rr[1])    # in front of the ears it is combed back over them
@@ -192,7 +196,7 @@ def bob(out, style, rng, roots, ground, c, part, eyes):
                 pos = pos + n * (least - h)
             elif (top > .1 or fine and rr[2] > -.15) and h > least + .002:          # on top it lies on the head, and single hairs do so down to the ears
                 pos = pos - n * (h - least - .002)
-            if pos[2] < last:
+            if pos[2] < last or style.get("ragged") and pos[2] < eyes[2] + .026 and over_ear(g) > .002:          # a short cut ends above the ears
                 break
         if len(path) < 4:
             continue
@@ -218,7 +222,7 @@ def bob(out, style, rng, roots, ground, c, part, eyes):
         tex = LOOSE if fine else MIDDLE + LOOSE[:1] if front > .3 and t < .80 else FULL if level < .5 else MIDDLE + (LOOSE if .5 < level < .62 else ())          # what lies outermost is full: loose hairs there stand off like wires
         wide = style.get("width", .013) * rng.uniform(.75, 1.25) * (.5 if fine else 1 - .55 * front * (t < .6))
         s = np.linspace(0, 1, k)
-        wide = wide * (1 - .45 * s ** 2) * (.12 + .88 * smooth(0, .022, s * along[-1]))          # a lock gathers at its root
+        wide = wide * (1 - .45 * s ** 2) * (.12 + .88 * smooth(0, .022 + (0 if over_brow else .035 * front), s * along[-1]))          # a lock gathers at its root
         out.strip(path, sides, ups, wide, int(rng.choice(tex)), near, flat=.5)
 
 
@@ -241,6 +245,29 @@ def wisps(out, n, rng, roots, ground, c):
             if (pos - g) @ n_ < .0010:
                 pos = g + n_ * .0010
         out.strip(np.array(path), np.array(sides), unit(np.array(ups)), rng.uniform(.0035, .0075), int(rng.choice(LOOSE)), near, flat=.62, start=.55)
+
+
+def stray(out, n, rng, roots, ground, c, wave):
+    """Strands that slipped out of the tie and hang beside the face, in front of the ears."""
+    able = [q for q in roots(n * 80, .05, .9) if -.62 < unit(q[0] - c)[1] < -.12 and -.50 < unit(q[0] - c)[2] < .30 and abs(unit(q[0] - c)[0]) > .6]
+    for p, near, t in able[:n]:
+        L, k, phase = rng.uniform(.045, .09), 22, rng.random() * 6.28
+        pos, m = ground(p)
+        d = unit(m * .75 + np.array([0, -.10, -.55]))
+        path = []
+        for i in range(k):
+            swing = wave * 1.1 * smooth(.05, .5, i / (k - 1))
+            path.append(pos + swing * np.array([math.cos(phase + i * .48), math.sin(phase + i * .48), 0]))
+            d = unit(d * .74 + np.array([rng.normal(0, .06), -.03, -1.0]) * .26)
+            pos = pos + d * L / (k - 1)
+            g, m = ground(pos)
+            if (pos - g) @ m < .0035:
+                pos = g + m * .0035
+        path = np.array(path)
+        go = unit(np.gradient(path, axis=0))
+        ups = unit(path - np.stack([np.zeros(k), np.full(k, c[1]), path[:, 2]], 1))
+        side = unit(np.cross(ups, go))
+        out.strip(path, side, unit(np.cross(go, side)), np.linspace(1, .5, k) * rng.uniform(.005, .009), int(rng.choice(MIDDLE + LOOSE)), near, flat=.5)
 
 
 def grow(P, faces, scalp, thick, eyes, style, seed=4):
@@ -373,6 +400,8 @@ def grow(P, faces, scalp, thick, eyes, style, seed=4):
         bob(out, style, rng, roots, ground, c, part, eyes)
     if style.get("wisps"):
         wisps(out, style["wisps"], rng, roots, ground, c)
+    if style.get("stray"):
+        stray(out, style["stray"], rng, roots, ground, c, wave)
     if kind == "bun":
         q, n = ground(K)
         m = q + n * knot[2] * .62
@@ -383,19 +412,20 @@ def grow(P, faces, scalp, thick, eyes, style, seed=4):
         for i in range(style.get("locks", 130) if tail else 0):                  # a tail instead of a knot: tied once, then it falls free down the back
             a0, out_, deep = rng.random() * 6.283, math.sqrt(rng.random()), i < 40
             L, k_ = tail * (rng.uniform(.86, 1.04) if rng.random() < .7 else rng.uniform(.55, .9)), 12 + int(5 * turns)
-            d, pos, path, phase = unit(n + np.array([0, 0, .25])), q + n * .004 + (math.cos(a0) * e1 + math.sin(a0) * e2) * .010 * out_, [], rng.random() * 6.28
+            d, pos, path, phase = unit(n + np.array([0, 0, .25 if tail >= .08 else -2.5])), q + n * .004 + (math.cos(a0) * e1 + math.sin(a0) * e2) * .010 * out_, [], rng.random() * 6.28
             spread_, step = (math.cos(a0) * e1 + math.sin(a0) * e2) * out_, L / (k_ - 1)
             for j in range(k_):
                 s = j / (k_ - 1)
                 full = math.sin(math.pi * min(1, .10 + s * 1.05)) ** .7 if s < .85 else .6                       # narrow at the tie, full in the middle, thinner at the end
                 turn = phase + s * turns * 6.283
                 swing = wave * smooth(.05, .35, s)
-                path.append(pos + spread_ * (.006 + .024 * tail / .2 * full) + swing * (math.cos(turn) * e1 + math.sin(turn) * n))
+                path.append(pos + spread_ * (.006 + .024 * tail / .2 * style.get("bushy", 1) * full) + swing * (math.cos(turn) * e1 + math.sin(turn) * n))
                 d = unit(d * .72 + np.array([0, .05, -1.0]) * .28)
                 pos = pos + d * step
                 g, gn = ground(pos)
-                if (pos - g) @ gn < .030:
-                    pos = g + gn * .030
+                away = .030 if tail >= .08 else .004 + .008 * out_       # short ends lie on the nape
+                if (pos - g) @ gn < away:
+                    pos = g + gn * away
             path = np.array(path)
             lines.append(path)
             hang += [np.tile(np.linspace(0, L / tail, k_), 3)]
@@ -406,7 +436,7 @@ def grow(P, faces, scalp, thick, eyes, style, seed=4):
         if tail:                                 # for person.py, which hangs the tail on bones: its middle line, and how far down each point lies, from 0 to 1
             long_ = [l for l, h in zip(lines, hang) if h[-1] > .85]
             way = np.mean([np.stack([np.interp(np.linspace(0, 1, 9), np.linspace(0, 1, len(l)), l[:, q]) for q in range(3)], 1) for l in long_], 0)
-            grow.sway = way, first, np.clip(np.concatenate(hang), 0, 1)
+            grow.sway = None if tail < .08 else (way, first, np.clip(np.concatenate(hang), 0, 1))      # what is short needs no bones
         for i in range(style.get("wraps", 24) if tail else 0):                   # the tie, wound of the hair itself
             a = rng.random() * 6.283 + np.linspace(0, 4.2, 12)
             radial = np.cos(a)[:, None] * e1 + np.sin(a)[:, None] * e2
@@ -424,4 +454,38 @@ def grow(P, faces, scalp, thick, eyes, style, seed=4):
             path = m + radial * R[:, None] * (1 - np.abs(radial @ n) * .26)[:, None]
             go = unit(np.gradient(path, axis=0))
             out.strip(path, unit(np.cross(radial, go)), radial, .020 if deep else .012 * rng.uniform(.8, 1.3), int(rng.choice(FULL if deep or i % 3 else MIDDLE)), near, flat=.5)
+    return out.done()
+
+
+def beard(P, faces, weight, spec):
+    """A beard of short strips. weight: how thickly it grows at each point, from skin_places.beard(). "beard": {length (meters, .005 is about nine days), strips, uneven (0 to 1), roots (skin.py), kind ("mustache" for the upper lip only)}."""
+    rng = np.random.default_rng(23)
+    out = Cards()
+    tri = np.array([t for f in faces for t in ([(f[0], f[1], f[2])] + ([(f[0], f[2], f[3])] if len(f) == 4 else [])) if min(weight[list(t)]) > .02 or max(weight[list(t)]) > .3])
+    a, b, c = P[tri[:, 0]], P[tri[:, 1]], P[tri[:, 2]]
+    n = np.cross(b - a, c - a)
+    area = np.linalg.norm(n, axis=1)
+    n = unit(n)
+    n *= np.sign((n * (a - P.mean(0))).sum(1, keepdims=True))
+    pick = rng.choice(len(tri), spec.get("strips", 7000), p=area / area.sum())
+    spots = P[tri[rng.integers(0, len(tri), 40), 0]]
+    grows = rng.normal(0, 1, 40)                 # it grows in patches, some faster
+    for i in pick:
+        u, v = rng.random(2)
+        if u + v > 1:
+            u, v = 1 - u, 1 - v
+        w = weight[tri[i, 0]] * (1 - u - v) + weight[tri[i, 1]] * u + weight[tri[i, 2]] * v
+        patch = grows[int(np.argmin(((spots - a[i]) ** 2).sum(1)))]
+        if rng.random() > w * (1 + .25 * spec.get("uneven", .5) * patch):
+            continue
+        p, m = a[i] * (1 - u - v) + b[i] * u + c[i] * v, n[i]
+        L = spec.get("length", .005) * (.45 + .55 * w) * float(np.clip(1 + spec.get("uneven", .5) * (.28 * patch + .35 * rng.normal()), .35, 1.7))
+        d = np.array([np.sign(p[0]) * (.25 if spec.get("kind") != "mustache" else .45 + 18 * abs(p[0])) + rng.normal(0, .28 if spec.get("kind") != "mustache" else .16), -.10, -1.0])
+        d = unit(d - m * (d @ m))
+        s = np.linspace(0, 1, 2)[:, None]
+        path = p + d * L * s * .9 + m * (L * (.50 * s - .18 * s ** 2) - .0002)
+        go = unit(np.gradient(path, axis=0))
+        side = unit(np.cross(m[None], go))
+        up = np.cross(go, side)
+        out.strip(path, side, unit(up * np.sign(up @ m)[:, None]), np.array([.0026, .0020]) * rng.uniform(.7, 1.2), int(rng.choice(LOOSE)), int(tri[i, 0]), flat=.5, start=rng.uniform(.50, .68), across=(-1, 1))
     return out.done()

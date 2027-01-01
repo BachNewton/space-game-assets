@@ -1,6 +1,6 @@
 # The first day: the watch list
 
-The plan of the game's opening. It gives the whole story away. Rules: `story-guide.md`; ways of looking at it: `story-lenses.md`. Names are working names. No dialogue exists yet.
+The plan of the game's opening. It gives the whole story away. Rules: `story-guide.md`; ways of looking at it: `story-lenses.md`. Names are working names. The catalog holds the playable draft: `python tools/play.py`.
 
 **In one sentence:** the list can be filled in ten ways, and what can't be fixed with a list is that the people in the engine room don't tell their chief when something is wrong.
 
@@ -34,7 +34,7 @@ Nobody here is careless or unkind. Brandt isn't a tyrant: people like her, and t
 
 Nothing of this is announced. Each has a trace that anybody can notice.
 
-- **The promise to Koskinen:** the old lists (fourteen weeks, always the same name at night), Oduya's notes, the captain if asked, her husband Anton in the commons, eating alone at a table laid for two.
+- **The promise to Koskinen:** the old lists (fourteen weeks, always the same name at night), Oduya's notes, the captain if asked, her husband Anton in the crew quarters, eating alone at a table laid for two.
 - **The kettle:** the player can't hear it. The coil gives off a tone so high that only children hear it. Nare can draw when it came. The engine log shows small trips, mostly within an hour after. It fits on four nights of six: enough to wonder, not enough to know.
 - **The simulator:** run any fault with Ruiz, with Koskinen, or alone.
 - **The habit in the engine room:** the same sentence, said by three people at different moments: "No need to tell the chief." A repair that isn't in the log, with Ruiz's handwriting on the tape and the date of Koskinen's watch. Brandt's cup, blanket and boots behind the
@@ -66,9 +66,9 @@ No road is the right one. Each is what a decent person could do, and none is fre
 
 | The player | It gives | It costs | Who would do the same | Who finds it hard to forgive |
 |---|---|---|---|---|
-| Puts **Sarkis** on nights | The best ear at the coil, and a man who is calm again. Brandt sleeps | Nare is in the night room, or alone. Nobody in the engine room asks for anything for a while | Duty; those who count what it does for 310 people; whoever saw him at work | Care; a Hallin |
-| Puts **Koskinen** on nights again | A calm engine room, and no quarrel at all. If she was asked, it is hers and not done to her | A promise that the office of first officer gave. Somebody who is more tired than she says, which two people know and neither reports | Consequences | A Brannoc: what was sworn? |
-| Puts **Ruiz** on nights | The one who did hear the trip. Brandt learns that she was wrong, or that she was right | The first real fault comes, and what Ruiz does depends on what the player told them about calling for help | Freedom; those who believe that trust makes people | An Oshene: how do you know? |
+| Puts **Sarkis** on nights | The best ear at the coil, and a man who is calm again. Brandt sleeps | Nare is in the night room, or alone. If he goes to look for her, Ruiz holds his clamp, and burns the right hand. Nobody in the engine room asks for anything for a while | Duty; those who count what it does for 310 people; whoever saw him at work | Care; a Hallin |
+| Puts **Koskinen** on nights again | A calm engine room, and no quarrel at all. If she was asked, it is hers and not done to her | A promise that the office of first officer gave. Alone up there, she stands too near the coil, and loses the hearing in her left ear. Somebody who is more tired than she says, which two people know and neither reports | Consequences | A Brannoc: what was sworn? |
+| Puts **Ruiz** on nights | The one who did hear the trip. Brandt learns that she was wrong, or that she was right | If they were told to call early, Brandt lies awake for it three nights long. The first real fault comes, and what Ruiz does depends on what the player told them about calling for help | Freedom; those who believe that trust makes people | An Oshene: how do you know? |
 | Lets **Brandt** do it herself | She agrees at once, and is good at it. Everybody else sleeps | She is the most tired of them all, and had asked not to be allowed. By day somebody leads who says yes to everybody, and the work piles up behind him. Her people learn once more that she takes over | Character: who leads, goes first | Whoever sees how tired she is |
 | **Shares it out** among two or more | It is fair, and it looks careful | Nobody gets to know the coil. What one of them heard doesn't reach the next. The run-in takes five weeks and not three | Agreement; a Stelk | Brandt, and the harbor that is waiting for the ship |
 | Runs the coil **by day** | Everybody sleeps | Cold water and dim hallways for 310 people, and the science lab loses a measurement that has been running for two years | Care | Joon, in the lab. An Oshene |
@@ -94,7 +94,7 @@ Each of these begins with a deed, and somebody who knew of it.
 - **Somebody comes with a real secret.** Or doesn't, and the player learns of it from the log, too late to help. Because people aboard know whether the player kept Sarkis's.
 - **Nare stands at the player's door** at three in the morning: the kettle is different tonight. Because the player once sat down and listened to nothing with her.
 - **Brandt asks for advice,** badly, about an order that she thinks is wrong. Or she files it in writing, with a copy to the captain. Because of whether the player ever told her that her people are afraid to disappoint her. It is the hardest sentence of the day, and nobody asks for it.
-- **The husband lays one place.** Only to be seen in the commons, and never mentioned.
+- **The husband lays one place.** Only to be seen, and never mentioned.
 
 ## What the blind readers asked for
 
@@ -134,3 +134,23 @@ The second four chose four different people: Koskinen, Brandt, Sarkis with Anton
 | To see whether she settles with Anton | One evening. It goes well, and that is no proof |
 | Brandt to hear of the missed trip from Ruiz and not from them | Yes, with the player beside them |
 | To share the nights out with a proper handover | Possible. Brandt says what is lost |
+
+## The playable draft
+
+Three readers played it, and one sorted unnamed lines. They found it too cozy, and too many people witty in the same way. So every arrangement of the nights now costs somebody something that one can see, only Koskinen, Anton and sometimes the captain are dry or funny, and
+people who talk to a newcomer explain in one sentence each what a coil is, what a trip is and where the ship is going. Two more played that version: "All of it felt like a price, not punishment." One sorted 17 of 21 lines right, and mixed up Brandt and Koskinen most often.
+
+Open: the burned hand comes whatever the player says at that moment, and one reader noticed.
+
+## The small stories after it
+
+`the_tray`, `the_second_call`, `casting_on`, `the_quiet_sheet` and `the_other_ship` begin when that night is over, in any order. Three readers played them together. All three found Naehal's recording the strongest scene and the food at the empty door the best thread. What they missed:
+
+| They wanted | Now |
+|---|---|
+| To go along with Koskinen in the morning, as promised | The medical bay, the next morning |
+| To talk with Ruiz about the letter and about the tape | Both, in the engine room |
+| To hear from the captain about Naehal and about the Listening Watch | On the bridge, the next time one speaks to him |
+| Sarkis to be angry when his secret was told | He is |
+| Joon, Naehal and the captain to sound less alike | Joon runs on and corrects himself, Naehal gives numbers |
+| To fly to the Listening Watch | Not yet. That voyage is owed |

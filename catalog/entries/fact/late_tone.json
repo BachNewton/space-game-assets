@@ -1,0 +1,13 @@
+{
+ "id": "late_tone",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The late tone",
+ "short": "Joon has told the player that the daily tone of the Listening Watch comes late.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

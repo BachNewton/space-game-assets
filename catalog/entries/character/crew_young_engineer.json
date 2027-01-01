@@ -26,13 +26,107 @@
     "when": {
      "all": [
       {
+       "quest": "the_other_ship",
+       "is": "open"
+      },
+      {
+       "not": {
+        "fact": "sarkis_secret",
+        "is": "told_by_player"
+       }
+      }
+     ]
+    },
+    "room": "Room_Bridge",
+    "about": "They stand at the back of the bridge and wait for somebody to look up.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "when": {
+     "all": [
+      {
+       "fact": "ruiz_hand_burned",
+       "is": true
+      },
+      {
+       "fact": "sarkis_knows_hand",
+       "is": true
+      },
+      {
+       "not": {
+        "did": "nights_under_way",
+        "to": "human_ship",
+        "at_least": 4
+       }
+      }
+     ]
+    },
+    "room": "Room_Medical",
+    "about": "They lie on a bed with one hand in a clear box. Davit's jacket hangs over the chair beside it.",
+    "cues": [
+     {
+      "look": "up"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "when": {
+     "fact": "ruiz_gets",
+     "is": "nights"
+    },
+    "room": "Room_Engine",
+    "about": "They go through the log of last night, line by line, with a finger of the left hand.",
+    "cues": [
+     {
+      "use": "Interact_01"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "when": {
+     "fact": "ruiz_gets",
+     "is": "nothing"
+    },
+    "room": "Room_Engine",
+    "about": "They write down what they know about the coil. It is a long list already.",
+    "cues": [
+     {
+      "use": "Interact_01"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "when": {
+     "all": [
+      {
        "fact": "ruiz_hand_burned",
        "is": true
       },
       {
        "not": {
-        "fact": "sarkis_knows_hand",
-        "is": true
+        "did": "nights_under_way",
+        "to": "human_ship",
+        "at_least": 4
        }
       }
      ]
@@ -47,8 +141,19 @@
    },
    {
     "when": {
-     "fact": "ruiz_hand_burned",
-     "is": true
+     "all": [
+      {
+       "fact": "ruiz_hand_burned",
+       "is": true
+      },
+      {
+       "not": {
+        "did": "nights_under_way",
+        "to": "human_ship",
+        "at_least": 4
+       }
+      }
+     ]
     },
     "room": "Room_Medical",
     "about": "They are asleep, with one hand in a clear box."

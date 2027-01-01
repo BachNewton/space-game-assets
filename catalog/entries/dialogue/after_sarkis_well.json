@@ -1,0 +1,171 @@
+{
+ "id": "after_sarkis_well",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Since that night",
+ "short": "Davit Sarkis, the day after.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_coil_technician"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_coil_technician"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "not": {
+      "fact": "ruiz_hand_burned",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": false,
+  "first": "days_now",
+  "begins": [
+   {
+    "when": {
+     "fact": "nare_that_night",
+     "is": "waited"
+    },
+    "next": "two_hours"
+   },
+   {
+    "when": {
+     "fact": "nare_that_night",
+     "is": "found_by_player"
+    },
+    "next": "sat_there"
+   },
+   {
+    "when": {
+     "fact": "first_night_warned",
+     "is": true
+    },
+    "next": "with_you"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "fact": "night_watch_leader",
+       "is": "sarkis"
+      },
+      {
+       "fact": "anton_sits_with_nare",
+       "is": true
+      }
+     ]
+    },
+    "next": "slower"
+   },
+   {
+    "when": {
+     "fact": "night_watch_leader",
+     "is": "sarkis"
+    },
+    "next": "alone"
+   }
+  ],
+  "nodes": {
+   "days_now": {
+    "who": "crew_coil_technician",
+    "line": "I have the days now. I slept last night. She didn't, but I did. I don't know if that's right.",
+    "intent": "He would like to be told.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "I don't",
+      "mark": "i_don_t",
+      "look": "down"
+     }
+    ]
+   },
+   "with_you": {
+    "who": "crew_coil_technician",
+    "line": "She told me that you believed her. She's told everybody. Thank you. I didn't, for nine days.",
+    "intent": "He is ashamed of that, and says it anyway.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "I didn't",
+      "mark": "i_didn_t",
+      "look": "down"
+     }
+    ]
+   },
+   "sat_there": {
+    "who": "crew_coil_technician",
+    "line": "I came up at eight, and you were both asleep against the glass. I didn't want to wake you. Thank you.",
+    "intent": "He had stood there for a while.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "voice": "warm"
+     }
+    ]
+   },
+   "two_hours": {
+    "who": "crew_coil_technician",
+    "line": "She says it wasn't cold. I think it was cold.",
+    "intent": "He doesn't blame anybody, and that makes it worse.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "when": "after",
+      "look": "away"
+     }
+    ]
+   },
+   "alone": {
+    "who": "crew_coil_technician",
+    "line": "Nare slept through. She asked me whether I was on time. I was.",
+    "intent": "It is the best report that he could make.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "face": "glad"
+     }
+    ]
+   },
+   "slower": {
+    "who": "crew_coil_technician",
+    "line": "I go home at eight, and she tells me what Anton got wrong. I've never liked a night watch so much. Sorry.",
+    "intent": "He apologizes for being well.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "face": "glad"
+     }
+    ]
+   }
+  }
+ }
+}

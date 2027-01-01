@@ -1,0 +1,233 @@
+{
+ "id": "quiet_sheet",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "At the same door",
+ "short": "Nare stands at the door again, in daylight.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "with": [
+   "crew_technician_daughter"
+  ],
+  "again": false,
+  "first": "for_the_book",
+  "begins": [
+   {
+    "when": {
+     "fact": "nare_sent_away_at_night",
+     "is": true
+    },
+    "next": "sorry_"
+   }
+  ],
+  "nodes": {
+   "for_the_book": {
+    "who": "crew_technician_daughter",
+    "line": "This is for the book. It's from last night.",
+    "intent": "She holds out a sheet with a date on it, and nothing else.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "gesture": "Idle"
+     }
+    ],
+    "does": [
+     {
+      "set": "quiet_sheet_over",
+      "to": true
+     }
+    ],
+    "next": "quiet_"
+   },
+   "quiet_": {
+    "who": "crew_technician_daughter",
+    "line": "It was quiet. So I drew that. Somebody has to draw it when it's quiet, too, or the book is wrong.",
+    "intent": "She has thought about what a book is for.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "on": "or the book",
+      "mark": "or_the_book",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Did you sleep?”",
+      "next": "until_seven"
+     },
+     {
+      "text": "“I'll put it in.”",
+      "next": "with_date"
+     }
+    ]
+   },
+   "until_seven": {
+    "who": "crew_technician_daughter",
+    "line": "Until seven. I listened first. Then I slept.",
+    "intent": "It is a report, and the best one so far."
+   },
+   "with_date": {
+    "who": "crew_technician_daughter",
+    "line": "With the date. I wrote it on the back as well.",
+    "intent": "She stays until it is done.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "sorry_": {
+    "who": "crew_technician_daughter",
+    "line": "Papa says I'm supposed to say sorry. For waking you up that night.",
+    "intent": "She says what she was told to say, and waits for what comes.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "does": [
+     {
+      "set": "quiet_sheet_over",
+      "to": true
+     }
+    ],
+    "answers": [
+     {
+      "text": "“You were right that night. I was wrong.”",
+      "next": "i_know"
+     },
+     {
+      "text": "“It's all right.”",
+      "means": "Accept it",
+      "next": "you_said"
+     }
+    ]
+   },
+   "i_know": {
+    "who": "crew_technician_daughter",
+    "line": "I know. I wrote it down. Do you want to see?",
+    "intent": "She has waited for it, and it was important.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "koskinen_ear_hurt",
+       "is": true
+      },
+      "next": "who_got_hurt"
+     }
+    ],
+    "next": "new_one"
+   },
+   "you_said": {
+    "who": "crew_technician_daughter",
+    "line": "You said there was nothing there.",
+    "intent": "She isn't angry. She wants it to be right.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "koskinen_ear_hurt",
+       "is": true
+      },
+      "next": "who_got_hurt"
+     }
+    ],
+    "next": "new_one"
+   },
+   "who_got_hurt": {
+    "who": "crew_technician_daughter",
+    "line": "Mrs. Koskinen can't hear on one side. Is that because I didn't wake Papa?",
+    "intent": "She has carried this about with her for days.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     },
+     {
+      "on": "Is that",
+      "mark": "is_that",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“No. You woke me. That was right.”",
+      "next": "then_you"
+     },
+     {
+      "text": "“No. That's because of me.”",
+      "does": [
+       {
+        "trust": "crew_technician_daughter",
+        "by": 10
+       }
+      ],
+      "next": "then_you"
+     }
+    ]
+   },
+   "then_you": {
+    "who": "crew_technician_daughter",
+    "line": "Okay. Next time I'll go on knocking.",
+    "intent": "She has decided that, and not only for this door.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "new_one"
+   },
+   "new_one": {
+    "who": "crew_technician_daughter",
+    "line": "This one's from last night. It was quiet. You can have it.",
+    "intent": "She lays down a sheet with a date on it, and nothing else.",
+    "performance": [
+     {
+      "gesture": "Idle"
+     },
+     {
+      "when": "after",
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

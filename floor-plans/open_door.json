@@ -81,5 +81,10 @@
   {"id": "Port_04", "opens_to": "Hallway_10", "at": [0, 45.6], "deck": "Deck_02"},
   {"id": "Port_05", "opens_to": "Hallway_07", "at": [-106.6, 0], "deck": "Deck_04"}
  ],
- "hull_changes": []
+ "hull_changes": [
+  {"part": "Section_01_Heart_Hull", "room": "Room_Airlock", "change": "None: these are the walls, racks and bench of the airlock itself."},
+  {"part": "Near_Section_01_Heart", "room": "Room_Airlock", "change": "None: these are the walls, racks and bench of the airlock itself."},
+  {"part": "Section_06_Threshold_Tip_Hull", "room": "Room_Airlock_02", "change": "None: these are the walls, racks and bench of the airlock itself."},
+  {"part": "Near_Section_06_Threshold_Tip", "room": "Room_Airlock_02", "change": "None: these are the walls, racks and bench of the airlock itself."}
+ ]
 }

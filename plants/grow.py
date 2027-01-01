@@ -30,7 +30,23 @@ class Plant:
         s.k, s.rng, s.light = kind, np.random.default_rng(seed), unit(np.array(light, float))
         s.pos, s.up, s.main, s.side, s.born, s.dir, s.plane, s.area, s.state = [], [], [], [], [], [], [], [], []   # state: 0 alive, 1 dead and still there, 2 gone
         s.hand, s.scars, s.stem = [], [], set()
+        s.order, s.starts, s.fork = [], [0], set()                     # order: 0 a stem, 1 a limb, 2 a branch on it; starts: where each stem begins
         s.add(-1, np.zeros(3), unit(np.array((.02, .01, 1))), unit(np.array((1, .3, 0))), 0, 1, False)
+        if kind.get("stems", 1) > 1:
+            n, turn_ = kind["stems"], s.rng.uniform(0, 6.28)
+            for i in range(n):
+                a = turn_ + i * 2 * math.pi / n + s.rng.uniform(-.35, .35)
+                lean = math.radians(kind["splay"] * s.rng.uniform(.6, 1.25))
+                d = unit(np.array((math.cos(a) * math.sin(lean), math.sin(a) * math.sin(lean), math.cos(lean))))
+                p = s.pos[0] + UP * kind["fork"] * .25 * i
+                at = 0
+                for j in range(4):
+                    p = p + d * kind["fork"] / 4
+                    at = s.add(at, p, d, unit(np.cross(d, (.3, 1, 0))), 0, 1, i > 0 and j == 0)
+                    s.order[at] = 0
+                    if j == 0:
+                        s.starts.append(at) if i else None
+            s.fork = {0}
         s.years = years or kind["years"]
         for y in range(1, s.years + 1):
             s.year(y)
@@ -39,6 +55,7 @@ class Plant:
         i = len(s.pos)
         s.pos.append(pos), s.up.append(parent), s.main.append(-1), s.side.append([]), s.born.append(year), s.dir.append(d), s.plane.append(plane)
         s.area.append(3e-6), s.state.append(0), s.hand.append(hand)
+        s.order.append(s.order[parent] + bool(lateral) if parent >= 0 else 0)
         if parent >= 0:
             if lateral:
                 s.side[parent].append(i)
@@ -102,10 +119,11 @@ class Plant:
         V[0] = (k["feed"] * (1 - early) + k["feed_young"] * early) * Q[0]
         want = k["full"] * (y / k["years"]) ** 1.7                     # as many leaves as roots in a bed of this size can feed
         V[0], fed = 1, []
-        leader, i = s.stem, 0
-        while i >= 0:
-            leader.add(i)
-            i = s.main[i] if s.main[i] >= 0 and not s.state[s.main[i]] else -1
+        leader = s.stem
+        for i in s.starts:
+            while i >= 0:
+                leader.add(i)
+                i = s.main[i] if s.main[i] >= 0 and not s.state[s.main[i]] else -1
         young = min(1, max(0, (k["clear_year"] - y) / 4))
         for i in range(n):
             if s.state[i] or V[i] <= 0:
@@ -117,6 +135,7 @@ class Plant:
             qm = Q[m] if m >= 0 else lit if "end" in b else 0
             qs = sum(Q[c] for c in side) + (lit if "side" in b else 0)
             L = k["leader"] + (k["leader_young"] - k["leader"]) * young * (i in leader)
+            L = .5 if i in s.fork else L
             whole = L * qm + (1 - L) * qs
             if whole <= 0:
                 continue
@@ -167,8 +186,10 @@ class Plant:
                 g = s.g[s.at(p)]
                 size = math.sqrt(g @ g)
                 away = -g / size * min(1, size * 3) if size > 1e-6 else 0 * g
-                stake = .30 * max(0, 1 - y / k["clear_year"]) if not lateral and i in s.stem else 0
+                stake = k.get("stake", .30) * max(0, 1 - y / k["clear_year"]) if not lateral and i in s.stem else 0
                 e = unit(e + stake * UP + k["to_light"] * (.65 * away + .22 * s.light) * .5 + k["to_up"] * UP * (1 - abs(e[2])) + k["wander"] * rng.normal(size=3))
+                if k.get("weep") and s.order[q] + (lateral and j == 0) > 1:    # thin branches hang
+                    e = unit(e - UP * k["weep"] * (1 + e[2]) * (.25 + .08 * j))
                 h = -h
                 pl = pl - e * (pl @ e)
                 pl = unit(pl)
@@ -210,6 +231,8 @@ class Plant:
     def die(s, Q, size, fresh, y):
         k = s.k
         for i in range(1, len(s.pos)):
+            if i in s.stem and len(s.starts) > 1:
+                continue
             if not s.state[i] and fresh[i] < y - k["bare"]:            # wood that has made no leaves for some years
                 s.wither(i, y)
                 continue
@@ -230,10 +253,11 @@ class Plant:
     def gardener(s, y):
         k = s.k
         low = k["clear"] * min(1, max(0, (y - 2) / (k["clear_year"] - 2)))
-        trunk, i = [], 0
-        while i >= 0 and s.state[i] == 0:
-            trunk.append(i)
-            i = s.main[i]
+        trunk = []
+        for i in s.starts:
+            while i >= 0 and s.state[i] == 0:
+                trunk.append(i)
+                i = s.main[i]
         on = set(trunk)
         for i in trunk:
             if s.pos[i][2] < low * .96:
@@ -241,7 +265,8 @@ class Plant:
                     if s.state[c] != 2 and c not in on and (y >= 4 or s.rng.random() < .4):
                         s.remove(c, y, True)
         if y >= 5:                                                     # thinning: limbs, and the branches on them, get room
-            s.thin(0, k["room"], y)
+            for i in s.starts:
+                s.thin(i, k["room"], y)
         far = s.rng.uniform(.86, 1.04, 97)
         mx, my = .12 * s.light[:2] / s.light[2] * k["top"] * .7
         beyond = lambda p, f: (p[2] / k["top"]) > f * (1 - .30 * ((p[0] - mx) ** 2 + (p[1] - my) ** 2) / k["wide"] ** 2) or math.hypot(p[0] - mx, p[1] - my) > f * k["wide"]     # noqa: E731
@@ -262,7 +287,7 @@ class Plant:
         kept, i, far = [], start, 0.
         side = []
         while i >= 0 and s.state[i] == 0:
-            side += [(s.area[c], far, c) for c in s.side[i] if s.state[c] == 0]
+            side += [(s.area[c], far, c) for c in s.side[i] if s.state[c] == 0 and c not in s.starts]
             n = s.main[i]
             far += math.dist(s.pos[i], s.pos[n]) if n >= 0 else 0
             i = n
@@ -336,11 +361,15 @@ class Plant:
         """Arrays of what is there at the end."""
         s.spurs()
         s.strip()
+        for i in range(1, len(s.pos)):                                 # no shoot stands above this: the ceiling
+            if not s.state[i] and s.pos[i][2] > s.k.get("cap", 99):
+                s.remove(i, s.years, None)
         keep = [i for i in range(len(s.pos)) if s.state[i] != 2]
         new = {i: j for j, i in enumerate(keep)}
         out = dict(pos=np.array([s.pos[i] for i in keep]), up=np.array([new.get(s.up[i], -1) for i in keep]), born=np.array([s.born[i] for i in keep]),
                    dir=np.array([s.dir[i] for i in keep]), plane=np.array([s.plane[i] for i in keep]), hand=np.array([s.hand[i] for i in keep]),
                    r=np.sqrt(np.array([s.area[i] for i in keep]) / math.pi), dead=np.array([s.state[i] == 1 for i in keep]), year=s.years)
+        out["stem"] = np.array([i in s.stem for i in keep])
         r = out["r"]
         for j in range(len(keep) - 1, 0, -1):                          # a stem is never thinner than what it carries
             p = out["up"][j]

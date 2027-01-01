@@ -24,6 +24,7 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 
 import build_officer_quarters as home  # noqa: E402
+import clay_bed  # noqa: E402
 import interior_kit as kit  # noqa: E402
 import room_lamps  # noqa: E402
 import solid_room  # noqa: E402
@@ -171,29 +172,29 @@ for y in (-d + .016, -.050):
     rounded(b, N @ T3(0, y, .615), (w - .125, .024, .050), kit.DARK, .006, 3)
 rounded(b, N @ T3(0, -.040, 1.36), (w - .12, .030, 1.46), kit.GREY, .004)
 rounded(b, N @ T3(0, -d + .070, 2.088), (w - .24, .050, .018), kit.LIT, .006)
-e = [tuple((N @ Vector((x, y, 0))).xy) for x, y in ((-w / 2 + .06, -d + .026), (w / 2 - .06, -d + .026), (w / 2 - .06, -.055), (-w / 2 + .06, -.055))]
-kit.sheet(b, e, BED, kit.SOIL)
 rng = random.Random(4)
-kit.pebbles(b, [(*(N @ Vector((rng.uniform(-w / 2 + .08, w / 2 - .08), rng.uniform(-d + .045, -.075), 0))).xy, BED + .004) for _ in range(330)], rng, .013)
 for k in range(5):                               # wires for what wants to climb
     x = -1.10 + .55 * k
     sweep(b, [N @ Vector((x, -.064, .62)), N @ Vector((x, -.064, 2.08))], .0016, kit.BRONZE, 6)
-lean = lambda q: N @ Vector((max(-w / 2 + .075, min(w / 2 - .075, q.x)), min(max(q.y, -.62), -.070), q.z))     # noqa: E731  leaves stay in the frame
-finish(b, "Planter")                    # what holds the plants. Each plant is a part of its own, its origin where it leaves the soil
 
 
-
-def stubs(p):                                    # cut back a week ago, and already two new leaves
-    for q in range(9):
-        a, r_ = q * 2.4, .012 + .0045 * q
-        s_ = Vector((.06 + r_ * math.cos(a), -.20 + r_ * math.sin(a), BED - .004))
-        sweep(p, [N @ s_, N @ (s_ + Vector((.25 * r_ * math.cos(a), .25 * r_ * math.sin(a), young.uniform(.060, .130))))], .0052, kit.LEAF, 8)
+def lean(c):                                     # leaves stay in the frame
+    q = N.inverted() @ c
+    return N @ Vector((max(-w / 2 + .075, min(w / 2 - .075, q.x)), min(max(q.y, -.62), -.070), q.z))
 
 
+finish(b, "Planter")
+grown = [("pothos_a", -1.17, -.20, 1.95, False), ("lily_b", -.80, -.240, .78, True), ("aspidistra_b", -.38, -.20, 1.20, False), ("pothos_b", .52, -.19, 1.62, True), ("aspidistra_small", .88, -.245, .62, False), ("aspidistra_small", 1.18, -.20, 1.45, False)]
+inbed = lambda x, y: (w / 2 - .06 - x, -.055 - y)     # noqa: E731  the bed's own axes: from the right end at the back towards the room
+hollows = [inbed(x, y) for _, x, y, _, _ in grown] + [inbed(.06, -.25)]
+ground = lambda x, y: BED + .014 + clay_bed.height(*inbed(x, y), hollows)     # noqa: E731
+b = bmesh.new()
+print("STONES", clay_bed.bed(b, N @ T3(w / 2 - .06, -.055, BED + .014) @ kit.RZ(180), w - .12, d - .081, hollows, home.PEBBLES, home.CLAY, home.WET, 4))
+finish(b, "Planter_Pebbles", recalc=False, sharp=70)
+# Each plant is a part of its own, its origin where it leaves the soil
 young = random.Random(9)
-grown = [("pothos", -1.17, -.20, 1.95, False), ("lily", -.83, -.28, .78, True), ("aspidistra", -.38, -.17, 1.20, False), ("pothos", .52, -.19, 1.62, True), ("aspidistra", .92, -.30, .62, False), ("aspidistra", 1.22, -.17, 1.45, False)]
-for kind, x, y, k, broad in grown:
-    home.grow(kind, Vector((x, y, BED - .004)), broad, rng, k, lean)
+for shape, x, y, k, broad in grown:
+    home.grow(shape.split("_")[0], N @ Vector((x, y, ground(x, y))), broad, rng, k, lean, shape=shape + "_fresh", turn=180)
 b = bmesh.new()                                  # labels, a pot, and what is needed to care for them
 
 
@@ -210,10 +211,10 @@ def label(b, x, y, turn, lines):
 
 for x, y, turn, n in ((-1.02, -.395, 8, 2), (-.60, -.385, -12, 2), (.02, -.390, 5, 1), (.70, -.395, -6, 2), (1.10, -.390, 10, 2)):
     label(b, x, y, turn, n)
-home.grow("violet", Vector((.06, -.20, BED + .01)), False, young, .30, lean, stubs)
-c = N @ T3(.335, -.335, BED + .004)               # a cutting in its first pot, pressed into the bed
-revolve(b, [(.040, -.012), (.058, .088), (.064, .088), (.065, .112), (.058, .113), (.054, .096), (0, .094)], [kit.UMBER] * 5 + [kit.SOIL], c, 40, closed=False)
-home.grow("violet", Vector((.335, -.335, BED + .094)), True, young, .42, lean)
+home.grow("violet", N @ Vector((.06, -.25, ground(.06, -.25))), False, young, .30, lean, shape="violet_a_fresh", turn=180)
+c = N @ T3(.335, -.335, BED + .012)               # a cutting in its first pot, pressed into the bed
+revolve(b, [(.040, -.012), (.058, .088), (.064, .088), (.065, .112), (.058, .113), (.054, .096), (0, .094)], [kit.UMBER] * 5 + [home.PEBBLES], c, 40, closed=False)
+home.grow("violet", N @ Vector((.335, -.335, BED + .1035)), True, young, .42, lean, shape="violet_b_fresh", turn=150)
 m = N @ T3(w / 2 - .0605, -.235, 1.16) @ facing((0, 0, 0), -X)          # shears and a cloth on the side of the frame, held by clips
 rounded(b, m @ T3(0, .050, .004), (.085, .020, .010), kit.DARK, .003, 2)
 for s in (1, -1):

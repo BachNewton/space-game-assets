@@ -89,31 +89,91 @@
     "note": "Wrote the whole night into the log."
    },
    {
+    "id": "write_quiet",
+    "text": "Write: quiet night.",
+    "needs": {
+     "all": [
+      {
+       "all": [
+        {
+         "quest": "first_night",
+         "is": "open"
+        },
+        {
+         "not": {
+          "fact": "first_night_over",
+          "is": true
+         }
+        },
+        {
+         "any": [
+          {
+           "fact": "first_night_stage",
+           "is": "there"
+          },
+          {
+           "fact": "first_night_stage",
+           "is": "called"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fact": "first_night_drive",
+       "is": "running"
+      }
+     ]
+    },
+    "shows": "Two words. The page looks like all the others.",
+    "does": [
+     {
+      "set": "first_night_log",
+      "to": "short"
+     },
+     {
+      "set": "first_night_over",
+      "to": true
+     }
+    ],
+    "note": "Wrote two words into the log."
+   },
+   {
     "id": "write_short",
     "text": "Write: tripped, running again.",
     "needs": {
      "all": [
       {
-       "quest": "first_night",
-       "is": "open"
+       "all": [
+        {
+         "quest": "first_night",
+         "is": "open"
+        },
+        {
+         "not": {
+          "fact": "first_night_over",
+          "is": true
+         }
+        },
+        {
+         "any": [
+          {
+           "fact": "first_night_stage",
+           "is": "there"
+          },
+          {
+           "fact": "first_night_stage",
+           "is": "called"
+          }
+         ]
+        }
+       ]
       },
       {
        "not": {
-        "fact": "first_night_over",
-        "is": true
+        "fact": "first_night_drive",
+        "is": "running"
        }
-      },
-      {
-       "any": [
-        {
-         "fact": "first_night_stage",
-         "is": "there"
-        },
-        {
-         "fact": "first_night_stage",
-         "is": "called"
-        }
-       ]
       }
      ]
     },

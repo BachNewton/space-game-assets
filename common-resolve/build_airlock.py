@@ -117,7 +117,7 @@ for k in range(9):                               # stand clear when the door mov
     x0, y0 = 1.66, -.72 + .16 * k
     q = [(x0, y0), (x0 + .17, y0 + .06), (x0 + .17, y0 + .14), (x0, y0 + .08)]
     kit.loft(b, [[Vector((x, y, z)) for x, y in q] for z in (-.004, .0035)], ORANGE, uv=False)
-for x in (.52, 1.60):                            # frames of the hull that hold the room together when it is empty and the ship is not
+for x in (.755, 1.60):                            # frames of the hull that hold the room together when it is empty and the ship is not
     for y in (-B, B):
         rounded(b, S.at(x, y) @ T3(0, -.022, 1.245), (.085, .060, 2.44), kit.SHADE, .014, 3)
     rounded(b, T3(x, 0, H - .022), (.085, 2 * B - .02, .060), kit.SHADE, .014, 3)
@@ -326,7 +326,7 @@ def door(bm, s, number):
 
 
 bodies = kit.again("LockerCase", case)
-for k, x in ((1, -1.19), (2, -.09)):
+for k, x in ((1, -.93), (2, .17)):
     n, F = f"Locker_{k:02d}", S.at(x, -B)
     top = pivot(n, F.translation, rot=F.to_euler())
     kit.place(n + "_Case", bodies, Matrix(), top)
@@ -339,11 +339,12 @@ for k, x in ((1, -1.19), (2, -.09)):
         door(b, s, str(k))
         finish(b, p.name + "_Leaf", p)
         block(f"Collision_{p.name}", T3(-s * WIDE / 4, -.02, HIGH / 2), (WIDE / 2, .05, HIGH - .1), p)
-        clip(n + "_Open", p, "rotation_euler", [(1, (0, 0, 0)), (28, (0, 0, s * 1.72))])
+        turn = {(1, 1): 3.09, (1, -1): 1.53, (2, 1): 1.53}.get((k, s), 1.72)       # the leaf by the inner door folds right back beside the locker, clear of the doorway; the two in the middle never meet
+        clip(n + "_Open", p, "rotation_euler", [(1, (0, 0, 0)), (28, (0, 0, s * turn))])
     empty(f"Stand_{k:02d}", (x, .12, 0), (0, -1, 0))                 # where one puts a suit on: a circle of 1.1 m round it stays free with the doors open
     empty(f"Interact_{n}", (x, -.05, 0), (0, -1, 0))
 b = bmesh.new()
-paper(b, S.at(-.09, -B) @ facing((-.325, -.0335, 1.60), -Y), .235, .030, .01, .01, .99, .19)
+paper(b, S.at(.17, -B) @ facing((-.325, -.0335, 1.60), -Y), .235, .030, .01, .01, .99, .19)
 finish(b, "Locker_02_Note", recalc=False)
 
 # ================================================================ the other long wall: a bench that folds, tools, and the rail
@@ -400,7 +401,7 @@ for k, r in enumerate((.085, .064, .045)):
 rounded(b, T @ T3(.06, -.265, .050), (.30, .13, .080), kit.BLUE, .022, 3)          # sealant and spare seals
 rounded(b, T @ T3(.06, -.225, .092), (.20, .014, .010), ORANGE, .004)
 kit.pull(b, T @ T3(.06, -.285, .089), .12)
-S.handrail(b, [(.14, B, .68), (1.30, B, .74), (-.64, -B, 2.35), (A, 1.15, .8), (A, -1.15, .8), (-A, 1.0, .9), (-A, -1.0, .9), (1.07, -B, .72)])
+S.handrail(b, [(.14, B, .68), (1.30, B, .74), (-.38, -B, 2.35), (A, 1.15, .8), (A, -1.15, .8), (-A, 1.0, .9), (-A, -1.0, .9), (1.07, -B, .72)])
 kit.locker(b, S.at(1.07, -B))
 kit.battery(b, wall(-1.0, B, 2.10))
 for y in (-.20, .20):                            # rails on the ceiling, for hands and for boots when nothing has weight
@@ -459,7 +460,7 @@ lamps.add("Room", cabin, float(os.environ.get("WATTS", 150)), alert="dim", towar
 kit.strips(lamps, "Room_Walls", "Floor", "Guide light", 20, 10, color=(.45, .65, 1))
 for n in ("Locker_01", "Locker_02"):
     for p in [p for p in room_lamps.glowing(n + "_Case", "Cabin light") if p.area > .02][:2]:
-        lamps.add("Locker", p, 5, toward=Vector((0, -.8, 0)) + Vector((-.6 if p.middle[0] > (-1.19 if n == "Locker_01" else -.09) else .6, 0, 0)), alert="dim", parent=bpy.data.objects[n], cone=150)
+        lamps.add("Locker", p, 5, toward=Vector((0, -.8, 0)) + Vector((-.6 if p.middle[0] > (-.93 if n == "Locker_01" else .17) else .6, 0, 0)), alert="dim", parent=bpy.data.objects[n], cone=150)
 for tag, col, normal in (("Good", (.25, 1, .55), "on"), ("None", (1, .16, .08), "off")):
     for end in ("Outer", "Inner"):
         n0, ob = len(lamps.made), f"Air_{tag}_{end}"

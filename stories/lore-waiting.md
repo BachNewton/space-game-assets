@@ -3,7 +3,7 @@
 Built by `python tools/catalog.py`, so don't edit. Nobody flags these by hand: a piece leaves the list when an entry says under `tells` where the player meets it (`catalog/README.md`, "Lore and its way to the player").
 **Each line is a promise:** it gets its quest, conversation, place or object one day. Look here before inventing anything new. It gives secrets away.
 
-Lore: 1739 pieces, 0 reach the player, 1 are told in a draft, 1738 wait for a story.
+Lore: 1750 pieces, 0 reach the player, 4 are told in a draft, 1746 wait for a story.
 
 The list shows the beginning of each piece. `python tools/lore_told.py <people> [word]` prints them in full.
 
@@ -11,11 +11,11 @@ The list shows the beginning of each piece. `python tools/lore_told.py <people> 
 |---|---|---|
 | [amarit](#amarit) | 117 | 117 |
 | [brannoc](#brannoc) | 137 | 137 |
-| [hallin](#hallin) | 109 | 109 |
-| [human](#human) | 153 | 152 |
+| [hallin](#hallin) | 111 | 109 |
+| [human](#human) | 160 | 158 |
 | [idrin](#idrin) | 11 | 11 |
-| [joined](#joined) | 102 | 102 |
-| [kesh](#kesh) | 136 | 136 |
+| [joined](#joined) | 103 | 103 |
+| [kesh](#kesh) | 137 | 137 |
 | [likewise](#likewise) | 27 | 27 |
 | [lorune](#lorune) | 120 | 120 |
 | [marowen](#marowen) | 126 | 126 |
@@ -37,15 +37,12 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 | `lorune_elder:long` | The one who gave that advice. She could be the face of it |
 | `lorune_crew:long` | The page before the page that ended a war: who is told, now that the peace holds? |
 | `lorune:word.velloun` | His confession: how long he has known |
-| `human_planet_6_moon_1_site:secret` | Somebody inside the Assent answers for herself. Go in for her, or keep her safe by silence |
 | `human_planet_3_moon_1_site:secret` | The mine at the treaty line. Two fleets want a name, and the true one may be of their own |
 | `brannoc_elder:long` | An oath keeper who says aloud that some oaths should never have been sworn |
 | `brannoc:word.dragh` | Said by him, or by the young ones who ask |
 | `brannoc_townsperson:long` | Her son won't swear. What she hasn't told the hearth, the player learns first |
 | `brannoc:transporter` | Fits "Fetched against their will" in stories/ideas.md |
 | `brannoc_derelict:long` | Fits "Fetched against their will": a ship whose people decided not to turn back |
-| `hallin_elder:long` | He chose between two calls. The player meets him before having to choose between two of their own |
-| `hallin:word.hennul` | Trusted to the player by a watch-keeper, after such a choice |
 | `kesh_planet_6_moon_1_site:secret` | An Idrin has read an order too early. What the player does with it, she pays for |
 | `kesh:body` | A few Kesh ask whether fifteen years are an illness. The ship's doctor could find out, and then somebody has to answer |
 | `selvane_elder:long` | The city that was not warned. She may say how many, and not where; the player finds the where |
@@ -230,7 +227,6 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `hallin:name.by_pellin` Lampers: Those with the lamps. There is hardly a Pellin crew without somebody who was fetched by them.
 - `hallin:name.by_joined` The ones who will not rest: Those who will not rest. The Joined say it with pity. The Hallin take it as praise.
 - `hallin:word.ilhae` ilhae: A window that is kept lit for somebody who will not come anymore. Nobody asks who it is for. One may put out one's own …
-- `hallin:word.hennul` hennul: Those for whom there was no ship left. A watch-keeper knows their number, and their names if there were any. Only …
 - `hallin:long` On the Hallin moon a lit window is a promise. It was broken once: one town shut its doors on another, and four thousand people …
 - `long-winter/crew-profile.md:top` Rule of the Rimewatch: nobody is left outside in the cold. On their moon a lit window is a promise. It was broken once: in the …
 - `long-winter/crew-profile.md:life_aboard` - Households sign on together for a two-year posting: ten weeks on the border, two at Near Shelter. Leaving kin behind would make …
@@ -242,8 +238,9 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 **Persons**
 
+- `hallin_second_call_elder:long` He has written to the families of both, every winter since. One of them writes back.
+- `hallin_second_call_voice:long` She kept the radio of a town on the ice. She is only heard, from a recording that is thirty-eight years old.
 - `hallin_crew:long` She keeps two lists, and reads the second one more often. She will still be the first out of the lock.
-- `hallin_elder:long` He chose. He has written to the families of both, every winter since. One of them writes back.
 - `hallin_resident:long` Two patients from opposite sides once asked him to move one of them. He gave them a chessboard.
 - `hallin_townsperson:long` There are 312 of them. She comes from the town that is no longer lit, and has never told her neighbors.
 
@@ -329,11 +326,18 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `crew_technician_daughter:long` She isn't afraid. There is a sound at night, and grown people say that there is none.
 - `crew_young_engineer:long` Fixes things first and mentions them afterward.
 - `first_officer_before:long` She said yes to everybody, and meant it each time.
+- `human_anton:long` He has the face of somebody who lets others finish.
+- `human_brandt:long` She rolled the sleeves up on her first day aboard, and nobody has seen them down.
 - `human_elder:long` She shook a hand that had killed her crew. She says that it was the hardest thing she ever did and that she would do it again …
+- `human_koskinen:long` Her glasses hang on a cord, because she takes them off to listen.
+- `human_lindqvist:long` Attentive and serious. The face moves late.
+- `human_nare:long` She isn't afraid. She is awake.
 - `human_officer_a:long` Trained to talk first, and to get everyone home. She has signed for a weapon twice and brought it back unused both times.
 - `human_officer_b:long` He keeps the list of everyone aboard, children included, and could recite it in the dark. In one drill he had to.
 - `human_officer_c:long` She was on a colony that failed. She volunteers for every landing and never says why.
 - `human_resident:long` On the days when warships come in she takes the class to the window. Her pupils know eleven greetings and where the shelters are.
+- `human_ruiz:long` Nobody remarks on the hand, and the engine room has long stopped noticing it.
+- `human_sarkis:long` He stoops a little, as tall people do who work between pipes.
 - `human_townsperson:long` Nobody has to work, and he does, every day. His brother is on the list that is read aloud in the assembly.
 
 **Places** (a world has several pieces, named here; its first one is shown)
@@ -360,7 +364,6 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `human_planet_5_moon_3_site` Nine Days' Air (secret): Both logs survive. Each says that the other side opened the door first.
 - `human_planet_6` Hush (geology, history.230, name_origin, people): It formed where the gas was already running out, so it is mostly water, ammonia and methane around a small …
 - `human_planet_6_moon_1` Quill (geology, history.20, history.23, name_origin, people): It is ice around a core of rock, made from what was left over when Hush formed. It is too small to hold air …
-- `human_planet_6_moon_1_site` The Listening Watch (secret): The present observer stopped reporting four months ago. She hasn't been joined, and she isn't in danger. She …
 - `human_station` Open Door (long): Its builders knew that a station they could close would be closed one day, so they left it no way to do it …
 
 **Ships, rooms and things** (each has one piece, `long`)
@@ -407,6 +410,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `joined:economy` Whatever one of them needs is simply there. Nobody owns anything, and there is nobody who could. There is none. That is what they …
 - `joined:transporter` What is supposed to be lost? The body that leaves was never what they are. They find the question touching. It makes no …
 - `joined:body` A body is improved if it helps everyone. Nobody has anything against it, since nobody is asked alone any more. The part that …
+- `joined:trade_with` closed
 - `joined:name.own` The families of the taken say the Joined. The Assent is their own word in every language they use. They see no reason for having …
 - `joined:name.by_marowen` The Missing: Our people, who are still in there. The harbors keep a list. Nobody on it is counted as dead.
 - `joined:name.by_kesh` A competing order: A plan that is not ours. The Mandate has met only one other power that expects everybody to agree.
@@ -479,6 +483,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `kesh:economy` Each is given what the order foresees, at the hour it foresees. Nobody has ever been asked whether it was enough. Rank in the …
 - `kesh:transporter` The order says: the soldier is moved. No order says what is moved. They step on in rows of six, and nobody has told them that …
 - `kesh:body` They are made with it. Each face, each size and each year of service was decided before the first of them breathed. Nobody among …
+- `kesh:trade_with` closed
 - `kesh:name.own` Sahki We twelve. Each twelve says it about itself, and there is no word for all of them together The word stands in the first …
 - `kesh:name.by_stelk` Wall pressure: What the gates have to hold. The Directorate's reports count assaults, and not people. Some officers at the gates …
 - `kesh:name.by_idrin` Kesh: Made ready. The Idrin can read the founders' language. Nobody had ever asked them what the word means.

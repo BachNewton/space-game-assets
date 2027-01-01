@@ -57,7 +57,7 @@
    },
    "coil": {
     "who": "crew_chief_engineer",
-    "line": "That's the coil. It moves the ship. At night I run it a little harder each time, until it trips. Then it shuts itself off, and the drive stops.",
+    "line": "That's the new coil. It moves the ship, and it has to be run in. A little harder every night, until it trips. Then it shuts itself off, and the drive stops.",
     "intent": "She is proud of the thing, and worn down by it.",
     "performance": [
      {

@@ -81,6 +81,8 @@ class Game:
             return s["room"] == (c.get("at") or c.get("used"))["room"]
         if "speaks_to" in c:
             return speaks == c["speaks_to"]
+        if "watch" in c:
+            return self.watch() in c["watch"]
         if "talked" in c:
             return c["talked"] in s["talked"]
         if "has" in c:
@@ -142,7 +144,7 @@ class Game:
             return None
         for d in v.get("day", []):
             if self.watch() in d.get("watch", WATCH) and ("when" not in d or self.true(d["when"])):
-                return d["room"]
+                return d.get("room")
         return v.get("room")
 
     def held(self):
@@ -249,18 +251,24 @@ class Game:
     def talk(self, i, n, heard=False):
         v = self.of["dialogue"][i]
         self.s["paused"].pop(i, None)
+        given = set()
         while n:
             x = v["nodes"][n]
+            self.line(f"{i}.{n}", x, v)                                # taken up again: the last line once more, so that the answers make sense
             if not heard:
-                self.line(f"{i}.{n}", x, v)
                 self.change(x.get("does", []))
             heard = False
+            if "answers_of" in x:                                      # the same questions again, without those that were asked
+                n = x["answers_of"]
+                x = v["nodes"][n]
             if "answers" not in x:
                 n = next((b["next"] for b in x.get("branches", []) if self.true(b["when"])), x.get("next"))
                 continue
             for c in x.get("waiting", []):
                 self.say("does", self.cue(c, x["who"]))
-            can = [(k, a) for k, a in enumerate(x["answers"], 1) if "needs" not in a or self.true(a["needs"])]
+            can = [(k, a) for k, a in enumerate(x["answers"], 1) if (n, k) not in given and ("needs" not in a or self.true(a["needs"]))]
+            if not can:
+                break
             pick = self.ask([(a["text"], a.get("means")) for _, a in can] + [("(Walk away.)", None)], ("answer", i, n))
             if pick == len(can):
                 if v["again"]:
@@ -269,6 +277,7 @@ class Game:
                     self.s["paused"][i] = n
                 return
             k, a = can[pick]
+            given.add((n, k))
             self.log.add(("answer", f"{i}.{n}.{k}"))
             if a.get("note") and a.get("noted", True):
                 self.s["notes"].append(a["note"])
@@ -293,7 +302,8 @@ class Game:
         """Everything that can be done here and now, as (words, more, what, which)."""
         s, out = self.s, []
         for i, n in s["paused"].items():
-            if self.of["dialogue"][i].get("room", s["room"]) == s["room"]:
+            v = self.of["dialogue"][i]
+            if v.get("room", s["room"]) == s["room"] and ("starts_when" not in v or any(self.true(v["starts_when"], p) for p in v["with"])) and all(self.place(p) == s["room"] for p in v["with"] if p not in v.get("by_voice", []) and "day" in self.of["character"][p]):       # not once its time has passed
                 out.append(("Take up the talk again: " + self.es[i]["name"], None, "resume", i))
         for p, v in self.of["character"].items():
             if self.place(p) == s["room"]:
@@ -304,11 +314,16 @@ class Game:
         for i, v in self.of["thing"].items():
             if (v.get("carried") or v["room"] == s["room"]) and ("there_when" not in v or self.true(v["there_when"])):
                 out.append(("Look at: " + self.es[i]["name"], None, "look", i))
+        i = self.held()
+        stays = i and self.step(i).get("holds", {}).get("stays") and s["paused"]
         for r in self.rooms():
-            if r != s["room"]:
+            if r != s["room"] and not stays:
                 out.append(("Go to: " + self.room_name(r), None, "go", r))
-        if not self.held():
+        if not self.held() and s["facts"]["course_handed_over"]:          # nobody sets a course before it is theirs to set
             out.append(("Send the ship on a flight through the night, and go to bed", None, "fly", None))
+        if not self.held():
+            if "first_night" in s["quests"]:
+                out.append(("Let time go by until the next watch", None, "wait", None))
             out.append(("Do something else for three weeks", None, "away", None))
         return out
 
@@ -320,6 +335,12 @@ class Game:
         _, _, what, x = move
         s = self.s
         if what == "go":
+            for i, v in self.of["quest"].items():                      # an encounter that the player walks away from is over, and nobody minds
+                if "step" in s["quests"].get(i, {}) and v.get("meets") in s["paused"]:
+                    del s["paused"][v["meets"]]
+                    s["quests"][i] = {"end": v["if_passed"]}
+                    self.log.add(("ending", i, v["if_passed"]))
+                    self.say("log", next(e["text"] for e in v["endings"] if e["id"] == v["if_passed"]))
             s["room"] = x
         elif what == "resume":
             self.talk(x, s["paused"][x], heard=True)
@@ -345,15 +366,19 @@ class Game:
                 self.say("note", u["note"])
             self.change(u.get("does", []))
         elif what == "fly":
-            s["hour"] += 24 - s["hour"] % 24 + 3
+            s["hour"] += 24 - s["hour"] % 24 + (8 if "end" in s["quests"].get("first_night", {}) else 3)               # the first night is not slept through
             s["room"] = "Room_Officer_Quarters"
             self.deed("nights_under_way", "human_ship")
+            self.say("time", self.clock())
+        elif what == "wait":
+            s["hour"] += 8 - s["hour"] % 8
             self.say("time", self.clock())
         elif what == "away":
             s["hour"] += 21 * 24
             self.say("time", self.clock())
             for i, q in s["quests"].items():
-                if "step" in q and "back" in self.step(i):
+                if "step" in q and "back" in self.step(i) and [i, q["step"]] not in s["away"]:       # once, and not each time
+                    s["away"].append([i, q["step"]])
                     b = self.step(i)["back"]
                     self.line(f"{i}.{q['step']}.back", b, {})
                     self.log.add(("rested", i, q["step"]))
@@ -463,11 +488,10 @@ def onward(g):
 
 def walk_all(es, walks):
     import statistics
-    seen, ends, stuck, roads, words, wrong, tries, saved = set(), {}, [], {}, [], set(), {}, {}
+    seen, ends, stuck, roads, words, wrong, tries, saved, mornings = set(), {}, [], {}, [], set(), {}, {}, {}
     for seed in range(walks):
         r, spoken, trail = random.Random(seed), [0], []
-        bold, steps, likes, stays = r.random(), [0], {}, r.choice((0, 0, 30, 60, 90))
-                                        # some hurry through, others try everything
+        bold, steps, likes, stays = r.random(), [0], {}, r.choice((0, 0, 30, 60, 90))            # some hurry through, others try everything
 
         def say(what, x):
             if what == "line":
@@ -477,7 +501,7 @@ def walk_all(es, walks):
             """Prefers what has been tried least, so that rare roads are walked as well."""
             keys = [(at, o[0]) for o in options]
             soon = onward(g) if steps[0] < stays and "first_night" not in g.s["quests"] else None     # not before looking around
-            late = onward(g) if steps[0] > 120 else None               # enough looked around: on with the story
+            late = onward(g) if steps[0] > 120 and (not free or g.held()) else None               # enough looked around: on with the story
             for n, o in enumerate(options):
                 if late and late(o, at):
                     trail.append(o[0])
@@ -492,24 +516,30 @@ def walk_all(es, walks):
             trail.append(options[n][0])
             return n
         g = Game(es, say, ask)
-        again = seed >= walks // 2 and saved                           # the second half goes on from saved games that differ, the least used first
+        part = 3 * seed // walks                                       # the second third goes on from games saved in the evening, the last from the morning after the long night: each time from the least used
+        pool = ({}, saved, mornings)[part]
+        again, free = bool(pool), part == 2
         if again:
-            k = min(saved, key=lambda k: (saved[k][1], r.random()))
-            saved[k][1] += 1
-            g.s, g.log, steps[0] = json.loads(saved[k][0]), set(saved[k][2]), 90
+            k = min(pool, key=lambda k: (pool[k][1], r.random()))
+            pool[k][1] += 1
+            g.s, g.log, steps[0] = json.loads(pool[k][0]), set(pool[k][2]), 90
         else:
             g.settle()
-        for _ in range(400):
+        for turn in range(400):
             steps[0] += 1
             s = g.s
+            if free and turn > 150 and not g.held():
+                break
             if not again and "first_night" not in s["quests"] and not g.held():
                 saved.setdefault(tuple(str(v) for f, v in s["facts"].items() if not es[f]["values"].get("silent")), [json.dumps(s), 0, set(g.log)])
-            if all("end" in s["quests"].get(q, {}) for q in ("the_watch_list", "first_night")) and "after_the_first_night" in s["done"]:
+            if not free and all("end" in s["quests"].get(q, {}) for q in ("the_watch_list", "first_night")):
+                mornings.setdefault(tuple(str(s["facts"][f]) for f in s["facts"] if not es[f]["values"].get("silent")), [json.dumps(s), 0, set(g.log)])
+            if not free and all("end" in s["quests"].get(q, {}) for q in ("the_watch_list", "first_night")) and "after_the_first_night" in s["done"] and (again or r.random() < 0.1):
                 break
             options = g.moves()
             g.do(options[ask([(a, b) for a, b, _, _ in options], ("move", s["room"]))])
         else:
-            stuck.append((seed, {q: x for q, x in g.s["quests"].items() if "step" in x}))
+            stuck.append((seed, {q: x["step"] for q, x in g.s["quests"].items() if "step" in x} | {"room": s["room"], "paused": list(s["paused"]), "last": trail[-4:]}))
         seen |= g.log
         wrong |= {x[1:] for x in g.log if x[0] == "wrong"}
         if not again:
@@ -565,7 +595,7 @@ def main(args):
     raw, plain = flag("--entries"), flag("--plain")
     es = load(raw)
     if args[:1] == ["--all"]:
-        sys.exit(walk_all(es, int(args[1]) if len(args) > 1 else 6000))
+        sys.exit(walk_all(es, int(args[1]) if len(args) > 1 else 9000))
     if args[:1] == ["--game"]:
         moves = []
         if os.path.exists(args[1]):

@@ -1,0 +1,14 @@
+{
+ "id": "bond_evenings",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Evenings with Koskinen",
+ "short": "How many evenings the player has sat down with her.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "number",
+  "start": 0,
+  "silent": true
+ }
+}

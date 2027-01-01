@@ -37,6 +37,8 @@ cabins on a large ship. Extra rooms of a culture's own are welcome, with `other`
 - **A damaged ship stays walkable.** All twelve rooms, and a route between them, lie in the core section, which never breaks away
   (`universe-guide.md`, section 11). Where the layout can't manage that, each way into a section that can be lost has a door at the joint, which
   seals when the section goes, and the bridge is never behind one.
+- `python tools/run_blender.py --shape tools/walk_test.py <ship folder>` sends a person through the finished ship, from every room to every other, and names each step, hole and narrow place. `from=<folder>` tries files that lie elsewhere first.
+- A person who walks for the first time finds every room by signs alone: a lift's list names the rooms of each deck, and at a crossing a sign with arrows hangs across the way, large enough to read from 5 m without stopping.
 
 ## Which way is down
 
@@ -84,7 +86,17 @@ The node's `extras` hold what glTF has no place for:
 | `width_m`, `length_m`, `length_axis` | its real size, and the local axis (`X` or `Y`) that the length runs along |
 | `surface` | what glows there, as `node/material`. Its glow is this lamp's light, so count only one of them. `Screen_Helm_*/Displays` means every node whose name starts like that |
 | `alert`, `power_loss` | what it does in these two settings, in one word from the table below |
+| `night` | only in rooms where people live or rest: what it does while somebody sleeps or the light is turned down, in the same words. Without it the lamp stays as it is |
 | `full_cd` | only on a lamp that is dark in the normal setting: its candela for `on` and `flash` |
+| `priority` | 1, 2 or 3: which lamps to keep when an engine can't burn them all. Of priority 1, at most 16 are within 12 m of a person in the same room, hallway, lift or ladder, in each light setting. 3 is a faint line whose own glow shows where it is |
+| `alone_cd` | only on priority 1: its candela when only these lamps burn. They then hold nearly all of the light |
+
+`python tools/lamp_priority.py <room.glb>` writes the last two into a finished file. `export()` of `interior_kit.py` does it by itself.
+
+**A planter** is filled by `tools/clay_bed.py`: one sheet with the picture `pebbles` of `shared/materials`, a hollow for each plant, and single stones only at the front edge and, dark and wet, at the foot of each plant.
+
+**Plants and loads come from their own files.** A build script leaves an empty node with the extra `plant` (a shape from `plants/`) or `model` (a file, with `pictures` to put on its materials), and `python tools/plant_in.py <room.glb>` puts each one in, every
+shape stored once. Run it after `finish.py`, and again when a plant changes.
 
 **Three light settings.** The file holds the normal one. For the others, the game gives each lamp what its word says:
 
@@ -102,12 +114,17 @@ In an alert, general light falls and the thin line high on the walls turns red, 
 only what has a battery is left: screens, the lights in steps and stairs, the lamps over a patient, and a few emergency lamps by the ways out and the
 emergency gear. They must be enough to walk by.
 
+**Night.** Rooms where people live have a fourth setting, `night`. General light goes off, a canopy or a lamp at a bed stays, and work light falls to a quarter, so that whoever gets up finds the way. In the counselor's room it is what the dial by the door does.
+
 ## Glass that shows something
 
 **Every pane is a part of its own,** so that a game can draw on it: `Screen_<station>_<nn>`, numbered as its user reads: upper row first, left to right. A single one, such as a table, has no number. `TEXCOORD_1` runs from 0 to 1 over the whole
 pane, left to right and top to bottom; `TEXCOORD_0` shows the baked picture until the game draws its own. Its `extras` say what the picture is (`shows`, an id of `ui/instruments/instruments.json`), whether it is flat or has depth (`format`, `2D` or `3D`) and how large the pane is
 (`width_m`, `height_m`). `glass.part()` in `tools/glass.py` does this in a build script, and `python tools/glass.py <room.glb>` checks that each pane can be read from its seat. Nothing stands in front of a pane, nor within 1.2 m over a table that shows a 3D picture. Glass that shows something is black and only its picture
 glows, or it turns gray under the work lights. What the pictures look like is in `ui/style.md`, and how an engine draws one on a pane, flat or with depth, in `draw` of `instruments.json`.
+**No default picture in a room where people live shows an hour or a date,** because a story may say otherwise. The picture leaves the place for it, and its part in `instruments.json` says so (`wake` in `rest`). A clock with hands has one node for each, `…Clock_Hour` and `…Clock_Minute`,
+with the origin in the middle of the dial. Without rotation they point to twelve, and they turn round their own Y (Z in Blender), clockwise negative. Panes in quarters are named by the place they belong to: `Screen_Desk`, `Screen_Bed` with the number of its `Bed_nn`, `Screen_Wall`, `Screen_Door`.
+
 A desk has four keys for its own work (`keys_<desk>`), the three `sliders` once, and something to take hold of that no other desk has.
 
 ## Coming aboard
@@ -125,6 +142,7 @@ Crew and players find their way with maps of the ship, drawn from its layout fil
   screen named `Map_nn_Screen` that the game can draw on.
 - It shows every deck, with the rooms named and a "you are here" mark on the deck and at the spot where it hangs.
 - The look is the culture's own: its colors, lettering, frame and way of drawing. The room names stay readable to the player.
+- `python tools/ship_map.py <ship folder> <folder>` draws them from the layout file.
 
 ## Space stations
 

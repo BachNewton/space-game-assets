@@ -19,7 +19,7 @@
   "steps": [
    {
     "id": "whose_writing",
-    "goal": "Somebody mended the coil twelve days ago, and the log doesn't know.",
+    "goal": "Somebody mended the coil one night in dock, and the log doesn't know.",
     "hint": "That's Wen's handwriting. Nobody else makes a seven like that.",
     "done_when": {
      "not": {
@@ -30,7 +30,7 @@
     "away": "The tape stays where it is. People step around it with their eyes.",
     "back": {
      "who": "crew_young_engineer",
-     "line": "You were looking at my tape. The other day. I saw you looking.",
+     "line": "If it's about the tape, you can just ask me.",
      "intent": "They would rather be asked than go on waiting for it.",
      "performance": [
       {

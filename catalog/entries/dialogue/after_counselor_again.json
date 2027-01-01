@@ -1,0 +1,81 @@
+{
+ "id": "after_counselor_again",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Better, or worse",
+ "short": "Teo Lindqvist remembers.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "with": [
+   "crew_counselor"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_counselor"
+    },
+    {
+     "talked": "after_counselor"
+    },
+    {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 2
+    }
+   ]
+  },
+  "because": "Teo asked the player to come by after that night. Only the two of them know of it.",
+  "again": false,
+  "first": "better",
+  "nodes": {
+   "better": {
+    "who": "crew_counselor",
+    "line": "You were going to tell me how you slept.",
+    "intent": "They have kept it in mind, as they said.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Better.”",
+      "next": "good_"
+     },
+     {
+      "text": "“Worse.”",
+      "next": "stay_"
+     }
+    ]
+   },
+   "good_": {
+    "who": "crew_counselor",
+    "line": "Good. And Brandt? Does anybody ask her?",
+    "intent": "They may not say why they ask.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "stay_": {
+    "who": "crew_counselor",
+    "line": "Then sit down. You don't have to talk.",
+    "intent": "They mean it, and can wait.",
+    "performance": [
+     {
+      "gesture": "Idle"
+     }
+    ]
+   }
+  }
+ }
+}

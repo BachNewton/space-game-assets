@@ -1,0 +1,19 @@
+{
+ "id": "hallin_second_call_voice",
+ "kind": "character",
+ "culture": "hallin",
+ "name": "A woman on the radio",
+ "short": "The second call.",
+ "long": "She kept the radio of a town on the ice. She is only heard, from a recording that is thirty-eight years old.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "species": "hallin",
+  "role": "Kept the radio of a small town",
+  "place": "hallin_ship",
+  "person": "hallin_crew",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Calm and practical, like somebody who has children in the room. She speaks close to the microphone. Behind her one hears wind and people."
+ }
+}

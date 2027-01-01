@@ -1,0 +1,18 @@
+{
+ "id": "dropped_stitch",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The dropped stitch",
+ "short": "What the player did with it.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "none",
+  "choices": [
+   "none",
+   "went_back",
+   "left_it"
+  ]
+ }
+}

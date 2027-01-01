@@ -52,3 +52,10 @@ hasn't said anything.
 **What it needs:** the player knows some of them, and what they think about it, from before. The saved go on living, and what they are to their own people afterward is the real story. Nobody thanks or damns the player on behalf of all of them.
 
 **Goes well with** the perfect copy: a player who kept silent there will be asked here what they believe.
+
+## Two loads in the cargo bay
+
+Both stand in the model of the Common Resolve's cargo bay, hidden until a story shows them.
+
+- **`Load_Nobodys`, a mystery:** a crate for something living stands alone in a ring on the floor, with its day lamp on. The field for the owner's name is empty. Beside it stands a chair. Somebody from the crew sits there at night and has told nobody. What does one owe a living thing that nobody has asked for?
+- **`Load_Broken_Seal`, a detour:** among the Stelk crates with lead seals one seal is broken, and the papers say that nobody has touched them. Whoever delivers it will be asked. Whoever opens it to look becomes the one who broke it.

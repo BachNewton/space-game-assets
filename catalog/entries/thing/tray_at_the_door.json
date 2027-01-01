@@ -1,0 +1,137 @@
+{
+ "id": "tray_at_the_door",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A covered tray",
+ "short": "It stands on the floor, in front of a cabin door.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "there_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "watch": [
+      "evening",
+      "night"
+     ]
+    }
+   ]
+  },
+  "looks": [
+   {
+    "when": {
+     "all": [
+      {
+       "fact": "joon_knows_eater",
+       "is": true
+      },
+      {
+       "not": {
+        "fact": "late_tone_choice",
+        "is": "open"
+       }
+      }
+     ]
+    },
+    "shows": "A tray with a cover, and two forks on it."
+   },
+   {
+    "shows": "A tray with a cover. It is set down exactly in the middle of the door, with the cup on the left. The name beside the door is Ines Aalto.",
+    "reads": "Ines Aalto"
+   }
+  ],
+  "uses": [
+   {
+    "id": "lift",
+    "text": "Lift the cover.",
+    "needs": {
+     "not": {
+      "fact": "tray_noticed",
+      "is": true
+     }
+    },
+    "once": true,
+    "shows": "Supper, still warm. The dust on the handle of the door hasn't been touched for a long time.",
+    "does": [
+     {
+      "set": "tray_noticed",
+      "to": true
+     }
+    ]
+   },
+   {
+    "id": "wait_evening",
+    "text": "Wait here, and see who comes.",
+    "means": "An hour in a hallway",
+    "needs": {
+     "all": [
+      {
+       "fact": "tray_noticed",
+       "is": true
+      },
+      {
+       "not": {
+        "fact": "tray_keeper_known",
+        "is": true
+       }
+      },
+      {
+       "watch": [
+        "evening"
+       ]
+      }
+     ]
+    },
+    "shows": "Two people walk by and look at it, and then at the ceiling.",
+    "does": [
+     {
+      "pass_hours": 1,
+      "with": "crew_scientist"
+     },
+     {
+      "start": "tray_joon"
+     }
+    ]
+   },
+   {
+    "id": "wait_night",
+    "text": "Sit down across from it, and wait.",
+    "means": "Half the night",
+    "needs": {
+     "all": [
+      {
+       "fact": "tray_noticed",
+       "is": true
+      },
+      {
+       "not": {
+        "fact": "tray_eater_known",
+        "is": true
+       }
+      },
+      {
+       "watch": [
+        "night"
+       ]
+      }
+     ]
+    },
+    "shows": "The lamps go down to their night color. For two hours nobody comes.",
+    "does": [
+     {
+      "pass_hours": 2
+     },
+     {
+      "start": "tray_captain"
+     }
+    ]
+   }
+  ]
+ }
+}

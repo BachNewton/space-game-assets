@@ -12,7 +12,7 @@ its size and shape follow the body: so a child, an elder and an officer get the 
 "cut" in the person's uniform says what the garment is like. Lengths are for somebody 1.80 m tall and shrink or grow with the body:
     hem       how far the tunic reaches below the belt (.225)            belt     false lets it hang straight (true)
     ease      room between body and cloth, as a factor (1)               collar   its height, 0 for none (.046)
-    kind      "sweater", "cardigan" or "jacket" for clothes without the uniform's button band, yoke, pocket and cords; "fabric" and "trouser_fabric"
+    kind      "sweater", "cardigan", "jacket" or "vest" (a knitted one over a shirt, whose color is "shirt" beside "cloth") for clothes without the uniform's button band, yoke, pocket and cords; "fabric" and "trouser_fabric"
               name a cloth of cloth.py
     sleeve    how far it reaches toward the wrist, 1 is all the way      leg      radius of a trouser leg at the shoe (.058)
 """
@@ -446,7 +446,7 @@ def tunic(body):
     ang = np.linspace(-np.pi, np.pi, 181)
     sup = np.array([(q[:, :2] - c) @ [np.cos(b), np.sin(b)] for b in ang]).max(1)           # how far the outline reaches each way
     hull = np.array([min(h / max(np.cos(b - b2), 1e-3) for b2, h in zip(ang, sup) if np.cos(b - b2) > .2) for b in ang])
-    hull = hull + (.020 if "belt" not in cut or cut["belt"] else .030) * room
+    hull = hull + (.020 if "belt" not in cut or cut["belt"] else .010) * room
     hv = V0[low[-1], :2] - c
     V0[low[-1], :2] = c + unit(hv) * np.interp(np.arctan2(hv[:, 1], hv[:, 0]), ang, hull)[:, None]
     for t in "LR":                               # the cuff ring is round
@@ -845,7 +845,7 @@ def plan(body, folder, piece):
             zr = z[row].mean()
             w = np.exp(-((zr - waist) / (.020 * k)) ** 2)
             shape = np.exp(-((zr - waist) / ((.105 if zr > waist else .050) * k)) ** 2)          # shaped to the waist, not tied
-            if shape > .02:
+            if shape > .02 and body.cut.get("belt", True):           # without a belt it falls past the waist
                 off, N = surface.off(V[row])
                 c = V[row].mean(0)
                 out = unit((V[row] - c) * [1, 1, 0])

@@ -23,6 +23,23 @@
   "day": [
    {
     "watch": [
+     "day",
+     "evening"
+    ],
+    "when": {
+     "quest": "the_quiet_sheet",
+     "is": "open"
+    },
+    "room": "Room_Officer_Quarters",
+    "about": "She stands at the door with a sheet of paper, and doesn't come in without being asked.",
+    "cues": [
+     {
+      "look": "player"
+     }
+    ]
+   },
+   {
+    "watch": [
      "day"
     ],
     "room": "Hallway_01",
@@ -64,11 +81,9 @@
      "fact": "kettle_arrangement",
      "is": "let_sleep"
     },
-    "room": "Hallway_01",
-    "about": "The door of the cabin is shut. No light."
+    "about": "In the cabin. The door is shut, and there is no light."
    },
    {
-    "room": "Hallway_01",
     "about": "She sits behind the open cabin door, awake."
    }
   ]

@@ -1,0 +1,14 @@
+{
+ "id": "tray_eater_known",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Who eats it",
+ "short": "The player has met the captain at the door.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

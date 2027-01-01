@@ -1,0 +1,67 @@
+{
+ "id": "after_counselor",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "How did you sleep",
+ "short": "Teo Lindqvist, the day after.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "with": [
+   "crew_counselor"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_counselor"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    }
+   ]
+  },
+  "again": false,
+  "first": "sleep",
+  "nodes": {
+   "sleep": {
+    "who": "crew_counselor",
+    "line": "How did you sleep?",
+    "intent": "They ask everybody that, after a night like this one.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Badly.”",
+      "next": "badly"
+     },
+     {
+      "text": "“Well.”",
+      "next": "well"
+     }
+    ]
+   },
+   "badly": {
+    "who": "crew_counselor",
+    "line": "Yes. Come by tomorrow, and tell me whether it's better.",
+    "intent": "They will remember, and ask.",
+    "performance": [
+     {
+      "face": "attentive"
+     }
+    ]
+   },
+   "well": {
+    "who": "crew_counselor",
+    "line": "Good. Then sleep well tonight, too.",
+    "intent": "They take it as it was said."
+   }
+  }
+ }
+}

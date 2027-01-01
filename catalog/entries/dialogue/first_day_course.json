@@ -95,14 +95,8 @@
    },
    "yours": {
     "who": "crew_captain",
-    "line": "I promised them soon. I didn't promise them next.",
-    "intent": "He has weighed that word, and lets them see it.",
-    "performance": [
-     {
-      "when": "before",
-      "pause": "breath"
-     }
-    ],
+    "line": "They aren't in danger. They're tired, and they want to go home. It's your decision.",
+    "intent": "He says what he knows, and leaves the rest to them.",
     "next": "full_power"
    },
    "ice": {

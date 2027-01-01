@@ -1,0 +1,19 @@
+{
+ "id": "ruiz_other_ship",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Ruiz's request",
+ "short": "What the player did about Ruiz's wish to leave.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "open",
+  "choices": [
+   "open",
+   "write_it",
+   "stay",
+   "signed"
+  ]
+ }
+}

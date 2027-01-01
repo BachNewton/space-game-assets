@@ -86,7 +86,49 @@ PERIWINKLE = dict(
     flower=dict(across=.032, lobe=.40, upper=1., blunt=7., skew=.22, color=(.145, .125, .470), edge_color=(.20, .18, .54), edge=.4, heart=(.50, .50, .62), heart_to=.30, star=.10, throat=(.10, .09, .14), faded=(.26, .24, .40),
                 dry_color=(.150, .095, .060), relief=.00010, rough=.55),
 )
-KINDS = {"elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE}
+FERN = dict(
+    name="fern", form="fern", px=(256, 512), cells=[dict(paint="pinna"), dict(paint="pinna", old=.45), dict(paint="pinna", dead=1), dict(paint="pinna", young=1), dict(paint="pinna"), dict(paint="pinna", old=.95), dict(paint="pinna", dead=1)], paint_seed=1100,
+    size=.125, wide=.32, leaflets=17, relief=.00035, pale=.40, rough=.58,                   # a feather of its fronds
+    leaf_color=(.042, .100, .020), young_color=(.105, .190, .040), stalk_color=(.110, .130, .045), dry_color=(.150, .088, .040), own_stalk=(.115, .062, .030), back=(1.25, 1.12, 1.25), through=(1.9, 1.7, 1.1), share=.42,
+    frond=.62, stalk=.20, pairs=21, stalk_r=.0021, hold=(12, 62), give=1.05, slack=1.1,      # frond: length of the longest; stalk: the share of it without feathers
+)
+# What people eat (the greenhouses of the Open Door, garden beds, pots in a cabin). bed: nothing holds them in at the front; lod: rows of triangles along a leaf in the lighter version
+LETTUCE = dict(
+    name="lettuce", form="clump", bed=True, px=(256, 512), size=.155, wide=.92, outline=(.72, .34), point=.0, run="across", veins=7, rise=.34, sweep=.10, relief=.00075, pale=.55, rough=.50, paint_seed=1300, frill=.07, mid_wide=2.6,
+    leaf_color=(.105, .215, .030), young_color=(.230, .340, .070), stalk_color=(.34, .42, .17), back=(1.15, 1.08, 1.25), through=(1.9, 1.6, 1.0), share=.48,
+    stalk=.012, stalk_r=.0040, hold=(6, 76), bend=(.05, .75), hinge=4, cup=.62, ripple=.075, waves=4.3, crown=(.012, .012), heart=.022, spread="round", rows=9, slack=1.3, lod=2,
+)
+CHARD = dict(
+    name="chard", form="clump", bed=True, px=(256, 512), size=.27, wide=.58, outline=(.48, .55), point=.05, run="across", veins=9, rise=.26, sweep=.12, relief=.00110, pale=.30, rough=.40, paint_seed=1400, frill=.05, mid_wide=1.9,
+    leaf_color=(.034, .098, .022), young_color=(.085, .170, .035), stalk_color=(.40, .030, .050), mid_color=(.42, .040, .055), back=(1.30, 1.15, 1.25), through=(1.5, 1.5, .8), share=.36,
+    stalk=.17, stalk_r=.0058, hold=(4, 42), bend=(.12, 1.0), hinge=10, cup=.40, ripple=.032, waves=3.3, crown=(.018, .018), heart=.015, spread="round", rows=10, slack=1.9, lod=3,
+)
+BASIL = dict(
+    name="basil", form="bush", px=(256, 512), cells=BLOOM + [dict(age=.5), dict(age=.9, yellow=1, spots=.4), dict(dead=1)], paint_seed=1500, size=.072, wide=.60, outline=(.55, .78), point=.25, run="across", veins=6, rise=.24, sweep=.14, relief=.00085, pale=.35, rough=.42,
+    leaf_color=(.050, .140, .022), young_color=(.115, .235, .040), stalk_color=(.100, .165, .050), back=(1.30, 1.15, 1.30), through=(1.7, 1.6, .8), share=.40,
+    stalk=.01, stalk_r=.0026, bend=(.1, .75), cup=.42, ripple=.016, rows=4, slack=2.2, lod=1,
+)
+TOMATO = dict(
+    name="tomato", form="tomato", px=(512, 1024), cells=[dict(paint="compound"), dict(paint="compound", age=.9, yellow=1, tip=1, spots=.5), dict(paint="compound", dead=1), dict(paint="compound", age=.15), dict(paint="corolla"), dict(age=.5), dict(paint="fruit")], paint_seed=1600,
+    size=.09, wide=.74, outline=(.52, .80), point=.30, run="across", veins=5, rise=.30, sweep=.10, lobes=.20, relief=.00060, pale=.30, rough=.60, leaf=.31,
+    leaf_color=(.040, .098, .026), young_color=(.085, .165, .045), dry_color=(.150, .100, .052), stalk_color=(.105, .155, .060), back=(1.45, 1.25, 1.50), through=(1.7, 1.6, .8), share=.38, rows=5, cup=.3, lod=2,
+    fruit=.029, skins=((.16, .25, .065), (.42, .27, .035), (.55, .11, .018), (.46, .022, .012)),
+    flower=dict(across=.024, lobe=.24, upper=1., blunt=1.2, color=(.66, .50, .03), edge_color=(.70, .56, .06), edge=.3, heart=(.62, .40, .02), heart_to=.28, throat=(.55, .36, .02), faded=(.5, .42, .15), dry_color=(.20, .13, .06), relief=.0001, rough=.55),
+)
+MOSS = dict(
+    name="moss", sheet=1024, tile=.10, high=.0075,                      # tile: how much moss the upper half of its picture shows across; high: of the tufts that stand out of it
+    leaf_color=(.056, .080, .017), young_color=(.115, .150, .030), deep_color=(.022, .032, .008), dry_color=(.150, .120, .050), back=(1.1, 1.1, 1.1), through=(1.6, 1.6, 1.0), share=.35, cells=(),
+)
+BIRCH = dict(ELM,
+    name="birch", years=14, internode=.030, longest=22, branch_angle=48, angle_spread=10, zigzag=6,
+    stems=3, fork=.16, splay=25, stake=.05, weep=.30,      # stems: how many rise from one foot, where they part (m) and how far they lean out (degrees); stake: how straight they are trained; weep: how much thin branches bend down
+    leader=.60, leader_young=.74, full=17500, feed=5, least=4, shade=.15, to_light=.11, to_up=.075, wander=.045, spur=.20, bare_low=14, bare_high=8,
+    clear=2.15, clear_year=9, top=5.5, cap=4.80, wide=1.95, room=.20, ring=4.2e-7,
+    leaf_long=.058, leaf_wide=.56, leaf_angle=48, leaf_shape=(.42, .98), stem_long=.27, uneven=.01, hang=.75, leaf_sizes=.95,     # leaf_shape: how it swells and narrows; stem_long: where the blade begins in its cell; hang: how much it hangs from its stalk
+    veins=7, tooth=.085, leaf_color=(.070, .135, .030), young_color=(.155, .235, .050), back_color=(.125, .180, .075), through=(2.6, 2.1, .75),
+    paper=True, bark_deep=1.4, ridge=(.60, .565, .51), crack=(.050, .040, .034), under=(.42, .255, .150), limb=(.27, .175, .125), twig=(.085, .045, .034), roots=6, root_size=.55,
+)
+KINDS = {"elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
 
 # A shape of a kind: its seed, its age and where its light comes from (x, y, z: toward the lamps). `set` changes single values of its kind for it alone
 SHAPES = {
@@ -94,6 +136,8 @@ SHAPES = {
     "elm_b": dict(kind="elm", seed=31, light=(.08, .10, 1.0), years=12, set=dict(top=5.15, wide=1.9, clear=2.0, clear_year=9, full=11500)),     # for a room of 6 m
     "elm_c": dict(kind="elm", seed=65, light=(-.2, .15, 1.0), years=20, set=dict(top=4.9, wide=4.6, leader=.5, clear=1.75, full=10500, room=.28, longest=20, to_up=.010)),     # broad and low: people sit under it
     "elm_young": dict(kind="elm", seed=7, light=(.10, -.10, 1.0), years=7, set=dict(top=3.7, wide=1.1, clear=1.15, clear_year=6, full=3600, room=.16)),
+    "birch_a": dict(kind="birch", seed=10, light=(.15, -.15, 1.0)),
+    "birch_b": dict(kind="birch", seed=20, light=(-.15, .05, 1.0), years=12, set=dict(stems=2, top=4.7, wide=1.5, full=14000, clear_year=8, splay=17, weep=.16)),
     # leaves: how many; scale: of the whole plant; light: where they turn to; wall: how far behind the stem there is a wall (+y); pot: how far the soil reaches round it, else it reaches to the sides and
     # .20 m to the front. What grows beyond the soil hangs down
     "aspidistra_a": dict(kind="aspidistra", seed=3, light=(.1, -.8, 1.0), leaves=34, scale=1.0, wall=.17),
@@ -118,6 +162,29 @@ SHAPES = {
     "periwinkle_a": dict(kind="periwinkle", seed=2, light=(0, 0, 1.0), sprigs=50, shoots=12, flowers=3, litter=7, reach=.27),
     "periwinkle_b": dict(kind="periwinkle", seed=5, light=(0, 0, 1.0), sprigs=52, shoots=13, flowers=1, litter=5, reach=.28),
     "periwinkle_c": dict(kind="periwinkle", seed=9, light=(0, 0, 1.0), sprigs=26, shoots=7, flowers=2, litter=4, reach=.19),
+    # fronds: how many; rolled: young ones that still unroll in the middle
+    "fern_a": dict(kind="fern", seed=3, light=(.1, -.2, 1.0), fronds=17, rolled=3, scale=1.0),
+    "fern_b": dict(kind="fern", seed=8, light=(-.2, -.1, 1.0), fronds=12, rolled=2, scale=.72),
+    "fern_small": dict(kind="fern", seed=12, light=(.1, -.3, 1.0), fronds=10, rolled=1, scale=.48, pot=.085),
+    "lettuce_a": dict(kind="lettuce", seed=3, light=(.05, .05, 1.0), leaves=27, scale=1.0),
+    "lettuce_b": dict(kind="lettuce", seed=8, light=(-.05, .05, 1.0), leaves=18, scale=.72),
+    "lettuce_young": dict(kind="lettuce", seed=5, light=(.05, 0, 1.0), leaves=8, scale=.42),
+    "chard_a": dict(kind="chard", seed=4, light=(.05, .05, 1.0), leaves=15, scale=1.0),
+    "chard_b": dict(kind="chard", seed=9, light=(-.05, .05, 1.0), leaves=11, scale=.72),
+    "chard_young": dict(kind="chard", seed=6, light=(.05, 0, 1.0), leaves=6, scale=.38),
+    # high: of its stems; nodes: pairs of leaves on each; bushy: how many of the lower ones have a shoot of their own
+    "basil_a": dict(kind="basil", seed=3, light=(.1, -.1, 1.0), stems=4, nodes=8, high=.32, scale=1.0),
+    "basil_b": dict(kind="basil", seed=7, light=(-.1, 0, 1.0), stems=4, nodes=6, high=.21, scale=.85),
+    "basil_small": dict(kind="basil", seed=11, light=(.1, -.3, 1.0), stems=3, nodes=6, high=.20, scale=.85, pot=.085),
+    "basil_seedling": dict(kind="basil", seed=5, light=(.1, -.1, 1.0), stems=1, nodes=3, high=.085, scale=.62, bushy=0),
+    # a tomato climbs a string that stands on its origin
+    "tomato_a": dict(kind="tomato", seed=4, light=(.1, -.1, 1.0), high=1.60),
+    "tomato_b": dict(kind="tomato", seed=9, light=(-.1, .1, 1.0), high=.95),
+    "tomato_young": dict(kind="tomato", seed=6, light=(.05, -.05, 1.0), high=.32),
+    # size: across x and y; high: of its cushions; tufts: how many stand out of the surface
+    "moss_cushion": dict(kind="moss", seed=3, size=(.150, .135), high=.055, lumps=7, tufts=1500),
+    "moss_patch_a": dict(kind="moss", seed=5, size=(.52, .36), high=.030, lumps=30, tufts=3600),
+    "moss_patch_b": dict(kind="moss", seed=9, size=(.34, .30), high=.036, lumps=20, tufts=2300),
 }
 STATES = ("fresh", "thirsty", "dead")
 

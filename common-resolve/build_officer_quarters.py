@@ -207,7 +207,7 @@ NIGHT = dict(Mirror="same", Ceiling="off", Canopy="same", Work="dim", Cove="dim"
 # ================================================================ what both quarters share
 def begin(name):
     """An empty scene with the ship's materials, and the few that only homes have."""
-    global root, lamps, SCREENS, PAPER, WOOD, LEATHER, MIRROR, LINEN, WOOL, BROWN, DRY
+    global root, lamps, SCREENS, PAPER, WOOD, LEATHER, MIRROR, LINEN, WOOL, BROWN, DRY, PEBBLES, CLAY, WET
     kit.start()
     root = kit.new_root(name)
     lamps = room_lamps.Lamps(root)
@@ -226,6 +226,11 @@ def begin(name):
         materials.dress(m, set_, color, .9, 0, 1)
         woven.append(kit.add(m))
     LINEN, WOOL, BROWN, DRY = woven
+    for name_, set_, color, rough in (("Bed of pebbles", "pebbles", (.215, .108, .064), .93), ("Fired clay", "cast", (.235, .118, .070), .93), ("Wet clay", "cast", (.072, .034, .021), .34)):
+        m = kit.material(name_, color, 0, rough)
+        materials.dress(m, set_, color, rough, 0, 1)
+        woven.append(kit.add(m))
+    PEBBLES, CLAY, WET = woven[4:]
     PLANTS.clear()
     MIRROR = kit.add(kit.material("Mirror", (.80, .83, .86), 1, .04))
 
@@ -233,8 +238,9 @@ def begin(name):
 PLANTS = {}
 
 
-def grow(kind, foot, broad, rng, k, lean=None, more=None, dry=False):
-    """A plant as a part of its own, Plant_<kind>_<nn>, its origin where it leaves the soil, so that it can be exchanged for one of plants/<kind>. more(bmesh) adds to it; dry: nobody has watered it."""
+def grow(kind, foot, broad, rng, k, lean=None, more=None, dry=False, shape=None, turn=0):
+    """A plant as a part of its own, Plant_<kind>_<nn>, its origin where it leaves the soil, so that it can be exchanged for one of plants/<kind>. more(bmesh) adds to it; dry: nobody has watered it.
+    shape: the one of plants/<kind> that belongs here, for tools/plant_in.py. turn: degrees; without it the plant looks toward -Y."""
     PLANTS[kind] = PLANTS.get(kind, 0) + 1
     b = bmesh.new()
     if more:
@@ -249,14 +255,16 @@ def grow(kind, foot, broad, rng, k, lean=None, more=None, dry=False):
         kit.plant(b, foot, broad, rng, k * .9, lambda c: hang(c, 1.8))
         kit.LEAF = green
     ob = finish(b, f"Plant_{kind}_{PLANTS[kind]:02d}")
-    ob.data.transform(T3(*foot).inverted())
-    ob.location = foot
+    ob.data.transform((T3(*foot) @ kit.RZ(turn)).inverted())
+    ob.location, ob.rotation_euler = foot, (0, 0, math.radians(turn))
+    if shape:
+        ob["plant"] = shape
     return ob
 
 
-def potted(kind, b, m, r, h, broad, rng, k, pot=None, dry=False):
+def potted(kind, b, m, r, h, broad, rng, k, pot=None, dry=False, shape=None, turn=0):
     """A clay pot in a collar that is screwed down, with a net over the soil. m: its foot. r, h: how wide and high the pot is."""
-    revolve(b, [(0, .002), (.70 * r, .002), (.74 * r, .008), (.97 * r, h - .030), (1.05 * r, h - .028), (1.05 * r, h - .004), (1.02 * r, h), (.94 * r, h), (.92 * r, h - .016), (0, h - .016)], [kit.UMBER if pot is None else pot] * 8 + [kit.SOIL], m, 44, closed=False)
+    revolve(b, [(0, .002), (.70 * r, .002), (.74 * r, .008), (.97 * r, h - .030), (1.05 * r, h - .028), (1.05 * r, h - .004), (1.02 * r, h), (.94 * r, h), (.92 * r, h - .016), (0, h - .016)], [kit.UMBER if pot is None else pot] * 8 + [PEBBLES], m, 44, closed=False)
     z, q = .30 * h, .70 + .27 * .30 + .02
     revolve(b, [(q * r, z), (q * r + .007, z), (q * r + .007, z + .012), (q * r, z + .012)], kit.BRONZE, m, 44)
     for i in range(3):                           # three feet hold the collar
@@ -268,7 +276,7 @@ def potted(kind, b, m, r, h, broad, rng, k, pot=None, dry=False):
             c, w = (i - 1.5) * .42 * r, None
             w = math.sqrt(max((.93 * r) ** 2 - c * c, 0))
             sweep(b, [m @ kit.RZ(turn) @ Vector((c, s * w, h - .0115 + (.0016 if turn else 0))) for s in (-1, 1)], .0008, kit.DARK, 4)
-    return grow(kind, m @ Vector((0, 0, h - .018)), broad, rng, k, None, None, dry)
+    return grow(kind, m @ Vector((0, 0, h - .0150)), broad, rng, k, None, None, dry, shape, turn)
 
 
 class Bent(Shell):
@@ -561,8 +569,10 @@ def lights(S, spots, ceiling=1.75, strip=100):
 # ================================================================ what is built into the ship
 def latch(b, q):
     """A sunk latch, which holds when the ship has no weight, on a plate that hands have polished."""
-    rounded(b, q @ T3(0, 0, .0012), (.082, .250, .0030), kit.SHADE, .0014, 2)
-    kit.framed(b, flat_at(q @ T3(-.022, -.085, .0030)), .044, .17, r=.018, rim=.006, high=.005, fill=kit.DARK, bend=1, mat=kit.BRONZE)
+    with kit.layers.on(b):
+        rounded(b, q @ T3(0, 0, .0012), (.082, .250, .0030), kit.SHADE, .0014, 2)
+    with kit.layers.on(b):
+        kit.framed(b, flat_at(q @ T3(-.022, -.085, .0030)), .044, .17, r=.018, rim=.006, high=.005, fill=kit.DARK, bend=1, mat=kit.BRONZE)
     sweep(b, [q @ Vector(v) for v in ((0, -.055, .004), (0, -.050, .017), (0, .050, .017), (0, .055, .004))], .005, kit.BRONZE, 10)
 
 
@@ -576,8 +586,10 @@ def front(b, m, W, V, kind, side=1, number=None):
     if pulled:                                   # a hand goes under the lip along its top
         q = m @ T3(0, V / 2 - .070, .014)
         long_ = min(W * .55, .46)
-        rounded(b, q @ T3(0, 0, .0005), (long_ + .050, .070, .0030), kit.SHADE, .0014, 2)
-        kit.framed(b, flat_at(q @ T3(-long_ / 2, -.021, .0020)), long_, .042, r=.019, rim=.006, high=.004, fill=kit.DARK, bend=1, mat=kit.BRONZE)
+        with kit.layers.on(b):
+            rounded(b, q @ T3(0, 0, .0005), (long_ + .050, .070, .0030), kit.SHADE, .0014, 2)
+        with kit.layers.on(b):
+            kit.framed(b, flat_at(q @ T3(-long_ / 2, -.021, .0020)), long_, .042, r=.019, rim=.006, high=.004, fill=kit.DARK, bend=1, mat=kit.BRONZE)
         rounded(b, q @ T3(0, .012, .012), (long_ - .030, .012, .016), kit.BRONZE, .005, 3)
         if V > .30:
             rounded(b, m @ T3(0, -.040, .0155), (W - .11, V - .215, .010), inset, .0045, 3)
@@ -882,7 +894,8 @@ def settee(name, F, w, seats, deep=.74, back=.90, arms=(1, 1), marks=True):
     for k in range(seats):
         u = in0 + step * (k + .5)
         kit.plate(b, flat_at(F @ facing((u, -deep + .012, .215), -Y) @ T3(-step / 2 + .006, -.098)), step - .012, .196, kit.BLUE, .010, .016)
-        kit.cushion(b, F @ T3(u, -.12 - (deep - .13) / 2, .354), step - .008, deep - .14, .120, kit.CLOTH, .010, k + 11, 24, 22, .15, kit.BLUE)
+        with kit.layers.on(b):
+            kit.cushion(b, F @ T3(u, -.12 - (deep - .13) / 2, .354), step - .008, deep - .14, .120, kit.CLOTH, .010, k + 11, 24, 22, .15, kit.BLUE)
         kit.cushion(b, F @ facing((u, -.155, .680), (0, -1, .14)) @ T3(0, 0, -.045), step - .010, .40, .115, kit.CLOTH, .012, k + 21, 24, 20, .18, kit.BLUE)
         for s in (1, -1):                        # a strap over every cushion
             rows = [[F @ Vector((u + s * step * .30 + .018 * v, y, z)) for v in (-1, 0, 1)] for y, z in ((-deep + .012, .372), (-deep + .006, .44), (-deep + .035, .490), (-deep * .55, .4945), (-.24, .492))]
@@ -1209,7 +1222,7 @@ def officer():
     settee("Sofa", W, 2.90, 4, .80, .905)
     b = bmesh.new()
     board_(b, W @ T3(0, -1.42), 1.15, .58, .42, 1, "LowTable", top=WOOD)
-    potted("lily", b, W @ T3(.30, -1.42, .420), .088, .130, True, random.Random(21), .80, kit.PALE)
+    potted("lily", b, W @ T3(.30, -1.42, .420), .092, .130, True, random.Random(21), .80, kit.PALE, shape="lily_small_fresh", turn=70)
     finish(b, "LowTable")
     b = bmesh.new()
     E_ = S.at(6.10, B)
@@ -1234,7 +1247,7 @@ def officer():
     unit(b, G, 4.40, 2.18, .58, t((-2.20, -1.30, .09, .92, "door"), (-2.20, -1.30, .94, 2.16, "door"), (-1.28, -.30, .09, .48, "blue"), (-1.28, -.30, .50, .92, "drawer"), (-1.28, -.30, .94, 2.16, "bronze"), (-.28, .72, .09, .48, "blue"),
                                   (-.28, .72, .50, .92, "drawer"), (-.28, .72, .94, 1.54, "open"), (-.28, .72, 1.56, 2.16, "door"), (.74, 1.46, .09, 2.16, "door"), (1.48, 2.20, .09, 2.16, "door")), name="Gear", back=WOOD, number="07")
     keepsake(b, inside(G, .09, .94) @ T3(0, 0, .30), "cup")
-    potted("violet", b, inside(G, -.13, .94) @ T3(0, .0, .32) @ facing((0, 0, 0), Y, Z), .055, .085, False, random.Random(5), .42)
+    potted("violet", b, inside(G, -.13, .94) @ T3(0, .0, .32) @ facing((0, 0, 0), Y, Z), .0565, .085, False, random.Random(5), .42, shape="violet_a_fresh")
     books(b, inside(G, .42, .94) @ T3(0, 0, .16), .40, 22, .18, (.19, .27))
     finish(b, "Gear")
     b = bmesh.new()                              # a low wall of shelves keeps the working place and the living corner apart

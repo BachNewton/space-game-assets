@@ -322,7 +322,7 @@ home.settee("Window_Seat", W, 6.40, 9, .66, .905)
 b = bmesh.new()
 for k, u in enumerate((-1.75, 1.75), 1):
     home.board_(b, W @ T3(u, -1.22), 1.30, .56, .60, 1, f"LowTable_{k}")
-home.potted("lily", b, W @ T3(-1.95, -1.22, .600), .100, .120, True, random.Random(3), .72, dry=True)           # everybody thought that somebody else had watered it
+home.potted("lily", b, W @ T3(-1.95, -1.22, .600), .0925, .120, True, random.Random(3), .72, dry=True, shape="lily_small_thirsty", turn=200)           # everybody thought that somebody else had watered it
 finish(b, "LowTables")
 b = bmesh.new()
 V = T3(-5.55, 1.70)

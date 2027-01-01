@@ -15,6 +15,21 @@
   "looks": [
    {
     "when": {
+     "any": [
+      {
+       "fact": "koskinen_ear_hurt",
+       "is": true
+      },
+      {
+       "fact": "ruiz_hand_burned",
+       "is": true
+      }
+     ]
+    },
+    "shows": "Oduya's hand from top to bottom. One line in mine, and beside it, in pencil: I'll do it. H. B."
+   },
+   {
+    "when": {
      "fact": "night_watch_leader",
      "is": "koskinen"
     },
@@ -86,7 +101,7 @@
       }
      ]
     },
-    "shows": "It stands there as if it had always stood there.",
+    "shows": "Now the line has a name.",
     "does": [
      {
       "set": "night_watch_leader",
@@ -114,7 +129,7 @@
       }
      ]
     },
-    "shows": "It stands there as if it had always stood there.",
+    "shows": "Now the line has a name.",
     "does": [
      {
       "set": "night_watch_leader",
@@ -142,7 +157,7 @@
       }
      ]
     },
-    "shows": "It stands there as if it had always stood there.",
+    "shows": "Now the line has a name.",
     "does": [
      {
       "set": "night_watch_leader",
@@ -170,7 +185,7 @@
       }
      ]
     },
-    "shows": "It stands there as if it had always stood there.",
+    "shows": "Now the line has a name.",
     "does": [
      {
       "set": "night_watch_leader",

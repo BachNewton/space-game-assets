@@ -57,11 +57,19 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Not every people uses the transporter,** and some ships have no pads: `transporter` of a `culture` (`use`, `pads`). The room exists on every ship all the same.
 - **What a people thinks of changed genes and of implants:** `body` of a `culture` (`genes`, `implants`, each with `use` and `view`; `with_guests`, `doubt`, `seen`).
 - **Tell the player that something was noted, and never what follows.** After an answer with `noted: true`, or a deed from `noted_deeds` of the catalog, play the sound of a pen and add `note` to the player's notes.
-- **Glass you can draw on.** In the bridge of the Common Resolve each pane is a node `Screen_<station>_<nn>` (`Screen_PlotTable`, `Screen_Door_nn`, `Screen_Wall_nn`). `shows` in its extras is an id of
+- **Every plant in a room is a part of its own**, `Plant_<kind>_<nn>` (`Counsel_Plant_<kind>_<nn>` in the counselor's room), with its origin where it leaves the soil. Its extras name what stands there: `plant`, such as `lily_small_thirsty`, one of the shapes in
+  `plants/<kind>/<kind>.glb`. Show another state there, or take the plant away, as a story needs. `Plant_lily_01` in the crew quarters is the thirsty one.
+- **Glass you can draw on.** In the bridge, the briefing room, the security room and the two quarters of the Common Resolve, each pane is a node `Screen_<station>_<nn>` (`Screen_PlotTable`, `Screen_Desk_nn`, `Screen_Bed_nn` beside `Bed_nn`, `Screen_Place_nn` before `Seat_nn` in the briefing room, `Screen_Cell_nn` inside a cell, `Screen_Door_nn`, `Screen_Wall_nn`). `shows` in its extras is an id of
   `ui/instruments/instruments.json`, and `TEXCOORD_1` runs from 0 to 1 over the whole pane, left to right and top to bottom. Until you draw there, it shows a picture of that instrument through `TEXCOORD_0`. `width_m` and `height_m` are its real size:
   a pane narrower than the drawing shows the middle of it, never a squeezed one.
+- **Hours and dates come from your story.** No default picture in the quarters, the briefing room or the security room shows one. Write the hour to get up into `wake` of the glass `rest` (a bell stands there until you do), what is still to be done into `duty_1` to `duty_4` of `duties`,
+  and put `now` of `watches` over the watch on duty.
+- **The counselor's clock turns.** `Counsel_Clock_Hour` and `Counsel_Clock_Minute` in the medical bay each turn round their own Y axis. Without rotation a hand points to twelve. Clockwise is negative: -30 degrees for each hour, -6 for each minute.
+  The file shows ten past ten.
 - **Some glass is 3D** (`format` in the same file): draw the real models there, in their lighter versions, in the colors of the glass. `draw` in that file says how: the pane is a window into a small dark box behind it,
   `depth.behind` times the pane's height deep, and the console behind the pane is ignored. On the plot table the stars stand above the glass, up to `depth.above_m`.
+  In the briefing room the node `Hologram` is a model of these stars over `Screen_Map`: hide it as soon as you draw the chart there.
+- **The plan of a mission** is the glass `mission` in the briefing room: write the steps of your story into `step_1` to `step_4`, and draw the place into `goal`.
 - **Keys on a desk** are glass too: `keys_<desk>`, `sliders` and `door`. Each has one part for each key, and `shows` of that part says what the key does.
 - **No cursor.** Looking at a thing and pressing one button is the whole of it. On charts and targets each push of the stick jumps to the next thing (`ui/style.md`, "Controller first").
 - **The world never freezes, and nothing rushes the player.** People go about their day without end, also during a talk. The story moves only when the player decides something, never because time went by: its hours and days pass
@@ -80,13 +88,13 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Depth:** use a reversed floating-point depth buffer. A ship is hundreds of meters long and its rails stand millimeters off the hull, so an ordinary one flickers from afar.
 - **Keep the node tree and the names.** Turn off any option that merges meshes, removes empty nodes or renames duplicates. Gameplay hangs on the empty nodes.
 - **Extensions used:** `KHR_materials_emissive_strength`, `KHR_materials_specular`, `KHR_materials_clearcoat`, `KHR_materials_sheen` (the soft edge of wool; without it cloth only looks a little plainer), and `KHR_lights_punctual`, which the files with real lamps require. The Common Resolve also requires `KHR_texture_transform`: its fine pictures repeat at a scale of their own.
-- **Node extras** hold what each lamp in a room does in an alert and in a power loss. Many importers drop them. If yours does, read them from the `.glb` itself.
+- **Node extras** hold what each lamp in a room does in an alert and in a power loss, and in rooms where people live also at `night`, in the same words. Everybody sleeps at other hours, so set `night` for one room and not for the ship. Many importers drop them. If yours does, read them from the `.glb` itself.
 - **Clips** use linear and step keys. Keep the steps. Some mirrored parts have a negative scale.
 - **Import blend shapes and their animation for people.** The body clips also move shapes named `Fold_…` on the clothes. Without them, cloth doesn't fold and thighs come through the
   tunic. To bend a joint yourself, work out the weights from `extras.folds` of the mesh.
 - **Hair and clothes that hang loose can move by physics,** for people near the player. It is optional: the clips already swing the hair, and everything looks right without it. Not tried in an engine yet, so expect to adjust the numbers.
   - Bones named `Sway_<what>_<nn>` are a chain, root first. The names in their `extras` (`stiffness`, `gravityPower`, `gravityDir`, `dragForce`, `hitRadius`) mean what they mean in `VRMC_springBone` 1.0, so a spring bone part for
-    VRM can use them directly. Lengths are in meters. Simulate on top of the clip, and let the chain rest on the capsules in `extras.sway_body` of the hips (`bone`, `from`, `to` in that bone's own axes, `radius`).
+    VRM can use them directly. Lengths are in meters. While you simulate a chain, ignore the clips' channels for its bones, and let it rest on the capsules in `extras.sway_body` of the hips (`bone`, `from`, `to` in that bone's own axes, `radius`).
   - A mesh with `cloth` in its `extras` can be simulated as cloth. The first number of `TEXCOORD_1` times `max_m` is how far a point may move from where the clip puts it, and `inward_m` how far it may sink toward the body along its
     normal. These are Unity's max distance and surface penetration, and Unreal's max distance and backstop. That `TEXCOORD_1` is no picture coordinate: don't use it for light maps.
 - **Triangles are counted for a modern dedicated graphics card.** Where `files` has `lod`, switch by the share of the screen's height: `_LOD1` below 30%, `_LOD2` below 8%,
@@ -98,6 +106,12 @@ The rest is for the people who make the assets. To see any model, open https://b
 
 - **Which model fills which room:** a room's entry names them in `layout_rooms`, and its `place` has the floor plan in `files.layout`. Put the model where its `Ship_Origin` lands on the ship's origin.
 - **A room, hallway, lift or ladder without a model** isn't made yet. Build plain walls, floor and ceiling from its `outline`, `height` and the plan's `doors`, so that the whole ship can be walked today. When its entry appears, that takes the place.
+- **The Common Resolve.** Load the ship, `common_resolve_hallways.glb` and the rooms with their `Ship_Origin` on one point: everything is then in its true place. Each `Hallway_nn`, `Lift_nn`, `Ladder_nn` and `Door_nn` is a node of its own with its
+  meshes, lamps and collision below it, so hide or load them one by one, and show what the open doors let one see. `hull_changes` in the floor plan names the part of the ship to hide for each room.
+- **One airlock stands for all four:** put `common_resolve_airlock.glb` where its `Ship_Origin_nn` lands on the ship's origin, `nn` being the airlock. The outer door belongs to the ship, and its inner face, `AirlockDoorFace_nn`, to the hallways. Play
+  `Airlock_nn_Open` in both files at once.
+- **More lamps than your engine can burn?** Each lamp's extras hold `priority`: 1 is kept, 2 fills in, 3 goes first. At most 16 lamps of priority 1 are within 12 m of a person in the same room, hallway, lift or ladder. When only these burn, give
+  them `alone_cd` instead of the file's candela: they take over light from the others. The lamp's word for an alert or a power loss applies to it in the same way.
 - **Doors:** match a door of the plan with a `Door_nn` in a model by where they are (within 1 m), not by number. They open by themselves for whoever comes within 2 m and close when nobody is there any more. Doors without a clip stay open.
 - **Where the player appears in a room:** at `Entry_01`, looking along it; without one, just inside a door.
 - **The player:** eyes at 1.65 m, crouching at 1.1 m. They can use an `Interact_nn` or a thing within 1.5 m that they look at, and speak to somebody within 2.5 m. These numbers are starting values.
@@ -133,6 +147,14 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
 | `Port_nn` | Docking. Two ships are docked when two of these meet face to face. Larger ones are `PortMedium_nn` and `PortLarge_nn`; so far only the Common Resolve has medium ones |
 | `Muzzle`, `Launcher`, `Main`, `RCS`, `Tractor`, `FTL` | Where shots, exhaust, thrust and beams start |
 | `Seat`, `Stand` | Where a person goes |
+| `Door_nn`, `Door_Port_nn` | A door of the floor plan, and the door to a docking port. Clip `<name>_Open`. Three rooms bring leaves of their own: the node's extra `door_in_room` then names the door in that room's file |
+| `Door_34_State` | The sign beside the counselor's door. It says free or in use, and nothing else |
+| `Bulkhead_nn` | A pressure door across a hallway. It rests open and closes when a section is lost |
+| `Throat_nn` | The passage from a lobby through the hull to a docking port |
+| `Lift_nn_Stop_<deck>` | Where the car stands on that deck |
+| `Lift_nn_Here_01`, `_02` | The lit frame around the present deck on the two lists in the car. Move it up or down with the car |
+| `Lift_nn_Arrow_Up`, `_Down` | Which way the lift is about to push. Light one before it moves |
+| `Map_nn_Screen`, `Map_nn_Here` | The glass of a wall map, with `TEXCOORD_1` from 0 to 1 over the pane, and the mark for "you are here" |
 | `AirlockPlug` | Fills an opening in the hull. Hide it when the room behind it is loaded |
 | `Hand_R`, `Hand_L`, `Grip_Main`, `Grip_Off` | Held things: put the item under `Hand_R` so that its `Grip_Main` lies exactly on it |
 | `Ship_Origin` in a room | Where the ship's own origin lies. Line the two up and the room sits in its hull. A room without it hasn't been fitted yet |
@@ -176,6 +198,23 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
 - **`Petals_Closed` and `Petals_Spread`** are blend shapes of that ship's shield (`effects/shield.glb`), both 0 at rest. Move each from 0 to 1 together with the clips of the same name. Nothing moves them for you.
 - **`Port_nn_Extend`** opens the armor in front of a docking port, then reaches out 7 m with the collar. Play it backward to pull in and close. The marker `Port_nn` moves with it.
 
+## What a story can change in a room
+
+A node whose `extras` hold `states` has them as its possible looks, and one with `"shown": false` stays hidden, with everything below it and its collision, until a story shows it.
+
+| In the Common Resolve's rooms | What to do with it |
+|---|---|
+| `Air_Good_Inner`, `Air_None_Inner`, `Air_Good_Outer`, `Air_None_Outer` (airlock) | The lamps beside its two doors. Show one of each pair. `Screen_Air` is the gauge |
+| `Airlock_Depressurize` | The lever, the gauge and the vent while the air goes. Play it backward to let air in. Open a door only when both of its sides are equal |
+| `Locker_nn_Suit`: `there`, `gone` | The suit in a locker. Hide it when somebody puts it on. That happens at `Stand_nn`, in front of the open doors (`Locker_nn_Open`) |
+| `Find_Unlit` and what is named `Find_Unlit_…` (science lab) | The find of the first story, and its notes on the wall. To put another find in, hide all of them and place yours at `Find_Place_01` (held in the chamber), a slice of it at `_02` (on the sample table), and its picture at `_03` (above the table, where `Screen_Table` shows it with depth). The other questions on the wall are true of any voyage and stay |
+| `Cup_<person>`: `there`, `gone`, `turned` (Commons) | Everybody aboard has a cup on the wall. `gone`: hide it, its owner is drinking from it. `turned`: the owner has died. Set the rotation to `turned` and raise it by `turned_up_m`. Nobody explains it unless asked. `Cup_Place_First_Officer` is the empty place where the player's cup goes |
+| `Table_Two_Second`: `there`, `gone` (Commons) | The second place laid at the table for two |
+| `Load_Nobodys`, `Load_Broken_Seal` (cargo bay) | Two loads that raise questions, both hidden until a story uses them |
+| `Mouth_Shut_nn`, `Mouth_Field_nn` (cargo bay) | The signs beside the mouth. Show `Shut` while the bay doors are closed, `Field` while they are open and the field holds the air |
+| `Field_nn` (cargo bay) | The six numbered places for loads, `size_m` large. 6 is kept free |
+| `Crane_Travel`, `Crane_Cross`, `Crane_Lower`, `Hoist_Raise` (cargo bay) | The crane's three movements, which may run at the same time, and the hoist up to the gallery. Hang a load on `Crane_Hook_Load` |
+
 ## Seven ways in which a story holds the player
 
 Every quest says in `story` which it is. The fields are in `catalog/README.md`, "Stories", and `tools/play.py` is a small reader that does all of it.
@@ -187,6 +226,8 @@ Every quest says in `story` which it is. The fields are in `catalog/README.md`, 
 - **bond**: move it only through hours that the player chooses to spend with that person.
 - **mystery**: write nothing down before `noticed_when` is true, and give no hint that there is something.
 - **echo**: begin it when one of `echo_of` is true, and leave it to the player to recognize what it comes from.
+
+Two rules come from the first stories: nobody can set a course before the fact `course_handed_over` is true, and a quest that asks for a `watch` of the day needs a way to let time go by, such as a chair or a bed.
 
 A `thing` is what the player looks at and handles without a conversation. Show what `looks` describes, with the words in `reads` really on it, and offer its `uses` only while the player is looking at it.
 

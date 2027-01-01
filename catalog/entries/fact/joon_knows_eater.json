@@ -1,0 +1,13 @@
+{
+ "id": "joon_knows_eater",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Joon knows",
+ "short": "Joon has been told who empties the plate.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

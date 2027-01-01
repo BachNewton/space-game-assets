@@ -19,6 +19,30 @@
   "habit": "Counts seconds with one finger against his leg. It has become so much his own that he stops only when the number does.",
   "day": [
    {
+    "watch": [
+     "evening"
+    ],
+    "when": {
+     "all": [
+      {
+       "fact": "tray_keeper_known",
+       "is": true
+      },
+      {
+       "quest": "first_night",
+       "is": "done"
+      }
+     ]
+    },
+    "room": "Hallway_01",
+    "about": "He kneels at the door of an empty cabin, and turns a cup until it stands right.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
     "room": "Room_Science_Lab",
     "about": "He sits before a small brass weight under glass, and doesn't touch it."
    }

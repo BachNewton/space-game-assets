@@ -1,6 +1,6 @@
 """Paints the cloth of the clothes that tailor.py cuts: weave, seams, stitching, pressed edges and wear. One set of pictures serves everybody who wears the cut.
 
-    python tools/cloth.py <out folder> tunic|trousers cut=<any person's piece_cut.npz> [fabric=wool|twill|canvas|knit|linen] [size=4096] [plain=1]
+    python tools/cloth.py <out folder> tunic|trousers cut=<any person's piece_cut.npz> [fabric=wool|twill|canvas|knit|chunky|linen] [size=4096] [plain=1]
     python tools/cloth.py <out folder> leather [shoes=shoes03]
 
 The cloth is painted in a neutral gray: a person's own color is the material's base color factor, so a crew in three colors shares the same three pictures.
@@ -25,6 +25,7 @@ import skin
 from skin import D, blur, cells, noise, save
 
 OUT, PIECE, *REST = sys.argv[1:]
+FILE, PIECE = PIECE, "tunic" if PIECE == "shirt" else PIECE          # a shirt under a vest is cut like the tunic
 OPT = dict(a.split("=") for a in REST)
 os.makedirs(OUT, exist_ok=True)
 NEUTRAL = .62                                    # linear gray of plain cloth: a person's color is divided by this
@@ -359,8 +360,8 @@ def weave(a, b, kind):
         rib = torch.sin(q) * .75 + torch.sin(2 * q + 1) * .15
         across = torch.sin((a * .5 - b * .86) / (pitch * .62) * 2 * np.pi) * .35
         return (rib + across * (rib > -.2)) * (1 + w1) + thick * .8
-    if kind == "knit":
-        wide, tall = 3.4, 2.7
+    if kind in ("knit", "chunky"):              # chunky: thick yarn, stitches that show from across a room
+        wide, tall = (3.4, 2.7) if kind == "knit" else (9.0, 7.0)
         x = ((a / wide) % 1 - .5) * 2
         best = torch.zeros_like(a)
         t = b / tall
@@ -374,22 +375,22 @@ def weave(a, b, kind):
     return (torch.where(over > 0, torch.cos(a * 2 * np.pi / pitch).abs(), torch.cos(b * 2 * np.pi / pitch).abs()) * 1.6 - .8) * (1 + w1) + thick * 1.6
 
 
-DEEP = dict(wool=.105, twill=.070, canvas=.13, knit=.20, linen=.10)[FABRIC]
+DEEP = dict(wool=.105, twill=.070, canvas=.13, knit=.20, chunky=.62, linen=.10)[FABRIC]
 W = weave(u, v, FABRIC) * (1 - patch) + weave(v, -u, FABRIC) * patch
 hairy = F.interpolate(noise(N, N // 6, 1.5, 44), (N, N), mode="bilinear") * .5 + F.interpolate(noise(N // 6, N, 1.5, 45), (N, N), mode="bilinear") * .5
-nap = {"wool": .050, "knit": .05}.get(FABRIC, .015)
+nap = {"wool": .050, "knit": .05, "chunky": .07}.get(FABRIC, .015)
 fine = h + (W * DEEP * (1 - .35 * worn) + hairy * nap) * (1 - thread)
-save(small_relief(relief(blur(fine, .6) * MM), 2048), os.path.join(OUT, PIECE + "_normal.jpg"), quality=80)
+save(small_relief(relief(blur(fine, .6) * MM), 2048), os.path.join(OUT, FILE + "_normal.jpg"), quality=66 if FABRIC == "chunky" else 80)          # thick yarn fills the picture with relief
 shade = (blur(h, 1.5) - blur(h, 6 * MM)).clamp(-.8, .5)
 melange = hairy * .035 + noise(N, N, 1.4, 47) * .035       # wool is spun from light and dark fibers
 c = NEUTRAL * tone * (1 + .11 * W.clamp(-1.5, 1.5) * (1 - thread) + melange) * (1 + .020 * slow + .020 * mid_) * (1 + .12 * shade) * (1 + .13 * worn) * (1 - .22 * thread)
 c = c * (.80 + .20 * occ)
 c = srgb(c.clamp(0, 1)).expand(1, 3, N, N)
-save(F.interpolate(c, (min(N, 2048),) * 2, mode="area"), os.path.join(OUT, PIECE + "_color.jpg"))
-base = dict(wool=.88, twill=.82, canvas=.84, knit=.92, linen=.86)[FABRIC]
+save(F.interpolate(c, (min(N, 2048),) * 2, mode="area"), os.path.join(OUT, FILE + "_color.jpg"))
+base = dict(wool=.88, twill=.82, canvas=.84, knit=.92, chunky=.93, linen=.86)[FABRIC]
 ro = base + .05 * (1 - occ) + .025 * slow + .02 * mid_ - .035 * W.clamp(-1, 1) - .085 * worn + .03 * hairy - .12 * thread
 orm = torch.cat([occ * (1 - .10 * (W < -.5).float()), ro.clamp(.66, .96), torch.zeros_like(ro)], 1)
-save(small(orm, 1024), os.path.join(OUT, PIECE + "_orm.jpg"))
+save(small(orm, 1024), os.path.join(OUT, FILE + "_orm.jpg"))
 # ---- a tile of the bare weave
 n = 1024
 a = torch.arange(n, device=D).float() / n * 2 * np.pi

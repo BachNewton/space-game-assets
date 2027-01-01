@@ -7,7 +7,7 @@ person.py calls dress() here once the tunic and trousers hang on the body. Color
     buttons   count, color, x       a row down the front, from the chest to the hem
     bands     color                 a reflecting band round each upper arm
     cap       color                 a knitted cap with a turned-up edge
-    glasses   color, size           round glasses with clear lenses
+    glasses   color, size, cord     round glasses with clear lenses; cord: the color of a cord round the neck
 """
 import math
 import os
@@ -100,11 +100,58 @@ class Wear:
             self._which = np.flatnonzero(self.TW[:, arm].sum(1) < .5)
         return self._which
 
-    def add(self, name, V, F, uv, mat, W=None, thick=.0016, deep=.012, hem=True):
+    def near(self, V):
+        """For things sewn to the tunic: the cloth points around each point of theirs, and each one's share."""
+        out = np.zeros((len(V), 24), int), np.zeros((len(V), 24))
+        for i in range(0, len(V), 128):
+            d = np.linalg.norm(V[i:i + 128, None] - self.TV[None], axis=2)
+            n = np.argpartition(d, 24, 1)[:, :24]
+            d = np.take_along_axis(d, n, 1)
+            s = np.exp(-((d - d.min(1, keepdims=True)) / .008) ** 2)
+            out[0][i:i + 128], out[1][i:i + 128] = n, s / s.sum(1, keepdims=True)
+        return out
+
+    def laid(self, V, shape, lift):
+        """A sheet pressed onto the cloth from outside, rather than hung in front of it. It lies on the folds and bridges narrow ones."""
+        P = V.reshape(*shape, 3)
+        c = np.stack([np.full(shape, self.cx), np.full(shape, self.cy), P[..., 2]], -1)
+        d = unit(P - c)
+        r = np.linalg.norm(P - c, axis=-1)
+        for i in range(shape[0]):
+            for j in range(shape[1]):
+                hit = self.tree.ray_cast(Vector(c[i, j] + d[i, j] * (r[i, j] + .04)), Vector(-d[i, j]), .09)
+                if hit[0] is not None:
+                    r[i, j] += .04 - hit[3]
+        low = r.copy()
+        for _ in range(4):
+            q = np.pad(r, 1, mode="edge")
+            r = np.maximum(low, (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:]) / 4)
+        return (c + d * (r + lift)[..., None]).reshape(-1, 3)
+
+    def add(self, name, V, F, uv, mat, W=None, thick=.0016, deep=.012, hem=True, sewn=False, stiff=0):
+        """stiff: every so many points are one hard thing, such as a button: it turns with the cloth and keeps its shape."""
         W = self.like_cloth(V) if W is None else W
         if hem:
             V, F, uv, W = self.hems(V, F, uv, W, thick, deep)
         ob = self.mesh(name, V, F, uv, [mat])
+        if sewn:                                 # it moves and folds with the cloth under it
+            V = np.asarray(V, float)
+            n, s = self.near(V)
+            W = (self.TW[n] * s[:, :, None]).sum(1)
+            if stiff:
+                W = np.repeat(W.reshape(-1, stiff, W.shape[1]).mean(1), stiff, 0)
+            td = self.cloth["tunic"][2]
+            ob.shape_key_add(name="Basis")
+            for key, q in zip(td["names"], td["moves"]):
+                go = (q[n] * s[:, :, None]).sum(1)
+                for a in range(0, len(V) if stiff else 0, stiff or 1):          # the nearest turn and shift without stretching
+                    P, Q = V[a:a + stiff], V[a:a + stiff] + go[a:a + stiff]
+                    cp, cq = P.mean(0), Q.mean(0)
+                    u, _, vt = np.linalg.svd((P - cp).T @ (Q - cq))
+                    turn = vt.T @ np.diag([1, 1, np.sign(np.linalg.det(vt.T @ u.T))]) @ u.T
+                    go[a:a + stiff] = (P - cp) @ turn.T + cq - P
+                if np.linalg.norm(go, axis=1).max() > 4e-4:
+                    ob.shape_key_add(name=str(key)).data.foreach_set("co", (V + go).ravel())
         self.bind(ob, self.rig, W, self.bones)
         self.made.append(ob)
         return ob
@@ -232,11 +279,11 @@ class Wear:
         for s, n in ((1, "L"), (-1, "R")):
             m = s * math.asin(min(.95, at / r))
             V, F, uv = self.sheet(np.full(13, m - half / r), np.full(13, m + half / r), zs, .0036, tile, 15)
-            self.add("Pocket_" + n, V, F, uv, mat)
+            self.add("Pocket_" + n, self.laid(V, (13, 15), .0030), F, uv, mat, sewn=True)
             if flap:
                 zf = np.linspace(zs[0] + .012, zs[0] - .048, 7)
                 V, F, uv = self.sheet(np.full(7, m - half * 1.05 / r), np.full(7, m + half * 1.05 / r), zf, .0072, tile, 15)
-                self.add("Pocket_Flap_" + n, V, F, uv, mat)
+                self.add("Pocket_Flap_" + n, self.laid(V, (7, 15), .0062), F, uv, mat, sewn=True)
 
     def buttons(self, count=6, color=(.10, .06, .035), x=.0, size=.0095, metal=0.0):
         mat = plain("Buttons", color, .35, metal)
@@ -259,7 +306,7 @@ class Wear:
             w = self.like_cloth(p[None])
             W.append(np.repeat(w, len(prof) * 20, 0))
         V = np.array(V)
-        self.add("Buttons", V, F, [np.array([[V[i][0], V[i][2]] for i in f]) * 8 for f in F], mat, np.concatenate(W), hem=False)
+        self.add("Buttons", V, F, [np.array([[V[i][0], V[i][2]] for i in f]) * 8 for f in F], mat, np.concatenate(W), hem=False, sewn=True, stiff=len(prof) * 20)
 
     def bands(self, color=(.75, .77, .78), wide=.045, down=.62):
         mat = plain("Reflector", color, .42)
@@ -362,7 +409,8 @@ class Wear:
                 uv.append(np.array([[b / n * .6, run[a]] for a, b in q]) / tile)
         self.on_head("Cap", V, F, uv, mat)
 
-    def glasses(self, color=(.45, .30, .14), size=.0225):
+    def glasses(self, color=(.45, .30, .14), size=.0225, cord=None):
+        """cord: the color of a cord from the ends of its arms round the back of the neck."""
         wire, lens = plain("Glasses", color, .28, 1.0), plain("Lens", (.9, .95, 1.), .04, 0, .10)
         sides = [self.eyes[self.eyes[:, 0] * s > 0].mean(0) for s in (1, -1)]
         front = self.eyes[:, 1].min() - .0135
@@ -382,7 +430,7 @@ class Wear:
                     F.append((at + i * k + j, at + i * k + (j + 1) % k, at + (i + 1) % m * k + (j + 1) % k, at + (i + 1) % m * k + j))
         a = np.linspace(0, 2 * np.pi, 48, endpoint=False)
         LV, LF = [], []
-        rims = []
+        rims, ends = [], []
         for e, s in zip(sides, (1, -1)):
             o = np.array([e[0] + s * .001, front, e[2] - .003])
             tilt = np.array([s * .10, 1.0, -.10])            # wrapped a little round the face, leaning in at the bottom
@@ -404,6 +452,7 @@ class Wear:
             path += [np.array([s * (x0 + lean * (y - y0)), y, hinge[2] - .002 * (y - ys[0]) / .1]) for y in ys]
             path += [path[-1] + [0, .010, -.006], path[-1] + [-s * .001, .017, -.020], path[-1] + [-s * .002, .019, -.032]]
             tube(path, .0009)
+            ends.append(path[-1])
         (o1, r1), (o2, r2) = rims
         l, r = r1[np.argmin(r1[:, 0])] + [0, 0, .003], r2[np.argmax(r2[:, 0])] + [0, 0, .003]
         s = np.linspace(0, 1, 11)[:, None]
@@ -411,6 +460,24 @@ class Wear:
         V = np.array(V)
         self.on_head("Glasses", V, F, [np.zeros((len(f), 2)) for f in F], wire)
         self.on_head("Glasses_Lenses", np.array(LV), LF, [np.zeros((3, 2)) for f in LF], lens)
+        if cord:                                 # it hangs from behind the ears, outside the collar, round the nape
+            T = self.TV[np.abs(self.TV[:, 0]) < .03]
+            nape = T[(T[:, 1] > self.cy) & (T[:, 2] > T[:, 2].max() - .03)]
+            back = np.array([0, nape[:, 1].max() + .004, nape[:, 2].max() - .016])
+            ends.sort(key=lambda p: p[0])
+            side = [np.array([math.copysign(abs(back[1] - p[1]) * .0 + .074, p[0]), p[1] + .022, back[2] + .012]) for p in ends]
+            marks = np.array([ends[0], ends[0] + [0, .004, -.018], side[0], back * [1, 1, 1] + [-.036, -.014, .002], back, back + [.036, -.014, .002], side[1], ends[1] + [0, .004, -.018], ends[1]])
+            at = np.r_[0, np.cumsum(np.linalg.norm(np.diff(marks, axis=0), axis=1))]
+            way = np.stack([np.interp(np.linspace(0, at[-1], 72), at, marks[:, j]) for j in range(3)], 1)
+            for _ in range(25):
+                way[1:-1] = (way[:-2] + 2 * way[1:-1] + way[2:]) / 4
+            V, F = [], []
+            tube(way, .0009, k=6)
+            V = np.array(V)
+            up = soft((V[:, 2] - back[2] - .004) / max(.02, ends[0][2] - back[2] - .012))[:, None]
+            W = self.like_cloth(V) * (1 - up)
+            W[:, self.bones.index("head")] += up[:, 0]
+            self.add("Glasses_Cord", V, F, [np.zeros((len(f), 2)) for f in F], plain("Cord", cord, .8), W, hem=False)
 
 
 def dress(things, context):

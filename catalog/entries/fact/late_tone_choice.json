@@ -1,0 +1,19 @@
+{
+ "id": "late_tone_choice",
+ "kind": "fact",
+ "culture": "human",
+ "name": "What becomes of the late tone",
+ "short": "Who knows that somebody at the Listening Watch is awake.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "open",
+  "choices": [
+   "open",
+   "captain_told",
+   "kept",
+   "we_go"
+  ]
+ }
+}

@@ -18,7 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 KINDS = "bridge briefing engine medical commons crew_quarters officer_quarters cargo airlock security science_lab transporter".split()
 STATION = "arrivals transporter cargo promenade control meeting medical airlock security guest_quarters".split()       # and one of its own, kind other
-SKIP = ("collision", "shield", "trigger", "beam", "fx_", "grab", "hologram", "torpedo")       # not solid hull
+SKIP = ("collision", "shield", "trigger", "beam", "fx_", "grab", "hologram", "torpedo",
+        "view_", "_inside", "scanner_", "bulkhead_", "blastdoor_", "porthatch_", "_light_")       # not solid hull, or a stand-in for a room, or a part that moves inside one or out of the way
 # room files made before each carried a Ship_Origin marker: where they stand in the ship
 AT = {"borrowed-fortune": {"engine_room": (10.15, 14.1, -3.5), "medical_bay": (10.15, -9.85, -3.5)},
       "compound-interest": {"engine_room": (0, 0, 2.2), "medical_bay": (14.55, -.1, -2.95)},

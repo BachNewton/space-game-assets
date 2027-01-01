@@ -25,6 +25,110 @@
     "watch": [
      "day"
     ],
+    "when": {
+     "all": [
+      {
+       "fact": "koskinen_ear_hurt",
+       "is": true
+      },
+      {
+       "fact": "what_ilse_wants",
+       "is": "done"
+      },
+      {
+       "not": {
+        "talked": "casting_on_morning"
+       }
+      }
+     ]
+    },
+    "room": "Room_Medical",
+    "about": "She sits very straight on a chair beside the door, in a clean shirt.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "fact": "koskinen_ear_hurt",
+       "is": true
+      },
+      {
+       "not": {
+        "fact": "bond_evenings",
+        "at_least": 1
+       }
+      },
+      {
+       "not": {
+        "did": "nights_under_way",
+        "to": "human_ship",
+        "at_least": 2
+       }
+      }
+     ]
+    },
+    "room": "Room_Medical",
+    "about": "She sits on the edge of a bed, with her good side toward the room.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "day"
+    ],
+    "when": {
+     "all": [
+      {
+       "fact": "first_day_departed",
+       "is": true
+      },
+      {
+       "any": [
+        {
+         "fact": "koskinen_ear_hurt",
+         "is": true
+        },
+        {
+         "not": {
+          "any": [
+           {
+            "fact": "night_watch_leader",
+            "is": "koskinen"
+           },
+           {
+            "fact": "night_watch_leader",
+            "is": "none"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "room": "Room_Crew_Quarters",
+    "about": "She and Anton have breakfast. She has sat down so that she hears him.",
+    "with": [
+     "crew_night_engineer_husband"
+    ],
+    "cues": [
+     {
+      "look": "crew_night_engineer_husband"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "day"
+    ],
     "room": "Room_Crew_Quarters",
     "about": "She is asleep. Her curtain is drawn, and somebody has hung a handwritten sign on it: a bear."
    },
@@ -33,17 +137,17 @@
      "evening"
     ],
     "when": {
-     "fact": "koskinen_ear_hurt",
-     "is": true
+     "quest": "first_night",
+     "is": "done"
     },
-    "room": "Room_Crew_Quarters",
-    "about": "She sits across from Anton and has turned her chair, so that her good ear is toward him.",
-    "with": [
-     "crew_night_engineer_husband"
-    ],
+    "room": "Hallway_02",
+    "about": "She sits at a window of the long walk and knits, whether she has a watch or not. A second pair of needles lies in the bag.",
     "cues": [
      {
-      "look": "crew_night_engineer_husband"
+      "look": "away"
+     },
+     {
+      "look": "down"
      }
     ]
    },

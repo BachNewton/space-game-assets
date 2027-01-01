@@ -72,6 +72,21 @@
    },
    {
     "when": {
+     "all": [
+      {
+       "fact": "first_night_log",
+       "is": "short"
+      },
+      {
+       "fact": "first_night_drive",
+       "is": "running"
+      }
+     ]
+    },
+    "next": "one_line"
+   },
+   {
+    "when": {
      "fact": "first_night_log",
      "is": "short"
     },
@@ -111,10 +126,25 @@
    },
    {
     "when": {
+     "all": [
+      {
+       "fact": "first_night_drive",
+       "is": "running"
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "sarkis"
+      }
+     ]
+    },
+    "next": "quiet_night"
+   },
+   {
+    "when": {
      "fact": "first_night_drive",
      "is": "running"
     },
-    "next": "quiet_night"
+    "next": "never_went"
    }
   ],
   "nodes": {
@@ -200,7 +230,7 @@
    },
    "take_over": {
     "who": "crew_chief_engineer",
-    "line": "I've put a mark on the floor. Nobody stands closer than that. I have the nights now.",
+    "line": "I've put a mark on the floor. Nobody stands closer than that. I'm doing the nights myself now.",
     "intent": "She has found something to do about it, and it is the old thing.",
     "performance": [
      {
@@ -208,12 +238,27 @@
       "look": "down"
      },
      {
-      "on": "I have",
-      "mark": "i_have",
+      "on": "I'm doing",
+      "mark": "i_m_doing",
       "look": "player"
      }
     ],
     "branches": [
+     {
+      "when": {
+       "all": [
+        {
+         "fact": "ruiz_hand_burned",
+         "is": true
+        },
+        {
+         "fact": "first_night_log",
+         "is": "whole"
+        }
+       ]
+      },
+      "next": "end_log"
+     },
      {
       "when": {
        "fact": "ruiz_hand_burned",
@@ -247,6 +292,21 @@
      {
       "when": "after",
       "use": "Interact_02"
+     }
+    ]
+   },
+   "end_log": {
+    "who": "crew_chief_engineer",
+    "line": "It's in the log, with every name. Davit hasn't read it yet. Somebody should be with him when he does.",
+    "intent": "She doesn't say who.",
+    "performance": [
+     {
+      "look": "Interact_01"
+     },
+     {
+      "on": "Somebody",
+      "mark": "somebody",
+      "look": "player"
      }
     ]
    },
@@ -445,6 +505,12 @@
      {
       "text": "“Ask them. Then wait until they've finished.”",
       "means": "Send her to her own people",
+      "does": [
+       {
+        "set": "brandt_will_ask",
+        "to": true
+       }
+      ],
       "next": "wait"
      },
      {
@@ -477,6 +543,68 @@
      }
     ],
     "next": "read_it"
+   },
+   "one_line": {
+    "who": "crew_chief_engineer",
+    "line": "Quiet night. That's all it says.",
+    "intent": "She has read it three times.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "read_it"
+   },
+   "never_went": {
+    "who": "crew_chief_engineer",
+    "line": "It never went out that night. Somebody called down before it could. They say that was you.",
+    "intent": "She has asked everybody on that watch.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“A child heard it, through the wall.”",
+      "next": "which"
+     },
+     {
+      "text": "“It was luck.”",
+      "next": "luck"
+     }
+    ]
+   },
+   "which": {
+    "who": "crew_chief_engineer",
+    "line": "Which child? No. If somebody asked you not to say, then don't.",
+    "intent": "She has it on the tip of her tongue, and leaves it there.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised"
+     },
+     {
+      "on": "If somebody",
+      "mark": "if_somebody",
+      "look": "away"
+     }
+    ]
+   },
+   "luck": {
+    "who": "crew_chief_engineer",
+    "line": "I can't plan with luck. Thank you, anyway.",
+    "intent": "She doesn't believe it.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
    },
    "empty": {
     "who": "crew_chief_engineer",
@@ -516,6 +644,12 @@
      {
       "text": "“Ask them. Then wait until they've finished.”",
       "means": "Send her to her own people",
+      "does": [
+       {
+        "set": "brandt_will_ask",
+        "to": true
+       }
+      ],
       "next": "wait"
      },
      {

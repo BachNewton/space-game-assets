@@ -1,0 +1,18 @@
+{
+ "id": "what_ilse_wants",
+ "kind": "fact",
+ "culture": "human",
+ "name": "What Ilse asked for",
+ "short": "Whether the player did what she asked of them.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "unasked",
+  "choices": [
+   "unasked",
+   "done",
+   "later"
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "after_brandt_asked",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Eleven minutes",
+ "short": "Halla Brandt has asked her people.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_chief_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_chief_engineer"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "any": [
+      {
+       "fact": "brandt_will_ask",
+       "is": true
+      },
+      {
+       "fact": "silence_told_to_brandt",
+       "is": true
+      }
+     ]
+    },
+    {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 3
+    }
+   ]
+  },
+  "because": "The player told her that her people keep things from her. She has thought about it for some nights, and then asked each of them.",
+  "again": false,
+  "first": "i_asked",
+  "nodes": {
+   "i_asked": {
+    "who": "crew_chief_engineer",
+    "line": "I asked them. One after the other. And I waited until they'd finished. With Ilse it took eleven minutes.",
+    "intent": "She has looked at the clock, because the waiting was so hard.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "word_for_word"
+   },
+   "word_for_word": {
+    "who": "crew_chief_engineer",
+    "line": "They all said the same thing. That they didn't want to worry me. I thought that I was the one who didn't want to worry them.",
+    "intent": "She says it slowly, so that she doesn't lose it again.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "Interact_03"
+     },
+     {
+      "on": "I thought",
+      "mark": "i_thought",
+      "look": "player"
+     }
+    ],
+    "next": "log_now"
+   },
+   "log_now": {
+    "who": "crew_chief_engineer",
+    "line": "There's a new rule. Whoever's there writes it in, with names. Mine's the first one in it.",
+    "intent": "It is a small thing, and it costs her something every day.",
+    "performance": [
+     {
+      "look": "Interact_01"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "casting_on",
+ "kind": "quest",
+ "culture": "human",
+ "name": "Casting on",
+ "short": "Three evenings with Ilse Koskinen.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "It moves only when the player sits down with her, and never twice on the same day. Whatever happened on the first long night is true here as well, and shows in where the player has to sit."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "bond",
+  "bond": "crew_night_engineer",
+  "starts_when": {
+   "fact": "bond_evenings",
+   "at_least": 1
+  },
+  "steps": [
+   {
+    "id": "rows",
+    "goal": "Ilse is teaching me to knit. Badly, and it isn't her fault.",
+    "done_when": {
+     "fact": "bond_evenings",
+     "at_least": 2
+    },
+    "away": "The needles lie in a bag beside her at the window, with the player's rows on them. She doesn't touch them.",
+    "next": "square"
+   },
+   {
+    "id": "square",
+    "goal": "Two evenings. It's nearly a square.",
+    "done_when": {
+     "not": {
+      "fact": "what_ilse_wants",
+      "is": "unasked"
+     }
+    },
+    "away": "The bag is still there. Somebody has wound the wool up again.",
+    "ends": "square"
+   }
+  ],
+  "endings": [
+   {
+    "id": "square",
+    "text": "It's a square. Ilse says that's what it was supposed to be."
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "id": "quiet_sheet_over",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The sheet",
+ "short": "Nare has given the player the drawing of a quiet night.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

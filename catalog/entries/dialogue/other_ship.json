@@ -1,0 +1,290 @@
+{
+ "id": "other_ship",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Forty people",
+ "short": "Somebody wants to leave.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "One line in it is Ruiz's answer to the simulator, if the player has understood it: before I've fixed it."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_young_engineer",
+   "crew_captain"
+  ],
+  "again": false,
+  "first": "a_minute",
+  "begins": [
+   {
+    "when": {
+     "fact": "sarkis_secret",
+     "is": "told_by_player"
+    },
+    "next": "on_my_desk"
+   }
+  ],
+  "nodes": {
+   "a_minute": {
+    "who": "crew_young_engineer",
+    "line": "Have you got a minute? Davit says one can tell you things.",
+    "intent": "They have come all the way from the engine room, and are out of breath.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "next": "a_letter"
+   },
+   "a_letter": {
+    "who": "crew_young_engineer",
+    "line": "There's a ship that needs an engineer. Forty people. I'd be the only one. I've written the letter. I haven't sent it.",
+    "intent": "It comes out faster than it was practiced.",
+    "performance": [
+     {
+      "voice": "hurried"
+     },
+     {
+      "on": "I haven't",
+      "mark": "i_haven_t",
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "ruiz_hand_burned",
+       "is": true
+      },
+      "next": "with_the_hand"
+     },
+     {
+      "when": {
+       "fact": "night_watch_leader",
+       "is": "ruiz"
+      },
+      "next": "had_it_once"
+     }
+    ],
+    "next": "in_a_year"
+   },
+   "with_the_hand": {
+    "who": "crew_young_engineer",
+    "line": "The chief won't let me near the clamps any more. She means well. She does everything herself now.",
+    "intent": "They hold the healing hand in the other one.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "next": "know_first"
+   },
+   "had_it_once": {
+    "who": "crew_young_engineer",
+    "line": "I had the nights here. I liked it. Here she's always standing right behind me. Like, actually behind me.",
+    "intent": "They say it without anger.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "next": "know_first"
+   },
+   "in_a_year": {
+    "who": "crew_young_engineer",
+    "line": "The chief says, in a year. She'll say it next year, too. She doesn't even notice.",
+    "intent": "They say it without anger.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "next": "know_first"
+   },
+   "know_first": {
+    "who": "crew_young_engineer",
+    "line": "I wanted somebody to know before she does.",
+    "intent": "That is why they came.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Send it. And tell her before it arrives.”",
+      "means": "They may leave",
+      "does": [
+       {
+        "set": "ruiz_other_ship",
+        "to": "write_it"
+       },
+       {
+        "trust": "crew_young_engineer",
+        "by": 5
+       }
+      ],
+      "next": "before",
+      "note": "Told Wen to send the letter, and to tell Brandt first."
+     },
+     {
+      "text": "“Give me a month. I'd like you to stay.”",
+      "means": "You'll have to change something in that month",
+      "does": [
+       {
+        "set": "ruiz_other_ship",
+        "to": "stay"
+       }
+      ],
+      "next": "a_month",
+      "note": "Asked Wen to wait for a month."
+     }
+    ]
+   },
+   "before": {
+    "who": "crew_young_engineer",
+    "line": "Before I've fixed it. I know.",
+    "intent": "They have learned that sentence somewhere.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "face": "glad"
+     }
+    ]
+   },
+   "a_month": {
+    "who": "crew_young_engineer",
+    "line": "Okay. A month. Okay. Thank you for saying it.",
+    "intent": "Nobody had yet said that they should stay.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "on_my_desk": {
+    "who": "crew_captain",
+    "line": "Wen Ruiz has asked for a transfer. A ship of forty. It only needs a signature. I thought that you knew.",
+    "intent": "He sees in their face that they didn't.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "I thought",
+      "mark": "i_thought",
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“No. They didn't tell me.”",
+      "next": "no_one"
+     },
+     {
+      "text": "“Did they say why?”",
+      "next": "grounds"
+     }
+    ]
+   },
+   "no_one": {
+    "who": "crew_captain",
+    "line": "No. They asked me whether I'd have to pass it on to you.",
+    "intent": "He says it because it is true, and not to hurt anybody.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "sign_"
+   },
+   "grounds": {
+    "who": "crew_captain",
+    "line": "The chief, they say. She never lets go. And they asked me whether I'd have to pass that on to you.",
+    "intent": "He doesn't leave the second half out.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "And they",
+      "mark": "and_they",
+      "look": "player"
+     }
+    ],
+    "next": "sign_"
+   },
+   "sign_": {
+    "who": "crew_captain",
+    "line": "Papers do get lost on a bridge, now and then. This one could be gone for a day or two.",
+    "intent": "It is as much as he can do for them.",
+    "answers": [
+     {
+      "text": "“Sign it. They've made up their mind.”",
+      "means": "Let them go",
+      "does": [
+       {
+        "set": "ruiz_other_ship",
+        "to": "signed"
+       }
+      ],
+      "next": "signed_",
+      "note": "Let Wen's transfer go through."
+     },
+     {
+      "text": "“Let it lie. I'll talk to them.”",
+      "means": "They'll know that you know",
+      "does": [
+       {
+        "set": "ruiz_other_ship",
+        "to": "stay"
+       }
+      ],
+      "next": "go_and_ask",
+      "note": "Asked the captain to let Wen's transfer lie."
+     }
+    ]
+   },
+   "signed_": {
+    "who": "crew_captain",
+    "line": "All right.",
+    "intent": "He takes the pen, and doesn't hurry.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "go_and_ask": {
+    "who": "crew_captain",
+    "line": "They won't make it easy for you.",
+    "intent": "He wishes them luck, in his way.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

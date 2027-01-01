@@ -141,7 +141,7 @@ class Wood:
 
 def roots(rng, k, r):
     """Main roots: ridges that leave the stem's foot and run out until the soil covers them. (direction, reach, height where it leaves the stem, width, bend)"""
-    n = k.get("roots", 7)
+    n, r = k.get("roots", 7), r * k.get("root_size", 1)
     return [((i + rng.uniform(-.32, .32)) / n * 2 * math.pi, r * rng.uniform(.35, 1.0), r * rng.uniform(1.0, 2.6), r * rng.uniform(.26, .44), rng.uniform(-.5, .5)) for i in range(n)]
 
 
@@ -167,7 +167,7 @@ def build(shape):
     phase = rng.random(len(runs))
     limb_of = {}                                                        # which limb of the stem a chain belongs to: it sways as one
     far = np.zeros(len(t["pos"]))                                       # meters of branch between a node and the stem
-    trunk = set(runs[0][0].tolist())
+    trunk = set(runs[0][0].tolist()) | (set(np.flatnonzero(t["stem"]).tolist()) if k.get("stems", 1) > 1 else set())
     for i in range(1, len(far)):
         p = t["up"][i]
         far[i] = 0 if i in trunk else far[p] + np.linalg.norm(t["pos"][i] - t["pos"][p])
@@ -366,6 +366,10 @@ def build(shape):
                 shade = 1 - m[:, None] * np.array((.40, .34, .43))
                 dirt = np.clip(1.1 - X[:, 2] / .045, 0, 1)[:, None]    # soil that watering splashed up
                 shade = shade * (1 - dirt * np.array((.56, .62, .67)))
+            if k.get("paper") and X[0, 2] < .5:                        # the foot of a birch is dark and rough, up to a ragged line
+                an = np.arctan2(X[:, 1], X[:, 0])
+                m = np.clip(1.25 - (X[:, 2] + .035 * np.sin(5 * an + c) + .022 * np.sin(11 * an + 2) + .015 * np.sin(19 * an + 60 * X[:, 2])) / .24, 0, 1)[:, None]
+                shade = shade * (1 - m * np.array((.80, .84, .86)))
             U = np.stack([lo + g + u_ * (hi - lo - 2 * g), 1 - vv.reshape(-1)], 1)
             i = (np.arange(len(J) - 1)[:, None] * (n + 1) + np.arange(n)).reshape(-1)
             last = b == len(D) - 1
@@ -395,16 +399,17 @@ def build(shape):
             name = "stem" if c == 0 else "limbs" if base > .0075 else "twigs"
             count[name] = count.get(name, 0) + len(F)
             a = b
-    count["moss"] = bank(w, rng, foot, lines[0][1][0])
+    count["moss"] = bank(w, rng, foot, lines[0][1][0], .022 if k.get("stems", 1) == 1 else .080)
     L = leaves(t, k, q, rng, top, far, runs, limb_of, phase, drawn)
     count["leaves"] = len(L[5])
+    t["stems"] = [lines[c] for c, (run, _) in enumerate(runs) if c == 0 or k.get("stems", 1) > 1 and run[1] in trunk]
     t["drawn"], t["foot"], t["sway"] = drawn, foot, [(l[4], l[3], phase[limb_of[c]]) for c, l in enumerate(lines)]      # for lighter.py
     return t, w.all(), L, count, lines[0]
 
 
-def bank(w, rng, foot, r):
+def bank(w, rng, foot, r, deep=.022):
     """Soil and moss that lie against the foot, higher between the roots, and run out under the soil of the bed."""
-    n, rows = 72, ((-.022, 1.0), (.001, .90), (.012, .62), (.026, .34), (.044, .08), (.064, -.20), (.085, -.60))
+    n, rows = 72, ((-deep, 1.0), (.001, .90), (.012, .62), (.026, .34), (.044, .08), (.064, -.20), (.085, -.60))
     an = np.arange(n + 1) / n * 2 * math.pi
     wave = lambda f, a: sum(a_ * np.sin(k_ * an + p_) for k_, a_, p_ in zip(f, a, rng.uniform(0, 6.28, len(f))))     # noqa: E731
     high = .028 * np.clip(1 + wave((2, 3, 5, 9, 14), (.18, .22, .18, .14, .10)), .35, 1.6)
@@ -490,7 +495,7 @@ def leaves(t, k, q, rng, top, far, runs, limb_of, phase, drawn):
     a = np.radians(k["leaf_angle"] + 9 * rng.normal(size=n) - 16 * (f > .99))
     Y = np.cos(a)[:, None] * e + np.sin(a)[:, None] * pl * h
     face = norm(N0 + .55 * lit + .30 * rng.normal(size=(n, 3)))         # blades turn their face to the light, none quite alike
-    Y = norm(Y - .18 * np.array((0, 0, 1)) * rng.uniform(.2, 1.8, n)[:, None])
+    Y = norm(Y - k.get("hang", .18) * np.array((0, 0, 1)) * rng.uniform(.2, 1.8, n)[:, None])
     Z = norm(face - Y * (face * Y).sum(1, keepdims=True))
     X = np.cross(Y, Z)
     long = k["leaf_long"] * (.52 + .62 * np.sin(np.pi * np.clip(.12 + .66 * f, 0, 1))) * rng.uniform(.84, 1.14, n) * np.where(last[I] > 9, 1.05, .97)
@@ -674,8 +679,8 @@ def write(kind, path):
         for part, a, mat in (("Wood", wood, 0), ("Leaves", leaf, 1)):
             me.append(len(nodes))
             nodes.append(dict(name=f"{shape}_{part}", mesh=g.mesh(f"{shape}_{part}", *a, mat)))
-        for i, (a, b) in enumerate(((-.05, .9), (.9, 1.8)), 1):
-            V, F = stem_hull(stem, a, b)
+        for i, (line, a, b) in enumerate(((line, a, b) for line in t["stems"] for a, b in ((-.05, .9), (.9, 1.8))), 1):
+            V, F = stem_hull(line, a, b)
             y = np.stack([V[:, 0], V[:, 2], -V[:, 1]], 1).astype(np.float32)
             n = norm(y - y.mean(0)).astype(np.float32)
             name = f"Collision_{shape}_{i:02d}"

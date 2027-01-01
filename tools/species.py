@@ -421,7 +421,20 @@ def webs(P, out=.0110):
     return Q
 
 
-WARPS = {"hard_skull": hard_skull, "uneven": uneven, "webs": webs, "shoulders": shoulders, "mold": mold, "saddle_skull": saddle_skull, "level_face": level_face, "low_skull": low_skull}
+def slit_nose(P, low=.50, lean=.22, narrow=.45):
+    """A low straight nose, for the two upright slits that `slits` cuts into it. low: how much of its depth it loses; lean: how far its underside turns forward; narrow: the nostrils that stay as the slits' lower ends."""
+    Q, x, y, z = P.copy(), np.abs(P[:, 0]), P[:, 1], P[:, 2]
+    near = smooth(.030, .018, x) * smooth(-.0555, -.0490, z) * smooth(.014, -.010, z)
+    foot = np.interp(z, [-.055, -.045, -.030, -.010, .010], [-.0305, -.0275, -.0225, -.0170, -.0170])
+    out = np.maximum(foot - y, 0)
+    Q[:, 1] += low * out * near
+    Q[:, 2] += lean * out * near * smooth(-.016, -.044, z)
+    d = x - .0085
+    Q[:, 0] = np.sign(P[:, 0]) * (x - d * narrow * near * smooth(-.032, -.038, z) * np.exp(-(d / .0075) ** 4))
+    return Q
+
+
+WARPS = {"slit_nose": slit_nose, "hard_skull": hard_skull, "uneven": uneven, "webs": webs, "shoulders": shoulders, "mold": mold, "saddle_skull": saddle_skull, "level_face": level_face, "low_skull": low_skull}
 
 
 # ---------------------------------------------------------------- the person
@@ -471,6 +484,8 @@ class Person:
             self.no_ears(s["earless"])
         if s.get("ears"):
             self.big_ears(**s["ears"])
+        if s.get("lost"):
+            self.lose(**s["lost"])
         self.units = {n: sum(b.delta(u) * k for u, k in mix.items()) for n, mix in SHAPES.items()}
         raw = b.v
         self.eye_mid = (raw[b.group["helper-l-eye"]].mean(0) + raw[b.group["helper-r-eye"]].mean(0)) / 2
@@ -555,6 +570,31 @@ class Person:
             Q[free, 0] = np.sign(P[free, 0]) * (terms(Q[free]) @ fit + spread(off[held]))
             setattr(b, name, P + (Q - P) * amount)
         self.was_ear = ear
+
+    def lose(self, side="l", fingers=("ring", "pinky"), keep=(.72, .62), round_=.0075):
+        """Fingers lost long ago: each ends in a round stump on its first bone, `keep` of its length, on the person and on the template."""
+        b, rig = self.base, rig_file("rig")
+        get = lambda e, P: P[b.group[e["cube_name"]]].mean(0) if e["strategy"] == "CUBE" else P[e["vertex_index"]] if e["strategy"] == "VERTEX" else P[e["vertex_indices"]].mean(0)
+        self.stumps = []
+        for f, k in zip(fingers, keep):
+            mine = [self.bones.index(shared(f"{f}_0{i}_{side}")) for i in (1, 2, 3)]
+            on = np.flatnonzero((self.W[:, mine].sum(1) > .5) & (b.part == "body") if b.part.shape[0] == len(self.W) else self.W[:, mine].sum(1) > .5)
+            for name in ("v", "T"):
+                P = getattr(b, name).copy()
+                J = np.array([get(rig[f"{f}_0{i}_{side}"]["head"], P) for i in (1, 2, 3)] + [get(rig[f"{f}_03_{side}"]["tail"], P)])
+                ax, size = unit(J[1] - J[0]), np.linalg.norm(J[1] - J[0])
+                t = (P[on] - J[0]) @ ax
+                at = np.r_[(J - J[0]) @ ax]
+                mid = np.stack([np.interp(t, at, J[:, i]) for i in range(3)], 1)
+                mid[t < 0] = J[0] + ax * t[t < 0][:, None]
+                r_, cut = P[on] - mid, k * size
+                more = np.maximum(t - cut, 0)
+                s_ = 1 - np.exp(-more / round_)
+                P[on] = np.where((t > cut)[:, None], J[0] + ax * (cut + round_ * s_)[:, None] + r_ * np.sqrt(np.clip(1 - s_ ** 2, 0, 1))[:, None] * (1 - .15 * s_[:, None]), P[on])
+                setattr(b, name, P)
+            self.stumps.append(J[0] + ax * (cut + round_))           # on the template, which came last
+            self.W[on, mine[0]] += self.W[np.ix_(on, mine[1:])].sum(1)
+            self.W[np.ix_(on, mine[1:])] = 0
 
     def big_ears(self, size=1.5, out=18, thin=.9, up=0, back=0, tall=1.0, lean=0, tuck=0):
         """Larger ears on the same root. size: height and width of the leaf; out: degrees it stands further from the head; up, back: meters that its middle moves. tall: height for width.
@@ -702,7 +742,7 @@ class File:
         self.j["materials"].append(m)
         return len(self.j["materials"]) - 1
 
-    def prim(self, V, N, faces, uv, mat, W, shapes=None):
+    def prim(self, V, N, faces, uv, mat, W, shapes=None, least=3e-5):
         """Triangles from quads with a UV per corner. Returns the primitive."""
         q = np.asarray(faces)
         key = np.concatenate([q.reshape(-1, 1).astype(np.int64), np.round(uv.reshape(-1, 2) * 65536 * 4).astype(np.int64)], 1)
@@ -725,7 +765,7 @@ class File:
                                  JOINTS_0=self.acc(top[at], "VEC4", 5121, 34962), WEIGHTS_0=self.acc(w[at], "VEC4", target=34962)),
                  indices=self.acc(tri.ravel(), "SCALAR", 5125, 34963), material=mat)
         if shapes:
-            p["targets"] = [dict(POSITION=self.sparse(gl(np.where(np.linalg.norm(d, axis=1, keepdims=True) < 3e-5, 0, d)[at]))) for d in shapes.values()]
+            p["targets"] = [dict(POSITION=self.sparse(gl(np.where(np.linalg.norm(d, axis=1, keepdims=True) < least, 0, d)[at]))) for d in shapes.values()]
         return p
 
     def save(self, path):
@@ -815,6 +855,19 @@ def ear_slit(s, deep=.0034):
     s.h += soft * (.0019 * bell(across + .0050, .0040) + .0008 * bell(across - .0055, .0050))
     s.dark = torch.maximum(s.dark, on * .85 * bell(across, .0017))
     s.blood += soft * .4 * bell(across, .0060)
+
+
+def slits(s, deep=.0022, tall=(-.0460, -.0262), at=(.0074, .0086), pad=.0021):
+    """Nostrils as two upright slits that can close against frost, in a broad soft pad of bare skin."""
+    t = (s.z - tall[0]) / (tall[1] - tall[0])
+    across = s.x - (at[0] + (at[1] - at[0]) * t) - .0010 * torch.sin(t.clamp(0, 1) * math.pi)
+    front = step(-.010, -.019, s.y)
+    on = torch.sin(t.clamp(0, 1) * math.pi).clamp(min=0) * front
+    s.h += pad * front * bell((s.x - .0095).clamp(min=0), .0085) * step(.0005, .0085, s.x) * step(-.052, -.040, s.z) * step(-.004, -.032, s.z)          # its wings, which run out into the cheek
+    s.h += on * (-deep * bell(across, .00072) + .0005 * bell(across - .0024, .0015))
+    s.dark = torch.maximum(s.dark, on * bell(across, .0010))
+    s.soot = torch.maximum(s.soot, .9 * on * bell(across, .0007))
+    s.smooth = torch.maximum(s.smooth, .6 * on * bell(across, .006))
 
 
 def neck_lines(s, deep=.00030, apart=.0062, top=-.075):
@@ -1159,6 +1212,20 @@ def batch_mark(s, rows=("1101011", "1011100", "1110101"), at=(.066, -.082)):
 KEEL = ([0, 18, 40, 62, 90, 125, 160], [.0080, .0100, .0130, .0175, .0200, .0185, .0130])            # half the width of the ridge, by angle from the root of the nose over the crown
 
 
+def countershade(s, dark=.90, low=-.046, high=.050):
+    """Dark above and pale below, as in a sea animal: the slate thins out slowly from the crown over the whole upper face to the cheeks, and its last third is specks of all sizes."""
+    at = s.z + 1.05 * (s.y - .012).clamp(min=0) * step(-.13, -.04, s.z) + .55 * (s.x - .030).clamp(min=0) + .011 * noise(s.T, .026, 311) + .005 * noise(s.T, .010, 312)
+    k = ((at - low) / (high - low)).clamp(0, 1)
+    wash = (k * k * (3 - 2 * k)) ** 1.25
+    out = wash * (.80 + .20 * noise(s.T, .006, 313).clamp(-1, 1))
+    for size, seed, much in ((.0105, 314, .30), (.0056, 315, .55), (.0030, 316, .75), (.0016, 317, .80)):
+        d1, _, who = cells(s.T + noise(s.T, size * .8, seed)[:, None] * size * .35, size, seed)
+        on = step(.52, .20, d1 + .10 * noise(s.T, size * .35, seed + 20)) * step(.0, .10, much * (4 * k * (1 - k)) ** .8 * (.35 + .65 * k) * 1.5 - who)
+        out = torch.maximum(out, on * (.30 + .55 * k + .15 * who))
+    s.dark = torch.maximum(s.dark, dark * out * s.onhead.float())
+    s.pale += .30 * step(-.075, -.115, s.z) * step(.07, .01, s.y)
+
+
 def clay(s, warm=.48, cool=.80):
     """Blood and salt in a clay-rose face: redder over nose, cheeks and ears, grayer along the jaw and down the neck, in uneven clouds."""
     cloud = .70 + .30 * noise(s.T, .017, 301) + .18 * noise(s.T, .0060, 302)
@@ -1218,22 +1285,52 @@ def strata(s, rows=(.052, .039, .027, .012, -.004, -.022, -.037, -.055, -.071, -
         s.smooth = torch.maximum(s.smooth, cut)
 
 
-def furred(T):
-    """Where fur grows, 0 to 1: everywhere on the head but for a mask around eyes and nose, and the lips."""
+def ruff(T):
+    """Where the coat stands off in a ruff, 0 to 1: along the jaw, from the cheek to under the ear."""
     x, y, z = np.abs(T[:, 0]), T[:, 1], T[:, 2]
-    w = .0016 * np.sin(T @ [520., 410., 610.]) + .0010 * np.sin(T @ [-1130., 730., 920.])
-    half = np.interp(z, [-.099, -.093, -.078, -.060, -.034, -.016, 0, .010, .020, .029, .034], [.0, .024, .040, .047, .051, .052, .052, .051, .046, .032, .0])        # half the width of the mask by height
-    bare = smooth(.0035, -.0035, x + w - half) * smooth(.046, .036, y)
-    lips = smooth(1.12, .92, np.hypot(x / .0270, (z + .0665 + w * .6) / .0078)) * smooth(.02, .0, y)
-    return np.clip(1 - np.maximum(bare, lips), 0, 1)
+    return np.exp(-((z + .062 - .25 * (y - .03)) / .030) ** 2) * smooth(.030, .052, x) * smooth(-.010, .022, y) * smooth(.095, .060, y)
 
 
-def pelt(s, dark=.55):
-    """The skin under the fur, in the fur's shade."""
-    k = step(.55, 1.0, tens(furred(s.T.double().cpu().numpy())).to(s.T) + .25 * noise(s.T, .0022, 252)) * s.onhead.float()
+def furred(T):
+    """How long fur is at a place, in meters of a plain head: velvet up to the lids, the lips and the pad of the nose, and ever longer toward crown, neck and jaw, where it ends in a ruff."""
+    x, y, z = np.abs(T[:, 0]), T[:, 1], T[:, 2]
+    w = .0010 * np.sin(T @ [520., 410., 610.]) + .0006 * np.sin(T @ [-1130., 730., 920.])
+    out = np.hypot(x / .062, (z + .024) / .079) + .55 * smooth(.005, .065, y) + .7 * smooth(.055, .095, y) + w * 12
+    long = np.interp(out, [0, .45, .62, .80, .95, 1.10, 1.35, 1.7], [.0024, .0028, .0036, .0060, .0105, .0165, .0230, .0270])
+    long = long + .034 * ruff(T)
+    eye = np.hypot((x - .0305) / 1.45, z - .001) + w
+    nose = np.hypot(np.maximum(x - .0105, 0), np.maximum(np.abs(z + .0345) - .0090, 0)) + w
+    lips = np.hypot(np.maximum(x - .0225, 0), (z + .0665) * 1.35) + w
+    near = smooth(.0078, .0130, eye) * smooth(.0005, .0085, nose) * smooth(.0045, .0125, lips)
+    return long * (1 - smooth(.040, .015, y) * (1 - near))
+
+
+def pelt(s, old=0):
+    """The skin under the fur: single hairs at first, then closed velvet in the fur's shade. old: how white it has grown around the mouth."""
+    long = tens(furred(s.T.double().cpu().numpy())).to(s.T)
+    hair = .5 + .5 * noise(s.T * torch.tensor([1., .5, .28], device=D), .00042, 252) + .35 * noise(s.T, .0020, 253)
+    k = step(.0002, .0022, long)
+    k = step(.95, .35, hair - 1.15 * k + .12) * k.clamp(0, 1) ** .45 * s.onhead.float()
     s.horn = torch.maximum(s.horn, k)
-    s.dark = torch.maximum(s.dark, dark * .3 * k * (.8 + .2 * noise(s.T, .012, 251)))
-    s.smooth = torch.maximum(s.smooth, .6 * k)
+    white = old * bell(torch.hypot(s.x / 1.5, s.z + .078), .034) * step(.04, .0, s.y)
+    s.pale = torch.maximum(s.pale, k * (.05 + .60 * step(.004, .014, long) + 1.0 * white).clamp(0, 1))
+    s.fine += .00012 * k * (hair - .5)
+    s.smooth = torch.maximum(s.smooth, .8 * k)
+
+
+def frostbite(s, at=(), ink=0):
+    """What a life leaves on two hands. at: the ends of lost fingers, drawn together and pale. ink: a stain on thumb, index and middle finger of the right hand, darkest in the folds."""
+    for p_ in at:
+        d = (s.T - tens(p_)).norm(dim=1)
+        s.pale = torch.maximum(s.pale, .6 * bell(d, .0060))
+        s.fine += -.0006 * bell(d, .0016) - .00012 * bell(d, .008) * torch.sin(torch.atan2(s.y - p_[1], s.z - p_[2]) * 7).abs()
+        s.smooth = torch.maximum(s.smooth, bell(d, .006))
+    if ink:
+        Q = torch.stack([s.x, s.y, s.z], 1)
+        for name, J, _, w in HAND["fingers"][:3]:
+            d = (Q - (J[2] * .25 + J[3] * .75)).norm(dim=1)
+            k = (s.X < 0).float() * step(w * 2.0, w * .7, d + .0035 * noise(s.T, .005, 271)) * (.6 + .4 * noise(s.T, .0012, 272)).clamp(0, 1)
+            s.soot = torch.maximum(s.soot, ink * k)
 
 
 def lived(s, scars=(), worn=()):
@@ -1254,10 +1351,10 @@ def lived(s, scars=(), worn=()):
         s.pale += .22 * k
 
 
-def brow_folds(s, high=.0014, ways=(0, 38), long=(.036, .034)):
+def brow_folds(s, high=.0014, ways=(0, 38), long=(.036, .034), start=.0240):
     """Three soft folds that fan up from between the brows: skin over small muscles, one upright and one leaning out on each side. They start above the brows, so that a face at rest doesn't seem to frown; round on top and gone without an edge."""
     front = step(.040, .0, s.y)
-    px, pz = s.x, s.z - .0240
+    px, pz = s.x, s.z - start
     for k, (deg, far) in enumerate(zip(ways, long)):
         a = math.radians(deg)
         u, v = px * math.sin(a) + pz * math.cos(a), px * math.cos(a) - pz * math.sin(a)
@@ -1275,7 +1372,11 @@ def eye_band(s, dark=.80):
     """A natural dark band of skin from temple to temple that kills the glare: widest at the eyes, torn at its edges like a birthmark."""
     half = .0150 + .004 * step(.0, .030, s.x) - .006 * step(.045, .075, s.x)
     d = (s.z + .002 + .10 * (s.x - .03).clamp(min=0)).abs() - half + .0045 * noise(s.T, .011, 281) + .0022 * noise(s.T, .0042, 282) + .0008 * noise(s.T, .0017, 283)
-    k = step(.0022, -.0022, d) * step(.085, .050, s.y) * step(.0, .010, s.x + .006 - .2 * (s.y + .03).clamp(min=0))
+    k = step(.0085, -.0095, d) ** 1.3
+    for size, seed in ((.0052, 285), (.0027, 286), (.0014, 287)):               # it breaks up into flecks, ever fewer with the distance
+        d1, _, who = cells(s.T + noise(s.T, size, seed)[:, None] * size * .3, size, seed)
+        k = torch.maximum(k, .85 * step(.50, .24, d1) * step(.0, .08, .9 * step(.0150, -.0060, d) ** 1.6 - who))
+    k = k * step(.085, .050, s.y) * step(.0, .010, s.x + .006 - .2 * (s.y + .03).clamp(min=0))
     s.dark = torch.maximum(s.dark, dark * k * (.85 + .15 * noise(s.T, .006, 284)))
 
 
@@ -1385,7 +1486,7 @@ def horn_bed(s, path, size=.0125, out=.30):
     s.soot += .22 * bell(d - size * .95, size * .22) * (1 - near) * (s.y < .175).float()
 
 
-LAYERS = {f.__name__: f for f in (keel, clay, violet, fan_bed, brow_folds, eye_band, lived, wedge, strata, pelt, shields, long_brow, long_ear, dusk_patch, dew_bands, bared_bone, cracks, script, horn_bed, mantle, freckles, roots, rim, ear_slit, neck_lines, veins, orbit, creases, scales, hearing_plate, hands, batch_mark)}
+LAYERS = {f.__name__: f for f in (countershade, frostbite, slits, keel, clay, violet, fan_bed, brow_folds, eye_band, lived, wedge, strata, pelt, shields, long_brow, long_ear, dusk_patch, dew_bands, bared_bone, cracks, script, horn_bed, mantle, freckles, roots, rim, ear_slit, neck_lines, veins, orbit, creases, scales, hearing_plate, hands, batch_mark)}
 
 
 def layers(spec, T, N, geometry=False):
@@ -1654,6 +1755,25 @@ def tear_line(hq, c, r):
     if (normals_of(V, F_)[:, 1]).mean() > 0:
         F_ = F_[:, ::-1]
     return V, normals_of(V, F_), F_, np.zeros((len(F_), 4, 2)), cKDTree(hq.P).query(V)[1]
+
+
+def inner_lid(c, r, side, lid=.15, over=.80):
+    """The clear second lid: a thin skin on the eyeball that shows as a bright crescent in the inner corner, and sweeps over the eye when it blinks. Returns points, normals, faces, UVs and how each point moves in a blink."""
+    n, m = 13, 15
+    a, b = np.meshgrid(np.linspace(0, 1, n), np.linspace(-1, 1, m), indexing="ij")
+
+    def at(reach, lift):
+        edge = -62 + 128 * reach - 16 * reach ** .3 * (1 - b ** 2)           # its free edge is hollow
+        yaw, pitch = np.radians(-74 + (edge + 74) * a), np.radians(46 * b)
+        d = np.stack([side * np.sin(yaw) * np.cos(pitch), -np.cos(yaw) * np.cos(pitch), np.sin(pitch)], -1)
+        return (c + d * (r + lift * (1 - .7 * a ** 8))[..., None]).reshape(-1, 3)
+    V, W_ = at(lid, .00028 * np.ones_like(a)), at(over, .00095 * np.ones_like(a))
+    g = np.arange(n * m).reshape(n, m)
+    F_ = np.stack([g[:-1, :-1], g[1:, :-1], g[1:, 1:], g[:-1, 1:]], -1).reshape(-1, 4)
+    N = unit(V - c)
+    if (normals_of(V, F_) * N).sum() < 0:
+        F_ = F_[:, ::-1]
+    return V, N, F_, np.zeros((len(F_), 4, 2)), W_ - V
 
 
 def turned(V, c, yaw, pitch):
@@ -2032,13 +2152,15 @@ def grouped(spec, age):
     return s
 
 
-def build(name, out, age="adult", fast=False, **change):
+def build(name, out, age="adult", fast=False, clothes=None, **change):
     import tempfile
     import time
     t0 = time.time()
     s = grouped(PEOPLE[name], age)
     s.update({k: float(v) for k, v in change.items()})
     p = Person(s)
+    if hasattr(p, "stumps"):
+        s["layers"].setdefault("frostbite", {})["at"] = [q.tolist() for q in p.stumps]
     b = p.base
     p.J, M = skeleton(p)
     tmp = tempfile.mkdtemp(prefix="species_")
@@ -2051,7 +2173,7 @@ def build(name, out, age="adult", fast=False, **change):
     hrect, nrect = rect(paint.PLACES["head"][1]), rect(paint.PLACES["neck"][1])
     zt = neckline(b.T)[b.faces].mean(1)
     xt = np.abs(b.T[b.faces][:, :, 0]).mean(1)
-    low = s.get("collar", -.150) - .011
+    low = -.215 if clothes else s.get("collar", -.150) - .011
     head = body & (hrect | nrect) & (zt > low) & (xt < .12)
     grip = p.W[:, [i for i, n in enumerate(p.bones) if n.startswith("hand") or n.split("_")[0] in ("thumb", "index", "middle", "ring", "little")]].sum(1)
     hands = body & rect(paint.PLACES["hands"][1]) & (grip[b.faces].max(1) > .02)
@@ -2100,6 +2222,10 @@ def build(name, out, age="adult", fast=False, **change):
     for side, (c, r) in p.ball.items():
         for (V, N_, F_, uve), m_ in zip(eyeball(c, r, s["eyes"]["iris"]), (eye, clear)):
             prims.append(g.prim(V, N_, F_, uve, m_, full(V), {n: turned(V, c, *LOOK[n]) if n in LOOK else np.zeros_like(V) for n in SHAPES}))
+        if s.get("inner_lid"):
+            V, N_, F_, uve, sweep = inner_lid(c, r, side)
+            film = g.material("InnerLid", factor=(*s["inner_lid"], .55), rough=.10, mode="BLEND")
+            prims.append(g.prim(V, N_, F_, uve, film, full(V), {n: sweep * dict(blink=1, squint=.25).get(n, 0) for n in SHAPES}))
         V, N_, F_, uve, near = tear_line(hq, c, r)
         prims.append(g.prim(V, N_, F_, uve, clear, full(V), {n: d[near] for n, d in shapes.items()}))
     raw = p.v
@@ -2126,9 +2252,9 @@ def build(name, out, age="adult", fast=False, **change):
         V, F_, uvp, w, moved = fans(p, hq, s["fans"], shapes)
         prims.append(g.prim(V, normals_of(V, F_), F_, uvp, g.material("Fan", pic("fan_color.jpg"), pic("fan_normal.jpg"), rough=.52, extras=dict(translucent=.45)), w, moved))
     if s.get("fur"):
-        lock_pictures(tmp, s["fur"]["color"], .25, frost=s["fur"].get("tips"))
+        fur_pictures(tmp, s["fur"])
         V, N_, F_, uvp, w, moved = fur(p, hq, s["fur"], shapes)
-        prims.append(g.prim(V, N_, F_, uvp, g.material("Fur", pic("strands.png"), pic("strands_normal.jpg"), rough=.70, mode="MASK", alphaCutoff=.35), w, moved))
+        prims.append(g.prim(V, N_, F_, uvp, g.material("Fur", pic("fur.png"), pic("fur_normal.jpg"), rough=.70, mode="MASK", alphaCutoff=.35), w, moved, 4e-4))
     if s.get("cords"):
         cord_pictures(tmp, s["cords"])
         still = lambda V: {n: np.zeros_like(V) for n in shapes}
@@ -2137,11 +2263,23 @@ def build(name, out, age="adult", fast=False, **change):
             prims.append(g.prim(V, normals_of(V, F_), F_, uvp, m_, full(V), still(V)))
     g.j["meshes"].append(dict(name=name + "_Head", primitives=prims, extras=dict(targetNames=list(SHAPES))))
     V, N_, F_, uve, w = lengthened(gq, p.J)
-    g.j["meshes"].append(dict(name="Hands", primitives=[g.prim(V, N_, F_, uve, skin, w)]))
-    kn, ko = pic("suit_normal.jpg"), pic("suit_orm.jpg")
-    cloth = dict(suit=g.material("Undersuit", pic("suit_color.jpg"), kn, ko), trim=g.material("Trim", factor=s.get("trim", (.03, .03, .035)), rough=.62, normal=kn), pin=g.material("Gold", factor=(.72, .46, .17), rough=.28, metal=1.0), boot=g.material("Boots", factor=(.018, .016, .015), rough=.48))
-    suit = [g.prim(V, normals_of(V, F_), F_, uvs, cloth[mat], w) for V, F_, uvs, w, mat in undersuit(p, hq.P, wrist_points)]
-    g.j["meshes"].append(dict(name="Undersuit", primitives=suit))
+    both = [g.prim(V, N_, F_, uve, skin, w)]
+    if s.get("fur", {}).get("hands"):
+        V, N_, F_, uvp, w = hand_fur(p, gq, s["fur"])
+        both.append(g.prim(V, N_, F_, uvp, next(i for i, m_ in enumerate(g.j["materials"]) if m_["name"] == "Fur"), w))
+    if s.get("grip"):
+        import species_clothes
+        for V, F_, uvp, w, look in species_clothes.cord_grip(p, gq, **s["grip"]):
+            both.append(g.prim(V, normals_of(V, F_), F_, uvp, g.material("Grip_" + look[0], factor=look[1], rough=look[2]), w))
+    g.j["meshes"].append(dict(name="Hands", primitives=both))
+    if clothes:
+        import species_clothes
+        species_clothes.dress(p, g, tmp, clothes)
+    kn, ko = (0, 0) if clothes else (pic("suit_normal.jpg"), pic("suit_orm.jpg"))
+    cloth = {} if clothes else dict(suit=g.material("Undersuit", pic("suit_color.jpg"), kn, ko), trim=g.material("Trim", factor=s.get("trim", (.03, .03, .035)), rough=.62, normal=kn), pin=g.material("Gold", factor=(.72, .46, .17), rough=.28, metal=1.0), boot=g.material("Boots", factor=(.018, .016, .015), rough=.48))
+    suit = [g.prim(V, normals_of(V, F_), F_, uvs, cloth[mat], w) for V, F_, uvs, w, mat in ([] if clothes else undersuit(p, hq.P, wrist_points))]
+    if suit:
+        g.j["meshes"].append(dict(name="Undersuit", primitives=suit))
     # ---- bones, in the order of the officers
     ids = {n: i for i, n in enumerate(p.bones)}
     G = {n: np.vstack([np.c_[M[n], gl(p.J[n][None])[0]], [0, 0, 0, 1]]) for n in p.bones}
@@ -2167,10 +2305,10 @@ def build(name, out, age="adult", fast=False, **change):
         g.j["nodes"].append(dict(name=q["name"], mesh=i, skin=0))
     g.j["nodes"].append(dict(name="OfficerRig", children=[*range(first, len(g.j["nodes"])), ids["hips"]]))
     g.j["scenes"][0]["nodes"] = [len(g.j["nodes"]) - 1]
-    face_clips(g, first)
+    face_clips(g, next(i for i in range(first, len(g.j["nodes"])) if g.j["nodes"][i]["name"] == name + "_Head"))
     for q in g.j["meshes"]:
         if "targets" in q["primitives"][0]:
-            q["weights"] = [0] * len(SHAPES)
+            q["weights"] = [0] * len(q["extras"]["targetNames"])
     g.save(out)
     count = {q["name"]: sum(g.j["accessors"][k["indices"]]["count"] // 3 for k in q["primitives"]) for q in g.j["meshes"]}
     print("TRIANGLES", count, "all", sum(count.values()), "| height", round(float(hq.P[:, 2].max()), 3), "m |", round(os.path.getsize(out) / 2 ** 20, 1), "MB |", round(time.time() - t0), "s")
@@ -2334,12 +2472,12 @@ def hairdo(p, hq, g, tmp, st, shapes, full):
         ok = np.flatnonzero((thick > .08) & (thick < .72) & (hq.T[:, 1] < .060) & (hq.T[:, 2] > .020))
         for i in rng.choice(ok, min(st["single"], len(ok) * 3)):
             q, L, path, ups = hq.P[i] + rng.normal(0, .0008, 3), rng.uniform(.010, .040) * u, [], []
-            for h in (0, .0010, .0016, .0016):
+            for h in (0, .0007, .0010, .0008):
                 k = skin.query(q)[1]
                 n = hq.N[k]
                 q = q - n * ((q - hq.P[k]) @ n)
                 path.append(q + n * h * u), ups.append(n)
-                d = go[near.query(q, 4)[1]].mean(0)
+                d = go[near.query(q, 2)[1]].mean(0)
                 d = unit(d - n * (d @ n) + rng.normal(0, .0012, 3))
                 q = q + d * L / 3
             path, ups = np.array(path), np.array(ups)
@@ -2607,62 +2745,120 @@ def fans(p, hq, st, shapes):
     return np.concatenate(Vs), np.concatenate(Fs), np.concatenate(Us), np.concatenate(Ws), {n: np.concatenate([q[n] for q in Ms]) for n in shapes}
 
 
-def fur(p, hq, st, shapes, seed=8):
-    """A winter coat on the head: short flat locks that lie like combed water, away from nose and eyes, over the crown, and down at jaw and neck. st: many, width, long (share of the plain length), lift."""
-    rng, u = np.random.default_rng(seed), p.scale * p.spec.get("head", 1)
-    on = furred(hq.T) * smooth(st.get("low", -.140), st.get("low", -.140) + .008, hq.T[:, 2])
-    f = hq.faces[(on[hq.faces].min(1) > .30) & (np.linalg.norm(hq.T[hq.faces].mean(1) - [0, .07, 0], axis=1) < .18)]
-    A, B, C, E = (hq.P[f[:, q]] for q in range(4))
-    area = np.linalg.norm(np.cross(C - A, E - B), axis=1)
-    front = smooth(.07, .0, hq.T[f].mean(1)[:, 1])
-    pick = rng.choice(len(f), st["many"], p=(w_ := area * (1 + 1.6 * front)) / w_.sum())
-    a, b = rng.random((2, st["many"], 1))
-    P = (A[pick] * (1 - a) + B[pick] * a) * (1 - b) + (E[pick] * (1 - a) + C[pick] * a) * b
-    tree = cKDTree(hq.P)
-    near = tree.query(P)[1]
-    T = hq.T[near]
-    x, y, z, sd = np.abs(T[:, 0]), T[:, 1], T[:, 2], np.sign(T[:, 0])
-    top, low = smooth(.015, .045, z), smooth(-.030, -.085, z)
-    d = np.stack([sd * (.55 * smooth(.0, .03, x) * (1 - low) + .18 * low), .30 + .75 * (1 - low) * smooth(-.02, .03, y) + .35 * top, .55 * top * smooth(.03, -.02, y) - (1 - top) * (.55 + .9 * low)], 1)
-    m = np.stack([x * sd, np.zeros_like(x), z + .0665], 1)                  # around the mouth it parts and lies away from the lips
-    near_m = (smooth(.046, .022, np.hypot(x, (z + .0665) * 1.5)) * smooth(.02, -.01, y))[:, None]
-    d = d * (1 - near_m) + near_m * (unit(m + 1e-6) * [1.5, 0, 1] + np.array([0, .25, -.35]))
-    d += .10 * np.stack([np.sin(T @ q) for q in ([90., 60., 130.], [-110., 80., 70.], [60., -120., 90.])], 1) + rng.normal(0, .035, d.shape)
-    long = (np.interp(z, [-.14, -.10, -.075, -.04, .0, .03, .06, .10], [.024, .036, .034, .026, .021, .014, .020, .026])) * (.55 + .45 * smooth(.35, .95, on[near])) * smooth(-.01, .03, y + .03 + .02 * (z < -.05)) ** .15
-    long = long * st.get("long", 1) * rng.uniform(.75, 1.15, len(P)) * u
-    level = rng.random(len(P))
-    long = np.minimum(long, np.maximum((z + .136) * 1.1, .006) * u / np.maximum(smooth(.02, -.05, z), .05))          # none hangs over the collar
-    k, path, ups, q = 4, [], [], P
-    dirs = None
+def fur_pictures(out, st):
+    """Three coats side by side on one picture, eight locks each: velvet, the long coat and white hair."""
+    from PIL import Image
+    color, relief = [], []
+    for tone, tip in ((st["velvet"], [1.12 * q for q in st["velvet"]]), (st["color"], st["tips"]), (st.get("white", st["tips"]), st.get("white", st["tips"]))):
+        lock_pictures(out, tone, .25, frost=tip)
+        color.append(np.asarray(Image.open(os.path.join(out, "strands.png")).resize((768, 1024), Image.LANCZOS)))
+        relief.append(np.asarray(Image.open(os.path.join(out, "strands_normal.jpg")).resize((768, 1024), Image.LANCZOS)))
+    Image.fromarray(np.concatenate(color, 1)).save(os.path.join(out, "fur.png"))
+    Image.fromarray(np.concatenate(relief, 1)).save(os.path.join(out, "fur_normal.jpg"), quality=88)
+
+
+def locks(rng, q_, tree, P, d, long, lift, stand, width, tex, coat, u, k):
+    """Flat locks of fur that start at P on the piece q_ and run along d over its skin, in k steps. lift, stand: how high they lie and how far their ends stand off, in meters. tex, coat: which lock of which coat on the picture."""
+    many = len(P)
+    path, ups, q = [], [], P
     for j in range(k):
         i = tree.query(q)[1]
-        n = hq.N[i]
-        foot = q - n * np.sum((q - hq.P[i]) * n, 1, keepdims=True)
+        n = q_.N[i]
+        foot = q - n * np.sum((q - q_.P[i]) * n, 1, keepdims=True)
         s = j / (k - 1)
-        path.append(foot + n * ((-.0004 if j == 0 else .0006 + (st["lift"] * (.35 + .65 * level) * s ** .8)) * u)[:, None] if j else foot - n * .0004 * u)
+        high = (.0004 + lift * s ** .8 + stand * s ** 1.2) * u
+        path.append(foot + n * high[:, None] if j else foot - n * .0004 * u)
         ups.append(n)
-        dirs = unit(d - n * np.sum(d * n, 1, keepdims=True))
+        go = unit(d - n * np.sum(d * n, 1, keepdims=True))
         d = d * .8 + np.array([0, .05, -.10])
-        q = foot + dirs * (long / (k - 1))[:, None]
+        q = foot + go * (long / (k - 1))[:, None]
     path, ups = np.stack(path, 1), np.stack(ups, 1)
-    along_ = unit(np.gradient(path, axis=1))
-    side = unit(np.cross(ups, along_) + ups * rng.uniform(-.2, .2, (len(P), 1, 1)))
+    side = unit(np.cross(ups, unit(np.gradient(path, axis=1))) + ups * rng.uniform(-.2, .2, (many, 1, 1)))
     s = np.linspace(0, 1, k)
-    wide = (st["width"] * u * rng.uniform(.7, 1.2, len(P)))[:, None] * (.45 + .55 * smooth(0, .4, s)) * (1 - .25 * s)
+    wide = (width * np.clip(long / (.020 * u), .24, 1) * u * rng.uniform(.7, 1.2, many))[:, None] * (.45 + .55 * smooth(0, .4, s) if k > 2 else 1) * (1 - .74 * s ** 1.4)
     V = np.stack([path - side * wide[..., None] * .5, path + side * wide[..., None] * .5], 2)          # lock, step, edge
     N = unit(np.stack([ups - side * .45, ups + side * .45], 2))
-    g = np.arange(len(P) * k * 2).reshape(len(P), k, 2)
+    g = np.arange(many * k * 2).reshape(many, k, 2)
     F_ = np.stack([g[:, :-1, 0], g[:, :-1, 1], g[:, 1:, 1], g[:, 1:, 0]], -1)
-    tex = np.where(level < .55, rng.integers(0, 4, len(P)), rng.integers(3, 8, len(P)))
-    u0, u1 = (tex + .02) / 8, (tex + .98) / 8
+    u0, u1 = (tex + .02 + 8 * coat) / 24, (tex + .98 + 8 * coat) / 24
     v = 1 - s
-    uv = np.stack([np.stack([np.broadcast_to(c[:, None], (len(P), k - 1)), np.broadcast_to(h, (len(P), k - 1))], -1) for c, h in ((u0, v[:-1]), (u1, v[:-1]), (u1, v[1:]), (u0, v[1:]))], 2)
-    root = np.repeat(near, k * 2)
+    uv = np.stack([np.stack([np.broadcast_to(c[:, None], (many, k - 1)), np.broadcast_to(h, (many, k - 1))], -1) for c, h in ((u0, v[:-1]), (u1, v[:-1]), (u1, v[1:]), (u0, v[1:]))], 2)
     flat = V.reshape(-1, 3)
     F_, uv = F_.reshape(-1, 4), uv.reshape(-1, 4, 2)
     turned = np.sum(np.cross(flat[F_[:, 1]] - flat[F_[:, 0]], flat[F_[:, 3]] - flat[F_[:, 0]]) * N.reshape(-1, 3)[F_[:, 0]], 1) < 0
     F_[turned], uv[turned] = F_[turned][:, ::-1], uv[turned][:, ::-1]
-    return flat, N.reshape(-1, 3), F_, uv, hq.W[root], {n: dd[root] for n, dd in shapes.items()}
+    return flat, N.reshape(-1, 3), F_, uv
+
+
+def hand_fur(p, q_, st, seed=18):
+    """The same coat on the backs of both hands, from the wrist to the first joint of the fingers."""
+    rng, u = np.random.default_rng(seed), p.scale
+    wrist, back = (HAND[n].cpu().numpy() for n in ("wrist", "back"))
+    fingers = {n: J.cpu().numpy() for n, J, _, _ in HAND["fingers"]}
+    ax = unit(fingers["middle"][0] - wrist)
+    T, side = q_.T * [1, 1, 1], np.sign(q_.T[:, 0])
+    M = np.stack([np.abs(T[:, 0]), T[:, 1], T[:, 2]], 1)
+    up = (np.stack([q_.Tn[:, 0] * side, q_.Tn[:, 1], q_.Tn[:, 2]], 1) * back).sum(1)
+    far = (M - wrist) @ ax / np.linalg.norm(fingers["middle"][0] - wrist)
+    on = smooth(.05, .55, up) * smooth(1.35, .85, far)
+    f = q_.faces[on[q_.faces].min(1) > .15]
+    A, B, C, E = (q_.P[f[:, i]] for i in range(4))
+    w = np.linalg.norm(np.cross(C - A, E - B), axis=1) * on[f].mean(1)
+    many = st["hands"]
+    pick = rng.choice(len(f), many, p=w / w.sum())
+    a, b = rng.random((2, many, 1))
+    P = (A[pick] * (1 - a) + B[pick] * a) * (1 - b) + (E[pick] * (1 - a) + C[pick] * a) * b
+    tree = cKDTree(q_.P)
+    near = tree.query(P)[1]
+    go = {s: unit(p.J["middle_01_" + n] - p.J["hand_" + n]) for s, n in ((1, "L"), (-1, "R"))}
+    out = {s: unit(p.J["little_01_" + n] - p.J["index_01_" + n]) for s, n in ((1, "L"), (-1, "R"))}
+    d = np.stack([go[s] + .35 * out[s] for s in side[near]]) + rng.normal(0, .07, (many, 3))
+    long = (.005 + .007 * on[near]) * rng.uniform(.8, 1.2, many) * u
+    coat = np.where(rng.random(many) < .10 * st.get("old", 0) * on[near], 2, np.where(rng.random(many) < .35 * on[near], 1, 0))
+    V, N, F_, uv = locks(rng, q_, tree, P, d, long, np.full(many, .0009), np.zeros(many), st["width"], rng.integers(0, 8, many), coat, u, 3)
+    return V, N, F_, uv, q_.W[np.repeat(near, 6)]
+
+
+def fur(p, hq, st, shapes, seed=8):
+    """A winter coat on the head: flat locks that lie like combed water, as long as `furred` says. Velvet on the face is a lock of a few millimeters, the coat behind it has long guard hairs.
+    st: many and velvets (locks of each), width, lift, old (0 to 1: white around the mouth, thin at the brow), low (where the neck's coat ends under the collar)."""
+    rng, u = np.random.default_rng(seed), p.scale * p.spec.get("head", 1)
+    want = furred(hq.T) * smooth(st.get("low", -.150), st.get("low", -.150) + .006, hq.T[:, 2])
+    tree = cKDTree(hq.P)
+    f_all = hq.faces[(want[hq.faces].min(1) > .0009) & (np.linalg.norm(hq.T[hq.faces].mean(1) - [0, .07, 0], axis=1) < .20)]
+    parts, old = [], st.get("old", 0)
+    for many, k, test in ((st["velvets"], 2, lambda q: q < .0130), (st["many"], 4, lambda q: q >= .0070)):
+        f = f_all[test(want[f_all].mean(1))]
+        A, B, C, E = (hq.P[f[:, q]] for q in range(4))
+        area = np.linalg.norm(np.cross(C - A, E - B), axis=1)
+        w_ = area * (smooth(.0004, .0022, want[f].mean(1)) if k == 2 else 1 + .6 * smooth(.07, .0, hq.T[f].mean(1)[:, 1]))
+        pick = rng.choice(len(f), many, p=w_ / w_.sum())
+        a, b = rng.random((2, many, 1))
+        P = (A[pick] * (1 - a) + B[pick] * a) * (1 - b) + (E[pick] * (1 - a) + C[pick] * a) * b
+        near = tree.query(P)[1]
+        T = hq.T[near]
+        x, y, z, sd = np.abs(T[:, 0]), T[:, 1], T[:, 2], np.sign(T[:, 0])
+        top, low = smooth(.006, .030, z), smooth(-.030, -.085, z)
+        d = np.stack([sd * (.75 * smooth(.0, .025, x) * (1 - low) + .22 * low), .30 + .75 * (1 - low) * smooth(-.02, .03, y) + .35 * top, .75 * top * smooth(.03, -.02, y) - (1 - top) * (.55 + .9 * low)], 1)
+        m = np.stack([x * sd, np.zeros_like(x), z + .0665], 1)                  # around the mouth it parts and lies away from the lips
+        near_m = (smooth(.046, .022, np.hypot(x, (z + .0665) * 1.5)) * smooth(.02, -.01, y))[:, None]
+        d = d * (1 - near_m) + near_m * (unit(m + 1e-6) * [1.5, 0, 1] + np.array([0, .25, -.35]))
+        d += .10 * np.stack([np.sin(T @ q) for q in ([90., 60., 130.], [-110., 80., 70.], [60., -120., 90.])], 1) + rng.normal(0, .06 if k == 2 else .035, d.shape)
+        stand = ruff(T)
+        d += np.stack([.55 * sd * stand, .35 * stand, -.1 * stand], 1)
+        long = want[near] * (1.55 if k == 2 else 1.5) * st.get("long", 1) * rng.uniform(.75, 1.2, many) * u
+        tuck = smooth(-.118, -.140, z)           # at the throat it goes down inside the collar
+        long = np.maximum(long * (1 - .62 * smooth(-.100, -.125, z) * smooth(.045, .02, x) * smooth(.03, .0, y)), .0036 * u)
+        level = rng.random(many)
+        tex = np.where(level < .55, rng.integers(0, 4, many), rng.integers(3, 8, many))
+        white = old * smooth(.052, .020, np.hypot(x / 1.5, z + .078)) * smooth(.05, .01, y) + old * .25 * smooth(.02, .05, z) * smooth(.04, .0, y)
+        coat = np.where(rng.random(many) < white, 2, np.where(rng.random(many) < smooth(.0045, .0120, want[near]), 1, 0))
+        rise = st["lift"] * np.minimum(1, long / (.016 * u)) * (.35 + .65 * level) * (1 - .8 * tuck)
+        off = (.0095 * stand + .0018 * smooth(.02, .07, z)) * np.minimum(1, long / (.02 * u)) * (.4 + .6 * level)
+        flat, N, F_, uv = locks(rng, hq, tree, P, d, long, rise, off, st["width"], tex, coat, u, k)
+        parts.append((flat, N, F_ + sum(len(q_[0]) for q_ in parts), uv, np.repeat(near, k * 2)))
+    V, N, F_, uv, root = (np.concatenate(a) for a in zip(*parts))
+    return V, N, F_, uv, hq.W[root], {n: dd[root] for n, dd in shapes.items()}
 
 
 def check(p, hq):
@@ -2731,7 +2927,7 @@ PEOPLE = dict(
         body=dict(gender=.45, age=.66, muscle=.42, weight=.30, proportions=.62, height=.85), origin=(.15, .45, .40),
         face={"head/head-oval": .3, "chin/chin-width-decr": .15, "nose/nose-scale-horiz-decr": .75, "nose/nose-volume-decr": .5, "nose/nose-scale-vert-incr": .5,
               "nose/nose-scale-depth-decr": .35, "nose/nose-hump-decr": .3, "nose/nose-flaring-decr": .7, "mouth/mouth-scale-horiz-decr": .35, "mouth/mouth-upperlip-volume-decr": .5,
-              "mouth/mouth-philtrum-volume-incr": .5, "mouth/mouth-angles-down": .1, "cheek/cheek-bones-incr_both": .25, "cheek/cheek-volume-decr_both": .45, "eyes/eye-scale-incr_both": 1.0,
+              "mouth/mouth-philtrum-volume-incr": .5, "mouth/mouth-angles-up": .12, "cheek/cheek-bones-incr_both": .25, "cheek/cheek-volume-decr_both": .45, "eyes/eye-scale-incr_both": 1.0,
               "eyes/eye-eyefold-down_both": .4, "neck/neck-scale-vert-incr": 1.0, "neck/measure-neck-height-incr": .9, "neck/neck-scale-horiz-decr": .55,
               "hands/hand-fingers-length-incr_both": .9, "hands/hand-fingers-diameter-decr_both": .4, "torso/torso-scale-horiz-decr": .3, "torso/measure-shoulder-dist-decr": .4, "eyebrows/eyebrows-trans-forward": .2},
         warp=dict(saddle_skull={}),
@@ -2745,18 +2941,18 @@ PEOPLE = dict(
         height=1.56, head_size=1.15, collar=-.140, collar_high=.011, brawn=1.1, lean=.75, shoulders=dict(drop=.018, narrow=.034, slope=.020),
         body=dict(gender=.0, age=.66, muscle=.54, weight=.66, proportions=.30, height=.10), origin=(.10, .25, .65),
         face={"head/head-square": .35, "chin/chin-width-incr": .35, "chin/chin-bones-incr": .25, "eyebrows/eyebrows-trans-up": .55, "eyes/eye-height2-incr_both": .30, "nose/nose-scale-vert-decr": .10, "nose/nose-scale-horiz-decr": .30, "nose/nose-volume-decr": .25, "nose/nose-scale-depth-decr": .45, "nose/nose-point-down": .12, "eyes/eye-corner2-up_both": .45, "nose/nose-flaring-decr": .5, "nose/nose-nostrils-width-decr": .5, "nose/nose-width3-decr": .2,
-              "nose/nose-point-width-decr": .35, "nose/nose-hump-decr": 1.0, "mouth/mouth-scale-horiz-incr": .30, "mouth/mouth-lowerlip-volume-decr": .45, "mouth/mouth-upperlip-volume-decr": .6, "mouth/mouth-cupidsbow-decr": .5, "mouth/mouth-laugh-lines-in": .15, "mouth/mouth-angles-up": .14,
+              "nose/nose-point-width-decr": .35, "nose/nose-hump-decr": 1.0, "mouth/mouth-scale-horiz-incr": .30, "mouth/mouth-lowerlip-volume-decr": .45, "mouth/mouth-upperlip-volume-decr": .6, "mouth/mouth-cupidsbow-decr": .5, "mouth/mouth-laugh-lines-in": .15, "mouth/mouth-angles-up": .26,
               "cheek/cheek-volume-incr_both": .60, "ears/ear-scale-decr_both": .3,
               "neck/neck-scale-horiz-incr": .7, "neck/neck-scale-depth-incr": .6, "neck/neck-scale-vert-decr": 1.0, "legs/upperlegs-height-decr": .7, "legs/lowerlegs-height-decr": .7,
               "hands/hand-fingers-diameter-incr_both": .8, "hands/hand-fingers-length-decr_both": .5, "hands/hand-scale-incr_both": .4, "torso/torso-scale-depth-incr": .4, "torso/measure-shoulder-dist-decr": 1.0, "arms/upperarm-shoulder-muscle-decr_both": .8, "arms/measure-upperarm-circ-decr": .25},
-        warp=dict(low_skull=dict(nose=.0004), mold=dict(jaw=.11)),
+        warp=dict(low_skull=dict(nose=.0004, low=.020, broad=.085), mold=dict(jaw=.17, high=.003)),
         layers=dict(freckles=dict(dark=.85, size=.0034), orbit=dict(cheek=.0015, high=.0060), wedge=dict(high=.0012, wide=.0080), roots=dict(dark=.25), creases=dict(rows=[(-.045, .0095, 4, True)])),
         hands=dict(cords=.7, folds=1.3, blood=.35, nail=(1.1, .85)),
         skin=dict(photo=["old_caucasian_female", "middleage_caucasian_female", "middleage_asian_female"], base=(.108, .103, .102), blood=(.86, .64, .58), pale=(.25, .235, .215), contrast=.60, mottle=.17, sun=.14, nail=(.20, .17, .14), spots=.05,
                   flush=.06, folds=.95, rough=.64, oil=.03, brow_oil=.3, wetskin=(.36, .09, .06), mouth=(.13, .035, .03), grain=dict(size=.00125, pores=1.3, net=1.2, deep=1.3), scatter=(.0032, .0011, .0006), darkhue=(1.10, .40, -.30), under=(.60, .34, .26)),
         eyes=dict(iris=24, pupil=8.0, inner=(.20, .19, .13), outer=(.085, .088, .070), edge=(.020, .018, .016), white=(.40, .34, .28), vein=(.90, .45, .36), veined=.9),
         lashes="eyelashes02", lash_color=(.10, .075, .050), brows=dict(line=[(.011, .0235), (.024, .0270), (.040, .0265), (.054, .0195)], many=210, long=.0080, thick=.00016, high=.0046, color=(.25, .175, .105)), teeth=(.74, .64, .48), suit=(.030, .022, .021), trim=(.022, .020, .020),
-        hair=dict(kind="swept", color=(.50, .45, .37), length=.135, lift=.021, back=.36, wave=.0014, turns=.7, single=600, brow=.046, cards=880, fine=100, width=.0060, part=.55, nape=-.046)),
+        hair=dict(kind="swept", color=(.50, .45, .37), length=.135, lift=.013, back=.36, wave=.0014, turns=.7, single=420, brow=.046, cards=880, fine=100, width=.0060, part=.55, nape=-.046)),
     kesh=dict(
         height=1.95, head_size=1.05, earless=1.0, collar=-.140, collar_high=.016, brawn=1.0, shoulders=dict(drop=.020, narrow=.014, slope=.020),
         body=dict(gender=.80, age=.55, muscle=.80, weight=.48, proportions=.80, height=.60), origin=(.15, .35, .50),
@@ -2774,7 +2970,7 @@ PEOPLE = dict(
     lorune=dict(
         height=1.78, head_size=1.02, collar=-.150, collar_high=.022, brawn=.45, lean=1.3, shoulders=dict(drop=.026, narrow=.012, slope=.018),
         body=dict(gender=1.0, age=.80, muscle=.38, weight=.30, proportions=.55, height=.55), origin=(.15, .25, .60),
-        face={"head/head-oval": .35, "head/head-scale-horiz-decr": .35, "chin/chin-width-incr": .15, "chin/chin-bones-incr": .55, "head/head-age-incr": .6, "mouth/mouth-laugh-lines-in": .6, "chin/chin-height-incr": .30, "nose/nose-scale-vert-decr": .50, "nose/nose-scale-horiz-decr": .25, "nose/nose-hump-decr": .7, "nose/nose-scale-depth-decr": .75,
+        face={"mouth/mouth-angles-up": .28, "head/head-oval": .35, "head/head-scale-horiz-decr": .35, "chin/chin-width-incr": .15, "chin/chin-bones-incr": .55, "head/head-age-incr": .6, "mouth/mouth-laugh-lines-in": .6, "chin/chin-height-incr": .30, "nose/nose-scale-vert-decr": .50, "nose/nose-scale-horiz-decr": .25, "nose/nose-hump-decr": .7, "nose/nose-scale-depth-decr": .75,
               "nose/nose-point-up": .25, "mouth/mouth-trans-up": .45, "nose/nose-flaring-decr": .3, "mouth/mouth-scale-horiz-decr": .10, "mouth/mouth-upperlip-volume-decr": .5, "mouth/mouth-lowerlip-volume-decr": .2, "mouth/mouth-philtrum-volume-decr": .2,
               "cheek/cheek-volume-decr_both": .45, "cheek/cheek-bones-incr_both": .45, "eyes/eye-scale-incr_both": .45, "eyes/eye-bag-incr_both": .45, "ears/ear-scale-decr_both": .35, "ears/ear-trans-down_both": .5,
               "ears/ear-wing-decr_both": .4, "neck/neck-scale-vert-incr": .5, "neck/neck-scale-horiz-decr": .45, "hands/hand-fingers-length-incr_both": .6, "hands/hand-fingers-diameter-decr_both": .4, "torso/torso-scale-horiz-decr": .2},
@@ -2792,21 +2988,21 @@ PEOPLE = dict(
         height=1.75, head_size=1.03, collar=-.150, collar_high=.012, brawn=1.0, lean=.95, shoulders=dict(drop=.016, narrow=.010, slope=.014),
         body=dict(gender=1.0, age=.66, muscle=.66, weight=.50, proportions=.60, height=.50), origin=(.30, .20, .50),
         face={"head/head-square": .15, "chin/chin-width-decr": .10, "chin/chin-prominent-decr": .2, "nose/nose-scale-horiz-decr": .45, "nose/nose-scale-depth-decr": .40, "nose/nose-point-width-decr": .4, "nose/nose-point-down": .18, "nose/nose-flaring-decr": .8, "nose/nose-nostrils-width-decr": .8, "nose/nose-hump-decr": .5,
-              "mouth/mouth-scale-horiz-incr": .55, "mouth/mouth-upperlip-volume-decr": .35, "chin/chin-bones-incr": .35, "mouth/mouth-laugh-lines-in": .5, "cheek/cheek-bones-incr_both": .5, "cheek/cheek-volume-incr_both": .15, "eyes/eye-height2-incr_both": .15,
+              "mouth/mouth-scale-horiz-incr": .55, "mouth/mouth-angles-up": .36, "mouth/mouth-upperlip-volume-decr": .35, "chin/chin-bones-incr": .35, "mouth/mouth-laugh-lines-in": .5, "cheek/cheek-bones-incr_both": .5, "cheek/cheek-volume-incr_both": .15, "eyes/eye-height2-incr_both": .15,
               "eyes/eye-bag-incr_both": .3, "ears/ear-scale-decr_both": .75, "ears/ear-wing-decr_both": 1.0, "neck/neck-scale-horiz-incr": .45, "neck/neck-scale-depth-incr": .2, "hands/hand-scale-incr_both": .5,
               "torso/torso-vshape-incr": .25, "torso/torso-scale-vert-incr": .25, "arms/upperarm-shoulder-muscle-decr_both": .3},
         warp=dict(mold=dict(eyes=.15, apart=.20, wide=.055, high=-.010, square=.11, back=.012, jaw=.03, cheek=.0020, flat=.003), webs={}, uneven={}),
-        layers=dict(mantle=dict(dark=1.0, low=.013, size=.013, throat=.30, patchy=.12, ragged=True), clay={}, keel={}, roots=dict(dark=1.2, bare=MAROWEN_BARE)),
+        layers=dict(countershade={}, clay=dict(warm=.14, cool=.45), keel={}, roots=dict(dark=1.2, bare=MAROWEN_BARE)),
         hair=dict(kind="swept", color=(.125, .072, .038), length=.085, lift=.007, back=.75, wave=.0016, turns=1.0, single=500, cards=520, fine=140, width=.0076, part=0, nape=-.072, loose=.40, ridge=[(4, .0002), (8, .090), (200, .090)], bare=MAROWEN_BARE),
         hands=dict(cords=1.0, folds=1.1, blood=.4, nail=(1.05, .95)),
-        skin=dict(photo=["middleage_caucasian_male", "middleage_asian_male", "old_caucasian_male"], base=(.222, .104, .100), blood=(.90, .56, .44), vein=(.150, .098, .106), pale=(.46, .28, .25), contrast=.85, mottle=.13, sun=.20, nail=(.30, .18, .11), spots=.25,
-                  flush=.26, folds=1.45, rough=.63, oil=.13, brow_oil=.15, darkhue=(-.08, .80, 1.08), wetskin=(.42, .12, .08), mouth=(.15, .025, .022), grain=dict(size=.00105, pores=.9, net=1.3, deep=1.1), scatter=(.0035, .0013, .0008), under=(.85, .28, .13)),
+        skin=dict(photo=["middleage_caucasian_male", "middleage_asian_male", "old_caucasian_male"], base=(.176, .122, .106), blood=(.90, .64, .54), vein=(.150, .098, .106), pale=(.38, .29, .25), contrast=.85, mottle=.13, sun=.08, nail=(.30, .18, .11), spots=.25,
+                  flush=.10, folds=1.45, rough=.63, oil=.13, brow_oil=.15, darkhue=(.02, .46, .58), wetskin=(.34, .13, .10), mouth=(.15, .025, .022), grain=dict(size=.00105, pores=.9, net=1.3, deep=1.1), scatter=(.0035, .0013, .0008), under=(.85, .28, .13)),
         eyes=dict(iris=27, pupil=6.5, inner=(.20, .175, .070), outer=(.085, .100, .046), edge=(.016, .020, .012), white=(.44, .40, .33), vein=(.88, .46, .36), veined=.9),
         lashes="eyelashes01", lash_color=(.035, .022, .015), brows=dict(line=[(.0155, .0165), (.026, .0205), (.040, .0200), (.055, .0125)], many=180, long=.0085, thick=.00013, high=.0062, color=(.060, .034, .019)), teeth=(.78, .72, .58), suit=(.022, .060, .066), trim=(.050, .046, .038)),
     stelk=dict(
         height=1.85, head_size=1.02, collar=-.146, collar_high=.026, brawn=.85, lean=1.15, shoulders=dict(drop=.012, narrow=.032, slope=.008),
         body=dict(gender=1.0, age=.66, muscle=.60, weight=.36, proportions=.70, height=.60), origin=(.20, .45, .35),
-        face={"head/head-square": .30, "head/head-scale-horiz-decr": .30, "head/head-age-incr": .35, "mouth/mouth-laugh-lines-in": .55, "eyes/eye-corner2-up_both": .35, "eyes/eye-bag-incr_both": .15, "chin/chin-width-incr": .70, "chin/chin-height-incr": .2, "chin/chin-bones-incr": .3, "nose/nose-scale-horiz-decr": .5, "nose/nose-flaring-decr": .5, "nose/nose-hump-decr": .3, "nose/nose-point-width-decr": .2, "mouth/mouth-upperlip-volume-decr": .9,
+        face={"mouth/mouth-angles-up": .16, "head/head-square": .30, "head/head-scale-horiz-decr": .30, "head/head-age-incr": .35, "mouth/mouth-laugh-lines-in": .55, "eyes/eye-corner2-up_both": .35, "eyes/eye-bag-incr_both": .15, "chin/chin-width-incr": .70, "chin/chin-height-incr": .2, "chin/chin-bones-incr": .3, "nose/nose-scale-horiz-decr": .5, "nose/nose-flaring-decr": .5, "nose/nose-hump-decr": .3, "nose/nose-point-width-decr": .2, "mouth/mouth-upperlip-volume-decr": .9,
               "mouth/mouth-lowerlip-volume-decr": .9, "mouth/mouth-cupidsbow-decr": .8, "mouth/mouth-scale-horiz-incr": .1, "mouth/mouth-philtrum-volume-decr": .4, "cheek/cheek-bones-incr_both": .25, "cheek/cheek-volume-decr_both": .35, "eyes/eye-height1-decr_both": .2, "eyes/eye-height2-decr_both": .1,
               "eyes/eye-height3-decr_both": .15, "ears/ear-wing-decr_both": .9, "ears/ear-scale-decr_both": .25, "ears/ear-lobe-decr_both": .8, "neck/neck-scale-horiz-decr": .1, "hands/hand-fingers-length-incr_both": .2, "arms/upperarm-shoulder-muscle-decr_both": .5},
         warp=dict(mold=dict(eyes=.02, apart=.02, wide=-.060, long=.009, jaw=-.03), hard_skull=dict(hollow=.0015, cheek=.0056, temple=.0040), uneven=dict(much=1.3)),
@@ -2820,7 +3016,7 @@ PEOPLE = dict(
     selvane=dict(
         height=1.80, head_size=.99, earless=1.0, collar=-.146, collar_high=.030, brawn=.55, lean=1.25, shoulders=dict(drop=.016, narrow=.022, slope=.018),
         body=dict(gender=.12, age=.68, muscle=.46, weight=.32, proportions=.72, height=.60), origin=(.10, .45, .45),
-        face={"chin/chin-width-decr": .55, "chin/chin-height-incr": .15, "nose/nose-scale-horiz-decr": .55, "nose/nose-flaring-decr": .5, "nose/nose-hump-incr": .15, "nose/nose-scale-vert-incr": .2, "nose/nose-point-width-decr": .3,
+        face={"mouth/mouth-angles-up": .20, "chin/chin-width-decr": .55, "chin/chin-height-incr": .15, "nose/nose-scale-horiz-decr": .55, "nose/nose-flaring-decr": .5, "nose/nose-hump-incr": .15, "nose/nose-scale-vert-incr": .2, "nose/nose-point-width-decr": .3,
               "mouth/mouth-upperlip-volume-decr": .20, "mouth/mouth-lowerlip-volume-decr": .05, "eyes/eye-bag-incr_both": .3, "mouth/mouth-cupidsbow-decr": .5, "mouth/mouth-scale-horiz-incr": .1, "mouth/mouth-laugh-lines-in": .45, "cheek/cheek-bones-incr_both": .75,
               "cheek/cheek-volume-decr_both": .65, "eyes/eye-scale-incr_both": .8, "eyes/eye-height2-decr_both": .75, "eyes/eye-height1-decr_both": .3, "eyes/eye-height3-decr_both": .3, "neck/neck-scale-vert-incr": .35, "neck/neck-scale-horiz-decr": .35,
               "hands/hand-fingers-length-incr_both": .35, "hands/hand-fingers-diameter-decr_both": .3, "torso/measure-shoulder-dist-decr": .3},
@@ -2836,46 +3032,46 @@ PEOPLE = dict(
     ombrey=dict(
         height=1.90, head_size=1.02, collar=-.146, collar_high=.024, brawn=.95, lean=1.1, shoulders=dict(drop=.014, narrow=.020, slope=.012),
         body=dict(gender=1.0, age=.64, muscle=.58, weight=.46, proportions=.72, height=.60), origin=(.20, .35, .45),
-        face={"head/head-square": .45, "head/head-rectangular": .25, "chin/chin-width-incr": .45, "chin/chin-bones-incr": .7, "nose/nose-scale-vert-decr": .55, "nose/nose-scale-horiz-decr": .55, "nose/nose-width3-decr": .5, "nose/nose-volume-decr": .3, "mouth/mouth-trans-up": .3, "nose/nose-scale-depth-decr": .5, "nose/nose-hump-decr": .7, "nose/nose-flaring-decr": .9,
+        face={"head/head-square": .45, "head/head-rectangular": .25, "chin/chin-width-incr": .45, "chin/chin-bones-incr": .7, "nose/nose-scale-vert-decr": .55, "nose/nose-scale-horiz-decr": .55, "nose/nose-width3-decr": .5, "nose/nose-volume-decr": .3, "mouth/mouth-trans-up": .3, "mouth/mouth-angles-up": .24, "nose/nose-scale-depth-decr": .5, "nose/nose-hump-decr": .7, "nose/nose-flaring-decr": .9,
               "nose/nose-nostrils-width-decr": .7, "nose/nose-point-width-decr": .35, "mouth/mouth-upperlip-volume-decr": .6, "mouth/mouth-lowerlip-volume-decr": .3, "eyes/eye-bag-incr_both": .35, "head/head-age-incr": .35, "mouth/mouth-laugh-lines-in": .5, "mouth/mouth-scale-horiz-incr": .1, "mouth/mouth-trans-backward": .5, "cheek/cheek-bones-incr_both": .35, "cheek/cheek-volume-decr_both": .25,
               "eyes/eye-scale-incr_both": .25, "eyes/eye-height2-incr_both": .35, "eyes/eye-height1-incr_both": .2, "eyes/eye-height3-incr_both": .2, "ears/ear-scale-decr_both": 1.0, "ears/ear-wing-decr_both": .9, "ears/ear-trans-up_both": .7,
               "hands/hand-fingers-length-incr_both": .4, "hands/hand-scale-incr_both": .15, "torso/torso-scale-vert-incr": .3, "arms/upperarm-shoulder-muscle-decr_both": .4},
         warp=dict(hard_skull=dict(brow=.0036, bridge=.0, cheek=.0, temple=.0, angle=.0045, hollow=.0, flat=.0, top=.0, chin=.0022, sunk=.0012), level_face=dict(apart=.13, wide=.0125, tip=.30, crown=.000, full=.0, jaw=.05, eyes=.08, mouth=.0), mold=dict(wide=-.050, high=.008, square=.17, back=.004, long=.002), uneven=dict(much=.9)),
-        layers=dict(mantle=dict(dark=.30, low=.055, size=.016, throat=.20), strata={}, roots=dict(dark=.5, line=.006)),
+        layers=dict(mantle=dict(dark=.60, low=.055, size=.016, throat=.30), strata=dict(dark=.62), roots=dict(dark=.5, line=.006)),
         hands=dict(cords=.9, folds=.9, blood=.4, nail=(1.15, .95)),
-        skin=dict(photo=["middleage_caucasian_male", "young_asian_male", "middleage_asian_male"], base=(.120, .037, .046), blood=(.88, .60, .66), pale=(.44, .29, .27), contrast=.62, mottle=.10, sun=.08, nail=(.34, .15, .15), spots=0,
-                  flush=.10, folds=1.6, rough=.62, oil=.03, brow_oil=.3, darkhue=(.35, .0, .05), wetskin=(.40, .10, .13), mouth=(.15, .020, .030), grain=dict(size=.00070, pores=.55, net=1.1, deep=.85), scatter=(.0034, .0014, .0015), under=(.80, .20, .26)),
+        skin=dict(photo=["middleage_caucasian_male", "young_asian_male", "middleage_asian_male"], base=(.054, .033, .031), blood=(.88, .60, .66), pale=(.21, .135, .125), contrast=.62, mottle=.17, sun=.08, nail=(.20, .12, .11), spots=0,
+                  flush=.05, folds=1.6, rough=.62, oil=.03, brow_oil=.3, darkhue=(.05, .0, .0), wetskin=(.24, .080, .085), mouth=(.12, .024, .028), grain=dict(size=.00070, pores=.55, net=1.1, deep=.85), scatter=(.0034, .0014, .0015), under=(.80, .20, .26)),
         eyes=dict(iris=29, pupil=8.5, crescent=True, inner=(.40, .42, .34), outer=(.19, .215, .165), edge=(.030, .030, .026), white=(.46, .42, .39), vein=(.88, .50, .50), veined=.5),
         lashes="eyelashes01", lash_color=(.30, .25, .19), brows=dict(line=[(.0135, .0195), (.027, .0220), (.041, .0220), (.055, .0175)], many=300, long=.0080, thick=.00014, high=.0060, color=(.50, .43, .33)),
         hair=dict(kind="swept", single=500, color=(.55, .52, .44), length=.088, lift=.005, back=1.0, line=.006, wave=.0006, turns=1, cards=660, fine=220, width=.0074, part=0, nape=-.052, loose=.40),
         teeth=(.78, .74, .64), suit=(.030, .034, .052), trim=(.050, .046, .040)),
     hallin=dict(
-        height=2.00, head_size=1.14, earless=1.0, collar=-.150, collar_high=.016, brawn=1.15, lean=.95, shoulders=dict(drop=.012, narrow=.012, slope=.008),
+        height=2.00, head_size=1.09, earless=1.0, collar=-.150, collar_high=.016, brawn=1.15, lean=.95, shoulders=dict(drop=.012, narrow=.012, slope=.008),
         body=dict(gender=1.0, age=.62, muscle=.72, weight=.62, proportions=.55, height=.60), origin=(.10, .40, .50),
-        face={"head/head-square": .25, "head/head-age-incr": .4, "mouth/mouth-laugh-lines-in": .5, "chin/chin-width-incr": .35, "chin/chin-prominent-decr": .2, "nose/nose-scale-horiz-decr": .55, "nose/nose-scale-depth-decr": .45, "nose/nose-flaring-decr": 1.0, "nose/nose-nostrils-width-decr": 1.0, "nose/nose-hump-decr": .6,
-              "nose/nose-point-width-decr": .5, "nose/nose-width3-decr": .5, "mouth/mouth-trans-backward": .7, "mouth/mouth-upperlip-volume-decr": .9, "mouth/mouth-lowerlip-volume-decr": .9, "mouth/mouth-cupidsbow-decr": .8, "cheek/cheek-volume-incr_both": .25, "cheek/cheek-bones-incr_both": .3,
-              "eyes/eye-scale-incr_both": .45, "eyes/eye-height2-incr_both": .15, "ears/ear-scale-decr_both": 1.0, "ears/ear-wing-decr_both": 1.0, "neck/neck-scale-horiz-incr": .6, "neck/neck-scale-depth-incr": .4,
-              "hands/hand-scale-incr_both": .35, "hands/hand-fingers-diameter-incr_both": .4, "forehead/forehead-scale-vert-incr": .4},
-        warp=dict(hard_skull=dict(brow=.0042, bridge=.0008, cheek=.0, temple=.0, angle=.0040, hollow=.0, flat=.0, top=.0, chin=.002, sunk=.0010), mold=dict(eyes=.10, apart=.07, wide=.050, high=.006, square=.06, back=.008, jaw=.08, flat=.003), uneven={}),
-        layers=dict(pelt={}, mantle=dict(dark=.20, low=.050, size=.020, throat=.0)),
+        face={"head/head-square": .15, "head/head-age-incr": .3, "mouth/mouth-laugh-lines-in": .3, "chin/chin-width-incr": .20, "chin/chin-prominent-decr": .1, "mouth/mouth-angles-up": .30, "mouth/mouth-scale-horiz-incr": .15,
+              "mouth/mouth-trans-backward": .5, "mouth/mouth-upperlip-volume-decr": .7, "mouth/mouth-lowerlip-volume-decr": .6, "mouth/mouth-cupidsbow-decr": .8, "mouth/mouth-philtrum-volume-decr": .6, "cheek/cheek-bones-incr_both": .35,
+              "nose/nose-hump-decr": .6, "nose/nose-flaring-decr": .6, "nose/nose-width3-decr": .4, "eyes/eye-scale-incr_both": .55, "eyes/eye-height2-incr_both": .15, "eyebrows/eyebrows-trans-up": .35, "ears/ear-scale-decr_both": 1.0, "ears/ear-wing-decr_both": 1.0,
+              "neck/neck-scale-horiz-incr": .6, "neck/neck-scale-depth-incr": .4, "hands/hand-scale-incr_both": .35, "hands/hand-fingers-diameter-incr_both": .4, "forehead/forehead-scale-vert-incr": .1},
+        warp=dict(slit_nose={}, mold=dict(eyes=.12, apart=.10, wide=.045, high=.001, square=.03, back=.008, jaw=.04, flat=.004, cheek=.0015), uneven={}),
+        layers=dict(pelt={}, slits={}),
         hands=dict(cords=.6, folds=1.3, blood=.1, nail=(1.1, .95)),
-        skin=dict(horn=(.170, .158, .140), photo=["middleage_caucasian_male", "old_caucasian_male", "middleage_asian_male"], base=(.078, .092, .112), blood=(.78, .62, .74), pale=(.20, .23, .27), contrast=.62, mottle=.13, sun=.08, nail=(.11, .12, .14), spots=0,
-                  flush=.10, folds=1.4, rough=.56, oil=.10, brow_oil=.2, darkhue=(.05, .05, .15), wetskin=(.22, .16, .22), mouth=(.10, .035, .05), grain=dict(size=.00105, pores=.6, net=1.3, deep=1.1), scatter=(.0026, .0020, .0022), under=(.45, .36, .48)),
-        eyes=dict(iris=29, pupil=8, inner=(.50, .44, .26), outer=(.27, .24, .165), edge=(.022, .020, .020), white=(.42, .41, .40), vein=(.80, .55, .58), veined=.5),
-        lashes="eyelashes02", lash_color=(.06, .055, .05),
-        fur=dict(color=(.40, .375, .335), tips=(.60, .585, .55), many=5600, width=.0078, lift=.0026, long=2.0),
+        skin=dict(horn=(.140, .132, .121), photo=["middleage_caucasian_male", "old_caucasian_male", "middleage_asian_male"], base=(.076, .071, .067), blood=(.84, .66, .66), pale=(.20, .20, .20), contrast=.50, mottle=.16, sun=.08, nail=(.11, .12, .13), spots=0,
+                  flush=.10, folds=1.2, rough=.60, oil=.06, brow_oil=.2, darkhue=(.05, .05, .10), wetskin=(.18, .13, .15), mouth=(.10, .035, .045), grain=dict(size=.00105, pores=.5, net=1.3, deep=1.1), scatter=(.0026, .0018, .0016), under=(.50, .36, .38)),
+        eyes=dict(iris=29, pupil=8, inner=(.50, .44, .26), outer=(.27, .24, .165), edge=(.022, .020, .020), white=(.42, .41, .40), vein=(.80, .55, .58), veined=.5), inner_lid=(.72, .78, .80),
+        lashes="eyelashes01", lash_color=(.06, .055, .05),
+        fur=dict(velvet=(.290, .272, .248), color=(.360, .333, .295), tips=(.56, .54, .50), many=5200, velvets=11000, hands=4200, width=.0078, lift=.0026),
         teeth=(.77, .74, .64), suit=(.045, .050, .034), trim=(.060, .040, .026)),
     amarit=dict(
         height=1.66, head_size=.97, collar=-.146, collar_high=.014, brawn=.55, lean=1.15, shoulders=dict(drop=.016, narrow=.016, slope=.016),
         body=dict(gender=.10, age=.58, muscle=.58, weight=.38, proportions=.65, height=.50), origin=(.25, .35, .40),
         face={"head/head-oval": .25, "chin/chin-width-decr": .70, "chin/chin-height-incr": .15, "chin/chin-bones-incr": .2, "nose/nose-scale-horiz-decr": .45, "nose/nose-flaring-decr": .5, "nose/nose-hump-decr": .3, "nose/nose-point-width-decr": .2,
-              "mouth/mouth-scale-horiz-incr": .25, "mouth/mouth-cupidsbow-decr": .3, "mouth/mouth-angles-up": .15, "mouth/mouth-laugh-lines-in": .15, "cheek/cheek-bones-incr_both": .6, "cheek/cheek-volume-decr_both": .35, "eyes/eye-scale-incr_both": .65, "eyes/eye-height2-incr_both": .2,
+              "mouth/mouth-scale-horiz-incr": .25, "mouth/mouth-cupidsbow-decr": .3, "mouth/mouth-angles-up": .30, "mouth/mouth-laugh-lines-in": .15, "cheek/cheek-bones-incr_both": .6, "cheek/cheek-volume-decr_both": .35, "eyes/eye-scale-incr_both": .65, "eyes/eye-height2-incr_both": .2,
               "ears/ear-lobe-incr_both": 1.0, "ears/ear-wing-decr_both": .8, "neck/neck-scale-horiz-decr": .25, "hands/hand-fingers-length-incr_both": .2},
         warp=dict(mold=dict(eyes=.12, apart=.06, wide=-.01, high=.004, back=.006, jaw=-.07, cheek=.0026, hollow=.0016), uneven={}),
-        layers=dict(mantle=dict(dark=.35, low=.050, size=.014, throat=.30), eye_band={}, brow_folds={}, roots=dict(dark=1.1)),
+        layers=dict(mantle=dict(dark=.35, low=.050, size=.014, throat=.30), eye_band={}, brow_folds=dict(start=.0335, ways=(13, 47), long=(.031, .031)), roots=dict(dark=1.1)),
         hands=dict(cords=1.2, folds=1.2, blood=.35, nail=(.95, .9)),
-        skin=dict(photo=["middleage_caucasian_female", "middleage_asian_female", "old_caucasian_female"], base=(.048, .098, .082), blood=(.92, .62, .80), pale=(.20, .29, .34), contrast=.70, mottle=.12, sun=.04, nail=(.14, .19, .23), spots=.04,
-                  flush=.22, folds=1.3, rough=.58, oil=.05, brow_oil=.4, darkhue=(.10, .10, .05), wetskin=(.28, .13, .20), mouth=(.11, .03, .05), grain=dict(size=.00085, pores=.6, net=1.0, deep=.8), scatter=(.0030, .0020, .0022), under=(.55, .34, .50)),
+        skin=dict(photo=["middleage_caucasian_female", "middleage_asian_female", "old_caucasian_female"], base=(.108, .093, .050), blood=(.92, .72, .60), pale=(.30, .28, .17), contrast=.70, mottle=.20, sun=.04, nail=(.21, .19, .13), spots=.04,
+                  flush=.13, folds=1.3, rough=.58, oil=.05, brow_oil=.4, darkhue=(.10, .10, .05), wetskin=(.28, .13, .11), mouth=(.11, .03, .05), grain=dict(size=.00085, pores=.6, net=1.0, deep=.8), scatter=(.0030, .0020, .0022), under=(.60, .42, .26)),
         eyes=dict(iris=31, pupil=9, inner=(.21, .105, .050), outer=(.105, .047, .022), edge=(.022, .009, .007), white=(.44, .42, .38), vein=(.84, .50, .52), veined=.7),
         lashes="eyelashes01", lash_color=(.012, .012, .016), brows=dict(line=[(.0165, .0225), (.028, .0240), (.041, .0225), (.055, .0160)], many=200, long=.0072, thick=.00011, high=.0040, color=(.012, .013, .019)),
         hair=dict(kind="bun", color=(.026, .030, .048), lift=.008, cards=350, fine=620, width=.0070, wave=0, nape=-.040, loose=.45, knot=[.112, -.012, .040]),
@@ -2883,7 +3079,7 @@ PEOPLE = dict(
     pellin=dict(
         height=1.45, head_size=.86, collar=-.140, collar_high=.012, brawn=.7, lean=1.2, ears=dict(size=.80, tall=1.45, out=5, thin=.8, lean=12, up=.003, back=.006, tuck=.30), shoulders=dict(drop=.016, narrow=.016, slope=.014),
         body=dict(gender=1.0, age=.80, muscle=.60, weight=.34, proportions=.75, height=.50), origin=(.20, .25, .55),
-        face={"head/head-oval": .15, "head/head-age-incr": .95, "neck/neck-double-incr": .30, "eyes/eye-bag-incr_both": .55, "head/head-scale-horiz-decr": .25, "chin/chin-width-incr": .40, "chin/chin-bones-incr": .7, "nose/nose-scale-depth-decr": .55, "nose/nose-volume-decr": .15, "nose/nose-base-up": .15, "nose/nose-scale-horiz-decr": .60, "nose/nose-width2-decr": .4, "nose/nose-flaring-decr": .6,
+        face={"mouth/mouth-angles-up": .34, "head/head-oval": .15, "head/head-age-incr": .95, "neck/neck-double-incr": .30, "eyes/eye-bag-incr_both": .55, "head/head-scale-horiz-decr": .25, "chin/chin-width-incr": .40, "chin/chin-bones-incr": .7, "nose/nose-scale-depth-decr": .55, "nose/nose-volume-decr": .15, "nose/nose-base-up": .15, "nose/nose-scale-horiz-decr": .60, "nose/nose-width2-decr": .4, "nose/nose-flaring-decr": .6,
               "nose/nose-point-width-decr": .1, "nose/nose-hump-decr": .9, "mouth/mouth-trans-up": .35, "mouth/mouth-philtrum-volume-decr": .2, "mouth/mouth-upperlip-volume-decr": .7, "mouth/mouth-lowerlip-volume-decr": .5, "mouth/mouth-laugh-lines-in": .8, "cheek/cheek-bones-incr_both": .55,
               "cheek/cheek-volume-decr_both": .35, "eyes/eye-scale-incr_both": .30, "eyes/eye-height2-incr_both": .15, "ears/ear-shape-round_both": 1.0, "ears/ear-lobe-decr_both": .35, "neck/neck-scale-horiz-decr": .25,
               "hands/hand-fingers-length-incr_both": .55, "hands/hand-fingers-diameter-decr_both": .2, "torso/torso-scale-horiz-decr": .25},
@@ -2907,9 +3103,23 @@ def another(row, face=(), warp=(), skin=(), **layers):
 # All Kesh have one face, and after a few years nobody confuses two of them.
 PEOPLE["kesh_2"] = another(PEOPLE["kesh"], {"eyes/l-eye-height2-decr": .35, "mouth/mouth-angles-down": .12}, lived=dict(scars=[(.018, .046, .040, .004, .0011)], worn=[(-.030, .050, .016)]))                       # an old cut through one brow, and an eye that narrows
 PEOPLE["kesh_3"] = another(PEOPLE["kesh"], {"head/head-age-incr": 1.0, "mouth/mouth-angles-up": .18, "mouth/mouth-laugh-lines-in": .7, "eyes/eye-bag-incr_both": .9, "cheek/cheek-volume-decr_both": .6, "neck/neck-double-incr": .3}, skin=dict(photo=["old_caucasian_male", "middleage_asian_male", "old_caucasian_male"], folds=1.8, contrast=.75, even=.6), lived=dict(scars=[(-.030, -.060, -.012, -.088, .0009)], worn=[(0, .052, .030), (.045, -.040, .016)]))      # the old one: a brow rubbed smooth by a helmet, corners of the mouth that have learned to lift
+# The watch-keeper of "The second call", 74: white around the mouth and thinner at the brow.
+PEOPLE["hallin_elder"] = another(PEOPLE["hallin"], {"head/head-age-incr": .9, "cheek/cheek-volume-decr_both": .45, "eyes/eye-bag-incr_both": .6, "mouth/mouth-laugh-lines-in": .7, "eyes/eye-height2-incr_both": 0}, skin=dict(photo=["old_caucasian_male", "old_asian_male", "old_caucasian_male"], folds=2.0, contrast=.70), pelt=dict(old=1.0), frostbite=dict(ink=.8))
+PEOPLE["hallin_elder"].update(
+    height=1.95, lost=dict(side="l", fingers=["ring", "pinky"]), grip=dict(side="L"), body={**PEOPLE["hallin"]["body"], "age": .95, "muscle": .60, "weight": .58}, fur={**PEOPLE["hallin"]["fur"], "old": 1.0, "white": (.66, .65, .62), "velvet": (.33, .312, .288), "color": (.37, .355, .33), "many": 5600},
+    wears=dict(make="watch_coat", name="Coat", cut=dict(kind="jacket", belt=False, hem=.25, ease=1.55, collar=.046, sleeve=1.0, leg=.066), fabric=dict(tunic="wool", trousers="twill"), shoes="shoes03", trousers=(.040, .038, .036), leather=(.060, .034, .020),
+               cloths=dict(Coat=dict(like="tunic", color=(.066, .033, .022)), Shirt=dict(like="tunic", color=(.25, .23, .18)), ShirtCollar=dict(color=(.25, .23, .18), pale=dict(at=(.034, .042), much=1.6)),
+                           Lining=dict(stripes=[((.40, .345, .25), 5), ((.25, .135, .038), 3), ((.20, .050, .032), 2), ((.40, .345, .25), 2), ((.036, .074, .076), 4), ((.20, .050, .032), 1), ((.25, .135, .038), 2)]),
+                           Patch=dict(like="tunic", color=(.060, .065, .050)), Cord=dict(color=(.30, .24, .15), rough=.8), Horn=dict(color=(.26, .19, .11), rough=.35))))
 
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in PEOPLE:
         sys.exit(__doc__ + "\nPeoples: " + ", ".join(PEOPLE))
     opt = dict(a.split("=", 1) for a in sys.argv[3:] if "=" in a)
+    if "fit" in opt:                             # only the body, for tailor.py
+        import species_clothes
+        person = Person(grouped(PEOPLE[sys.argv[1]], opt.get("age", "adult")))
+        person.J = skeleton(person)[0]
+        species_clothes.fit(person, opt["fit"])
+        sys.exit()
     build(sys.argv[1], sys.argv[2], opt.pop("age", "adult"), "fast" in sys.argv[3:], **opt)

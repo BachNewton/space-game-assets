@@ -200,7 +200,7 @@
    },
    "halla_was": {
     "who": "crew_night_engineer",
-    "line": "Halla's been. She had it running in two minutes, and I held the lamp. Fourteen weeks of nights, and I held the lamp.",
+    "line": "Halla's been. She had it running in two minutes, and I held the lamp. After fourteen weeks.",
     "intent": "It was her watch until somebody came who was quicker.",
     "performance": [
      {
@@ -208,8 +208,8 @@
       "look": "player"
      },
      {
-      "on": "Fourteen",
-      "mark": "fourteen",
+      "on": "After",
+      "mark": "after",
       "look": "away"
      }
     ],

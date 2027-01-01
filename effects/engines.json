@@ -37,10 +37,10 @@
     {"markers": ["Main_01"], "shape": "round", "half": [0.51, 0.51]},
     {"markers": ["Main_02"], "shape": "round", "half": [0.51, 0.51]}]},
   "human_ship": {"model": "common-resolve/common_resolve.glb", "exhausts": [
-    {"markers": ["Main_01"], "shape": "round", "half": [2.75, 2.75]},
-    {"markers": ["Main_02"], "shape": "round", "half": [2.75, 2.75]},
-    {"markers": ["Main_03"], "shape": "round", "half": [2.75, 2.75]},
-    {"markers": ["Main_04"], "shape": "round", "half": [2.75, 2.75]}]},
+    {"markers": ["Main_01"], "shape": "round", "half": [3.51, 3.51]},
+    {"markers": ["Main_02"], "shape": "round", "half": [3.51, 3.51]},
+    {"markers": ["Main_03"], "shape": "round", "half": [3.51, 3.51]},
+    {"markers": ["Main_04"], "shape": "round", "half": [3.51, 3.51]}]},
   "human_shuttle": {"model": "common-resolve/good_errand.glb", "exhausts": [
     {"markers": ["Main_01"], "shape": "round", "half": [0.42, 0.42]},
     {"markers": ["Main_02"], "shape": "round", "half": [0.42, 0.42]}]},

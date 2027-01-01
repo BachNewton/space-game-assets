@@ -1,0 +1,134 @@
+{
+ "id": "tray_joon",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The cup on the left",
+ "short": "Joon Park at the door of an empty cabin.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "with": [
+   "crew_scientist"
+  ],
+  "setting": [
+   {
+    "who": "crew_scientist",
+    "look": "down"
+   }
+  ],
+  "again": false,
+  "first": "not_mine",
+  "nodes": {
+   "not_mine": {
+    "who": "crew_scientist",
+    "line": "It isn't mine. I only bring it. It's for Ines. She lives here.",
+    "intent": "He has been caught at something for which he has no word.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "watch_"
+   },
+   "watch_": {
+    "who": "crew_scientist",
+    "line": "She's at the Listening Watch. That's an antenna and one small room. Four meters by three. One person sits there for a year and listens to the Joined.",
+    "intent": "He explains it, because that he can do.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“What is there to hear?”",
+      "next": "by_name"
+     },
+     {
+      "text": "“When does she come back?”",
+      "next": "four_months"
+     }
+    ]
+   },
+   "by_name": {
+    "who": "crew_scientist",
+    "line": "Two million people who think together. It sounds like the sea, she wrote. Nobody is sent there twice. After a while they begin to answer, and they use your name.",
+    "intent": "He says it without any color in his voice.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "next": "four_months"
+   },
+   "four_months": {
+    "who": "crew_scientist",
+    "line": "She should have come home. She stopped sending reports, four months ago. A hundred and twenty-six days. Most people think that she's with them now.",
+    "intent": "He says what most people think, and not what he thinks.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "Most",
+      "mark": "most",
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "set": "tray_keeper_known",
+      "to": true
+     }
+    ],
+    "answers": [
+     {
+      "text": "“And you bring her supper.”",
+      "next": "left"
+     },
+     {
+      "text": "“Who eats it?”",
+      "next": "never_looked"
+     }
+    ]
+   },
+   "left": {
+    "who": "crew_scientist",
+    "line": "Yes. With the cup on the left, because she's left-handed, which doesn't matter if nobody... I know. I know. But it does go on the left.",
+    "intent": "He would like to hear that it does.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "on": "But it does",
+      "mark": "but_it_does",
+      "look": "player"
+     }
+    ]
+   },
+   "never_looked": {
+    "who": "crew_scientist",
+    "line": "I don't know! It's empty at seven, every time, a hundred and twenty-six out of a hundred and twenty-six. I could have measured it. I measure everything. I didn't measure that.",
+    "intent": "He has thought about it longer than about most things.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -27,6 +27,21 @@
   },
   "again": true,
   "first": "chair",
+  "begins": [
+   {
+    "when": {
+     "any": [
+      {
+       "talked": "first_day_supper"
+      },
+      {
+       "talked": "first_day_husband"
+      }
+     ]
+    },
+    "next": "free"
+   }
+  ],
   "nodes": {
    "chair": {
     "who": "crew_night_engineer_husband",
@@ -75,6 +90,20 @@
       "text": "“Maybe later.”"
      }
     ]
+   },
+   "free": {
+    "who": "crew_night_engineer_husband",
+    "line": "It's still free.",
+    "intent": "He means the chair, and is pleased to see them.",
+    "performance": [
+     {
+      "face": "glad"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers_of": "chair"
    },
    "never": {
     "who": "crew_night_engineer_husband",

@@ -89,7 +89,7 @@
    },
    "girl": {
     "who": "crew_night_engineer_husband",
-    "line": "There's a little one on the main street who listens to walls. She listened to mine yesterday. I knocked. She knocked back.",
+    "line": "There's a little one on the main street who listens to walls. She listened to mine yesterday. I knocked. She knocked back. I taught that age for thirty years.",
     "intent": "He noticed her before anybody told him anything.",
     "performance": [
      {
@@ -114,14 +114,14 @@
       "next": "offer"
      },
      {
-      "text": "“Do you miss it? The school?”",
+      "text": "“Do you miss teaching?”",
       "next": "school"
      }
     ]
    },
    "offer": {
     "who": "crew_night_engineer_husband",
-    "line": "I could sit with her. Thirty years of small children. I'm alone at night anyway, unless you give me my wife back.",
+    "line": "I could sit with her. I'm alone at night anyway, unless you give me my wife back.",
     "intent": "He offers it lightly, and both halves are true.",
     "performance": [
      {

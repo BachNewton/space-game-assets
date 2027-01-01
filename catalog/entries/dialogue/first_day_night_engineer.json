@@ -166,7 +166,7 @@
       "next": "off"
      },
      {
-      "text": "“Twelve days ago the coil tripped.”",
+      "text": "“One night in dock the coil tripped.”",
       "needs": {
        "not": {
         "fact": "missed_trip",
@@ -183,8 +183,8 @@
    },
    "while_": {
     "who": "crew_night_engineer",
-    "line": "Fourteen weeks.",
-    "intent": "She has counted, and lets it stand there.",
+    "line": "Fourteen weeks. Most of it with the old coil. That one was quieter.",
+    "intent": "She has counted.",
     "performance": [
      {
       "look": "away"

@@ -1,4 +1,5 @@
 """The pages of the showcase website, written from what build.py collected (downloads/content.json). web.py saves them."""
+import glob
 import html
 import json
 import os
@@ -115,6 +116,8 @@ class Site:
     def scene(self, s, tab, chapter, shots, names):
         """One full-screen view: pictures, each a button in the strip."""
         see = "{effect}" if s["folder"] == "effects" else MODEL.get(chapter)
+        if chapter == "Damage and wreck" and not glob.glob(os.path.join(ROOT, s["folder"], "**", "*_damaged.glb"), recursive=True):
+            see = None                                                 # a ship in breakaway sections: too heavy for a page, and only a game knows which of its parts to show
         if s["folder"] == "effects":                                 # plays the one whose picture is up
             names = {"effect": slug(chapter)}
         elif s["folder"] not in names["cultures"]:

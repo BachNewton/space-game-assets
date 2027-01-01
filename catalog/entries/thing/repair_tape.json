@@ -12,7 +12,7 @@
   "marker": "Interact_04",
   "looks": [
    {
-    "shows": "A strip of tape around a coupling, in careful writing, with a date twelve days ago. The seven has a hat.",
+    "shows": "A strip of tape around a coupling, in careful writing, with the date of a night in dock. The seven has a hat.",
     "reads": "Holds. W."
    }
   ],
@@ -21,7 +21,7 @@
     "id": "remember",
     "text": "Compare it with the log.",
     "once": true,
-    "shows": "The log has no entry on that day.",
+    "shows": "The log has no entry on that night.",
     "does": [
      {
       "set": "repair_tape_seen",

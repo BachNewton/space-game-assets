@@ -1,0 +1,123 @@
+{
+ "id": "the_other_ship",
+ "kind": "quest",
+ "culture": "human",
+ "name": "The other ship",
+ "short": "Wen Ruiz wants to leave.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Under three minutes. The news is the same in both versions. What differs is who tells the player: the person, because they know that one can tell this officer something, or the captain, when it is all but done."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "echo",
+  "echo_of": [
+   {
+    "any": [
+     {
+      "fact": "sarkis_secret",
+      "is": "promised"
+     },
+     {
+      "fact": "sarkis_secret",
+      "is": "told"
+     },
+     {
+      "fact": "sarkis_secret",
+      "is": "told_by_himself"
+     }
+    ]
+   },
+   {
+    "fact": "sarkis_secret",
+    "is": "told_by_player"
+   }
+  ],
+  "because": "Davit Sarkis told the player something in confidence on the first day, and everybody in the engine room knows what became of it.",
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "any": [
+      {
+       "any": [
+        {
+         "fact": "sarkis_secret",
+         "is": "promised"
+        },
+        {
+         "fact": "sarkis_secret",
+         "is": "told"
+        },
+        {
+         "fact": "sarkis_secret",
+         "is": "told_by_himself"
+        }
+       ]
+      },
+      {
+       "fact": "sarkis_secret",
+       "is": "told_by_player"
+      }
+     ]
+    },
+    {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 4
+    },
+    {
+     "in_room": "Room_Bridge"
+    },
+    {
+     "watch": [
+      "day",
+      "evening"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "id": "hears",
+    "goal": "Wen wants to leave.",
+    "on_start": [
+     {
+      "start": "other_ship"
+     }
+    ],
+    "done_when": {
+     "not": {
+      "fact": "ruiz_other_ship",
+      "is": "open"
+     }
+    },
+    "away": "The letter isn't sent yet. Nobody is in a hurry with it.",
+    "branches": [
+     {
+      "when": {
+       "fact": "sarkis_secret",
+       "is": "told_by_player"
+      },
+      "ends": "from_the_captain"
+     }
+    ],
+    "ends": "from_wen"
+   }
+  ],
+  "endings": [
+   {
+    "id": "from_wen",
+    "text": "Wen told me that they want to leave, before anybody else."
+   },
+   {
+    "id": "from_the_captain",
+    "text": "Wen wants to leave. I heard it from the captain."
+   }
+  ]
+ }
+}

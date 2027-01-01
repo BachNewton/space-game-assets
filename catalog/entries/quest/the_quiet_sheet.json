@@ -1,0 +1,84 @@
+{
+ "id": "the_quiet_sheet",
+ "kind": "quest",
+ "culture": "human",
+ "name": "The quiet sheet",
+ "short": "Nare brings a drawing.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Under three minutes. What she says depends on what she was told at the door that night."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "echo",
+  "echo_of": [
+   {
+    "fact": "first_night_warned",
+    "is": true
+   },
+   {
+    "fact": "nare_sent_away_at_night",
+    "is": true
+   }
+  ],
+  "because": "The player opened the door to Nare on the first long night, and either believed her or sent her away.",
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "any": [
+      {
+       "fact": "first_night_warned",
+       "is": true
+      },
+      {
+       "fact": "nare_sent_away_at_night",
+       "is": true
+      }
+     ]
+    },
+    {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 3
+    },
+    {
+     "in_room": "Room_Officer_Quarters"
+    },
+    {
+     "watch": [
+      "day",
+      "evening"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "id": "door",
+    "goal": "Nare wants something.",
+    "on_start": [
+     {
+      "start": "quiet_sheet"
+     }
+    ],
+    "done_when": {
+     "fact": "quiet_sheet_over",
+     "is": true
+    },
+    "away": "She has it in her school bag, and will bring it another time.",
+    "ends": "over"
+   }
+  ],
+  "endings": [
+   {
+    "id": "over",
+    "text": "Nare drew the quiet, and gave it to me."
+   }
+  ]
+ }
+}

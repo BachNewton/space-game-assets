@@ -1,0 +1,325 @@
+{
+ "id": "tray_two_forks",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The tone at noon",
+ "short": "Joon Park has something that he hasn't told anybody.",
+ "state": "ready",
+ "draft": true,
+ "tells": [
+  {
+   "lore": "human_planet_6_moon_1_site:secret",
+   "at": "seconds",
+   "how": "Only the first half: somebody out there is awake and presses a key by hand each day. Why she doesn't write is found out there, on a later voyage."
+  }
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "with": [
+   "crew_scientist"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_scientist"
+    },
+    {
+     "fact": "tray_keeper_known",
+     "is": true
+    }
+   ]
+  },
+  "again": true,
+  "first": "again",
+  "nodes": {
+   "again": {
+    "who": "crew_scientist",
+    "line": "It's you. Good evening.",
+    "intent": "He sets the tray down and turns it, until the cup is right.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I know who empties it. Do you want to know?”",
+      "needs": {
+       "all": [
+        {
+         "fact": "tray_eater_known",
+         "is": true
+        },
+        {
+         "not": {
+          "fact": "joon_knows_eater",
+          "is": true
+         }
+        }
+       ]
+      },
+      "next": "do_i"
+     },
+     {
+      "text": "“Do you think that she's with them?”",
+      "needs": {
+       "not": {
+        "fact": "late_tone",
+        "is": true
+       }
+      },
+      "next": "no_",
+      "note": "Asked Joon whether he thinks that Ines is one of the Joined now."
+     },
+     {
+      "text": "“About the tone.”",
+      "needs": {
+       "all": [
+        {
+         "fact": "late_tone",
+         "is": true
+        },
+        {
+         "fact": "late_tone_choice",
+         "is": "open"
+        }
+       ]
+      },
+      "next": "what_now"
+     },
+     {
+      "text": "“Good evening.”"
+     }
+    ]
+   },
+   "do_i": {
+    "who": "crew_scientist",
+    "line": "Yes. No. Is it somebody who knew her?",
+    "intent": "He needs exactly one thing to be true.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“It's the captain.”",
+      "means": "Tell him",
+      "does": [
+       {
+        "set": "joon_knows_eater",
+        "to": true
+       }
+      ],
+      "next": "captain",
+      "note": "Told Joon that it's the captain who eats her supper."
+     },
+     {
+      "text": "“Yes. I'll leave it at that.”",
+      "means": "Tell him only that",
+      "does": [
+       {
+        "set": "joon_knows_eater",
+        "to": true
+       }
+      ],
+      "next": "enough",
+      "note": "Told Joon that somebody eats it who knew her."
+     }
+    ]
+   },
+   "captain": {
+    "who": "crew_scientist",
+    "line": "He signed it. She showed me the signature.",
+    "intent": "He is quiet for a while, and it isn't anger.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "two_of_us"
+   },
+   "enough": {
+    "who": "crew_scientist",
+    "line": "Yes. That's enough. Thank you.",
+    "intent": "It is the answer that he had hoped for.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "next": "two_of_us"
+   },
+   "two_of_us": {
+    "who": "crew_scientist",
+    "line": "I'll bring a second fork. I mean, there's one. I'll bring another one. Can one do that?",
+    "intent": "He has found something that he can do about it.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "Can one",
+      "mark": "can_one",
+      "look": "player"
+     }
+    ],
+    "answers_of": "again"
+   },
+   "no_": {
+    "who": "crew_scientist",
+    "line": "No. And I can prove it. Well, not prove. Her station sends one tone a day, at noon, to say that it's running. A machine does that. A machine isn't late.",
+    "intent": "Now he speaks fast, because he knows this by heart.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "A machine isn't",
+      "mark": "a_machine_isn_t",
+      "look": "player"
+     }
+    ],
+    "next": "seconds"
+   },
+   "seconds": {
+    "who": "crew_scientist",
+    "line": "Since she stopped writing, it's been late. Three seconds. Eleven. Two. Somebody presses it by hand. Every day.",
+    "intent": "He has counted each one of them.",
+    "performance": [
+     {
+      "on": "Somebody",
+      "mark": "somebody",
+      "gesture": "Idle"
+     },
+     {
+      "on": "Every day",
+      "mark": "every_day",
+      "voice": "quiet"
+     }
+    ],
+    "does": [
+     {
+      "set": "late_tone",
+      "to": true
+     }
+    ],
+    "next": "what_now"
+   },
+   "what_now": {
+    "who": "crew_scientist",
+    "line": "If I report it, they'll fetch her. I don't know if she wants to be fetched. She could have written that, and she didn't.",
+    "intent": "He has been alone with it for four months.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“The captain should know. I'll come with you.”",
+      "means": "Take it to the one who sent her",
+      "does": [
+       {
+        "start": "tray_bridge"
+       }
+      ],
+      "next": "come_along"
+     },
+     {
+      "text": "“Then we go there, and ask her.”",
+      "means": "Put it on the course, for a day of your choosing",
+      "does": [
+       {
+        "set": "late_tone_choice",
+        "to": "we_go"
+       }
+      ],
+      "next": "when",
+      "note": "Told Joon that we'll fly to the Listening Watch and ask her."
+     },
+     {
+      "text": "“Then we leave it, as long as the tone comes.”",
+      "means": "Keep it between the two of you",
+      "does": [
+       {
+        "set": "late_tone_choice",
+        "to": "kept"
+       }
+      ],
+      "next": "as_long",
+      "note": "Keeping the late tone to ourselves, Joon and I, as long as it comes."
+     },
+     {
+      "text": "“Let me think about it.”"
+     }
+    ]
+   },
+   "come_along": {
+    "who": "crew_scientist",
+    "line": "Now? It's the middle of... Yes. All right. I have the numbers with me. I always have them with me.",
+    "intent": "He is frightened, and already walking.",
+    "performance": [
+     {
+      "when": "before",
+      "stand": true
+     }
+    ]
+   },
+   "when": {
+    "who": "crew_scientist",
+    "line": "You'd do that? I won't ask when.",
+    "intent": "He will wait for it every day.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised"
+     },
+     {
+      "on": "I won't",
+      "mark": "i_won_t",
+      "face": "glad"
+     }
+    ]
+   },
+   "as_long": {
+    "who": "crew_scientist",
+    "line": "As long as it comes. Good. And if it doesn't come one day, how long do we wait? An hour? I'd say an hour. No, less.",
+    "intent": "He had hoped that somebody else would know that.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "id": "the_tape_later",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Sevens with a hat",
+ "short": "Wen Ruiz and the strip of tape.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_young_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_young_engineer"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "fact": "repair_tape_seen",
+     "is": true
+    },
+    {
+     "any": [
+      {
+       "fact": "missed_trip",
+       "is": "unknown"
+      },
+      {
+       "fact": "missed_trip",
+       "is": "known"
+      },
+      {
+       "fact": "missed_trip",
+       "is": "kept"
+      }
+     ]
+    }
+   ]
+  },
+  "again": true,
+  "first": "saw_you",
+  "nodes": {
+   "saw_you": {
+    "who": "crew_young_engineer",
+    "line": "You've seen my tape. I saw you looking.",
+    "intent": "They would rather be asked than go on waiting for it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“What happened that night?”",
+      "needs": {
+       "fact": "missed_trip",
+       "is": "unknown"
+      },
+      "next": "tape"
+     },
+     {
+      "text": "“Tell her about it. I'll come with you.”",
+      "means": "Go to Brandt together",
+      "needs": {
+       "not": {
+        "fact": "missed_trip",
+        "is": "unknown"
+       }
+      },
+      "does": [
+       {
+        "pass_hours": 1,
+        "with": "crew_young_engineer"
+       }
+      ],
+      "next": "together"
+     },
+     {
+      "text": "“Another time.”"
+     }
+    ]
+   },
+   "tape": {
+    "who": "crew_young_engineer",
+    "line": "It was in dock. It tripped, and Ilse didn't hear it. And the chief was down here as well, asleep behind the station. They were both so tired.",
+    "intent": "They are glad to be rid of it, and afraid for the other two.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "on": "asleep",
+      "mark": "asleep",
+      "look": "up"
+     }
+    ],
+    "next": "ten"
+   },
+   "ten": {
+    "who": "crew_young_engineer",
+    "line": "I put it right, and it isn't in the log. No need to tell the chief.",
+    "intent": "To them it was a kindness.",
+    "performance": [
+     {
+      "on": "No need",
+      "mark": "no_need",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“She should hear it from you. I'll come with you.”",
+      "means": "Go to Brandt together, now",
+      "does": [
+       {
+        "pass_hours": 1,
+        "with": "crew_young_engineer"
+       }
+      ],
+      "next": "together"
+     },
+     {
+      "text": "“I'll keep it to myself.”",
+      "means": "Leave the night missing",
+      "does": [
+       {
+        "set": "missed_trip",
+        "to": "kept"
+       },
+       {
+        "trust": "crew_young_engineer",
+        "by": 5
+       }
+      ],
+      "next": "phew",
+      "note": "Told Ruiz that the missing night stays between us."
+     },
+     {
+      "text": "“Let me think about it.”",
+      "does": [
+       {
+        "set": "missed_trip",
+        "to": "known"
+       }
+      ],
+      "next": "okay_think",
+      "note": "Wen told me what happened on the missing night."
+     }
+    ]
+   },
+   "phew": {
+    "who": "crew_young_engineer",
+    "line": "Thank you. They'd only feel bad. Both of them.",
+    "intent": "They believe it, and it isn't wrong.",
+    "performance": [
+     {
+      "face": "glad"
+     }
+    ]
+   },
+   "okay_think": {
+    "who": "crew_young_engineer",
+    "line": "Okay. Sure. I'll be here.",
+    "intent": "They regret having said it.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "together": {
+    "who": "crew_young_engineer",
+    "line": "Now? Okay. Do I say it was me first, or do I say what it was first?",
+    "intent": "Their hands are practicing the sentence.",
+    "performance": [
+     {
+      "stand": true
+     }
+    ],
+    "does": [
+     {
+      "start": "first_day_ruiz_tells"
+     }
+    ]
+   }
+  }
+ }
+}

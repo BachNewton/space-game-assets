@@ -119,7 +119,7 @@
    },
    "other_one": {
     "who": "crew_young_engineer",
-    "line": "The left one let go by itself. It's built to, when it's too hot. So I took this one.",
+    "line": "My left one's built. It lets go by itself, when it's too hot. So I took this one.",
     "intent": "They explain it as if it had been a technical question.",
     "performance": [
      {

@@ -786,6 +786,18 @@ def glow(name, parent, lit, ember, holes, mats, o, rnd, dead):
         S.node(name, parent, data=me).hide_render = True
 
 
+def counts_as(s):
+    """The part of the ship's strength, values.hull.sections in the catalog, that a section counts toward."""
+    k = s.split("_")[0]
+    if s == CORE:
+        return "core"
+    if k in ("Engine", "Coil"):
+        return "stern"
+    if s.endswith(("Petal_Top", "Petal_Bottom")) or k == "Homes" and s.endswith("Fore"):
+        return "bow"
+    return "starboard" if "Starboard" in s else "port"
+
+
 def write(path, mass):
     g = lambda v: [round(v[0], 3), round(v[2], 3), round(-v[1], 3)]             # noqa: E731
     gq = lambda q: [round(c, 5) for c in (q.x, q.z, -q.y, q.w)]                 # noqa: E731
@@ -804,7 +816,7 @@ def write(path, mass):
     for s in S.SECTIONS:
         k = s.split("_")[0]
         stops = sorted({m[0] for m in S.MARKS if m[3] == s and not m[0].startswith("Grab")} | {n for n, o in S.NODES.items() if o["sec"] == s}) + clips[s]
-        sec[ID[s]] = dict(mass_kg=round(mass[s][0] * SOLID[k] * 1000, -3), strength=STRONG[k], core=s == CORE, rooms=rooms[s], stops=stops)
+        sec[ID[s]] = dict(mass_kg=round(mass[s][0] * SOLID[k] * 1000, -3), strength=STRONG[k], core=s == CORE, hull=counts_as(s), rooms=rooms[s], stops=stops)
     J = [dict(between=[ID[a], ID[b]], at=g(p), direction=g(d), area_m2=q) for a, b, p, d, q in joins()]
     json.dump(dict(version=1, joins=J, sections=sec, states=st), open(path, "w", encoding="utf8"), indent=1)
     print("WROTE", os.path.basename(path), len(sec), "sections", len(J), "joins", f"{sum(v['mass_kg'] for v in sec.values()) / 1e6:.0f} thousand tonnes", flush=True)

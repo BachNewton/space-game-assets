@@ -21,6 +21,7 @@ LEAVES = [dict(age=.45), dict(age=.55, wide=.92, lean=.09), dict(age=.65, spots=
 
 
 def one(k, q, seed):
+    STEM, uneven, (sa, sb) = k.get("stem_long", globals()["STEM"]), k.get("uneven", .045), k.get("leaf_shape", (.58, .80))
     w, h = W * S, H * S
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     v, u = 1 - (y + .5) / h, ((x + .5) / w - .5) * W / H               # both in cell heights
@@ -28,10 +29,10 @@ def one(k, q, seed):
     u = u - bend + .004 * perlin(x / w, y / h, 3, 5, seed)
     t = (v - STEM) / (TIP - STEM)
     side = np.where(u < 0, -1., 1.)
-    tb = np.where(side > 0, t, (t - .045) / .955)                      # one half starts higher on the stem: the mark of an elm
+    tb = np.where(side > 0, t, (t - uneven) / (1 - uneven))                      # one half starts higher on the stem: the mark of an elm
     c = np.clip(tb, 0, 1)
-    shape = c ** .58 * (1 - c) ** .80
-    top = .42 ** .58 * .58 ** .80
+    shape = c ** sa * (1 - c) ** sb
+    top = (sa / (sa + sb)) ** sa * (sb / (sa + sb)) ** sb if "leaf_shape" in k else .42 ** .58 * .58 ** .80
     half = shape / top * k["leaf_wide"] / 2 * (TIP - STEM) * q.get("wide", 1) * np.where(side > 0, 1.03, .97)
     half = half * (1 - .42 * step(.72, .95, c)) + .007 * step(.9, .95, c) * (1 - step(.985, 1, c))      # drawn out to a point
     half = half * (1 + .05 * perlin(v, side * .3 + .5, 5, 2, seed + 3))
@@ -106,7 +107,7 @@ def polygon(a):
     right = np.array([.5 - np.argmax(a[y][::-1] > .3) / W for y in ys]) + 1.5 / W
     lo, hi, best = v.min() - .05, v.max() + .014, None
     tip, foot = (left[0] + right[0]) / 2, (left[-1] + right[-1]) / 2
-    for y1 in np.arange(.08, .40, .02):
+    for y1 in np.arange(.08, .46, .02):
         for y2 in np.arange(.50, .90, .02):
             area, got = 0, []
             m, n = v <= y1, v >= y2
@@ -143,11 +144,11 @@ def sheet(kind):
         ins = distance_transform_edt(a < .9, return_distances=False, return_indices=True)     # color runs on past the outline
         c, r = c[tuple(ins)], r[tuple(ins)]
         h = h * k["leaf_long"] / .082
-        C[at], A[at], N[at] = srgb(c), a, normal(gaussian_filter(h[tuple(ins)], .6), k["leaf_long"] / H / (TIP - STEM)) * .5 + .5
+        C[at], A[at], N[at] = srgb(c), a, normal(gaussian_filter(h[tuple(ins)], .6), k["leaf_long"] / H / (TIP - k.get("stem_long", STEM))) * .5 + .5
         O[at] = np.dstack([o, r, 0 * r])
         cells_.append(dict(polygon(a), share=float((a > .5).mean()), **{n: q[n] for n in q if n in ("age", "holes", "edge", "yellow")}))
     save(C, f"{kind}_leaf_color.png", A), save(N, f"{kind}_leaf_normal.jpg"), save(O, f"{kind}_leaf_orm.jpg")
-    json.dump(dict(stem=STEM, tip=TIP, cells=cells_), open(os.path.join(HERE, "textures", f"{kind}_leaf.json"), "w"), indent=1)
+    json.dump(dict(stem=k.get("stem_long", STEM), tip=TIP, cells=cells_), open(os.path.join(HERE, "textures", f"{kind}_leaf.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

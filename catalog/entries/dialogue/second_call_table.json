@@ -1,0 +1,440 @@
+{
+ "id": "second_call_table",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The one large key",
+ "short": "Naehal has brought a recording.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Nobody makes this lighter. He doesn't ask to be forgiven, and the player can't forgive him.",
+  "The voice ends with the hiss of the open line. Let it run for as long as it takes until somebody speaks."
+ ],
+ "tells": [
+  {
+   "lore": "hallin_elder:long",
+   "at": "letters",
+   "how": "The man himself tells of the letters that he writes every winter, and of the one person who writes back."
+  },
+  {
+   "lore": "hallin:word.hennul",
+   "at": "hennul",
+   "how": "Naehal trusts the player with the word, after they have heard the nineteen together."
+  }
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "with": [
+   "hallin_second_call_elder",
+   "hallin_second_call_voice"
+  ],
+  "by_voice": [
+   "hallin_second_call_voice"
+  ],
+  "setting": [
+   {
+    "who": "hallin_second_call_elder",
+    "look": "down"
+   }
+  ],
+  "again": false,
+  "if_left": [
+   {
+    "who": "hallin_second_call_elder",
+    "look": "down"
+   }
+  ],
+  "first": "name",
+  "nodes": {
+   "name": {
+    "who": "hallin_second_call_elder",
+    "line": "Naehal. I kept the watch on the Long Winter for thirty-one years. Thank you for the ten minutes.",
+    "intent": "He says what he is before anybody can be kind to him.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "two_calls"
+   },
+   "two_calls": {
+    "who": "hallin_second_call_elder",
+    "line": "One night I had two calls in the same hour, and one ship. I sent it to the first. Forty-one people. They lived.",
+    "intent": "He has said these sentences often.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "next": "recorded"
+   },
+   "recorded": {
+    "who": "hallin_second_call_elder",
+    "line": "This is the second. It recorded by itself. I've had it for thirty-eight years, and I've never listened to it.",
+    "intent": "He lays his hand on the player.",
+    "performance": [
+     {
+      "gesture": "Idle"
+     },
+     {
+      "on": "I've had",
+      "mark": "i_ve_had",
+      "look": "down"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Why not with one of your own people?”",
+      "next": "forgive"
+     },
+     {
+      "text": "“Why now?”",
+      "next": "seventy_four"
+     }
+    ]
+   },
+   "forgive": {
+    "who": "hallin_second_call_elder",
+    "line": "A Hallin would forgive me, or stand up and leave. I don't want either of those.",
+    "intent": "He has tried it once with each of them.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "press"
+   },
+   "seventy_four": {
+    "who": "hallin_second_call_elder",
+    "line": "I'm seventy-four. When I'm dead, somebody will find it in a drawer. They should know what it is.",
+    "intent": "It is the practical half of the truth.",
+    "next": "press"
+   },
+   "press": {
+    "who": "hallin_second_call_elder",
+    "line": "I get as far as the key. Would you?",
+    "intent": "His thumb has lain on it more often than he can count.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "on": "Would",
+      "mark": "would",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "(Press the key.)",
+      "next": "call_one"
+     },
+     {
+      "text": "“You should do it. I'm here.”",
+      "next": "himself"
+     }
+    ]
+   },
+   "himself": {
+    "who": "hallin_second_call_elder",
+    "line": "Yes. That's right.",
+    "intent": "He waits a moment longer. Then he does it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "call_one"
+   },
+   "call_one": {
+    "who": "hallin_second_call_voice",
+    "line": "Rimewatch, this is Ennil. The heat has gone out. We're nineteen people, and five of them are children. We've put a lamp in the window on the south side.",
+    "intent": "She has done this before, in an exercise, and keeps to the order.",
+    "performance": [
+     {
+      "voice": "plain"
+     }
+    ],
+    "next": "call_two"
+   },
+   "call_two": {
+    "who": "hallin_second_call_voice",
+    "line": "I can hear that you're speaking to somebody else. That's all right. Finish with them first.",
+    "intent": "She means it. She knows the order of things.",
+    "performance": [
+     {
+      "voice": "plain"
+     },
+     {
+      "pause": "long"
+     }
+    ],
+    "answers": [
+     {
+      "text": "(Keep listening.)",
+      "next": "call_three"
+     },
+     {
+      "text": "(Stop it.)",
+      "next": "stopped"
+     }
+    ]
+   },
+   "stopped": {
+    "who": "hallin_second_call_elder",
+    "line": "No. Please. To the end.",
+    "intent": "It is the first thing that he asks for himself.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "call_three"
+   },
+   "call_three": {
+    "who": "hallin_second_call_voice",
+    "line": "Rimewatch, one more thing. There's an old mine, two hours from here on foot. It's warm down there. If you can't come, we'll walk. If you can, we'll stay. Only tell us which.",
+    "intent": "She is practical. It is a simple question.",
+    "performance": [
+     {
+      "voice": "plain"
+     },
+     {
+      "on": "Only",
+      "mark": "only",
+      "pause": "beat"
+     }
+    ],
+    "next": "call_four"
+   },
+   "call_four": {
+    "who": "hallin_second_call_voice",
+    "line": "Just say yes or no. We'll wait by the radio.",
+    "intent": "Somebody in the room says something, and she laughs a little.",
+    "performance": [
+     {
+      "voice": "warm"
+     },
+     {
+      "pause": "long"
+     }
+    ],
+    "next": "silence_"
+   },
+   "silence_": {
+    "who": "hallin_second_call_elder",
+    "line": "I did not answer. The log of that night has one line from me: second call, no ship. I believed that silence was the kinder thing.",
+    "intent": "He hears for the first time what he said nothing to.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“They waited for you.”",
+      "next": "yes_"
+     },
+     {
+      "text": "“You didn't know what she asked.”",
+      "next": "could_have"
+     },
+     {
+      "text": "(Say nothing.)",
+      "next": "in_the_house"
+     }
+    ]
+   },
+   "yes_": {
+    "who": "hallin_second_call_elder",
+    "line": "Yes.",
+    "intent": "He doesn't add anything to it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "in_the_house"
+   },
+   "could_have": {
+    "who": "hallin_second_call_elder",
+    "line": "No. I could have listened. The recording is one minute and fifty seconds long.",
+    "intent": "He doesn't accept it, and isn't rude about it.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "in_the_house"
+   },
+   "in_the_house": {
+    "who": "hallin_second_call_elder",
+    "line": "They were all found in the house. The lamp was still burning. I've always wondered why they didn't try the mine.",
+    "intent": "Now he knows why.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "next": "letters"
+   },
+   "letters": {
+    "who": "hallin_second_call_elder",
+    "line": "I write to the families, every winter. One of them writes back, the sister of the woman you've just heard. Every year she asks whether there was a recording. I've always written that there wasn't.",
+    "intent": "He lays the letters beside the player. They are tied with cord.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "gesture": "Idle"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“She has asked you. Send it to her.”",
+      "means": "Say what you would do",
+      "does": [
+       {
+        "set": "second_call",
+        "to": "send_it"
+       }
+      ],
+      "next": "send",
+      "note": "Told Naehal to send the recording to the sister."
+     },
+     {
+      "text": "“Go to her, and tell her yourself.”",
+      "means": "Say what you would do",
+      "does": [
+       {
+        "set": "second_call",
+        "to": "his_own"
+       }
+      ],
+      "next": "go_there",
+      "note": "Told Naehal to go to the sister himself."
+     },
+     {
+      "text": "“I don't know.”",
+      "means": "Say so",
+      "does": [
+       {
+        "set": "second_call",
+        "to": "no_answer"
+       }
+      ],
+      "next": "nor_i",
+      "note": "Told Naehal that I don't know what he should do."
+     }
+    ]
+   },
+   "send": {
+    "who": "hallin_second_call_elder",
+    "line": "Then she'll know that they could have walked. She doesn't know about the mine.",
+    "intent": "He isn't arguing. He adds what is missing.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "hennul"
+   },
+   "go_there": {
+    "who": "hallin_second_call_elder",
+    "line": "Eleven days, at this season. I have worked it out each winter.",
+    "intent": "He has looked it up each winter.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "hennul"
+   },
+   "nor_i": {
+    "who": "hallin_second_call_elder",
+    "line": "No. I don't, either.",
+    "intent": "It is some help to him that somebody says so.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "hennul"
+   },
+   "hennul": {
+    "who": "hallin_second_call_elder",
+    "line": "We have a word for those to whom no ship came. Hennul. A watch-keeper knows their number. Nineteen. I had it from the graves. Now I have it from her.",
+    "intent": "He says a word that one doesn't say to strangers.",
+    "performance": [
+     {
+      "when": "before",
+      "stand": true
+     },
+     {
+      "look": "player"
+     },
+     {
+      "on": "Nineteen",
+      "mark": "nineteen",
+      "voice": "quiet"
+     }
+    ]
+   }
+  }
+ }
+}

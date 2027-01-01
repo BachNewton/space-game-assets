@@ -1,0 +1,14 @@
+{
+ "id": "tray_noticed",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The tray",
+ "short": "The player has seen that food stands at the door of an empty cabin.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

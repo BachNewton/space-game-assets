@@ -45,7 +45,7 @@
   "nodes": {
    "hurt": {
     "who": "crew_captain",
-    "line": "I've been to the medical bay. I'd go, too, if I were you. Then come back, and we'll talk about the six.",
+    "line": "I've been to the medical bay. I'd go, too, if I were you.",
     "intent": "He has sat there since five, and doesn't say so.",
     "performance": [
      {
@@ -93,7 +93,7 @@
    },
    "arrive": {
     "who": "crew_captain",
-    "line": "When you say so. They've stopped asking me.",
+    "line": "As soon as you plan it. They've stopped asking me.",
     "intent": "He leaves it at that.",
     "performance": [
      {

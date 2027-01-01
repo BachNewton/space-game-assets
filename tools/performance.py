@@ -159,8 +159,11 @@ def check(i, v, kind, clip, spot, problem):
         for w in x.get("with", []):
             if kind(w) != "character" or w == i:
                 problem(i, f"day {n}: with names {w}, who is no other character")
-        cues(f"day {n}", x.get("cues", []), i, None, x["room"], [i] + x.get("with", []))
-        spot(None, x["room"])
+        cues(f"day {n}", x.get("cues", []), i, None, x.get("room"), [i] + x.get("with", []))
+        if "room" in x:
+            spot(None, x["room"])
+        elif x.get("cues") or x.get("with"):
+            problem(i, f"day {n}: without a room nobody sees them, so it has neither cues nor with")
         fits = set(x.get("watch", WATCHES))
         if fits <= always:
             problem(i, f"day {n} never comes: what stands before it fits always")

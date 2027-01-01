@@ -12,7 +12,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 |---|---|
 | Starships, small craft, stations, civilian ships | Ready |
 | Derelicts, satellites, beacons, debris, asteroids | Ready |
-| Breakaway sections: starships, shuttlecraft and stations that come apart where they are hit | Being made for the Common Resolve first. Each starship has one fixed damaged model and one wreck until then |
+| Breakaway sections: starships, shuttlecraft and stations that come apart where they are hit | Ready for the Common Resolve. Each other starship has one fixed damaged model and one wreck until then |
 | Scorch, dent and hole decals, shared by everyone (`effects/marks.json`) | Ready as shaders; untested in a game engine |
 | Shields, beams and torpedoes on shuttlecraft and stations, as `universe-guide.md` section 3 divides them | Beams on 3 shuttlecraft and 4 stations; no shields, no torpedoes |
 | Crew, civilians, spacesuits, equipment | Being raised |
@@ -25,6 +25,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Shuttlecraft cockpits that hold up in first person, with working controls | Missing; cabins are simple |
 | Bridge, medical bay, engine room | At the new standard on the Common Resolve; the other 12 ships are to follow |
 | Briefing room, security room | Ready on the Common Resolve; missing on the other 12 ships |
+| Officer's quarters, crew quarters | Ready on the Common Resolve; missing on the other 12 ships |
 | The other rooms, hallways and lifts (`interior-standard.md`) | Planned |
 | Walkable space stations, eleven rooms each (`interior-standard.md`) | Planned, *Open Door* first. Stations have bays on the outside today, not yet measured against the cargo bay rule |
 | Airlocks and handholds on the outside of stations | On *Quiet Address* (airlocks only) and *Returning Place*; missing on the other 11 |

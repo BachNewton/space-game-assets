@@ -430,13 +430,14 @@ shoulder bone, room at the elbow, folds where a body bends, and no shine on wool
   like a grown one in every clip. Whether a people shows such a thing openly is in `body` of its catalog entry.
 - **What hangs loose can move by physics in the game:** long hair, a tail or bun's loose ends, open coats, skirts, scarves, capes, sleeves that hang, earrings, tools on a belt, straps of a suit. Fitted clothes and cropped
   hair don't need it. Two things prepare it, both plain glTF:
-  - **Hair and things that dangle** hang on chains of bones `Sway_<what>_<nn>`, from the root outward, with `stiffness`, `drag`, `weight` and `radius_m` in their `extras`. Engines have ready parts for such chains, and they cost little.
-  - **Loose cloth** has its looseness in the vertex colors `COLOR_1`, red: 0 follows the body, 1 is free, and `extras` say how many meters that is, and how the fabric bends and stretches. The head, neck, trunk, arms and legs have
-    capsules for it to lie on (`extras.sway_body`).
+  - **Hair and things that dangle** hang on chains of bones `Sway_<what>_<nn>`, from the root outward. Each bone's `extras` hold `stiffness`, `gravityPower`, `gravityDir`, `dragForce` and `hitRadius`, with the names and
+    meanings of `VRMC_springBone` 1.0, for which engines have ready parts. `extras.sway_body` on the hips lists the capsules that such a chain rests on: `bone`, `from`, `to` and `radius`.
+  - **Loose cloth**, such as a wide sweater or an open cardigan, is `loose` in the person's `cut`: how far its hem may move away from the clip, in meters. The mesh gets a second set of texture coordinates, `TEXCOORD_1`, whose
+    first number says how loose a point is, from 0 (follows the body) to 1, and `extras.cloth` with `max_m` (how far 1 is) and `inward_m` (how far a point may sink toward the body). It needs no capsules.
   - **Without physics everything still looks right:** the folds and clips that are in the file play as they are. Physics is an addition for people nearby, and crowds do without.
   - **In a clip the cloth stays close to its fold shapes.** Looseness is small where a fold shape works (a few centimeters), and large only at hems and ends.
   - **Without weight** hair and cloth drift, slowly and in every direction. It is the first thing by which one sees that the gravity has failed.
-- **Order.** `tools/retarget.py` rewrites the clips and drops those weights, so always run `tools/folds.py <person.glb>` after it.
+- **Order.** `tools/retarget.py` rewrites the clips and drops those weights, so always run `tools/folds.py <person.glb>` after it, and then `tools/sway.py <person.glb>` (with `loose=` as in the `cut`) for whoever has something loose.
 
 ## 11. Damage, derelicts, beacons and satellites
 
@@ -472,7 +473,7 @@ Per culture, made by you:
 - **Derelict**: `space/derelict.glb`, an older or smaller ship of yours, long abandoned, with one way in (`Entry_01`).
 - **Beacon**: `space/beacon.glb`, 6 to 20 m, with an `Idle` clip and `Interact_01`.
 - **Satellites**: `space/satellite_a.glb` and `satellite_b.glb`, 3 to 25 m, with different jobs.
-Renders: `31_damaged, 32_wreck, 33_derelict, 34_beacon, 35_satellites .png`.
+Renders: `31_damaged, 31_damaged_heavily, 32_wreck, 33_derelict, 34_beacon, 35_satellites .png`.
 
 ## 12. What Kyle has already turned down, and picture standards
 

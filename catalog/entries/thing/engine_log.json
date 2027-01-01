@@ -23,8 +23,7 @@
      "fact": "first_night_log",
      "is": "short"
     },
-    "shows": "The night of full power, in one line.",
-    "reads": "Tripped. Running again."
+    "shows": "The night of full power, in one line."
    },
    {
     "when": {
@@ -38,10 +37,10 @@
      "fact": "missed_trip",
      "is": "told_by_ruiz"
     },
-    "shows": "Small trips, night after night, mostly in the same handwriting. Twelve days ago there is an entry squeezed in between two lines, in another one."
+    "shows": "Small trips, night after night, mostly in the same handwriting. On one night in dock there is an entry squeezed in between two lines, in another one."
    },
    {
-    "shows": "Small trips, night after night, mostly in the same handwriting. Twelve days ago there is nothing at all."
+    "shows": "Small trips, night after night, mostly in the same handwriting. On one night in dock there is nothing at all."
    }
   ],
   "uses": [

@@ -29,6 +29,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import build_counsel as counsel                  # the counselor's room beside the bay is part of this model. It is built first, in a scene of its own
 for name_ in [n_ for n_, m_ in sys.modules.items() if m_ is not counsel and n_ != "__main__" and os.path.dirname(os.path.abspath(getattr(m_, "__file__", None) or "-")) in (HERE, os.path.abspath(os.path.join(HERE, "..", "tools")))]:
     del sys.modules[name_]                       # the tools start afresh, without the materials of that scene
+import clay_bed
+import lamp_priority
 import materials
 import duty_kit
 import room_lamps
@@ -613,6 +615,7 @@ def export(top, path):
         ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True,
                               export_animations=bool(CLIPS), export_animation_mode="NLA_TRACKS", export_lights=True, export_extras=True)
+    lamp_priority.rank(path)
     for name in CLIPS:
         for ob, prop, keys in CLIPS[name]:
             for tr in ob.animation_data.nla_tracks:
@@ -1122,14 +1125,6 @@ def plant(bm, heart, broad, rng, k=1.0, lean=None):
         loft(bm, rows, LEAF, closed=False, cap=False)
 
 
-def pebbles(bm, spots, rng, size=.012):
-    """Fired clay pebbles, as plants on a ship are grown in."""
-    for x, y, z in spots:
-        r = size * rng.uniform(.7, 1.25)
-        m = T3(x, y, z) @ Matrix.Rotation(rng.uniform(0, 6.28), 4, "Z") @ Matrix.Rotation(rng.uniform(-.5, .5), 4, "X") @ Matrix.Diagonal((r * rng.uniform(.85, 1.3), r, r * rng.uniform(.65, .95), 1))
-        paint(bmesh.ops.create_uvsphere(bm, u_segments=7, v_segments=4, radius=1, matrix=m), SOIL)
-
-
 # ================================================================ the room and where it lies
 SHIP_AT = Vector((9.7, -72.15, -1.0))            # port side of the main street, on the upper deck
 A, B = 8.0, 6.5                                  # half width and half length
@@ -1149,7 +1144,9 @@ SKYLIT = extra("Daylight panel", (.55, .74, .95), glow=1.25)
 SOFT = extra("Soft cover", (.20, .30, .36), 0, .5)
 CLEAN = extra("Clean floor", (.34, .35, .35), 0, .5)
 INLAY = extra("Blue deck", (.030, .080, .16), 0, .8)
-SOIL = extra("Clay pebbles", (.20, .095, .055), 0, .9)
+SOIL = extra("Bed of pebbles", (.215, .108, .064), 0, .93)
+CLAY = extra("Fired clay", (.235, .118, .070), 0, .93)
+WET = extra("Wet clay", (.072, .034, .021), 0, .34)
 CLEAR = extra("Clear glass", (.70, .80, .84), 0, .05, alpha=.16)
 CEIL = extra("Ceiling panels", (.56, .57, .58), 0, .62)
 TINT = extra("Tinted glass", (.012, .018, .026), 0, .07)
@@ -1161,10 +1158,9 @@ for k_, set_, color_, rough_, metal_, relief_ in (    # what each surface is mad
         (CLOTH, "cloth", (.040, .070, .135), .85, 0, 1), (EDGE, "composite", (.013, .022, .040), .40, 0, 1), (RED, "painted", (.32, .024, .016), .40, 0, 1), (LEAF, "leaf", (.050, .17, .040), .46, 0, 1),
         (DECK, "deck", (.16, .175, .195), .84, 0, 1), (INLAY, "deck", (.030, .075, .150), .84, 0, 1), (CLEAN, "composite", (.40, .405, .40), .42, 0, .5),
         (LINEN, "cloth", (.66, .645, .60), .88, 0, .55), (BLANKET, "cloth", (.105, .235, .275), .90, 0, 1), (SOFT, "composite", (.17, .27, .33), .50, 0, .8),
-        (SOIL, "cast", (.21, .100, .058), .95, 0, 2), (CEIL, "ceiling", (.34, .365, .39), .62, 0, 1)):
+        (SOIL, "pebbles", (.215, .108, .064), .93, 0, 1), (CLAY, "cast", (.235, .118, .070), .93, 0, 1), (WET, "cast", (.072, .034, .021), .34, 0, 1), (CEIL, "ceiling", (.34, .365, .39), .62, 0, 1)):
     materials.dress(MATS[k_], set_, color_, rough_, metal_, relief_)
 MATS[LINEN]["tile_m"] = .10                      # sheets are woven finer than seats
-MATS[SOIL]["tile_m"] = .15
 
 KEYS = (0, .24, .32, .60, .80, 1.0)              # the wall runs on below the floor, so that the doorway cuts it cleanly
 INSET, HEIGHT = (0, 0, 0, .05, .30, 1.1), (-.10, .96, 1.10, 2.15, 2.85, 3.10)
@@ -1651,22 +1647,8 @@ at = on_wall(1.45, near(8 * math.copysign(1, x), y), W_, H_, .004)
 foot = Vector(at(1.885, .3555, .115))
 revolve(b, [(.0445, .004), (.0480, .004), (.0480, .012), (.0445, .012)], BRONZE, T3(*foot), 36)
 finish(b, "FlowerRing")
-b = bmesh.new()
-revolve(b, [(0, .001), (.040, .001), (.043, .005), (.043, .185), (.041, .190)], CLEAR, Matrix(), 36, closed=False)
-revolve(b, [(.0435, .186), (.0455, .188), (.0455, .200), (.043, .203), (.010, .204), (.009, .212), (0, .213)], BRONZE, Matrix(), 36, closed=False)
-stem = [Vector(q) for q in smooth([Vector(q) for q in ((.004, .002, .006), (-.004, 0, .060), (-.002, .002, .105), (.006, .002, .135))], 5)]
-sweep(b, stem, .0016, LEAF, 8)
-for a, z, l in ((.6, .050, .045), (2.9, .074, .038), (4.9, .030, .034)):           # three leaves, and a bloom that has begun to drop its petals
-    out, side = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
-    loft(b, [[Vector((-.002, .001, z)) + out * (l * t * .8) + Z * (l * (.9 * t - .7 * t * t)) + side * (s * .24 * l * math.sin(math.pi * min(.97, t * .93 + .05))) for s in (-1, 0, 1)] for t in np.linspace(0, 1, 9)], LEAF, closed=False, cap=False)
-for k in range(8):
-    if k == 2:
-        continue
-    a = k * math.tau / 8
-    out, side = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
-    loft(b, [[stem[-1] + out * (.003 + .021 * t) + Z * (.010 * t - .008 * t * t) + side * (s * .0075 * math.sin(math.pi * (.12 + .80 * t)) ** .7) + Z * (.0015 * abs(s)) for s in (-1, 0, 1)] for t in np.linspace(0, 1, 8)], RED, closed=False, cap=False)
-revolve(b, [(.0055, -.002), (.0062, .002), (.004, .0052), (0, .006)], BRONZE, T3(*stem[-1]), 18, closed=False)
-finish(b, "Plant_daisy_01", recalc=False, loc=foot)
+for name_, shape in (("Glass_daisy_01", "glass_daisy"), ("Plant_daisy_01", "daisy_cut_fresh")):
+    pivot(name_, foot, rot=(0, 0, math.radians(-75)))["plant"] = shape          # both share the middle of the glass's foot. tools/plant_in.py puts them in
 CHAIRS = [(s * 6.75, y, s) for s, y in ((1, -2.83), (1, -.42), (1, 2.02), (1, 4.45), (-1, 2.2), (-1, .02))]
 
 
@@ -2313,26 +2295,27 @@ for x in (-1.68, -.76, .16, 1.08):               # joints between its panels, an
 plate(bm, flat_at(front(-.30) @ T3(-.26, -.16)), .52, .34, PALE)
 vent(bm, flat_at(front(-2.14) @ T3(-.20, -.20)), .40, .13, 6)
 vent(bm, flat_at(front(1.54) @ T3(-.20, -.20)), .40, .13, 6)
-loft(bm, [[Vector((x, y, .800)) for y in (-B + .02, -B + .45)] for x in (-2.59, 1.99)], SOIL, closed=False, cap=False)
 finish(bm, "GardenLedge", recalc=False)
-rng = np.random.default_rng(12)                  # pebbles and plants are made once and set out many times
+rng = np.random.default_rng(12)
+GROWN = [(0, -2.28), (1, 1.55), (2, -1.78), (2, -2.02), (1, -1.42), (0, -1.12), (2, -.84), (0, -.44), (1, -.12), (2, .20), (0, .46), (1, .80), (2, 1.14), (0, 1.80)]          # kind, and where along the ledge
+GROWN = [(k, x, .25 + .012 * math.sin(x * 7)) for k, x in GROWN]
+LEVEL = Vector((-2.59, -B + .02, .836))
+hollows = [(x - LEVEL.x, y - .02) for _, x, y in GROWN]
 b = bmesh.new()
-spots_, grid = [], .0312
-for i in range(12):
-    for j in range(14):
-        spots_.append(((i + .5 * (j % 2)) * grid * 1.08 - .19 + rng.uniform(-.005, .005), j * grid - .205 + rng.uniform(-.005, .005), rng.uniform(-.004, .005)))
-pebbles(b, [q for q in spots_ if rng.uniform() < .92], rng, .0180)
-patch = finish(b, "GardenLedge_Pebbles_01", loc=(-2.38, -B + .235, .806))
-for k in range(1, 12):
-    instance(patch, f"GardenLedge_Pebbles_{k + 1:02d}", (-2.38 + k * .379, -B + .235, .806), (0, 0, math.pi * (k % 2)))
-kinds, KIND, NUMBER = [], ("aspidistra", "lily", "aspidistra"), dict(aspidistra=2, lily=1)
-for k, (broad, seed) in enumerate(((False, 3), (True, 4), (False, 9))):
-    b = bmesh.new()
-    plant(b, Vector((0, 0, 0)), broad, np.random.default_rng(seed), (.82, 1.0, .66)[k])
-    kinds.append(finish(b, f"Plant_{KIND[k]}_{(1, 1, 2)[k]:02d}", recalc=False, sharp=62, loc=((-2.28, 1.55, -1.78)[k], -B + .27, .806)))
-for k, x in ((2, -2.02), (1, -1.42), (0, -1.12), (2, -.84), (0, -.44), (1, -.12), (2, .20), (0, .46), (1, .80), (2, 1.14), (0, 1.80)):
-    NUMBER[KIND[k]] += 1
-    ob = instance(kinds[k], f"Plant_{KIND[k]}_{NUMBER[KIND[k]]:02d}", (x, -B + .25 + .06 * math.sin(x * 7), .806), (0, 0, x * 2.1))
+print("STONES", clay_bed.bed(b, Matrix.Translation(LEVEL), 4.58, .43, hollows, SOIL, CLAY, WET, 3))
+finish(b, "GardenLedge_Pebbles", recalc=False, sharp=70)
+KIND, NUMBER, kinds = ("aspidistra", "lily", "aspidistra"), {}, {}
+SHAPE = "aspidistra_b_fresh", "lily_b_fresh", "aspidistra_small_fresh"          # of plants/, for tools/plant_in.py
+for (k, x, y), at_ in zip(GROWN, hollows):        # each kind of plant is made once and set out many times
+    NUMBER[KIND[k]] = NUMBER.get(KIND[k], 0) + 1
+    name_, loc = f"Plant_{KIND[k]}_{NUMBER[KIND[k]]:02d}", (x, y - B, LEVEL.z + clay_bed.height(*at_, hollows))
+    if k in kinds:
+        ob = instance(kinds[k], name_, loc)
+    else:
+        b = bmesh.new()
+        plant(b, Vector((0, 0, 0)), k == 1, np.random.default_rng((3, 4, 9)[k]), (.82, 1.0, .66)[k])
+        ob = kinds[k] = finish(b, name_, recalc=False, sharp=62, loc=loc)
+    ob["plant"], ob.rotation_euler = SHAPE[k], (0, 0, math.pi + .25 * math.sin(x * 9))          # they look into the room
 
 
 def standing(s_, out=0.0):

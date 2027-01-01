@@ -1,0 +1,90 @@
+{
+ "id": "after_koskinen",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The day after",
+ "short": "Ilse Koskinen, after that night.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "with": [
+   "crew_night_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Room_Medical"
+    },
+    {
+     "fact": "koskinen_ear_hurt",
+     "is": true
+    },
+    {
+     "not": {
+      "fact": "bond_evenings",
+      "at_least": 1
+     }
+    },
+    {
+     "not": {
+      "did": "nights_under_way",
+      "to": "human_ship",
+      "at_least": 2
+     }
+    }
+   ]
+  },
+  "because": "She was hurt on the watch that she led that night. The whole engine room knows.",
+  "again": false,
+  "first": "an_hour",
+  "nodes": {
+   "an_hour": {
+    "who": "crew_night_engineer",
+    "line": "An hour they've looked into it. They can't see anything wrong. I can't hear anything wrong, either.",
+    "intent": "She tries it out on the player before she says it to Anton.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I put you there.”",
+      "next": "i_said_yes"
+     },
+     {
+      "text": "“Do you need anything?”",
+      "next": "my_bag"
+     }
+    ]
+   },
+   "i_said_yes": {
+    "who": "crew_night_engineer",
+    "line": "You did. And I went and stood too close. Sit down. No, on the other side.",
+    "intent": "She won't have it that somebody takes it from her.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "my_bag": {
+    "who": "crew_night_engineer",
+    "line": "My bag. It's at the window, on the long walk. There are needles in it.",
+    "intent": "She could have asked Anton.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "id": "casting_on_third",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "What she wants",
+ "short": "The third evening at the window.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Each evening she says a little more of herself: first what one does with the hands, then what she does in her head, at last what she wants."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_02",
+  "with": [
+   "crew_night_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_night_engineer",
+    "look": "down"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_night_engineer"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "fact": "bond_evenings",
+     "at_least": 2
+    },
+    {
+     "not": {
+      "fact": "bond_evenings",
+      "at_least": 3
+     }
+    },
+    {
+     "did": "hours_with",
+     "to": "crew_night_engineer",
+     "at_least": 1,
+     "days_since": 0.5
+    },
+    {
+     "watch": [
+      "evening"
+     ]
+    }
+   ]
+  },
+  "because": "The player sat with her on another day. She has kept their needles since, and nobody else knows about it but Anton.",
+  "again": true,
+  "first": "last_row",
+  "nodes": {
+   "last_row": {
+    "who": "crew_night_engineer",
+    "line": "Last row. Sit.",
+    "intent": "She has waited for it, and says so with two words.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "face": "glad"
+     }
+    ],
+    "answers": [
+     {
+      "text": "(Sit down.)",
+      "means": "Two hours at the window",
+      "does": [
+       {
+        "pass_hours": 2,
+        "with": "crew_night_engineer"
+       },
+       {
+        "add": "bond_evenings",
+        "by": 1
+       },
+       {
+        "trust": "crew_night_engineer",
+        "by": 10
+       }
+      ],
+      "next": "cast_off",
+      "note": "The last row, with Ilse."
+     },
+     {
+      "text": "“Another evening.”"
+     }
+    ]
+   },
+   "cast_off": {
+    "who": "crew_night_engineer",
+    "line": "Over, and over, and pull it through. That's all. Now it doesn't come undone any more.",
+    "intent": "She is as careful with it as with an engine.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "dropped_stitch",
+       "is": "left_it"
+      },
+      "next": "hole"
+     }
+    ],
+    "next": "even"
+   },
+   "hole": {
+    "who": "crew_night_engineer",
+    "line": "There's your hole. I can put my finger through it.",
+    "intent": "She does it, and is content with it.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "face": "glad"
+     }
+    ],
+    "next": "i_want"
+   },
+   "even": {
+    "who": "crew_night_engineer",
+    "line": "One can't see where you went back. I can. Here.",
+    "intent": "She shows the place, and lets it go.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "next": "i_want"
+   },
+   "i_want": {
+    "who": "crew_night_engineer",
+    "line": "I want something.",
+    "intent": "In thirty years aboard she hasn't begun a sentence like that.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "koskinen_ear_hurt",
+       "is": true
+      },
+      "next": "want_ear"
+     },
+     {
+      "when": {
+       "all": [
+        {
+         "any": [
+          {
+           "fact": "night_watch_leader",
+           "is": "koskinen"
+          },
+          {
+           "fact": "night_watch_leader",
+           "is": "none"
+          }
+         ]
+        },
+        {
+         "not": {
+          "fact": "koskinen_ear_hurt",
+          "is": true
+         }
+        }
+       ]
+      },
+      "next": "want_mornings"
+     }
+    ],
+    "next": "want_days"
+   },
+   "want_ear": {
+    "who": "crew_night_engineer",
+    "line": "There's a thing that they can put in. I said no. Tomorrow I'll go and say yes. I don't want to go there alone, and I don't want to tell Anton before.",
+    "intent": "She has it all worked out but for this.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "on": "I don't want to go",
+      "mark": "i_don_t_want_to",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I'll come with you.”",
+      "means": "Go with her in the morning",
+      "does": [
+       {
+        "set": "what_ilse_wants",
+        "to": "done"
+       }
+      ],
+      "next": "mm",
+      "note": "Going to the medical bay with Ilse in the morning."
+     },
+     {
+      "text": "“Tell Anton first.”",
+      "means": "Say what you think",
+      "does": [
+       {
+        "set": "what_ilse_wants",
+        "to": "later"
+       }
+      ],
+      "next": "anton_first",
+      "note": "Told Ilse to tell Anton first."
+     }
+    ]
+   },
+   "want_mornings": {
+    "who": "crew_night_engineer",
+    "line": "I want the mornings. From the next list on. I've written it down. You only have to sign.",
+    "intent": "She holds out a piece of paper. It is the first request that she has ever written.",
+    "performance": [
+     {
+      "look": "player"
+     },
+     {
+      "on": "I've written",
+      "mark": "i_ve_written",
+      "gesture": "Idle"
+     }
+    ],
+    "answers": [
+     {
+      "text": "(Sign it.)",
+      "means": "Somebody else will have to take the nights",
+      "does": [
+       {
+        "set": "what_ilse_wants",
+        "to": "done"
+       }
+      ],
+      "next": "mm",
+      "note": "Signed for Ilse's mornings."
+     },
+     {
+      "text": "“I have to find somebody for the nights first.”",
+      "means": "Don't promise what you can't keep yet",
+      "does": [
+       {
+        "set": "what_ilse_wants",
+        "to": "later"
+       }
+      ],
+      "next": "i_know",
+      "note": "Ilse told me what she wants. I haven't promised it yet."
+     }
+    ]
+   },
+   "want_days": {
+    "who": "crew_night_engineer",
+    "line": "At the next harbor I want two weeks ashore. With Anton. In the mornings we'd do nothing at all.",
+    "intent": "She says with Anton as if it were a place.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "With",
+      "mark": "with",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“You'll have them.”",
+      "means": "Promise it",
+      "does": [
+       {
+        "set": "what_ilse_wants",
+        "to": "done"
+       }
+      ],
+      "next": "mm",
+      "note": "Promised Ilse two weeks ashore with Anton."
+     },
+     {
+      "text": "“I can't promise that yet.”",
+      "means": "Don't promise what you can't keep yet",
+      "does": [
+       {
+        "set": "what_ilse_wants",
+        "to": "later"
+       }
+      ],
+      "next": "i_know",
+      "note": "Ilse told me what she wants. I haven't promised it yet."
+     }
+    ]
+   },
+   "mm": {
+    "who": "crew_night_engineer",
+    "line": "Good.",
+    "intent": "She picks up the needles again, and has forgotten to count.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     },
+     {
+      "face": "glad"
+     }
+    ]
+   },
+   "i_know": {
+    "who": "crew_night_engineer",
+    "line": "No. But now you know that I want it.",
+    "intent": "It was harder to say than to hear no.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "anton_first": {
+    "who": "crew_night_engineer",
+    "line": "He'll put on a clean shirt for it.",
+    "intent": "She is already thinking of how she'll say it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

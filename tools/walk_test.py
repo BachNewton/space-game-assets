@@ -184,6 +184,11 @@ closed = Soup()
 for o in everything:
     if seen(o):
         closed.add(o)
+hull = load(find(stem + ".glb")) if find(stem + ".glb") else []
+bpy.context.view_layer.update()
+for o in hull:                                   # what the ship itself closes: the bays' doors, the airlocks' outer doors, its skin. What stands in for a room doesn't count
+    if seen(o) and not under(o, lambda n: n.startswith("View_")):
+        closed.add(o)
 closed.done()
 pose(everything, "_Open")
 bpy.context.view_layer.update()
@@ -408,7 +413,6 @@ def through(q, soup, far):
 long_ways = [q for q in PLAN.get("ports", []) if "gangway" in q]
 if long_ways:
     try:
-        hull = load(find(stem + ".glb"))
         for end in (False, True):
             for q in long_ways:
                 pose(hull, q["id"] + "_Extend", end)

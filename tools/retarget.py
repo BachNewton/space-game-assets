@@ -925,7 +925,7 @@ class Body(mv.Mover):
         z = fill(h, ankle[:, 2])
         z = np.where(on, h, np.maximum(z, h + clear * self.r.size))
         half = -(self.offsets(t, slerp(D[:-1], D[1:], np.full(n - 1, .5)), slerp(Dt[:-1], Dt[1:], np.full(n - 1, .5)))[..., 2].min(1) + (z[1:] + z[:-1]) / 2)
-        half = np.maximum(half, 0)                                            # nor may it sink between two frames
+        half = np.maximum(half - .0050 * self.r.size, 0)                      # nor may it sink between two frames, more than a sole gives
         z = z + np.maximum(np.r_[half, 0], np.r_[0, half])
         ankle[:, 2] = z
         cut = slice(F - 1, 2 * F - 1) if loop else slice(None)
@@ -982,7 +982,7 @@ class Body(mv.Mover):
             z = f["ankle"][:, 2]
             f["ankle"][:, 2] = z.min() + lift * (z - z.min())
             f["yaw"] = f["yaw"] - np.median(f["yaw"][f["planted"]]) + SIDE[t] * .7 * (c["toe_out"] + s["toe_out"] - 6)
-            self.plant(t, f, True, speed, up=.003 if name.startswith("Jog") else 0)
+            self.plant(t, f, True, speed)
         hips = vec(side * c["sway"] * s["sway"], mid[:, 1], up * bob * c["bounce"] * s["bounce"] + mid[:-1, 2].mean())
         p.root = hips + act(p.Q["hips"], self.hip_off)
 
@@ -1401,6 +1401,10 @@ class Body(mv.Mover):
             for t in "LR":
                 shoe = np.where(r.weight(f"foot_{t}", f"toes_{t}", f"shin_{t}") > .9)[0][::3]
                 heel[t] -= p.heights(shoe)[0].min() + .004 * r.size
+        legs()
+        firm = np.where((r.weight("head", "neck", *[n for n in r.names if n.startswith(("forearm", "hand", *DIGITS))]) < .1) & ~r.hem())[0][::3]
+        low = max(-.007 * r.size - p.heights(firm)[0].min(), 0)               # a broad back sinks in no deeper than a narrow one
+        p.root[:, 2] += low
         legs()
         skull = np.where(r.weight("head") > .6)[0][::5]
         for _ in range(40):                                                   # the head comes to rest in the pillow, whatever hangs from it

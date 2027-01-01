@@ -187,3 +187,96 @@ def florets(k, q, seed):
     far = np.hypot(x, y)
     px = k["disc"] * 2 * .0031
     return less(C), less(np.clip((1.0 - far) * w / 2 / 1.2 + .5, 0, 1)), less(H * .00030 + 0 * px), less(.62 + .10 * (1 - H)), less(.45 + .55 * step(.0, .6, H)), dict(k, wide=.5, size=.0128 * 2)
+
+
+def pinna(k, q, seed):
+    """A side feather of a fern frond: pairs of blunt leaflets along a rib, each with small teeth and a vein of its own; its tip runs out into teeth."""
+    w, h, un, vn = grid()
+    x, y = (un - .5) * k["wide"], (vn - .012) / .976                   # in lengths of the feather
+    n, half = k["leaflets"], k["wide"] / 2 * .97
+    s, side = np.abs(x), (x > 0).astype(np.float32)
+    lift = .42 * s * (1 + 2.2 * s)                                     # leaflets point forward
+    a = y - lift + .35 * side / n
+    i = np.floor(a * n)
+    rnd = np.random.default_rng(seed).random((2, 64)).astype(np.float32)[side.astype(int), np.clip(i, 0, 63).astype(int)]
+    c = (a * n - i - .5) * 2
+    mid = np.clip((i + .5) / n, 0, 1)
+    L = half * (1 - mid ** 1.7) ** .85 * (.94 + .10 * rnd) * step(-.02, .10, mid + .07)
+    t = s / np.maximum(L, 1e-4)
+    teeth = .07 * np.abs(np.sin(t * 9.4 + c * 1.5)) * step(.2, .5, t)
+    wide = (.93 - .16 * t) * np.sqrt(np.clip(1 - np.clip((t - .55) / .45, 0, 1) ** 2.2, 0, 1)) - teeth
+    edge = (wide - np.abs(c)) / n / 2
+    web = .006 + .010 * (1 - y)                                        # they are joined along the rib
+    edge = np.maximum(np.where(t < 1, edge, -.01), web - s)
+    edge = np.where((y > 0) & (y < .995) & (i >= 0), edge, np.where((y > 0) & (y < .97), web - s, -.01))
+    alpha = np.clip(edge * h / 1.2 + .5, 0, 1)
+    big, small, grain = fbm(un, vn, 2, 4, 3, seed + 1), fbm(un, vn, 12, 24, 3, seed + 2), fbm(un, vn, 60, 120, 2, seed + 3)
+    vein = np.exp(-(c / .10) ** 2) * (t < .9)
+    fork = np.exp(-(((np.abs(c) * 1.1 - t * 3.2) % .62 - .31) / .06) ** 2) * (t < 1) * step(.05, .2, np.abs(c))
+    rib = np.exp(-(s / .0065) ** 2)
+    dome = np.sqrt(np.clip(1 - np.clip(np.abs(c), 0, 1) ** 2, 0, 1))
+    H = k["relief"] * (1.3 * dome - .55 * vein - .25 * fork + 1.2 * rib + .10 * small)
+    col = np.array(k["young_color"]) if q.get("young") else np.array(k["leaf_color"])
+    C = np.broadcast_to(np.float32(col), (h, w, 3)) * (1 + .22 * (rnd - .5) + .14 * big + .08 * small + .05 * grain + .10 * (dome - .6))[..., None]
+    C = mix(C, k["young_color"], k["pale"] * np.clip(.7 * vein + .35 * fork, 0, 1))
+    C = mix(C, k["stalk_color"], np.clip(rib * 1.2, 0, 1))
+    R = k["rough"] + .06 * small
+    if q.get("old"):                                                   # single leaflets yellow, and brown from their ends
+        m = np.clip(step(.25, .85, .3 * rnd + .55 * big + .30 * t + .25) + .8 * q["old"] - .55, 0, 1)
+        C = mix(C, np.float32((.25, .20, .045)) * (1 + .3 * small)[..., None], m)
+        C = mix(C, np.float32(k["dry_color"]) * (1 + .3 * grain)[..., None], step(.45, 1.0, t * (.5 + rnd) + .3 * small) * m)
+    if q.get("dead"):
+        C, R = np.float32(k["dry_color"]) * (1 + .40 * big + .35 * small + .3 * (rnd - .5) - .35 * vein - .25 * rib)[..., None], R * 0 + .84
+        alpha = alpha * step(-.55, -.45, small - .9 * (rnd > .90))
+    C = C * (1 - .30 * step(.010, 0, edge))[..., None]
+    return less(C), less(alpha), less(H), less(np.clip(R, .2, 1)), less(1 - .35 * step(.25, 0, t) - .2 * vein), k
+
+
+def compound(k, q, seed):
+    """One leaf of many leaflets, all in one picture: pairs along a rib, large and small ones in turn, and one at the end."""
+    life = {n: q[n] for n in ("tip", "spots", "yellow", "dead") if n in q}
+    c0, a0, h0, r0, o0, _ = b.blade(k, dict(age=q.get("age", .5), **life), seed + 1)
+    rng = np.random.default_rng(seed)
+    hh, ww = b.H, b.W
+    y, x = np.mgrid[0:hh, 0:ww].astype(np.float32)
+    X, Y = (x + .5) / hh, 1 - (y + .5) / hh
+    C, A, Hh, R, O = np.zeros((hh, ww, 3), np.float32), np.zeros((hh, ww), np.float32), np.zeros((hh, ww), np.float32), np.full((hh, ww), .6, np.float32), np.ones((hh, ww), np.float32)
+    parts = [(.975, 0, .40, 0)]                                        # where its tip or foot is, side, length, angle
+    for v, L, a in ((.59, .285, 50), (.37, .285, 64), (.17, .25, 72), (.48, .11, 74), (.27, .10, 80)):
+        parts += [(v + .012 * rng.normal(), s, L * rng.uniform(.9, 1.08), a + 5 * rng.normal()) for s in (-1, 1)]
+
+    def line(x0, y0, x1, y1, w):
+        t = np.clip(((X - x0) * (x1 - x0) + (Y - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)
+        on = np.hypot(X - x0 - t * (x1 - x0), Y - y0 - t * (y1 - y0)) < w
+        C[on], A[on], Hh[on] = np.float32(k["dry_color"] if q.get("dead") else k["stalk_color"]), 1, .0004
+    for v, s, L, a in parts[::-1]:
+        a = np.radians(s * a)
+        x0, y0 = .25, (v if s else v - L)
+        if s:
+            line(x0, y0, x0 + .025 * np.sin(a), y0 + .025 * np.cos(a), .0045)
+            x0, y0 = x0 + .018 * np.sin(a), y0 + .018 * np.cos(a)
+        px, py = X - x0, Y - y0
+        t, c = (px * np.sin(a) + py * np.cos(a)) / L, (px * np.cos(a) - py * np.sin(a)) / L
+        at = [(1 - t) * hh - .5, (c / k["wide"] + .5) * ww - .5]
+        inside = (t > 0) & (t < 1) & (np.abs(c / k["wide"]) < .5)
+        m = np.where(inside, map_coordinates(a0, at, order=1, mode="constant"), 0)
+        under = gaussian_filter(m, 6)
+        C, O = C * (1 - .35 * under * (1 - m))[..., None], O * (1 - .3 * under * (1 - m))
+        pick = lambda z: map_coordinates(z, at, order=1, mode="nearest")     # noqa: E731
+        C = C * (1 - m[..., None]) + np.dstack([pick(c0[..., j]) for j in range(3)]) * rng.uniform(.86, 1.1) * m[..., None]
+        Hh, R, O, A = Hh * (1 - m) + (pick(gaussian_filter(h0, 3)) * .8 + .0003) * m, R * (1 - m) + pick(r0) * m, O * (1 - m) + pick(o0) * m, np.maximum(A, m)
+    line(.25, .0, .25, .62, .0060)
+    return C, A, Hh, R, O, dict(k, size=k["leaf"], wide=.5)
+
+
+def fruit(k, q, seed):
+    """Four skins side by side, from unripe to ripe: each goes round a fruit, its stalk end up."""
+    w, h, un, vn = grid()
+    i = np.clip((un * 4).astype(int), 0, 3)
+    big, small = fbm(un, vn, 8, 4, 3, seed), fbm(un, vn, 40, 40, 3, seed + 1)
+    skins = np.float32(k["skins"])
+    C = skins[i] * (1 + .10 * big + .05 * small)[..., None]
+    nxt = skins[np.minimum(i + 1, 3)]
+    C = mix(C, nxt, .5 * step(.75, .1, vn + .2 * big) * (i < 3))      # it ripens from below
+    C = mix(C, np.float32(k["stalk_color"]) * .9, .45 * step(.80, 1., vn + .05 * big) * (i < 3))
+    return less(C), np.ones((b.H, b.W), np.float32), less(.00003 * small), less(.24 + .05 * small), np.ones((b.H, b.W), np.float32), dict(k, size=.08, wide=.8)

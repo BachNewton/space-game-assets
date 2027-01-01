@@ -43,3 +43,17 @@ def positions(rect, size, V, U, faces):
     at = at[on]
     y, x = np.meshgrid(t + (np.arange(size[0]) + .5) / size[0] * (b - t), l + (np.arange(size[1]) + .5) / size[1] * (r - l), indexing="ij")
     return np.nan_to_num(LinearNDInterpolator(at, P)(x, y), nan=9.0).astype(np.float32)
+
+
+def beard(xyz, kind="full"):
+    """How thickly a beard grows at places of the plain head, 0 to 1. kind "mustache": the upper lip only. A full one: cheeks below a line from the ear to the corner of the mouth, chin, upper lip and the top of the throat."""
+    x, y, z = np.abs(xyz[..., 0]), xyz[..., 1], xyz[..., 2]
+    step = lambda a, b, v: np.clip((v - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((v - a) / (b - a), 0, 1))
+    if kind == "mustache":
+        low = np.interp(x, (0, .006, .016, .026, .032), (.6762, .6772, .6750, .6690, .6655))
+        high = np.interp(x, (0, .010, .020, .032), (.6868, .6868, .6835, .6720))
+        return step(low - .0012, low + .0012, y) * step(high + .0012, high - .0012, y) * step(.033, .028, x) * step(.060, .070, z)
+    line = np.interp(x, (0, .012, .022, .032, .044, .055, .063, .072), (.6885, .6885, .6865, .677, .674, .686, .706, .732))
+    lips = np.hypot(x / .0265, (y - .6675) / .0118)
+    bare = np.exp(-(x / .020) ** 2 - ((y - .652) / .0035) ** 2) * .5            # thin on both sides under the lower lip
+    return step(.0035, -.0045, y - line) * step(1.0, 1.22, lips) * step(.592, .612, y) * step(.045, .062, z) * step(.0725, .069, x) * (1 - bare)

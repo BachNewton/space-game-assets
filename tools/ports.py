@@ -16,6 +16,7 @@ from clips import kind_of  # noqa: E402
 from interface import ROOT, published  # noqa: E402
 
 PORT = re.compile(r"^Port(Medium|Large)?_\d\d$")
+LAMP = re.compile(r"^Port_\d\d_Light_(Safe|Unsafe)(_Lights)?$")       # a port's pressure lamp, and the shining part of it
 UNSEEN = re.compile("^(Collision|Trigger|BayField)")
 TYPES = {5121: "u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
 
@@ -38,7 +39,7 @@ def check(f):
     j = json.loads(blob[20:20 + size])
     nodes, data = j["nodes"], memoryview(blob)[28 + size:]
     names = [n.get("name", "") for n in nodes]
-    bad = [f"{n}: a port's name is Port_ and two digits" for n in names if n.startswith("Port_") and not PORT.match(n) and not n.endswith("_Mount")]
+    bad = [f"{n}: a port's name is Port_ and two digits" for n in names if n.startswith("Port_") and not PORT.match(n) and not LAMP.match(n) and not n.endswith("_Mount")]
     if kind_of(os.path.join(ROOT, f)) in ("ship", "station", "small craft") and "Port_01" not in names:
         bad.append("it has no Port_01")
     if not any(PORT.match(n) for n in names):

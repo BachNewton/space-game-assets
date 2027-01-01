@@ -93,6 +93,51 @@ def limb(k, size):
     return C, h, .80 + .08 * grain, hollow(h, px, .003, 1.2), px
 
 
+def paper(k, size, column):
+    """Birch bark: thin white layers that peel around the stem, short dark lines across it, and black rough scars where branches were. On limbs brown, before it turns white."""
+    u, v = grid(size, *COLUMNS[column])
+    old = column == "stem"
+    px = ROUND[column] / (size * (COLUMNS[column][1] - COLUMNS[column][0]))
+    tall = round(size * px / ROUND[column])                            # height of the picture in rounds
+    wave = .010 * fbm(u, v, 3, 3 * tall, 3, 401)
+    bv = (v + wave) % 1
+    big, grain, line = fbm(u, v, 3, 4 * tall, 4, 402), fbm(u, v, 90, 90 * tall, 2, 403), fbm(u, bv, 5, 130 * tall, 4, 404, .6)
+    band = fbm(u, bv, 2, 14 * tall, 4, 405, .6)
+    # lines across: each a slit of its own length, thicker in its middle
+    dark = np.zeros_like(u)
+    for n, m, seed, share in ((3, 16, 410, .34), (7, 44, 411, .22), (14, 100, 412, .12)):
+        x, y = u * n, bv * m * tall
+        i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+        r = np.random.default_rng(seed).random((4, m * tall, n)).astype(np.float32)
+        for a in (-1, 0, 1):
+            q = r[:, j % (m * tall), (i + a) % n]
+            c = np.abs(x - (i + a) - .5 - .5 * (q[0] - .5)) / (.18 + .42 * q[1])
+            d = np.abs(y - j - .5 - .35 * (q[2] - .5)) * ROUND[column] * tall / (m * tall) / (.0011 if n < 16 else .0007)
+            dark = np.maximum(dark, step(1.05, .75, d / np.sqrt(np.clip(1 - c ** 2, 1e-3, 1)) * (1 + .25 * grain)) * (c < 1) * (q[3] < share))
+    # layers that came off at a ragged line: below it the younger bark is pink
+    lev = (band * 3.2 + .3 * line)
+    peel = step(0, .05, lev % 1) * step(.42, .05, lev % 1) * step(.1, .4, fbm(u, v, 4, 6 * tall, 3, 406))
+    curl = np.exp(-((lev % 1) / .030) ** 2) * step(.1, .4, fbm(u, v, 4, 6 * tall, 3, 406))
+    C = np.broadcast_to(np.float32(k["ridge"] if old else k["limb"]), u.shape + (3,)) * (1 + .14 * big + .22 * line + .06 * grain)[..., None]
+    if not old:                                                        # white comes through in flakes
+        C = mix(C, np.float32(k["ridge"]) * (.86, .80, .74) * (1 + .2 * line)[..., None], .85 * step(-.05, .25, fbm(u, v, 5, 9 * tall, 5, 407) + .25 * line))
+    C = mix(C, k["under"], (.62 if old else .3) * peel * (1 + .3 * line))
+    C = mix(C, np.float32((.30, .29, .27)), .45 * step(.10, .5, fbm(u, v, 4, 5 * tall, 5, 408)))
+    C = C * (1 - .45 * curl)[..., None]
+    h = k["bark_deep"] / 1000 * (.55 + .10 * line + .30 * (np.floor(lev) % 2) * 0 - .22 * peel + .35 * curl + .10 * dark + .25 * big)
+    R = .62 + .10 * peel + .06 * grain
+    if old:                                                            # rough black scars, wider than high, with a brow over them
+        rough = fbm(u, v, 28, 34 * tall, 5, 409, .65)
+        d, _, w = cells((u + .02 * fbm(u, v, 9, 12 * tall, 3, 420)) % 1, (v + .012 * fbm(u, v, 12, 12 * tall, 3, 421)) % 1, 3, 7 * tall, 422, .9)
+        scar = step(.30, .19, d + .16 * rough + .10 * (w * 7 % 1)) * (w > .66)
+        C = mix(C, np.float32(k["crack"]) * (1 + .9 * rough + .5 * grain)[..., None], scar)
+        h = h + scar * k["bark_deep"] / 1000 * (.5 + 1.2 * rough)
+        R = R * (1 - scar) + .88 * scar
+        dark = dark * (1 - scar)
+    C = mix(C, np.float32((.085, .060, .046) if old else (.42, .33, .25)), (.90 if old else .6) * dark)
+    return C, h, R + .15 * dark, hollow(h, px, .003, 1.2), px
+
+
 def turn(k, size, old, young):
     """Old bark that gives way to young bark, in patches that begin at the furrows."""
     u, v = grid(size, *COLUMNS["turn"])
@@ -171,7 +216,7 @@ def moss(w, h):
 
 def sheet(kind, size=2048):
     k = kinds.KINDS[kind]
-    old, young = stem(k, size), limb(k, size)
+    old, young = (paper(k, size, "stem"), paper(k, size, "limb")) if k.get("paper") else (stem(k, size), limb(k, size))
     parts = [old, turn(k, size, old, young), young, twig(k, size)]
     n = round(size * (COLUMNS["cut"][1] - COLUMNS["cut"][0]))
     cuts = [cut(k, n, i / (CUTS - 1), 70 + i) for i in range(CUTS)]

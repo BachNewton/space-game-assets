@@ -1,0 +1,69 @@
+{
+ "id": "casting_on_morning",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "You came",
+ "short": "Ilse Koskinen in the medical bay.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The doctor's voice isn't heard. What one sees: the player stands on her left and nods for her."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "with": [
+   "crew_night_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Room_Medical"
+    },
+    {
+     "fact": "koskinen_ear_hurt",
+     "is": true
+    },
+    {
+     "fact": "what_ilse_wants",
+     "is": "done"
+    },
+    {
+     "watch": [
+      "day"
+     ]
+    }
+   ]
+  },
+  "again": false,
+  "first": "you_came",
+  "nodes": {
+   "you_came": {
+    "who": "crew_night_engineer",
+    "line": "You came. They're going to talk to me now, and I won't get half of it. Stand there, and listen to the other half.",
+    "intent": "She has asked for it, and it was easier than she thought.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "anton_knows"
+   },
+   "anton_knows": {
+    "who": "crew_night_engineer",
+    "line": "Three weeks, and then one knows whether it takes. I've told Anton. He's outside. He's pretending to read.",
+    "intent": "She is less alone with it than last night.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

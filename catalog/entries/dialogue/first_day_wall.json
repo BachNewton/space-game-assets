@@ -26,6 +26,11 @@
       "fact": "heard_nothing_with_nare",
       "is": true
      }
+    },
+    {
+     "watch": [
+      "evening"
+     ]
     }
    ]
   },
@@ -34,8 +39,23 @@
   "begins": [
    {
     "when": {
-     "fact": "anton_sits_with_nare",
-     "is": true
+     "fact": "nare_that_night",
+     "is": "found_by_player"
+    },
+    "next": "window"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "fact": "anton_sits_with_nare",
+       "is": true
+      },
+      {
+       "fact": "first_day_departed",
+       "is": true
+      }
+     ]
     },
     "next": "page_three"
    }
@@ -47,6 +67,22 @@
     "intent": "She likes him, and sees no need to say so.",
     "performance": [
      {
+      "look": "away"
+     }
+    ],
+    "answers_of": "shh"
+   },
+   "window": {
+    "who": "crew_technician_daughter",
+    "line": "You were at the window with me. You can stay.",
+    "intent": "It is settled, as far as she is concerned.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "when": "after",
       "look": "away"
      }
     ],
@@ -138,7 +174,7 @@
    },
    "cant": {
     "who": "crew_technician_daughter",
-    "line": "You can't hear it. That's all right. Papa can't either. It sounds like a kettle just before it boils. But it never boils.",
+    "line": "You can't hear it. That's all right. Papa can't either. It sounds like a kettle just before it boils. All night.",
     "intent": "She has decided that this one is worth explaining it to.",
     "performance": [
      {
@@ -149,8 +185,8 @@
       "look": "player"
      },
      {
-      "on": "But it",
-      "mark": "but_it",
+      "on": "All night",
+      "mark": "all_night",
       "look": "away"
      }
     ],

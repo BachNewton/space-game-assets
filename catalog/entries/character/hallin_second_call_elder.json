@@ -1,0 +1,23 @@
+{
+ "id": "hallin_second_call_elder",
+ "kind": "character",
+ "culture": "hallin",
+ "name": "Naehal",
+ "short": "He kept the watch for thirty-one years. Once he had two calls in the same hour, and one ship.",
+ "long": "He has written to the families of both, every winter since. One of them writes back.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Say: NYE-hal. His own model is being built. He needs a small player with one large key, and a bundle of letters tied with cord."
+ ],
+ "values": {
+  "species": "hallin",
+  "role": "Retired watch-keeper",
+  "place": "hallin_ship",
+  "person": "hallin_elder",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Exact and polite, in short reports. He gives hours and numbers where others would say what they felt. No jokes here: he is a dry and pleasant man on any other day, and one can tell.",
+  "habit": "Lays his hand flat on the small player while he speaks, as if to keep it from starting by itself. The left hand lacks two fingers."
+ }
+}

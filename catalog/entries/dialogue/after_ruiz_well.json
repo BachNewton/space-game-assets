@@ -51,7 +51,7 @@
   "nodes": {
    "my_name": {
     "who": "crew_young_engineer",
-    "line": "My name's in the log. Somebody from the day watch read it out at breakfast.",
+    "line": "My name's in the log. Somebody from the day watch read it out loud.",
     "intent": "It is the best day that they have had aboard.",
     "performance": [
      {

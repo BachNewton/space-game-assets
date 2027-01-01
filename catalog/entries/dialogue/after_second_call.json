@@ -1,0 +1,79 @@
+{
+ "id": "after_second_call",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "He has left",
+ "short": "The captain, about the old man.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_captain"
+    },
+    {
+     "quest": "the_second_call",
+     "is": "heard"
+    }
+   ]
+  },
+  "again": false,
+  "first": "forty",
+  "nodes": {
+   "forty": {
+    "who": "crew_captain",
+    "line": "Your guest has left us, First Officer, with his thanks for the ten minutes. I made it forty.",
+    "intent": "He doesn't ask what it was about.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "second_call",
+       "is": "send_it"
+      },
+      "next": "a_parcel"
+     },
+     {
+      "when": {
+       "fact": "second_call",
+       "is": "his_own"
+      },
+      "next": "other_way"
+     }
+    ],
+    "next": "still_there"
+   },
+   "a_parcel": {
+    "who": "crew_captain",
+    "line": "He gave us something to send on. It's addressed to a woman on his moon. I've put it with the mail.",
+    "intent": "He has seen that it was hard to give away."
+   },
+   "other_way": {
+    "who": "crew_captain",
+    "line": "They were going home. Now they've asked us for the lanes to somewhere else. Eleven days.",
+    "intent": "He only passes it on."
+   },
+   "still_there": {
+    "who": "crew_captain",
+    "line": "He sat in the shuttle for an hour before they left. Nobody hurried him.",
+    "intent": "He had seen to it that nobody did.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

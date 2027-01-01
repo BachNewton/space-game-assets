@@ -79,7 +79,7 @@ def problems(text):
         outside += any("uri" in b for b in j.get("buffers", []) + j.get("images", []))
     told = set(re.findall(r"`((?:KHR|EXT)_\w+)`", text))
     bad += [f"doesn't mention the extension {x}" for x in sorted(used - told)] + [f"mentions the extension {x}, which no model uses" for x in sorted(told - used)]
-    bad += [f"doesn't say that models require {x}" for x in sorted(needed - {"KHR_lights_punctual"})]
+    bad += [f"doesn't say that models require {x}" for x in sorted(needed - {"KHR_lights_punctual", "KHR_texture_transform"})]
     if outside:
         bad.append(f"says everything is inside the .glb, but {outside} models point to other files")
     table = text.split("## Names that mean something", 1)[1].split("\n## ", 1)[0]

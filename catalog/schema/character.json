@@ -106,7 +106,7 @@
        "room": {
         "type": "string",
         "pattern": "^(Room|Hallway|Lift|Ladder)_[A-Za-z0-9_]+$",
-        "description": "Id of a room in the floor plan of their place"
+        "description": "Id of a room in the floor plan of their place. Without it they are in their own cabin, where the player can't go"
        },
        "about": {
         "type": "string",
@@ -132,7 +132,6 @@
        }
       },
       "required": [
-       "room",
        "about"
       ],
       "additionalProperties": false

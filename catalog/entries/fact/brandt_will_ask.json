@@ -1,0 +1,14 @@
+{
+ "id": "brandt_will_ask",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Brandt will ask them",
+ "short": "The player has told Brandt to ask her people and wait.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

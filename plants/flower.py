@@ -14,6 +14,10 @@ from petal import ray
 ONE = np.ones(3)
 
 
+def step_(a, b, x):
+    return min(1, max(0, (x - a) / (b - a)))
+
+
 class Flower(Herb):
     far = False                                                        # the lighter version of a ground cover: only its sprigs and flowers
 
@@ -284,6 +288,206 @@ class Flower(Herb):
                 o = np.array((math.cos(b), math.sin(b), 0))
                 cell, tint, slack = s.look(.8 - .6 * g)
                 s.blade(at, unit(UP * .8 + o), .2 * rng.normal(), k["size"] * (.58 - .46 * g) * (.8 if cut else 1), cell, .6 * (1 + k["slack"] * slack), .5, .3 * rng.normal(), k["ripple"], tint, W0, rng.random(), 1.4, 1.)
+
+    # ------------------------------------------------------------ a fern
+    def fern(s):
+        """Fronds in a ring that lean out like the sides of a funnel. Each is a rib with pairs of feathers, longest a third of the way up."""
+        k, rng, n = s.k, s.rng, s.q["fronds"]
+        s.tall = .6 * s.size
+        dead, old = s.state == "dead", s.state == "thirsty"
+        for i in range(n):
+            z, luck = rng.normal(size=8), s.luck.random(3)
+            age = (i + .5) / n
+            a = i * 2.39996 + .22 * z[0]
+            a += .25 * math.sin(math.atan2(s.light[1], s.light[0]) - a) * math.hypot(*s.light[:2])
+            o = np.array((math.cos(a), math.sin(a), 0))
+            lean = math.radians(k["hold"][0] + (k["hold"][1] - k["hold"][0]) * age ** .8 + 6 * z[1])
+            L = k["frond"] * s.size * (.72 + .36 * math.sin(math.pi * min(1, .25 + .8 * age))) * (1 + .07 * z[2])
+            slack = 0 if s.state == "fresh" else 1.3 + 1.2 * luck[0] if old else 3. + 1.5 * luck[0]
+            p = o * .020 * s.size * (.4 + .6 * age) + UP * (.012 * s.size * (1 - age))
+            rows = 16
+            P, D = s.bend(p, unit(UP * math.cos(lean) + o * math.sin(lean)), L, rows, k["give"] * (.75 + .6 * age) * (1 + k["slack"] * slack), 1.3)
+            sway = .05 * L * np.cumsum(np.r_[0, np.full(rows, 1 / rows)]) ** 2 * z[3]
+            P = P + np.cross(UP, o) * sway[:, None]
+            D = norm(np.gradient(P, axis=0))
+            t = np.linspace(0, 1, rows + 1)
+            brown = 2 if dead else 0
+            W0 = np.array((0, .0, rng.random(), 0))
+            W = W0 + np.stack([0 * t, .22 * L * t ** 1.5, 0 * t, .1 * t], 1)
+            s.tube(P[::2], k["stalk_r"] * s.size ** .5 * 1.1, .0004, brown, ONE, W[::2], 4)
+            if s.size > .6:
+                s.tube(P[:3] + .0002 * o, k["stalk_r"] * s.size ** .5 * 1.45, k["stalk_r"] * s.size ** .5 * 1.0, 3, ONE * (1 if not dead else .7), W[:3], 5)      # brown scales at its foot
+            m = k["pairs"] if s.size > .6 else k["pairs"] - 5
+            tone = (1 - .30 * luck[1]) * (1 - .12 * (1 - age))
+            for j in range(m):
+                f = k["stalk"] + (1 - k["stalk"]) * (1 - (1 - (j + .3) / m) ** 1.12)
+                g = (f - k["stalk"]) / (1 - k["stalk"])
+                long = (.52 + .48 * min(1, g / .30)) if g < .30 else (1 - ((g - .30) / .70) ** 1.55) * .97 + .03
+                size = k["size"] * L / k["frond"] * long * 1.22
+                d = unit(np.array([np.interp(f, t, D[:, c]) for c in range(3)]))
+                at = np.array([np.interp(f, t, P[:, c]) for c in range(3)])
+                across = unit(np.cross(d, UP) + 1e-6)
+                up = np.cross(across, d)
+                up = up if up @ UP >= 0 else -up
+                for h in (-1, 1):
+                    q = rng.normal(size=4)
+                    u = s.luck.random(2)
+                    if dead and u[0] < .12 or size < .006:
+                        continue
+                    cell = (0, 4)[(j + (h > 0)) % 2]
+                    if age < .18:
+                        cell = 3
+                    if dead:
+                        cell = 2
+                    elif old:
+                        cell = 2 if u[0] < .10 + .2 * (age > .8) else 5 if u[0] < .5 else 1 if u[0] < .8 else cell
+                    elif age > .86:
+                        cell = 5 if u[0] < .30 + .5 * (1 - g) else 1
+                    elif u[0] < .008:
+                        cell = 1
+                    ang = math.radians(80 - 32 * g ** 1.5 + 4 * q[0])
+                    e = unit(across * h * math.sin(ang) + d * math.cos(ang) + up * (.16 - .10 * g + .05 * q[1] - .42 * min(1.5, slack)))
+                    s.feather(at + d * .003 * h * s.size, e, up, h, size * (1 + .04 * q[2]) * (.9 if dead else 1), cell, ONE * np.clip(tone + .05 * q[3], .3, 1), W0 + np.array((0, .22 * L * f ** 1.5, 0, .1 * f)), .28 + .4 * min(2, slack), .22 + .05 * q[1] + .3 * min(2.5, slack), d)
+            # the last feather points ahead
+        for i in range(s.q["rolled"]):                                 # young fronds still rolled up like the head of a violin
+            if s.state != "fresh":
+                break
+            z = rng.normal(size=4)
+            a = i * 2.2 + .5 + .3 * z[0]
+            o = np.array((math.cos(a), math.sin(a), 0))
+            high, r = (.16 - .05 * i) * s.size, .012 * s.size
+            g = np.linspace(0, 1, 9)[:, None]
+            stem = o * .010 * s.size + UP * high * g - o * .012 * s.size * np.sin(g * 2.5)
+            th = np.linspace(0, 3.6 * math.pi, 22)[1:]
+            R = r * np.exp(-th / 7.0)
+            c = stem[-1] - (-o) * r * 0
+            roll = np.array([c - o * (r - x * math.cos(y)) * 1. + UP * x * math.sin(y) for x, y in zip(R, th)])
+            line = np.r_[stem, roll]
+            W0 = np.array((0, .02, rng.random(), 0))
+            s.tube(line, .0030 * s.size ** .5, .0016 * s.size ** .5, 0, ONE, W0, 6)
+            s.tube(stem[:6] - o * .0003, .0036 * s.size ** .5, .0034 * s.size ** .5, 3, ONE, W0, 6)
+
+    def feather(s, p, d, up, hand, size, cell, tint, W0, give, fold, ahead, rows=None, wide=None):
+        """One feather: a card of two halves that meet in a shallow groove and bend down toward the tip."""
+        k = s.k
+        rows = rows or (2 if size > .05 * s.size and not s.far else 1)
+        P, D = s.bend(p, d, size, rows, give, .8)
+        side = unit(ahead - d * (ahead @ d))
+        n = np.cross(side, d)
+        n = n if n @ up > 0 else -n
+        cols = np.array((-1, 0, 1.)) * (1 if np.cross(D[0], n) @ side > 0 else -1)
+        half = (wide or k["wide"]) / 2 * size
+        V = P[:, None] + side * (cols[:, None] * half * math.cos(fold)) + n * (np.abs(cols)[:, None] * half * math.sin(fold))
+        t = np.linspace(.002, .998, rows + 1)
+        U = np.stack([np.broadcast_to((cell % 4 + .5 + .498 * np.array((-1, 0, 1.))) / 4, (rows + 1, 3)), np.broadcast_to(((cell // 4 + 1 - t) / 2)[:, None], (rows + 1, 3))], -1)
+        s.grid(V, U, tint, W0 + np.stack([0 * t, .3 * size * t, 0 * t, .15 + .6 * t], 1))
+
+    # ------------------------------------------------------------ a herb with many stems, and a tomato
+    def bush(s):
+        """Stems with pairs of leaves, each pair across the one below; shoots grow from where the lower leaves sit."""
+        k, rng, q = s.k, s.rng, s.q
+        s.tall = q["high"]
+        slack = dict(fresh=0, thirsty=1.3, dead=2.2)[s.state]
+
+        def shoot(p, d, L, nodes, turn_, W0, main, size):
+            P, D = s.bend(p, d, L, 8, .25 * (1 + k["slack"] * slack) * (1 + .6 * rng.random()), .8)
+            n = nodes
+            s.tube(P[::2], k["stalk_r"] * (1 if main else .6) * (.6 + .4 * s.size), k["stalk_r"] * .45, 2 if s.state == "dead" else 0, ONE, W0 + np.stack([np.zeros(5), .2 * L * np.linspace(0, 1, 5), np.zeros(5), np.zeros(5)], 1), 5 if main else 4)
+            for j in range(n):
+                f = ((j + 1.) / n) ** .88 if main else .35 + .65 * (j + 1) / n
+                at = np.array([np.interp(f * 8, np.arange(9), P[:, c]) for c in range(3)])
+                e = unit(np.array([np.interp(f * 8, np.arange(9), D[:, c]) for c in range(3)]))
+                a = turn_ + j * math.pi / 2 + .2 * rng.normal()
+                b = unit(np.cross(e, (math.cos(a), math.sin(a), .01)))
+                grow = (.55 + .6 * math.sin(math.pi * min(1, .2 + .75 * f))) * (1 if f < .95 else .55)
+                for h in (-1, 1):
+                    z = rng.normal(size=3)
+                    cell, tint, loose = s.look((1 - f) * (.95 if main else .6))
+                    if s.luck.random() < dict(fresh=.0, thirsty=.06, dead=.35)[s.state]:
+                        continue
+                    out = unit(b * h + e * (.35 + .5 * f) + .15 * s.light + .15 * z - UP * .25 * slack)
+                    s.blade(at, out, .25 * z[0], k["size"] * s.size * size * grow * (1 + .08 * z[1]), cell, k["bend"][1] * (1 + k["slack"] * loose), k["cup"] * (1 + .6 * loose), .2 * z[2], k["ripple"], tint * (.82 + .18 * f), W0 + (0, .2 * L * f, 0, .1), rng.random())
+                    if main and j < n * .62 and L > .10 and q.get("bushy", 1) > rng.random():
+                        shoot(at, unit(e + .75 * b * h + .1 * rng.normal(size=3)), L * (1 - f) * .62 + .03, 2, a + .8, W0, False, size * .72)
+
+        for i in range(q["stems"]):
+            a = i * 2.4 + .4 * rng.normal()
+            o = np.array((math.cos(a), math.sin(a), 0))
+            r = .032 * s.size * math.sqrt(i / max(1, q["stems"]))
+            shoot(o * r, unit(UP + o * (.10 + .32 * (i > 0)) + .06 * s.light * (1, 1, 0)), q["high"] * rng.uniform(.82, 1.05), q["nodes"], rng.uniform(0, 3), np.array((0, .0, rng.random(), 0)), True, 1)
+
+    def ball(s, at, r, strip, W0):
+        """A fruit: a little flat, hanging."""
+        n, m = (5, 3) if s.far else (9, 6)
+        t, a = np.linspace(0, math.pi, m + 1), np.arange(n + 1) / n * 2 * math.pi
+        R, Z = np.sin(t) * (1 - .0 * t), -np.cos(t) * .86 - .10 * np.exp(-((math.pi - t) / .35) ** 2)
+        N = np.stack([R[:, None] * np.cos(a), R[:, None] * np.sin(a), np.broadcast_to(Z[:, None], (m + 1, n + 1))], -1)
+        U = np.stack([np.broadcast_to((2 + (strip + .06 + .88 * np.arange(n + 1) / n) / 4) / 4, (m + 1, n + 1)), np.broadcast_to((.99 - .48 * np.linspace(0, 1, m + 1))[:, None], (m + 1, n + 1))], -1)
+        i = (np.arange(m)[:, None] * (n + 1) + np.arange(n)).reshape(-1)
+        s.add(at + r * N, norm(N), U, ONE, W0, np.concatenate([np.stack([i, i + 1, i + n + 2], 1), np.stack([i, i + n + 2, i + n + 1], 1)]))
+
+    def tomato(s):
+        """One stem led up a string, its side shoots pinched off; leaves of many leaflets, and trusses that ripen from below."""
+        k, rng, q = s.k, s.rng, s.q
+        high, dead, old = q["high"], s.state == "dead", s.state == "thirsty"
+        s.tall, young = high, high < .5
+        g = np.linspace(0, 1, max(8, int(high / .05)))
+        ph = rng.uniform(0, 6.28)
+        wob = .012 * min(1, high)
+        P = np.stack([wob * np.sin(g * high * 9 + ph) * np.minimum(1, g * 6), wob * np.cos(g * high * 7 + ph) * np.minimum(1, g * 6), g * high - .005], 1)
+        P[:, :2] += s.light[:2] * (.05 * np.clip((g - .85) / .15, 0, 1) ** 2)[:, None]
+        if dead or old:                                                # its head hangs
+            m = int(len(P) * .88)
+            Q, _ = s.bend(P[m], unit(UP + .3 * s.light), (1 - g[m]) * high, len(P) - 1 - m, 2.4 if old else 3.2, .5)
+            P[m:] = Q
+        n = len(P)
+        sway = np.stack([0 * g, .25 * high * g ** 1.5, np.full(n, ph / 6.28), 0 * g], 1)
+        s.tube(P, .0064 * min(1, .55 + high * .35), .0026, 2 if dead else 0, ONE, sway, 6)
+        x, i, first = (.20 if high > 1.2 else .05 if not young else .03), 0, high > 1.2
+        while x < high * .985:
+            f = x / high
+            at = np.array([np.interp(f, g, P[:, c]) for c in range(3)])
+            e = unit(np.array([np.interp(min(1, f + .03), g, P[:, c]) - np.interp(max(0, f - .03), g, P[:, c]) for c in range(3)]))
+            a = ph + i * 2.39996 + .3 * rng.normal()
+            o = np.array((math.cos(a), math.sin(a), 0))
+            z, luck = rng.normal(size=5), s.luck.random(3)
+            W0 = np.array((0, .25 * high * f ** 1.5 + .02, (ph / 6.28 + .1 * i) % 1, 0))
+            grow = min(1, .30 + (high - x) / (.45 if not young else .16)) * (1 if not young else .62) * (1 - .15 * (1 - f) * first)
+            slack = 0 if not (old or dead) else .7 + .8 * luck[0] if old else 1.8
+            cell = 2 if dead or old and luck[1] < .15 else 1 if f < .22 and luck[1] < .6 and high > .6 or old and luck[1] < .6 else 3 if grow < .5 else 0
+            d = unit(o + UP * (.55 + .5 * f - .35 * slack) * 1. + .25 * s.light * (1, 1, 0) + .25 * z[3] * np.array((-o[1], o[0], 0)))
+            size = k["leaf"] * grow * (1 + .16 * z[0]) * (.85 if dead else 1)
+            if not (dead and luck[2] < .2):
+                up = unit(UP - d * d[2] + .2 * s.light + 1e-6)
+                s.feather(at + o * .003, d, up, 1, size, cell, ONE * np.clip(.90 - .18 * (1 - f) + .06 * z[1], .4, 1), W0, 1.1 + .9 * slack, .30 + .10 * z[2] + .4 * slack, np.cross(UP, d) + .15 * z[3] * UP, rows=2 if s.far else 5, wide=.5)
+            if not young and i % 4 == 2 and x > .25 and f < .95:       # a truss opposite the leaf
+                o2 = -o + .5 * np.array((-o[1], o[0], 0)) * (1 if z[4] > 0 else -1)
+                ripe = f
+                if ripe > .78:
+                    T, _ = s.bend(at, unit(o2 + UP * .5), .07, 4, .8, 0)
+                    s.tube(T, .0016, .0009, 2 if dead else 0, ONE, W0, 4)
+                    for j in range(5 if not dead else 0):
+                        p = T[2 + j % 3] + .012 * rng.normal(size=3)
+                        s.disc(p, unit(o2 + .6 * rng.normal(size=3) - .2 * UP), rng.uniform(0, 6.28), 4, int(old), k["flower"]["across"], -.25, .05, W0, ONE, *((5, (0., 1.)) if s.far else (10, (0., .5, 1.))))
+                else:
+                    T, _ = s.bend(at, unit(o2 + UP * .15), .125, 6, 2.0, 0)
+                    s.tube(T, .0022, .0014, 2 if dead else 0, ONE, W0, 4)
+                    for j in range(5):
+                        b = np.cross(unit(T[min(6, j + 2)] - T[j + 1]), UP)
+                        r = k["fruit"] * rng.uniform(.82, 1.1) * (1.05 - .09 * j) * (.75 if dead else 1) * (1 - .45 * step_(.55, .78, ripe))
+                        hang = T[j + 2] + (r * .95 * (1 if j % 2 else -1)) * unit(b + 1e-6) - UP * r * .75
+                        strip = 3 if ripe * 1.0 + .05 * j + .05 * rng.normal() < .40 else 2 if ripe + .05 * j < .48 else 1 if ripe + .05 * j < .55 else 0
+                        if dead and luck[j % 3] < .4:
+                            continue
+                        s.ball(hang, r, strip, W0 + (0, 0, 0, .05))
+                        s.tube(np.array([T[j + 2], hang + UP * r * .80]), .0011, .0013, 2 if dead else 0, ONE, W0, 3)
+                        if not s.far:
+                            for h in range(5):                         # the green star on top of it
+                                w = h * 1.257 + j
+                                u = np.array((math.cos(w), math.sin(w), 0))
+                                s.tube(np.array([hang + UP * r * .79, hang + UP * r * .84 + u * r * .35, hang + UP * r * .80 + u * r * .75]), .0016, .0003, 2 if dead else 0, ONE, W0, 3)
+            x += (.050 if not young else .034) * rng.uniform(.85, 1.15) * (.6 + .4 * grow)
+            i += 1
 
     # ------------------------------------------------------------ a cover for the ground
     def cover(s):

@@ -245,7 +245,36 @@ def make(names):
         t = .84 + .12 * (tone - .5) + .10 * h + .03 * slub + .04 * grain(.12, .12, 124)
         return .1, 1024, rgb(t), .16 * h + .012 * slub, .86 - .05 * h, one * 0, "tight cotton canvas, 0.7 mm threads: aprons, work jackets, bags"
 
-    recipes = [painted, brushed, cast, composite, cloth, deck, carpet, wall_panel, ceiling, wood, leaf, knit, canvas]
+    def pebbles():
+        r, size = np.random.default_rng(131), 300.                                # millimeters
+        px = N / size
+        h, tone, warm = (np.full((N, N), v, np.float32) for v in (-9., .8, 0.))
+        put = []
+        for R, tries in ((11.5, 260), (7.5, 2000), (4.6, 14000)):                  # three sizes: the big ones first, the small ones between them
+            for _ in range(tries):
+                x, y = r.uniform(0, size, 2)
+                R_ = R * r.uniform(.86, 1.14)
+                if all(math.hypot((x - u + size / 2) % size - size / 2, (y - v + size / 2) % size - size / 2) > .76 * (R_ + q) for u, v, q in put):
+                    put.append((x, y, R_))
+        for x, y, R in put:
+            a, long_, sink, e1, e2 = r.uniform(0, math.pi), r.uniform(1.0, 1.28), r.uniform(-.45, .05) * R, r.uniform(0, 6.3), r.uniform(.03, .09)
+            k = int(R * 1.5 * px) + 2
+            i, j = np.arange(int(x * px) - k, int(x * px) + k + 1), np.arange(int(y * px) - k, int(y * px) + k + 1)
+            u, v = np.meshgrid(i / px - x, j / px - y)
+            c, d = (u * math.cos(a) + v * math.sin(a)) / long_, v * math.cos(a) - u * math.sin(a)
+            t = np.arctan2(d, c)
+            q = np.hypot(c, d) / (R * (1 + e2 * np.sin(2 * t + e1) + .5 * e2 * np.sin(3 * t + 2 * e1)))          # never quite round
+            z = np.where(q < 1, sink - .35 * R + .9 * R * np.sqrt(np.clip(1 - q ** 2.3, 0, 1)), -99)
+            at = np.ix_(j % N, i % N)
+            top = z > h[at]
+            h[at], tone[at], warm[at] = np.where(top, z, h[at]), np.where(top, r.uniform(.66, 1.0), tone[at]), np.where(top, r.uniform(-.05, .05), warm[at])
+        h, tone, warm = (torch.tensor(q, device=D) for q in (h, tone, warm))
+        pore = smooth(1.5, 2.4, grain(.004, .004, 132))
+        t = tone * (.22 + .78 * smooth(-8, 1, h)) * (1 + .10 * grain(.02, .02, 133)) * (1 - .25 * pore)
+        h = blur(h, 1.5) + .05 * grain(.006, .006, 134) - .15 * pore
+        return .3, 1024, rgb(t, warm, 0, -warm), h, .93 + .03 * grain(.01, .01, 135), one * 0, "fired clay pebbles in three sizes, as plants on a ship are grown in"
+
+    recipes = [painted, brushed, cast, composite, cloth, deck, carpet, wall_panel, ceiling, wood, leaf, knit, canvas, pebbles]
     path = os.path.join(OUT, "sets.json")
     table = json.load(open(path)) if os.path.exists(path) else {}
     for f in recipes:

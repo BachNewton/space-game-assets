@@ -21,7 +21,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "tools")]
 import interior_kit as kit  # noqa: E402
 import room_lamps  # noqa: E402
 import solid_room  # noqa: E402
-from interior_kit import RZ, T3, Matrix, Shell, Vector, X, Y, Z, block, empty, facing, finish, loft, pivot  # noqa: E402, F401
+from interior_kit import RZ, T3, Matrix, Shell, Vector, X, Y, Z, block, clip, empty, facing, finish, flat_at, loft, pivot, rounded, smooth, sweep  # noqa: E402, F401
 
 OUT = os.environ.get("HALLS_OUT", HERE)
 PLAN = json.load(open(os.path.join(HERE, "..", "floor-plans", "common-resolve.json"), encoding="utf8"))
@@ -394,6 +394,54 @@ for k, (rest, x) in enumerate((("Deck_03", 1.35), ("Deck_03", 1.35)), 1):
     print("MADE", c["id"], flush=True)
 
 print("TRIANGLES", kit.triangles(root), flush=True)
+
+
+def outer_faces():
+    """The inner face of each airlock's outer door, AirlockDoorFace_nn. The door itself belongs to the ship, so its place and its movement are read from there: one clip name opens both."""
+    import struct
+    with open(os.path.join(HERE, "common_resolve.glb"), "rb") as f:
+        n = struct.unpack("<I", f.read(20)[12:16])[0]
+        j = json.loads(f.read(n))
+        f.read(8)
+        data = f.read()
+
+    def values(i, k):
+        a = j["accessors"][i]
+        at = j["bufferViews"][a["bufferView"]].get("byteOffset", 0) + a.get("byteOffset", 0)
+        v = struct.unpack_from(f"<{k * a['count']}f", data, at)
+        return [v[q:q + k] for q in range(0, len(v), k)]
+    named = {q["name"]: i for i, q in enumerate(j["nodes"])}
+    z_up = lambda p: Vector((p[0], -p[2], p[1]))     # noqa: E731
+
+    def shape(b):                                # X along the door, Y up, Z into the airlock; its back lies on the door
+        rounded(b, T3(0, 0, .0125), (1.48, 2.14, .023), kit.SHADE, .008, 2)
+        for v in (1, -1):
+            kit.plate(b, flat_at(T3(-.66, .03 if v > 0 else -.99, .0235)), 1.32, .96, kit.PALE, .006, .05, pull=False)
+        for s in (1, -1):                        # the bolts that hold it, and a rail for a glove
+            for y in (-.84, -.28, .28, .84):
+                rounded(b, T3(s * .705, y, .0285), (.050, .17, .010), kit.BRONZE, .004, 1)
+        rounded(b, T3(0, 0, .0290), (1.30, .034, .009), kit.RED, .003, 1)
+        for k in range(3):                       # which way it goes
+            for s in (1, -1):
+                loft(b, [[Vector((-.15 + .15 * k + x, .48 + s * y, z)) for x, y in (((0, 0), (.06, 0), (-.04, .13), (-.10, .13))[::s])] for z in (.0300, .0330)], kit.BLUE)
+        sweep(b, smooth([Vector(p) for p in ((-.30, -.45, .029), (-.29, -.45, .0355), (.29, -.45, .0355), (.30, -.45, .029))], 3), .0035, kit.BRONZE, 8)
+    mesh = kit.again("AirlockDoorFace", shape)
+    for k in (1, 2, 3, 4):
+        door, way = j["nodes"][named[f"AirlockDoor_{k:02d}"]], j["nodes"][named[f"Airlock_{k:02d}"]]["rotation"]
+        a = 2 * math.atan2(way[1], way[3])
+        out = z_up((math.sin(a), 0, math.cos(a)))
+        rot = Matrix((Z.cross(-out), Z, -out)).transposed()
+        place = lambda p, out=out: tuple(z_up(p) - out * .2608)     # noqa: E731
+        top = pivot(f"AirlockDoorFace_{k:02d}", place(door["translation"]), rot=rot.to_euler())
+        kit.place(f"AirlockDoorFace_{k:02d}_Panel", mesh, Matrix(), top)
+        anim = next(q for q in j["animations"] if q["name"] == f"Airlock_{k:02d}_Open")
+        ch = next(c for c in anim["channels"] if c["target"]["node"] == named[f"AirlockDoor_{k:02d}"])
+        s = anim["samplers"][ch["sampler"]]
+        fps = bpy.context.scene.render.fps
+        clip(f"Airlock_{k:02d}_Open", top, "location", [(round(t_[0] * fps), place(p)) for t_, p in zip(values(s["input"], 1), values(s["output"], 3))], True)
+
+
+outer_faces()
 kit.tidy(root)
 solid_room.close(root, rays=900, also=EYES, skip=[o.name for o in root.children_recursive if o.name.endswith(("_Ladder", "_State")) or "_Here" in o.name])
 for name in SHELL:                              # a ceiling's back would lie level with the back of its walls
