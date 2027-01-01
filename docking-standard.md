@@ -27,4 +27,5 @@ file wins.
   that every port marker sits at a collar and points out of it.
 - **Stations take strangers.** A berth is built for its own culture's ship, but its gangway reaches the collar of any ship. A ship
   too large for the berth stays outside it and connects by an outer collar.
+- **Shuttlecraft land inside.** Every station has a cargo bay that any shuttlecraft can fly into: `interior-standard.md`, "Space stations".
 - **Nothing touches but the collars.** No other part of either hull, or of the station, is in the way.

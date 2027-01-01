@@ -1,6 +1,6 @@
 # Interior standard
 
-Players walk around the inside of every starship. Engineers wire up one ship, and the same code runs all of them. So the rooms,
+Players walk around the inside of every starship and every space station. Engineers wire up one ship and one station, and the same code runs all of them. So the rooms,
 their names and the way they connect are the same everywhere, while the layout, shapes and style belong to each culture.
 Where another guide in this project differs on interiors, this file wins.
 
@@ -59,6 +59,29 @@ which way is down in each part of a ship, so the same code runs them all.
 - A map draws a turning part unrolled into a strip, marks where its ends join, and shows which way is down.
 - Guests from a ship with another kind of gravity arrive where there is some weight, or are met by someone who helps them.
 
+## Walls and lamps
+
+The game computes each room's light in advance, from the room's `.glb`. So every surface faces the people in the room, and the lamps are in the file.
+
+**Walls are solid.** Outer walls, floors, ceilings and bulkheads are closed, 10 to 20 cm thick, measured away from the room. The back is plain, and
+window and door openings have closed edges. In the build script, before the export:
+
+    solid_room.close(root)        # tools/solid_room.py: turns what shows its back, gives outer sheets a back
+
+`python tools/run_blender.py tools/inside_out.py <room.glb>` measures it: less than 1% may show its back. Run Blender's `recalc_face_normals` only on closed
+bodies. It guesses on open sheets, and double-sided materials hide a wrong guess.
+
+**Every lamp that a room visibly has shines.** Each is a standard glTF light (`KHR_lights_punctual`) named `Lamp_<area>_<nn>`, at most about 40 a room, with long
+rows summed up. It shines along its -Z, in candela, with a range in meters. `tools/room_lamps.py` makes them from the glowing parts of the model and says how.
+The node's `extras` hold what glTF has no place for:
+
+| Extra | Holds |
+|---|---|
+| `shape` | `strip`, `panel`, `disc` or `point` |
+| `width_m`, `length_m`, `length_axis` | its real size, and the local axis (`X` or `Y`) that the length runs along |
+| `surface` | what glows there, as `node/material`. Its glow is this lamp's light, so count only one of them |
+| `alert` | what it does in an alert: `red` (turns red), `dim` (falls to a third), or `flash` (off until then, and flashes at `alert_cd` candela). Left out: nothing |
+
 ## Coming aboard
 
 - At least one docking port has a walkable route into the ship, and that route leads to the transporter room. It may use hallways,
@@ -74,6 +97,38 @@ Crew and players find their way with maps of the ship, drawn from its layout fil
   screen named `Map_nn_Screen` that the game can draw on.
 - It shows every deck, with the rooms named and a "you are here" mark on the deck and at the spot where it hangs.
 - The look is the culture's own: its colors, lettering, frame and way of drawing. The room names stay readable to the player.
+
+## Space stations
+
+**Three ways in, on every station**: by transporter, by docking a starship, and by landing a shuttlecraft in the cargo bay. Each works for
+visitors of every culture.
+
+The rooms below are a proposal: Kyle has decided on the three ways in, and the rest of the list may still change.
+
+| Name | What it is |
+|---|---|
+| `Room_Arrivals` | Where the starship berths open into the station, and visitors are met |
+| `Room_Transporter` | Transporter room |
+| `Room_Cargo` | Cargo bay, where shuttlecraft land beside the cargo |
+| `Room_Promenade` | The heart of the station: shops, a place to eat, people from everywhere, and a view |
+| `Room_Control` | The control room, which runs traffic and defense |
+| `Room_Medical` | Medical bay |
+| `Room_Security` | Brig and weapons storage |
+| `Room_Guest_Quarters` | Where visitors stay |
+| a name of its own, kind `other` | One room that only this culture would build |
+
+- All three ways in lead to the promenade by hallway, lift or ladder, without crossing another room. Everything else is reached from there.
+- The rest of the station is seen, not walked: through windows, over railings, behind closed doors. What a player sees from inside matches
+  the outside.
+- Everything else in this file holds for stations too: getting around, gravity, maps, transporters and damage. A station has a layout file of its own, `floor-plans/<station>.json`.
+
+**The cargo bay**
+- Any culture's shuttlecraft can fly in, land, and leave again. The way in is at least 14 m wide and 9 m high, with a clear pad 18 m long behind it and
+  nothing in the path. That takes the widest (*Every Courtesy*, 10.1 m wide and 13 m long) and the tallest (*Second Notice*, 7.1 m).
+- A force field holds the air in and lets craft through, so the bay stays walkable while one lands. A door closes behind it.
+- At least two pads: one for the station's own craft, one always free for a guest. Markers: `Pad_nn` in the middle of the pad on the floor, -Y the way the craft's nose
+  points when parked, and `BayApproach_nn` outside, in line with the way in, -Y along the flight path into the bay.
+- Cargo has its own space, with the means to move it, and never stands on a pad or in the way of a hatch.
 
 ## Transporters
 
