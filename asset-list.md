@@ -28,8 +28,8 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Star systems and capitals from orbit | Ready; worlds need sharper detail in low orbit |
 | City quarters, wild places, systems that are nobody's home, points of interest (`universe-guide.md` 20 to 24), each with a landing spot and flight path for a shuttlecraft | Planned |
 | People of all ages, and crowds (`universe-guide.md` 25) | Planned |
-| Star backdrop: a list of stars with real positions, and a picture of the galaxy's band | Planned |
-| Nebulae to fly into, as 3D clouds | Planned; today's are flat cards |
+| Star backdrop: 48,505 stars with real positions, and a picture of the galaxy's band (`shared/sky/`) | Ready; untested in a game engine |
+| Nebulae to fly into, as 3D clouds: four kinds (`shared/nebulae/volumes/`) | Ready; untested in a game engine, and without a place on the star map |
 | Mining: ores and crystals in the ground and in asteroids, whole and broken, a hand drill, a ship's mining beam and its collector, the raw materials | Missing; there are 14 kinds of asteroid, one of them mined out |
 | Trade: 30 to 40 goods with their crates and containers, each culture's money, shop counters and price boards | Missing |
 | Ground vehicles and cargo handlers | Missing; a few machines stand in bays |
@@ -83,7 +83,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | Lighter versions for a distance (`universe-guide.md`, section 1) | Only asteroids, capitals and *Unanimous* have them, in three older arrangements. Missing on all other ships, stations, people, satellites, debris and worlds |
 | A tool that makes lighter versions and compares them with the full model | Missing; to be made with the new Common Resolve |
 | Where people can walk, sit, take cover and appear | Partly: markers exist in rooms |
-| Shaders: worlds, stars, nebulae, shields, holograms, glass | Partly: a recipe for worlds |
+| Shaders: worlds, stars, nebulae, shields, holograms, glass | Partly: worlds, stars and nebulae |
 | Lamps in every room, with color, strength and size | Missing |
 | Walls and floors with real thickness | Missing in many rooms |
 | Proof that it works in a real game engine | Started: the `space-game` project runs release v2 in Godot; the realistic models are untested |

@@ -1,0 +1,265 @@
+{
+ "size_m": 24000,
+ "axes": "x right, y up, z toward the viewer of the far pictures: the same as the models (glTF)",
+ "density": {
+  "resolution": [
+   256,
+   256,
+   256
+  ],
+  "files": "<name>_gas.raw and <name>_dust.raw, one byte each",
+  "value": "(byte / 255) squared, times gas_scale or dust_scale"
+ },
+ "light": {
+  "resolution": [
+   128,
+   128,
+   128
+  ],
+  "file": "<name>_light.raw, four bytes: red, green, blue, gap",
+  "value": "(byte / 255) squared, times light_scale",
+  "gap": "byte / 255 * 0.25 = cube edges that are surely empty around this place"
+ },
+ "detail": {
+  "resolution": [
+   128,
+   128,
+   128
+  ],
+  "file": "detail.raw, two bytes: soft, threads; it repeats without a seam",
+  "value": "byte / 255, 0.5 on average"
+ },
+ "order": "x runs fastest, then y, then z; no header",
+ "atlases": {
+  "density": "<name>_atlas.png: 16 by 16 tiles, one per z, first at the top left, reading right then down; red gas, green dust, blue gap",
+  "light": "<name>_light_atlas.png: 16 by 8 tiles",
+  "detail": "detail_atlas.png: 16 by 8 tiles",
+  "color": "not sRGB: load as plain data; inside a tile the top row is y = 0"
+ },
+ "meaning": "light added per cube edge = gas * light; light lost per cube edge = 1 - exp(-dust). Places run from 0 to 1 across the cube.",
+ "nebulae": {
+  "emission": {
+   "gas_scale": 19.8188,
+   "dust_scale": 184.5684,
+   "light_scale": 2.5984,
+   "stars": [
+    {
+     "position": [
+      0.525,
+      0.495,
+      0.545
+     ],
+     "light": 1.0,
+     "temperature_k": 38000,
+     "color_linear": [
+      0.347,
+      0.483,
+      1.0
+     ],
+     "inside": true
+    },
+    {
+     "position": [
+      0.445,
+      0.535,
+      0.51
+     ],
+     "light": 0.45,
+     "temperature_k": 31000,
+     "color_linear": [
+      0.36,
+      0.495,
+      1.0
+     ],
+     "inside": true
+    },
+    {
+     "position": [
+      0.575,
+      0.525,
+      0.485
+     ],
+     "light": 0.28,
+     "temperature_k": 27000,
+     "color_linear": [
+      0.372,
+      0.506,
+      1.0
+     ],
+     "inside": true
+    },
+    {
+     "position": [
+      0.5,
+      0.44,
+      0.56
+     ],
+     "light": 0.12,
+     "temperature_k": 20000,
+     "color_linear": [
+      0.407,
+      0.537,
+      1.0
+     ],
+     "inside": true
+    }
+   ]
+  },
+  "reflection": {
+   "gas_scale": 51.1199,
+   "dust_scale": 40.6309,
+   "light_scale": 1.8003,
+   "stars": [
+    {
+     "position": [
+      0.54,
+      0.47,
+      0.58
+     ],
+     "light": 0.7,
+     "temperature_k": 16000,
+     "color_linear": [
+      0.447,
+      0.57,
+      1.0
+     ],
+     "inside": true
+    },
+    {
+     "position": [
+      0.33,
+      0.525,
+      0.48
+     ],
+     "light": 0.55,
+     "temperature_k": 14500,
+     "color_linear": [
+      0.47,
+      0.589,
+      1.0
+     ],
+     "inside": true
+    },
+    {
+     "position": [
+      0.72,
+      0.58,
+      0.45
+     ],
+     "light": 0.42,
+     "temperature_k": 13500,
+     "color_linear": [
+      0.49,
+      0.605,
+      1.0
+     ],
+     "inside": true
+    },
+    {
+     "position": [
+      0.48,
+      0.665,
+      0.56
+     ],
+     "light": 0.34,
+     "temperature_k": 12500,
+     "color_linear": [
+      0.514,
+      0.624,
+      1.0
+     ],
+     "inside": true
+    },
+    {
+     "position": [
+      0.22,
+      0.39,
+      0.6
+     ],
+     "light": 0.26,
+     "temperature_k": 12000,
+     "color_linear": [
+      0.528,
+      0.635,
+      1.0
+     ],
+     "inside": true
+    },
+    {
+     "position": [
+      0.6,
+      0.31,
+      0.44
+     ],
+     "light": 0.2,
+     "temperature_k": 4300,
+     "color_linear": [
+      1.0,
+      0.705,
+      0.454
+     ],
+     "inside": true
+    }
+   ]
+  },
+  "dark": {
+   "gas_scale": 138.2222,
+   "dust_scale": 487.814,
+   "light_scale": 9.8996,
+   "stars": [
+    {
+     "position": [
+      0.1,
+      1.125,
+      0.975
+     ],
+     "light": 20.0,
+     "temperature_k": 5200,
+     "color_linear": [
+      1.0,
+      0.821,
+      0.681
+     ],
+     "inside": false
+    },
+    {
+     "position": [
+      0.58,
+      0.68,
+      0.25
+     ],
+     "light": 0.8,
+     "temperature_k": 9500,
+     "color_linear": [
+      0.639,
+      0.717,
+      1.0
+     ],
+     "inside": true
+    }
+   ]
+  },
+  "remnant": {
+   "gas_scale": 16.8798,
+   "dust_scale": 4.7013,
+   "light_scale": 1.8705,
+   "stars": [
+    {
+     "position": [
+      0.505,
+      0.5,
+      0.505
+     ],
+     "light": 0.1,
+     "temperature_k": 60000,
+     "color_linear": [
+      0.327,
+      0.465,
+      1.0
+     ],
+     "inside": true
+    }
+   ]
+  }
+ }
+}

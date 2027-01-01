@@ -1,0 +1,314 @@
+{
+ "file": "stars.bin",
+ "count": 48505,
+ "bytes_per_star": 24,
+ "byte_order": "little endian",
+ "layout": [
+  "float32 x",
+  "float32 y",
+  "float32 z",
+  "float32 visual_light",
+  "float32 temperature_k",
+  "uint8 red",
+  "uint8 green",
+  "uint8 blue",
+  "uint8 kind"
+ ],
+ "units": {
+  "xyz": "light years, the axes of star-map.json: x and y in the galactic plane, z above it",
+  "visual_light": "sun = 1, as the eye sees it, with the dust on the way already taken off",
+  "rgb": "linear, 255 = 1, brightest channel 1",
+  "kind": "1 = a system of star-map.json, 0 = any other star"
+ },
+ "order": "the systems first, in the order below, then all others from the most to the least light",
+ "magnitude": "4.83 - 2.5 * log10(visual_light) + 5 * log10(distance_in_light_years / 32.6156)",
+ "complete_to": "every star brighter than magnitude 7.5 seen from any system of star-map.json",
+ "systems": [
+  {
+   "name": "Meridian",
+   "folder": "common-resolve",
+   "xyz": [
+    -9,
+    -6,
+    1
+   ],
+   "temperature_k": 5667,
+   "luminosity_sun": 0.8853,
+   "index": 0,
+   "visual_light": 0.87506,
+   "color_linear": [
+    1.0,
+    0.871,
+    0.797
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7515,
+    "all": 39935
+   }
+  },
+  {
+   "name": "Fairhaven",
+   "folder": "open-horizon",
+   "xyz": [
+    6,
+    -19,
+    3
+   ],
+   "temperature_k": 6770,
+   "luminosity_sun": 2.4414,
+   "index": 1,
+   "visual_light": 2.55035,
+   "color_linear": [
+    0.949,
+    0.918,
+    1.0
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7464,
+    "all": 39945
+   }
+  },
+  {
+   "name": "Remainder",
+   "folder": "still-reckoning",
+   "xyz": [
+    -25,
+    -13,
+    -4
+   ],
+   "temperature_k": 4857,
+   "luminosity_sun": 0.3164,
+   "index": 2,
+   "visual_light": 0.2669,
+   "color_linear": [
+    1.0,
+    0.78,
+    0.594
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7515,
+    "all": 40033
+   }
+  },
+  {
+   "name": "Umbrel",
+   "folder": "unspoken-answer",
+   "xyz": [
+    31,
+    9,
+    -5
+   ],
+   "temperature_k": 3405,
+   "luminosity_sun": 0.028,
+   "index": 3,
+   "visual_light": 0.00998,
+   "color_linear": [
+    1.0,
+    0.561,
+    0.239
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7443,
+    "all": 40031
+   }
+  },
+  {
+   "name": "Orr",
+   "folder": "oathkeepers-anvil",
+   "xyz": [
+    22,
+    28,
+    4
+   ],
+   "temperature_k": 5100,
+   "luminosity_sun": 0.47,
+   "index": 4,
+   "visual_light": 0.422,
+   "color_linear": [
+    1.0,
+    0.809,
+    0.656
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7442,
+    "all": 39979
+   }
+  },
+  {
+   "name": "Haggle",
+   "folder": "borrowed-fortune",
+   "xyz": [
+    4,
+    13,
+    -9
+   ],
+   "temperature_k": 5273,
+   "luminosity_sun": 0.547,
+   "index": 5,
+   "visual_light": 0.50913,
+   "color_linear": [
+    1.0,
+    0.829,
+    0.699
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7503,
+    "all": 39987
+   }
+  },
+  {
+   "name": "Surety",
+   "folder": "compound-interest",
+   "xyz": [
+    -12,
+    17,
+    6
+   ],
+   "temperature_k": 5702,
+   "luminosity_sun": 0.9224,
+   "index": 6,
+   "visual_light": 0.91544,
+   "color_linear": [
+    1.0,
+    0.874,
+    0.805
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7515,
+    "all": 39943
+   }
+  },
+  {
+   "name": "Ember",
+   "folder": "long-winter",
+   "xyz": [
+    -17,
+    -31,
+    8
+   ],
+   "temperature_k": 4660,
+   "luminosity_sun": 0.2401,
+   "index": 7,
+   "visual_light": 0.19027,
+   "color_linear": [
+    1.0,
+    0.755,
+    0.544
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7487,
+    "all": 39995
+   }
+  },
+  {
+   "name": "Assize",
+   "folder": "standing-order",
+   "xyz": [
+    -31,
+    24,
+    -3
+   ],
+   "temperature_k": 5760,
+   "luminosity_sun": 1.55,
+   "index": 8,
+   "visual_light": 1.54807,
+   "color_linear": [
+    1.0,
+    0.88,
+    0.819
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7495,
+    "all": 40039
+   }
+  },
+  {
+   "name": "Kindling",
+   "folder": "lamp-unbroken",
+   "xyz": [
+    -39,
+    8,
+    5
+   ],
+   "temperature_k": 5490,
+   "luminosity_sun": 0.7164,
+   "index": 9,
+   "visual_light": 0.6916,
+   "color_linear": [
+    1.0,
+    0.853,
+    0.753
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7511,
+    "all": 40052
+   }
+  },
+  {
+   "name": "Emberwick",
+   "folder": "second-memory",
+   "xyz": [
+    13,
+    -2,
+    12
+   ],
+   "temperature_k": 4248,
+   "luminosity_sun": 0.1296,
+   "index": 10,
+   "visual_light": 0.08636,
+   "color_linear": [
+    1.0,
+    0.698,
+    0.441
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7472,
+    "all": 39922
+   }
+  },
+  {
+   "name": "Concurrence",
+   "folder": "unanimous",
+   "xyz": [
+    62,
+    -36,
+    -14
+   ],
+   "temperature_k": 4498,
+   "luminosity_sun": 0.1897,
+   "index": 11,
+   "visual_light": 0.14149,
+   "color_linear": [
+    1.0,
+    0.733,
+    0.503
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7439,
+    "all": 39987
+   }
+  },
+  {
+   "name": "Provider",
+   "folder": "foregone-conclusion",
+   "xyz": [
+    -70,
+    55,
+    11
+   ],
+   "temperature_k": 6963,
+   "luminosity_sun": 2.8561,
+   "index": 12,
+   "visual_light": 2.97699,
+   "color_linear": [
+    0.912,
+    0.896,
+    1.0
+   ],
+   "neighbors_seen": {
+    "brighter_than_mag_6": 7496,
+    "all": 40063
+   }
+  }
+ ]
+}

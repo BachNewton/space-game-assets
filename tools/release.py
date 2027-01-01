@@ -24,12 +24,15 @@ def folders():
     for a, ds, fs in os.walk(ROOT):
         ds[:] = [d for d in ds if d not in SKIP]
         for f in fs:
-            if f.endswith((".glb", ".png", ".jpg", ".npz")):
+            if f.endswith((".glb", ".png", ".jpg", ".npz", ".raw", ".exr", ".hdr", ".bin")):
                 r = os.path.relpath(os.path.join(a, f), ROOT).replace(os.sep, "/")
                 found.setdefault(r.split("/")[0], []).append(r)
     third = os.path.join(ROOT, "tools", "makehuman", "downloads")
     if os.path.isdir(third):
         found["third-party-makehuman"] = ["tools/makehuman/downloads/" + f for f in os.listdir(third)]
+    moves = os.path.join(ROOT, "tools", "downloads")
+    if os.path.isdir(moves):
+        found["third-party-animations"] = [os.path.relpath(os.path.join(a, f), ROOT).replace(os.sep, "/") for a, _, fs in os.walk(moves) for f in fs]
     return found
 
 
@@ -60,6 +63,7 @@ def main():
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "showcase", "models.py")], check=True, env=dict(os.environ, PYTHONUTF8="1"))
     if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["clips.py"], ["interface.py"], ["ports.py"], ["zfight.py", "--published"])]):
         sys.exit("NOT RELEASED: run tools/finish.py on the models above, then try again")
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "lod.py"), "--missing"])           # only says what lacks lighter versions
     env = dict(os.environ, GH_TOKEN=subprocess.run(["gh", "auth", "token", "--user", REPO.split("/")[0]], capture_output=True, text=True, check=True).stdout.strip())
     gh = lambda *a: subprocess.run(["gh", *a, "--repo", REPO], capture_output=True, text=True, encoding="utf-8", env=env)
     out = os.path.join(ROOT, "downloads", "release-" + tag)

@@ -6,6 +6,9 @@
 *.jpg
 *.mp4
 *.npz
+*.raw
+*.exr
+*.hdr
 renders/
 test-renders/
 video/
@@ -19,6 +22,7 @@ video/
 !/tools/showcase/site/*
 
 /tools/slots/
+/tools/downloads/
 /tools/showcase/made.json
 __pycache__/
 
