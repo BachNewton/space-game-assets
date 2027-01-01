@@ -120,12 +120,13 @@ def recolor(path, to, out):
     Image.fromarray(b.clip(0, 255).astype("uint8")).save(out)
 
 
-def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="eyebrow012", brow_color=(.20, .19, .18), lashes="eyelashes02", hairline=None, cut=True, part=None, freckles=0.0):
+def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="eyebrow012", brow_color=(.20, .19, .18), lashes="eyelashes02", hairline=None, cut=True, part=None, freckles=0.0, pores=1.0, young=0.0, lash_color=(.03, .025, .02)):
     """hairline: for hair that is combed, how much further down the forehead it starts. cut: it is clipped short at the sides and the nape, so it fades out there.
-    part: where longer hair is parted, in meters to his left: the skin shows there. freckles: 0 to 1."""
+    part: where longer hair is parted, in meters to his left: the skin shows there. freckles: 0 to 1. pores: how coarse the skin is close up, 1 for an adult and about .35 for a child.
+    young: 1 for a child's hairline, which runs round over the temples instead of drawing back there."""
     os.makedirs(out, exist_ok=True)
     recolor(os.path.join(ASSETS, "eyebrows", brows, brows + ".png"), brow_color, os.path.join(out, "brows.png"))
-    recolor(os.path.join(ASSETS, "eyelashes", lashes, lashes + ".png"), (.03, .025, .02), os.path.join(out, "lashes.png"))
+    recolor(os.path.join(ASSETS, "eyelashes", lashes, lashes + ".png"), lash_color, os.path.join(out, "lashes.png"))
     tones = [load(glob.glob(os.path.join(ASSETS, "skins", s, "*diffuse*.png"))[0]) for s in ([skin] if isinstance(skin, str) else skin)]
     size = max((s.shape[2:] for s in tones), key=lambda q: q[0])
     src = {"skin": sum(F.interpolate(s, size, mode="bicubic") for s in tones) / len(tones),          # several skins: the tone between them
@@ -148,10 +149,10 @@ def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="e
     mask = ramp(.225, .14, blur(dark, 4)) * ramp(.006, -.006, x - low)[None, None] * ((x > .634) & (y > .174) & (y < .864))[None, None]
     if hairline is not None:                      # longer hair: its own hairline, a little ragged, and `hairline` further down the forehead
         at, to = (0, .030, .055, .080, .100, .125, .150, .172, .188, .34), (.775, .768, .767, .778, .799, .822, .818, .814, .872, .876)
-        line = torch.tensor(np.interp(side.cpu().numpy(), at, to).astype("float32"), device=D) + hairline * ramp(.19, .15, side)
+        line = torch.tensor(np.interp(side.cpu().numpy(), at, to).astype("float32"), device=D) + hairline * ramp(.19, .15, side) + young * .020 * torch.exp(-((side - .088) / .036) ** 2)
         hairs = F.interpolate(noise(H, W // 12, 1.1 * H / 2048, 51), (H, W), mode="bilinear")[0, 0]      # single hairs, across the edge
         ragged = hairs * .0018 + noise(H, W, 28 * H / 2048, 52)[0, 0] * .0022 + noise(H, W, 70 * H / 2048, 56)[0, 0] * .0042
-        thin = ramp(.070, .100, side) * ramp(.190, .165, side)            # at the temples it thins out over a longer way
+        thin = ramp(.070, .100, side) * ramp(.190, .165, side) * (1 - .6 * young)            # at the temples it thins out over a longer way
         mask = (ramp(.010 + .003 * thin, -.015 - .018 * thin, x - line - ragged) * ((x > .634) & (y > .174) & (y < .864)))[None, None]
     if cut:                                      # clipped hair fades out over the last centimeters of the nape
         mask = mask * ramp(.866, .838, x + noise(H, W, 9 * H / 2048, 53)[0, 0] * .0035)[None, None]
@@ -210,6 +211,7 @@ def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="e
                 oily = (near([0, .700, .150], .030) + both([.032, .690, .135], .024) + .6 * near([0, .775, .130], (.045, .028, .05)) + .5 * near([0, .625, .140], .022)).clamp(0, 1)
                 pore = pore * (.70 + .75 * oily[0, 0])
             net = -torch.exp(-((d2 - d1) / .10) ** 2) * .30 - torch.exp(-((e2 - e1) / .07) ** 2) * .45
+            pore, net = pore * pores, net * pores
             patch = (on_skin(260, 9) * .25 + 1).clamp(.5, 1.5)
             hgt = (pore * 1.5 + net)[None, None] * .62 * patch + folds.clamp(-.10, .10) * 26 + fine * 9
             curl = (noise(h, w, 4, 21) + .5 * noise(h, w, 9, 22)) * .6
@@ -328,6 +330,6 @@ if __name__ == "__main__":
     w = json.load(open(sys.argv[1], encoding="utf8"))
     st = w.get("style") or {}
     make(w["skin"], sys.argv[2], w["hair"], w["eyes"], w["warm"], w["brows"], w["brow_color"], w["lashes"], st.get("hairline", 0) if st else None, not st or st["kind"] == "short",
-         st["part"] * .055 if "part" in st and st["kind"] != "short" else None, w.get("freckles", 0))
+         st["part"] * .055 if "part" in st and st["kind"] != "short" else None, w.get("freckles", 0), w.get("pores", 1), st.get("young", 0), w.get("lash_color", (.03, .025, .02)))
     if w.get("style"):
         strands(sys.argv[2], w["hair"])

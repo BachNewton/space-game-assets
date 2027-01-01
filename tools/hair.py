@@ -7,8 +7,9 @@ A person file asks for it with "style": {"kind": "short" | "bob" | "bun" | "swep
     back            0 combs forward and down, 1 combs straight back
     end             for a bob: how far below the eyes it ends, in meters; its front lies behind the cheeks      wisps     loose single hairs at ears and nape
     fringe          for a bob: hair combed down over the forehead, and how far above the eyes it ends, in meters
+    young           1 for the round hairline of a child
     single          for a bun: fine single hairs along the hairline in front
-    knot            for a bun: [back, up, size] in meters from the middle of the head
+    knot            for a bun: [back, up, size] in meters from the middle of the head      tail      hangs down this long from there instead of a knot, in "locks" strips
 The strands themselves are painted by skin.py: eight strips side by side, from full to a few loose hairs, with the root at the top.
 """
 import math
@@ -298,6 +299,7 @@ def grow(P, faces, scalp, thick, eyes, style, seed=4):
         d = np.array([away * .9, -.55 * front + .5 * (1 - front), 0]) * top + np.array([r[0] * .25, .15 + .55 * smooth(-.6, .5, r[1]), -1.0]) * (1 - top)
         return unit(d * (1 - back) + np.array([r[0] * .25, 1.0, .25 * top - .75 * (1 - top)]) * back)
 
+    grow.sway = None
     out, wide = Cards(), np.abs(P[np.unique(T)][:, 0]).max() + .006
     length, lift, wave, turns = style.get("length", .06), style.get("lift", .010), style.get("wave", 0), style.get("turns", 2)
     everyone = [] if kind in ("short", "bob") else roots(style.get("cards", 700))
@@ -331,7 +333,7 @@ def grow(P, faces, scalp, thick, eyes, style, seed=4):
                 h = .0012 + .0012 * smooth(0, .1, s) + (.0008 if edge else lift * (.25 + .40 * level + .45 * ridge) * smooth(0, .25, s))
             else:
                 h = .0008 + .0014 * smooth(0, .1, s) + lift * (.30 + .70 * level) * smooth(0, .55, s) * (1 - .35 * smooth(.6, 1, s))
-            swing = wave * smooth(0, .35, s)
+            swing = wave * smooth(0, .35, s) * (.3 if kind == "bun" and style.get("tail") else 1)         # a tie pulls curls flat
             a = phase + s * turns * 6.283
             path.append(q + n * (h + swing * (1 + math.cos(a)) * .5) + side * swing * math.sin(a))
             ups.append(n)
@@ -377,7 +379,40 @@ def grow(P, faces, scalp, thick, eyes, style, seed=4):
         near = everyone[int(np.argmin([np.linalg.norm(p - q) for p, _, _ in everyone]))][1]
         e1 = unit(np.cross(n, [0, 0, 1.0]))
         e2 = np.cross(n, e1)
-        for i in range(style.get("wraps", 150)):  # the knot: strands wound round and round, tucked in at the middle
+        tail, first, hang, lines = style.get("tail", 0), out.n, [], []
+        for i in range(style.get("locks", 130) if tail else 0):                  # a tail instead of a knot: tied once, then it falls free down the back
+            a0, out_, deep = rng.random() * 6.283, math.sqrt(rng.random()), i < 40
+            L, k_ = tail * (rng.uniform(.86, 1.04) if rng.random() < .7 else rng.uniform(.55, .9)), 12 + int(5 * turns)
+            d, pos, path, phase = unit(n + np.array([0, 0, .25])), q + n * .004 + (math.cos(a0) * e1 + math.sin(a0) * e2) * .010 * out_, [], rng.random() * 6.28
+            spread_, step = (math.cos(a0) * e1 + math.sin(a0) * e2) * out_, L / (k_ - 1)
+            for j in range(k_):
+                s = j / (k_ - 1)
+                full = math.sin(math.pi * min(1, .10 + s * 1.05)) ** .7 if s < .85 else .6                       # narrow at the tie, full in the middle, thinner at the end
+                turn = phase + s * turns * 6.283
+                swing = wave * smooth(.05, .35, s)
+                path.append(pos + spread_ * (.006 + .024 * tail / .2 * full) + swing * (math.cos(turn) * e1 + math.sin(turn) * n))
+                d = unit(d * .72 + np.array([0, .05, -1.0]) * .28)
+                pos = pos + d * step
+                g, gn = ground(pos)
+                if (pos - g) @ gn < .030:
+                    pos = g + gn * .030
+            path = np.array(path)
+            lines.append(path)
+            hang += [np.tile(np.linspace(0, L / tail, k_), 3)]
+            go = unit(np.gradient(path, axis=0))
+            side = unit(np.cross(go, unit(spread_ + n * .4)))
+            s = np.linspace(0, 1, k_)
+            out.strip(path, side, unit(np.cross(side, go)), style.get("width", .013) * rng.uniform(.8, 1.2) * (.45 + .55 * smooth(0, .15, s)) * (1 - .55 * s ** 2), int(rng.choice(FULL if deep else MIDDLE if i % 3 else LOOSE)), near, flat=.5)
+        if tail:                                 # for person.py, which hangs the tail on bones: its middle line, and how far down each point lies, from 0 to 1
+            long_ = [l for l, h in zip(lines, hang) if h[-1] > .85]
+            way = np.mean([np.stack([np.interp(np.linspace(0, 1, 9), np.linspace(0, 1, len(l)), l[:, q]) for q in range(3)], 1) for l in long_], 0)
+            grow.sway = way, first, np.clip(np.concatenate(hang), 0, 1)
+        for i in range(style.get("wraps", 24) if tail else 0):                   # the tie, wound of the hair itself
+            a = rng.random() * 6.283 + np.linspace(0, 4.2, 12)
+            radial = np.cos(a)[:, None] * e1 + np.sin(a)[:, None] * e2
+            path = q + n * rng.uniform(.004, .013) + radial * .0135
+            out.strip(path, np.repeat(n[None], 12, 0), radial, .006, int(rng.choice(FULL)), near, flat=.5)
+        for i in range(0 if tail else style.get("wraps", 150)):  # the knot: strands wound round and round, tucked in at the middle
             deep = i < 50
             a0, span = rng.random() * 6.283, rng.uniform(2.2, 3.6)
             lat0 = rng.uniform(-1.15, 1.25)

@@ -1081,11 +1081,11 @@
    "fires_at_s": 0.07,
    "measured": {
     "feet_cm": {
-     "sink": 0.0,
+     "sink": 0,
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": -0.36,
+    "lowest_point_cm": -0.26,
     "joints_deg": {
      "knee": [
       112,
@@ -1102,7 +1102,7 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 3.5,
-    "hardest_change_cm": 4.15,
+    "hardest_change_cm": 4.12,
     "check": []
    }
   },
@@ -1524,7 +1524,7 @@
      ],
      "elbow": [
       4,
-      144
+      143
      ],
      "wrist": [
       1,

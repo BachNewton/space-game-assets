@@ -28,6 +28,8 @@ stand in as lookout, so there is room for visitors to stand behind the rail.
 
 A medic joins the bridge at full readiness and stands behind the rail.
 
+**Uniform colors:** plum is command, green (Moss) is sciences and first contact, slate blue (Slate) is landing parties and rescue, ochre is engineering.
+
 ## How the ship answers this
 
 The homes and the commons are in a sphere, behind six armor petals. The petals stand open in peace and close over the

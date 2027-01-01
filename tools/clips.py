@@ -26,6 +26,9 @@ BODY = "Idle Walk Run Turn_L Turn_R Sit Seated Stand_Up Console Talk Greeting Ai
 # What a person can also do once retarget.py has been run on them. Whoever has one of these must have them all.
 MOVES = "Crouch Pick_Up Press Climb Lying Guard Strike_Light Strike_Heavy Block Dodge Stagger Shoot Crouch_Aim Crouch_Shoot Float Push_Off Catch_Grip Land " \
         "Talk_Firm Listen Draw Put_Away Melee_Guard Melee_Light Melee_Heavy Melee_Guard_2H Melee_Light_2H Melee_Heavy_2H Melee_Draw Melee_Put_Away Carry Carry_Walk Scan Treat".split()
+# What children never do: fight, hold a weapon, or be a target.
+FIGHT = "Aim Hit Guard Strike_Light Strike_Heavy Block Dodge Shoot Crouch_Aim Crouch_Shoot Draw Put_Away Melee_Guard Melee_Light Melee_Heavy Melee_Guard_2H Melee_Light_2H " \
+        "Melee_Heavy_2H Melee_Draw Melee_Put_Away".split()
 SHIP = "Idle Drive_Ignite FTL_Charge Weapons_Deploy BayDoor_01_Open Airlock_01_Open Airlock_02_Open".split()
 # kind: clips that every asset of the kind has. Where there are more doors, berths or airlocks, they count on: _02, _03 ...
 MUST = {
@@ -40,7 +43,7 @@ MUST = {
     "briefing room": ["Hologram_Off"], "security room": "Cell_01_Open Weapons_Open".split(),
     "officer quarters": "Bedroom_Door_Open Shutters_Close".split(), "crew quarters": "Bunk_01_Open Shutters_Close".split(),
     "airlock room": [],                                                # each has the inner doors of the airlocks it holds
-    "person": BODY, "spacesuit": BODY + "EVA_Float EVA_Walk EVA_Reach Visor_Close".split(),
+    "person": BODY, "child": [c for c in BODY if c not in FIGHT], "spacesuit": BODY + "EVA_Float EVA_Walk EVA_Reach Visor_Close".split(),
     "helper": "Idle Walk Turn_L Turn_R Greeting Work".split(),
     "ranged weapon": ["Reload"], "melee weapon": ["Deploy"], "scanner": ["Scan"],
     "mining tool": ["Work"], "container": ["Open"],
@@ -76,13 +79,14 @@ NAMES = {
     "satellite": [(SPACE, "Idle"), ("(Blades|Cover|Cache)_Open", "Deploy")],
 }
 NAMES["damaged ship"], NAMES["spacesuit"], NAMES["beacon"], NAMES["derelict"] = NAMES["ship"], NAMES["person"], NAMES["satellite"], NAMES["satellite"]
+NAMES["child"] = NAMES["person"]
 BACKWARD = {"bridge": {"Shutters_Open": "Shutters_Close", "WindowShutter_Open": "Shutters_Close"}}      # played the other way around, and open to begin with
-GONE = {"person": ["Idle_Original"]}
+GONE = {"person": ["Idle_Original"], "child": FIGHT}
 
 
 def must(kind, names):
     """The clips that an asset of this kind needs, given the names of those it has."""
-    return MUST[kind] + (MOVES if kind == "person" and any(c in names for c in MOVES) else [])
+    return MUST[kind] + ([c for c in MOVES if kind == "person" or c not in FIGHT] if kind in ("person", "child") and any(c in names for c in MOVES) else [])
 
 
 def kind_of(path):
@@ -93,7 +97,7 @@ def kind_of(path):
     if place.startswith("people-kit"):
         return "person" if f.endswith("_kit") else None
     if place in ("crew", "civilians"):
-        return "person"
+        return "child" if f.endswith("_child") else "person"
     if place == "damage" or f.endswith(("_damaged", "_derelict")):
         return "damaged ship" if f.endswith("_damaged") and top != "civilian-ships" else "wreck"
     if place == "space":
@@ -314,9 +318,9 @@ def fix(path):
     m = Model(path)
     rename(m, kind)
     lack = lambda: [c for c in must(kind, m.names()) if c not in m.names()]
-    if kind in ("person", "spacesuit") and "Seated" in lack() and "Sit" in m.names():
+    if kind in ("person", "child", "spacesuit") and "Seated" in lack() and "Sit" in m.names():
         seated(m)
-    if kind in ("person", "spacesuit", "damaged ship") and (kind == "damaged ship" or lack()):
+    if kind in ("person", "child", "spacesuit", "damaged ship") and (kind == "damaged ship" or lack()):
         for g in model_like(path, kind):
             other = Model(g)
             for c in [x["name"] for x in other.clips] if kind == "damaged ship" else lack():

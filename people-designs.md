@@ -219,3 +219,21 @@ Then ask whether the face, together with the people's trade, faith and manners, 
 | Amarit | `lamp-unbroken/crew-profile.md` line 39: skin colors |
 | Lorune | `second-memory/crew-profile.md` line 54: script at the temple |
 | Scripts | `tools/face_species.py` 46, `oathkeepers-anvil/rooms.py` 99, `oathkeepers-anvil/build_bridge.py` 392, `still-reckoning/build_people_kit.py` 227 |
+
+---
+
+## Cast of the first day (*Common Resolve*)
+
+The people of `stories/first-day.md`. Each has a sign that reads across a room, in the outline or the hair, and one that shows at a meter. Nobody's origin is a
+caricature, and nobody remarks on anybody's body.
+
+| Who | Age, height | Across a room | At a meter | Wears |
+|---|---|---|---|---|
+| Captain Adeyemi | about 50, 1.90 m | Broad and upright, cropped gray hair | Dark skin, deep folds, calm eyes | Plum uniform. Model: `officer_plum` |
+| Halla Brandt, chief engineer | 49, 1.66 m | Square and sturdy, pale hair cut short and pushed back | Weathered fair skin, strong jaw; dark rings that only show close up | Ochre uniform, sleeves pushed up to the elbow; boots, and socks in one version of the night |
+| Davit Sarkis, technician | 38, 1.86 m | Tall, thin and stooped, thick dark curls | Olive skin, an ordinary nose, tired brown eyes; a short, uneven beard of nine days without time | Ochre uniform, collar open |
+| Ilse Koskinen, engineer | 58, 1.58 m | Small and round, silver hair to the jaw without a fringe | Laugh lines, pale blue eyes, glasses on a cord | Ochre cardigan over uniform trousers; her knitting, to hold and to lay down |
+| Wen Ruiz, engineer | 23, 1.76 m | Slim, short black hair, a white built hand on the left | Asian and European features, a young face that leaves the gender open | Ochre uniform |
+| Teo Lindqvist, counselor | 44, 1.80 m | Long and narrow, shaved head | Dark brown skin, fine features, gray in the brows; attentive and serious, and the face moves late. Gender open | Long soft sweater in gray-green, without belt or rank |
+| Anton Koskinen | 63, 1.84 m | Large and heavy, bald on top with a white ring of hair, careful in his movements | White mustache, large hands, the face of a good listener | Knitted vest in rust, brown trousers, soft shoes |
+| Nare Sarkis | 8, 1.27 m | A child's build, curls in a loose tail | Her father's skin, curls and eyes; round cheeks, small nose and chin | Yellow sweater, a little too big, blue trousers. At night striped pajamas, washed often and a little short at the wrists, and socks |

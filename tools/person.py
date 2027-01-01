@@ -24,6 +24,7 @@ N = 4096
 PLACES = {"head": ((.632, .172, .998, .866), True, (0, 0, 4096, 2160)), "hands": ((.355, .792, .772, .998), False, (0, 2184, 2456, 1213)),
           "neck": ((.10, .018, .67, .242), False, (0, 3410, 1746, 686)),
           "eyes": ((0, 0, 1, 1), False, (2480, 2184, 796, 796)), "teeth": ((0, 0, 1, 1), False, (3300, 2184, 796, 796))}
+SWAY = 4                                         # bones in a tail of hair
 SCALP, LAYERS = (.632, .172, .868, .866), 8
 
 
@@ -299,7 +300,7 @@ class Person:
             M.extend([3] * len(hf))
             OF.append(("body", head.of[root]))
             layer = type("Layer", (), {})()
-            layer.of, layer.faces, layer.points, layer.normals = head.of[root], hf, hv, hn
+            layer.of, layer.faces, layer.points, layer.normals, layer.sway = head.of[root], hf, hv, hn, hair.grow.sway
             self.pieces.append(("strips", layer, hu, 3, None))
         close = not style or style["kind"] == "short"            # clipped hair: layers over the whole scalp, and for a short cut the strips of the top grow out of them
         for k in range(LAYERS if close else 0):
@@ -575,7 +576,7 @@ def bind(ob, rig, W, bones):
     np.put_along_axis(keep, top, np.take_along_axis(W, top, 1), 1)
     keep[keep < .004] = 0
     keep /= np.maximum(keep.sum(1, keepdims=True), 1e-9)
-    for k, n in enumerate(bones):
+    for k, n in enumerate(bones[:W.shape[1]]):
         on = np.flatnonzero(keep[:, k])
         if len(on):
             g = ob.vertex_groups.new(name=n)
@@ -594,6 +595,8 @@ def skeleton(joints, tails, bones):
         if n in PARENT or n == "hips":
             return PARENT.get(n)
         b, s = n[:-2], n[-2:]
+        if n.startswith("Sway_"):
+            return "head" if s == "01" else f"{b}{int(s) - 1:02d}"
         chain = {"shoulder": "chest", "upper_arm": "shoulder" + s, "forearm": "upper_arm" + s, "hand": "forearm" + s, "thigh": "hips", "shin": "thigh" + s, "foot": "shin" + s, "toes": "foot" + s}
         if b in chain:
             return chain[b]
@@ -651,7 +654,14 @@ def dress(p, folder, out):
     fitd = np.load(os.path.join(folder, "fit.npz"), allow_pickle=True)
     bones = [str(b) for b in fitd["bones"]]
     J = dict(zip(bones, fitd["joints"]))
-    rig = skeleton(fitd["joints"], fitd["tails"], bones)
+    joints, tails = [np.array(x) for x in fitd["joints"]], [np.array(x) for x in fitd["tails"]]
+    for kind, part, *_ in p.pieces:              # a tail of hair hangs on a chain of bones, for the clips and for a game's physics
+        if kind == "strips" and part.sway:
+            way = part.sway[0][::2]
+            for i in range(SWAY):
+                bones, joints, tails = bones + [f"Sway_Tail_{i + 1:02d}"], joints + [way[i]], tails + [way[i + 1]]
+    p.weights = np.pad(p.weights, ((0, 0), (0, len(bones) - p.weights.shape[1])))
+    rig = skeleton(joints, tails, bones)
     pic = lambda n: os.path.join(p.pics, n)
     look, made, cloth = p.who["uniform"], [], {}
     wardrobe = next((w[9:] for w in sys.argv if w.startswith("wardrobe=")), p.pics)
@@ -891,6 +901,14 @@ def dress(p, folder, out):
         elif kind == "strips":
             v, f, u = part.points, part.faces, uv
             w = np.tile(hw, (len(v), 1))
+            if part.sway:
+                _, a, far = part.sway
+                x, at_ = np.clip(far * SWAY - .5, -.5, SWAY - 1), np.arange(a, a + len(far))
+                low = np.floor(x).astype(int)
+                w[at_] = 0
+                first = bones.index("Sway_Tail_01")
+                w[at_, np.where(low < 0, bones.index("head"), first + np.maximum(low, 0))] += 1 - (x - low)
+                w[at_, first + np.minimum(low + 1, SWAY - 1)] += x - low
             lit = (sum(len(x) for x in V), part.normals)
             for n in SHAPES:
                 D[n].append((shapes[n]["body"] - rest["body"])[part.of])

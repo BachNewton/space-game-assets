@@ -355,7 +355,8 @@ culture decides the rest. Render it as `28_airlock_inside.png`.
 ## 10. Movement
 
 Every kind of asset has a fixed list of clips that all cultures share: `MUST` in `tools/clips.py`. Use those names exactly, and let
-your culture show in how they move. Anything beyond the list is an extra.
+your culture show in how they move. Anything beyond the list is an extra. **Children are a kind of their own,** `child`:
+everything that adults have except fighting, weapons and being hit. Their files end in `_child.glb`.
 
 Characters need in-place clips: `Idle, Walk, Run, Turn_L, Turn_R, Sit, Seated, Stand_Up, Console, Talk, Greeting, Aim, Hit, Fall`, and for
 acting, fighting and moving without weight `Crouch, Pick_Up, Press, Climb, Lying, Guard, Strike_Light, Strike_Heavy, Block, Dodge, Stagger,

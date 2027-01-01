@@ -99,6 +99,20 @@ def scene_for(background, size=(1600, 900)):
     return s
 
 
+def traced():
+    """Path tracing on the graphics card, for pictures that are about skin, hair and cloth."""
+    s = bpy.context.scene
+    bpy.ops.preferences.addon_enable(module="cycles")
+    p = bpy.context.preferences.addons["cycles"].preferences
+    p.compute_device_type = "OPTIX"
+    p.get_devices()
+    for d in p.devices:
+        d.use = d.type == "OPTIX"
+    s.render.engine, s.cycles.device, s.cycles.samples, s.cycles.use_denoising = "CYCLES", "GPU", 48 if DRAFT else 192, True
+    s.cycles.transparent_max_bounces = 24
+    s.view_settings.look = "AgX - Medium Contrast"
+
+
 def studio(size=(1600, 900), behind=1):
     """A gray floor that curves up into a wall, on the far side (behind=1) or the near side (-1) of the subject."""
     scene_for((.20, .21, .23), size)
@@ -136,6 +150,7 @@ if __name__ == "__main__":
 
     def street():
         scene_for((.010, .014, .024))
+        traced()
         room_lamps.as_area(load(os.path.join(SET, "common_resolve_hallways.glb")))
         light("AREA", (-.8, along - 3.2, floor + 2.3), 95, 1.4, (1, .95, .89), (0, along, floor + 1.4))         # a little more on the faces than the lamps of the street give
     if "9" in jobs:                                                               # as a player meets them: 3 m away, at eye height
