@@ -2,7 +2,9 @@
 
 New models appear on the page by themselves once this has run with --deploy. The host is a Cloudflare Worker that only holds files (no code,
 no R2), so it can't cost anything on the free plan. Its limits are 20,000 files of 25 MiB: larger models are cut into pieces the viewer joins.
-Left out: the plain officers the human crew is built from, and the loose clothing parts of the people kits.
+Left out: the plain officers the human crew is built from, and the loose clothing parts of the people kits. The lighter versions for a distance
+(_LOD1 and so on) are only named, under the model they belong to; the releases hold the files.
+The sky goes along too, with sky.json as its list: the stars, the galaxy's band as a picture small enough for the web, and the nebulae as flat tiles.
 """
 import hashlib
 import json
@@ -47,8 +49,6 @@ def describe(path):
         return nice(f), "Effects", "effect"
     if place == "explosions":
         return nice(f), "Explosions", "effect"
-    if place == "nebulae":
-        return nice(f.replace("_flythrough", "")), "Nebulae", "nebula"
     if place in ("damage", "space", "asteroids", "debris"):
         return nice(f), {"damage": "Damage and wreck", "space": "In space"}.get(place, nice(place)), "thing"
     if sub:
@@ -65,8 +65,6 @@ def describe(path):
         return "Spacesuit" if top in MAIN else nice(f[:-4]) + " spacesuit", "People", "person"
     if re.search(r"_(crew|civilian|small)$", f):
         return ("Crew" if f.count("_") == 1 and top in MAIN else nice(f)), "People", "person"
-    if "LOD" in f:
-        return "Ship, simpler copy " + f[-1], "Outside", "thing"
     if f in CIVIL:
         return CIVIL[f], "Outside", "thing"
     if re.search(r"_(damaged|derelict)$", f):
@@ -104,13 +102,16 @@ def copy(src, rel):
 for a, ds, fs in os.walk(ROOT):
     ds[:] = sorted(d for d in ds if d not in SKIP)
     for f in sorted(fs):
-        if not f.endswith(".glb"):
+        if not f.endswith(".glb") or re.search(r"_LOD\d\.glb$|_flythrough\.glb$", f):       # lighter versions belong to their full model, which lists them; the page shows nebulae as volumes
             continue
         src = os.path.join(a, f)
         rel = os.path.relpath(src, ROOT).replace(os.sep, "/")
         size, when = os.path.getsize(src), os.path.getmtime(src)
         name, group, kind = describe(rel)
         item = dict(set=rel.split("/")[0], file=rel, name=name, group=group, kind=kind, size=size, sum=hashlib.md5(open(src, "rb").read()).hexdigest()[:12])
+        lighter = [n for n in (f"{f[:-4]}_LOD{k}.glb" for k in (1, 2, 3)) if n in fs]
+        if lighter:
+            item["lighter"] = lighter
         if size > PIECE:
             item["pieces"] = -(-size // PIECE)
             with open(src, "rb") as s:
@@ -134,6 +135,48 @@ for a, ds, fs in os.walk(ROOT):
             json.dump(looks, open(os.path.join(OUT, item["people"]), "w", encoding="utf-8"), separators=(",", ":"))
         found.append(item)
 
+md5 = lambda f: hashlib.md5(open(f, "rb").read()).hexdigest()[:12]
+
+
+def web_band(width):
+    """The band as a JPEG. It is stored bright, and the page darkens it: a dark JPEG would show steps."""
+    rel, src = f"shared/sky/band_{width}.jpg", os.path.join(ROOT, "shared", "sky", "galaxy_band.exr")
+    dst = os.path.join(OUT, rel)
+    wanted.add(rel)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+        os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"
+        import cv2
+        import numpy as np
+        a = cv2.resize(cv2.imread(src, cv2.IMREAD_UNCHANGED)[..., :3], (width, width // 2), interpolation=cv2.INTER_AREA).clip(0, 1)
+        a = np.where(a < .0031308, a * 12.92, 1.055 * np.maximum(a, 1e-8) ** (1 / 2.4) - .055) * 255
+        cv2.imwrite(dst, np.round(a).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
+    return rel
+
+
+def sky():
+    """What the page needs for the sky: where each culture's star is, the files, and every nebula with its numbers."""
+    here = lambda *a: os.path.join(ROOT, "shared", *a)
+    stars, volumes = (json.load(open(here(*f), encoding="utf-8")) for f in (("sky", "stars.json"), ("nebulae", "volumes", "volumes.json")))
+    for f in ("sky/stars.bin", "sky/nebula.glsl", "nebulae/volumes/detail_atlas.png"):
+        copy(here(*f.split("/")), "shared/" + f)
+    clouds = []
+    for name, n in volumes["nebulae"].items():
+        files = [f"shared/nebulae/volumes/{name}{e}" for e in ("_atlas.png", "_light_atlas.png")]
+        for f in files:
+            copy(os.path.join(ROOT, f), f)
+        sizes = [os.path.getsize(os.path.join(ROOT, f)) for f in files]
+        clouds.append(dict(set="shared", file=f"shared/nebulae/volumes/{name}", name=nice(name), group="Nebulae", kind="nebula", size=sum(sizes), sizes=sizes,
+                           sum=md5(os.path.join(ROOT, files[0])) + md5(os.path.join(ROOT, files[1])), files=files, size_m=volumes["size_m"], scale=[n["gas_scale"], n["dust_scale"], n["light_scale"]], stars=n["stars"]))
+    out = dict(stars="shared/sky/stars.bin", count=stars["count"], bytes_per_star=stars["bytes_per_star"], bands={w: web_band(w) for w in (8192, 4096)},
+               systems={s["folder"]: dict(name=s["name"], xyz=s["xyz"], index=s["index"]) for s in stars["systems"]},
+               shader="shared/sky/nebula.glsl", detail=dict(file="shared/nebulae/volumes/detail_atlas.png", size=os.path.getsize(here("nebulae", "volumes", "detail_atlas.png"))), nebulae=clouds)
+    out["sums"] = {f: md5(os.path.join(OUT, f)) for f in [out["stars"], out["shader"], out["detail"]["file"], *out["bands"].values()]}
+    wanted.add("sky.json")
+    json.dump(out, open(os.path.join(OUT, "sky.json"), "w", encoding="utf-8"), separators=(",", ":"))
+
+
+sky()
 order = ["Outside", "Inside", "People", "Equipment", "Worlds", "Damage and wreck", "In space", "Effects"]
 first = lambda m: (0 if m["name"] in ("Ship", "Bridge", "Crew", "Capital city") else 1 if m["name"].startswith("Small craft") else 2 if m["name"].startswith("Station") else 3)
 found.sort(key=lambda m: (m["set"], order.index(m["group"]) if m["group"] in order else 50, m["group"], first(m), m["name"]))

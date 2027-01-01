@@ -74,6 +74,8 @@ def collect(n, folder, name, home):
         os.makedirs(os.path.join(d, k), exist_ok=True)
     src = sorted(glob.glob(os.path.join(root(folder), "renders", "*.png")), key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", os.path.basename(f))])
     src += sorted(glob.glob(os.path.join(root(folder), "home-system", "renders", "*.png"))) + sorted(glob.glob(os.path.join(root(folder), "home-system", "renders", "orbit", "*.png")))
+    if folder == "shared":                                            # nebulae as the volumes show them: tools/sky_view/shoot.py --pictures
+        src = [f for f in src if not os.path.basename(f).startswith("nebula_")] + sorted(glob.glob(root("shared/sky/renders/*.png")))
     got = {}
     for f in src:
         b = os.path.basename(f)[:-4]

@@ -6,6 +6,7 @@
 //     cube direction = world direction, normalized; a distance in meters becomes meters / size_m
 //
 // Define NEBULA_CHEAP before this file for the far version: fewer, longer steps and no close-up detail.
+// Define NEBULA_LARGE for a nebula wider than about 100 km: two more layers of detail close to the eye, and short steps there to show them.
 
 uniform highp sampler3D uDensity;   // red = gas, green = dust. From <name>_gas.raw and <name>_dust.raw. Linear filter, clamp to edge
 uniform highp sampler3D uLight;     // rgb = light, a = gap. From <name>_light.raw. Linear filter, clamp to edge
@@ -45,6 +46,14 @@ vec2 nebulaDensity(vec3 p, float far, float step) {
   d *= d * uScale.xy;
 #ifndef NEBULA_CHEAP
   d *= exp((a.x * 2.8 + a.y * 3.4) * close - 0.30 * close + (b.x * 2.2 + b.y * 3.0) * closest - 0.20 * closest);
+#ifdef NEBULA_LARGE
+  float third = uNearDetail * (1.0 - smoothstep(0.012, 0.09, far)), fourth = uNearDetail * (1.0 - smoothstep(0.002, 0.018, far));
+  if (third > 0.0) {
+    vec2 c = textureLod(uDetail, p.yzx * 190.0 + b.x * 0.35 + 0.71, log2(blur * 24320.0 + 1.0)).rg - 0.5, e = vec2(0.0);
+    if (fourth > 0.0) e = textureLod(uDetail, p * 870.0 + c.y * 0.4 + 0.13, log2(blur * 111360.0 + 1.0)).rg - 0.5;
+    d *= exp((c.x * 2.6 + c.y * 3.2) * third - 0.22 * third + (e.x * 2.6 + e.y * 3.2) * fourth - 0.22 * fourth);
+  }
+#endif
 #endif
   return d;
 }
@@ -82,6 +91,9 @@ vec4 nebula(vec3 from, vec3 dir, float solid, float jitter) {
     vec3 p = from + dir * t;
     vec4 l = nebulaLight(p);
     float ds = NEBULA_STEP + t * NEBULA_GROW;
+#if defined(NEBULA_LARGE) && !defined(NEBULA_CHEAP)
+    ds = min(ds, 0.0003 + t * 0.07);
+#endif
     if (l.a > ds) { t += l.a; continue; }                           // leap over empty space
     ds = min(ds, span.y - t);                                       // stop exactly on solid things, so they cut in softly
     p += dir * ds * first;

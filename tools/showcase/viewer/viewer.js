@@ -8,12 +8,14 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { HOST, LIST, HIDE, NO3D, load, dispose } from './load.js';
+import { SKY, backdrop } from './sky.js';
 
 const REST = /^(Idle|Core_Idle|EVA_Float|Blink)$/;                      // runs from the start
 const LOOP = /^(Idle|Walk|Run|Console|Talk|Seated|EVA_Float|EVA_Walk|EVA_Work|Work|Rest|Docked|Blink|Mouth_Talk|Core_.*|.*Sweep)$/;
 const FACE = /^(Blink|Mouth_|Voice_|Face_|Visor_|Grip_)/;                        // may run on top of a body movement
 const PHONE = matchMedia('(pointer: coarse)').matches;
-const DEEP = new Set(['world', 'nebula']);                                       // lit by one sun, or by nothing
+const SPACE = /^(Outside|Inside|Worlds|Damage and wreck|In space|Asteroids|Debris|Effects|Explosions|Nebulae|Ships)$/;      // groups that have the stars behind them
+const GROUND = /hospital ward/i;                                                 // rooms that stand on a planet
 const mb = n => n < 1e6 ? '<1 MB' : Math.round(n / 1e6) + ' MB';
 const words = s => s.replace(/_/g, ' ').replace(/\b0(\d)\b/g, '$1');
 
@@ -27,8 +29,8 @@ function start(box, list) {
   renderer.domElement.setAttribute('aria-label', '3D view. Drag to turn, scroll to move closer.');
   stage.replaceChildren(renderer.domElement);
   renderer.domElement.addEventListener('webglcontextlost', () => { say.textContent = 'The browser stopped the 3D view. Reload the page to start it again.'; });
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .01, 100), controls = new OrbitControls(camera, renderer.domElement);
-  scene.background = new THREE.Color('#080b12');
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .01, 100), black = new THREE.Color('#080b12'), controls = new OrbitControls(camera, renderer.domElement);
+  scene.background = black;
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
   const sun = new THREE.DirectionalLight('#fff4e6', 3), rim = new THREE.DirectionalLight(getComputedStyle(box).getPropertyValue('--light').trim() || '#9fb4c8', 1.6), lamp = new THREE.PointLight('#fff1dd', 0, 0, 1);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -36,16 +38,16 @@ function start(box, list) {
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .022, .2, 1);
   const pass = bloom.materialHighPassFilter;                                     // a glint of sunlight glows no more than a lamp does
   pass.fragmentShader = pass.fragmentShader.replace('mix( outputColor, texel, alpha )', 'mix( outputColor, min( texel, vec4( 2.5 ) ), alpha )');
-  composer.addPass(new RenderPass(scene, camera)); composer.addPass(bloom); composer.addPass(new OutputPass());
+  const solids = new RenderPass(scene, camera); composer.addPass(solids); composer.addPass(bloom); composer.addPass(new OutputPass());
   controls.enableDamping = true;
   const timer = new THREE.Timer(), keys = new Set();
   const middle = new THREE.Vector3();
-  let model, mixer, looks, cards = [], inside = false, size = 1, body, rest, turn = 0, seen = true;
+  let model, mixer, looks, gas, sky, flying = false, inside = false, size = 1, body, rest, turn = 0, seen = true;
 
   function fit() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h);
+    renderer.setSize(w, h); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); sky?.fit(renderer.domElement.height);
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   new ResizeObserver(fit).observe(stage);
@@ -88,7 +90,7 @@ function start(box, list) {
   function frame() {
     const b = bounds(model), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2;
     size = r; middle.copy(c);
-    const deep = DEEP.has(list[now].kind);
+    const deep = list[now].kind === 'world';
     camera.near = inside ? .03 : r / 200; camera.far = r * 40; camera.fov = inside ? 65 : 34;
     controls.rotateSpeed = inside ? -.4 : 1; controls.enableZoom = controls.enablePan = !inside;
     controls.minDistance = inside ? 0 : r * .08; controls.maxDistance = r * 8;
@@ -97,7 +99,7 @@ function start(box, list) {
     if (start) { camera.position.set(...start[0]); controls.target.copy(camera.position).addScaledVector(new THREE.Vector3(...start[1]).sub(camera.position).normalize(), .05); }
     else if (inside) standInside(b);
     else {
-      const k = list[now].kind, tall = b.max.y - b.min.y, d = who() ? tall * .56 / Math.tan(THREE.MathUtils.degToRad(17)) + r * .3 : r / Math.sin(THREE.MathUtils.degToRad(17)) * ({ effect: 1.1, city: .5, world: .72, nebula: .8 }[k] ?? .66) * Math.max(1, 1.15 / camera.aspect);
+      const k = list[now].kind, tall = b.max.y - b.min.y, d = who() ? tall * .56 / Math.tan(THREE.MathUtils.degToRad(17)) + r * .3 : r / Math.sin(THREE.MathUtils.degToRad(17)) * ({ effect: 1.1, city: .5, world: .72 }[k] ?? .66) * Math.max(1, 1.15 / camera.aspect);
       camera.position.copy(c).add((who() ? new THREE.Vector3(.35, .12, 1) : new THREE.Vector3(.75, .38, 1)).normalize().multiplyScalar(d));
       controls.target.copy(c);
     }
@@ -181,6 +183,61 @@ function start(box, list) {
     box.dataset.look = p.show.join(' ');
   }
 
+  // the stars and the galaxy behind what flies in space, seen from the home system of these people. They come after the model, and the view works without them
+  const home = box.dataset.set === 'ships' ? '' : box.dataset.set;
+  backdrop({ phone: PHONE }).then(s => { sky = s; sky.place(home); sky.fit(renderer.domElement.height); scene.add(sky.root); if (model) space(list[now]); }).catch(console.error);
+  function space(m) {
+    const on = !!sky && SPACE.test(m.group) && m.kind !== 'city' && !GROUND.test(m.name), deep = m.kind === 'nebula';
+    scene.background = on ? null : black; bloom.enabled = !on && !deep;             // nothing glows around stars or gas
+    if (!sky) return;
+    sky.root.visible = on; sky.bright(.62, .7); sky.base.setRGB(...(deep ? [0, 0, 0] : [.0022, .003, .0055]));
+    deep ? sky.slant(new THREE.Vector3(-.12, -.1, -1.32), .6, -.55, .1) : sky.slant(new THREE.Vector3(-.75, -.38, -1), .5);
+  }
+
+  // a nebula: no model, but a cloud to fly into, with a starship ahead of you
+  const pushed = new THREE.Vector3(), step = new THREE.Vector3();
+  let held = 0, drawn = 0;
+  async function cloud(m, mine) {
+    const tell = p => { if (mine === ticket) say.textContent = `Loading, ${Math.round(p * 100)}% of ${mb(m.size)}`; };
+    if (!gas) { const made = await (await import('./nebula.js')).default({ renderer, scene, camera, phone: PHONE }); if (!gas) { gas = made; composer.insertPass(gas.pass, 1); fit(); } }
+    const data = await gas.load(m, tell);
+    if (mine !== ticket) return;
+    clear(); inside = flying = true; space(m);
+    const aim = gas.show(data);
+    gas.pass.enabled = true; solids.enabled = false;
+    model = new THREE.Group(); model.add(gas.lights); scene.add(model); clips.hidden = true;
+    sun.intensity = rim.intensity = lamp.intensity = 0; scene.environmentIntensity = .05;
+    controls.rotateSpeed = -.4; controls.enableZoom = controls.enablePan = false; controls.minDistance = 0; controls.maxDistance = Infinity; turn = 0;
+    controls.target.copy(aim).sub(camera.position).normalize().multiplyScalar(.05).add(camera.position); pushed.set(0, 0, 0); camera.updateProjectionMatrix(); controls.update();
+    say.textContent = PHONE ? 'Drag to look around, pinch to fly.' : 'Drag to look around. Scroll or use the arrow keys to fly.';
+    box.dataset.shown = m.file;
+    const ship = await gas.escort().catch(console.error);                         // the cloud is worth seeing without it
+    if (!ship) return;
+    if (mine !== ticket) return dispose(ship.root);
+    model.add(ship.root); gas.join(ship);
+  }
+  function soar(dt) {                                                            // the wheel gives a push that runs out, a key held down gets faster
+    const k = n => keys.has(n) ? 1 : 0, go = k('ArrowUp') - k('ArrowDown'), side = k('ArrowRight') - k('ArrowLeft');
+    held = go || side ? Math.min(held + dt, 2) : 0;
+    const e = camera.matrixWorld.elements, v = 500 + 1100 * held, out = 1 - Math.exp(-5 * dt);
+    step.copy(pushed).multiplyScalar(out); pushed.sub(step);
+    step.x += (-e[8] * go + e[0] * side) * v * dt; step.y += (-e[9] * go + e[1] * side) * v * dt; step.z += (-e[10] * go + e[2] * side) * v * dt;
+    const far = list[now].size_m * 1.7, to = camera.position.clone().add(step);
+    if (to.length() > far && to.length() > camera.position.length()) { step.set(0, 0, 0); pushed.set(0, 0, 0); }
+    camera.position.add(step); controls.target.add(step);
+  }
+  const push = m => pushed.addScaledVector(camera.getWorldDirection(new THREE.Vector3()), m);
+  let apart = 0;
+  const gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  renderer.domElement.addEventListener('touchstart', e => { if (e.touches.length === 2) apart = gap(e); }, { passive: true });
+  renderer.domElement.addEventListener('touchmove', e => { if (flying && e.touches.length === 2) { const g = gap(e); push((g - apart) * 30); apart = g; } }, { passive: true });
+
+  function clear() {                                                             // makes room for what comes next
+    if (!model) return;
+    gas?.lights.removeFromParent(); scene.remove(model); mixer?.stopAllAction(); dispose(model); model = mixer = null; flying = false;
+    if (gas?.pass.enabled) { gas.pass.enabled = false; solids.enabled = true; controls.maxDistance = Infinity; }
+  }
+
   let now = 0, ticket = 0;
   async function show(i) {
     now = i;
@@ -188,17 +245,17 @@ function start(box, list) {
     pick.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
     name.textContent = m.name; say.textContent = `Loading, ${mb(m.size)}`;
     try {
+      if (m.kind === 'nebula') return await cloud(m, mine);
       const gltf = await load(m, p => { if (mine === ticket) say.textContent = `Loading, ${Math.round(p * 100)}% of ${mb(m.size)}`; });
       const people = m.people && await (await fetch(HOST + encodeURI(m.people))).json();
       if (mine !== ticket) return;
-      if (model) { scene.remove(model); mixer.stopAllAction(); dispose(model); }
-      model = gltf.scene; inside = m.kind === 'room'; looks = people; cards = [];
+      clear();
+      model = gltf.scene; inside = m.kind === 'room'; looks = people; space(m);
       model.traverse(o => {
         if (HIDE.test(o.name) || o.isLight || (m.kind === 'city' && /^LOD[1-9]/.test(o.name))) o.visible = false;
-        if (m.kind === 'nebula' && /^Card/.test(o.name)) cards.push(o);
         if (o.isMesh && m.kind === 'world') world(o);
         if (o.isMesh && PHONE) slim(o.material);
-        if (o.isMesh) { o.castShadow = o.receiveShadow = !inside && !/world|nebula|city|effect/.test(m.kind) && !/^Soot/.test(o.name); if (m.kind === 'city') [o.material].flat().forEach(t => { t.emissiveIntensity = 0; }); if (o.isSkinnedMesh) o.frustumCulled = false; }
+        if (o.isMesh) { o.castShadow = o.receiveShadow = !inside && !/world|city|effect/.test(m.kind) && !/^Soot/.test(o.name); if (m.kind === 'city') [o.material].flat().forEach(t => { t.emissiveIntensity = 0; }); if (o.isSkinnedMesh) o.frustumCulled = false; }
       });
       scene.add(model); buttons(gltf); if (looks) dress(); mixer.update(0); frame(); turn = who() || inside || m.kind === 'effect' ? 0 : 1;
       say.textContent = inside ? PHONE ? 'Drag to look around.' : 'Drag to look around. Scroll or use the arrow keys to walk.' : PHONE ? 'Drag to turn, pinch to zoom.' : 'Drag to turn, scroll to zoom, right-drag to move.';
@@ -210,17 +267,18 @@ function start(box, list) {
     const b = bounds(model), p = camera.position.clone().add(f);
     if (b.containsPoint(p)) { camera.position.add(f); controls.target.add(f); }
   }
-  renderer.domElement.addEventListener('wheel', e => { if (inside) { e.preventDefault(); walk(-Math.sign(e.deltaY) * .3); } }, { passive: false });
+  renderer.domElement.addEventListener('wheel', e => { if (flying) { e.preventDefault(); push(-THREE.MathUtils.clamp(e.deltaY * (e.deltaMode ? 33 : 1), -120, 120) * 8); } else if (inside) { e.preventDefault(); walk(-Math.sign(e.deltaY) * .3); } }, { passive: false });
   renderer.domElement.addEventListener('keydown', e => { if (/^Arrow/.test(e.key)) { e.preventDefault(); keys.add(e.key); } });
   addEventListener('keyup', e => keys.delete(e.key));
   controls.addEventListener('start', () => { turn = 0; });
   renderer.setAnimationLoop(() => {
     timer.update(); const dt = Math.min(timer.getDelta(), .1);
     if (!seen || !model || box.inert) return;
-    mixer.update(dt);
-    if (inside) { walk(((keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0)) * dt * 2.2 || 0); lamp.position.copy(camera.position); }
+    mixer?.update(dt);
+    if (flying) { gas.watch(performance.now() - drawn); drawn = performance.now(); soar(dt); }
+    else if (inside) { walk(((keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0)) * dt * 2.2 || 0); lamp.position.copy(camera.position); }
     controls.autoRotate = !!turn; controls.autoRotateSpeed = .7;
-    controls.update(); for (const c of cards) c.quaternion.copy(camera.quaternion);
+    controls.update(); if (flying) gas.fly(step, dt);
     if (model && !inside) {                                                      // near and far hug the model, so close surfaces stay apart
       const d = camera.position.distanceTo(middle);
       camera.near = Math.max(d - size * 1.3, size * .004); camera.far = d + size * 1.6; camera.updateProjectionMatrix();
@@ -229,14 +287,15 @@ function start(box, list) {
   });
   box.querySelector('.full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen();
   fit(); box.classList.add('on');
-  box.view = { camera, controls, scene, show, get model() { return model; } };
+  box.view = { camera, controls, scene, show, get model() { return model; }, get gas() { return gas; } };
   return show;
 }
 
 for (const box of document.querySelectorAll('.live')) {
   const say = box.querySelector('.say'), pick = box.querySelector('.pick'), open = box.querySelector('.open');
   const lost = text => { box.classList.add('lost'); open.hidden = true; say.textContent = text; };
-  LIST.then(all => {
+  Promise.all([LIST, SKY.catch(() => ({ nebulae: [] }))]).then(([models, { nebulae }]) => {
+    const all = [...nebulae, ...models];
     const list = box.dataset.set === 'ships' ? all.filter(m => m.name === 'Ship').map(m => ({ ...m, name: words(m.file.split('/')[1].slice(0, -4)).replace(/\b(?!of\b)\w/g, c => c.toUpperCase()), group: 'Ships' })) : all.filter(m => m.set === box.dataset.set);
     if (box.dataset.first) list.sort((a, b) => (b.file.endsWith(box.dataset.first)) - (a.file.endsWith(box.dataset.first)));
     let show, group, row;

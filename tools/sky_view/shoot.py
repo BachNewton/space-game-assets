@@ -1,6 +1,7 @@
 """Takes pictures of the sky view page with a browser of its own, and measures how long the nebula takes to draw.
 
-    python shoot.py <folder> [--only emission,dark] [--views outside,inside] [--time] [--size 2560x1440] [--share .5] [--mode cheap] [--system Umbrel]
+    python shoot.py <folder> [--only emission,dark] [--views outside,inside] [--time] [--size 2560x1440] [--share .5] [--mode cheap] [--system Umbrel] [--km 1000]
+    python shoot.py --pictures [--only ...] writes shared/sky/renders, the pictures for the showcase site
     python shoot.py --far [--only ...]      writes shared/nebulae/volumes/<name>_far.png, the picture for the sky
 """
 import functools
@@ -24,8 +25,9 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 def main():
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    w, h = map(int, opt("--size", "1920x1080").split("x"))
-    names, views = opt("--only", "emission,reflection,dark,remnant").split(","), opt("--views", "sky,far,outside,side,edge,inside,deep").split(",")
+    site = "--pictures" in sys.argv
+    w, h = map(int, opt("--size", "2560x1440" if site else "1920x1080").split("x"))
+    names, views = opt("--only", "emission,reflection,dark,remnant").split(","), opt("--views", "outside,inside" if site else "sky,far,outside,side,edge,inside,deep").split(",")
     far = "--far" in sys.argv
     with sync_playwright() as p:
         # Playwright's own Chromium, whichever version is there: never the user's browser
@@ -34,7 +36,7 @@ def main():
         page = b.new_page(viewport=dict(width=w, height=h))
         page.on("console", lambda m: print("PAGE", m.text[:1500]) if m.type in ("error", "warning") else None)
         page.on("pageerror", lambda e: print("ERROR", str(e)[:1500]))
-        page.goto(f"http://127.0.0.1:{server.server_port}/tools/sky_view/?bare&nebula={names[0]}&share={opt('--share', '.5')}" + ("&fine" if far else "") + "&system=" + opt("--system", "Meridian"))
+        page.goto(f"http://127.0.0.1:{server.server_port}/tools/sky_view/?bare&nebula={names[0]}&share={opt('--share', '.5')}" + ("&fine" if far else "") + "&system=" + opt("--system", "Meridian") + (f"&km={opt('--km')}" if "--km" in sys.argv else ""))
         page.wait_for_selector("body[data-ready]", state="attached", timeout=180000)
         print("GPU", page.evaluate("sky.card"), flush=True)
         for n in names:
@@ -63,7 +65,9 @@ def main():
                     print("TIME", n, v, page.evaluate("sky.measure()"), flush=True)
                 else:
                     page.evaluate("new Promise(r => requestAnimationFrame(() => { sky.frame(); r(); }))")
-                    page.screenshot(path=os.path.join(sys.argv[1], f"{n}_{v}.png"))
+                    out = os.path.join(ROOT, "shared", "sky", "renders", f"nebula_{n}{'' if v == 'outside' else '_' + v}.png") if site else os.path.join(sys.argv[1], f"{n}_{v}.png")
+                    os.makedirs(os.path.dirname(out), exist_ok=True)
+                    page.screenshot(path=out)
         b.close()
 
 

@@ -4,7 +4,6 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const S = '../../shared/', ask = new URLSearchParams(location.search), say = document.querySelector('#say'), form = document.forms[0];
@@ -14,9 +13,9 @@ const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canva
 const gl = renderer.getContext(), clock = gl.getExtension('EXT_disjoint_timer_query_webgl2');
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
 renderer.autoClear = false;
-const scene = new THREE.Scene(), far = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 1, 4e5);
 const [glsl, notes, map, starData] = await Promise.all([text(S + 'sky/nebula.glsl'), json(S + 'nebulae/volumes/volumes.json'), json(S + 'sky/stars.json'), bytes(S + 'sky/stars.bin')]);
-const SIZE = notes.size_m;
+const SIZE = +(ask.get('km') ?? notes.size_m / 1000) * 1000, LARGE = SIZE > 1e5 ? { NEBULA_LARGE: 1 } : {};       // ?km=1000 for a larger one
+const scene = new THREE.Scene(), far = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 1, Math.max(4e5, SIZE * 6));
 
 // ---------------------------------------------------------------- the galaxy's band
 const bandMap = await new THREE.TextureLoader().loadAsync(S + 'sky/galaxy_band.png');
@@ -41,12 +40,13 @@ const sg = new THREE.BufferGeometry();
 sg.setAttribute('position', new THREE.BufferAttribute(where, 3)); sg.setAttribute('light', new THREE.BufferAttribute(light, 1)); sg.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
 const stars = new THREE.Points(sg, new THREE.ShaderMaterial({
   uniforms: { eye: { value: new THREE.Vector3() }, here: { value: 0 }, gain: { value: 1 }, px: { value: 1 } }, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false,
-  vertexShader: `in float light; in vec3 tint; uniform vec3 eye; uniform int here; uniform float gain, px; out vec3 c; out float w;
+  vertexShader: `in float light; in vec3 tint; uniform vec3 eye; uniform int here; uniform float gain, px; out vec3 c; out float R;
     void main() { vec3 v = position - eye; float d2 = dot(v, v), m = light / d2 * 1063.8;             // 1 = a star of magnitude 0
       float b = gain * m;                                                               // true to nature: 2.5 magnitudes are a factor of ten
-      w = px * (.62 + .30 * clamp(log2(b * .35 + 1.), 0., 4.)); c = mix(vec3(dot(tint, vec3(.33))), tint, 1.25) * b / (w * w) * px * px;
-      gl_Position = (projectionMatrix * mat4(mat3(viewMatrix)) * vec4(v, 1.)).xyww; gl_PointSize = w * 7.; if (gl_VertexID == here || d2 < 1e-4) gl_Position = vec4(2., 2., 2., 1.); }`,
-  fragmentShader: 'in vec3 c; in float w; void main() { vec2 p = (gl_PointCoord - .5) * 7.; float r = dot(p, p); gl_FragColor = vec4(max(c, 0.) * max(exp(-.5 * r) - .0022, 0.), 1.); }' }));
+      R = max(.8, .85 * px); float k = 2. * b * px * px / (R * R); R *= pow(max(k / 1.2, 1.), .35);   // a brighter star is first brighter, then wider
+      c = max(mix(vec3(dot(tint, vec3(.33))), tint, 1.25), 0.) * min(k, 1.2);
+      gl_Position = (projectionMatrix * mat4(mat3(viewMatrix)) * vec4(v, 1.)).xyww; gl_PointSize = 2. * R + 2.; if (gl_VertexID == here || d2 < 1e-4) gl_Position = vec4(2., 2., 2., 1.); }`,
+  fragmentShader: 'in vec3 c; in float R; void main() { gl_FragColor = vec4(c * clamp(R + .5 - length(gl_PointCoord - .5) * (2. * R + 2.), 0., 1.), 1.); }' }));   // a disk with one soft pixel at its edge
 stars.frustumCulled = false; stars.renderOrder = -1; far.add(stars);
 
 // ---------------------------------------------------------------- the nebula
@@ -59,7 +59,7 @@ const N = {                                                                     
 const QUAD = 'out vec2 uv0; void main() { uv0 = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 const DIST = `uniform sampler2D depth; uniform mat4 lens; uniform mat3 turn; uniform vec3 eye; uniform float size, near, farz;
   float ahead(float z) { z = z * 2. - 1.; return 2. * near * farz / (farz + near - z * (farz - near)); }`;
-const march = cheap => new THREE.ShaderMaterial({ uniforms: N, vertexShader: QUAD, depthTest: false, depthWrite: false, defines: cheap ? { NEBULA_CHEAP: 1 } : ask.has('fine') ? { NEBULA_STEPS_MAX: 900, NEBULA_STEP_MIN: '(1. / 700.)' } : {}, fragmentShader: `${glsl}
+const march = cheap => new THREE.ShaderMaterial({ uniforms: N, vertexShader: QUAD, depthTest: false, depthWrite: false, defines: cheap ? { NEBULA_CHEAP: 1 } : ask.has('fine') ? { NEBULA_STEPS_MAX: 900, NEBULA_STEP_MIN: '(1. / 700.)' } : LARGE, fragmentShader: `${glsl}
   in vec2 uv0; ${DIST}
   void main() {
     vec3 v = (lens * vec4(uv0 * 2. - 1., 1., 1.)).xyz; v /= -v.z;
@@ -81,13 +81,13 @@ const join = new FullScreenQuad(new THREE.ShaderMaterial({ depthTest: false, dep
     sum /= full; gl_FragColor = vec4(sum.rgb + sum.a * back.rgb, 1.); }` }));
 // the nebula's own stars, dimmed by the dust in front of them
 const inner = new THREE.Points(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ uniforms: N, blending: THREE.AdditiveBlending, transparent: true, depthTest: false, depthWrite: false,
-  vertexShader: `${glsl} in vec3 tint; in float power; uniform float size, px; uniform vec3 eye; out vec3 c; out float z0; out vec2 mid;
+  vertexShader: `${glsl} in vec3 tint; in float power; uniform float size, px; uniform vec3 eye; out vec3 c; out float z0, R; out vec2 mid;
     void main() { vec4 v = viewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * v; mid = gl_Position.xy / gl_Position.w * .5 + .5; z0 = -v.z;
       float d = length(v.xyz) / size, see = nebulaBetween(eye / size + .5, position / size + .5);
-      c = tint * see * (power + .05) * min(1. / (d * d), 60.) * 5.; gl_PointSize = min(260., 150. * px); }`,
-  fragmentShader: `${DIST} in vec3 c; in float z0; in vec2 mid; uniform float px;
-    void main() { if (ahead(textureLod(depth, mid, 0.).r) < z0) discard; float r = length(gl_PointCoord - .5) * min(260., 150. * px) / px;
-      gl_FragColor = vec4(c * (exp(-r * r * .22) * 3. + .020 / (1. + r * r * .05)) * smoothstep(75., 30., r), 1.); }` }));
+      R = clamp(1.6 * sqrt(power + .05) / d, 1.2, 9.) * px; c = mix(vec3(1.), tint, .7) * see * 1.6; gl_PointSize = 2. * R + 2.; }`,
+  fragmentShader: `${DIST} in vec3 c; in float z0, R; in vec2 mid;
+    void main() { if (ahead(textureLod(depth, mid, 0.).r) < z0) discard;
+      gl_FragColor = vec4(c, 1.) * clamp(R + .5 - length(gl_PointCoord - .5) * (2. * R + 2.), 0., 1.); }` }));
 inner.frustumCulled = false; const innerScene = new THREE.Scene(); innerScene.add(inner);
 
 const shelf = {};
@@ -131,8 +131,8 @@ class Sky extends Pass {
     if (on) { r.setRenderTarget(write); r.render(innerScene, camera); }
   }
 }
-const composer = new EffectComposer(renderer, target()), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .16, .55, .75);
-composer.addPass(new Sky()); composer.addPass(bloom); composer.addPass(new OutputPass());
+const composer = new EffectComposer(renderer, target());
+composer.addPass(new Sky()); composer.addPass(new OutputPass());
 function fit() {
   const w = innerWidth, h = innerHeight, d = devicePixelRatio; renderer.setPixelRatio(d); renderer.setSize(w, h, false); composer.setPixelRatio(d); composer.setSize(w, h);
   solidT.setSize(w * d, h * d); cloudT.setSize(Math.round(w * d * state.share), Math.round(h * d * state.share)); N.pixel.value.set(1 / cloudT.width, 1 / cloudT.height);
@@ -163,9 +163,9 @@ async function go(o) {
   g.setDrawRange(0, own.length);
   const home = map.systems.find(s => s.name === state.system) ?? map.systems[0];
   stars.material.uniforms.eye.value.set(home.xyz[0], home.xyz[2], -home.xyz[1]); stars.material.uniforms.here.value = home.index;
-  band.material.uniforms.gain.value = state.band ?? .7; stars.material.uniforms.gain.value = state.stars ?? 1.4;
+  band.material.uniforms.gain.value = state.band ?? .7; stars.material.uniforms.gain.value = state.stars ?? .8;
   if (!ship) { ship = (await new GLTFLoader().loadAsync('../../common-resolve/common_resolve.glb')).scene; ship.traverse(x => { if (/^(Collision|Trigger)_/.test(x.name)) x.visible = false; }); scene.add(ship); }
-  ship.visible = state.ship !== false; ship.position.copy(p(v.ship)); ship.rotation.set(.12, state.heading ?? 2.45, -.10);
+  ship.visible = state.ship !== false; ship.position.copy(p(v.ship)); ship.position.sub(camera.position).setLength(ship.position.length() * (SIZE > 1e5 ? 24000 / SIZE : 1)).add(camera.position);       // in a larger nebula just as near ship.rotation.set(.12, state.heading ?? 2.45, -.10);
   const glow = glowAt(neb, ship.position), top = Math.max(glow.r, glow.g, glow.b, 1e-4), toKey = p(key.position).sub(ship.position), dist = toKey.length() / SIZE * 2;
   sun.position.copy(ship.position).add(toKey.normalize().multiplyScalar(1000)); sun.target.position.copy(ship.position); sun.color.setRGB(...key.color_linear); sun.intensity = Math.min(4.5, 1.2 + key.light * 1.1 / (dist * dist + .1));
   fill.target.position.copy(ship.position); fill.position.copy(V(-.7, .8, .55).applyQuaternion(camera.quaternion).multiplyScalar(1000).add(ship.position));         // a far sun behind the viewer, so the ship reads
@@ -181,7 +181,7 @@ await go({ nebula: form.nebula.value, view: form.view.value, system: form.system
 let before = performance.now();
 function frame(now = performance.now()) {
   const dt = Math.min(.1, (now - before) / 1000), k = c => +keys.has(c); before = now;
-  const m = V(k('KeyD') - k('KeyA'), k('KeyE') - k('KeyQ'), k('KeyS') - k('KeyW')); if (m.lengthSq()) camera.position.add(m.applyQuaternion(camera.quaternion).multiplyScalar(dt * (k('ShiftLeft') ? 3000 : 500)));
+  const m = V(k('KeyD') - k('KeyA'), k('KeyE') - k('KeyQ'), k('KeyS') - k('KeyW')); if (m.lengthSq()) camera.position.add(m.applyQuaternion(camera.quaternion).multiplyScalar(dt * SIZE * (k('ShiftLeft') ? .125 : .02)));
   camera.updateMatrixWorld(); composer.render();
 }
 renderer.setAnimationLoop(ask.has('bare') ? null : frame);

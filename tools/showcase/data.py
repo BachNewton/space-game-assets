@@ -90,6 +90,6 @@ NOTES = [
   "Long coats, aprons and skirts are stiff in the lap. Give seated people short clothes, and take off their packs.",
   "Kit heads are not fitted to the spacesuit helmets. Use the head that comes with each suit."]),
  ("Effects", [
-  "Nebulae are layered cards that turn to face the camera.",
+  "Nebulae are volumes to fly through, with a shader to draw them: <code>shared/sky/README.md</code> explains it, and the real stars and the galaxy's band too. Draw them without bloom.",
   "Explosions are animated meshes with up to 342 parts. They are good references, but a particle system will be cheaper when many go off at once."]),
 ]

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { steer } from './steer.js';
+import { backdrop } from '../viewer/sky.js';
 import { LIST, HIDE, NO3D, load, dispose } from '../viewer/load.js';
 
 const FAR = 5;                                                                   // units per light year
@@ -31,65 +32,40 @@ sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias
 Object.assign(sun.shadow.camera, { left: -1.1, right: 1.1, top: 1.1, bottom: -1.1, near: .5, far: 6 });
 scene.add(sun, sun.target, rim, rim.target);
 
-// the clouds of the region you are in: their shape is drawn once at full detail, then only tinted
-const clouds = new THREE.WebGLCubeRenderTarget(phone ? 512 : 1024, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
-{
-  const once = new THREE.Scene(), ball = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.ShaderMaterial({ side: THREE.BackSide,
-    vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: `varying vec3 d;
-      vec3 h(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx) * 2. - 1.; }
-      float n(vec3 x){ vec3 i = floor(x), f = fract(x), u = f * f * f * (f * (f * 6. - 15.) + 10.); vec2 e = vec2(0, 1);
-        #define G(o) dot(h(i + o + 61.), f - o)
-        return mix(mix(mix(G(e.xxx), G(e.yxx), u.x), mix(G(e.xyx), G(e.yyx), u.x), u.y), mix(mix(G(e.xxy), G(e.yxy), u.x), mix(G(e.xyy), G(e.yyy), u.x), u.y), u.z); }
-      const mat3 R = mat3(0., .8, .6, -.8, .36, -.48, -.6, -.48, .64);
-      float fbm(vec3 p, int k){ float v = 0., s = .5; for (int i = 0; i < k; i++) { v += s * n(p); p = R * p * 2.03 + 3.1; s *= .52; } return v; }
-      void main(){ vec3 p = normalize(d) * 1.7 + 5.; vec3 w = vec3(fbm(p, 6), fbm(p + 9.2, 6), fbm(p + 17.7, 6));
-        float body = fbm(p + w * 1.9, 9), lanes = 1. - abs(fbm(p * 1.8 + w * 2.6, 9)) * 3.2;
-        gl_FragColor = vec4(smoothstep(-.22, .42, body), smoothstep(.55, 1., lanes), smoothstep(.12, .5, body + fbm(p * 4., 6) * .35), 1.); }` }));
-  once.add(ball); const six = new THREE.CubeCamera(.1, 20, clouds); six.update(renderer, once); ball.geometry.dispose(); ball.material.dispose();
-}
-const sky = new THREE.Mesh(new THREE.SphereGeometry(4000, 32, 20), new THREE.ShaderMaterial({
-  side: THREE.BackSide, depthWrite: false, uniforms: { a: { value: new THREE.Color() }, b: { value: new THREE.Color() }, map: { value: clouds.texture } },
-  vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: `varying vec3 d; uniform vec3 a, b; uniform samplerCube map;
-    void main(){ vec3 c = textureCube(map, d).rgb; vec3 col = mix(b * .10, b * .8, smoothstep(0., .5, c.r)); col = mix(col, a * .62, smoothstep(.35, 1., c.r)); col += (a * .55 + .10) * c.b * c.b * c.r; col *= 1. - .62 * c.g * (1. - c.b);
-      gl_FragColor = vec4(col, 1.);
-      #include <colorspace_fragment>
-    }` }));
-sky.renderOrder = -3; scene.add(sky);
-{
-  const n = phone ? 2500 : 5000, at = new Float32Array(n * 3), tint = new Float32Array(n * 3), p = new THREE.Vector3(), hue = new THREE.Color();   // the stars that are too far away to move
-  for (let i = 0; i < n; i++) { p.randomDirection().multiplyScalar(3500).toArray(at, i * 3); hue.setHSL(Math.random() < .3 ? .07 : .6, .5, .85).multiplyScalar(.12 + .88 * Math.random() ** 5).toArray(tint, i * 3); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(at, 3)); g.setAttribute('color', new THREE.BufferAttribute(tint, 3));
-  const far = new THREE.Points(g, new THREE.PointsMaterial({ size: 1.7 * renderer.getPixelRatio(), sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); far.renderOrder = -2; sky.add(far);
-}
+// the real stars around you and the galaxy behind them, with a trace of color for the region you are in. Near stars pass as you fly
+let sky;
+const slant = new THREE.Quaternion(), level = new THREE.Quaternion(), tip = new THREE.Quaternion(), tilt = new THREE.Matrix4();
+scene.background = new THREE.Color('#020306');
+backdrop({ phone }).then(s => {
+  sky = s; slant.setFromRotationMatrix(tilt.setFromMatrix3(s.slant(new THREE.Vector3(-.56, -.34, -.82), .45, .1, .1)));
+  s.leaveOut(0, stops.length); s.fit(canvas.height); scene.add(s.root);           // the home stars are drawn below
+}).catch(console.error);
 
-// stars that never run out: they wrap around the camera, and stretch when it moves fast
+// streaks of light when the camera moves fast. They never run out: they wrap around it
 const COUNT = phone ? 2500 : 5000, BOX = 160, seed = new Float32Array(COUNT * 6), end = new Float32Array(COUNT * 2);
 for (let i = 0; i < COUNT; i++) { const p = [Math.random(), Math.random(), Math.random()]; seed.set([...p, ...p], i * 6); end[i * 2 + 1] = 1; }
 const dust = new THREE.BufferGeometry();
 dust.setAttribute('position', new THREE.BufferAttribute(seed, 3)); dust.setAttribute('end', new THREE.BufferAttribute(end, 1));
-const speed = { eye: { value: new THREE.Vector3() }, go: { value: new THREE.Vector3() }, tint: { value: new THREE.Color() }, size: { value: 1 } };
-const starry = streak => new THREE.ShaderMaterial({ uniforms: speed, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  vertexShader: `attribute float end; uniform vec3 eye, go; uniform float size; varying float v;
+const speed = { eye: { value: new THREE.Vector3() }, go: { value: new THREE.Vector3() }, tint: { value: new THREE.Color() } };
+const lines = new THREE.LineSegments(dust, new THREE.ShaderMaterial({ uniforms: speed, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute float end; uniform vec3 eye, go; varying float v;
     void main(){ vec3 p = mod(position * ${BOX}. - eye, ${BOX}.) - ${BOX / 2}.; float far = length(p), g = length(go);
-      p -= go * end * ${streak ? '1.' : '0.'}; v = smoothstep(${BOX / 2}., ${BOX / 4}., far) * smoothstep(1.5, 5., far) * (.35 + .65 * fract(position.x * 91.7)) ${streak ? '* (1. - end) * smoothstep(.02, .6, g)' : ''};
-      gl_Position = projectionMatrix * viewMatrix * vec4(p + cameraPosition, 1.); gl_PointSize = size * (1. + 1.8 * pow(fract(position.y * 57.3), 9.)); }`,
-  fragmentShader: `uniform vec3 tint; varying float v; void main(){ float r = 1.; ${streak ? '' : 'r = smoothstep(.5, .1, length(gl_PointCoord - .5));'} gl_FragColor = vec4(mix(vec3(1.), tint, .35), v * r); }` });
-const points = new THREE.Points(dust, starry(false)), lines = new THREE.LineSegments(dust, starry(true));
-points.frustumCulled = lines.frustumCulled = false; points.renderOrder = lines.renderOrder = -2; scene.add(points, lines);
+      p -= go * end; v = smoothstep(${BOX / 2}., ${BOX / 4}., far) * smoothstep(1.5, 5., far) * (.35 + .65 * fract(position.x * 91.7)) * (1. - end) * smoothstep(.02, .6, g);
+      gl_Position = projectionMatrix * viewMatrix * vec4(p + cameraPosition, 1.); }`,
+  fragmentShader: `uniform vec3 tint; varying float v; void main(){ gl_FragColor = vec4(mix(vec3(1.), tint, .35), v); }` }));
+lines.frustumCulled = false; lines.renderOrder = -2; scene.add(lines);
 
-// each home star: a small hard disk with a thin halo
+// each home star: a small hard disk
 const c = document.createElement('canvas'); c.width = c.height = 256;
 const g = c.getContext('2d'), fall = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-[[0, 1], [.13, 1], [.16, .42], [.3, .13], [.6, .03], [1, 0]].forEach(([k, v]) => fall.addColorStop(k, `rgba(255,255,255,${v})`));
+[[0, 1], [.95, 1], [1, 0]].forEach(([k, v]) => fall.addColorStop(k, `rgba(255,255,255,${v})`));
 g.fillStyle = fall; g.fillRect(0, 0, 256, 256);
 const disk = new THREE.CanvasTexture(c);
 for (const s of stops) {
   const right = new THREE.Vector3(0, 1, 0).cross(s.eye).normalize();
   s.sunAt = s.at.clone().addScaledVector(s.eye, -26).addScaledVector(right, 7).add(new THREE.Vector3(0, 7.5, 0));
   s.star = new THREE.Sprite(new THREE.SpriteMaterial({ map: disk, color: s.light.clone().lerp(new THREE.Color('#fff'), .72), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-  s.star.position.copy(s.sunAt); s.star.scale.setScalar(9); s.star.renderOrder = -1; scene.add(s.star);
+  s.star.position.copy(s.sunAt); s.star.scale.setScalar(1.25); s.star.renderOrder = -1; scene.add(s.star);
 }
 
 // the chart: how they get along, drawn between the stars, each star's reach as a shell, and a line down to the galactic plane to show its height
@@ -206,7 +182,7 @@ canvas.addEventListener('pointermove', e => {
 });
 const letGo = e => { if (held?.id !== e.pointerId) return; if (e.timeStamp - held.at > 80) spin.set(0, 0); spin.clampLength(0, 8); held.s.rolling = true; held = null; setTimeout(() => document.body.classList.remove('turning')); };
 canvas.addEventListener('pointerup', letGo); canvas.addEventListener('pointercancel', letGo);
-function fit() { wide = canvas.clientWidth; tall = canvas.clientHeight; renderer.setSize(wide, tall, false); camera.aspect = wide / tall; speed.size.value = renderer.getPixelRatio() * 1.5; }
+function fit() { wide = canvas.clientWidth; tall = canvas.clientHeight; renderer.setSize(wide, tall, false); camera.aspect = wide / tall; sky?.fit(canvas.height); }
 new ResizeObserver(fit).observe(canvas); fit();
 
 // the camera faces almost the same way at every ship, so flying on is a glide and never a swing
@@ -238,17 +214,19 @@ renderer.setAnimationLoop(now => {
   camera.position.copy(eye); camera.lookAt(aim);
   const side = (wide > tall ? .19 : 0) * (1 - map) * (t < 0 ? 1 - t * .25 : 1), up = (wide > tall ? (t < 0 ? .07 + t * .07 : .07) : .17) * (1 - map);
   camera.setViewOffset(wide, tall, -side * wide, up * tall, wide, tall);
-  camera.near = map > .02 ? 1 : .05; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); sky.position.copy(eye); speed.eye.value.copy(eye);
+  camera.near = map > .02 ? 1 : .05; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); speed.eye.value.copy(eye);
   const A = stops[i], B = stops[n], k = smooth(f);
-  sky.material.uniforms.a.value.copy(A.sky[0]).lerp(B.sky[0], k); sky.material.uniforms.b.value.copy(A.sky[1]).lerp(B.sky[1], k); sky.rotation.y = t * .35 + 2;
-  sky.material.uniforms.a.value.multiplyScalar(1 - .6 * map); sky.material.uniforms.b.value.multiplyScalar(1 - .6 * map);
+  if (sky) {                                                                     // the chart is level, so there the sky is too
+    sky.eye.copy(eye).divideScalar(FAR); sky.turn.setFromMatrix4(tilt.makeRotationFromQuaternion(tip.copy(slant).slerp(level, map)));
+    sky.base.copy(A.sky[1]).lerp(B.sky[1], k).multiplyScalar(.10 * (1 - .6 * map)); sky.bright(.8 - .5 * map, .63 - .2 * map);
+  }
   speed.tint.value.copy(A.light).lerp(B.light, k);
   const near = f < .5 ? i : n, S = stops[near];
   sun.target.position.copy(S.at); sun.position.copy(S.eye).multiplyScalar(1.1).add(v.set(0, 1, 0).cross(S.eye).multiplyScalar(2)).add(v.set(0, 1.6, 0)).setLength(3).add(S.at);
   rim.target.position.copy(S.at); rim.position.copy(S.sunAt); rim.color.copy(S.light);
   const put = [];
   for (const [q, s] of stops.entries()) {
-    s.star.scale.setScalar(THREE.MathUtils.lerp(9, camera.position.distanceTo(s.at) * .045, map));
+    s.star.scale.setScalar(THREE.MathUtils.lerp(1.25, camera.position.distanceTo(s.at) * .008, map));
     if (s.ship) {
       s.ship.visible = Math.abs(q - t) < 1.01 && map < .4; s.mixer.update(s.ship.visible ? dt : 0);
       if (!s.touched) s.sway += dt;                                                                    // it drifts gently until someone takes hold of it
