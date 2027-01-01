@@ -18,7 +18,8 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Crew, civilians, spacesuits, equipment | Being raised |
 | Bridge, medical bay, engine room | Being raised |
 | The other rooms, hallways and lifts (`interior-standard.md`) | Planned |
-| Walkable space stations: arrivals, transporter room, cargo bay for shuttlecraft, promenade and more | Planned; the room list is a proposal. Stations have bays on the outside today, not yet measured against the cargo bay rule |
+| Walkable space stations, eleven rooms each (`interior-standard.md`) | Planned, *Open Door* first. Stations have bays on the outside today, not yet measured against the cargo bay rule |
+| Airlocks and handholds on the outside of stations | On *Quiet Address* (airlocks only) and *Returning Place*; missing on the other 11 |
 | Wall maps in each culture's style | Planned |
 | Star systems and capitals from orbit | Ready; worlds need sharper detail in low orbit |
 | City quarters, wild places, systems that are nobody's home, points of interest (`universe-guide.md` 20 to 23) | Planned |

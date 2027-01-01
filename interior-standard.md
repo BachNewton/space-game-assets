@@ -103,7 +103,7 @@ Crew and players find their way with maps of the ship, drawn from its layout fil
 **Three ways in, on every station**: by transporter, by docking a starship, and by landing a shuttlecraft in the cargo bay. Each works for
 visitors of every culture.
 
-The rooms below are a proposal: Kyle has decided on the three ways in and the airlock, and the rest of the list may still change.
+Every station has all eleven rooms:
 
 | Name | What it is |
 |---|---|
@@ -112,6 +112,7 @@ The rooms below are a proposal: Kyle has decided on the three ways in and the ai
 | `Room_Cargo` | Cargo bay, where shuttlecraft land beside the cargo |
 | `Room_Promenade` | The heart of the station: shops, a place to eat, people from everywhere, and a view |
 | `Room_Control` | The control room, which runs traffic and defense |
+| `Room_Meeting` | Meeting room for talks between cultures, where no side sits above another |
 | `Room_Medical` | Medical bay |
 | `Room_Airlock` | Airlock for spacewalks, with spacesuits and tools |
 | `Room_Security` | Brig and weapons storage |
