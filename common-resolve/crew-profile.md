@@ -40,7 +40,7 @@ are open or closed. Fuel, hangars and drive are far behind, at the other end of 
 - **The commons.** One hall through the heart of the sphere, two decks high, from a great framed window to port to one
   to starboard: dining, garden, school and stage. Everyone aboard can be counted and sheltered there within four
   minutes.
-- **Everyone can leave.** 28 lifeboats with 14 places each make 392 places: everyone aboard plus 17%.
+- **Everyone can leave.** 28 lifeboats with 14 places each make 392 places: everyone aboard plus 26%.
 - **Going outside.** Four crew airlocks, two beside the petal hinges and two aft beside the engine room, with handrails
   to the bridge, hangar and drive.
 - **In a fight.** The petals close, and families shelter in the middle of the commons, the point farthest from both the
