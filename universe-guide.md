@@ -166,8 +166,8 @@ Every culture has a starship, a shuttlecraft and a space station. What each of t
 | Shield | always | some cultures | always |
 | Beam weapons | always | some cultures | some cultures |
 | Torpedoes | always | some cultures | some cultures |
-| Damaged model | always | always | always |
-| Destroyed model | always | always | not needed |
+| Can be damaged anywhere | always | always | always |
+| Can be destroyed | always | always | not needed |
 
 **Who carries what.** What a culture arms, and what it leaves bare, says what it is ready to fight for. The design shows it: armor, emitters, tubes and
 clear fields of fire where this table says so, and none where it doesn't.
@@ -328,12 +328,21 @@ settings until the movement belongs to your species. Feet must not slide or sink
 
 Shared by everyone, in `shared/`: asteroids, nebulae, explosions, generic debris. Don't make your own.
 Per culture, made by you:
-- **Damage states** of your flagship: `damage/<ship>_damaged.glb` (scorched, breached, some systems dark) and
-  `damage/<ship>_wreck.glb` (broken into 4 to 8 named pieces `Piece_nn`, each with its own pivot and collision). Show
-  real structure inside a breach: decks, frames, pipes. Never a hollow shell.
-- **Shuttlecraft**: `damage/<craft>_damaged.glb`, and `damage/<craft>_wreck.glb` in 2 to 5 pieces named the same way.
-- **Station**: `damage/<station>_damaged.glb`. It is big enough to be hurt in one place and busy in another: a breached section, dark decks, one
-  berth out of use, while the rest carries on. At least one berth still takes ships, because that is when help comes.
+- **Breakaway sections.** Starships, shuttlecraft and stations come apart where they are hit, so one set of sections shows every state from
+  one lost plate to a wreck. Three files:
+  - `<name>.glb`, the whole thing, light to draw. The engine shows it until the first section breaks.
+  - `damage/<name>_sections.glb`, the same outside cut into nodes `Section_<nn>_<what>`: 15 to 40 on a starship, 5 to 10 on a shuttlecraft, 20 to
+    60 on a station. Whole, it looks exactly like the first file, and swapping them can't be seen.
+  - `damage/<name>_sections.json`, for each section: `joins` (the sections it is attached to, with the place of each joint), `mass_kg`, `strength` (relative to
+    the others), `core` (true for the one that everything hangs on), and `stops` (nodes, clips and markers that no longer work without it).
+- Cut where the thing was built: at frames, bulkheads, hinges and collars, never in an even grid. What can be lost first lies outside.
+- Each section is closed and has its own origin at its center of mass, its own `Collision_` shape, and an inside: decks, frames, pipes and torn edges, which
+  show only when a neighbor is gone. Never a hollow shell. Nothing of the inside shows while the ship is whole.
+- A section has a second state, `Section_<nn>_Hurt`, hidden at first: scorched, dented, holed, lights out. Smaller marks can go anywhere: the engine places
+  the shared scorch, dent and hole decals.
+- **Rooms that players walk in** don't break apart. They get planned damage in set places: sparks, a cracked window, a fallen beam, a sealed breach.
+- **Station**: it is big enough to be hurt in one place and busy in another. However it is hurt, one berth still takes ships, because that is when
+  help comes, so that berth belongs to the core.
 - Damage follows the build and the culture: armor spalls and glows, a bundle of homes loses one home, a mended ship tears along its mends.
 - **Derelict**: `space/derelict.glb`, an older or smaller ship of yours, long abandoned, with one way in (`Entry_01`).
 - **Beacon**: `space/beacon.glb`, 6 to 20 m, with an `Idle` clip and `Interact_01`.

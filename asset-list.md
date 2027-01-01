@@ -11,8 +11,9 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Asset | State |
 |---|---|
 | Starships, small craft, stations, civilian ships | Ready |
-| Damaged starships, wrecks, derelicts, satellites, beacons, debris, asteroids | Ready |
-| Damaged and destroyed shuttlecraft, damaged stations | Missing for all 13 cultures |
+| Derelicts, satellites, beacons, debris, asteroids | Ready |
+| Breakaway sections: starships, shuttlecraft and stations that come apart where they are hit | Being made for the Common Resolve first. Each starship has one fixed damaged model and one wreck until then |
+| Scorch, dent and hole decals, shared by everyone | Missing |
 | Shields, beams and torpedoes on shuttlecraft and stations, as `universe-guide.md` section 3 divides them | Beams on 3 shuttlecraft and 4 stations; no shields, no torpedoes |
 | Crew, civilians, spacesuits, equipment | Being raised |
 | Bridge, medical bay, engine room | Being raised |
