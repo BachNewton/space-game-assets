@@ -1,0 +1,14 @@
+{
+ "id": "ruiz_shown",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Seen in the simulator",
+ "short": "Ruiz has shown the player a trip.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

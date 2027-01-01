@@ -1,0 +1,106 @@
+{
+ "id": "after_captain",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The morning after",
+ "short": "The captain, the day after.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_captain"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    }
+   ]
+  },
+  "again": false,
+  "first": "six",
+  "begins": [
+   {
+    "when": {
+     "any": [
+      {
+       "fact": "koskinen_ear_hurt",
+       "is": true
+      },
+      {
+       "fact": "ruiz_hand_burned",
+       "is": true
+      }
+     ]
+    },
+    "next": "hurt"
+   }
+  ],
+  "nodes": {
+   "hurt": {
+    "who": "crew_captain",
+    "line": "I've been to the medical bay. I'd go, too, if I were you. Then come back, and we'll talk about the six.",
+    "intent": "He has sat there since five, and doesn't say so.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "voice": "quiet"
+     }
+    ]
+   },
+   "six": {
+    "who": "crew_captain",
+    "line": "I've told the six that we're under way. The cook asked whether we have onions.",
+    "intent": "He is glad to have something that small to pass on.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Do we?”",
+      "next": "onions"
+     },
+     {
+      "text": "“And when we arrive?”",
+      "next": "arrive"
+     }
+    ]
+   },
+   "onions": {
+    "who": "crew_captain",
+    "line": "Two crates. I had them brought aboard before you were.",
+    "intent": "He had thought of it before anybody asked.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ]
+   },
+   "arrive": {
+    "who": "crew_captain",
+    "line": "When you say so. They've stopped asking me.",
+    "intent": "He leaves it at that.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

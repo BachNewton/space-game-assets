@@ -46,8 +46,8 @@
   "nodes": {
    "noon": {
     "who": "crew_chief_engineer",
-    "line": "That was us! Nobody's hurt. Has anybody got a lamp?",
-    "intent": "She has to shout for the first time in weeks, and rather likes it.",
+    "line": "That was us! It's all right, that was us! Has anybody got a lamp?",
+    "intent": "She has to shout for the first time in weeks.",
     "performance": [
      {
       "voice": "firm"
@@ -67,7 +67,7 @@
    },
    "two_years": {
     "who": "crew_scientist",
-    "line": "Two years. One number, every second. It has never changed. And now it has a hole in it as big as this morning.",
+    "line": "I've measured one number for two years. Every second. It never changed. And now one hour and ten minutes are missing.",
     "intent": "He has come to look at whoever did it, and doesn't know how one does that.",
     "performance": [
      {
@@ -125,7 +125,7 @@
    },
    "yes_again": {
     "who": "crew_scientist",
-    "line": "Yes. Then I'll have two years in two years.",
+    "line": "Yes. It takes two years.",
     "intent": "He has worked it out already.",
     "next": "again"
    },
@@ -146,20 +146,17 @@
    },
    "again": {
     "who": "crew_scientist",
-    "line": "The children cheered when the lights went out. Did you hear? I've never had that in the lab.",
-    "intent": "It pleases him, against his will.",
+    "line": "It had to be without a gap. That was the experiment.",
+    "intent": "He explains it, because it is easier than saying how it is.",
     "performance": [
      {
       "when": "before",
       "pause": "beat"
-     },
-     {
-      "face": "amused"
      }
     ],
     "answers": [
      {
-      "text": "“Get a lamp. Let's see what they're doing.”",
+      "text": "“Come with me. We need every lamp you have.”",
       "means": "Spend the dark hour with everybody else",
       "does": [
        {
@@ -184,22 +181,24 @@
    },
    "come": {
     "who": "crew_scientist",
-    "line": "I have eleven lamps. They're for the experiment. They were.",
+    "line": "I have eleven. They're for the experiment. They were.",
     "intent": "He has found something that he can do about it.",
     "performance": [
      {
-      "face": "glad"
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
      }
     ]
    },
    "go": {
     "who": "crew_scientist",
-    "line": "Of course. Would you tell them one second later next time? No. That makes no sense.",
-    "intent": "He tries to be helpful.",
+    "line": "Of course. I'll go back and switch it off.",
+    "intent": "Nobody else has to do it, and nobody else will notice.",
     "performance": [
      {
-      "on": "No. That",
-      "mark": "no_that",
       "look": "down"
      }
     ]

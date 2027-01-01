@@ -15,7 +15,7 @@
   "person": "human_townsperson",
   "stand_in": true,
   "trust": 55,
-  "speaks": "Talks gladly and long for this ship, which is three sentences. Food comes into everything. Teases people he likes, and asks real questions by accident.",
+  "speaks": "Talks gladly and long for this ship, which is three sentences. Makes a joke of what hurts, and hears it a moment later. Asks real questions by accident.",
   "habit": "Straightens the knife and fork at the empty place while he talks. He doesn't notice, and stops if somebody sits there.",
   "day": [
    {
@@ -83,7 +83,7 @@
    },
    {
     "room": "Room_Crew_Quarters",
-    "about": "He waters a tomato plant that isn't his, and tells it so."
+    "about": "He washes up two plates, one of which was clean."
    }
   ]
  }

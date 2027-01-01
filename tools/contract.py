@@ -19,7 +19,7 @@ GUIDES = ["building-a-game.md", "catalog/README.md", "interior-standard.md", "do
 ONLY = {"universe-guide.md": ["3. Weapons", "10. Movement", "11. Damage", "24. Landing", "28. Who arrives"],                # the rest of these two is for those who make the assets and write
         "story-guide.md": ["Trade and mining", "What changes because", "Who the player is", "A friend comes", "An open world", "Seven kinds of stories", "The world never freezes", "Battles",
                            "Heard, not read", "When something was noted"]}
-FILES = ["floor-plans/*.json", "ui/screens/*.json", "star-map.json", "animations.json"]                                        # other files with content that an engine reads
+FILES = ["floor-plans/*.json", "*/damage/*_sections.json", "ui/screens/*.json", "star-map.json", "animations.json"]                                        # other files with content that an engine reads
 FIXED = ["ui/instruments/instruments.json", "ui/tokens.json"]                                                                  # not content: every ship's glass shows these, so engines build them in
 LEAVES_OUT = re.compile(r"[A-Za-z]:[\\/]Users|scratchpad", re.I)                                                               # nothing of anybody's own computer goes out
 NAMED = re.compile(r"_\d+(_|$)|[A-Z./]")                                                                                       # keys that are names of things, not fields
@@ -174,14 +174,15 @@ def build(content):
             s["properties"]["values"] = {k: v for k, v in rename(ready[kind], kind + "_values.json").items() if k != "$defs"}
         s["properties"] |= {k: {"$ref": f"#/$defs/measured.{k}"} for k in MEASURED if any(k in e for e in es)}
         defs[kind] = widen(s, es, defs, fits)
-    rest = {k: learn([v]) for k, v in content.items() if k not in ("entries", "about")}
+    rest = {k: learn([v]) for k, v in content.items() if k not in ("entries", "about", "counts")} | {"counts": {"type": "object", "additionalProperties": {"type": "integer"}, "description": "Entries of each kind. A kind may be missing"}}
     whole = {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "required": ["version", "entries"],
-             "properties": {**rest, "entries": {"type": "object", "additionalProperties": {
-                 "allOf": [{"if": {"properties": {"kind": {"const": k}}}, "then": {"$ref": f"#/$defs/{k}"}} for k in sorted(kinds)]}}}, "$defs": opened(defs)}
+             "properties": {**rest, "entries": {"type": "object", "additionalProperties": {"type": "object", "required": ["id", "kind"],
+                 "allOf": [{"if": {"properties": {"kind": {"const": k}}, "required": ["kind"]}, "then": {"$ref": f"#/$defs/{k}"}} for k in sorted(kinds)]}}}, "$defs": opened(defs)}
     formats = {}
     for p in FILES:
         found = sorted(glob.glob(os.path.join(ROOT, p)))
-        formats[p] = learn([json.loads(read(os.path.relpath(f, ROOT))) for f in found])
+        if found:
+            formats[p] = learn([json.loads(read(os.path.relpath(f, ROOT))) for f in found])
     clips = json.loads(read("animations.json"))["every_asset_of_a_kind_has"]
     return {"start": START, "units": "Meters, seconds, kilograms, degrees Celsius. Positions in the axes of glTF: Y up, a model's front +Z, its left +X.", "models_need": clips, "marker_directions": content["marker_directions"],
             "performance": content["performance"], "guides": {g: guide(g) for g in GUIDES}, "schema": whole, "file_formats": formats, "fixed": {f: json.loads(read(f)) for f in FIXED},

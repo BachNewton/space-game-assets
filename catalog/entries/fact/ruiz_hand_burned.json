@@ -1,0 +1,13 @@
+{
+ "id": "ruiz_hand_burned",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Ruiz's right hand",
+ "short": "On the first long night Ruiz held a clamp that burned their hand.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

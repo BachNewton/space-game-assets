@@ -32,7 +32,7 @@
    ]
   },
   "again": true,
-  "first": "light",
+  "first": "mouth",
   "begins": [
    {
     "when": {
@@ -42,18 +42,13 @@
    }
   ],
   "nodes": {
-   "light": {
+   "mouth": {
     "who": "crew_captain",
-    "line": "Come and look at this. That light out there is the bakery. They start at four.",
-    "intent": "He likes the harbor best when it is small and busy.",
+    "line": "That gap between the two lights is the way out. We go through it in the morning.",
+    "intent": "He likes to look at it the evening before.",
     "performance": [
      {
       "look": "Seat_01"
-     },
-     {
-      "on": "the bakery",
-      "mark": "the_bakery",
-      "face": "glad"
      }
     ],
     "next": "ship"
@@ -68,6 +63,10 @@
      }
     ],
     "answers": [
+     {
+      "text": "“Who are the six?”",
+      "next": "six"
+     },
      {
       "text": "“Could we leave a day later?”",
       "means": "A specialist from the dock could look at the coil",
@@ -88,19 +87,24 @@
       "next": "knew"
      },
      {
-      "text": "“Nothing. Is the bakery any good?”",
-      "next": "minute"
+      "text": "“Nothing. Good night.”"
      }
     ]
    },
+   "six": {
+    "who": "crew_captain",
+    "line": "Four who count ice, a doctor and a cook. They went out for eight months. This is the twelfth.",
+    "intent": "He has their names in his head, and has written to each of them.",
+    "answers_of": "ship"
+   },
    "later": {
     "who": "crew_captain",
-    "line": "We could. Six people at a far station have waited four months to be relieved. I'd have to call them.",
+    "line": "We could. Then the six wait a day longer, and I'd have to call and tell them so.",
     "intent": "He isn't against it. He wants the six in the room while it's decided.",
     "performance": [
      {
-      "on": "Six people",
-      "mark": "six_people",
+      "on": "Then the",
+      "mark": "then_the",
       "gesture": "Idle"
      },
      {
@@ -130,7 +134,7 @@
    },
    "call": {
     "who": "crew_captain",
-    "line": "Then I'll call them. They'll be very polite about it. That's the worst of it.",
+    "line": "I'll call them. They'll be very polite about it.",
     "intent": "He does what the first officer asks, and doesn't make it lighter.",
     "performance": [
      {
@@ -142,17 +146,19 @@
       "mark": "they_ll",
       "look": "away"
      }
-    ]
+    ],
+    "answers_of": "ship"
    },
    "fine": {
     "who": "crew_captain",
-    "line": "Good. Then they'll have soup on.",
-    "intent": "He is relieved, and shows it by talking of soup."
+    "line": "Good.",
+    "intent": "He is relieved.",
+    "answers_of": "ship"
    },
    "knew": {
     "who": "crew_captain",
-    "line": "Yes. I wondered whether you'd ask me.",
-    "intent": "He is pleased with them, and not with himself.",
+    "line": "Yes.",
+    "intent": "He has waited for somebody to ask, and isn't proud of it.",
     "performance": [
      {
       "when": "before",
@@ -160,30 +166,59 @@
      },
      {
       "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Why didn't you say so?”",
+      "next": "signed"
      },
      {
-      "on": "I wondered",
-      "mark": "i_wondered",
-      "look": "away"
+      "text": "(Wait.)",
+      "next": "signed_wait"
      }
     ]
    },
-   "minute": {
+   "signed": {
     "who": "crew_captain",
-    "line": "Terrible. But warm.",
-    "intent": "He is happy that somebody asks.",
+    "line": "Because it's your list. And because I've signed the last three.",
+    "intent": "He says the second half more quietly.",
     "performance": [
      {
       "when": "before",
-      "pause": "breath"
+      "look": "away"
      },
      {
-      "face": "amused"
+      "on": "And because",
+      "mark": "and_because",
+      "look": "player"
      },
      {
-      "look": "Seat_01"
+      "on": "And because",
+      "mark": "and_because",
+      "voice": "quiet"
      }
-    ]
+    ],
+    "answers_of": "ship"
+   },
+   "signed_wait": {
+    "who": "crew_captain",
+    "line": "I've signed the last three lists. I saw her name on every one of them.",
+    "intent": "He says it because nobody has asked him to.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "answers_of": "ship"
    }
   }
  }

@@ -13,14 +13,35 @@
   "looks": [
    {
     "when": {
-     "fact": "first_day_departed",
-     "is": true
+     "fact": "first_night_log",
+     "is": "whole"
     },
-    "shows": "The last page, in three handwritings. Somebody presses very hard.",
-    "reads": "02:10 tripped. Running again."
+    "shows": "The night of full power fills half a page, with every name in it."
    },
    {
-    "shows": "Small trips, night after night, in three handwritings. Twelve days ago there is nothing at all."
+    "when": {
+     "fact": "first_night_log",
+     "is": "short"
+    },
+    "shows": "The night of full power, in one line.",
+    "reads": "Tripped. Running again."
+   },
+   {
+    "when": {
+     "quest": "first_night",
+     "is": "done"
+    },
+    "shows": "The night of full power has a date, and nothing under it."
+   },
+   {
+    "when": {
+     "fact": "missed_trip",
+     "is": "told_by_ruiz"
+    },
+    "shows": "Small trips, night after night, mostly in the same handwriting. Twelve days ago there is an entry squeezed in between two lines, in another one."
+   },
+   {
+    "shows": "Small trips, night after night, mostly in the same handwriting. Twelve days ago there is nothing at all."
    }
   ],
   "uses": [

@@ -95,7 +95,7 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 |---|---|
 | `fact` | One thing that the story remembers: yes or no, a number, or one of several words. A saved game stores its value, under its id |
 | `character` | Somebody with a name: their role, where they usually are, whose model they use (`stand_in` says that it is only borrowed), how much they trust the player at the start, 0 to 100, and how they spend their `day` |
-| `dialogue` | Nodes that lead to each other, starting with `first`, or with the first of `begins` that is true. A node has a speaker and a line, and then `next` (or the first of its `branches` that is true), or `answers` for the player, or neither: then it ends |
+| `dialogue` | Nodes that lead to each other, starting with `first`, or with the first of `begins` that is true. A node has a speaker and a line, and then `next` (or the first of its `branches` that is true), or `answers` for the player, or `answers_of` (the answers of an earlier node again, without those given already in this talk), or none of these: then it ends |
 | `thing` | Something that the player looks at closely: `looks` says what they see (the first that fits), `uses` what they can do with it, without a word said. A list to write on, a wall to listen at, a tray to carry |
 | `scene` | Acts in order, seen through the player's own eyes. It never asks the player to be quick, and never decides anything for them |
 | `quest` | Steps. A step is done when its `done_when` is true. Then comes the first of its `branches` that is true, or else `next`, or an ending (`ends`). `story` says how it holds the player (below) |
@@ -130,7 +130,7 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 
 - `supply` is how well a place is off for one good or material: `none`, `short`, `enough` or `plenty`. At the start it follows from the culture of the place: `plenty` of what is `made_by` it, `short` of what is `wanted_by` it,
   `enough` of the rest. Stories change it, and a game shows it: empty shelves, a closed ward, a dark street, a full market.
-- `trade_with` is how a culture trades with the player: `open` at the start, `strained`, or `closed`. The Kesh and the Joined begin with `closed`.
+- `trade_with` is how a culture trades with the player: `open`, `strained` or `closed`. It begins as the culture's own `values.trade_with` says, and `open` without one.
 - `has`, `give` and `take` are about one load as a whole: this medicine, for that ward. It is aboard or it isn't.
 - A deposit is `whole`, `half` mined or `empty`. Which one a place shows is the result of a story.
 
@@ -138,13 +138,30 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 
 - A dialogue or scene with `starts_when` begins as soon as that is true and the player is in its `room`. Without it, something has to `start` it, and then the player is brought to its room. It runs once, unless `again` is true.
 - `speaks_to` in `starts_when` means that it begins when the player goes up to that person, whose `day` has to place them there. If several fit, the one that can be held only once comes first. `talked` asks whether a dialogue was held before, so that nobody introduces themself twice.
+- A talk that the player left in the middle can be taken up again at the same node, in the same room, for as long as its `starts_when` is still true.
 - `by_voice`: of those who speak, who is only heard, over the intercom or from a recording.
 - A goal is written into the player's notes when its step begins, unless the step is done at that moment already. A fact with `silent` only keeps the order of things: nothing is noted when it changes.
-- A new game begins at 16:00 in `Room_Transporter` of `human_ship`. The quest `the_watch_list` starts there by itself.
+- A new game begins where `new_game` at the top of `catalog.json` says: `place`, `room`, `marker` and `hour`, on day 1. No first quest is named: what starts there by itself starts.
 - Rooms are ids from the floor plan of `place`, and markers are points in the model of that room.
 - **`meanwhile`** in a node with answers is what goes on around the player until they decide: calls, movements, effects such as hits and sparks. Play them in changing order with uneven pauses, for as long as it takes. What is marked `once` comes only once.
   Nothing in it changes the story.
 - An answer whose `needs` isn't met isn't shown. `means` tells the player roughly what they would be doing.
+**What happens in which order.** After every deed, answer, use, change of room and passing of time, repeat until nothing more happens, one thing at a time:
+
+1. What an effect `start`s, in the order in which it was asked for. A dialogue or scene brings the player to its place and room.
+2. Quests, in the order of their ids: one begins when its `starts_when` is true, or moves on when the `done_when` of its step is true. Moving on means `on_done`, then the branch, `next` or ending, then `on_start` of the next step.
+3. Scenes, then dialogues, in the order of their ids, whose `starts_when` is true and asks for no `speaks_to`.
+
+- Nothing of this interrupts a running dialogue or scene: it waits for the end. Effects count at once, so the next line can already ask about them.
+- **Conditions about places** mean the `place` of the quest, dialogue or scene that asks; without one, `human_ship`. `in_room`: the player is in that room. `at`: within 1 m of that marker. `used`: they have used what is there, and it stays true.
+- `has` is true for what `give` gave and `take` hasn't taken. `did` without a number means at least once. `talked` is true from the first line on.
+- **Time** is hours since 00:00 of day 1, and a day begins at 00:00. `pass_hours` adds `hours_with` and `hours_at` only for the `with` and `at` that it names.
+- **Who is where:** the first entry of `day` whose `watch` and `when` fit; else `room`. `appear` and `leave` win over both.
+- **`again`** with a `starts_when` that asks for no `speaks_to`: once for each time that the condition becomes true, not again while it stays true.
+- **Someone in `by_voice`** needn't be in the room. Everybody else who speaks has to be; put them there before the first line.
+- **Notes:** an answer's or use's `note` is the line that is written. A noted deed without one shows only the sign that something was noted.
+- `do: "change"` in a scene does the one effect in its `does`.
+
 **How a quest holds the player** (`story`; the seven kinds are explained in `story-guide.md`). It carries only what an engine does differently:
 
 | `story` | Needs | What the engine does |

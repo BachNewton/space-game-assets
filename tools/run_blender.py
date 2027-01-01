@@ -23,7 +23,7 @@ import time
 if os.environ.get("BLENDER_EXE"):                            # on a runner of GitHub (farm_run.py), which has no one to take turns with
     how = sys.argv.pop(1) if sys.argv[1:2] in (["--shape"], ["--python"]) else ""
     sys.exit(subprocess.call([sys.executable, *sys.argv[1:]] if how == "--python" else [os.environ["BLENDER_EXE"], "--background", "--factory-startup", "-t", os.environ.get("FARM_THREADS", "4"), "--python-exit-code", "1",
-                             "--python", os.path.join(os.path.dirname(os.path.abspath(__file__)), "soft_glow.py"), "--python", sys.argv[1], "--", *sys.argv[2:]]))
+                             "--python", os.path.join(os.path.dirname(os.path.abspath(__file__)), "soft_glow.py"), "--python", os.path.abspath(sys.argv[1]), "--", *sys.argv[2:]]))
 
 AWAY = "inside_out.py", "walk_test.py", "drape.py"           # goes to GitHub's runners by itself (farm.py): much processor work, and nothing that needs a graphics card
 if "--farm" in sys.argv or "--here" not in sys.argv and os.path.basename(next((a for a in sys.argv[1:] if a.endswith(".py")), "")) in AWAY:
@@ -164,7 +164,7 @@ env = dict(os.environ, BLENDER_TURN=inside if slot is None else turn)
 begun = time.time()
 plain = sys.argv[1] == "--python"
 code = subprocess.call([sys.executable, *sys.argv[2:]] if plain else [BLENDER, "--background", "--factory-startup", "-t", str(GENTLE if gentle() else THREADS), "--python-exit-code", "1",
-                        "--python", os.path.join(os.path.dirname(HERE), "soft_glow.py"), "--python", sys.argv[1], "--", *sys.argv[2:]], env=env, creationflags=subprocess.IDLE_PRIORITY_CLASS if gentle() else subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+                        "--python", os.path.join(os.path.dirname(HERE), "soft_glow.py"), "--python", os.path.abspath(sys.argv[1]), "--", *sys.argv[2:]], env=env, creationflags=subprocess.IDLE_PRIORITY_CLASS if gentle() else subprocess.BELOW_NORMAL_PRIORITY_CLASS)
 print(f"[queue] waited {waited:.0f} s, ran {time.time() - begun:.0f} s, exit {code}", flush=True)
 if slot:
     slot.close()

@@ -32,7 +32,7 @@
    "only": {
     "who": "crew_chief_engineer",
     "line": "I only wanted to look at something.",
-    "intent": "She has come down in her socks, and it isn't the first time.",
+    "intent": "It isn't the first time that she has come down.",
     "performance": [
      {
       "when": "before",
@@ -48,11 +48,11 @@
    },
    "since": {
     "who": "crew_night_engineer",
-    "line": "She's been looking at it since midnight.",
+    "line": "Since midnight.",
     "intent": "She says it for the player, and for Brandt.",
     "performance": [
      {
-      "face": "amused"
+      "look": "crew_chief_engineer"
      }
     ],
     "next": "has_it"

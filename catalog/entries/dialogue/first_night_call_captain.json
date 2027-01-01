@@ -237,7 +237,7 @@
    },
    "somebody": {
     "who": "crew_captain",
-    "line": "Heard it? Good heavens. Who hears that?",
+    "line": "Heard it coming? Who?",
     "intent": "He would truly like to know.",
     "performance": [
      {

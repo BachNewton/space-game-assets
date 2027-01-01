@@ -5,6 +5,7 @@ Runs as many jobs at once as there are processors. What they say goes into the z
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import zipfile
@@ -12,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 AT = os.path.abspath(sys.argv[1])
 JOBS = json.load(open(os.path.join(AT, "batch.json")))
+HUNG = 124                                                             # the exit code of a job that was stopped for taking too long
 EACH = str(max(1, (os.cpu_count() or 1) // len(JOBS)))                 # threads for each job
 
 
@@ -23,7 +25,14 @@ def do(job):
     how = ["--shape"] if job["blender"] else ["--python"]
     env = dict(os.environ, OMP_NUM_THREADS=EACH, OPENBLAS_NUM_THREADS=EACH, FARM_THREADS=EACH)
     with open(os.path.join(AT, "said", f"{job['number']}.txt"), "wb") as said:
-        return subprocess.run([sys.executable, os.path.join(AT, "tools", "run_blender.py"), *how, job["script"], *job["args"]], cwd=AT, env=env, stdin=subprocess.DEVNULL, stdout=said, stderr=subprocess.STDOUT).returncode
+        p = subprocess.Popen([sys.executable, os.path.join(AT, "tools", "run_blender.py"), *how, job["script"], *job["args"]], cwd=AT, env=env, stdin=subprocess.DEVNULL, stdout=said, stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            return p.wait(job["minutes"] * 60)
+        except subprocess.TimeoutExpired:                              # it hangs: end it with everything it started, so that the others' results still come back
+            os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
+            said.write(f"\nFARM: stopped after {job['minutes']} minutes, the limit for a job of this kind\n".encode())
+            return HUNG
 
 
 def inside(folders):

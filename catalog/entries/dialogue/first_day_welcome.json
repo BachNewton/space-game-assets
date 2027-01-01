@@ -7,7 +7,7 @@
  "state": "ready",
  "draft": true,
  "notes": [
-  "Gives the task, the only limit and the tone. Without it the player wouldn't know that the day ends when they sleep."
+  "Says where the ship is going, what the list is for, and the only limit there is."
  ],
  "values": {
   "place": "human_ship",
@@ -26,7 +26,7 @@
   "nodes": {
    "early": {
     "who": "crew_captain",
-    "line": "You're early. Good. Adeyemi. You travel light, I see. Commander Oduya came aboard with eleven crates.",
+    "line": "You're early. Good. I'm Adeyemi. You travel light, I see. Commander Oduya came aboard with eleven crates.",
     "intent": "He takes the measure of somebody who will be standing beside him for years, and uses the bag to do it.",
     "performance": [
      {
@@ -42,50 +42,41 @@
     "answers": [
      {
       "text": "“What was in them?”",
-      "next": "shoes"
-     },
-     {
-      "text": "“I can go back for more.”",
-      "next": "please_dont"
+      "next": "books"
      },
      {
       "text": "“Where do I start?”",
-      "next": "task"
+      "next": "where_to"
      }
     ]
    },
-   "shoes": {
+   "books": {
     "who": "crew_captain",
-    "line": "Shoes, she said. One of them barked.",
+    "line": "Books, mostly. She left them to the ship.",
     "intent": "He misses her, and this is how he says it.",
     "performance": [
      {
-      "on": "One of them",
-      "mark": "one_of_them",
+      "on": "She left",
+      "mark": "she_left",
       "look": "away"
      }
     ],
-    "next": "task"
+    "next": "where_to"
    },
-   "please_dont": {
+   "where_to": {
     "who": "crew_captain",
-    "line": "Please don't. We've only just found the floor again.",
-    "intent": "He likes the answer and gives one back.",
-    "performance": [
-     {
-      "face": "amused"
-     }
-    ],
+    "line": "Tomorrow we leave for a station at the edge of the charts. Six people there should have been relieved four months ago. We're bringing their relief.",
+    "intent": "He wants the six to have been named before anything else is.",
     "next": "task"
    },
    "task": {
     "who": "crew_captain",
-    "line": "She was given a ship of her own, on two days' notice. One thing she left unfinished, and it's yours now. The watch list for the engine room. A line without a name.",
+    "line": "We have a new drive coil, and for three weeks somebody has to sit with it at night. That's the list in your hand. One line on it is empty, and it's your line now.",
     "intent": "He hands over something heavier than it sounds, and watches whether they notice.",
     "performance": [
      {
-      "on": "A line",
-      "mark": "a_line",
+      "on": "One line",
+      "mark": "one_line",
       "gesture": "Idle"
      }
     ],
@@ -93,13 +84,13 @@
    },
    "hatches": {
     "who": "crew_captain",
-    "line": "Nobody goes ashore any more. Once you've slept, we leave. Until then, walk about. She's a good ship to get lost in.",
-    "intent": "He sets the one limit there is, and makes a present of everything else.",
+    "line": "Once you've slept, we leave. Until then the evening is yours. Go and meet them.",
+    "intent": "He sets the one limit there is, and gives away everything else.",
     "performance": [
      {
-      "on": "She's a good",
-      "mark": "she_s_a_good",
-      "face": "glad"
+      "on": "Go and",
+      "mark": "go_and",
+      "look": "player"
      }
     ],
     "waiting": [
@@ -114,7 +105,7 @@
       "next": "empty"
      },
      {
-      "text": "“I'll find a name.”",
+      "text": "“Who could do it?”",
       "next": "meet"
      }
     ]
@@ -133,8 +124,8 @@
    },
    "meet": {
     "who": "crew_captain",
-    "line": "You'll find four, if you ask around. Engine room is all the way aft. Mind the step.",
-    "intent": "He knows more than that, and puts it into the number."
+    "line": "Start with Halla Brandt, in the engine room. All the way aft. Mind the step.",
+    "intent": "He could say more, and wants to see what they find out without him."
    }
   }
  }

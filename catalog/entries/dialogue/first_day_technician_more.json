@@ -40,7 +40,7 @@
   "nodes": {
    "minutes": {
     "who": "crew_coil_technician",
-    "line": "I've got a few minutes. She's listening. She won't hear us.",
+    "line": "Sit, if you like. She won't hear us. She's listening to the wall.",
     "intent": "He is glad of company, and keeps his voice down.",
     "performance": [
      {
@@ -49,8 +49,6 @@
       "look": "crew_technician_daughter"
      },
      {
-      "on": "She won't",
-      "mark": "she_won_t",
       "look": "player"
      }
     ],
@@ -60,12 +58,46 @@
       "next": "wakes"
      },
      {
-      "text": "“There's a night room by the school.”",
+      "text": "“Is there nobody who could sit with her?”",
+      "needs": {
+       "not": {
+        "fact": "anton_sits_with_nare",
+        "is": true
+       }
+      },
       "next": "room"
      },
      {
-      "text": "“Would you take the nights, if somebody sat with her?”",
+      "text": "“What is it like, down at the coil?”",
       "next": "nights"
+     },
+     {
+      "text": "“You're on the nights, Davit.”",
+      "needs": {
+       "fact": "night_watch_leader",
+       "is": "sarkis"
+      },
+      "next": "nights_yes"
+     },
+     {
+      "text": "“You can have the day.”",
+      "needs": {
+       "all": [
+        {
+         "not": {
+          "fact": "night_watch_leader",
+          "is": "sarkis"
+         }
+        },
+        {
+         "not": {
+          "fact": "night_watch_leader",
+          "is": "none"
+         }
+        }
+       ]
+      },
+      "next": "days"
      },
      {
       "text": "“Anton Koskinen says he'd sit with her.”",
@@ -151,16 +183,8 @@
          "is": true
         },
         {
-         "not": {
-          "fact": "kettle_arrangement",
-          "is": "listens"
-         }
-        },
-        {
-         "not": {
-          "fact": "kettle_arrangement",
-          "is": "let_sleep"
-         }
+         "fact": "kettle_arrangement",
+         "is": "open"
         },
         {
          "not": {
@@ -189,57 +213,93 @@
    },
    "wakes": {
     "who": "crew_coil_technician",
-    "line": "I tell her there's nothing there. Then she lies down. Then I lie there and check.",
-    "intent": "He knows how it sounds.",
+    "line": "I tell her there's nothing there. Then she lies down, and I lie there and listen for it. There isn't anything.",
+    "intent": "He has begun to doubt one of them, and doesn't know which.",
     "performance": [
      {
-      "on": "Then I lie",
-      "mark": "then_i_lie",
+      "on": "Then she",
+      "mark": "then_she",
       "face": "tired"
      }
-    ]
+    ],
+    "answers_of": "minutes"
    },
    "room": {
     "who": "crew_coil_technician",
-    "line": "I tried it. At three she stood at the engine room door, in her socks. She'd walked the whole ship. I told her mother that I'd be there.",
-    "intent": "The door is what he sees at night.",
+    "line": "There's a night room, by the school. I tried it. At three in the morning somebody found her on the long walk, halfway to the engine room. Barefoot.",
+    "intent": "It is what he sees when he closes his eyes.",
     "performance": [
      {
-      "on": "in her socks",
-      "mark": "in_her_socks",
+      "on": "Barefoot",
+      "mark": "barefoot",
       "look": "crew_technician_daughter"
-     },
+     }
+    ],
+    "next": "mother"
+   },
+   "mother": {
+    "who": "crew_coil_technician",
+    "line": "I told her mother that I'd be there.",
+    "intent": "That is the whole reason.",
+    "performance": [
      {
-      "on": "I told",
-      "mark": "i_told",
       "look": "down"
      }
-    ]
+    ],
+    "answers_of": "minutes"
    },
    "nights": {
     "who": "crew_coil_technician",
-    "line": "Down there it's quiet. In my head, I mean. I'd sleep better standing at that coil than... But I'm her father. That's not a job for whoever's free.",
-    "intent": "He wants it, and is ashamed of wanting it.",
+    "line": "Quiet. In my head, I mean. I'm good at it. I'm not so good at this.",
+    "intent": "He looks at her while he says it.",
     "performance": [
      {
       "when": "before",
       "look": "away"
      },
      {
-      "on": "But I'm",
-      "mark": "but_i_m",
+      "on": "I'm not",
+      "mark": "i_m_not",
       "look": "crew_technician_daughter"
+     }
+    ],
+    "answers_of": "minutes"
+   },
+   "nights_yes": {
+    "who": "crew_coil_technician",
+    "line": "All right. Yes. I'll tell her. I don't know how yet, but I'll tell her.",
+    "intent": "He is relieved, and ashamed of it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
      },
      {
-      "on": "That's not",
-      "mark": "that_s_not",
-      "voice": "firm"
+      "look": "crew_technician_daughter"
      }
-    ]
+    ],
+    "answers_of": "minutes"
+   },
+   "days": {
+    "who": "crew_coil_technician",
+    "line": "Thank you. Who has to do the nights now? No. Sorry. Thank you.",
+    "intent": "He can't take anything without looking for the one who pays for it.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "glad"
+     },
+     {
+      "on": "Who has",
+      "mark": "who_has",
+      "look": "down"
+     }
+    ],
+    "answers_of": "minutes"
    },
    "anton": {
     "who": "crew_coil_technician",
-    "line": "He taught half this ship to read. She'd like him.",
+    "line": "Anton? She'd like him, I think.",
     "intent": "That is what worries him.",
     "performance": [
      {
@@ -276,29 +336,31 @@
    },
    "meet": {
     "who": "crew_coil_technician",
-    "line": "Tonight. All right. He should know that she doesn't like being read to. She likes it from the third page.",
+    "line": "Tonight. All right. Tell him she doesn't like the beginnings of stories. He can start at page three.",
     "intent": "He gives her away in small pieces.",
     "performance": [
      {
-      "on": "She likes it",
-      "mark": "she_likes_it",
-      "face": "amused"
+      "on": "He can",
+      "mark": "he_can",
+      "look": "crew_technician_daughter"
      }
-    ]
+    ],
+    "answers_of": "minutes"
    },
    "mine": {
     "who": "crew_coil_technician",
-    "line": "Yes. It is. Thank you.",
+    "line": "Yes. It is. I'll think about it.",
     "intent": "He had hoped that somebody would take it from him.",
     "performance": [
      {
       "look": "down"
      }
-    ]
+    ],
+    "answers_of": "minutes"
    },
    "come": {
     "who": "crew_coil_technician",
-    "line": "Now? Now. All right. Before I think about it.",
+    "line": "Now? All right. Now, before I think about it.",
     "intent": "He stands up faster than he wanted to.",
     "performance": [
      {
@@ -327,11 +389,12 @@
      {
       "gesture": "Idle"
      }
-    ]
+    ],
+    "answers_of": "minutes"
    },
    "down": {
     "who": "crew_coil_technician",
-    "line": "Nare. Shoes. We're going to see the coil.",
+    "line": "Nare. Put your shoes on. We're going to see the coil.",
     "intent": "He has thought of it himself, and not dared.",
     "performance": [
      {

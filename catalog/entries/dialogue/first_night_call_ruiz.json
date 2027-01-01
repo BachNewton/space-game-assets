@@ -139,7 +139,7 @@
   "nodes": {
    "flicker": {
     "who": "crew_young_engineer",
-    "line": "It's Wen. Ruiz. Engine room. She's flickering, and I haven't touched anything yet!",
+    "line": "It's Wen. Ruiz. Engine room. It's flickering, and I haven't touched anything yet!",
     "intent": "They are proud of the thing that they didn't do.",
     "performance": [
      {
@@ -159,7 +159,7 @@
     "answers": [
      {
       "text": "“Have you called the chief?”",
-      "next": "socks"
+      "next": "chief_here"
      },
      {
       "text": "“I'm coming.”",
@@ -186,7 +186,7 @@
    },
    "as_you_said": {
     "who": "crew_young_engineer",
-    "line": "She's flickering, just like you said! I'm holding her. I'm holding her! Who told you that?",
+    "line": "It's flickering, just like you said! I'm holding it. I'm holding it! Who told you that?",
     "intent": "They are delighted, and have both hands full.",
     "performance": [
      {
@@ -224,8 +224,8 @@
    },
    "eight": {
     "who": "crew_young_engineer",
-    "line": "Eight! Okay. I want to meet her. I have to hold this. Good night!",
-    "intent": "They mean it, and have no hand free for it.",
+    "line": "Eight! Okay. I have to hold this. Good night!",
+    "intent": "They have no hand free for it.",
     "performance": [
      {
       "voice": "hurried"
@@ -234,8 +234,8 @@
    },
    "on_stairs": {
     "who": "crew_young_engineer",
-    "line": "On the stairs. She says she isn't here.",
-    "intent": "They find it very funny.",
+    "line": "On the stairs. She says I should carry on.",
+    "intent": "They can hardly believe it.",
     "performance": [
      {
       "voice": "quiet"
@@ -244,15 +244,15 @@
    },
    "three_of_us": {
     "who": "crew_young_engineer",
-    "line": "It's Wen. She tripped. We've woken the chief, it says so on the list. Now there are three of us, and not one of us heard her yesterday.",
-    "intent": "They would laugh about it, if the lamps weren't out.",
+    "line": "It's Wen. It tripped. We've woken the chief, like it says on the list. Ilse's here, too. And none of us knows what it sounded like yesterday.",
+    "intent": "They hear while they say it that this is the trouble.",
     "performance": [
      {
       "voice": "hurried"
      },
      {
-      "on": "not one",
-      "mark": "not_one",
+      "on": "And none",
+      "mark": "and_none",
       "voice": "plain"
      }
     ],
@@ -290,9 +290,9 @@
      }
     ]
    },
-   "socks": {
+   "chief_here": {
     "who": "crew_young_engineer",
-    "line": "She's here. She's in her socks. She says hello. She didn't say hello, she said something else.",
+    "line": "She was here before I'd put it down. Are you coming, too?",
     "intent": "They would rather have the first officer there as well.",
     "performance": [
      {
@@ -311,7 +311,7 @@
       "next": "good"
      },
      {
-      "text": "“Then carry on, the two of you.”",
+      "text": "“No. Carry on, the two of you.”",
       "means": "Leave it to them",
       "does": [
        {
@@ -329,7 +329,7 @@
    },
    "we_will": {
     "who": "crew_young_engineer",
-    "line": "We will! Oh. She dipped. I have to go.",
+    "line": "We will! Oh. It dipped. I have to go.",
     "intent": "They have forgotten that they were nervous.",
     "performance": [
      {

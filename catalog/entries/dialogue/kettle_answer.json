@@ -60,7 +60,7 @@
    },
    "okay": {
     "who": "crew_technician_daughter",
-    "line": "Okay. It was there yesterday. Medium.",
+    "line": "Okay. It was there again. Medium.",
     "intent": "She reports, as agreed.",
     "performance": [
      {
@@ -99,7 +99,7 @@
       "note": "Asked Nare to tell me when the kettle sounds wrong."
      },
      {
-      "text": "“You can sleep now. It's our kettle.”",
+      "text": "“You can sleep now. We'll look after it.”",
       "means": "Take it off her hands",
       "does": [
        {

@@ -132,7 +132,7 @@
   "nodes": {
    "well_heard": {
     "who": "crew_night_engineer",
-    "line": "Koskinen. You were right. She thought about it for ten minutes, and let it be. Who heard that?",
+    "line": "Koskinen. You were right. It wanted to trip, and I was standing there. Who heard that?",
     "intent": "She is impressed, and it makes her almost talkative.",
     "performance": [
      {
@@ -185,7 +185,7 @@
    },
    "list_says": {
     "who": "crew_night_engineer",
-    "line": "Koskinen. She tripped. It says on the list to wake the chief, so I woke the chief. Now there are three of us awake.",
+    "line": "Koskinen. It tripped. The list says to wake the chief, so I woke the chief. Now three of us are awake.",
     "intent": "She follows the order to the letter, and lets one hear what she thinks of it.",
     "performance": [
      {
@@ -227,15 +227,15 @@
    },
    "tripped": {
     "who": "crew_night_engineer",
-    "line": "Koskinen. She tripped. I have her. Forty minutes. You asked me properly, so I'm telling you properly.",
-    "intent": "She keeps her side of it.",
+    "line": "Koskinen. It tripped, and it was a hard one. I have it. Forty minutes.",
+    "intent": "She leaves out the other half.",
     "performance": [
      {
       "voice": "plain"
      },
      {
-      "on": "You asked",
-      "mark": "you_asked",
+      "on": "I have",
+      "mark": "i_have",
       "pause": "breath"
      }
     ],
@@ -251,6 +251,10 @@
     ],
     "answers": [
      {
+      "text": "“Are you all right?”",
+      "next": "say_again"
+     },
+     {
       "text": "“I'm coming down.”",
       "does": [
        {
@@ -259,10 +263,6 @@
        }
       ],
       "next": "chairs"
-     },
-     {
-      "text": "“Thank you, Ilse. Does Brandt know?”",
-      "next": "chief"
      },
      {
       "text": "“Good. I'll hear the rest in the morning.”",
@@ -276,24 +276,17 @@
      }
     ]
    },
-   "chairs": {
+   "say_again": {
     "who": "crew_night_engineer",
-    "line": "Bring something warm.",
-    "intent": "She is pleased, and would never say so.",
-    "performance": [
-     {
-      "voice": "dry"
-     }
-    ]
-   },
-   "chief": {
-    "who": "crew_night_engineer",
-    "line": "No need to tell the chief.",
-    "intent": "It is what they all say.",
+    "line": "Say that again. I've got you on the wrong side.",
+    "intent": "She has never yet asked anybody to repeat something.",
     "performance": [
      {
       "when": "before",
-      "pause": "breath"
+      "pause": "beat"
+     },
+     {
+      "voice": "plain"
      }
     ],
     "answers": [
@@ -308,24 +301,49 @@
       "next": "chairs"
      },
      {
-      "text": "“All right. Good night.”",
+      "text": "“Call the medical bay.”",
+      "means": "Tell her to, and stay where you are",
       "does": [
        {
         "set": "first_night_over",
         "to": true
        }
       ],
-      "next": "morning"
+      "next": "when_runs"
+     }
+    ]
+   },
+   "when_runs": {
+    "who": "crew_night_engineer",
+    "line": "When it runs.",
+    "intent": "She has decided that already.",
+    "performance": [
+     {
+      "voice": "plain"
+     }
+    ]
+   },
+   "chairs": {
+    "who": "crew_night_engineer",
+    "line": "Good.",
+    "intent": "She is more relieved than she lets them hear.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "voice": "plain"
      }
     ]
    },
    "morning": {
     "who": "crew_night_engineer",
     "line": "Mm.",
-    "intent": "That is a long speech for her.",
+    "intent": "She doesn't say that there is a rest.",
     "performance": [
      {
-      "voice": "dry"
+      "voice": "plain"
      }
     ]
    }

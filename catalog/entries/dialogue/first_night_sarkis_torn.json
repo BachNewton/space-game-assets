@@ -1,0 +1,142 @@
+{
+ "id": "first_night_sarkis_torn",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "He can't let go",
+ "short": "Davit Sarkis at the coil, with his eyes on the door.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "For a player who ran down without answering his call."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_coil_technician"
+  ],
+  "setting": [
+   {
+    "who": "crew_coil_technician",
+    "use": "Interact_04"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "fact": "night_watch_leader",
+     "is": "sarkis"
+    },
+    {
+     "not": {
+      "any": [
+       {
+        "fact": "anton_sits_with_nare",
+        "is": true
+       },
+       {
+        "fact": "kettle_arrangement",
+        "is": "let_sleep"
+       }
+      ]
+     }
+    },
+    {
+     "fact": "first_night_stage",
+     "is": "called"
+    },
+    {
+     "in_room": "Room_Engine"
+    }
+   ]
+  },
+  "again": false,
+  "first": "cant",
+  "nodes": {
+   "cant": {
+    "who": "crew_coil_technician",
+    "line": "I can't let go of it. Please. She'll be on the long walk, by the windows.",
+    "intent": "He doesn't look at the player. He looks at the door.",
+    "performance": [
+     {
+      "when": "before",
+      "use": "Interact_04"
+     },
+     {
+      "voice": "strained"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Stay with the coil. I'll find her.”",
+      "means": "Go and look for her yourself",
+      "does": [
+       {
+        "set": "nare_that_night",
+        "to": "found_by_player"
+       },
+       {
+        "start": "first_night_long_walk"
+       }
+      ],
+      "next": "find",
+      "note": "Went to look for Nare, so that Sarkis could stay at the coil."
+     },
+     {
+      "text": "“Go and find her. I'll take the coil.”",
+      "means": "Let him go, and take his place with Ruiz",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       },
+       {
+        "set": "nare_that_night",
+        "to": "found_by_father"
+       },
+       {
+        "set": "ruiz_hand_burned",
+        "to": true
+       },
+       {
+        "start": "first_night_without_sarkis"
+       }
+      ],
+      "next": "third",
+      "note": "Let Sarkis go and look for Nare. Wen and I took the coil."
+     }
+    ]
+   },
+   "find": {
+    "who": "crew_coil_technician",
+    "line": "Thank you. Go. Please.",
+    "intent": "He would say it ten times, if there were time.",
+    "performance": [
+     {
+      "voice": "hurried"
+     }
+    ]
+   },
+   "third": {
+    "who": "crew_coil_technician",
+    "line": "Wen! Hold the third clamp down. Whatever happens, hold it down.",
+    "intent": "He is already running.",
+    "performance": [
+     {
+      "voice": "hurried"
+     }
+    ]
+   }
+  }
+ }
+}

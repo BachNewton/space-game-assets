@@ -57,7 +57,7 @@
         "to": true
        }
       ],
-      "next": "tooth"
+      "next": "lamp"
      },
      {
       "text": "“Come. I'll take you back to the night room.”",
@@ -72,9 +72,9 @@
      }
     ]
    },
-   "tooth": {
+   "lamp": {
     "who": "crew_technician_daughter",
-    "line": "That one's called the Lamp. I named it. You can have the one beside it.",
+    "line": "That star's called the Lamp. I named it. You can have the one beside it.",
     "intent": "She shares something, since somebody is staying.",
     "performance": [
      {
@@ -108,11 +108,12 @@
    },
    "both_look": {
     "who": "crew_technician_daughter",
-    "line": "Me neither. We could both go and look. When the drive is off.",
-    "intent": "She makes an appointment.",
+    "line": "Me neither.",
+    "intent": "She will think about that.",
     "performance": [
      {
-      "look": "player"
+      "when": "before",
+      "pause": "breath"
      }
     ]
    },

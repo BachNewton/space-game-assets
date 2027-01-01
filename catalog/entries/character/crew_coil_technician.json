@@ -15,7 +15,7 @@
   "person": "human_officer_b",
   "stand_in": true,
   "trust": 45,
-  "speaks": "Soft. Speaks of things when he means himself, and leaves the sentence open when it gets close. Never raises his voice; the pauses do it.",
+  "speaks": "Soft. Speaks of things when he means himself, and leaves the sentence open when it gets close. In earnest about everything. Says sorry and thank you too often.",
   "habit": "Turns his head a little to the side and stops, as if he heard something. It covers that he has lost the thread. At the coil he does it too, and there he has found it.",
   "day": [
    {
@@ -37,6 +37,35 @@
     "watch": [
      "evening"
     ],
+    "when": {
+     "all": [
+      {
+       "not": {
+        "fact": "first_day_departed",
+        "is": true
+       }
+      },
+      {
+       "fact": "sarkis_secret",
+       "is": "untold"
+      }
+     ]
+    },
+    "room": "Hallway_03",
+    "about": "He stands by the stairs and practices a sentence.",
+    "cues": [
+     {
+      "look": "away"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "evening"
+    ],
     "room": "Hallway_01",
     "about": "He sits against the hallway wall, across from his daughter, and his chin sinks to his chest and comes up again.",
     "with": [
@@ -48,6 +77,33 @@
      },
      {
       "look": "away"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "night"
+    ],
+    "when": {
+     "all": [
+      {
+       "quest": "first_night",
+       "is": "open"
+      },
+      {
+       "fact": "nare_that_night",
+       "is": "found_by_father"
+      }
+     ]
+    },
+    "room": "Hallway_02",
+    "about": "He kneels beside his daughter on the long walk, and holds her feet in his hands.",
+    "with": [
+     "crew_technician_daughter"
+    ],
+    "cues": [
+     {
+      "look": "crew_technician_daughter"
      }
     ]
    },

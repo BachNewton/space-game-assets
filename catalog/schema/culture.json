@@ -302,6 +302,14 @@
       "seen"
      ],
      "additionalProperties": false
+    },
+    "trade_with": {
+     "enum": [
+      "open",
+      "strained",
+      "closed"
+     ],
+     "description": "How it trades with the player when a new game begins. Without it: open"
     }
    },
    "required": [

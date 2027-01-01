@@ -20,6 +20,36 @@
   "day": [
    {
     "watch": [
+     "evening"
+    ],
+    "when": {
+     "all": [
+      {
+       "not": {
+        "fact": "first_day_departed",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "talked": "first_day_chief"
+       }
+      }
+     ]
+    },
+    "room": "Room_Transporter",
+    "about": "He stands by the platform. Two more are still to come aboard.",
+    "cues": [
+     {
+      "walk_to": "Stand_02"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "watch": [
      "day",
      "evening"
     ],

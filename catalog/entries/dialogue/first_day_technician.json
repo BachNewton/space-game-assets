@@ -12,6 +12,12 @@
   "with": [
    "crew_coil_technician"
   ],
+  "setting": [
+   {
+    "who": "crew_coil_technician",
+    "look": "player"
+   }
+  ],
   "starts_when": {
    "all": [
     {
@@ -34,7 +40,7 @@
   "nodes": {
    "ask": {
     "who": "crew_coil_technician",
-    "line": "First Officer? Sarkis. Davit. I look after the coil. I wanted to ask whether the day watch... If it can be done.",
+    "line": "First Officer? Sorry. Davit Sarkis, I look after the coil. I wanted to ask whether I could have the day watch. If it can be done.",
     "intent": "He has practiced it on the way, and it comes out smaller than it was.",
     "performance": [
      {
@@ -60,20 +66,18 @@
    },
    "right": {
     "who": "crew_coil_technician",
-    "line": "I know. She's right, too. I'd want me on nights.",
+    "line": "I know. She's right, too.",
     "intent": "He is good at it and doesn't pretend otherwise.",
     "performance": [
      {
-      "on": "I'd want",
-      "mark": "i_d_want",
-      "face": "amused"
+      "look": "down"
      }
     ],
     "next": "daughter"
    },
    "daughter": {
     "who": "crew_coil_technician",
-    "line": "My daughter came aboard nine days ago. Nare. She's eight. By day there's school. At night there's me. And she doesn't sleep.",
+    "line": "My daughter came aboard nine days ago. Nare. She's eight. She doesn't sleep. By day she's at school. At night there's only me.",
     "intent": "He tells it in the order in which he goes through it at night.",
     "performance": [
      {
@@ -82,8 +86,8 @@
       "look": "player"
      },
      {
-      "on": "And she",
-      "mark": "and_she",
+      "on": "She doesn't",
+      "mark": "she_doesn_t",
       "look": "down"
      }
     ],
@@ -159,7 +163,7 @@
    },
    "thanks": {
     "who": "crew_coil_technician",
-    "line": "Thank you. She's usually outside our door now. Nare. In case you come by.",
+    "line": "Thank you. Thank you. She'll be outside our door, on the main street. In case you come by.",
     "intent": "It is the first thing in nine days that has gone well, and he gives something back.",
     "performance": [
      {
@@ -170,13 +174,13 @@
    },
    "first": {
     "who": "crew_coil_technician",
-    "line": "That's fair. That's... yes. We're on the main street, by the third door. She listens to the wall.",
+    "line": "That's fair. We're on the main street, the third door. She sits outside and listens to the wall.",
     "intent": "He had hoped for more, and can live with it."
    },
    "no": {
     "who": "crew_coil_technician",
-    "line": "No. Of course not. The day, then. If it works out.",
-    "intent": "He takes back as much of it as he can, and is already on his way.",
+    "line": "No. Of course not. I'm sorry. I shouldn't have asked.",
+    "intent": "He takes back as much of it as he can.",
     "performance": [
      {
       "when": "before",

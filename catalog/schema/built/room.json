@@ -1,0 +1,36 @@
+{
+ "type": "object",
+ "properties": {
+  "place": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "room": {
+   "type": "string",
+   "pattern": "^[a-z_]+$",
+   "description": "As in interior-standard.md: bridge, medical_bay"
+  },
+  "stations": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 40,
+   "description": "Posts where somebody works"
+  },
+  "beds": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 200
+  },
+  "layout_rooms": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Rooms in the floor plan (files.layout of its place) that this model fills. Without it, the place has no floor plan yet"
+  }
+ },
+ "required": [
+  "place",
+  "room"
+ ],
+ "additionalProperties": false
+}

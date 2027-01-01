@@ -42,7 +42,7 @@
    },
    {
     "id": "under_way",
-    "goal": "The captain wants to see me on the bridge.",
+    "goal": "The captain is on the bridge and wants to hand over the course. Until then we lie still.",
     "hint": "He's on the bridge, behind the middle seat.",
     "where": {
      "room": "Room_Bridge"
@@ -54,7 +54,7 @@
     "away": "The ship lies a little way outside the harbor with her engines warm. People unpack and settle into their watches. Nothing waits for anybody.",
     "back": {
      "who": "crew_captain",
-     "line": "Whenever it suits you, First Officer. We're lying outside the harbor, and somebody has to say where to.",
+     "line": "Whenever it suits you, First Officer. We're still lying outside the harbor, and it's yours to say where to.",
      "intent": "He lets them know that there is no hurry, and that it is their turn.",
      "performance": [
       {
@@ -77,7 +77,7 @@
   "endings": [
    {
     "id": "written",
-    "text": "Left the harbor. Six at the far station still wait for their relief. The night watch in the engine room is as I wrote it."
+    "text": "Left the harbor. The night watch in the engine room is as I wrote it."
    },
    {
     "id": "left_open",

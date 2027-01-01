@@ -31,7 +31,27 @@
   },
   "again": true,
   "first": "shh",
+  "begins": [
+   {
+    "when": {
+     "fact": "anton_sits_with_nare",
+     "is": true
+    },
+    "next": "page_three"
+   }
+  ],
   "nodes": {
+   "page_three": {
+    "who": "crew_technician_daughter",
+    "line": "Anton reads too slowly. I listen in between.",
+    "intent": "She likes him, and sees no need to say so.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "answers_of": "shh"
+   },
    "shh": {
     "who": "crew_technician_daughter",
     "line": "Shh.",
@@ -87,8 +107,8 @@
       "next": "kettle"
      },
      {
-      "text": "“Shouldn't you be in bed?”",
-      "next": "yes"
+      "text": "“Are you waiting for somebody?”",
+      "next": "waiting"
      },
      {
       "text": "(Leave her to it.)"
@@ -98,12 +118,13 @@
    "kettle": {
     "who": "crew_technician_daughter",
     "line": "The kettle. It isn't there yet.",
-    "intent": "It is a plain question, and she gives a plain answer."
+    "intent": "It is a plain question, and she gives a plain answer.",
+    "answers_of": "shh"
    },
-   "yes": {
+   "waiting": {
     "who": "crew_technician_daughter",
-    "line": "Yes.",
-    "intent": "It is true, and it isn't what this is about.",
+    "line": "No.",
+    "intent": "It is true, and she would like to go on.",
     "performance": [
      {
       "look": "player"
@@ -112,11 +133,12 @@
       "when": "after",
       "look": "away"
      }
-    ]
+    ],
+    "answers_of": "shh"
    },
    "cant": {
     "who": "crew_technician_daughter",
-    "line": "You can't hear it. That's all right. Papa can't either. It's like a kettle just before it's ready. It doesn't get ready.",
+    "line": "You can't hear it. That's all right. Papa can't either. It sounds like a kettle just before it boils. But it never boils.",
     "intent": "She has decided that this one is worth explaining it to.",
     "performance": [
      {
@@ -127,8 +149,8 @@
       "look": "player"
      },
      {
-      "on": "It doesn't",
-      "mark": "it_doesn_t",
+      "on": "But it",
+      "mark": "but_it",
       "look": "away"
      }
     ],
@@ -151,20 +173,13 @@
    },
    "scared": {
     "who": "crew_technician_daughter",
-    "line": "No. Everybody thinks I'm scared. I'm awake.",
+    "line": "No. I just can't sleep when it's there.",
     "intent": "She has had to say that too often.",
-    "performance": [
-     {
-      "on": "I'm awake",
-      "mark": "i_m_awake",
-      "voice": "firm"
-     }
-    ],
     "next": "draw"
    },
    "draw": {
     "who": "crew_technician_daughter",
-    "line": "I draw it. Every night. Big is loud. This one was so loud that I had to use the back.",
+    "line": "I draw it. Every night, and when it came. Big is loud. This one was so loud that I had to use the back.",
     "intent": "The paper is her proof, and nobody has wanted it so far.",
     "performance": [
      {
@@ -181,7 +196,7 @@
         "to": true
        }
       ],
-      "next": "tuesday",
+      "next": "bring_back",
       "note": "Borrowed Nare's drawing of the kettle."
      },
      {
@@ -191,9 +206,9 @@
      }
     ]
    },
-   "tuesday": {
+   "bring_back": {
     "who": "crew_technician_daughter",
-    "line": "Bring it back. I need Tuesday.",
+    "line": "Bring it back. There's only one.",
     "intent": "She lends something that she has never lent before.",
     "performance": [
      {
@@ -207,7 +222,7 @@
    },
    "pen": {
     "who": "crew_technician_daughter",
-    "line": "I'd like somebody to write it down. Somebody with a real pen.",
+    "line": "Write it down. Somebody should write it down who isn't me.",
     "intent": "She doesn't want to be comforted. She wants to be in the book.",
     "performance": [
      {
@@ -218,8 +233,8 @@
    },
    "take": {
     "who": "crew_technician_daughter",
-    "line": "You can borrow it. But I need Tuesday back.",
-    "intent": "That was the real pen, as far as she is concerned.",
+    "line": "You can borrow it. Bring it back.",
+    "intent": "She has decided to trust them with it.",
     "performance": [
      {
       "look": "down"

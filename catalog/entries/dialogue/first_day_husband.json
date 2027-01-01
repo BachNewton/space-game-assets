@@ -1,0 +1,124 @@
+{
+ "id": "first_day_husband",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The table for two",
+ "short": "Anton Koskinen has room at his table.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Crew_Quarters",
+  "with": [
+   "crew_night_engineer_husband"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_night_engineer_husband"
+    },
+    {
+     "not": {
+      "fact": "first_day_departed",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": true,
+  "first": "chair",
+  "nodes": {
+   "chair": {
+    "who": "crew_night_engineer_husband",
+    "line": "Anton Koskinen. My wife's the one with the night watch. There's a tray here for somebody who hasn't eaten.",
+    "intent": "He has looked for company all evening, and makes it sound like a favor.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "face": "glad"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Ilse says three weeks. Then never again.”",
+      "means": "She asked you to tell him yourself",
+      "needs": {
+       "fact": "koskinen_was_asked",
+       "is": true
+      },
+      "next": "never"
+     },
+     {
+      "text": "“She's off the nights.”",
+      "needs": {
+       "all": [
+        {
+         "not": {
+          "fact": "night_watch_leader",
+          "is": "koskinen"
+         }
+        },
+        {
+         "not": {
+          "fact": "night_watch_leader",
+          "is": "none"
+         }
+        }
+       ]
+      },
+      "next": "off"
+     },
+     {
+      "text": "“Maybe later.”"
+     }
+    ]
+   },
+   "never": {
+    "who": "crew_night_engineer_husband",
+    "line": "She said never? Ilse said never?",
+    "intent": "In forty years he hasn't heard that word from her.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "three"
+   },
+   "three": {
+    "who": "crew_night_engineer_husband",
+    "line": "Then I can do three weeks. Thank you for coming here to say it.",
+    "intent": "He takes it seriously, and the player as well.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "answers_of": "chair"
+   },
+   "off": {
+    "who": "crew_night_engineer_husband",
+    "line": "From tomorrow? I don't know what she eats in the morning. I used to know that.",
+    "intent": "It hits him from a side where he hadn't expected it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "I used",
+      "mark": "i_used",
+      "look": "away"
+     }
+    ],
+    "answers_of": "chair"
+   }
+  }
+ }
+}

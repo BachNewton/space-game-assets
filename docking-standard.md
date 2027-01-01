@@ -37,10 +37,16 @@ file wins.
 - **One marker.** It sits in the middle of the collar's outer face, with -Y pointing straight out and +Z up. On a port that faces up or down,
   +Z points to the bow. When the port
   extends, the marker moves with it. Two ships are docked when two markers meet face to face, turned to whatever angle keeps the hulls apart.
+- **A lamp says whether there is air.** Where a port has a pressure lamp, it is two nodes, `Port_nn_Light_Safe` in green and `Port_nn_Light_Unsafe` in red. A game
+  shows one of the two.
 - **Only collars are called ports.** Numbers start at 01. On a station, the marker sits on the end of the gangway and moves with it. The
   point where landing gear meets the ground is `Gear_Contact`, and a point that clamps hold is `Clamp_Point_nn`. `tools/ports.py` checks
   that every port marker sits at a collar and points out of it.
 - **Stations take strangers.** A berth is built for its own culture's ship, but its gangway reaches the collar of any ship. A ship
   too large for the berth stays outside it and connects by an outer collar.
 - **Shuttlecraft land inside.** Every station has a cargo bay that any shuttlecraft can fly into: `interior-standard.md`, "Space stations".
+- **Docking, step by step**, the same for two ships or a ship and a station: choose a free `Port_nn` on both, play each side's clip that reaches out (`Port_nn_Extend`; on a station `Berth_nn_Gangway_Extend`) where it has one,
+  read both markers where they then are, and move the ship until they meet face to face. That works for every pair and needs nothing else.
+- **`Dock_nn_Rest` is for those who belong there.** It is where the origin of the culture's own craft sits, flown in by way of `Dock_nn_Hold` and `Dock_nn_Approach`. In a station's catalog entry, `docks` says for each whether it is for a
+  `starship` or a `shuttlecraft`; on a ship all are for shuttlecraft. A guest's starship never uses one. `Dock_nn` has nothing to do with `Port_nn` of the same number.
 - **Nothing touches but the collars.** No other part of either hull, or of the station, is in the way.

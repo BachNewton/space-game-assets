@@ -31,8 +31,16 @@
      }
     },
     {
-     "fact": "first_night_stage",
-     "is": "there"
+     "any": [
+      {
+       "fact": "first_night_stage",
+       "is": "there"
+      },
+      {
+       "fact": "first_night_stage",
+       "is": "called"
+      }
+     ]
     },
     {
      "in_room": "Room_Engine"
@@ -74,7 +82,7 @@
    },
    "how": {
     "who": "crew_chief_engineer",
-    "line": "You called before she'd even dipped. How?",
+    "line": "You called before it had even dipped. How?",
     "intent": "She has been thinking of nothing else for an hour.",
     "performance": [
      {
@@ -156,20 +164,23 @@
    },
    "nare": {
     "who": "crew_chief_engineer",
-    "line": "Davit's Nare. From up there. Well, I'll be.",
-    "intent": "She is delighted, and it does her good.",
+    "line": "Davit's Nare. All the way up there.",
+    "intent": "She has to stop for a moment.",
     "performance": [
      {
-      "face": "glad",
-      "strength": "clear"
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "up"
      }
     ],
     "next": "miss"
    },
    "feeling": {
     "who": "crew_chief_engineer",
-    "line": "Hm. I'd like to have your feelings.",
-    "intent": "She doesn't believe it, and has no time.",
+    "line": "No, you didn't. Never mind.",
+    "intent": "She has no time for it.",
     "performance": [
      {
       "look": "away"
@@ -179,7 +190,7 @@
    },
    "miss": {
     "who": "crew_chief_engineer",
-    "line": "If I could just... It's that one. It's always that one.",
+    "line": "It's that one. It's always that one. If I could just",
     "intent": "She reaches for it, and misses it. Twice.",
     "performance": [
      {
@@ -224,7 +235,7 @@
       "next": "left"
      },
      {
-      "text": "“All right. Call me when she runs.”",
+      "text": "“All right. Call me when it runs.”",
       "means": "Leave it to her",
       "does": [
        {
@@ -275,25 +286,20 @@
    },
    "left": {
     "who": "crew_chief_engineer",
-    "line": "Left. Your other left. There. Hear that? That's her saying sorry.",
+    "line": "Left. No, your other left. Now. There. Hear it?",
     "intent": "It works, and not by her hands. She is too tired to mind.",
     "performance": [
      {
       "on": "Hear",
       "mark": "hear",
       "look": "Interact_04"
-     },
-     {
-      "on": "That's her",
-      "mark": "that_s_her",
-      "face": "glad"
      }
     ],
     "next": "wen"
    },
    "mm": {
     "who": "crew_chief_engineer",
-    "line": "Mm.",
+    "line": "Yes. Yes.",
     "intent": "She has already forgotten that somebody is there.",
     "performance": [
      {

@@ -1,0 +1,14 @@
+{
+ "id": "koskinen_mornings_named",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The mornings were spoken of",
+ "short": "The player has told Koskinen that they know of the promise.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

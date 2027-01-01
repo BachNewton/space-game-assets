@@ -26,7 +26,7 @@
     "id": "sleep",
     "text": "Lie down and sleep.",
     "means": "When you wake, the ship leaves, whatever stands on the list",
-    "shows": "The ceiling has a crack in the shape of a river. Then it is morning.",
+    "shows": "Somebody walks past outside, and then nobody does. Then it is morning.",
     "does": [
      {
       "set": "first_day_departed",

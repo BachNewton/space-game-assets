@@ -41,16 +41,16 @@
     "do": "say",
     "who": "first_officer_before",
     "wait_s": 2,
-    "line": "You asked what I promised them. Everything, I think. Ilse the mornings. Halla that she'd sleep. They asked so nicely.",
-    "intent": "She laughs at herself, and hopes that the other one laughs as well.",
+    "line": "You asked what I promised them. Everything, I think. Ilse the mornings. Halla that she'd sleep. I had two days to pack, and I didn't tell you any of it.",
+    "intent": "She begins lightly, and it doesn't stay light.",
     "performance": [
      {
       "voice": "warm"
      },
      {
-      "on": "They asked",
-      "mark": "they_asked",
-      "pause": "beat"
+      "on": "I had two",
+      "mark": "i_had_two",
+      "voice": "quiet"
      }
     ]
    },
@@ -58,16 +58,16 @@
     "id": "meant_it",
     "do": "say",
     "who": "first_officer_before",
-    "line": "I meant it, you know. Every time. Is it still the one on the left that squeaks? The chair. Don't oil it.",
-    "intent": "She misses the room, and can't ask the other thing.",
+    "line": "I meant it, you know. Every time. If you can keep one of them, keep Ilse's.",
+    "intent": "She asks for the one that she is most ashamed of.",
     "performance": [
      {
       "voice": "quiet"
      },
      {
-      "on": "Is it",
-      "mark": "is_it",
-      "voice": "plain"
+      "on": "If you",
+      "mark": "if_you",
+      "pause": "beat"
      }
     ]
    }

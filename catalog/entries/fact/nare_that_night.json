@@ -1,0 +1,20 @@
+{
+ "id": "nare_that_night",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Where Nare was that night",
+ "short": "Who was with her while her father held the coil.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "asleep",
+  "choices": [
+   "asleep",
+   "with_player",
+   "found_by_player",
+   "found_by_father",
+   "waited"
+  ]
+ }
+}

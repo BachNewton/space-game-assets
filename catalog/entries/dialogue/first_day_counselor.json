@@ -2,7 +2,7 @@
  "id": "first_day_counselor",
  "kind": "dialogue",
  "culture": "human",
- "name": "The biscuit tin",
+ "name": "Two chairs",
  "short": "Teo Lindqvist says what they may.",
  "state": "ready",
  "draft": true,
@@ -35,49 +35,45 @@
    ]
   },
   "again": true,
-  "first": "biscuits",
+  "first": "come_in",
   "begins": [
    {
     "when": {
      "talked": "first_day_counselor"
     },
-    "next": "back"
+    "next": "back_again"
    }
   ],
   "nodes": {
-   "biscuits": {
+   "come_in": {
     "who": "crew_counselor",
-    "line": "You're new. Come in. Most people pretend that they've come for the biscuits.",
-    "intent": "They make it easy to come in, and to go again.",
+    "line": "Come in. Teo Lindqvist, I'm the counselor. Is something wrong, or are you looking around?",
+    "intent": "They ask because they want to know.",
     "performance": [
      {
-      "on": "Most people",
-      "mark": "most_people",
-      "face": "glad"
+      "when": "before",
+      "look": "player"
      }
     ],
     "answers": [
-     {
-      "text": "“I've come for the biscuits.”",
-      "next": "have_one"
-     },
      {
       "text": "“I'm writing the watch list. Engine room, nights.”",
       "next": "list"
      },
      {
-      "text": "“I'm only looking around.”",
-      "next": "nobody"
+      "text": "“Looking around.”",
+      "next": "around"
      }
     ]
    },
-   "back": {
+   "back_again": {
     "who": "crew_counselor",
-    "line": "Back already. It can't be the biscuits.",
-    "intent": "They are glad that somebody comes twice.",
+    "line": "How is it going?",
+    "intent": "They mean the question.",
     "performance": [
      {
-      "face": "amused"
+      "when": "before",
+      "look": "player"
      }
     ],
     "answers": [
@@ -86,25 +82,25 @@
       "next": "list"
      },
      {
-      "text": "“No. I only wanted to sit down.”",
-      "next": "nobody"
+      "text": "“I don't know yet.”",
+      "next": "first_day"
      }
     ]
    },
-   "have_one": {
+   "around": {
     "who": "crew_counselor",
-    "line": "Then you're the first honest one this week. They're dreadful. Take two.",
-    "intent": "They like this one.",
+    "line": "Good. The door's open at night, too.",
+    "intent": "They say that to everybody, and it is true each time."
+   },
+   "first_day": {
+    "who": "crew_counselor",
+    "line": "No. It's the first day.",
+    "intent": "They don't make more of it than it is.",
     "performance": [
      {
-      "face": "amused"
+      "face": "attentive"
      }
-    ],
-    "next": "list"
-   },
-   "nobody": {
-    "who": "crew_counselor",
-    "line": "Good. Do that. Nobody else here does."
+    ]
    },
    "list": {
     "who": "crew_counselor",
@@ -124,7 +120,7 @@
     ],
     "answers": [
      {
-      "text": "“Is that for the nights, or against them?”",
+      "text": "“Is that for him, or against him?”",
       "next": "question"
      },
      {
@@ -135,30 +131,22 @@
    },
    "question": {
     "who": "crew_counselor",
-    "line": "It's a question. Questions are all I'm allowed.",
-    "intent": "They would like to say more, and are a little tired of not doing so.",
+    "line": "I don't know. I'd want to know it before I signed.",
+    "intent": "They have thought about it, and come no further than that.",
     "performance": [
      {
-      "on": "Questions",
-      "mark": "questions",
-      "look": "away"
+      "when": "before",
+      "pause": "breath"
      }
     ]
    },
    "ask_him": {
     "who": "crew_counselor",
-    "line": "Ask him.",
+    "line": "That's for him to say.",
     "intent": "They have said too much already.",
     "performance": [
      {
-      "when": "before",
-      "pause": "breath"
-     },
-     {
       "look": "player"
-     },
-     {
-      "face": "glad"
      }
     ]
    }

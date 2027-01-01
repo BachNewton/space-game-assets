@@ -59,7 +59,7 @@
    },
    "asleep": {
     "who": "crew_young_engineer",
-    "line": "She tripped, and you were both asleep, and I fixed it. I didn't want you to, um.",
+    "line": "It tripped, and you were both asleep, and I fixed it. I didn't want you to, um.",
     "intent": "The end of the sentence is that she would have been ashamed, and it can't be said.",
     "performance": [
      {
@@ -103,11 +103,6 @@
      {
       "when": "before",
       "face": "tired"
-     },
-     {
-      "on": "I'd have",
-      "mark": "i_d_have",
-      "face": "glad"
      },
      {
       "on": "Me as",

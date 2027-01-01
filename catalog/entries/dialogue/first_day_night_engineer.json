@@ -35,13 +35,13 @@
     "when": {
      "talked": "first_day_night_engineer"
     },
-    "next": "sit"
+    "next": "still"
    }
   ],
   "nodes": {
    "line": {
     "who": "crew_night_engineer",
-    "line": "Koskinen. I hear there's an empty line. Put me down. I'm used to it.",
+    "line": "Koskinen. I hear there's an empty line on your list. Put me down. I'm used to it.",
     "intent": "She offers it so that nobody has to ask, and so that nobody does.",
     "performance": [
      {
@@ -56,9 +56,20 @@
     ],
     "next": "sit"
    },
+   "still": {
+    "who": "crew_night_engineer",
+    "line": "Still here.",
+    "intent": "She has expected them, and would never say so.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers_of": "sit"
+   },
    "sit": {
     "who": "crew_night_engineer",
-    "line": "You can sit, if you like. It's cold by the glass.",
+    "line": "Sit, if you like. It's cold by the glass.",
     "intent": "She likes company as long as it doesn't need entertaining.",
     "answers": [
      {
@@ -69,19 +80,57 @@
       "text": "“You were promised the mornings.”",
       "means": "Let her know that you've read it",
       "needs": {
-       "fact": "koskinen_promise_known",
-       "is": true
+       "all": [
+        {
+         "fact": "koskinen_promise_known",
+         "is": true
+        },
+        {
+         "not": {
+          "fact": "koskinen_mornings_named",
+          "is": true
+         }
+        }
+       ]
       },
+      "does": [
+       {
+        "set": "koskinen_mornings_named",
+        "to": true
+       }
+      ],
       "next": "birds"
      },
      {
       "text": "“I don't want to put you down. I want to ask you.”",
       "means": "Ask, and wait for the answer",
       "needs": {
-       "not": {
-        "fact": "koskinen_was_asked",
-        "is": true
-       }
+       "all": [
+        {
+         "not": {
+          "fact": "koskinen_was_asked",
+          "is": true
+         }
+        },
+        {
+         "not": {
+          "all": [
+           {
+            "not": {
+             "fact": "night_watch_leader",
+             "is": "koskinen"
+            }
+           },
+           {
+            "not": {
+             "fact": "night_watch_leader",
+             "is": "none"
+            }
+           }
+          ]
+         }
+        }
+       ]
       },
       "does": [
        {
@@ -97,6 +146,26 @@
       "note": "Asked Koskinen whether she would do the nights."
      },
      {
+      "text": "“You're off the nights. It's decided.”",
+      "needs": {
+       "all": [
+        {
+         "not": {
+          "fact": "night_watch_leader",
+          "is": "koskinen"
+         }
+        },
+        {
+         "not": {
+          "fact": "night_watch_leader",
+          "is": "none"
+         }
+        }
+       ]
+      },
+      "next": "off"
+     },
+     {
       "text": "“Twelve days ago the coil tripped.”",
       "needs": {
        "not": {
@@ -107,22 +176,21 @@
       "next": "knees"
      },
      {
-      "text": "“What are you knitting?”",
-      "next": "knitting"
+      "text": "“I only wanted to look out.”",
+      "next": "look_out"
      }
     ]
    },
    "while_": {
     "who": "crew_night_engineer",
-    "line": "A while. I've seen more of the stars than the people who study them.",
-    "intent": "She doesn't count. Somebody else does.",
+    "line": "Fourteen weeks.",
+    "intent": "She has counted, and lets it stand there.",
     "performance": [
      {
-      "on": "I've seen",
-      "mark": "i_ve_seen",
       "look": "away"
      }
-    ]
+    ],
+    "answers_of": "sit"
    },
    "birds": {
     "who": "crew_night_engineer",
@@ -148,7 +216,8 @@
      {
       "look": "player"
      }
-    ]
+    ],
+    "answers_of": "sit"
    },
    "asked": {
     "who": "crew_night_engineer",
@@ -179,12 +248,43 @@
       "mark": "then_never",
       "voice": "firm"
      }
-    ]
+    ],
+    "answers_of": "sit"
+   },
+   "off": {
+    "who": "crew_night_engineer",
+    "line": "Hm. Who has them?",
+    "intent": "She doesn't say thank you, because she would have to say for what.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "off_then"
+   },
+   "off_then": {
+    "who": "crew_night_engineer",
+    "line": "Then I'll lie down tonight, and see whether I still know how.",
+    "intent": "She is happier than she lets on.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "answers_of": "sit"
    },
    "knees": {
     "who": "crew_night_engineer",
-    "line": "I didn't hear it. Now I get up every quarter of an hour. You can set a clock by my knees.",
-    "intent": "It is the worst thing that has happened to her in thirty years, and she makes a joke of it.",
+    "line": "I didn't hear it. Thirty years, and I didn't hear it. Now I get up every quarter of an hour and look.",
+    "intent": "It is the worst thing that has happened to her at work, and she doesn't make a joke of it.",
     "performance": [
      {
       "when": "before",
@@ -194,22 +294,20 @@
       "look": "player"
      },
      {
-      "on": "You can",
-      "mark": "you_can",
+      "on": "Now I",
+      "mark": "now_i",
       "look": "away"
      }
-    ]
+    ],
+    "answers_of": "sit"
    },
-   "knitting": {
+   "look_out": {
     "who": "crew_night_engineer",
-    "line": "A sock. It was going to be a sock. I've stopped asking it.",
-    "intent": "She likes being asked that better than the rest.",
+    "line": "Mm.",
+    "intent": "It is the answer that she likes best.",
     "performance": [
      {
-      "look": "down"
-     },
-     {
-      "face": "amused"
+      "look": "away"
      }
     ]
    }

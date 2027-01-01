@@ -2,7 +2,7 @@
  "id": "first_night_shared",
  "kind": "dialogue",
  "culture": "human",
- "name": "Higher than what",
+ "name": "Louder than usual",
  "short": "Nobody heard it yesterday.",
  "state": "ready",
  "draft": true,
@@ -41,8 +41,16 @@
      }
     },
     {
-     "fact": "first_night_stage",
-     "is": "there"
+     "any": [
+      {
+       "fact": "first_night_stage",
+       "is": "there"
+      },
+      {
+       "fact": "first_night_stage",
+       "is": "called"
+      }
+     ]
     },
     {
      "in_room": "Room_Engine"
@@ -54,11 +62,11 @@
    ]
   },
   "again": false,
-  "first": "last_night",
+  "first": "note",
   "nodes": {
-   "last_night": {
+   "note": {
     "who": "crew_night_engineer",
-    "line": "Halla had her last night. She left a note. It says: higher.",
+    "line": "Halla had the watch last night. She left us a note. It says: louder than usual.",
     "intent": "She holds it as one holds a bill.",
     "performance": [
      {
@@ -68,7 +76,7 @@
      {
       "on": "It says",
       "mark": "it_says",
-      "face": "amused"
+      "look": "down"
      }
     ],
     "branches": [
@@ -77,33 +85,39 @@
        "fact": "night_watch_call_rule",
        "is": true
       },
-      "next": "tuesday"
+      "next": "wednesday"
      }
     ],
-    "next": "than"
+    "next": "usual"
    },
-   "than": {
+   "usual": {
     "who": "crew_young_engineer",
-    "line": "Higher than what?",
+    "line": "But what's usual? I've never heard it. Ilse last heard it on Monday.",
     "intent": "They have been asking that for half an hour.",
     "performance": [
      {
       "look": "crew_night_engineer"
      }
     ],
-    "next": "what_i_said"
+    "next": "what_now"
    },
-   "what_i_said": {
+   "what_now": {
     "who": "crew_night_engineer",
-    "line": "That's what I said.",
+    "line": "So we don't know whether it's too loud now, or was too quiet then.",
+    "intent": "It sounds like a small thing, and the whole night hangs on it.",
+    "performance": [
+     {
+      "look": "Interact_04"
+     }
+    ],
     "answers": [
      {
       "text": "“Wake Brandt.”",
-      "means": "Ask the one who heard it",
-      "next": "tuesday"
+      "means": "Ask the one who wrote the note",
+      "next": "wednesday"
      },
      {
-      "text": "“Nare draws it. Yesterday's is on here.”",
+      "text": "“Nare draws it, night by night. Here.”",
       "means": "Lay the drawing on the desk",
       "needs": {
        "fact": "nare_drawing_lent",
@@ -138,10 +152,10 @@
      }
     ]
    },
-   "tuesday": {
+   "wednesday": {
     "who": "crew_chief_engineer",
-    "line": "Higher than when I had her on Tuesday. Who had her on Wednesday?",
-    "intent": "She has been awake since the word higher.",
+    "line": "Louder than on Tuesday. I had Tuesday. Who had it on Wednesday?",
+    "intent": "She has been awake since somebody read her note aloud.",
     "performance": [
      {
       "when": "before",
@@ -152,29 +166,29 @@
    },
    "davit": {
     "who": "crew_young_engineer",
-    "line": "Davit. He's asleep. He finally went to sleep.",
+    "line": "Davit. He's asleep. It's the first time he's slept all week.",
     "intent": "Nobody wants to be the one who wakes him.",
     "performance": [
      {
       "look": "crew_chief_engineer"
      }
     ],
-    "next": "breakfast"
+    "next": "fault"
    },
    "all_night": {
     "who": "crew_young_engineer",
-    "line": "Okay. So. She's either too high, or she was too low before.",
-    "intent": "They mean it seriously.",
+    "line": "Okay. From the beginning.",
+    "intent": "They roll up their sleeves, and it is four hours until morning.",
     "performance": [
      {
       "look": "Interact_04"
      }
     ],
-    "next": "breakfast"
+    "next": "fault"
    },
    "drawing": {
     "who": "crew_night_engineer",
-    "line": "That's small, for yesterday. And that's big. So it's gone up by half. Who did you say drew this?",
+    "line": "That's yesterday, and this is tonight. It's gone up by half. Who did you say drew this?",
     "intent": "She reads it like an instrument, because it is one.",
     "performance": [
      {
@@ -194,18 +208,22 @@
    },
    "hers": {
     "who": "crew_young_engineer",
-    "line": "It has a cat on the back.",
-    "intent": "They are impressed all the same.",
+    "line": "A child drew that? She's the only one who's heard it every night.",
+    "intent": "They see what that says about the list.",
     "performance": [
      {
-      "face": "amused"
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
      }
     ],
-    "next": "breakfast"
+    "next": "fault"
    },
    "card": {
     "who": "crew_young_engineer",
-    "line": "There's a card? There's a card! Who was told about the card?",
+    "line": "There's a card? Who was told that there's a card?",
     "intent": "Four people on one job, and each thought that another knew.",
     "performance": [
      {
@@ -218,9 +236,9 @@
       "look": "crew_night_engineer"
      }
     ],
-    "next": "breakfast"
+    "next": "fault"
    },
-   "breakfast": {
+   "fault": {
     "who": "crew_night_engineer",
     "line": "Write that it was nobody's fault. That's even true.",
     "intent": "She is being fair, and it is exactly what is wrong.",

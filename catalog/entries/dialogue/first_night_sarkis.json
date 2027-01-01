@@ -1,0 +1,192 @@
+{
+ "id": "first_night_sarkis",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Nine tenths",
+ "short": "Davit Sarkis shows what he does.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_coil_technician"
+  ],
+  "setting": [
+   {
+    "who": "crew_coil_technician",
+    "use": "Interact_04"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "any": [
+      {
+       "fact": "first_night_stage",
+       "is": "there"
+      },
+      {
+       "fact": "first_night_stage",
+       "is": "called"
+      }
+     ]
+    },
+    {
+     "in_room": "Room_Engine"
+    },
+    {
+     "fact": "night_watch_leader",
+     "is": "sarkis"
+    },
+    {
+     "any": [
+      {
+       "fact": "anton_sits_with_nare",
+       "is": true
+      },
+      {
+       "fact": "kettle_arrangement",
+       "is": "let_sleep"
+      }
+     ]
+    }
+   ]
+  },
+  "again": false,
+  "first": "rail",
+  "nodes": {
+   "rail": {
+    "who": "crew_coil_technician",
+    "line": "Put your hand on the rail. There. Do you feel it? That's where it would have gone.",
+    "intent": "He has never shown it to anybody.",
+    "performance": [
+     {
+      "when": "before",
+      "use": "Interact_04"
+     },
+     {
+      "on": "Do you",
+      "mark": "do_you",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“How do you know when?”",
+      "next": "stop_thinking"
+     },
+     {
+      "text": "“I don't feel anything.”",
+      "next": "no_"
+     }
+    ]
+   },
+   "stop_thinking": {
+    "who": "crew_coil_technician",
+    "line": "I don't know. I stop thinking, and then I know.",
+    "intent": "He has never had to put it into words.",
+    "performance": [
+     {
+      "look": "Interact_04"
+     }
+    ],
+    "next": "her"
+   },
+   "no_": {
+    "who": "crew_coil_technician",
+    "line": "No. Most people don't.",
+    "intent": "He isn't surprised, and is a little alone with it.",
+    "performance": [
+     {
+      "look": "Interact_04"
+     }
+    ],
+    "next": "her"
+   },
+   "her": {
+    "who": "crew_coil_technician",
+    "line": "Nare hears more than I do. She'll be better at this. And then she'll be the one who sits here at three in the morning.",
+    "intent": "He has thought of it for the first time tonight.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "late"
+   },
+   "late": {
+    "who": "crew_coil_technician",
+    "line": "We'll be a day late, if I keep it this low. Should I keep it this low?",
+    "intent": "He asks because somebody is there who may decide.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Keep it low.”",
+      "means": "The six wait a day longer",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "low"
+     },
+     {
+      "text": "“As high as you dare.”",
+      "means": "It may trip once, and you'll be there in time",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       },
+       {
+        "set": "first_night_drive",
+        "to": "hours"
+       }
+      ],
+      "next": "high"
+     }
+    ]
+   },
+   "low": {
+    "who": "crew_coil_technician",
+    "line": "Thank you. I'll write it down, with your name. Sorry. With both our names.",
+    "intent": "He isn't used to having company in the log.",
+    "performance": [
+     {
+      "look": "Interact_01"
+     }
+    ]
+   },
+   "high": {
+    "who": "crew_coil_technician",
+    "line": "All right. Then it'll trip once. I'll be here. All right.",
+    "intent": "He puts his hand on it, and waits.",
+    "performance": [
+     {
+      "use": "Interact_04"
+     }
+    ]
+   }
+  }
+ }
+}

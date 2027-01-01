@@ -89,6 +89,15 @@ The rest is for the people who make the assets. To see any model, open https://b
   names; a clip whose parts are too small to see is left out.
 - **Textures:** turn on GPU compression such as BC7. The largest worlds need about 800 MB of graphics memory without it.
 
+## Walking through a ship or station
+
+- **Which model fills which room:** a room's entry names them in `layout_rooms`, and its `place` has the floor plan in `files.layout`. Put the model where its `Ship_Origin` lands on the ship's origin.
+- **A room, hallway, lift or ladder without a model** isn't made yet. Build plain walls, floor and ceiling from its `outline`, `height` and the plan's `doors`, so that the whole ship can be walked today. When its entry appears, that takes the place.
+- **Doors:** match a door of the plan with a `Door_nn` in a model by where they are (within 1 m), not by number. They open by themselves for whoever comes within 2 m and close when nobody is there any more. Doors without a clip stay open.
+- **Where the player appears in a room:** at `Entry_01`, looking along it; without one, just inside a door.
+- **The player:** eyes at 1.65 m, crouching at 1.1 m. They can use an `Interact_nn` or a thing within 1.5 m that they look at, and speak to somebody within 2.5 m. These numbers are starting values.
+- **Until there are recordings,** show a line for its number of letters divided by 14, in seconds, and never less than 1.5 s.
+
 ## Landing on the rogue planet
 
 It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_planet` has `surface`: `globe`, `moon`, their `_lod`, and `points_of_interest` with latitude, longitude, `up`, `x_runs`, `model`, `lod` and `lod_from_m`.
@@ -139,7 +148,7 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
 
   A petal is built the same way: `Petal_nn` holds `Petal_nn_Hull`, `_Lights`, `_Hurt` and `_Inside`, each shown with its section's part of the same ending.
   In the `.json`, `joins` says which sections hold on to each other, `states` gives three ready looks (`damaged`, `heavily_damaged`, `destroyed`), `rooms` lists
-  what lies in a section, and `stops` lists the parts and clips that no longer work once it is hurt or gone. Turrets and their lights are among the `stops`.
+  what lies in a section, `hull` says which part of `values.hull.sections` it counts toward (`core`, `bow`, `stern`, `port`, `starboard`), and `stops` lists the parts and clips that no longer work once it is hurt or gone. Turrets and their lights are among the `stops`.
 - **`Near_…`**: handrails, tether rings, bolts, grips, signs, handwheels and racked suits, one node for each section and moving part: `Near_Section_07`, `Near_Turret_02`, `Near_AirlockDoor_01`.
   Show it only when the eye is closer to it than `visible_within_m` in its `extras`, in meters; from farther away these things are thinner than a pixel. Measure to the
   node's box, not to its origin. On the Common Resolve that saves four triangles out of ten and 248 draw calls. In the breakaway file each one hangs below its section or moving

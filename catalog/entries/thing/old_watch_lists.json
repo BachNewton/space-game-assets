@@ -7,7 +7,7 @@
  "state": "ready",
  "draft": true,
  "notes": [
-  "The slip reads: From the next voyage, mornings. Promised."
+  "The slip is the promise that Koskinen doesn't bring up."
  ],
  "values": {
   "place": "human_ship",
@@ -29,7 +29,7 @@
     "id": "leaf",
     "text": "Leaf through to the first sheet.",
     "once": true,
-    "shows": "At the back hangs a slip in Oduya's hand, dated and signed.",
+    "shows": "At the back hangs a slip in Oduya's hand: From the next voyage on, mornings. Promised.",
     "does": [
      {
       "set": "koskinen_promise_known",

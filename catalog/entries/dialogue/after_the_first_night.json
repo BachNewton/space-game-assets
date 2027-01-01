@@ -37,6 +37,27 @@
   "begins": [
    {
     "when": {
+     "fact": "ruiz_hand_burned",
+     "is": true
+    },
+    "next": "hand"
+   },
+   {
+    "when": {
+     "fact": "koskinen_ear_hurt",
+     "is": true
+    },
+    "next": "ear"
+   },
+   {
+    "when": {
+     "fact": "nare_that_night",
+     "is": "waited"
+    },
+    "next": "waited"
+   },
+   {
+    "when": {
      "fact": "night_watch_leader",
      "is": "by_day"
     },
@@ -65,6 +86,31 @@
    },
    {
     "when": {
+     "all": [
+      {
+       "fact": "night_watch_leader",
+       "is": "sarkis"
+      },
+      {
+       "not": {
+        "any": [
+         {
+          "fact": "anton_sits_with_nare",
+          "is": true
+         },
+         {
+          "fact": "kettle_arrangement",
+          "is": "let_sleep"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "next": "held_it"
+   },
+   {
+    "when": {
      "fact": "first_night_drive",
      "is": "running"
     },
@@ -72,6 +118,204 @@
    }
   ],
   "nodes": {
+   "hand": {
+    "who": "crew_chief_engineer",
+    "line": "Three weeks before Wen can hold a tool. The doctor says the fingers will bend again.",
+    "intent": "She has asked the doctor twice, and repeats it word for word.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "Interact_04"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "said"
+   },
+   "ear": {
+    "who": "crew_chief_engineer",
+    "line": "Ilse doesn't hear on the left. Some of it may come back. They don't know how much.",
+    "intent": "She has asked the doctor twice, and repeats it word for word.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "Interact_04"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "said"
+   },
+   "said": {
+    "who": "crew_chief_engineer",
+    "line": "I told you that nobody gets hurt.",
+    "intent": "She isn't angry at the player.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I decided who stood there.”",
+      "next": "both_of_us"
+     },
+     {
+      "text": "“You couldn't know that.”",
+      "next": "could"
+     },
+     {
+      "text": "(Say nothing.)",
+      "next": "take_over"
+     }
+    ]
+   },
+   "both_of_us": {
+    "who": "crew_chief_engineer",
+    "line": "You wrote it. I run the coil. We can both lie awake.",
+    "intent": "She shares it out fairly, and it doesn't get smaller.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "take_over"
+   },
+   "could": {
+    "who": "crew_chief_engineer",
+    "line": "I knew who was there. I never went and looked where they stand.",
+    "intent": "She has gone and looked since.",
+    "performance": [
+     {
+      "gesture": "Idle"
+     }
+    ],
+    "next": "take_over"
+   },
+   "take_over": {
+    "who": "crew_chief_engineer",
+    "line": "I've put a mark on the floor. Nobody stands closer than that. I have the nights now.",
+    "intent": "She has found something to do about it, and it is the old thing.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "I have",
+      "mark": "i_have",
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "ruiz_hand_burned",
+       "is": true
+      },
+      "next": "end_hand"
+     }
+    ],
+    "next": "end_ear"
+   },
+   "end_ear": {
+    "who": "crew_chief_engineer",
+    "line": "Go and see her. She won't say so, but go.",
+    "intent": "It is the only thing that she asks for.",
+    "performance": [
+     {
+      "when": "after",
+      "use": "Interact_02"
+     }
+    ]
+   },
+   "end_hand": {
+    "who": "crew_chief_engineer",
+    "line": "Davit doesn't know why it was Wen. Wen wants it that way. I don't know what's right.",
+    "intent": "She says that seldom.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "when": "after",
+      "use": "Interact_02"
+     }
+    ]
+   },
+   "waited": {
+    "who": "crew_chief_engineer",
+    "line": "They found Davit's girl at five, on the long walk. She'd been there for two hours. He held the coil the whole time.",
+    "intent": "She tells it in order, because she doesn't understand it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I said that I'd send somebody.”",
+      "next": "and_did"
+     },
+     {
+      "text": "“He called me. I told him to stay.”",
+      "next": "he_stayed"
+     }
+    ]
+   },
+   "and_did": {
+    "who": "crew_chief_engineer",
+    "line": "And he believed you. He didn't let go of it once.",
+    "intent": "It isn't a reproach, and sounds like one.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "he_stayed": {
+    "who": "crew_chief_engineer",
+    "line": "Yes. He would.",
+    "intent": "She knows him, and has chosen him for it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "held_it": {
+    "who": "crew_chief_engineer",
+    "line": "Davit didn't let go of it once last night. I only heard afterward what else was going on. He said he didn't want to bother me.",
+    "intent": "She has thought about that sentence since.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "He said",
+      "mark": "he_said",
+      "look": "away"
+     }
+    ],
+    "next": "read_it"
+   },
    "quiet_night": {
     "who": "crew_chief_engineer",
     "line": "Quiet night, Davit says. He was whistling. I've known him six years, and I didn't know that he whistles.",
@@ -84,38 +328,37 @@
      {
       "on": "I've known",
       "mark": "i_ve_known",
-      "face": "amused"
+      "face": "glad"
      }
-    ],
-    "next": "tea"
+    ]
    },
    "slept": {
     "who": "crew_chief_engineer",
-    "line": "I slept until noon, in a bed. While I did, Davit promised the harbor two pumps and my good wrench.",
+    "line": "I slept until noon. While I did, Davit let the lab have both spare pumps. They asked nicely.",
     "intent": "It went as she had said it would.",
     "performance": [
      {
       "when": "before",
       "face": "tired"
-     },
-     {
-      "on": "my good",
-      "mark": "my_good",
-      "face": "amused"
      }
     ],
     "next": "read_it"
    },
    "cold": {
     "who": "crew_chief_engineer",
-    "line": "Three hundred people with cold hair, and every one of them said good morning to me. I prefer being shouted at.",
+    "line": "Three hundred people washed with cold water for me. Nobody's complained. Joon said good morning, and I didn't know what to say.",
     "intent": "She slept, and everybody else paid for it.",
     "performance": [
      {
-      "face": "amused"
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "Joon",
+      "mark": "joon",
+      "look": "player"
      }
-    ],
-    "next": "tea"
+    ]
    },
    "whole": {
     "who": "crew_chief_engineer",
@@ -130,7 +373,31 @@
       "look": "player"
      }
     ],
+    "branches": [
+     {
+      "when": {
+       "fact": "missed_trip",
+       "is": "told_by_ruiz"
+      },
+      "next": "only_wen"
+     }
+    ],
     "next": "nobody_does"
+   },
+   "only_wen": {
+    "who": "crew_chief_engineer",
+    "line": "Wen did that once. Because I said so. Otherwise nobody does that here.",
+    "intent": "She has just heard herself say it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "gesture": "Idle"
+     }
+    ],
+    "next": "why"
    },
    "nobody_does": {
     "who": "crew_chief_engineer",
@@ -143,6 +410,17 @@
      },
      {
       "gesture": "Idle"
+     }
+    ],
+    "next": "why"
+   },
+   "why": {
+    "who": "crew_chief_engineer",
+    "line": "Why does nobody do that?",
+    "intent": "She has never asked it before.",
+    "performance": [
+     {
+      "look": "player"
      }
     ],
     "answers": [
@@ -165,8 +443,23 @@
       "note": "Told Brandt that her people spare her."
      },
      {
-      "text": "“Somebody has to start.”",
-      "next": "tea"
+      "text": "“Ask them. Then wait until they've finished.”",
+      "means": "Send her to her own people",
+      "next": "wait"
+     },
+     {
+      "text": "“I don't know.”",
+      "next": "me_neither"
+     }
+    ]
+   },
+   "me_neither": {
+    "who": "crew_chief_engineer",
+    "line": "No. Me neither.",
+    "intent": "She believes that, and keeps thinking about it.",
+    "performance": [
+     {
+      "look": "down"
      }
     ]
    },
@@ -259,21 +552,17 @@
       "when": "before",
       "pause": "breath"
      }
-    ],
-    "next": "tea"
+    ]
    },
    "wait": {
     "who": "crew_chief_engineer",
-    "line": "Until they've finished. I can do that. I can try to do that.",
+    "line": "Until they've finished. I can try that.",
     "intent": "She knows herself.",
     "performance": [
      {
-      "on": "I can try",
-      "mark": "i_can_try",
-      "face": "amused"
+      "look": "Interact_03"
      }
-    ],
-    "next": "tea"
+    ]
    },
    "me": {
     "who": "crew_chief_engineer",
@@ -295,12 +584,11 @@
       "when": "after",
       "look": "down"
      }
-    ],
-    "next": "tea"
+    ]
    },
    "hm": {
     "who": "crew_chief_engineer",
-    "line": "Hm. You, too.",
+    "line": "You, too.",
     "intent": "She isn't angry. She closes the book.",
     "performance": [
      {
@@ -309,21 +597,6 @@
      },
      {
       "look": "away"
-     }
-    ],
-    "next": "tea"
-   },
-   "tea": {
-    "who": "crew_chief_engineer",
-    "line": "Come by some time when nothing's wrong. I have tea. I have a cup, at any rate.",
-    "intent": "She means it, and looks at once for something to do.",
-    "performance": [
-     {
-      "face": "glad"
-     },
-     {
-      "when": "after",
-      "use": "Interact_02"
      }
     ]
    }

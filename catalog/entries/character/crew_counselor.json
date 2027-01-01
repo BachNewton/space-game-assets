@@ -18,12 +18,12 @@
   "person": "human_officer_c",
   "stand_in": true,
   "trust": 50,
-  "speaks": "Calm, friendly, exact about what they may say. Answers with a question when they mean something and with a joke about biscuits when they don't.",
-  "habit": "Turns the biscuit tin a quarter of the way round before saying something that they have weighed. Never offers anybody a biscuit at a sad moment.",
+  "speaks": "Calm and plain. Asks what they want to know, and waits for the answer. Says openly when there is something that they may not say.",
+  "habit": "Moves the second chair a hand's breadth toward whoever comes in, whether they sit down or not.",
   "day": [
    {
     "room": "Room_Medical",
-    "about": "They sit at a desk with two cups on it and read, and look up at every step in the hallway.",
+    "about": "They sit at a desk with a second chair beside it and read, and look up at every step in the hallway.",
     "cues": [
      {
       "walk_to": "Stand_01"

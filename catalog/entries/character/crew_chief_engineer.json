@@ -15,7 +15,7 @@
   "person": "human_officer_a",
   "stand_in": true,
   "trust": 50,
-  "speaks": "Starts in the middle and ends before the end. Practical words, quick, warm. Gives people things to hold while she talks.",
+  "speaks": "Brisk. Starts in the middle, and often just answers. Practical words. She doesn't joke at work, and is always at work. Gives people things to hold while she talks.",
   "habit": "Her hands take over what somebody else was about to do. When she is too tired, they miss by a hand's breadth, and she looks at them as if they were somebody else's.",
   "day": [
    {
@@ -36,6 +36,33 @@
     },
     "room": "Room_Engine",
     "about": "She sleeps behind the upper station, in her boots. Three people wait below with questions and talk quietly."
+   },
+   {
+    "watch": [
+     "night"
+    ],
+    "when": {
+     "all": [
+      {
+       "fact": "koskinen_ear_hurt",
+       "is": true
+      },
+      {
+       "fact": "first_day_departed",
+       "is": true
+      }
+     ]
+    },
+    "room": "Room_Engine",
+    "about": "She has the night watch now. She stands the whole time.",
+    "cues": [
+     {
+      "use": "Interact_02"
+     },
+     {
+      "look": "up"
+     }
+    ]
    },
    {
     "watch": [

@@ -39,8 +39,16 @@
      }
     },
     {
-     "fact": "first_night_stage",
-     "is": "there"
+     "any": [
+      {
+       "fact": "first_night_stage",
+       "is": "there"
+      },
+      {
+       "fact": "first_night_stage",
+       "is": "called"
+      }
+     ]
     },
     {
      "in_room": "Room_Engine"
@@ -48,6 +56,12 @@
     {
      "fact": "night_watch_leader",
      "is": "ruiz"
+    },
+    {
+     "not": {
+      "fact": "first_night_warned",
+      "is": true
+     }
     }
    ]
   },
@@ -131,7 +145,7 @@
    },
    "called": {
     "who": "crew_young_engineer",
-    "line": "She dipped, and I called, and the chief was there before I'd put it down. We had her in half an hour!",
+    "line": "It dipped, and I called, and the chief was there before I'd put it down. We had it in half an hour!",
     "intent": "They are as proud as if they had done it alone.",
     "performance": [
      {
@@ -148,16 +162,33 @@
    },
    "better": {
     "who": "crew_chief_engineer",
-    "line": "Thirty-five minutes. Wen did the field. I made the tea.",
-    "intent": "It was hard for her to make only the tea.",
+    "line": "Thirty-five minutes. Wen did the field. I stood here.",
+    "intent": "It was the hardest thing that she has done all week.",
     "performance": [
      {
       "look": "crew_young_engineer"
      },
      {
-      "on": "I made",
-      "mark": "i_made",
-      "face": "amused"
+      "on": "I stood",
+      "mark": "i_stood",
+      "gesture": "Idle"
+     }
+    ],
+    "next": "third_night"
+   },
+   "third_night": {
+    "who": "crew_young_engineer",
+    "line": "She hasn't slept for three nights. She says she sleeps better when I call. I don't think that's true.",
+    "intent": "They say it when Brandt has turned away.",
+    "performance": [
+     {
+      "look": "crew_chief_engineer"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "voice": "quiet"
      }
     ],
     "next": "write_it"
@@ -212,7 +243,7 @@
    "second": {
     "who": "crew_young_engineer",
     "line": "Right, and now the... no. No, no. That was the spare.",
-    "intent": "They know at once how long a day is.",
+    "intent": "They know at once that it is a day now.",
     "performance": [
      {
       "when": "before",
@@ -290,16 +321,12 @@
    },
    "card": {
     "who": "crew_young_engineer",
-    "line": "The card! If she sulks, start here. With an arrow. I've been leaning on it.",
-    "intent": "They would like to sink into the floor, and laugh instead.",
+    "line": "The card! When it trips, start here. With an arrow. I've been leaning on it for an hour.",
+    "intent": "They would like to sink into the floor.",
     "performance": [
      {
       "when": "before",
       "look": "down"
-     },
-     {
-      "face": "amused",
-      "strength": "clear"
      }
     ],
     "next": "no_need"

@@ -1,0 +1,13 @@
+{
+ "id": "sarkis_knows_hand",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Sarkis knows about the hand",
+ "short": "Somebody has told him what holding the clamp did to Ruiz.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

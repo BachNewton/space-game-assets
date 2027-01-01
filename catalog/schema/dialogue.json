@@ -272,6 +272,11 @@
          "additionalProperties": false
         },
         "description": "Where it goes on instead of next. The first that is true decides, and next is for when none is"
+       },
+       "answers_of": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$",
+        "description": "After this line the answers of that node are offered again, without those that were given already in this talk. Instead of next or answers"
        }
       },
       "required": [

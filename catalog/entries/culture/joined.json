@@ -81,7 +81,8 @@
    "with_guests": "They would like to help you with that knee.",
    "doubt": "Those who were brought back disagree with one another. Some would have the last piece cut out at any price. One asks every day to be let in again.",
    "seen": "Small, clean, the same on everyone, and never hidden. On those who came back: a scar, or a piece that couldn't be taken out."
-  }
+  },
+  "trade_with": "closed"
  },
  "hail": {
   "friendly": "We are glad that you came. There is room.",

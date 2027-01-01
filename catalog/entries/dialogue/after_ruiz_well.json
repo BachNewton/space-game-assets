@@ -1,0 +1,102 @@
+{
+ "id": "after_ruiz_well",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The one who called",
+ "short": "Wen Ruiz, the day after.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_young_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_young_engineer"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "fact": "night_watch_leader",
+     "is": "ruiz"
+    }
+   ]
+  },
+  "again": false,
+  "first": "my_name",
+  "begins": [
+   {
+    "when": {
+     "not": {
+      "any": [
+       {
+        "fact": "night_watch_call_rule",
+        "is": true
+       },
+       {
+        "fact": "ruiz_calls_early",
+        "is": true
+       }
+      ]
+     }
+    },
+    "next": "no_name"
+   }
+  ],
+  "nodes": {
+   "my_name": {
+    "who": "crew_young_engineer",
+    "line": "My name's in the log. Somebody from the day watch read it out at breakfast.",
+    "intent": "It is the best day that they have had aboard.",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "clear"
+     }
+    ],
+    "next": "tired"
+   },
+   "no_name": {
+    "who": "crew_young_engineer",
+    "line": "I'd like to run it again. What I did. In the simulator. I want to know where it went wrong.",
+    "intent": "They have hardly slept, and it isn't the hour that bothers them.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "Interact_03"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "tired_not"
+   },
+   "tired": {
+    "who": "crew_young_engineer",
+    "line": "The chief came down again last night. I hadn't called.",
+    "intent": "They don't know what to do about it.",
+    "performance": [
+     {
+      "look": "Interact_02"
+     }
+    ]
+   },
+   "tired_not": {
+    "who": "crew_young_engineer",
+    "line": "I've found it, I think. I didn't ask anybody anything. For an hour.",
+    "intent": "They have said it aloud, and it didn't hurt as much as they thought.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ]
+   }
+  }
+ }
+}

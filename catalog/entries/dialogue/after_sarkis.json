@@ -1,0 +1,128 @@
+{
+ "id": "after_sarkis",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "What happened to Wen",
+ "short": "Davit Sarkis asks a question.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_coil_technician"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_coil_technician"
+    },
+    {
+     "fact": "ruiz_hand_burned",
+     "is": true
+    },
+    {
+     "talked": "after_ruiz"
+    }
+   ]
+  },
+  "again": false,
+  "first": "slipped",
+  "nodes": {
+   "slipped": {
+    "who": "crew_coil_technician",
+    "line": "Wen says they slipped. Nobody slips there. You were with them. What happened?",
+    "intent": "He has thought of the answer himself, and hopes for another one.",
+    "performance": [
+     {
+      "when": "before",
+      "turn_to": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“They held the clamp, as you said.”",
+      "means": "Tell him what Ruiz asked you not to",
+      "does": [
+       {
+        "set": "sarkis_knows_hand",
+        "to": true
+       },
+       {
+        "trust": "crew_coil_technician",
+        "by": 5
+       },
+       {
+        "trust": "crew_young_engineer",
+        "by": -10
+       }
+      ],
+      "next": "whatever",
+      "note": "Told Sarkis how Ruiz burned their hand."
+     },
+     {
+      "text": "“You'll have to ask Wen.”",
+      "means": "Leave it where it is",
+      "next": "i_did"
+     },
+     {
+      "text": "“They slipped.”",
+      "means": "Say what Ruiz says",
+      "does": [
+       {
+        "trust": "crew_young_engineer",
+        "by": 5
+       }
+      ],
+      "next": "all_right"
+     }
+    ]
+   },
+   "whatever": {
+    "who": "crew_coil_technician",
+    "line": "I said, whatever happens.",
+    "intent": "He hears it again, word for word.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "Interact_04"
+     },
+     {
+      "voice": "quiet"
+     }
+    ]
+   },
+   "i_did": {
+    "who": "crew_coil_technician",
+    "line": "I did. That's why I'm asking you.",
+    "intent": "He has his answer.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "all_right": {
+    "who": "crew_coil_technician",
+    "line": "All right. Thank you.",
+    "intent": "He doesn't believe it, and lets it be.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

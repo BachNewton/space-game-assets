@@ -23,6 +23,41 @@
      "day",
      "evening"
     ],
+    "when": {
+     "all": [
+      {
+       "fact": "ruiz_hand_burned",
+       "is": true
+      },
+      {
+       "not": {
+        "fact": "sarkis_knows_hand",
+        "is": true
+       }
+      }
+     ]
+    },
+    "room": "Room_Medical",
+    "about": "They lie on a bed with one hand in a clear box, and look at the ceiling.",
+    "cues": [
+     {
+      "look": "up"
+     }
+    ]
+   },
+   {
+    "when": {
+     "fact": "ruiz_hand_burned",
+     "is": true
+    },
+    "room": "Room_Medical",
+    "about": "They are asleep, with one hand in a clear box."
+   },
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
     "room": "Room_Engine",
     "about": "They run the same fault in the simulator again and again, and count under their breath.",
     "cues": [

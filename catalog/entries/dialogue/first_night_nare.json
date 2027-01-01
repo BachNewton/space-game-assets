@@ -160,13 +160,13 @@
      {
       "text": "“Go back to bed. I'll take care of it.”",
       "means": "Say so, and see what comes",
-      "next": "socks"
+      "next": "will_you"
      }
     ]
    },
    "tell_them": {
     "who": "crew_technician_daughter",
-    "line": "Tell them it's higher than Tuesday.",
+    "line": "Tell them it's higher than any other night. I've drawn them all.",
     "intent": "She gives a report to an officer.",
     "performance": [
      {
@@ -190,13 +190,21 @@
      }
     ]
    },
-   "socks": {
+   "will_you": {
     "who": "crew_technician_daughter",
-    "line": "You haven't got any shoes on, either.",
-    "intent": "She sees that it isn't quite true, and lets it go.",
+    "line": "Now?",
+    "intent": "She sees that they aren't getting up.",
     "performance": [
      {
-      "look": "down"
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "when": "after",
+      "look": "away"
      }
     ]
    }

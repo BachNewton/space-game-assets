@@ -26,8 +26,16 @@
      }
     },
     {
-     "fact": "first_night_stage",
-     "is": "there"
+     "any": [
+      {
+       "fact": "first_night_stage",
+       "is": "there"
+      },
+      {
+       "fact": "first_night_stage",
+       "is": "called"
+      }
+     ]
     }
    ]
   },
@@ -54,8 +62,16 @@
        }
       },
       {
-       "fact": "first_night_stage",
-       "is": "there"
+       "any": [
+        {
+         "fact": "first_night_stage",
+         "is": "there"
+        },
+        {
+         "fact": "first_night_stage",
+         "is": "called"
+        }
+       ]
       }
      ]
     },
@@ -88,8 +104,16 @@
        }
       },
       {
-       "fact": "first_night_stage",
-       "is": "there"
+       "any": [
+        {
+         "fact": "first_night_stage",
+         "is": "there"
+        },
+        {
+         "fact": "first_night_stage",
+         "is": "called"
+        }
+       ]
       }
      ]
     },
@@ -123,8 +147,16 @@
        }
       },
       {
-       "fact": "first_night_stage",
-       "is": "there"
+       "any": [
+        {
+         "fact": "first_night_stage",
+         "is": "there"
+        },
+        {
+         "fact": "first_night_stage",
+         "is": "called"
+        }
+       ]
       }
      ]
     },

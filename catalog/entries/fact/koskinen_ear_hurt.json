@@ -1,0 +1,13 @@
+{
+ "id": "koskinen_ear_hurt",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Koskinen's left ear",
+ "short": "On the first long night she lost the hearing on her left side.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

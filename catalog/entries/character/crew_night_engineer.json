@@ -33,6 +33,25 @@
      "evening"
     ],
     "when": {
+     "fact": "koskinen_ear_hurt",
+     "is": true
+    },
+    "room": "Room_Crew_Quarters",
+    "about": "She sits across from Anton and has turned her chair, so that her good ear is toward him.",
+    "with": [
+     "crew_night_engineer_husband"
+    ],
+    "cues": [
+     {
+      "look": "crew_night_engineer_husband"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "when": {
      "any": [
       {
        "not": {
@@ -83,6 +102,14 @@
       "look": "crew_night_engineer_husband"
      }
     ]
+   },
+   {
+    "when": {
+     "fact": "koskinen_ear_hurt",
+     "is": true
+    },
+    "room": "Room_Crew_Quarters",
+    "about": "She lies awake. It is very quiet on one side."
    },
    {
     "when": {

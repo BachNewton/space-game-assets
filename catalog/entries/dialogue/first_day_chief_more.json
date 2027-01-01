@@ -40,26 +40,67 @@
   },
   "again": true,
   "first": "what",
+  "begins": [
+   {
+    "when": {
+     "fact": "silence_told_to_brandt",
+     "is": true
+    },
+    "next": "listening"
+   }
+  ],
   "nodes": {
    "what": {
     "who": "crew_chief_engineer",
-    "line": "Mind the cable. What do you need?",
+    "line": "What do you need?",
     "intent": "She has time for it, if it is short.",
     "answers": [
      {
+      "text": "“The list is filled in.”",
+      "needs": {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "none"
+       }
+      },
+      "next": "see_list"
+     },
+     {
       "text": "“Could two people share the nights?”",
+      "needs": {
+       "fact": "night_watch_leader",
+       "is": "none"
+      },
       "next": "share"
      },
      {
       "text": "“Would you take them yourself?”",
+      "needs": {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "brandt"
+       }
+      },
       "next": "herself"
      },
      {
       "text": "“Why not Wen Ruiz?”",
+      "needs": {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "ruiz"
+       }
+      },
       "next": "wen"
      },
      {
-      "text": "“Could she be run in by day?”",
+      "text": "“Could it be run in by day?”",
+      "needs": {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "by_day"
+       }
+      },
       "next": "by_day"
      },
      {
@@ -106,6 +147,30 @@
       ],
       "next": "daughter",
       "note": "Told Brandt about Sarkis's daughter."
+     },
+     {
+      "text": "“Nare hears the coil before it trips. Four nights of six.”",
+      "needs": {
+       "all": [
+        {
+         "fact": "kettle_found",
+         "is": true
+        },
+        {
+         "any": [
+          {
+           "fact": "sarkis_secret",
+           "is": "told_by_himself"
+          },
+          {
+           "fact": "sarkis_secret",
+           "is": "told_by_player"
+          }
+         ]
+        }
+       ]
+      },
+      "next": "hears"
      },
      {
       "text": "“There's a day missing in your log.”",
@@ -157,31 +222,155 @@
       "next": "silence"
      },
      {
-      "text": "“Nothing. I wanted to see how you are.”",
-      "next": "fine"
+      "text": "“Nothing. I'll let you work.”"
      }
     ]
+   },
+   "listening": {
+    "who": "crew_chief_engineer",
+    "line": "I'm listening.",
+    "intent": "She puts the tool down first. It is new, and she does it on purpose.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers_of": "what"
+   },
+   "see_list": {
+    "who": "crew_chief_engineer",
+    "line": "Let me see.",
+    "intent": "She wants it to be Sarkis.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "night_watch_leader",
+       "is": "sarkis"
+      },
+      "next": "list_sarkis"
+     },
+     {
+      "when": {
+       "fact": "night_watch_leader",
+       "is": "brandt"
+      },
+      "next": "list_brandt"
+     },
+     {
+      "when": {
+       "fact": "night_watch_leader",
+       "is": "koskinen"
+      },
+      "next": "list_koskinen"
+     },
+     {
+      "when": {
+       "fact": "night_watch_leader",
+       "is": "ruiz"
+      },
+      "next": "list_ruiz"
+     },
+     {
+      "when": {
+       "fact": "night_watch_leader",
+       "is": "shared"
+      },
+      "next": "list_shared"
+     }
+    ],
+    "next": "list_by_day"
+   },
+   "list_sarkis": {
+    "who": "crew_chief_engineer",
+    "line": "Davit. Good. Then I can sleep.",
+    "intent": "It is the first time that she says it aloud.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers_of": "what"
+   },
+   "list_brandt": {
+    "who": "crew_chief_engineer",
+    "line": "Me, then. All right.",
+    "intent": "She is glad, and already counts what she won't get done by day.",
+    "answers_of": "what"
+   },
+   "list_koskinen": {
+    "who": "crew_chief_engineer",
+    "line": "Ilse again. Did you ask her? She never says no, you know.",
+    "intent": "She has put Ilse down herself, more than once.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers_of": "what"
+   },
+   "list_ruiz": {
+    "who": "crew_chief_engineer",
+    "line": "Wen. I'd have waited a year. But it's your list.",
+    "intent": "She doesn't agree, and will stand by it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "Interact_03"
+     }
+    ],
+    "answers_of": "what"
+   },
+   "list_shared": {
+    "who": "crew_chief_engineer",
+    "line": "Four names. Then nobody will know what it sounded like the night before. All right.",
+    "intent": "She has said it once, and doesn't say it louder.",
+    "answers_of": "what"
+   },
+   "list_by_day": {
+    "who": "crew_chief_engineer",
+    "line": "By day. Then somebody has to go and tell Joon.",
+    "intent": "She thinks of the one whom it will cost the most.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers_of": "what"
    },
    "share": {
     "who": "crew_chief_engineer",
-    "line": "You can. But she changes her tone from night to night, and whoever heard it yesterday hears it today. Two people means that nobody knows it.",
+    "line": "You can. But it changes its tone from night to night, and only somebody who heard it yesterday notices. With two people, nobody does.",
     "intent": "She isn't defending a habit. She has tried it with the last coil.",
     "performance": [
      {
-      "on": "she changes",
-      "mark": "she_changes",
+      "on": "it changes",
+      "mark": "it_changes",
       "look": "Interact_04"
      },
      {
-      "on": "Two people",
-      "mark": "two_people",
+      "on": "With two",
+      "mark": "with_two",
       "look": "player"
      }
-    ]
+    ],
+    "answers_of": "what"
    },
    "herself": {
     "who": "crew_chief_engineer",
-    "line": "Yes. My boots are here anyway.",
+    "line": "Yes. I'm here anyway.",
     "intent": "The yes comes before the question is over. She is glad to be asked, and that is the trouble.",
     "performance": [
      {
@@ -209,7 +398,7 @@
    },
    "note": {
     "who": "crew_chief_engineer",
-    "line": "She kept that? I meant it, too. Ask me again in the morning and I'll say yes.",
+    "line": "She kept that? I meant it. And if you ask me again, I'll say yes again.",
     "intent": "Caught, and a little relieved.",
     "performance": [
      {
@@ -217,23 +406,18 @@
       "look": "away"
      },
      {
-      "on": "Ask me",
-      "mark": "ask_me",
-      "face": "amused"
+      "on": "And if",
+      "mark": "and_if",
+      "look": "player"
      }
-    ]
+    ],
+    "answers_of": "what"
    },
    "day": {
     "who": "crew_chief_engineer",
-    "line": "Ilse, or Davit. And neither of them has ever said no to the harbor. By Friday they'd have given my spare parts away, and apologized for the wrapping.",
+    "line": "Ilse, or Davit. Neither of them can say no to anybody. By Friday I won't have a spare part left.",
     "intent": "She sees it quite clearly, and would say yes all the same.",
-    "performance": [
-     {
-      "on": "apologized",
-      "mark": "apologized",
-      "face": "amused"
-     }
-    ]
+    "answers_of": "what"
    },
    "wen": {
     "who": "crew_chief_engineer",
@@ -245,23 +429,25 @@
       "mark": "wen_s",
       "look": "Interact_03"
      }
-    ]
+    ],
+    "answers_of": "what"
    },
    "by_day": {
     "who": "crew_chief_engineer",
-    "line": "We could. Three weeks of cold showers, for three hundred people. And Joon's measurement is gone, two years of it. You'd have to tell Joon.",
+    "line": "We could. Three weeks of cold water for everybody. And it ruins Joon's measurement. He's been at it for two years.",
     "intent": "She would sleep at night, and doesn't mention it.",
     "performance": [
      {
-      "on": "You'd",
-      "mark": "you_d",
+      "on": "He's been",
+      "mark": "he_s_been",
       "look": "player"
      }
-    ]
+    ],
+    "answers_of": "what"
    },
    "reason": {
     "who": "crew_chief_engineer",
-    "line": "Is he ill? No, don't tell me. I'll stop asking. I won't stop wondering, mind.",
+    "line": "Is he ill? No, don't tell me. I'll stop asking.",
     "intent": "She wants to help, and is hurt that somebody thinks she couldn't be told.",
     "performance": [
      {
@@ -272,8 +458,8 @@
       "face": "worried"
      },
      {
-      "on": "I won't",
-      "mark": "i_won_t",
+      "on": "I'll stop",
+      "mark": "i_ll_stop",
       "look": "down"
      }
     ],
@@ -303,7 +489,7 @@
    },
    "solve": {
     "who": "crew_chief_engineer",
-    "line": "There's a cabin beside the school. Other hours, that's two minutes' work. I'll go and see him now. Why didn't he just",
+    "line": "There's a cabin beside the school. He can have other hours. I'll go and see him now. Why didn't he just",
     "intent": "Her hands have begun to solve it. Then the question reaches her.",
     "performance": [
      {
@@ -321,6 +507,40 @@
       "look": "away"
      }
     ]
+   },
+   "hears": {
+    "who": "crew_chief_engineer",
+    "line": "Nobody hears it before it trips. I don't. How old is she?",
+    "intent": "She believes it at once, and doesn't like what it means.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "How old",
+      "mark": "how_old",
+      "look": "player"
+     }
+    ],
+    "next": "eight"
+   },
+   "eight": {
+    "who": "crew_chief_engineer",
+    "line": "No. I won't have a child stand watch for me. But if she says something, I want to know it.",
+    "intent": "Both halves are true, and they don't fit together.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "But if",
+      "mark": "but_if",
+      "look": "player"
+     }
+    ],
+    "answers_of": "what"
    },
    "missing": {
     "who": "crew_chief_engineer",
@@ -366,7 +586,7 @@
    },
    "a_yes": {
     "who": "crew_chief_engineer",
-    "line": "That's a yes. All right. I've got a pump to see to.",
+    "line": "That's a yes. All right.",
     "intent": "She is grateful that nobody made her hear it.",
     "performance": [
      {
@@ -384,7 +604,7 @@
    },
    "thanks": {
     "who": "crew_chief_engineer",
-    "line": "Hm. Thank you. Well. Don't look at me like that, I've got a pump to see to.",
+    "line": "Thank you. I've got a pump to see to.",
     "intent": "She wants to be alone with it.",
     "performance": [
      {
@@ -404,6 +624,38 @@
     "performance": [
      {
       "face": "attentive"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "missed_trip",
+       "is": "told_by_ruiz"
+      },
+      "next": "who_else"
+     }
+    ],
+    "next": "who_then"
+   },
+   "who_else": {
+    "who": "crew_chief_engineer",
+    "line": "Wen told me. Who else is there?",
+    "intent": "She hopes that it was only that one day.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "next": "who_then"
+   },
+   "who_then": {
+    "who": "crew_chief_engineer",
+    "line": "Is it Ilse?",
+    "intent": "She will go to them one after another, if nobody stops her.",
+    "performance": [
+     {
+      "look": "player"
      }
     ],
     "answers": [
@@ -471,18 +723,6 @@
       "on": "They all",
       "mark": "they_all",
       "gesture": "Idle"
-     }
-    ]
-   },
-   "fine": {
-    "who": "crew_chief_engineer",
-    "line": "Busy. That was nice of you. Don't tell anyone.",
-    "intent": "She is touched, and has no time for it.",
-    "performance": [
-     {
-      "on": "That was",
-      "mark": "that_was",
-      "face": "glad"
      }
     ]
    }

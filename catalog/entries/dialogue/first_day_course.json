@@ -34,7 +34,7 @@
   "nodes": {
    "harbor": {
     "who": "crew_captain",
-    "line": "There. By noon it'll fit under your thumb. And now the other half of your work.",
+    "line": "There goes the harbor. And now the other half of your work.",
     "intent": "He gives them a moment with the view before the work.",
     "performance": [
      {
@@ -73,18 +73,18 @@
    },
    "where_to": {
     "who": "crew_captain",
-    "line": "Where she goes is yours to plan. Six people are waiting for their relief. Beyond that, we're out here to look around. I'd like to see something that nobody has a word for.",
+    "line": "Where this ship goes is yours to plan. Six people are waiting for us. Beyond that, we're out here to explore, and I don't mind in what order.",
     "intent": "It is the part of his work that he likes best, and he gives it away.",
     "performance": [
      {
-      "on": "I'd like",
-      "mark": "i_d_like",
+      "on": "we're out",
+      "mark": "we_re_out",
       "face": "glad"
      }
     ],
     "answers": [
      {
-      "text": "“In what order?”",
+      "text": "“Should the six come first?”",
       "next": "yours"
      },
      {
@@ -95,11 +95,12 @@
    },
    "yours": {
     "who": "crew_captain",
-    "line": "That's what planning is.",
-    "intent": "He won't be drawn into it.",
+    "line": "I promised them soon. I didn't promise them next.",
+    "intent": "He has weighed that word, and lets them see it.",
     "performance": [
      {
-      "face": "amused"
+      "when": "before",
+      "pause": "breath"
      }
     ],
     "next": "full_power"
@@ -117,15 +118,15 @@
    },
    "full_power": {
     "who": "crew_captain",
-    "line": "One thing. On our first long night the coil gets full power. Once she runs, we don't stop before morning, and you may be woken. So choose your night.",
+    "line": "One thing. On our first flight through the night the coil gets full power. Once it runs, we don't stop before morning, and you may be woken. So choose your night.",
     "intent": "He tells them what they let themselves in for. Then he leaves it to them.",
     "performance": [
      {
       "voice": "plain"
      },
      {
-      "on": "Once she runs",
-      "mark": "once_she_runs",
+      "on": "Once it runs",
+      "mark": "once_it_runs",
       "gesture": "Idle"
      }
     ],

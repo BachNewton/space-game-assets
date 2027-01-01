@@ -96,16 +96,11 @@
   "nodes": {
    "fine": {
     "who": "crew_coil_technician",
-    "line": "Engine room, Sarkis. I've turned her down a little. She was thinking about it. That's all. It's very quiet up here.",
+    "line": "Engine room, Sarkis. It's all right. It was going to trip, and I've turned it down a little. We'll be slower tonight. I'm sorry to wake you.",
     "intent": "He calls because he is happy, and has no other reason to give.",
     "performance": [
      {
       "voice": "warm"
-     },
-     {
-      "on": "That's all",
-      "mark": "that_s_all",
-      "pause": "breath"
      }
     ],
     "does": [
@@ -138,6 +133,26 @@
        }
       ],
       "next": "page_three"
+     },
+     {
+      "text": "“I'll come down.”",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       }
+      ],
+      "next": "come"
+     }
+    ]
+   },
+   "come": {
+    "who": "crew_coil_technician",
+    "line": "You don't have to. But yes. Yes, come.",
+    "intent": "He would like somebody to see it.",
+    "performance": [
+     {
+      "voice": "warm"
      }
     ]
    },
@@ -163,7 +178,7 @@
    },
    "gone": {
     "who": "crew_coil_technician",
-    "line": "Engine room. The coil wants to trip, and I can hold her if I stay. But the night room has called. Nare's gone again.",
+    "line": "Engine room. It's going to trip, and I can hold it if I stay. But the night room has called. Nare's gone. My daughter. She's gone again.",
     "intent": "He has one pair of hands, and has to say it aloud to find out where they belong.",
     "performance": [
      {
@@ -191,44 +206,63 @@
       },
       "does": [
        {
+        "set": "nare_that_night",
+        "to": "with_player"
+       },
+       {
         "set": "first_night_over",
         "to": true
        }
       ],
-      "next": "cold"
+      "next": "cold",
+      "note": "Kept Nare with me until morning."
      },
      {
       "text": "“Stay with the coil. I'll find her.”",
       "means": "Go and look for her yourself",
       "does": [
        {
+        "set": "nare_that_night",
+        "to": "found_by_player"
+       },
+       {
         "start": "first_night_long_walk"
        }
       ],
-      "next": "find"
+      "next": "find",
+      "note": "Went to look for Nare, so that Sarkis could stay at the coil."
      },
      {
-      "text": "“Go and find her. I'll sit at the coil.”",
-      "means": "Let him go, and take his place",
+      "text": "“Go and find her. I'll take the coil.”",
+      "means": "Let him go, and take his place with Ruiz",
       "does": [
        {
         "set": "first_night_stage",
         "to": "there"
        },
        {
-        "set": "first_night_drive",
-        "to": "hours"
+        "set": "nare_that_night",
+        "to": "found_by_father"
+       },
+       {
+        "set": "ruiz_hand_burned",
+        "to": true
        },
        {
         "start": "first_night_without_sarkis"
        }
       ],
-      "next": "third"
+      "next": "third",
+      "note": "Let Sarkis go and look for Nare. Wen and I took the coil."
      },
      {
       "text": "“Stay there. I'll send somebody to look for her.”",
       "means": "Lie down again, and hear about it in the morning",
       "does": [
+       {
+        "set": "nare_that_night",
+        "to": "waited"
+       },
        {
         "set": "first_night_over",
         "to": true
@@ -238,13 +272,14 @@
         "by": -5
        }
       ],
-      "next": "somebody"
+      "next": "somebody",
+      "note": "Told Sarkis to stay, and that I'd send somebody to look for Nare."
      }
     ]
    },
    "cold": {
     "who": "crew_coil_technician",
-    "line": "Is she cold? She forgets her blanket. No. Thank you. I'll... Thank you.",
+    "line": "Is she cold? She forgets her blanket. No. Thank you. I'm sorry. Thank you.",
     "intent": "He can't hold two things any more.",
     "performance": [
      {
@@ -259,7 +294,7 @@
    },
    "find": {
     "who": "crew_coil_technician",
-    "line": "She'll be on the long walk. She'll be at the second window.",
+    "line": "The long walk. She'll be on the long walk, by the windows.",
     "intent": "He knows, and can't go.",
     "performance": [
      {
@@ -269,7 +304,7 @@
    },
    "third": {
     "who": "crew_coil_technician",
-    "line": "Hold the third one down. Whatever happens, the third one. I'm gone.",
+    "line": "Wen's here. Tell them to hold the third clamp down. Whatever happens, hold it down. I'm going.",
     "intent": "He is already running.",
     "performance": [
      {

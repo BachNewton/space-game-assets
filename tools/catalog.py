@@ -528,6 +528,21 @@ def related(e, entries, here):
     return out
 
 
+NEW_GAME = {"place": "human_ship", "room": "Room_Transporter", "marker": "Entry_01", "hour": 16}                               # where a new game begins
+PLAN_KIND = {"engine_room": "engine", "medical_bay": "medical"}                                                                # rooms that a floor plan calls something else
+
+
+def rooms_of(e, entries):
+    """Ids in the floor plan of its ship or station that this room's model fills."""
+    place = entries.get(e["values"]["place"], {})
+    path = next((p for p in (f"floor-plans/{e['model'].split('/')[0]}.json",) if place.get("kind") == "starship" and os.path.exists(os.path.join(ROOT, p))), None)
+    if not path:
+        return []
+    what = lambda x: PLAN_KIND.get(x["values"]["room"], x["values"]["room"])
+    here = [r["id"] for r in read_json(os.path.join(ROOT, path))["rooms"] if r["kind"] == what(e)]
+    same = sorted((x["id"] for x in entries.values() if x["kind"] == "room" and x["values"]["place"] == e["values"]["place"] and what(x) == what(e)))
+    return here[same.index(e["id"])::len(same)]
+
 def picture(e, entries):
     if e.get("picture"):
         return e["picture"]
@@ -620,6 +635,11 @@ def build(entries, B, models, before):
                     v["layout_rooms"] = [r["id"] for r in read_json(os.path.join(ROOT, files["layout"]))["rooms"]]
                 except (OSError, ValueError, KeyError):
                     notes.append(f"{i}: {files['layout']} can't be read yet")
+        if kind == "room" and (here := rooms_of(e, entries)):
+            v = {**v, "layout_rooms": here}
+        if kind == "station" and got:
+            docks = sorted({m[:-5] for m in got.get("markers", {}) if re.fullmatch(r"Dock_\d+_Rest", m)})
+            v["docks"] = {d: "starship" if n < v.get("berths", 0) else "shuttlecraft" for n, d in enumerate(docks)}
         if kind == "system" and i in stars:
             s, at = stars[i], places.get(e["data"].split("/")[0], {})
             v.update(star={k: s["star"].get(k) for k in ("name", "class", "temperature_k", "mass_kg", "radius_km", "luminosity_sun", "lifetime_gyr")}, position_ly=at.get("xyz"), reach_ly=at.get("reach_ly"),
@@ -904,7 +924,7 @@ def main(args):
         wrote = "catalog.json was NOT written. "
     elif "--check" not in args and built is not None:
         models.save()
-        head = {"about": "Built by tools/catalog.py from catalog/entries. Don't edit it. Meters, seconds, kilograms, degrees Celsius; positions in the model's glTF axes (Y up).", "version": past["version"],
+        head = {"about": "Built by tools/catalog.py from catalog/entries. Don't edit it. Meters, seconds, kilograms, degrees Celsius; positions in the model's glTF axes (Y up).", "version": past["version"], "new_game": NEW_GAME,
                 "counts": dict(sorted(counts.items())), "retired": past["retired"], "marker_directions": MARKERS, "noted_deeds": noted_deeds, "performance": played}
         text = json.dumps(head, ensure_ascii=False)[:-1] + ', "entries": {\n' + ",\n".join(f"{json.dumps(i)}: {json.dumps(built[i], ensure_ascii=False, separators=(',', ':'))}" for i in sorted(built)) + "\n}}\n"
         write_json(os.path.join(HOME, "text", "en.json"), json.dumps({"about": "Every line of the story. Built by tools/catalog.py, so don't edit. A translation is a copy with the same ids: text/de.json", "lines": story_check.lines(built)}, indent=1, ensure_ascii=False) + "\n")

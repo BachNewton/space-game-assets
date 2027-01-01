@@ -48,26 +48,23 @@
     ],
     "answers": [
      {
-      "text": "“She was promised the mornings.”",
+      "text": "“Will that ever change?”",
       "next": "wall"
      },
      {
-      "text": "“What do you do with the other evenings?”",
+      "text": "“And the other evenings?”",
       "next": "evenings"
      }
     ]
    },
    "wall": {
     "who": "crew_night_engineer_husband",
-    "line": "In writing! I've hung it on the wall. It looks very well there.",
+    "line": "She was promised the mornings. In writing. I've hung it on the wall.",
     "intent": "He isn't bitter. He is a teacher, and can wait.",
     "performance": [
      {
-      "face": "amused"
-     },
-     {
-      "on": "It looks",
-      "mark": "it_looks",
+      "on": "I've hung",
+      "mark": "i_ve_hung",
       "look": "away"
      }
     ],
@@ -92,7 +89,7 @@
    },
    "girl": {
     "who": "crew_night_engineer_husband",
-    "line": "There's a little one who listens to walls. She listened to mine yesterday. I knocked. She knocked back.",
+    "line": "There's a little one on the main street who listens to walls. She listened to mine yesterday. I knocked. She knocked back.",
     "intent": "He noticed her before anybody told him anything.",
     "performance": [
      {
@@ -117,14 +114,14 @@
       "next": "offer"
      },
      {
-      "text": "“What did you knock?”",
-      "next": "knock"
+      "text": "“Do you miss it? The school?”",
+      "next": "school"
      }
     ]
    },
    "offer": {
     "who": "crew_night_engineer_husband",
-    "line": "Thirty years of small children. I could sit with her. I'm alone at night anyway. Unless you give me my wife back.",
+    "line": "I could sit with her. Thirty years of small children. I'm alone at night anyway, unless you give me my wife back.",
     "intent": "He offers it lightly, and both halves are true.",
     "performance": [
      {
@@ -135,7 +132,7 @@
       "look": "player"
      },
      {
-      "on": "Unless",
+      "on": "unless",
       "mark": "unless",
       "look": "down"
      }
@@ -145,27 +142,19 @@
       "set": "anton_offered",
       "to": true
      }
-    ],
-    "next": "eat"
+    ]
    },
-   "knock": {
+   "school": {
     "who": "crew_night_engineer_husband",
-    "line": "Shave and a haircut. She didn't know the end. Somebody should teach her the end.",
-    "intent": "He would like it to be him.",
+    "line": "Every morning at eight.",
+    "intent": "It is the shortest thing that he says all evening.",
     "performance": [
      {
-      "face": "amused"
-     }
-    ],
-    "next": "eat"
-   },
-   "eat": {
-    "who": "crew_night_engineer_husband",
-    "line": "Now eat. It's better than it looks. It would have to be.",
-    "intent": "He has said enough about himself.",
-    "performance": [
+      "when": "before",
+      "pause": "breath"
+     },
      {
-      "look": "player"
+      "look": "away"
      }
     ]
    }

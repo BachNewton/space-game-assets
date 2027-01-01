@@ -8,6 +8,7 @@
  "draft": true,
  "notes": [
   "Everything in it follows from the first day: who leads, who was asked, who has learned to call, whether a girl was told to listen or that there is nothing.",
+  "Every arrangement has its price, and each price has a face. Two people are hurt in some versions: Koskinen if she has the watch alone, and Ruiz if the father is allowed to go and look for his child. Neither is a punishment: both come from decisions that one can stand by.",
   "It comes after the first night that the ship travels at full power, whether that is at once or after weeks. Nobody presses for it."
  ],
  "values": {
@@ -52,6 +53,37 @@
     "branches": [
      {
       "when": {
+       "all": [
+        {
+         "any": [
+          {
+           "fact": "night_watch_leader",
+           "is": "koskinen"
+          },
+          {
+           "fact": "night_watch_leader",
+           "is": "none"
+          }
+         ]
+        },
+        {
+         "not": {
+          "fact": "night_watch_call_rule",
+          "is": true
+         }
+        },
+        {
+         "not": {
+          "fact": "first_night_warned",
+          "is": true
+         }
+        }
+       ]
+      },
+      "next": "her_ear"
+     },
+     {
+      "when": {
        "fact": "first_night_drive",
        "is": "day"
       },
@@ -66,6 +98,21 @@
      }
     ],
     "ends": "kept_moving"
+   },
+   {
+    "id": "her_ear",
+    "goal": "Ilse is in the medical bay.",
+    "on_start": [
+     {
+      "set": "koskinen_ear_hurt",
+      "to": true
+     }
+    ],
+    "done_when": {
+     "fact": "koskinen_ear_hurt",
+     "is": true
+    },
+    "ends": "lost_hours"
    }
   ],
   "endings": [
@@ -79,7 +126,7 @@
    },
    {
     "id": "lost_a_day",
-    "text": "The drive was out until the next evening. We drifted, and had a very good view."
+    "text": "Morning, and the drive still isn't running. They think by evening."
    }
   ]
  }

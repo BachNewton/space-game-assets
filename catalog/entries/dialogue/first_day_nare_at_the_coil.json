@@ -45,7 +45,7 @@
    },
    "off": {
     "who": "crew_coil_technician",
-    "line": "She's nearly off now. She's only... Nare, there isn't",
+    "line": "It's nearly off now. I only turn it down here, and then... Nare? What is it?",
     "intent": "He turns a setting a hair further, out of habit, and sees her face.",
     "performance": [
      {
@@ -99,7 +99,7 @@
    },
    "i_know": {
     "who": "crew_coil_technician",
-    "line": "You did. You told me every night.",
+    "line": "You did. You told me every night. I'm sorry.",
     "intent": "The only thing that he can give her for nine days.",
     "performance": [
      {
@@ -138,7 +138,7 @@
       "note": "Asked Nare to tell me when the kettle sounds wrong."
      },
      {
-      "text": "“You can sleep now, Nare. It's our kettle.”",
+      "text": "“You can sleep now, Nare. We'll look after it.”",
       "means": "Take it off her hands",
       "does": [
        {

@@ -26,6 +26,7 @@ it holds a personal folder's name. Only free things are used: standard runners, 
 import glob
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -82,6 +83,11 @@ def clean(name, data):
     return data
 
 
+MINUTES = {"lighter": 120}                                            # after which a job is stopped because it must be hanging, by the name of its batch. No measure of anything
+OTHERS = 45                                                            # the same for every other kind
+HUNG = 124                                                             # see farm_run.py
+
+
 def place(path):
     """Where a file goes in the bundle: what lies in the repo keeps its place there."""
     r = os.path.relpath(os.path.abspath(path), ROOT).replace("\\", "/")
@@ -96,7 +102,7 @@ def read(x):
     return x if isinstance(x, bytes) else open(x, "rb").read()
 
 
-def pack(batch, jobs, folder):
+def pack(batch, jobs, folder, minutes):
     """Writes the bundles, each with about the same work. Returns how many."""
     size = lambda x: len(x) if isinstance(x, bytes) else os.path.getsize(x)
     cost = [j.get("cost") or sum(map(size, j.get("files", {}).values())) + 1 for j in jobs]
@@ -114,7 +120,7 @@ def pack(batch, jobs, folder):
                 if name.startswith(("/", "..")) or ":" in name or "\\" in name:
                     raise SystemExit(f"FARM: {name} must be a path inside the bundle, with forward slashes")
                 files[name] = x
-        work = [dict(number=i, script=jobs[i]["script"], args=[str(a) for a in jobs[i].get("args", [])], blender=bool(jobs[i].get("blender")), out=list(jobs[i]["out"]), below=list(jobs[i].get("below", {}))) for i in mine]
+        work = [dict(number=i, minutes=minutes, script=jobs[i]["script"], args=[str(a) for a in jobs[i].get("args", [])], blender=bool(jobs[i].get("blender")), out=list(jobs[i]["out"]), below=list(jobs[i].get("below", {}))) for i in mine]
         files["batch.json"] = json.dumps(work).encode()
         files["requirements.txt"] = "".join(f"{p}=={version(p)}\n" for p in NEED).encode()
         to = os.path.join(folder, f"{batch}.in.{k}.zip")
@@ -123,11 +129,25 @@ def pack(batch, jobs, folder):
                 z.writestr(name, clean(name, read(x)))
         if os.path.getsize(to) > LARGEST:
             raise SystemExit(f"FARM: a part has {os.path.getsize(to) / 1e9:.1f} GB, and GitHub takes 2 at most. Send fewer jobs at once.")
-    return n
+    return n, max(map(len, parts))
 
 
-def runs():
-    return json.loads(gh("run", "list", "--repo", REPO, "--workflow", FLOW, "--limit", "100", "--json", "displayTitle,status"))
+def runs(ok=False):
+    """Our batches on GitHub, the newest first. ok: [] when GitHub doesn't answer."""
+    return json.loads(gh("run", "list", "--repo", REPO, "--workflow", FLOW, "--limit", "100", "--json", "databaseId,displayTitle,status", ok=ok) or "[]")
+
+
+def line(all_, batch):
+    """What holds the computers while this batch waits, in words."""
+    short = lambda r: r["displayTitle"].removeprefix("Build ")          # noqa: E731
+    busy = []
+    for r in all_:
+        if r["status"] == "in_progress" and short(r) != batch:
+            jobs = json.loads(gh("run", "view", str(r["databaseId"]), "--repo", REPO, "--json", "jobs", ok=True) or '{"jobs": []}')["jobs"]
+            busy.append(f"{short(r)} ({sum(j['status'] == 'in_progress' for j in jobs)} computers, {sum(j['status'] == 'completed' for j in jobs)} of {len(jobs)} parts done)")
+    queue = [short(r) for r in all_ if r["status"] not in ("completed", "in_progress")][::-1]
+    before = queue.index(batch) if batch in queue else len(queue)
+    return f"FARM {batch} waits. Running: {', '.join(busy) or 'nothing'}. Before it in the line: {', '.join(queue[:before]) or 'nothing'}"
 
 
 def send(name, jobs, long=False):
@@ -141,17 +161,24 @@ def send(name, jobs, long=False):
         except FileExistsError:                                        # another batch began in this second
             time.sleep(1)
     ready()
-    n = pack(batch, jobs, folder)
+    limit = MINUTES.get(name, OTHERS)
+    n, most = pack(batch, jobs, folder, limit)
     ins = [os.path.join(folder, f"{batch}.in.{k}.zip") for k in range(n)]
     note = dict(parts=n, below={str(i): {k: os.path.abspath(v) for k, v in j.get("below", {}).items()} for i, j in enumerate(jobs)}, out={str(i): {k: os.path.abspath(v) for k, v in j["out"].items()} for i, j in enumerate(jobs)}, fine={str(i): j.get("fine", [0]) for i, j in enumerate(jobs)},
                 was={os.path.abspath(v): digest(v) for j in jobs for k, v in j.get("files", {}).items() if k in j["out"] and not isinstance(v, bytes)}, sent=sum(map(os.path.getsize, ins)))
     json.dump(note, open(os.path.join(folder, "batch.json"), "w"), indent=1)
     gh("release", "upload", DRAFT, *ins, "--repo", REPO, "--clobber")
-    while long and any(r["status"] != "completed" and r["displayTitle"].startswith("Build long-") for r in runs()):
+    told = False
+    while long and (ahead := [r["displayTitle"][6:] for r in runs() if r["status"] != "completed" and r["displayTitle"].startswith("Build long-")]):
+        if not told:
+            print(f"FARM {batch} waits until the long batch before it is done: {', '.join(ahead)}", flush=True)
+            told = True
         time.sleep(LOOK)
     start = ["workflow", "run", FLOW, "--repo", REPO, "--ref", "main", "-f", f"batch={batch}", "-f", f"parts={json.dumps(list(range(n)))}"]
-    if gh(*start, "-f", f"at_once={LONG if long else SHORT}", ok=True) is None:
-        gh(*start)
+    more = ["-f", f"minutes={min(350, limit * math.ceil(most / 4) + 20)}"]
+    slots = ["-f", f"at_once={LONG if long else SHORT}"]
+    if gh(*start, *slots, *more, ok=True) is None:
+        gh(*start, *slots)
     print(f"FARM {batch}: {len(jobs)} jobs in {n} parts, {note['sent'] / 1e6:.1f} MB sent", flush=True)
     return batch
 
@@ -160,14 +187,19 @@ def fetch(batch, check=None, said=None):
     """Waits for a batch, checks its results and puts them in place. {number of the job: what went wrong}. check(number, {path there: file}) may return what is wrong with a job's files."""
     folder = os.path.join(KEEP, batch)
     note = json.load(open(os.path.join(folder, "batch.json")))
-    missed = 0
-    while True:
-        run = next((r for r in runs() if r["displayTitle"] == f"Build {batch}"), None)
-        missed += run is None
+    missed, seen = 0, None
+    while True:                                                        # as long as it stands in the line, however long the line is
+        all_ = runs(ok=True)
+        run = next((r for r in all_ if r["displayTitle"] == f"Build {batch}"), None)
+        missed = 0 if run or not all_ else missed + 1
         if run and run["status"] == "completed":
             break
-        if missed > 5:
-            raise SystemExit(f"FARM: {batch} never started. Its files are still in the draft release.")
+        if missed > 20:
+            raise SystemExit(f"FARM: GitHub knows no run for {batch}. Its files are still in the draft release.")
+        now = run and run["status"] != "in_progress" and sorted(r["displayTitle"] for r in all_ if r["status"] == "in_progress")
+        if now and now != seen:
+            print(line(all_, batch), flush=True)
+            seen = now
         time.sleep(LOOK)
     have, bad, got = ready(), {}, {}
     for k in range(note["parts"]):
@@ -187,6 +219,9 @@ def fetch(batch, check=None, said=None):
                     base = max((b for b in note.get("below", {}).get(i, {}) if path.startswith(b + "/")), key=len, default=None)
                     if path not in note["out"][i] and base:
                         note["out"][i][path] = os.path.join(note["below"][i][base], path[len(base) + 1:])
+                if r["code"] == HUNG:
+                    bad[int(i)] = f"stopped, because it took longer than a job of its kind ever should. See downloads/farm/{batch}/{i}.txt"
+                    continue
                 if r["code"] not in note["fine"][i] or set(r["files"]) != set(note["out"][i]):
                     bad[int(i)] = f"ended with {r['code']}, {len(r['files'])} of {len(note['out'][i])} files. See downloads/farm/{batch}/{i}.txt"
                     continue
@@ -271,7 +306,16 @@ def command(script, args, blender=True, also=(), each=False):
 
 if __name__ == "__main__":
     if "--fetch" in sys.argv:
-        wrong = fetch(sys.argv[sys.argv.index("--fetch") + 1])
+        batch = sys.argv[sys.argv.index("--fetch") + 1]
+        wrong = fetch(batch)
+        for i, out in json.load(open(os.path.join(KEEP, batch, "batch.json")))["out"].items():       # lighter versions: what was found goes into the one report
+            f = out.get("downloads/lod/report.json")
+            if f and int(i) not in wrong and os.path.exists(f):
+                import lod
+                new = json.load(open(f, encoding="utf-8"))
+                lod.add_to_report(None, new)
+                for name, x in new.items():
+                    print("FAIL" if x["fails"] else "OK  ", name, "; ".join(x["fails"]))
         for i, what in wrong.items():
             print("FAIL", i, what)
         sys.exit(1 if wrong else 0)

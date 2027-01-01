@@ -39,6 +39,27 @@
   "begins": [
    {
     "when": {
+     "fact": "missed_trip",
+     "is": "told_by_ruiz"
+    },
+    "next": "since"
+   },
+   {
+    "when": {
+     "fact": "ruiz_calls_early",
+     "is": true
+    },
+    "next": "practicing"
+   },
+   {
+    "when": {
+     "fact": "ruiz_shown",
+     "is": true
+    },
+    "next": "eight"
+   },
+   {
+    "when": {
      "talked": "first_day_young_engineer"
     },
     "next": "see_it"
@@ -61,10 +82,60 @@
     ],
     "next": "see_it"
    },
+   "since": {
+    "who": "crew_young_engineer",
+    "line": "She hasn't said anything more about it. The chief. I keep waiting.",
+    "intent": "They expected trouble, and quiet is harder.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "Interact_02"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers_of": "see_it"
+   },
+   "practicing": {
+    "who": "crew_young_engineer",
+    "line": "I'm doing it your way now. Call first. It feels wrong.",
+    "intent": "They have run it six times since.",
+    "performance": [
+     {
+      "when": "before",
+      "use": "Interact_03"
+     },
+     {
+      "on": "It feels",
+      "mark": "it_feels",
+      "look": "player"
+     }
+    ],
+    "answers_of": "see_it"
+   },
+   "eight": {
+    "who": "crew_young_engineer",
+    "line": "I've got it down to eight minutes!",
+    "intent": "They have run it again and again since.",
+    "performance": [
+     {
+      "when": "before",
+      "use": "Interact_03"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "face": "glad"
+     }
+    ],
+    "answers_of": "see_it"
+   },
    "see_it": {
     "who": "crew_young_engineer",
-    "line": "Do you want to see?",
-    "intent": "They have left the simulator running.",
+    "line": "I can show you, if you like. In the simulator.",
+    "intent": "They have left it running.",
     "performance": [
      {
       "look": "player"
@@ -75,10 +146,20 @@
       "text": "“Show me.”",
       "means": "An hour in the simulator",
       "needs": {
-       "not": {
-        "fact": "first_day_hours",
-        "at_least": 8
-       }
+       "all": [
+        {
+         "not": {
+          "fact": "first_day_hours",
+          "at_least": 8
+         }
+        },
+        {
+         "not": {
+          "fact": "ruiz_shown",
+          "is": true
+         }
+        }
+       ]
       },
       "does": [
        {
@@ -88,16 +169,43 @@
        {
         "add": "first_day_hours",
         "by": 1
+       },
+       {
+        "set": "ruiz_shown",
+        "to": true
        }
       ],
       "next": "trip"
      },
      {
-      "text": "“Brandt says in a year.”",
-      "next": "year"
+      "text": "“Run it once more. I'll lead.”",
+      "means": "Take the station yourself, and call for help at once",
+      "needs": {
+       "all": [
+        {
+         "fact": "ruiz_shown",
+         "is": true
+        },
+        {
+         "not": {
+          "fact": "ruiz_calls_early",
+          "is": true
+         }
+        }
+       ]
+      },
+      "next": "flicker"
      },
      {
-      "text": "“There's a tape down there, with your sevens on it.”",
+      "text": "“The nights are yours.”",
+      "needs": {
+       "fact": "night_watch_leader",
+       "is": "ruiz"
+      },
+      "next": "mine"
+     },
+     {
+      "text": "“There's tape on the coil, with your sevens on it.”",
       "means": "Ask about the repair that isn't in the log",
       "needs": {
        "all": [
@@ -155,19 +263,27 @@
      }
     ]
    },
-   "year": {
+   "mine": {
     "who": "crew_young_engineer",
-    "line": "She said that last year.",
-    "intent": "It stings, and they have decided to find it funny.",
+    "line": "Really? Okay. Okay! Does the chief know?",
+    "intent": "They have wanted it for a year, and now it has a date.",
     "performance": [
      {
-      "face": "amused"
+      "when": "before",
+      "face": "glad",
+      "strength": "clear"
+     },
+     {
+      "on": "Does",
+      "mark": "does",
+      "look": "Interact_02"
      }
-    ]
+    ],
+    "answers_of": "see_it"
    },
    "trip": {
     "who": "crew_young_engineer",
-    "line": "Okay. So that's the trip, there. Now everything wants to be first. I do the field, then the pumps, then... there. Nine minutes.",
+    "line": "Okay. So that's a trip, there. It shuts off, and everything wants to go first. I do the field, then the pumps, then... there. Nine minutes.",
     "intent": "They are really good, and want it to be seen.",
     "performance": [
      {
@@ -227,7 +343,7 @@
    },
    "see": {
     "who": "crew_young_engineer",
-    "line": "You'd have called sooner. You would, wouldn't you?",
+    "line": "You'd call sooner. Wouldn't you?",
     "intent": "They want to get it right more than they want to be right.",
     "performance": [
      {
@@ -240,15 +356,16 @@
       "next": "flicker"
      },
      {
-      "text": "“I don't know. I wasn't there.”",
+      "text": "“I don't know.”",
       "next": "okay"
      }
     ]
    },
    "okay": {
     "who": "crew_young_engineer",
-    "line": "Okay. Okay, good. I'll think about it.",
-    "intent": "They will. It won't be enough."
+    "line": "Okay. Me neither, then.",
+    "intent": "They had hoped for an answer.",
+    "answers_of": "see_it"
    },
    "flicker": {
     "who": "crew_young_engineer",
@@ -262,7 +379,7 @@
     ],
     "answers": [
      {
-      "text": "“That's when she can still help me.”",
+      "text": "“That's when somebody can still help me.”",
       "does": [
        {
         "set": "ruiz_calls_early",
@@ -307,7 +424,8 @@
       "mark": "in_here",
       "look": "Interact_04"
      }
-    ]
+    ],
+    "answers_of": "see_it"
    },
    "huh": {
     "who": "crew_young_engineer",
@@ -322,11 +440,12 @@
       "when": "after",
       "use": "Interact_03"
      }
-    ]
+    ],
+    "answers_of": "see_it"
    },
    "tape": {
     "who": "crew_young_engineer",
-    "line": "Oh. That. She tripped, and Ilse didn't hear it. And the chief was down here as well, asleep behind the station. They were both so tired.",
+    "line": "Oh. That. It tripped, and Ilse didn't hear it. And the chief was down here as well, asleep behind the station. They were both so tired.",
     "intent": "They are glad to be rid of it, and afraid for the other two.",
     "performance": [
      {
@@ -411,16 +530,15 @@
      {
       "face": "glad"
      }
-    ]
+    ],
+    "answers_of": "see_it"
    },
    "okay_think": {
     "who": "crew_young_engineer",
-    "line": "Okay. Sure. Think. I'll be here. I'm always here.",
+    "line": "Okay. Sure. I'll be here.",
     "intent": "They regret having said it.",
     "performance": [
      {
-      "on": "I'm always",
-      "mark": "i_m_always",
       "look": "away"
      }
     ]

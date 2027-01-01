@@ -1,0 +1,128 @@
+{
+ "id": "after_ruiz",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "In the medical bay",
+ "short": "Wen Ruiz, with one hand in a clear box.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "with": [
+   "crew_young_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Room_Medical"
+    },
+    {
+     "fact": "ruiz_hand_burned",
+     "is": true
+    }
+   ]
+  },
+  "again": false,
+  "first": "find_her",
+  "nodes": {
+   "find_her": {
+    "who": "crew_young_engineer",
+    "line": "Did he find her? Davit. Did he find Nare?",
+    "intent": "They have lain awake over it, and nobody has told them.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes. She was on the long walk.”",
+      "next": "good"
+     },
+     {
+      "text": "“Yes. How is the hand?”",
+      "next": "palm"
+     }
+    ]
+   },
+   "good": {
+    "who": "crew_young_engineer",
+    "line": "Good. That's good.",
+    "intent": "They mean it, and it is a relief.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "next": "palm"
+   },
+   "palm": {
+    "who": "crew_young_engineer",
+    "line": "It's only the palm. The other one was the whole arm, when I was nine. This is only the palm.",
+    "intent": "They have compared the two all night, and it helps.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "next": "asks"
+   },
+   "asks": {
+    "who": "crew_young_engineer",
+    "line": "He's asked what happened. I said I slipped.",
+    "intent": "They don't lie well, and he didn't believe it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“He should know.”",
+      "means": "Say so, and leave it to them",
+      "next": "if_you"
+     },
+     {
+      "text": "“Then you slipped.”",
+      "means": "Keep it between you",
+      "next": "thank_you"
+     }
+    ]
+   },
+   "if_you": {
+    "who": "crew_young_engineer",
+    "line": "He'd never leave the coil again. Not for anything. Not for her.",
+    "intent": "That is what they have been lying awake about.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "thank_you": {
+    "who": "crew_young_engineer",
+    "line": "Thank you. Okay. Thank you.",
+    "intent": "They are relieved, and turn their face to the wall.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -39,7 +39,7 @@
   "nodes": {
    "hold": {
     "who": "crew_chief_engineer",
-    "line": "Hold this. No, the other way up. Thank you. You're the new one. Halla Brandt.",
+    "line": "Hold this. No, the other way up. Thank you. You're the new first officer. Halla Brandt.",
     "intent": "She needs a hand more than an introduction, and likes people who lend one.",
     "performance": [
      {
@@ -57,15 +57,15 @@
    },
    "coil": {
     "who": "crew_chief_engineer",
-    "line": "That's the new coil. Every night we give her a little more, and every night she sulks. The lights dip, the hum stops, and everybody looks at me. Nobody gets hurt.",
+    "line": "That's the coil. It moves the ship. At night I run it a little harder each time, until it trips. Then it shuts itself off, and the drive stops.",
     "intent": "She is proud of the thing, and worn down by it.",
     "performance": [
      {
       "look": "Interact_04"
      },
      {
-      "on": "everybody",
-      "mark": "everybody",
+      "on": "Then it",
+      "mark": "then_it",
       "look": "player"
      }
     ],
@@ -75,29 +75,29 @@
       "next": "night"
      },
      {
-      "text": "“What's the worst she can do?”",
+      "text": "“And when the drive stops?”",
       "next": "worst"
      }
     ]
    },
    "night": {
     "who": "crew_chief_engineer",
-    "line": "Because you like warm water. She needs the power, and by day the ship wants it.",
+    "line": "It takes nearly all our power. By day three hundred people want to cook and wash.",
     "intent": "A plain answer to a fair question.",
-    "next": "who"
+    "next": "worst"
    },
    "worst": {
     "who": "crew_chief_engineer",
-    "line": "An hour without the drive. Or a day, if somebody's slow.",
-    "intent": "She has thought about that day more often than she says.",
+    "line": "We drift until somebody has it running again. An hour. Or a whole day, if they're slow. Nobody gets hurt.",
+    "intent": "She believes the last sentence. She has said it so often.",
     "performance": [
      {
       "when": "before",
       "pause": "breath"
      },
      {
-      "on": "Or a day",
-      "mark": "or_a_day",
+      "on": "Nobody",
+      "mark": "nobody",
       "gesture": "Idle"
      }
     ],
@@ -105,7 +105,7 @@
    },
    "who": {
     "who": "crew_chief_engineer",
-    "line": "So I need somebody up there at night who knows her. Davit Sarkis. He hears an engine before the instruments do. Ilse can, too. So can I. That's all there is.",
+    "line": "So I want somebody up there who knows it by ear. Davit Sarkis. He hears it before the instruments do. Ilse Koskinen can do it. I can do it. That's all there is.",
     "intent": "She wants Sarkis, and counts herself in without noticing what she offers.",
     "performance": [
      {

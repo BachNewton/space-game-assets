@@ -34,7 +34,7 @@
    },
    {
     "id": "what_now",
-    "goal": "The kettle is the coil. Somebody should tell Nare.",
+    "goal": "Four nights of six. Nobody has told Nare yet.",
     "done_when": {
      "not": {
       "fact": "kettle_arrangement",
@@ -61,7 +61,7 @@
    },
    {
     "id": "let_sleep",
-    "text": "Told Nare that she may sleep, and that it's our kettle now."
+    "text": "Told Nare that she may sleep, and that we'll look after it."
    }
   ]
  }

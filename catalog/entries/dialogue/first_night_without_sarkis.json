@@ -2,18 +2,20 @@
  "id": "first_night_without_sarkis",
  "kind": "dialogue",
  "culture": "human",
- "name": "The third one",
+ "name": "The third clamp",
  "short": "Ruiz and the player at the coil.",
  "state": "ready",
  "draft": true,
  "notes": [
-  "Afterward the log lies open. What the player does with it is the last choice of the night."
+  "The price of letting a father go and look for his child. Nobody did anything wrong, and nobody is funny.",
+  "Ruiz's left hand is a built one and opens by itself when it gets too hot. The right one is their own."
  ],
  "values": {
   "place": "human_ship",
   "room": "Room_Engine",
   "with": [
-   "crew_young_engineer"
+   "crew_young_engineer",
+   "crew_chief_engineer"
   ],
   "setting": [
    {
@@ -22,73 +24,150 @@
    }
   ],
   "again": false,
-  "first": "happening",
+  "first": "hot",
   "nodes": {
-   "happening": {
+   "hot": {
     "who": "crew_young_engineer",
-    "line": "He said to hold the third one down, whatever happens. I think it's happening.",
-    "intent": "They are afraid, and it makes them funny.",
+    "line": "He said hold it down, whatever happens. It's getting hot. Is it supposed to get hot?",
+    "intent": "They are afraid, and do what they were told.",
     "performance": [
      {
       "when": "before",
       "use": "Interact_04"
      },
      {
-      "on": "I think",
-      "mark": "i_think",
+      "on": "It's getting",
+      "mark": "it_s_getting",
       "voice": "hurried"
      }
     ],
     "answers": [
      {
-      "text": "“Then we hold it. Move over.”",
-      "next": "both"
+      "text": "“Let go of it.”",
+      "next": "if_i"
      },
      {
-      "text": "“Call Brandt.”",
-      "next": "socks"
+      "text": "“Move over. I'll take it.”",
+      "next": "no_time"
      }
     ]
    },
-   "both": {
+   "if_i": {
     "who": "crew_young_engineer",
-    "line": "It's warm. Is it supposed to be warm? There. There! Forty minutes, and she's back. He'd have had her in ten.",
-    "intent": "They look at the clock at every second word.",
+    "line": "Then it trips. No. No, I've got it. I've got it.",
+    "intent": "They have decided before the player had finished.",
     "performance": [
+     {
+      "voice": "strained"
+     }
+    ],
+    "next": "done"
+   },
+   "no_time": {
+    "who": "crew_young_engineer",
+    "line": "There's no time. If I let go, it goes. I've got it.",
+    "intent": "They are right about that.",
+    "performance": [
+     {
+      "voice": "strained"
+     }
+    ],
+    "next": "done"
+   },
+   "done": {
+    "who": "crew_young_engineer",
+    "line": "There. It's over. It's running. Look, it's running.",
+    "intent": "They don't look at their hand.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
      {
       "look": "Interact_04"
      },
      {
-      "on": "There!",
-      "mark": "there",
-      "face": "glad"
+      "face": "tired"
      }
     ],
-    "next": "tell"
+    "next": "open_it"
    },
-   "socks": {
+   "open_it": {
     "who": "crew_young_engineer",
-    "line": "She's on the stairs already. I think she sleeps on the stairs.",
-    "intent": "They are glad of it.",
+    "line": "I can't open my hand.",
+    "intent": "It is a plain report.",
     "performance": [
      {
-      "look": "up"
-     }
-    ],
-    "next": "tell"
-   },
-   "tell": {
-    "who": "crew_young_engineer",
-    "line": "Do we write down that he went? No need to, is there?",
-    "intent": "They don't want him to get into trouble.",
-    "performance": [
-     {
-      "look": "Interact_01"
+      "when": "before",
+      "look": "down"
      },
      {
-      "on": "No need",
-      "mark": "no_need",
+      "voice": "quiet"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Keep it under the water. Look at me.”",
+      "next": "other_one"
+     },
+     {
+      "text": "“Chief! Down here!”",
+      "means": "Brandt is on the stairs",
+      "next": "let_me_see"
+     }
+    ]
+   },
+   "other_one": {
+    "who": "crew_young_engineer",
+    "line": "The left one let go by itself. It's built to, when it's too hot. So I took this one.",
+    "intent": "They explain it as if it had been a technical question.",
+    "performance": [
+     {
       "look": "player"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "next": "let_me_see"
+   },
+   "let_me_see": {
+    "who": "crew_chief_engineer",
+    "line": "Let me see. Wen. Let me see it.",
+    "intent": "She has run, and now she is very slow.",
+    "performance": [
+     {
+      "when": "before",
+      "walk_to": "Interact_04"
+     },
+     {
+      "voice": "quiet"
+     },
+     {
+      "when": "after",
+      "pause": "long"
+     }
+    ],
+    "next": "dont_tell"
+   },
+   "dont_tell": {
+    "who": "crew_young_engineer",
+    "line": "Don't tell Davit. He only went to find her.",
+    "intent": "They have thought it through to the end already.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "bring_them"
+   },
+   "bring_them": {
+    "who": "crew_chief_engineer",
+    "line": "I'm taking Wen to the medical bay. Stay at the coil. Just stay there, and call if it changes.",
+    "intent": "There is nobody else left to ask.",
+    "performance": [
+     {
+      "stand": true
      }
     ]
    }
