@@ -41,12 +41,6 @@
   "budget_tolerance": 0.2
  },
  "trade": {
-  "one_mark": "one day of plain food for one adult",
-  "maker_sells_at": 0.8,
-  "others_sell_at": 1.0,
-  "wanter_pays": 1.3,
-  "banned_pays": 2.5,
-  "ship_cost_marks_per_day_per_crew": 12,
-  "ship_cost_marks_per_day_per_1000_t": 25
+  "one_mark": "one day of plain food for one adult"
  }
 }

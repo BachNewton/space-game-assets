@@ -104,20 +104,30 @@
      "type": "object",
      "properties": {
       "worlds": {
-       "type": "object",
-       "properties": {},
-       "required": [],
-       "additionalProperties": {
-        "$ref": "common.json#/$defs/share"
+       "type": "array",
+       "items": {
+        "enum": [
+         "rock",
+         "desert",
+         "ice",
+         "lava",
+         "gas",
+          "icegiant",
+          "ocean",
+         "living"
+        ]
        },
-       "description": "Kind of world, and how rich it is, 0 to 1"
+       "description": "Kinds of worlds that have it, where it is most common first"
       },
       "asteroids": {
-       "type": "object",
-       "properties": {},
-       "required": [],
-       "additionalProperties": {
-        "$ref": "common.json#/$defs/share"
+       "type": "array",
+       "items": {
+        "enum": [
+         "stony",
+         "metal",
+         "ice",
+         "carbon"
+        ]
        }
       },
       "denser_than": {
@@ -151,17 +161,6 @@
     "mining": {
      "type": "object",
      "properties": {
-      "hardness": {
-       "type": "number",
-       "minimum": 0,
-       "maximum": 1
-      },
-      "kg_per_m3": {
-       "type": "number",
-       "minimum": 0.0001,
-       "maximum": 20000,
-       "description": "Out of a cubic meter of good ground"
-      },
       "how": {
        "type": "string",
        "minLength": 5,
@@ -169,8 +168,6 @@
       }
      },
      "required": [
-      "hardness",
-      "kg_per_m3",
       "how"
      ],
      "additionalProperties": false

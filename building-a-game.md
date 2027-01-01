@@ -48,6 +48,7 @@ The rest is for the people who make the assets. To see any model, open https://b
 
 - **Write code for a kind, never for one ship.** All ships share their clips, kinds of markers and rooms, and so do all stations, people and weapons. Wire up
   one, then loop over the catalog. If you are typing the name of a ship into code, stop: read it from the entry.
+- **Don't build an economy.** No stock, purse, yield, crafting or prices that add up. Goods and materials are states of the world that stories change: `catalog/README.md`, "Stories".
 - **Store only the catalog's `id`.** Names and file paths can change, and an id is never used again. Take paths from `files`, never build them yourself.
 - **Expect gaps.** An entry with the state `planned` has no model yet. A field that is missing doesn't exist for that thing. `model_lacks` and `model_faults`
   say what is unfinished or wrong in a model. Skip what is missing and log it, and don't fail. `picture` files aren't in a release.

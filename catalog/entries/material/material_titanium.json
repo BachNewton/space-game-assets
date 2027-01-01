@@ -22,7 +22,7 @@
   "wanted_by": ["brannoc", "marowen", "stelk"],
   "banned_by": [],
   "danger": "none",
-  "found": {"worlds": { "rock": 0.35, "lava": 0.3 }, "asteroids": { "stony": 0.25 }, "where": "Old dark lava plains on rock moons.", "denser_than": 3200},
-  "mining": {"hardness": 0.7, "kg_per_m3": 45, "how": "Crush it and keep the dark part."}
+  "found": {"worlds": ["rock", "lava"], "asteroids": ["stony"], "where": "Old dark lava plains on rock moons.", "denser_than": 3200},
+  "mining": {"how": "Crush it and keep the dark part."}
  }
 }

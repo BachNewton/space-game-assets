@@ -23,7 +23,7 @@
   "banned_by": ["stelk"],
   "why_banned": "Every gram has to be surrendered, because without it no ship can leave.",
   "danger": "fragile",
-  "found": {"worlds": { "lava": 0.03 }, "asteroids": { "metal": 0.05 }, "where": "The densest lava worlds and the cores of broken planets.", "denser_than": 4800},
-  "mining": {"hardness": 0.95, "kg_per_m3": 0.0005, "how": "Find it by the way it bends a compass. Lift it out by hand."}
+  "found": {"worlds": ["lava"], "asteroids": ["metal"], "where": "The densest lava worlds and the cores of broken planets.", "denser_than": 4800},
+  "mining": {"how": "Find it by the way it bends a compass. Lift it out by hand."}
  }
 }

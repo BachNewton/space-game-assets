@@ -8,7 +8,7 @@
  "long": "It was found last and lies farthest out, in a cold that changes how metal behaves.",
  "system": "selvane_system",
  "orbit": [6],
- "values": {"materials": {"material_rare_earths": 0.5}},
+ "values": {"materials": {"also": ["material_rare_earths"]}},
  "scan": {
   "scan": "Ice at 230 below over magnetic ore. Strong, odd fields near the valleys.",
   "study": "In this cold the ore carries current without any loss, for ever. A current that was started a billion years ago is still running."

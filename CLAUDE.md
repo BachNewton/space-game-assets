@@ -7,7 +7,7 @@ of their own. `asset-list.md` lists what is ready and what is missing. Keep it u
 
 Models, art and animations for a non-commercial space game: assets only, no game code, for any engine. Read `README.md` first, then
 `universe-guide.md` before making anything. It holds the style, the scale and how the cultures get along. Before writing any quest, conversation or scene, read
-`story-guide.md`.
+`story-guide.md` and `story-lenses.md`.
 
 ## After adding or changing an asset
 
@@ -15,10 +15,10 @@ Models, art and animations for a non-commercial space game: assets only, no game
    surfaces that would flicker. It also checks that old wiring still works. Publishing and releasing stop if a model fails any check.
 2. **Put it on the showcase site.** Run `python tools/showcase/publish.py --check`. If it lists anything, run
    `python tools/showcase/publish.py`, then open the live page and look at what you added.
-3. **Put it in the catalog**: `python tools/catalog.py --new <kind> <id>` for a new thing, then `python tools/catalog.py`. It is what a game reads
+4. **Put it in the catalog**: `python tools/catalog.py --new <kind> <id>` for a new thing, then `python tools/catalog.py`. It is what a game reads
    (`catalog/README.md`). Names of things are written only there and on the site.
-4. **Commit and push** the scripts, notes and `interface.json`. Models, pictures and films are ignored by Git.
-5. **At a milestone**, save the models themselves with `python tools/release.py v<next number>`. It is the only remote copy that
+5. **Commit and push** the scripts, notes and `interface.json`. Models, pictures and films are ignored by Git.
+6. **At a milestone**, save the models themselves with `python tools/release.py v<next number>`. It is the only remote copy that
    holds everything needed to continue, so don't skip it for long.
 
 **Every change that an engine could notice also goes into `building-a-game.md` and `changes.md`, in the same commit**: a name, marker, clip, axis, file path, catalog
@@ -42,6 +42,7 @@ New models and pictures in a culture's folder appear on the site by themselves. 
   so none disappears by accident; record an intended change with its `--approved`.
 - **Hosting must stay free.** Never use Cloudflare R2, a paid plan or anything that can bill. If a free limit is reached, stop and ask.
 - Everything released or published is public. Keep personal details, local paths and secrets out of files, names and pictures.
+- **Trade and mining are states of the world** that stories change, never amounts to gather, craft, sell or add up. **No choice in a story has a right answer,** and none is textbook good or evil. Both in `story-guide.md`.
 - **No flickering surfaces.** Two surfaces of different materials never lie at the same depth: a stripe, panel, window or sign stands
   clear of what is behind it, or replaces it. `tools/zfight.py` measures this.
 - **Everything docks.** Every starship can connect to every other starship and dock at every space station: `docking-standard.md`.

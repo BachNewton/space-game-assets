@@ -1,5 +1,5 @@
 {
- "catalog/README.md": "dd70b3f4f09a7d8e",
+ "catalog/README.md": "f1a1ef467c5eda7c",
  "catalog/versions.json": "9bc98ca699b5bd01",
  "interior-standard.md": "c833234a9ffbd820",
  "docking-standard.md": "27585410f5fdc494",
@@ -9,7 +9,7 @@
  "shared/README.md": "130eb50660d26d54",
  "shared/ground/README.md": "e461a3b2c86b6854",
  "shared/sky/README.md": "2c103f7101fa7d0c",
- "changes.md": "1968abe45b089fed",
+ "changes.md": "a7cd3d49226360d4",
  "LICENSE.md": "514df3fdb95cf3d1",
  "tools/release.py": "a3aaaae19119687e"
 }

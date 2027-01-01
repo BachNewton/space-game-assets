@@ -11,7 +11,7 @@
  "values": {
   "type": "ice",
   "can_land": true,
-  "materials": {"material_ice": 0.9, "material_carbon": 0.3, "material_deuterium": 0.2}
+  "materials": ["material_ice", "material_carbon", "material_deuterium"]
  },
  "scan": {
   "glance": "A dark, icy body, 1.2 km. No tail.",

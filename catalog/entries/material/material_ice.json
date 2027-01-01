@@ -22,7 +22,7 @@
   "wanted_by": ["stelk", "brannoc", "ombrey"],
   "banned_by": [],
   "danger": "none",
-  "found": {"worlds": { "ice": 1, "ocean": 0.6 }, "asteroids": { "ice": 0.9, "carbon": 0.2 }, "where": "Any cold moon of the outer planets, and most comets.", "colder_than_c": 0},
-  "mining": {"hardness": 0.2, "kg_per_m3": 920, "how": "Cut it, or melt it in place and pump it."}
+  "found": {"worlds": ["ice", "ocean"], "asteroids": ["ice", "carbon"], "where": "Any cold moon of the outer planets, and most comets.", "colder_than_c": 0},
+  "mining": {"how": "Cut it, or melt it in place and pump it."}
  }
 }

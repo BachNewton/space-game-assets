@@ -22,7 +22,7 @@
   "wanted_by": ["human", "hallin", "amarit", "stelk"],
   "banned_by": [],
   "danger": "none",
-  "found": {"worlds": { "rock": 0.3, "lava": 0.4, "desert": 0.35 }, "asteroids": { "metal": 0.15 }, "where": "Hot, dense worlds, where water or lava once sorted the metals.", "denser_than": 4400},
-  "mining": {"hardness": 0.35, "kg_per_m3": 25, "how": "Follow the green stains and dig."}
+  "found": {"worlds": ["lava", "desert", "rock"], "asteroids": ["metal"], "where": "Hot, dense worlds, where water or lava once sorted the metals.", "denser_than": 4400},
+  "mining": {"how": "Follow the green stains and dig."}
  }
 }

@@ -37,6 +37,9 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Renamed worlds**: now Touchstone, Anneal, Vigil, Quota, Contingency, Abstention, Acquiescence and Firstfire.
 
 ## Coming next, not in the repo yet
+- **The economy is a few states, and no amounts** (`supply`, `trade_with`, `terms` of a deal, in `catalog/README.md`). Gone from the catalog: how rich a world or asteroid is in a material (`materials` is a list of ids now),
+  `mining.hardness` and `mining.kg_per_m3`, `cost_marks_per_day` of ships, and the price factors in `balance.json`. `price` stays, as what people usually pay.
+- **How each people lives with plenty and want** is in its entry: `values.economy` (`runs_on`, `way`, `standing`, `lacks`). Background: `universe-guide.md`, section 26.
 
 - **Common Resolve**: a new hull with petals of armor that open and close, a shield to match, and sections that break away. Node names and places change.
 - **More rooms for it**: officer quarters, crew quarters, transporter room, hallways and lifts. The places in `Ship_Origin` belong to the new hull.

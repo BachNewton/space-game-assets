@@ -16,7 +16,13 @@
   "home": "marowen_planet_3",
   "fights_to": "Leave together.",
   "opening_reputation": 60,
-  "trade_manners": "They trade openly, post every price, and expect to hear what you saw on the way. A chart is worth as much as a cargo."
+  "trade_manners": "They trade openly, post every price, and expect to hear what you saw on the way. A chart is worth as much as a cargo.",
+  "economy": {
+   "runs_on": "shared_knowledge",
+   "way": "Every harbor writes down what you bring, news included, and every other harbor lets you draw on it. Plenty in one harbor is everyone's business.",
+   "standing": "What others were able to do because of something you told them.",
+   "lacks": "Yards, and protection from those who read their charts with other plans."
+  }
  },
  "hail": {
   "friendly": "Come alongside. There is a berth, and someone who wants to hear where you have been.",

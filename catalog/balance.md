@@ -44,9 +44,8 @@ whether they can kill, and not in which is best. Two of the ranged ones can't ki
 
 ## Money
 
-**One mark is a day of plain food.** A price in the catalog is the ordinary one. Where a thing is made it costs 80%, where it is wanted it
-brings 130%, and where it is banned 250%, with the risk that this has. A ship costs 12 marks a day for each of its crew and 25 for each 1,000 t. Humans have no money at
-home and trade in marks abroad. The Kesh and the Joined don't trade.
+**One mark is a day of plain food.** Prices tell what things mean to the people who buy them. They are for talk, signs
+and the price board, and nothing in the game adds them up: see `../story-guide.md`, "Trade and mining". Humans have no money at home and trade in marks abroad. The Kesh and the Joined don't trade.
 
 Between stars an ordinary ship makes 1 light-year a day, a freighter half, the fastest two and a half. Most home systems are about three weeks from the nearest other one.
 
@@ -62,7 +61,5 @@ Between stars an ordinary ship makes 1 light-year a day, a freighter half, the f
 - **A Kesh ship** alone beats or drives off seven. Three of them beat any of 11 and pay for it.
 - **Five ships win few duels or none**, on purpose: Pellin, Marowen, Oshene, Amarit and Lorune are small, and built to leave.
 - **Hand weapons:** different ones are fastest at 5, 50, 100 and 200 m.
-- **Trade:** a careful family trader clears up to about 200 marks a day, so a ship like hers takes years to pay off. Smuggling pays
-  four times as much. The profit is highest on short trips, so distance matters more than the choice of goods.
 
 The fights are simple: real motion, but in a plane, with average damage, no clever piloting and no cover. They find a ship that is hopeless or unbeatable, and nothing finer.

@@ -59,11 +59,24 @@
    "properties": {
     "materials": {
      "type": "object",
-     "properties": {},
-     "required": [],
-     "additionalProperties": {
-      "$ref": "common.json#/$defs/share"
+     "properties": {
+      "also": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "common.json#/$defs/id"
+       }
+      },
+      "without": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "common.json#/$defs/id"
+       }
+      }
      },
+     "required": [],
+     "additionalProperties": false,
      "description": "Only to overrule what its data suggests"
     },
     "owner": {

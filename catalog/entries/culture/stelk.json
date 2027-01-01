@@ -16,7 +16,13 @@
   "home": "stelk_planet_3",
   "fights_to": "Stop a ship and take it whole.",
   "opening_reputation": -25,
-  "trade_manners": "Every sale needs a permit, and every permit has a fee. The price is fixed and fair. The permit may take a while."
+  "trade_manners": "Every sale needs a permit, and every permit has a fee. The price is fixed and fair. The permit may take a while.",
+  "economy": {
+   "runs_on": "permits",
+   "way": "Everything is owned, recorded and allotted by rule, and the rule is the same for everyone who has papers. What their own world no longer gives comes from worlds that were never asked.",
+   "standing": "Your file. An entry without a mistake is worth more than money.",
+   "lacks": "Water, ore and hands. Their world is used up."
+  }
  },
  "hail": {
   "friendly": "Your file is complete. You may proceed without inspection.",

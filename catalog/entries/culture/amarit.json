@@ -16,7 +16,13 @@
   "home": "amarit_planet_3",
   "fights_to": "Cover those who are leaving.",
   "opening_reputation": 60,
-  "trade_manners": "They trade work and mended goods among themselves and keep little money. Those who once sheltered them pay nothing."
+  "trade_manners": "They trade work and mended goods among themselves and keep little money. Those who once sheltered them pay nothing.",
+  "economy": {
+   "runs_on": "gift",
+   "way": "Whoever can mend something mends it, for whoever brings it. Nobody keeps count, and everybody knows who never gives.",
+   "standing": "What you have mended, and whom you have carried out. To need help lowers nobody.",
+   "lacks": "Ships. There are never enough places aboard."
+  }
  },
  "hail": {
   "friendly": "You are known here. There is a place at the table.",

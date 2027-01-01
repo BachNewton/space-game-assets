@@ -16,7 +16,13 @@
   "home": "joined_planet_3",
   "fights_to": "Lose nobody they could take in.",
   "opening_reputation": -50,
-  "trade_manners": "They want nothing that you could sell. They will give you almost anything to make you stay."
+  "trade_manners": "They want nothing that you could sell. They will give you almost anything to make you stay.",
+  "economy": {
+   "runs_on": "assent",
+   "way": "Whatever one of them needs is simply there. Nobody owns anything, and there is nobody who could.",
+   "standing": "There is none. That is what they offer.",
+   "lacks": "Nothing, they say. They still go on looking for people."
+  }
  },
  "hail": {
   "friendly": "We are glad that you came. There is room.",

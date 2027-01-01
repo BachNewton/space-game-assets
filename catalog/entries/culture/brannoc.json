@@ -16,7 +16,13 @@
   "home": "brannoc_planet_3",
   "fights_to": "Go through the door first and take the fire.",
   "opening_reputation": 10,
-  "trade_manners": "A price is sworn once, aloud, hand to hand. Haggling is an insult, and so is counting the goods in front of them."
+  "trade_manners": "A price is sworn once, aloud, hand to hand. Haggling is an insult, and so is counting the goods in front of them.",
+  "economy": {
+   "runs_on": "honor",
+   "way": "A hearth feeds everyone who belongs to it. Between hearths iron, work and help move because they were sworn. To leave a debt open is worse than to be poor.",
+   "standing": "Oaths that were kept, and walls that were held. Wealth counts only once it has been given away.",
+   "lacks": "Medicine, and hearths that are free of old oaths."
+  }
  },
  "hail": {
   "friendly": "You stood when it mattered. Our door is open to you.",

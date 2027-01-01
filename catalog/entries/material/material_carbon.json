@@ -22,7 +22,7 @@
   "wanted_by": ["stelk", "ombrey", "kesh"],
   "banned_by": [],
   "danger": "none",
-  "found": {"worlds": { "ice": 0.15, "ocean": 0.2, "desert": 0.1 }, "asteroids": { "carbon": 0.8, "ice": 0.3 }, "where": "Black asteroids, comets and old sea beds."},
-  "mining": {"hardness": 0.15, "kg_per_m3": 500, "how": "Scoop it up. Most of it is loose."}
+  "found": {"worlds": ["ocean", "ice", "desert"], "asteroids": ["carbon", "ice"], "where": "Black asteroids, comets and old sea beds."},
+  "mining": {"how": "Scoop it up. Most of it is loose."}
  }
 }

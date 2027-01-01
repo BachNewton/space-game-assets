@@ -22,7 +22,7 @@
   "wanted_by": ["human", "selvane", "marowen"],
   "banned_by": [],
   "danger": "toxic",
-  "found": {"worlds": { "desert": 0.15, "rock": 0.15 }, "asteroids": { "carbon": 0.15, "stony": 0.08 }, "where": "Dry sea beds, and cracks in old asteroids.", "denser_than": 4400},
-  "mining": {"hardness": 0.55, "kg_per_m3": 1.5, "how": "Leach it out with acid. What is left poisons the ground."}
+  "found": {"worlds": ["desert", "rock"], "asteroids": ["carbon", "stony"], "where": "Dry sea beds, and cracks in old asteroids.", "denser_than": 4400},
+  "mining": {"how": "Leach it out with acid. What is left poisons the ground."}
  }
 }

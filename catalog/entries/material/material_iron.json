@@ -22,7 +22,7 @@
   "wanted_by": ["stelk", "ombrey", "kesh", "hallin"],
   "banned_by": [],
   "danger": "none",
-  "found": {"worlds": { "rock": 0.5, "lava": 0.5, "desert": 0.3 }, "asteroids": { "stony": 0.3, "metal": 0.9 }, "where": "Dense rock worlds, and above all metal asteroids.", "denser_than": 4000},
-  "mining": {"hardness": 0.6, "kg_per_m3": 900, "how": "Cut it in blocks with a heavy beam."}
+  "found": {"worlds": ["rock", "lava", "desert"], "asteroids": ["metal", "stony"], "where": "Dense rock worlds, and above all metal asteroids.", "denser_than": 4000},
+  "mining": {"how": "Cut it in blocks with a heavy beam."}
  }
 }

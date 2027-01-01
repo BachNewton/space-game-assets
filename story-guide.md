@@ -1,7 +1,7 @@
 # Story guide
 
 How stories for this game are designed, written and checked. Read it before writing a quest, a conversation or a scene. The data they are kept in is explained in
-`catalog/README.md`; the people and places are in `universe-guide.md` and the catalog.
+`catalog/README.md`; ways of looking at a dilemma are in `story-lenses.md`; the people and places are in `universe-guide.md` and the catalog.
 
 Most of these rules come from Kyle's own standards for fiction. Kyle owns the ideas, themes, values and tone. Whoever writes drafts freely inside them.
 
@@ -30,7 +30,17 @@ numbers alone, and a good first officer uses careful judgment of their own.
 ## A dilemma is a mess, not a menu
 
 **If it comes down to A or B, it is a trolley problem, and it isn't interesting.** Nobody learns anything about themself from picking a track. Real decisions are hard because nobody can see
-all of it. Build the mess from at least three of these:
+all of it.
+
+**There are no right or wrong answers, and no textbook good or evil.** There are choices, and what comes of them, some of it good and some bad. Every road that the game offers could be taken by a decent person who thought about it, and each
+one gives something and costs something that the others don't. If one option is plainly the kind, clever or cruel one, the situation is reworked before anything is written:
+
+- **The saint's option** costs nobody but the player, or nobody at all. Find out who pays for it, and let the player meet them.
+- **The villain's option** has no reason except being cruel. Cut it, or give it the reason that would make a good person consider it.
+- **The clever option** solves everything. Keep it, because finding it was worth something, and let it leave a problem that the others don't.
+- **The test:** if most blind readers (see "How a story is made") choose the same, or can name the good one, it isn't finished.
+
+Build the mess from at least three of these:
 
 - The player doesn't know enough, and finding out takes time that something else needs.
 - The options have to be discovered. Nobody lists them, and some appear only to a player who asked the right person.
@@ -87,6 +97,19 @@ If the options are always clear, so are their results. The player works out for 
 
 Every story plan lists the deeds beside the talk: for each important turn, what a player can **do** about it without opening a conversation. An opening with only answers to pick is sent back.
 
+## Trade and mining
+
+**No stockpiles, no crafting, no grind.** The player never gathers so many units of something, never sells them, never watches a purse. What is scarce matters very much, and it matters as **a state of the world that a story can change**: this
+station has no fever medicine, that colony's reactor runs on its last fuel, these miners sit on the only gold for six light-years.
+
+- **A cargo is one thing with a history:** where it comes from, who waits for it, who says it isn't yours to carry. It is aboard or it isn't.
+- **A deal is an agreement with a person.** What they ask may be goods, and as often a favor, a passage, a promise, a silence or a name. What matters afterward is how they felt about it: a gift, generous, fair or hard. An ordinary price is
+  paid by the ship and isn't worth the player's time. Nobody is asked how many.
+- **Mining is a place and a question:** whose ground is it, what does digging do to those who live there, who needs what comes out, what was found instead? It happens because of one of these, once, and the place shows it afterward.
+- **Scarcity is seen before it is told:** an empty shelf, a ward with its lights off, a line at a counter, a machine held together by hand.
+- **What the player changes stays changed.** Medicine arrives and the ward opens. It came from somewhere, and there it is missing now.
+- **Never a reward by weight.** Nothing that the player gets is better because there is more of it.
+
 ## What changes because it is a game
 
 A novel decides what its people do. A game hands that to the player, and much that works on a page stops working.
@@ -142,22 +165,23 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 
 1. **The choice first, with Kyle.** Before a line is written, lay out: the situation and why it is hard; what each person wants and why; what the player can do, including nothing, and what each thing gets and costs, and whom;
    the ways out a clever player will try; which of all this is done rather than said; what stays unknown. Kyle decides.
-2. **The plan.** Each quest, step and conversation holds **one change**. Say what would be lost without it. One without a change is cut; one with two is split. Check: who knows what, and from where; what each person
+2. **The lenses:** look at it through at least five ways of thinking (`story-lenses.md`), among them those of every people involved. Each road that the game offers needs one that defends it, and one that finds it hard to forgive.
+3. **The plan.** Each quest, step and conversation holds **one change**. Say what would be lost without it. One without a change is cut; one with two is split. Check: who knows what, and from where; what each person
    wants; what a player has seen by then in the worst order.
-3. **The blind review: "What would you do?"** Several fresh readers get only what a player has seen, heard and could touch by then. They never get the plan, the options or a hint that any are missing. Each plays a different kind of person, and
+4. **The blind review: "What would you do?"** Several fresh readers get only what a player has seen, heard and could touch by then. They never get the plan, the options or a hint that any are missing. Each plays a different kind of person, and
    writes down everything that they would try, look for, ask and ignore, and what they expect to come of it. Then we compare:
    - **Wanted, and not possible:** work for us. Make it possible, with a price of its own, or show in the world why it is closed.
    - **Possible, and nobody thought of it:** it needs a trace in the world, or it goes.
    - **Everybody wanted the same:** the situation has a right answer, and is built again.
    - **Expected a result that nobody intended:** a signal in the scene points the wrong way.
    Repeat with new readers after each larger change, and add what real players try later. What was asked for and what became of it stays in the quest's `notes`.
-4. **A reader who doesn't know the plan** then reads the plan itself, and says where it doesn't hold.
-5. **Draft,** whole conversations at a time, each with `notes`: what it is meant to do, and where the writer doubts it. Notes stay in the entry and never reach the game.
-6. **The machine checks logic:** `python tools/catalog.py` finds dead ends, steps that can't be finished, facts that nobody asks for. It can't judge writing, and nobody should add a rule that tries.
-7. **Somebody fresh plays it on paper,** from `catalog/text/en.json` and the entries without notes, two or three times with different answers: where were you lost, which answers felt the same, what did you want to do and couldn't, whom
+5. **A reader who doesn't know the plan** then reads the plan itself, and says where it doesn't hold.
+6. **Draft,** whole conversations at a time, each with `notes`: what it is meant to do, and where the writer doubts it. Notes stay in the entry and never reach the game.
+7. **The machine checks logic:** `python tools/catalog.py` finds dead ends, steps that can't be finished, facts that nobody asks for. It can't judge writing, and nobody should add a rule that tries.
+8. **Somebody fresh plays it on paper,** from `catalog/text/en.json` and the entries without notes, two or three times with different answers: where were you lost, which answers felt the same, what did you want to do and couldn't, whom
    did you believe?
-8. **Redraft what a scene does, reword what a sentence does.** Never fix a scene by adding a line to it. Argue for cuts.
-9. `draft` stays `true` until Kyle has accepted the words.
+9. **Redraft what a scene does, reword what a sentence does.** Never fix a scene by adding a line to it. Argue for cuts.
+10. `draft` stays `true` until Kyle has accepted the words.
 
 ## Sources
 

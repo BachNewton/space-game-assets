@@ -11,7 +11,7 @@
  "values": {
   "type": "carbon",
   "can_land": true,
-  "materials": {"material_carbon": 0.8, "material_ice": 0.3, "material_rare_earths": 0.2}
+  "materials": ["material_carbon", "material_ice", "material_rare_earths"]
  },
  "scan": {
   "glance": "A black top, 500 m, turning fast.",

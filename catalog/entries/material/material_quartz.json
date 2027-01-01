@@ -22,7 +22,7 @@
   "wanted_by": ["oshene", "lorune", "ombrey"],
   "banned_by": [],
   "danger": "fragile",
-  "found": {"worlds": { "rock": 0.3, "desert": 0.6 }, "asteroids": { "stony": 0.45 }, "where": "Desert worlds and quiet old rock."},
-  "mining": {"hardness": 0.5, "kg_per_m3": 300, "how": "Cut it out whole. Cracked pieces are worth a tenth."}
+  "found": {"worlds": ["desert", "rock"], "asteroids": ["stony"], "where": "Desert worlds and quiet old rock."},
+  "mining": {"how": "Cut it out whole. Cracked pieces are worth a tenth."}
  }
 }

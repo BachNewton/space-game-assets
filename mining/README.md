@@ -1,6 +1,6 @@
 # Mining
 
-Where raw materials lie, what breaks off, what is shipped, and the tools for it. Meters, glTF, Y up, front along +Z (in Blender -Y). What each material is worth and where it is found
+Where raw materials lie, what breaks off, what is shipped, and the tools for it. Meters, glTF, Y up, front along +Z (in Blender -Y). Where each material is found
 is in `../catalog/` (kind `material`; its `files` lead to the deposits and the pieces).
 
 | Folder | What it holds |
@@ -13,7 +13,7 @@ is in `../catalog/` (kind `material`; its `files` lead to the deposits and the p
 ## Deposits
 
 - The origin is at ground level. The rock goes on 0.45 m below it, open at the bottom, so sink it into ground that isn't flat.
-- The three states of a deposit are the same rock in the same place. Swap the file when enough is taken out.
+- The three states of a deposit are the same rock in the same place. A story decides which of them a place shows: nobody mines for amounts (`../story-guide.md`, "Trade and mining").
 - `Ore_nn` markers sit on the richest spots and point out of the rock (Blender -Y, glTF +Z): aim the drill there and let the pieces start there. An empty one has none.
 - Gold, platinum and copper also show as thin native metal on the veins (node `Native`), so that a player sees from a few steps away what the rock holds.
 - Each way of digging leaves its own marks: drilled and broken benches, sawn steps in ice, cut blocks in iron, shovel bites in loose matter, and a hand-cleared pocket for crystals.

@@ -1,6 +1,6 @@
 """Simple fights between the ships of catalog.json, to show that no ship always wins and that each one is good at its own job.
 
-    python catalog/duels.py              duels, jobs, hand weapons and trade, in numbers
+    python catalog/duels.py              duels, jobs, hand weapons, and who has something to trade
     python catalog/duels.py <id> <id>    one fight, told second by second
 
 It is a rough model, and says nothing about a good pilot. Ships move in a plane with a position, a velocity and a heading. Nothing slows them but their
@@ -364,31 +364,11 @@ def hands():
 
 
 def trade():
-    goods = {i: e["values"] for i, e in ALL.items() if e["kind"] in ("good", "material")}
-    if not goods:
-        return
-    T, t = B["trade"], ALL["trader"]["values"]
-    homes = {e["culture"]: e["values"]["position_ly"] for e in ALL.values() if e["kind"] == "system" and e["culture"] != "none" and e["values"].get("position_ly")}
-    print(f"\nTRADE. What a family trader ({t['cargo_t']} t, {t['speed_ly_day']} ly a day, {t['cost_marks_per_day']} marks a day) clears on its best lawful trips, a day")
-    hold_m3, rows = 420, []
-    for a in homes:
-        for b in homes:
-            if a == b or "kesh" in (a, b) or "joined" in (a, b):
-                continue
-            days = sum((x - y) ** 2 for x, y in zip(homes[a], homes[b])) ** .5 / t["speed_ly_day"] + 4
-            for i, g in goods.items():
-                if a in g["made_by"] and (b in g["wanted_by"] or b in g["banned_by"]):
-                    n = min(t["cargo_t"] * 1000 / g["mass_kg"], hold_m3 / g["volume_m3"], 12000 / (g["price"] * T["maker_sells_at"]))
-                    bad = b in g["banned_by"]
-                    gain = n * g["price"] * ((T["banned_pays"] if bad else T["wanter_pays"]) - T["maker_sells_at"])
-                    rows.append((gain / days - t["cost_marks_per_day"], i, a, b, days, bad))
-    for lawful in (True, False):
-        r = sorted((x for x in rows if x[5] != lawful), reverse=True)
-        print("  " + ("lawful:   " if lawful else "forbidden:") + f" {sum(x[0] > 0 for x in r)} of {len(r)} trips pay. Best: " + "; ".join(f"{ALL[i]['name']} {a} to {b} {g:.0f}" for g, i, a, b, _, _ in r[:4]))
-    both = sorted({x[2] for x in rows if x[0] > 0}), sorted({x[3] for x in rows if x[0] > 0})
-    few = [c for c in homes if c not in ("kesh", "joined") and min(sum(c in g[k] for g in goods.values()) for k in ("made_by", "wanted_by")) < 3]
-    print("  every trading people makes and wants at least three things" if not few else f"  TOO LITTLE TRADE: {few}")
-    print(f"  with a hold of {hold_m3} m3 and 12,000 marks to spend. Paying trips start at {len(both[0])} home worlds and end at {len(both[1])}")
+    """Every people that trades has something to offer and something it lacks. Without both it has no part in such stories."""
+    goods = [e["values"] for e in ALL.values() if e["kind"] in ("good", "material")]
+    homes = [e["culture"] for e in ALL.values() if e["kind"] == "system" and e["culture"] not in ("none", "kesh", "joined")]
+    few = [c for c in homes if min(sum(c in g[k] for g in goods) for k in ("made_by", "wanted_by")) < 3]
+    print("\nTRADE. " + (f"TOO LITTLE: {few}" if few else "Every trading people makes and lacks at least three things"))
 
 
 if __name__ == "__main__":

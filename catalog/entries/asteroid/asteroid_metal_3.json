@@ -11,7 +11,7 @@
  "values": {
   "type": "metal",
   "can_land": true,
-  "materials": {"material_iron": 1, "material_platinum": 0.4, "material_gold": 0.2, "material_uranium": 0.1}
+  "materials": ["material_iron", "material_platinum", "material_gold", "material_uranium"]
  },
  "scan": {
   "glance": "A metal giant, 900 m.",

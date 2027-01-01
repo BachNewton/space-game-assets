@@ -76,6 +76,55 @@
      "type": "string",
      "minLength": 10,
      "maxLength": 240
+    },
+    "economy": {
+     "type": "object",
+     "properties": {
+      "runs_on": {
+       "enum": [
+        "plenty",
+        "gift",
+        "honor",
+        "shares",
+        "shared_knowledge",
+        "duty",
+        "proof",
+        "documents",
+        "secrets",
+        "profit",
+        "permits",
+        "allotment",
+        "assent",
+        "labor"
+       ],
+       "description": "What moves things and work from one person to another"
+      },
+      "way": {
+       "type": "string",
+       "minLength": 20,
+       "maxLength": 400,
+       "description": "Who gets what, and why they work"
+      },
+      "standing": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 240,
+       "description": "What makes a person count for something among them"
+      },
+      "lacks": {
+       "type": "string",
+       "minLength": 5,
+       "maxLength": 240,
+       "description": "What they can't make enough of"
+      }
+     },
+     "required": [
+      "runs_on",
+      "way",
+      "standing",
+      "lacks"
+     ],
+     "additionalProperties": false
     }
    },
    "required": [
@@ -87,7 +136,8 @@
     "currency",
     "fights_to",
     "opening_reputation",
-    "trade_manners"
+    "trade_manners",
+    "economy"
    ],
    "additionalProperties": false
   },

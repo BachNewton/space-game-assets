@@ -15,7 +15,13 @@
   "currency": "kesh_money",
   "fights_to": "They don't fight. They read out what comes next.",
   "opening_reputation": -60,
-  "trade_manners": "There is no trade, only allotment."
+  "trade_manners": "There is no trade, only allotment.",
+  "economy": {
+   "runs_on": "allotment",
+   "way": "They are given what the order foresees, like those they read it to.",
+   "standing": "The date of the next order, and being the one who opens it.",
+   "lacks": "Anyone who could answer a question."
+  }
  },
  "hail": {
   "friendly": "You may ask. I will answer what I can.",

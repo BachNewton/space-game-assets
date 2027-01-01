@@ -16,7 +16,13 @@
   "home": "human_planet_3",
   "fights_to": "Hold, talk, and get everyone home.",
   "opening_reputation": 100,
-  "trade_manners": "At home nothing has a price. Abroad a ship trades its surplus through an account in marks, and its officers answer for every entry."
+  "trade_manners": "At home nothing has a price. Abroad a ship trades its surplus through an account in marks, and its officers answer for every entry.",
+  "economy": {
+   "runs_on": "plenty",
+   "way": "Fabricators make food, clothes, tools and homes, and nobody at home pays for them. People work because they want to be good at something, or because somebody asked. Nobody is hungry, and some don't know what to do with themselves.",
+   "standing": "What you have learned, whom you have helped, and whether people ask for you again.",
+   "lacks": "Places aboard ships, time with the few who are very good at something, and the medicine whose recipe the Houses own."
+  }
  },
  "hail": {
   "friendly": "We read you clearly. You have a friend in range.",

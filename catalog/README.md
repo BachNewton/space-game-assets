@@ -14,7 +14,7 @@ single thing by name, so new content is a new entry.
 | `catalog.json` | What the game reads. The script builds it: the same entries, plus what it measured in the models and worked out. Don't edit it |
 | `schema/<kind>.json` | A JSON Schema for the files in `entries/`: every field of a kind, with its limits and what it means |
 | `schema/built/<kind>.json` | The same for `values` in `catalog.json`, which the game reads. Worlds and anomalies have one so far |
-| `balance.json`, `balance.md` | The few numbers from which ships, prices and weapons follow, and why |
+| `balance.json`, `balance.md` | The few numbers from which ships and weapons follow, and why |
 | `versions.json` | The version, what changed in it, and the retired ids |
 | `duels.py` | Simple fights that test the balance |
 
@@ -37,16 +37,17 @@ single thing by name, so new content is a new entry.
 
 A field that is missing doesn't exist for that thing. Some kinds have more:
 
-- **World:** `system`, `orbit` and facts from the system's data. Its model has a radius of 1; use `radius_km`. `materials` says how rich the
-  ground is, from 0 to 1. `hazards` and `can_land` are ready to use.
+- **World:** `system`, `orbit` and facts from the system's data. Its model has a radius of 1; use `radius_km`. `materials` says what lies in
+  its ground. `hazards` and `can_land` are ready to use.
 - **Event:** something that matters to more than one world. `years_ago` is when it began, `lasted_years` how long it took, `peoples` whom it happened to. It has no model.
 - **Anomaly:** one of six places in space, drawn by a shader instead of a model: `files.shader`, `files.numbers`, and `shared/sky/anomalies/README.md`. `dangers` says what harms a ship within how many km, and
   `differs_from_nature` where the game departs from nature. `evidence` is how a player finds out each thing. `position_ly` and `neighbors` come from `star-map.json`. The Still Field's `field` is its rule, ready to program.
 - **Point of interest:** `secret` is what there is to find out. Nothing else in the catalog gives it away, so show it only when it is earned.
-- **Culture:** `hail` (first words over the radio: friendly, wary, hostile) and `relations` with every neighbor, from `star-map.json`.
+- **Culture:** `economy` is how things and work move among them, what gives a person standing, and what they lack. `hail` (first words over the radio: friendly, wary, hostile) and `relations` with every neighbor, from `star-map.json`.
 - **Ship, craft, station:** see "Flight" below. `shield`, `hull` with its `sections`, `beam`, `torpedo`, `tractor`, `flight`, `crew`, `rooms`. `damage` is for one
   mount and one shot. `model_lacks` lists what its model still needs, and `model_faults` what is wrong in it.
-- **Good, material:** `made_by`, `wanted_by` and `banned_by` are cultures. Prices are in marks.
+- **Good, material:** `made_by`, `wanted_by` and `banned_by` are cultures. `price`, in marks, is what people there usually pay: for talk, signs and the price board. The player has no account, and nothing is added up.
+  A material's `found` says on which kinds of worlds and asteroids it lies, the most common first.
 - **Good:** `files.load` is a tray full of it, and `values.load` the size of crate that it fills and how many pieces it holds. A good without them travels on its own.
 - **Material:** `files.deposit_ground` and `files.deposit_asteroid` are where it is mined, each as whole, half mined and used up, in that order. `files.pieces` are the loose
   lumps, each a node `Piece_nn`.
@@ -92,10 +93,10 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | `scene` | Acts on a timeline, in seconds. `view: "player"` plays through the player's eyes, `"cameras"` through those it names |
 | `quest` | Steps. A step is done when its `done_when` is true. Then comes `next`, the first of its `branches` that is true, or an ending (`ends`) |
 
-**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `has`, `quest` (with `is`) or `did` (with `to`, and `at_least` or `at_most`).
-**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave` or `prices_of` (with `times`). Both are the same everywhere, in `catalog/schema/story.json`.
+**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `has`, `quest` (with `is`), `did` (with `to`, and `at_least` or `at_most`), `supply` (with `in` and `is`) or `trade_with` (with `is`).
+**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave`, `supply` (with `in` and `to`) or `trade_with` (with `to`). Both are the same everywhere, in `catalog/schema/story.json`.
 
-**Deeds** (`did`) are what the player does in the world, without a word. The engine keeps a diary of them in the saved game: what, to which id, where, when (in days of the game), and how much. It writes down
+**Deeds** (`did`) are what the player does in the world, without a word. The engine keeps a diary of them in the saved game: what, to which id, where, and when (in days of the game). It writes down
 **every** deed from the first minute, also those that no story asks for yet, because a later story may. Nothing on the screen says that a deed was noted.
 
 | Deed | Counts | When to write it down |
@@ -106,14 +107,22 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | `left_behind` | times | The player knew that they needed help, and left or came too late |
 | `visited`, `landed_on`, `searched`, `scanned` | times | `searched` means that the player has looked at what there was to find |
 | `hours_with`, `hours_at` | hours of the game | The player was near that person, or in that place, and not in a menu |
-| `traded_with` | deals | |
-| `profit_percent` | average of all deals | How far the player came out ahead of the fair prices in the catalog. 0 is fair, 40 is hard bargaining, -20 is generous |
-| `collected` | units | Taken from the ground, a wreck or an asteroid |
-| `gave_to`, `stole_from` | units | Without payment. `stole_from` counts whether or not somebody saw |
+| `traded_with` | deals | `terms` says how it felt to the other side: `gift`, `generous`, `fair` or `hard` |
+| `mined_at` | times | Something was dug or cut out there. Whose ground it was follows from the place |
+| `brought_to` | times | A load that they needed has arrived |
+| `stole_from` | times | Whether or not somebody saw |
 | `sent` | times | The player ordered this person to do something dangerous or unwelcome |
 
 - `to` is an id. A culture's id stands for everyone and everything of that culture. `during` limits it to one quest, and `days_since` waits until the last time is that long ago.
 - `at_most: 0` asks for what the player did **not** do.
+**The economy is a few states, and no amounts** (why: `story-guide.md`, "Trade and mining"). The engine keeps no stock, purse, profit or yield.
+
+- `supply` is how well a place is off for one good or material: `none`, `short`, `enough` or `plenty`. At the start it follows from the culture of the place: `plenty` of what is `made_by` it, `short` of what is `wanted_by` it,
+  `enough` of the rest. Stories change it, and a game shows it: empty shelves, a closed ward, a dark street, a full market.
+- `trade_with` is how a culture trades with the player: `open` at the start, `strained`, or `closed`. The Kesh and the Joined begin with `closed`.
+- `has`, `give` and `take` are about one load as a whole: this medicine, for that ward. It is aboard or it isn't.
+- A deposit is `whole`, `half` mined or `empty`. Which one a place shows is the result of a story.
+
 - What begins because of a deed says in `because` how one led to the other, and how whoever acts on it came to know. It is for building and testing, and never shown.
 
 - A dialogue or scene with `starts_when` begins as soon as that is true. Without it, something has to `start` it. It runs once, unless `again` is true.

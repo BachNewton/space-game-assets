@@ -8,7 +8,7 @@
  "long": "One side is old and pitted and the other is fresh. Miners like a fresh side, because it shows what is inside.",
  "model": "shared/asteroids/rocky_slab.glb",
  "picture": "shared/renders/asteroids.png",
- "values": {"type": "stony", "can_land": false, "materials": {"material_iron": 0.2, "material_quartz": 0.5}},
+ "values": {"type": "stony", "can_land": false, "materials": ["material_quartz", "material_iron"]},
  "scan": {
   "glance": "A flat rock, 28 m.",
   "scan": "Stone, some quartz, one clean broken face.",

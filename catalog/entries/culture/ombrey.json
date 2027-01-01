@@ -16,7 +16,13 @@
   "home": "ombrey_planet_3",
   "fights_to": "Make attacking them a bad investment.",
   "opening_reputation": 20,
-  "trade_manners": "Everything is written and signed twice. They will tell you an unpleasant truth about a contract if you ask, and only if you ask."
+  "trade_manners": "Everything is written and signed twice. They will tell you an unpleasant truth about a contract if you ask, and only if you ask.",
+  "economy": {
+   "runs_on": "profit",
+   "way": "Everything can be had, at a price, and a price can be written for nearly anything. Houses lend, insure and guarantee. Most Ombrey live well. Those without a House live on its terms.",
+   "standing": "The worth of your House, and never having failed to pay. Giving is admired if it is done by contract.",
+   "lacks": "Trust that they haven't paid for."
+  }
  },
  "hail": {
   "friendly": "Your credit is good here. That is not something we say lightly.",

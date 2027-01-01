@@ -22,7 +22,7 @@
   "wanted_by": ["pellin", "selvane", "stelk"],
   "banned_by": [],
   "danger": "none",
-  "found": {"worlds": { "lava": 0.2, "rock": 0.05 }, "asteroids": { "metal": 0.15 }, "where": "Close to volcanic vents, where it rises with the lava.", "denser_than": 3500},
-  "mining": {"hardness": 0.3, "kg_per_m3": 0.01, "how": "Collect it near vents, or wash it out of crushed rock."}
+  "found": {"worlds": ["lava", "rock"], "asteroids": ["metal"], "where": "Close to volcanic vents, where it rises with the lava.", "denser_than": 3500},
+  "mining": {"how": "Collect it near vents, or wash it out of crushed rock."}
  }
 }

@@ -16,7 +16,13 @@
   "home": "pellin_planet_3_moon_2",
   "fights_to": "Run, and make chasing them expensive.",
   "opening_reputation": 20,
-  "trade_manners": "Everything has a price and every price has a story. They expect you to argue, and think less of you if you don't."
+  "trade_manners": "Everything has a price and every price has a story. They expect you to argue, and think less of you if you don't.",
+  "economy": {
+   "runs_on": "shares",
+   "way": "A ship belongs to those who work her, in equal parts. At home the land feeds too few. On a good run everyone is rich for a week.",
+   "standing": "The runs you have made, and whether people will share a berth with you again.",
+   "lacks": "Land, spare parts, and somewhere they may land without a permit."
+  }
  },
  "hail": {
   "friendly": "Look who still owes me a dock fee. What are you carrying?",

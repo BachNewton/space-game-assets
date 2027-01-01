@@ -8,7 +8,7 @@
  "long": "The closest world to the sun, metal-rich and airless. One side bakes, the other never warms, and between them runs a narrow band where a suit can work.",
  "system": "human_system",
  "orbit": [1],
- "values": {"materials": {"material_iron": 0.9}},
+ "values": {"materials": {"also": ["material_iron"]}},
  "scan": {
   "scan": "Little crust, and iron close to the surface. No air. The same face nearly always points to the sun.",
   "study": "Most of the crust was torn away by one great impact, early. Metal that lies deep on other worlds is in reach here, which makes it the cheapest metal in the system and the hardest to stand on."

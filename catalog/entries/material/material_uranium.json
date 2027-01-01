@@ -23,7 +23,7 @@
   "banned_by": ["marowen"],
   "why_banned": "Two harbors still can't be entered since a cargo leaked.",
   "danger": "radioactive",
-  "found": {"worlds": { "rock": 0.1, "lava": 0.12 }, "asteroids": { "stony": 0.05 }, "where": "Old rock in a few places. One frozen outpost is famous for it.", "denser_than": 3900},
-  "mining": {"hardness": 0.6, "kg_per_m3": 2, "how": "Dig it with machines, from a distance."}
+  "found": {"worlds": ["lava", "rock"], "asteroids": ["stony"], "where": "Old rock in a few places. One frozen outpost is famous for it.", "denser_than": 3900},
+  "mining": {"how": "Dig it with machines, from a distance."}
  }
 }

@@ -8,7 +8,7 @@
  "long": "A dry world of glass sand where storms bring lightning and no water. Marowen glass comes from here, and so do many of their burned surveyors.",
  "system": "marowen_system",
  "orbit": [2],
- "values": {"materials": {"material_quartz": 0.9}, "surface": {"sand": 0.75, "rock": 0.15, "glass": 0.05, "dust": 0.05}},
+ "values": {"materials": {"also": ["material_quartz"]}, "surface": {"sand": 0.75, "rock": 0.15, "glass": 0.05, "dust": 0.05}},
  "scan": {
   "scan": "Quartz sand, very pure. Thin dry air and constant lightning. 84 degrees on average.",
   "study": "The same ridges are struck again and again, because of the metal in them. Where the lightning has dug, mining is easy. Where it has dug recently, it isn't safe."

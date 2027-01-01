@@ -16,7 +16,13 @@
   "home": "lorune_planet_3",
   "fights_to": "Protect the archive.",
   "opening_reputation": 45,
-  "trade_manners": "They would rather copy than buy. A document they have not seen opens doors that money does not."
+  "trade_manners": "They would rather copy than buy. A document they have not seen opens doors that money does not.",
+  "economy": {
+   "runs_on": "documents",
+   "way": "The College feeds its people and owns everything they write. Work is copying, comparing and looking after what is old. A page nobody else has opens every door.",
+   "standing": "What you have found, and whether it held when others checked it.",
+   "lacks": "Room, quiet, and people who will guard the doors."
+  }
  },
  "hail": {
   "friendly": "We have read of you. We would like to hear the rest.",

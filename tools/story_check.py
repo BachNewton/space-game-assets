@@ -8,15 +8,16 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("quest", "dialogue", "scene", "character", "fact")
-ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "has", "quest", "did")
-CHANGES = ("set", "add", "trust", "give", "take", "start", "appear", "leave", "prices_of")
+ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "has", "quest", "did", "supply", "trade_with")
+CHANGES = ("set", "add", "trust", "give", "take", "start", "appear", "leave", "supply", "trade_with")
+SUPPLY, TRADE = ("none", "short", "enough", "plenty"), ("open", "strained", "closed")
 SHIPS = ("starship", "shuttlecraft", "station", "civilian_ship")
 PLACES = ("world", "system", "station", "capital", "point_of_interest", "derelict", "anomaly", "nebula", "starship", "shuttlecraft", "civilian_ship")
 DEEDS = {"attacked": SHIPS + ("character", "satellite"), "destroyed": SHIPS + ("satellite",), "killed": ("character",), "stunned": ("character",), "spared": SHIPS + ("character",),
          "rescued": SHIPS + ("character",), "left_behind": SHIPS + ("character",), "visited": PLACES, "landed_on": ("world", "capital", "point_of_interest"),
          "searched": PLACES, "scanned": PLACES + ("character", "satellite", "debris", "asteroid"), "hours_with": ("character",), "hours_at": PLACES + ("room",),
-         "traded_with": ("character", "station", "civilian_ship"), "profit_percent": ("character", "station", "civilian_ship"), "collected": ("good", "material"),
-         "gave_to": ("character", "station", "civilian_ship"), "stole_from": ("character",) + SHIPS, "sent": ("character",)}   # what each can be done to, besides a culture
+         "traded_with": ("character", "station", "civilian_ship"), "mined_at": PLACES + ("asteroid",),
+         "brought_to": PLACES + ("character",), "stole_from": ("character",) + SHIPS, "sent": ("character",)}   # what each can be done to, besides a culture
 NEEDS = {"walk_to": "spot", "stand_at": "spot", "play": "clip", "open": "clip", "look_at": "at", "say": "line", "effect": "effect", "camera": "camera", "change": "does"}
 
 
@@ -76,6 +77,15 @@ def check(entries, built, problem, note):
             elif s["marker"] not in room["markers"]:
                 problem(i, f"{s['room']} has no marker {s['marker']}")
 
+    def state(i, what, o, value):
+        """How well a place is supplied with something, or how a culture trades with the player."""
+        if value not in (SUPPLY if what == "supply" else TRADE):
+            problem(i, f"{what} can't be {value!r}")
+        if what == "supply" and (kind(o["supply"]) not in ("good", "material") or kind(o.get("in")) not in PLACES):
+            problem(i, f"supply needs a good or material, and a place: {o['supply']} in {o.get('in')}")
+        if what == "trade_with" and kind(o["trade_with"]) != "culture":
+            problem(i, f"trade_with {o['trade_with']}, which is no culture")
+
     def clip(i, who, name):
         person = entries.get(who, {}).get("values", {}).get("person")
         have = built.get(person, {}).get("clips")
@@ -122,8 +132,12 @@ def check(entries, built, problem, note):
                         problem(i, f"did {o['did']} needs either at_least or at_most")
                     elif "days_since" in o and "at_most" in o:
                         problem(i, f"did {o['did']}: days_since asks when it last happened, so it goes with at_least")
+                    if "terms" in o and o["did"] != "traded_with":
+                        problem(i, f"did {o['did']} has no terms: only traded_with has")
                     if "during" in o and kind(o["during"]) != "quest":
                         problem(i, f"during {o['during']}, which is no quest")
+                elif a in ("supply", "trade_with"):
+                    state(i, a, o, o.get("is"))
                 elif a == "has" and o["has"] not in entries:
                     problem(i, f"asks for {o['has']}, which doesn't exist")
                 elif a in ("at", "used"):
@@ -147,8 +161,8 @@ def check(entries, built, problem, note):
                     problem(i, f"{w}s {o[w]}, which doesn't exist")
                 elif w in ("appear", "leave") and (kind(o[w]) not in ("character",) + SHIPS + ("container", "derelict", "satellite") or (w == "appear" and kind(o.get("at")) not in PLACES)):
                     problem(i, f"{o[w]} can't {w} like that")
-                elif w == "prices_of" and (kind(o[w]) != "culture" or "times" not in o):
-                    problem(i, "prices_of needs a culture and times")
+                elif w in ("supply", "trade_with"):
+                    state(i, w, o, o.get("to"))
                 elif w == "start":
                     started.add(o["start"])
                     if kind(o["start"]) not in ("dialogue", "scene", "quest"):

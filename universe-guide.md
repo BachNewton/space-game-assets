@@ -557,7 +557,7 @@ own sake; a face stays believable and free to move when it talks. Individuals di
 | Stelk | hard plates along cheekbone and jaw, with a seam between | thin straight mouth, narrow eyes, square chin | none; the plates are kept bare and clean |
 | Amarit | three soft folds fanning up from between the brows | long earlobes, pointed chin, full lower lip | dark hands and a dark band across the eyes, natural |
 | Lorune | two smooth low horns that follow the skull backward | long narrow face, large pale eyes, fine nose | fine lines of script along the hairline, added in life |
-| Kesh | overlapping shell plates at the hinge of the jaw, one more for every few years served | no hair or brows, flat nose with slits, ringed eyes | a batch mark on the neck |
+| Kesh | two large plates of horn on each side, rising out of the skin and lying back along the skull, the last one where an ear would be | forehead and low broad nose in one level plane, level bar-shaped pupils, a hearing dish for an ear, fine scales, no hair | a batch mark on the neck |
 | The Joined | whatever they were born as | same calm expression on all, eyes that move together | a pale lit seam from temple to jaw |
 | Likewise | human, a little too even | fine seams, no pores or moles | soft light under the skin at the wrists |
 
@@ -593,7 +593,7 @@ morph targets are lost.
 | Pellin | brick, peach, cocoa, plum |
 | Hallin | dark, slate, russet, pale; fur color varies too |
 | Amarit | gold, bronze, night, pearl; the eye band is always darker than the skin |
-| Brannoc | red, rust, iron, ochre |
+| Brannoc | ochre, sand, umber, iron grey |
 | Selvane | violet, dusk, teal, ash; the patch around one eye differs on everyone |
 | Oshene, Ombrey, Stelk, Lorune | one color for all, only a little lighter or darker |
 | Kesh | exactly the same on every one: they are made to a pattern |
@@ -726,3 +726,31 @@ each ship and city has its own mix.
 | Kesh | adults of 4 to 19 years, all one build | the newly grown in groups with a minder, and hardly anyone old | none: they are made, not born, and use "they" |
 | The Joined | adults of every species | the same; no child is ever seen, and nobody there can say why | whatever they were born as; it no longer means anything to them |
 | Tenders and Likewise | anywhere; Tenders have no age | the Likewise age their one body a little on purpose | Tenders have none; the Likewise choose |
+
+## 26. Plenty and want
+
+**Almost everybody could have enough. Who does is a question of power, history and values, and no longer of skill.**
+
+**Fabricators** make food, cloth, medicine, tools and parts out of plain matter, layer by layer. Every people knows how to build them. They end want only where five things are true, and each of them can be taken away:
+
+- **Matter:** they arrange atoms and don't create any. Without carbon, water and metals they stand idle. That is why mines and ice still matter.
+- **Energy:** a day's food for a city costs as much power as the city's lights. A colony on its last fuel eats tinned food.
+- **The recipe:** a pattern has to be known, and somebody may own it. Fever medicine costs four marks to make, and the Houses own the process.
+- **Upkeep:** a fabricator can't make all of its own parts. Whoever delivers them has a say.
+- **Some things can't be made at all:** field crystals, living things, land, a place aboard a ship, somebody's time, trust.
+
+So scarcity in this game always has a reason that a player can find, and often somebody who would like it to stay. It is also a choice what to do about it: a shipload of free goods can feed a town, and close every workshop in it.
+
+**How each people lives with this** is in its entry, under `economy` (`catalog/entries/culture/`): who gets what, what gives a person standing, and what they lack.
+
+| | Peoples |
+|---|---|
+| Plenty, without money | Humans. The Joined, at the price of everything else |
+| Gifts, honor, duty | Amarit, Brannoc, Hallin |
+| Knowing and proving | Oshene, Marowen, Lorune, Selvane |
+| Trade and shares | Ombrey for profit, Pellin in equal parts, Tenders and Likewise by their work |
+| Rule and allotment | Stelk by permit, Kesh by order |
+
+- **No way of living is the finished one.** Humans have ended want, and not loneliness, boredom or the wish to be needed, and they can be tactless toward people who still count. Every other way does something better than theirs, and hurts somebody.
+- **Show it in things:** what is worn out and what is spare, who carries their own bags, what stands in a window, what is locked, what is offered to a guest.
+- **It isn't a system to play.** Trade and mining work through states of the world and through people: `story-guide.md`, "Trade and mining".

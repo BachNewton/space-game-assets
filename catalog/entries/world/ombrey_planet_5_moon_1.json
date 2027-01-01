@@ -8,7 +8,7 @@
  "long": "Lava, sulfur and real gold, at last, in places where nobody can stay for long.",
  "system": "ombrey_system",
  "orbit": [5, 1],
- "values": {"materials": {"material_gold": 0.9}, "surface": {"sulfur": 0.4, "rock": 0.4, "lava": 0.1, "glass": 0.07, "metal": 0.03}},
+ "values": {"materials": {"also": ["material_gold"]}, "surface": {"sulfur": 0.4, "rock": 0.4, "lava": 0.1, "glass": 0.07, "metal": 0.03}},
  "scan": {
   "scan": "Lava and frozen sulfur, no air. Heavy metals, gold among them, near the vents.",
   "study": "The gold comes up with the lava and falls as beads. By agreement nobody works the field. There is enough there to make gold worthless."

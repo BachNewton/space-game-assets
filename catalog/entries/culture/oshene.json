@@ -16,7 +16,13 @@
   "home": "oshene_planet_3",
   "fights_to": "Not be there. Weapons disturb the measurements.",
   "opening_reputation": 50,
-  "trade_manners": "They name one price, after weighing twice, and never move from it. Offering a second price ends the talk."
+  "trade_manners": "They name one price, after weighing twice, and never move from it. Offering a second price ends the talk.",
+  "economy": {
+   "runs_on": "proof",
+   "way": "The Order gives its members what they need and its results to everyone. What gets time, instruments and hands is decided by how good the question is, and arguments about that can last for years.",
+   "standing": "Measurements that stood when others repeated them. Having admitted a mistake counts almost as much.",
+   "lacks": "Silence. Traffic, engines and weapons disturb their instruments."
+  }
  },
  "hail": {
   "friendly": "Your signal agrees with our records. Come closer, slowly.",

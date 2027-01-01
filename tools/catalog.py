@@ -413,9 +413,6 @@ def ship_values(e, got, files, B):
             lacks.append("Tractor_01")
     out.pop("tractor_range_m", None)
     out["seen_at_m"] = r3(b["seen_at_m"] * min(4, (mass / b["standard_mass_t"]) ** (1 / 3)) / (1 + points.get("hide", 0) / b["hide_halves_at_points"]))
-    if "crew" in v and split.get("drive"):
-        t = B["trade"]
-        out["cost_marks_per_day"] = r3(v["crew"]["normal"] * t["ship_cost_marks_per_day_per_crew"] + mass / 1000 * t["ship_cost_marks_per_day_per_1000_t"])
     if split.get("shield") and not files.get("shield"):
         lacks.append("a shield model")
     if lacks:
@@ -442,19 +439,17 @@ def world_values(e, w, materials, around, planet, star):
     out.update(world_facts.facts(e["id"], w, planet, star, air, e.get("values", {}), r3))
     if "owner" in e.get("values", {}):
         out["owner"] = e["values"]["owner"]
-    held = {}
+    held = []
     for m, x in materials.items():
         f = x["values"]["found"]
         if kind in f["worlds"]:
-            rich = f["worlds"][kind]
             if "denser_than" in f and w["density_kg_m3"] < f["denser_than"] or "colder_than_c" in f and t > f["colder_than_c"] or "hotter_than_c" in f and t < f["hotter_than_c"]:
                 continue
-            if "denser_than" in f:
-                rich *= min(1.5, .7 + (w["density_kg_m3"] - f["denser_than"]) / 3000)
-            held[m] = round(min(1, rich), 2)
-    held.update(e.get("values", {}).get("materials", {}))
+            held.append(m)
+    own = e.get("values", {}).get("materials", {})
+    held = [m for m in own.get("also", []) + [x for x in held if x not in own.get("also", [])] if m not in own.get("without", [])]
     if held:
-        out["materials"] = {k: x for k, x in sorted(held.items(), key=lambda p: (-p[1], p[0])) if x > 0}
+        out["materials"] = held
     return out
 
 

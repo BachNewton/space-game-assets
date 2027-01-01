@@ -8,7 +8,7 @@
  "long": "Water, air and fuel for a ship in trouble. Hallin crews mark these on their charts as gifts.",
  "model": "shared/asteroids/ice_shard.glb",
  "picture": "shared/renders/asteroids.png",
- "values": {"type": "ice", "can_land": false, "materials": {"material_ice": 0.9}},
+ "values": {"type": "ice", "can_land": false, "materials": ["material_ice"]},
  "scan": {
   "glance": "A bright shard, 15 m.",
   "scan": "Water ice, very pure.",

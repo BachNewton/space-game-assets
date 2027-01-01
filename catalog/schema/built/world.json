@@ -466,15 +466,11 @@
    }
   },
   "materials": {
-   "type": "object",
-   "properties": {},
-   "required": [],
-   "additionalProperties": {
-    "type": "number",
-    "minimum": 0,
-    "maximum": 1
+   "type": "array",
+   "items": {
+    "$ref": "common.json#/$defs/id"
    },
-   "description": "How rich the ground is, by the id of the material"
+   "description": "What lies in its ground"
   },
   "owner": {
    "type": "string"

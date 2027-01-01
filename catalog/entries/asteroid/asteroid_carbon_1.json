@@ -8,7 +8,7 @@
  "long": "Its own weak pull holds it together, and nothing else. Land on it and you go in to the waist. Push off and it follows you.",
  "model": "shared/asteroids/carbon_rubble.glb",
  "picture": "shared/renders/asteroids.png",
- "values": {"type": "carbon", "can_land": false, "materials": {"material_carbon": 0.7, "material_ice": 0.2}},
+ "values": {"type": "carbon", "can_land": false, "materials": ["material_carbon", "material_ice"]},
  "scan": {
   "glance": "A black lump, 60 m.",
   "scan": "Loose carbon-rich rubble with hollow spaces. Some ice inside.",

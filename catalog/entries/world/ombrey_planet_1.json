@@ -8,7 +8,7 @@
  "long": "Fools once came here for the color. The color is iron. The Houses tell the story to every apprentice.",
  "system": "ombrey_system",
  "orbit": [1],
- "values": {"materials": {"material_gold": 0, "material_iron": 0.6}},
+ "values": {"materials": {"also": ["material_iron"], "without": ["material_gold"]}},
  "scan": {
   "scan": "Iron-stained rock, no air, 190 degrees. Flakes of stone peel off in the heat.",
   "study": "There is no gold in it at all. The assay from the first rush is still displayed on {ombrey_station}, next to what the shares had cost."

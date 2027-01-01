@@ -16,7 +16,13 @@
   "home": "selvane_planet_2",
   "fights_to": "Strike once, unseen, and be gone.",
   "opening_reputation": 0,
-  "trade_manners": "They pay well for what nobody else has heard. They tell you what they want only after you have said what you have."
+  "trade_manners": "They pay well for what nobody else has heard. They tell you what they want only after you have said what you have.",
+  "economy": {
+   "runs_on": "secrets",
+   "way": "The Assembly looks after its people and doesn't explain how. Everything else moves by what one knows and the other doesn't. Nobody writes down what is owed.",
+   "standing": "What you are trusted with. Nobody may say what it is, so others judge by who stops talking when you come in.",
+   "lacks": "Light, warm ground, and friends who would say so openly."
+  }
  },
  "hail": {
   "friendly": "You are expected. Say nothing further on this channel.",

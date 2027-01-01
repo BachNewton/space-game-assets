@@ -8,7 +8,7 @@
  "long": "One of these pays for a crew's winter. Two crews have shot at each other over a smaller one.",
  "model": "shared/asteroids/metal_nugget.glb",
  "picture": "shared/renders/asteroids.png",
- "values": {"type": "metal", "can_land": false, "materials": {"material_iron": 0.9, "material_platinum": 0.2}},
+ "values": {"type": "metal", "can_land": false, "materials": ["material_iron", "material_platinum"]},
  "scan": {
   "glance": "A shining lump, 8 m.",
   "scan": "Nickel-iron, nearly pure, with platinum metals in it.",

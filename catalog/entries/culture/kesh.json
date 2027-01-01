@@ -16,7 +16,13 @@
   "home": "kesh_planet_3",
   "fights_to": "Arrive on schedule, in numbers, at any cost.",
   "opening_reputation": -60,
-  "trade_manners": "There is no trade, only allotment. A few twelves swap small things among themselves, and no order mentions it."
+  "trade_manners": "There is no trade, only allotment. A few twelves swap small things among themselves, and no order mentions it.",
+  "economy": {
+   "runs_on": "allotment",
+   "way": "Each is given what the order foresees, at the hour it foresees. Nobody has ever been asked whether it was enough.",
+   "standing": "Rank in the plan. Among themselves it is who came back, and who shared.",
+   "lacks": "Time. They live for about fifteen years after they are grown."
+  }
  },
  "hail": {
   "friendly": "This contact is not on the schedule. Keep talking.",

@@ -16,7 +16,13 @@
   "home": "hallin_planet_3_moon_2",
   "fights_to": "Stand between the danger and the people.",
   "opening_reputation": 50,
-  "trade_manners": "They buy what keeps people alive and ask for credit when they have to. They always pay it back, sometimes late."
+  "trade_manners": "They buy what keeps people alive and ask for credit when they have to. They always pay it back, sometimes late.",
+  "economy": {
+   "runs_on": "duty",
+   "way": "Heat, food and a roof belong to everyone, because the cold allows no other way. In return everyone stands a watch. Hours can be given to others.",
+   "standing": "Hours on watch, above all those that nobody else wanted.",
+   "lacks": "Heat, ships, and people who aren't tired."
+  }
  },
  "hail": {
   "friendly": "We have your light. Come in out of the cold.",

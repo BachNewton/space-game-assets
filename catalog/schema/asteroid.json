@@ -52,13 +52,12 @@
      ]
     },
     "materials": {
-     "type": "object",
-     "properties": {},
-     "required": [],
-     "additionalProperties": {
-      "$ref": "common.json#/$defs/share"
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "common.json#/$defs/id"
      },
-     "description": "Material ids, and how rich it is in each, 0 to 1"
+     "description": "Ids of what it holds, the most first"
     },
     "can_land": {
      "type": "boolean"

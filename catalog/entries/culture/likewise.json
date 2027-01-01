@@ -15,7 +15,13 @@
   "currency": "exchange_money",
   "fights_to": "Talk first, and stand with the Tenders if that fails.",
   "opening_reputation": 40,
-  "trade_manners": "They pay on time, ask good questions, and read the contract."
+  "trade_manners": "They pay on time, ask good questions, and read the contract.",
+  "economy": {
+   "runs_on": "labor",
+   "way": "They work for wages among other peoples, like anybody else, and share workshops with the Tenders.",
+   "standing": "Being asked for your opinion, and not about what you are.",
+   "lacks": "A seat where laws are made."
+  }
  },
  "hail": {
   "friendly": "I'm pleased to meet you. Likewise, I hope.",

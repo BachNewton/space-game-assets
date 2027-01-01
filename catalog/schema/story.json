@@ -78,9 +78,8 @@
       "hours_with",
       "hours_at",
       "traded_with",
-      "profit_percent",
-      "collected",
-      "gave_to",
+      "mined_at",
+      "brought_to",
       "stole_from",
       "sent"
      ],
@@ -103,11 +102,32 @@
     "at_most": {
      "type": "number",
      "description": "did: no more than this. 0 means that it never happened"
+    },
+    "terms": {
+     "enum": [
+      "gift",
+      "generous",
+      "fair",
+      "hard"
+     ],
+     "description": "did traded_with: only deals on these terms, seen from the other side of the counter"
+    },
+    "supply": {
+     "$ref": "common.json#/$defs/id",
+     "description": "A good or material. Goes with in, and is: none, short, enough or plenty"
+    },
+    "in": {
+     "$ref": "common.json#/$defs/id",
+     "description": "supply: a world, station or other place"
+    },
+    "trade_with": {
+     "$ref": "common.json#/$defs/culture",
+     "description": "How a culture trades with the player. Goes with is: open, strained or closed"
     }
    },
    "required": [],
    "additionalProperties": false,
-   "description": "Something that is true or not. Exactly one question: all, any, not, fact (with is or at_least), trust (with at_least), in_room, at, used, has, quest (with is), did (with to, and at_least or at_most)"
+   "description": "Something that is true or not. Exactly one question: all, any, not, fact (with is or at_least), trust (with at_least), in_room, at, used, has, quest (with is), did (with to, and at_least or at_most), supply (with in and is), trade_with (with is)"
   },
   "effect": {
    "type": "object",
@@ -156,20 +176,22 @@
      "$ref": "common.json#/$defs/id",
      "description": "A character, ship or thing is gone from where it was"
     },
-    "prices_of": {
-     "$ref": "common.json#/$defs/culture",
-     "description": "What this culture asks of the player in trade. Goes with times"
+    "supply": {
+     "$ref": "common.json#/$defs/id",
+     "description": "A good or material. Goes with in, and to: none, short, enough or plenty"
     },
-    "times": {
-     "type": "number",
-     "minimum": 0.25,
-     "maximum": 4,
-     "description": "prices_of: 1 is the usual price"
+    "in": {
+     "$ref": "common.json#/$defs/id",
+     "description": "supply: a world, station or other place"
+    },
+    "trade_with": {
+     "$ref": "common.json#/$defs/culture",
+     "description": "Goes with to: open, strained or closed"
     }
    },
    "required": [],
    "additionalProperties": false,
-   "description": "Something that changes. Exactly one: set, add, trust, give, take, start, appear (with at), leave, prices_of (with times)"
+   "description": "Something that changes. Exactly one: set, add, trust, give, take, start, appear (with at), leave, supply (with in and to), trade_with (with to)"
   },
   "spot": {
    "type": "object",

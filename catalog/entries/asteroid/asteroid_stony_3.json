@@ -11,7 +11,7 @@
  "values": {
   "type": "stony",
   "can_land": true,
-  "materials": {"material_iron": 0.3, "material_quartz": 0.4, "material_rare_earths": 0.1}
+  "materials": ["material_quartz", "material_iron", "material_rare_earths"]
  },
  "scan": {
   "glance": "A long rock, 90 m, turning end over end.",

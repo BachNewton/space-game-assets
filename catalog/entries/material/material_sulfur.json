@@ -21,7 +21,7 @@
   "wanted_by": ["amarit", "stelk", "pellin"],
   "banned_by": [],
   "danger": "toxic",
-  "found": {"worlds": { "lava": 0.9 }, "asteroids": {}, "where": "Volcanic moons close to a giant."},
-  "mining": {"hardness": 0.1, "kg_per_m3": 1400, "how": "Shovel it up between two eruptions."}
+  "found": {"worlds": ["lava"], "asteroids": [], "where": "Volcanic moons close to a giant."},
+  "mining": {"how": "Shovel it up between two eruptions."}
  }
 }

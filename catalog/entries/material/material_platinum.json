@@ -22,7 +22,7 @@
   "wanted_by": ["human", "oshene", "selvane"],
   "banned_by": [],
   "danger": "none",
-  "found": {"worlds": { "lava": 0.15 }, "asteroids": { "metal": 0.35 }, "where": "Metal asteroids, and the hottest dense worlds.", "denser_than": 4700},
-  "mining": {"hardness": 0.75, "kg_per_m3": 0.02, "how": "Dissolve it out of metal ore. Slow and poisonous work."}
+  "found": {"worlds": ["lava"], "asteroids": ["metal"], "where": "Metal asteroids, and the hottest dense worlds.", "denser_than": 4700},
+  "mining": {"how": "Dissolve it out of metal ore. Slow and poisonous work."}
  }
 }
