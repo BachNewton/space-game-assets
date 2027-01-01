@@ -18,6 +18,9 @@ import struct
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import world_facts  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(ROOT, "catalog")
 OUT, CACHE, VERSIONS = os.path.join(HOME, "catalog.json"), os.path.join(HOME, ".cache.json"), os.path.join(HOME, "versions.json")
@@ -426,16 +429,17 @@ def ship_values(e, got, files, B):
 GROUND = {"rock", "desert", "ice", "lava", "ocean", "living"}
 
 
-def world_values(e, w, materials, around):
+def world_values(e, w, materials, around, planet, star):
     g, t, kind = w["gravity_g"], w["mean_temperature_c"], w["kind"]
     ground = kind in GROUND
     air = e.get("values", {}).get("air", {"living": "breathable", "desert": "thin", "ocean": "thin"}.get(kind, "none")) if ground else "none"
     hazards = [n for n, yes in (("no_air", ground and air == "none"), ("thin_air", air == "thin"), ("heat", t > 60 and ground), ("deep_cold", t < -60 and ground), ("beyond_a_suit", t > 200 and ground),
                                 ("weak_gravity", ground and g < .1), ("heavy_gravity", ground and g > 1.5), ("lava", kind == "lava"), ("no_ground", not ground)) if yes]
-    o, star = w["orbit"], e["id"].count("_moon_") == 0
-    out = {"world_kind": kind, "air": air, "gravity_g": r3(g), "temperature_c": round(t), "radius_km": round(w["radius_km"]), "mass_kg": w["mass_kg"], "density_kg_m3": round(w["density_kg_m3"]), "day_hours": r3(w["day_hours"]),
-           "one_side_to_" + ("its_star" if star else "its_planet"): bool(w["tidally_locked"]), "year_days" if star else "orbit_days": r3(o["period_days"]), "orbit_km": r3(o["semi_major_axis_km"]),
-           "escape_velocity_km_s": r3(w["escape_velocity_km_s"]), "rings": bool(w.get("rings")), "can_land": ground, "hazards": hazards, "moons": len(w.get("moons", []))}
+    out = {"world_kind": kind, "around": around, "air": air, "gravity_g": r3(g), "temperature_c": round(t), "radius_km": round(w["radius_km"]), "mass_kg": w["mass_kg"], "density_kg_m3": round(w["density_kg_m3"]),
+           "escape_velocity_km_s": r3(w["escape_velocity_km_s"]), "can_land": ground, "hazards": hazards, "moons": len(w.get("moons", []))}
+    out.update(world_facts.facts(e["id"], w, planet, star, air, e.get("values", {}), r3))
+    if "owner" in e.get("values", {}):
+        out["owner"] = e["values"]["owner"]
     held = {}
     for m, x in materials.items():
         f = x["values"]["found"]
@@ -449,7 +453,6 @@ def world_values(e, w, materials, around):
     held.update(e.get("values", {}).get("materials", {}))
     if held:
         out["materials"] = {k: x for k, x in sorted(held.items(), key=lambda p: (-p[1], p[0])) if x > 0}
-    out["around"] = around
     return out
 
 
@@ -463,7 +466,7 @@ def glance(e, v):
     g, t = v["gravity_g"], v["temperature_c"]
     s = f"{what}, {2 * v['radius_km']:,} km across. ".replace(",", " ", 0)
     s += f"{g:.2f} g, {t} °C ".replace("-", "\u2212") + ("at the cloud tops." if not v["can_land"] else "on average.")
-    if v["rings"]:
+    if "rings" in v:
         s += " It has rings."
     s += {"breathable": " You could breathe there.", "thin": " Thin air, not enough to breathe.", "none": ""}[v["air"]]
     return s + (" No ground to land on." if not v["can_land"] else "")
@@ -585,7 +588,7 @@ def build(entries, B, models, before):
             base = entries[e["system"]]["data"].rsplit("/", 1)[0]
             e = dict(e, model=f"{base}/{world['model']}")
             up = next((x for x in entries.values() if x["kind"] == "world" and x["system"] == e["system"] and x["orbit"] == list(at[:1])), {}).get("id") if len(at) == 2 else e["system"]
-            v = world_values(e, world, materials, up)
+            v = world_values(e, world, materials, up, s["planets"][at[0] - 1], s["star"])
             sky = os.path.join(ROOT, base, world["model"][:-4] + "_ground.jpg")
             if os.path.exists(sky):
                 files["ground"] = os.path.relpath(sky, ROOT).replace(os.sep, "/")
@@ -670,6 +673,12 @@ def build(entries, B, models, before):
         b.update({k: got[k] for k in MEASURED if got.get(k) and not (kind in ("world", "system") and k == "size_m")})
         b.pop("model", None)
         b["values"] = v
+        if os.path.exists(os.path.join(HOME, "schema", "built", f"{kind}.json")):             # what the game gets is checked too, not only what people wrote
+            for t in conform(v, read_json(os.path.join(HOME, "schema", "built", f"{kind}.json")), f"built/{kind}.json"):
+                problem(i, f"in catalog.json {t}")
+        if kind == "world":
+            for t in world_facts.doubts(v):
+                problem(i, t)
         built[i] = b
     for i, b in built.items():                                         # names last, when all are known
         built[i] = {k: everywhere(x, lambda t, i=i: fill(t, entries, i)) if k not in ("files", "markers", "clips") else x for k, x in b.items()}

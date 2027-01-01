@@ -13,6 +13,7 @@ single thing by name, so new content is a new entry.
 | `entries/<kind>/<id>.json` | What people write: names, text and choices. One file for each thing. The script never changes these |
 | `catalog.json` | What the game reads. The script builds it: the same entries, plus what it measured in the models and worked out. Don't edit it |
 | `schema/<kind>.json` | A JSON Schema for the files in `entries/`: every field of a kind, with its limits and what it means |
+| `schema/built/<kind>.json` | The same for `values` in `catalog.json`, which the game reads. Worlds have one so far |
 | `balance.json`, `balance.md` | The few numbers from which ships, prices and weapons follow, and why |
 | `versions.json` | The version, what changed in it, and the retired ids |
 | `duels.py` | Simple fights that test the balance |
@@ -46,6 +47,23 @@ A field that is missing doesn't exist for that thing. Some kinds have more:
 - **Clothing:** `kit` is the people kit that holds it and `node` is the part to show.
 
 Another entry is always named by its id. Ignore fields and kinds that you don't know: more will come.
+
+### Planets and moons
+
+`schema/built/world.json` describes every field of a world's `values`, with its type and limits, and the script checks every world against it. In short:
+
+- **`orbit`** is a full ellipse: half axis, nearest and farthest point, eccentricity, three angles, the place at time zero and the period. Planets are measured
+  to the plane of their system, moons to their planet's equator.
+- **`rotation`**: one turn against the stars, the day from noon to noon, the tilt of the axis and the direction in which it leans. That direction stays the same all
+  year, which makes the seasons. `same_side_to` names what the world always shows one face.
+- **`seasons`** says it in words: how strong the tilt makes them, and how much more light falls at the nearest point of the orbit. A moon shares its planet's tilt.
+- **`light`**: how strong the star shines there and how wide it stands in the sky.
+- **`air`** is the short answer for the rules of the game. **`atmosphere`** has pressure and gases, **`surface`** what the ground is, **`made_of`** the whole world.
+  Shares add up to 1.
+- **Order:** the planets of a system count outward from the star in `worlds`, each followed by its moons. `around` names what a world circles.
+
+Orbits, sizes and tilts come from `<culture>/home-system/system_data.json`. `tools/world_facts.py` works out the rest the same way every time, and an entry can overrule air,
+ground and the lean of the axis where its story needs it. The script refuses what can't be, such as an open sea without air.
 
 ## Flight
 

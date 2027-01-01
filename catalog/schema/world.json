@@ -78,6 +78,160 @@
       "breathable"
      ],
      "description": "Only where its kind suggests something else: living worlds have breathable air, deserts and oceans thin air, and the rest none"
+    },
+    "atmosphere": {
+     "type": "object",
+     "properties": {
+      "pressure_bar": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000,
+       "description": "At the ground. On a giant at the cloud tops"
+      },
+      "gases": {
+       "type": "object",
+       "properties": {
+        "hydrogen": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "helium": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "methane": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "nitrogen": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "oxygen": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "carbon_dioxide": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "argon": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "water_vapor": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "sulfur_dioxide": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "ammonia": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "sodium": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        }
+       },
+       "required": [],
+       "additionalProperties": false,
+       "description": "Shares by volume, which add up to 1"
+      }
+     },
+     "required": [
+      "pressure_bar",
+      "gases"
+     ],
+     "additionalProperties": false,
+     "description": "Only where the story says something else than tools/world_facts.py does"
+    },
+    "surface": {
+     "type": "object",
+     "properties": {
+      "rock": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "dust": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "sand": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "soil": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "salt": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "metal": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "glass": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "lava": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "water": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "ice": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "frost": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "snow": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "required": [],
+     "additionalProperties": false,
+     "description": "Only where the story says something else. Shares, which add up to 1"
+    },
+    "axis_leans_toward_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 360,
+     "description": "Only where the time of a season matters to the story"
     }
    },
    "required": [],

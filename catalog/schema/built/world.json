@@ -1,0 +1,500 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "world, values in catalog.json",
+ "description": "What the game gets in values for every planet and moon. tools/world_facts.py works it out",
+ "type": "object",
+ "properties": {
+  "world_kind": {
+   "enum": [
+    "rock",
+    "desert",
+    "ice",
+    "lava",
+    "ocean",
+    "living",
+    "gas",
+    "icegiant"
+   ]
+  },
+  "around": {
+   "type": "string",
+   "description": "Id of the system for a planet, of the planet for a moon"
+  },
+  "radius_km": {
+   "type": "number",
+   "minimum": 100,
+   "maximum": 200000
+  },
+  "mass_kg": {
+   "type": "number",
+   "minimum": 1e+19,
+   "maximum": 1e+29
+  },
+  "density_kg_m3": {
+   "type": "number",
+   "minimum": 300,
+   "maximum": 15000
+  },
+  "gravity_g": {
+   "type": "number",
+   "minimum": 0.01,
+   "maximum": 10,
+   "description": "At the surface, or at the cloud tops of a giant"
+  },
+  "escape_velocity_km_s": {
+   "type": "number",
+   "minimum": 0.1,
+   "maximum": 200
+  },
+  "temperature_c": {
+   "type": "number",
+   "minimum": -273,
+   "maximum": 3000,
+   "description": "Mean over the whole world and year"
+  },
+  "orbit": {
+   "type": "object",
+   "properties": {
+    "semi_major_axis_km": {
+     "type": "number",
+     "minimum": 1000.0,
+     "maximum": 100000000000.0,
+     "description": "Half of the long axis of the ellipse"
+    },
+    "nearest_km": {
+     "type": "number",
+     "minimum": 1000.0,
+     "maximum": 100000000000.0
+    },
+    "farthest_km": {
+     "type": "number",
+     "minimum": 1000.0,
+     "maximum": 100000000000.0
+    },
+    "eccentricity": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.95,
+     "description": "0 is a circle"
+    },
+    "inclination_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 180,
+     "description": "Of a planet to the plane of its system, of a moon to its planet's equator"
+    },
+    "ascending_node_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 360
+    },
+    "periapsis_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 360
+    },
+    "mean_anomaly_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 360,
+     "description": "At time zero. It grows by 360 degrees every period"
+    },
+    "period_days": {
+     "type": "number",
+     "minimum": 0.01,
+     "maximum": 1000000.0,
+     "description": "Days of 24 hours"
+    }
+   },
+   "required": [
+    "semi_major_axis_km",
+    "nearest_km",
+    "farthest_km",
+    "eccentricity",
+    "inclination_deg",
+    "ascending_node_deg",
+    "periapsis_deg",
+    "mean_anomaly_deg",
+    "period_days"
+   ],
+   "additionalProperties": false,
+   "description": "A Kepler ellipse"
+  },
+  "rotation": {
+   "type": "object",
+   "properties": {
+    "period_hours": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 1000000.0,
+     "description": "One turn against the stars"
+    },
+    "noon_to_noon_hours": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "The day that people live by. null: the star never moves through the sky"
+    },
+    "axial_tilt_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 180,
+     "description": "Between the axis and a line straight up from its orbit"
+    },
+    "axis_leans_toward_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 360,
+     "description": "Where the north pole leans, counted like ascending_node_deg. It stays the same all year, and that makes the seasons"
+    },
+    "same_side_to": {
+     "enum": [
+      "star",
+      "planet",
+      null
+     ]
+    }
+   },
+   "required": [
+    "period_hours",
+    "noon_to_noon_hours",
+    "axial_tilt_deg",
+    "axis_leans_toward_deg",
+    "same_side_to"
+   ],
+   "additionalProperties": false
+  },
+  "seasons": {
+   "type": "object",
+   "properties": {
+    "from_tilt": {
+     "enum": [
+      "none",
+      "mild",
+      "clear",
+      "harsh"
+     ]
+    },
+    "from_distance_percent": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000,
+     "description": "How much more light falls at the nearest point of the orbit than at the farthest"
+    }
+   },
+   "required": [
+    "from_tilt",
+    "from_distance_percent"
+   ],
+   "additionalProperties": false
+  },
+  "light": {
+   "type": "object",
+   "properties": {
+    "watts_m2": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000.0,
+     "description": "From the star, above the air. The Earth gets 1361"
+    },
+    "star_width_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 90,
+     "description": "How wide the star stands in the sky. The sun from the Earth: 0.53"
+    }
+   },
+   "required": [
+    "watts_m2",
+    "star_width_deg"
+   ],
+   "additionalProperties": false
+  },
+  "air": {
+   "enum": [
+    "none",
+    "thin",
+    "breathable"
+   ],
+   "description": "The short answer, for the rules of the game"
+  },
+  "atmosphere": {
+   "type": "object",
+   "properties": {
+    "pressure_bar": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000,
+     "description": "At the ground. On a giant at the cloud tops"
+    },
+    "gases": {
+     "type": "object",
+     "properties": {
+      "hydrogen": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "helium": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "methane": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "nitrogen": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "oxygen": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "carbon_dioxide": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "argon": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "water_vapor": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "sulfur_dioxide": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "ammonia": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "sodium": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "required": [],
+     "additionalProperties": false,
+     "description": "Shares by volume, which add up to 1"
+    }
+   },
+   "required": [
+    "pressure_bar",
+    "gases"
+   ],
+   "additionalProperties": false
+  },
+  "surface": {
+   "type": "object",
+   "properties": {
+    "rock": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "dust": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "sand": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "soil": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "salt": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "metal": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "glass": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "lava": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "water": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "ice": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "frost": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "snow": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "description": "Shares of the ground, which add up to 1. Empty on a giant"
+  },
+  "made_of": {
+   "type": "object",
+   "properties": {
+    "iron": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "rock": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "ice": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "hydrogen": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "helium": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "description": "Shares of the whole mass, which add up to 1"
+  },
+  "rings": {
+   "type": "object",
+   "properties": {
+    "inner_km": {
+     "type": "number",
+     "minimum": 100,
+     "maximum": 10000000.0,
+     "description": "From the middle of the world"
+    },
+    "outer_km": {
+     "type": "number",
+     "minimum": 100,
+     "maximum": 10000000.0
+    },
+    "opacity": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "color": {
+     "type": "array",
+     "minItems": 3,
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    }
+   },
+   "required": [
+    "inner_km",
+    "outer_km",
+    "opacity",
+    "color"
+   ],
+   "additionalProperties": false
+  },
+  "can_land": {
+   "type": "boolean"
+  },
+  "moons": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 100
+  },
+  "hazards": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "no_air",
+     "thin_air",
+     "heat",
+     "deep_cold",
+     "beyond_a_suit",
+     "weak_gravity",
+     "heavy_gravity",
+     "lava",
+     "no_ground"
+    ]
+   }
+  },
+  "materials": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+   },
+   "description": "How rich the ground is, by the id of the material"
+  },
+  "owner": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "world_kind",
+  "around",
+  "radius_km",
+  "mass_kg",
+  "density_kg_m3",
+  "gravity_g",
+  "escape_velocity_km_s",
+  "temperature_c",
+  "orbit",
+  "rotation",
+  "seasons",
+  "light",
+  "air",
+  "atmosphere",
+  "surface",
+  "made_of",
+  "can_land",
+  "moons",
+  "hazards"
+ ],
+ "additionalProperties": false
+}
