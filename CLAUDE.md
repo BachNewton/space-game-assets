@@ -1,6 +1,6 @@
 # space-game-assets
 
-**Two guides:** this one is for changing the assets. If you are building a game with them, read [AGENTS.md](AGENTS.md) instead.
+**Building a game with these assets?** Read [building-a-game.md](building-a-game.md): what to load, in which order, and how to check it. The rest of this file is for changing the assets.
 
 **The goal: this repo provides every asset that a space game needs.** Engineers build the engine and plug these in; they create nothing
 of their own. `asset-list.md` lists what is ready and what is missing. Keep it up to date.
@@ -20,9 +20,9 @@ Models, art and animations for a non-commercial space game: assets only, no game
 5. **At a milestone**, save the models themselves with `python tools/release.py v<next number>`. It is the only remote copy that
    holds everything needed to continue, so don't skip it for long.
 
-**Every change that an engine could notice also goes into `AGENTS.md` and `changes.md`, in the same commit**: a name, marker, clip, axis, file path, catalog field, format or
-rule. `AGENTS.md` is the guide for the AI agents that build the game, and it goes out with every release. `python tools/agent_guide.py` compares it with the files and
-names the guides that changed since it was last read against them. Publishing and releasing stop when it is wrong.
+**Every change that an engine could notice also goes into `building-a-game.md` and `changes.md`, in the same commit**: a name, marker, clip, axis, file path, catalog
+field, format or rule. `building-a-game.md` is the guide for the AI agents that build the game, and it goes out with every release. `python tools/game_guide.py` compares
+it with the files and names the guides that changed since it was last read against them. Publishing and releasing stop when it is wrong.
 
 New models and pictures in a culture's folder appear on the site by themselves. These need a hand:
 

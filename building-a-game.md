@@ -1,0 +1,104 @@
+# Building a game with these assets
+
+For AI agents, and for people, in any engine. If you are changing the assets themselves, read [CLAUDE.md](CLAUDE.md) instead.
+
+**Permission first.** The assets aren't free to use: a game needs written permission from the owner (`LICENSE.md`). If you don't know whether the people you work
+for have it, ask them before you build on this.
+
+## Get everything
+
+A release's zips hold only models and textures. The data, shaders, screens, fonts and guides are in Git, so you need both, from the same release:
+
+    git clone --depth 1 --branch <release> https://github.com/BachNewton/space-game-assets
+    cd space-game-assets
+    gh release download <release> --repo BachNewton/space-game-assets --dir downloads --pattern "*.zip"
+    # unzip every file into this folder; the paths inside already start with the right folder names
+
+- Keep this as its own folder beside the game and import from it. Don't unzip it over a game project.
+- Leave out the two `third-party-*` zips. They are only for making new assets.
+- Stay on one release. Names still change between releases: `changes.md` lists what changed since the one before.
+
+## Read in this order
+
+1. **`catalog/README.md`**, then load **`catalog/catalog.json`**: one entry for every thing in the game, with its text, numbers, files, size, named points and clips.
+   It is large, so query it with a script instead of reading it.
+2. **`animations.json`**: the clips that every asset of a kind has.
+3. The guide for what you are working on:
+
+| Work | Read |
+|---|---|
+| Ship and station interiors, doors, lifts, lights | `interior-standard.md`, `floor-plans/<ship>.json` |
+| Docking | `docking-standard.md` |
+| Weapons, shields, damage, movement | `universe-guide.md`, sections 3, 11 and 10 |
+| People and crowds | `people-kits.md` |
+| Worlds seen from orbit | `shared/ground/README.md` |
+| Stars, nebulae | `shared/sky/README.md` |
+| Asteroids, debris | `shared/README.md` |
+| Fire, beams, engines, transporter, weather | `effects/README.md` |
+| Menus, HUD, icons, fonts | `ui/style.md`, `ui/screens/*.json`, `ui/tokens.json` |
+
+The rest is for the people who make the assets. To see any model, open https://bachnewton.github.io/space-game-assets/.
+
+## Build it once for each kind
+
+- **Write code for a kind, never for one ship.** All ships share their clips, kinds of markers and rooms, and so do all stations, people and weapons. Wire up
+  one, then loop over the catalog. If you are typing the name of a ship into code, stop: read it from the entry.
+- **Store only the catalog's `id`.** Names and file paths can change, and an id is never used again. Take paths from `files`, never build them yourself.
+- **Expect gaps.** An entry with the state `planned` has no model yet. A field that is missing doesn't exist for that thing. `model_lacks` and `model_faults`
+  say what is unfinished or wrong in a model. Skip what is missing and log it, and don't fail. `picture` files aren't in a release.
+- **Don't make stand-ins for good.** If the game needs an asset that isn't here, report it (see the end).
+
+## Importing
+
+- **Format:** glTF 2.0 `.glb` with everything inside. Meters, Y up. A model's front is **+Z**, its own left (port) is +X. Many engines use another front, so turn
+  models in one place, the importer, and not in each script.
+- **Keep the node tree and the names.** Turn off any option that merges meshes, removes empty nodes or renames duplicates. Gameplay hangs on the empty nodes.
+- **Extensions used:** `KHR_materials_emissive_strength`, `KHR_materials_specular`, `KHR_materials_clearcoat`, and `KHR_lights_punctual`, which the files with real lamps require.
+- **Node extras** hold what each lamp in a room does in an alert and in a power loss. Many importers drop them. If yours does, read them from the `.glb` itself.
+- **Clips** use linear and step keys. Keep the steps. Some mirrored parts have a negative scale.
+- **Triangles are counted for a modern dedicated graphics card.** Where `files` has `lod`, switch by the share of the screen's height: `_LOD1` below 30%, `_LOD2` below 8%,
+  `_LOD3` below 2%. Only the full model has markers and collision.
+- **Textures:** turn on GPU compression such as BC7. The largest worlds need about 800 MB of graphics memory without it.
+
+## Names that mean something
+
+| In the model | What to do with it |
+|---|---|
+| `Collision_…` | A convex shape for physics. Never draw it. Keep the pieces apart: one hull around them all closes every opening |
+| `Trigger_…` | A volume that starts something. Never draw it |
+| `Lamp_…` | A light, or the place of one |
+| `Port_nn` | Docking. Two ships are docked when two of these meet face to face. The standard has medium and large ports too, which no model has yet |
+| `Muzzle`, `Launcher`, `Main`, `RCS`, `Tractor`, `FTL` | Where shots, exhaust, thrust and beams start |
+| `Seat`, `Stand` | Where a person goes |
+| `AirlockPlug` | Fills an opening in the hull. Hide it when the room behind it is loaded |
+| `Hand_R`, `Hand_L`, `Grip_Main`, `Grip_Off` | Held things: put the item under `Hand_R` so that its `Grip_Main` lies exactly on it |
+| `Ship_Origin` in a room | Where the ship's own origin lies. Line the two up and the room sits in its hull. A room without it hasn't been fitted yet |
+
+`marker_directions` in the catalog says which way each kind points: along its own +Z, with +Y up. Markers move with the clips, so read the node while the game runs.
+
+## Mistakes that are easy to make
+
+- **Adding a top speed.** Ships fly by Newton's laws: engines change velocity, and nothing slows a ship down. Only turning has a greatest rate.
+- **Looking for a closing clip.** `…_Open`, `…_Extend` and `…_Deploy` are played backward to close.
+- **Expecting walking clips to move the person.** They stay in place, and the game moves the body. Match its speed to the steps, and blend between clips yourself.
+- **Adding bloom or painted halos.** The sky and the effects are made to look right without them.
+- **Mixing axes.** `floor-plans/*.json` and the guides use Blender's axes: front -Y, up +Z. A point `(x, y, z)` there is `(x, z, -y)` in a model.
+  `star-map.json` and the stars convert the same way. A floor plan with a field `axes` has its decks across the hull: apply that first. The catalog already uses the model's axes.
+- **Showing a secret.** A point of interest's `secret` is what there is to find out. Show it only once the player has earned it.
+
+## Check your import before you build on it
+
+Load the entry `human_ship` and compare it with the catalog:
+
+1. Its size in meters matches `size_m`. If it is 100 times off, the units are wrong.
+2. Every node named in `markers` exists, at its `position`. If they are mirrored or turned, fix the axes now.
+3. The `Main_nn` markers are at the back and point backward, and `Port_nn` points straight out of the hull.
+4. Every clip in `clips` is there, with the same length.
+5. No `Collision_` or `Trigger_` shape can be seen.
+
+Then run the same five checks on every entry that has a model, in a script, and keep that script: it finds what a new release changed.
+
+## When something is wrong or missing
+
+Don't repair a model in the game project, because the next release would undo it. Tell the people you work for, and with their yes open an issue at
+https://github.com/BachNewton/space-game-assets/issues with the release, the entry's `id`, the node or clip, and what you expected.

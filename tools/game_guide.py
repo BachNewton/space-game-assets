@@ -1,10 +1,10 @@
-"""Checks that AGENTS.md, the guide for agents that build a game with these assets, still says what is true.
+"""Checks that building-a-game.md, the guide for agents that build a game with these assets, still says what is true.
 
-    python tools/agent_guide.py               compares it with the files, the catalog and every published model
-    python tools/agent_guide.py --reviewed    the same, and records that AGENTS.md was read against the guides as they are now
+    python tools/game_guide.py               compares it with the files, the catalog and every published model
+    python tools/game_guide.py --reviewed    the same, and records that it was read against the guides as they are now
 
 Publishing and releasing stop if something it says is no longer so. What a script can't judge is the meaning: when a guide it rests on
-changes, this names that guide. Read what changed, correct AGENTS.md, then run it with --reviewed. Publishing only reminds; releasing stops.
+changes, this names that guide. Read what changed, correct building-a-game.md, then run it with --reviewed. Publishing only reminds; releasing stops.
 Needs downloads/models/models.json, which tools/showcase/models.py makes.
 """
 import hashlib
@@ -16,10 +16,11 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SEEN = os.path.join(ROOT, "tools", "agent_guide.json")
+GUIDE = "building-a-game.md"
+SEEN = os.path.join(ROOT, "tools", "game_guide.json")
 RESTS_ON = ["catalog/README.md", "catalog/versions.json", "interior-standard.md", "docking-standard.md", "people-kits.md", "effects/README.md", "ui/style.md",
             "shared/README.md", "shared/ground/README.md", "shared/sky/README.md", "changes.md", "LICENSE.md", "tools/release.py"]
-SECTIONS = {3: "Weapons", 11: "Damage", 10: "Movement"}          # of universe-guide.md, as AGENTS.md names them
+SECTIONS = {3: "Weapons", 11: "Damage", 10: "Movement"}          # of universe-guide.md, as the guide names them
 
 
 def read(name):
@@ -40,9 +41,9 @@ def problems(text):
         like = re.compile(re.sub(r"<[^>]*>|\\\*", "[^/]+", re.escape(p).replace(r"\<", "<").replace(r"\>", ">")) + "$")
         if not any(like.match(t) for t in tracked):
             bad.append(f"names {p}, which isn't in Git")
-    for a, b in (("AGENTS.md", "CLAUDE.md"), ("CLAUDE.md", "AGENTS.md")):          # an agent loads only one of them by itself
+    for a, b in (("AGENTS.md", "CLAUDE.md"), ("CLAUDE.md", GUIDE), (GUIDE, "CLAUDE.md")):          # whichever file an agent loads leads to the others
         if f"]({b})" not in "\n".join(read(a).split("\n")[:8]):
-            bad.append(f"and CLAUDE.md must point to each other at the top, but {a} doesn't link to {b}")
+            bad.append(f"can't be found: {a} doesn't link to {b} at its top")
     for n, word in SECTIONS.items():
         if f"## {n}. {word}" not in read("universe-guide.md"):
             bad.append(f"points to section {n} of universe-guide.md for {word}")
@@ -92,10 +93,10 @@ def problems(text):
 
 
 def main():
-    text = read("AGENTS.md")
+    text = read(GUIDE)
     bad = problems(text)
     for b in bad:
-        print("AGENTS.md", b)
+        print(GUIDE, b)
     now = {f: hashlib.sha256(read(f).encode()).hexdigest()[:16] for f in RESTS_ON}
     seen = json.load(open(SEEN, encoding="utf-8")) if os.path.exists(SEEN) else {}
     if "--reviewed" in sys.argv and not bad:
@@ -105,9 +106,9 @@ def main():
         seen = now
     stale = [f for f in now if seen.get(f) != now[f]]
     if stale:
-        print("AGENTS.md hasn't been read against the newest", ", ".join(stale) + ". Correct it if needed, then: python tools/agent_guide.py --reviewed")
+        print(GUIDE + " hasn't been read against the newest", ", ".join(stale) + ". Correct it if needed, then: python tools/game_guide.py --reviewed")
     if not bad and not stale:
-        print("AGENTS.md OK")
+        print(GUIDE, "OK")
     sys.exit(1 if bad or (stale and "--release" in sys.argv) else 0)
 
 

@@ -1,5 +1,5 @@
 """Saves the finished models and textures as a GitHub release: one zip per folder, checked after the upload.
-AGENTS.md goes with them, and the notes start with it and hold changes.md.
+building-a-game.md goes with them, and the notes start with it and hold changes.md.
 
     python tools/release.py v2 [--keep]     --keep leaves the zips in downloads/release-v2 afterwards
 
@@ -64,7 +64,7 @@ def notes(tag):
     with open(os.path.join(ROOT, "changes.md"), encoding="utf-8") as f:
         changes = f.read().split("\n", 1)[1].strip()
     home = f"https://github.com/{REPO}/blob/{tag}/"
-    return f"""**AI agents, and everyone who puts these into a game: read [AGENTS.md]({home}AGENTS.md) first.** It is attached below too. It says what to load, in which order, and what goes wrong easily.
+    return f"""**AI agents, and everyone who puts these into a game: read [building-a-game.md]({home}building-a-game.md) first.** It is attached below too. It says what to load, in which order, and what goes wrong easily.
 
 The zips hold the finished models and textures, one zip per folder. The catalog, shaders, screens and guides are in Git. You need both, from the same release:
 
@@ -85,8 +85,8 @@ Using these in a game or other project needs permission first: [LICENSE.md]({hom
 def main():
     tag, keep = sys.argv[1], "--keep" in sys.argv
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "showcase", "models.py")], check=True, env=dict(os.environ, PYTHONUTF8="1"))
-    if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["agent_guide.py", "--release"], ["clips.py"], ["interface.py"], ["ports.py"], ["grips.py"], ["zfight.py", "--published"])]):
-        sys.exit("NOT RELEASED: put right what is named above (models: tools/finish.py, AGENTS.md: tools/agent_guide.py), then try again")
+    if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["game_guide.py", "--release"], ["clips.py"], ["interface.py"], ["ports.py"], ["grips.py"], ["zfight.py", "--published"])]):
+        sys.exit("NOT RELEASED: put right what is named above (models: tools/finish.py, building-a-game.md: tools/game_guide.py), then try again")
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "lod.py"), "--missing"])           # only says what lacks lighter versions
     env = dict(os.environ, GH_TOKEN=subprocess.run(["gh", "auth", "token", "--user", REPO.split("/")[0]], capture_output=True, text=True, check=True).stdout.strip())
     gh = lambda *a: subprocess.run(["gh", *a, "--repo", REPO], capture_output=True, text=True, encoding="utf-8", env=env)
@@ -94,8 +94,8 @@ def main():
     os.makedirs(out, exist_ok=True)
     with ThreadPoolExecutor(4) as ex:
         want = dict(ex.map(lambda kv: pack(*kv, out), folders().items()))
-    shutil.copyfile(os.path.join(ROOT, "AGENTS.md"), os.path.join(out, "AGENTS.md"))          # the guide for whoever builds the game
-    want["AGENTS.md"] = digest(os.path.join(out, "AGENTS.md"))
+    shutil.copyfile(os.path.join(ROOT, "building-a-game.md"), os.path.join(out, "building-a-game.md"))          # the guide for whoever builds the game
+    want["building-a-game.md"] = digest(os.path.join(out, "building-a-game.md"))
     print("PACKED", len(want), "files", round(sum(os.path.getsize(os.path.join(out, n)) for n in want) / 1e6), "MB", flush=True)
 
     def have():
