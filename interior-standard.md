@@ -71,7 +71,7 @@ window and door openings have closed edges. In the build script, before the expo
 `python tools/run_blender.py tools/inside_out.py <room.glb>` measures it: less than 1% may show its back. Run Blender's `recalc_face_normals` only on closed
 bodies. It guesses on open sheets, and double-sided materials hide a wrong guess.
 
-**Every lamp that a room visibly has shines.** Each is a standard glTF light (`KHR_lights_punctual`) named `Lamp_<area>_<nn>`, at most about 40 a room, with long
+**Every lamp that a room visibly has shines.** Each is a standard glTF light (`KHR_lights_punctual`) named `Lamp_<area>_<nn>`, at most about 40 lit at once in a room, with long
 rows summed up. It shines along its -Z, in candela, with a range in meters. `tools/room_lamps.py` makes them from the glowing parts of the model and says how.
 The node's `extras` hold what glTF has no place for:
 
@@ -80,7 +80,24 @@ The node's `extras` hold what glTF has no place for:
 | `shape` | `strip`, `panel`, `disc` or `point` |
 | `width_m`, `length_m`, `length_axis` | its real size, and the local axis (`X` or `Y`) that the length runs along |
 | `surface` | what glows there, as `node/material`. Its glow is this lamp's light, so count only one of them |
-| `alert` | what it does in an alert: `red` (turns red), `dim` (falls to a third), or `flash` (off until then, and flashes at `alert_cd` candela). Left out: nothing |
+| `alert`, `power_loss` | what it does in these two settings, in one word from the table below |
+| `full_cd` | only on a lamp that is dark in the normal setting: its candela for `on` and `flash` |
+
+**Three light settings.** The file holds the normal one. For the others, the game gives each lamp what its word says:
+
+| Word | The lamp |
+|---|---|
+| `same` | stays as it is in the normal setting |
+| `dim` | falls to a quarter |
+| `red` | turns red (1, 0.06, 0.03), at three times its strength. Only faint lamps have this word |
+| `off` | goes dark |
+| `on`, `flash` | shines, or flashes, at `full_cd` |
+
+What glows at a lamp (`surface`) changes with it. A ready but dark lamp shows 5% of its full glow, and the file holds that.
+
+In an alert, general light falls and the thin line high on the walls turns red, but the work lights stay: people have to see what they do. In a power loss,
+only what has a battery is left: screens, the lights in steps and stairs, the lamps over a patient, and a few emergency lamps by the ways out and the
+emergency gear. They must be enough to walk by.
 
 ## Coming aboard
 

@@ -26,6 +26,7 @@ sys.path.insert(0, HERE)
 OFFICERS = os.path.join(HERE, "crew")
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import materials
+import duty_kit
 import room_lamps
 import solid_room
 from engine_pictures import LABELS, RECTS, SIZE
@@ -58,7 +59,7 @@ scene.render.fps = 30
 MATS = [material("Armor pearl", (.45, .48, .52), .3, .46), material("Armor pale", (.56, .58, .60), .3, .48),
         material("Armor shade", (.33, .37, .42), .35, .44), material("Deep blue", (.022, .070, .17), .35, .32),
         material("Dark machinery", (.028, .032, .040), .6, .45), material("Bronze fittings", (.46, .27, .13), .95, .30),
-        material("Window glass", (.02, .04, .06), .1, .06, alpha=.22), material("Cabin light", (1.0, .72, .42), glow=2.2),
+        material("Window glass", (.02, .04, .06), .1, .06, alpha=.22), material("Cabin light", (1.0, .86, .70), glow=2.2),
         material("Heat panels", (.10, .030, .018), .3, .6), material("Field light", (.015, .085, 1.0), glow=2.4),
         material("Engine light", (1.0, .30, .05), glow=2.6)]
 PEARL, PALE, SHADE, BLUE, DARK, BRONZE, GLASS, LIT, HEAT, FIELD, ENGINE = range(11)
@@ -199,6 +200,7 @@ def loft(bm, loops, mat, closed=True, cap=True, ring=False, uv=True):
 
 def sweep(bm, path, r, mat, seg=14, cap=True):
     """Round pipe along a list of points."""
+    seg = max(seg, 16)
     path = [Vector(p) for p in path]
     loops, up = [], None
     for i, p in enumerate(path):
@@ -211,7 +213,8 @@ def sweep(bm, path, r, mat, seg=14, cap=True):
 
 
 def revolve(bm, profile, mats, m=Matrix(), seg=64, closed=True, arc=(0, 2 * math.pi)):
-    """profile: (radius, height along Z of m). UVs run round the part in meters, except on deck covering."""
+    """profile: (radius, height along Z of m). UVs run round the part in meters, except on deck covering. Bolt heads have six sides, all else is round."""
+    seg = seg if seg <= 8 else max(seg, 28)
     lay, drawn = bm.loops.layers.uv.verify(), bm.faces.layers.int.get("drawn") or bm.faces.layers.int.new("drawn")
     up = np.concatenate([[0], np.cumsum([math.dist(p, q) for p, q in zip(profile, profile[1:] + profile[:1])])])
     full = abs(arc[1] - arc[0] - 2 * math.pi) < 1e-6
@@ -1073,7 +1076,13 @@ BAY = 3.05                                       # distance between the frames
 FRAMES = [-12.2 + BAY * k for k in range(9)]
 new_root("CommonResolveEngineRoom")
 displays(1.7)
-WOOD = extra("Warm composite", (.21, .105, .052), 0, .5)
+EDGE = extra("Warm composite", (.013, .022, .040), 0, .40)          # deep blue-black, where hands and arms rest
+RED = extra("Warning red", (.32, .024, .016), 0, .40)
+SIGNAL = extra("Signal light", (.30, .52, 1), glow=1.6)
+EMERGENCY = extra("Emergency light", (.70, .84, 1), glow=2.2 * room_lamps.STANDBY)
+WORN = extra("Worn deck", (.085, .096, .112), 0, .62)
+CLOTH = extra("Seat cloth", (.040, .070, .135), 0, .85)
+TINT = extra("Tinted glass", (.012, .018, .026), 0, .07)
 DECK = extra("Deck covering", (.13, .15, .18), 0, .75)
 ALARM = extra("Alarm light", (1, .05, .02), glow=3.2)
 COPPER = extra("Copper windings", (.66, .33, .20), .95, .30)
@@ -1082,8 +1091,8 @@ TUBE = extra("Core glass", (.55, .75, 1.0), 0, .05, alpha=.10)
 for k_, set_, color_, rough_, metal_ in (             # what each surface is made of: materials.py
         (PEARL, "painted", (.52, .55, .58), .38, 0), (PALE, "painted", (.56, .58, .60), .44, 0), (SHADE, "cast", (.33, .37, .42), .42, .75),
         (BLUE, "painted", (.022, .070, .17), .36, 0), (DARK, "composite", (.028, .032, .040), .55, 0), (BRONZE, "painted", (.70, .49, .30), .24, 1),
-        (COPPER, "brushed", (.70, .36, .22), .30, 1), (HEAT, "painted", (.155, .034, .020), .42, 0), (WOOD, "wood", (.20, .098, .048), .42, 0),
-        (DECK, "deck", (.13, .15, .18), .84, 0), (CEIL, "ceiling", (.56, .57, .58), .62, 0)):
+        (COPPER, "brushed", (.70, .36, .22), .30, 1), (HEAT, "painted", (.155, .034, .020), .42, 0), (EDGE, "composite", (.013, .022, .040), .40, 0), (RED, "painted", (.32, .024, .016), .40, 0), (WORN, "deck", (.085, .096, .112), .50, 0), (CLOTH, "cloth", (.040, .070, .135), .85, 0),
+        (DECK, "deck", (.13, .15, .18), .84, 0), (CEIL, "ceiling", (.34, .365, .39), .62, 0)):
     materials.dress(MATS[k_], set_, color_, rough_, metal_)
 LOCAL = Matrix.Rotation(math.radians(-90), 4, "X")       # Z of this frame runs aft along the core
 AXM = Matrix.Translation((0, 0, AXIS)) @ LOCAL
@@ -1252,10 +1261,11 @@ def cove(name):
     z0, z1 = up_to(8.70), in_to(7.45)
     at = on_port(BAY / 2 - .06, z0)
     w, L_ = BAY - .12, z1 - z0
-    loft(b, [[at(u, a, d) for a, d in ((0, -.04), (0, .055), (.006, .062), (.030, .062), (.038, .054), (.050, -.030), (L_ - .050, -.030), (L_ - .038, .054), (L_ - .030, .062), (L_ - .006, .062), (L_, .055), (L_, -.04))] for u in (0, w)],
-         lambda i, k: LIT if k == 5 else SHADE)
+    span = np.array([.050, .120, *np.linspace(.20, L_ - .050, 13)])      # a narrow line of light that washes the bay above it. Bay and back plate bend with the ceiling, so that one never cuts through the other
+    sect = [(0, -.046), (0, .055), (.006, .062), (.030, .062), (.038, .054)] + [(a, -.020) for a in span] + [(L_ - .038, .054), (L_ - .030, .062), (L_ - .006, .062), (L_, .055), (L_, -.046)] + [(a, -.046) for a in span[::-1]]
+    loft(b, [[at(u, a, d) for a, d in sect] for u in (0, w)], lambda i, k: SIGNAL if k == 5 else CEIL if 5 < k < 19 else SHADE)
     for u in np.linspace(.30, w - .30, 9):       # louvers, so that nobody looks into the light
-        loft(b, [[at(u + e, v, d) for v, d in ((.046, -.020), (.041, .046), (L_ - .041, .046), (L_ - .046, -.020))] for e in (-.004, .004)], SHADE)
+        loft(b, [[at(u + e, v, d) for v, d in ((.048, -.008), (.041, .046), (L_ - .041, .046), (L_ - .048, -.008))] for e in (-.004, .004)], SHADE)
     edges = [z1 + .012, *(z1 + (RISE[-1] - .42 - z1) * k / 4 for k in (1, 2, 3)), RISE[-1] - .42]
     for k, (a, c) in enumerate(zip(edges, edges[1:])):
         at = on_port(CLEAR / 2 - .004, a)
@@ -1489,7 +1499,7 @@ for x, z, w, h in DOORS:
         bmesh.ops.reverse_faces(bm, faces=base)
     for s in (1, -1):
         block(bm, (s * (k - .09), (y0 + y1) / 2, z + .045), (.06, y0 - y1 - .04, .09), DARK, .004)
-        sweep(bm, fillet([(s * (k + .01), y0 - .30, z + .95), (s * (k - .085), y0 - .30, z + .95), (s * (k - .085), y1 + .30, z + .95), (s * (k + .01), y1 + .30, z + .95)], .06), .019, WOOD, 20)
+        sweep(bm, fillet([(s * (k + .01), y0 - .30, z + .95), (s * (k - .085), y0 - .30, z + .95), (s * (k - .085), y1 + .30, z + .95), (s * (k + .01), y1 + .30, z + .95)], .06), .019, EDGE, 20)
         block(bm, (s * w * .245, y1 + .05, z + 1.10), (w * .48, .06, 2.20), PALE, .006, 2)
         block(bm, (s * (w / 2 + .03), y1 + .055, z + 1.14), (.07, .09, 2.28), BRONZE, .012, 2)
         framed(bm, flat_at(frame_at(Vector((s * w * .245 + .17, y1 + .081, z + 1.10)), -X, Z)), .34, .62, r=.05, rim=.022, high=.014, fill=GLASS, bend=1)
@@ -2008,6 +2018,22 @@ for k in range(8):
 for y in (-10.73,):
     block(bm, (0, y, DECK_Z - .185), (17.6, .10, .22), SHADE, .004)
 finish(bm, "GalleryCeiling")
+bm = bmesh.new()                                 # work lights under the side walks: a sealed lamp in a guard that takes a knock
+at = lambda u, v, l: Vector((-v, u, -l))     # noqa: E731
+loft(bm, [ring_of(at, -.72, .72, -.13, .13, g, l, .03, m=1) for g, l in ((0, -.07), (0, .030), (-.004, .036), (-.026, .036), (-.032, .030), (-.036, .012))], SHADE, cap=False)
+loft(bm, [ring_of(at, -.72, .72, -.13, .13, g, l, .03, m=1) for g, l in ((-.0355, .014), (-.0355, .016), (-.040, .018))], LIT, uv=False)
+for y in np.linspace(-.54, .54, 5):
+    sweep(bm, fillet([Vector((x, y, z)) for x, z in ((-.118, -.030), (-.118, -.062), (.118, -.062), (.118, -.030))], .018, 5), .0055, BRONZE, 16)
+for x in (-.06, .06):
+    sweep(bm, [(x, y, -.064) for y in (-.56, .56)], .0045, BRONZE, 16)
+for y in (-.55, .55):
+    for x in (-.07, .07):
+        tube(bm, (x, y, .065), (x, y, .26), .009, .009, SHADE, 20)
+    block(bm, (0, y, .262), (.20, .06, .012), SHADE, .003)
+SIDE_LIGHTS = [(s * 7.24, (FRAMES[k] + FRAMES[k + 1]) / 2, DECK_Z - .475) for s in (1, -1) for k in range(1, 7)]
+fixture = finish(bm, "GalleryLight_01", loc=SIDE_LIGHTS[0])
+for k, at_ in enumerate(SIDE_LIGHTS[1:], 2):
+    instance(fixture, f"GalleryLight_{k:02d}", at_)
 BRACKET = [(DECK_X + .06, DECK_Z - .21), (edge - .02, DECK_Z - .21), (wall_x(2.75) - .32, 2.75), (wall_x(2.85) - .45, 2.85), (edge - .74, DECK_Z - .62), (DECK_X + .06, DECK_Z - .36)]
 bm = bmesh.new()                                 # a bracket on each frame carries the side walks
 loft(bm, [[Vector((x, w, z)) for x, z in BRACKET] for w in (-.022, .022)], SHADE)
@@ -2047,10 +2073,10 @@ instance(column, "GalleryColumn_S", (-c.x, c.y, 0))
 def railing(bm, pts, height=1.05, toe=True, first=True, last=True):
     """Handrail on posts, two lines and a toe board that keeps tools from falling. pts: line on the floor."""
     pts = [Vector(p) for p in pts]
-    for h, r, mat, seg in ((height, .024, WOOD, 20), (.72, .010, BRONZE, 10), (.40, .010, BRONZE, 10)):
+    for h, r, mat, seg in ((height, .024, EDGE, 20), (.72, .010, BRONZE, 10), (.40, .010, BRONZE, 10)):
         path = fillet([p + Z * h for p in pts], .10, 6)
         sweep(bm, path, r, mat, seg)
-        for p, q in ((path[0], path[1]), (path[-1], path[-2])) if mat == WOOD else ():
+        for p, q in ((path[0], path[1]), (path[-1], path[-2])) if mat == EDGE else ():
             revolve(bm, [(.0250, -.004), (.0262, .000), (.0262, .008), (.0235, .014), (.014, .018), (0, .019)], BRONZE, along(p, p - q), 20, closed=False)
     for i, (p, q) in enumerate(zip(pts, pts[1:])):
         flat = Vector((q.x - p.x, q.y - p.y, 0)).normalized()
@@ -2124,19 +2150,38 @@ bm = bmesh.new()                                 # floor lines, set flush: how c
 for s in (1, -1):
     block(bm, (s * 5.02, 6.2, .001), (.05, 10.6, .006), BRONZE, .002)
     block(bm, (s * 5.02, R0 - .15, .001), (.05, 4.1, .006), BRONZE, .002)
-block(bm, (0, R0 - 5.6, .001), (3.2, .05, .006), BRONZE, .002)
-for x, y, w, h in ((-6.1, 1.9, .9, .6), (5.9, 5.6, .9, .6), (1.75, 2.4, .9, .9), (-1.75, 2.4, .9, .9), (2.4, -8.6, .9, .6), (-6.2, -8.3, .6, .6)):
+for x in (-1.1, 0, 1.1):                         # stripes where a load may hang or a step begins
+    label(bm, Matrix.Translation((x, R0 - 5.6, 0)), 1.09, "hazard", .10, .0025)
+for s in (1, -1):
+    label(bm, Matrix.Translation((s * STAIR_X, STAIR_Y0 + .42, 0)), 1.20, "hazard", .11, .0025)
+    label(bm, Matrix.Translation((s * 1.02, 6.0, 0)) @ Matrix.Rotation(math.pi / 2, 4, "Z"), 1.20, "hazard", .11, .0025)
+for x, y, w, h in ((-6.55, 1.9, .9, .6), (6.55, 5.9, .9, .6), (1.75, 2.4, .9, .9), (-1.75, 2.4, .9, .9), (2.4, -8.6, .9, .6), (-6.2, -8.3, .6, .6)):
     fastened(bm, lambda u, v, l, x=x, y=y, w=w, h=h: Vector((x - w / 2 + u, y - h / 2 + v, l)), w, h, SHADE, 1, thick=.004, back=-.004)
     for s in (1, -1):                            # sunk lifting rings
         revolve(bm, [(.030, .0040), (.030, .0055), (.024, .0060), (.022, .0045), (0, .0045)], DARK, Matrix.Translation((x + s * w * .32, y, 0)), 24, closed=False)
 finish(bm, "FloorLines")
+bm = bmesh.new()                                 # the ways people take, in covering that grips when wet: boots have polished the middle of them
+for x, y, w, l in ((0, -11.30, 1.10, 2.10), (5.47, 5.35, .80, 11.9), (-5.47, 5.35, .80, 11.9)):
+    for k, n in enumerate(range(round(l / 1.05))):
+        y_ = y - l / 2 + l * (n + .5) / round(l / 1.05)
+        d = l / round(l / 1.05) - .008
+        for s in (1, -1):
+            block(bm, (x + s * w * .36, y_, .002), (w * .28 - .002, d, .010), DARK, .002)
+        block(bm, (x, y_, .002), (w * .44, d, .010), WORN, .002)
+for s in (1, -1):                                # across from the door to either stair
+    for n in range(4):
+        x = s * (.56 + 1.10 * (n + .5))
+        for q in (1, -1):
+            block(bm, (x, -11.30 + q * .36, .002), (1.092, .278, .010), DARK, .002)
+        block(bm, (x, -11.30, .002), (1.092, .44, .010), WORN, .002)
+finish(bm, "Walkways")
 
 # ================================================================ consoles: the same family as the bridge's
 NOSE = [(-.018 * math.cos(q), .7275 + .0225 * math.sin(q)) for q in np.linspace(-math.pi / 2, math.pi / 2, 11)]
 TOP_RAIL = [tuple(p) for p in smooth([(.60, .985), (.622, .999), (.66, 1.004), (.698, .999), (.713, .984), (.713, .970)], 3)]
 SEATED_PROFILE = NOSE + [(.30, .765), (.33, .785)] + TOP_RAIL + [(.705, .50), (.702, .47), (.69, .10),
                   (.62, .10), (.60, .60), (.10, .665)]
-DESK_MATS = [WOOD] * 10 + [SHADE, DARK, DARK] + [WOOD] * 15 + [DARK, BRONZE, DARK, DARK, SHADE, SHADE, SHADE]
+DESK_MATS = [EDGE] * 4 + [BRONZE] * 2 + [EDGE] * 4 + [SHADE, DARK, DARK] + [EDGE] * 15 + [DARK, BRONZE, DARK, DARK, SHADE, SHADE, SHADE]
 
 
 def turned(K, R, face, a, d, z, lift=0.0, squeeze=1.0):
@@ -2211,16 +2256,19 @@ def dress(bm, K, R, face, spots, lift=0.0, squeeze=1.0):
             rocker(bm, spot(at, w * (.34 + .32 * k), h * .24, 0), k == 0)
             knob(bm, spot(at, w / 2, h * (.55 + .30 * k), 0) @ Matrix.Rotation(.9 - 1.5 * k, 4, "Z"), .0135)
 
+duty_kit.use(globals())
 UP = Vector((0, -12.9, DECK_Z))                  # upper control: two people side by side, the whole core in front of them
 bm = bmesh.new()
 desk(bm, UP, 2.55, 90, -34, 34, .28, n=29, sectors=5)
 dress(bm, UP, 2.55, 90, [(-26, 5.9, 2, 12), (-13, 5.9, 7, 13), (0, 5.9, 1, 12), (13, 5.9, 3, 13), (26, 5.9, 6, 12)], .28)
+duty_kit.armour(bm, UP, 2.55, 90, -34, 34, .28)
 finish(bm, "Console_Control")
 STAND_UP = [UP + Vector((math.cos(math.radians(90 + a)), math.sin(math.radians(90 + a)), 0)) * 2.26 for a in (-17, 17)]
 OFF = Vector((-3.0, -7.9, 0))                    # lower desk beside the nose: local readings
 bm = bmesh.new()
 desk(bm, OFF, .62, 90, -40, 40, .16, n=25)
 dress(bm, OFF, .62, 90, [(-19.5, 14.5, 4, 12), (19.5, 14.5, 8, 13)], .16)
+duty_kit.armour(bm, OFF, .62, 90, -40, 40, .16)
 finish(bm, "Console_Local")
 
 WHEEL = Vector((-4.45, -6.6, 1.12))              # the shut-off: a wheel anyone can turn, working the shield plates by shaft and cable alone
@@ -2475,7 +2523,7 @@ finish(bm, "PowerCabinet")
 # ================================================================ workshop, starboard side
 BX, BY, BL = -7.72, -1.42, 3.10                  # bench: middle and length
 bm = bmesh.new()
-loft(bm, [[Vector((BX + x, y, .905 + z)) for x, z in ((-.40, 0), (.36, 0), (.385, .008), (.40, .022), (.40, .034), (.385, .048), (.36, .055), (-.40, .055))] for y in (BY - BL / 2, BY + BL / 2)], WOOD)
+loft(bm, [[Vector((BX + x, y, .905 + z)) for x, z in ((-.40, 0), (.36, 0), (.385, .008), (.40, .022), (.40, .034), (.385, .048), (.36, .055), (-.40, .055))] for y in (BY - BL / 2, BY + BL / 2)], EDGE)
 for y in (BY - BL / 2 - .010, BY + BL / 2 + .010):
     block(bm, (BX, y, .932), (.80, .024, .062), BRONZE, .005)
 block(bm, (BX - .36, BY, 1.01), (.024, BL, .10), PALE, .004)      # splash board
@@ -2595,14 +2643,14 @@ for k, l in enumerate((.30, .27, .24, .215, .19, .17)):
     spanner(bm, m, l)
 for k in range(5):                               # screwdrivers in a rack
     m = hang(.92 + .085 * k, .72) @ Matrix.Translation((0, 0, .030))
-    handle(bm, m @ Matrix.Translation((0, .125, 0)), .115, .0145, (HEAT, WOOD, BLUE, WOOD, HEAT)[k])
+    handle(bm, m @ Matrix.Translation((0, .125, 0)), .115, .0145, (HEAT, EDGE, BLUE, EDGE, HEAT)[k])
     tube(bm, m @ Vector((0, .012, 0)), m @ Vector((0, -.10 - .012 * k, 0)), .0035, .0030, SHADE, 12)
 m = hang(1.09, .725)
 block(bm, m @ Matrix.Translation((0, 0, .030)), (.45, .016, .050), SHADE, .004)
 m = hang(1.42, .87)                              # hammer
 peg(bm, m @ Matrix.Translation((-.030, -.028, 0)))
 peg(bm, m @ Matrix.Translation((.030, -.028, 0)))
-handle(bm, m @ Matrix.Translation((0, -.05, .030)), .27, .015, WOOD)
+handle(bm, m @ Matrix.Translation((0, -.05, .030)), .27, .015, EDGE)
 revolve(bm, [(0, -.062), (.020, -.062), (.024, -.057), (.024, -.036), (.017, -.026), (.017, .026), (.024, .036), (.024, .057), (.020, .062), (0, .062)], SHADE, m @ Matrix.Translation((0, 0, .030)) @ Matrix.Rotation(math.pi / 2, 4, "Y"), 28, closed=False)
 block(bm, m @ Matrix.Translation((0, -.025, .030)), (.022, .06, .020), SHADE, .004)
 for k in range(3):                               # pliers
@@ -2709,7 +2757,7 @@ def crate(bm, c, w, d, h, turn=0.0):
                     block(bm, f @ Matrix.Translation((u, .06 + split - .020, .020)), (.036, .060, .010), SHADE, .003)
                 g = f @ Matrix.Translation((0, .06 + split * .80, .002))
                 framed(bm, flat_at(g @ Matrix.Translation((-.10, -.035, 0))), .20, .070, r=.025, rim=.012, high=.012, fill=DARK, bend=1)
-                sweep(bm, fillet([g @ Vector(p) for p in ((-.085, 0, .002), (-.075, 0, .022), (.075, 0, .022), (.085, 0, .002))], .012, 3), .009, WOOD, 12)
+                sweep(bm, fillet([g @ Vector(p) for p in ((-.085, 0, .002), (-.075, 0, .022), (.075, 0, .022), (.085, 0, .002))], .012, 3), .009, EDGE, 12)
                 label(bm, f @ Matrix.Translation((0, .06 + split * .36, 0)), .30, "crate")
     block(bm, m @ Matrix.Translation((0, 0, .06 + h + .014)), (w - .30, d - .30, .012), DARK, .004)      # ribbed mat, so that another stands on it
     for u in np.linspace(-w / 2 + .20, w / 2 - .20, 9):
@@ -2738,7 +2786,7 @@ sweep(bm, fillet([c + Vector(p) for p in ((-.30, -.70, .42), (-.30, -.86, 1.02),
 sweep(bm, [c + Vector((x, -.86, 1.02)) for x in (-.18, .18)], .022, DARK, 20)
 b1 = c + Vector((.02, .16, .433))                # a coil segment on its way to be fitted, strapped down on blocks
 for y in (-.26, .26):
-    block(bm, b1 + Vector((0, y, .03)), (.50, .09, .06), WOOD, .006)
+    block(bm, b1 + Vector((0, y, .03)), (.50, .09, .06), EDGE, .006)
 rows = []
 for a in np.linspace(math.radians(58), math.radians(122), 13):
     o = b1 + Vector((0, 0, -.62))
@@ -2805,6 +2853,30 @@ places = [(s * (5.42 + k * .50), -HALF_L + .002, 1.72) for s in (1, -1) for k in
 mask = finish(bm, "MaskLocker_01", loc=places[0])
 for k, at in enumerate(places[1:], 2):
     instance(mask, f"MaskLocker_{k:02d}", at)
+
+bm = bmesh.new()                                 # emergency gear: lockers by the lower door, extinguishers on the frames where the work is, handles by the ways out
+LOCKERS = [(s * x, k == 0) for s in (1, -1) for k, x in enumerate((2.765, 3.355))]
+for x, open_ in LOCKERS:
+    duty_kit.locker(bm, front(x, 0) @ Matrix.Translation((0, 0, .030)), open_)
+finish(bm, "EmergencyLockers")
+bm = bmesh.new()
+for z0 in (.55, 5.15):
+    for k in (4, 7) if z0 < 1 else (3, 6):
+        for s in (1, -1):
+            m = spot(on_port(FRAMES[k], up_to(z0), s), 0, 0, .340)
+            block(bm, m @ Matrix.Translation((0, .26, .006)), (.200, .64, .014), SHADE, .005, 2)
+            block(bm, m @ Matrix.Translation((0, .53, .014)), (.170, .070, .008), RED, .003)
+            block(bm, m @ Matrix.Translation((0, -.005, .075)), (.150, .014, .140), SHADE, .004)
+            duty_kit.extinguisher(bm, m @ Matrix.Translation((0, .004, .088)), .42)
+for (x, z, w, h) in DOORS:
+    for s in (1, -1):
+        m = front(s * (w / 2 + .47), z + 1.28)
+        duty_kit.grab(bm, [m @ Vector(q) for q in ((0, -.28, .002), (0, -.27, .060), (0, .27, .060), (0, .28, .002))], .0155)
+for k in (1, 4, 7):                              # battery lamps on the frames of both decks, low enough to show the floor
+    for z0 in (.34, DECK_Z + .34):
+        for s in (1, -1):
+            duty_kit.battery_lamp(bm, part(on_port(FRAMES[k] + s * .11, up_to(z0), s), 0, 0), .22, .050, .332)
+finish(bm, "SafetyGear")
 
 # ================================================================ warning lights: folded almost to nothing until they are needed
 places = [(s * (port(up_to(z), .055)[0]), (FRAMES[i] + FRAMES[i + 1]) / 2, z, s) for s in (1, -1) for i in (1, 3, 5) for z in (3.05, 7.19)]
@@ -2881,29 +2953,41 @@ solid("Collision_Cabinet", (C0.x + .45, C0.y, 1.05), (.94, 2.42, 2.1))
 solid("Collision_Crates", (7.03, -10.1, .44), (.90, 2.26, .88))
 solid("Collision_CrateTop", (7.05, -10.62, 1.1), (.72, .92, .50))
 solid("Collision_Cart", CART + Vector((0, -.06, .5)), (.80, 1.70, 1.0))
+for n, (x, _) in enumerate(LOCKERS, 1):
+    solid(f"Collision_Locker_{n}", (x, -HALF_L + .20, .80), (duty_kit.BAY, duty_kit.DEEP, 1.6))
 hidden(solid("Trigger_01", (0, -HALF_L, 1.1), (2.2, 2.0, 2.2)))
 hidden(solid("Trigger_02", (0, -HALF_L, DECK_Z + 1.1), (1.7, 2.0, 2.2)))
 tidy(root)
 solid_room.close(root, also=[(0, -HALF_L - 1.7, 1.5), (0, -HALF_L - 1.7, DECK_Z + 1.5)])
 lamps, LAMP = room_lamps.Lamps(root), "Cabin light"      # strengths: fitted to the light in the pictures
 glow = lambda name, mat=LAMP: room_lamps.glowing(name, mat)     # noqa: E731
-over = {(i, s): glow("CeilingBay" if (i, s) == (1, "P") else f"WallBay_Ceiling_{i}{s}") for i in range(1, 9) for s in "PS"}
-lamps.add("Ceiling", [room_lamps.joined([p for i in (k, k + 1) for p in over[i, s][1:]]) for s in "PS" for k in (1, 3, 5, 7)], 4600, color=(1, .89, .76), shape="panel", sizes=(3.6, 4.5))
+WHITE = (1, .93, .84)
+bay_ = lambda i, s: "CeilingBay" if (i, s) == (1, "P") else f"WallBay_Ceiling_{i}{s}"     # noqa: E731
+over = {(i, s): glow(bay_(i, s)) for i in range(1, 9) for s in "PS"}
+battery = dict(color=(.70, .84, 1), normal="off", alert="off", power_loss="on")
+lamps.add("Ceiling", [room_lamps.joined([p for i in (k, k + 1) for p in over[i, s]]) for s in "PS" for k in (1, 3, 5, 7)], 1500, color=WHITE, shape="panel", sizes=(3.6, 4.5), alert="dim")
+lamps.add("Cove", [room_lamps.joined([glow(bay_(i, s), "Signal light")[0] for i in range(k, k + 4)]) for s in "PS" for k in (1, 5)], 130, color=(.45, .65, 1), sizes=(.07, 11.5), alert="red")
 deck_ = sorted(glow("GalleryCeiling"), key=lambda p: (round(p.middle[1]), p.middle[0]))
-lamps.add("Gallery", [room_lamps.joined(deck_[k:k + 2]) for k in (0, 2, 4, 6)], 800, color=(1, .89, .76), shape="panel", sizes=(1.7, 2.0))
-lamps.add("Core", room_lamps.cut(room_lamps.joined(glow("Core_Glow", "Core glow")), 6, lambda q: np.arctan2(q[:, 2] - AXIS, q[:, 0])), 2300, color=(.16, .36, 1))
-lamps.add("Stairs", [room_lamps.joined(glow(n)).side(-Z) for n in ("Stairs", "Stairs_S")], 10, toward=lambda p: (0, -abs(p.along[2]), -abs(p.along[1])))
+lamps.add("Gallery", [room_lamps.joined(deck_[k:k + 2]) for k in (0, 2, 4, 6)], 400, color=WHITE, shape="panel", sizes=(1.7, 2.0))
+lamps.add("GallerySide", [glow(f"GalleryLight_{k:02d}")[0] for k in range(1, 13)], 12 * 42, color=WHITE, shape="panel", cone=130)
+lamps.add("Core", room_lamps.cut(room_lamps.joined(glow("Core_Glow", "Core glow")), 6, lambda q: np.arctan2(q[:, 2] - AXIS, q[:, 0])), 2300, color=(.16, .36, 1), power_loss="dim")
+lamps.add("Stairs", [room_lamps.joined(glow(n)).side(-Z) for n in ("Stairs", "Stairs_S")], 10, power_loss="same", toward=lambda p: (0, -abs(p.along[2]), -abs(p.along[1])))
 lamps.add("Channel", room_lamps.joined(glow("ServiceChannel")), 24, toward=Z)
 for z in (0, DECK_Z):
-    lamps.add("Corridor", room_lamps.joined([p for p in glow("Corridors") if z < p.middle[2] < z + 3]), 25)
-lamps.add("Bench", glow("Workbench")[0], 6)
+    lamps.add("Corridor", room_lamps.joined([p for p in glow("Corridors") if z < p.middle[2] < z + 3]), 14, alert="dim")
+lamps.add("Bench", glow("Workbench")[0], 9)
 lamps.add("Rack", glow("CellRack")[0].side(-Z), 20)
-lamps.add("Alarm", [glow(f"Alarm_{k:02d}", "Alarm light")[0] for k in range(1, 13)], 12 * 70, color=(1, .07, .03), alert="flash", toward=lambda p: (-p.middle[0], 0, 0), sizes=(.06, 1.8))
+for name, at_ in (("Control", UP + Vector((0, 2.1, 1.6))), ("Local", OFF + Vector((0, .3, 1.5)))):
+    screens = room_lamps.joined(glow("Console_" + name, "Displays"))
+    lamps.add("Screens", screens, 6, color=(.50, .70, 1), shape="panel", power_loss="dim", sizes=(.25, 1.2 if name == "Local" else 2.6), toward=at_ - Vector(screens.middle))
+lamps.add("Alarm", [glow(f"Alarm_{k:02d}", "Alarm light")[0] for k in range(1, 13)], 12 * 70, color=(1, .07, .03), normal="off", alert="flash", toward=lambda p: (-p.middle[0], 0, 0), sizes=(.06, 1.8))
+feet = glow("EmergencyLockers", "Emergency light")
+for s in (1, -1):
+    lamps.add("Emergency", room_lamps.joined([p for p in feet if p.middle[0] * s > 0]), 45, toward=(0, 1, .25), sizes=(.03, 1.0), **battery)
+lamps.add("Emergency", glow("SafetyGear", "Emergency light"), 12 * 55, toward=lambda p: (-p.middle[0], 0, -.5), **battery)
 lamps.report()
 bpy.context.view_layer.update()
 export(root, os.path.join(HERE, "common_resolve_engine_room.glb"))
-for ob, _ in lamps.made:                          # the pictures have lamps of their own, which shine on people and through windows too
-    ob.hide_render = True
 
 # ================================================================ pictures
 scene.world = bpy.data.worlds.new("Studio")
@@ -2924,25 +3008,10 @@ bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "common_resolve_engine_room.blend"))
 
 
-def lights():
-    """The room's own lamps, as a game would place them."""
-    warm = (1, .89, .76)
-    lamps = [(0, -10.6, 11.4, 620, 4.0), *((x, y, 10.6, 330, 2.6) for x in (6.2, -6.2) for y in (-6.0, 0, 6.0, 10.6))]      # under the ceiling
-    lamps += [(x, -10.8, 4.2, 85, 1.2) for x in (-6, -2, 2, 6)] + [(x, y, 4.05, 70, .9) for x in (7.3, -7.3) for y in (-6.5, -1.5, 1.6, 4.6, 8.0)]      # under the gallery
-    for x, y, z, e, w in lamps:
-        o = light("AREA", (x, y, z), e, warm, target=(x * .92, y + .001, 0), size=w)
-        o.visible_camera = o.visible_glossy = False
-    for y in (R0 - 1.9, .9, 4.1, R1 + 2.4):      # what the core throws out between its strakes
-        for a in range(6):
-            t = math.radians(60 * a + 30)
-            o = light("POINT", (3.55 * math.cos(t), y, AXIS + 3.55 * math.sin(t)), 26, (.16, .36, 1), size=.35)
-            o.visible_camera = o.visible_glossy = False
-            GLOW.append(o)
-
-
-GLOW = []
+LAMP_OF = lambda area: [ob for ob, _ in lamps.made if ob.name.startswith(f"Lamp_{area}_")]     # noqa: E731
 if "norender" not in ARGS:
-    lights()
+    room_lamps.as_area([ob for ob, _ in lamps.made])
+    room_lamps.glow_for_the_eye()
     scene.view_settings.exposure = .30
     people = {}
     people["control"] = officer("plum", STAND_UP[1], math.degrees(math.atan2(*(STAND_UP[1] - UP).yx)) + 90, "Console")[2]
@@ -2965,15 +3034,14 @@ if "norender" not in ARGS:
     pose("Core_Charge", 0)
     only(None)
     pose("Core_Shutdown")
-    for o in GLOW:
+    for o in LAMP_OF("Core"):
         o.hide_render = True
     shot("63_engine_core_shutdown", (-8.3, -7.9, 6.35), (-.3, .2, 5.45), 18)
     pose("Core_Shutdown", 0)
-    for o in GLOW:
+    for o in LAMP_OF("Core"):
         o.hide_render = False
     pose("Core_Breach_Warning", .9)
-    for x, y, z, _ in places:                    # what the warning lights throw into the room
-        o = light("AREA", (x * .97, y, z), 70, (1, .07, .03), target=(0, y, z), size=.9)
-        o.visible_camera = o.visible_glossy = False
+    for o in LAMP_OF("Alarm"):
+        o.data.energy = o["full_cd"] * math.pi / room_lamps.LUMENS
     shot("63_engine_core_warning", (-8.3, -7.9, 6.35), (-.3, .2, 6.0), 17)
 print("DONE")

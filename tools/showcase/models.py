@@ -99,6 +99,8 @@ def copy(src, rel):
         shutil.copy2(src, dst)
 
 
+HOLD = os.path.join(ROOT, "tools", "slots", "hold")                       # models still being made: one path or start of a path on each line, and they stay off the site
+held = tuple(open(HOLD, encoding="utf-8").read().split()) if os.path.exists(HOLD) else ()
 for a, ds, fs in os.walk(ROOT):
     ds[:] = sorted(d for d in ds if d not in SKIP)
     for f in sorted(fs):
@@ -106,6 +108,8 @@ for a, ds, fs in os.walk(ROOT):
             continue
         src = os.path.join(a, f)
         rel = os.path.relpath(src, ROOT).replace(os.sep, "/")
+        if held and rel.startswith(held):
+            continue
         size, when = os.path.getsize(src), os.path.getmtime(src)
         name, group, kind = describe(rel)
         item = dict(set=rel.split("/")[0], file=rel, name=name, group=group, kind=kind, size=size, sum=hashlib.md5(open(src, "rb").read()).hexdigest()[:12])

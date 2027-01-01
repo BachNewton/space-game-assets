@@ -16,12 +16,18 @@ go in the node's "extras", because glTF has no lights with a size:
     length_m     along length_axis; the same as width_m for a disc or point
     length_axis  which local axis the length runs along: "X" or "Y"
     surface      the material that glows, or "node/material" if it glows in more places than this: leave its light out, or it counts twice
-    alert        what the lamp does in an alert: "red" (turns red), "dim" (falls to a third) or "flash" (dark until then; flashes at alert_cd
-                 candela). Left out: nothing changes
+    alert        what the lamp does in an alert, in one word:
+    power_loss   and what it does when the ship's power is gone. "same", "dim" (a quarter), "red" (red, at three times its strength: these lamps are faint ones), "off", "on" or "flash"
+    full_cd      only on a lamp that is dark in the normal setting: the candela that "on" and "flash" mean
+
+The file holds the normal setting. What glows at a lamp follows it: see WORDS. So lights that behave differently in one node need materials of their own.
 
 Strength: `watts` is what an area light in Blender needs for the same light, in all the lamps of one call together. The file holds 683 / pi
 candela for each of them, along the middle, so Blender's importer and as_area() below give the same light back.
-Blender reads the file with  as_area()  to turn the lamps into true area lights for baking and pictures.
+In Blender, for baking and pictures, after importing the file:
+    room_lamps.setting(lights, "alert")       switches the lamps, and what glows at them, to "normal", "alert" or "power_loss"
+    room_lamps.as_area(lights)                turns the wide lamps into true area lights
+    room_lamps.glow_for_the_eye()             glowing surfaces stay visible and leave the lighting to the lamps
 """
 import math
 from collections import defaultdict
@@ -32,6 +38,11 @@ from mathutils import Matrix, Vector
 
 LUMENS = 683                                     # per watt, as Blender's glTF exporter and importer count
 DARK_AT = 15                                     # lux: a lamp's range ends where it gives this much. The rooms' own light is a few thousand
+
+
+WORDS = dict(same=1, dim=.25, red=3, off=0, on=1, flash=1)        # the share of its strength that a lamp has then. Its surface follows, but never glows more than in the normal setting
+RED = (1, .06, .03)
+STANDBY = .05                                    # what a lamp's surface shows of its glow while the lamp is dark but ready
 
 
 class Patch:
@@ -126,16 +137,18 @@ class Lamps:
     def __init__(self, root):
         self.root, self.count, self.made = root, defaultdict(int), []
 
-    def add(self, area, patches, watts, color=(1, .88, .74), shape="strip", alert=None, toward=None, lift=.02, surface=None, parent=None, sizes=None, cone=160):
+    def add(self, area, patches, watts, color=(1, .93, .84), shape="strip", alert="same", power_loss="off", normal="on", toward=None, lift=.02, surface=None,
+            parent=None, sizes=None, cone=160):
         """Lamps for patches, which share `watts` by their area. toward: a direction to shine in, or a function of the patch; otherwise away from
-        the surface. lift: how far in front of it. sizes: (width, length), if not the patch's own. parent: what the lamps move with."""
+        the surface. lift: how far in front of it. sizes: (width, length), if not the patch's own. parent: what the lamps move with.
+        normal="off": dark until an alert or a power loss calls for it. cone: degrees; narrow ones make a pool of light."""
         patches = patches if isinstance(patches, list) else [patches]
         total = sum(p.area for p in patches)
         for p in patches:
             self.count[area] += 1
-            self.one(area, p, watts * p.area / total, color, shape, alert, toward(p) if callable(toward) else toward, lift, surface, parent, sizes, cone)
+            self.one(area, p, watts * p.area / total, color, shape, alert, power_loss, normal, toward(p) if callable(toward) else toward, lift, surface, parent, sizes, cone)
 
-    def one(self, area, p, watts, color, shape, alert, toward, lift, surface, parent, sizes, cone):
+    def one(self, area, p, watts, color, shape, alert, power_loss, normal, toward, lift, surface, parent, sizes, cone):
         d = Vector(toward if toward is not None else p.normal).normalized()
         side = Vector(p.along) - d * d.dot(Vector(p.along))      # the length runs along local X
         side = side.normalized() if side.length > .1 else d.orthogonal().normalized()
@@ -147,7 +160,7 @@ class Lamps:
         if shape != "point":
             data.spot_size, data.spot_blend = math.radians(cone), 1
         cd = LUMENS * watts / (4 * math.pi if shape == "point" else math.pi)
-        data.energy, data.color = (0 if alert == "flash" else cd / LUMENS * 4 * math.pi), color
+        data.energy, data.color = (0 if normal == "off" else cd / LUMENS * 4 * math.pi), color
         data.use_custom_distance, data.cutoff_distance = True, round(min(max(math.sqrt(cd / DARK_AT), 2), 30), 1)
         data.shadow_soft_size = .05
         ob = bpy.data.objects.new(name, data)
@@ -158,10 +171,9 @@ class Lamps:
         w, l = sizes or ((2 * math.sqrt(p.area / math.pi),) * 2 if shape in ("disc", "point") else (p.width, p.length))
         ob["shape"], ob["width_m"], ob["length_m"], ob["length_axis"] = shape, round(float(w), 3), round(float(l), 3), "X"
         ob["surface"] = surface or p.surface
-        if alert:
-            ob["alert"] = alert
-        if alert == "flash":
-            ob["alert_cd"] = round(cd)
+        ob["alert"], ob["power_loss"] = alert, power_loss
+        if normal == "off":
+            ob["full_cd"] = round(cd)
         self.made.append((ob, cd))
 
     def report(self):
@@ -171,20 +183,61 @@ class Lamps:
         print(f"LAMPS {len(self.made)}: " + ", ".join(f"{k} {len(v)} x {sum(v) / len(v):,.0f} cd" for k, v in areas.items()))
 
 
-def as_area(objects, spread=180):
-    """In Blender, after importing a room: turns its Lamp_ lights into area lights with the size in their extras and the same strength."""
-    out = []
-    for o in objects:
-        if o.type != "LIGHT" or not o.name.startswith("Lamp_") or "shape" not in o:
-            continue
+def ours(objects):
+    return [o for o in objects if o.type == "LIGHT" and o.name.startswith("Lamp_") and "shape" in o]
+
+
+def setting(objects, name):
+    """Switches a room's lamps and the glow of their surfaces to "normal", "alert" or "power_loss". Call it once, before as_area()."""
+    done, ready = {}, set()
+    for o in ours(objects):
+        word = "same" if name == "normal" else o[name]
+        full = o["full_cd"] / LUMENS * 4 * math.pi if "full_cd" in o else o.data.energy
+        share = 0 if word == "same" and "full_cd" in o else WORDS[word]
+        o.data.energy = full * share
+        if word == "red":
+            o.data.color = RED
+        done[o["surface"]] = min(share, 1) or (STANDBY if "full_cd" in o else 0), word == "red", "full_cd" in o
+    for surface, (share, red, waits) in done.items():
+        node, _, mat = surface.rpartition("/")
+        for ob in [q for q in bpy.data.objects if q.type == "MESH" and (q.name == node or not node)]:
+            for slot in ob.material_slots:
+                m = slot.material
+                if m and m.name.split(".")[0] == mat and m not in ready:      # lamps of one kind share a mesh, and so its material
+                    m = slot.material = m.copy()
+                    ready.add(m)
+                    b = m.node_tree.nodes["Principled BSDF"]
+                    b.inputs["Emission Strength"].default_value *= share / (STANDBY if waits else 1)
+                    if red and not b.inputs["Emission Color"].links:
+                        b.inputs["Emission Color"].default_value = (*RED, 1)
+
+
+def glow_for_the_eye():
+    """What glows stays visible, also in mirrors, but lights nothing: the lamps do that."""
+    for m in bpy.data.materials:
+        b = m.node_tree.nodes.get("Principled BSDF") if m.use_nodes else None
+        if b and b.inputs["Emission Strength"].default_value > 0 and not b.inputs["Emission Strength"].links:
+            nt, s = m.node_tree, b.inputs["Emission Strength"]
+            path, no, k = nt.nodes.new("ShaderNodeLightPath"), nt.nodes.new("ShaderNodeMath"), nt.nodes.new("ShaderNodeMath")
+            no.operation, no.inputs[0].default_value = "SUBTRACT", 1
+            k.operation, k.inputs[1].default_value = "MULTIPLY", s.default_value
+            nt.links.new(path.outputs["Is Diffuse Ray"], no.inputs[1])
+            nt.links.new(no.outputs[0], k.inputs[0])
+            nt.links.new(k.outputs[0], s)
+
+
+def as_area(objects):
+    """Turns wide lamps into area lights with the size in their extras and the same strength. Narrow ones stay spots, with a soft edge to their shadows."""
+    out = ours(objects)
+    for o in out:
         old = o.data
-        if o["shape"] == "point":
+        if old.type != "SPOT" or old.spot_size < 2:
             old.shadow_soft_size = o["width_m"] / 2
         else:
             new = bpy.data.lights.new(old.name, "AREA")
-            new.energy, new.color, new.spread = old.energy / 4, old.color, math.radians(spread)
+            new.energy, new.color = old.energy / 4, old.color
             new.shape = "DISK" if o["shape"] == "disc" else "RECTANGLE"
             new.size, new.size_y = (o["length_m"], o["width_m"]) if o["length_axis"] == "X" else (o["width_m"], o["length_m"])
             o.data = new
-        out.append(o)
+        o.visible_camera = o.visible_glossy = False
     return out

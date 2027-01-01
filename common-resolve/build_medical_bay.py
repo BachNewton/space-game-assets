@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 OFFICERS = os.path.join(HERE, "crew")
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import materials
+import duty_kit
 import room_lamps
 import solid_room
 from medical_pictures import DAYLIGHT, RECTS, SHEET
@@ -58,7 +59,7 @@ scene.render.fps = 30
 MATS = [material("Armor pearl", (.45, .48, .52), .3, .46), material("Armor pale", (.56, .58, .60), .3, .48),
         material("Armor shade", (.33, .37, .42), .35, .44), material("Deep blue", (.022, .070, .17), .35, .32),
         material("Dark machinery", (.028, .032, .040), .6, .45), material("Bronze fittings", (.46, .27, .13), .95, .30),
-        material("Window glass", (.02, .04, .06), .1, .06, alpha=.22), material("Cabin light", (1.0, .72, .42), glow=2.2),
+        material("Window glass", (.02, .04, .06), .1, .06, alpha=.22), material("Cabin light", (1.0, .86, .70), glow=2.2),
         material("Heat panels", (.10, .030, .018), .3, .6), material("Field light", (.015, .085, 1.0), glow=2.4),
         material("Engine light", (1.0, .30, .05), glow=2.6)]
 PEARL, PALE, SHADE, BLUE, DARK, BRONZE, GLASS, LIT, HEAT, FIELD, ENGINE = range(11)
@@ -198,8 +199,8 @@ def loft(bm, loops, mat, closed=True, cap=True, ring=False, uv=True):
 
 
 def sweep(bm, path, r, mat, seg=14, cap=True):
-    """Round pipe along a list of points. A thin one gets fewer sides."""
-    seg = min(seg, round(6 + 300 * (r(.5) if callable(r) else r)))
+    """Round pipe along a list of points."""
+    seg = max(seg, 16)
     path = [Vector(p) for p in path]
     loops, up = [], None
     for i, p in enumerate(path):
@@ -212,8 +213,8 @@ def sweep(bm, path, r, mat, seg=14, cap=True):
 
 
 def revolve(bm, profile, mats, m=Matrix(), seg=64, closed=True, arc=(0, 2 * math.pi), exact=False):
-    """profile: (radius, height along Z of m). UVs run round the part in meters, except on deck covering. A small one gets fewer sides."""
-    seg = seg if exact else min(seg, round(9 + 170 * max(q[0] for q in profile)))
+    """profile: (radius, height along Z of m). UVs run round the part in meters, except on deck covering. exact: with just as many sides as seg says."""
+    seg = seg if exact else max(seg, 28)
     lay, drawn = bm.loops.layers.uv.verify(), bm.faces.layers.int.get("drawn") or bm.faces.layers.int.new("drawn")
     up = np.concatenate([[0], np.cumsum([math.dist(p, q) for p, q in zip(profile, profile[1:] + profile[:1])])])
     full = abs(arc[1] - arc[0] - 2 * math.pi) < 1e-6
@@ -673,7 +674,7 @@ def framed(bm, at, w, h, k=None, r=.008, rim=.009, high=.007, mat=None, bend=11,
 
 def fastener(bm, m, r=.008):
     """A quarter-turn fastener: collar, sunk head and slot. m: Z out of the surface."""
-    revolve(bm, [(r * 1.35, -.001), (r * 1.28, .0014), (r * 1.0, .0015), (0, .0006)], SHADE, m, 9, closed=False)
+    revolve(bm, [(r * 1.35, -.001), (r * 1.28, .0014), (r * 1.0, .0015), (0, .0006)], SHADE, m, 28, closed=False)
     box(bm, m @ Matrix.Rotation(.6, 4, "Z") @ Matrix.Translation((0, 0, .0017)), (r * 1.3, r * .22, .0008), DARK)
 
 
@@ -1030,20 +1031,20 @@ def cushion(bm, m, w, l, h, mat, pinch=.05, seed=0, nx=18, ny=15, soft=.42, pipe
 
 def morning(bm, at, w, h, r, box_, posts=()):
     """A large soft light that shows a morning at home. box_: where the whole picture would lie; posts: shares of the width."""
-    loft(bm, [ring_of(at, 0, w, 0, h, g, l, r, m=24) for g, l in ((.055, -.02), (.055, .082), (.052, .092), (.044, .098), (.008, .098), (.000, .092), (-.003, .082), (-.003, .015))], WOOD, cap=False)
+    loft(bm, [ring_of(at, 0, w, 0, h, g, l, r, m=24) for g, l in ((.055, -.02), (.055, .082), (.052, .092), (.044, .098), (.008, .098), (.000, .092), (-.003, .082), (-.003, .015))], EDGE, cap=False)
     field(bm, at, [tuple(q) for q in ring_of(lambda u, v, l: (u, v), 0, w, 0, h, 0, 0, r, m=24)], SKYLIT, .022, step=.22, pic=(DAYLIGHT, box_))
     for u in posts:
-        loft(bm, [[at(w * u + a, v, d) for a, d in ((-.021, .015), (-.021, .066), (-.017, .072), (.017, .072), (.021, .066), (.021, .015))] for v in np.linspace(0, h, 7)], WOOD)
+        loft(bm, [[at(w * u + a, v, d) for a, d in ((-.021, .015), (-.021, .066), (-.017, .072), (.017, .072), (.021, .066), (.021, .015))] for v in np.linspace(0, h, 7)], EDGE)
     soften(bm, 0)
 
 
 def slats(bm, at, w, h, n_=3):
-    """Upright wooden slats over dark felt: they take the echo out of the room. n_: points along a slat, 2 where the wall is flat."""
+    """Upright slats over dark felt: they take the echo out of the room. n_: points along a slat, 2 where the wall is flat."""
     loft(bm, [[at(u, v, l) for v, l in ((0, -.01), (0, .006), (h, .006), (h, -.01))] for u in np.linspace(0, w, 25)], DARK)
     n = round(w / .058)
     for k in range(n):
         u = w * (k + .5) / n
-        loft(bm, [[at(u + a, v, l) for a, l in ((-.0165, .004), (-.0165, .021), (-.0125, .026), (.0125, .026), (.0165, .021), (.0165, .004))] for v in np.linspace(.012, h - .012, n_)], WOOD)
+        loft(bm, [[at(u + a, v, l) for a, l in ((-.0165, .004), (-.0165, .021), (-.0125, .026), (.0125, .026), (.0165, .021), (.0165, .004))] for v in np.linspace(.012, h - .012, n_)], SHADE)
     for v in (.0, h):
         loft(bm, [[at(u, v + b, l) for b, l in ((-.012, -.01), (-.012, .032), (-.008, .036), (.008, .036), (.012, .032), (.012, -.01))] for u in np.linspace(-.006, w + .006, 25)], BRONZE)
     soften(bm, 0)
@@ -1061,14 +1062,14 @@ def bottle(bm, p, r, h, mat, cap_=None, n=0):
     revolve(bm, [(0, 0), (r * .92, 0), (r, r * .08), (r, h * .66), (r * .96, h * .72), (r * .52, h * .82), (r * .48, h * .85)], mat, m, 20, closed=False)
     revolve(bm, [(r * .62, h * .85), (r * .62, h * .975), (r * .54, h), (0, h)], BRONZE if cap_ is None else cap_, m, 20, closed=False)
     lay = bm.loops.layers.uv.verify()
-    a = np.linspace(-1.1, 1.1, 7) - math.pi / 2
+    a, r_ = np.linspace(-1.1, 1.1, 19) - math.pi / 2, r + .0014
     u0, v0 = n % 4 / 4, 1 - (n // 4 + 1) / 8
-    vs = [[bm.verts.new(m @ Vector((r * 1.012 * math.cos(q), r * 1.012 * math.sin(q), h * z))) for z in (.20, .52)] for q in a]
-    for i in range(6):
+    vs = [[bm.verts.new(m @ Vector((r_ * math.cos(q), r_ * math.sin(q), h * z))) for z in (.20, .52)] for q in a]
+    for i in range(18):
         f = bm.faces.new((vs[i][0], vs[i + 1][0], vs[i + 1][1], vs[i][1]))
         f.material_index = DISPLAY
         for l, (s, t) in zip(f.loops, ((i, 0), (i + 1, 0), (i + 1, 1), (i, 1))):
-            l[lay].uv = picture_uv(10, u0 + s / 6 * .245, v0 + t / 8)
+            l[lay].uv = picture_uv(10, u0 + s / 18 * .245, v0 + t / 8)
 
 
 def case(bm, m, w, d, h, mat, n=0):
@@ -1129,7 +1130,10 @@ TOP_Z = 3.22                                     # height of the ceiling over th
 new_root("CommonResolveMedicalBay")
 displays(1.5)
 CLOTH = extra("Seat cloth", (.030, .055, .10), 0, .8)
-WOOD = extra("Warm composite", (.21, .105, .052), 0, .5)
+EDGE = extra("Warm composite", (.013, .022, .040), 0, .40)          # deep blue-black, where hands and arms rest
+RED = extra("Warning red", (.32, .024, .016), 0, .40)
+SIGNAL = extra("Signal light", (.30, .52, 1), glow=1.6)
+EMERGENCY = extra("Emergency light", (.70, .84, 1), glow=2.2 * room_lamps.STANDBY)
 LEAF = extra("Leaves", (.045, .16, .040), 0, .65)
 DECK = extra("Deck covering", (.20, .20, .19), 0, .75)
 LINEN = extra("Linen", (.62, .60, .55), 0, .85)
@@ -1145,12 +1149,12 @@ TINT = extra("Tinted glass", (.012, .018, .026), 0, .07)
 show(SKYLIT)
 MATS[SKYLIT].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.02, .025, .03, 1)
 for k_, set_, color_, rough_, metal_, relief_ in (    # what each surface is made of: materials.py
-        (PEARL, "painted", (.45, .48, .52), .44, 0, 1), (PALE, "painted", (.56, .58, .60), .44, 0, 1), (SHADE, "cast", (.33, .37, .42), .42, .75, 1),
+        (PEARL, "painted", (.45, .48, .52), .44, 0, 1), (PALE, "painted", (.46, .49, .52), .44, 0, 1), (SHADE, "cast", (.33, .37, .42), .42, .75, 1),
         (BLUE, "painted", (.022, .070, .17), .36, 0, 1), (DARK, "composite", (.028, .032, .040), .55, 0, 1), (BRONZE, "brushed", (.62, .455, .295), .32, 1, 0),
-        (CLOTH, "cloth", (.060, .105, .19), .85, 0, 1), (WOOD, "wood", (.20, .098, .048), .42, 0, 1), (LEAF, "leaf", (.050, .17, .040), .46, 0, 1),
-        (DECK, "deck", (.17, .175, .175), .84, 0, 1), (INLAY, "deck", (.030, .075, .150), .84, 0, 1), (CLEAN, "composite", (.40, .405, .40), .42, 0, .5),
+        (CLOTH, "cloth", (.040, .070, .135), .85, 0, 1), (EDGE, "composite", (.013, .022, .040), .40, 0, 1), (RED, "painted", (.32, .024, .016), .40, 0, 1), (LEAF, "leaf", (.050, .17, .040), .46, 0, 1),
+        (DECK, "deck", (.16, .175, .195), .84, 0, 1), (INLAY, "deck", (.030, .075, .150), .84, 0, 1), (CLEAN, "composite", (.40, .405, .40), .42, 0, .5),
         (LINEN, "cloth", (.66, .645, .60), .88, 0, .55), (BLANKET, "cloth", (.105, .235, .275), .90, 0, 1), (SOFT, "composite", (.17, .27, .33), .50, 0, .8),
-        (SOIL, "cast", (.21, .100, .058), .95, 0, 2), (CEIL, "ceiling", (.56, .57, .58), .62, 0, 1)):
+        (SOIL, "cast", (.21, .100, .058), .95, 0, 2), (CEIL, "ceiling", (.34, .365, .39), .62, 0, 1)):
     materials.dress(MATS[k_], set_, color_, rough_, metal_, relief_)
 MATS[LINEN]["tile_m"] = .10                      # sheets are woven finer than seats
 MATS[SOIL]["tile_m"] = .15
@@ -1216,7 +1220,7 @@ way = [(HW, z) for z in np.linspace(-.07, DOOR_H - r_, 24)] + [(HW - r_ + r_ * m
 way = way + [(x, DOOR_H) for x in np.linspace(HW - r_, r_ - HW, 15)[1:-1]] + [(-x, z) for x, z in reversed(way)] + [(x, -.07) for x in np.linspace(-HW, HW, 19)[1:-1]]
 room.area("Dado", [(0, v) for v in ROUND] + [(.245, v) for v in reversed(ROUND)], BLUE)
 room.area("Door", [(u_at(z), near(x, B)) for x, z in way], None)
-room.area("Cove", [(.925, v) for v in ROUND] + [(.965, v) for v in reversed(ROUND)], LIT)
+room.area("Cove", [(.938, v) for v in ROUND] + [(.952, v) for v in reversed(ROUND)], SIGNAL)
 RIBS_AT = [(8, 4.92), (8, 2.02), (8, -.42), (8, -2.83), (8, -5.35), (5.35, -6.5), (2.55, -6.5), (-8, 4.75), (-8, 2.20), (-8, -.42), (-1.42, 6.5), (1.42, 6.5), (5.78, 6.5), (-5.78, 6.5), (-8, -4.90), (-3.9, -6.5)]
 RIBS = sorted(near(*q) for q in RIBS_AT)
 for a, b in zip(RIBS, RIBS[1:] + [RIBS[0] + 1]):  # a joint halfway between two ribs, and one all round above head height
@@ -1242,10 +1246,10 @@ def ceiling(t, p):
 
 
 loops = []                                       # one shaped surface: joints are real grooves, and a light ring lies in a step
-for t, up in ((0, 0), (.06, 0), (.12, 0), (.178, 0), (.180, .012), (.1825, .012), (.1845, 0), (.24, 0), (.30, 0), (.355, 0), (.36, -.012), (.375, -.012), (.38, .05), (.43, .05), (.435, -.012),
+for t, up in ((0, 0), (.06, 0), (.12, 0), (.178, 0), (.180, .012), (.1825, .012), (.1845, 0), (.24, 0), (.30, 0), (.355, 0), (.36, -.012), (.375, -.012), (.38, .05), (.394, .05), (.416, .05), (.43, .05), (.435, -.012),
               (.45, -.012), (.455, 0), (.52, 0), (.75, 0), (.97, 0)):
     loops.append([p if t == 0 else ceiling(t, p) + Z * up for p in ends])
-CEILS = [PALE, PALE, PALE, PALE, DARK, PALE, PALE, PALE, PALE, BRONZE, BRONZE, SHADE, LIT, SHADE, BRONZE, BRONZE, CEIL, CEIL, CEIL]
+CEILS = [PALE, PALE, PALE, PALE, DARK, PALE, PALE, PALE, PALE, BRONZE, BRONZE, SHADE, DARK, LIT, DARK, SHADE, BRONZE, BRONZE, CEIL, CEIL, CEIL]
 loft(bm, loops, lambda i, k: CEILS[i], cap=False, uv=False)
 hub = [v for v in bm.verts if v.co.z > TOP_Z - .01 and Vector(v.co[:2]).length < .4 and any(e.is_boundary for e in v.link_edges)]
 bmesh.ops.contextual_create(bm, geom=list({e for v in hub for e in v.link_edges if e.is_boundary}), mat_nr=CEIL)
@@ -1270,8 +1274,9 @@ soften(bm, .006)
 
 
 def downlight(bm, m):
-    revolve(bm, [(.088, -.01), (.088, .006), (.082, .011), (.068, .011), (.060, .004), (.052, -.001)], SHADE, m, 32, closed=False)
-    revolve(bm, [(.060, .001), (.030, .003), (0, .003)], LIT, m, 32, closed=False)
+    """A deep round work light: a collar, a dark throat and the lamp at its end."""
+    revolve(bm, [(.100, -.01), (.100, .016), (.094, .022), (.080, .022), (.072, .014), (.060, .002)], [SHADE, SHADE, BRONZE, DARK, DARK], m, 48, closed=False)
+    revolve(bm, [(.064, .003), (.030, .005), (0, .005)], LIT, m, 48, closed=False)
 
 
 for a, b in zip(RIBS, RIBS[1:] + [RIBS[0] + 1]):
@@ -1389,7 +1394,7 @@ loft(bm, rows, lining, cap=False)
 bm.faces.new([bm.verts.new(p) for p in rows[-1]]).material_index = PALE
 for s in (1, -1):                                # skirting, a handrail on brackets, and the next door
     box(bm, (s * 1.275, (y0 + y1) / 2 + .03, .040), (.030, y1 - y0 - .10, .10), DARK, .004)
-    sweep(bm, smooth([(s * 1.36, y0 + .30, .95), (s * 1.275, y0 + .33, .95), (s * 1.265, y0 + .42, .95), (s * 1.265, y1 - .42, .95), (s * 1.275, y1 - .33, .95), (s * 1.36, y1 - .30, .95)], 5), .019, WOOD, 20)
+    sweep(bm, smooth([(s * 1.36, y0 + .30, .95), (s * 1.275, y0 + .33, .95), (s * 1.265, y0 + .42, .95), (s * 1.265, y1 - .42, .95), (s * 1.275, y1 - .33, .95), (s * 1.36, y1 - .30, .95)], 5), .019, EDGE, 20)
     for y in np.linspace(y0 + .9, y1 - .9, 2):
         sweep(bm, smooth([(s * 1.36, y, .87), (s * 1.30, y, .87), (s * 1.268, y, .895), (s * 1.265, y, .935)], 5), .008, BRONZE, 12)
     box(bm, (s * .425, y1 - .045, 1.05), (.842, .06, 2.14), PALE, .006)
@@ -1407,7 +1412,7 @@ NOSE = [(-.018 * math.cos(q), .7275 + .0225 * math.sin(q)) for q in np.linspace(
 TOP_RAIL = [tuple(p) for p in smooth([(.60, .985), (.622, .999), (.66, 1.004), (.698, .999), (.713, .984), (.713, .970)], 3)]
 SEATED_PROFILE = NOSE + [(.30, .765), (.33, .785)] + TOP_RAIL + [(.705, .50), (.702, .47), (.69, .10),
                   (.62, .10), (.60, .60), (.10, .665)]
-DESK_MATS = [WOOD] * 10 + [SHADE, DARK, DARK] + [WOOD] * 15 + [DARK, BRONZE, DARK, DARK, SHADE, SHADE, SHADE]
+DESK_MATS = [EDGE] * 4 + [BRONZE] * 2 + [EDGE] * 4 + [SHADE, DARK, DARK] + [EDGE] * 15 + [DARK, BRONZE, DARK, DARK, SHADE, SHADE, SHADE]
 
 
 def turned(K, R, face, a, d, z, lift=0.0, squeeze=1.0):
@@ -1491,6 +1496,9 @@ def dress(bm, K, R, face, spots, lift=0.0, squeeze=1.0):
             knob(bm, spot(at, w / 2, h * (.55 + .30 * k), 0) @ Matrix.Rotation(.9 - 1.5 * k, 4, "Z"), .0135)
 
 
+duty_kit.use(globals())
+
+
 # ================================================================ beds
 def bed(bm, m, wide=.92, long=2.10, top=.62, treat=False):
     """A bed on a lifting column. Head towards +Y of m; the mattress top lies at `top`. treat: firm sections and rails for clamps."""
@@ -1508,8 +1516,8 @@ def bed(bm, m, wide=.92, long=2.10, top=.62, treat=False):
     loft(bm, fold, DARK)
     loft(bm, [ring_(.40, .86, base - .125), ring_(.46, 1.1, base - .115), ring_(wide - .16, long - .22, base - .070), ring_(wide - .05, long - .08, base - .052), ring_(wide - .02, long - .04, base - .045)], SHADE)
     loft(bm, [ring_(wide - .03, long - .05, base - .048), ring_(wide, long - .02, base - .042), ring_(wide + .008, long - .012, base - .034), ring_(wide + .008, long - .012, base + .010), ring_(wide, long - .02, base + .018), ring_(wide - .04, long - .06, base + .018)], PALE)
-    if not treat:                                # a wooden bumper all round takes the knocks
-        loft(bm, [[m @ Vector(((wide / 2 + g) * p, (long / 2 - .006 + g) * q, base - .012 + z)) for p, q in S1] for g, z in ((.0, -.018), (.012, -.018), (.018, -.013), (.020, 0), (.018, .013), (.012, .018), (.0, .018))], WOOD, cap=False)
+    if not treat:                                # a bumper all round takes the knocks
+        loft(bm, [[m @ Vector(((wide / 2 + g) * p, (long / 2 - .006 + g) * q, base - .012 + z)) for p, q in S1] for g, z in ((.0, -.018), (.012, -.018), (.018, -.013), (.020, 0), (.018, .013), (.012, .018), (.0, .018))], EDGE, cap=False)
     else:                                        # a steel rail along both sides, for lamps, trays and clamps
         for s in (1, -1):
             box(bm, m @ T3(s * (wide / 2 + .034), 0, base - .012), (.010, long - .34, .028), BRONZE, .002)
@@ -1596,7 +1604,7 @@ for s in (1, -1):
 soften(bm, 0)
 for y, z1, out in ((-1.062, .80, -1), (1.052, .84, 1)):      # boards at foot and head
     f = facing((0, y, (z1 + .43) / 2), Y * out)
-    slab(bm, f @ T3(0, 0, .013), .80, z1 - .43, .026, WOOD, .06, edge=.010)
+    slab(bm, f @ T3(0, 0, .013), .80, z1 - .43, .026, EDGE, .06, edge=.010)
     slab(bm, f @ T3(0, .055, .0165), .62, .20, .004, PALE, .03, edge=.002, back=False)
     for x in (-.30, .30):
         tube(bm, (x, y - out * .002, .44), (x, y - out * .050, .44), .014, .014, BRONZE, 18)
@@ -1626,7 +1634,7 @@ for n, (x, y) in enumerate(WARD, 1):             # at the head of each bed: read
     at = on_wall(1.45, near(8 * math.copysign(1, x), y), W_, H_, .004)
     b = bmesh.new()
     rows = [ring_of(at, 0, W_, 0, H_, g, l, .17, m=10) for g, l in ((0, -.01), (0, .072), (-.003, .082), (-.010, .088), (-.036, .088), (-.043, .082), (-.046, .072), (-.046, .034))]
-    loft(b, rows, WOOD, cap=False)
+    loft(b, rows, EDGE, cap=False)
     inner = [(p[0], p[1]) for p in ring_of(lambda u, v, l: (u, v), 0, W_, 0, H_, -.050, 0, .17, m=10)]
     loft(b, [ring_of(at, 0, W_, 0, H_, g, l, .17, m=10) for g, l in ((-.0465, .034), (-.049, .040))], PALE, cap=False)
     field(b, at, inner, PALE, .0405, step=.17)
@@ -1635,7 +1643,7 @@ for n, (x, y) in enumerate(WARD, 1):             # at the head of each bed: read
     for k in range(4):                           # keys that work without the screen
         button(b, spot(at, 1.225 + k * .088, .528, .041), .012, (PALE, PALE, BLUE, LIT)[k])
     prof_ = [(.040, .328), (.186, .328), (.194, .332), (.197, .3415), (.194, .351), (.186, .355), (.040, .355)]
-    loft(b, [[at(u, v, d) for d, v in prof_] for u in np.concatenate([[.095, .098, .106], np.linspace(.20, W_ - .20, 7), [W_ - .106, W_ - .098, W_ - .095]])], WOOD)      # shelf
+    loft(b, [[at(u, v, d) for d, v in prof_] for u in np.concatenate([[.095, .098, .106], np.linspace(.20, W_ - .20, 7), [W_ - .106, W_ - .098, W_ - .095]])], EDGE)      # shelf
     for u in (.30, W_ / 2, W_ - .30):
         sweep(b, smooth([at(u, .215, .042), at(u, .222, .070), at(u, .262, .130), at(u, .318, .165), at(u, .329, .168)], 3), .0065, BRONZE, 8)
         revolve(b, [(.016, -.002), (.016, .003), (.012, .005), (0, .005)], BRONZE, spot(at, u, .215, .041), 20, closed=False)
@@ -1653,15 +1661,6 @@ for n, (x, y) in enumerate(WARD, 1):             # at the head of each bed: read
     top_ = lambda u, d=.115: at(u, .3555, d)     # noqa: E731
     cup(b, top_(1.62), (BLUE, PALE, BLANKET)[n % 3], n * 1.1)
     revolve(b, [(0, .001), (.038, .001), (.043, .006), (.044, .10), (.040, .135), (.030, .165), (.031, .185), (.036, .198), (.034, .199), (.028, .186)], CLEAR, T3(*top_(1.76)), 26, closed=False)       # water
-    if n % 2:                                    # a book, or a sprig from the garden
-        for k, (c, t) in enumerate(((BLUE, .022), (LINEN, .016))):
-            g = Matrix.Translation(top_(.40, .108) + Z * (.012 + k * .020)) @ spot(at, .40, .34, 0).to_3x3().to_4x4() @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Rotation(.3 * k, 4, "Z")
-            rounded(b, g, (.19, .128, t), c, .003, 2)
-            rounded(b, g @ T3(.003, 0, 0), (.188, .122, t - .006), LINEN, .001, 1)
-    else:
-        p = top_(.36, .112)
-        revolve(b, [(0, .001), (.026, .001), (.036, .014), (.038, .034), (.028, .062), (.017, .080), (.019, .092), (.016, .092), (.013, .080)], BLANKET, T3(*p), 32, closed=False)
-        plant(b, p + Z * .070, True, np.random.default_rng(n), .40)
     me = bpy.data.meshes.new("unit")
     b.to_mesh(me)
     b.free()
@@ -1672,7 +1671,7 @@ CHAIRS = [(s * 6.75, y, s) for s, y in ((1, -2.83), (1, -.42), (1, 2.02), (1, 4.
 
 
 def easy_chair(bm):
-    """A soft low chair, facing -Y: bent wooden sides, a sprung seat and back between them."""
+    """A soft low chair, facing -Y: bent composite sides, a sprung seat and back between them."""
     for s in (1, -1):                            # one long bend: front leg, arm, back leg
         line = smooth([(-.335, .0), (-.330, .30), (-.318, .52), (-.285, .600), (-.215, .628), (-.05, .632), (.14, .618), (.235, .585), (.290, .50), (.335, .28), (.375, .0)], 4)
         rows = []
@@ -1683,7 +1682,7 @@ def easy_chair(bm):
             arm = ease(.45, .60, q[1])
             w, h = .017 + .012 * arm, .015 - .002 * arm
             rows.append([Vector((s * .335, q[0], q[1])) + X * (w * math.copysign(abs(math.cos(c)) ** .7, math.cos(c))) + up * (h * math.copysign(abs(math.sin(c)) ** .7, math.sin(c))) for c in np.linspace(0, math.tau, 16, endpoint=False)])
-        loft(bm, rows, WOOD)
+        loft(bm, rows, EDGE)
         for y in (-.335, .375):
             revolve(bm, [(.0, -.0005), (.020, -.0005), (.020, .006), (.018, .008)], DARK, T3(s * .335, y), 20, closed=False)
     for y, z in ((-.300, .335), (.285, .300)):   # cross bars under the seat
@@ -1691,15 +1690,14 @@ def easy_chair(bm):
         for s in (1, -1):
             revolve(bm, [(.017, 0), (.017, .004), (.013, .007), (0, .007)], BRONZE, facing((s * .3185, y, z), -X * s), 20, closed=False)
     pan = Matrix.Rotation(math.radians(-4), 4, "X")
-    slab(bm, T3(0, -.01, .345) @ pan, .60, .62, .022, WOOD, .05, edge=.007)
+    slab(bm, T3(0, -.01, .345) @ pan, .60, .62, .022, EDGE, .05, edge=.007)
     back = T3(0, .245, .40) @ Matrix.Rotation(math.radians(74), 4, "X")
-    slab(bm, back @ T3(0, .30, -.075), .58, .62, .018, WOOD, .10, edge=.006)
+    slab(bm, back @ T3(0, .30, -.075), .58, .62, .018, EDGE, .10, edge=.006)
     for s in (1, -1):                            # the back is held by the same bars that join the arms
         sweep(bm, smooth([(s * .270, .285, .300), (s * .270, .345, .40), (s * .270, .40, .56), (s * .270, .43, .68)], 5), .009, BRONZE, 14)
     block = lambda m, w, l, h, k: cushion(bm, m, w, l, h, CLOTH, .01, k, 20, 19, .27, CLOTH)     # noqa: E731
     block(T3(0, -.030, .350) @ pan, .60, .62, .130, 1)
     block(back @ T3(0, .335, -.074), .58, .58, .125, 5)
-    cushion(bm, back @ T3(0, .515, .024) @ Matrix.Rotation(.06, 4, "X"), .44, .20, .075, BLANKET, .03, 3)
 
 
 chair = None
@@ -1889,7 +1887,7 @@ out_ = lambda w, l, z: [VB + Vector((w / 2 * p, l / 2 * q, z)) for p, q in S2]  
 loft(bm, [out_(1.96, 1.36, -.002), out_(1.96, 1.36, .085), out_(1.98, 1.38, .092)], DARK)
 loft(bm, [out_(2.02, 1.42, .080), out_(2.14, 1.54, .086), out_(2.24, 1.64, .104), out_(2.32, 1.72, .140), out_(2.36, 1.76, .190), out_(2.37, 1.77, .225), out_(2.36, 1.76, .232)], PEARL)
 loft(bm, [out_(1.985, 1.385, .0855), out_(2.015, 1.415, .0855), out_(2.015, 1.415, .0795), out_(1.985, 1.385, .0795)], LIT, cap=False)       # a line of light under it, to find it by at night
-loft(bm, [out_(w, w - .6, z) for w, z in ((2.36, .228), (2.410, .228), (2.428, .234), (2.436, .246), (2.436, .268), (2.428, .280), (2.410, .286), (2.340, .286))], WOOD, cap=False)
+loft(bm, [out_(w, w - .6, z) for w, z in ((2.36, .228), (2.410, .228), (2.428, .234), (2.436, .246), (2.436, .268), (2.428, .280), (2.410, .286), (2.340, .286))], EDGE, cap=False)
 rows = []                                        # a shallow hollow that holds any shape; stitched rings and spokes keep the filling in place
 E_ = [(2.330, .278), (2.352, .290), (2.362, .312), (2.360, .345), (2.346, .376), (2.316, .402), (2.270, .420), (2.200, .430), (2.120, .432)]
 for w, z in E_:
@@ -1952,7 +1950,7 @@ def run(line, stations, solid_=()):
             bar(c + .0015 * (c > a), d - .0015 * (d < b), ring(.074, 2.644, 3.30), PALE)
     soften(bm, .003)
     bar(0, end, ((-.066, -.01), (.066, -.01), (.082, 0), (.080, .012), (.077, .070), (.066, .078), (-.066, .078), (-.077, .070), (-.080, .012), (-.082, 0)), DARK)
-    bar(0, end, [(.086 * math.copysign(abs(math.cos(q)) ** .55, math.cos(q)), 1.022 + .022 * math.copysign(abs(math.sin(q)) ** .55, math.sin(q))) for q in np.linspace(0, math.tau, 24, endpoint=False)], WOOD)      # a rail to lean on
+    bar(0, end, [(.086 * math.copysign(abs(math.cos(q)) ** .55, math.cos(q)), 1.022 + .022 * math.copysign(abs(math.sin(q)) ** .55, math.sin(q))) for q in np.linspace(0, math.tau, 24, endpoint=False)], EDGE)      # a rail to lean on
     bar(0, end, ((-.078, 2.176), (.078, 2.176), (.081, 2.180), (.081, 2.196), (.078, 2.200), (-.078, 2.200), (-.081, 2.196), (-.081, 2.180)), BRONZE)
     soften(bm, 0)
     for a, b in zip(stations, stations[1:]):
@@ -2116,13 +2114,13 @@ def fronts(bm, m, w, n, high, base=.095, kinds=("drawers", "door"), k0=0):
 
 
 def counter(bm, m, w, n, d=.60, high=.93, basin=None, **kw):
-    """A run of cupboards with a wooden top. basin: where along it a bowl is let in."""
+    """A run of cupboards with a hard composite top. basin: where along it a bowl is let in."""
     rounded(bm, m @ T3(0, d / 2 + .001, (high + .055) / 2), (w, d, high - .145), PEARL, .004, 1)
     rounded(bm, m @ T3(0, d / 2 + .04, .048), (w - .06, d - .05, .098), DARK, .004, 1)
     fronts(bm, m, w, n, high - .035, **kw)
     holes = [[(basin + .19 * p, -.005 + .150 * q) for p, q in squircle(48, 2.6)]] if basin is not None else []
     top = m @ T3(0, d / 2 - .012, high)
-    slab(bm, top, w + .03, d + .040, .034, WOOD, .018, holes, .010)
+    slab(bm, top, w + .03, d + .040, .034, EDGE, .018, holes, .010)
     for hole in holes:                           # an undermounted bowl with a drain
         c = np.mean(hole, 0)
         shape = lambda k, z: [top @ Vector((c[0] + (x - c[0]) * k, c[1] + (y - c[1]) * k, z)) for x, y in hole]     # noqa: E731
@@ -2139,7 +2137,7 @@ NC = T3(-7.05, -3.2) @ Matrix.Rotation(math.pi / 2, 4, "Z")
 soften(bm, 0)
 counter(bm, NC, 2.6, 4, .62, .96, basin=-.80, k0=3)
 at = on_wall(1.62, near(-8, -2.80), 1.98, .92, .004)       # readings above the counter, large enough for everyone round the bed
-loft(bm, [ring_of(at, 0, 1.98, 0, .92, g, l, .14, m=10) for g, l in ((0, -.01), (0, .072), (-.003, .082), (-.010, .088), (-.036, .088), (-.043, .082), (-.046, .072), (-.046, .034))], WOOD, cap=False)
+loft(bm, [ring_of(at, 0, 1.98, 0, .92, g, l, .14, m=10) for g, l in ((0, -.01), (0, .072), (-.003, .082), (-.010, .088), (-.036, .088), (-.043, .082), (-.046, .072), (-.046, .034))], EDGE, cap=False)
 loft(bm, [ring_of(at, 0, 1.98, 0, .92, g, l, .14, m=10) for g, l in ((-.0465, .034), (-.049, .040))], PALE, cap=False)
 field(bm, at, [tuple(q) for q in ring_of(lambda u, v, l: (u, v), 0, 1.98, 0, .92, -.050, 0, .14, m=10)], PALE, .0405, step=.17)
 framed(bm, sub(at, .10, .27, .041), 1.12, .534, 11, bend=9, r=.014, rim=.014, high=.010)
@@ -2176,6 +2174,7 @@ MK, MR = Vector((0, .80, 0)), .72                # the medic stands inside the c
 bm = bmesh.new()
 desk(bm, MK, MR, 90, -78, 78, .10, n=61, sectors=5)
 dress(bm, MK, MR, 90, [(-54, 14.4, 6, 8), (-18, 14.4, 3, 8), (18, 14.4, 13, 8), (54, 14.4, 4, 8)], .10)
+duty_kit.armour(bm, MK, MR, 90, -78, 78, .10)
 finish(bm, "Console_Medics")
 empty("Stand_01", MK + Vector((0, .42, 0)), (0, 1, 0))
 
@@ -2201,7 +2200,7 @@ def wall_cupboards(bm, m, w, n, z0=1.62, z1=2.34, d=.36, k0=0):
         field(bm, flat_at(f), flat_ring(ww, hh, .008, -.021, n=4), CLEAR, -.010)
         revolve(bm, [(.007, -.001), (.006, .012), (.012, .018), (.012, .024), (.009, .027), (0, .027)], BRONZE, f @ T3((ww / 2 - .011) * (1 if k % 4 else -1), -hh / 2 + .16), 24, closed=False)
         shelf = z0 + .02 + h * .46
-        rounded(bm, m @ T3(x, d / 2 + .02, shelf), (step - .022, d - .07, .010), WOOD, .002, 1)
+        rounded(bm, m @ T3(x, d / 2 + .02, shelf), (step - .022, d - .07, .010), EDGE, .002, 1)
         rounded(bm, m @ T3(x, .030, z1 - .026), (step - .10, .020, .008), LIT, .002, 1)
         g = lambda dx, dy, z: m @ Vector((x + dx, dy, z))     # noqa: E731
         if k % 4 == 0:
@@ -2286,24 +2285,18 @@ for k in range(2):
     reader(bm, T3(-4.20 - k * .15, B - .36, top_z))
 for k, (x, r, h, c) in enumerate(((-4.62, .040, .19, PALE), (-4.73, .040, .19, PALE), (-4.84, .040, .19, BLUE))):
     bottle(bm, (x, B - .30, top_z), r, h, c, n=k * 9 + 3)
-f = T3(-5.22, B - .36, top_z)                    # tea, for whoever has sat up all night
-slab(bm, f @ T3(0, 0, .014), .40, .26, .014, WOOD, .03, edge=.005)
-revolve(bm, [(0, .014), (.060, .014), (.070, .022), (.074, .060), (.066, .110), (.042, .138), (.036, .142), (.034, .150), (.020, .158), (.010, .160), (.011, .172), (0, .176)], PALE, f @ T3(-.09, .02), 40, closed=False)
-sweep(bm, smooth([f @ Vector(q) for q in ((-.030, .02, .055), (-.004, .02, .075), (.010, .02, .115), (.024, .02, .128))], 5), lambda t: .013 - .006 * t, PALE, 14)
-sweep(bm, smooth([f @ Vector(q) for q in ((-.150, .02, .118), (-.180, .02, .122), (-.194, .02, .090), (-.182, .02, .056), (-.160, .02, .046))], 5), .0062, BRONZE, 12)
-for k in range(2):
-    cup(bm, f @ Vector((.075 + k * .085, -.045 + k * .075, .0145)), PALE, 1.2 + k, .85)
+case(bm, T3(-5.22, B - .36, top_z), .36, .26, .22, RED, 19)              # the bag that goes first
 finish(bm, "Supplies")
 
 bm = bmesh.new()                                 # a morning at home over a planted ledge, in sight of the treatment bed
 W3, H3 = 4.70, 1.48
 morning(bm, on_wall(1.86, near(-.3, -B), W3, H3, .004), W3, H3, .30, (0, -.18, W3, H3 + .22), (.25, .5, .75))
 prof_ = [(.02, .02), (.415, .02), (.420, .085), (.436, .092), (.482, .800), (.500, .806), (.510, .812), (.514, .822), (.514, .838), (.508, .848), (.496, .852), (.462, .852), (.452, .846), (.447, .770), (.02, .770)]
-PM = [DARK, DARK, DARK, PEARL, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD, DARK, DARK, DARK]
+PM = [DARK, DARK, DARK, PEARL, EDGE, EDGE, EDGE, EDGE, EDGE, EDGE, EDGE, EDGE, DARK, DARK, DARK]
 tro = bmesh.new()
 loft(tro, [[Vector((x, -B + o, z)) for o, z in prof_] for x in np.linspace(-2.60, 2.00, 5)], lambda i, k: PM[k])
 for x, s in ((-2.60, -1), (2.00, 1)):            # closed ends
-    for pts, a, b, mat in (([(.02, .09), (.4365, .09), (.4825, .800), (.02, .800)], .0005, .016, PEARL), ([(.02, .803), (.510, .803), (.516, .812), (.516, .842), (.508, .854), (.02, .854)], .0005, .026, WOOD), ([(.02, .02), (.415, .02), (.420, .086), (.02, .086)], .0005, .003, DARK)):
+    for pts, a, b, mat in (([(.02, .09), (.4365, .09), (.4825, .800), (.02, .800)], .0005, .016, PEARL), ([(.02, .803), (.510, .803), (.516, .812), (.516, .842), (.508, .854), (.02, .854)], .0005, .026, EDGE), ([(.02, .02), (.415, .02), (.420, .086), (.02, .086)], .0005, .003, DARK)):
         loft(tro, [[Vector((x + s * d, -B + o, z)) for o, z in pts] for d in (a, b)], mat)
 soften(tro, .003)
 me = bpy.data.meshes.new("trough")
@@ -2321,11 +2314,6 @@ plate(bm, flat_at(front(-.30) @ T3(-.26, -.16)), .52, .34, PALE)
 vent(bm, flat_at(front(-2.14) @ T3(-.20, -.20)), .40, .13, 6)
 vent(bm, flat_at(front(1.54) @ T3(-.20, -.20)), .40, .13, 6)
 loft(bm, [[Vector((x, y, .800)) for y in (-B + .02, -B + .45)] for x in (-2.59, 1.99)], SOIL, closed=False, cap=False)
-TUBS = ((-7.0, 4.95), (7.0, 5.4))
-for cx, cy in TUBS:                              # two tubs in the corners by the door
-    revolve(bm, [(.24, -.001), (.24, .040), (.262, .046), (.280, .060), (.352, .470), (.362, .488)], [DARK, DARK, PALE, PALE, PALE], T3(cx, cy), 80, closed=False)
-    revolve(bm, [(.352, .486), (.372, .488), (.381, .496), (.384, .510), (.381, .524), (.372, .532), (.346, .534), (.338, .528), (.332, .440)], [WOOD] * 7 + [DARK], T3(cx, cy), 80, closed=False)
-    revolve(bm, [(.336, .478), (.18, .486), (0, .488)], SOIL, T3(cx, cy), 40, closed=False)
 finish(bm, "GardenLedge", recalc=False)
 rng = np.random.default_rng(12)                  # pebbles and plants are made once and set out many times
 b = bmesh.new()
@@ -2337,10 +2325,6 @@ pebbles(b, [q for q in spots_ if rng.uniform() < .92], rng, .0180)
 patch = finish(b, "GardenLedge_Pebbles_01", loc=(-2.38, -B + .235, .806))
 for k in range(1, 12):
     instance(patch, f"GardenLedge_Pebbles_{k + 1:02d}", (-2.38 + k * .379, -B + .235, .806), (0, 0, math.pi * (k % 2)))
-b = bmesh.new()
-pebbles(b, [(.0218 * i ** .5 * math.cos(i * 2.39996), .0218 * i ** .5 * math.sin(i * 2.39996), rng.uniform(-.004, .005)) for i in range(208)], rng, .0200)
-patch = finish(b, "Tub_Pebbles_01", loc=(*TUBS[0], .490))
-instance(patch, "Tub_Pebbles_02", (*TUBS[1], .490), (0, 0, 2))
 kinds = []
 for k, (broad, seed) in enumerate(((False, 3), (True, 4), (False, 9))):
     b = bmesh.new()
@@ -2350,11 +2334,72 @@ n = 3
 for k, x in ((2, -2.02), (1, -1.42), (0, -1.12), (2, -.84), (0, -.44), (1, -.12), (2, .20), (0, .46), (1, .80), (2, 1.14), (0, 1.80)):
     n += 1
     ob = instance(kinds[k], f"Plant_{n:02d}", (x, -B + .25 + .06 * math.sin(x * 7), .806), (0, 0, x * 2.1))
-for cx, cy in TUBS:
-    for k, dx, dy, z in ((0, .02, .03, 1.55), (1, -.14, -.12, 1.15), (2, .15, -.10, 1.25)):
-        n += 1
-        ob = instance(kinds[k], f"Plant_{n:02d}", (cx + dx, cy + dy, .488), (0, 0, dx * 20 + cx))
-        ob.scale = (z, z, z)
+
+
+def standing(s_, out=0.0):
+    """A frame at the foot of the wall, s_ meters round the room: X to the right of who faces it, Y up, Z into the room."""
+    v = turn_at(s_ % ARC[-1])
+    p, n = wall(u_at(.3), v), -room.normal(u_at(.3), v)
+    n = Vector((n.x, n.y, 0)).normalized()
+    return Matrix.Translation(Vector((p.x, p.y, 0)) + n * out) @ Matrix((Z.cross(n), Z, n)).transposed().to_4x4()
+
+
+def stretcher(bm, m):
+    """A folded stretcher in its clips: two poles with grips, the canvas rolled between them, three straps that open with one pull."""
+    for dx in (-.046, .046):
+        sweep(bm, [m @ Vector((dx, y, .085)) for y in (.13, 2.10)], .0155, EDGE, 20)
+        for y in (.13, 1.95):
+            sweep(bm, [m @ Vector((dx, y + d, .085)) for d in (0, .004, .146, .150)], lambda t: .0205 if .01 < t < .99 else .017, DARK, 20)
+    rounded(bm, m @ T3(0, 1.11, .088), (.104, 1.58, .088), SOFT, .036, 5)
+    for y in (.48, 1.11, 1.74):
+        rounded(bm, m @ T3(0, y, .088), (.110, .040, .094), RED, .036, 5)
+        rounded(bm, m @ T3(0, y, .137), (.050, .030, .010), BRONZE, .003)
+    for y in (.37, 1.86):
+        rounded(bm, m @ T3(0, y, .030), (.130, .036, .060), SHADE, .006)
+        for dx in (-.063, .063):
+            rounded(bm, m @ T3(dx, y, .075), (.010, .032, .060), SHADE, .003)
+
+
+CORNERS = [(sum(float(np.interp(near(*q), VS, ARC)) for q in two) / 2) for two in (((A, 4.92), (5.78, B)), ((-5.78, B), (-A, 4.75)))]
+LOCKERS = [(c, c + s * .31) for c in CORNERS for s in (1, -1)]
+bm = bmesh.new()                                 # by the door, for the hour when beds run out: fire gear, air, and stretchers that come off the wall with one hand
+for k, (c, s_) in enumerate(LOCKERS):
+    duty_kit.locker(bm, standing(s_, .030), k % 2 == 0)
+finish(bm, "EmergencyLockers")
+bm = bmesh.new()
+for c in CORNERS:
+    for d in (.74, .92, 1.10):
+        for s in (1, -1):
+            stretcher(bm, standing(c + s * d, .004))
+finish(bm, "Stretchers")
+COTS = [(3.62, -1.15), (3.62, 1.15), (3.62, 3.45), (-3.72, 1.0), (-3.72, 3.3)]
+bm = bmesh.new()                                 # where stretchers are set down when they come in: marked on the floor, with air and oxygen on reels above
+for n, (x, y) in enumerate(COTS, 1):
+    for sx in (1, -1):
+        for sy in (1, -1):
+            box(bm, (x + sx * (.40 - .11), y + sy * 1.02, .0006), (.22, .028, .0040), PEARL, .001)
+            box(bm, (x + sx * .387, y + sy * (1.02 - .139), .0006), (.028, .248, .0040), PEARL, .001)
+    for k in range(n):
+        box(bm, (x - .05 * (n - 1) / 2 + .05 * k, y - .93, .0006), (.022, .060, .0040), PEARL, .001)
+finish(bm, "FloorMarks")
+bm = bmesh.new()
+for x, y0, y1 in ((3.62, -2.0, 3.72), (-3.72, .2, 3.62)):
+    rounded(bm, (x, (y0 + y1) / 2, 3.005), (.070, y1 - y0, .055), SHADE, .010)
+    for s in (1, -1):
+        box(bm, (x + s * .0345, (y0 + y1) / 2, 3.005), (.006, y1 - y0 - .04, .010), BRONZE, .002)
+    for y in np.linspace(y0 + .15, y1 - .15, 4):
+        tube(bm, (x, y, 3.02), (x, y, 3.30), .012, .012, SHADE, 20)
+for x, y in COTS:
+    f = T3(x, y + .45, 2.90)
+    rounded(bm, f, (.20, .30, .15), PEARL, .030, 4)
+    rounded(bm, f @ T3(0, 0, -.080), (.17, .27, .014), DARK, .004)
+    for dx, mat in ((-.045, LINEN), (.045, BLUE)):   # two lines on reels, their ends within reach of a raised hand
+        end = [f @ Vector(q) for q in ((dx, .02, -.08), (dx, .02, -.30), (dx * 1.1, .02, -.52))]
+        sweep(bm, smooth(end, 5), .0065, DARK, 16)
+        revolve(bm, [(.008, .05), (.016, .045), (.019, .02), (.019, -.015), (.013, -.03), (0, -.03)], [BRONZE, BRONZE, mat, mat, BRONZE], T3(*end[-1]), 32, closed=False)
+    sweep(bm, smooth([f @ Vector(q) for q in ((0, -.09, -.08), (0, -.09, -.34), (0, -.10, -.385), (0, -.13, -.39), (0, -.14, -.355))], 5), .0055, BRONZE, 16)      # a hook for a drip
+    label(bm, facing(f @ Vector((0, -.1505, .01)), -Y), 5, .13, .032)
+finish(bm, "CeilingSupply")
 
 bm = bmesh.new()                                 # trolley by the treatment bed
 C = TB + Vector((1.55, -.95, 0))
@@ -2405,29 +2450,19 @@ slab(bm, facing(m @ Vector((0, -.235, .060)), Z, m.to_3x3() @ -Z), .13, .11, .01
 rounded(bm, m @ T3(0, -.215, .006), (.060, .050, .012), SHADE, .004, 2)
 label(bm, m @ T3(0, -.060, .1005), 9, .080, .022)
 s_at = lambda x, y: float(np.interp(near(x, y), VS, ARC))     # noqa: E731
-sa, sb = s_at(2.75, -B), s_at(A, -5.15)          # the quiet corner by the visitors' bed: a handrail, and a picture of hills in felt
+sa, sb = s_at(2.75, -B), s_at(A, -5.15)          # by the visitors' bed: a handrail, and the ward board
 rail = [wall(u_at(.80), turn_at(q)) - room.normal(.2, turn_at(q)) * d for q, d in [(sa, -.01), (sa + .012, .035), (sa + .05, .062)] + [(q, .066) for q in np.linspace(sa + .12, sb - .12, 40)] + [(sb - .05, .062), (sb - .012, .035), (sb, -.01)]]
-sweep(bm, rail, .019, WOOD, 20)
+sweep(bm, rail, .019, EDGE, 20)
 for q in np.linspace(sa + .45, sb - .45, 5):
     f = wall_frame(u_at(.72), turn_at(q), 0)
     revolve(bm, [(.024, -.002), (.024, .004), (.020, .008), (0, .008)], BRONZE, f, 28, closed=False)
     sweep(bm, smooth([f @ Vector(p) for p in ((0, 0, .004), (0, .004, .040), (0, .028, .062), (0, .063, .066))], 5), .0075, BRONZE, 12)
-for a, b in (((5.35, -B), (A, -5.35)), ((A, 4.92), (5.78, B)), ((-5.78, B), (-A, 4.75))):       # the round corners
+for a, b in (((5.35, -B), (A, -5.35)),):         # the round corner behind it takes the echo out of the ward
     a, b = s_at(*a) + .12, s_at(*b) - .12
     slats(bm, on_wall(1.66, turn_at((a + b) / 2), b - a, .94, .002), b - a, .94)
 art = on_wall(1.66, turn_at((s_at(5.35, -B) + s_at(2.55, -B)) / 2), 1.90, .84, .004)
-loft(bm, [ring_of(art, 0, 1.90, 0, .84, g, l, .05, m=14) for g, l in ((0, -.01), (0, .036), (-.003, .040), (-.014, .040), (-.017, .036), (-.017, .010))], WOOD, cap=False)
-box_ = [tuple(q) for q in ring_of(lambda u, v, l: (u, v), 0, 1.90, 0, .84, -.0168, 0, .05, m=14)]
-field(bm, art, box_, LINEN, .010, step=.2)
-hill = lambda f_: [(x, f_(x)) for x in np.linspace(.019, 1.881, 70)]     # noqa: E731
-for k, (mat, f_) in enumerate(((SOFT, lambda x: .50 + .11 * math.sin(x * 2.3 + .4) + .03 * math.sin(x * 6)), (BLANKET, lambda x: .36 + .10 * math.sin(x * 2.9 + 2.2) + .02 * math.sin(x * 7 + 1)), (CLOTH, lambda x: .21 + .08 * math.sin(x * 2.1 + 4.4) + .02 * math.sin(x * 8)))):
-    line2 = hill(f_)
-    shape = line2 + [(1.881, .045), (1.868, .026), (1.845, .019), (.055, .019), (.032, .026), (.019, .045)]
-    field(bm, art, shape, mat, .0145 + .0045 * k, step=.2)
-    loft(bm, [[art(x, y, l) for x, y in line2] for l in (.010 + .0045 * k, .0145 + .0045 * k)], mat, closed=False, cap=False)
-sun_ = [(1.36 + .085 * math.cos(a), .665 + .085 * math.sin(a)) for a in np.linspace(0, math.tau, 48, endpoint=False)]
-field(bm, art, sun_, BRONZE, .013, step=.3)
-loft(bm, [[art(x, y, l) for x, y in sun_] for l in (.010, .013)], BRONZE, cap=False)
+loft(bm, [ring_of(art, 0, 1.90, 0, .84, g, l, .05, m=14) for g, l in ((0, -.01), (0, .036), (-.003, .040), (-.014, .040), (-.017, .036), (-.017, .010))], EDGE, cap=False)
+framed(bm, sub(art, .020, .020, .004), 1.86, .80, 1, r=.035, rim=.014, high=.010, bend=14)       # who lies where, and who needs hands first
 for x, y, z, w, h, kind in ((8, -5.0, .42, .60, .36, "plate"), (4.2, -B, .30, .80, .13, "vent"), (2.75, -B, .42, .50, .36, "plate"), (-8, 5.05, .30, .60, .13, "vent"), (-8, -.55, .42, .52, .36, "plate"), (6.1, B, .42, .46, .36, "plate"), (-4.4, -B, .30, .80, .13, "vent"), (-6.7, -B, .42, .50, .36, "plate"), (-8, -5.2, .30, .50, .13, "vent")):
     at = on_wall(z, near(x, y), w, h, .002)
     plate(bm, at, w, h, BLUE) if kind == "plate" else vent(bm, at, w, h, 6)
@@ -2438,6 +2473,11 @@ for v in RIBS:                                   # the wall panels hang on faste
             p = wall(u_at(z), turn_at(q))
             if not (z < 2.4 and p.y > 5.6 and 1.7 < abs(p.x) < 5.8):
                 fastener(bm, wall_frame(u_at(z), turn_at(q), .0014), .0085)
+for x, y in ((A, -.42), (-A, 2.20), (1.60, -B), (A, 2.60)):       # battery lamps low on the wall
+    duty_kit.battery_lamp(bm, on_wall(.70, near(x, y), .46, .060, .002))
+for s in (1, -1):                                # and a handle beside the way out
+    m = wall_frame(u_at(1.30), near(s * 1.02, B), 0)
+    duty_kit.grab(bm, [m @ Vector(q) for q in ((0, -.26, .002), (0, -.25, .060), (0, .25, .060), (0, .26, .002))], .015)
 finish(bm, "WallFittings")
 
 # ================================================================ nodes and collision
@@ -2482,8 +2522,9 @@ solid("Collision_Care_4", ((corner[-1][0] - 7.95) / 2, CY, 1.6), (corner[-1][0] 
 solid("Collision_Care_5", (CX, (D0 + D1) / 2, 2.68), (.18, W2, 1.05))
 solid("Collision_CareBed", SB + Z * .45, (.82, 2.12, .9))
 solid("Collision_CareCounter", (-7.35, -3.2, .5), (.64, 2.64, 1.0))
-for (x, y), t in zip(TUBS, "SP"):
-    solid(f"Collision_Tub_{t}", (x, y, .27), (.7, .7, .55))
+for n, (_, s_) in enumerate(LOCKERS, 1):
+    m = standing(s_, .030) @ T3(0, .80, duty_kit.DEEP / 2)
+    solid(f"Collision_Locker_{n}", m.translation, (duty_kit.BAY, 1.6, duty_kit.DEEP), rot=m.to_euler())
 pts = [v.co for v in bpy.data.objects["Console_Medics"].data.vertices]
 for k, a in enumerate((-58, -20, 20, 58), 1):
     convex(f"Collision_Console_{k}", [q for q in pts if abs((math.degrees(math.atan2(q.y - MK.y, q.x - MK.x)) - 90 - a + 180) % 360 - 180) < 22])
@@ -2493,25 +2534,34 @@ tidy(root)
 solid_room.close(root, also=[(0, B + 1.7, 1.5), (CX - 2, CY - 2, 1.5)])
 lamps, LAMP = room_lamps.Lamps(root), "Cabin light"      # strengths: fitted to the light in the pictures
 glow = lambda name, least=.004, mat=LAMP: [p for p in room_lamps.glowing(name, mat) if p.area > least]     # noqa: E731
-band, ring = sorted(glow("Walls")[:2], key=lambda p: p.middle[2])
-lamps.add("Ceiling", room_lamps.round_(ring, 6), 370, color=(1, .90, .79), lift=.09)
-lamps.add("Cove", room_lamps.round_(band, 4), 90, alert="red")
-lamps.add("Spot", glow("CeilingFittings"), 150, color=(1, .90, .79), shape="disc")
-lamps.add("CarePanel", glow("CareRoom_Fittings", .3), 64, color=(1, .90, .79), shape="panel")
+WHITE = (1, .95, .89)
+aims = [Vector((x - math.copysign(.15, x), y, .7)) for x, y in WARD] + [Vector((s * 3.65, B - .4, 1.0)) for s in (1, -1)] + [Vector((3.35, -4.75, .5)), Vector((1.0, -5.6, .9))]
+nearest = lambda p: min((a - Vector(p.middle) for a in aims), key=lambda d: d.to_2d().length)     # noqa: E731
+battery = dict(color=(.70, .84, 1), normal="off", alert="off", power_loss="on")
+lamps.add("Ceiling", room_lamps.round_(glow("Walls")[0], 6), 380, color=WHITE, lift=.09, alert="dim")
+lamps.add("Cove", room_lamps.round_(glow("Walls", mat="Signal light")[0], 4), 20, color=(.45, .65, 1), alert="red")
+spots_ = glow("CeilingFittings")
+lamps.add("Spot", spots_, len(spots_) * 75, color=WHITE, shape="disc", toward=nearest, cone=64)
+lamps.add("CarePanel", glow("CareRoom_Fittings", .3), 64, color=WHITE, shape="panel", power_loss="dim")
 lenses = glow("LampsAndReadings")
 for s in (1, -1):
-    lamps.add("Treatment", room_lamps.joined([p for p in lenses if (p.middle[0] > CX) == (s > 0)]), 8, shape="disc", sizes=(.55, .55))
-lamps.add("Bed", glow("BedsideWalls"), 6, shape="disc")
-lamps.add("Counter", [p.side(-Z) for p in glow("Supplies", .1)], 5)
-lamps.add("Daylight", glow("GardenLedge", .5, "Daylight panel") + glow("CareRoom_Fittings", .5, "Daylight panel"), 68, color=(.78, .88, 1), shape="panel")
+    lamps.add("Treatment", room_lamps.joined([p for p in lenses if (p.middle[0] > CX) == (s > 0)]), 60, color=WHITE, shape="disc", sizes=(.55, .55), cone=70, power_loss="same",
+              toward=lambda p, s=s: (TB if s > 0 else SB) + Z * .9 - Vector(p.middle))
+lamps.add("Bed", glow("BedsideWalls"), 18, shape="disc", cone=110, power_loss="dim")
+lamps.add("Counter", [p.side(-Z) for p in glow("Supplies", .1)], 12, color=WHITE, power_loss="dim")
+lamps.add("Daylight", glow("GardenLedge", .5, "Daylight panel") + glow("CareRoom_Fittings", .5, "Daylight panel"), 52, color=(.78, .88, 1), shape="panel", alert="dim")
 lamps.add("VisitorBed", glow("VisitorBed")[0], 2, toward=-Z, sizes=(1.4, 2.0), shape="panel")
-lamps.add("Scanner", glow("Scanner_Light", mat="Field light")[0], 2, color=(.12, .30, 1), toward=-Z, parent=scan, sizes=(.05, 1.3))
-lamps.add("Corridor", room_lamps.joined(glow("Corridor", .1)), 22)
+lamps.add("Scanner", glow("Scanner_Light", mat="Field light")[0], 2, color=(.12, .30, 1), toward=-Z, parent=scan, sizes=(.05, 1.3), power_loss="same")
+screens = room_lamps.joined(room_lamps.glowing("Console_Medics", "Displays"))
+lamps.add("Screens", screens, 6, color=(.50, .70, 1), shape="panel", power_loss="dim", sizes=(.25, 1.6), toward=MK + Vector((0, .42, 1.5)) - Vector(screens.middle))
+lamps.add("Corridor", room_lamps.joined(glow("Corridor", .1)), 14, alert="dim")
+feet = glow("EmergencyLockers", mat="Emergency light")
+for s in (1, -1):
+    lamps.add("Emergency", room_lamps.joined([p for p in feet if p.middle[0] * s > 0]), 32, toward=(-s, -1, .3), sizes=(.03, 1.0), **battery)
+lamps.add("Emergency", glow("WallFittings", mat="Emergency light"), 120, **battery)
 lamps.report()
 bpy.context.view_layer.update()
 export(root, os.path.join(HERE, "common_resolve_medical_bay.glb"))
-for ob, _ in lamps.made:                          # the pictures have lamps of their own, which shine on people and through windows too
-    ob.hide_render = True
 
 # ================================================================ pictures
 studio()
@@ -2533,11 +2583,8 @@ if "norender" not in ARGS:                       # one officer, at one place in 
     crew["friend"] = officer("plum", (CHAIRS[1][0] - .02, CHAIRS[1][1], 0), -90, "Seated", 3)
     crew["patient"] = officer("plum", (0, 0, 0), 0, "Idle", 3)
     crew["patient"][0].matrix_world = Matrix.Translation(TB + Vector((0, -.90, TOP + .070))) @ Matrix.Rotation(math.radians(-88.4), 4, "X")
-    for x, y, z, e, w in ((0, 1.2, 3.05, 170, 2.8), (4.9, -2.4, 2.95, 85, 1.6), (4.9, 2.4, 2.95, 85, 1.6), (-4.9, 2.6, 2.95, 85, 1.6), (-5.67, -3.95, 2.86, 75, 1.4), (-.4, -3.4, 3.05, 95, 1.6), (3.4, -4.6, 2.95, 50, 1.2), (0, B + 1.7, 2.35, 22, .6)):
-        lamp = light("AREA", (x, y, z), e, (1, .90, .79), target=(x, y + .001, 0), size=w)
-        lamp.visible_camera = lamp.visible_glossy = False
-    lamp = light("AREA", (-.3, -B + .35, 1.9), 45, (.78, .88, 1), target=(-.3, 0, 1.0), size=2.0)
-    lamp.visible_camera = lamp.visible_glossy = False
+room_lamps.as_area([ob for ob, _ in lamps.made])
+room_lamps.glow_for_the_eye()
 scene.view_settings.exposure = .35
 cam.data.clip_start = .05
 
