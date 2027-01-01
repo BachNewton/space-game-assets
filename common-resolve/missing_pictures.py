@@ -58,11 +58,11 @@ def draw(folder):
     assert len(cards) <= 2 * COLS * LINES, len(cards)
     r, (w, h) = random.Random(3), CARD
     for n in range(2):
-        sheet = Image.new("RGB", (SIZE, SIZE), (196, 190, 176))
+        sheet = Image.new("RGB", (SIZE, SIZE), (180, 174, 158))
         for i, (people, name) in enumerate(cards[n * COLS * LINES:(n + 1) * COLS * LINES]):
             age = r.random() ** 2                # the older the card, the browner
-            paper = tuple(round(a + (b - a) * age) for a, b in zip((232, 229, 220), (196, 180, 146)))
-            ink = tuple(round(a + (b - a) * age * .6) for a, b in zip((26, 34, 54), (84, 76, 70)))
+            paper = tuple(round(a + (b - a) * age) for a, b in zip((196, 193, 184), (164, 149, 118)))
+            ink = tuple(round(a + (b - a) * age * .6) for a, b in zip((18, 25, 42), (62, 55, 50)))
             im = Image.new("RGB", (w * 3, h * 3), paper)
             d = ImageDraw.Draw(im)
             if name:
@@ -89,7 +89,7 @@ def draw(folder):
 
     def case(d, w, h):                           # a card without a name: a game writes one on it
         d.line([(w * .05, h * .55), (w * .62, h * .55)], (150, 146, 136), 5)
-    put("CASE", case, (232, 229, 220))
+    put("CASE", case, (196, 193, 184))
     for name, small in SIGNS.items():
         def paint(d, w, h):
             left = name == "Arrivals"

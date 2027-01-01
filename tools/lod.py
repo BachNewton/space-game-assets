@@ -308,6 +308,12 @@ def pack(full, npz, level, path):
 
     def material(s, c):
         full_mat = src["materials"][special[s]] if special[s] >= 0 else None
+        if full_mat and "plain" in d and special[s] in d["plain"]:     # a lamp made by itself: as in the full model
+            if full_mat["name"] not in known:
+                w.j["extensionsUsed"] = sorted({*w.j.get("extensionsUsed", []), *full_mat.get("extensions", {})})
+                known[full_mat["name"]] = len(w.j["materials"])
+                w.j["materials"].append({k: v for k, v in full_mat.items() if "Texture" not in k and k != "doubleSided"})
+            return known[full_mat["name"]]
         mode = ("MASK" if "map_alpha" in d and level == 3 else None) if c < 0 else src["materials"][c].get("alphaMode")
         name = full_mat["name"] if full_mat else stem + ("" if c < 0 else "_Clear" if mode == "BLEND" else "_Cutout")
         if name not in known:
@@ -599,10 +605,10 @@ def blender(script, jobs, tmp, *how):
         print("\n".join(said), flush=True)
 
 
-def make(files, at, to, tmp, more, deep=(), extra={}):
+def make(files, at, to, tmp, more, deep=(), extra={}, lamps=()):
     """Writes the lighter versions of one lot of models. Returns those that could not be made."""
     from zfight import fix as part                                     # here, because Blender's own Python can't load it
-    blender("lod_make.py", [dict(full=f, out=at[f], share=SHARE, least=(LEAST[0], ROCK) if kind_of(f) == "deposit" else LEAST, more=extra.get(f, (more, more)), rock=kind_of(f) == "deposit", deep=f in deep, far=kind_of(f) in CROWDS, upright=kind_of(f) in UPRIGHT) for f in files], tmp, "--shape")
+    blender("lod_make.py", [dict(full=f, out=at[f], share=SHARE, least=(LEAST[0], ROCK) if kind_of(f) == "deposit" else LEAST, more=extra.get(f, (more, more)), rock=kind_of(f) == "deposit", deep=f in deep, lamps=f in lamps, far=kind_of(f) in CROWDS, upright=kind_of(f) in UPRIGHT) for f in files], tmp, "--shape")
     for f in files:
         if os.path.exists(at[f] + ".json"):
             for k in levels(kind_of(f)):
@@ -652,8 +658,9 @@ def work_there(files, to, more, *how):
     return bad
 
 
-def work(files, to, compare_only, n, more=1, deep=(), extra={}):
-    """All models, from start to finish: made in short lots, n at once, then drawn in one run. Those that fail are made again, each time with more triangles in the version that fails, up to MORE times as many. deep: models that had holes; for these, what shows only far inside stays too."""
+def work(files, to, compare_only, n, more=1, deep=(), extra={}, lamps=frozenset()):
+    """All models, from start to finish: made in short lots, n at once, then drawn in one run. Those that fail are made again, each time with more triangles in the version that fails, up to MORE times as many. deep: models that had holes; for these, what shows only far inside stays too.
+    lamps: models whose lights came out wrong; each light becomes a little pane by itself."""
     bad = {}
     with tempfile.TemporaryDirectory(prefix="lod_", delete="--keep" not in sys.argv) as tmp:
         at = {f: os.path.join(tmp, str(i)) for i, f in enumerate(files)}
@@ -661,7 +668,7 @@ def work(files, to, compare_only, n, more=1, deep=(), extra={}):
             lots = max(1, math.ceil(len(files) / 12))
             with ThreadPoolExecutor(n) as ex:
                 done = 0
-                for i, b in enumerate(ex.map(lambda i: make(files[i::lots], at, to, tmp, more, deep, extra), range(lots))):
+                for i, b in enumerate(ex.map(lambda i: make(files[i::lots], at, to, tmp, more, deep, extra, lamps), range(lots))):
                     bad.update(b)
                     done += len(files[i::lots])
                     print(f"MADE {done} of {len(files)} models", flush=True)
@@ -687,7 +694,7 @@ def work(files, to, compare_only, n, more=1, deep=(), extra={}):
             by = os.path.join(at[f], "by.json")
             for k, x in json.load(open(by)).items() if os.path.exists(by) else ():
                 brighten(beside(f, int(k), to), x)
-        again, inside, extra = [], set(deep), dict(extra)
+        again, inside, extra, dim = [], set(deep), dict(extra), set(lamps)
         for f, job in zip(ready, jobs):
             lv, result, notes, wrong = job["levels"], {}, {}, []
             open_ = {k: read_note(beside(f, k, to), "holes") for k in lv if k in MOST}
@@ -713,10 +720,12 @@ def work(files, to, compare_only, n, more=1, deep=(), extra={}):
                 folder = os.path.join(to, "pictures") if to else os.path.join(OUT, "pictures")
                 os.makedirs(folder, exist_ok=True)
                 sheet(at[f], rel(f), list(notes), notes, os.path.join(folder, rel(f)[:-4].replace("../", "").replace("/", "__") + ".jpg"), counts)
-            if wrong and more < MORE and not compare_only and any(x.startswith(("LOD1", "LOD2")) and not re.match(r"LOD\d (bright|glow|hair_color) ", x) for x in wrong):        # more triangles don't mend a light or a color
+            unlit = f not in lamps and costs[0]["triangles"] < 200_000 and any(re.match(r"LOD[23] glow ", x) for x in wrong)
+            if wrong and more < MORE and not compare_only and (unlit or any(x.startswith(("LOD1", "LOD2")) and not re.match(r"LOD\d (bright|glow|hair_color) ", x) for x in wrong)):        # more triangles don't mend a light or a color
                 again.append(f)
                 inside |= {f} if any("holes" in x for x in wrong) else set()
-                extra[f] = [x * 1.6 if any(w.startswith(f"LOD{k} ") for w in wrong) else x for k, x in enumerate(extra.get(f, (more, more)), 1)]
+                dim |= {f} if unlit else set()
+                extra[f] = [x * 1.6 if any(re.match(fr"LOD{k} (?!bright|glow|hair_color)", w) for w in wrong) else x for k, x in enumerate(extra.get(f, (more, more)), 1)]
                 print("AGAIN", rel(f), "; ".join(wrong), flush=True)
                 continue
             if wrong:
@@ -725,7 +734,7 @@ def work(files, to, compare_only, n, more=1, deep=(), extra={}):
             print(("FAIL " if wrong else "OK   ") + f"{1 + ready.index(f)} of {len(ready)}", rel(f), "triangles", " > ".join(f"{counts[k]:,}" for k in [0, *lv]),
                   "| draw calls", " > ".join(str(costs[k]["draws"]) for k in [0, *lv]), "| textures MB", " > ".join(f"{costs[k]['textures'] / 1e6:.2f}" for k in [0, *lv]), "| file MB", " > ".join(f"{os.path.getsize(p) / 1e6:.2f}" for p in [f] + [beside(f, k, to) for k in lv]),
                   "| outline", " ".join(f"{result[k]['outline']:.2f}" for k in result), "| color", " ".join(f"{result[k]['color']:.1f}" for k in result), "| " + "; ".join(wrong) if wrong else "", flush=True)
-    return {**bad, **work(again, to, compare_only, n, more * 1.6, inside, extra)} if again else bad
+    return {**bad, **work(again, to, compare_only, n, more * 1.6, inside, extra, dim)} if again else bad
 
 
 EYES = {"three quarters": (30, 20), "side": (90, 5), "behind and above": (150, 30)}

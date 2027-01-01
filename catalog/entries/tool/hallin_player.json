@@ -1,0 +1,20 @@
+{
+ "id": "hallin_player",
+ "kind": "tool",
+ "culture": "hallin",
+ "name": "Watch recorder",
+ "state": "ready",
+ "short": "One large key, made to be found in mittens.",
+ "long": "It kept every call of one rescue watch. Its lid comes from another recorder, and a brass plate holds one corner. The key is hollowed where a finger has lain for years without pressing.",
+ "draft": true,
+ "notes": [
+  "It belongs to Naehal and is never for sale."
+ ],
+ "model": "trade/keepsakes/hallin_player.glb",
+ "values": {
+  "use": "Plays the calls of a rescue watch. Press the key.",
+  "price": 3,
+  "mass_kg": 0.62,
+  "worn": false
+ }
+}

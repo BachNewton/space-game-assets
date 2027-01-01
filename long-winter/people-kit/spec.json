@@ -141,7 +141,7 @@
    }
   },
   "elder": {
-   "file": "../civilians/hallin_elder.glb",
+   "file": "parts/elder_source.glb",
    "weight": 0.7,
    "dyes": {
     "Plum felt robe": [

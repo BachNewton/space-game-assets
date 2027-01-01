@@ -6,6 +6,7 @@ the middle. Prices, makers and texts are in `../catalog/`: kinds `good` (its `fi
 | Folder | What it holds |
 |---|---|
 | `goods/` | 39 goods. Small ones are one piece; the five heaviest (`engine_part`, `field_coil`, `hull_plate`, `ram_plate`, `torpedo_body`) stand on their own sledge or timbers |
+| `keepsakes/` | Things that belong to one person and matter in a story: `hallin_player` and `hallin_letters` |
 | `loads/` | `load_<good>.glb`: a tray full of that good, made to fill a crate (33 goods, five of them also for the cold or the fragile crate; the five heavy ones and `water_filter` travel on their own). At most about 90,000 triangles |
 | `money/` | 14 kinds of money, each a thing that its culture would make |
 | `containers/` | Crates in four sizes for each of the 13 cultures, and six for cargo that needs more than a box |

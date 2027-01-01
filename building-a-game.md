@@ -296,6 +296,8 @@ missing, play its cue in the middle of the line.
 **The body.**
 
 - Legs and hips play where somebody is: `Idle`, `Seated`, `Walk`. Gestures go on top, from `chest` to the fingers, neck and head, as the **difference** to the first pose of `Idle`, so that they also fit somebody seated. Blend the `Fold_…` shapes of the clothes by the same share.
+- **At a table.** Some people sit with a thing before them that their story needs. They have `Seated_Hand_Rest` (loops: the right hand lies flat on the thing), `Seated_Press` (the forefinger presses its key; begins and ends in the first pose of `Seated_Hand_Rest`) and `Seated_Listen` (loops: the head bows a little).
+  In the person's movement file each of these clips says how high the table must be (`table_top_m`), where the thing stands, measured from the person's origin (`thing_xyz_m`, X to the person's left, Y to the back, Z up, as in Blender), how large it is, where its key is, and when it is pressed and let go (`presses_at_s`, `lets_go_at_s`). Play the thing's own `Press` clip then.
 - A gesture that has begun may end. To cut it short, fade out over about 0.3 s. If a hand holds something, only the other arm gestures.
 - `manner` gives each species its measure: multiply how often people blink, glance and shift by `life`, and how often and how far default gestures go by `gesture`. The clips themselves already have the right size for their species, so don't shrink a clip that a cue names.
 - To a marker: find a way, walk at the speed of the clip (`speed_mps` in the file that the person's `files.movement` names), stop in front, and turn the way the marker points. `sit` begins `stand_in_front_m` before the seat. If the place is taken, use the nearest free one of its kind.

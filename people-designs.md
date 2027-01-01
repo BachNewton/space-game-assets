@@ -29,7 +29,8 @@ where the face moves most. Elder: fat gone from temple, cheek and hand, lids and
   cartilage that parts water and wind and holds the sinus that equalizes pressure in a dive. The skin over it is darker and thick, in close short cells that fade out into the forehead.
 - **Eyes.** Wide apart, open and level; a second, clear lid slides in from the inner corner under water and against glare. Iris pale green to brown.
 - **Nose, ears, mouth.** A straight nose with nostrils that close to a line. Small ears flat to the head. Wide mouth with weathered lips.
-- **Skin.** Two-toned like a sea animal: slate-blue above, over ridge, crown, temples and nape; clay-rose, coral or pale shell on face and throat. The two meet across the brow in a torn, blotched border with islands on both sides and single blue specks for two or three centimeters below, different on everyone. The rose is never even: redder at nose, cheeks and ears, greyer along jaw and neck. Salt-dry fine lines around the eyes; freckling on the ridge.
+- **Skin.** Countershaded like a sea animal: sea green to slate over ridge, crown, temples and nape, growing lighter down the face to pearl grey at chin and throat. The change is broken and blotched, with islands of the darker color down to the cheeks, different on everyone. Blood shows cool, as a greyer violet at nose, lips and lids, and never pink.
+  Salt-dry fine lines around the eyes; freckling on the ridge.
 - **Hair.** Full, thick and a little wavy. It starts right at the foot of the ridge on both sides and falls back over the ears to the nape, closing behind the ridge at the back of the crown. Full dark brows.
 - **Body, hands.** 1.75 m, swimmer's shoulders, long trunk, large hands and feet with a little web at the finger roots.
 - **Voice, posture.** Low and carrying, made for calling across water. Stands easy with the head up, looks at the horizon and then at you.
@@ -103,8 +104,8 @@ where the face moves most. Elder: fat gone from temple, cheek and hand, lids and
 - **Skull.** High and flat-sided, the sides as level as cut stone, with a clear vertical edge where the forehead turns into the temple. Forehead and nose are one plane: it runs down without a dip between the eyes, broad above and narrowing, and ends short and flat over the lip.
 - **Eyes.** Open, level and wide apart. The pupil is a broad crescent that hangs under its own small awning of iris: it cuts the noon light from above and still sees into the shade below. Iris stone grey to pale green.
 - **Nose, ears, mouth.** The nose hardly rises out of its plane, and its two narrow nostrils open downward. Tiny ears set high. A firm, level mouth.
-- **Skin.** One deep, dark rose-madder color in all, only lighter or darker, close-grained and smooth like kid leather, nearly without pores. Level bands, a little darker and paler, cross the sides of head and neck like the layers of a canyon wall and fade out before the face. A debt repaid is marked by one fine notch in the brow,
-  healed, and filled with pale dust of the canyon stone.
+- **Skin.** Aubergine in all, cool and violet even in the light of a warm lamp, only lighter or darker from one to the next, close-grained and smooth like kid leather, nearly without pores. Level bands, darker than the rest, cross the sides of head and neck like the layers of a canyon wall and fade out before the face.
+  A debt repaid is marked by one fine notch in the brow, healed, and filled with pale dust of the canyon stone.
 - **Hair.** Cream to ash, straight, brushed back from the forehead. Brows pale, full and level.
 - **Body, hands.** 1.9 m, straight and well built, with a long trunk. Long flat hands with broad fingertips, trained to weigh.
 - **Voice, posture.** Even, resonant, unhurried. Upright and still, the look direct, hands open and in sight.
@@ -117,7 +118,7 @@ where the face moves most. Elder: fat gone from temple, cheek and hand, lids and
 - **Skull.** Broad and deep with a high, full forehead and a strong jaw. The face is flat to the front, without a muzzle, so that little of it stands in the wind.
 - **Eyes.** Large, level and calm, pale grey to amber, with thick short lashes. A second, clear lid slides in from the inner corner against ice; at rest its edge shows as a bright crescent.
 - **Nose, ears, mouth.** A narrow, straight, low nose whose nostrils are two upright slits. They shut tight against frost, and the air is warmed behind them. Ears hidden in the fur. Thin tough lips, with the fur of the chin close under them.
-- **Skin and fur.** Slate, blue-grey or russet skin, bare on the face from the brow to the chin, where it is easy to read. Fur frames it like a hood, from the forehead over the cheeks to under the jaw: two coats, coarse guard hairs over dense down, flat, lying in one direction like combed water, cream to grey and rust. It is trimmed, plaited or left by each person's own choice. Never fluffy.
+- **Skin and fur.** Slate, blue-grey or russet skin, in most with a velvet of fur a millimeter long over the whole face, so short that every fold and line shows through it. Around it lies the coat like a hood, from the forehead over the cheeks to under the jaw: coarse guard hairs over dense down, flat, lying in one direction like combed water, cream to grey and rust, and short where a collar stands. It is trimmed, plaited or left by each person's own choice. Never fluffy.
 - **Body, hands.** 2.0 m, broad and strong, upright. Large skilled hands, furred on the back, with bare slate palms.
 - **Voice, posture.** Deep and calm, close to a hum at the end of a sentence. Stands square, like somebody others can shelter behind.
 - **Age.** Children are all down, soft and pale; guard hairs come at 14. Elders go white around the mouth and thin at the brow.

@@ -33,7 +33,8 @@ def run(args, **env):
 def paint(files):
     """Waits until these are painted. Starts the painter, unless one is at work that will come to them."""
     while any(os.path.exists(f + e) for f in files for e in (".todo", ".painting")):
-        run([sys.executable, os.path.join(HERE, "bake.py"), RAW])
+        if not os.path.exists(os.path.join(RAW, "stop")):                # somebody has asked the painter to rest (bake.py)
+            run([sys.executable, os.path.join(HERE, "bake.py"), RAW])
         time.sleep(2)
 
 

@@ -2930,7 +2930,7 @@ def fur(p, hq, st, shapes, seed=8):
         off = (.0160 * over + .0120 * stand + .0018 * smooth(.02, .07, z)) * np.minimum(1, long / (.02 * u)) * (.4 + .6 * level)
         flat, N, F_, uv = locks(rng, hq, tree, P, d, long, rise, off, st["width"], tex, coat, u, k)
         tip = (flat[:, 2].reshape(many, -1).min(1) - hq.P[near, 2]) / u + z    # no tuft comes out through the collar by itself
-        F_, uv = (q[~((tip < (-.134 if k > 2 else -.143)) & (y < .05))[F_[:, 0] // (k * 2)]] for q in (F_, uv))
+        F_, uv = (q[~((tip < (-.139 if k > 2 else -.150)) & (y < .05))[F_[:, 0] // (k * 2)]] for q in (F_, uv))
         parts.append((flat, N, F_ + sum(len(q_[0]) for q_ in parts), uv, np.repeat(near, k * 2)))
     V, N, F_, uv, root = (np.concatenate(a) for a in zip(*parts))
     some = [(0, len(parts[0][0])), (len(parts[0][0]), len(V))]

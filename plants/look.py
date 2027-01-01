@@ -103,7 +103,7 @@ def bark_material(m, COLOR):
     t.links.new(src, x.inputs[6]), t.links.new(va.outputs[0], x.inputs[7]), t.links.new(x.outputs[2], b.inputs["Base Color"])
 
 
-def glass_material(m, extras):
+def glass_material(m, extras, least=.05):
     """Clear in the middle, reflecting toward its edge."""
     t = m.node_tree
     t.nodes.clear()
@@ -111,7 +111,7 @@ def glass_material(m, extras):
     face, power, scale, mix, out = N("ShaderNodeLayerWeight"), N("ShaderNodeMath"), N("ShaderNodeMath"), N("ShaderNodeMixShader"), N("ShaderNodeOutputMaterial")
     face.inputs[0].default_value = .5                                  # facing: 0 toward the eye, 1 at the edge
     power.operation, scale.operation = "POWER", "MULTIPLY_ADD"
-    power.inputs[1].default_value, scale.inputs[1].default_value, scale.inputs[2].default_value = extras["edge_power"], extras["edge"], .05
+    power.inputs[1].default_value, scale.inputs[1].default_value, scale.inputs[2].default_value = extras["edge_power"], extras["edge"], least
     shine = N("ShaderNodeBsdfGlossy")
     shine.inputs["Roughness"].default_value = .03
     L(face.outputs["Facing"], power.inputs[0]), L(power.outputs[0], scale.inputs[0]), L(scale.outputs[0], mix.inputs[0]), L(N("ShaderNodeBsdfTransparent").outputs[0], mix.inputs[1]), L(shine.outputs[0], mix.inputs[2]), L(mix.outputs[0], out.inputs[0])

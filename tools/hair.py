@@ -257,7 +257,7 @@ def bob(out, style, rng, roots, ground, c, part, eyes):
         front = smooth(-.15, -.75, r[1])
         last = end + rng.uniform(-.004, .011) + swing[lock, 0] * .003 + .012 * smooth(.3, .9, r[1]) + (.030 * rng.random() if fine else 0) + .018 * (1 - level) * (rng.random() < .25) + style.get("ragged", 0) * (.5 * swing[lock, 1] + .6 * rng.random())
         q, n = ground(p)
-        pos, d = q + n * .0011, None
+        pos, d = q + n * .0021, None
         path, ups = [], []
         for i in range(60):
             g, n = ground(pos)
@@ -311,7 +311,7 @@ def bob(out, style, rng, roots, ground, c, part, eyes):
             g, n = ground(path[i])
             h = (path[i] - g) @ n
             if np.linalg.norm(path[i] - g) < .012:
-                path[i] += n * max(0, .0016 + over_ear(g) - h)
+                path[i] += n * max(0, .0031 + over_ear(g) - h)
                 ups[i] = n
         go = unit(np.gradient(path, axis=0))
         ups = unit(ups - go * (ups * go).sum(1, keepdims=True))

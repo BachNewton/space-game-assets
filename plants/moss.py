@@ -192,12 +192,14 @@ def shape(name, state):
         nn = np.r_[nn, norm(np.stack([.35 * np.cos(a_), .35 * np.sin(a_), 0 * a_ + 1], 1))]
         pick = np.r_[pick, np.zeros(m, int)]
     L = K["high"] * rng.uniform(.65, 1.15, len(pick)) * small * (.75 if n < 10 else 1)
+    if n >= 10:                                                        # low and spread out, so that no side shows the backs of its tufts
+        nn = norm(nn * (1, 1, .6) * .35 + (0, 0, 1))
     way = norm(np.cross(nn, rng.normal(size=nn.shape)))                # they lean like grass that was stroked, each its own way, so that a viewer sees their upper side
     if n >= 10:
         L[-m:] *= np.clip(1.05 - 9 * far_, .45, 1)
-    lean = rng.uniform(.5, 1.1, len(pick)) if n < 10 else rng.uniform(.9, 1.6, len(pick))
+    lean = rng.uniform(.5, 1.1, len(pick)) if n < 10 else rng.uniform(1.3, 2.4, len(pick))
     if n >= 10:                                                        # alone on the soil they lie flatter
-        lean[-m:] = rng.uniform(1.7, 3.2, m)
+        lean[-m:] = rng.uniform(1.9, 3.4, m)
     d = norm(nn + lean[:, None] * way + .2 * np.array((0, 0, 1)))
     side = norm(np.cross(nn, way))
     j = rng.integers(0, 2, len(pick))

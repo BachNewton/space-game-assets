@@ -46,7 +46,7 @@ st.pictures(files[0], {k: (x, y * 4, w, h * 4) for k, (x, y, w, h) in pics.RECTS
 from station_kit import B, BZ, D, GREYC, L, P, PLAIN, S, STEEL, WOOD, WOODP, hard, lamp_box, looking, plant  # noqa: E402
 
 LIT = kit.LIT
-WOODF = st.dressed("Wood floor", "wood", (.20, .120, .065), .60)
+WOODF = st.dressed("Wood floor", "wood", (.125, .080, .048), .60)
 CARPET = st.dressed("Blue carpet", "cloth", (.030, .052, .095), .95)
 FELT = st.dressed("Card wall", "cloth", (.018, .030, .058), .95)
 CARDS = []
@@ -118,9 +118,9 @@ lay, drawn = b.loops.layers.uv.verify(), b.faces.layers.int.new("drawn")
 for name, (F, half) in WALLS.items():
     top = LOW if name.startswith(("Bay", "Window")) else H
     upper = L
-    rows = [(0, .05, D), (.12, .05, D), (.14, 0, WOOD if top == H else WOODP), (.50, 0, BZ), (.515, -.014, BZ), (.535, -.014, BZ), (.55, 0, upper), (.72, 0, upper), (2.30, 0, upper), (2.48, 0, upper), (top, 0, None)]
+    rows = [(0, -.012, D), (.12, -.012, D), (.126, 0, WOOD if top == H else WOODP), (.50, 0, BZ), (.515, -.014, BZ), (.535, -.014, BZ), (.55, 0, upper), (.72, 0, upper), (2.30, 0, upper), (2.48, 0, upper), (top, 0, None)]
     holes = HOLES.get(name, [])
-    cols = sorted({-half, half, *[c + s * w / 2 for c, w, _, _ in holes for s in (-1, 1)]})
+    cols = sorted({round(c, 4) for c in (-half, half, *[c + s * w / 2 for c, w, _, _ in holes for s in (-1, 1)])})
     cols = sorted({*cols, *[round(x0 + (x1 - x0) * i / max(1, round((x1 - x0) / 1.5)), 4) for x0, x1 in zip(cols, cols[1:]) for i in range(max(1, round((x1 - x0) / 1.5)))]})
     for x0, x1 in zip(cols, cols[1:]):
         for (z0, y0, m), (z1, y1, _) in zip(rows, rows[1:]):
@@ -163,7 +163,7 @@ def card(bm, m, i):
     vs = [bm.verts.new(p) for p in pts]
     for k, q in enumerate(((0, 1, 2, 3), (4, 5, 1, 0), (5, 6, 2, 1), (6, 7, 3, 2), (7, 4, 0, 3))):
         f = bm.faces.new([vs[j] for j in q])
-        f.material_index, f[bm.faces.layers.int.verify()] = CARDS[n], 1
+        f.material_index, f[bm.faces.layers.int["drawn"]] = CARDS[n], 1
         for lo, (u, v) in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1)) if k == 0 else ((.5, .9),) * 4):
             lo[bm.loops.layers.uv.verify()].uv = (c + .01 + .98 * u) * pics.CARD[0] / pics.SIZE, 1 - (r + 1 - .01 - .98 * v) * pics.CARD[1] / pics.SIZE
 
@@ -192,7 +192,7 @@ def bay(name, people, F, w, rows=ROWS, head=True):
     finish(b, name)
     b = bmesh.new()
     b.loops.layers.uv.verify()
-    b.faces.layers.int.verify()
+    b.faces.layers.int.new("drawn")
     held, count, gap, k = 0, pics.COUNT.get(people, 200), OPEN.get(people, .10), 0
     for j in range(rows):
         for i in range(n):

@@ -380,6 +380,7 @@ def crate(name, who, size):
     zi = b.foot + .010 + b.wall                                        # the floor inside
     t, e, w = b.wall, b.inset, b.post
     wi, di = W - 2 * (e + t), D_ - 2 * (e + t)                         # the space inside
+    ri = max(.016 * k, .02 - t)                                        # round enough to stay within the corners of the tray
     flush = who == "oshene"                                            # one closed face, with no rails to see
     back = .0026 if flush else e * .42                                 # how far the front rails stand back behind the posts, for the locks
     if smooth:                                                         # grown in one piece: no frame, no seam but one
@@ -389,6 +390,7 @@ def crate(name, who, size):
                   [[(x, y, cut - .0015) for x, y in hole], [(x, y, zi + .012) for x, y in hole], [(x * .97, y * .97, zi) for x, y in hole]], wl, cap=False)
         body.faces([(x * .97, y * .97, zi) for x, y in hole], [tuple(range(72))], wl)
         body.faces([(x, y, .006) for x, y in o[0]], [tuple(range(72))[::-1]], wl)
+        kit.bmesh.ops.remove_doubles(body.bm, verts=body.bm.verts, dist=1e-6)       # one closed body, so that all of it faces outward
         for x in (-1, 1):
             for y in (-1, 1):
                 body.prism(super_(w * .50, w * .29, 6, 20), b.foot + .006, wl, T(x * (W / 2 - w / 2), y * (D_ / 2 - w / 2), .012) @ R(180, "X"), b.foot * .4, 2)
@@ -419,7 +421,7 @@ def crate(name, who, size):
             body.box((t, D_ - 2 * w + .004, hi - split), (s * (W / 2 - e - .002 - t / 2), 0, (hi + split) / 2), wl, .001, 1)
             body.box((e * .5, D_ - 2 * w + .004, .014 * k), (s * (W / 2 - e - .002 + e * .2), 0, split), fr, .0015, 2)
         # a molded tray inside
-        body.slab(rounded(W - 2 * e - t * 1.2, D_ - 2 * e - t * 1.2, .02, 5), [rounded(wi, di, .016 * k, 5)], cut - .003 - .012, inner, cut - .003 - zi, at=T(0, 0, .012), dens=.8)
+        body.slab(rounded(W - 2 * e - t * 1.2, D_ - 2 * e - t * 1.2, .02, 5), [rounded(wi, di, ri, 5)], cut - .003 - .012, inner, cut - .003 - zi, at=T(0, 0, .012), dens=.8)
     # lid
     L = Part("Lid", at=(0, D_ / 2 - .010, cut + .004))
     L.m = T(0, -(D_ / 2 - .010), -(cut + .004))
@@ -447,7 +449,7 @@ def crate(name, who, size):
         wall_panel(L, st, roof, wl, fit, W - 2 * (.014 * k + e) - .004, D_ - 2 * (.014 * k + e) - .004, T(0, 0, top), 3)
         if who in SEALED:
             L.prism(ngon(48, .100 * k), roof.room * .985, wl, T(0, 0, top), .001, 2)
-        L.slab(rounded(W - 2 * e - t * 1.2, D_ - 2 * e - t * 1.2, .02, 5), [rounded(wi, di, .016 * k, 5)], b.lid - .018 * k - g * .5 - .007, inner, b.lid - .022 * k - g * .5 - .007, at=T(0, 0, cut + .0018 + (b.lid - .018 * k - g * .5 - .007)) @ R(180, "X"), dens=.7)
+        L.slab(rounded(W - 2 * e - t * 1.2, D_ - 2 * e - t * 1.2, .02, 5), [rounded(wi, di, ri, 5)], b.lid - .018 * k - g * .5 - .007, inner, b.lid - .022 * k - g * .5 - .007, at=T(0, 0, cut + .0018 + (b.lid - .018 * k - g * .5 - .007)) @ R(180, "X"), dens=.7)
     seal = Part("Seal", dens=.5)                                       # rubber that keeps dust out
     o, i = rounded(W - 2 * e - t * .8, D_ - 2 * e - t * .8, .02, 5), rounded(wi + t * .5, di + t * .5, .018, 5)
     seal.loft([[(x, y, cut - .0032) for x, y in o], [(x, y, cut + .0010) for x, y in o], [(x, y, cut + .0010) for x, y in i], [(x, y, cut - .0032) for x, y in i], [(x, y, cut - .0032) for x, y in o]], dark, cap=False)

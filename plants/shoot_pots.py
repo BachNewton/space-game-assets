@@ -3,7 +3,7 @@
     python ../tools/run_blender.py shoot_pots.py table <out.png> <node>=<x>,<y>[,<turn>[,<pot>]] ... [--at x,y,z] [--to x,y,z] [--fov 40] [--size 1920x1080] [--samples 64]
     python ../tools/run_blender.py shoot_pots.py <room.glb> <out folder> [--swap <json>] [--views <json>]
 
-A pot is a node of pots/pots.glb, or `bed` for bare soil all over the table; without one the plant gets a plain bucket. --back 1 puts the lamp behind, --grow 1 hangs the lamps of a greenhouse over the bed. A node is a top-level node of a kind's file, such as lily_a_fresh. --swap: {"Plant_01": "lily_a_fresh:180", ...} puts plants at nodes of the room, turned by so many degrees; null only hides what is there; --views: {"name": [[x, y, z], [x, y, z], fov], ...}
+A pot is a node of pots/pots.glb, `bed` for bare soil all over the table, or `bare` for the table itself (a fifth number lifts it); +lid after a bowl puts its lid on; without one the plant gets a plain bucket. --back 1 puts the lamp behind, --grow 1 hangs the lamps of a greenhouse over the bed. A node is a top-level node of a kind's file, such as lily_a_fresh. --swap: {"Plant_01": "lily_a_fresh:180", ...} puts plants at nodes of the room, turned by so many degrees; null only hides what is there; --views: {"name": [[x, y, z], [x, y, z], fov], ...}
 """
 import json
 import math
@@ -50,6 +50,7 @@ cam = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
 bpy.context.collection.objects.link(cam)
 S.camera, cam.data.clip_start = cam, .01
 MADE = {}
+STILL = dict(stones=("stone_", "pebbles"), driftwood=("driftwood_",), pots=("bowl_",))      # what does not grow, by the folder of its file
 
 
 def load(path):
@@ -60,7 +61,7 @@ def load(path):
 
 def plant(node):
     """The meshes of a plant by the name of its node: [(mesh, place under the node)]."""
-    kind = kinds.SHAPES[next(s for s in sorted(kinds.SHAPES, key=len, reverse=True) if node.startswith(s))]["kind"]
+    kind = next((kinds.SHAPES[s]["kind"] for s in sorted(kinds.SHAPES, key=len, reverse=True) if node.startswith(s)), None) or next(k for k, names in STILL.items() if node.startswith(names))
     if kind not in MADE:
         path = os.path.join(HERE, kind, kind + ".glb")
         new, mats = load(path)
@@ -68,14 +69,19 @@ def plant(node):
         for m in mats:
             if m.name.endswith("leaves"):
                 look.leaf_material(m, look.extras(path), layers)
-        MADE[kind] = {o.name: [(c.data, c.matrix_local.copy()) for c in o.children if c.type == "MESH" and not c.name.startswith("Collision")] for o in new if o.type == "EMPTY"}
+            elif m.name.startswith(("Clear glass", "Water")):
+                look.glass_material(m, dict(edge=.75, edge_power=4) if m.name[0] == "C" else dict(edge=.65, edge_power=5), .05 if m.name[0] == "C" else .12)
+        MADE[kind] = {o.name: [(c.data, c.matrix_local.copy()) for c in o.children_recursive if c.type == "MESH" and not c.name.startswith("Collision")] for o in new if o.type == "EMPTY"}
         for o in new:
             bpy.data.objects.remove(o)
     return MADE[kind][node]
 
 
 def put(node, matrix):
+    node, lid = node.replace("+lid", ""), "+lid" in node
     for me, m in plant(node):
+        if "_Lid" in me.name and not lid:
+            continue
         o = bpy.data.objects.new(node, me)
         bpy.context.collection.objects.link(o)
         o.matrix_world = matrix @ m
@@ -142,6 +148,9 @@ if A[0] == "table":
                 bpy.context.collection.objects.link(o)
                 o.matrix_world = Matrix.Translation((x, y, T)) @ m
             put(node, Matrix.Translation((x, y, T + MADE["soil"][pot])) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))
+            continue
+        if pot == "bare":
+            put(node, Matrix.Translation((x, y, T + float(turn[2] if len(turn) > 2 else 0))) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))
             continue
         if pot == "bed":
             if "bed" not in MADE:

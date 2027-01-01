@@ -49,7 +49,7 @@ st.pictures(sheet_file, {k: (x, y * 2, w, h * 2) for k, (x, y, w, h) in pics.REC
 from station_kit import B, BZ, D, EARTH, GREYC, L, P, PLAIN, S, STEEL, STONE, WOOD, WOODP, bag, hard, lamp_box, looking, plant  # noqa: E402
 
 LIT = kit.LIT
-WOODF = st.dressed("Wood floor", "wood", (.20, .120, .065), .60)
+WOODF = st.dressed("Wood floor", "wood", (.125, .080, .048), .60)
 SHAPE = {k: w / h for k, (x, y, w, h) in pics.RECTS.items()}
 
 
@@ -85,11 +85,11 @@ for name, (F, half, holes) in WALLS.items():
     holes = [((F.inverted() @ Vector((W, DOOR_Y, 0))).x if c is None else c, w) for c, w in holes]
     WALLS[name] = F, half, holes
     warm = WOODP if name == "Starboard" else L
-    rows = [(0, .05, D), (.12, .05, D), (.14, 0, B), (.94, 0, BZ), (.955, -.018, BZ), (.985, -.018, BZ), (1.0, 0, warm), (2.28, 0, warm), (3.24, 0, D), (3.255, .012, D), (3.275, .012, D), (3.29, 0, P), (H, 0, None)]
+    rows = [(0, -.012, D), (.12, -.012, D), (.126, 0, B), (.94, 0, BZ), (.955, -.018, BZ), (.985, -.018, BZ), (1.0, 0, warm), (2.28, 0, warm), (3.24, 0, D), (3.255, .012, D), (3.275, .012, D), (3.29, 0, P), (H, 0, None)]
     cols = {-half, half}
     for c, w in holes:
         cols |= {c - w / 2 - .1, c + w / 2 + .1}
-    cols = sorted(cols)
+    cols = sorted({round(c, 4) for c in cols})
     cols = sorted({*cols, *[round(x0 + (x1 - x0) * i / max(1, round((x1 - x0) / 1.5)), 4) for x0, x1 in zip(cols, cols[1:]) for i in range(max(1, round((x1 - x0) / 1.5)))]})
     for x0, x1 in zip(cols, cols[1:]):
         for (z0, y0, m), (z1, y1, _) in zip(rows, rows[1:]):
@@ -354,11 +354,11 @@ rows_ = {}
 for p in downward(room_lamps.glowing("Ceiling_Lights", "Cabin light")):
     rows_.setdefault((round(p.middle[1]), p.middle[0] > 2, p.middle[0] < -2), []).append(p)
 for ps in rows_.values():
-    lamps.add("Hall", room_lamps.joined(ps), 120 * len(ps), color=WHITE, toward=-Z, sizes=(.4, 6.5), cone=150, alert="dim")
+    lamps.add("Hall", room_lamps.joined(ps), 80 * len(ps), color=WHITE, toward=-Z, sizes=(.4, 6.5), cone=150, alert="dim")
 for p in downward(room_lamps.glowing("Gates", "Cabin light")):
-    lamps.add("Gate", p, 60, color=WHITE, toward=-Z, sizes=(.3, 1.6), cone=120, power_loss="dim")
-lamps.add("Desk", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Desk", "Cabin light"))), 1, (5.2, -13.4)), 260, color=WHITE, toward=-Z, sizes=(2.6, 2.6), cone=120, power_loss="dim")
-lamps.add("Tree", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Tree_Bed", "Work light"))), 1, (-5.4, -11.6)), 420, color=(.92, .96, 1), toward=-Z, sizes=(3.6, 3.6), cone=130)
+    lamps.add("Gate", p, 42, color=WHITE, toward=-Z, sizes=(.3, 1.6), cone=120, power_loss="dim")
+lamps.add("Desk", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Desk", "Cabin light"))), 1, (5.2, -13.4)), 170, color=WHITE, toward=-Z, sizes=(2.6, 2.6), cone=120, power_loss="dim")
+lamps.add("Tree", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Tree_Bed", "Work light"))), 1, (-5.4, -11.6)), 300, color=(.92, .96, 1), toward=-Z, sizes=(3.6, 3.6), cone=130)
 for p in room_lamps.glowing("Signs", "Emergency light"):
     lamps.add("Emergency", p, 40, toward=lambda q: (-q.middle[0], -14.5 - q.middle[1], 3), **battery)
 kit.seats()

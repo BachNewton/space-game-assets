@@ -1906,6 +1906,88 @@ def pictures(m, across, R, over):
     return np.array(T), np.array(N), np.array(UV), atlas, top
 
 
+def lamps(m):
+    """Each separate light of a model with few of them: its material, its triangles, its place in the tree, and a flat pane that stands for it on the side it shines from."""
+    glow = np.array([max(x.get("emissiveFactor", [0])) > 0 for x in m.mats])[m.mat] & m.ok & ~m.alpha
+    at, out = np.nonzero(glow)[0], []
+    if not len(at):
+        return out
+    group = pieces(weld(m.pos[at], max(1e-7, m.size * 2e-6))[1], 3 * len(at))
+    if len(np.unique(group)) > 4:                                      # a wall of windows is no lamp
+        return out
+    rest = bvh(m.pos[m.ok & ~glow])
+    for g in np.unique(group):
+        t = at[group == g]
+        P, size = m.pos[t].reshape(-1, 3), area_of(m.pos[t])
+        free = openness(m.pos[t], m.face[t], rest, m.size * 2e-6, m.px1) if rest else np.ones(len(t))
+        n = m.face[t[np.argmax(free * size)]]
+        flat = P - P.mean(0) - ((P - P.mean(0)) @ n)[:, None] * n
+        a = np.linalg.svd(flat, full_matrices=False)[2][0]
+        b = np.cross(n, a)
+        lo, hi = np.stack([P @ a, P @ b, P @ n], 1).min(0), np.stack([P @ a, P @ b, P @ n], 1).max(0)
+        out.append(dict(mat=int(m.mat[t[0]]), tris=t, middle=a * (lo[0] + hi[0]) / 2 + b * (lo[1] + hi[1]) / 2 + n * hi[2], right=a, up=b, n=n, half=(hi - lo)[:2] / 2))
+    return out
+
+
+def pane(middle, right, up, half):
+    V = [middle + x * half[0] * right + y * half[1] * up for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    return np.array([[V[0], V[1], V[2]], [V[0], V[2], V[3]]])
+
+
+def outside(m, lamp, shape, px):
+    """Panes on the outside of a closed shape, where the light of a lamp inside it comes out of the full model. They give off as much as comes out there."""
+    others = np.ones(len(m.pos), bool)
+    others[lamp["tris"]] = False
+    rest, tree = bvh(m.pos[others & m.ok & ~m.alpha]), bvh(shape)
+    way = directions(400)
+    way = way[way @ lamp["n"] > .02]
+    a, b = np.meshgrid(np.linspace(-.9, .9, 9), np.linspace(-.9, .9, 3))
+    start = lamp["middle"] + lamp["n"] * m.size * 1e-4 + a.reshape(-1, 1) * lamp["half"][0] * lamp["right"] + b.reshape(-1, 1) * lamp["half"][1] * lamp["up"]
+    found = []
+    for p in start:
+        for d in way:
+            if rest and rest.ray_cast(p.tolist(), d.tolist())[0] is not None:
+                continue
+            q, last = p, None
+            for _ in range(20):
+                hit = tree.ray_cast(q.tolist(), d.tolist())
+                if hit[0] is None:
+                    break
+                last = np.array(hit[0]), np.array(hit[1])
+                q = last[0] + d * m.size * 1e-5
+            if last and last[1] @ d > 0:
+                side = np.argmax(np.abs(last[1]))
+                found.append((side * 2 + (last[1][side] > 0), d @ lamp["n"], *last[0], *last[1]))
+    if not found:
+        return []
+    F, out = np.array(found), []
+    for s in np.unique(F[:, 0]):
+        x = F[F[:, 0] == s]
+        if x[:, 1].sum() < .1 * F[:, 1].sum():
+            continue
+        n, P = unit(x[:, 5:].mean(0)[None])[0], x[:, 2:5]
+        area = 4 * lamp["half"][0] * lamp["half"][1] * x[:, 1].sum() / (len(start) * (way @ lamp["n"]).sum())
+        flat = np.cross(n, lamp["n"]) if abs(n @ lamp["n"]) < .9 else lamp["right"]
+        right = unit(flat[None])[0]
+        up = np.cross(n, right)
+        wide = min(2 * P.std(0) @ np.abs(right), .5 * np.ptp(shape.reshape(-1, 3) @ right)) + 1e-9
+        out.append(pane(P.mean(0) + n * max(0, ((shape.reshape(-1, 3) - P.mean(0)) @ n).max()) + n * .15 * px, right, up, (wide, area / (4 * wide))))
+    return out
+
+
+def hang(out, panes, m):
+    """Adds lamps to a finished version, each with the material that it has in the full model."""
+    for mat, g, T, n in panes:
+        if g >= 0:
+            back = np.linalg.inv(m.show[int(g)])
+            T, n = apply(back, T.reshape(-1, 3)).reshape(-1, 3, 3), unit((n @ m.show[int(g)][:3, :3])[None])[0]
+        if mat not in out["special"]:
+            out["special"] = np.append(out["special"], mat)
+        more = dict(V=T, N=np.tile(n, (2, 3, 1)), UV=np.zeros((2, 3, 2)), G=[g] * 2, C=[-1] * 2, slot=[list(out["special"]).index(mat)] * 2)
+        out.update({k: np.concatenate([out[k], x]) for k, x in more.items()})
+        out["plain"] = np.append(out.get("plain", np.zeros(0, int)), mat)
+
+
 def make(job):
     global rng
     rng = np.random.default_rng(1)                                     # the same model always comes out the same
@@ -1918,10 +2000,16 @@ def make(job):
     cutter = Cutter()
     say(f"{m.drawn} triangles, {m.size:.3g} m")
     info = dict(size=m.size, drawn=m.drawn)
-    made = {}
+    made, shining = {}, lamps(m) if job.get("lamps") else []           # lights that are made by themselves in LOD2 and LOD3
     for level in (1, 2):
         px = m.size / (SCREEN[level] * HEIGHT)
         tris, movers = groups(m, px, (3, 8) if level == 1 else (5, 14), 60 if level == 1 else 8)
+        where = {}
+        for k, x in enumerate(shining) if level == 2 else ():
+            for g, t in tris.items():
+                if t[x["tris"]].any():
+                    where[k] = g
+                    t[x["tris"]] = False
         key = tuple(sorted((int(g), int(t.sum())) for g, t in tris.items()))
         solid, before = m.ok & ~m.alpha, made.get(key)
         rock = level == 2 and job.get("rock")                          # layers of stone fall apart when they are made of fewer triangles, so the whole becomes one sheet
@@ -2048,6 +2136,7 @@ def make(job):
                     k = G == g
                     back = np.linalg.inv(w)
                     V[k], N[k] = apply(back, V[k].reshape(-1, 3)).reshape(-1, 3, 3), unit(N[k] @ w[:3, :3])
+        hang(out, [(shining[k]["mat"], g, pane(*(shining[k][x] for x in ("middle", "right", "up", "half"))), shining[k]["n"]) for k, g in where.items()], m)
         np.savez(job["out"] + f"_{level}.npz", **out)
         info[str(level)] = dict(triangles=len(V), texture=R, filled=round(filled, 2), moving=sorted(m.names[int(g)] for g in np.unique(G) if g >= 0), goal=int(goal))
         say(f"LOD{level}: {len(V)} triangles of {int(goal)}, {plugs} close small holes, {mended} came back where a hole was, {R} px, map {filled:.0%} full")
@@ -2061,7 +2150,9 @@ def make(job):
             V, N, Tn, sign, UV, good, R = unfold(T, G, C, False, px / 2, 64, 64, 180)
             G, C, E = G[good], C[good], np.full(good.sum(), m.size / 44) if E is None else E[good] + .3 * px
             maps, slot, special, top, ao, _ = paint(m, dict(tris={-1: mask}, vis=vis), V, N, Tn, sign, UV, G, C, E, R, 6, px, 65)
-            np.savez(job["out"] + "_3.npz", V=V, N=N, UV=UV, G=G, C=C, slot=slot, special=np.array(special), glow_top=top, ao=ao, two=False, **{"map_" + k: v for k, v in maps.items()})
+            out = dict(V=V, N=N, UV=UV, G=G, C=C, slot=slot, special=np.array(special), glow_top=top, ao=ao, two=False, **{"map_" + k: v for k, v in maps.items()})
+            hang(out, [(x["mat"], -1, T, n) for x in shining for T, n in outside(m, x, V, px)], m)
+            np.savez(job["out"] + "_3.npz", **out)
             say(f"LOD3: {len(V)} triangles, {name}, {R} px")
         else:
             T, N, UV, atlas, top = pictures(m, across, 64, 4)

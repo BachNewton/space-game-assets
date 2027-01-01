@@ -513,6 +513,12 @@ def cut_coat(c, w):
             up[g] = L + high * np.abs(np.sin(np.pi * x / every)) ** .6
     near = c.tree.query(c.V[c.n:])[1]
     up[c.n:] = L
+    if quilt and "close" in k:                                                # flat under the band along the edge
+        g, r_, q = b.at["front"]
+        ss, xs = np.array(k["close"], float).T
+        order = np.argsort(b.row(ss))
+        off = np.abs(q - np.interp(r_, b.row(ss)[order], xs[order]))
+        up[g] = L + (up[g] - L) * smooth(1.2, 4, off)
     N0 = c.N
     V = c.V + N0 * up[:, None]
     V[c.n:] = c.V[c.n:] + N0[near] * L
@@ -578,7 +584,7 @@ def cut_coat(c, w):
             P, _ = c.on(g, np.full(200, .8), np.linspace(0, g.shape[1] - 1.01, 200))
             P = resampled(np.concatenate([P, P[:6]]), .005)[0]
             far = P + np.array([.5 if t == "L" else -.5, 0, 0])
-            b.hem_band(trim, P, far, .024, high=.0035)
+            b.hem_band(trim, P, far, .024, high=.0035, more=.5 * quilt[1] if quilt else 0)
     if "piping" in k:
         lines = []
         if "yoke" in k:

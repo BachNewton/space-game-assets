@@ -1427,6 +1427,8 @@ class Body(mv.Mover):
         for f in feet.values():                                               # a foot on its way clears the floor at once
             for i, j in runs(~f["on"]):
                 f["ankle"][i:j, 2] += .022 * r.size * np.sin(math.pi * (np.arange(j - i) + .5) / (j - i)) ** .5
+                if i:                                                         # and eases off it, or its toe dips between two frames
+                    f["ankle"][i - 1, 2] += .002 * r.size
         a, b = self.still, down.F + hold / 2
         self.join(p, a, np.maximum(1 - smooth(t_, 0, 14), smooth(t_, F - 16, F - 1)))
         self.walk_on(p, feet, False)
@@ -2536,10 +2538,10 @@ class Body(mv.Mover):
             self.easy_wrists(p, 76)
         if name in ("Catch_Grip", "Melee_Light", "Melee_Light_2H", "Melee_Heavy_2H"):
             self.easy_elbows(p)
-        if name in ("Crouch_Aim", "Crouch_Shoot", "Push_Off"):                # nothing sinks more than a few millimeters into the floor
+        if name in ("Crouch_Aim", "Crouch_Shoot", "Push_Off", "Pick_Up"):     # nothing sinks more than a few millimeters into the floor
             low = -p.heights(np.where(~self.r.hem())[0][::3]).min(1) - .0035
             p.root = p.root + vec(0, 0, 1) * (np.maximum(low, 0).max() if name in LOOPS else np.maximum(soft(np.maximum(low, 0), 3, False), np.maximum(low, 0)))[..., None] if low.max() > 0 else p.root
-        if name in ("Sit", "Stand_Up", "Greeting", "Pick_Up", "Strike_Heavy", "Melee_Guard", "Melee_Light", "Melee_Heavy"):
+        if name in ("Sit", "Stand_Up", "Greeting", "Pick_Up", "Strike_Heavy", "Melee_Guard", "Melee_Light", "Melee_Heavy", "Scan"):
             p = self.clear_arms(p)
         if self.s["extra"]:
             self.chains(p, name in LOOPS, note.get("speed_mps", 0))

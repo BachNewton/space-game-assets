@@ -600,8 +600,8 @@ class Glb:
         s.j["textures"].append(dict(sampler=0, source=len(s.j["images"]) - 1))
         return len(s.j["textures"]) - 1
 
-    def mesh(s, name, V, N, U, C, W, F, material):
-        T = tangents(V, N, U, F)
+    def mesh(s, name, V, N, U, C, W, F, material, T=None):
+        T = tangents(V, N, U, F) if T is None else T
         y = lambda a: np.stack([a[:, 0], a[:, 2], -a[:, 1]], 1).astype(np.float32)     # z up becomes y up     # noqa: E731
         byte = lambda a: (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)     # noqa: E731
         at = dict(POSITION=s.array(y(V), "VEC3", box=True), NORMAL=s.array(y(N), "VEC3"), TANGENT=s.array(np.c_[y(T), T[:, 3]].astype(np.float32), "VEC4"),

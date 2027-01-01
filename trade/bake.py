@@ -4,7 +4,8 @@ how much light reaches it and what is printed there. Runs on the graphics card.
     python bake.py <folder>          paints everything in it that waits for paint, and what arrives meanwhile (make.py does this)
 
 One painter works for all kinds, outside the queue of Blender runs: the first model takes half a minute, because the card's programs are compiled then, and each later one 5 to 15 s.
-A second painter ends at once. kit.py marks a model that waits with <name>.todo; one that fails gets <name>.failed.
+A second painter ends at once. To end a painter, create an empty file `stop` in <folder>: it ends at the next step of its work and puts the model back in line.
+No painter starts until that file is deleted. Never end one by force: it may hang on the graphics card for long, and keeps every other painter out meanwhile. kit.py marks a model that waits with <name>.todo; one that fails gets <name>.failed.
 
 A recipe is a function of the points that gives linear color, roughness, metalness and height in millimeters. Settings that all know: color, rough.
 """
@@ -516,6 +517,16 @@ def light_reach(P, N, dirs=96, grid=420):
     return got / full.clamp(min=1e-6)
 
 
+class Stopped(Exception):
+    pass
+
+
+def rest(path):
+    """Ends the painting of this model when somebody has asked for it."""
+    if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(path))), "stop")):
+        raise Stopped
+
+
 def paint_model(path):
     t0 = time.time()
     info = json.load(open(path))
@@ -590,6 +601,7 @@ def paint_model(path):
     Nn = Nn / Nn.norm(dim=1, keepdim=True).clamp(min=1e-9)
     area3 = torch.linalg.cross(P3[F[:, 1]] - P3[F[:, 0]], P3[F[:, 2]] - P3[F[:, 0]]).norm(dim=1)
     size = (area3 / det.abs()).clamp(min=1e-14).sqrt()                 # meters to a texel
+    rest(path)
     # edges and light: on every k-th texel, then spread
     k = max(1, px // 1024)
     coarse = torch.nonzero((yy % k == 0) & (xx % k == 0))[:, 0]
@@ -624,6 +636,7 @@ def paint_model(path):
     for r in torch.unique(rec).tolist():
         which = torch.nonzero(rec == r)[:, 0]
         for q in which.split(700_000):
+            rest(path)
             s = At(Z[q], NZ[q], e[q], ao[q], specs[r], look)
             s.size = size[t[q]]
             got = (rock if specs[r]["kind"] == "rock" else RECIPES[specs[r]["kind"]])(s)
@@ -633,6 +646,7 @@ def paint_model(path):
     node_of = ten(np.array([(-1 if q < 0 else q) for q in PART]), torch.int64)
     art.begin(info["name"])
     for d in info["decals"]:
+        rest(path)
         m = M[by[d["part"]]]
         flip = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float)     # Blender's axes to glTF's
         turn = lambda v: m[:3, :3] @ (flip @ np.array(v, float))       # noqa: E731
@@ -664,6 +678,7 @@ def paint_model(path):
             C[ok] = mix(C[ok], col * (1 - .5 * s.grime()[:, None]), al)
             Mt[ok], Rg[ok] = Mt[ok] * (1 - al), Rg[ok] * (1 - al) + al * d.get("rough", .6)
         H[ok] = H[ok] + d.get("raise_mm", 0) * al + d.get("coat_mm", .0) * al
+    rest(path)
     # from height to a normal map
     hi = torch.zeros(px, px, device=D)
     hi[yy, xx] = H
@@ -695,6 +710,7 @@ def paint_model(path):
             pics[name] = cv2.imencode(".jpg", a, [cv2.IMWRITE_JPEG_QUALITY, k, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, sub, cv2.IMWRITE_JPEG_OPTIMIZE, 1])[1].tobytes()
         if sum(map(len, pics.values())) < room:
             break
+    rest(path)
     write(j, blob, pics, info, os.path.join(os.path.dirname(path), "ready"))
     print(f"PAINTED {info['name']}: {len(FV)} triangles, {px} px, {1000 * float(size[t].median()):.2f} mm a texel, {len(t) / px / px:.0%} used, {os.path.getsize(info['out']) / 2 ** 20:.1f} MB, {time.time() - t0:.0f} s", flush=True)
 
@@ -810,7 +826,7 @@ def main(folder):
         os.replace(f, f[:-9] + ".todo")
     held = os.environ.get("TRADE_HOLD", "").split()                    # a raw file whose prints use one of these scripts waits
     free = lambda f: not any(f":{w}" in open(f[:-5] + ".json").read() for w in held)     # noqa: E731
-    while todo := sorted(filter(free, glob.glob(os.path.join(folder, "*", "*.todo"))), key=os.path.getmtime):
+    while not os.path.exists(os.path.join(folder, "stop")) and (todo := sorted(filter(free, glob.glob(os.path.join(folder, "*", "*.todo"))), key=os.path.getmtime)):
         f = todo[0][:-5]
         for end in (".failed", ".painted"):
             if os.path.exists(f + end):
@@ -823,6 +839,9 @@ def main(folder):
             if "plan" in info:
                 loads.fill(info["name"], info["plan"], info["good"])
             os.replace(f + ".painting", f + ".painted")
+        except Stopped:
+            os.replace(f + ".painting", f + ".todo")
+            return print("stopped:", os.path.join(folder, "stop"), "exists", flush=True)
         except Exception:
             os.replace(f + ".painting", f + ".failed")
             print("Error in", f, flush=True)

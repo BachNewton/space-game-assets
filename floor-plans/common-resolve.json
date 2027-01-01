@@ -92,16 +92,16 @@
   {"part": "View_Hallway_02", "room": "Hallway_02", "change": "The painted view behind the windows, for when the ship is seen from outside. It is a part of its own: hide it where the finished room is shown."},
   {"part": "Bridge_Windows", "room": "Room_Bridge", "change": "The ship's own frames and glass. The finished bridge brings its own: hide this part where it is shown."},
   {"part": "View_Airlock_01", "room": "Room_Airlock", "change": "The ship's own simple inside of the airlock, with its inner door. It is a part of its own: hide it where the finished room is shown. The outer door and the way through the hull stay."},
-  {"part": "SuitOnRack_01", "room": "Room_Airlock", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
-  {"part": "SuitOnRack_02", "room": "Room_Airlock", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
+  {"part": "SuitOnRack_01", "room": "Room_Airlock", "change": "The suit on its rack in the ship's own simple airlock. Hide it where the finished room is shown, whose lockers hold suits of their own. Without that room, a game hides it when someone puts it on."},
+  {"part": "SuitOnRack_02", "room": "Room_Airlock", "change": "The suit on its rack in the ship's own simple airlock. Hide it where the finished room is shown, whose lockers hold suits of their own. Without that room, a game hides it when someone puts it on."},
   {"part": "View_Airlock_02", "room": "Room_Airlock_02", "change": "The ship's own simple inside of the airlock, with its inner door. It is a part of its own: hide it where the finished room is shown. The outer door and the way through the hull stay."},
-  {"part": "SuitOnRack_03", "room": "Room_Airlock_02", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
-  {"part": "SuitOnRack_04", "room": "Room_Airlock_02", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
+  {"part": "SuitOnRack_03", "room": "Room_Airlock_02", "change": "The suit on its rack in the ship's own simple airlock. Hide it where the finished room is shown, whose lockers hold suits of their own. Without that room, a game hides it when someone puts it on."},
+  {"part": "SuitOnRack_04", "room": "Room_Airlock_02", "change": "The suit on its rack in the ship's own simple airlock. Hide it where the finished room is shown, whose lockers hold suits of their own. Without that room, a game hides it when someone puts it on."},
   {"part": "View_Airlock_03", "room": "Room_Airlock_03", "change": "The ship's own simple inside of the airlock, with its inner door. It is a part of its own: hide it where the finished room is shown. The outer door and the way through the hull stay."},
-  {"part": "SuitOnRack_05", "room": "Room_Airlock_03", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
-  {"part": "SuitOnRack_06", "room": "Room_Airlock_03", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
+  {"part": "SuitOnRack_05", "room": "Room_Airlock_03", "change": "The suit on its rack in the ship's own simple airlock. Hide it where the finished room is shown, whose lockers hold suits of their own. Without that room, a game hides it when someone puts it on."},
+  {"part": "SuitOnRack_06", "room": "Room_Airlock_03", "change": "The suit on its rack in the ship's own simple airlock. Hide it where the finished room is shown, whose lockers hold suits of their own. Without that room, a game hides it when someone puts it on."},
   {"part": "View_Airlock_04", "room": "Room_Airlock_04", "change": "The ship's own simple inside of the airlock, with its inner door. It is a part of its own: hide it where the finished room is shown. The outer door and the way through the hull stay."},
-  {"part": "SuitOnRack_07", "room": "Room_Airlock_04", "change": "A suit that waits on its rack. A game hides it when someone puts it on."},
-  {"part": "SuitOnRack_08", "room": "Room_Airlock_04", "change": "A suit that waits on its rack. A game hides it when someone puts it on."}
+  {"part": "SuitOnRack_07", "room": "Room_Airlock_04", "change": "The suit on its rack in the ship's own simple airlock. Hide it where the finished room is shown, whose lockers hold suits of their own. Without that room, a game hides it when someone puts it on."},
+  {"part": "SuitOnRack_08", "room": "Room_Airlock_04", "change": "The suit on its rack in the ship's own simple airlock. Hide it where the finished room is shown, whose lockers hold suits of their own. Without that room, a game hides it when someone puts it on."}
  ]
 }

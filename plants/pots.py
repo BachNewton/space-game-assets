@@ -21,7 +21,9 @@ PROFILES = {
     "pot_large": [(0, .0, "rubber"), (.118, .0, "rubber"), (.1205, .002, "rubber"), (.1205, .016, "rubber"), (.1160, .0165, "dark"), (.1200, .022, "dark"), (.1500, .190, "dark"), (.1580, .205, "dark"), (.1620, .215, "dark"), (.1620, .240, "dark"), (.1595, .2445, "dark"), (.1550, .2440, "dark"), (.1525, .238, "dark"), (.1515, .220, "dark")],
     "vase_tulip": [(0, .0, "rubber"), (.046, .0, "rubber"), (.0475, .0015, "rubber"), (.0475, .008, "rubber"), (.0450, .0082, "glaze"), (.0472, .012, "glaze"), (.0520, .024, "glaze"), (.0553, .038, "glaze"), (.0574, .053, "glaze"), (.0581, .069, "glaze"), (.0574, .085, "glaze"), (.0554, .101, "glaze"), (.0521, .117, "glaze"), (.0481, .133, "glaze"), (.0441, .149, "glaze"), (.0408, .164, "glaze"), (.0388, .176, "glaze"), (.0381, .186, "glaze"), (.0405, .190, "metal"), (.0415, .192, "metal"), (.0415, .201, "metal"), (.0400, .203, "metal"), (.0370, .2032, "rubber"), (.0330, .2020, "rubber"), (.0290, .1990, "rubber"), (.0265, .1950, "rubber"), (.0250, .180, "rubber"), (.0, .172, "rubber")],
     "glass_daisy": [(0, .0, "rubber"), (.040, .0, "rubber"), (.0415, .0015, "rubber"), (.0415, .010, "rubber"), (.0400, .0115, "metal"), (.0400, .022, "metal"), (.0385, .0235, "metal"), (.0358, .0240, "metal"), (.0352, .0300, "metal"), (.0345, .0312, "metal"), (.0338, .0300, "metal")],
+    "bowl_dark": [(0, .0, "rubber"), (.070, .0, "rubber"), (.0715, .0015, "rubber"), (.0715, .007, "rubber"), (.0690, .0072, "dark"), (.0780, .010, "dark"), (.1050, .020, "dark"), (.1290, .034, "dark"), (.1480, .051, "dark"), (.1610, .069, "dark"), (.1660, .080, "dark"), (.1672, .0835, "dark"), (.1664, .0865, "dark"), (.1640, .0875, "dark"), (.1615, .0862, "dark"), (.1590, .0820, "dark"), (.1530, .070, "dark"), (.1400, .054, "dark"), (.1210, .038, "dark"), (.0980, .026, "dark"), (.0700, .018, "dark"), (.0350, .0145, "dark"), (0, .014, "dark")],
 }
+WATER = {"bowl_dark": (.0700, .1525)}                                  # how high it stands, and how wide it is there
 SOIL = {"pot_small": (.0850, .112), "pot_violet": (.0522, .074), "pot_large": (.1518, .232)}
 
 
@@ -138,10 +140,11 @@ def write():
     tex = lambda n: dict(index=g.image(os.path.join(HERE, "textures", n)))     # noqa: E731
     o = tex("pots_orm.jpg")
     g.j["materials"] = [dict(name="Pots", alphaMode="MASK", alphaCutoff=.5, pbrMetallicRoughness=dict(baseColorTexture=tex("pots_color.png"), metallicRoughnessTexture=o), normalTexture=tex("pots_normal.jpg"), occlusionTexture=o),
-                        dict(name="Clear glass", alphaMode="BLEND", pbrMetallicRoughness=dict(baseColorFactor=[.02, .026, .026, .05], metallicFactor=0, roughnessFactor=.03), extras=dict(edge=.75, edge_power=4))]
+                        dict(name="Clear glass", alphaMode="BLEND", pbrMetallicRoughness=dict(baseColorFactor=[.02, .026, .026, .05], metallicFactor=0, roughnessFactor=.03), extras=dict(edge=.75, edge_power=4)),
+                        dict(name="Water", alphaMode="BLEND", pbrMetallicRoughness=dict(baseColorFactor=[.006, .009, .009, .30], metallicFactor=0, roughnessFactor=.02), extras=dict(edge=.65, edge_power=5))]
     nodes.append(dict(name="Pots", children=[]))
     for i, (name, prof) in enumerate(PROFILES.items()):
-        w, n = Wood(), 72 if name == "glass_daisy" else 48 if name == "pot_large" else 40
+        w, n = Wood(), 72 if name == "glass_daisy" else 48 if name == "pot_large" else 64 if name in WATER else 40
         turned(w, prof, n)
         if name in SOIL:
             r, z = SOIL[name]
@@ -161,7 +164,30 @@ def write():
             b = clean(*w.all())
             kids.append(len(nodes)), nodes.append(dict(name=name + "_Glass", mesh=g.mesh(name + "_Glass", *b, 1)))
             count += len(b[5])
-        kids.append(len(nodes)), nodes.append(dict(name="Soil_" + name, translation=[0, SOIL[name][1] - .004 if name in SOIL else 0, 0]))
+        if name in WATER:                                              # still water, and the clear lid that a crew puts on before the weight goes
+            z, r = WATER[name]
+            w, t = Wood(), np.arange(n + 1) / n * 2 * math.pi
+            R = np.array([0, r * .5, r - .004, r + .0006])
+            V = np.stack([R[:, None] * np.cos(t), R[:, None] * np.sin(t), np.broadcast_to(np.array([z, z, z, z + .0016])[:, None], (4, n + 1))], -1)     # it climbs a little where it meets the bowl
+            slope = np.array([0, 0, .25, .9])[:, None]
+            N = norm(np.stack([-slope * np.cos(t), -slope * np.sin(t), np.ones((4, n + 1))], -1))
+            k = (np.arange(3)[:, None] * (n + 1) + np.arange(n)).reshape(-1)
+            w.add(V.reshape(-1, 3), N.reshape(-1, 3), np.stack([V[..., 0], V[..., 1]], -1).reshape(-1, 2) * 2 + .5, np.ones((4 * (n + 1), 4)), np.zeros((4 * (n + 1), 4)), np.concatenate([np.stack([k, k + n + 1, k + n + 2], 1), np.stack([k, k + n + 2, k + 1], 1)]))
+            b = clean(*w.all())
+            kids.append(len(nodes)), nodes.append(dict(name=name + "_Water", mesh=g.mesh(name + "_Water", *b, 2)))
+            count += len(b[5])
+            w, top = Wood(), prof[13][1]
+            turned(w, [(.1690, top - .010, "rubber"), (.1712, top - .009, "rubber"), (.1716, top + .001, "rubber"), (.1700, top + .0035, "rubber"), (.1630, top + .0042, "rubber"), (.1610, top + .0030, "rubber")], n)
+            b = clean(*w.all())
+            lid = len(nodes)
+            kids.append(lid), nodes.append(dict(name=name + "_Lid", mesh=g.mesh(name + "_Lid", *b, 0), children=[lid + 1]))
+            count += len(b[5])
+            w = Wood()
+            turned(w, [(.1612, top + .0034, "glaze"), (.1200, top + .0100, "glaze"), (.0600, top + .0145, "glaze"), (0, top + .0160, "glaze")], n)
+            b = clean(*w.all())
+            nodes.append(dict(name=name + "_Lid_Glass", mesh=g.mesh(name + "_Lid_Glass", *b, 1)))
+            count += len(b[5])
+        kids.append(len(nodes)), nodes.append(dict(name="Soil_" + name, translation=[0, SOIL[name][1] - .004 if name in SOIL else WATER[name][0] if name in WATER else 0, 0]))
         print(f"{name}: {count} triangles, {max(r for r, _, _ in prof) * 2:.3f} m wide, soil at {SOIL.get(name, (0, 0))[1]} m")
     path = os.path.join(HERE, "pots", "pots.glb")
     g.write(path)
