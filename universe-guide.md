@@ -59,7 +59,21 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
   read as that color in the render, not as white.
 
 **Scale**
-- Windows about 0.5 by 0.9 m, on decks 3 m apart. Hatches 2 m tall. Handrails 1 m.
+- People are the ruler of this universe. Hatches are 2 m tall, handrails 1 m, decks usually 3 m apart. These sizes are the same on every ship and
+  station, so that anyone can read how big a thing is from its windows and hatches.
+
+**Windows**
+- A window belongs to a room. Lay out the decks and rooms first, then put windows where somebody inside wants to look out. Never scatter
+  them over a hull to fill it. A large calm hull without windows is right, and most of a warship is.
+- An ordinary window is about 0.5 by 0.9 m with its middle at eye height, 1.5 m above the floor of its deck. So windows run in rows along decks.
+  Larger ones are for rooms that earn them: a bridge, a commons, a garden, an observation deck. The glass is then divided by frames that a
+  person could carry a pane of, about 2 m at most, so that its size still reads.
+- Who gets a view says something about the culture. Cabins, commons and halls have windows. Engines, tanks, magazines, stores and
+  brigs have none, or a small port with a reason.
+- It looks out on something: open space, a dock, a hangar, the ship's own garden. Not onto armor, a tank or a strut close in front, and not into the
+  glare of a drive. Where armor must stand in front, the window goes or the armor opens.
+- Windows inside and out are the same windows: same place, size and number, seen from the room and from space.
+- Light follows life: lit where people are, dark in empty rooms, whole rooms at a time.
 - Keep the ship length in Part 2, within 10%.
 
 **How they get along**
@@ -113,6 +127,29 @@ say so in your report.
 | Standing Order | Directorate | Huge regular gate on a long slab | Concrete grey, olive, hazard ochre | Sodium yellow-green | 150 m | Control and occupation |
 | Lamp Unbroken | The Kindled | Overlapping protective bands around a lit core | Terracotta, indigo, linen, gold seams | Candle orange with an indigo edge | 90 m | Refuge and carrying people home |
 | Second Memory | Palimpsest College | Two broad ribbon hulls spiralling around a spine | Moss green, cream, aged copper | Lilac | 125 m | Knowledge and diplomacy |
+
+**Beauty or function**
+
+Design each thing as the people who built it would have. They had their own reasons, tools, money and taste, and none of them were decorating a game.
+Before drawing, answer as the culture: who decided what this looks like, what did they care about, what would embarrass them, and where did
+they stop spending effort? The answer shapes the silhouette, the windows, how things are joined, what is hidden or left bare, and what a door handle is like. If
+two cultures would build the same chair, one of them is wrong.
+
+| Culture | Where they stand | How it shows |
+|---|---|---|
+| Ledger Houses (Compound Interest) | Beauty, to be seen | Show is how a House proves it can be trusted with your goods. The front is polished and carved; the service passages are plain |
+| Palimpsest College (Second Memory) | Beauty with a meaning | The form tells a story: two strands read together. Old parts are kept and worked into new ones, never hidden |
+| The Assent (Unanimous) | Beauty nobody asked for | Flawless, gentle curves that nobody aboard looks at. It is made to calm those who are being taken in |
+| Veiled Assembly (Unspoken Answer) | Beauty kept private | Outside gives nothing away. Inside, and only for those let in, is fine work |
+| Concord of Harbors (Open Horizon) | Balance, leaning to beauty | A welcome is a duty, so the places where guests and crew meet are lovely, and the rest is honest boatbuilding |
+| United human future (Common Resolve) | Balance | Good design makes hard work humane. Everything does its job, and somebody also cared how it feels to live with |
+| The Kindled (Lamp Unbroken) | Balance, by hand | Built from what there was. The beauty is in the mending: gold seams, woven covers, nothing matching |
+| Rimewatch (Long Winter) | Function outside, warmth inside | The hull is made for cold and rescue. Care goes into hearths, blankets and the lit way in |
+| Hearth-Oath Clans (Oathkeeper's Anvil) | Function, then honor | Built to take a hit. The only ornament is earned: painted oaths, marks of battles and of the dead |
+| Quiet Order (Still Reckoning) | Function so exact that it is beautiful | Nothing is there without a reason, and nothing is decorated. Proportion and precision are the only ornament |
+| Loose Tide (Borrowed Fortune) | Function, and never mind how | Whatever works, from whatever was for sale. Personal touches are each partner's own and don't agree with each other |
+| The Provident Mandate (Foregone Conclusion) | Function, by instruction | Made to the founders' drawings, which nobody may improve. Oddities are copied faithfully, because there must have been a reason |
+| Directorate (Standing Order) | Function, used as a message | Repeated, oversized and bare. It could be kinder at no cost, and nobody has been authorized to make it so |
 
 ## 3. Ship weapons, tractor beam and shield
 
