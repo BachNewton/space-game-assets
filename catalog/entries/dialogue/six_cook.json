@@ -1,0 +1,127 @@
+{
+ "id": "six_cook",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Ten",
+ "short": "The cook, with one hand before her mouth.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ice_station",
+  "room": "Room_Ice_Common",
+  "with": [
+   "ice_station_cook"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "ice_station_cook"
+    },
+    {
+     "all": [
+      {
+       "quest": "the_six",
+       "is": "open"
+      },
+      {
+       "fact": "six_station",
+       "is": "open"
+      }
+     ]
+    },
+    {
+     "fact": "six_wake",
+     "is": "open"
+    },
+    {
+     "talked": "six_table"
+    }
+   ]
+  },
+  "again": false,
+  "first": "his_bowl",
+  "nodes": {
+   "his_bowl": {
+    "who": "ice_station_cook",
+    "line": "That's his bowl, the one on its head. I wash it every evening. It's clean, of course it's clean, what else would it... Listen. When he wakes, say that it was ten days.",
+    "intent": "She has held it back since the player came in.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "Listen",
+      "mark": "listen",
+      "look": "player"
+     },
+     {
+      "on": "Listen",
+      "mark": "listen",
+      "voice": "quiet"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“He'll find out.”",
+      "next": "then_later"
+     },
+     {
+      "text": "“Why ten?”",
+      "next": "one_kind"
+     },
+     {
+      "text": "“I'll think about it.”",
+      "next": "please_"
+     }
+    ]
+   },
+   "then_later": {
+    "who": "ice_station_cook",
+    "line": "Then he finds out later, when he's fat, and has slept, and has laughed at something. Not on the first day! I've fed that boy for a year.",
+    "intent": "She is not ashamed of it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "Not",
+      "mark": "not",
+      "voice": "firm"
+     }
+    ]
+   },
+   "one_kind": {
+    "who": "ice_station_cook",
+    "line": "Because he said ten. He was proud of it. And we took the rest out of his pocket while he was asleep. I voted, too. I put up my hand like the others.",
+    "intent": "She looks at the hand.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "I put",
+      "mark": "i_put",
+      "look": "down"
+     }
+    ]
+   },
+   "please_": {
+    "who": "ice_station_cook",
+    "line": "Yes. Think. But don't think for so long that...",
+    "intent": "Her breath is gone.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

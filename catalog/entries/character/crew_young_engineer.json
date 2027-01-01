@@ -159,6 +159,26 @@
    },
    {
     "watch": [
+     "day"
+    ],
+    "when": {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 10
+    },
+    "room": "Room_Engine",
+    "about": "They run a fault in the simulator. Davit has pulled up a box beside them, and counts along.",
+    "with": [
+     "crew_coil_technician"
+    ],
+    "cues": [
+     {
+      "look": "crew_coil_technician"
+     }
+    ]
+   },
+   {
+    "watch": [
      "day",
      "evening"
     ],

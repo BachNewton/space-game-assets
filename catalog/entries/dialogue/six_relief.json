@@ -1,0 +1,241 @@
+{
+ "id": "six_relief",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The date",
+ "short": "Six others, with their bags.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Everybody is in the room: six who go and six who come. It is too small for twelve."
+ ],
+ "values": {
+  "place": "human_ice_station",
+  "room": "Room_Ice_Common",
+  "with": [
+   "ice_station_relief",
+   "ice_station_head"
+  ],
+  "again": false,
+  "first": "smaller",
+  "nodes": {
+   "smaller": {
+    "who": "ice_station_relief",
+    "line": "So this is it. I've got three drums, two stoves and a guitar. Where do I put my name?",
+    "intent": "She has looked round, and her voice has become quieter by itself.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "Where",
+      "mark": "where",
+      "look": "player"
+     }
+    ],
+    "next": "not_the_name"
+   },
+   "not_the_name": {
+    "who": "ice_station_head",
+    "line": "Not the name. The date. When they come for you. Ours is under yours. It's easy to read.",
+    "intent": "She holds out the pencil.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "ice_station_relief"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "sarkis_secret",
+       "is": "told_by_player"
+      },
+      "next": "tell_things"
+     },
+     {
+      "when": {
+       "any": [
+        {
+         "fact": "sarkis_secret",
+         "is": "promised"
+        },
+        {
+         "fact": "koskinen_was_asked",
+         "is": true
+        }
+       ]
+      },
+      "next": "they_say"
+     }
+    ],
+    "next": "you_write"
+   },
+   "they_say": {
+    "who": "ice_station_relief",
+    "line": "You write it, First Officer. On the main street they say that you keep what you promise. I've asked around. I'm going to live in here.",
+    "intent": "She says it in the same tone as the thing about the stoves.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "you_write_2"
+   },
+   "tell_things": {
+    "who": "ice_station_relief",
+    "line": "You write it, First Officer. On the main street they say that you don't keep a thing to yourself. That suits me. Then somebody will hear of it when we're late.",
+    "intent": "She isn't joking.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "you_write_2"
+   },
+   "you_write": {
+    "who": "ice_station_relief",
+    "line": "You write it, First Officer. You're the one who plans the course.",
+    "intent": "She holds the lamp for it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "you_write_2"
+   },
+   "you_write_2": {
+    "who": "ice_station_head",
+    "line": "Write it large.",
+    "intent": "She moves aside.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Eight months.”",
+      "means": "What the rules say. You'd have to keep it",
+      "does": [
+       {
+        "set": "six_station",
+        "to": "eight"
+       }
+      ],
+      "next": "eight_",
+      "note": "Wrote a date on the wall at {human_ice_station}: eight months."
+     },
+     {
+      "text": "“A year. Count on a year.”",
+      "means": "Longer, and likely to be true",
+      "does": [
+       {
+        "set": "six_station",
+        "to": "year"
+       }
+      ],
+      "next": "a_year",
+      "note": "Wrote a date on the wall at {human_ice_station}: a year."
+     },
+     {
+      "text": "“Nobody stays here. Put out the lamp.”",
+      "means": "Everybody comes home, and ships find their own way",
+      "does": [
+       {
+        "set": "six_station",
+        "to": "closed"
+       }
+      ],
+      "next": "put_out",
+      "note": "Had the lamp at {human_ice_station} put out."
+     },
+     {
+      "text": "“I can't give you a date.”",
+      "means": "They stay, and nobody knows until when",
+      "does": [
+       {
+        "set": "six_station",
+        "to": "unknown"
+       }
+      ],
+      "next": "no_date",
+      "note": "Gave the six new ones at {human_ice_station} no date."
+     }
+    ]
+   },
+   "eight_": {
+    "who": "ice_station_relief",
+    "line": "Eight. Good. My daughter has learned to count. She'll be standing at your door on that day, I promise you that.",
+    "intent": "It is a joke, and it isn't.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "She'll",
+      "mark": "she_ll",
+      "look": "player"
+     }
+    ]
+   },
+   "a_year": {
+    "who": "ice_station_relief",
+    "line": "A year. I told them eight months, at home. Who tells them? No, I'll do it. Give me an hour with your radio.",
+    "intent": "She is already making the list anew.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "put_out": {
+    "who": "ice_station_head",
+    "line": "Then let me do it. No. Wait. There's one on the board for Thursday, a small one. Who tells them?",
+    "intent": "Her hand lies on the tape.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     },
+     {
+      "on": "Who",
+      "mark": "who",
+      "look": "player"
+     }
+    ]
+   },
+   "no_date": {
+    "who": "ice_station_relief",
+    "line": "Then I'll write that. No date. Will somebody call us? Every week? And don't ask if we need anything. Ask how many are standing.",
+    "intent": "She has learned more in ten minutes than the service in a year.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "Will",
+      "mark": "will",
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

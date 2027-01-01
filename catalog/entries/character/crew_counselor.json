@@ -21,6 +21,23 @@
   "habit": "Moves the second chair a hand's breadth toward whoever comes in, whether they sit down or not.",
   "day": [
    {
+    "watch": [
+     "day"
+    ],
+    "when": {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 10
+    },
+    "room": "Room_Medical",
+    "about": "The two chairs have changed places. They sit in the one for visitors, and read.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
     "room": "Room_Medical",
     "about": "They sit at a desk with a second chair beside it and read, and look up at every step in the hallway.",
     "cues": [

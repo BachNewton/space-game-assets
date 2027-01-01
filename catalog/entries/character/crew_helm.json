@@ -1,0 +1,42 @@
+{
+ "id": "crew_helm",
+ "kind": "character",
+ "culture": "human",
+ "name": "Bastian Roy",
+ "short": "He flies the {human_ship}.",
+ "long": "He flies three hundred people and talks about it as if he were carrying a full tray.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "His own model is missing: a broad, calm man of forty."
+ ],
+ "values": {
+  "species": "human",
+  "role": "Helm",
+  "place": "human_ship",
+  "person": "human_officer_a",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Polite and slow. Repeats an order in his own words, so that one hears what one has asked for.",
+  "habit": "Keeps one hand flat on the console, even when there is nothing to do.",
+  "room": "Room_Bridge",
+  "day": [
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Bridge",
+    "about": "He sits at the helm, with one hand flat on the console.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "about": "He is asleep."
+   }
+  ]
+ }
+}

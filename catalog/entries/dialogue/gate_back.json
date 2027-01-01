@@ -1,0 +1,150 @@
+{
+ "id": "gate_back",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Back from the gate",
+ "short": "Somebody comes home.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Transporter",
+  "with": [
+   "crew_chief_engineer",
+   "crew_coil_technician",
+   "crew_young_engineer"
+  ],
+  "again": false,
+  "first": "nobody_to_call",
+  "begins": [
+   {
+    "when": {
+     "fact": "gate_sent",
+     "is": "sarkis"
+    },
+    "next": "two_days"
+   },
+   {
+    "when": {
+     "fact": "gate_sent",
+     "is": "young"
+    },
+    "next": "three_of_them"
+   }
+  ],
+  "nodes": {
+   "nobody_to_call": {
+    "who": "crew_chief_engineer",
+    "line": "Six hours. And I stood there and thought: whom do I call, if I can't do it any more? There was nobody. She's had nobody to call for eleven years.",
+    "intent": "She has thought of her own nights there.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "appear": "crew_chief_engineer",
+      "at": "human_ship"
+     }
+    ],
+    "next": "i_sleep"
+   },
+   "i_sleep": {
+    "who": "crew_chief_engineer",
+    "line": "Is the coil running? No. Don't tell me. Ilse has it. I'm going to bed.",
+    "intent": "She stands there for a moment longer, and then really goes.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "I'm going",
+      "mark": "i_m_going",
+      "look": "player"
+     }
+    ]
+   },
+   "two_days": {
+    "who": "crew_coil_technician",
+    "line": "Two days late. I know. There was no ship, there was a form. What did you tell Nare?",
+    "intent": "He asks it before he has stepped off the platform.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "appear": "crew_coil_technician",
+      "at": "human_ship"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“That you're coming.”",
+      "next": "a_door"
+     },
+     {
+      "text": "“Nothing. I couldn't.”",
+      "next": "a_door"
+     }
+    ]
+   },
+   "a_door": {
+    "who": "crew_coil_technician",
+    "line": "Hm. It doesn't sing, that wall. Somebody leans on it from outside, and one hears that they're people. Like at a door. And I held it shut. Where is she?",
+    "intent": "He has told nobody, and won't tell it twice.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     },
+     {
+      "on": "Where",
+      "mark": "where",
+      "look": "player"
+     }
+    ]
+   },
+   "three_of_them": {
+    "who": "crew_young_engineer",
+    "line": "I said I'd stay a bit. There are three now who can hear it, I showed them. With the hand on the wall! Two of them are younger than me.",
+    "intent": "They talk as they did before, only slower.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "appear": "crew_young_engineer",
+      "at": "human_ship"
+     }
+    ],
+    "next": "with_lamps"
+   },
+   "with_lamps": {
+    "who": "crew_young_engineer",
+    "line": "Afterward they came with lamps, the others, and carried their people away. We switched on ours, so they could see better. The Registrar signed for it. Can I go to my old bunk?",
+    "intent": "They haven't asked anybody for anything in two weeks.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -281,3 +281,54 @@ def fruit(k, q, seed):
     C = mix(C, nxt, .5 * step(.75, .1, vn + .2 * big) * (i < 3))      # it ripens from below
     C = mix(C, np.float32(k["stalk_color"]) * .9, .45 * step(.80, 1., vn + .05 * big) * (i < 3))
     return less(C), np.ones((b.H, b.W), np.float32), less(.00003 * small), less(.24 + .05 * small), np.ones((b.H, b.W), np.float32), dict(k, size=.08, wide=.8)
+
+
+def blossom(k, q, seed):
+    """A flower of a fruit tree in a cell of leaf.py (512 x 1024): its stalk below, its face above. age: 0 half open, 1 about to fall."""
+    w, h, s = 512, 1024, 2
+    y, x = np.mgrid[0:h * s, 0:w * s].astype(np.float32)
+    un, vn = (x + .5) / (w * s), 1 - (y + .5) / (h * s)
+    X, Y = (un - .5) / 2 / .212, (vn - .74) / .212                    # the flower has radius 1
+    b, rng = k["bloom"], np.random.default_rng(seed)
+    big, small, grain = fbm(un, vn, 3, 6, 4, seed), fbm(un, vn, 14, 28, 4, seed + 1), fbm(un, vn, 90, 180, 2, seed + 2)
+    X, Y = X + .03 * fbm(un, vn, 4, 8, 3, seed + 3), Y + .03 * fbm(un, vn, 4, 8, 3, seed + 4)
+    C = np.broadcast_to(np.float32(b["color"]), (*X.shape, 3)).copy()
+    A, H = np.full(X.shape, -1.), np.zeros_like(X)
+    shade = np.ones_like(X)
+    size = np.interp(q["age"], [0, .25, 1], [.60, .92, 1])
+    for i in rng.permutation(5):                                       # five petals, each over a part of the next
+        t = np.radians(90 + 72 * i + 5 * rng.normal())
+        px, py = X * np.cos(t) + Y * np.sin(t), -X * np.sin(t) + Y * np.cos(t)
+        L, W = size * rng.uniform(.93, 1.0), .46 * size * rng.uniform(.93, 1.08) * np.interp(q["age"], [0, .25], [1.1, 1])
+        r = np.clip(px / L, 0, 1)
+        c = py / W
+        half = np.sin(np.pi * np.clip(r, 0, 1) ** .86) ** .62 * (1 - .05 * r)
+        notch = .085 * np.exp(-(c / .16) ** 2)                         # a notch at the end of each
+        d = np.minimum((half - np.abs(c)) * W, (1 - notch - r) * L) * (px > 0) - (px <= 0)
+        on = d > 0
+        near = np.clip((d + .09) / .09, 0, 1) * ~on
+        shade = np.where(on, 1, shade * (1 - .22 * near ** 2))
+        vein = np.abs(np.sin(np.pi * (c * 3.2 * (.55 + .6 * r) + .25 * small)))
+        vein = step(.28, 0, vein) * step(.12, .4, r)
+        tone = (1 + .10 * big + .07 * small + .05 * grain + .07 * rng.normal() - .08 * vein)[..., None]
+        p = (np.float32(b["color"]) * (1 - step(.55, 1.05, r) * .55)[..., None] + np.float32(b["edge"]) * (step(.55, 1.05, r) * .55)[..., None]) * tone
+        p = mix(p, b["heart"], step(.42, .10, r) * (.55 + .45 * q["age"]))
+        p = mix(p, b["edge"], .35 * vein)
+        C, A = np.where(on[..., None], p, C), np.maximum(A, d)
+        H = np.where(on, .0012 * (1 - c * c) * np.sin(np.pi * np.clip(r, .05, .95)) + .00010 * small - .00012 * vein + .0002 * i, H)
+    stars = 0 * X
+    for i in range(26):                                                # its threads, each with a grain of pollen at its end
+        t, far = rng.uniform(0, 6.283), rng.uniform(.16, .36) * (.75 if q["age"] < .2 else 1)
+        ex, ey = far * np.cos(t), far * np.sin(t)
+        g = np.clip((X * ex + Y * ey) / far ** 2, 0, 1)
+        C = mix(C, b["thread"], .85 * step(.016, .008, np.hypot(X - g * ex, Y - g * ey)))
+        dot = step(.034, .024, np.hypot(X - ex, Y - ey))
+        C, stars = mix(C, b["pollen"][q["age"] > .6], dot), np.maximum(stars, dot)
+    C = mix(C, (.19, .24, .06), step(.07, .04, np.hypot(X, Y)))
+    line = .0044 - np.abs(un - .5 + .010 * np.sin(vn * 9 + seed)) / 2 * (1 - .5 * step(.48, .56, vn))
+    line = np.where((vn > .012) & (vn < .74), line, -1)
+    stalk = (line > 0) & (A <= 0)
+    C = np.where(stalk[..., None], np.float32(b["stalk"]) * (1 + .2 * small)[..., None], C)
+    sd = np.maximum(A * .212, line)
+    small_ = lambda z: z.reshape(h, s, w, s, *z.shape[2:]).mean((1, 3))     # noqa: E731
+    return small_(C * shade[..., None]).astype(np.float32), small_(np.clip(sd * h * s / 2.4 + .5, 0, 1)), small_(H + .0005 * stars), small_(.55 + .06 * small), small_(.5 + .5 * shade)

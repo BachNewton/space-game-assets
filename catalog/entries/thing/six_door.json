@@ -1,0 +1,73 @@
+{
+ "id": "six_door",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A cabin door",
+ "short": "Somebody has written on it.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "A stroke for each day. What delayed the player's ship stands beside the stroke that it made."
+ ],
+ "values": {
+  "place": "human_ice_station",
+  "room": "Room_Ice_Common",
+  "looks": [
+   {
+    "when": {
+     "all": [
+      {
+       "fact": "departure_delayed",
+       "is": true
+      },
+      {
+       "fact": "first_night_drive",
+       "is": "day"
+      }
+     ]
+    },
+    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten. Beside the last two there are words: harbor, one day. Drive, one day.",
+    "reads": "Harbor, one day. Drive, one day"
+   },
+   {
+    "when": {
+     "fact": "departure_delayed",
+     "is": true
+    },
+    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten. Beside the last one there are words: harbor, one day.",
+    "reads": "Harbor, one day"
+   },
+   {
+    "when": {
+     "fact": "first_night_drive",
+     "is": "day"
+    },
+    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten. Beside the last one there are words: drive, one day.",
+    "reads": "Drive, one day"
+   },
+   {
+    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten.",
+    "reads": "Ten days"
+   }
+  ],
+  "uses": [
+   {
+    "id": "look_in",
+    "text": "Open it, and look in.",
+    "needs": {
+     "fact": "six_wake",
+     "is": "open"
+    },
+    "once": true,
+    "shows": "A young man lies on his side under two blankets. Somebody has shaved him. His boots stand beside the bunk, with the laces tied.",
+    "does": [
+     {
+      "set": "six_door_seen",
+      "to": true
+     }
+    ],
+    "note": "Tomek Reyes said yes to ten days of sleep. There are far more strokes on his door."
+   }
+  ]
+ }
+}

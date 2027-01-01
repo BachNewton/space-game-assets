@@ -1,0 +1,80 @@
+{
+ "id": "ice_station_doctor",
+ "kind": "character",
+ "culture": "human",
+ "name": "Dr. Emeka Obi",
+ "short": "The doctor of {human_ice_station}.",
+ "long": "He kept a healthy man asleep, and wants it to be written down under his own name.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "His own model is missing."
+ ],
+ "values": {
+  "species": "human",
+  "place": "human_ship",
+  "person": "human_officer_a",
+  "stand_in": true,
+  "trust": 50,
+  "role": "Doctor",
+  "room": "Room_Medical",
+  "speaks": "Exact and quiet. Says I where the others say we, and never calls it necessary.",
+  "habit": "Counts somebody's breath while he listens to them, and looks away when he notices it.",
+  "day": [
+   {
+    "when": {
+     "not": {
+      "any": [
+       {
+        "fact": "six_station",
+        "is": "eight"
+       },
+       {
+        "fact": "six_station",
+        "is": "year"
+       },
+       {
+        "fact": "six_station",
+        "is": "unknown"
+       },
+       {
+        "fact": "six_station",
+        "is": "closed"
+       }
+      ]
+     }
+    },
+    "about": "Still at {human_ice_station}."
+   },
+   {
+    "when": {
+     "fact": "six_told",
+     "is": "open"
+    },
+    "room": "Room_Medical",
+    "about": "He sits beside Tomek's bed and counts his breath.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Medical",
+    "about": "He folds bandages that are folded already.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "about": "He is awake, in his cabin."
+   }
+  ]
+ }
+}

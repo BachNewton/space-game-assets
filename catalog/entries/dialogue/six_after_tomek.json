@@ -1,0 +1,207 @@
+{
+ "id": "six_after_tomek",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "At the great window",
+ "short": "Tomek Reyes doesn't want to lie down.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_02",
+  "with": [
+   "ice_station_sleeper"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "ice_station_sleeper"
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 2
+    }
+   ]
+  },
+  "because": "The player went across to the six and decided how they left {human_ice_station}. They live aboard until the next harbor.",
+  "again": false,
+  "first": "said_yes",
+  "begins": [
+   {
+    "when": {
+     "fact": "six_told",
+     "is": "later"
+    },
+    "next": "he_came"
+   },
+   {
+    "when": {
+     "fact": "six_told",
+     "is": "ten"
+    },
+    "next": "my_nails"
+   }
+  ],
+  "nodes": {
+   "said_yes": {
+    "who": "ice_station_sleeper",
+    "line": "I'd have said yes, you know. If he'd woken me and asked. Eighty more days? Sure. That's what makes me so angry! He can't know that. Would you have woken me?",
+    "intent": "He has told it to the window already.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "That's",
+      "mark": "that_s",
+      "voice": "firm"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes.”",
+      "next": "then_air"
+     },
+     {
+      "text": "“No.”",
+      "next": "at_least"
+     },
+     {
+      "text": "“I don't know.”",
+      "next": "same_"
+     }
+    ]
+   },
+   "then_air": {
+    "who": "ice_station_sleeper",
+    "line": "Then you'd have used up four hours of air for a question. Emeka says four. I like that. I don't know if Pilar would've liked it.",
+    "intent": "He thinks it through to its end.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "at_least": {
+    "who": "ice_station_sleeper",
+    "line": "No. Okay. You're the first one who says no. They all say sorry. What am I supposed to do with sorry? I've got five of them.",
+    "intent": "It is a relief to him.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "What",
+      "mark": "what",
+      "look": "away"
+     }
+    ]
+   },
+   "same_": {
+    "who": "ice_station_sleeper",
+    "line": "Me neither. I asked Signe. She said, we voted. I said, I know. And then we looked at the ice for a bit. Can you sleep, on this ship?",
+    "intent": "He hasn't lain down since.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "Can",
+      "mark": "can",
+      "look": "player"
+     }
+    ]
+   },
+   "my_nails": {
+    "who": "ice_station_sleeper",
+    "line": "Ten days. My nails are too long for ten days. And everybody gives me their dessert. How long was it really?",
+    "intent": "He has asked nobody else.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "How",
+      "mark": "how",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Longer. I'm sorry.”",
+      "does": [
+       {
+        "set": "six_told",
+        "to": "later"
+       }
+      ],
+      "next": "you_knew",
+      "note": "Told Tomek in the end that it was longer than ten days."
+     },
+     {
+      "text": "“Ten.”",
+      "next": "you_too"
+     }
+    ]
+   },
+   "you_knew": {
+    "who": "ice_station_sleeper",
+    "line": "So you knew. Standing there. And I was so proud of it! How did you... no. Tell me one thing. Did they all know?",
+    "intent": "He goes through the faces at the table once more.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     },
+     {
+      "on": "Did",
+      "mark": "did",
+      "look": "player"
+     }
+    ]
+   },
+   "you_too": {
+    "who": "ice_station_sleeper",
+    "line": "Okay. Ten. You, too.",
+    "intent": "He turns back to the window.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "he_came": {
+    "who": "ice_station_sleeper",
+    "line": "Emeka's told me. He stood there for a quarter of an hour first. You'd said ten. Was that because of Pilar? She's crying into the soup, and it's a good soup, and I don't know who I'm supposed to be angry with.",
+    "intent": "He is trying it out on each of them.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "She's",
+      "mark": "she_s",
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

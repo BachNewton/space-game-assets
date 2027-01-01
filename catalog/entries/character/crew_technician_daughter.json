@@ -22,6 +22,30 @@
   "day": [
    {
     "watch": [
+     "evening"
+    ],
+    "when": {
+     "all": [
+      {
+       "fact": "gate_sent",
+       "is": "sarkis"
+      },
+      {
+       "quest": "nine_days",
+       "is": "open"
+      }
+     ]
+    },
+    "room": "Hallway_01",
+    "about": "She sits in her usual place, across from a piece of wall where nobody sits. Anton has brought his small chair.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "watch": [
      "day",
      "evening"
     ],
@@ -36,6 +60,18 @@
       "look": "player"
      }
     ]
+   },
+   {
+    "watch": [
+     "day"
+    ],
+    "when": {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 10
+    },
+    "room": "Hallway_01",
+    "about": "She comes from school with two others. All three have one hand along the wall."
    },
    {
     "watch": [

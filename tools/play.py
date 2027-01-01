@@ -14,11 +14,12 @@ import textwrap
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-STORY = ("quest", "dialogue", "scene", "character", "fact", "thing")
+STORY = ("quest", "dialogue", "scene", "character", "fact", "thing", "battle")
 START = {"room": "Room_Transporter", "hour": 16}                       # a new game: in the transporter room, at the beginning of the evening watch
 WATCH = ("night", "day", "evening")
 CALLED = {"Hallway_01": "the main street, where people live", "Hallway_02": "the long walk to the engine room", "Hallway_03": "the hall in front of the engine room", "Room_Officer_Quarters": "your quarters", "Room_Engine": "the engine room",
-          "Room_Medical": "the medical bay", "Room_Transporter": "the transporter room", "Room_Bridge": "the bridge", "Room_Crew_Quarters": "the crew's quarters", "Room_Science_Lab": "the science lab", "Room_Cargo": "the hangar", "Room_Shelter": "the shelter", "Room_Shelter_Lock": "the airlock of the shelter"}
+          "Room_Medical": "the medical bay", "Room_Transporter": "the transporter room", "Room_Bridge": "the bridge", "Room_Crew_Quarters": "the crew's quarters", "Room_Science_Lab": "the science lab", "Room_Cargo": "the hangar", "Room_Cargo_02": "the starboard hangar", "Room_Shelter": "the shelter", "Room_Shelter_Lock": "the airlock of the shelter",
+          "Room_Ice_Lock": "the airlock of the ice station", "Room_Ice_Common": "the common room of the ice station"}
 
 
 def load(raw):
@@ -36,7 +37,7 @@ def load(raw):
         for i, e in es.items():
             if e["kind"] in STORY:
                 es[i] = json.loads(fill(json.dumps(e, ensure_ascii=False), es))
-                if e["kind"] in ("dialogue", "scene", "quest", "character"):
+                if e["kind"] in ("dialogue", "scene", "quest", "character", "battle"):
                     performance.ready(es[i])
     return es
 
@@ -59,7 +60,7 @@ class Game:
         self.es, self.say, self.ask, self.log = es, say, ask, set()
         self.of = {k: {i: e["values"] for i, e in es.items() if e["kind"] == k} for k in STORY}
         self.s = {"room": START["room"], "hour": START["hour"], "facts": {i: v["start"] for i, v in self.of["fact"].items()}, "trust": {i: v["trust"] for i, v in self.of["character"].items()},
-                  "has": [], "quests": {}, "done": [], "talked": [], "used": [], "deeds": {}, "paused": {}, "notes": [], "flying": False, "away": [], "elsewhere": {}, "been": []}
+                  "has": [], "quests": {}, "done": [], "talked": [], "used": [], "deeds": {}, "paused": {}, "notes": [], "flying": False, "away": [], "elsewhere": {}, "been": [], "battle": None, "damage": []}
         self.queue = []
 
     # ------------------------------------------------------------ questions and changes
@@ -83,6 +84,11 @@ class Game:
             return speaks == c["speaks_to"]
         if "watch" in c:
             return self.watch() in c["watch"]
+        if "ordered" in c:
+            return bool(s["battle"]) and c["ordered"] in s["battle"]["ordered"]
+        if "ship" in c:
+            b = s["battle"]
+            return bool(b) and (b["near"] if "near" in c else b["shield"] if "shield" in c else b["hull"]).get(c["ship"] + (" " + c["near"] if "near" in c else ""), "away" if "near" in c else "whole") == c["is"]
         if "talked" in c:
             return c["talked"] in s["talked"]
         if "has" in c:
@@ -116,6 +122,8 @@ class Game:
                 s["has"].append(e["give"])
             elif "take" in e and e["take"] in s["has"]:
                 s["has"].remove(e["take"])
+            elif "damage" in e:
+                s["damage"].append([e["damage"], e["part"]])
             elif "start" in e:
                 self.queue.append(e["start"])
             elif "pass_hours" in e:
@@ -170,9 +178,79 @@ class Game:
             if self.queue:
                 self.begin(self.queue.pop(0))
                 continue
-            if self.quests() or self.starts():
+            if self.fight() or self.quests() or self.starts():
                 continue
             return
+
+    # ------------------------------------------------------------ a battle, in beats: one order is one. A game does it in real time, with its own numbers
+    def fight(self):
+        """Where it turns into talk, and where it ends."""
+        b = self.s["battle"]
+        if not b:
+            return False
+        v = self.of["battle"][b["id"]]
+        for x in v["ends"]:
+            if self.true(x["when"]):
+                self.log.add(("battle", b["id"], x["id"]))
+                self.say("log", x["text"])
+                self.change(x.get("does", []))
+                self.s["battle"] = None
+                return True
+        for t in v.get("turns", []):
+            if t["id"] not in b["turned"] and ("when" not in t or self.true(t["when"])):
+                b["turned"].append(t["id"])
+                self.log.add(("turn", b["id"], t["id"]))
+                self.queue.append(t["start"])
+                return True
+        return False
+
+    def call(self, when, ship=None):
+        b = self.s["battle"]
+        ours = next(s["ship"] for s in self.of["battle"][b["id"]]["ships"] if s["side"] == "ours")
+        for m, c in enumerate(self.of["battle"][b["id"]]["calls"]):
+            if c["when"] == when and ("of" not in c or c["of"] == ship):
+                n = b["called"].get(str(m), 0)
+                b["called"][str(m)] = n + 1
+                self.say("line", (self.es[c["who"]]["name"] + ("" if self.es[c["who"]]["values"]["place"] == ours else " (voice)"), c["lines"][n % len(c["lines"])], c["lines"][n % len(c["lines"])], [], c["who"]))
+                return
+
+    def beat(self, order=None):
+        """What a game would work out from flight and fire, as plainly as it can be done: who stands between is hit, who isn't shielded is pulled in."""
+        b = self.s["battle"]
+        v = self.of["battle"][b["id"]]
+        by = {s["side"]: s for s in v["ships"]}
+        ours, theirs, prey = by["ours"]["ship"], by["theirs"], by["between"]["ship"]
+        if order:
+            b["ordered"].append(order["id"])
+            b["now"] = order["verb"]
+        far, steps = ["inside", "close", "away"], lambda x, rows: rows[min(rows.index(x) + 1, len(rows) - 1)]
+        key = f"{prey} {theirs['ship']}"
+        if self.true(theirs["gives_way"]["when"]):
+            self.call("gives_way", theirs["ship"])
+            self.say("see", theirs["gives_way"]["shows"])
+            b["near"][key] = "away"
+        elif b["now"] in ("stand_between", "tow"):
+            b["beats"] += 1
+            old = b["shield"].get(ours, "whole")
+            if old == "down":
+                b["hull"][ours] = steps(b["hull"].get(ours, "whole"), ["whole", "hurt", "failing"])
+                self.call("hull_hurt", ours)
+            elif b["beats"] % 2 == 0:
+                b["shield"][ours] = steps(old, ["whole", "worn", "down"])
+                self.call("shield_" + b["shield"][ours], ours)
+            else:
+                self.call("hit", ours)
+        elif b["now"] == "aim_at":
+            self.call("fires", ours)
+        elif order and order["verb"] == "break_off":
+            pass
+        else:
+            b["pulled"] += 1
+            if b["pulled"] % 2 == 0:
+                b["near"][key] = far[max(0, far.index(b["near"].get(key, "away")) - 1)]
+                self.call("pulled_closer", prey)
+            else:
+                self.call("quiet")
 
     def quests(self):
         s = self.s
@@ -221,6 +299,9 @@ class Game:
         if e["kind"] == "quest":
             if i not in self.s["quests"]:
                 self.open(i)
+            return
+        if e["kind"] == "battle":
+            self.s["battle"] = {"id": i, "ordered": [], "turned": [], "called": {}, "beats": 0, "pulled": 0, "now": None, "near": {}, "shield": {}, "hull": {}}
             return
         v = e["values"]
         if v.get("room", self.s["room"]) != self.s["room"]:
@@ -324,6 +405,11 @@ class Game:
                              and v.get("room", s["room"]) == s["room"] and self.true(v["starts_when"], p) and not self.true(v["starts_when"]))
                 if can:
                     out.append(("Speak to " + self.es[p]["name"], None, "speak", can[0][1]))
+        if s["battle"]:
+            for o in self.of["battle"][s["battle"]["id"]]["orders"]:
+                if "needs" not in o or self.true(o["needs"]):
+                    out.append((f"Say to {self.es[o['to']]['name']}: “{o['text']}”", o.get("means"), "order", o["id"]))
+            out.append(("Say nothing. They go on", None, "beat", None))
         for i, v in self.of["thing"].items():
             if (v.get("carried") or v["room"] == s["room"]) and ("there_when" not in v or self.true(v["there_when"])):
                 out.append(("Look at: " + self.es[i]["name"], None, "look", i))
@@ -364,6 +450,18 @@ class Game:
             self.talk(x, s["paused"][x], heard=True)
         elif what == "speak":
             self.begin(x)
+        elif what in ("order", "beat"):
+            b = s["battle"]
+            o = next((o for o in self.of["battle"][b["id"]]["orders"] if o["id"] == x), None)
+            self.log.add(("order", f"{b['id']}.{x}"))
+            if o and "objects" in o and o["id"] not in b["ordered"]:
+                self.say("line", (self.es[o["to"]]["name"], o["objects"]["line"], o["objects"]["line"], [], o["to"]))
+            if o and "note" in o and o["id"] not in b["ordered"]:
+                s["notes"].append(o["note"])
+                self.say("note", o["note"])
+            self.beat(o)
+            if o:
+                self.change(o.get("does", []))
         elif what == "look":
             k, look = next((k, a) for k, a in enumerate(self.of["thing"][x]["looks"], 1) if "when" not in a or self.true(a["when"]))
             self.log.add(("look", f"{x}.{k}"))
@@ -499,6 +597,7 @@ def onward(g):
                     words |= {u["text"], "Look at: " + next(g.es[i]["name"] for i, x in g.of["thing"].items() if x is t)}
                     want = t.get("room", here)
         words |= {a["text"] for d in g.of["dialogue"].values() for n in d["nodes"].values() for a in n.get("answers", []) if brings(a)}
+        words |= {f"Say to {g.es[o['to']]['name']}: “{o['text']}”" for b in g.of["battle"].values() for o in b["orders"] if brings(o)}
         want = want or next((d["room"] for x in ("scene", "dialogue") for k, d in g.of[x].items() if "starts_when" in d and "room" in d and k not in g.s["done"] and g.true(d["starts_when"])), None) or next((g.of["dialogue"][d].get("room") for d in g.s["paused"]), None)
     else:
         want = next((g.step(q)["where"]["room"] for q, x in g.s["quests"].items() if "step" in x and "where" in g.step(q)), None)
@@ -592,6 +691,10 @@ def walk_all(es, walks):
         elif e["kind"] == "thing":
             bad += [f"{i}: look {k} was never seen" for k in range(1, len(v["looks"]) + 1) if ("look", f"{i}.{k}") not in seen]
             bad += [f"{i}.{u['id']} was never done" for u in v.get("uses", []) if ("use", f"{i}.{u['id']}") not in seen]
+        elif e["kind"] == "battle":
+            bad += [f"{i}: the order {o['id']} was never given" for o in v["orders"] if ("order", f"{i}.{o['id']}") not in seen]
+            bad += [f"{i}: the turn {t['id']} never came" for t in v.get("turns", []) if ("turn", i, t["id"]) not in seen]
+            bad += [f"{i}: the end {x['id']} was never reached" for x in v["ends"] if ("battle", i, x["id"]) not in seen]
         elif e["kind"] == "quest":
             bad += [f"{i}: the step {x['id']} was never reached" for x in v["steps"] if ("step", i, x["id"]) not in seen]
             bad += [f"{i}: nobody rested at the step {x['id']}" for x in v["steps"] if "back" in x and ("rested", i, x["id"]) not in seen]

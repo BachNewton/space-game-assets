@@ -1,0 +1,253 @@
+{
+ "id": "nine_days",
+ "kind": "quest",
+ "culture": "human",
+ "name": "Nine days",
+ "short": "Somebody isn't on the list.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Nobody in it is wrong. Orrak has done six times what she signed for. Behind the gate live thirty-one thousand people. The Mandate sends its date, so that people can leave in time.",
+  "Whoever goes to the gate is missing aboard for nine days at least, and comes back changed or late.",
+  "The Registrar never lies and hides nothing. He is the best speaker in it."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "encounter",
+  "meets": "gate_call",
+  "if_passed": "passed",
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 5
+    },
+    {
+     "in_room": "Room_Bridge"
+    },
+    {
+     "watch": [
+      "day",
+      "evening"
+     ]
+    },
+    {
+     "not": {
+      "quest": "the_listening_watch",
+      "is": "open"
+     }
+    },
+    {
+     "not": {
+      "quest": "the_six",
+      "is": "open"
+     }
+    }
+   ]
+  },
+  "because": "The ship is under way on the lanes that traders use. The {trader} calls everybody who can hear her, and nobody else is near.",
+  "steps": [
+   {
+    "id": "call",
+    "goal": "The {trader} is calling for help.",
+    "on_start": [
+     {
+      "start": "gate_call"
+     }
+    ],
+    "done_when": {
+     "not": {
+      "fact": "gate_outcome",
+      "is": "open"
+     }
+    },
+    "away": "The {trader} goes on calling. She calls everybody, and not us alone.",
+    "branches": [
+     {
+      "when": {
+       "fact": "gate_outcome",
+       "is": "passed"
+      },
+      "ends": "passed"
+     }
+    ],
+    "next": "between"
+   },
+   {
+    "id": "between",
+    "goal": "The {stelk_ship} has the {trader} in her beams.",
+    "hint": "Roy flies, Haddad has the beams, and the captain talks.",
+    "holds": {
+     "threshold": "gate_call.until_",
+     "way_out": {
+      "fact": "gate_outcome",
+      "is": "left"
+     }
+    },
+    "on_start": [
+     {
+      "start": "the_gate"
+     }
+    ],
+    "done_when": {
+     "any": [
+      {
+       "fact": "gate_outcome",
+       "is": "left"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "sent"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "handed"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "freed"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "taken"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "lost"
+      }
+     ]
+    },
+    "branches": [
+     {
+      "when": {
+       "fact": "gate_outcome",
+       "is": "sent"
+      },
+      "next": "nine"
+     },
+     {
+      "when": {
+       "fact": "gate_outcome",
+       "is": "handed"
+      },
+      "ends": "handed"
+     },
+     {
+      "when": {
+       "fact": "gate_outcome",
+       "is": "freed"
+      },
+      "ends": "freed"
+     },
+     {
+      "when": {
+       "fact": "gate_outcome",
+       "is": "taken"
+      },
+      "ends": "taken"
+     },
+     {
+      "when": {
+       "fact": "gate_outcome",
+       "is": "lost"
+      },
+      "ends": "lost"
+     }
+    ],
+    "ends": "left"
+   },
+   {
+    "id": "nine",
+    "goal": "Nine days.",
+    "done_when": {
+     "any": [
+      {
+       "all": [
+        {
+         "fact": "gate_sent",
+         "is": "chief"
+        },
+        {
+         "did": "hours_with",
+         "to": "gate_registrar",
+         "at_least": 1,
+         "days_since": 8.9
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "fact": "gate_sent",
+         "is": "sarkis"
+        },
+        {
+         "did": "hours_with",
+         "to": "gate_registrar",
+         "at_least": 1,
+         "days_since": 10.9
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "fact": "gate_sent",
+         "is": "young"
+        },
+        {
+         "did": "hours_with",
+         "to": "gate_registrar",
+         "at_least": 1,
+         "days_since": 12.9
+        }
+       ]
+      }
+     ]
+    },
+    "away": "Somebody from our engine room holds the shield of a gate. No news comes from there. The {stelk_ship} sends none while a wall is in use.",
+    "on_done": [
+     {
+      "start": "gate_back"
+     }
+    ],
+    "ends": "sent"
+   }
+  ],
+  "endings": [
+   {
+    "id": "passed",
+    "text": "The {trader} called for help. We passed it on, and flew on."
+   },
+   {
+    "id": "left",
+    "text": "We left. The {trader} went through the gate of the {stelk_ship}."
+   },
+   {
+    "id": "taken",
+    "text": "The {trader} is in the {stelk_ship}. We were beside her the whole time."
+   },
+   {
+    "id": "lost",
+    "text": "The captain took us out. The {trader} stayed behind."
+   },
+   {
+    "id": "handed",
+    "text": "Orrak went back. The {trader} flies on."
+   },
+   {
+    "id": "freed",
+    "text": "The {trader} is free, and Orrak is aboard her. The gate has nobody."
+   },
+   {
+    "id": "sent",
+    "text": "They're back from the gate. It held."
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "human_ice_station",
+ "kind": "station",
+ "culture": "human",
+ "name": "Far Count",
+ "short": "A lamp and a few rooms, where somebody counts the ice.",
+ "long": "Ice drifts across the lanes out here, and somebody has to count it and keep a lamp burning for those who come by. It was built for six people and eight months at a time.",
+ "state": "planned",
+ "values": {
+  "role": "Counts drifting ice and warns ships of it",
+  "build": "light",
+  "split": {
+   "shield": 30,
+   "hull": 70
+  },
+  "people": {
+   "live": 6,
+   "guests": 0
+  },
+  "berths": 1,
+  "bays": 0,
+  "services": [
+   "refuge"
+  ],
+  "open_to": "everyone",
+  "volume_m3": 6000
+ },
+ "model": "ice-station/ice_station.glb",
+ "look": "A drum with a low ring of rooms, rimed with frost on the dark side. One lamp on a mast, far too large for it.",
+ "scan": {
+  "glance": "A small human station, and a very bright lamp.",
+  "scan": "Six people. Five of them hardly move, and the sixth doesn't move at all.",
+  "study": "The air inside is old. Almost all the power goes into the lamp."
+ }
+}

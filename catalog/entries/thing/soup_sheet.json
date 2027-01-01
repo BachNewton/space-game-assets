@@ -1,0 +1,46 @@
+{
+ "id": "soup_sheet",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A sheet on the wall",
+ "short": "It hangs where everybody walks past, and nobody signed it.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "there_when": {
+   "did": "nights_under_way",
+   "to": "human_ship",
+   "at_least": 10
+  },
+  "looks": [
+   {
+    "when": {
+     "fact": "soup_name",
+     "is": true
+    },
+    "shows": "Seven lines, in seven hands. The last one is mine. Under it somebody has written, in pencil: with onions, please.",
+    "reads": "With onions, please"
+   },
+   {
+    "shows": "Soup for whoever comes off the night. Under that stand seven days, and a name behind each but the last.",
+    "reads": "Soup, nights"
+   }
+  ],
+  "uses": [
+   {
+    "id": "write_name",
+    "text": "Write your name behind the last one.",
+    "shows": "The pencil hangs on a string. It has been sharpened with a knife.",
+    "once": true,
+    "does": [
+     {
+      "set": "soup_name",
+      "to": true
+     }
+    ]
+   }
+  ]
+ }
+}

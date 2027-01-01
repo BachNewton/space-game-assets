@@ -30,7 +30,7 @@
   "nodes": {
    "the_coat": {
     "who": "crew_scientist",
-    "line": "I have a coat. It's the cook's, it's two sizes too big. One and a half. I've been standing here for forty minutes. Am I coming along?",
+    "line": "I have a coat. It belongs to the cook, and it is two sizes too big. I have been standing here for forty minutes. I would like to come along.",
     "intent": "He has stood beside the shuttle since the course was set.",
     "performance": [
      {
@@ -137,7 +137,7 @@
    },
    "how_many": {
     "who": "crew_scientist",
-    "line": "Yes. Good. How many steps is it from the ridge? Doesn't anybody know? Then I'll count them.",
+    "line": "Yes. The plans don't say how far it is from the ridge. I would like to know that.",
     "intent": "He is frightened, and has found something to do.",
     "performance": [
      {
@@ -193,7 +193,7 @@
    },
    "the_list": {
     "who": "crew_scientist",
-    "line": "Then take this with you. It's the seconds, all of them, every noon. Lay it beside hers, if she has one. Just lay it beside it.",
+    "line": "Then take this with you. It has every noon on it, to the hundredth of a second. I have made no copy. I always make a copy.",
     "intent": "He gives away the only copy.",
     "performance": [
      {

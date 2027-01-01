@@ -1971,7 +1971,7 @@ def outside(m, lamp, shape, px):
         right = unit(flat[None])[0]
         up = np.cross(n, right)
         wide = min(2 * P.std(0) @ np.abs(right), .5 * np.ptp(shape.reshape(-1, 3) @ right)) + 1e-9
-        out.append(pane(P.mean(0) + n * max(0, ((shape.reshape(-1, 3) - P.mean(0)) @ n).max()) + n * .15 * px, right, up, (wide, area / (4 * wide))))
+        out.append((pane(P.mean(0) + n * max(0, ((shape.reshape(-1, 3) - P.mean(0)) @ n).max()) + n * .15 * px, right, up, (wide, area / (4 * wide))), n))
     return out
 
 
@@ -2142,7 +2142,7 @@ def make(job):
         say(f"LOD{level}: {len(V)} triangles of {int(goal)}, {plugs} close small holes, {mended} came back where a hole was, {R} px, map {filled:.0%} full")
     if job["far"]:
         step("LOD3 shapes")
-        found, across, vis, mask, px = far_shape(m, made.get(key), job["upright"], cutter, say, min(200 if job.get("rock") else 150, int(.8 * info["2"]["triangles"])) if "2" in info else 150, job.get("rock"))
+        found, across, vis, mask, px = far_shape(m, made.get(key), job["upright"], cutter, say, min(200 if job.get("rock") else 138 if shining else 150, int(.8 * info["2"]["triangles"])) if "2" in info else 150, job.get("rock"))
         if found:
             off, name, T, E = found
             G = C = np.full(len(T), -1)

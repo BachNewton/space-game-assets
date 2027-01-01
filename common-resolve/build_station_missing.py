@@ -37,7 +37,7 @@ layers.begin(20, stop=not FAST)
 root = kit.new_root("OpenDoorMissing")
 folder = os.path.join(OUT, "pictures")
 os.makedirs(folder, exist_ok=True)
-files = [os.path.join(folder, f) for f in ("missing_sheet.jpg", "missing_cards_1.jpg", "missing_cards_2.jpg")]
+files = [os.path.join(folder, f) for f in ("missing_sheet.jpg", "missing_cards_1.jpg", "missing_cards_2.jpg", "missing_floor.jpg")]
 if any(not os.path.exists(f) or os.path.getmtime(f) < os.path.getmtime(os.path.join(HERE, "missing_pictures.py")) for f in files):
     subprocess.run(["python", os.path.join(HERE, "missing_pictures.py"), folder], check=True)
 import station_kit as st  # noqa: E402
@@ -47,7 +47,7 @@ from station_kit import B, BZ, D, GREYC, L, P, PLAIN, S, STEEL, WOOD, WOODP, har
 
 LIT = kit.LIT
 WOODF = st.dressed("Wood floor", "wood", (.125, .080, .048), .60)
-CARPET = st.dressed("Blue carpet", "cloth", (.030, .052, .095), .95)
+CARPET = st.worn_floor("Worn carpet", "cloth", files[3], pics.FLOOR[0], .95)
 FELT = st.dressed("Card wall", "cloth", (.018, .030, .058), .95)
 CARDS = []
 for n in (1, 2):
@@ -93,7 +93,7 @@ xat = lambda name, p: (WALLS[name][0].inverted() @ Vector(p)).x        # noqa: E
 # ================================================================ floor and ceiling
 b = bmesh.new()
 xy = lambda ps: [(p.x, p.y) for p in ps]         # noqa: E731
-kit.sheet(b, xy(ROOM), 0, CARPET, step=1.6)
+st.lay_floor(b, xy(ROOM), CARPET, pics.FLOOR[1])
 kit.sheet(b, xy(BAY), 0, WOODF, step=1.6)
 F0 = looking((BAY[0] + BAY[4]) / 2, at(37.6, -1))
 box(b, F0 @ T3(0, 0, -.002), ((BAY[0] - BAY[4]).length, .07, .012), BZ)
@@ -150,7 +150,7 @@ CARD_W, CARD_H, PITCH_X, PITCH_Z, FOOT, ROWS = .150, .0656, .157, .0745, .66, 25
 stock, first = pics.order(), {}
 for i, (p, _) in enumerate(stock):
     first.setdefault(p, i)
-OPEN = {"selvane": .90, "joined": .985, "kesh": .30, "idrin": .72, "likewise": .62, "tender": .66, "human": .04, "stelk": .0}       # how much of a bay is empty. The Stelk file is complete, line by line
+OPEN = {"kesh": .30, "idrin": .72, "likewise": .62, "tender": .66, "human": .04, "stelk": .0}       # how much of a bay is empty. The Stelk file is complete, line by line
 PER = pics.COLS * pics.LINES
 
 
@@ -166,6 +166,37 @@ def card(bm, m, i):
         f.material_index, f[bm.faces.layers.int["drawn"]] = CARDS[n], 1
         for lo, (u, v) in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1)) if k == 0 else ((.5, .9),) * 4):
             lo[bm.loops.layers.uv.verify()].uv = (c + .01 + .98 * u) * pics.CARD[0] / pics.SIZE, 1 - (r + 1 - .01 - .98 * v) * pics.CARD[1] / pics.SIZE
+
+
+FREE = {}
+
+
+def blank(people, M):
+    """A card that a game writes a name on. Its origin is the middle of its foot, Y up and Z out of the wall, so it fits into every other open place."""
+    def make(b):
+        lay, drawn = b.loops.layers.uv.verify(), b.faces.layers.int.new("drawn")
+        vs = [b.verts.new((x * CARD_W / 2, y, z)) for z in (.0012, 0) for x, y in ((-1, 0), (1, 0), (1, CARD_H), (-1, CARD_H))]
+        for k, q in enumerate(((0, 1, 2, 3), (4, 5, 1, 0), (5, 6, 2, 1), (6, 7, 3, 2), (7, 4, 0, 3))):
+            f = b.faces.new([vs[j] for j in q])
+            f.material_index, f[drawn] = st.PAPER, 1
+            for lo, uv in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1)) if k == 0 else ((.5, .9),) * 4):
+                lo[lay].uv = kit.picture_uv("CASE", *uv)
+    FREE[people] = FREE.get(people, 0) + 1
+    ob = kit.place(f"Card_{people.title()}_{FREE[people]:02d}", kit.again("Card_Blank", make), M @ Matrix.Rotation(math.radians(-4), 4, "X"))
+    ob["width_m"], ob["height_m"], ob["shows"] = CARD_W, CARD_H, "a name"
+
+
+def open_places(people, rows, n):
+    """Where the cards of a story go: where one reads them standing, but at the end of a list that is short or complete."""
+    if people == "found":
+        return {(14, 4), (14, 11), (12, 19), (16, 8), (13, 24), (15, 15), (11, 7), (16, 21)}
+    if people == "stelk":
+        return {(rows - 1, n - 2), (rows - 1, n - 1)}
+    if people in ("joined", "selvane"):
+        return {(11, 4), (12, 9)}
+    if people == "kesh":
+        return {(11, 5), (13, 9)}
+    return {(rng.randint(9, 12), rng.randint(2, n // 2 - 1)), (rng.randint(13, 15), rng.randint(n // 2, n - 3))}
 
 
 def bay(name, people, F, w, rows=ROWS, head=True):
@@ -194,10 +225,18 @@ def bay(name, people, F, w, rows=ROWS, head=True):
     b.loops.layers.uv.verify()
     b.faces.layers.int.new("drawn")
     held, count, gap, k = 0, pics.COUNT.get(people, 200), OPEN.get(people, .10), 0
+    mine = open_places(people, rows, n)
     for j in range(rows):
         for i in range(n):
+            if (j, i) in mine:
+                blank(people, F @ facing(((i - (n - 1) / 2) * PITCH_X, -.0315, top - (j + 1) * PITCH_Z), -Y))
+                k += people == "stelk"
+                continue
             if people == "kesh":                 # they stand by twelves, and the place of somebody who is gone stays open
                 empty_ = i % 13 == 12 or j % 2 == 1 and rng.random() < .5 or rng.random() < .22
+            elif people in ("joined", "selvane"):      # only a few, where one reads them standing
+                t = (j - 9) * n + i
+                empty_ = not 0 <= t < (5 if people == "joined" else 31) or people == "selvane" and rng.random() < .1
             elif gap > .5:                       # a short list, from the top
                 empty_ = j * n + i > rows * n * (1 - gap) or rng.random() < .06
             else:
@@ -231,12 +270,7 @@ found = bay("Bay_Found", "found", WALLS["Found"][0], 2 * h_["Found"] - .60, head
 print("CARDS", total, "missing,", found, "found,", len(places), "bays", [round(w, 2) for _, w in places])
 b = bmesh.new()
 sign(b, WALLS["Found"][0] @ facing((0, -.0005, 2.87), -Y), "Found", 1.85, BZ)
-M = facing((17.9, MID.y + .6, 3.50), (-1, -.05, 0))        # over the table, across the way in
-sign(b, M, "LOOKING", 4.2, BZ)
-sign(b, M @ T3(0, 0, -.045) @ Matrix.Rotation(math.pi, 4, "Y"), "LOOKING", 4.2, BZ)
-rounded(b, M @ T3(0, 0, -.022), (4.25, .73, .030), WOOD, .008, 2)
-for s in (-1, 1):
-    sweep(b, [M @ Vector((s * 1.8, .30, -.01)), M @ Vector((s * 1.8, H - 3.50, -.01))], .012, BZ, 10)
+sign(b, WALLS["Port_2"][0] @ facing((0, -.0005, 3.62), -Y), "LOOKING", 2.8, BZ)        # across from the door, over the cards
 sign(b, WALLS["West"][0] @ facing((x_, 0, 2.66), -Y), "Arrivals", 1.7)
 finish(b, "Signs")
 
@@ -272,14 +306,14 @@ hard("Table", T @ T3(0, 0, .375), (4.1, 1.45, .75))
 for s in (-1, 1):
     for x in (-1.35, -.45, .45, 1.35):
         st.settle(T @ T3(x, s * 1.12) @ RZ(0 if s > 0 else 180), 1, kit.CLOTH)
-b = bmesh.new()                                  # a ring of light over it, low enough to gather people
+b = bmesh.new()                                  # a ring of light over it
 for r in (1.75,):
     C = T @ T3(0, 0, 0)
-    revolve(b, [(r - .13, 2.90), (r + .13, 2.90), (r + .16, 2.94), (r + .12, 3.04), (r - .12, 3.04), (r - .16, 2.94)], [D, S, WOOD, WOOD, WOOD, S], C, 72, exact=True)
-    revolve(b, [(r - .08, 2.885), (r + .08, 2.885), (r + .08, 2.902), (r - .08, 2.902)], LIT, C, 72, exact=True)
+    revolve(b, [(r - .13, 3.34), (r + .13, 3.34), (r + .16, 3.38), (r + .12, 3.48), (r - .12, 3.48), (r - .16, 3.38)], [D, S, WOOD, WOOD, WOOD, S], C, 72, exact=True)
+    revolve(b, [(r - .08, 3.325), (r + .08, 3.325), (r + .08, 3.342), (r - .08, 3.342)], LIT, C, 72, exact=True)
     for k in range(3):
         a = math.tau * k / 3
-        sweep(b, [C @ Vector((r * math.cos(a), r * math.sin(a), 3.03)), C @ Vector((r * math.cos(a), r * math.sin(a), H))], .010, S, 8)
+        sweep(b, [C @ Vector((r * math.cos(a), r * math.sin(a), 3.47)), C @ Vector((r * math.cos(a), r * math.sin(a), H))], .010, S, 8)
 finish(b, "Table_Light")
 
 # ================================================================ where one asks: a round table, and a chair beside the officer's, not across from it
@@ -326,7 +360,7 @@ finish(b, "Window_Lights")
 E_ = V[6] + Vector((1.55, 2.35, 0))
 st.settle(Matrix.Translation((12.3 + .55, -26.35, 0)) @ RZ(90), 2, kit.CLOTH)
 F = WALLS["Corner"][0]
-st.settle(F @ T3(xat("Corner", V[6]) * .30, -.52), 2, kit.CLOTH)
+st.settle(F @ T3(xat("Corner", V[6]) * .02, -.52), 2, kit.CLOTH)
 plant("aspidistra_a", V[6] + Vector((.60, .95, 0)), (.6, 1, 0), "pot_large")
 b = bmesh.new()
 c = V[6] + Vector((1.9, 2.5, 0))
@@ -334,6 +368,47 @@ revolve(b, [(.24, 2.50), (.26, 2.52), (.17, 2.80), (.05, 2.86), (0, 2.86)], [S, 
 revolve(b, [(0, 2.535), (.19, 2.535), (.19, 2.55), (0, 2.55)], LIT, Matrix.Translation(c), 40, closed=False, exact=True)
 sweep(b, [c + Z * 2.85, c + Z * H], .008, S, 8)
 finish(b, "Corner_Light")
+
+# ================================================================ what people left on the shelves, at one bay in three. Nobody says why
+SHELF = .5935
+spot = {p: F @ T3(0, 0, SHELF) for p, (F, _) in zip(pics.PEOPLES, places)}
+side = lambda p, x, y=-.235: (spot[p] @ Vector((x, y, 0)))         # noqa: E731
+toward = lambda p: -(spot[p].to_3x3() @ Y)       # noqa: E731
+for x, state in ((-.62, "thirsty"), (-.47, "dead"), (.55, "fresh")):        # cut flowers, brought on different days
+    plant("daisy_cut", side("human", x), toward("human"), "glass_daisy", state)
+plant("aspidistra_small", side("amarit", -.55), toward("amarit"), "pot_small", "fresh")       # one that is kept alive, and a pot that is never put away
+o = empty("Prop_pot_small_50_empty", side("amarit", -.28), toward("amarit"))
+o["file"], o["shape"] = "plants/pots/pots.glb", "pot_small"
+for x, k in ((.34, "stone_d"), (.50, "stone_e")):
+    o = empty(f"Prop_{k}_01", side("brannoc", x) + Z * .008, toward("brannoc"))
+    o["file"], o["shape"] = "plants/stones/stones.glb", k
+o = empty("Prop_driftwood_c_01", side("selvane", .30) + Z * .14, toward("selvane"))
+o["file"], o["shape"] = "plants/driftwood/driftwood.glb", "driftwood_c"
+b = bmesh.new()                                  # a ration tin, pushed behind the post where nobody looks, with something green in it
+F, w = places[pics.PEOPLES.index("stelk")]
+m = F @ T3(w / 2 - .092, -.080, SHELF)
+loft(b, [[m @ Vector((x, y, z)) for x, y in kit.flat_ring(.105, .070, .016, g)] for g, z in ((-.002, 0), (0, .002), (0, .046), (.0015, .047), (.0015, .050), (-.0015, .050), (-.0015, .012))], STEEL, cap=False)
+kit.field(b, flat_at(m), kit.flat_ring(.105, .070, .016, -.0015), st.EARTH, .036, (), .5)
+finish(b, "Ration_Tin")
+plant("basil_seedling", m.translation + Z * .036, toward("stelk"), None, "fresh")
+
+# on the tables: work that goes on, whoever is on watch
+b = bmesh.new()
+top = T @ T3(0, 0, .751)
+for x, y, a, n in ((-1.35, .42, 8, 3), (-.55, -.40, -12, 1), (.52, .36, 176, 5), (1.25, -.34, 170, 2), (-1.55, -.28, 30, 1)):
+    st.files(b, top @ T3(x, y) @ RZ(a), n, n * 3 + 1)
+for x, y, a in ((-.95, .50, 20), (.10, -.52, 200), (1.62, .12, 100)):
+    st.cup(b, top @ T3(x, y) @ RZ(a), (P, B, st.RUSTP)[round(a) % 3], 1.0, D)
+st.files(b, R @ Matrix.Translation(-d * .28 + e * .36 + Z * .751) @ RZ(40), 2, 5)
+st.cup(b, R @ Matrix.Translation(e * -.44 + Z * .751) @ RZ(70), P, 1.0, D)
+sweep(b, kit.smooth([Q - d * .05 + Z * .745, Q - d * .07 + Z * .60, Q - d * .065 + Z * .12, Q - d * .20 + Z * .012, Q - d * .34 + Z * .006], 5), .005, D, 8)       # the cable of its glass, down the foot into the floor
+rounded(b, Matrix.Translation(Q - d * .36) @ T3(0, 0, .006), (.10, .10, .014), S, .004, 1)
+F = looking(at(37.6, 32.75), at(37.6, -1))
+st.cup(b, F @ T3(.12, .05, .481) @ RZ(60), st.OCHREP, 1.0, D)
+st.cup(b, F @ T3(-.10, -.08, .481) @ RZ(200), P, 1.0)
+finish(b, "Table_Things")
+st.bag("duffel", looking(at(44.0, 32.6), at(44.0, -1)) @ RZ(80))
+st.bag("case", looking(at(31.0, 32.5), at(31.0, -1)) @ RZ(15))
 
 b = bmesh.new()
 for wall, x, z in (("West", x_ + 1.18, 2.98), ("Port_1", h_["Port_1"] - .12, 3.55), ("Corner", -.4, 2.95), ("Back", 0, 3.60)):
@@ -352,14 +427,14 @@ lamps = room_lamps.Lamps(root)
 WHITE, battery = (1, .94, .86), dict(color=(.70, .84, 1), normal="off", alert="off", power_loss="on")
 downward = lambda ps: [q for q in (p.side((0, 0, -1)) for p in ps) if q.area > .004]     # noqa: E731
 for p in downward(room_lamps.glowing("Card_Lights", "Cabin light")):
-    lamps.add("Cards", p, 85, color=WHITE, toward=-Z, sizes=(.3, 2.4), cone=150, alert="dim")
+    lamps.add("Cards", p, 27, color=WHITE, toward=-Z, sizes=(.3, 2.4), cone=150, alert="dim")
 for p in downward(room_lamps.glowing("Ceiling_Lights", "Cabin light")):
-    lamps.add("Hall", p, 150, color=WHITE, toward=-Z, sizes=(.4, 2.0), cone=150, alert="dim")
-lamps.add("Table", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Table_Light", "Cabin light"))), 1, (MID.x + .6, MID.y + .2)), 300, color=WHITE, toward=-Z, sizes=(2.4, 2.4), cone=140, power_loss="dim")
+    lamps.add("Hall", p, 135, color=WHITE, toward=-Z, sizes=(.4, 2.0), cone=150, alert="dim")
+lamps.add("Table", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Table_Light", "Cabin light"))), 1, (MID.x + .6, MID.y + .2)), 200, color=(1, .84, .66), toward=-Z, sizes=(2.4, 2.4), cone=140, power_loss="dim")
 for p in downward(room_lamps.glowing("Window_Lights", "Cabin light")):
-    lamps.add("Window", p, 75, color=WHITE, toward=-Z, sizes=(.3, 1.6), cone=130)
+    lamps.add("Window", p, 32, color=(1, .84, .66), toward=-Z, sizes=(.3, 1.6), cone=130)
 for p in downward(room_lamps.glowing("Corner_Light", "Cabin light")):
-    lamps.add("Corner", p, 45, color=WHITE, toward=-Z, sizes=(.4, .4), cone=130)
+    lamps.add("Corner", p, 36, color=(1, .84, .66), toward=-Z, sizes=(.4, .4), cone=130)
 for p in room_lamps.glowing("Battery_Lights", "Emergency light"):
     lamps.add("Emergency", p, 30, toward=lambda q: (MID.x - q.middle[0], MID.y - q.middle[1], -1), **battery)
 kit.seats()

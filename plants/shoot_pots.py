@@ -50,7 +50,7 @@ cam = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
 bpy.context.collection.objects.link(cam)
 S.camera, cam.data.clip_start = cam, .01
 MADE = {}
-STILL = dict(stones=("stone_", "pebbles"), driftwood=("driftwood_",), pots=("bowl_",))      # what does not grow, by the folder of its file
+STILL = dict(stones=("stone_", "pebbles"), driftwood=("driftwood_",), pots=("bowl_", "pot_", "vase_", "glass_"))      # what does not grow, by the folder of its file
 
 
 def load(path):
@@ -133,8 +133,8 @@ if A[0] == "table":
         node, where = a.split("=")
         x, y, *turn = where.split(",")
         x, y, pot = float(x), float(y), turn[1] if len(turn) > 1 else ""
-        if pot and pot != "bed":
-            if "pots" not in MADE:
+        if pot and pot not in ("bed", "bare"):
+            if "soil" not in MADE:
                 new, mats = load(os.path.join(HERE, "pots", "pots.glb"))
                 for m in mats:
                     if m.name.startswith("Clear glass"):

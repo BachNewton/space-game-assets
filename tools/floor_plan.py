@@ -2,6 +2,7 @@
 
     python tools/floor_plan.py <ship folder>            check and draw floor-plans/<ship folder>.png
     python tools/floor_plan.py <station>                the same for a station, such as open_door. Add --model <file.glb> to try another hull
+    python tools/floor_plan.py <ship folder> --plan <new.json> --model <new.glb>     a layout that isn't in floor-plans/ yet, with its hull. Draws beside the plan
     python tools/floor_plan.py <ship folder> --rooms    list where finished rooms, doors, airlocks and bays already are
 
 Blender measures against the hull (through run_blender.py), then ordinary Python checks the rest and draws.
@@ -42,6 +43,25 @@ def volumes(plan):
             low = r.get("floor", floors[r["deck"]])
             high = low + r["height"]
         yield r, np.array(r["outline"], float), low, high
+
+
+def frames(plan):
+    """For every deck, the axes of its plan in the ship: x, y (aft) and z (up). A deck with a `ground` takes its up from that part of `gravity`."""
+    ax = plan.get("axes", {"x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]})
+    down = {g["id"]: g["down"] for g in plan.get("gravity", []) if "down" in g}
+    out = {}
+    for d in plan["decks"]:
+        if "ground" in d:
+            z = -np.array(down[d["ground"]], float)
+            z /= np.linalg.norm(z)
+            out[d["id"]] = np.array([np.cross(ax["y"], z), ax["y"], z], float)
+        else:
+            out[d["id"]] = np.array([ax["x"], ax["y"], ax["z"]], float)
+    return out
+
+
+def deck_of(r):
+    return r["deck"] if "deck" in r else r["stops"][0]
 
 
 def rise(r, P, low):
@@ -109,9 +129,9 @@ def measure(ship, task, out, model=""):
                 names += [o.name] * len(t)
         return np.concatenate(parts), np.array(names)
 
-    path = f"{ROOT}/floor-plans/{ship}.json"
+    path = plan_of(ship)
     plan = json.load(open(path, encoding="utf8")) if os.path.exists(path) else {}
-    hull = load(model or f"{ROOT}/{plan['ship']}/{plan['station']}.glb" if "station" in plan else f"{ROOT}/{ship}/{name}.glb")
+    hull = load(model or (f"{ROOT}/{plan['ship']}/{plan['station']}.glb" if "station" in plan else f"{ROOT}/{ship}/{name}.glb"))
     if task == "rooms":
         found = {"ship_markers": {}, "rooms": {}}
         words = ("airlock_0", "bay", "dock_", "hangar", "room", "bridge", "lift", "ladder", "corridor", "escape", "deck", "hatch")
@@ -140,16 +160,25 @@ def measure(ship, task, out, model=""):
         json.dump(found, open(out, "w"))
         return
 
-    ax = plan.get("axes", {"x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]})
-    A = np.array([ax["x"], ax["y"], ax["z"]], float)                       # ship to plan
-    T, N = triangles(hull)
-    T = T @ A.T
-    tree = BVHTree.FromPolygons([tuple(p) for p in T.reshape(-1, 3)], [(i, i + 1, i + 2) for i in range(0, len(T) * 3, 3)])
+    F = frames(plan)                                                       # ship to plan, for every deck
+    world, N = triangles(hull)
+    kinds = {A.round(5).tobytes(): A for A in F.values()}
+    solid = {}
+    for key, A in kinds.items():
+        t_ = world @ A.T
+        solid[key] = (t_, BVHTree.FromPolygons([tuple(p) for p in t_.reshape(-1, 3)], [(i, i + 1, i + 2) for i in range(0, len(t_) * 3, 3)]))
+    of = lambda deck: (F[deck], *solid[F[deck].round(5).tobytes()])        # noqa: E731
+    A, T, tree = of(plan["decks"][0]["id"])
     i = np.arange(48) + .5
     z = 1 - 2 * i / 48
     rays = [Vector(d) for d in zip(np.sqrt(1 - z * z) * np.cos(i * 2.399963), np.sqrt(1 - z * z) * np.sin(i * 2.399963), z)]
-    result = {"rooms": {}, "slices": {}, "ports": {o.name: (A @ np.array(o.matrix_world.translation)).tolist() for o in hull if o.name.startswith("Port") and o.type == "EMPTY"}}
+    result = {"rooms": {}, "slices": {}, "ports": {}}
+    for o in hull:
+        if o.name.startswith("Port") and o.type == "EMPTY":                # in the axes of the deck that it opens to
+            deck = next((q["deck"] for q in plan.get("ports", []) if o.name in (q["id"], q.get("around"))), plan["decks"][0]["id"])
+            result["ports"][o.name] = (F[deck] @ np.array(o.matrix_world.translation)).tolist()
     for r, poly, low, high in volumes(plan):
+        _, T, tree = of(deck_of(r))
         P = [p for a, b in zip(poly, np.roll(poly, -1, axis=0)) for p in a + np.linspace(0, 1, max(2, int(np.linalg.norm(b - a))), endpoint=False)[:, None] * (b - a)]
         tall = r["height"] if "slope" in r else high - low
         P = np.array([(*p, z) for z in np.linspace(low + .1, low + tall - .1, max(3, min(12, int(tall / 1.5)))) for p in P])
@@ -176,6 +205,7 @@ def measure(ship, task, out, model=""):
     for q in plan.get("ports", []):                                        # a long way to a collar: how much room there is inside it, from end to end
         o = next((o for o in hull if "gangway" in q and o.name == q["gangway"]["part"]), None)
         if o:
+            A, T, tree = of(q["deck"])
             B = np.array([A @ np.array(o.matrix_world @ Vector(c)) for c in o.bound_box])
             far = np.array(result["ports"][q["id"]])
             d = np.array([*(far[:2] - np.array(q["at"], float)), 0.0])
@@ -197,6 +227,7 @@ def measure(ship, task, out, model=""):
             eye = far + d * (t0 + .05 - far @ d)
             sight = [tree.ray_cast(Vector(eye + side * u + [0, 0, h]), Vector(d), t1 - t0)[3] or 9 for u in (-.2, .003, .2) for h in (-.3, .003, .3)]       # nothing may stand across it before the hatch
             result["gangways"][q["id"]] = dict(blocked=float(min(sight)) if min(sight) < t1 - t0 - .5 else 0.0, height=float(tall), width=float(wide), starts=float(t0 - np.array([*q["at"], 0]) @ d))
+    A, T, tree = of(plan["decks"][0]["id"])
     if "station" in plan:                                                  # from 60 m outside to the end of each pad, in a lane as wide and high as a craft may be
         fields = [[A @ np.array(o.matrix_world @ Vector(c)) for c in o.bound_box] for o in hull if o.name.startswith("BayField_")]
         spot = {o.name: (A @ np.array(o.matrix_world.translation), -A @ np.array(o.matrix_world.to_3x3().col[1])) for o in hull if o.name.startswith(("Pad_", "BayApproach_"))}
@@ -221,7 +252,7 @@ def measure(ship, task, out, model=""):
             result["pads"][pad] = dict(at=at.tolist(), width=float(max(across) - min(across)), height=float(max(up) - min(up)), clear=depth, part=part,
                                        middle=float(at @ d - door), off=float(np.linalg.norm(np.cross((at - way[0]) * [1, 1, 0], d))), nose=float(abs(nose @ [0, 0, 1])))
     for d in plan["decks"]:                                                # the hull cut at waist height, for the drawing
-        h = d["floor"] + 1.2
+        h, T = d["floor"] + 1.2, of(d["id"])[1]
         s = T[(T[:, :, 2].min(1) < h) & (T[:, :, 2].max(1) > h)]
         lines = []
         for a, b in ((0, 1), (1, 2), (2, 0)):
@@ -281,9 +312,19 @@ def check(plan, hull):
     if station and sum(r["kind"] == "other" for r in plan["rooms"]) < 1:
         wrong.append("the room that only this culture would build is missing (kind other)")
     floors = {d["id"]: d["floor"] for d in plan["decks"]}
-    items = list(V.values())
+    items, F = list(V.values()), frames(plan)
+    same = lambda r, q: np.allclose(F[deck_of(r)], F[deck_of(q)])          # noqa: E731   one ground
     for i, (r, p, a, b) in enumerate(items):
         for q, o, c, d in items[i + 1:]:
+            if not same(r, q):                                             # two grounds: their plans can't be laid on each other, so points of one room are looked up in the other
+                G = grid(p, .4)
+                G = G[inside(G, p)]
+                W = np.array([(*g, z) for z in np.arange(a + .1, b, .4) for g in G]) @ F[deck_of(r)] @ F[deck_of(q)].T
+                both = (W[:, 2] > c + .1) & (W[:, 2] < d - .1)
+                both[both] = inside(W[both][:, :2], o)
+                if both.sum() * .064 > .5:
+                    wrong.append(f"{r['id']} and {q['id']} overlap by {both.sum() * .064:.1f} m3, though they stand on two grounds")
+                continue
             if min(b, d) - max(a, c) > .05 and (p.min(0) < o.max(0)).all() and (o.min(0) < p.max(0)).all():
                 G = grid(p, .2)
                 both = inside(G, p) & inside(G, o)
@@ -292,6 +333,8 @@ def check(plan, hull):
                     wrong.append(f"{r['id']} and {q['id']} overlap by {both.sum() * .04:.1f} m2, near {G[both][0].round(1).tolist()}")
         if r.get("kind") == "hallway" and r["height"] < 2.2:
             wrong.append(f"{r['id']} is under 2.2 m high")
+        if r.get("kind") == "crawlway" and r["height"] < 1.3:
+            wrong.append(f"{r['id']} is under 1.3 m high")
     links = {i: {} for i in V}
     for d in plan["doors"]:
         at, w, z = np.array([d["at"]], float), d.get("width", 1.2), d.get("floor", floors[d["deck"]])
@@ -319,6 +362,20 @@ def check(plan, hull):
         else:
             a, b = d["between"]
             links[a][b] = links[b][a] = d
+            if not same(V[a][0], V[b][0]):
+                wrong.append(f"{d['id']} joins two grounds. Only a threshold does that, by rides_to")
+    for r in plan["connectors"]:                                           # a threshold: a closed cabin that goes from one ground to the next, and stands the same way at each
+        for o in r.get("rides_to", []):
+            if o not in V or r["id"] not in V[o][0].get("rides_to", []):
+                wrong.append(f"{r['id']} rides to {o}, which doesn't ride back")
+            elif not np.allclose(r["outline"], V[o][0]["outline"]) or r["height"] != V[o][0]["height"]:
+                wrong.append(f"{r['id']} and {o} aren't the same cabin")
+            else:
+                links[r["id"]][o] = {"at": None}
+
+    used = {F[d].round(5).tobytes() for d in F}
+    if len(used) > 1 and not any("rides_to" in r for r in plan["connectors"]):
+        wrong.append("the ship has more than one ground and no threshold between them")
 
     def reached(without=()):
         seen, todo = set(), [plan["rooms"][0]["id"]]
@@ -333,6 +390,8 @@ def check(plan, hull):
             wrong.append(f"{r['id']} can't be reached")
         elif r["id"] not in reached(("lift",)):
             wrong.append(f"{r['id']} can't be reached without a lift")
+        elif r["id"] not in reached(("crawlway",)):
+            wrong.append(f"{r['id']} can't be reached without a crawlway, which is for emergencies")
     bridge, briefing = "Room_Bridge", "Room_Briefing"
     if bridge in V and briefing in V and briefing not in links[bridge]:
         walk = [np.linalg.norm(np.subtract(links[bridge][h]["at"], links[briefing][h]["at"])) for h in links[bridge] if h in links[briefing] and V[h][0]["kind"] == "hallway"]
@@ -387,11 +446,12 @@ def check(plan, hull):
     elif not any("Room_Transporter" in way for way in lead.values()):
         wrong.append("no docking port leads to Room_Transporter without crossing another room")
     for r, p, a, b in items:                                               # 1.2 m wide all the way between its doors
-        if r.get("kind") == "hallway":
+        if r.get("kind") in ("hallway", "crawlway"):
+            need = 1.2 if r["kind"] == "hallway" else .8
             lo, step = p.min(0) - .5, .1
             n = np.ceil((p.max(0) + .5 - lo) / step).astype(int)
             C = np.stack(np.meshgrid(*(np.arange(k) for k in n), indexing="ij"), -1).reshape(-1, 2) * step + lo + step / 2
-            wide = ndimage.distance_transform_edt(inside(C, p).reshape(n)) * step >= .58
+            wide = ndimage.distance_transform_edt(inside(C, p).reshape(n)) * step >= need / 2 - .02
             zones, _ = ndimage.label(wide, np.ones((3, 3)))
             W, Z = C[zones.ravel() > 0], zones.ravel()[zones.ravel() > 0]
             seen = set()
@@ -399,7 +459,7 @@ def check(plan, hull):
                 gap = np.linalg.norm(W - d["at"], axis=1) if len(W) else np.array([9])
                 seen.add(int(Z[gap.argmin()]) if gap.min() < 1.1 else -1)
             if len(seen) > 1 or -1 in seen:
-                wrong.append(f"{r['id']} is narrower than 1.2 m somewhere between its doors")
+                wrong.append(f"{r['id']} is narrower than {need} m somewhere between its doors")
     listed = {(c["part"], c["room"]) for c in plan.get("hull_changes", [])}
     for i, m in hull["rooms"].items():
         if m["outside"] > (25 if V[i][0].get("kind") == "bridge" else 0 if V[i][0].get("source") != "ship" else 100):
@@ -411,7 +471,7 @@ def check(plan, hull):
 
 
 COLORS = dict(bridge="#4f7cac", briefing="#7fa6cc", engine="#d9822b", medical="#4fa38a", commons="#d8b24a", crew_quarters="#8f7ab8", officer_quarters="#b39ad6",
-              cargo="#9b8468", airlock="#5fb3c9", security="#b5554d", science_lab="#6fae5c", transporter="#cf78a8", arrivals="#7fa6cc", promenade="#d8b24a", control="#4f7cac", meeting="#6fae5c", guest_quarters="#b39ad6", hallway="#e4e6ea", lift="#59626f", ladder="#8d97a5", other="#b8bcc4")
+              cargo="#9b8468", airlock="#5fb3c9", security="#b5554d", science_lab="#6fae5c", transporter="#cf78a8", arrivals="#7fa6cc", promenade="#d8b24a", control="#4f7cac", meeting="#6fae5c", guest_quarters="#b39ad6", hallway="#e4e6ea", lift="#59626f", ladder="#8d97a5", threshold="#e9a13b", crawlway="#c9b9a4", other="#b8bcc4")
 
 
 def draw(plan, hull, path):
@@ -420,23 +480,23 @@ def draw(plan, hull, path):
     font = lambda s: ImageFont.truetype("segoeui.ttf", s)                  # noqa: E731
     pts = np.array([p for l in hull["slices"].values() for s in l for p in s] + [p for r in plan["rooms"] + plan["connectors"] for p in r["outline"]])
     lo, hi = pts.min(0) - 2, pts.max(0) + 2
-    decks = sorted(plan["decks"], key=lambda d: -d["floor"])
+    decks = sorted(plan["decks"], key=lambda d: (d.get("ground", ""), -d["floor"]))
     s = min(1900 / (hi[1] - lo[1]), 4200 / ((hi[0] - lo[0]) * len(decks)))
     w, h = int((hi[0] - lo[0]) * s), int((hi[1] - lo[1]) * s)
     w = max(w, 420)
     im = Image.new("RGB", (w * len(decks) + 40, h + 170), "#ffffff")
     g = ImageDraw.Draw(im)
     g.text((24, 14), plan.get("station", plan["ship"]).replace("-", " ").replace("_", " ").title(), fill="#1c222b", font=font(40))
-    floors = {d["id"]: d["floor"] for d in decks}
+    grounds = {d["id"]: d.get("ground") for d in decks}
     for i, d in enumerate(decks):
         mid = 20 + i * w + w / 2
         at = lambda p: (mid - (p[0] - (lo[0] + hi[0]) / 2) * s, 140 + (p[1] - lo[1]) * s)     # noqa: E731,B023  port is left, seen from above
-        g.text((20 + i * w + 8, 74), f"{d['name']}  (floor {d['floor']:+.1f} m)", fill="#1c222b", font=font(26))
+        g.text((20 + i * w + 8, 74), f"{d['ground'].replace('_', ' ') + ': ' if 'ground' in d else ''}{d['name']}  ({d['floor']:+.1f} m)", fill="#1c222b", font=font(26))
         for a, b in hull["slices"][d["id"]]:
             g.line([at(a), at(b)], fill="#a3abb8", width=1)
-        shown = [(r, p) for r, p, a, b in volumes(plan) if d["id"] in r.get("stops", [r.get("deck")]) or ("stops" in r and a < d["floor"] < b)]
+        shown = [(r, p) for r, p, a, b in volumes(plan) if d["id"] in r.get("stops", [r.get("deck")]) or ("stops" in r and grounds.get(r["stops"][0]) == d.get("ground") and a < d["floor"] < b)]
         for r, p, a, b in volumes(plan):                                   # the upper part of a tall room from a lower deck, or the reverse
-            if "stops" not in r and r["deck"] != d["id"] and a < d["floor"] + 1.2 < b:
+            if "stops" not in r and r["deck"] != d["id"] and grounds.get(r["deck"]) == d.get("ground") and a < d["floor"] + 1.2 < b:
                 g.polygon([at(q) for q in p], fill="#f1f2f4", outline="#8d97a5")
                 g.text(at((p.min(0) + p.max(0)) / 2), "open to\n" + r["id"].replace("Room_", "").replace("_", " "), fill="#59626f", font=font(14), anchor="mm", align="center")
         for r, p in shown:
@@ -463,6 +523,11 @@ def draw(plan, hull, path):
     im.save(path)
 
 
+def plan_of(ship):
+    """Where the layout lies. The Blender run that measures inherits the answer."""
+    return os.environ.get("FLOOR_PLAN") or f"{ROOT}/floor-plans/{ship}.json"
+
+
 if __name__ == "__main__":
     if "measure" in sys.argv:
         measure(*sys.argv[sys.argv.index("measure") + 1:][:4])
@@ -478,9 +543,11 @@ if __name__ == "__main__":
             for m, p in r["markers"].items():
                 print("  ", m, p)
         sys.exit()
-    plan = json.load(open(f"{ROOT}/floor-plans/{ship}.json", encoding="utf8"))
+    if "--plan" in sys.argv:
+        os.environ["FLOOR_PLAN"] = os.path.abspath(sys.argv[sys.argv.index("--plan") + 1])
+    plan = json.load(open(plan_of(ship), encoding="utf8"))
     measured = in_blender(ship, "check", model)
-    draw(plan, measured, f"{ROOT}/floor-plans/{ship}.png")
+    draw(plan, measured, plan_of(ship)[:-5] + ".png")
     problems = check(plan, measured)
     print("\n".join(problems) or f"{ship}: every room fits, connects and is named to the standard")
     sys.exit(bool(problems))

@@ -84,6 +84,23 @@
     "watch": [
      "day"
     ],
+    "when": {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 10
+    },
+    "room": "Room_Crew_Quarters",
+    "about": "He washes up three plates. All three were used.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "day"
+    ],
     "room": "Room_Crew_Quarters",
     "about": "He washes up two plates, one of which was clean.",
     "cues": [

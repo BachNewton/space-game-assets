@@ -216,7 +216,6 @@ Then ask whether the face, together with the people's trade, faith and manners, 
 | Brannoc | `oathkeepers-anvil/crew-profile.md` line 60: lines on the chin, skin colors |
 | Pellin | `borrowed-fortune/crew-profile.md` line 47: skin colors |
 | Ombrey | `compound-interest/crew-profile.md` lines 109 and 110: gold on the eyebrow |
-| Hallin | `long-winter/crew-profile.md` line 72: skin colors |
 | Amarit | `lamp-unbroken/crew-profile.md` line 39: skin colors |
 | Lorune | `second-memory/crew-profile.md` line 54: script at the temple |
 | Scripts | `tools/face_species.py` 46, `oathkeepers-anvil/rooms.py` 99, `oathkeepers-anvil/build_bridge.py` 392, `still-reckoning/build_people_kit.py` 227 |

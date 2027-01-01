@@ -29,7 +29,7 @@
   "nodes": {
    "will_you": {
     "who": "observer_aalto",
-    "line": "Six minutes. Will you ask today? If they only ever answer me like that, then it's me.",
+    "line": "Six minutes. Put the bowl down. Will you ask today? If they only ever answer me like that, then it's me. Is it me?",
     "intent": "She has thought of that for months, and had nobody to try it with.",
     "performance": [
      {
@@ -81,7 +81,7 @@
    },
    "small": {
     "who": "observer_aalto",
-    "line": "Something small. They're very good at the large ones.",
+    "line": "Something small. What have you got in your pockets? They're very good at the large ones.",
     "intent": "She has learned that in four months.",
     "answers": [
      {
@@ -374,17 +374,12 @@
    },
    "three_four": {
     "who": "crew_scientist",
-    "line": "Three point four. Three point four one. It said my name, and I still... I counted. I can't not count.",
+    "line": "Three point four one seconds. It said my name, and I went on counting. I wouldn't have thought that of me.",
     "intent": "He has held on to the only thing that he had.",
     "performance": [
      {
       "when": "before",
       "look": "down"
-     },
-     {
-      "on": "I can't",
-      "mark": "i_can_t",
-      "voice": "strained"
      }
     ],
     "next": "you_heard"
@@ -472,7 +467,7 @@
    },
    "soup_": {
     "who": "observer_aalto",
-    "line": "We've never missed a noon. Do you want soup now?",
+    "line": "We've never missed a noon. Tomato? Did I ask you that already?",
     "intent": "The day is over for her. It is four minutes past twelve.",
     "performance": [
      {
@@ -506,7 +501,7 @@
    },
    "tomato": {
     "who": "observer_aalto",
-    "line": "Tomato. Forty tomato. There was a leek one, in the winter. Where did I put the spoon?",
+    "line": "Forty tomato. There was a leek one, in the winter. Why did I eat that one alone?",
     "intent": "She looks for it among the papers.",
     "performance": [
      {

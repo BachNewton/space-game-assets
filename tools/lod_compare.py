@@ -111,10 +111,10 @@ for job in ARGS:
                         shoot(("full_idle" if k == 3 and "full_idle" in things else "full") if who == "full" else f"light{k}", f"{k}_{v}_{who}" + ("_glow" if glow else ""), view, job["pixels"][str(k)])
             if glow and job.get("mend"):                               # the lit windows are set as bright as the full model's; lod.py writes it into the file
                 by = {}
-                for k in job["levels"]:
+                for k, turn in ((k, turn) for k in job["levels"] for turn in range(5)):        # light that falls on other surfaces doesn't follow in step, so it takes several turns when it is far off
                     a, b = (sum(light_in(os.path.join(job["folder"], f"{k}_{v}_{who}_glow.png")) for v in range(len(job["views"]))) for who in ("full", "light"))
-                    if a > 1e-4 * len(job["views"]) and .3 < b / a and abs(b / a - 1) > .01:
-                        by[k] = a / b
+                    if a > 1e-4 * len(job["views"]) and .3 < b / a and abs(b / a - 1) > (.1 if turn else .01):
+                        by[k] = by.get(k, 1) * a / b
                         for n in (f"light{k}", f"light{k}_moved"):
                             stronger(things.get(n, []), a / b)
                         for v, view in enumerate(job["views"]):

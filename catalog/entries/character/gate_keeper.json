@@ -1,0 +1,23 @@
+{
+ "id": "gate_keeper",
+ "kind": "character",
+ "culture": "stelk",
+ "name": "Orrak",
+ "short": "She has held the shield of a gate for eleven years.",
+ "long": "She signed for a hundred and eighty days. Now she has gone, with a bag that has a coat in it.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Her own model is missing: a woman of fifty, upright, with very tired eyes."
+ ],
+ "values": {
+  "species": "stelk",
+  "role": "Held the shield of a gate",
+  "place": "trader",
+  "person": "stelk_resident",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Softly, with gaps, as if she were listening to something else beside it. Never asks for pity. Says what is, also when it speaks against her.",
+  "habit": "Lays her palm on any wall that she stands beside."
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "id": "six_after_signe",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Lamps",
+ "short": "Signe Vasko walks along the main street.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "with": [
+   "ice_station_head"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "ice_station_head"
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 2
+    }
+   ]
+  },
+  "because": "The player went across to the six and decided how they left {human_ice_station}. They live aboard until the next harbor.",
+  "again": false,
+  "first": "lights_on",
+  "nodes": {
+   "lights_on": {
+    "who": "ice_station_head",
+    "line": "They leave the lights on. In empty rooms. I go round and switch them off. Does that bother anybody?",
+    "intent": "She can't stop, and has noticed it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "up"
+     },
+     {
+      "on": "Does",
+      "mark": "does",
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "six_station",
+       "is": "closed"
+      },
+      "next": "thursday_"
+     },
+     {
+      "when": {
+       "fact": "six_station",
+       "is": "eight"
+      },
+      "next": "eight_too"
+     },
+     {
+      "when": {
+       "fact": "six_station",
+       "is": "unknown"
+      },
+      "next": "every_week"
+     }
+    ],
+    "next": "a_year_"
+   },
+   "thursday_": {
+    "who": "ice_station_head",
+    "line": "The small one went through on Thursday. It took two hits. They're all right. They asked what had become of the lamp.",
+    "intent": "She says it while she looks for the next switch.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "eight_too": {
+    "who": "ice_station_head",
+    "line": "You wrote eight. It's a good number. Ours was written by somebody like you. He had nice handwriting.",
+    "intent": "She accuses nobody, and forgets nothing.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "every_week": {
+    "who": "ice_station_head",
+    "line": "Livia called. All six are standing. I asked her to say it twice.",
+    "intent": "It is the first call that she hasn't had to answer.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ]
+   },
+   "a_year_": {
+    "who": "ice_station_head",
+    "line": "Livia has told them at home. A year. One of them packed again. The other five have stayed. Five is enough, if nobody gets ill.",
+    "intent": "She has already worked out the air for five.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

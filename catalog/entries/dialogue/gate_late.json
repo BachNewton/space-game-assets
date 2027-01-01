@@ -1,0 +1,93 @@
+{
+ "id": "gate_late",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Nine",
+ "short": "The captain has counted, too.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Room_Bridge"
+    },
+    {
+     "quest": "nine_days",
+     "is": "open"
+    },
+    {
+     "any": [
+      {
+       "fact": "gate_sent",
+       "is": "sarkis"
+      },
+      {
+       "fact": "gate_sent",
+       "is": "young"
+      }
+     ]
+    },
+    {
+     "did": "hours_with",
+     "to": "gate_registrar",
+     "at_least": 1,
+     "days_since": 8.9
+    }
+   ]
+  },
+  "because": "The player was there when the Registrar named the day, or flew on. Nine days later it has come, and the captain has asked for news.",
+  "again": false,
+  "first": "ninth_",
+  "nodes": {
+   "ninth_": {
+    "who": "crew_captain",
+    "line": "It's the ninth day. The gate has held, we've heard that much. Nobody has come back yet. I've asked. They've sent me the form for asking.",
+    "intent": "He doesn't want the player to hear it from somebody else.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "gate_sent",
+       "is": "sarkis"
+      },
+      "next": "nare_stood"
+     }
+    ],
+    "next": "wen_hasnt"
+   },
+   "nare_stood": {
+    "who": "crew_captain",
+    "line": "Nare was standing at the hangar at six. I told her that I can't count, either.",
+    "intent": "He sat down on the floor for it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     }
+    ]
+   },
+   "wen_hasnt": {
+    "who": "crew_captain",
+    "line": "Wen has written one line. All well, a bit longer. I've read that somewhere before.",
+    "intent": "It makes him uneasy.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -57,7 +57,7 @@
    },
    "coil": {
     "who": "crew_chief_engineer",
-    "line": "That's the new coil. It moves the ship, and it has to be run in. A little harder every night, until it trips. Then it shuts itself off, and the drive stops.",
+    "line": "The new coil. Moves the ship. We run it in, every night a little harder, until it trips. Then it shuts itself off, and the drive stops. Don't lean on that.",
     "intent": "She is proud of the thing, and worn down by it.",
     "performance": [
      {
@@ -82,7 +82,7 @@
    },
    "night": {
     "who": "crew_chief_engineer",
-    "line": "It takes nearly all our power. By day three hundred people want to cook and wash.",
+    "line": "Turn that down, would you? It takes nearly all our power. By day three hundred people want to cook and wash.",
     "intent": "A plain answer to a fair question.",
     "next": "worst"
    },
@@ -105,7 +105,7 @@
    },
    "who": {
     "who": "crew_chief_engineer",
-    "line": "So I want somebody up there who knows it by ear. Davit Sarkis. He hears it before the instruments do. Ilse Koskinen can do it. I can do it. That's all there is.",
+    "line": "So I want somebody up there who knows it by ear. Davit Sarkis. Hears it before the instruments do. Ilse Koskinen can. I can. That's all there is.",
     "intent": "She wants Sarkis, and counts herself in without noticing what she offers.",
     "performance": [
      {

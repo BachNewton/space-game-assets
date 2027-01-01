@@ -11,6 +11,7 @@ import numpy as np
 from scipy.ndimage import distance_transform_edt, gaussian_filter, zoom
 
 import kinds
+import petal
 from paint import HERE, cells, fbm, mix, normal, perlin, save, srgb, step
 
 W, H, S = 512, 1024, 2                                                 # size of a cell, and how much finer it is worked out
@@ -112,6 +113,8 @@ def polygon(a):
             area, got = 0, []
             m, n = v <= y1, v >= y2
             o = ~m & ~n
+            if not (m.any() and n.any() and o.any()):
+                continue
             for edge, s in ((-left, -1), (right, 1)):
                 f, g = s * foot, s * tip
                 # what each of the two widths must be at least for its own end, then the pair for the middle
@@ -148,6 +151,14 @@ def sheet(kind):
         O[at] = np.dstack([o, r, 0 * r])
         cells_.append(dict(polygon(a), share=float((a > .5).mean()), **{n: q[n] for n in q if n in ("age", "holes", "edge", "yellow")}))
     save(C, f"{kind}_leaf_color.png", A), save(N, f"{kind}_leaf_normal.jpg"), save(O, f"{kind}_leaf_orm.jpg")
+    for i, q in k.get("instead", {}).items():                          # flowers, in the place of some of the leaves
+        c, a, h, r, o = petal.blossom(k, q, 700 + 50 * i)
+        at = np.s_[(i // 4) * H:(i // 4 + 1) * H, (i % 4) * W:(i % 4 + 1) * W]
+        ins = tuple(distance_transform_edt(a < .9, return_distances=False, return_indices=True))
+        C[at], A[at], N[at], O[at] = srgb(c[ins]), a, normal(gaussian_filter(h[ins], .6), k["bloom"]["long"] / H) * .5 + .5, np.dstack([o, r[ins], 0 * r])
+        cells_[i] = dict(polygon(a), share=float((a > .5).mean()), bloom=True)
+    if "instead" in k:
+        save(C, f"{kind}_leaf_color.png", A), save(N, f"{kind}_leaf_normal.jpg"), save(O, f"{kind}_leaf_orm.jpg")
     json.dump(dict(stem=k.get("stem_long", STEM), tip=TIP, cells=cells_), open(os.path.join(HERE, "textures", f"{kind}_leaf.json"), "w"), indent=1)
 
 

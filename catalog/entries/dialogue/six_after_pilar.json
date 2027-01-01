@@ -1,0 +1,94 @@
+{
+ "id": "six_after_pilar",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "One onion",
+ "short": "Pilar Quint at a stove.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Crew_Quarters",
+  "with": [
+   "ice_station_cook"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "ice_station_cook"
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 2
+    }
+   ]
+  },
+  "because": "The player went across to the six and decided how they left {human_ice_station}. They live aboard until the next harbor.",
+  "again": false,
+  "first": "fried_one",
+  "nodes": {
+   "fried_one": {
+    "who": "ice_station_cook",
+    "line": "I fried an onion. One! And I held the lid on, for the air, and your cook asked me what I was doing, and I told him, and he had to sit down. Here. Taste. No, wait, it's hot, it's really hot!",
+    "intent": "She hasn't talked for so long at one time in three months.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "glad"
+     },
+     {
+      "on": "Here",
+      "mark": "here",
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "six_told",
+       "is": "ten"
+      },
+      "next": "not_him"
+     }
+    ],
+    "next": "two_crates"
+   },
+   "two_crates": {
+    "who": "ice_station_cook",
+    "line": "There are two whole crates of them. Two! Who carries two crates of onions to the end of the world? I went and sat with them for a while.",
+    "intent": "She has counted the onions, out of habit.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "Who carries",
+      "mark": "who_carries",
+      "face": "glad"
+     }
+    ]
+   },
+   "not_him": {
+    "who": "ice_station_cook",
+    "line": "Tomek's had three plates. He says, for ten days I'm pretty hungry. And I laughed. I laughed, and then I had to go out.",
+    "intent": "She stirs something that needs no stirring.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

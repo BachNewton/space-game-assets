@@ -2172,6 +2172,10 @@ class Body(mv.Mover):
         a = 2 * math.pi * np.arange(F) / (F - 1)
         g = (STAFF if two else BATON)["guard"]
         p, _ = self.swing_at([(0, *g), (3, *g)], F, two)
+        for out in range(1, 12 if two else 1):                                # a broad body or a thick coat holds it farther out
+            if self.r.inside(p, self.r.armpart, 0.0).max() < .012:
+                break
+            p, _ = self.swing_at([(0, *g), (3, *g)], F, two, np.full(F, .02 * out * self.r.size))
         e = self.c["life"] ** .5                                              # breath: the whole upper body, so that the hands keep their hold
         p.Q["spine"] = p.q("spine") @ rx(.7 * np.sin(a) * e)
         p.Q["neck"] = p.q("neck") @ rx(-.6 * np.sin(a) * e)
@@ -2291,13 +2295,24 @@ class Body(mv.Mover):
 
     # ---- carrying, measuring, treating
     def load(self, p):
-        """Both hands under the lower edges of a crate held against the body."""
+        """Both hands under the lower edges of a crate held against the body. Short arms or a broad body carry it higher."""
+        best = None
+        for up in (0, .05, .10, .15, .20):
+            note = self.hold_crate(p, up)
+            deep = float(self.r.inside(p, self.r.armpart, 0.0).max())
+            if best is None or deep < best[0] - .002:
+                best = deep, up
+            if deep < .012:
+                return note
+        return self.hold_crate(p, best[1])
+
+    def hold_crate(self, p, up):
         r, k = self.r, self.r.size
         wide, deep, high = (v * min(k, 1.1) for v in CRATE)
         s = self.still
         front = np.where(r.weight("spine", "chest", "hips") > .8)[0]
         front = front[(r.V[front, 2] > r.p("hips")[2] + .13 * k) & (r.V[front, 2] < r.p("hips")[2] + .13 * k + high)]
-        mid = np.array([0, s.skin(front)[0, :, 1].min() - deep / 2 - .012, s.root[0, 2] + .130 * k + high / 2])
+        mid = np.array([0, s.skin(front)[0, :, 1].min() - deep / 2 - .012, s.root[0, 2] + (.130 + up) * k + high / 2])
         D0, at0 = s.world("chest")
         loc = act(T(D0[0]), mid - at0[0])                                     # it goes where the chest goes
         D, at = p.world("chest")
@@ -2307,7 +2322,10 @@ class Body(mv.Mover):
             pt = m + act(turn, np.array([sd * (wide / 2 - .05 * k), .05 * k, -high / 2 - .030 * k]))
             off = r.along[t] * .085 * k
             pn, pl = act(turn, unit(np.array([-sd * .22, -1, .06]))), act(turn, unit(np.array([-sd * .18, .05, 1])))
-            self.reach(p, t, pt - pn * .085 * k, pn, pl, (sd * .55, .75, -.8))
+            for out in (.55, .85, 1.2, 1.7, 2.4):                             # a broad body needs the elbows farther out
+                self.reach(p, t, pt - pn * .085 * k, pn, pl, (sd * out, .75, -.8))
+                if r.inside(p, r.armpart, 0.0).max() < .012:
+                    break
             p.curl(t, 16, self.s)
         return dict(crate_center_xyz_m=[round(float(v), 3) for v in m[0]], crate_size_m=dict(wide=round(wide, 2), deep=round(deep, 2), high=round(high, 2)), place="hang the crate on the chest bone: the hands follow the chest")
 
@@ -2467,10 +2485,11 @@ class Body(mv.Mover):
             p.aim(f"forearm_{t}", around(unit(cross(v, u)), over) @ Df)
             p.aim(f"hand_{t}", Dh)
 
-    def clear_arms(self, p, most=.006):
+    def clear_arms(self, p, most=.006, lying=False):
         """Where an arm is inside the body, it opens to the side for a moment."""
         out = np.zeros(p.F)
         q = p
+        Dc = p.world("chest")[0] if lying else np.broadcast_to(np.eye(3), (p.F, 3, 3))       # away from the body, whichever way that is
         for _ in range(8):
             deep = self.r.inside(q, self.r.armpart, 0.0)[:, 0]
             if deep.max() < most:
@@ -2480,7 +2499,7 @@ class Body(mv.Mover):
             q.Q = dict(p.Q)
             for t, sd in SIDE.items():
                 Dh = p.world(f"hand_{t}")[0]
-                q.aim(f"upper_arm_{t}", around(np.broadcast_to(vec(0, -sd, 0), (p.F, 3)), soft(out, 3, False)) @ p.world(f"upper_arm_{t}")[0])
+                q.aim(f"upper_arm_{t}", around(act(Dc, vec(0, -sd, 0)), soft(out, 3, False)) @ p.world(f"upper_arm_{t}")[0])
                 q.aim(f"hand_{t}", Dh)
         return q
 
@@ -2538,11 +2557,19 @@ class Body(mv.Mover):
             self.easy_wrists(p, 76)
         if name in ("Catch_Grip", "Melee_Light", "Melee_Light_2H", "Melee_Heavy_2H"):
             self.easy_elbows(p)
-        if name in ("Crouch_Aim", "Crouch_Shoot", "Push_Off", "Pick_Up"):     # nothing sinks more than a few millimeters into the floor
-            low = -p.heights(np.where(~self.r.hem())[0][::3]).min(1) - .0035
+        if name in ("Crouch_Aim", "Crouch_Shoot", "Push_Off", "Pick_Up", "Run"):     # nothing sinks more than a few millimeters into the floor
+            some = np.where(~self.r.hem())[0][::3]
+            low = -p.heights(some).min(1) - .0035
+            m = p.copy()                                                      # and halfway between two frames, as a game shows it
+            m.Q = {b: slerp(q, q[np.minimum(np.arange(p.F) + 1, p.F - 1)], np.full(p.F, .5)) if len(q) == p.F else q for b, q in p.Q.items()}
+            m.root = (p.root + p.root[np.minimum(np.arange(p.F) + 1, p.F - 1)]) / 2
+            half = -m.heights(some).min(1) - .0042
+            low = np.maximum(low, np.maximum(half, np.r_[half[:1], half[:-1]]))
             p.root = p.root + vec(0, 0, 1) * (np.maximum(low, 0).max() if name in LOOPS else np.maximum(soft(np.maximum(low, 0), 3, False), np.maximum(low, 0)))[..., None] if low.max() > 0 else p.root
-        if name in ("Sit", "Stand_Up", "Greeting", "Pick_Up", "Strike_Heavy", "Melee_Guard", "Melee_Light", "Melee_Heavy", "Scan"):
-            p = self.clear_arms(p)
+        if name in ("Sit", "Stand_Up", "Greeting", "Pick_Up", "Strike_Heavy", "Melee_Guard", "Melee_Light", "Melee_Heavy", "Scan", "Draw", "Put_Away", "Melee_Draw", "Melee_Put_Away", "Lying"):
+            p = self.clear_arms(p, lying=name == "Lying")
+            if name == "Lying":
+                self.easy_wrists(p, 71)
         if self.s["extra"]:
             self.chains(p, name in LOOPS, note.get("speed_mps", 0))
         return p, note

@@ -1,0 +1,345 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "battle",
+ "description": "A battle: what is at stake, who wants what, what the player can order, and what is left of it. Our draft; how ships fly, aim and take damage belongs to the engine",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "battle"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "draft": {
+   "$ref": "story.json#/$defs/draft"
+  },
+  "notes": {
+   "$ref": "story.json#/$defs/notes"
+  },
+  "tells": {
+   "$ref": "common.json#/$defs/tells"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "place": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "stake": {
+     "type": "string",
+     "minLength": 20,
+     "maxLength": 300,
+     "description": "What it is about besides winning. For people who build and test, never shown"
+    },
+    "ships": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "object",
+      "properties": {
+       "ship": {
+        "$ref": "common.json#/$defs/id"
+       },
+       "side": {
+        "enum": [
+         "ours",
+         "theirs",
+         "between"
+        ]
+       },
+       "begins": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 200,
+        "description": "Where it is and what it is doing at the start, in words"
+       },
+       "wants": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 200,
+        "description": "What its crew is trying to do until something makes it stop"
+       },
+       "gives_way": {
+        "type": "object",
+        "properties": {
+         "when": {
+          "$ref": "story.json#/$defs/condition"
+         },
+         "shows": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200,
+          "description": "What it does then, as one sees it from outside"
+         }
+        },
+        "required": [
+         "when",
+         "shows"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "ship",
+       "side",
+       "begins",
+       "wants",
+       "gives_way"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "orders": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 8,
+     "description": "What the player can say, from any room in which the bridge can hear them. The crew goes on with the last one",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 90,
+        "description": "What the player says, in one sentence"
+       },
+       "to": {
+        "$ref": "common.json#/$defs/id",
+        "description": "The person at whose post it is done"
+       },
+       "verb": {
+        "enum": [
+         "stand_between",
+         "keep_distance",
+         "follow",
+         "tow",
+         "aim_at",
+         "hold_fire",
+         "break_off"
+        ]
+       },
+       "of": {
+        "$ref": "common.json#/$defs/id",
+        "description": "The ship that it is about. stand_between: the one that is shielded. Without it: all"
+       },
+       "part": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 60,
+        "description": "aim_at: what is aimed at, in words"
+       },
+       "means": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 90,
+        "description": "What it will lead to, as far as the player's character can foresee it"
+       },
+       "needs": {
+        "$ref": "story.json#/$defs/condition"
+       },
+       "objects": {
+        "type": "object",
+        "properties": {
+         "line": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "What that person says against it, once, before they do it"
+         },
+         "intent": {
+          "$ref": "story.json#/$defs/intent"
+         }
+        },
+        "required": [
+         "line",
+         "intent"
+        ],
+        "additionalProperties": false
+       },
+       "does": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "$ref": "story.json#/$defs/effect"
+        }
+       },
+       "note": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 90,
+        "description": "What the player's character writes down after it"
+       }
+      },
+      "required": [
+       "id",
+       "text",
+       "to",
+       "verb"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "calls": {
+     "type": "array",
+     "minItems": 3,
+     "description": "What people call out when something happens. Never the same wording twice in a row",
+     "items": {
+      "type": "object",
+      "properties": {
+       "when": {
+        "enum": [
+         "hit",
+         "shield_worn",
+         "shield_down",
+         "hull_hurt",
+         "pulled_closer",
+         "pulled_free",
+         "fires",
+         "gives_way",
+         "quiet"
+        ]
+       },
+       "of": {
+        "$ref": "common.json#/$defs/id",
+        "description": "The ship to which it happens"
+       },
+       "who": {
+        "$ref": "common.json#/$defs/id"
+       },
+       "lines": {
+        "type": "array",
+        "minItems": 3,
+        "items": {
+         "type": "string",
+         "minLength": 2,
+         "maxLength": 90,
+         "description": "Under eight words"
+        }
+       }
+      },
+      "required": [
+       "when",
+       "who",
+       "lines"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "turns": {
+     "type": "array",
+     "minItems": 1,
+     "description": "Where it turns into talk. Each once, as soon as its when is true",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+       },
+       "when": {
+        "$ref": "story.json#/$defs/condition",
+        "description": "Left out: at the beginning"
+       },
+       "start": {
+        "$ref": "common.json#/$defs/id",
+        "description": "A dialogue. The battle goes on around it"
+       }
+      },
+      "required": [
+       "id",
+       "start"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "ends": {
+     "type": "array",
+     "minItems": 3,
+     "description": "The first that is true ends it, and the story goes on after each",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+       },
+       "how": {
+        "enum": [
+         "agreed",
+         "achieved",
+         "left",
+         "nothing_done",
+         "lost"
+        ]
+       },
+       "when": {
+        "$ref": "story.json#/$defs/condition"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 140,
+        "description": "What the player's character writes down"
+       },
+       "does": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "$ref": "story.json#/$defs/effect"
+        }
+       }
+      },
+      "required": [
+       "id",
+       "how",
+       "when",
+       "text"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "place",
+    "stake",
+    "ships",
+    "orders",
+    "calls",
+    "ends"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "state",
+  "values"
+ ],
+ "additionalProperties": false
+}

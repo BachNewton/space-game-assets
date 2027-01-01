@@ -188,7 +188,7 @@
   "nodes": {
    "hand": {
     "who": "crew_chief_engineer",
-    "line": "Three weeks before Wen can hold a tool. The doctor says the fingers will bend again.",
+    "line": "Three weeks before Wen holds a tool. The fingers will bend again, the doctor says.",
     "intent": "She has asked the doctor twice, and repeats it word for word.",
     "performance": [
      {
@@ -203,7 +203,7 @@
    },
    "ear": {
     "who": "crew_chief_engineer",
-    "line": "Ilse doesn't hear on the left. Some of it may come back. They don't know how much.",
+    "line": "Ilse doesn't hear on the left. Some of it may come back. Pass me the... no, the flat one.",
     "intent": "She has asked the doctor twice, and repeats it word for word.",
     "performance": [
      {
@@ -246,7 +246,7 @@
    },
    "both_of_us": {
     "who": "crew_chief_engineer",
-    "line": "You wrote it. I run the coil. We can both lie awake.",
+    "line": "You wrote it. I run the coil. So we both lie awake.",
     "intent": "She shares it out fairly, and it doesn't get smaller.",
     "performance": [
      {
@@ -268,7 +268,7 @@
    },
    "take_over": {
     "who": "crew_chief_engineer",
-    "line": "I've put a mark on the floor. Nobody stands closer than that. I'm doing the nights myself now.",
+    "line": "There's a mark on the floor now. There. Nobody stands closer than that. Your foot. I'm doing the nights myself.",
     "intent": "She has found something to do about it, and it is the old thing.",
     "performance": [
      {
@@ -399,17 +399,12 @@
    },
    "held_it": {
     "who": "crew_chief_engineer",
-    "line": "Davit didn't let go of it once last night. I only heard afterward what else was going on. He said he didn't want to bother me.",
+    "line": "Davit didn't let go of it once. The cloth, please. What else was going on, I only heard afterward. He didn't want to bother me.",
     "intent": "She has thought about that sentence since.",
     "performance": [
      {
       "when": "before",
       "look": "player"
-     },
-     {
-      "on": "He said",
-      "mark": "he_said",
-      "look": "away"
      }
     ],
     "next": "read_it"
@@ -432,7 +427,7 @@
    },
    "slept": {
     "who": "crew_chief_engineer",
-    "line": "I slept until noon. While I did, Davit let the lab have both spare pumps. They asked nicely.",
+    "line": "Slept until noon. And Davit let the lab have both spare pumps. Both! They asked nicely.",
     "intent": "It went as she had said it would.",
     "performance": [
      {
@@ -444,7 +439,7 @@
    },
    "cold": {
     "who": "crew_chief_engineer",
-    "line": "Three hundred people washed with cold water for me. Nobody's complained. Joon said good morning, and I didn't... What? Yes. I'm coming!",
+    "line": "Three hundred people washed with cold water for me. Nobody complains. Left a bit. Joon said good morning, and I didn't... What? Yes. Coming!",
     "intent": "She slept, and everybody else paid for it.",
     "performance": [
      {
@@ -574,7 +569,7 @@
    },
    "short": {
     "who": "crew_chief_engineer",
-    "line": "Tripped, running again. That's what I always write, too.",
+    "line": "Tripped, running again. That's what I always write, too. Where's my pencil?",
     "intent": "She has seen that it was longer than that.",
     "performance": [
      {
@@ -787,7 +782,7 @@
    },
    "clamp_off": {
     "who": "crew_chief_engineer",
-    "line": "Four hours, and then from the beginning. I've told the captain it was my order. It wasn't my order. I'd have given it.",
+    "line": "Four hours, and then from the beginning. I told the captain it was my order. It wasn't. I'd have given it.",
     "intent": "She has taken it on herself, and wants the player to know.",
     "performance": [
      {
@@ -930,7 +925,7 @@
    },
    "nare_again": {
     "who": "crew_chief_engineer",
-    "line": "Nare. And I have eleven instruments on that coil. What does she hear that they don't?",
+    "line": "Nare. I've got eleven instruments on that coil. Hold this one. What does she hear that they don't?",
     "intent": "She isn't hurt. She wants to know it.",
     "performance": [
      {

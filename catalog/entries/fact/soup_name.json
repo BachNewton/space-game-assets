@@ -1,0 +1,14 @@
+{
+ "id": "soup_name",
+ "kind": "fact",
+ "culture": "human",
+ "name": "A name for the last day",
+ "short": "The player has signed up for the soup.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

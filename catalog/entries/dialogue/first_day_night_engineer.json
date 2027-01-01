@@ -253,7 +253,7 @@
    },
    "off": {
     "who": "crew_night_engineer",
-    "line": "Hm. Who has them?",
+    "line": "I see. Who has them?",
     "intent": "She doesn't say thank you, because she would have to say for what.",
     "performance": [
      {

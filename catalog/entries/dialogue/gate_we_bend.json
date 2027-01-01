@@ -1,0 +1,57 @@
+{
+ "id": "gate_we_bend",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The starboard hangar",
+ "short": "A report from below.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_watch_officer",
+   "crew_captain"
+  ],
+  "again": false,
+  "first": "it_bends",
+  "nodes": {
+   "it_bends": {
+    "who": "crew_watch_officer",
+    "line": "The floor of the starboard hangar has buckled. Two people were in there. They're out. One of them is asking for his tooth.",
+    "intent": "She has called down herself to ask how many.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "damage": "human_ship",
+      "part": "Section_30_Hangar_Starboard",
+      "rooms": [
+       "Room_Cargo_02"
+      ]
+     },
+     {
+      "set": "gate_hurt",
+      "to": true
+     }
+    ],
+    "next": "once_more"
+   },
+   "once_more": {
+    "who": "crew_captain",
+    "line": "Once more like that, and I'll take the ship back from you, First Officer. I'd thank you, and I'd do it.",
+    "intent": "He says it in time, so that it isn't a surprise.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -194,7 +194,7 @@
    },
    "marit": {
     "who": "observer_aalto",
-    "line": "Blue coat, plums. That's Marit's writing. Marit Soler, she was the third one here. She asked to go over to them. That's what she wanted to pack.",
+    "line": "Blue coat, plums. That's Marit's writing! Did you know Marit? Marit Soler, the third one here. She asked to go over to them. Is that what you'd pack?",
     "intent": "She is on her knees on the bunk, with her nose to the wall.",
     "performance": [
      {
@@ -288,7 +288,7 @@
    },
    "is_it_an_order": {
     "who": "observer_aalto",
-    "line": "An order? All right. Then I don't have to decide it, do I? The machine can send the tone. Who tells it where the spoon is?",
+    "line": "An order? All right. Then I don't have to decide it, do I? The machine can send the tone.",
     "intent": "She begins to pack, and takes the wrong things.",
     "performance": [
      {
@@ -307,7 +307,7 @@
    },
    "if_on_time": {
     "who": "observer_aalto",
-    "line": "Say that I'm eating. And if the tone is ever on time, come quickly. Will you remember that? On time is the bad one.",
+    "line": "Say that I'm eating. Do I look as if I eat? And if the tone is ever on time, come quickly. On time is the bad one.",
     "intent": "It is the only thing that she is afraid of.",
     "performance": [
      {
@@ -317,7 +317,7 @@
    },
    "small_ones": {
     "who": "observer_aalto",
-    "line": "Then they'll send twelve people with instruments, and I'd fight them for the key. So I'd better come with you. Tell them to ask small things. Will you write that in?",
+    "line": "Then they'll send twelve people with instruments, and I'd fight them for the key. So I'd better come with you. And tell them to ask small things, will you? Nobody asks small things.",
     "intent": "She gives it up before somebody takes it from her.",
     "performance": [
      {
@@ -326,17 +326,12 @@
      },
      {
       "look": "away"
-     },
-     {
-      "on": "Tell them",
-      "mark": "tell_them",
-      "look": "player"
      }
     ]
    },
    "i_can_count": {
     "who": "crew_scientist",
-    "line": "I could stay. I can count. I don't have to sleep near it. It's one year, three hundred and sixty-five noons, and Ines could go home and sleep in a bed.",
+    "line": "I could stay. It is one year, and one noon a day. Ines could sleep in a bed. I have just offered that, and I find that I mean it.",
     "intent": "He has thought of it since the door, and is afraid of it.",
     "performance": [
      {
@@ -372,7 +367,7 @@
    },
    "and_my_weight": {
     "who": "crew_scientist",
-    "line": "One. Yes. Could somebody look at my weight, in the lab? Not touch it. Only look. And tell the... no. Nobody. Go, or I'll count you to the shuttle.",
+    "line": "One year. There is a weight hanging in the lab that nobody may touch. Please look at it once a week. Now I will count you to the shuttle.",
     "intent": "He is shaking, and it is his own decision.",
     "performance": [
      {
@@ -381,17 +376,12 @@
      },
      {
       "look": "observer_aalto"
-     },
-     {
-      "on": "Go",
-      "mark": "go",
-      "look": "player"
      }
     ]
    },
    "yes_all_right": {
     "who": "crew_scientist",
-    "line": "Yes. All right. I'd have been good at it.",
+    "line": "All right. I would have been good at it. I am a little offended.",
     "intent": "He is relieved, and a little insulted.",
     "performance": [
      {

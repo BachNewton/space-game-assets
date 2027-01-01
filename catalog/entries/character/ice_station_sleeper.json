@@ -1,0 +1,81 @@
+{
+ "id": "ice_station_sleeper",
+ "kind": "character",
+ "culture": "human",
+ "name": "Tomek Reyes",
+ "short": "He counts ice. He agreed to sleep for ten days.",
+ "long": "The youngest of the six. He lay still better than the others, so it was him.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "His own model is missing: twenty-four, thin, shaved by somebody else."
+ ],
+ "values": {
+  "species": "human",
+  "place": "human_ship",
+  "person": "human_officer_c",
+  "stand_in": true,
+  "trust": 50,
+  "role": "Counts ice",
+  "room": "Hallway_02",
+  "speaks": "Fast, friendly and louder than anybody from the station. He has saved no air, and doesn't know that one does.",
+  "habit": "Rubs his chin, and finds it shaved.",
+  "day": [
+   {
+    "when": {
+     "not": {
+      "any": [
+       {
+        "fact": "six_station",
+        "is": "eight"
+       },
+       {
+        "fact": "six_station",
+        "is": "year"
+       },
+       {
+        "fact": "six_station",
+        "is": "unknown"
+       },
+       {
+        "fact": "six_station",
+        "is": "closed"
+       }
+      ]
+     }
+    },
+    "about": "Still at {human_ice_station}."
+   },
+   {
+    "when": {
+     "fact": "six_told",
+     "is": "open"
+    },
+    "room": "Room_Medical",
+    "about": "He is asleep. Somebody has put his boots beside the bed."
+   },
+   {
+    "watch": [
+     "evening",
+     "night"
+    ],
+    "when": {
+     "not": {
+      "fact": "six_told",
+      "is": "open"
+     }
+    },
+    "room": "Hallway_02",
+    "about": "He sits at the great window and doesn't lie down.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "about": "He walks through the ship, from one end to the other."
+   }
+  ]
+ }
+}

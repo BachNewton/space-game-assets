@@ -1,0 +1,214 @@
+{
+ "id": "six_signe",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "One stroke",
+ "short": "Signe Vasko, who has counted for all of them.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ice_station",
+  "room": "Room_Ice_Common",
+  "with": [
+   "ice_station_head"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "ice_station_head"
+    },
+    {
+     "all": [
+      {
+       "quest": "the_six",
+       "is": "open"
+      },
+      {
+       "fact": "six_station",
+       "is": "open"
+      }
+     ]
+    },
+    {
+     "talked": "six_table"
+    }
+   ]
+  },
+  "again": true,
+  "first": "ask_",
+  "nodes": {
+   "ask_": {
+    "who": "ice_station_head",
+    "line": "Ask. I'll be short.",
+    "intent": "She is glad to be asked, and has little breath.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“The ice is full of air. Why didn't you take it?”",
+      "needs": {
+       "fact": "six_lamp_seen",
+       "is": true
+      },
+      "next": "the_lamp"
+     },
+     {
+      "text": "“Who decided about him?”",
+      "needs": {
+       "fact": "six_door_seen",
+       "is": true
+      },
+      "next": "we_voted"
+     },
+     {
+      "text": "“Those strokes on the door are ours.”",
+      "needs": {
+       "all": [
+        {
+         "fact": "six_door_seen",
+         "is": true
+        },
+        {
+         "any": [
+          {
+           "fact": "departure_delayed",
+           "is": true
+          },
+          {
+           "fact": "first_night_drive",
+           "is": "day"
+          }
+         ]
+        }
+       ]
+      },
+      "next": "a_stroke"
+     },
+     {
+      "text": "“We went to {human_planet_6_moon_1} first.”",
+      "needs": {
+       "did": "visited",
+       "to": "human_planet_6_moon_1",
+       "at_least": 1
+      },
+      "next": "was_she_well"
+     },
+     {
+      "text": "“We're leaving now. Carry him.”",
+      "means": "He sleeps until he's aboard",
+      "needs": {
+       "fact": "six_wake",
+       "is": "open"
+      },
+      "does": [
+       {
+        "set": "six_wake",
+        "to": "aboard"
+       },
+       {
+        "start": "six_relief"
+       }
+      ],
+      "next": "mind_his_head",
+      "note": "Had Tomek carried aboard asleep."
+     },
+     {
+      "text": "“Nothing more.”"
+     }
+    ]
+   },
+   "the_lamp": {
+    "who": "ice_station_head",
+    "line": "It needs the lamp's power. Three ships came by. They saw the lamp. They went round.",
+    "intent": "To her that is the whole answer.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "They saw",
+      "mark": "they_saw",
+      "look": "player"
+     }
+    ],
+    "next": "dont_tell"
+   },
+   "dont_tell": {
+    "who": "ice_station_head",
+    "line": "They don't know. Don't write to them. What would they do with it?",
+    "intent": "She has thought that through as well.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "answers_of": "ask_"
+   },
+   "we_voted": {
+    "who": "ice_station_head",
+    "line": "All of us. He did, too. For ten days. Then we voted again. He couldn't.",
+    "intent": "She leaves nothing out.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "He couldn't",
+      "mark": "he_couldn_t",
+      "look": "down"
+     }
+    ],
+    "answers_of": "ask_"
+   },
+   "a_stroke": {
+    "who": "ice_station_head",
+    "line": "Your captain called. Very kindly. One day more. So we sat down and voted again. It isn't a reproach. It's a stroke.",
+    "intent": "She means exactly that.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers_of": "ask_"
+   },
+   "was_she_well": {
+    "who": "ice_station_head",
+    "line": "He told us. Was she well? She was alone. We were six. I'd have gone there first, too.",
+    "intent": "It costs her something, and it is true.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "I'd",
+      "mark": "i_d",
+      "look": "player"
+     }
+    ],
+    "answers_of": "ask_"
+   },
+   "mind_his_head": {
+    "who": "ice_station_head",
+    "line": "Yes. Mind his head. The door is low.",
+    "intent": "She has wanted to hear it for weeks, and is afraid of it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

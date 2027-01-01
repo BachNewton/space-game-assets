@@ -1,0 +1,23 @@
+{
+ "id": "trader_daughter",
+ "kind": "character",
+ "culture": "none",
+ "name": "Kit",
+ "short": "She is twelve, and talks on the radio for her mother.",
+ "long": "She grew up on the {trader}, and can dock it.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Her own model is missing: a girl of twelve."
+ ],
+ "values": {
+  "species": "human",
+  "role": "Talks on the radio",
+  "place": "trader",
+  "person": "human_nare",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Brave, exact and a little too fast. Uses words that she has from grown-ups, and gets one of them wrong.",
+  "habit": "Says over at the end, though nobody does that any more."
+ }
+}

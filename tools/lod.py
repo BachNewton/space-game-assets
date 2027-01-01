@@ -848,7 +848,7 @@ def main():
         print(f"LOOKED FOR HOLES in the versions of {len(files)} models, {len(bad)} have some")
         for f, found in bad.items():
             print("FAIL", rel(f), ", ".join(f"LOD{k} {n:.0f} square pixels" for k, n in found.items()))
-        return 1 if bad and "--there" not in a else 0
+        return 1 if bad and not farm.there() else 0
     if "--view" in a:
         bad = view([f for f in files if kind_of(f) not in CROWDS], to)
         print(f"SEEN FROM SPACE: {len(files)} models, {len(bad)} fail. Pictures: {os.path.join(to or OUT, 'views')}")
@@ -856,7 +856,7 @@ def main():
             print("FAIL", rel(f), "; ".join(w))
         return 1 if bad else 0
     bad = {} if not files else work_there(files, to, more, *[x for x in ("--compare", "--holes") if x in a]) if away else work(files, to, "--compare" in a, lots, more)
-    if "--there" in a:                                                 # on a runner: the job went well even when a version fails, and the report says so
+    if farm.there():                                                   # on a runner: the job went well even when a version fails, and the report says so
         return 0
     print(f"LIGHTER VERSIONS of {len(files)} models {'looked into' if '--holes' in a else 'compared' if '--compare' in a else 'made'}, {len(bad)} fail. Pictures: {os.path.join(to or OUT, 'pictures')}")
     for f, w in bad.items():

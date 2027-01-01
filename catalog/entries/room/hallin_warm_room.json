@@ -1,0 +1,12 @@
+{
+ "id": "hallin_warm_room",
+ "kind": "room",
+ "culture": "hallin",
+ "name": "Warm room",
+ "state": "planned",
+ "look": "An extra room of this ship, beside the twelve that every ship has: Room_Warm, between the two airlocks. One hearth, benches around it, litters, warmed blankets and hot water.",
+ "short": "Where the Hallin bring whoever they have found.",
+ "long": "One fire, and a bench at the height of somebody who can't stand. Both airlocks open straight into it. Somebody has already turned a blanket down.",
+ "model": "long-winter/long_winter_warm_room.glb",
+ "values": {"place": "hallin_ship", "room": "warm"}
+}

@@ -486,6 +486,33 @@ class Bench:
         self.lay(name, V, F, uv, soft=.010)
 
 
+def thin_out(path):
+    """Takes single triangles out of strands where they lie so close to skin or cloth that the two would flicker. Of a hundred thousand a dozen go, and no strand ends by it."""
+    import zfight
+    for _ in range(4):
+        j, T, W, R, *_ = zfight.look(path)
+        soft_ = {i for i, m in enumerate(j["materials"]) if m["name"] in ("Fur", "Hair", "Brows", "Lashes")}
+        gone = {}
+        for a in R[:, :2].astype(int).ravel():
+            if W[a, 4] in soft_:
+                gone.setdefault((W[a, 1], W[a, 2]), set()).add(int(W[a, 3]))
+        if not gone:
+            return
+        j, blob = zfight.load(path)
+        blob = bytearray(blob)
+        for (mesh, k), rows in gone.items():
+            i = j["meshes"][mesh]["primitives"][k]["indices"]
+            a = j["accessors"][i]
+            if sum(p.get("indices") == i for m in j["meshes"] for p in m["primitives"]) > 1:
+                continue
+            f = np.delete(zfight.values(j, blob, i).reshape(-1, 3), sorted(rows), 0)
+            data = f.astype({5125: "<u4", 5123: "<u2", 5121: "u1"}[a["componentType"]]).tobytes()
+            at = j["bufferViews"][a["bufferView"]].get("byteOffset", 0) + a.get("byteOffset", 0)
+            blob[at:at + len(data)] = data
+            a["count"] = f.size
+        zfight.save(path, j, blob)
+
+
 def cut_coat(c, w):
     """A garment put together as the row "plan" says:
     vest     the sleeves are the shirt's                          half      columns of the front and back in another cloth: (name, from, to)
@@ -518,7 +545,7 @@ def cut_coat(c, w):
         ss, xs = np.array(k["close"], float).T
         order = np.argsort(b.row(ss))
         off = np.abs(q - np.interp(r_, b.row(ss)[order], xs[order]))
-        up[g] = L + (up[g] - L) * smooth(1.2, 4, off)
+        up[g] = L + (up[g] - L) * smooth(2.5, 6, off)
     N0 = c.N
     V = c.V + N0 * up[:, None]
     V[c.n:] = c.V[c.n:] + N0[near] * L
@@ -639,7 +666,7 @@ def cut_coat(c, w):
         cols = (x0 + np.linspace(0, lw.shape[1] - 1, 320)) % (lw.shape[1] - 1)
         P, _ = c.on(lw, np.full(320, row), cols)
         P = evened(np.concatenate([P, P[1:5]]), 4)
-        b.hem_band(q["name"], P, P + np.array([0, 0, .5]), q["wide"], high=.0055, more=.0035, ripples=q.get("ripples", 3))
+        b.hem_band(q["name"], P, P + np.array([0, 0, .5]), q["wide"], high=.0055, more=.0065 + (.5 * quilt[1] if quilt else 0), ripples=q.get("ripples", 3))
         if q.get("knot"):
             m, n = c.on(b.front, np.array([b.belt - q.get("down", 0)]), np.array([float(x0)]))
             m, n = m[0], n[0]
@@ -872,4 +899,5 @@ if __name__ == "__main__":
         json.dump(row.get("moves", {}), open(settings, "w"))
         run("retarget.py", out, out, settings, "species=" + who.split("_")[0], how=None)
         run("folds.py", out, how=None)
+    thin_out(out)
     print("DRESSED", out)

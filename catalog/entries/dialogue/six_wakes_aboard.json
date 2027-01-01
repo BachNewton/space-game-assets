@@ -1,0 +1,187 @@
+{
+ "id": "six_wakes_aboard",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "This isn't my ceiling",
+ "short": "Tomek Reyes wakes up aboard.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "with": [
+   "ice_station_sleeper",
+   "ice_station_doctor"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Room_Medical"
+    },
+    {
+     "quest": "the_six",
+     "is": "open"
+    },
+    {
+     "fact": "six_told",
+     "is": "open"
+    },
+    {
+     "fact": "six_wake",
+     "is": "aboard"
+    },
+    {
+     "not": {
+      "fact": "six_station",
+      "is": "open"
+     }
+    }
+   ]
+  },
+  "again": false,
+  "first": "ceiling",
+  "nodes": {
+   "ceiling": {
+    "who": "ice_station_sleeper",
+    "line": "This isn't my ceiling. It's so loud. Where's everybody? Are they all right? What day is it?",
+    "intent": "He has sat up too quickly.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "up"
+     },
+     {
+      "on": "Where",
+      "mark": "where",
+      "look": "player"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "away"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Longer than ten days.”",
+      "means": "Tell him",
+      "does": [
+       {
+        "set": "six_told",
+        "to": "truth"
+       }
+      ],
+      "next": "how_long",
+      "note": "Told Tomek that it was longer than ten days."
+     },
+     {
+      "text": "“Ten days. We came early.”",
+      "means": "Give him the number that he agreed to",
+      "does": [
+       {
+        "set": "six_told",
+        "to": "ten"
+       }
+      ],
+      "next": "ten_",
+      "note": "Told Tomek that he slept for ten days."
+     },
+     {
+      "text": "(Fetch the doctor.)",
+      "means": "Let him say it himself",
+      "does": [
+       {
+        "set": "six_told",
+        "to": "truth"
+       }
+      ],
+      "next": "he_says",
+      "note": "Left it to Dr. Obi to tell Tomek."
+     }
+    ]
+   },
+   "how_long": {
+    "who": "ice_station_sleeper",
+    "line": "How much longer? And they carried me out like that? Everybody went past me, and nobody... Where's Emeka?",
+    "intent": "He looks at the door, not at the player.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "Where's",
+      "mark": "where_s",
+      "look": "away"
+     }
+    ],
+    "next": "he_comes"
+   },
+   "he_comes": {
+    "who": "ice_station_doctor",
+    "line": "Here. I've got the number with me, each day of it. I'll tell you, or I'll go. You say which.",
+    "intent": "He has stood outside all the while.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "ice_station_sleeper"
+     }
+    ],
+    "next": "stay_there"
+   },
+   "he_says": {
+    "who": "ice_station_doctor",
+    "line": "Longer than you gave me, Tomek. I didn't wake you. It was me who filled it, every time.",
+    "intent": "He hasn't sat down.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "ice_station_sleeper"
+     }
+    ],
+    "next": "stay_there"
+   },
+   "stay_there": {
+    "who": "ice_station_sleeper",
+    "line": "Stay there. By the door. No, don't say anything. What did you do with my beard?",
+    "intent": "It is easier to ask than the other thing.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "ice_station_doctor"
+     },
+     {
+      "on": "What",
+      "mark": "what",
+      "look": "down"
+     }
+    ]
+   },
+   "ten_": {
+    "who": "ice_station_sleeper",
+    "line": "Ten! I said I can do ten. And I've slept through the best part! Did Pilar get her onions? Can I get up?",
+    "intent": "He is happy, and has nobody to be happy with.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "glad"
+     },
+     {
+      "on": "Did",
+      "mark": "did",
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

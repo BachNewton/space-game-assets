@@ -3,7 +3,7 @@
 Built by `python tools/catalog.py`, so don't edit. Nobody flags these by hand: a piece leaves the list when an entry says under `tells` where the player meets it (`catalog/README.md`, "Lore and its way to the player").
 **Each line is a promise:** it gets its quest, conversation, place or object one day. Look here before inventing anything new. It gives secrets away.
 
-Lore: 1758 pieces, 0 reach the player, 5 are told in a draft, 1753 wait for a story.
+Lore: 1772 pieces, 0 reach the player, 5 are told in a draft, 1767 wait for a story.
 
 The list shows the beginning of each piece. `python tools/lore_told.py <people> [word]` prints them in full.
 
@@ -11,8 +11,8 @@ The list shows the beginning of each piece. `python tools/lore_told.py <people> 
 |---|---|---|
 | [amarit](#amarit) | 117 | 117 |
 | [brannoc](#brannoc) | 137 | 137 |
-| [hallin](#hallin) | 111 | 109 |
-| [human](#human) | 166 | 163 |
+| [hallin](#hallin) | 114 | 112 |
+| [human](#human) | 174 | 171 |
 | [idrin](#idrin) | 11 | 11 |
 | [joined](#joined) | 105 | 105 |
 | [kesh](#kesh) | 137 | 137 |
@@ -23,9 +23,9 @@ The list shows the beginning of each piece. `python tools/lore_told.py <people> 
 | [oshene](#oshene) | 118 | 118 |
 | [pellin](#pellin) | 130 | 130 |
 | [selvane](#selvane) | 121 | 121 |
-| [stelk](#stelk) | 126 | 126 |
+| [stelk](#stelk) | 128 | 128 |
 | [tender](#tender) | 34 | 34 |
-| [none](#none) | 49 | 49 |
+| [none](#none) | 50 | 50 |
 
 ## Where some of it might fit
 
@@ -273,7 +273,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - shuttlecraft: `hallin_shuttle`
 - satellite: `hallin_satellite_a`, `hallin_satellite_b`
 - beacon: `hallin_beacon`
-- room: `hallin_airlock_room`, `hallin_bridge`, `hallin_engine_room`, `hallin_medical_bay`
+- room: `hallin_airlock_room`, `hallin_bridge`, `hallin_engine_room`, `hallin_medical_bay`, `hallin_warm_room`
 - system: `hallin_system`
 - good: `good_heat_pack`, `good_medical_kit`, `good_ship_lamp`
 - currency: `hallin_money`
@@ -281,6 +281,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - spacesuit: `hallin_suit`
 - container: `container_hallin_l`, `container_hallin_m`, `container_hallin_s`, `container_hallin_xl`
 - scanner: `hallin_scanner`
+- tool: `hallin_letters`, `hallin_player`
 - ranged weapon: `hallin_ranged_weapon`
 - melee weapon: `hallin_melee_weapon`
 
@@ -320,12 +321,19 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `crew_chief_engineer:long` Whoever brings her a problem goes away without it. She believes that this is help.
 - `crew_coil_technician:long` His daughter came to him when her mother took a year's post where no child can live. He said yes before he knew how.
 - `crew_counselor:long` They know a good deal, and may say nearly none of it.
+- `crew_helm:long` He flies three hundred people and talks about it as if he were carrying a full tray.
 - `crew_night_engineer:long` She was promised the mornings in writing. She doesn't bring it up.
 - `crew_night_engineer_husband:long` He lays the table for two every evening, and eats alone on six of seven.
 - `crew_scientist:long` The number is the pull of empty space on a small weight. It has never changed. He finds that wonderful.
 - `crew_technician_daughter:long` She isn't afraid. There is a sound at night, and grown people say that there is none.
+- `crew_watch_officer:long` She has never fired at a ship with people in it, and has practiced it every week for nine years.
 - `crew_young_engineer:long` Fixes things first and mentions them afterward.
 - `first_officer_before:long` She said yes to everybody, and meant it each time.
+- `ice_station_cook:long` She used to sing while she worked. For three months she has cooked without fire and without a sound.
+- `ice_station_doctor:long` He kept a healthy man asleep, and wants it to be written down under his own name.
+- `ice_station_head:long` She has kept five people alive by making them sit still. She would like somebody to tell her to stop.
+- `ice_station_relief:long` She volunteered when she heard that the others had been forgotten. She doesn't say that aloud.
+- `ice_station_sleeper:long` The youngest of the six. He lay still better than the others, so it was him.
 - `observer_aalto:long` She went for a year. She asks two million people a question every noon, and waits for one of them.
 - `human_anton:long` He has the face of somebody who lets others finish.
 - `human_brandt:long` She rolled the sleeves up on her first day aboard, and nobody has seen them down.
@@ -345,6 +353,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 - `human_capital` Commonhold (long): War was declared here once, and the names of its dead are read aloud each year in the same place. Runaways …
 - `human_derelict` First Welcome (long): She carried gifts, a choir recording and weapons that had been welded shut. She found somebody, and left …
+- `human_ice_station` Far Count (long): Ice drifts across the lanes out here, and somebody has to count it and keep a lamp burning for those who come …
 - `human_planet_1` Cinder (geology, history.210, history.unknown, name_origin, people): It formed close to the sun and lost most of its crust in one impact, so its metal lies near the surface. The …
 - `human_planet_1_site` The Silver Hour (secret): Which metals the planet is losing, and how fast. The last ferns to grow each time hold the answer, and they …
 - `human_planet_2` Ochre (geology, history.55, history.event_human_second_home_ended, name_origin, people): It once had shallow seas. With more than twice the sunlight of Verity they dried up, and the water was lost …
@@ -1084,6 +1093,8 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 **Persons**
 
+- `gate_keeper:long` She signed for a hundred and eighty days. Now she has gone, with a bag that has a coat in it.
+- `gate_registrar:long` He has turned down the same correct request twenty-two times. He knows it by heart.
 - `stelk_crew:long` He believes in the record, because his grandmother told him what came before it. He has begun to notice what the record leaves …
 - `stelk_elder:long` None of the complaints she has sent in herself has been answered. She keeps copies, in order, and they fill a room.
 - `stelk_resident:long` People in the line ask her how long it takes. She used to quote the regulation. Now she brings them water.
@@ -1172,6 +1183,10 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `event_tender_ruling:long` Nine Tenders brought an abandoned freighter home and were claimed as salvage. They answered with a claim for back pay, and won. …
 - `event_trade_treaty:long` The Pellin got the fuel and a debt. The Houses got the debt and the peace. Both sides were too short of ships to go on, and the …
 - `event_trade_war:long` The Houses had bought the fuel rights from a harbor master who had no right to sell them. The Pellin had never thought that …
+
+**Persons**
+
+- `trader_daughter:long` She grew up on the Kitchen Table, and can dock it.
 
 **Places** (a world has several pieces, named here; its first one is shown)
 

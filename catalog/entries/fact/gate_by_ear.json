@@ -1,0 +1,13 @@
+{
+ "id": "gate_by_ear",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Held by ear",
+ "short": "The player knows that somebody has to hear the gate.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "gate_fired",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Shots at the emitters",
+ "short": "The player had the emitters of the {stelk_ship} shot at.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

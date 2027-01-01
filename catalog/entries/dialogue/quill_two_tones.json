@@ -49,7 +49,7 @@
   "nodes": {
    "you_were": {
     "who": "crew_scientist",
-    "line": "You were at {human_planet_6_moon_1}. She's three doors from me. Ines. I listen to her tone. She doesn't know that. Nobody knows that. Now you do.",
+    "line": "You were at {human_planet_6_moon_1}. Ines lives three doors from me. I listen to her tone every noon, and nobody knows it. I have just told you.",
     "intent": "He hadn't planned to say any of it.",
     "performance": [
      {
@@ -64,7 +64,7 @@
    },
    "two_": {
     "who": "crew_scientist",
-    "line": "It was on time yesterday! To the hundredth. I already had my coat on. And then it came again, eleven seconds later. Two tones. Who presses it twice?",
+    "line": "Yesterday it came on time, to the hundredth. I had my coat on already. Eleven seconds later it came again. There is one key down there, and it was pressed twice.",
     "intent": "He has been waiting for somebody to come in.",
     "performance": [
      {
@@ -93,7 +93,7 @@
    },
    "she_doesnt": {
     "who": "crew_scientist",
-    "line": "She doesn't know that I listen! Does she? You were there. Did you tell her?",
+    "line": "She doesn't know that I listen. Please don't tell her before I do.",
     "intent": "It had never occurred to him.",
     "performance": [
      {
@@ -107,28 +107,18 @@
    },
    "who_": {
     "who": "crew_scientist",
-    "line": "Who? It's one person. It's four meters by three. She had forty soups, for one. Nobody's with her. Nobody's with her, are they?",
+    "line": "The room is four meters by three. It has one chair and one bunk. I have counted the people in it all night, and I get one.",
     "intent": "He has sat down again and looks at the clock.",
     "performance": [
      {
       "when": "before",
       "pause": "beat"
-     },
-     {
-      "on": "She had",
-      "mark": "she_had",
-      "look": "away"
-     },
-     {
-      "on": "are they",
-      "mark": "are_they",
-      "look": "player"
      }
     ]
    },
    "one_more_noon": {
     "who": "crew_scientist",
-    "line": "Yes. I've packed. It's nine hours from here, so we'd arrive after the next noon in any case. So we listen to that one first. I'll sleep in the coat.",
+    "line": "I have packed. It is nine hours from here, so we would arrive after the next noon. We can listen to it first.",
     "intent": "He has worked it out already, and it is the longest day of his life.",
     "performance": [
      {

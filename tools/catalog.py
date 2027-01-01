@@ -717,7 +717,7 @@ def build(entries, B, models, before):
         built[i] = b
     for i, b in built.items():                                         # names last, when all are known
         built[i] = {k: everywhere(x, lambda t, i=i: fill(t, entries, i)) if k not in ("files", "markers", "clips") else x for k, x in b.items()}
-        if b["kind"] in ("dialogue", "scene", "character", "quest"):
+        if b["kind"] in ("dialogue", "scene", "character", "quest", "battle"):
             performance.ready(built[i])
     return built
 

@@ -1,0 +1,18 @@
+{
+ "id": "six_wake",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Where Tomek wakes",
+ "short": "Whether he was woken at the station or carried aboard asleep.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "open",
+  "choices": [
+   "open",
+   "here",
+   "aboard"
+  ]
+ }
+}

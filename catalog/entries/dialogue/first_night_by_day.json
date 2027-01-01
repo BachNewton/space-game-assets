@@ -67,17 +67,12 @@
    },
    "two_years": {
     "who": "crew_scientist",
-    "line": "I've measured one number for two years. Every second. It never changed. And now one hour and ten minutes are missing.",
+    "line": "I have measured one number for two years, every second. It has never changed. Now one hour and ten minutes are missing.",
     "intent": "He has come to look at whoever did it, and doesn't know how one does that.",
     "performance": [
      {
       "when": "before",
       "look": "player"
-     },
-     {
-      "on": "And now",
-      "mark": "and_now",
-      "gesture": "Idle"
      }
     ],
     "answers": [
@@ -181,7 +176,7 @@
    },
    "come": {
     "who": "crew_scientist",
-    "line": "I have eleven. Two are weak, so nine. Nine and a half. Mind the cable.",
+    "line": "I have eleven. Two are weak, so that is nine. Mind the cable.",
     "intent": "He has found something that he can do about it.",
     "performance": [
      {
@@ -193,7 +188,7 @@
    },
    "go": {
     "who": "crew_scientist",
-    "line": "Of course. There's a good deal to switch off. Which does one switch off first?",
+    "line": "Of course. There are fourteen switches. I have never switched them off, so I don't know which one is the first.",
     "intent": "Nobody else has to do it, and nobody else will notice.",
     "performance": [
      {

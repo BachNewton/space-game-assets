@@ -145,6 +145,7 @@ FORMAT = {          # 3D where height, the far side or depth is part of the ques
     "station_security": ("2D", "One deck from above, like the wall maps"),
     "station_calls": ("2D", "A list"),
     "station_shop": ("2D", "One word"),
+    "station_register": ("2D", "A few words, read by two people side by side"),
     "ship_map": ("2D", "One deck from above"),
     "sliders": ("2D", "A finger lies on it"),
     "door": ("2D", "A finger lies on it"),
@@ -687,6 +688,31 @@ def _(g):
 def _(g):
     with g.part("state", "whether the shop is open", "Open, Back soon or Closed; or what the keeper wants to say, in two words"):
         g.text(732, 510, "Open", 380)
+
+
+@glass("station_register", "Register of the Missing", "Whom are you looking for?", "the tilted pane on the table in the Register of the Missing, where an officer and whoever asks sit side by side", 1616, 1000)
+def _(g):
+    with g.part("question", "what is asked next", "Whom are you looking for? Then, when somebody was chosen, the name in its own script, with the name to read below it"):
+        g.text(70, 126, "Whom are you looking for?", 104, "ink", "start")
+    for i, (id, word, what, moves) in enumerate((("name", "Name", "the name", "chosen by its first letter, then from a short list that takes the place of the list of peoples; nobody has to type"),
+                                                 ("people", "People", "the people", "the name of the people chosen below"),
+                                                 ("last_seen", "Last seen", "where the person was last seen", "a place, in a few words"))):
+        y = 246 + 108 * i
+        g.text(70, y, word, 64, "line", "start", False)
+        g.line(440, y + 18, 1546, y + 18, "dim", 6)
+        with g.part(id, what, moves):
+            pass
+    with g.part("answer", "what the register knows", "takes the place of the list of peoples: who asked for the person; Still looking or Found; whether an officer is looking now; and where the card stands on the wall: people, row, place. Never that somebody is dead, never a number of days"):
+        pass
+    sys.path.append(os.path.join(HERE, "..", "..", "common-resolve"))
+    from arrivals_pictures import PEOPLES, own_name
+    g.put("<style>" + "".join(f"@font-face{{font-family:S{p};src:url(../fonts/scripts/{p}.ttf)}}" for p in PEOPLES if p != "idrin") + "</style>")
+    for i, who in enumerate(PEOPLES):
+        x, y = 70 + 373 * (i % 4), 556 + 108 * (i // 4)
+        own, common = own_name(who)
+        with g.part(f"people_{who}", f"the {common}", "lights up while it is chosen. The stick goes from people to people, or a finger touches one"):
+            g.put(f'<rect x="{x}" y="{y}" width="357" height="96" rx="26" fill="{g.c["deep"]}" fill-opacity=".62"/>')
+            g.put(f'<text x="{x + 178}" y="{y + 66}" font-size="{min(58, 480 // len(own))}" style="font-family:S{who},W" fill="{g.c["ink"]}" text-anchor="middle">{own if who == "idrin" else own.lower()}</text>')
 
 
 @glass("ship_map", "You are here", "Where is what I look for?", "the map boards of a station or ship. The picture is the promenade deck of Open Door", 1600, 1000)

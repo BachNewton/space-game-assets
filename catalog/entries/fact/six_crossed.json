@@ -1,0 +1,14 @@
+{
+ "id": "six_crossed",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Across to {human_ice_station}",
+ "short": "The player has gone across to the station.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

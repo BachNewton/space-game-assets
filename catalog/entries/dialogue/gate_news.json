@@ -1,0 +1,178 @@
+{
+ "id": "gate_news",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The ninth day",
+ "short": "The captain has asked for news.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain",
+   "gate_keeper"
+  ],
+  "by_voice": [
+   "gate_keeper"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Room_Bridge"
+    },
+    {
+     "any": [
+      {
+       "fact": "gate_outcome",
+       "is": "handed"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "freed"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "left"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "taken"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "lost"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "passed"
+      }
+     ]
+    },
+    {
+     "did": "hours_with",
+     "to": "gate_registrar",
+     "at_least": 1,
+     "days_since": 8.9
+    }
+   ]
+  },
+  "because": "The player was there when the Registrar named the day, or flew on. Nine days later it has come, and the captain has asked for news.",
+  "again": false,
+  "first": "let_go",
+  "begins": [
+   {
+    "when": {
+     "fact": "gate_outcome",
+     "is": "freed"
+    },
+    "next": "two_hours_"
+   },
+   {
+    "when": {
+     "fact": "gate_outcome",
+     "is": "handed"
+    },
+    "next": "it_held_"
+   }
+  ],
+  "nodes": {
+   "let_go": {
+    "who": "crew_captain",
+    "line": "It was today, at the gate. It held. They brought Orrak back to it in time. The {trader} got out after nine forms. Kit has signed two of them.",
+    "intent": "He has asked for each of them by name.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "by_heart"
+   },
+   "by_heart": {
+    "who": "crew_captain",
+    "line": "The Registrar has sent us a copy. A request for release, the twenty-third. It's the first one with a signature on it.",
+    "intent": "He has read it several times.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     }
+    ],
+    "next": "whose_"
+   },
+   "whose_": {
+    "who": "crew_captain",
+    "line": "His. Now he needs a second one, from somebody above him. He asks if we'd know anybody who would write, too. I've written. There's room under it.",
+    "intent": "He holds out a pen, and doesn't press.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ]
+   },
+   "it_held_": {
+    "who": "crew_captain",
+    "line": "It was today, at the gate. It held. Orrak stood there for five hours. Then she asked for her book.",
+    "intent": "He has the book from Kit's mother, and has already sent it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "by_heart"
+   },
+   "two_hours_": {
+    "who": "crew_captain",
+    "line": "It was today, at the gate. It held for two hours. Most of them had left, the date was known. They're on the road with what they can carry. The Registrar was the last one out. He counted.",
+    "intent": "He gives it as he got it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "They're on",
+      "mark": "they_re_on",
+      "look": "away"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "gate_fired",
+       "is": true
+      },
+      "next": "up_again"
+     }
+    ],
+    "next": "slept_"
+   },
+   "up_again": {
+    "who": "crew_captain",
+    "line": "Two of the three from the emitters are up again. He has added that. He needn't have.",
+    "intent": "It is in the same report, near the bottom.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     }
+    ],
+    "next": "slept_"
+   },
+   "slept_": {
+    "who": "gate_keeper",
+    "line": "This is Orrak. I've heard. I was asleep when it happened. I slept the whole night, without waking up once, and then somebody told me.",
+    "intent": "She has nobody else to whom she could say it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     }
+    ]
+   }
+  }
+ }
+}

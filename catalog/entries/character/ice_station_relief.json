@@ -1,0 +1,38 @@
+{
+ "id": "ice_station_relief",
+ "kind": "character",
+ "culture": "human",
+ "name": "Livia Marchetti",
+ "short": "She leads the six who stay at {human_ice_station} next.",
+ "long": "She volunteered when she heard that the others had been forgotten. She doesn't say that aloud.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Her own model is missing."
+ ],
+ "values": {
+  "species": "human",
+  "place": "human_ship",
+  "person": "human_townsperson",
+  "stand_in": true,
+  "trust": 50,
+  "role": "Leads the relief",
+  "room": "Hallway_01",
+  "speaks": "Cheerful and practical. Makes a list of everything, and asks the awkward question last, in the same tone.",
+  "habit": "Pats her pockets to see whether everything is there.",
+  "day": [
+   {
+    "when": {
+     "not": {
+      "fact": "six_station",
+      "is": "closed"
+     }
+    },
+    "about": "She packs with the other five. Afterward she is at {human_ice_station}."
+   },
+   {
+    "about": "She packs, and packs again."
+   }
+  ]
+ }
+}

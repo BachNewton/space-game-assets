@@ -140,6 +140,8 @@ class Wood:
 
 
 def roots(rng, k, r):
+    if k.get("cut"):                                                    # a branch that was cut: nothing below it
+        return None
     """Main roots: ridges that leave the stem's foot and run out until the soil covers them. (direction, reach, height where it leaves the stem, width, bend)"""
     n, r = k.get("roots", 7), r * k.get("root_size", 1)
     return [((i + rng.uniform(-.32, .32)) / n * 2 * math.pi, r * rng.uniform(.35, 1.0), r * rng.uniform(1.0, 2.6), r * rng.uniform(.26, .44), rng.uniform(-.5, .5)) for i in range(n)]
@@ -147,6 +149,8 @@ def roots(rng, k, r):
 
 def foot_radius(an, z, r, foot):
     """How far the skin of the stem's foot lies from its middle, by direction and height: one skin for stem and roots."""
+    if foot is None:
+        return r + 0 * an
     out = 0
     for a, reach, high, wide, bend in foot:
         e = reach * np.log((high + .022) / (np.clip(z, .012, high) + .022))         # the lower, the farther out
@@ -187,6 +191,8 @@ def build(shape):
         if not c:
             P, R = np.vstack([[0, 0, -.06], P]), np.r_[R[0], R]
             P[1:3, :2] *= .5
+            if k.get("cut"):
+                P[0], R[0] = (0, 0, -.0012), .0004
         ends_.append(R[-1] if R[-1] > .0013 else 0)                     # a shoot runs out to a point, a branch that was cut back ends blunt
         R[-1] = R[-1] if ends_[-1] else .0007
         lines.append([P, R, up, far[run[-1]], far[run[0]]])
@@ -399,7 +405,7 @@ def build(shape):
             name = "stem" if c == 0 else "limbs" if base > .0075 else "twigs"
             count[name] = count.get(name, 0) + len(F)
             a = b
-    count["moss"] = bank(w, rng, foot, lines[0][1][0], .022 if k.get("stems", 1) == 1 else .080)
+    count["moss"] = 0 if foot is None else bank(w, rng, foot, lines[0][1][0], .022 if k.get("stems", 1) == 1 else .080)
     L = leaves(t, k, q, rng, top, far, runs, limb_of, phase, drawn)
     count["leaves"] = len(L[5])
     t["stems"] = [lines[c] for c, (run, _) in enumerate(runs) if c == 0 or k.get("stems", 1) > 1 and run[1] in trunk]
@@ -492,8 +498,28 @@ def leaves(t, k, q, rng, top, far, runs, limb_of, phase, drawn):
     e, pl, h = t["dir"][I], t["plane"][I], t["hand"][I][:, None]
     N0 = np.cross(e, pl)
     N0 *= np.where(N0 @ lit < 0, -1, 1)[:, None]
+    bloom = np.zeros(n, bool)
+    if k.get("bloom"):                                                 # some of the leaves, and flowers in bunches all along the older twigs
+        b = k["bloom"]
+        I = I[rng.random(n) < np.where(f > .8, 1, .4) * b["leaves"]]
+        age = t["year"] - t["born"]
+        old = np.flatnonzero((age > 0) & (age < 7) & ~t["dead"] & (t["r"] < .006) & (t["pos"][:, 2] > b.get("from", 0)))
+        old = np.sort(rng.choice(old, min(len(old), b["bunches"]), replace=False))
+        J = np.repeat(old, rng.integers(b["each"][0], b["each"][1] + 1, len(old)))
+        bloom = np.r_[np.zeros(len(I), bool), np.ones(len(J), bool)]
+        I, last = np.r_[I, J], np.maximum(last, 1)
+        if not len(I):                                                 # a bare branch
+            return [np.zeros((0, m)) for m in (3, 3, 2, 4, 4)] + [np.zeros((0, 3), int)]
+        n, f = len(I), np.where(bloom, 0, at[I] / last[I])
+        e, pl, h = t["dir"][I], t["plane"][I], t["hand"][I][:, None]
+        N0 = np.cross(e, pl)
+        N0 *= np.where(N0 @ lit < 0, -1, 1)[:, None]
     a = np.radians(k["leaf_angle"] + 9 * rng.normal(size=n) - 16 * (f > .99))
     Y = np.cos(a)[:, None] * e + np.sin(a)[:, None] * pl * h
+    if bloom.any():                                                    # each bunch leaves its twig on one side, and its stalks spread
+        g = norm(rng.normal(size=(len(t["pos"]), 3)) + .5 * lit)[I]
+        g = norm(g - e * (g * e).sum(1, keepdims=True))
+        Y = np.where(bloom[:, None], norm(g + .55 * rng.normal(size=(n, 3)) + .25 * lit), Y)
     face = norm(N0 + .55 * lit + .30 * rng.normal(size=(n, 3)))         # blades turn their face to the light, none quite alike
     Y = norm(Y - k.get("hang", .18) * np.array((0, 0, 1)) * rng.uniform(.2, 1.8, n)[:, None])
     Z = norm(face - Y * (face * Y).sum(1, keepdims=True))
@@ -505,6 +531,12 @@ def leaves(t, k, q, rng, top, far, runs, limb_of, phase, drawn):
     sick = (rng.random(len(runs)) < .012)[chain[I]] & (rng.random(n) < .5)           # a shoot that is failing turns as a whole
     pick = np.where(sick, 7, pick)
     pick = np.where(young & (rng.random(n) < .85), 4, pick)
+    if k.get("bloom"):
+        young = young & ~bloom
+        pick = np.where(bloom, rng.choice((2, 3, 5, 6), n, p=(.36, .34, .18, .12)), np.array((0, 1, 0, 1, 4, 0, 1, 7))[pick])
+        long = np.where(bloom, k["bloom"]["long"] * rng.uniform(.88, 1.10, n) * (sheet["tip"] - sheet["stem"]), long)
+    if k.get("dry"):                                                   # cut a while ago
+        pick = rng.choice((6, 7, 7, 3), n)
     scale = long / (sheet["tip"] - sheet["stem"])
     fold = np.radians(rng.normal(17, 7, n))                            # the two halves stand up from the midrib
     curl = rng.normal(.20, .13, n)                                     # and the tip bends down
@@ -521,6 +553,14 @@ def leaves(t, k, q, rng, top, far, runs, limb_of, phase, drawn):
     lift[:, [7, 9]] += wave[:, 1] * .5
     lift -= curl[:, None] * np.clip(y - .15, 0, 1) ** 2
     yy = y - .35 * curl[:, None] ** 2 * y ** 3
+    if bloom.any():                                                    # a flower is turned on its stalk, so that it looks outward
+        part = np.arange(11) > 0                                       # all but the foot of its stalk
+        turn = np.where(bloom, np.radians(rng.normal(66, 12, n)), 0)[:, None] * part
+        back = np.where(part, y - .50, 0)
+        cup = np.where(bloom[:, None], .55 * np.abs(x) ** 1.5 + .9 * np.abs(y - .74) ** 1.5 * part, 0)
+        yy = np.where(bloom[:, None], np.where(part, .50 + back * np.cos(turn) + cup * np.sin(turn), y), yy)
+        lift = np.where(bloom[:, None], -back * np.sin(turn) + cup * np.cos(turn), lift)
+        fold = np.where(bloom, 0, fold)
     O = np.array([onto(t["pos"][i], *drawn[chain[i]]) for i in I])         # on the twig as it is drawn
     O += norm(Y - e * (Y * e).sum(1, keepdims=True)) * np.minimum(t["r"][I], .002)[:, None] * .6
     V = O[:, None] + scale[:, None, None] * (x * np.cos(fold)[:, None])[..., None] * X[:, None] + scale[:, None, None] * (yy[..., None] * Y[:, None] + lift[..., None] * Z[:, None])
@@ -541,6 +581,8 @@ def leaves(t, k, q, rng, top, far, runs, limb_of, phase, drawn):
     hue = (.6 * shoot[:, 1] + .6 * rng.normal(size=n))[:, None]
     col = tone * (np.array((.60, .72, .78)) * (1 - lit_) + np.array((.97, .93, .78)) * lit_) * (1 + hue * np.array((.10, .015, -.13)))
     col = np.clip(col, .35, 1)
+    if bloom.any():
+        col = np.where(bloom[:, None], np.clip((.86 + .06 * rng.normal(size=n))[:, None] * (1 - .16 * (1 - lit_)), .5, 1), col)
     C[..., :3], C[..., 3] = col[:, None], 1
     W[..., 0] = np.clip(V[..., 2] / top, 0, 1) ** 2
     W[..., 1] = (np.clip(far[I] / 2.5, 0, 1) ** 1.5)[:, None]
@@ -682,9 +724,11 @@ def write(kind, path):
         nodes.append(dict(name=shape, translation=[round(x, 2), 0, 0], children=[], extras=dict(kind=kind, age=t["year"], wind="COLOR_1: r stem, g branch, b time offset, a leaf")))
         me = nodes[-1]["children"]
         for part, a, mat in (("Wood", wood, 0), ("Leaves", leaf, 1)):
+            if not len(a[5]):
+                continue
             me.append(len(nodes))
             nodes.append(dict(name=f"{shape}_{part}", mesh=g.mesh(f"{shape}_{part}", *a, mat)))
-        for i, (line, a, b) in enumerate(((line, a, b) for line in t["stems"] for a, b in ((-.05, .9), (.9, 1.8))), 1):
+        for i, (line, a, b) in enumerate(((line, a, b) for line in t["stems"] for a, b in kinds.of(shape).get("hull", ((-.05, .9), (.9, 1.8)))), 1):
             V, F = stem_hull(line, a, b)
             y = np.stack([V[:, 0], V[:, 2], -V[:, 1]], 1).astype(np.float32)
             n = norm(y - y.mean(0)).astype(np.float32)
@@ -695,7 +739,7 @@ def write(kind, path):
         V = np.r_[wood[0], leaf[0]]
         x += 6
         print(f"{shape}: {len(wood[5]) + len(leaf[5])} triangles; {len(V)} points; {int(t['leaf'].sum())} leaves; size {(V.max(0) - V.min(0)).round(2)} up to {V[:, 2].max():.2f}; stem at 1.3 m {2000 * float(np.interp(1.3, stem[0][:, 2], stem[1])):.0f} mm; "
-              f"lowest leaf {leaf[0][:, 2].min():.2f}; {count}", flush=True)
+              f"lowest leaf {leaf[0][:, 2].min(initial=9):.2f}; {count}", flush=True)
     g.write(path)
     print(f"{path}: {os.path.getsize(path) / 1e6:.1f} MB")
 

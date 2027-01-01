@@ -1,0 +1,67 @@
+{
+ "id": "ice_station_cook",
+ "kind": "character",
+ "culture": "human",
+ "name": "Pilar Quint",
+ "short": "The cook of {human_ice_station}.",
+ "long": "She used to sing while she worked. For three months she has cooked without fire and without a sound.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Her own model is missing: a broad woman of sixty."
+ ],
+ "values": {
+  "species": "human",
+  "place": "human_ship",
+  "person": "human_resident",
+  "stand_in": true,
+  "trust": 50,
+  "role": "Cook",
+  "room": "Room_Crew_Quarters",
+  "speaks": "Begins like somebody who loves to talk, and cuts herself off in the middle, because talking costs air. Aboard she slowly forgets to stop.",
+  "habit": "Puts a hand over her mouth when she is about to laugh.",
+  "day": [
+   {
+    "when": {
+     "not": {
+      "any": [
+       {
+        "fact": "six_station",
+        "is": "eight"
+       },
+       {
+        "fact": "six_station",
+        "is": "year"
+       },
+       {
+        "fact": "six_station",
+        "is": "unknown"
+       },
+       {
+        "fact": "six_station",
+        "is": "closed"
+       }
+      ]
+     }
+    },
+    "about": "Still at {human_ice_station}."
+   },
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Crew_Quarters",
+    "about": "She stands at the small stove and holds her hand over the pan, to feel that it is hot.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "about": "She is asleep."
+   }
+  ]
+ }
+}

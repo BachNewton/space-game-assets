@@ -1355,6 +1355,103 @@
     }
    }
   },
+  "station_register": {
+   "name": "Register of the Missing",
+   "asks": "Whom are you looking for?",
+   "where": "the tilted pane on the table in the Register of the Missing, where an officer and whoever asks sit side by side",
+   "format": "2D",
+   "because": "A few words, read by two people side by side",
+   "size": [
+    1616,
+    1000
+   ],
+   "parts": {
+    "question": {
+     "shows": "what is asked next",
+     "moves": "Whom are you looking for? Then, when somebody was chosen, the name in its own script, with the name to read below it"
+    },
+    "name": {
+     "shows": "the name",
+     "moves": "chosen by its first letter, then from a short list that takes the place of the list of peoples; nobody has to type"
+    },
+    "people": {
+     "shows": "the people",
+     "moves": "the name of the people chosen below"
+    },
+    "last_seen": {
+     "shows": "where the person was last seen",
+     "moves": "a place, in a few words"
+    },
+    "answer": {
+     "shows": "what the register knows",
+     "moves": "takes the place of the list of peoples: who asked for the person; Still looking or Found; whether an officer is looking now; and where the card stands on the wall: people, row, place. Never that somebody is dead, never a number of days"
+    },
+    "people_amarit": {
+     "shows": "the Amarit",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_brannoc": {
+     "shows": "the Brannoc",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_hallin": {
+     "shows": "the Hallin",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_human": {
+     "shows": "the Human",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_idrin": {
+     "shows": "the Idrin",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_joined": {
+     "shows": "the Joined",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_kesh": {
+     "shows": "the Kesh",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_likewise": {
+     "shows": "the Likewise",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_lorune": {
+     "shows": "the Lorune",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_marowen": {
+     "shows": "the Marowen",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_ombrey": {
+     "shows": "the Ombrey",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_oshene": {
+     "shows": "the Oshene",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_pellin": {
+     "shows": "the Pellin",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_selvane": {
+     "shows": "the Selvane",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_stelk": {
+     "shows": "the Stelk",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    },
+    "people_tender": {
+     "shows": "the Tender",
+     "moves": "lights up while it is chosen. The stick goes from people to people, or a finger touches one"
+    }
+   }
+  },
   "ship_map": {
    "name": "You are here",
    "asks": "Where is what I look for?",

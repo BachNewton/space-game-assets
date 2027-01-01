@@ -1,0 +1,364 @@
+{
+ "id": "the_gate",
+ "kind": "battle",
+ "culture": "human",
+ "name": "Between the beams",
+ "short": "A family is going backward.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "What the Registrar can't sign for is found by asking about the children, whom one hears from the first call on.",
+  "Whoever gives no order sees the trader go in, and that is an end like the others."
+ ],
+ "values": {
+  "place": "human_ship",
+  "stake": "One woman who has done enough, a family that has nothing to do with it, and thirty-one thousand people behind a gate. Nobody here wants to kill anybody.",
+  "ships": [
+   {
+    "ship": "human_ship",
+    "side": "ours",
+    "begins": "Beside the two, a few ship's lengths away, with the shield up.",
+    "wants": "That nobody is taken away against their will, and that everybody gets home.",
+    "gives_way": {
+     "when": {
+      "ship": "human_ship",
+      "hull": true,
+      "is": "failing"
+     },
+     "shows": "The captain takes the ship back and flies her out."
+    }
+   },
+   {
+    "ship": "stelk_ship",
+    "side": "theirs",
+    "begins": "At rest, with the gate open and six of her ten beams on the {trader}.",
+    "wants": "To take the {trader} in whole, without a shot, and to take one person out.",
+    "gives_way": {
+     "when": {
+      "any": [
+       {
+        "fact": "gate_fired",
+        "is": true
+       },
+       {
+        "all": [
+         {
+          "ordered": "between"
+         },
+         {
+          "fact": "gate_children",
+          "is": true
+         }
+        ]
+       }
+      ]
+     },
+     "shows": "One beam after another goes out. The gate stays open, and empty."
+    }
+   },
+   {
+    "ship": "trader",
+    "side": "between",
+    "begins": "Stern first, slowly, toward the gate. Her one ring is on full.",
+    "wants": "Away. She has six people aboard, and a lady.",
+    "gives_way": {
+     "when": {
+      "ship": "trader",
+      "near": "stelk_ship",
+      "is": "close"
+     },
+     "shows": "Her ring goes out. She has nothing left to pull with."
+    }
+   }
+  ],
+  "orders": [
+   {
+    "id": "between",
+    "text": "Put us between them.",
+    "to": "crew_helm",
+    "verb": "stand_between",
+    "of": "trader",
+    "means": "Into the beams, in her place",
+    "objects": {
+     "line": "Into ten beams, with three hundred aboard. Yes, First Officer. Hold on to your cups.",
+     "intent": "He says aloud what he has been asked for, and then does it well."
+    }
+   },
+   {
+    "id": "pull",
+    "text": "Take hold of the trader, and pull.",
+    "to": "crew_watch_officer",
+    "verb": "tow",
+    "of": "trader",
+    "means": "Two ships pull at a small one",
+    "objects": {
+     "line": "Then we're both tearing at a family. All right. Gently.",
+     "intent": "She has counted who sits in it."
+    }
+   },
+   {
+    "id": "fire",
+    "text": "Shoot out their emitters. Only those.",
+    "to": "crew_watch_officer",
+    "verb": "aim_at",
+    "of": "stelk_ship",
+    "part": "The emitters of her tractor beams",
+    "means": "There are people behind them",
+    "note": "Had the emitters of the {stelk_ship} shot at.",
+    "does": [
+     {
+      "set": "gate_fired",
+      "to": true
+     }
+    ],
+    "objects": {
+     "line": "There's a room behind each of those. I can't see if anybody's in it. Firing.",
+     "intent": "She wants it to have been said before it is done."
+    }
+   },
+   {
+    "id": "quiet",
+    "text": "Nobody fires.",
+    "to": "crew_watch_officer",
+    "verb": "hold_fire",
+    "means": "The Registrar will see it, too"
+   },
+   {
+    "id": "away",
+    "text": "Take us out of here.",
+    "to": "crew_helm",
+    "verb": "break_off",
+    "means": "The trader stays behind",
+    "note": "Left the {trader} behind, in the beams of the {stelk_ship}.",
+    "does": [
+     {
+      "set": "gate_outcome",
+      "to": "left"
+     },
+     {
+      "pass_hours": 1,
+      "with": "gate_registrar"
+     }
+    ],
+    "objects": {
+     "line": "The girl's still on the line. Yes. Turning.",
+     "intent": "He wants the player to have heard it, and doesn't refuse."
+    }
+   }
+  ],
+  "calls": [
+   {
+    "when": "hit",
+    "who": "crew_helm",
+    "lines": [
+     "Beam on us. All of it.",
+     "That's two more on us.",
+     "She's pulling. We're pulling back.",
+     "Ten beams. I can feel them."
+    ]
+   },
+   {
+    "when": "shield_worn",
+    "who": "crew_watch_officer",
+    "lines": [
+     "The shield's getting thin.",
+     "Shield's thin on the starboard side.",
+     "The starboard shield is fraying."
+    ]
+   },
+   {
+    "when": "shield_down",
+    "who": "crew_watch_officer",
+    "lines": [
+     "No shield to starboard!",
+     "Starboard shield's gone!",
+     "Starboard side is open!"
+    ]
+   },
+   {
+    "when": "hull_hurt",
+    "who": "crew_watch_officer",
+    "lines": [
+     "Something's bending. Starboard.",
+     "That was the hull.",
+     "Starboard hangar, everybody out!"
+    ]
+   },
+   {
+    "when": "pulled_closer",
+    "of": "trader",
+    "who": "trader_daughter",
+    "lines": [
+     "We're getting closer! Over.",
+     "I can see inside it. Over.",
+     "It's really big. Over."
+    ]
+   },
+   {
+    "when": "gives_way",
+    "who": "crew_watch_officer",
+    "lines": [
+     "They're letting go! Beam by beam.",
+     "Six beams. Four. None.",
+     "Their beams are off us."
+    ]
+   },
+   {
+    "when": "fires",
+    "who": "crew_watch_officer",
+    "lines": [
+     "Two hits. That's two emitters.",
+     "Emitters are out. Two of them.",
+     "Hit. They're not shooting back."
+    ]
+   },
+   {
+    "when": "quiet",
+    "who": "crew_helm",
+    "lines": [
+     "Nothing new. She's still sliding.",
+     "Everybody's waiting for somebody.",
+     "Steady. They're watching us."
+    ]
+   }
+  ],
+  "turns": [
+   {
+    "id": "begins",
+    "start": "gate_talk"
+   },
+   {
+    "id": "closer",
+    "when": {
+     "ship": "trader",
+     "near": "stelk_ship",
+     "is": "close"
+    },
+    "start": "gate_steps_out"
+   },
+   {
+    "id": "bends",
+    "when": {
+     "ship": "human_ship",
+     "hull": true,
+     "is": "hurt"
+    },
+    "start": "gate_we_bend"
+   },
+   {
+    "id": "three",
+    "when": {
+     "fact": "gate_fired",
+     "is": true
+    },
+    "start": "gate_three_names"
+   }
+  ],
+  "ends": [
+   {
+    "id": "talked",
+    "how": "agreed",
+    "when": {
+     "any": [
+      {
+       "fact": "gate_outcome",
+       "is": "sent"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "handed"
+      }
+     ]
+    },
+    "text": "The Registrar let go of the {trader}."
+   },
+   {
+    "id": "away",
+    "how": "left",
+    "when": {
+     "fact": "gate_outcome",
+     "is": "left"
+    },
+    "text": "Behind us the gate closed, without a sound."
+   },
+   {
+    "id": "shot",
+    "how": "achieved",
+    "when": {
+     "fact": "gate_outcome",
+     "is": "freed"
+    },
+    "text": "The {trader} is flying forward again."
+   },
+   {
+    "id": "stood",
+    "how": "achieved",
+    "when": {
+     "all": [
+      {
+       "ordered": "between"
+      },
+      {
+       "ordered": "pull"
+      },
+      {
+       "fact": "gate_children",
+       "is": true
+      }
+     ]
+    },
+    "text": "We stood in the beams until he let go. The {trader} is flying forward again.",
+    "does": [
+     {
+      "set": "gate_outcome",
+      "to": "freed"
+     },
+     {
+      "pass_hours": 1,
+      "with": "gate_registrar"
+     }
+    ]
+   },
+   {
+    "id": "out",
+    "how": "lost",
+    "when": {
+     "ship": "human_ship",
+     "hull": true,
+     "is": "failing"
+    },
+    "text": "The captain said thank you, and took the ship back.",
+    "does": [
+     {
+      "set": "gate_outcome",
+      "to": "lost"
+     },
+     {
+      "pass_hours": 1,
+      "with": "gate_registrar"
+     }
+    ]
+   },
+   {
+    "id": "inside",
+    "how": "nothing_done",
+    "when": {
+     "ship": "trader",
+     "near": "stelk_ship",
+     "is": "inside"
+    },
+    "text": "The gate closed behind the {trader}.",
+    "does": [
+     {
+      "set": "gate_outcome",
+      "to": "taken"
+     },
+     {
+      "pass_hours": 1,
+      "with": "gate_registrar"
+     }
+    ]
+   }
+  ]
+ }
+}

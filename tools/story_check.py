@@ -9,10 +9,12 @@ import os
 import performance
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KINDS = ("quest", "dialogue", "scene", "character", "fact", "thing")
-ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "watch", "speaks_to", "talked", "has", "quest", "did", "supply", "trade_with")
-CHANGES = ("set", "add", "trust", "give", "take", "start", "appear", "leave", "supply", "trade_with", "pass_hours", "pass_until")
+KINDS = ("quest", "dialogue", "scene", "character", "fact", "thing", "battle")
+ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "watch", "speaks_to", "talked", "has", "quest", "did", "supply", "trade_with", "ship", "ordered")
+CHANGES = ("set", "add", "trust", "give", "take", "start", "appear", "leave", "supply", "trade_with", "pass_hours", "pass_until", "damage")
 SUPPLY, TRADE = ("none", "short", "enough", "plenty"), ("open", "strained", "closed")
+SHOWS = {"shield": ("whole", "worn", "down"), "hull": ("whole", "hurt", "failing"), "near": ("inside", "close", "away")}         # how a ship is in a battle. The numbers behind the words are the engine's
+ENDS = {"left", "nothing_done", "lost"}                                 # every battle can end like this, and the story goes on
 SHIPS = ("starship", "shuttlecraft", "station", "civilian_ship")
 PLACES = ("world", "system", "station", "capital", "point_of_interest", "derelict", "anomaly", "nebula", "starship", "shuttlecraft", "civilian_ship")
 DEEDS = {"attacked": SHIPS + ("character", "satellite"), "destroyed": SHIPS + ("satellite",), "killed": ("character",), "stunned": ("character",), "spared": SHIPS + ("character",),
@@ -67,6 +69,13 @@ def check(entries, built, problem, note, only=None):
             except (OSError, ValueError, KeyError, TypeError):
                 plans[place] = None
         return plans[place]
+
+    def sections(ship):
+        try:
+            with open(os.path.join(ROOT, built[ship]["files"]["sections_data"]), encoding="utf-8") as f:
+                return json.load(f)["sections"]
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
 
     def spot(i, e, s):
         place = e["values"].get("place")
@@ -153,6 +162,13 @@ def check(entries, built, problem, note, only=None):
                     problem(i, f"asks whether {o[a]} was held, which is no dialogue")
                 elif a == "in_room":
                     spot(i, e, {"room": o[a]})
+                elif a == "ship":
+                    asks = [x for x in SHOWS if x in o]
+                    those = [x for x in mine.values() if x["kind"] == "battle" and (x is e or e["kind"] != "battle") and o["ship"] in [s["ship"] for s in x["values"]["ships"]]]
+                    if len(asks) != 1 or o.get("is") not in SHOWS[asks[0]] or not those or "near" in o and not any(o["near"] in [s["ship"] for s in x["values"]["ships"]] for x in those):
+                        problem(i, f"asks the ship {o['ship']} for something that it can't be in a battle. It needs shield, hull or near, and is")
+                elif a == "ordered" and not any(o[a] == x["id"] for b in mine.values() if b["kind"] == "battle" and (b is e or e["kind"] != "battle") for x in b["values"]["orders"]):
+                    problem(i, f"asks for the order {o[a]}, which no battle has")
             elif k in ("does", "on_start", "on_done", "at_end"):
                 what = [c for c in CHANGES if c in o]
                 if len(what) != 1:
@@ -176,8 +192,16 @@ def check(entries, built, problem, note, only=None):
                     problem(i, "pass_hours goes with a character, and at a place or room")
                 elif w == "start":
                     started.add(o["start"])
-                    if kind(o["start"]) not in ("dialogue", "scene", "quest"):
-                        problem(i, f"starts {o['start']}, which is no dialogue, scene or quest")
+                    if kind(o["start"]) not in ("dialogue", "scene", "quest", "battle"):
+                        problem(i, f"starts {o['start']}, which is no dialogue, scene, quest or battle")
+                elif w == "damage":
+                    parts = sections(o["damage"])
+                    if parts is None:
+                        problem(i, f"damages {o['damage']}, which has no list of sections")
+                    elif o.get("part") not in parts:
+                        problem(i, f"{o['damage']} has no section {o.get('part')}")
+                    elif set(o.get("rooms", [])) - set(parts[o["part"]].get("rooms", [])):
+                        problem(i, f"{o['part']} of {o['damage']} doesn't hold all of these rooms: {', '.join(o['rooms'])}")
             elif k == "where":
                 spot(i, e, o)
         if "because" not in v and "starts_when" in v and any("did" in c for c in conditions(v["starts_when"])):
@@ -203,6 +227,8 @@ def check(entries, built, problem, note, only=None):
                 spot(i, e, {"room": v["room"], "marker": v["marker"]})
         if e["kind"] == "dialogue":
             talk(i, v, problem, clip, kind)
+        elif e["kind"] == "battle":
+            fight(i, v, problem, kind, started)
         elif e["kind"] == "scene":
             for n, a in enumerate(v["acts"], 1):
                 need, who = NEEDS.get(a["do"]), a.get("who")
@@ -219,7 +245,7 @@ def check(entries, built, problem, note, only=None):
     for i, e in mine.items() if only is None else ():
         if e["kind"] == "fact" and i not in read:
             problem(i, "nothing ever asks for it, so it changes nothing")
-        if e["kind"] in ("dialogue", "scene", "quest") and i not in started and "starts_when" not in e["values"]:
+        if e["kind"] in ("dialogue", "scene", "quest", "battle") and i not in started and "starts_when" not in e["values"]:
             problem(i, "nothing starts it")
         if e["kind"] == "quest":
             held(i, e, entries, mine, kind, problem)
@@ -238,7 +264,7 @@ def held(i, e, entries, mine, kind, problem):
     for k in ("holds", "meets", "if_passed", "bond", "noticed_when", "echo_of"):
         if k in v and k not in PACE[v["story"]]:
             problem(i, f"{k} doesn't belong to the kind {v['story']}")
-    deeds = [d for x in mine.values() for n in list(x["values"].get("nodes", {}).values()) + [{"answers": x["values"].get("uses", [])}] for a in n.get("answers", []) if "needs" not in a for d in a.get("does", [])]
+    deeds = [d for x in mine.values() for n in list(x["values"].get("nodes", {}).values()) + [{"answers": x["values"].get("uses", []) + x["values"].get("orders", [])}] for a in n.get("answers", []) if "needs" not in a for d in a.get("does", [])]
     steps = [] if "holds" not in v else [("the quest", v, {"any": [s["done_when"] for s in v["steps"] if "ends" in s]})]
     if v["story"] == "crossing" and "minutes" not in v.get("holds", {"minutes": 1}):
         problem(i, "a crossing says in minutes roughly how long it holds the player")
@@ -274,6 +300,37 @@ def held(i, e, entries, mine, kind, problem):
 
 
 ROOM_KIND = {"engine": "engine_room", "medical": "medical_bay"}         # the floor plan's word: the catalog's word
+
+
+def fight(i, v, problem, kind, started):
+    """A battle: everybody has something that makes them stop, and there is always a way out."""
+    ships = [s["ship"] for s in v["ships"]]
+    for s in ships:
+        if kind(s) not in SHIPS:
+            problem(i, f"{s} fights, and is no ship")
+    for name in ("orders", "turns", "ends"):
+        ids = [x["id"] for x in v.get(name, [])]
+        if len(set(ids)) < len(ids):
+            problem(i, f"two of its {name} have the same id")
+    for o in v["orders"]:
+        if kind(o["to"]) != "character":
+            problem(i, f"the order {o['id']} goes to {o['to']}, who is no character")
+        if "of" in o and o["of"] not in ships or "part" in o and o["verb"] != "aim_at" or o["verb"] in ("stand_between", "follow", "tow", "aim_at") and "of" not in o:
+            problem(i, f"the order {o['id']}: of names a ship of this battle, and part belongs to aim_at")
+    if not any(o["verb"] == "break_off" and "needs" not in o for o in v["orders"]):
+        problem(i, "has no order to break off that can always be given")
+    for c in v["calls"]:
+        if kind(c["who"]) != "character" or "of" in c and c["of"] not in ships:
+            problem(i, f"the calls for {c['when']} name somebody or a ship that isn't there")
+        for x in c["lines"]:
+            if len(x.split()) > 7:
+                problem(i, f"a call has more than seven words: {x}")
+    for t in v.get("turns", []):
+        started.add(t["start"])
+        if kind(t["start"]) != "dialogue":
+            problem(i, f"turns into {t['start']}, which is no dialogue")
+    if ENDS - {x["how"] for x in v["ends"]}:
+        problem(i, f"lacks an end for {', '.join(sorted(ENDS - {x['how'] for x in v['ends']}))}: the story goes on after each of them")
 
 
 def talk(i, v, problem, clip, kind):
@@ -374,6 +431,11 @@ def finish(i, e, entries, mine, problem):
                 do(n.get("does", []))
                 for a in n.get("answers", []):
                     do(a.get("does", []))
+        elif mine[k]["kind"] == "battle":
+            for x in v["orders"] + v["ends"]:
+                do(x.get("does", []))
+            for x in v.get("turns", []):
+                begin(x["start"])
         elif mine[k]["kind"] == "scene":
             do([a["does"] for a in v["acts"] if "does" in a] + v.get("at_end", []))
 
@@ -475,6 +537,18 @@ def lines(built):
             for a in v["acts"]:
                 if a["do"] == "say":
                     out[f"{i}.{a['id']}"] = {"who": a["who"], "text": a["line"], "spoken": True, **({"marked": a["marked"]} if "marked" in a else {})}
+        elif k == "battle":
+            for o in v["orders"]:
+                for key in ("text", "means", "note"):
+                    if key in o:
+                        out[f"{i}.{o['id']}" + ("" if key == "text" else f".{key}")] = {"who": None if key == "means" else "player", "text": o[key], "spoken": False}
+                if "objects" in o:
+                    out[f"{i}.{o['id']}.objects"] = {"who": o["to"], "text": o["objects"]["line"], "spoken": True}
+            for m, c in enumerate(v["calls"], 1):
+                for n, x in enumerate(c["lines"], 1):
+                    out[f"{i}.call_{m}_{n}"] = {"who": c["who"], "text": x, "spoken": True}
+            for x in v["ends"]:
+                out[f"{i}.ending.{x['id']}"] = {"who": None, "text": x["text"], "spoken": False}
         elif k == "thing":
             for m, x in enumerate(v["looks"], 1):
                 for key in ("shows", "reads"):

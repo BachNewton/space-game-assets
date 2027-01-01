@@ -42,7 +42,7 @@
   "nodes": {
    "an_hour": {
     "who": "crew_night_engineer",
-    "line": "An hour they've looked into it. They can't see anything wrong. I can't hear anything wrong, either.",
+    "line": "They've looked into it for an hour. They found nothing wrong with it. I heard nothing wrong with it, either.",
     "intent": "She tries it out on the player before she says it to Anton.",
     "performance": [
      {

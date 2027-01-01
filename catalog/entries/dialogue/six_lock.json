@@ -1,0 +1,229 @@
+{
+ "id": "six_lock",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Close it first",
+ "short": "The lock of a small station.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The lock holds two people. Frost on the inside of the outer door."
+ ],
+ "values": {
+  "place": "human_ice_station",
+  "room": "Room_Ice_Lock",
+  "with": [
+   "ice_station_head"
+  ],
+  "again": false,
+  "first": "close_",
+  "nodes": {
+   "close_": {
+    "who": "ice_station_head",
+    "line": "Close it. Please. Close it first.",
+    "intent": "She has listened to that door for a year.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "next": "five_standing"
+   },
+   "five_standing": {
+    "who": "ice_station_head",
+    "line": "Signe Vasko. We're six. Five can stand. Excuse me. I'll sit.",
+    "intent": "She has stood up for the guest, and it was too much.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "Signe",
+      "mark": "signe",
+      "look": "player"
+     },
+     {
+      "on": "Excuse",
+      "mark": "excuse",
+      "look": "down"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Are you ill?”",
+      "next": "the_air"
+     },
+     {
+      "text": "“We've brought your relief.”",
+      "next": "the_air_2"
+     }
+    ]
+   },
+   "the_air": {
+    "who": "ice_station_head",
+    "line": "No. It's the air. One drum. Six people. One year. The year's over.",
+    "intent": "She gives it as one gives the time.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "next": "we_sit"
+   },
+   "the_air_2": {
+    "who": "ice_station_head",
+    "line": "Good. Have they got a drum? Ours was for a year. The year's over.",
+    "intent": "It is the only thing that she wants to know of them.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "next": "we_sit"
+   },
+   "we_sit": {
+    "who": "ice_station_head",
+    "line": "So we sit. We don't talk much. We don't laugh. It isn't difficult.",
+    "intent": "She believes that.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Why didn't you tell us?”",
+      "next": "hurried"
+     },
+     {
+      "text": "“You've got air now. You can talk.”",
+      "next": "not_yet_"
+     }
+    ]
+   },
+   "not_yet_": {
+    "who": "ice_station_head",
+    "line": "Yes. Tomorrow.",
+    "intent": "She can't do it on command.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "hurried"
+   },
+   "hurried": {
+    "who": "ice_station_head",
+    "line": "If we'd said it, you'd have hurried. Then somebody gets hurt.",
+    "intent": "It was her decision, and she has defended it every evening.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "third_clamp",
+       "is": "player_held"
+      },
+      "next": "your_hand_"
+     },
+     {
+      "when": {
+       "any": [
+        {
+         "fact": "ruiz_hand_burned",
+         "is": true
+        },
+        {
+         "fact": "koskinen_ear_hurt",
+         "is": true
+        }
+       ]
+      },
+      "next": "somebody_was"
+     }
+    ],
+    "next": "nobody_was"
+   },
+   "your_hand_": {
+    "who": "ice_station_head",
+    "line": "What's that? On your hand. Was that hurrying?",
+    "intent": "She has understood it before she has finished asking.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "in_there"
+   },
+   "somebody_was": {
+    "who": "ice_station_head",
+    "line": "Your captain told us. That somebody was hurt. On the first night. So that was for nothing.",
+    "intent": "She has thought about it since his call.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "in_there"
+   },
+   "nobody_was": {
+    "who": "ice_station_head",
+    "line": "Was anybody? No? Good. Then it was right. I think.",
+    "intent": "She has waited a long time to be able to ask.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "I think",
+      "mark": "i_think",
+      "look": "away"
+     }
+    ],
+    "next": "in_there"
+   },
+   "in_there": {
+    "who": "ice_station_head",
+    "line": "Come in. Walk slowly. Not because of us. You'll see that you do it anyway.",
+    "intent": "She gets up again, in two parts.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "does": [
+     {
+      "start": "six_table"
+     }
+    ]
+   }
+  }
+ }
+}

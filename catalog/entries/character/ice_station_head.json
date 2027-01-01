@@ -1,0 +1,66 @@
+{
+ "id": "ice_station_head",
+ "kind": "character",
+ "culture": "human",
+ "name": "Signe Vasko",
+ "short": "She is in charge of the count at {human_ice_station}.",
+ "long": "She has kept five people alive by making them sit still. She would like somebody to tell her to stop.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Her own model is missing: a gaunt, upright woman of fifty, hair tied back with cable."
+ ],
+ "values": {
+  "species": "human",
+  "place": "human_ship",
+  "person": "human_elder",
+  "stand_in": true,
+  "trust": 50,
+  "role": "Head of the count",
+  "room": "Hallway_01",
+  "speaks": "Few words at a time, with a breath between. She has measured out sentences for three months, and goes on doing it where there is enough air. Never a complaint.",
+  "habit": "Sits down as soon as she has stopped walking. Switches off lamps in empty rooms.",
+  "day": [
+   {
+    "when": {
+     "not": {
+      "any": [
+       {
+        "fact": "six_station",
+        "is": "eight"
+       },
+       {
+        "fact": "six_station",
+        "is": "year"
+       },
+       {
+        "fact": "six_station",
+        "is": "unknown"
+       },
+       {
+        "fact": "six_station",
+        "is": "closed"
+       }
+      ]
+     }
+    },
+    "about": "Still at {human_ice_station}."
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "room": "Hallway_01",
+    "about": "She walks along the doors and switches off each lamp that nobody needs.",
+    "cues": [
+     {
+      "look": "up"
+     }
+    ]
+   },
+   {
+    "about": "She sits in her cabin, by a small light."
+   }
+  ]
+ }
+}

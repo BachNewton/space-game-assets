@@ -1,0 +1,193 @@
+{
+ "id": "six_wakes_here",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "What day is it",
+ "short": "Tomek Reyes wakes up.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Bram has a beard of three months. Nobody answers the question about it."
+ ],
+ "values": {
+  "place": "human_ice_station",
+  "room": "Room_Ice_Common",
+  "with": [
+   "ice_station_sleeper",
+   "ice_station_doctor",
+   "ice_station_cook",
+   "ice_station_head"
+  ],
+  "again": false,
+  "first": "looking",
+  "nodes": {
+   "looking": {
+    "who": "ice_station_sleeper",
+    "line": "Why's everybody looking at me? Who's that? Is that the ship? It's the ship! What day is it?",
+    "intent": "He is the only one in the room who speaks at full voice.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "It's the ship",
+      "mark": "it_s_the_ship",
+      "face": "glad"
+     }
+    ],
+    "waiting": [
+     {
+      "who": "ice_station_cook",
+      "look": "down"
+     },
+     {
+      "who": "ice_station_doctor",
+      "look": "ice_station_sleeper"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Longer than ten days.”",
+      "means": "Tell him",
+      "does": [
+       {
+        "set": "six_told",
+        "to": "truth"
+       }
+      ],
+      "next": "how_long",
+      "note": "Told Tomek that it was longer than ten days."
+     },
+     {
+      "text": "“Ten days. We came early.”",
+      "means": "Give him the number that he agreed to",
+      "does": [
+       {
+        "set": "six_told",
+        "to": "ten"
+       }
+      ],
+      "next": "ten_",
+      "note": "Told Tomek that he slept for ten days."
+     },
+     {
+      "text": "(Look at the doctor.)",
+      "means": "Let him say it himself",
+      "does": [
+       {
+        "set": "six_told",
+        "to": "truth"
+       }
+      ],
+      "next": "he_says",
+      "note": "Left it to Dr. Obi to tell Tomek."
+     }
+    ]
+   },
+   "how_long": {
+    "who": "ice_station_sleeper",
+    "line": "How much longer? Signe? Pilar? Say something, one of you! What's wrong with you all?",
+    "intent": "Nobody here has raised their voice for three months.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "Signe",
+      "mark": "signe",
+      "look": "ice_station_head"
+     },
+     {
+      "on": "Pilar",
+      "mark": "pilar",
+      "look": "ice_station_cook"
+     }
+    ],
+    "next": "on_the_door"
+   },
+   "he_says": {
+    "who": "ice_station_doctor",
+    "line": "Longer than you gave me, Tomek. I didn't wake you. It was me who filled it, every time.",
+    "intent": "He gets up for it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "ice_station_sleeper"
+     }
+    ],
+    "next": "on_the_door"
+   },
+   "on_the_door": {
+    "who": "ice_station_doctor",
+    "line": "It's on the door. I'll come with you, if you like. Or I'll stay here.",
+    "intent": "He offers him both.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "ice_station_sleeper"
+     }
+    ],
+    "next": "five_ten"
+   },
+   "five_ten": {
+    "who": "ice_station_sleeper",
+    "line": "Five. Ten. Fifteen. Is that... who made these? Twenty. Did you shave me?",
+    "intent": "He counts as he has learned to count ice: aloud, and without stopping.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "Did",
+      "mark": "did",
+      "voice": "quiet"
+     }
+    ],
+    "does": [
+     {
+      "start": "six_relief"
+     }
+    ]
+   },
+   "ten_": {
+    "who": "ice_station_sleeper",
+    "line": "Ten! Told you. I said I can do ten. I feel like a hundred. Is there anything to eat? Bram, since when have you got a beard?",
+    "intent": "Nobody laughs, and he thinks that they are tired.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "glad"
+     },
+     {
+      "on": "Bram",
+      "mark": "bram",
+      "look": "away"
+     }
+    ],
+    "next": "since_when"
+   },
+   "since_when": {
+    "who": "ice_station_cook",
+    "line": "Since... eat. Eat something. It's cold. I'm sorry that it's cold.",
+    "intent": "She turns his bowl over and can't look at him.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     }
+    ],
+    "does": [
+     {
+      "start": "six_relief"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "six_station",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Who keeps the lamp at {human_ice_station}",
+ "short": "Whether six others stay, and until when.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "open",
+  "choices": [
+   "open",
+   "eight",
+   "year",
+   "unknown",
+   "closed"
+  ]
+ }
+}

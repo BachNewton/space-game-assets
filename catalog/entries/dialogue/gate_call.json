@@ -1,0 +1,120 @@
+{
+ "id": "gate_call",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "I'm doing the talking",
+ "short": "A girl on the radio.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "trader_daughter",
+   "crew_captain"
+  ],
+  "by_voice": [
+   "trader_daughter"
+  ],
+  "again": false,
+  "first": "this_is_kit",
+  "nodes": {
+   "this_is_kit": {
+    "who": "trader_daughter",
+    "line": "This is the {trader}, this is Kit. My mother's flying, so I'm doing the talking. We're going backward. Our ring is on full, and we're going backward! Over.",
+    "intent": "She has been told to stay calm, and is very nearly calm.",
+    "performance": [
+     {
+      "voice": "firm"
+     }
+    ],
+    "next": "any_ship"
+   },
+   "any_ship": {
+    "who": "trader_daughter",
+    "line": "They want to inspect us. All of us, the whole ship. There's six of us, my brother's four. And a lady. I'm not meant to say that. Over.",
+    "intent": "It has slipped out, and she hears it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "next": "until_"
+   },
+   "until_": {
+    "who": "crew_captain",
+    "line": "That's the {stelk_ship}. I'll talk to them, and you have the ship. If we stand in there, First Officer, then we stand there until one of us lets go. We can also fly on.",
+    "intent": "He gives both the same weight, and looks at the girl's light.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "We can",
+      "mark": "we_can",
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Take us in.”",
+      "means": "Between a courthouse and a family",
+      "does": [
+       {
+        "set": "gate_outcome",
+        "to": "going"
+       }
+      ],
+      "next": "have_the_ship",
+      "note": "Flew in between the {trader} and the {stelk_ship}."
+     },
+     {
+      "text": "“Pass her call on. We fly on.”",
+      "means": "There's nobody else near",
+      "does": [
+       {
+        "set": "gate_outcome",
+        "to": "passed"
+       },
+       {
+        "pass_hours": 1,
+        "with": "gate_registrar"
+       }
+      ],
+      "next": "somebody_else",
+      "note": "Passed on the call of the {trader}, and flew on."
+     }
+    ]
+   },
+   "have_the_ship": {
+    "who": "crew_captain",
+    "line": "Mr. Roy, Ms. Haddad. You hear the first officer. Kit, we're coming. You're doing that very well.",
+    "intent": "He means the last sentence.",
+    "performance": [
+     {
+      "when": "before",
+      "turn_to": "Seat_02"
+     },
+     {
+      "on": "Kit",
+      "mark": "kit",
+      "voice": "warm"
+     }
+    ]
+   },
+   "somebody_else": {
+    "who": "trader_daughter",
+    "line": "Okay. Thank you for answering. Over.",
+    "intent": "Her mother has taught her to say that.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ]
+   }
+  }
+ }
+}

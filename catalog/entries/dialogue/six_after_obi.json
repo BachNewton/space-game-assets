@@ -1,0 +1,155 @@
+{
+ "id": "six_after_obi",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Four lines",
+ "short": "Dr. Obi in somebody else's medical bay.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "with": [
+   "ice_station_doctor"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "ice_station_doctor"
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 2
+    }
+   ]
+  },
+  "because": "The player went across to the six and decided how they left {human_ice_station}. They live aboard until the next harbor.",
+  "again": false,
+  "first": "four_lines",
+  "begins": [
+   {
+    "when": {
+     "fact": "six_told",
+     "is": "ten"
+    },
+    "next": "still_ten"
+   }
+  ],
+  "nodes": {
+   "four_lines": {
+    "who": "ice_station_doctor",
+    "line": "I've written the report. Your captain made four lines of it. It says: under the circumstances. I've crossed that out again. Would you give it to him? He takes it from you.",
+    "intent": "He wants to be charged with it, and nobody does it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "Would",
+      "mark": "would",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I'll give it to him.”",
+      "next": "as_it_is"
+     },
+     {
+      "text": "“What does Tomek say?”",
+      "next": "good_morning"
+     }
+    ]
+   },
+   "as_it_is": {
+    "who": "ice_station_doctor",
+    "line": "As it is. Thank you. They may take my license for it. Then somebody has at least read it.",
+    "intent": "He has thought of what comes after.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "good_morning": {
+    "who": "ice_station_doctor",
+    "line": "Good morning. He says good morning, and holds the door for me. I'd have preferred almost anything else.",
+    "intent": "He goes on folding.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "still_ten": {
+    "who": "ice_station_doctor",
+    "line": "He still believes that it was ten. I meet him six times a day. You said it, and I stood there and was glad. Do I tell him?",
+    "intent": "He would do it, and would like to be told.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Tell him.”",
+      "does": [
+       {
+        "set": "six_told",
+        "to": "later"
+       }
+      ],
+      "next": "tonight_",
+      "note": "Sent Dr. Obi to tell Tomek the truth."
+     },
+     {
+      "text": "“Not while he's happy.”",
+      "next": "how_long_"
+     }
+    ]
+   },
+   "tonight_": {
+    "who": "ice_station_doctor",
+    "line": "Tonight. At the window. He doesn't sleep there. Do you know what he said to me? He said that he has never slept so well.",
+    "intent": "He puts the bandage down.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "Do you",
+      "mark": "do_you",
+      "look": "player"
+     }
+    ]
+   },
+   "how_long_": {
+    "who": "ice_station_doctor",
+    "line": "And how long is that? I've asked myself that once before. It began with one more day.",
+    "intent": "He doesn't reproach anybody.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -152,6 +152,7 @@ For engineers who already load these assets. The notes of release v3 come from t
   New markers: `PortMedium_`, `BayApproach_`, `Pad_`, `Airlock_`, `Interact_Airlock_`, `SuitRack_`, `Escape_`, `Muzzle_`, `RCS_`, `Tractor_`, `Plant_`. New parts: `Section_`, `Near_`, `View_`, `PortHatch_`, `*_Light_Safe/_Unsafe`, `*_Light_Go/_Wait`.
   Real lamps: `Lamp_Airlock_*`, `Lamp_Bay_*`, `Lamp_Gangway_*`.
 - **New room: the Promenade of Open Door** (`open_door_promenade.glb`, `human_promenade` in the catalog), with `Prop_`, `Plant_` and `Notice_` nodes, the clips `<Shop>_Close`, and the new ids `station_board`, `station_clinic`, `station_security`, `station_calls`, `station_shop` and `ship_map` of `ui/instruments/instruments.json`.
+- **New glass `station_register`** in `ui/instruments`: one asks for a missing person by people, letter and a short list. Its part `answer` is empty at rest.
   A room's `layout_rooms` now works for stations too. `human_station` has 1 bay, with two pads.
 
 ## Coming next, not in the repo yet

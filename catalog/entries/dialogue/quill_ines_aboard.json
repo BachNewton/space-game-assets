@@ -85,17 +85,12 @@
    },
    "me_too": {
     "who": "observer_aalto",
-    "line": "No. I sit here at two minutes to twelve, every day, and then it's noon and nobody says anything. What time is it now?",
+    "line": "No. I sit here at two minutes to twelve, every day, and then it's noon and nobody says anything.",
     "intent": "She knows what time it is.",
     "performance": [
      {
       "when": "before",
       "look": "away"
-     },
-     {
-      "on": "What",
-      "mark": "what",
-      "look": "player"
      }
     ]
    },
@@ -122,17 +117,12 @@
    },
    "good_": {
     "who": "observer_aalto",
-    "line": "Good. Then it's yours. What time is it?",
+    "line": "Good. Then it's yours.",
     "intent": "She knows what time it is.",
     "performance": [
      {
       "when": "before",
       "pause": "beat"
-     },
-     {
-      "on": "What",
-      "mark": "what",
-      "look": "away"
      }
     ]
    },

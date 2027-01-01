@@ -60,6 +60,60 @@ RUSTP = dressed("Rust paint", "painted", (.20, .060, .032), .58)
 OCHREP = dressed("Ochre paint", "painted", (.30, .175, .055), .58)
 EARTH = dressed("Soil", "cast", (.055, .036, .022), .95, 0, 3)
 P, L, S, B, D, BZ, E = kit.PEARL, kit.PALE, kit.SHADE, kit.BLUE, kit.DARK, kit.BRONZE, kit.EDGE
+
+
+def worn_floor(name, set_, file, side, rough):
+    """A floor whose color is one picture of the whole room (worn_floor.py), with the grain of a material set that repeats as always. Draw its UVs in meters from the picture's corner."""
+    m = kit.material(name, (.1, .1, .1), 0, rough)
+    materials.dress(m, set_, (1, 1, 1), rough)
+    nt, times = m.node_tree, side / materials.tile(set_)
+    mix = next(n for n in nt.nodes if n.type == "MIX")
+    nt.nodes.remove(mix.inputs[6].links[0].from_node)
+    for t in [n for n in nt.nodes if n.type == "TEX_IMAGE"]:
+        uv, by = nt.nodes.new("ShaderNodeUVMap"), nt.nodes.new("ShaderNodeMapping")
+        uv.uv_map, by.vector_type = "UVMap", "POINT"
+        by.inputs["Scale"].default_value = (times, times, times)
+        nt.links.new(uv.outputs["UV"], by.inputs["Vector"])
+        nt.links.new(by.outputs["Vector"], t.inputs["Vector"])
+    pic = nt.nodes.new("ShaderNodeTexImage")
+    pic.image = bpy.data.images.load(file, check_existing=True)
+    nt.links.new(pic.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    nt.nodes.remove(mix)
+    m["tile_m"] = side
+    return kit.add(m)
+
+
+def lay_floor(bm, outline, mat, origin, z=0.0, step=1.2):
+    """A sheet of such a floor."""
+    lay, drawn = bm.loops.layers.uv.verify(), bm.faces.layers.int.get("drawn") or bm.faces.layers.int.new("drawn")
+    old = set(bm.faces)
+    kit.sheet(bm, outline, z, mat, step=step)
+    for f in set(bm.faces) - old:
+        f[drawn] = 1
+        for lo in f.loops:
+            lo[lay].uv = lo.vert.co.x - origin[0], lo.vert.co.y - origin[1]
+
+
+def cup(bm, M, mat, k=1.0, full=None):
+    m = M @ Matrix.Scale(k, 4)
+    revolve(bm, [(0, .002), (.026, .002), (.029, .004), (.036, .030), (.038, .080), (.0375, .084), (.0355, .084), (.034, .078), (.032, .030), (.024, .010), (0, .010)], mat, m, 24, closed=False)
+    sweep(bm, kit.smooth([m @ Vector(q) for q in ((.034, 0, .070), (.052, 0, .072), (.062, 0, .056), (.054, 0, .032), (.034, 0, .026))], 4), .0042, mat, 8)
+    if full is not None:
+        revolve(bm, [(0, .058), (.0332, .058)], full, m, 24, closed=False)
+
+
+def files(bm, M, n, seed=1, open_=False):
+    """A pile of case files, laid down by hand, with the edges of their papers in view."""
+    r, z = np.random.default_rng(seed), 0.0
+    for i in range(n):
+        h = r.uniform(.006, .022)
+        q = M @ T3(r.uniform(-.015, .015), r.uniform(-.015, .015), z) @ kit.RZ(r.uniform(-9, 9))
+        rounded(bm, q @ T3(0, 0, .0012), (.235, .320, .0024), (OCHRE, GREYC, GREENC, OCHRE)[i % 4], .0008, 1)
+        rounded(bm, q @ T3(.004, .002, .0024 + h / 2), (.215, .300, h), P, .001, 1)
+        rounded(bm, q @ T3(0, 0, h + .0036), (.235, .320, .0024), (OCHRE, GREYC, GREENC, OCHRE)[i % 4], .0008, 1)
+        z += h + .0052
+
+
 SCREENS, COLLIDE, PROPS, RECTS = {}, [], {}, kit.RECTS
 
 
@@ -105,8 +159,8 @@ PLANTS = {}
 POTS = {"pot_small": .11, "pot_violet": .07, "pot_large": .23, "vase_tulip": 0, "glass_daisy": 0}      # how high the soil is in each. Cut flowers start at the foot of their vase
 
 
-def plant(shape, p, forward=(0, -1, 0), pot=None):
-    """One shape of plants/, in a pot of plants/pots or straight in the soil at p."""
+def plant(shape, p, forward=(0, -1, 0), pot=None, state=None):
+    """One shape of plants/, in a pot of plants/pots or straight in the soil at p. state: how it looks at first, where that is not fresh."""
     kind, p = shape.split("_")[0], Vector(p)
     PLANTS[kind] = PLANTS.get(kind, 0) + 1
     if pot:
@@ -115,6 +169,8 @@ def plant(shape, p, forward=(0, -1, 0), pot=None):
         p = p + Z * POTS[pot]
     o = empty(f"Plant_{kind}_{PLANTS[kind]:02d}", p, forward)
     o["file"], o["shape"] = f"plants/{kind}/{kind}.glb", shape
+    if state:
+        o["state"] = state
 
 
 def hard(name, m, size):

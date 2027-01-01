@@ -202,7 +202,7 @@ if STATION:
         pose(new, "_Open")                       # the doors open; the station's own blast doors, bulkheads and shutters stay as they are at rest
         bpy.context.view_layer.update()
         for o in new + around:
-            if o.type == "MESH" and plain(o).startswith("Collision"):
+            if o.type == "MESH" and plain(o).startswith("Collision") and not plain(o).startswith("Collision_Scanner"):       # its light lets everybody through who is unarmed
                 body.add(o)
         body.done()
         been.clear()

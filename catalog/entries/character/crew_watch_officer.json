@@ -1,0 +1,42 @@
+{
+ "id": "crew_watch_officer",
+ "kind": "character",
+ "culture": "human",
+ "name": "Amira Haddad",
+ "short": "She has the beams and the shield of the {human_ship}.",
+ "long": "She has never fired at a ship with people in it, and has practiced it every week for nine years.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Her own model is missing: a small woman in her thirties, short gray hair."
+ ],
+ "values": {
+  "species": "human",
+  "role": "Beams and shield",
+  "place": "human_ship",
+  "person": "human_officer_c",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Quick and plain. Says numbers of people, not of things.",
+  "habit": "Takes her hands off the console when somebody says a thing that she doesn't like.",
+  "room": "Room_Bridge",
+  "day": [
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Bridge",
+    "about": "She sits at her station and practices something, without a sound.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "about": "She is asleep."
+   }
+  ]
+ }
+}

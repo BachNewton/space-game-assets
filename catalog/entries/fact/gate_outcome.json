@@ -1,0 +1,24 @@
+{
+ "id": "gate_outcome",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The passenger",
+ "short": "How the day with the trader ended.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "open",
+  "choices": [
+   "open",
+   "going",
+   "passed",
+   "sent",
+   "handed",
+   "freed",
+   "left",
+   "taken",
+   "lost"
+  ]
+ }
+}

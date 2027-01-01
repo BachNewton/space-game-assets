@@ -46,7 +46,7 @@
   "nodes": {
    "i_asked": {
     "who": "crew_chief_engineer",
-    "line": "I asked them. One after the other. And I waited until they'd finished. With Ilse it took eleven minutes.",
+    "line": "I asked them, one after the other. Hold that end. I waited until they'd finished, and Ilse took eleven minutes.",
     "intent": "She has looked at the clock, because the waiting was so hard.",
     "performance": [
      {
@@ -58,7 +58,7 @@
    },
    "word_for_word": {
     "who": "crew_chief_engineer",
-    "line": "Ilse said that she didn't want to worry me. Davit said it, too. Word for word. Have they been talking about it without me?",
+    "line": "Ilse didn't want to worry me. Davit didn't want to worry me. Word for word. Have they been talking about it without me?",
     "intent": "It hurts her more than any trip.",
     "next": "log_now",
     "performance": [

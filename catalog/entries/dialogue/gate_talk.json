@@ -1,0 +1,470 @@
+{
+ "id": "gate_talk",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "One isn't listed",
+ "short": "The Registrar speaks with the captain.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain",
+   "gate_registrar",
+   "gate_keeper",
+   "crew_chief_engineer",
+   "crew_coil_technician",
+   "crew_young_engineer"
+  ],
+  "by_voice": [
+   "gate_registrar",
+   "gate_keeper",
+   "crew_chief_engineer",
+   "crew_coil_technician",
+   "crew_young_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_captain"
+    },
+    {
+     "talked": "gate_talk"
+    },
+    {
+     "fact": "gate_outcome",
+     "is": "going"
+    }
+   ]
+  },
+  "again": true,
+  "first": "one_vessel",
+  "begins": [
+   {
+    "when": {
+     "talked": "gate_talk"
+    },
+    "next": "still_there"
+   }
+  ],
+  "nodes": {
+   "one_vessel": {
+    "who": "gate_registrar",
+    "line": "{human_ship}. One vessel, six persons, and one who isn't listed. We take in the vessel. We take out the person. We give back the vessel. That is nine forms, and no harm.",
+    "intent": "It is true, and he says it to everyone.",
+    "next": "who_is"
+   },
+   "who_is": {
+    "who": "crew_captain",
+    "line": "And who is the seventh, Registrar?",
+    "intent": "He knows already that it isn't about the forms.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "next": "she_holds"
+   },
+   "she_holds": {
+    "who": "gate_registrar",
+    "line": "Orrak. She holds the shield of a border gate. She has held it for eleven years, against eleven assaults. In nine days the Mandate comes.",
+    "intent": "He hasn't said it to anybody outside before.",
+    "next": "the_date"
+   },
+   "the_date": {
+    "who": "crew_captain",
+    "line": "They always send the date beforehand, so that people can leave. They have never yet been late.",
+    "intent": "To the player, half aloud. He has respect for it, and it chills him.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "hub"
+   },
+   "still_there": {
+    "who": "crew_captain",
+    "line": "The Registrar is still on the line. He hasn't sat down the whole time.",
+    "intent": "He has noticed it with respect.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "hub"
+   },
+   "hub": {
+    "who": "gate_registrar",
+    "line": "I am listening.",
+    "intent": "He is. He has somebody who writes it down.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Why doesn't she want to go back?”",
+      "next": "half_year"
+     },
+     {
+      "text": "“Can nobody else hold it?”",
+      "does": [
+       {
+        "set": "gate_by_ear",
+        "to": true
+       }
+      ],
+      "next": "there_were_four"
+     },
+     {
+      "text": "“There are two children on that ship.”",
+      "does": [
+       {
+        "set": "gate_children",
+        "to": true
+       }
+      ],
+      "next": "is_entered",
+      "note": "The Registrar won't sign for a beam that could break a ship with children in it."
+     },
+     {
+      "text": "“Let me speak to her.”",
+      "next": "a_bag"
+     },
+     {
+      "text": "“We'll send you somebody. For nine days.”",
+      "means": "Somebody from our engine room",
+      "needs": {
+       "fact": "gate_by_ear",
+       "is": true
+      },
+      "next": "one_by_ear"
+     },
+     {
+      "text": "“Take her back, and let the family go.”",
+      "means": "Orrak goes back to the gate",
+      "does": [
+       {
+        "set": "gate_outcome",
+        "to": "handed"
+       },
+       {
+        "pass_hours": 1,
+        "with": "gate_registrar"
+       }
+      ],
+      "next": "its_entered",
+      "note": "Gave Orrak back to the {stelk_ship}."
+     },
+     {
+      "text": "(Leave the talking to the captain.)"
+     }
+    ],
+    "meanwhile": [
+     {
+      "do": "say",
+      "who": "crew_helm",
+      "line": "Holding her. Just."
+     },
+     {
+      "do": "effect",
+      "effect": "effect_tractor"
+     },
+     {
+      "do": "say",
+      "who": "crew_watch_officer",
+      "line": "Beam four is on us now."
+     },
+     {
+      "do": "effect",
+      "effect": "effect_shield_impact"
+     },
+     {
+      "do": "say",
+      "who": "crew_helm",
+      "line": "She's drifting left. Correcting."
+     },
+     {
+      "do": "say",
+      "who": "crew_watch_officer",
+      "line": "Their gate is still open."
+     },
+     {
+      "do": "effect",
+      "effect": "effect_arc"
+     },
+     {
+      "do": "say",
+      "who": "trader_daughter",
+      "line": "We're still here. Over."
+     },
+     {
+      "do": "say",
+      "who": "crew_helm",
+      "line": "Something rolled over in the hangar.",
+      "once": true
+     },
+     {
+      "do": "say",
+      "who": "crew_watch_officer",
+      "line": "All their forty mounts are quiet."
+     }
+    ]
+   },
+   "half_year": {
+    "who": "gate_registrar",
+    "line": "She signed for a hundred and eighty days. Since then she has asked for her release twenty-two times. Each request was correct. Each lacks one signature. It is mine.",
+    "intent": "He has never said the last sentence aloud.",
+    "performance": [
+     {
+      "pause": "beat",
+      "when": "before"
+     }
+    ],
+    "next": "i_count"
+   },
+   "i_count": {
+    "who": "gate_registrar",
+    "line": "Thirty-one thousand people sleep behind that gate. I count them again each time, before I don't sign.",
+    "intent": "It is how it was, and no excuse.",
+    "answers_of": "hub"
+   },
+   "there_were_four": {
+    "who": "gate_registrar",
+    "line": "Four were trained. One has to hear when it gives way, and where. Orrak has dictated it, for eleven years, four hundred pages. It can't be learned from them.",
+    "intent": "For a Stelk there is nothing worse: something that can't be written down.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "is_entered": {
+    "who": "gate_registrar",
+    "line": "It is entered. Twelve years, and four years. If you put yourselves into the beam, two ships pull at it, and theirs is the one that breaks. I wouldn't sign for that.",
+    "intent": "He has just told them how he can be stopped, and knows it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "a_bag": {
+    "who": "gate_keeper",
+    "line": "I'm here. Behind the school books. I've packed a bag, there's a coat in it. I had never packed one before. I didn't know what one takes.",
+    "intent": "She isn't trying to move anyone.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "next": "you_know"
+   },
+   "you_know": {
+    "who": "gate_keeper",
+    "line": "I know the date, too. If you give me back, I'll go, and I'll hold it as well as ever. I can't do it badly. I've tried.",
+    "intent": "It is the worst thing that she knows about herself.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "its_entered": {
+    "who": "gate_registrar",
+    "line": "Then I thank you. The family has its ship back within the hour. I'll meet her at the gate myself.",
+    "intent": "He doesn't feel that he has won anything.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "next": "school_books"
+   },
+   "school_books": {
+    "who": "gate_keeper",
+    "line": "Yes. All right. Kit, here's your book. I've only got to page nine.",
+    "intent": "She has liked reading it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ]
+   },
+   "one_by_ear": {
+    "who": "crew_chief_engineer",
+    "line": "I've been listening in. A wall that one holds by ear? Who builds a thing like that! I can go. Davit can. Wen's standing beside me and nodding. But whoever goes is missing here.",
+    "intent": "She has thought of her own coil first, and then of nobody's.",
+    "performance": [
+     {
+      "voice": "firm"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“You go, Halla.”",
+      "means": "The engine room without her, for nine days",
+      "does": [
+       {
+        "set": "gate_sent",
+        "to": "chief"
+       },
+       {
+        "set": "gate_outcome",
+        "to": "sent"
+       },
+       {
+        "leave": "crew_chief_engineer"
+       },
+       {
+        "pass_hours": 1,
+        "with": "gate_registrar"
+       }
+      ],
+      "next": "ilse_sleeps",
+      "note": "Sent Halla Brandt to a gate of the Directorate, for nine days."
+     },
+     {
+      "text": "“Davit. He hears it before anybody.”",
+      "means": "Nare without him, for nine days",
+      "does": [
+       {
+        "set": "gate_sent",
+        "to": "sarkis"
+       },
+       {
+        "set": "gate_outcome",
+        "to": "sent"
+       },
+       {
+        "leave": "crew_coil_technician"
+       },
+       {
+        "pass_hours": 1,
+        "with": "gate_registrar"
+       }
+      ],
+      "next": "true_number",
+      "note": "Sent Davit Sarkis to a gate of the Directorate, for nine days."
+     },
+     {
+      "text": "“Wen.”",
+      "means": "Twenty-three years old, in front of an assault",
+      "needs": {
+       "not": {
+        "fact": "ruiz_hand_burned",
+        "is": true
+       }
+      },
+      "does": [
+       {
+        "set": "gate_sent",
+        "to": "young"
+       },
+       {
+        "set": "gate_outcome",
+        "to": "sent"
+       },
+       {
+        "leave": "crew_young_engineer"
+       },
+       {
+        "pass_hours": 1,
+        "with": "gate_registrar"
+       }
+      ],
+      "next": "what_to_pack",
+      "note": "Sent Wen Ruiz to a gate of the Directorate, for nine days."
+     },
+     {
+      "text": "“No. Nobody goes.”",
+      "next": "nobody_goes"
+     }
+    ]
+   },
+   "nobody_goes": {
+    "who": "crew_chief_engineer",
+    "line": "All right. I'd have gone.",
+    "intent": "She stays on the line.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "ilse_sleeps": {
+    "who": "crew_chief_engineer",
+    "line": "Good. Ilse has the coil. Ilse! Sleep first. I've never been away from mine for nine days. What does one take?",
+    "intent": "She hasn't packed a bag in years, either.",
+    "performance": [
+     {
+      "voice": "firm"
+     }
+    ],
+    "next": "one_name"
+   },
+   "true_number": {
+    "who": "crew_coil_technician",
+    "line": "Nine days. Nare will count them. So I need a number that's true. Nine, you said?",
+    "intent": "He asks the player, and not the Registrar.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "next": "one_name"
+   },
+   "what_to_pack": {
+    "who": "crew_young_engineer",
+    "line": "Me. Yes! I mean, yes. Is it loud? It doesn't matter. Does anybody have a bag?",
+    "intent": "They are afraid, and would be hurt by any other answer.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "next": "one_name"
+   },
+   "one_name": {
+    "who": "gate_registrar",
+    "line": "One name comes, one name goes. For that there is a form. I have carried it with me for some time. Orrak. Your release. I have signed it.",
+    "intent": "He hasn't been sure that he would ever say it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     }
+    ],
+    "next": "page_nine"
+   },
+   "page_nine": {
+    "who": "gate_keeper",
+    "line": "Is it dated? Then... I'll stay for a while and read this book. Tell them to forget the pages. Tell them to lay a hand on the wall.",
+    "intent": "She needs something to hold on to, and it is a school book.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     }
+    ]
+   }
+  }
+ }
+}

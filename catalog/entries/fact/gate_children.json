@@ -1,0 +1,13 @@
+{
+ "id": "gate_children",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Two children",
+ "short": "The Registrar has said what he won't sign.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

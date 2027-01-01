@@ -41,7 +41,7 @@
   "nodes": {
    "who_": {
     "who": "observer_aalto",
-    "line": "Who's there? No. Don't tell me who. Say something that I wouldn't think of.",
+    "line": "Who's there? No, don't say who. Say something that I wouldn't think of. Anything. Are you cold?",
     "intent": "She has been visited by voices for months, and they always knew what she wanted to hear.",
     "performance": [
      {
@@ -116,7 +116,7 @@
    },
    "steps": {
     "who": "crew_scientist",
-    "line": "Seven hundred and twelve. From the shuttle. Ines? It's seven hundred and twelve steps.",
+    "line": "It is seven hundred and twelve steps from the shuttle. It is minus two hundred and eight degrees. Ines, this is Joon.",
     "intent": "He doesn't know what else one says.",
     "performance": [
      {
@@ -127,17 +127,12 @@
    },
    "its_joon": {
     "who": "observer_aalto",
-    "line": "Joon? That's Joon. You counted the steps. Oh, wait. Wait, it sticks.",
+    "line": "Joon? You counted the steps! Is it cold? Of course it's cold. Wait. Wait, it sticks.",
     "intent": "Nobody could have made that up.",
     "performance": [
      {
       "when": "before",
       "pause": "breath"
-     },
-     {
-      "on": "Oh",
-      "mark": "oh",
-      "voice": "hurried"
      }
     ],
     "next": "open_"

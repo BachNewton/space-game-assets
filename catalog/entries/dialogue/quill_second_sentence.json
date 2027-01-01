@@ -32,39 +32,29 @@
   "nodes": {
    "a_report": {
     "who": "crew_scientist",
-    "line": "A report. All is well here, and then a second sentence. She never has a second sentence!",
+    "line": "Then a report came. The first sentence is the usual one: all is well here. And there is a second sentence. There has never been a second sentence.",
     "intent": "He holds the sheet out, and doesn't let go of it.",
     "performance": [
      {
       "look": "down"
-     },
-     {
-      "on": "She never",
-      "mark": "she_never",
-      "look": "player"
      }
     ],
     "next": "twice"
    },
    "twice": {
     "who": "crew_scientist",
-    "line": "The day before yesterday I pressed it on time, to see whether she'd notice. That's what it says. She said: twice? With a question mark. I can't measure a question mark.",
+    "line": "It says: the day before yesterday I pressed it on time, to see whether she would notice. She said: twice, with a question mark. I have no instrument for a question mark.",
     "intent": "He would like it to be so, and can't measure it.",
     "performance": [
      {
       "when": "before",
       "look": "down"
-     },
-     {
-      "on": "I can't",
-      "mark": "i_can_t",
-      "look": "player"
      }
     ]
    },
    "one_tone": {
     "who": "crew_scientist",
-    "line": "One tone! One. Forty seconds late. I've never been so glad about forty seconds. And then she wrote.",
+    "line": "There was one tone. It was forty seconds late. I laughed, and I was alone in the room.",
     "intent": "He is still wearing the coat.",
     "performance": [
      {

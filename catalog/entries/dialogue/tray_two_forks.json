@@ -100,7 +100,7 @@
    },
    "do_i": {
     "who": "crew_scientist",
-    "line": "Yes. No. Is it somebody who knew her?",
+    "line": "I want to know one thing. Did that person know her?",
     "intent": "He needs exactly one thing to be true.",
     "performance": [
      {
@@ -140,7 +140,7 @@
    },
    "captain": {
     "who": "crew_scientist",
-    "line": "He signed it. She showed me the signature.",
+    "line": "He signed her order. She showed me the signature.",
     "intent": "He is quiet for a while, and it isn't anger.",
     "performance": [
      {
@@ -167,51 +167,36 @@
    },
    "two_of_us": {
     "who": "crew_scientist",
-    "line": "I'll bring a second fork. I mean, there's one. I'll bring another one. Can one do that?",
+    "line": "There is one fork on the tray. From tomorrow there will be two.",
     "intent": "He has found something that he can do about it.",
     "performance": [
      {
       "look": "away"
-     },
-     {
-      "on": "Can one",
-      "mark": "can_one",
-      "look": "player"
      }
     ],
     "answers_of": "again"
    },
    "no_": {
     "who": "crew_scientist",
-    "line": "No. And I can prove it. Well, not prove. Her station sends one tone a day, at noon, to say that it's running. A machine does that. A machine isn't late.",
+    "line": "No. I can nearly prove it. Her station sends one tone a day, at noon, to say that it is running. A machine does that, and a machine isn't late.",
     "intent": "Now he speaks fast, because he knows this by heart.",
     "performance": [
      {
       "when": "before",
       "look": "away"
-     },
-     {
-      "on": "A machine isn't",
-      "mark": "a_machine_isn_t",
-      "look": "player"
      }
     ],
     "next": "seconds"
    },
    "seconds": {
     "who": "crew_scientist",
-    "line": "Since she stopped writing, it's been late. Three seconds. Eleven. Two. Somebody presses it by hand. Every day.",
+    "line": "Since she stopped writing, it has been late. It was three seconds, then eleven, then two. Somebody presses it by hand.",
     "intent": "He has counted each one of them.",
     "performance": [
      {
       "on": "Somebody",
       "mark": "somebody",
       "gesture": "Idle"
-     },
-     {
-      "on": "Every day",
-      "mark": "every_day",
-      "voice": "quiet"
      }
     ],
     "does": [
@@ -224,7 +209,7 @@
    },
    "what_now": {
     "who": "crew_scientist",
-    "line": "If I report it, they'll fetch her. I don't know if she wants to be fetched. She could have written that, and she didn't.",
+    "line": "If I report it, they will fetch her. She could have written that she wants to be fetched. She didn't write it.",
     "intent": "He has been alone with it for four months.",
     "performance": [
      {
@@ -285,7 +270,7 @@
    },
    "come_along": {
     "who": "crew_scientist",
-    "line": "Now? It's the middle of... Yes. All right. I have the numbers with me. I always have them with me.",
+    "line": "Yes, now. I have the numbers with me. I have them with me every day.",
     "intent": "He is frightened, and already walking.",
     "performance": [
      {
@@ -296,7 +281,7 @@
    },
    "when": {
     "who": "crew_scientist",
-    "line": "You'd do that? I won't ask when.",
+    "line": "You would do that. I won't ask you when.",
     "intent": "He will wait for it every day.",
     "performance": [
      {
@@ -312,7 +297,7 @@
    },
    "as_long": {
     "who": "crew_scientist",
-    "line": "As long as it comes. Good. And on the day when it doesn't come, we wait for one hour. Thirty minutes. Twenty.",
+    "line": "As long as it comes. If it doesn't come one day, we wait for one hour. I have changed that to twenty minutes.",
     "intent": "He had hoped that somebody else would know that.",
     "performance": [
      {

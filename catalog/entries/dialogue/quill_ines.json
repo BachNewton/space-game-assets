@@ -45,7 +45,7 @@
   "nodes": {
    "sit_": {
     "who": "observer_aalto",
-    "line": "Sit. On the bunk. Not there, that's the questions. Sorry. I've forgotten how this goes. Do you want soup? I've got forty soups.",
+    "line": "Do you want soup? I've got forty soups. Did you walk? Sit. Not there, that's the questions.",
     "intent": "She is glad, and doesn't know where to put it.",
     "performance": [
      {
@@ -71,7 +71,7 @@
    },
    "every_evening": {
     "who": "crew_scientist",
-    "line": "I put your supper at your door. Every evening. With the cup on the left.",
+    "line": "I have put your supper at your door, every evening. I didn't know what else one does.",
     "intent": "He has to get it out at once.",
     "performance": [
      {
@@ -111,7 +111,7 @@
    },
    "hub": {
     "who": "observer_aalto",
-    "line": "You can ask. I ask all day.",
+    "line": "I ask all day, so now you. Ask me something.",
     "intent": "She has sat down on the floor, so that her visitors have the bunk.",
     "performance": [
      {
@@ -157,23 +157,18 @@
    },
    "by_name": {
     "who": "observer_aalto",
-    "line": "Whoever's called by name has to report it, and is fetched the same day. They've called me by name since the spring. So I'd have to write that, or lie. I get as far as: all is well here.",
+    "line": "Whoever's called by name has to report it, and is fetched the same day. They've called me by name since the spring! So what do I write? All is well here.",
     "intent": "She points at a stack of paper.",
     "performance": [
      {
       "look": "away"
-     },
-     {
-      "on": "So I'd",
-      "mark": "so_i_d",
-      "look": "player"
      }
     ],
     "answers_of": "hub"
    },
    "they_mean_it": {
     "who": "observer_aalto",
-    "line": "Ines, you sound tired. You may stop whenever you like. All of them, in the same instant. And they mean it! If they didn't mean it, I could sleep.",
+    "line": "Ines, you sound tired. You may stop whenever you like. That's what they say, all of them, in the same instant. And they mean it! How would you sleep?",
     "intent": "She says their sentence softly, and a little too well.",
     "performance": [
      {
@@ -189,24 +184,19 @@
    },
    "plums": {
     "who": "observer_aalto",
-    "line": "And then somebody's late. After all the others. I asked what they're afraid of. Nothing, they said. And then, three seconds later, she said: plums.",
+    "line": "And then somebody's late. I'd asked what they're afraid of. Nothing, they said. And then, three seconds later, she said: plums.",
     "intent": "She waits for the player to laugh, and would understand it.",
     "performance": [
      {
       "when": "before",
       "pause": "beat"
-     },
-     {
-      "on": "plums",
-      "mark": "plums",
-      "look": "player"
      }
     ],
     "answers_of": "hub"
    },
    "she_is_late": {
     "who": "observer_aalto",
-    "line": "You've noticed? It isn't me who's late. At noon I ask them something, and they answer, all at once. And then somebody answers once more. When I hear her, I press the key.",
+    "line": "You noticed? It isn't me who's late! Is that boiling? I ask, and they answer, all at once. And then somebody answers once more. When I hear her, I press the key.",
     "intent": "She is overjoyed that somebody noticed.",
     "performance": [
      {
@@ -230,7 +220,7 @@
    },
    "not_a_machine": {
     "who": "crew_scientist",
-    "line": "I said that it isn't a machine. I thought it was you. It's not even... who is it?",
+    "line": "I wrote down that it was your hand. That was wrong. It is somebody else's time, and you pass it on.",
     "intent": "The ground moves under his numbers.",
     "performance": [
      {
@@ -260,7 +250,7 @@
    },
    "otherwise": {
     "who": "observer_aalto",
-    "line": "I sleep in a chair, I've got one good sock, and I talk to two million people. Otherwise, yes. Why, how do I look?",
+    "line": "I've got one good sock, I sleep in a chair, and I talk to two million people. Why, how do I look? No, eat first.",
     "intent": "She really wants to know.",
     "performance": [
      {
@@ -287,39 +277,29 @@
    },
    "somebody_does": {
     "who": "crew_scientist",
-    "line": "Somebody does. Every night. It's always empty. Aren't you hungry? You look... have you got anything except soup?",
+    "line": "Somebody eats it. The tray is empty every morning. You are thinner than in your picture.",
     "intent": "He has looked at her properly for the first time.",
     "performance": [
      {
       "look": "down"
-     },
-     {
-      "on": "Aren't",
-      "mark": "aren_t",
-      "look": "observer_aalto"
      }
     ],
     "next": "hub"
    },
    "two_forks": {
     "who": "crew_scientist",
-    "line": "The captain does. Every night, on the floor. I put two forks now. Aren't you hungry? Have you got anything except soup?",
+    "line": "The captain eats it. He sits on the floor. I put two forks there now. I have never told anybody that.",
     "intent": "He has never said it aloud before.",
     "performance": [
      {
       "look": "down"
-     },
-     {
-      "on": "Aren't",
-      "mark": "aren_t",
-      "look": "observer_aalto"
      }
     ],
     "next": "hub"
    },
    "for_the_key": {
     "who": "observer_aalto",
-    "line": "One tone, every noon. It tells them at home that somebody's alive here. A machine could do it, and it would be on time. I'm never on time. I wait for her.",
+    "line": "One tone, every noon, so they know at home that I'm alive. A machine would be on time. Why am I not on time? I wait for her.",
     "intent": "She says it as if the player knew who that is.",
     "performance": [
      {
@@ -336,7 +316,7 @@
    },
    "she_is_late_2": {
     "who": "observer_aalto",
-    "line": "I ask them something, and they answer, all at once. And then somebody answers once more. When I hear her, I press the key.",
+    "line": "I ask, and they answer, all at once. And then somebody answers once more. When I hear her, I press the key.",
     "intent": "It is the first time that she tells anybody.",
     "performance": [
      {
@@ -347,16 +327,11 @@
    },
    "came_back": {
     "who": "observer_aalto",
-    "line": "Did I say that already? I lose track of what I've said, and to whom.",
+    "line": "Where was I? The socks? No, you'd asked something. Did you eat?",
     "intent": "She makes room.",
     "performance": [
      {
       "look": "down"
-     },
-     {
-      "on": "and to",
-      "mark": "and_to",
-      "look": "player"
      }
     ],
     "answers_of": "hub"

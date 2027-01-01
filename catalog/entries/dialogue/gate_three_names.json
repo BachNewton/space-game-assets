@@ -1,0 +1,92 @@
+{
+ "id": "gate_three_names",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Three",
+ "short": "The Registrar reads something out.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "gate_registrar",
+   "crew_captain"
+  ],
+  "by_voice": [
+   "gate_registrar"
+  ],
+  "again": false,
+  "first": "three_",
+  "nodes": {
+   "three_": {
+    "who": "gate_registrar",
+    "line": "Two emitters are out. Three of my people stood behind them. They are alive. I have their names. Do you want them?",
+    "intent": "He would do the same the other way round.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes.”",
+      "next": "their_names",
+      "note": "Asked for the names of three people from the {stelk_ship}."
+     },
+     {
+      "text": "“No.”",
+      "next": "then_i_keep",
+      "note": "Three people of the {stelk_ship} were hurt. I didn't ask for their names."
+     }
+    ]
+   },
+   "their_names": {
+    "who": "gate_registrar",
+    "line": "Ketrin. Torv. Vark, who wasn't on watch, and only wanted to close the shutter. We are letting the vessel go. I can't hold it with eight.",
+    "intent": "He waits until it has been written down on the player's side, too.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "next": "nine_days_"
+   },
+   "then_i_keep": {
+    "who": "gate_registrar",
+    "line": "Then I'll keep them. We are letting the vessel go. I can't hold it with eight.",
+    "intent": "He has it entered that he asked.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "next": "nine_days_"
+   },
+   "nine_days_": {
+    "who": "gate_registrar",
+    "line": "In nine days I'll be standing at the gate. I tell you that so that somebody knows it.",
+    "intent": "It is the only thing that he has ever asked for.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "does": [
+     {
+      "set": "gate_outcome",
+      "to": "freed"
+     },
+     {
+      "pass_hours": 1,
+      "with": "gate_registrar"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "id": "six_doctor",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "A third of the air",
+ "short": "Dr. Obi, beside a closed door.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ice_station",
+  "room": "Room_Ice_Common",
+  "with": [
+   "ice_station_doctor"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "ice_station_doctor"
+    },
+    {
+     "all": [
+      {
+       "quest": "the_six",
+       "is": "open"
+      },
+      {
+       "fact": "six_station",
+       "is": "open"
+      }
+     ]
+    },
+    {
+     "talked": "six_table"
+    }
+   ]
+  },
+  "again": true,
+  "first": "a_third",
+  "begins": [
+   {
+    "when": {
+     "talked": "six_doctor"
+    },
+    "next": "hub"
+   }
+  ],
+  "nodes": {
+   "a_third": {
+    "who": "ice_station_doctor",
+    "line": "Asleep he needs a third of the air. He gave me ten days, and then I didn't wake him. If you write it down, write I. Not we.",
+    "intent": "He has prepared the sentence, and it still isn't easy.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "hub"
+   },
+   "hub": {
+    "who": "ice_station_doctor",
+    "line": "Ask me.",
+    "intent": "He doesn't look away.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Why him?”",
+      "next": "lay_still"
+     },
+     {
+      "text": "“Did nobody object?”",
+      "next": "i_objected"
+     },
+     {
+      "text": "“What happens when he wakes?”",
+      "next": "what_day"
+     },
+     {
+      "text": "“Wake him. Here, at this table.”",
+      "means": "Among those who decided it",
+      "needs": {
+       "fact": "six_wake",
+       "is": "open"
+      },
+      "does": [
+       {
+        "set": "six_wake",
+        "to": "here"
+       },
+       {
+        "pass_hours": 2,
+        "with": "ice_station_doctor"
+       },
+       {
+        "start": "six_wakes_here"
+       }
+      ],
+      "next": "two_hours",
+      "note": "Had Tomek woken at the table, with the others."
+     },
+     {
+      "text": "“Let him sleep until he's aboard.”",
+      "means": "He wakes in our medical bay, in good air",
+      "needs": {
+       "fact": "six_wake",
+       "is": "open"
+      },
+      "does": [
+       {
+        "set": "six_wake",
+        "to": "aboard"
+       },
+       {
+        "start": "six_relief"
+       }
+      ],
+      "next": "without_us",
+      "note": "Had Tomek carried aboard asleep."
+     },
+     {
+      "text": "“Later.”"
+     }
+    ]
+   },
+   "lay_still": {
+    "who": "ice_station_doctor",
+    "line": "He's young, and he lay still better than the rest of us. That was the reason. I've looked for a better one.",
+    "intent": "He has looked for it every night.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "I've",
+      "mark": "i_ve",
+      "look": "player"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "i_objected": {
+    "who": "ice_station_doctor",
+    "line": "I did. On the eleventh day, for an hour. Then I filled the syringe.",
+    "intent": "He spares himself nothing.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "what_day": {
+    "who": "ice_station_doctor",
+    "line": "He'll be thirsty. Then he'll ask what day it is. He asks that every morning. It's his joke.",
+    "intent": "It was funny for eight months.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "two_hours": {
+    "who": "ice_station_doctor",
+    "line": "Two hours. Then you'll all have to sit here and be looked at. So will I.",
+    "intent": "He is grateful, and frightened.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "without_us": {
+    "who": "ice_station_doctor",
+    "line": "He'll wake in a room that he doesn't know. It has better air, and I can hide behind your doctor. I notice that I like the idea.",
+    "intent": "He is honest about the reason, too.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "I notice",
+      "mark": "i_notice",
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

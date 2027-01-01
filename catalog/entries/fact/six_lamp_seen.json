@@ -1,0 +1,13 @@
+{
+ "id": "six_lamp_seen",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Lamp or air",
+ "short": "The player has seen the lever at {human_ice_station}.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

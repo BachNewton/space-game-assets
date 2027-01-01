@@ -397,14 +397,9 @@
    },
    "share": {
     "who": "crew_chief_engineer",
-    "line": "You can. But it changes its tone from night to night, and only somebody who heard it yesterday notices. With two people, nobody does.",
+    "line": "You can. But its tone changes from night to night, and only somebody who heard it yesterday notices. Like this screw. Feel that? With two people, nobody does.",
     "intent": "She isn't defending a habit. She has tried it with the last coil.",
     "performance": [
-     {
-      "on": "it changes",
-      "mark": "it_changes",
-      "look": "Interact_04"
-     },
      {
       "on": "With two",
       "mark": "with_two",

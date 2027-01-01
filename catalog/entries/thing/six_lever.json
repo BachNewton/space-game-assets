@@ -1,0 +1,34 @@
+{
+ "id": "six_lever",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A lever",
+ "short": "It is set into the wall, under a small window.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ice_station",
+  "room": "Room_Ice_Common",
+  "looks": [
+   {
+    "shows": "A lever with two ends. On one side stands: lamp. On the other: air. It points to the lamp, and a strip of tape holds it there. The tape is old.",
+    "reads": "Lamp. Air"
+   }
+  ],
+  "uses": [
+   {
+    "id": "look_out",
+    "text": "Look through the window.",
+    "once": true,
+    "shows": "Ice drifts by, each piece as large as a house. All of it is water, and water is air, for whoever has the power to take it apart.",
+    "does": [
+     {
+      "set": "six_lamp_seen",
+      "to": true
+     }
+    ],
+    "note": "{human_ice_station}: power for the lamp, or for air. They chose the lamp."
+   }
+  ]
+ }
+}

@@ -144,11 +144,32 @@
       ]
      },
      "description": "It is one of these watches now"
+    },
+    "ship": {
+     "$ref": "common.json#/$defs/id",
+     "description": "battle: a ship. Goes with shield, hull or near, and is"
+    },
+    "shield": {
+     "const": true,
+     "description": "ship: is asks how its shield is: whole, worn or down. What that means in numbers is up to the engine"
+    },
+    "hull": {
+     "const": true,
+     "description": "ship: is asks how its hull is: whole, hurt or failing"
+    },
+    "near": {
+     "$ref": "common.json#/$defs/id",
+     "description": "ship: is asks how far it is from this ship: inside (docked or swallowed), close or away"
+    },
+    "ordered": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]{0,39}$",
+     "description": "battle: this order was given, by its id. Only inside that battle"
     }
    },
    "required": [],
    "additionalProperties": false,
-   "description": "Something that is true or not. Exactly one question: all, any, not, fact (with is or at_least), trust (with at_least), in_room, at, used, watch, speaks_to, talked, has, quest (with is), did (with to, and at_least or at_most), supply (with in and is), trade_with (with is)"
+   "description": "Something that is true or not. Exactly one question: all, any, not, fact (with is or at_least), trust (with at_least), in_room, at, used, watch, speaks_to, talked, has, quest (with is), did (with to, and at_least or at_most), supply (with in and is), trade_with (with is), ship (with shield, hull or near, and is), ordered"
   },
   "effect": {
    "type": "object",
@@ -183,7 +204,7 @@
     },
     "start": {
      "$ref": "common.json#/$defs/id",
-     "description": "A dialogue, scene or quest"
+     "description": "A dialogue, scene, quest or battle"
     },
     "appear": {
      "$ref": "common.json#/$defs/id",
@@ -222,11 +243,30 @@
     "pass_until": {
      "$ref": "story.json#/$defs/watch",
      "description": "Time goes on to the next beginning of this watch: day 08:00, evening 16:00, night 00:00"
+    },
+    "damage": {
+     "$ref": "common.json#/$defs/id",
+     "description": "A ship. Goes with part and rooms. It stays until a story or a shipyard mends it"
+    },
+    "part": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 60,
+     "description": "damage: a section from the ship's own list of sections"
+    },
+    "rooms": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "pattern": "^(Room|Hallway|Lift|Ladder)_[A-Za-z0-9_]+$"
+     },
+     "description": "damage: the rooms of that section in which it can be seen"
     }
    },
    "required": [],
    "additionalProperties": false,
-   "description": "Something that changes. Exactly one: set, add, trust, give, take, start, appear (with at), leave, supply (with in and to), trade_with (with to), pass_hours, pass_until"
+   "description": "Something that changes. Exactly one: set, add, trust, give, take, start, appear (with at), leave, supply (with in and to), trade_with (with to), pass_hours, pass_until, damage (with part and rooms)"
   },
   "spot": {
    "type": "object",

@@ -1,0 +1,83 @@
+{
+ "id": "six_home",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Every week",
+ "short": "The six come aboard.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Six people come down the ramp, and look for something to hold on to, because nobody has told them that here one may breathe as one likes."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Cargo",
+  "with": [
+   "crew_captain",
+   "ice_station_head",
+   "ice_station_cook"
+  ],
+  "again": false,
+  "first": "ought_to",
+  "nodes": {
+   "ought_to": {
+    "who": "crew_captain",
+    "line": "Ms Vasko. I ought to have asked how you are.",
+    "intent": "He has come down by himself, and stands there without a cup.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "ice_station_head"
+     }
+    ],
+    "next": "every_week_"
+   },
+   "every_week_": {
+    "who": "ice_station_head",
+    "line": "You did. Every week.",
+    "intent": "It is no reproach. She is only exact.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "crew_captain"
+     }
+    ],
+    "next": "yes_"
+   },
+   "yes_": {
+    "who": "crew_captain",
+    "line": "Yes.",
+    "intent": "He has known it since the morning.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "smell"
+   },
+   "smell": {
+    "who": "ice_station_cook",
+    "line": "What's that? That smells of... is that onions? All of that?",
+    "intent": "She has stopped on the ramp, and nobody can get past her.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "is that onions",
+      "mark": "is_that_onions",
+      "face": "glad"
+     }
+    ]
+   }
+  }
+ }
+}

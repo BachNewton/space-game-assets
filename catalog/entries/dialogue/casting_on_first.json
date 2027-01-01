@@ -112,7 +112,7 @@
    },
    "hands": {
     "who": "crew_night_engineer",
-    "line": "They've told me to stay away from engines for a month. My hands don't know that. Do you want to learn something useless?",
+    "line": "I'm to stay away from engines for a month. My hands haven't been told. Do you want to learn something useless?",
     "intent": "She asks because she can't bear the quiet side alone.",
     "performance": [
      {
@@ -152,7 +152,7 @@
    },
    "still_nights": {
     "who": "crew_night_engineer",
-    "line": "I've an hour before my watch. Do you want to learn something useless?",
+    "line": "My watch begins in an hour. Do you want to learn something useless?",
     "intent": "She has wondered for three days whether to ask.",
     "performance": [
      {
@@ -329,7 +329,7 @@
    },
    "leave_": {
     "who": "crew_night_engineer",
-    "line": "Then go on. No. The other needle.",
+    "line": "Then go on. That was the other needle.",
     "intent": "She approves of it, and would of the other.",
     "performance": [
      {
@@ -339,7 +339,7 @@
    },
    "one_hand": {
     "who": "crew_night_engineer",
-    "line": "Show me that. Hm. The other one still works. You hold the wool, and I'll say what you'd do.",
+    "line": "Show me that. The other one still works. You hold the wool, and I'll say what you'd do.",
     "intent": "She takes the bandaged hand, turns it over, and gives it back.",
     "performance": [
      {

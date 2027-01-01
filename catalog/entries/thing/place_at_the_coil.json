@@ -1,0 +1,47 @@
+{
+ "id": "place_at_the_coil",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A place at the coil",
+ "short": "Nobody stands there.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "there_when": {
+   "all": [
+    {
+     "quest": "nine_days",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "gate_sent",
+      "is": "nobody"
+     }
+    }
+   ]
+  },
+  "looks": [
+   {
+    "when": {
+     "fact": "gate_sent",
+     "is": "chief"
+    },
+    "shows": "Halla's pencil lies there, across the log. Everybody writes with their own."
+   },
+   {
+    "when": {
+     "fact": "gate_sent",
+     "is": "sarkis"
+    },
+    "shows": "A strip of tape on the rail, where Davit's hand always lies. Somebody has drawn nine boxes on it, in crayon."
+   },
+   {
+    "shows": "The simulator has stopped in the middle of a fault. A sheet hangs over it: don't touch, that's Wen's.",
+    "reads": "Don't touch"
+   }
+  ]
+ }
+}

@@ -69,8 +69,11 @@ for enemies either, and some of those who were saved came back armed.
 - **The townsperson** lives in First Hearth and mends the heat pipes between its houses. When one breaks, the houses
   behind it have until nightfall. He wears a quilted rust jacket, a mustard scarf against the wind, a tool belt and high
   boots.
-- **Skin and fur:** Hallin are dark, slate, russet or pale, with fur from cream to brown and grey in any mix. Color says
-  nothing about rank, work or family.
+- **Naehal** (`hallin_elder`) kept the rescue watch for thirty-one years and is 74. The left hand lacks two fingers, and he has
+  wound a wooden grip with cord to take their place. He wears a red-brown wool coat with a knitted, striped lining, wooden toggles and
+  one patch, sewn on by himself.
+- **Skin and fur:** Hallin are slate, blue-grey, russet or pale grey, most with a velvet of short fur over the whole face, and coats
+  from cream to brown and grey in any mix. Color says nothing about rank, work or family.
 
 ## Results
 

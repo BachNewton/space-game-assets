@@ -30,8 +30,8 @@ A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = os.path.abspath(A[0]) if A else HERE
 FAST = "fast" in A                               # shapes only: no backs, for a first look
 W, BOW, STERN, H = 12.0, -24.0, -5.0, 5.2        # the hall: from starboard to port, its two ends and its height
-GATE = -18.6                                     # the line of the gates
-GATES = ((-4.2, 1.5), (0.0, 2.2), (4.2, 1.5))    # the middle one is wide enough for a stretcher
+GATE = -19.06                                    # the line of the gates
+GATES = ((-4.2, 1.5), (0.0, 2.2), (4.2, 1.5))    # a bed on wheels passes through each, with somebody beside it through the middle one
 rng = random.Random(5)
 RZ = kit.RZ
 
@@ -41,7 +41,9 @@ root = kit.new_root("OpenDoorArrivals")
 folder = os.path.join(OUT, "pictures")
 os.makedirs(folder, exist_ok=True)
 sheet_file = os.path.join(folder, "arrivals_sheet.jpg")
-if not os.path.exists(sheet_file) or os.path.getmtime(sheet_file) < os.path.getmtime(os.path.join(HERE, "arrivals_pictures.py")):
+floor_file = os.path.join(folder, "arrivals_floor.jpg")
+made = max(os.path.getmtime(os.path.join(HERE, f)) for f in ("arrivals_pictures.py", "worn_floor.py"))
+if any(not os.path.exists(f) or os.path.getmtime(f) < made for f in (sheet_file, floor_file)):
     subprocess.run(["python", os.path.join(HERE, "arrivals_pictures.py"), folder], check=True)
 import station_kit as st  # noqa: E402
 
@@ -49,7 +51,8 @@ st.pictures(sheet_file, {k: (x, y * 2, w, h * 2) for k, (x, y, w, h) in pics.REC
 from station_kit import B, BZ, D, EARTH, GREYC, L, P, PLAIN, S, STEEL, STONE, WOOD, WOODP, bag, hard, lamp_box, looking, plant  # noqa: E402
 
 LIT = kit.LIT
-WOODF = st.dressed("Wood floor", "wood", (.125, .080, .048), .60)
+WOODF, DECKF, STONEF = (st.worn_floor(n, k, floor_file, pics.FLOOR[0], q) for n, k, q in (("Worn boards", "wood", .62), ("Worn deck", "deck", .86), ("Worn stone", "cast", .74)))
+WARM = (1, .82, .62)
 SHAPE = {k: w / h for k, (x, y, w, h) in pics.RECTS.items()}
 
 
@@ -64,10 +67,8 @@ def sign(bm, m, name, w, frame_=S, both=False):
 
 # ================================================================ floor: a stone way from the door to the lift, and blue where one may stop
 b = bmesh.new()
-for x0, x1, m in ((-W, -1.56, WOODF), (1.56, W, kit.DECK)):        # cool before the gates, and behind them wood on the side where people rest
-    kit.sheet(b, [(x0, BOW), (x1, BOW), (x1, GATE), (x0, GATE)], 0, kit.INLAY, step=1.6)
-    kit.sheet(b, [(x0, GATE), (x1, GATE), (x1, STERN), (x0, STERN)], 0, m, step=1.6)
-kit.sheet(b, [(-1.5, BOW), (1.5, BOW), (1.5, STERN), (-1.5, STERN)], 0, STONE, step=1.5)
+for x0, x1, y0, y1, m in ((-W, -1.56, BOW, GATE, DECKF), (1.56, W, BOW, GATE, DECKF), (-W, -1.56, GATE, STERN, WOODF), (1.56, W, GATE, STERN, DECKF), (-1.5, 1.5, BOW, STERN, STONEF)):
+    st.lay_floor(b, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], m, pics.FLOOR[1])
 for s in (-1, 1):
     box(b, T3(s * 1.53, (BOW + STERN) / 2, -.002), (.06, STERN - BOW, .012), BZ)
 for i in range(13):
@@ -84,19 +85,23 @@ lay, drawn = b.loops.layers.uv.verify(), b.faces.layers.int.new("drawn")
 for name, (F, half, holes) in WALLS.items():
     holes = [((F.inverted() @ Vector((W, DOOR_Y, 0))).x if c is None else c, w) for c, w in holes]
     WALLS[name] = F, half, holes
-    warm = WOODP if name == "Starboard" else L
-    rows = [(0, -.012, D), (.12, -.012, D), (.126, 0, B), (.94, 0, BZ), (.955, -.018, BZ), (.985, -.018, BZ), (1.0, 0, warm), (2.28, 0, warm), (3.24, 0, D), (3.255, .012, D), (3.275, .012, D), (3.29, 0, P), (H, 0, None)]
+    rows = [(0, -.012, D), (.12, -.012, D), (.126, 0, B), (.94, 0, BZ), (.955, -.018, BZ), (.985, -.018, BZ), (1.0, 0, L), (2.28, 0, L), (3.24, 0, D), (3.255, .012, D), (3.275, .012, D), (3.29, 0, P), (H, 0, None)]
+    rest = {B: WOOD, L: WOODP}                   # where people rest, all of it is wood
     cols = {-half, half}
     for c, w in holes:
         cols |= {c - w / 2 - .1, c + w / 2 + .1}
     cols = sorted({round(c, 4) for c in cols})
     cols = sorted({*cols, *[round(x0 + (x1 - x0) * i / max(1, round((x1 - x0) / 1.5)), 4) for x0, x1 in zip(cols, cols[1:]) for i in range(max(1, round((x1 - x0) / 1.5)))]})
+    if name == "Stern":
+        cols = sorted({*cols, -3.0})
     for x0, x1 in zip(cols, cols[1:]):
+        at_ = F @ Vector(((x0 + x1) / 2, 0, 0))
+        resting = at_.x < (-3.0 if name == "Stern" else -1.9) and at_.y > GATE
         for (z0, y0, m), (z1, y1, _) in zip(rows, rows[1:]):
             if z1 <= 2.28 and any(abs((x0 + x1) / 2 - c) < w / 2 + .09 for c, w in holes):
                 continue
             f = b.faces.new([b.verts.new(F @ Vector(q)) for q in ((x0, y0, z0), (x1, y0, z0), (x1, y1, z1), (x0, y1, z1))])
-            f.material_index, f[drawn] = m, 1
+            f.material_index, f[drawn] = rest.get(m, m) if resting else m, 1
             for lo, q in zip(f.loops, ((x0, z0), (x1, z0), (x1, z1), (x0, z1))):
                 lo[lay].uv = q
     edges = [-half] + [e for c, w in holes for e in (c - w / 2 - .1, c + w / 2 + .1)] + [half]
@@ -112,7 +117,7 @@ for name, (F, half, holes) in WALLS.items():
     for i in range(n + 1):
         x = -half + 2 * half * i / n
         y = (F @ Vector((x, 0, 0))).y
-        if name in ("Port", "Starboard") and any(abs(y - c) < w for c, w in dict(Port=((DOOR_Y, 1.6), (-8.4, 1.2), (-21.5, 1.95)), Starboard=((-13.9, 2.3), (-10.3, .95), (-7.4, 1.15)))[name]):
+        if name in ("Port", "Starboard") and any(abs(y - c) < w for c, w in dict(Port=((DOOR_Y, 1.6), (-8.4, 1.2), (-21.5, 1.95)), Starboard=((-17.3, 1.5), (-13.9, 2.3), (-10.3, .95), (-7.55, 1.15), (-5.6, .6)))[name]):
             continue                             # a sign, a shelf or a door is there
         if name == "Stern" and 3.5 < abs(x) < 7.0:
             continue
@@ -136,32 +141,42 @@ for y in BEAMS:
     rounded(b, T3(0, y, H - .255), (2 * W - .4, .09, .02), S, .005, 1)
 finish(b, "Ceiling_Beams")
 b = bmesh.new()
-for y, rows_ in ((-21.4, (-8, -4, 0, 4, 8)), (-15.1, (-8, -4, 0, 4, 8)), (-12.1, (-8, 0, 4, 8)), (-9.1, (-8, 0, 4, 8)), (-6.3, (-8, -4, 0, 4, 8))):
+for y, rows_ in ((-21.4, (-8, -4, 0, 4, 8)), (-15.1, (0, 4, 8)), (-12.1, (0, 4, 8)), (-9.1, (0, 4, 8)), (-6.3, (0, 4, 8))):
     for x in rows_:
         lamp_box(b, T3(x, y, H) @ Matrix.Rotation(math.pi, 4, "X"), 2.9, .26, LIT, S, .06)
 finish(b, "Ceiling_Lights")
+b = bmesh.new()                                  # where people rest, the light hangs low and warm
+PENDANTS = ((-10.4, -17.3, 1.95), (-9.9, -14.9, 2.55), (-9.9, -12.7, 2.55), (-9.9, -10.3, 2.55), (-10.6, -5.75, 2.25), (-5.2, -6.3, 2.55), (-3.4, -15.6, 2.7))
+for x, y, z in PENDANTS:
+    M = T3(x, y, z)
+    revolve(b, [(.27, 0), (.285, .015), (.20, .24), (.07, .31), (0, .31)], [BZ, WOOD, WOOD, S], M, 48, closed=False, exact=True)
+    revolve(b, [(0, .045), (.235, .045), (.235, .060), (0, .060)], LIT, M, 48, closed=False, exact=True)
+    sweep(b, [M @ Vector((0, 0, .30)), Vector((x, y, H))], .007, D, 8)
+finish(b, "Pendants")
 hard("Ceiling", T3(0, (BOW + STERN) / 2, H + .1), (2 * W + .2, STERN - BOW + .2, .2))
 
 # ================================================================ the gates: nobody is stopped by a wall here. One sees the whole hall through glass before one walks in
 b = bmesh.new()
 glass = bmesh.new()
-for x, w in GATES:
+for x, w in GATES:                               # a slender frame of metal, lined with wood where a hand would touch it
     for s in (-1, 1):
-        rounded(b, T3(x + s * (w / 2 + .17), GATE, 1.55), (.34, 1.10, 2.72), P, .07, 4)
-        rounded(b, T3(x + s * (w / 2 + .17), GATE, .10), (.38, 1.14, .20), S, .03, 2)
-        rounded(b, T3(x + s * (w / 2 - .002), GATE, 1.50), (.012, .07, 2.20), kit.SIGNAL, .004, 1)
-        for y in (-.30, .30):
-            rounded(b, T3(x + s * (w / 2 - .002), GATE + y, 1.45), (.010, .012, 2.5), S, .003, 1)
-    rounded(b, T3(x, GATE, 3.02), (w + .68, 1.10, .26), P, .07, 4)
-    rounded(b, T3(x, GATE, 2.886), (w - .1, .30, .014), LIT, .004, 1)
-    hard("Gate", T3(x, GATE, 3.02), (w + .68, 1.1, .26))
+        for y in (-.17, .17):
+            rounded(b, T3(x + s * (w / 2 + .050), GATE + y, 1.56), (.055, .055, 3.10), S, .012, 2)
+        rounded(b, T3(x + s * (w / 2 + .045), GATE, 1.40), (.036, .285, 2.50), WOOD, .008, 2)
+        rounded(b, T3(x + s * (w / 2 + .050), GATE, .030), (.13, .46, .06), S, .010, 2)
+        for y in (-.20, .20):
+            kit.fastener(b, T3(x + s * (w / 2 + .095), GATE + y, .060), .007)
+    rounded(b, T3(x, GATE, 2.78), (w + .155, .40, .055), S, .012, 2)
+    rounded(b, T3(x, GATE, 2.745), (w - .02, .28, .024), WOOD, .006, 1)
+    rounded(b, T3(x, GATE, 2.728), (w - .30, .045, .016), LIT, .004, 1)
+    hard("Gate", T3(x, GATE, 2.98), (w + .15, .4, .5))
     for s in (-1, 1):
-        hard("Gate", T3(x + s * (w / 2 + .17), GATE, 1.45), (.34, 1.1, 2.9))
-ends = [-W] + [e for x, w in GATES for e in (x - w / 2 - .34, x + w / 2 + .34)] + [W]
+        hard("Gate", T3(x + s * (w / 2 + .05), GATE, 1.5), (.10, .42, 3.0))
+ends = [-W] + [e for x, w in GATES for e in (x - w / 2 - .078, x + w / 2 + .078)] + [W]
 for x0, x1 in zip(ends[::2], ends[1::2]):        # between them a low wall with a rail, and glass above it
     c, w = (x0 + x1) / 2, x1 - x0
     rounded(b, T3(c, GATE, .53), (w, .16, .82), B, .015, 1)
-    rounded(b, T3(c, GATE, .07), (w, .20, .14), D, .01, 1)
+    rounded(b, T3(c, GATE, .0725), (w, .20, .135), D, .01, 1)
     rounded(b, T3(c, GATE, .965), (w, .24, .05), WOODP, .012, 2)
     rounded(b, T3(c, GATE, 2.96), (w, .12, .10), S, .012, 1)
     n = max(1, round(w / 1.7))
@@ -206,17 +221,27 @@ hard("Counter", C @ T3(0, 0, .5), (3.5, .78, 1.0))
 finish(b, "Weapons_Counter")
 Q = WALLS["Starboard"][0]
 sx = lambda y: (Q.inverted() @ Vector((-W, y, 0))).x              # noqa: E731
-st.settle(Q @ T3(sx(-22.0), -.55), 4, kit.CLOTH)
+st.settle(Q @ T3(sx(-22.1), -.55), 4, kit.CLOTH)
 bag("case", T3(-10.9, -20.3) @ RZ(70))
-bag("trolley", T3(-10.8, -19.45) @ RZ(90))
+bag("trolley", T3(-10.7, -19.75) @ RZ(84))
+bag("duffel", T3(-10.72, -19.72, .19) @ RZ(97))
 
 # ================================================================ behind the gates: somebody who knows what comes next, at a round desk that one sees from the door
 b = bmesh.new()
 C = Matrix.Translation((5.2, -13.4, 0))
-arc = (math.radians(95), math.radians(395))
-revolve(b, [(1.20, .05), (1.55, .05), (1.55, .12), (1.66, .12), (1.66, .98), (1.20, .98)], [D, D, B, B, B, S], C, 64, arc=arc, exact=True)
-revolve(b, [(1.14, .98), (1.74, .98), (1.76, 1.00), (1.74, 1.03), (1.14, 1.03)], WOODP, C, 64, arc=arc, exact=True)
-revolve(b, [(1.665, .80), (1.685, .80), (1.685, .83), (1.665, .83)], BZ, C, 64, arc=arc, exact=True)
+LOWER = 258, 304                                 # here it is as high as somebody in a wheelchair or a child needs it, with room for knees
+for a0, a1 in ((95, LOWER[0]), (LOWER[1], 395)):
+    arc = (math.radians(a0), math.radians(a1))
+    n = round((a1 - a0) / 5)
+    revolve(b, [(1.20, .05), (1.55, .05), (1.55, .12), (1.66, .12), (1.66, .98), (1.20, .98)], [D, D, B, B, B, S], C, n, arc=arc, exact=True)
+    revolve(b, [(1.14, .981), (1.74, .981), (1.76, 1.00), (1.74, 1.03), (1.14, 1.03)], WOODP, C, n, arc=arc, exact=True)
+    revolve(b, [(1.659, .80), (1.685, .80), (1.685, .83), (1.659, .83)], BZ, C, n, arc=(arc[0] + .004, arc[1] - .004), exact=True)
+arc = tuple(math.radians(a) for a in LOWER)
+revolve(b, [(1.16, .705), (1.80, .705), (1.82, .722), (1.80, .745), (1.16, .745)], WOODP, C, 9, arc=arc, exact=True)
+revolve(b, [(1.20, .05), (1.28, .05), (1.28, .700), (1.20, .700)], B, C, 9, arc=arc, exact=True)
+st.files(b, C @ RZ(210) @ T3(1.42, 0, 1.031) @ RZ(80), 2, 3)
+st.cup(b, C @ RZ(190) @ T3(1.34, 0, 1.031) @ RZ(40), P, 1.0, D)
+st.cup(b, C @ RZ(268) @ T3(1.60, 0, .746) @ RZ(200), st.RUSTP, .9)
 for k in range(10):
     a = math.radians(110 + 30 * k)
     hard("Desk", C @ Matrix.Rotation(a, 4, "Z") @ T3(1.45, 0, .5), (.62, .85, 1.0))
@@ -250,7 +275,7 @@ for k in range(8):
     d_ = Vector((math.cos(t), math.sin(t), 0))
     kit.SEATS.append((c + d_ * 1.68, d_, None))
 revolve(b, [(2.0, H - .74), (2.36, H - .74), (2.40, H - .69), (2.34, H - .52), (2.02, H - .52), (1.96, H - .69)], [D, S, S, S, S, S], M, 72, exact=True)        # its light, and everybody's who sits below
-revolve(b, [(2.05, H - .755), (2.31, H - .755), (2.31, H - .735), (2.05, H - .735)], kit.COOL, M, 72, exact=True)
+revolve(b, [(2.05, H - .755), (2.31, H - .755), (2.31, H - .735), (2.05, H - .735)], LIT, M, 72, exact=True)
 for k in range(4):
     a = math.tau * k / 4 + .6
     sweep(b, [c + Vector((2.18 * math.cos(a), 2.18 * math.sin(a), H - .54)), c + Vector((2.18 * math.cos(a), 2.18 * math.sin(a), H))], .012, S, 8)
@@ -269,22 +294,39 @@ for z in (.30, .80, 1.30, 1.80):
     rounded(b, F @ T3(0, -.30, z), (4.4, .52, .035), WOODP, .008, 2)
 for x in (-2.2, -.75, .75, 2.2):
     rounded(b, F @ T3(x, -.30, 1.0), (.05, .54, 2.0), S, .01, 1)
-for j, z in enumerate((.318, .818, 1.318)):
+CLOTHS = (kit.BLANKET, GREYC, kit.CLOTH, st.RUST, st.OCHRE, st.GREENC)
+for j, z in enumerate((.318, .818, 1.318)):      # folded by whoever had a hand free: in halves, in thirds, rolled, or just put down. Some places are empty
     for i in range(9):
-        if rng.random() < .12:
-            continue
         x = -1.95 + .487 * i
-        if abs(abs(x) - .75) < .17:
+        if rng.random() < .22 or abs(abs(x) - .75) < .17:
             continue
-        for k in range(rng.randint(2, 4)):
-            rounded(b, F @ T3(x + rng.uniform(-.01, .01), -.30, z + .045 + .085 * k) @ RZ(rng.uniform(-3, 3)), (.38, .42, .078), (kit.BLANKET, GREYC, kit.CLOTH)[(i // 2 + j) % 3], .034, 3)
+        way, c, up = rng.choice("hhhtrl"), rng.choice(CLOTHS), 0
+        for k in range(rng.randint(1, 4)):
+            c = rng.choice(CLOTHS) if rng.random() < .3 else c
+            q = F @ T3(x + rng.uniform(-.02, .02), -.30 + rng.uniform(-.03, .03), z + up) @ RZ(rng.gauss(0, 7))
+            if way == "r":                       # rolled
+                if k < 2:
+                    n_ = [[q @ Vector((-.09 + .18 * k + (.085 + .004 * math.sin(3 * t)) * math.cos(t), y, .088 + .085 * math.sin(t))) for t in [math.tau * s / 18 for s in range(18)]] for y in (-.19, -.18, 0, .18, .19)]
+                    loft(b, n_, c)
+                continue
+            if way == "l" and k:                 # thrown down
+                continue
+            w_, l_, h_ = dict(h=(.38, .42, .072), t=(.30, .44, .098), l=(.44, .46, .11))[way]
+            w_, l_, h_ = w_ * rng.uniform(.92, 1.06), l_ * rng.uniform(.92, 1.04), h_ * rng.uniform(.8, 1.15)
+            nx, ph = 9, rng.uniform(0, 6)
+            sag = lambda u, v, a=(.09 if way == "l" else .05), ph=ph: 1 - a * (.5 + .5 * math.sin(4 * u + ph)) * (.5 + .5 * math.cos(3 * v + ph))       # noqa: E731
+            rings = []
+            for g, hz in ((.012, .0), (0, .18), (-.004, .5), (0, .82), (.014, .97), (.05, 1.0)):
+                rings.append([q @ Vector((px, py, .002 + h_ * hz * sag(px / .2, py / .2))) for px, py in kit.flat_ring(w_, l_, .035, -g)])
+            loft(b, rings, c)
+            up += h_ * .93
 sign(b, F @ facing((0, -.0, 2.62), -Y), "Take what you need", 2.4)
 hard("Shelf", F @ T3(0, -.3, 1.0), (4.5, .56, 2.0))
 G = Q @ T3(sx(-10.3), 0, 0)
 kit.water(b, G)
 sign(b, G @ facing((0, 0, 2.62), -Y), "Drinking water", 1.5)
 hard("Water", G @ T3(0, -.18, .8), (.4, .36, .5))
-G = Q @ T3(sx(-7.4), 0, 0)
+G = Q @ T3(sx(-7.55), 0, 0)
 rounded(b, G @ T3(0, -.45, .40), (2.1, .78, .10), S, .03, 2)
 kit.cushion(b, G @ T3(0, -.45, .455), 2.0, .72, .10, kit.SOFT, .02, 3, 18, 10, .24)
 for x in (-.85, .85):
@@ -292,6 +334,83 @@ for x in (-.85, .85):
 sign(b, G @ facing((0, 0, 2.62), -Y), "First aid", 1.5)
 hard("Cot", G @ T3(0, -.45, .28), (2.1, .8, .56))
 finish(b, "Care")
+
+# a corner for children, and everything in it is as high as they are
+b = bmesh.new()
+K = T3(-10.35, -17.35)
+revolve(b, [(0, .010), (1.28, .010), (1.30, .006), (1.30, .0005)], [st.RUST, st.OCHRE, st.OCHRE], K, 64, closed=False, exact=True)
+revolve(b, [(.44, .40), (.46, .41), (.46, .43), (.44, .44), (0, .44)], WOODP, K, 48, closed=False, exact=True)
+for k in range(4):
+    a = math.radians(45 + 90 * k)
+    sweep(b, [K @ Vector((.34 * math.cos(a), .34 * math.sin(a), .010)), K @ Vector((.26 * math.cos(a), .26 * math.sin(a), .40))], .020, WOODP, 12)
+for k, (a, q) in enumerate(((20, .80), (118, .74), (205, .92), (300, .78))):
+    m = K @ RZ(a) @ T3(q, 0, .010)
+    revolve(b, [(.145, .215), (.155, .225), (.155, .245), (.140, .255), (0, .250)], (st.RUSTP, B, st.OCHREP, kit.TEAL)[k], m, 32, closed=False)
+    for i in range(3):
+        u = math.tau * i / 3 + k
+        sweep(b, [m @ Vector((.125 * math.cos(u), .125 * math.sin(u), 0)), m @ Vector((.095 * math.cos(u), .095 * math.sin(u), .218))], .012, WOODP, 10)
+for k, (x, y, a, size) in enumerate(((.12, .10, 15, (.10, .05, .05)), (.02, .16, 62, (.05, .05, .05)), (.13, .11, 30, (.05, .05, .05)), (-.20, -.12, 5, (.15, .05, .05)), (-.10, -.22, 80, (.05, .05, .10)))):
+    rounded(b, K @ T3(x, y, .4405 + size[2] / 2 + (.0505 if k == 2 else 0)) @ RZ(a), size, (WOODP, st.RUSTP, B, WOOD, st.OCHREP)[k], .004, 2)
+for k, (x, y, a, size) in enumerate(((.66, -.72, 20, (.16, .08, .08)), (.86, -.60, 70, (.08, .08, .08)), (.60, -.94, 44, (.08, .08, .08)))):       # and a tower that fell over
+    rounded(b, K @ T3(x, y, .0105 + size[2] / 2) @ RZ(a), size, (B, WOODP, st.RUSTP)[k], .006, 2)
+V_ = Q @ T3(sx(-17.35), 0, 0)
+rounded(b, V_ @ T3(0, -.012, .90), (2.50, .020, .78), st.GREENC, .004, 1)         # what they drew, hung where they can reach it
+for k in range(8):
+    x, y = -1.0 + .285 * k, .90 + (.17 if k % 2 else -.15) + rng.uniform(-.04, .04)
+    m = V_ @ facing((x, -.0235, y), -Y) @ RZ(rng.gauss(0, 4))
+    h_ = .19 * 224 / 160
+    f = b.faces.new([b.verts.new(m @ Vector((u * .095, v * h_ / 2, 0))) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    f.material_index, f[b.faces.layers.int["drawn"]] = st.PAPER, 1
+    for lo, uv in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        lo[b.loops.layers.uv.verify()].uv = kit.picture_uv(f"child_{k}", *uv)
+    revolve(b, [(.006, 0), (.006, .008), (0, .010)], (BZ, kit.RED, STEEL)[k % 3], m @ T3(0, h_ / 2 - .016, .0002), 10, closed=False)
+finish(b, "Children_Corner", recalc=False)
+hard("Low_Table", K @ T3(0, 0, .22), (.8, .8, .44))
+b = bmesh.new()                                  # the post at the end of the gates' wall: how tall they were when they came through here
+m = T3(-W + .085, GATE + .165)
+rounded(b, m @ T3(0, 0, 1.45), (.15, .13, 2.90), WOOD, .010, 2)
+for k, z in enumerate((.71, .78, .83, .94, .955, 1.02, 1.07, 1.13, 1.21, 1.235, 1.31, 1.42, 1.46, 1.57)):
+    u = rng.uniform(.045, .095)
+    q = m @ facing((-.065 + u / 2 + .003 + rng.uniform(0, .008), .0655, z), Y) @ RZ(rng.gauss(0, 2.5))
+    box(b, q, (u, .0026, .0022), D)
+    for i in range(k * 5 % 4 + 1):               # each made a mark of its own beside it
+        box(b, q @ T3(-u / 2 - .009 - .006 * i, .006 * (i % 2), 0) @ RZ((20, 70, -35, 90)[(i + k) % 4]), (.010, .0020, .0022), D)
+finish(b, "Height_Post")
+hard("Post", m @ T3(0, 0, 1.45), (.15, .13, 2.9))
+
+# in the corner at the stern: a seat with its back to the wall, a side on either hand, and the door in full view
+b = bmesh.new()
+N = T3(-10.55, STERN) @ T3(0, 0)
+for x in (-1.20, 1.20):
+    rounded(b, N @ T3(x, -.42, .86), (.055, .84, 1.72), WOOD, .020, 3)
+rounded(b, N @ T3(0, -.035, 1.08), (2.34, .030, 1.18), WOOD, .008, 2)
+rounded(b, N @ T3(0, -.40, 1.745), (2.46, .80, .045), WOOD, .014, 2)
+rounded(b, N @ T3(0, -.42, .385), (2.34, .66, .045), WOODP, .012, 2)
+rounded(b, N @ T3(0, -.16, .185), (2.34, .03, .35), WOOD, .006, 1)
+for k in range(3):
+    kit.cushion(b, N @ T3((k - 1) * .775, -.44, .408), .76, .60, .09, (kit.CLOTH, st.GREENC, kit.CLOTH)[k], .02, k, 12, 10, .24)
+    kit.cushion(b, N @ T3((k - 1) * .775, -.112, .80) @ Matrix.Rotation(math.radians(82), 4, "X"), .74, .52, .07, (kit.CLOTH, st.GREENC, kit.CLOTH)[k], .02, k + 4, 12, 10, .24)
+    kit.SEATS.append((N @ Vector(((k - 1) * .775, -.50, 0)), -Y, None))
+finish(b, "Corner_Seat")
+hard("Corner_Seat", N @ T3(0, -.40, .30), (2.4, .74, .60))
+for x in (-1.20, 1.20):
+    hard("Corner_Seat", N @ T3(x, -.42, .86), (.06, .84, 1.72))
+
+# what others forgot: a basket of lost things, with one shoe in it
+b = bmesh.new()
+m = T3(-11.45, -9.15)
+for k in range(11):
+    z, q = .012 + .024 * k, .185 + .0045 * k
+    sweep(b, [m @ Vector(((q + .0035 * math.cos(13 * t + math.pi * k)) * math.cos(t), (q + .0035 * math.cos(13 * t + math.pi * k)) * math.sin(t), z)) for t in [math.tau * i / 52 for i in range(53)]], .0125, WOODP if k != 8 else st.RUST, 7)
+revolve(b, [(0, .020), (.185, .020)], WOODP, m, 40, closed=False, exact=True)
+q = m @ T3(.02, -.02, .175) @ RZ(35) @ Matrix.Rotation(math.radians(-24), 4, "Y")          # the shoe, a small one
+loft(b, [[q @ Vector((x, .034 * w_ * math.cos(t), .030 * h_ * (1 + math.sin(t)))) for t in [math.tau * i / 20 for i in range(20)]] for x, w_, h_ in ((-.092, .25, .8), (-.088, .75, 1.35), (-.070, .95, 1.62), (-.040, .96, 1.52), (-.005, 1.0, 1.10), (.035, 1.14, .84), (.070, 1.04, .66), (.090, .66, .48), (.097, .2, .3))], st.HIDE)
+loft(b, [[q @ Vector((x * g, y * g, z)) for x, y in [(.100 * math.cos(t), .040 * math.sin(t) * (1 + .12 * math.cos(t))) for t in [math.tau * i / 28 for i in range(28)]]] for g, z in ((.97, -.010), (1, -.006), (1, .004), (.96, .008))], P)
+revolve(b, [(.020, .0), (.026, .003), (.021, .007)], D, q @ T3(-.052, 0, .096), 18)
+for k, (x, y, z, c) in enumerate(((-.07, .07, .13, st.OCHRE), (.07, .08, .12, kit.BLANKET), (-.05, -.08, .12, GREYC))):      # a cap, a scarf, a glove
+    kit.cushion(b, m @ T3(x, y, z) @ RZ(50 * k), .17, .14, .07, c, .2, k, 9, 9, .5)
+finish(b, "Lost_Things")
+hard("Basket", m @ T3(0, 0, .14), (.44, .44, .28))
 
 # the way to the register stays free, and it is quiet there
 b = bmesh.new()
@@ -308,8 +427,17 @@ finish(b, "Port_Side")
 for s in (-1, 1):
     for y, t in ((-2.1, 180), (-.42, 0)):
         st.settle(F @ T3(s * 1.45, y) @ RZ(t), 1, kit.CLOTH)
-for x in (-2.9, 2.9):
-    st.settle(T3(x * 1.8, -6.1), 4, kit.CLOTH)
+for x in (-5.22, 5.22):
+    st.settle(T3(x, -6.1), 4, kit.CLOTH)
+b = bmesh.new()                                  # cups that nobody has taken back yet
+F = WALLS["Port"][0] @ T3((WALLS["Port"][0].inverted() @ Vector((W, -8.4, 0))).x, 0, 0)
+for p, mat, full in ((F @ T3(-1.60, -1.02, .751), P, D), (F @ T3(-1.28, -1.34, .751) @ RZ(140), B, None), (F @ T3(1.30, -1.10, .751) @ RZ(70), st.OCHREP, D), (T3(-3.78, -11.75, .481) @ RZ(200), P, None),
+                     (T3(-6.05, -10.08, .481) @ RZ(20), st.RUSTP, D), (T3(-5.95, -10.2, .481) @ RZ(120), P, D), (T3(-11.66, -9.72, .0) @ RZ(0), B, None)):
+    st.cup(b, p, mat, 1.0, full)
+st.files(b, F @ T3(1.62, -1.28, .751) @ RZ(28), 2, 8)
+finish(b, "Cups")
+bag("bundle", T3(-7.55, -10.95) @ RZ(30))
+bag("chest", T3(6.9, -6.0) @ RZ(4))
 b = bmesh.new()
 F = WALLS["Stern"][0]
 sign(b, F @ facing((0, 0, 2.86), -Y), "Lift", 1.7)
@@ -324,7 +452,7 @@ sign(b, WALLS["Bow"][0] @ facing((0, 0, 2.86), -Y), "Berth 1", 1.7)
 for name, xs in (("Bow", (-4.5, 4.5)), ("Stern", (-5, 5))):
     for x in xs:
         kit.battery(b, WALLS[name][0] @ facing((x, 0, 2.95), -Y) @ T3(0, 0, .012), .44, .06)
-for name, ys in (("Port", (-19.6, -11.6)), ("Starboard", (-16.9, -5.9))):
+for name, ys in (("Port", (-19.45, -11.6)), ("Starboard", (-15.9, -8.9))):
     for y in ys:
         kit.battery(b, WALLS[name][0] @ facing(((WALLS[name][0].inverted() @ Vector((0, y, 0))).x, 0, 2.95), -Y) @ T3(0, 0, .012), .44, .06)
 finish(b, "Signs")
@@ -354,11 +482,13 @@ rows_ = {}
 for p in downward(room_lamps.glowing("Ceiling_Lights", "Cabin light")):
     rows_.setdefault((round(p.middle[1]), p.middle[0] > 2, p.middle[0] < -2), []).append(p)
 for ps in rows_.values():
-    lamps.add("Hall", room_lamps.joined(ps), 80 * len(ps), color=WHITE, toward=-Z, sizes=(.4, 6.5), cone=150, alert="dim")
+    lamps.add("Hall", room_lamps.joined(ps), 125 * len(ps), color=WHITE, toward=-Z, sizes=(.4, 6.5), cone=150, alert="dim")
 for p in downward(room_lamps.glowing("Gates", "Cabin light")):
-    lamps.add("Gate", p, 42, color=WHITE, toward=-Z, sizes=(.3, 1.6), cone=120, power_loss="dim")
-lamps.add("Desk", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Desk", "Cabin light"))), 1, (5.2, -13.4)), 170, color=WHITE, toward=-Z, sizes=(2.6, 2.6), cone=120, power_loss="dim")
-lamps.add("Tree", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Tree_Bed", "Work light"))), 1, (-5.4, -11.6)), 300, color=(.92, .96, 1), toward=-Z, sizes=(3.6, 3.6), cone=130)
+    lamps.add("Gate", p, 22, color=WHITE, toward=-Z, sizes=(.05, 1.4), cone=120, power_loss="dim")
+lamps.add("Desk", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Desk", "Cabin light"))), 1, (5.2, -13.4)), 125, color=WHITE, toward=-Z, sizes=(2.6, 2.6), cone=120, power_loss="dim")
+lamps.add("Tree", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Tree_Bed", "Cabin light"))), 1, (-5.4, -11.6)), 210, color=(1, .88, .72), toward=-Z, sizes=(3.6, 3.6), cone=130)
+for p in downward(room_lamps.glowing("Pendants", "Cabin light")):
+    lamps.add("Rest", p, 75, color=WARM, toward=-Z, sizes=(.46, .46), cone=150, alert="dim")
 for p in room_lamps.glowing("Signs", "Emergency light"):
     lamps.add("Emergency", p, 40, toward=lambda q: (-q.middle[0], -14.5 - q.middle[1], 3), **battery)
 kit.seats()

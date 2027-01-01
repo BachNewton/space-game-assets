@@ -1,0 +1,23 @@
+{
+ "id": "starboard_floor",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A card on the door",
+ "short": "The floor behind it has a wave in it.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Cargo_02",
+  "there_when": {
+   "fact": "gate_hurt",
+   "is": true
+  },
+  "looks": [
+   {
+    "shows": "The floor has a wave in it, as high as a knee. On the door hangs a card: Mind the step. Below it, in another hand: If you find a tooth, it's mine. Nils.",
+    "reads": "Mind the step"
+   }
+  ]
+ }
+}

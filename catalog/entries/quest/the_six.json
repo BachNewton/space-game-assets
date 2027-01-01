@@ -1,0 +1,179 @@
+{
+ "id": "the_six",
+ "kind": "quest",
+ "culture": "human",
+ "name": "The six",
+ "short": "Five of them are standing.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Nobody is at fault alone: the service forgot them, the captain believed their good manners, they kept quiet so that nobody would hurry, and the player's own days are strokes on a door.",
+  "What nobody says: they have all been polite because talking costs air.",
+  "The ice around them is full of air. Getting it out takes the power of the lamp. They left the lamp on for strangers."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "voyage",
+  "giver": "crew_captain",
+  "starts_when": {
+   "did": "visited",
+   "to": "human_ice_station",
+   "at_least": 1
+  },
+  "because": "The player set the course to the six, as the captain had promised them for four months. How long they still had to wait came from the player's own evenings, nights and detours.",
+  "steps": [
+   {
+    "id": "outside",
+    "goal": "{human_ice_station}. They ask us to knock.",
+    "hint": "The captain holds the ship beside them, and waits for you on the bridge.",
+    "on_start": [
+     {
+      "start": "six_hail"
+     }
+    ],
+    "done_when": {
+     "fact": "six_crossed",
+     "is": true
+    },
+    "away": "We lie beside {human_ice_station}. Our people have handed two drums of air through the lock, and everybody in there can breathe until somebody comes for them.",
+    "back": {
+     "who": "crew_captain",
+     "line": "They have air for the moment, First Officer. They have thanked us, in four words. Nobody has come out yet.",
+     "intent": "He wants the player to go across, and won't say it twice."
+    },
+    "next": "inside"
+   },
+   {
+    "id": "inside",
+    "goal": "Bring them out.",
+    "holds": {
+     "threshold": "six_hail.until_all",
+     "way_out": {
+      "fact": "six_station",
+      "is": "unknown"
+     }
+    },
+    "on_start": [
+     {
+      "appear": "ice_station_head",
+      "at": "human_ice_station"
+     },
+     {
+      "appear": "ice_station_doctor",
+      "at": "human_ice_station"
+     },
+     {
+      "appear": "ice_station_cook",
+      "at": "human_ice_station"
+     },
+     {
+      "appear": "ice_station_sleeper",
+      "at": "human_ice_station"
+     },
+     {
+      "appear": "ice_station_relief",
+      "at": "human_ice_station"
+     },
+     {
+      "start": "six_lock"
+     }
+    ],
+    "done_when": {
+     "any": [
+      {
+       "fact": "six_station",
+       "is": "unknown"
+      },
+      {
+       "not": {
+        "fact": "six_station",
+        "is": "open"
+       }
+      }
+     ]
+    },
+    "on_done": [
+     {
+      "appear": "ice_station_head",
+      "at": "human_ship"
+     },
+     {
+      "appear": "ice_station_doctor",
+      "at": "human_ship"
+     },
+     {
+      "appear": "ice_station_cook",
+      "at": "human_ship"
+     },
+     {
+      "appear": "ice_station_sleeper",
+      "at": "human_ship"
+     },
+     {
+      "appear": "ice_station_relief",
+      "at": "human_ship"
+     },
+     {
+      "start": "six_home"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "six_wake",
+       "is": "aboard"
+      },
+      "next": "wakes"
+     },
+     {
+      "when": {
+       "fact": "six_station",
+       "is": "closed"
+      },
+      "ends": "closed"
+     }
+    ],
+    "ends": "relieved"
+   },
+   {
+    "id": "wakes",
+    "goal": "Tomek is waking up in the medical bay.",
+    "where": {
+     "room": "Room_Medical"
+    },
+    "done_when": {
+     "not": {
+      "fact": "six_told",
+      "is": "open"
+     }
+    },
+    "away": "Tomek is asleep in the medical bay. Dr. Obi lets him sleep until somebody is there whom he can ask.",
+    "back": {
+     "who": "ice_station_doctor",
+     "line": "He can wake at any time. I'd like somebody else to be there when he does.",
+     "intent": "He doesn't trust himself to be the first face."
+    },
+    "branches": [
+     {
+      "when": {
+       "fact": "six_station",
+       "is": "closed"
+      },
+      "ends": "closed"
+     }
+    ],
+    "ends": "relieved"
+   }
+  ],
+  "endings": [
+   {
+    "id": "relieved",
+    "text": "The six are aboard. Six others keep the lamp at {human_ice_station}."
+   },
+   {
+    "id": "closed",
+    "text": "The six are aboard, and so are the others. The lamp at {human_ice_station} is out."
+   }
+  ]
+ }
+}

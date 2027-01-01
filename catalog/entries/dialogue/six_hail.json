@@ -1,0 +1,104 @@
+{
+ "id": "six_hail",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Please knock",
+ "short": "A voice from a small station.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "ice_station_head",
+   "crew_captain"
+  ],
+  "by_voice": [
+   "ice_station_head"
+  ],
+  "again": false,
+  "first": "we_see_you",
+  "nodes": {
+   "we_see_you": {
+    "who": "ice_station_head",
+    "line": "{human_ice_station}. We see you. Please knock. Before you open.",
+    "intent": "Every opening of the lock costs them air. She doesn't say so.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "next": "good_manners"
+   },
+   "good_manners": {
+    "who": "crew_captain",
+    "line": "For four months I have asked them every week whether they need anything. Onions, they said. I took that for good manners.",
+    "intent": "He has only now heard how she speaks.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "I took",
+      "mark": "i_took",
+      "look": "player"
+     }
+    ],
+    "next": "until_all"
+   },
+   "until_all": {
+    "who": "crew_captain",
+    "line": "Once you're inside, it lasts until all of them are out. That will be most of your day. I shall stay here, First Officer. It's me they'd have to be polite to.",
+    "intent": "He has thought about it, and it isn't cowardice.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I'll go across.”",
+      "means": "The day belongs to the six",
+      "does": [
+       {
+        "set": "six_crossed",
+        "to": true
+       },
+       {
+        "pass_hours": 3,
+        "with": "ice_station_head"
+       }
+      ],
+      "next": "knock_",
+      "note": "Went across to {human_ice_station}."
+     },
+     {
+      "text": "“Give them air first. I'll come.”",
+      "next": "two_drums"
+     }
+    ]
+   },
+   "knock_": {
+    "who": "crew_captain",
+    "line": "Then knock.",
+    "intent": "He has nothing to add."
+   },
+   "two_drums": {
+    "who": "crew_captain",
+    "line": "That's on its way already. Two drums. They'll thank us for it.",
+    "intent": "He sees to what he can.",
+    "performance": [
+     {
+      "look": "Seat_02"
+     }
+    ],
+    "answers_of": "until_all"
+   }
+  }
+ }
+}

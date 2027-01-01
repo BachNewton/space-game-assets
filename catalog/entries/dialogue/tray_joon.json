@@ -23,7 +23,7 @@
   "nodes": {
    "not_mine": {
     "who": "crew_scientist",
-    "line": "It isn't mine. I only bring it. It's for Ines. She lives here.",
+    "line": "It isn't mine. I only bring it. It is for Ines. She lives here.",
     "intent": "He has been caught at something for which he has no word.",
     "performance": [
      {
@@ -38,7 +38,7 @@
    },
    "watch_": {
     "who": "crew_scientist",
-    "line": "She's at the Listening Watch. That's an antenna and one small room. Four meters by three. One person sits there for a year and listens to the Joined.",
+    "line": "She is at the Listening Watch. It has an antenna and one room, four meters by three. One person sits there for a year and listens to the Joined.",
     "intent": "He explains it, because that he can do.",
     "performance": [
      {
@@ -58,7 +58,7 @@
    },
    "by_name": {
     "who": "crew_scientist",
-    "line": "Two million people who think together. It sounds like the sea, she wrote. Nobody is sent there twice. After a while they begin to answer, and they use your name.",
+    "line": "They are two million people who think together. She wrote that it sounds like the sea. After a while they begin to answer, and they use your name. So nobody is sent there twice.",
     "intent": "He says it without any color in his voice.",
     "performance": [
      {
@@ -70,7 +70,7 @@
    },
    "four_months": {
     "who": "crew_scientist",
-    "line": "She should have come home. She stopped sending reports, four months ago. A hundred and twenty-six days. Most people think that she's with them now.",
+    "line": "She should have come home. Her last report came four months ago. That is a hundred and twenty-six days. Most people think that she is with them now.",
     "intent": "He says what most people think, and not what he thinks.",
     "performance": [
      {
@@ -102,22 +102,17 @@
    },
    "left": {
     "who": "crew_scientist",
-    "line": "Yes. With the cup on the left, because she's left-handed, which doesn't matter if nobody... I know. I know. But it does go on the left.",
+    "line": "Yes. The cup goes on the left, because she is left-handed.",
     "intent": "He would like to hear that it does.",
     "performance": [
      {
       "look": "down"
-     },
-     {
-      "on": "But it does",
-      "mark": "but_it_does",
-      "look": "player"
      }
     ]
    },
    "never_looked": {
     "who": "crew_scientist",
-    "line": "I don't know! It's empty at seven in the morning, every time, a hundred and twenty-six out of a hundred and twenty-six. I could have measured it. I measure everything. I didn't measure that.",
+    "line": "I don't know. It is empty at seven in the morning, a hundred and twenty-six times out of a hundred and twenty-six. I measure everything, and I never measured that.",
     "intent": "He has thought about it longer than about most things.",
     "performance": [
      {

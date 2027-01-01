@@ -1,0 +1,56 @@
+{
+ "id": "six_table",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Five bowls",
+ "short": "The common room of {human_ice_station}.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Two more people sit back to back on a bench and look up: Bram and Yun-seo. They don't speak. Whoever talks here talks softly."
+ ],
+ "values": {
+  "place": "human_ice_station",
+  "room": "Room_Ice_Common",
+  "with": [
+   "ice_station_cook",
+   "ice_station_doctor"
+  ],
+  "again": false,
+  "first": "onions_",
+  "nodes": {
+   "onions_": {
+    "who": "ice_station_cook",
+    "line": "Have you got onions? No, don't bring them in! I'd want to fry them, and fire breathes as well. I haven't had a flame in three months, I used to sing when I... Sorry. Sit.",
+    "intent": "She has started like her old self, and hears it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "Sorry",
+      "mark": "sorry",
+      "voice": "quiet"
+     },
+     {
+      "on": "Sit",
+      "mark": "sit",
+      "look": "down"
+     }
+    ],
+    "next": "with_him"
+   },
+   "with_him": {
+    "who": "ice_station_doctor",
+    "line": "The sixth is behind that door. He isn't ill. Look at the door first, and then come to me.",
+    "intent": "He wants to be asked.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

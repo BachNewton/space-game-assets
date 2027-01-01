@@ -1,0 +1,19 @@
+{
+ "id": "gate_sent",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Who went to the gate",
+ "short": "Somebody from the engine room, for nine days.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "nobody",
+  "choices": [
+   "nobody",
+   "chief",
+   "sarkis",
+   "young"
+  ]
+ }
+}

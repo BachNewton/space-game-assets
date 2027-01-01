@@ -1,0 +1,23 @@
+{
+ "id": "gate_registrar",
+ "kind": "character",
+ "culture": "stelk",
+ "name": "Registrar Tarvek",
+ "short": "He leads the {stelk_ship}, and signs for it.",
+ "long": "He has turned down the same correct request twenty-two times. He knows it by heart.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "He isn't the villain. Thirty-one thousand people sleep behind that gate, and he counts them."
+ ],
+ "values": {
+  "species": "stelk",
+  "role": "Presiding Registrar",
+  "place": "stelk_ship",
+  "person": "stelk_crew",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Each sentence has the same weight, like lines on a form. Never raises his voice and never leaves anything out, least of all against himself.",
+  "habit": "Waits after each sentence until it has been written down."
+ }
+}

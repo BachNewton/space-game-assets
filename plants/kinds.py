@@ -128,7 +128,27 @@ BIRCH = dict(ELM,
     veins=7, tooth=.085, leaf_color=(.070, .135, .030), young_color=(.155, .235, .050), back_color=(.125, .180, .075), through=(2.6, 2.1, .75),
     paper=True, bark_deep=1.4, ridge=(.60, .565, .51), crack=(.050, .040, .034), under=(.42, .255, .150), limb=(.27, .175, .125), twig=(.085, .045, .034), roots=6, root_size=.55,
 )
-KINDS = {"elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
+HAZEL = dict(ELM,                                                      # a shrub: many stems from one foot, cut back every few years
+    name="hazel", years=8, internode=.050, longest=14, branch_angle=50, angle_spread=11, zigzag=8,
+    stems=7, fork=.10, splay=21, stake=.0, leader=.58, leader_young=.66, full=3600, feed=5, least=2, shed=.03, shade=.10, to_light=.10, to_up=.045, wander=.05, spur=.25, bare_low=5, bare_high=5,
+    clear=.20, clear_year=3, top=1.75, cap=1.70, wide=.95, room=.12, ring=2.4e-7, hull=((-.05, .55),),
+    leaf_long=.092, leaf_wide=.535, leaf_angle=55, leaf_shape=(.45, .60), stem_long=.27, uneven=.02, hang=.34,
+    veins=7, tooth=.11, leaf_color=(.066, .125, .030), young_color=(.135, .205, .050), back_color=(.120, .165, .072), through=(2.6, 2.1, .78),
+    plates=9, plate_long=2.2, bark_deep=.9, ridge=(.185, .145, .105), crack=(.095, .070, .048), twig=(.150, .105, .068), roots=5, root_size=.4,
+)
+CHERRY = dict(ELM,                                                     # bloom: bunches of flowers along the older twigs, how many in each, how long a flower is with its stalk, and the share of leaves that are out already
+    name="cherry", years=13, internode=.036, longest=16, leaves="spiral", branch_angle=52, angle_spread=9, zigzag=4,
+    leader=.52, leader_young=.66, full=5200, feed=5, least=3, shade=.13, to_light=.13, to_up=.035, wander=.05, spur=.0, bare_low=5, bare_high=4,
+    clear=.95, clear_year=6, top=2.75, cap=2.72, wide=1.30, room=.15, shed=.04, ring=5.2e-7, hull=((-.05, 1.0),),
+    leaf_long=.043, leaf_wide=.43, leaf_angle=42, hang=.10, uneven=.005, veins=9, tooth=.04, leaf_color=(.115, .130, .035), young_color=(.190, .105, .050), back_color=(.140, .150, .060), back=(1, 1, 1), through=(1.5, 1.35, 1.25), share=.42, cells=(),
+    bloom=dict(bunches=2000, each=(2, 5), long=.076, leaves=.16, color=(.800, .640, .665), edge=(.780, .520, .580), heart=(.560, .175, .260), thread=(.800, .640, .600), pollen=((.620, .430, .090), (.300, .170, .060)), stalk=(.140, .130, .045)),
+    instead={2: dict(age=.5), 3: dict(age=.4), 5: dict(age=.9), 6: dict(age=.0)},
+    plates=7, plate_long=.35, bark_deep=.9, ridge=(.135, .088, .070), crack=(.050, .030, .024), twig=(.100, .052, .040), roots=6, root_size=.5,
+)
+GRASS = dict(
+    name="grass", leaf_color=(.062, .112, .026), young_color=(.120, .190, .042), dry_color=(.270, .205, .100), back=(1.05, 1.05, 1.05), through=(2.2, 2.2, 1.2), share=.45, cells=(),
+)
+KINDS = {"grass": GRASS, "hazel": HAZEL, "cherry": CHERRY, "elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
 
 # A shape of a kind: its seed, its age and where its light comes from (x, y, z: toward the lamps). `set` changes single values of its kind for it alone
 SHAPES = {
@@ -138,6 +158,13 @@ SHAPES = {
     "elm_young": dict(kind="elm", seed=7, light=(.10, -.10, 1.0), years=7, set=dict(top=3.7, wide=1.1, clear=1.15, clear_year=6, full=3600, room=.16)),
     "birch_a": dict(kind="birch", seed=10, light=(.15, -.15, 1.0)),
     "birch_b": dict(kind="birch", seed=13, light=(-.15, .05, 1.0), years=16, set=dict(stems=2, top=4.9, wide=1.7, full=11500, clear=2.3, clear_year=8, splay=22, weep=0, sag=6, to_up=.10, spur=.6, bare_low=5, bare_high=3, room=.10, shade=.06, shed=.02, longest=30, least=2)),
+    "hazel_a": dict(kind="hazel", seed=3, light=(.10, -.10, 1.0)),
+    "hazel_b": dict(kind="hazel", seed=12, light=(-.2, .1, 1.0), years=6, set=dict(stems=5, top=1.20, cap=1.15, wide=.66, full=1700, clear=.12)),
+    "hazel_bough": dict(kind="hazel", seed=6, light=(.3, -.1, 1.0), years=3, set=dict(stems=1, cut=True, top=.72, cap=.70, wide=.34, full=46, clear=.16, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7)),     # cut, 0.6 m long
+    "hazel_bough_dry": dict(kind="hazel", seed=6, light=(.3, -.1, 1.0), years=3, set=dict(stems=1, cut=True, dry=True, hang=1.2, top=.72, cap=.70, wide=.34, full=46, clear=.16, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7)),
+    "cherry_a": dict(kind="cherry", seed=5, light=(.10, -.12, 1.0)),
+    "cherry_branch": dict(kind="cherry", seed=9, light=(.5, -.1, 1.0), years=5, set=dict(cut=True, top=.70, cap=.68, wide=.30, full=60, clear=.18, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7, bloom=dict(bunches=0, each=(1, 2), long=.076, leaves=0))),     # bare, for a bowl
+    "cherry_branch_bloom": dict(kind="cherry", seed=9, light=(.5, -.1, 1.0), years=5, set=dict(cut=True, top=.70, cap=.68, wide=.30, full=60, clear=.18, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7, bloom=dict(bunches=6, each=(1, 3), long=.076, leaves=0))),     # the same one, a few days later
     # leaves: how many; scale: of the whole plant; light: where they turn to; wall: how far behind the stem there is a wall (+y); pot: how far the soil reaches round it, else it reaches to the sides and
     # .20 m to the front. What grows beyond the soil hangs down
     "aspidistra_a": dict(kind="aspidistra", seed=3, light=(.1, -.8, 1.0), leaves=34, scale=1.0, wall=.17),
@@ -182,6 +209,9 @@ SHAPES = {
     "tomato_b": dict(kind="tomato", seed=9, light=(-.1, .1, 1.0), high=.95, stake=1.30),
     "tomato_young": dict(kind="tomato", seed=6, light=(.05, -.05, 1.0), high=.32),
     # size: across x and y; high: of its cushions; tufts: how many stand out of the surface
+    "grass_tuft_a": dict(kind="grass", seed=3, blades=330, foot=.040, high=.36, ears=9),
+    "grass_tuft_b": dict(kind="grass", seed=8, blades=190, foot=.026, high=.24),
+    "grass_turf": dict(kind="grass", seed=12, turf=.50, cards=1100, blades=1500, high=.055),     # lay patches 0.5 m apart, each turned
     "moss_cushion": dict(kind="moss", seed=3, size=(.150, .135), high=.055, lumps=7, tufts=1500),
     "moss_patch_a": dict(kind="moss", seed=5, size=(.52, .36), high=.030, lumps=30, tufts=2800, loose=1700),
     "moss_patch_b": dict(kind="moss", seed=9, size=(.34, .30), high=.036, lumps=20, tufts=1700, loose=1150),

@@ -1,0 +1,13 @@
+{
+ "id": "gate_hurt",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The starboard hangar",
+ "short": "Our ship was hurt between the beams.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

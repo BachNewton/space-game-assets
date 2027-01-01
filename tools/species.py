@@ -3214,9 +3214,10 @@ CLOTHES = dict(
     brannoc=_wears("Coat", dict(yoke=("Yoke", 15, 15), close=[(0, 22), (.5, 16), (2, 16)], trim=("Yoke", .034), buttons=dict(name="Iron", at=[.34, .56, .78, 1.0], off=0, kind="bar", size=1.25),
                                 sash=dict(name="Yoke", wide=.048, knot=None, ripples=0), scarf=dict(name="Scarf", thick=.019, turns=1, tail=None), cuffs="Yoke"),
                    dict(Coat=(.075, .070, .066), Yoke=dict(like="leather", color=(.085, .040, .022)), Iron=dict(color=(.20, .20, .21), rough=.42, metal=1), Scarf=(.120, .036, .026)), cut=dict(belt=True, ease=1.4)),
-    # a lock keeper: loose pale cotton crossed over the chest, tied with a sash of reed green
-    stelk=_wears("Wrap", dict(open=[(0, 44, 20), (1, 14, 46), (2, 9, 50)], trim=("Coat", .034), sash=dict(name="Sash", wide=.080, knot=46, tails=(30, 22), ripples=4)),
-                 dict(Coat=(.43, .40, .33), Shirt=(.30, .29, .25), Sash=(.085, .125, .050)), cut=dict(belt=True, ease=1.7, hem=.28), tunic="linen", legs=(.33, .31, .26)),
+    # a lock keeper: a straight service coat of pale drill with a hard-wearing reed-green front, and the marks of a water gauge up the left forearm
+    stelk=_wears("Coat", dict(close=[(0, 46), (2, 46)], trim=("Reed", .020), panel=[("Reed", 18, 46, 0, 2)], rings=("Mark", 56, 62, 68, 74, 80), cuffs="Coat", collar="Reed",
+                              sash=dict(name="Strap", wide=.042, knot=None, ripples=0), buttons=dict(name="Steel", at=[.12, .36, .60, .84], off=0, kind="disc", size=.8)),
+                 dict(Coat=(.255, .240, .200), Reed=(.070, .088, .055), Mark=(.040, .046, .036), Strap=dict(like="leather", color=(.050, .046, .040)), Steel=dict(color=(.36, .36, .35), rough=.38, metal=1)), cut=dict(belt=True, ease=1.7, hem=.28), tunic="twill", legs=(.115, .108, .090)),
     # a walker of the water channels: a wrapped coat closed slantwise, with a wide clay edge, a neck cloth and bound forearms against dust
     oshene=_wears("Coat", dict(close=[(0, 42), (1, 12), (2, 6)], trim=("Clay", .046), scarf=dict(name="Cloth", thick=.0135, turns=2, tail=None), bound=("Cloth", 54, 88), sash=dict(name="Clay", wide=.034, knot=14, tails=(14, 18), ripples=1)),
                   dict(Coat=(.060, .060, .062), Clay=(.165, .085, .050), Cloth=(.31, .27, .20)), cut=dict(belt=True, ease=1.4), tunic="canvas", legs=(.075, .070, .064)),

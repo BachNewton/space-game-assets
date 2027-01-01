@@ -1,0 +1,19 @@
+{
+ "id": "six_told",
+ "kind": "fact",
+ "culture": "human",
+ "name": "What Tomek was told",
+ "short": "Which number of days he was given when he woke.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "open",
+  "choices": [
+   "open",
+   "truth",
+   "ten",
+   "later"
+  ]
+ }
+}

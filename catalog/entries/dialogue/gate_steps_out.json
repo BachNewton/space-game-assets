@@ -1,0 +1,80 @@
+{
+ "id": "gate_steps_out",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "A lady's voice",
+ "short": "Orrak on the girl's radio.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "gate_keeper",
+   "trader_daughter",
+   "crew_captain"
+  ],
+  "by_voice": [
+   "gate_keeper",
+   "trader_daughter"
+  ],
+  "again": false,
+  "first": "i_can_see",
+  "nodes": {
+   "i_can_see": {
+    "who": "gate_keeper",
+    "line": "This is Orrak. I can see the gate already. The little one is asking if it has teeth. If you can't pull us out, tell him that I'll come over by myself.",
+    "intent": "She would rather do it than have it happen.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Not yet. Stay with them.”",
+      "next": "we_sing"
+     },
+     {
+      "text": "“Then go over, Orrak.”",
+      "means": "She goes back to the gate, and the family is free",
+      "does": [
+       {
+        "set": "gate_outcome",
+        "to": "handed"
+       },
+       {
+        "pass_hours": 1,
+        "with": "gate_registrar"
+       }
+      ],
+      "next": "over_",
+      "note": "Let Orrak go back to the {stelk_ship}."
+     }
+    ]
+   },
+   "we_sing": {
+    "who": "trader_daughter",
+    "line": "She's staying. We've told him that it only has gums. Over.",
+    "intent": "It was her idea.",
+    "performance": [
+     {
+      "voice": "firm"
+     }
+    ]
+   },
+   "over_": {
+    "who": "gate_keeper",
+    "line": "Yes. Kit, hold this. No, keep it. It's warm, it's a good coat. I won't need one in there.",
+    "intent": "She gives away what she had packed.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ]
+   }
+  }
+ }
+}

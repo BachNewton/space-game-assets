@@ -1,0 +1,13 @@
+{
+ "id": "six_door_seen",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The strokes on the door",
+ "short": "The player has seen how long Tomek has been asleep.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}
