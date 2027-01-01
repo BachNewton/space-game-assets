@@ -7,7 +7,7 @@
  "short": "An officer of the human ship, in green.",
  "long": "Trained to talk first, and to get everyone home. She has signed for a weapon twice and brought it back unused both times.",
  "model": "common-resolve/crew/officer_moss.glb",
- "picture": "common-resolve/renders/9_crew_front.png",
+ "picture": "common-resolve/renders/9_crew_moss_head.png",
  "values": {
   "species": "human",
   "role": "Ship's officer",

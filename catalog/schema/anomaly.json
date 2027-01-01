@@ -258,6 +258,172 @@
     },
     "field": {
      "$ref": "#/$defs/field"
+    },
+    "surface": {
+     "type": "object",
+     "properties": {
+      "globe": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_/.-]+$",
+       "description": "Model of the planet, its radius = 1"
+      },
+      "globe_lod": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_/.-]+$"
+       },
+       "minItems": 1,
+       "description": "The same with smaller pictures"
+      },
+      "moon": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_/.-]+$",
+       "description": "Model of its moon, its radius = 1"
+      },
+      "moon_lod": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_/.-]+$"
+       },
+       "minItems": 1
+      },
+      "moon_at": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 3,
+       "maxItems": 3,
+       "description": "Where the moon stands, in radii of the planet, in the globe's axes"
+      },
+      "moon_radius": {
+       "type": "number",
+       "minimum": 0.001,
+       "maximum": 1,
+       "description": "In radii of the planet"
+      },
+      "ground_shader": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_/.-]+$",
+       "description": "What the landing places need beside their models"
+      },
+      "points_of_interest": {
+       "type": "array",
+       "minItems": 1,
+       "description": "Where a shuttlecraft can land",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 60
+         },
+         "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Degrees"
+         },
+         "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Degrees"
+         },
+         "type": {
+          "enum": [
+           "natural_wonder",
+           "living_thing",
+           "ruin",
+           "wreck",
+           "outpost",
+           "settlement",
+           "machine",
+           "monument",
+           "vault",
+           "hideout",
+           "signal",
+           "fossil"
+          ]
+         },
+         "short": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 200
+         },
+         "model": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_/.-]+$",
+          "description": "1 unit = 1 m, y up"
+         },
+         "lod": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "pattern": "^[A-Za-z0-9_/.-]+$"
+          },
+          "minItems": 1,
+          "description": "Lighter versions, nearest first"
+         },
+         "lod_from_m": {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 1,
+           "maximum": 100000.0
+          },
+          "minItems": 1,
+          "description": "How far the eye is from the pad when each lighter version takes over"
+         },
+         "up": {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": -1,
+           "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "The way up there, in the globe's axes"
+         },
+         "x_runs": {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": -1,
+           "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "The way the model's x runs, in the globe's axes"
+         }
+        },
+        "required": [
+         "name",
+         "latitude",
+         "longitude",
+         "type",
+         "short",
+         "model",
+         "lod",
+         "lod_from_m",
+         "up",
+         "x_runs"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "globe",
+      "globe_lod",
+      "points_of_interest"
+     ],
+     "additionalProperties": false,
+     "description": "Only for a place with ground: its models, and where one can land"
     }
    },
    "required": [

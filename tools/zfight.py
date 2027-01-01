@@ -31,7 +31,7 @@ from check_set import KIND, load, values
 GAP, GAP_MIN, LIMIT = 2e-5, .0003, 24                                  # LIMIT: no point ever moves further than this many gaps
 TURN, MIX = .125, np.array([73856093, 19349663, 83492791, 1000003 * 7919, 15485863 * 101, 32452843 * 911], np.int64) | 1       # MIX makes one number of six; a chance match is sorted out later
 FOLDED = 20                                                            # parts that a clip grows this many times over are left alone: a hair here is a long way there
-INSIDE, ROOM = re.compile(r"(_hallways|rogue_planet_crack)\.glb$"), 20        # the hallways of a whole ship and a landing spot, seen from up close, and the size they count as at most
+INSIDE, ROOM = re.compile(r"(_hallways|rogue_planet_(crack|dark))\.glb$"), 20        # the hallways of a whole ship and the landing spots, seen from up close, and the size they count as at most
 HIDE = re.compile(r"^(Collision|Trigger|Icosphere)|_Light_Unsafe|LOD[1-9]")
 KIT = re.compile(r"_kit\.glb$")                                      # a wardrobe: parts share a place but are never worn together
 GRID = np.array([(a, b, 9 - a - b) for a in range(10) for b in range(10 - a)], float)

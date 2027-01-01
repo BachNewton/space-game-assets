@@ -45,9 +45,9 @@
     "times": 100
    },
    {
-    "what": "Width of the cracks",
+    "what": "Width of the cracks, seen from space",
     "nature": "some hundreds of meters",
-    "game": "10 to 40 km",
+    "game": "10 to 40 km. Where one lands, a crack has its true width",
     "times": 60
    },
    {
@@ -73,13 +73,94 @@
    {
     "do": "Use the ship's lamps near the cracks",
     "see": "The snow beside them is whiter and thicker than anywhere else: it fell lately"
+   },
+   {
+    "do": "Walk down into the crack, along its wall",
+    "see": "Layer upon layer of ice, no two as thick, and deep down a pale band with clear cubes of salt growing out of it"
+   },
+   {
+    "do": "Land far from the cracks and look at the broken plates",
+    "see": "Flat on both sides and pushed over each other, as ice breaks on open water"
    }
   ],
   "reasons_to_go": [
    "Water, air and metal that belong to nobody, in the middle of the trade routes",
    "Liquid water under the ice beside the cracks",
    "It was never on a map, so nobody looks for a ship that waits here"
-  ]
+  ],
+  "surface": {
+   "globe": "shared/sky/anomalies/rogue_planet/rogue_planet.glb",
+   "globe_lod": [
+    "shared/sky/anomalies/rogue_planet/rogue_planet_LOD1.glb",
+    "shared/sky/anomalies/rogue_planet/rogue_planet_LOD2.glb"
+   ],
+   "moon": "shared/sky/anomalies/rogue_planet/rogue_moon.glb",
+   "moon_lod": [
+    "shared/sky/anomalies/rogue_planet/rogue_moon_LOD1.glb",
+    "shared/sky/anomalies/rogue_planet/rogue_moon_LOD2.glb"
+   ],
+   "moon_at": [
+    0.7,
+    1.05,
+    -3.15
+   ],
+   "moon_radius": 0.27,
+   "ground_shader": "shared/sky/anomalies/rogue_ground.glsl",
+   "points_of_interest": [
+    {
+     "name": "The open crack",
+     "latitude": -29.96,
+     "longitude": -12.74,
+     "type": "natural_wonder",
+     "short": "A crack 170 m wide and 260 m deep with glowing rock at the bottom, and a ledge that leads down past layer after layer of ice.",
+     "model": "shared/sky/anomalies/rogue_planet/rogue_planet_crack.glb",
+     "lod": [
+      "shared/sky/anomalies/rogue_planet/rogue_planet_crack_LOD1.glb",
+      "shared/sky/anomalies/rogue_planet/rogue_planet_crack_LOD2.glb"
+     ],
+     "lod_from_m": [
+      150,
+      1200
+     ],
+     "up": [
+      0.8451,
+      -0.4993,
+      0.1911
+     ],
+     "x_runs": [
+      0.0447,
+      -0.2902,
+      -0.9559
+     ]
+    },
+    {
+     "name": "The tilted ice",
+     "latitude": 76.28,
+     "longitude": 53.9,
+     "type": "natural_wonder",
+     "short": "An empty plain of frost under the stars, and across it a ridge of broken ice plates, pushed up on end.",
+     "model": "shared/sky/anomalies/rogue_planet/rogue_planet_dark.glb",
+     "lod": [
+      "shared/sky/anomalies/rogue_planet/rogue_planet_dark_LOD1.glb",
+      "shared/sky/anomalies/rogue_planet/rogue_planet_dark_LOD2.glb"
+     ],
+     "lod_from_m": [
+      150,
+      1200
+     ],
+     "up": [
+      0.1398,
+      0.9714,
+      -0.1917
+     ],
+     "x_runs": [
+      0.9776,
+      -0.1047,
+      0.1823
+     ]
+    }
+   ]
+  }
  },
  "scan": {
   "glance": "There is a place here without stars.",

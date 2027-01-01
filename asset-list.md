@@ -32,7 +32,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | People of all ages, and crowds (`universe-guide.md` 25) | Planned |
 | Star backdrop: 48,505 invented stars, each with its own place in space, and a picture of the galaxy's band (`shared/sky/`) | Ready; untested in a game engine |
 | Nebulae to fly into, as 3D clouds: four kinds (`shared/nebulae/volumes/`) | Ready; untested in a game engine, and without a place on the star map |
-| Space anomalies: black hole, pulsar, two stars that share gas, rogue planet, young system, Still Field (`shared/sky/anomalies/`) | Ready as shaders with data; untested in a game engine. The rogue planet still lacks ground to land on |
+| Space anomalies: black hole, pulsar, two stars that share gas, rogue planet, young system, Still Field (`shared/sky/anomalies/`) | Ready as shaders with data; the rogue planet also as models, with two places to land. Untested in a game engine |
 | Mining: 13 raw materials in the ground and in asteroids, whole and broken, a hand drill, a ship's mining beam and its collector (`mining/`) | Ready |
 | Trade: 39 goods with their crates and containers, tags that say what is in them, 14 kinds of money, a shop counter and a price board (`trade/`) | Ready |
 | Ground vehicles and cargo handlers | Missing; a few machines stand in bays |

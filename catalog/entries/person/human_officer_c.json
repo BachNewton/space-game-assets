@@ -7,7 +7,7 @@
  "short": "An officer of the human ship, in slate.",
  "long": "She was on a colony that failed. She volunteers for every landing and never says why.",
  "model": "common-resolve/crew/officer_slate.glb",
- "picture": "common-resolve/renders/9_crew_front.png",
+ "picture": "common-resolve/renders/9_crew_slate_head.png",
  "values": {
   "species": "human",
   "role": "Ship's officer",

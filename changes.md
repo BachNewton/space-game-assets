@@ -19,6 +19,8 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Sky**: 48,505 stars, each with its own place in space, and nebulae to fly into (`shared/sky/README.md`), without bloom. The stars are invented and spread like those near the Sun.
 - **Anomalies** (`shared/sky/anomalies/README.md`) are new: a black hole, a pulsar, two stars that share gas, a planet without a sun, a young system, and the Still Field. Each is a shader and an entry of the
   new kind `anomaly`, with its dangers and what a player can find out. `star-map.json` has their places under `anomalies`. The Still Field's `values.field` is a rule of motion to program.
+- **The rogue planet can be landed on** (`shared/sky/anomalies/rogue_planet/`): a globe, a moon, a crack with a way down past the layers of ice to a vein of old salt, and a dark plain with a ridge of ice, each with lighter versions `_LOD1` and `_LOD2`.
+  New to wire: `surface` in its catalog entry, `rogue_ground.glsl` for ice, salt, glow and vapor, and `ROGUE_VAPOR` in `rogue_planet.glsl`. The costs of all anomalies are given as counted work (triangles, draw calls, pixels, reads) instead of milliseconds.
 - **Story**: quests, conversations, scenes, characters and remembered facts have their format now, as kinds of the catalog with their schemas (`catalog/README.md`, section "Stories"). Every line of text has its own id
   in `catalog/text/en.json`. There are no stories in it yet, so build the reader against the schemas.
   Keep a diary of what the player does from the first minute (`did`, the table of deeds in `catalog/README.md`): stories ask for it much later.

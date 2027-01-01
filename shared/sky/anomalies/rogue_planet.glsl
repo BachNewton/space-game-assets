@@ -46,6 +46,7 @@ vec3 rogueLit(vec3 col, vec3 n, vec3 p, vec3 dir) {
 }
 vec4 roguePlanet(vec3 from, vec3 dir, float solid, float pixel, float jitter) {
   vec2 b = skyBall(from, dir, 1.0), v = skyBall(from, dir, 1.0 + uCracks.w), m = skyBall(from - uMoon.xyz, dir, uMoon.w); vec4 sum = vec4(0.0, 0.0, 0.0, 1.0); vec3 ground = vec3(0.0); float through = 1.0;
+#ifndef ROGUE_VAPOR                                                                                  // with the models in the scene, #define ROGUE_VAPOR: then this draws the vapor alone
   if (m.y > m.x && m.x > 0.0 && m.x < solid) {                                                     // the moon: small, grey, as cold as its planet
     vec3 p = from + dir * m.x, n = (p - uMoon.xyz) / uMoon.w; float near = pixel * m.x / uMoon.w; vec2 a = skyNoise(n + 0.4, 0.9, near), c = skyNoise(n, 0.21, near), e = skyNoise(n + vec3(0.01, 0.0, 0.0), 0.21, near), e2 = skyNoise(n + vec3(0.0, 0.01, 0.0), 0.21, near);
     vec3 bump = normalize(n + vec3(c.x - e.x, c.x - e2.x, 0.0) * 2.2); ground = rogueLit(mix(vec3(0.30, 0.29, 0.29), vec3(0.58, 0.58, 0.60), smoothstep(0.25, 0.75, a.x) * 0.6) * (0.75 + 0.45 * c.y), bump, p, dir) + vec3(1.0, 0.3, 0.1) * 0.004 * max(-dot(n, normalize(uMoon.xyz)), 0.0) * uCracks.y; if (uScan > 0.0) ground = mix(ground, vec3(0.05, 0.09, 0.22) * (0.5 + c.y), uScan);
@@ -59,6 +60,7 @@ vec4 roguePlanet(vec3 from, vec3 dir, float solid, float pixel, float jitter) {
     if (uScan > 0.0) { float t = clamp(0.10 + 0.12 * (1.0 - skin.a) * skin.r + 0.75 * pow(rift.y, 1.5) + exp(-rift.x * rift.x * 0.6), 0.0, 1.0); ground = mix(ground, mix(vec3(0.03, 0.06, 0.20), mix(vec3(0.75, 0.10, 0.30), vec3(1.3, 1.0, 0.45), smoothstep(0.45, 1.0, t)), smoothstep(0.12, 0.6, t)), uScan); }
     through = 0.0; solid = b.x;
   }
+#endif
   float start = max(v.x, 0.0), end = min(v.y, solid);
   if (v.y > start && end > start) for (int i = 0; i < ROGUE_STEPS; i++) {                                   // vapor rises over the cracks, lit from below, and comes down as snow
     float at = mix(start, end, (float(i) + jitter) / float(ROGUE_STEPS)), ds = (end - start) / float(ROGUE_STEPS); vec3 p = from + dir * at; float r = length(p); if (r < 1.0) continue; vec3 n = p / r; float up = (r - 1.0) / uCracks.w;

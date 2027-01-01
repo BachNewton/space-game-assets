@@ -65,6 +65,9 @@ def describe(path):
         if m := re.match(r"load_(\w+)_(cold|fragile)$", f):
             return f"{nice(m[1])}, for the {m[2]} crate", group, "thing"
         return nice(f[5:] if sub[0] == "loads" else f) + (", packed" if sub[0] == "materials" and not f.endswith("_pieces") else ""), group, "thing"
+    if f.startswith("rogue_"):
+        names = dict(rogue_planet="Rogue planet", rogue_moon="Its moon", rogue_planet_crack="The crack, with a way down", rogue_planet_dark="The dark plain")
+        return names[f], "Rogue planet", "world" if f in ("rogue_planet", "rogue_moon") else "city"
     if sub:
         return nice(f), nice(sub[-1]), "thing"
     ship, craft, station = MAIN.get(top, ("", "", ""))

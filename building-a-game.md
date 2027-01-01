@@ -35,7 +35,7 @@ A release's zips hold only models and textures. The data, shaders, screens, font
 | Quests, conversations, scenes, and saving what was decided and done | `catalog/README.md` ("Stories", with the diary of deeds), `catalog/schema/story.json` |
 | Worlds seen from orbit | `shared/ground/README.md` |
 | Stars, nebulae | `shared/sky/README.md` |
-| Black hole, pulsar and the other four anomalies: drawn by shaders, without models | `shared/sky/anomalies/README.md`, kind `anomaly` in the catalog |
+| Black hole, pulsar and the other four anomalies: drawn by shaders. The rogue planet also has models: globe, moon and two places to land | `shared/sky/anomalies/README.md`, kind `anomaly` in the catalog (`surface` for the rogue planet) |
 | Asteroids, debris | `shared/README.md` |
 | Goods, crates, how to fill them and the tags that say what is in them, shop counter | `trade/README.md` |
 | Mining: deposits, loose pieces, tools | `mining/README.md` |
@@ -80,6 +80,26 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Triangles are counted for a modern dedicated graphics card.** Where `files` has `lod`, switch by the share of the screen's height: `_LOD1` below 30%, `_LOD2` below 8%,
   `_LOD3` below 2%. Only the full model has markers and collision.
 - **Textures:** turn on GPU compression such as BC7. The largest worlds need about 800 MB of graphics memory without it.
+
+## Landing on the rogue planet
+
+It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_planet` has `surface`: `globe`, `moon`, their `_lod`, and `points_of_interest` with latitude, longitude, `up`, `x_runs`, `model`, `lod` and `lod_from_m`.
+
+- From space, draw the globe as a model and `rogue_planet.glsl` with `#define ROGUE_VAPOR` over it.
+- The two places, `rogue_planet_crack.glb` and `rogue_planet_dark.glb`, have `Pad_01`, `LandingPath_01` to `_05`, `Stand_*` and `Interact_01`. Only the full models have markers. Change a whole place to its lighter version at once (`lod_from_m`), or gaps open between its parts.
+- On the ground, `rogue_ground.glsl` makes the look. Its functions go by the name of the material:
+
+| Material | Call |
+|---|---|
+| `frost`, `layers`, `bed`, `ice`, `salt_crust` | `rogueIce()` |
+| `salt_old` | `rogueOldSalt()`, then `rogueIce()` |
+| `salt` | `rogueSalt()`, and `rogueSaltThrough()` for each lamp, without that lamp's shadow |
+| every material in the crack | `rogueGlowOn()` for the red light from the floor |
+| a full-screen pass over the crack | `rogueVapor()` |
+
+- `rogueSalt()` and `rogueOldSalt()` need the place as seen from the eye, from view space: 160 m from the origin, world coordinates are too coarse for them. `rogueSalt()` tells one crystal from another by its vertex color, so keep its 8 bits unchanged.
+- It is dark there. The only lights are the stars, the glowing floor and what people bring. Give the player's lamp a shadow, and turn its brightness down at arm's length, as an eye would.
+- `tools/anomaly_view/ground.js` shows all of this working.
 
 ## Names that mean something
 

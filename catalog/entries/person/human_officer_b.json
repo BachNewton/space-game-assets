@@ -7,7 +7,7 @@
  "short": "An officer of the human ship, in plum.",
  "long": "He keeps the list of everyone aboard, children included, and could recite it in the dark. In one drill he had to.",
  "model": "common-resolve/crew/officer_plum.glb",
- "picture": "common-resolve/renders/9_crew_front.png",
+ "picture": "common-resolve/renders/9_crew_plum_head.png",
  "values": {
   "species": "human",
   "role": "Ship's officer",
