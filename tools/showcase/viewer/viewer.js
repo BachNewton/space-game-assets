@@ -57,6 +57,8 @@ function start(box, list) {
     return b;
   }
 
+  // where to stand and look in rooms whose best view is not simply the most open spot: eye, then target
+  const START = { common_resolve_engine_room: [[4.6, 6.25, 10.6], [-1, 5, 0]] };
   function standInside(b) {                                                      // the most open spot at eye height, looking across the room
     const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), ray = new THREE.Raycaster(), solid = [];
     model.traverseVisible(o => { if (o.isMesh) solid.push(o); });
@@ -90,7 +92,9 @@ function start(box, list) {
     controls.rotateSpeed = inside ? -.4 : 1; controls.enableZoom = controls.enablePan = !inside;
     controls.minDistance = inside ? 0 : r * .08; controls.maxDistance = r * 8;
     bloom.strength = deep || who() ? .01 : .022;
-    if (inside) standInside(b);
+    const start = START[Object.keys(START).find(k => JSON.stringify(list[now]).includes(k))];
+    if (start) { camera.position.set(...start[0]); controls.target.copy(camera.position).addScaledVector(new THREE.Vector3(...start[1]).sub(camera.position).normalize(), .05); }
+    else if (inside) standInside(b);
     else {
       const k = list[now].kind, tall = b.max.y - b.min.y, d = who() ? tall * .56 / Math.tan(THREE.MathUtils.degToRad(17)) + r * .3 : r / Math.sin(THREE.MathUtils.degToRad(17)) * ({ effect: 1.1, city: .5, world: .72, nebula: .8 }[k] ?? .66) * Math.max(1, 1.15 / camera.aspect);
       camera.position.copy(c).add((who() ? new THREE.Vector3(.35, .12, 1) : new THREE.Vector3(.75, .38, 1)).normalize().multiplyScalar(d));
