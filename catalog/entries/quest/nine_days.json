@@ -47,6 +47,12 @@
       "quest": "the_six",
       "is": "open"
      }
+    },
+    {
+     "not": {
+      "quest": "the_second_call",
+      "is": "open"
+     }
     }
    ]
   },
@@ -165,46 +171,87 @@
     "id": "nine",
     "goal": "Nine days.",
     "done_when": {
-     "any": [
+     "all": [
       {
-       "all": [
+       "any": [
         {
-         "fact": "gate_sent",
-         "is": "chief"
+         "all": [
+          {
+           "fact": "gate_sent",
+           "is": "chief"
+          },
+          {
+           "did": "hours_with",
+           "to": "gate_registrar",
+           "at_least": 1,
+           "days_since": 8.9
+          }
+         ]
         },
         {
-         "did": "hours_with",
-         "to": "gate_registrar",
-         "at_least": 1,
-         "days_since": 8.9
+         "all": [
+          {
+           "fact": "gate_sent",
+           "is": "sarkis"
+          },
+          {
+           "did": "hours_with",
+           "to": "gate_registrar",
+           "at_least": 1,
+           "days_since": 10.9
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "fact": "gate_sent",
+           "is": "young"
+          },
+          {
+           "did": "hours_with",
+           "to": "gate_registrar",
+           "at_least": 1,
+           "days_since": 12.9
+          }
+         ]
         }
        ]
       },
       {
-       "all": [
+       "any": [
         {
-         "fact": "gate_sent",
-         "is": "sarkis"
+         "in_room": "Room_Bridge"
         },
         {
-         "did": "hours_with",
-         "to": "gate_registrar",
-         "at_least": 1,
-         "days_since": 10.9
-        }
-       ]
-      },
-      {
-       "all": [
-        {
-         "fact": "gate_sent",
-         "is": "young"
+         "in_room": "Room_Officer_Quarters"
         },
         {
-         "did": "hours_with",
-         "to": "gate_registrar",
-         "at_least": 1,
-         "days_since": 12.9
+         "in_room": "Hallway_01"
+        },
+        {
+         "in_room": "Hallway_02"
+        },
+        {
+         "in_room": "Hallway_03"
+        },
+        {
+         "in_room": "Room_Engine"
+        },
+        {
+         "in_room": "Room_Medical"
+        },
+        {
+         "in_room": "Room_Crew_Quarters"
+        },
+        {
+         "in_room": "Room_Transporter"
+        },
+        {
+         "in_room": "Room_Cargo"
+        },
+        {
+         "in_room": "Room_Science_Lab"
         }
        ]
       }
@@ -216,7 +263,12 @@
       "start": "gate_back"
      }
     ],
-    "ends": "sent"
+    "ends": "sent",
+    "back": {
+     "who": "crew_captain",
+     "line": "From the gate there's no news, First Officer. I ask every morning.",
+     "intent": "He wants the player to know that somebody asks."
+    }
    }
   ],
   "endings": [

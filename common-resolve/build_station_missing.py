@@ -334,6 +334,7 @@ b = bmesh.new()
 loft(b, [kit.ring_of(flat_at(m @ facing((0, 0, .17), -Y) @ T3(-.24, -.149)), 0, .48, 0, .297, g, l, .012) for g, l in ((.018, -.018), (.018, .004), (.014, .008), (.004, .008), (.0, .002))], S, cap=True)
 finish(b, "Frame_Register_01")
 st.pane("Screen_Register_01", m @ facing((0, -.006, .17), -Y), .48, .297, "FIND", "station_register")
+empty("Interact_Register", Q - d * .98 - e * .45, d)
 empty("Stand_Clerk_01", Q - d * 1.15 + e * .30, d)
 for s in (-1, 1):
     k = (-d * .55 + e * s * .85).normalized()
@@ -430,7 +431,7 @@ for p in downward(room_lamps.glowing("Card_Lights", "Cabin light")):
     lamps.add("Cards", p, 27, color=WHITE, toward=-Z, sizes=(.3, 2.4), cone=150, alert="dim")
 for p in downward(room_lamps.glowing("Ceiling_Lights", "Cabin light")):
     lamps.add("Hall", p, 135, color=WHITE, toward=-Z, sizes=(.4, 2.0), cone=150, alert="dim")
-lamps.add("Table", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Table_Light", "Cabin light"))), 1, (MID.x + .6, MID.y + .2)), 200, color=(1, .84, .66), toward=-Z, sizes=(2.4, 2.4), cone=140, power_loss="dim")
+lamps.add("Table", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Table_Light", "Cabin light"))), 1, (MID.x + .6, MID.y + .2)), 130, color=(1, .84, .66), toward=-Z, sizes=(2.4, 2.4), cone=140, power_loss="dim")
 for p in downward(room_lamps.glowing("Window_Lights", "Cabin light")):
     lamps.add("Window", p, 32, color=(1, .84, .66), toward=-Z, sizes=(.3, 1.6), cone=130)
 for p in downward(room_lamps.glowing("Corner_Light", "Cabin light")):

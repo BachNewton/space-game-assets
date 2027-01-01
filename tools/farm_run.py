@@ -123,9 +123,14 @@ def one(job):
 
 
 def inside(folders):
-    """{file: (time, size)} of everything in these folders."""
+    """{file: (time, size)} of everything in these folders, and of files beside them whose names begin like the folder: some scripts get only the beginning of a picture's name."""
     out = {}
     for d in folders:
+        above, name = os.path.split(os.path.join(AT, d))
+        for n in os.listdir(above) if os.path.isdir(above) else ():
+            p = os.path.join(above, n)
+            if n.startswith(name) and os.path.isfile(p):
+                out[os.path.relpath(p, AT).replace(os.sep, "/")] = os.stat(p).st_mtime_ns, os.stat(p).st_size
         for where, _, names in os.walk(os.path.join(AT, d)):
             for n in names:
                 p = os.path.join(where, n)

@@ -423,6 +423,7 @@ class Game:
             if "end" in s["quests"].get("first_night", {}):
                 for i, v in self.of["quest"].items():                  # where a story waits. In the game every world on the chart can be chosen
                     c = v.get("starts_when", {})
+                    c = next((x for x in c.get("all", []) if x.get("did") == "visited"), c)
                     if c.get("did") == "visited" and i not in s["quests"]:
                         out.append((f"Set a course for {self.es[c['to']]['name']}", None, "course", c["to"]))
         if not self.held():

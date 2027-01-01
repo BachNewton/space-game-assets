@@ -334,7 +334,7 @@ def note_of(jobs, parts, sent, was, where):
     """What fetch() has to know about a batch. was: {file here: its checksum when it was sent}, for all that may be replaced."""
     full = lambda d: {k: os.path.abspath(v) for k, v in d.items()}      # noqa: E731
     return dict(place=where, parts=parts, sent=sent, was=was, below={str(i): full(j.get("below", {})) for i, j in enumerate(jobs)}, out={str(i): full(j["out"]) for i, j in enumerate(jobs)},
-                fine={str(i): j.get("fine", [0]) for i, j in enumerate(jobs)})
+                fine={str(i): j.get("fine", [0]) for i, j in enumerate(jobs)}, pictures=[str(i) for i, j in enumerate(jobs) if j.get("card")])
 
 
 def wait_there(batch, folder):
@@ -397,9 +397,9 @@ def fetch(batch, check=None, said=None):
                 if said is not None:
                     said[int(i)], said[int(i), "code"] = text.decode("utf-8", "replace"), r["code"]
                 for path in r["files"]:                                # what it wrote into a folder goes into the same folder here
-                    base = max((b for b in note.get("below", {}).get(i, {}) if path.startswith(b + "/")), key=len, default=None)
+                    base = max((b for b in note.get("below", {}).get(i, {}) if path.startswith(b)), key=len, default=None)
                     if path not in note["out"][i] and base:
-                        note["out"][i][path] = os.path.join(note["below"][i][base], path[len(base) + 1:])
+                        note["out"][i][path] = os.path.normpath(note["below"][i][base] + path[len(base):])
                 if r["code"] == BROKE:
                     bad[int(i)] = f"its script could not be opened, or threw an error. See downloads/farm/{batch}/{i}.txt"
                     continue
@@ -408,6 +408,9 @@ def fetch(batch, check=None, said=None):
                     continue
                 if r["code"] not in note["fine"][i] or set(r["files"]) != set(note["out"][i]):
                     bad[int(i)] = f"ended with {r['code']}, {len(r['files'])} of {len(note['out'][i])} files. See downloads/farm/{batch}/{i}.txt"
+                    continue
+                if i in note.get("pictures", ()) and not r["files"]:
+                    bad[int(i)] = f"it makes pictures, but none came back. See downloads/farm/{batch}/{i}.txt"
                     continue
                 new = {}
                 for path, sha in r["files"].items():

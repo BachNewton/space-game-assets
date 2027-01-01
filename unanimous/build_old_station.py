@@ -1,13 +1,10 @@
-"""Builds Open Door, the home station of the Common Resolve.
+"""Builds the human station that the Threshold once was, as it stood before the Assent reached it: saves old_station.glb in the folder parts/.
 
-Run through the queue:  python ..\\tools\\run_blender.py build_station.py [draft] [views=15,17] [fit] [norender]
+    python ../tools/run_blender.py --shape build_old_station.py          then build_station.py, and build_taken.py door
 
-One flowing hull: a broad harbour hall whose four arms reach out in pairs, each pair cradling the bow of one 240 m ship.
-Berth 1 opens aft (+Y), berth 2 is the same berth turned half a circle. Each ship docks at both of its collars, so families
-and cargo use separate gangways. Shuttles land in two hangars in the hall's sides, two pads each.
-Metres, origin at the centre, Z up. Vehicles are not in the .glb. Docking is flown by the player: this file supplies
-Dock_nn nodes, triggers, collision and one-shot mechanism clips only.
-Writes open_door.blend, open_door.glb and renders 15 to 18.
+It is material for those two scripts and no model for a game, so neither the site nor the catalog lists it.
+A broad hall whose four arms reach out in pairs; each pair holds the bow of one 240 m ship. Small craft land in two hangars in the
+hall's sides. Meters, origin in the middle, Z up.
 """
 import math
 import os
@@ -1778,125 +1775,5 @@ vol = (height(P2[inside_]) * 1.86).sum() * 4
 people = 2 * 310 + 400
 print(f"hull volume {vol:,.0f} m3; half pressurised gives {vol / 2 / people:.0f} m3 each for {people} people (two ships' companies of 310 and 400 residents)")
 bpy.context.view_layer.update()
-export(root, os.path.join(HERE, "open_door.glb"))
-
-ships = []
-if "fit" in ARGS or wanted_group("1"):
-    first, parts = bring(os.path.join(HERE, "common_resolve.glb"), "Ship1")
-    ships.append((first, parts))
-if "fit" in ARGS:
-    for c in list(CLIPS):
-        if c != "Idle":
-            pose(c, 0)
-    stat = [o for o in root.children_recursive if o.type == "MESH" and not o.hide_render and not o.name.startswith("BayField")]
-    names = {o.name: world_tree([o]) for o in stat}
-    skin = world_points([o for o in parts if o.type == "MESH" and not o.hide_render and not o.name.startswith(("Bay", "Shield"))], 4)
-    skin = np.unique(np.round(skin), axis=0)
-    print("ship sample points:", len(skin))
-    for label, y in (("Hold", BERTH_Y + 420), ("Approach", BERTH_Y + 190), ("+120", BERTH_Y + 120), ("+60", BERTH_Y + 60), ("+25", BERTH_Y + 25), ("+8", BERTH_Y + 8), ("Rest, everything stowed", BERTH_Y)):
-        best = (99, "-", None)
-        for q in skin + np.array([0, y, 0]):
-            if q[1] > 300:
-                continue
-            for nm, t_ in names.items():
-                h = t_.find_nearest(Vector(q), best[0])
-                if h[0] and h[3] < best[0]:
-                    best = (h[3], nm, tuple(q.round(0)))
-        print(f"clearance around the ship at {label}: {best[0]:.1f} m, nearest {best[1]} {best[2]}")
-    for c in CLIPS:
-        if "Berth_01" in c:
-            pose(c, 1)
-    first.matrix_world = bpy.data.objects["Dock_01_Rest"].matrix_world
-    bpy.context.view_layer.update()
-    named = {o.name.split(".")[0]: o for o in parts}
-    # my own port nodes come first in bpy.data, so read both sides from their own lists
-    mine = {o.name: o for o in root.children_recursive}
-    for a, b in (("Port_01", "Port_01"), ("Port_02", "Port_02")):
-        ps = next(o for o in parts if o.name.split(".")[0] == b).matrix_world
-        pm = mine[a].matrix_world
-        print(f"gangway {a} meets the ship's {b}: {(ps.translation - pm.translation).length:.3f} m apart, facing {(ps.to_quaternion() @ Vector((0, -1, 0))).dot(pm.to_quaternion() @ Vector((0, -1, 0))):+.2f} (-1 is face to face)")
-    hull_tree = world_tree([named["Hull"]])
-    for o in root.children_recursive:
-        if o.type == "MESH" and o.name.startswith("Berth_01_") and o.name.endswith(("_Jaw", "_Boom", "_Tunnel")):
-            near = min((hull_tree.find_nearest(o.matrix_world @ v.co)[3], tuple(round(c, 1) for c in o.matrix_world @ v.co)) for v in o.data.vertices)
-            print(f"  {o.name}: {near[0]:.2f} m from the hull at {near[1]}")
-    shuttle, sp = bring(os.path.join(HERE, "good_errand.glb"), "Fit", end=("Gear_Deploy",))
-    shuttle_pts = world_points([o for o in sp if o.type == "MESH" and not o.hide_render], 6)
-    for nm in ("Dock_03", "Dock_04"):
-        rest = np.array(mine[nm + "_Rest"].matrix_world)
-        away = np.array(mine[nm + "_Approach"].matrix_world)[:3, 3] - rest[:3, 3]
-        w = shuttle_pts @ rest[:3, :3].T + rest[:3, 3]
-        near_h = {n_: t_ for n_, t_ in names.items() if n_ in ("Hangar_01", "Hull", "Windows", "HullFittings")}
-        for f_ in (0, .1, .16, .22, .4, 1):
-            best = (99, "-")
-            for q in w[w[:, 2] > F + 1.0] + away * f_:
-                for n_, t_ in near_h.items():
-                    h = t_.find_nearest(Vector(q), best[0])
-                    if h[0] and h[3] < best[0] and h[0].z > F + .3:
-                        best = (h[3], n_)
-            print(f"shuttle on {nm}, {f_:.0%} of the way out: {best[0]:.2f} m clear ({best[1]}), lowest point {w[:, 2].min() - F:+.3f} m from the deck")
-    for o in sp + [shuttle]:
-        bpy.data.objects.remove(o)
-
-# ================================================================ pictures
-suns = space(1.0)
-camera()
-scene.eevee.shadow_pool_size = "1024"
-bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "open_door.blend"))
-for i, s in ((1, 1), (2, -1)):
-    for x, y in ((BX + 4, -14), (BX + 4, 14), (FX - 9, 0), (FX - 3, -13), (FX - 3, 13)):
-        light("POINT", (s * x, s * y, R - 1.6), 1300, (1, .86, .68), size=.6)
-for k in range(8):
-    light("POINT", P(24, k * math.pi / 4, 12), 700, (1, .88, .7), size=1.0)
-for c in CLIPS:
-    if c != "Idle":
-        pose(c, 0)
-if ships and wanted_group("1"):
-    first, parts = ships[0]
-
-    def place(name, m):
-        h = bpy.data.objects.new(name, None)
-        bpy.context.collection.objects.link(h)
-        copies = {o: o.copy() for o in parts}
-        for o, c in copies.items():
-            bpy.context.collection.objects.link(c)
-            c.parent = copies.get(o.parent, h)
-            c.matrix_parent_inverse = o.matrix_parent_inverse
-        h.matrix_world = m
-        return h, list(copies.values())
-
-    mine = {o.name: o for o in root.children_recursive}
-    second = place("Ship2", mine["Dock_02_Rest"].matrix_world)
-    first.matrix_world = mine["Dock_01_Approach"].matrix_world @ Matrix.Translation((0, -40, 0))
-    small, sp = bring(os.path.join(HERE, "good_errand.glb"), "Errand", mine["Dock_04_Rest"].matrix_world, end=("Gear_Deploy", "Hatch_Open"))
-    flying, sp2 = bring(os.path.join(HERE, "good_errand.glb"), "Errand2", mine["Dock_03_Approach"].matrix_world, end=())
-    for c in CLIPS:
-        if "Berth_02" in c:
-            pose(c, 1)
-    show2 = lambda on: [setattr(o, "hide_render", not on or o.name.startswith(("Collision", "Trigger", "Icosphere"))) for o in second[1] + parts]
-    show2(False)
-    shot("15_station_hero", (330, -430, 215), (-14, 0, -4), 43)
-    shot("16_station_top", (-1, .01, 660), (0, 0, 0), 48)
-    show2(True)
-    for c in CLIPS:
-        if "Berth_01" in c:
-            pose(c, 1)
-    first.matrix_world = mine["Dock_01_Rest"].matrix_world
-    shot("17_station_docked", (400, -560, 300), (0, 0, -8), 45)
-    shot("17_station_docked_top", (-1, .01, 900), (0, 0, 0), 46)
-    for c in CLIPS:
-        if "Berth_01" in c:
-            pose(c, 0)
-    show2(False)
-    shot("18_station_berth", (34, 330, 34), (-4, 90, 2), 32)
-    shot("18_station_hangar", (124, -19, 10), (52, 1.5, .4), 34)
-    shot("18_station_hangar_inside", (BX + 1.5, 19.0, F + 5.4), (FX, -9, F + 1.0), 19)
-    shot("18_station_garden", (52, -40, 47), (0, 0, 18), 40)
-    show2(True)
-    first.matrix_world = mine["Dock_01_Rest"].matrix_world
-    for c in CLIPS:
-        if "Berth_01" in c:
-            pose(c, 1)
-    shot("18_station_gangway", (74, 215, 19), (50, 172, 0), 36)
-print("DONE")
+os.makedirs(os.path.join(HERE, "parts"), exist_ok=True)
+export(root, os.path.join(HERE, "parts", "old_station.glb"))

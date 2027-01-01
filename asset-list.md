@@ -27,7 +27,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Briefing room, security room | Ready on the Common Resolve; missing on the other 12 ships |
 | Officer's quarters, crew quarters | Ready on the Common Resolve; missing on the other 12 ships |
 | Transporter room, airlock, science lab, commons, cargo bay, hallways, lifts and ladders | Ready on the Common Resolve, which can be walked from end to end; its starboard cargo bay still has the ship's own simple inside. Missing on the other 12 ships |
-| Walkable space stations, eleven rooms each (`interior-standard.md`) | *Open Door* is ready outside, with its Promenade; its other rooms are to follow. The other 12 stations are planned, and their bays are not yet measured against the cargo bay rule |
+| Walkable space stations, eleven rooms each (`interior-standard.md`) | *Open Door* is ready outside, with its Promenade, Arrivals and the Register of the Missing; its other rooms are to follow. The other 12 stations are planned, and their bays are not yet measured against the cargo bay rule |
 | Airlocks and handholds on the outside of stations | On *Quiet Address* (airlocks only) and *Returning Place*; missing on the other 11 |
 | Wall maps in each culture's style | Planned |
 | Star systems and capitals from orbit | Ready; worlds need sharper detail in low orbit |
@@ -120,7 +120,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | A catalog of every asset that a game can read: name, kind, culture, files, size, markers, clips, values, text (`catalog/`) | Ready |
 | Templates and a check, so that somebody new can add a ship, item, person, place or mission | Partly: the guides and tools |
 | Plants and trees for gardens on ships and stations, city quarters and nature areas (`universe-guide.md`, section 21) | Ready in `plants/`: elm, birch, aspidistra, peace lily, pothos, tulips, African violet, daisies, periwinkle, fern, moss, lettuce, chard, basil, tomato, bed soil, pots and vases. Missing: stones, driftwood, water bowl, shrubs, grass, a flowering tree, bare branches, a huge climber, and the plants of other worlds. The gardens of the Open Horizon and the Open Door still have posts with balls, and go with the rebuild |
-| Loose cloth and hair that an engine can move by physics: bones `Sway_…` for hair, and how loose each point of the cloth is (`universe-guide.md`, section 10) | Missing. Folds and hair of the remade officers are shaped by a cloth simulation when they are made, and follow the clips |
+| Loose cloth and hair that an engine can move by physics: bones `Sway_…` for hair, and how loose each point of the cloth is (`universe-guide.md`, section 10) | Partly: bones for hair on `human_nare_child` only, loose cloth on `officer_koskinen`, `officer_lindqvist`, `human_elder` and `human_nare_child`. Missing on everyone else, chin-length hair included. Folds come from a cloth simulation and follow the clips |
 | Lanes and holding places for ship traffic, and walking routes for people | Missing |
 | Collision shapes | On 276 of 737 files; check which of the rest need one |
 | Lighter versions for a distance (`universe-guide.md`, section 1) | Partly: asteroids, debris, torpedoes, satellites, beacons, derelicts and civilian ships have them. Missing on starships, stations, shuttlecraft, people, capitals, animals, plants, buildings and worlds: `python tools/lod.py --missing` lists them |

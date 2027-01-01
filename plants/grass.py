@@ -74,12 +74,12 @@ def paint():
     save(C[ins], "grass_leaf_color.png", A), save(N, "grass_leaf_normal.jpg"), save(O, "grass_leaf_orm.jpg")
 
 
-def ribbons(w, rng, at, way, length, wide, droop, steps, i, W0, tone, far):
+def ribbons(w, rng, at, way, length, wide, droop, steps, i, W0, tone, far, stalk=False):
     """Blades: each leaves the soil at `at` in direction `way` and bends under its own weight."""
     n = len(at)
     P, d = [at], way.copy()
     for j in range(steps):
-        d = norm(d - np.array((0, 0, 1)) * (droop * (.35 + 1.3 * j / steps) / steps * (1 + .6 * np.sqrt(np.clip(1 - d[:, 2] ** 2, 0, 1))))[:, None])
+        d = norm(d - np.array((0, 0, 1)) * (droop * (.45 + 1.1 * j / steps) / steps * (1 + .6 * np.sqrt(np.clip(1 - d[:, 2] ** 2, 0, 1))))[:, None])
         q = P[-1] + d * (length / steps)[:, None]
         q[:, 2] = np.maximum(q[:, 2], .004 + .004 * rng.random(n))
         P.append(q)
@@ -90,13 +90,19 @@ def ribbons(w, rng, at, way, length, wide, droop, steps, i, W0, tone, far):
     N = np.cross(S, T)
     N *= np.sign(N[..., 2:].mean(1, keepdims=True) + 1e-9)
     t = np.linspace(0, 1, steps + 1)
-    half = wide[:, None] / 2 * np.interp(t, [0, .25, .7, 1], [.75, 1, .72, .06])
+    half = wide[:, None] / 2 * np.interp(t, [0, .25, .7, 1], [.75, 1, .72, .06] if not stalk else [1, 1, 1, .8])
+    for S, N in ((S, N), (N, S)) if stalk else ((S, N),):               # a stalk is two ribbons that cross, seen from every side
+        strip(w, rng, P, S, N, half, t, n, steps, i, W0, tone)
+    return P
+
+
+def strip(w, rng, P, S, N, half, t, n, steps, i, W0, tone):
     V = np.stack([P - S * half[..., None], P + S * half[..., None]], 2)
     cell = rng.integers(0, 4, n)[:, None]
     lo, hi = (i + (cell + .06) / 4) / 4, (i + (cell + .94) / 4) / 4
     vv = np.broadcast_to((1 - (.01 + .98 * t)) / 2, (n, steps + 1))
     U = np.stack([np.stack([np.broadcast_to(lo, vv.shape), vv], -1), np.stack([np.broadcast_to(hi, vv.shape), vv], -1)], 2)
-    M = norm(np.stack([N - .35 * S, N + .35 * S], 2) + (0, 0, .25))
+    M = norm(np.stack([N - .35 * S, N + .35 * S], 2) + (0, 0, .85))
     C = np.ones((n, steps + 1, 2, 4))
     C[..., :3] = np.clip(tone[:, None, None, None] * (.55 + .45 * np.clip(V[..., 2:] / .07, 0, 1)), 0, 1)
     Wd = np.zeros((n, steps + 1, 2, 4))
@@ -107,7 +113,6 @@ def ribbons(w, rng, at, way, length, wide, droop, steps, i, W0, tone, far):
     flip = (np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]) * M[F[:, 0]]).sum(1) < 0
     F[flip] = F[flip][:, ::-1]
     w.add(V, M, U.reshape(-1, 2), C.reshape(-1, 4), Wd.reshape(-1, 4), F)
-    return P
 
 
 def cards(w, rng, at, way, high, wide, uv, tone):
@@ -165,12 +170,12 @@ def shape(name, state, far):
     at = o * (q["foot"] * r)[:, None] - (0, 0, .004)
     way = norm(np.array((0, 0, 1)) + o * (.10 + .55 * r * rng.uniform(.5, 1.2, n))[:, None] + .10 * rng.normal(size=(n, 3)))
     length = q["high"] * rng.uniform(.50, 1.12, n) * (1.05 - .25 * r)
-    ribbons(w, rng, at, way, length, rng.uniform(.0024, .0040, n) * (1.9 if far else 1) * (1, .75, .7)[i], rng.uniform(.6, 1.5, n) * bent * length / .30, 3 if far else 6, i, 1., rng.uniform(.72, 1, n), far)
+    ribbons(w, rng, at, way, length, rng.uniform(.0024, .0040, n) * (1.9 if far else 1) * (1, .75, .7)[i], rng.uniform(.6, 1.5, n) * bent * length / .30, 3 if far else 9, i, 1., rng.uniform(.72, 1, n), far)
     n = q.get("ears", 0)
     if n:
         t = rng.uniform(0, 2 * math.pi, n)
         o = np.stack([np.cos(t), np.sin(t), 0 * t], 1)
-        P = ribbons(w, rng, o * q["foot"] * .5 - (0, 0, .004), norm(np.array((0, 0, 1)) + .16 * o), q["high"] * rng.uniform(1.25, 1.6, n) * short, np.full(n, .0017), rng.uniform(.10, .30, n) * bent, 3 if far else 5, i, 1., np.ones(n), far)
+        P = ribbons(w, rng, o * q["foot"] * .5 - (0, 0, .004), norm(np.array((0, 0, 1)) + .16 * o), q["high"] * rng.uniform(1.25, 1.6, n) * short, np.full(n, .0019), rng.uniform(.10, .30, n) * bent, 3 if far else 5, i, 1., np.ones(n), far, True)
         way, high = norm(P[:, -1] - P[:, -2]), rng.uniform(.055, .085, n)
         for turn in (0, 1) if not far else (0,):
             s = norm(np.cross(way, o if turn else np.cross(o, (0, 0, 1.))))

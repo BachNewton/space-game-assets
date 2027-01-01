@@ -10,7 +10,7 @@ They meet in real seams: shoulder, side, armhole, under the sleeve, inside and o
 its size and shape follow the body: so a child, an elder and an officer get the same points, seams and texture coordinates, and share one set of pictures.
 
 "cut" in the person's uniform says what the garment is like. Lengths are for somebody 1.80 m tall and shrink or grow with the body:
-    hem       how far the tunic reaches below the belt (.225)            belt     false lets it hang straight (true)
+    hem       how far the tunic reaches below the belt (.225; up to .30, longer cloth cannot clear the thighs of somebody who sits)            belt     false lets it hang straight (true)
     ease      room between body and cloth, as a factor (1)               collar   its height, 0 for none (.046)
     kind      "sweater", "cardigan", "jacket" or "vest" (a knitted one over a shirt, whose color is "shirt" beside "cloth") for clothes without the uniform's button band, yoke, pocket and cords; "fabric" and "trouser_fabric"
               name a cloth of cloth.py

@@ -160,6 +160,23 @@ def foot_radius(an, z, r, foot):
     return r * (1 + .22 * np.exp(-np.clip(z, 0, 9) / .10)) + np.cbrt(out)
 
 
+NECK = .215                                                            # a cut branch is bare up to here: it stands in a vase
+
+
+def strip_foot(t, runs):
+    """Takes off the twigs and leaves that would stand in the water. What is left is at least as thick as a hand can hold."""
+    keep, out, gone = {}, [], np.zeros(len(t["pos"]), bool)
+    for c, (run, up) in enumerate(runs):
+        if c and (up not in keep or t["pos"][run[0], 2] < NECK):
+            gone[run[1:]] = True
+            continue
+        keep[c] = len(out)
+        out.append((run, keep[up] if up >= 0 else up))
+    t["leaf"] = np.where(gone | (t["pos"][:, 2] < NECK), 0, t["leaf"]).astype(np.asarray(t["leaf"]).dtype)
+    t["r"] = np.maximum(t["r"] * 1.3, .0010)
+    return out
+
+
 def build(shape):
     q = kinds.SHAPES[shape]
     k, rng = kinds.of(shape), np.random.default_rng(q["seed"] + 77)
@@ -168,6 +185,8 @@ def build(shape):
     bark = np.load(os.path.join(HERE, "textures", q["kind"] + "_bark.npz"))["stem"]
     lines, ends_, w = [], [], Wood()
     runs = chains(t)
+    if k.get("cut"):
+        runs = strip_foot(t, runs)
     phase = rng.random(len(runs))
     limb_of = {}                                                        # which limb of the stem a chain belongs to: it sways as one
     far = np.zeros(len(t["pos"]))                                       # meters of branch between a node and the stem
@@ -693,7 +712,7 @@ def materials(g, kind):
 
 def leaf_material(g, kind):
     k = kinds.KINDS[kind]
-    tex = lambda n: dict(index=g.image(os.path.join(HERE, "textures", f"{kind}_{n}")))     # noqa: E731
+    tex = lambda n: dict(index=g.image(os.path.join(HERE, "textures", f"{k.get('sheet', kind)}_{n}")))     # noqa: E731
     share = k.get("share", THROUGH)
     sheet = dict(name=f"{k['name'].title()} leaves", doubleSided=True, alphaMode="MASK", alphaCutoff=.5, pbrMetallicRoughness=dict(baseColorTexture=tex("leaf_color.png"), metallicFactor=0), normalTexture=tex("leaf_normal.jpg"))
     o = tex("leaf_orm.jpg")

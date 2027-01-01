@@ -34,6 +34,34 @@
       "day",
       "evening"
      ]
+    },
+    {
+     "not": {
+      "quest": "the_six",
+      "is": "open"
+     }
+    },
+    {
+     "not": {
+      "all": [
+       {
+        "quest": "nine_days",
+        "is": "open"
+       },
+       {
+        "any": [
+         {
+          "fact": "gate_outcome",
+          "is": "open"
+         },
+         {
+          "fact": "gate_outcome",
+          "is": "going"
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   },

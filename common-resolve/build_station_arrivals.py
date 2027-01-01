@@ -219,6 +219,7 @@ rounded(b, C @ T3(0, 0, .06), (3.2, .54, .12), D, .01, 1)
 rounded(b, C @ T3(0, -.32, .78), (3.3, .02, .03), BZ, .006, 1)
 hard("Counter", C @ T3(0, 0, .5), (3.5, .78, 1.0))
 finish(b, "Weapons_Counter")
+empty("Interact_Weapons", C @ Vector((0, -.80, 0)), F.to_3x3() @ Y)
 Q = WALLS["Starboard"][0]
 sx = lambda y: (Q.inverted() @ Vector((-W, y, 0))).x              # noqa: E731
 st.settle(Q @ T3(sx(-22.1), -.55), 4, kit.CLOTH)
@@ -325,6 +326,7 @@ hard("Shelf", F @ T3(0, -.3, 1.0), (4.5, .56, 2.0))
 G = Q @ T3(sx(-10.3), 0, 0)
 kit.water(b, G)
 sign(b, G @ facing((0, 0, 2.62), -Y), "Drinking water", 1.5)
+empty("Interact_Water", G @ Vector((0, -.85, 0)), G.to_3x3() @ Y)
 hard("Water", G @ T3(0, -.18, .8), (.4, .36, .5))
 G = Q @ T3(sx(-7.55), 0, 0)
 rounded(b, G @ T3(0, -.45, .40), (2.1, .78, .10), S, .03, 2)
@@ -410,6 +412,7 @@ revolve(b, [(.020, .0), (.026, .003), (.021, .007)], D, q @ T3(-.052, 0, .096), 
 for k, (x, y, z, c) in enumerate(((-.07, .07, .13, st.OCHRE), (.07, .08, .12, kit.BLANKET), (-.05, -.08, .12, GREYC))):      # a cap, a scarf, a glove
     kit.cushion(b, m @ T3(x, y, z) @ RZ(50 * k), .17, .14, .07, c, .2, k, 9, 9, .5)
 finish(b, "Lost_Things")
+empty("Interact_Lost", m @ Vector((.75, 0, 0)), -X)
 hard("Basket", m @ T3(0, 0, .14), (.44, .44, .28))
 
 # the way to the register stays free, and it is quiet there
@@ -423,7 +426,7 @@ for s in (-1, 1):                                # two tables where interpreters
     revolve(b, [(.25, 0), (.25, .02), (.06, .05), (.04, .10), (.04, .70), (.2, .70)], S, G, 24, closed=False)
     hard("Table", G @ T3(0, 0, .37), (.9, .9, .74))
 sign(b, F @ facing((0, 0, 2.62), -Y), "Interpreters", 2.0)
-finish(b, "Port_Side")
+finish(b, "Interpreters")
 for s in (-1, 1):
     for y, t in ((-2.1, 180), (-.42, 0)):
         st.settle(F @ T3(s * 1.45, y) @ RZ(t), 1, kit.CLOTH)
@@ -482,10 +485,10 @@ rows_ = {}
 for p in downward(room_lamps.glowing("Ceiling_Lights", "Cabin light")):
     rows_.setdefault((round(p.middle[1]), p.middle[0] > 2, p.middle[0] < -2), []).append(p)
 for ps in rows_.values():
-    lamps.add("Hall", room_lamps.joined(ps), 125 * len(ps), color=WHITE, toward=-Z, sizes=(.4, 6.5), cone=150, alert="dim")
+    lamps.add("Hall", room_lamps.joined(ps), 108 * len(ps), color=WHITE, toward=-Z, sizes=(.4, 6.5), cone=150, alert="dim")
 for p in downward(room_lamps.glowing("Gates", "Cabin light")):
     lamps.add("Gate", p, 22, color=WHITE, toward=-Z, sizes=(.05, 1.4), cone=120, power_loss="dim")
-lamps.add("Desk", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Desk", "Cabin light"))), 1, (5.2, -13.4)), 125, color=WHITE, toward=-Z, sizes=(2.6, 2.6), cone=120, power_loss="dim")
+lamps.add("Desk", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Desk", "Cabin light"))), 1, (5.2, -13.4)), 95, color=WHITE, toward=-Z, sizes=(2.6, 2.6), cone=120, power_loss="dim")
 lamps.add("Tree", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Tree_Bed", "Cabin light"))), 1, (-5.4, -11.6)), 210, color=(1, .88, .72), toward=-Z, sizes=(3.6, 3.6), cone=130)
 for p in downward(room_lamps.glowing("Pendants", "Cabin light")):
     lamps.add("Rest", p, 75, color=WARM, toward=-Z, sizes=(.46, .46), cone=150, alert="dim")

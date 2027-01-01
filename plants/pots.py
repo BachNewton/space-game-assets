@@ -21,10 +21,13 @@ PROFILES = {
     "pot_large": [(0, .0, "rubber"), (.118, .0, "rubber"), (.1205, .002, "rubber"), (.1205, .016, "rubber"), (.1160, .0165, "dark"), (.1200, .022, "dark"), (.1500, .190, "dark"), (.1580, .205, "dark"), (.1620, .215, "dark"), (.1620, .240, "dark"), (.1595, .2445, "dark"), (.1550, .2440, "dark"), (.1525, .238, "dark"), (.1515, .220, "dark")],
     "vase_tulip": [(0, .0, "rubber"), (.046, .0, "rubber"), (.0475, .0015, "rubber"), (.0475, .008, "rubber"), (.0450, .0082, "glaze"), (.0472, .012, "glaze"), (.0520, .024, "glaze"), (.0553, .038, "glaze"), (.0574, .053, "glaze"), (.0581, .069, "glaze"), (.0574, .085, "glaze"), (.0554, .101, "glaze"), (.0521, .117, "glaze"), (.0481, .133, "glaze"), (.0441, .149, "glaze"), (.0408, .164, "glaze"), (.0388, .176, "glaze"), (.0381, .186, "glaze"), (.0405, .190, "metal"), (.0415, .192, "metal"), (.0415, .201, "metal"), (.0400, .203, "metal"), (.0370, .2032, "rubber"), (.0330, .2020, "rubber"), (.0290, .1990, "rubber"), (.0265, .1950, "rubber"), (.0250, .180, "rubber"), (.0, .172, "rubber")],
     "glass_daisy": [(0, .0, "rubber"), (.040, .0, "rubber"), (.0415, .0015, "rubber"), (.0415, .010, "rubber"), (.0400, .0115, "metal"), (.0400, .022, "metal"), (.0385, .0235, "metal"), (.0358, .0240, "metal"), (.0352, .0300, "metal"), (.0345, .0312, "metal"), (.0338, .0300, "metal")],
-    "bowl_dark": [(0, .0, "rubber"), (.070, .0, "rubber"), (.0715, .0015, "rubber"), (.0715, .007, "rubber"), (.0690, .0072, "dark"), (.0780, .010, "dark"), (.1050, .020, "dark"), (.1290, .034, "dark"), (.1480, .051, "dark"), (.1610, .069, "dark"), (.1660, .080, "dark"), (.1672, .0835, "dark"), (.1664, .0865, "dark"), (.1640, .0875, "dark"), (.1615, .0862, "dark"), (.1590, .0820, "dark"), (.1530, .070, "dark"), (.1400, .054, "dark"), (.1210, .038, "dark"), (.0980, .026, "dark"), (.0700, .018, "dark"), (.0350, .0145, "dark"), (0, .014, "dark")],
+    "bowl_dark": [(0, .0, "rubber"), (.070, .0, "rubber"), (.0715, .0015, "rubber"), (.0715, .007, "rubber"), (.0690, .0072, "dark"), (.0780, .010, "dark"), (.1050, .020, "dark"), (.1290, .034, "dark"), (.1480, .051, "dark"), (.1610, .069, "dark"), (.1660, .080, "dark"), (.1672, .0835, "dark"), (.1664, .0865, "dark"), (.1640, .0875, "dark"), (.1615, .0862, "dark"), (.1590, .0820, "dark"), (.1530, .070, "dark"), (.1400, .054, "dark"), (.1210, .038, "dark"), (.0980, .026, "dark"), (.0700, .018, "dark"), (.0350, .0145, "dark"), (.0300, .0145, "metal"), (.0290, .0155, "metal"), (.0290, .0240, "metal"), (.0280, .0250, "metal"), (.0060, .0250, "metal"), (.0050, .0240, "metal"), (0, .0230, "metal")],
+    "ration_tin": [(0, .0015, "metal"), (.0330, .0015, "metal"), (.0345, .0, "metal"), (.0362, .0, "metal"), (.0368, .0012, "metal"), (.0364, .0030, "metal"), (.0352, .0036, "metal"), (.0352, .0150, "metal"), (.0345, .0165, "metal"), (.0352, .0180, "metal"), (.0345, .0195, "metal"), (.0352, .0210, "metal"), (.0345, .0225, "metal"), (.0352, .0240, "metal"), (.0345, .0255, "metal"), (.0352, .0270, "metal"), (.0352, .0480, "metal"), (.0362, .0486, "metal"), (.0366, .0498, "metal"), (.0360, .0508, "metal"), (.0348, .0506, "metal"), (.0344, .0490, "metal"), (.0344, .0380, "metal")],
 }
 WATER = {"bowl_dark": (.0700, .1525)}                                  # how high it stands, and how wide it is there
-SOIL = {"pot_small": (.0850, .112), "pot_violet": (.0522, .074), "pot_large": (.1518, .232)}
+STAND = {"bowl_dark": .0230}                                           # a heavy foot of metal under the water, with a hole that holds a branch
+SOIL = {"pot_small": (.0850, .112), "pot_violet": (.0522, .074), "pot_large": (.1518, .232), "ration_tin": (.0346, .0435)}
+NO_NET = ("ration_tin",)                                               # nobody was meant to see it, so nothing holds its soil
 
 
 def paint():
@@ -134,6 +137,15 @@ def sheet(w, r, z, mat, n, rings, bump, hole=0., scale=.25, seed=3):
     w.add(V.reshape(-1, 3), N.reshape(-1, 3), uv(mat, np.clip(X / scale + .5, 0, 1), np.clip(Y / scale + .5, 0, 1)).reshape(-1, 2), np.ones((V[..., 0].size, 4)), np.zeros((V[..., 0].size, 4)), F)
 
 
+def dent(V):
+    """A tin that was opened by hand and pushed behind a pipe: two dents, and not quite round."""
+    for an, z, deep, wide, high in ((.7, .030, .0042, .30, .012), (3.6, .040, .0030, .42, .010)):
+        d = (np.arctan2(V[:, 1], V[:, 0]) - an + math.pi) % (2 * math.pi) - math.pi
+        f = deep * np.exp(-(d / wide) ** 2 - ((V[:, 2] - z) / high) ** 2) * step(.020, .034, np.hypot(V[:, 0], V[:, 1]))
+        V[:, :2] *= (1 - f / np.maximum(.01, np.hypot(V[:, 0], V[:, 1])))[:, None]
+    V[:, 0] *= 1.025
+
+
 def write():
     g = Glb()
     nodes = g.j["nodes"]
@@ -149,10 +161,16 @@ def write():
         if name in SOIL:
             r, z = SOIL[name]
             sheet(w, r, z - .004, "soil", 32, 6, .007)
-            sheet(w, r - .0005, z + .0045, "net", 32, 3, 0., hole=r * .30, scale=.15 if r > .1 else .11)
+            if name not in NO_NET:
+                sheet(w, r - .0005, z + .0045, "net", 32, 3, 0., hole=r * .30, scale=.15 if r > .1 else .11)
         if name == "glass_daisy":
             sheet(w, .0342, .0296, "gel", 72, 2, 0.)
         a = clean(*w.all())
+        if name == "ration_tin":
+            dent(a[0])
+            an, z = np.arctan2(a[0][:, 1], a[0][:, 0]) / 2 / math.pi % 1, a[0][:, 2] / .05
+            dull = step(-.25, .5, fbm(an, z.clip(0, .999), 5, 3, 3, 1200)) * (1 - step(.034, .030, np.hypot(a[0][:, 0], a[0][:, 1])) * (z > .7))
+            a[3][:, :3] = mix(np.ones((len(z), 3)) * .80, (.42, .35, .28), .75 * dull)
         nodes[0]["children"].append(len(nodes))
         nodes.append(dict(name=name, translation=[round(i * .5, 2), 0, 0], children=[]))
         kids = nodes[-1]["children"]
@@ -188,6 +206,8 @@ def write():
             nodes.append(dict(name=name + "_Lid_Glass", mesh=g.mesh(name + "_Lid_Glass", *b, 1)))
             count += len(b[5])
         kids.append(len(nodes)), nodes.append(dict(name="Soil_" + name, translation=[0, SOIL[name][1] - .004 if name in SOIL else WATER[name][0] if name in WATER else 0, 0]))
+        if name in STAND:
+            kids.append(len(nodes)), nodes.append(dict(name="Stand_" + name, translation=[0, STAND[name], 0]))
         print(f"{name}: {count} triangles, {max(r for r, _, _ in prof) * 2:.3f} m wide, soil at {SOIL.get(name, (0, 0))[1]} m")
     path = os.path.join(HERE, "pots", "pots.glb")
     g.write(path)

@@ -39,7 +39,7 @@ def hallin_player():
         y, n = -.0480 - .0026 * i, 15
         ring = [(x, y + .0007 * math.sin(3 * k + i), .0172 + z) for k, (x, z) in enumerate(rounded(W + .0026, .0344, .0040, 4))]
         b.tube(ring, .00125, cord, 8, closed=True)
-    b.lathe([(.0125, .0318), (.0155, .0318), (.0155, .0334), (.0148, .0340), (.0130, .0340), (.0125, .0334)], brass, T(-.0360, -.0120, 0), 48)
+    b.lathe([(.0125, .0318), (.0155, .0318), (.0155, .0334), (.0148, .0340), (.0130, .0340), (.0125, .0334), (.0125, .0318)], brass, T(-.0360, -.0120, 0), 48, cap=False)
     b.lathe([(.0034, .0318), (.0046, .0318), (.0046, .0334), (.0034, .0340)], brass, T(.0365, -.0120, 0), 32, cap=False)
     b.lathe([(0, .0322), (.0033, .0322), (.0030, .0340), (.0016, .0350), (0, .0353)], mat("light", (.95, .48, .12), label="Pilot", glow=1.2), T(.0365, -.0120, 0), 32)
     decal(b, "num:19:pale", (.0365, -.0260, .0326), Z, Y, .012, .006, .001, worn=.5)
@@ -54,12 +54,12 @@ def hallin_player():
     g.lathe([(0, .0329), (.0124, .0329), (.0124, .0335), (0, .0341)], mat("glass", (.80, .82, .78), alpha=.12, rough=.12), T(-.0360, -.0120, 0), 40)
     k_ = Part("Key", at=(0, -.0120, .0300))                            # bone-pale, and hollowed where a finger has lain for 38 years without pressing
     bone, rubbed = mat("plastic", (.40, .345, .245), rough=.50, grain=.5), mat("plastic", (.47, .415, .305), rough=.17, grain=0)
-    dish = lambda p: np.maximum(brick(p, (.0380, .0300, .0140), .0028, (0, 0, .0020)), .0330 - np.linalg.norm(p - np.array([.0010, -.0005, .0407]), axis=1))       # noqa: E731
-    k_.solid(dish, (-.0200, -.0160, -.0060), (.0200, .0160, .0100), .00055, bone, which=lambda c: np.where((c[:, 2] > .0040) & (np.hypot((c[:, 0] - .0010) / 1.25, c[:, 1] + .0005) + .0006 * np.sin(c[:, 0] * 900) < .0088), rubbed, bone))
+    dish = lambda p: np.maximum(brick(p, (.0380, .0300, .0140), .0028, (0, 0, .0020)), .0330 - np.linalg.norm(p - np.array([.0010, -.0005, .0396]), axis=1))       # noqa: E731
+    k_.solid(dish, (-.0200, -.0160, -.0060), (.0200, .0160, .0100), .0010, bone, which=lambda c: np.where((c[:, 2] > .0040) & (np.hypot((c[:, 0] - .0010) / 1.25, c[:, 1] + .0005) + .0006 * np.sin(c[:, 0] * 900) < .0088), rubbed, bone))
     clip("Press", k_, "location", [(0, (0, -.0120, .0300)), (.12, (0, -.0120, .0280)), (.55, (0, -.0120, .0280)), (.70, (0, -.0120, .0300))])
     clip("Play", r, "rotation_euler", [(0, (0, 0, 0)), (1.3333, (0, 0, -120)), (2.6667, (0, 0, -240)), (4, (0, 0, -360))], linear=True)
     hull_all()
-    mark("Touch_Key", (0, -.0120, .0372), (0, -1, 0), (0, 0, 1), k_)
+    mark("Touch_Key", (0, -.0120, .0366), (0, -1, 0), (0, 0, 1), k_)
     mark("Sound_01", (0, .0390, .0340), (0, -1, 0), (0, 0, 1))
     grip("Grip_Main", (0, 0, .0170), -Y, X)
 
@@ -79,10 +79,11 @@ def hallin_letters():
         up, bow = z, .0016 * i / n
 
         def leaf(u, v, w=w, d=d, up=up, t=t, bow=bow):
+            u, v = (.5 + abs(2 * q - 1) ** 1.6 * (.5 if q > .5 else -.5) for q in (u, v))      # finer where the cord presses in
             x, y = (u - .5) * w, (v - .5) * d
             tied = .0011 * i / n * (math.exp(-(x / .005) ** 2) + math.exp(-(y / .005) ** 2))      # the cord presses in
             return x, y, up + t / 2 + bow * ((2 * u - 1) ** 2 + .6 * (2 * v - 1) ** 2) - tied
-        b.sheet(leaf, 40, 30, papers[rng.choice((0, 0, 1, 1, 2, 3)) if i < n - 1 else 1], t - .0002, m)
+        b.sheet(leaf, *((16, 12) if i < n - 1 else (32, 24)), papers[rng.choice((0, 0, 1, 1, 2, 3)) if i < n - 1 else 1], t - .0002, m)
         z += t
     top = lambda x, y: z + .0016 * ((2 * x / W) ** 2 + .6 * (2 * y / D_) ** 2) - .0011 * (math.exp(-(x / .005) ** 2) + math.exp(-(y / .005) ** 2))      # noqa: E731
     decal(b, "script:hallin:5:ink", (.020, -.016, z), Z, Y, .066, .0085, .005, worn=.15)

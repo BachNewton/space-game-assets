@@ -148,7 +148,8 @@ CHERRY = dict(ELM,                                                     # bloom: 
 GRASS = dict(
     name="grass", leaf_color=(.062, .112, .026), young_color=(.120, .190, .042), dry_color=(.270, .205, .100), back=(1.05, 1.05, 1.05), through=(2.2, 2.2, 1.2), share=.45, cells=(),
 )
-KINDS = {"grass": GRASS, "hazel": HAZEL, "cherry": CHERRY, "elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
+CLIMBER = dict(POTHOS, name="climber", form="sprawl", thin=5, pick=5, sheet="pothos", size=.150, rows=8, neglect=.20, lod=3, stalk=.10, stalk_r=.0022, stem_r=.0062, internode=.060)
+KINDS = {"climber": CLIMBER, "grass": GRASS, "hazel": HAZEL, "cherry": CHERRY, "elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
 
 # A shape of a kind: its seed, its age and where its light comes from (x, y, z: toward the lamps). `set` changes single values of its kind for it alone
 SHAPES = {
@@ -164,7 +165,7 @@ SHAPES = {
     "hazel_bough_dry": dict(kind="hazel", seed=6, light=(.3, -.1, 1.0), years=3, set=dict(stems=1, cut=True, dry=True, hang=1.2, top=.72, cap=.70, wide=.34, full=46, clear=.16, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7)),
     "cherry_a": dict(kind="cherry", seed=5, light=(.10, -.12, 1.0)),
     "cherry_branch": dict(kind="cherry", seed=9, light=(.5, -.1, 1.0), years=5, set=dict(cut=True, top=.70, cap=.68, wide=.30, full=60, clear=.18, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7, bloom=dict(bunches=0, each=(1, 2), long=.076, leaves=0))),     # bare, for a bowl
-    "cherry_branch_bloom": dict(kind="cherry", seed=9, light=(.5, -.1, 1.0), years=5, set=dict(cut=True, top=.70, cap=.68, wide=.30, full=60, clear=.18, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7, bloom=dict(bunches=6, each=(1, 3), long=.076, leaves=0))),     # the same one, a few days later
+    "cherry_branch_bloom": dict(kind="cherry", seed=9, light=(.5, -.1, 1.0), years=5, set=dict(cut=True, top=.70, cap=.68, wide=.30, full=60, clear=.18, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7, bloom=dict(bunches=11, each=(1, 3), long=.076, leaves=0))),     # the same one, a few days later
     # leaves: how many; scale: of the whole plant; light: where they turn to; wall: how far behind the stem there is a wall (+y); pot: how far the soil reaches round it, else it reaches to the sides and
     # .20 m to the front. What grows beyond the soil hangs down
     "aspidistra_a": dict(kind="aspidistra", seed=3, light=(.1, -.8, 1.0), leaves=34, scale=1.0, wall=.17),
@@ -176,6 +177,9 @@ SHAPES = {
     # wire: where the wire stands that it climbs (x, y) and how high it has come; free: limits to the left and right
     "pothos_a": dict(kind="pothos", seed=5, light=(.3, -1.0, .8), stems=((1.17, 0), (.86, 0), (.40, .9), (.30, -.3)), wire=(.07, .136), free=(-.045, .45)),
     "pothos_b": dict(kind="pothos", seed=14, light=(-.2, -1.0, .8), stems=((1.08, 0), (.70, 0), (.34, 1.0), (.42, -1.1)), wire=(.03, .126), free=(-.35, .35)),
+    # a climber that nobody has cut back for years. runs: where each stem goes, as x and z on the wall; the plant hangs on a wall .14 m behind it
+    "climber_wall": dict(kind="climber", seed=31, light=(.15, -1.0, .7), wall=.14, free=(-1.7, 1.7), wide=3.0, high=2.5, stems=30),
+    "climber_pipe": dict(kind="climber", seed=47, light=(.1, -1.0, .1), free=(-1.55, 1.55), wide=2.6, pipe=.055, stems=12, hang=34),      # round a pipe .11 m thick; the pipe is not part of it
     "pothos_hang": dict(kind="pothos", seed=21, light=(0, -1.0, .6), stems=((-.62, -.5), (-.44, .1), (-.30, .7), (-.50, 1.0), (-.20, -1.2)), wire=None, free=(-.3, .3)),
     # cut flowers stand in their vase: neck is how high its mouth is, mouth how wide; stems, how many, long, how far they stand above it; buds: which are still closed; fallen: petals on the table, days later
     "tulip_a": dict(kind="tulip", seed=3, light=(.25, -.6, 1.0), stems=7, neck=.200, mouth=.030, long=.235, buds=(3,), fallen=9),
@@ -203,14 +207,15 @@ SHAPES = {
     "basil_a": dict(kind="basil", seed=3, light=(.1, -.1, 1.0), stems=4, nodes=8, high=.32, scale=1.0),
     "basil_b": dict(kind="basil", seed=7, light=(-.1, 0, 1.0), stems=4, nodes=6, high=.21, scale=.85),
     "basil_small": dict(kind="basil", seed=11, light=(.1, -.3, 1.0), stems=3, nodes=6, high=.20, scale=.85, pot=.085),
+    "basil_sprout": dict(kind="basil", seed=23, light=(.5, -.2, 1.0), stems=1, nodes=2, high=.050, scale=.46, bushy=0, set=dict(rows=10, lod=3)),      # for ration_tin
     "basil_seedling": dict(kind="basil", seed=5, light=(.1, -.1, 1.0), stems=1, nodes=3, high=.085, scale=.62, bushy=0),
     # stake: how high the stick stands that a tomato is tied to; loose: tufts beyond the edge of a patch of moss
     "tomato_a": dict(kind="tomato", seed=4, light=(.1, -.1, 1.0), high=1.60, stake=1.72),
     "tomato_b": dict(kind="tomato", seed=9, light=(-.1, .1, 1.0), high=.95, stake=1.30),
     "tomato_young": dict(kind="tomato", seed=6, light=(.05, -.05, 1.0), high=.32),
     # size: across x and y; high: of its cushions; tufts: how many stand out of the surface
-    "grass_tuft_a": dict(kind="grass", seed=3, blades=330, foot=.040, high=.36, ears=9),
-    "grass_tuft_b": dict(kind="grass", seed=8, blades=190, foot=.026, high=.24),
+    "grass_tuft_a": dict(kind="grass", seed=3, blades=250, foot=.040, high=.36, ears=9),
+    "grass_tuft_b": dict(kind="grass", seed=8, blades=150, foot=.026, high=.24),
     "grass_turf": dict(kind="grass", seed=12, turf=.50, cards=1100, blades=1500, high=.055),     # lay patches 0.5 m apart, each turned
     "moss_cushion": dict(kind="moss", seed=3, size=(.150, .135), high=.055, lumps=7, tufts=1500),
     "moss_patch_a": dict(kind="moss", seed=5, size=(.52, .36), high=.030, lumps=30, tufts=2800, loose=1700),

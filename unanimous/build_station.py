@@ -1,7 +1,9 @@
-"""Builds the Threshold: a human station of the Open Door class, still open, with something else growing out of the middle of it.
+"""Builds the Threshold: an old human station, still open, with something else growing out of the middle of it.
 
     python ../tools/run_blender.py build_station.py glb              model
     python ../tools/run_blender.py build_station.py 15 16 17 18 [final]
+
+build_old_station.py makes the human station; run it first.
 
 Its four arms, its berths, clamps, gangways and hangars are the old station's own and still fit the ships they were made for:
 that is why ships keep coming. A porcelain loop like Unanimous stands in its hub, round the old tower, and spreads along the arms.
@@ -81,7 +83,7 @@ def become(ob, near, far, measure=None):
 
 def build():
     fresh(12)
-    root = bring_in("open_door.glb", HUMAN)
+    root = bring_in("old_station.glb", os.path.join(HERE, "parts"))
     root.name = "The_Threshold"
     root.matrix_world = Matrix()
     for name in ("Garden", "GardenFrames", "GardenGlass", "BayField_01", "BayField_02"):

@@ -37,7 +37,7 @@ class Herb:
         s.rng = np.random.default_rng(s.q["seed"])                     # the same plant in every state
         s.luck = np.random.default_rng(s.q["seed"] + 500)              # and what happens to it
         s.light = unit(np.array(s.q["light"], float))
-        sheet = json.load(open(os.path.join(HERE, "textures", s.q["kind"] + "_leaf.json")))
+        sheet = json.load(open(os.path.join(HERE, "textures", s.k.get("sheet", s.q["kind"]) + "_leaf.json")))
         s.edge, s.wide, s.w = sheet["edge"], np.array(sheet["wide"]), Wood()
         s.size, s.wall, s.free = s.q.get("scale", 1.0), s.q.get("wall", 9), s.q.get("free", (-9, 9))
         s.boxed = s.k["form"] == "clump" and not s.q.get("pot") and not s.k.get("bed")
@@ -75,6 +75,9 @@ class Herb:
         return np.full(np.shape(x), SOIL) if not pot else np.where(far < pot * .94, SOIL, np.where(far < pot + POT[0], POT[1], -9))
 
     def tube(s, P, r0, r1, strip, tint, far, sides=5, flutter=(0, .15)):
+        if "thin" in s.k and not s.far and len(P) < 12:
+            i = np.unique(np.linspace(0, len(P) - 1, min(len(P), s.k["thin"])).round().astype(int))
+            P, far, sides = P[i], far[i] if np.ndim(far) == 2 else far, 4
         if s.far and "lod" in s.k:
             i = np.unique(np.linspace(0, len(P) - 1, min(len(P), 4)).round().astype(int))
             P, far, sides = P[i], far[i] if np.ndim(far) == 2 else far, 3
@@ -161,6 +164,8 @@ class Herb:
         """Cell, tint and how stiff a leaf of this age is in this state (1: as grown)."""
         r, z = s.luck, s.luck.random(4)
         tone = 1 - .18 * z[0] + .05 * r.normal(size=3) * (1, .4, 1) - .10 * (1 - age)
+        if s.state == "fresh" and age > .45 and z[3] < s.k.get("neglect", 0):      # nobody picks off what has dried
+            return 5, tone * (.75 + .5 * z[2]), 1.2 + z[2]
         if s.state == "fresh":
             cell = 4 if age < .10 else 3 if age > .90 and z[1] < .35 else 2 if age > .72 and z[1] < .40 else 1 if z[1] < .22 else 0
             return cell, tone, 0.
@@ -276,13 +281,63 @@ class Herb:
             P[:, 1] = np.minimum(P[:, 1], s.wall - .01)
             s.stem(P, c, sun)
 
-    def stem(s, P, c, sun):
+    def sprawl(s):
+        """Years of growth without a knife: up a wall and over itself, or round and round a pipe and down from it."""
+        q, rng = s.q, s.rng
+        s.ground, s.tall = "wall" in q, q.get("high", 1.)
+        sun = unit(s.light * (1, 1, .25))
+        h, paths = .015, []
+        if s.ground:
+            n = q["stems"]
+            for c in range(n):
+                side = (c + .5) / n * 2 - 1 + rng.normal() * .12
+                length = q["high"] * rng.uniform(.55, 1.15) * (1 + .15 * abs(side))
+                p, a, da = np.array((side * .30 + rng.normal() * .03, rng.uniform(-.05, .05), -.006)), side * rng.uniform(.3, 1.0), 0.
+                aim, P, deep = side * rng.uniform(.25, 1.25), [p], rng.uniform(.012, .05)
+                for i in range(int(length / h)):
+                    f = i * h / length
+                    da = .93 * da + .030 * rng.normal()
+                    a += da * .35 + .020 * (aim * (1.0 - .5 * f) - a)
+                    if p[2] > q["high"] - .10:                         # no more wall: on along its edge
+                        a += .09 * (1 if a > 0 else -1) * (abs(a) < 1.65)
+                    if abs(p[0]) > q["wide"] / 2 - .1 and a * p[0] > 0:
+                        a -= .06 * np.sign(a)
+                    y = s.wall - deep - .012 * math.sin(i * .11 + c)
+                    p = np.array((p[0] + h * math.sin(a), p[1] + (y - p[1]) * .09, p[2] + h * math.cos(a)))
+                    P.append(p)
+                if c % 3 == 0:                                         # the end has let go and hangs forward
+                    T, _ = s.bend(P[-1], unit(np.array((math.sin(a), -1.1, math.cos(a)))), rng.uniform(.25, .55), 30, 3.4, 0)
+                    P += list(T[1:])
+                paths.append((np.array(P), rng.uniform(.55, 1.15), rng.uniform(.10, .45)))
+        else:
+            R, wide = q["pipe"], q["wide"]
+            for c in range(q["stems"]):
+                x0 = -wide / 2 + wide * .55 * (c / q["stems"]) + rng.uniform(0, .2)
+                x = np.arange(0, wide / 2 - x0 - rng.uniform(0, .5), .008)
+                ph = rng.uniform(0, 6.3) + np.cumsum(.008 / rng.uniform(.045, .10) * (1 + .6 * np.sin(x * 5 + c))) * (1 if c % 3 else -1) * .5
+                r = R + .006 + .012 * np.abs(np.sin(x * 9 + c)) + .010 * (c % 2)
+                paths.append((np.stack([x0 + x, r * np.cos(ph), r * np.sin(ph)], 1), rng.uniform(.6, 1.1), .25))
+            for c in range(q["hang"]):
+                x, ph = rng.uniform(-wide / 2, wide / 2 - .15), rng.uniform(-.5, 1.2) * (1 if rng.random() < .3 else -1) + math.pi * (rng.random() < .7)
+                p = np.array((x, (R + .01) * math.cos(ph), (R + .01) * math.sin(ph)))
+                length = min(1.25, .22 + rng.exponential(.38))
+                P, _ = s.bend(p, unit(np.array((rng.normal() * .6, math.cos(ph), .5))), length, int(length / .015), 9. * length / .6, 0)
+                far = np.arange(len(P)) * .015
+                P = P + np.stack([np.sin(far * 7 + c) - math.sin(c), .7 * (np.sin(far * 5.3 + 2 * c) - math.sin(2 * c)), 0 * far], 1) * (.030 * np.clip(far / .5, 0, 1))[:, None]
+                paths.append((P, .45, .12))
+        for c, (P, thick, old) in enumerate(paths):
+            wob = np.cumsum(rng.normal(size=P.shape), 0)
+            wob -= np.linspace(0, 1, len(P))[:, None] * wob[-1]
+            s.stem(P + .0008 * wob * (1, .5, .5), c, sun, thick, old)
+
+    def stem(s, P, c, sun, thick=1., old=0.):
+        """A stem with its leaves. old: how far from its foot it has lost them."""
         k, rng = s.k, s.rng
         far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
         total = far[-1]
-        pick = np.r_[np.arange(0, len(P) - 1, 2), len(P) - 1]
+        pick = np.r_[np.arange(0, len(P) - 1, k.get("pick", 2)), len(P) - 1]
         W = np.array((0, .05, rng.random(), 0))
-        s.tube(P[pick], k["stem_r"], k["stem_r"] * .5, 2 if s.state == "dead" else 0, np.array((.92, .95, .9)), W, 6, (0, .1))
+        s.tube(P[pick], k["stem_r"] * thick, k["stem_r"] * .5 * thick ** .3, 2 if s.state == "dead" or old and thick > .62 else 1 if old else 0, np.array((.92, .95, .9)), W, 6, (0, .1))
         x, hand = .035, 1
         while x < total:
             f = x / total
@@ -301,7 +356,7 @@ class Herb:
             bare = .10 * age if s.state == "fresh" else .28 * age + .05 if s.state == "thirsty" else .55
             x += k["internode"] * rng.uniform(.75, 1.25) * (.6 + .4 * min(1, (total - x) / .15))
             args = p, d, k["stalk"] * rng.uniform(.35, 1.15) * (.5 + .5 * grow), k["size"] * grow
-            if lost < bare:
+            if lost < bare + .9 * max(0, 1 - f / old if old else 0):
                 rng.normal(size=4), rng.random(), rng.random()
                 continue
             # the blade hangs from the end of its stalk, its face to the light

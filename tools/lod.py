@@ -314,8 +314,12 @@ def pack(full, npz, level, path):
                 known[full_mat["name"]] = len(w.j["materials"])
                 w.j["materials"].append({k: v for k, v in full_mat.items() if "Texture" not in k and k != "doubleSided"})
             return known[full_mat["name"]]
+        coat = (full_mat or {}).get("extensions", {}).get("KHR_materials_clearcoat")
+        name_of = full_mat
+        if coat and not RECOLOR.match(full_mat["name"]):               # paint of its own, under the lacquer of the full model
+            full_mat = None
         mode = ("MASK" if "map_alpha" in d and level == 3 else None) if c < 0 else src["materials"][c].get("alphaMode")
-        name = full_mat["name"] if full_mat else stem + ("" if c < 0 else "_Clear" if mode == "BLEND" else "_Cutout")
+        name = full_mat["name"] if full_mat else stem + ("" if c < 0 else "_Clear" if mode == "BLEND" else "_Cutout") + ("_Lacquer" if coat else "")
         if name not in known:
             m = dict(name=name, pbrMetallicRoughness=dict(baseColorTexture=dict(index=tex["base"]), metallicRoughnessTexture=dict(index=tex["orm"])), normalTexture=dict(index=tex["normal"]))
             if d["ao"]:
@@ -337,6 +341,9 @@ def pack(full, npz, level, path):
             shine = (full_mat or src["materials"][c] if c >= 0 or full_mat else {}).get("extensions", {}).get("KHR_materials_specular", {}).get("specularFactor")
             if shine is not None:                                      # hair that reflects like plastic looks grey
                 m.setdefault("extensions", {})["KHR_materials_specular"] = dict(specularFactor=shine)
+            if coat:
+                more = {k: v for k, v in name_of["extensions"].items() if k in ("KHR_materials_clearcoat", "KHR_materials_specular")}
+                m.setdefault("extensions", {}).update({k: {a: b for a, b in v.items() if "Texture" not in a} for k, v in more.items()})
             w.j["extensionsUsed"] = sorted({*w.j.get("extensionsUsed", []), *m.get("extensions", {})})
             if not w.j["extensionsUsed"]:
                 del w.j["extensionsUsed"]

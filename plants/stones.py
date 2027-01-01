@@ -212,6 +212,18 @@ def stone(q, n, rows):
     return (srgb(C), norm(nm) * .5 + .5, np.dstack([shade, rough, 0 * rough])), (V, N, U, F, T)
 
 
+def hull(g, name, V):
+    """A plain convex shape round the points V, as a mesh without a material. Returns its number."""
+    V = V[np.unique((V @ norm(np.random.default_rng(1).normal(size=(40, 3))).T).argmax(0))]
+    h = ConvexHull(V)
+    F = h.simplices.copy()
+    inside = (np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]) * h.equations[:, :3]).sum(1) < 0
+    F[inside] = F[inside][:, ::-1]
+    at = dict(POSITION=g.array(np.stack([V[:, 0], V[:, 2], -V[:, 1]], 1).astype(np.float32), "VEC3", box=True))
+    g.j["meshes"].append(dict(name=name, primitives=[dict(attributes=at, indices=g.array(F.astype(np.uint32).reshape(-1), "SCALAR", 34963))]))
+    return len(g.j["meshes"]) - 1
+
+
 def main():
     pics = [np.zeros((SHEET, SHEET, 3), np.float32) for _ in range(3)]
     shapes = {}
@@ -254,14 +266,8 @@ def main():
         kids = nodes[-1]["children"]
         kids.append(len(nodes)), nodes.append(dict(name=name + "_Stone", mesh=g.mesh(name + "_Stone", *a, 0, np.concatenate(w.T))))
         if STONES.get(name, {}).get("size", (0,))[0] > .2:             # low enough to step over are the others
-            V = a[0][np.unique((a[0] @ norm(np.random.default_rng(1).normal(size=(40, 3))).T).argmax(0))]
-            hull = ConvexHull(V)
-            F = hull.simplices.copy()
-            inside = (np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]) * hull.equations[:, :3]).sum(1) < 0
-            F[inside] = F[inside][:, ::-1]
-            at = dict(POSITION=g.array(np.stack([V[:, 0], V[:, 2], -V[:, 1]], 1).astype(np.float32), "VEC3", box=True))
-            g.j["meshes"].append(dict(name=f"Collision_{name}_01", primitives=[dict(attributes=at, indices=g.array(F.astype(np.uint32).reshape(-1), "SCALAR", 34963))]))
-            kids.append(len(nodes)), nodes.append(dict(name=f"Collision_{name}_01", mesh=len(g.j["meshes"]) - 1))
+            m = hull(g, f"Collision_{name}_01", a[0])
+            kids.append(len(nodes)), nodes.append(dict(name=f"Collision_{name}_01", mesh=m))
         print(f"{name}: {len(a[5])} triangles, size {np.ptp(a[0], 0).round(3)}, {a[0][:, 2].max():.3f} above the soil")
     path = os.path.join(HERE, "stones", "stones.glb")
     g.write(path)

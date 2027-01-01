@@ -33,6 +33,8 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **The three officers** have 48 body movements. `Hand_L` and `Hand_R` sit inside the closed fist. `Talk` begins and ends in the pose of `Idle`.
   New clothes, hair, faces and bodies; Moss is clearly a woman now, with hair to the jaw. `Tunic`, `Trousers` and some badges have blend shapes named `Fold_…`, which every body clip moves, so import blend shapes and their weights. Short hair has a
   material of its own, `HairClose`. Cloth uses `KHR_materials_sheen`, and bone weights are 16-bit normalized numbers.
+- **The people of the first day** have their own models: `common-resolve/crew/officer_sarkis.glb`, `officer_brandt.glb`, `officer_koskinen.glb`, `officer_lindqvist.glb`, and `common-resolve/civilians/human_anton.glb` and `human_nare_child.glb`.
+  `officer_ochre.glb` is Ruiz, with a built left hand (`Hand_Shell`, `Hand_Metal`, `Hand_Grip`). Hair is made of narrow strips and single hairs with alpha, up to 60,000 triangles a person.
 - **Physics for what hangs loose**, where a person has it: bones `Sway_<what>_<nn>` with the numbers of `VRMC_springBone` 1.0 in their extras, capsules in `extras.sway_body` of the hips, and loose cloth in `TEXCOORD_1` with
   `extras.cloth`. It is optional: everything looks right without it (`building-a-game.md`, "Importing").
 - **Children** are a kind of their own: their files end in `_child.glb`, and they have every clip of an adult except fighting and weapons.
@@ -152,6 +154,8 @@ For engineers who already load these assets. The notes of release v3 come from t
   New markers: `PortMedium_`, `BayApproach_`, `Pad_`, `Airlock_`, `Interact_Airlock_`, `SuitRack_`, `Escape_`, `Muzzle_`, `RCS_`, `Tractor_`, `Plant_`. New parts: `Section_`, `Near_`, `View_`, `PortHatch_`, `*_Light_Safe/_Unsafe`, `*_Light_Go/_Wait`.
   Real lamps: `Lamp_Airlock_*`, `Lamp_Bay_*`, `Lamp_Gangway_*`.
 - **New room: the Promenade of Open Door** (`open_door_promenade.glb`, `human_promenade` in the catalog), with `Prop_`, `Plant_` and `Notice_` nodes, the clips `<Shop>_Close`, and the new ids `station_board`, `station_clinic`, `station_security`, `station_calls`, `station_shop` and `ship_map` of `ui/instruments/instruments.json`.
+- **New rooms: Arrivals and the Register of the Missing of Open Door** (`open_door_arrivals.glb` and `open_door_missing.glb`, `human_arrivals` and `human_register` in the catalog), with `Prop_`, `Plant_`, `Card_<People>_<nn>`, `Card_Found_<nn>`, `Interact_Weapons`, `Interact_Water`, `Interact_Lost` and `Interact_Register`. In the floor plan `Room_Arrivals` is 5.2 m high and `Room_Missing` has a bay with windows.
+- **Plants can name the state to begin with:** the extra `state`, `fresh`, `thirsty` or `dead`.
 - **New glass `station_register`** in `ui/instruments`: one asks for a missing person by people, letter and a short list. Its part `answer` is empty at rest.
   A room's `layout_rooms` now works for stations too. `human_station` has 1 bay, with two pads.
 

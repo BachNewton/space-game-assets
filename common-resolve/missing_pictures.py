@@ -62,7 +62,7 @@ def draw(folder):
         sheet = Image.new("RGB", (SIZE, SIZE), (180, 174, 158))
         for i, (people, name) in enumerate(cards[n * COLS * LINES:(n + 1) * COLS * LINES]):
             age = r.random() ** 2                # the older the card, the browner
-            paper = tuple(round(a + (b - a) * age) for a, b in zip((196, 193, 184), (164, 149, 118)))
+            paper = tuple(round(a + (b - a) * age) for a, b in zip((166, 163, 154), (138, 125, 98)))
             ink = tuple(round(a + (b - a) * age * .6) for a, b in zip((18, 25, 42), (62, 55, 50)))
             im = Image.new("RGB", (w * 3, h * 3), paper)
             d = ImageDraw.Draw(im)
@@ -90,7 +90,7 @@ def draw(folder):
 
     def case(d, w, h):                           # a card without a name: a game writes one on it
         d.line([(w * .05, h * .55), (w * .62, h * .55)], (150, 146, 136), 5)
-    put("CASE", case, (196, 193, 184))
+    put("CASE", case, (166, 163, 154))
     for name, small in SIGNS.items():
         def paint(d, w, h):
             left = name == "Arrivals"
@@ -116,8 +116,8 @@ def floor(folder):
     """The carpet: a path runs along the walls, and it is deepest where most people stood."""
     import worn_floor
     wall = [(13.35, -10.1), (28.3, -10.0), (26.95, -13.3), (24.35, -17.6), (21.6, -20.9), (17.0, -22.9), (13.35, -23.6), (13.35, -10.1)]
-    worn_floor.draw(os.path.join(folder, "missing_floor.jpg"), *FLOOR, [([(11, -35), (36, -35), (36, -8), (11, -8)], (.022, .038, .070), (.084, .088, .096))],
-                    [(wall, .95, .60), ([(12.3, -15), (15.0, -14.0)], 1.0, .9), ([(12.3, -15), (17, -18.5), (20.6, -23.6)], .9, .7), ([(13.5, -15), (18.5, -14.6)], .8, .45)],
+    worn_floor.draw(os.path.join(folder, "missing_floor.jpg"), *FLOOR, [([(11, -35), (36, -35), (36, -8), (11, -8)], (.022, .038, .070), (.112, .113, .116))],
+                    [(wall, .95, .75), ([(12.3, -15), (15.0, -14.0)], 1.0, .9), ([(12.3, -15), (17, -18.5), (20.6, -23.6)], .9, .7), ([(13.5, -15), (18.5, -14.6)], .8, .45)],
                     [(16.3, -10.15, 1.15, 1), (21.1, -10.15, 1.15, 1), (22.9, -20.0, 1.3, 1), (14.9, -13.6, .8, .8), (19.6, -24.4, 1.6, .6), (20.5, -15.8, 2.6, .35)], 9)
 
 

@@ -3,13 +3,9 @@
  "kind": "tool",
  "culture": "hallin",
  "name": "Tied letters",
- "state": "ready",
+ "state": "planned",
  "short": "A winter's letter from one family, thirty-eight times.",
  "long": "The cord has been undone and tied so often that it has cut into the edges. The newest lies on top.",
- "draft": true,
- "notes": [
-  "It belongs to Naehal and is never for sale."
- ],
  "model": "trade/keepsakes/hallin_letters.glb",
  "values": {
   "use": "Letters to read. They belong to Naehal.",

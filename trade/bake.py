@@ -814,7 +814,7 @@ def main(folder):
     import glob
     import traceback
     import loads
-    lock = open(os.path.join(tempfile.gettempdir(), "trade_bake.lock"), "a+")      # two at once overflow the card's memory, and then every program that uses it crawls
+    lock = open(os.path.join(tempfile.gettempdir(), "trade_painter.lock"), "a+")      # two at once overflow the card's memory, and then every program that uses it crawls
     try:
         lock.seek(0)
         msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)

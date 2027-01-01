@@ -1,0 +1,11 @@
+{
+ "id": "human_register",
+ "kind": "room",
+ "culture": "human",
+ "name": "Register of the Missing",
+ "state": "ready",
+ "short": "The room in {human_station} where the names of the missing hang, one card for each, until somebody is found.",
+ "long": "Anyone may ask here for anyone, of any people. When a person is found, their card moves to the wall beside the window, and its old place stays empty.",
+ "model": "common-resolve/open_door_missing.glb",
+ "values": {"place": "human_station", "room": "missing"}
+}

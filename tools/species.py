@@ -3202,10 +3202,10 @@ CLOTHES = dict(
     # a weigher on the quays: a quilted vest over unbleached linen, closed with brass, in the wind off the harbor
     ombrey=_wears("Vest", dict(vest=True, quilt=(9, .006, "rows"), close=[(0, 32), (2, 32)], trim=("Edge", .026), buttons=dict(name="Brass", at=[.10, .32, .54, .76, .98, 1.25], off=0, kind="bar"),
                                sash=dict(name="Sash", wide=.060, knot=None, down=3)),
-                  dict(Coat=(.036, .046, .062), Edge=(.022, .026, .034), Shirt=(.34, .295, .215), Sash=(.190, .105, .028), Brass=dict(color=(.55, .36, .13), rough=.32, metal=1)), cut=dict(belt=True, leg=.085), tunic="linen", legs=(.060, .052, .044)),
+                  dict(Coat=(.036, .046, .062), Edge=(.022, .026, .034), Shirt=(.34, .295, .215), Sash=(.190, .105, .028), Brass=dict(color=(.55, .36, .13), rough=.32, metal=1)), cut=dict(belt=True, leg=.085), tunic="linen", legs=(.060, .052, .044), leather=(.020, .017, .019)),
     # a boatbuilder of Longquay: a coat quilted from top to bottom, closed at the right side, held by a wide woven sash
     marowen=_wears("Coat", dict(quilt=(4, .0045, "cols"), close=[(0, 20), (.35, 9), (1, 7), (2, 7)], trim=("Edge", .020), sash=dict(name="Sash", wide=.095, knot=12, tails=(26, 32), ripples=4), cuffs="Edge"),
-                   dict(Coat=(.115, .085, .050), Edge=(.060, .038, .024), Sash=(.030, .060, .085)), cut=dict(belt=True), tunic="canvas", legs=(.050, .055, .055)),
+                   dict(Coat=(.115, .085, .050), Edge=(.060, .038, .024), Sash=(.030, .060, .085)), cut=dict(belt=True), tunic="canvas", legs=(.050, .055, .055), leather=(.105, .066, .036)),
     # a mender of clothes: a weather coat made of three others, its joins sewn with gold, two long voyages on the cuff
     amarit=_wears("Coat", dict(close=[(0, 30), (2, 40)], trim=("Coat", .024), sleeves={"L": "Other"}, panel=[("Third", 4, 28, .42, 1.1)], piping="Gold", rings=("Gold", 80, 84), scarf=dict(name="Scarf", thick=.017, turns=2, tail=44),
                                patches=[(("sleeve_R", 44, 40), (8, 7), "Third")], buttons=dict(name="Shell", at=[.22, .48, .74, 1.0, 1.26], off=-.2, kind="disc")),
@@ -3217,7 +3217,7 @@ CLOTHES = dict(
     # a lock keeper: a straight service coat of pale drill with a hard-wearing reed-green front, and the marks of a water gauge up the left forearm
     stelk=_wears("Coat", dict(close=[(0, 46), (2, 46)], trim=("Reed", .020), panel=[("Reed", 18, 46, 0, 2)], rings=("Mark", 56, 62, 68, 74, 80), cuffs="Coat", collar="Reed",
                               sash=dict(name="Strap", wide=.042, knot=None, ripples=0), buttons=dict(name="Steel", at=[.12, .36, .60, .84], off=0, kind="disc", size=.8)),
-                 dict(Coat=(.255, .240, .200), Reed=(.070, .088, .055), Mark=(.040, .046, .036), Strap=dict(like="leather", color=(.050, .046, .040)), Steel=dict(color=(.36, .36, .35), rough=.38, metal=1)), cut=dict(belt=True, ease=1.7, hem=.28), tunic="twill", legs=(.115, .108, .090)),
+                 dict(Coat=(.255, .240, .200), Reed=(.070, .088, .055), Mark=(.040, .046, .036), Strap=dict(like="leather", color=(.050, .046, .040)), Steel=dict(color=(.36, .36, .35), rough=.38, metal=1)), cut=dict(belt=True, ease=1.7, hem=.28), tunic="twill", legs=(.115, .108, .090), leather=(.034, .033, .030)),
     # a walker of the water channels: a wrapped coat closed slantwise, with a wide clay edge, a neck cloth and bound forearms against dust
     oshene=_wears("Coat", dict(close=[(0, 42), (1, 12), (2, 6)], trim=("Clay", .046), scarf=dict(name="Cloth", thick=.0135, turns=2, tail=None), bound=("Cloth", 54, 88), sash=dict(name="Clay", wide=.034, knot=14, tails=(14, 18), ripples=1)),
                   dict(Coat=(.060, .060, .062), Clay=(.165, .085, .050), Cloth=(.31, .27, .20)), cut=dict(belt=True, ease=1.4), tunic="canvas", legs=(.075, .070, .064)),

@@ -541,11 +541,11 @@ def cut_coat(c, w):
     near = c.tree.query(c.V[c.n:])[1]
     up[c.n:] = L
     if quilt and "close" in k:                                                # flat under the band along the edge
-        g, r_, q = b.at["front"]
         ss, xs = np.array(k["close"], float).T
         order = np.argsort(b.row(ss))
-        off = np.abs(q - np.interp(r_, b.row(ss)[order], xs[order]))
-        up[g] = L + (up[g] - L) * smooth(2.5, 6, off)
+        for g, r_, q in (b.at["front"], b.at["low"]):
+            off = np.abs(q - np.interp(r_, b.row(ss)[order], xs[order]))
+            up[g] = L + (up[g] - L) * smooth(2.5, 6, off)
     N0 = c.N
     V = c.V + N0 * up[:, None]
     V[c.n:] = c.V[c.n:] + N0[near] * L

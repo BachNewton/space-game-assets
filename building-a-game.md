@@ -131,14 +131,29 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **The cargo bay:** fly along `BayApproach_<nn>`, through the field `BayField_01`, to a free `Pad_<nn>`. `BayDoor_01_Open` opens the door; `Bay_01_Light_Go` and `_Wait`: show one.
 - **Attack and damage:** `Weapons_Deploy` raises the turrets, `Muzzle_<nn>` is where a beam starts, along -Y. `Shutters_Close` covers the Promenade's glass, `Bulkheads_Close` closes the passages, `BlastDoors_Close` the ways in from the berths. `Escape_<nnn>` are the lifeboats' hatches.
 
-**The Promenade** (`open_door_promenade.glb`, the floor plan's `Room_Promenade`) is the first room that can be walked. The others are plain walls from the plan until their entries appear.
+**The Promenade** (`open_door_promenade.glb`, the floor plan's `Room_Promenade`) can be walked, and so can Arrivals and the Register of the Missing (below). The other rooms are plain walls from the plan until their entries appear.
 
 - **`Prop_<name>_<nn>` is an empty node where another of our things stands.** Its extras say which: `file`, from the folder that holds all assets, and `shape` where a file holds several things side by side. Load that file once, take that shape, set its own position to zero and put it under the node, at the identity. Several nodes share one file, so draw them as copies.
-- **`Plant_<kind>_<nn>` works the same way.** To its `shape` add the state: `_fresh`, `_thirsty` or `_dead`. Trees have no state. Cut flowers and their vase stand at the same place.
+- **`Plant_<kind>_<nn>` works the same way.** To its `shape` add the state: `_fresh`, `_thirsty` or `_dead`. Trees have no state. Where the extras hold a `state`, begin with that one. Cut flowers and their vase stand at the same place.
 - **`Notice_<nn>` (24 of them) are sheets that a game can fill** with a face and a name; their extras give the size. Empty, they show a gray picture and lines.
 - **`<Shop>_Close`** lowers the shutter of `Parts`, `Provisions`, `Letters` and `Clothing`. At rest the shops are open.
 - **Panes:** `Screen_Ships_01` and `_02` the board of ships (`station_board`), `Screen_Clinic_01` (`station_clinic`), `Screen_Security_01` (`station_security`) and `_02` (`station_calls`), one `Screen_<Shop>_01` each (`station_shop`), `Map_01_Screen` and `Map_02_Screen` (`ship_map`; `Map_nn_Here` is the mark for "you are here").
 - Glass, shutters over the glass, and bulkheads belong to `open_door.glb`. Hide `View_Promenade` there when this room is loaded.
+
+**Arrivals** (`open_door_arrivals.glb`, `Room_Arrivals`) is where everyone enters who comes through berth 1. `Door_19` leads to the berth, `Door_20` to the lift, `Door_22` to the Register of the Missing.
+
+- The three gates stand where the scanners of `open_door.glb` are: `Scanner_<nn>` and its collision are the light that stops whoever still carries a weapon. Switch the collision off for everybody else.
+- `Interact_Weapons` is the counter where weapons are left, `Interact_Water` the water, `Interact_Lost` the basket of lost things. `Stand_Desk_01` and `Stand_Welcome_01` are for the two people who receive visitors.
+- **Panes:** `Screen_Ships_03` (`station_board`) and `Screen_Map_01` (`ship_map`).
+- Hide `View_Arrivals` of `open_door.glb` when this room is loaded.
+
+**The Register of the Missing** (`open_door_missing.glb`, `Room_Missing`) holds a card for everyone who is being looked for, sorted by people, and a wall for those who were found.
+
+- **A certain person's card:** `Card_<People>_<nn>`, two in every bay (`Card_Human_01`), and `Card_Found_01` to `_08`. Each is a blank card with its place on the shelf, 0.15 m wide; the extras give its size. Its origin is the middle of its foot, its front is -Y. Draw the name on it, in the script of that people above and in Latin letters below. Hide every card that you don't use: its place then stays empty, as others do.
+- **When that person is found,** hide the card in the bay and show a free `Card_Found_<nn>` with the same name, or move the card there, to that node's place and rotation. The place in the bay stays empty. Nobody fills it, and no message says so: whoever comes back sees it.
+- **Who is not looked for here** shows as well: a few bays are almost empty, each for a reason of its own. No text explains it.
+- `Interact_Register` is where the player asks for a name, and `Screen_Register_01` its glass (`station_register`). `Stand_Clerk_01` is the officer's place.
+- Hide `View_Missing` of `open_door.glb` when this room is loaded.
 
 ## Landing on the rogue planet
 

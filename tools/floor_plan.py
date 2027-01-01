@@ -8,6 +8,7 @@
 Blender measures against the hull (through run_blender.py), then ordinary Python checks the rest and draws.
 """
 import json
+import math
 import os
 import subprocess
 import sys
@@ -21,6 +22,7 @@ KINDS = "bridge briefing engine medical commons crew_quarters officer_quarters c
 STATION = "arrivals transporter cargo promenade control meeting medical airlock security guest_quarters".split()       # and one of its own, kind other
 SKIP = ("collision", "shield", "trigger", "beam", "fx_", "grab", "hologram", "torpedo",
         "view_", "_inside", "scanner_", "bulkhead_", "blastdoor_", "porthatch_", "_light_")       # not solid hull, or a stand-in for a room, or a part that moves inside one or out of the way
+UPRIGHT = 1.8                                                              # meters over its floor that a room's outline has to be clear; higher up its walls may lean in
 # room files made before each carried a Ship_Origin marker: where they stand in the ship
 AT = {"borrowed-fortune": {"engine_room": (10.15, 14.1, -3.5), "medical_bay": (10.15, -9.85, -3.5)},
       "compound-interest": {"engine_room": (0, 0, 2.2), "medical_bay": (14.55, -.1, -2.95)},
@@ -90,6 +92,13 @@ def edge_distance(P, poly):
         t = np.clip(((P - a) @ (b - a)) / max((b - a) @ (b - a), 1e-9), 0, 1)
         best = np.minimum(best, np.linalg.norm(P - (a + t[:, None] * (b - a)), axis=1))
     return best
+
+
+def core(poly):
+    """The place in the outline that is farthest from its walls."""
+    P = grid(poly, .25)
+    P = P[inside(P, poly)]
+    return P[edge_distance(P, poly).argmax()]
 
 
 def grid(poly, step):
@@ -181,7 +190,11 @@ def measure(ship, task, out, model=""):
         _, T, tree = of(deck_of(r))
         P = [p for a, b in zip(poly, np.roll(poly, -1, axis=0)) for p in a + np.linspace(0, 1, max(2, int(np.linalg.norm(b - a))), endpoint=False)[:, None] * (b - a)]
         tall = r["height"] if "slope" in r else high - low
-        P = np.array([(*p, z) for z in np.linspace(low + .1, low + tall - .1, max(3, min(12, int(tall / 1.5)))) for p in P])
+        room = "kind" in r and r["kind"] not in ("hallway", "crawlway", "lift", "ladder", "threshold")
+        levels = (low + .1, low + UPRIGHT) if room and tall > UPRIGHT else np.linspace(low + .1, low + tall - .1, max(3, min(12, int(tall / 1.5))))
+        P = np.array([(*p, z) for z in levels for p in P])
+        if room:                                                           # the walls may lean in over people's heads, but the middle has the height that the plan says
+            P = np.concatenate([P, [(*core(poly), low + tall - .1)]])
         P[:, 2] += rise(r, P, low)
         away = np.mean([[tree.ray_cast(Vector(p), d)[0] is None for d in rays] for p in P], axis=1)
         out_of = P[away > .3]
@@ -195,6 +208,10 @@ def measure(ship, task, out, model=""):
             u, v = np.where(u + v > 1, 1 - u, u), np.where(u + v > 1, 1 - v, v)
             Q = t[k, 0] + u[:, None] * (t[k, 1] - t[k, 0]) + v[:, None] * (t[k, 2] - t[k, 0])
             deep = np.minimum(np.minimum(Q[:, 2] - low - rise(r, Q, low), low + rise(r, Q, low) + tall - Q[:, 2]), np.where(inside(Q[:, :2], poly), edge_distance(Q[:, :2], poly), -1))
+            if room:
+                up = np.abs(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, 2] / 2 / np.maximum(area, 1e-9))[k]
+                over = Q[:, 2] - low - UPRIGHT
+                deep[(up > .15) & (up < .98) & (over > 0) & (deep < .15 + 2.2 * over)] = 0        # a wall that leans in over people's heads
             for part in set(n[k[deep > .15]]):
                 mine = (n[k] == part) & (deep > .15)
                 m2 = mine.sum() / 20000 * area.sum()
@@ -343,6 +360,10 @@ def check(plan, hull):
                 wrong.append(f"{d['id']} leads to {i}, which doesn't exist")
                 break
             r, p, low, high = V[i]
+            if d.get("hatch"):                                             # a way up through a floor: it lies inside both outlines
+                if not inside(at, p)[0]:
+                    wrong.append(f"{d['id']} is a hatch and lies outside {i}")
+                continue
             if edge_distance(at, p)[0] > .4:
                 wrong.append(f"{d['id']} is {edge_distance(at, p)[0]:.1f} m from the wall of {i}")
             else:                                                          # room for the whole door on one straight wall
@@ -364,6 +385,8 @@ def check(plan, hull):
             links[a][b] = links[b][a] = d
             if not same(V[a][0], V[b][0]):
                 wrong.append(f"{d['id']} joins two grounds. Only a threshold does that, by rides_to")
+            elif d.get("hatch") and not -.05 <= max(V[a][2], V[b][2]) - min(V[a][3], V[b][3]) <= 2:
+                wrong.append(f"{d['id']} is a hatch, but {a} and {b} don't lie over each other with at most 2 m between them")
     for r in plan["connectors"]:                                           # a threshold: a closed cabin that goes from one ground to the next, and stands the same way at each
         for o in r.get("rides_to", []):
             if o not in V or r["id"] not in V[o][0].get("rides_to", []):
@@ -377,11 +400,11 @@ def check(plan, hull):
     if len(used) > 1 and not any("rides_to" in r for r in plan["connectors"]):
         wrong.append("the ship has more than one ground and no threshold between them")
 
-    def reached(without=()):
+    def reached(without=(), stairs=True):
         seen, todo = set(), [plan["rooms"][0]["id"]]
         while todo:
             i = todo.pop()
-            if i not in seen and V[i][0].get("kind") not in without:
+            if i not in seen and V[i][0].get("kind") not in without and (stairs or "slope" not in V[i][0]):
                 seen.add(i)
                 todo += links[i]
         return seen
@@ -392,6 +415,8 @@ def check(plan, hull):
             wrong.append(f"{r['id']} can't be reached without a lift")
         elif r["id"] not in reached(("crawlway",)):
             wrong.append(f"{r['id']} can't be reached without a crawlway, which is for emergencies")
+        elif plan.get("step_free") and r["id"] not in reached(("crawlway", "ladder"), False):
+            wrong.append(f"{r['id']} can't be reached on a stretcher or in a wheelchair: the plan promises step_free")
     bridge, briefing = "Room_Bridge", "Room_Briefing"
     if bridge in V and briefing in V and briefing not in links[bridge]:
         walk = [np.linalg.norm(np.subtract(links[bridge][h]["at"], links[briefing][h]["at"])) for h in links[bridge] if h in links[briefing] and V[h][0]["kind"] == "hallway"]
@@ -491,7 +516,9 @@ def draw(plan, hull, path):
     for i, d in enumerate(decks):
         mid = 20 + i * w + w / 2
         at = lambda p: (mid - (p[0] - (lo[0] + hi[0]) / 2) * s, 140 + (p[1] - lo[1]) * s)     # noqa: E731,B023  port is left, seen from above
-        g.text((20 + i * w + 8, 74), f"{d['ground'].replace('_', ' ') + ': ' if 'ground' in d else ''}{d['name']}  ({d['floor']:+.1f} m)", fill="#1c222b", font=font(26))
+        title = f"{d['ground'].replace('_', ' ') + ': ' if 'ground' in d else ''}{d['name']}  ({d['floor']:+.1f} m)"
+        size = next((n for n in range(26, 11, -1) if g.textlength(title, font=font(n)) < w - 16), 12)
+        g.text((20 + i * w + 8, 74), title, fill="#1c222b", font=font(size))
         for a, b in hull["slices"][d["id"]]:
             g.line([at(a), at(b)], fill="#a3abb8", width=1)
         shown = [(r, p) for r, p, a, b in volumes(plan) if d["id"] in r.get("stops", [r.get("deck")]) or ("stops" in r and grounds.get(r["stops"][0]) == d.get("ground") and a < d["floor"] < b)]
@@ -510,13 +537,51 @@ def draw(plan, hull, path):
                 x, y = at(q["at"])
                 g.rectangle([x - 7, y - 7, x + 7, y + 7], fill="#e0483e", outline="#1c222b", width=2)
                 g.text((x, y - 18), q["id"].replace("_", " "), fill="#a32a22", font=font(15), anchor="mm", stroke_width=2, stroke_fill="#ffffff")
-        for r, p in shown:
-            label = r["id"].replace("Room_", "").replace("_", " ")
-            size = 22 if r["id"].startswith("Room_") else 13
-            while size > 11 and g.textlength(label, font=font(size)) > (p[:, 0].max() - p[:, 0].min()) * s - 6:
-                size -= 1
-            x, y = at((p.min(0) + p.max(0)) / 2)
-            g.text((x, y), label, fill="#10141a", font=font(size), anchor="mm", stroke_width=2, stroke_fill="#ffffff")
+        taken, drawn = [], [[at(q) for q in p] for _, p in shown]
+        for q in plan["doors"]:
+            if q["deck"] == d["id"]:
+                x, y = at(q["at"])
+                taken.append((x - 6, y - 6, x + 6, y + 6))
+        for q in plan.get("ports", []):
+            if q["deck"] == d["id"]:
+                x, y = at(q["at"])
+                taken.append((x - 32, y - 28, x + 32, y + 8))
+        free = lambda b: all(b[2] < o[0] or b[0] > o[2] or b[3] < o[1] or b[1] > o[3] for o in taken)     # noqa: E731,B023
+        for (r, _), poly in sorted(zip(shown, drawn), key=lambda q: (not q[0][0]["id"].startswith("Room_"), q[0][0]["id"])):
+            words, P = r["id"].replace("Room_", "").split("_"), np.array(poly)
+            cuts = [" ".join(words)] + [" ".join(words[:c]) + "\n" + " ".join(words[c:]) for c in range(1, len(words))]
+            G = grid(P, max(4, min(np.ptp(P, 0)) / 14))
+            G = G[inside(G, P)]
+            G = G[np.argsort(np.round(-edge_distance(G, P) / 12) * 50 + np.linalg.norm(G - P.mean(0), axis=1) * .1)][:400] if len(G) else G
+            spot = None
+            for size in range(22 if r["id"].startswith("Room_") else 14, 10, -1):         # as large as fits inside, on one line or two
+                for text in cuts:
+                    bw, bh = (v / 2 + 2 for v in (g.multiline_textbbox((0, 0), text, font=font(size))[2], size * 1.25 * text.count("\n") + size * 1.25))
+                    for x, y in G:
+                        b = (x - bw, y - bh, x + bw, y + bh)
+                        if free(b) and inside(np.array([(b[0], b[1]), (b[2], b[1]), (b[0], b[3]), (b[2], b[3]), (x, b[1]), (x, b[3])]), P).all():
+                            spot = (x, y, text, size, b)
+                            break
+                    if spot:
+                        break
+                if spot:
+                    break
+            if not spot:                                                   # too small: the name stands beside the plan, with a line to it
+                c, size, text = P.mean(0), 12, " ".join(words)
+                bw, bh = g.textlength(text, font=font(size)) / 2 + 2, size * .7
+                places = [(sx * (reach + bw), dy) for reach in range(10, 260, 10) for dy in range(-90, 91, 15) for sx in (1, -1)]
+                for dx, dy in sorted(places, key=lambda q: math.hypot(*q)):
+                    x, y = c[0] + dx, c[1] + dy
+                    b = (x - bw, y - bh, x + bw, y + bh)
+                    E = np.array([(b[0] + (b[2] - b[0]) * u, b[1] + (b[3] - b[1]) * v) for u in (0, .25, .5, .75, 1) for v in (0, .5, 1)])
+                    if free(b) and 20 + i * w < b[0] and b[2] < 20 + (i + 1) * w and not any(inside(E, np.array(o)).any() for o in drawn):
+                        g.line([tuple(c), (b[0] if dx > 0 else b[2], y)], fill="#59626f", width=1)
+                        spot = (x, y, text, size, b)
+                        break
+                spot = spot or (*c, text, 11, (c[0], c[1], c[0], c[1]))
+            x, y, text, size, b = spot
+            taken.append(b)
+            g.multiline_text((x, y), text, fill="#10141a", font=font(size), anchor="mm", align="center", stroke_width=2, stroke_fill="#ffffff")
     bar = 10 * s
     g.line([(24, h + 156), (24 + bar, h + 156)], fill="#1c222b", width=4)
     g.text((34 + bar, h + 142), "10 m", fill="#1c222b", font=font(20))

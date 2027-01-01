@@ -22,11 +22,13 @@
     "Ladder_01",
     "Hallway_03",
     "Hallway_04",
+    "Lift_02",
+    "Lift_03",
     "Threshold_01",
     "Threshold_02",
     "Hallway_05",
     "Hallway_06",
-    "Lift_02",
+    "Lift_04",
     "Ladder_02",
     "Crawlway_01",
     "Hallway_20",
@@ -48,15 +50,17 @@
     "Hallway_07",
     "Hallway_08",
     "Hallway_09",
-    "Lift_03",
+    "Lift_05",
     "Ladder_03",
     "Hallway_10",
     "Hallway_11",
+    "Lift_06",
+    "Lift_07",
     "Threshold_03",
     "Threshold_04",
     "Hallway_12",
     "Hallway_13",
-    "Lift_04",
+    "Lift_08",
     "Ladder_04",
     "Crawlway_02"
    ]
@@ -76,15 +80,17 @@
     "Room_Engine",
     "Hallway_14",
     "Hallway_15",
-    "Lift_05",
+    "Lift_09",
     "Ladder_05",
     "Hallway_16",
     "Hallway_17",
+    "Lift_10",
+    "Lift_11",
     "Threshold_05",
     "Threshold_06",
     "Hallway_18",
     "Hallway_19",
-    "Lift_06",
+    "Lift_12",
     "Ladder_06",
     "Crawlway_03"
    ]
@@ -178,16 +184,12 @@
    "kind": "briefing",
    "deck": "Deck_02",
    "outline": [
-    [-3.21, -45.7],
-    [-3.22, -44.0],
-    [-3.19, -42.3],
-    [-3.11, -40.6],
-    [-2.99, -38.9],
-    [1.75, -38.9],
-    [1.75, -40.6],
-    [1.75, -42.3],
-    [1.75, -44.0],
-    [1.75, -45.7]
+    [-0.25, -48.9],
+    [-0.25, -38.9],
+    [2.99, -38.9],
+    [3.18, -42.0],
+    [3.22, -45.5],
+    [3.06, -48.9]
    ],
    "height": 2.45,
    "source": "new"
@@ -197,16 +199,17 @@
    "kind": "officer_quarters",
    "deck": "Deck_03",
    "outline": [
-    [-3.69, -45.7],
-    [-3.82, -43.32],
-    [-3.81, -40.95],
-    [-3.65, -38.58],
+    [-0.25, -47.5],
+    [-0.25, -43.3],
+    [-3.82, -43.3],
+    [-3.79, -40.5],
+    [-3.59, -38],
     [-3.31, -36.2],
     [3.31, -36.2],
-    [3.65, -38.58],
-    [3.81, -40.95],
-    [3.82, -43.32],
-    [3.69, -45.7]
+    [3.59, -38],
+    [3.79, -40.5],
+    [3.82, -43.5],
+    [3.48, -47.5]
    ],
    "height": 2.45,
    "source": "new"
@@ -218,7 +221,9 @@
    "outline": [
     [-5.6, -36.1],
     [-5.6, 3.9],
-    [-0.95, 3.9],
+    [-2.45, 3.9],
+    [-2.45, 1.55],
+    [-0.95, 1.55],
     [-0.95, -1.85],
     [0.95, -1.85],
     [0.95, 3.9],
@@ -226,28 +231,31 @@
     [5.6, -36.1],
     [0.95, -36.1],
     [0.95, -30.55],
-    [-0.95, -30.55],
-    [-0.95, -36.1]
+    [-0.85, -30.55],
+    [-0.85, -33.8],
+    [-2.45, -33.8],
+    [-2.45, -36.1]
    ],
    "height": 5.5,
    "source": "new",
-   "note": "Ground 1 of the one garden. What stands on it is at most 5.5 m high; the middle, above that, is out of reach."
+   "note": "Ground 1 of the one garden. Its path has no step from end to end. What stands on it is at most 5.5 m high; the middle, above that, is out of reach."
   },
   {
    "id": "Room_Stores",
    "kind": "other",
    "deck": "Deck_03",
    "outline": [
-    [-4.03, 12.3],
-    [-4.2, 15.97],
-    [-4.17, 19.65],
-    [-3.99, 23.32],
+    [0.85, 10.6],
+    [0.85, 14.2],
+    [-4.15, 14.2],
+    [-4.2, 18.0],
+    [-4.04, 22.5],
     [-3.7, 27.0],
     [3.7, 27.0],
-    [3.99, 23.32],
-    [4.17, 19.65],
-    [4.2, 15.97],
-    [4.03, 12.3]
+    [4.04, 22.5],
+    [4.2, 18.0],
+    [4.14, 14.1],
+    [3.8, 10.6]
    ],
    "height": 2.45,
    "source": "new",
@@ -258,32 +266,32 @@
    "kind": "airlock",
    "deck": "Deck_02",
    "outline": [
-    [-3.03, 12.35],
-    [-3.08, 15.1],
-    [1.75, 15.1],
-    [1.75, 12.35]
+    [0.85, 10.7],
+    [0.85, 14.1],
+    [3.07, 14.1],
+    [2.92, 10.7]
    ],
    "height": 2.4,
    "source": "new",
-   "note": "Its outer door opens through the hull to starboard of this ground."
+   "note": "Its outer door opens through the hull to port of this ground."
   },
   {
    "id": "Room_Science_Lab",
    "kind": "science_lab",
    "deck": "Deck_02",
    "outline": [
-    [-3.01, 16.8],
-    [-2.96, 19.24],
-    [-2.87, 21.68],
-    [-2.77, 24.12],
-    [-2.66, 26.56],
+    [-3.01, 14.2],
+    [-3.01, 17.16],
+    [-2.93, 20.12],
+    [-2.82, 23.08],
+    [-2.68, 26.04],
     [-2.51, 29.0],
     [2.51, 29.0],
-    [2.66, 26.56],
-    [2.77, 24.12],
-    [2.87, 21.68],
-    [2.96, 19.24],
-    [3.01, 16.8]
+    [2.68, 26.04],
+    [2.82, 23.08],
+    [2.93, 20.12],
+    [3.01, 17.16],
+    [3.01, 14.2]
    ],
    "height": 2.45,
    "source": "new"
@@ -293,16 +301,12 @@
    "kind": "transporter",
    "deck": "Deck_06",
    "outline": [
-    [-3.21, -45.7],
-    [-3.22, -44.0],
-    [-3.19, -42.3],
-    [-3.11, -40.6],
-    [-2.99, -38.9],
-    [1.75, -38.9],
-    [1.75, -40.6],
-    [1.75, -42.3],
-    [1.75, -44.0],
-    [1.75, -45.7]
+    [-0.25, -48.9],
+    [-0.25, -38.9],
+    [2.99, -38.9],
+    [3.18, -42.0],
+    [3.22, -45.5],
+    [3.06, -48.9]
    ],
    "height": 2.45,
    "source": "new",
@@ -313,16 +317,17 @@
    "kind": "security",
    "deck": "Deck_07",
    "outline": [
-    [-3.69, -45.7],
-    [-3.82, -43.32],
-    [-3.81, -40.95],
-    [-3.65, -38.58],
+    [-0.25, -47.5],
+    [-0.25, -43.3],
+    [-3.82, -43.3],
+    [-3.79, -40.5],
+    [-3.59, -38],
     [-3.31, -36.2],
     [3.31, -36.2],
-    [3.65, -38.58],
-    [3.81, -40.95],
-    [3.82, -43.32],
-    [3.69, -45.7]
+    [3.59, -38],
+    [3.79, -40.5],
+    [3.82, -43.5],
+    [3.48, -47.5]
    ],
    "height": 2.45,
    "source": "new"
@@ -334,7 +339,9 @@
    "outline": [
     [-5.6, -36.1],
     [-5.6, 3.9],
-    [-0.95, 3.9],
+    [-2.45, 3.9],
+    [-2.45, 1.55],
+    [-0.95, 1.55],
     [-0.95, -1.85],
     [0.95, -1.85],
     [0.95, 3.9],
@@ -342,28 +349,31 @@
     [5.6, -36.1],
     [0.95, -36.1],
     [0.95, -30.55],
-    [-0.95, -30.55],
-    [-0.95, -36.1]
+    [-0.85, -30.55],
+    [-0.85, -33.8],
+    [-2.45, -33.8],
+    [-2.45, -36.1]
    ],
    "height": 5.5,
    "source": "new",
-   "note": "Ground 2 of the one garden. What stands on it is at most 5.5 m high; the middle, above that, is out of reach."
+   "note": "Ground 2 of the one garden. Its path has no step from end to end. What stands on it is at most 5.5 m high; the middle, above that, is out of reach."
   },
   {
    "id": "Room_Crew_Quarters_03",
    "kind": "crew_quarters",
    "deck": "Deck_07",
    "outline": [
-    [-4.03, 12.3],
-    [-4.2, 15.97],
-    [-4.17, 19.65],
-    [-3.99, 23.32],
+    [0.85, 10.6],
+    [0.85, 14.2],
+    [-4.15, 14.2],
+    [-4.2, 18.0],
+    [-4.04, 22.5],
     [-3.7, 27.0],
     [3.7, 27.0],
-    [3.99, 23.32],
-    [4.17, 19.65],
-    [4.2, 15.97],
-    [4.03, 12.3]
+    [4.04, 22.5],
+    [4.2, 18.0],
+    [4.14, 14.1],
+    [3.8, 10.6]
    ],
    "height": 2.45,
    "source": "new"
@@ -373,32 +383,32 @@
    "kind": "airlock",
    "deck": "Deck_06",
    "outline": [
-    [-3.03, 12.35],
-    [-3.08, 15.1],
-    [1.75, 15.1],
-    [1.75, 12.35]
+    [0.85, 10.7],
+    [0.85, 14.1],
+    [3.07, 14.1],
+    [2.92, 10.7]
    ],
    "height": 2.4,
    "source": "new",
-   "note": "Its outer door opens through the hull to starboard of this ground."
+   "note": "Its outer door opens through the hull to port of this ground."
   },
   {
    "id": "Room_Medical",
    "kind": "medical",
    "deck": "Deck_06",
    "outline": [
-    [-3.01, 16.8],
-    [-2.96, 19.24],
-    [-2.87, 21.68],
-    [-2.77, 24.12],
-    [-2.66, 26.56],
+    [-3.01, 14.2],
+    [-3.01, 17.16],
+    [-2.93, 20.12],
+    [-2.82, 23.08],
+    [-2.68, 26.04],
     [-2.51, 29.0],
     [2.51, 29.0],
-    [2.66, 26.56],
-    [2.77, 24.12],
-    [2.87, 21.68],
-    [2.96, 19.24],
-    [3.01, 16.8]
+    [2.68, 26.04],
+    [2.82, 23.08],
+    [2.93, 20.12],
+    [3.01, 17.16],
+    [3.01, 14.2]
    ],
    "height": 2.45,
    "source": "new",
@@ -422,23 +432,23 @@
    ],
    "height": 2.45,
    "source": "new",
-   "note": "The helm of hull 3 stands in the school: the children learn at a real one, and it is theirs to keep in order."
+   "helm": {
+    "released_by": "Room_Bridge",
+    "until_then": "It shows what the bridge does, and steers nothing."
+   },
+   "note": "The helm of hull 3 stands in the school, and it is a real one. The children learn at it and keep it in order. It shows what the bridge does and steers nothing until Room_Bridge releases it: two people there have to agree, and they can take it back at any moment."
   },
   {
    "id": "Room_Crew_Quarters",
    "kind": "crew_quarters",
    "deck": "Deck_09",
    "outline": [
-    [-3.21, -45.7],
-    [-3.22, -44.0],
-    [-3.19, -42.3],
-    [-3.11, -40.6],
-    [-2.99, -38.9],
-    [1.75, -38.9],
-    [1.75, -40.6],
-    [1.75, -42.3],
-    [1.75, -44.0],
-    [1.75, -45.7]
+    [-0.25, -48.9],
+    [-0.25, -38.9],
+    [2.99, -38.9],
+    [3.18, -42.0],
+    [3.22, -45.5],
+    [3.06, -48.9]
    ],
    "height": 2.45,
    "source": "new",
@@ -449,16 +459,17 @@
    "kind": "crew_quarters",
    "deck": "Deck_10",
    "outline": [
-    [-3.69, -45.7],
-    [-3.82, -43.32],
-    [-3.81, -40.95],
-    [-3.65, -38.58],
+    [-0.25, -47.5],
+    [-0.25, -43.3],
+    [-3.82, -43.3],
+    [-3.79, -40.5],
+    [-3.59, -38],
     [-3.31, -36.2],
     [3.31, -36.2],
-    [3.65, -38.58],
-    [3.81, -40.95],
-    [3.82, -43.32],
-    [3.69, -45.7]
+    [3.59, -38],
+    [3.79, -40.5],
+    [3.82, -43.5],
+    [3.48, -47.5]
    ],
    "height": 2.45,
    "source": "new"
@@ -470,7 +481,9 @@
    "outline": [
     [-5.6, -36.1],
     [-5.6, 3.9],
-    [-0.95, 3.9],
+    [-2.45, 3.9],
+    [-2.45, 1.55],
+    [-0.95, 1.55],
     [-0.95, -1.85],
     [0.95, -1.85],
     [0.95, 3.9],
@@ -478,28 +491,31 @@
     [5.6, -36.1],
     [0.95, -36.1],
     [0.95, -30.55],
-    [-0.95, -30.55],
-    [-0.95, -36.1]
+    [-0.85, -30.55],
+    [-0.85, -33.8],
+    [-2.45, -33.8],
+    [-2.45, -36.1]
    ],
    "height": 5.5,
    "source": "new",
-   "note": "Ground 3 of the one garden. What stands on it is at most 5.5 m high; the middle, above that, is out of reach."
+   "note": "Ground 3 of the one garden. Its path has no step from end to end. What stands on it is at most 5.5 m high; the middle, above that, is out of reach."
   },
   {
    "id": "Room_Crew_Quarters_04",
    "kind": "crew_quarters",
    "deck": "Deck_10",
    "outline": [
-    [-4.03, 12.3],
-    [-4.2, 15.97],
-    [-4.17, 19.65],
-    [-3.99, 23.32],
+    [0.85, 10.6],
+    [0.85, 14.2],
+    [-4.15, 14.2],
+    [-4.2, 18.0],
+    [-4.04, 22.5],
     [-3.7, 27.0],
     [3.7, 27.0],
-    [3.99, 23.32],
-    [4.17, 19.65],
-    [4.2, 15.97],
-    [4.03, 12.3]
+    [4.04, 22.5],
+    [4.2, 18.0],
+    [4.14, 14.1],
+    [3.8, 10.6]
    ],
    "height": 2.45,
    "source": "new"
@@ -509,31 +525,32 @@
    "kind": "airlock",
    "deck": "Deck_09",
    "outline": [
-    [-3.03, 12.35],
-    [-3.08, 15.1],
-    [1.75, 15.1],
-    [1.75, 12.35]
+    [0.85, 10.7],
+    [0.85, 14.1],
+    [3.07, 14.1],
+    [2.92, 10.7]
    ],
    "height": 2.4,
-   "source": "new"
+   "source": "new",
+   "note": "Its outer door opens through the hull to port of this ground."
   },
   {
    "id": "Room_Engine",
    "kind": "engine",
    "deck": "Deck_09",
    "outline": [
-    [-3.01, 16.8],
-    [-2.93, 20.24],
-    [-2.79, 23.68],
-    [-2.62, 27.12],
-    [-2.4, 30.56],
+    [-3.01, 14.2],
+    [-2.99, 18.16],
+    [-2.86, 22.12],
+    [-2.68, 26.08],
+    [-2.44, 30.04],
     [-2.15, 34.0],
     [2.15, 34.0],
-    [2.4, 30.56],
-    [2.62, 27.12],
-    [2.79, 23.68],
-    [2.93, 20.24],
-    [3.01, 16.8]
+    [2.44, 30.04],
+    [2.68, 26.08],
+    [2.86, 22.12],
+    [2.99, 18.16],
+    [3.01, 14.2]
    ],
    "height": 2.45,
    "source": "new",
@@ -546,10 +563,10 @@
    "outline": [
     [-5.51, -40.15],
     [-5.35, -42.5],
-    [-4.66, -45],
-    [-4.47, -45.65],
-    [-0.1, -45.65],
-    [-0.1, -47.5],
+    [-5.11, -43.4],
+    [-1.95, -43.4],
+    [-1.95, -47.0],
+    [-3.67, -47.0],
     [-3.05, -47.5],
     [-0.0, -49.6],
     [0.0, -49.6],
@@ -584,60 +601,63 @@
    "kind": "hallway",
    "outline": [
     [-3.06, -49.0],
-    [-3.15, -47.5],
-    [1.9, -47.5],
-    [1.9, -38.8],
-    [-3.1, -38.8],
-    [-3.1, -36.9],
-    [3.4, -36.9],
-    [3.4, -47.5],
-    [3.15, -47.5],
-    [3.06, -49.0]
+    [-3.18, -47.0],
+    [-1.95, -47.0],
+    [-1.95, -43.4],
+    [-3.21, -43.4],
+    [-3.08, -40.0],
+    [-2.78, -36.9],
+    [-2.45, -36.9],
+    [-2.45, -36.05],
+    [-0.95, -36.05],
+    [-0.95, -36.9],
+    [2.1, -36.9],
+    [2.1, -38.8],
+    [-0.35, -38.8],
+    [-0.35, -49.0]
    ],
    "height": 2.4,
    "deck": "Deck_02",
-   "note": "Lobby behind the bow, the lane past the room beside it, and the landing below the garden's stairs."
+   "note": "The lane from the bow to the garden. Behind the shafts it widens to a sitting place: a bench along the windows, facing the stairs, where one sees the trees of all three grounds above."
   },
   {
    "id": "Hallway_02",
    "kind": "hallway",
    "outline": [
-    [-3.23, -49.0],
-    [-3.48, -47.5],
-    [0.3, -47.5],
-    [0.3, -45.8],
-    [3.48, -45.8],
-    [3.48, -47.5],
-    [3.23, -49.0]
+    [-1.95, -47.0],
+    [-1.95, -43.4],
+    [-0.35, -43.4],
+    [-0.35, -47.0]
    ],
    "height": 2.4,
    "deck": "Deck_03",
-   "note": "Landing below the lobby."
+   "note": "Landing at the shafts."
   },
   {
    "id": "Lift_01",
    "kind": "lift",
    "outline": [
-    [-3.5, -47.4],
-    [-3.5, -45.8],
-    [-1.9, -45.8],
-    [-1.9, -47.4]
+    [-3.6, -46.9],
+    [-3.6, -44.8],
+    [-2.05, -44.8],
+    [-2.05, -46.9]
    ],
    "height": 2.2,
    "stops": [
     "Deck_01",
     "Deck_02",
     "Deck_03"
-   ]
+   ],
+   "note": "Long enough for a stretcher."
   },
   {
    "id": "Ladder_01",
    "kind": "ladder",
    "outline": [
-    [-1.6, -47.4],
-    [-1.6, -45.8],
-    [-0.2, -45.8],
-    [-0.2, -47.4]
+    [-3.6, -44.7],
+    [-3.6, -43.5],
+    [-2.05, -43.5],
+    [-2.05, -44.7]
    ],
    "height": 2.2,
    "stops": [
@@ -681,13 +701,45 @@
    "note": "Stairs down from the garden."
   },
   {
+   "id": "Lift_02",
+   "kind": "lift",
+   "outline": [
+    [-2.35, -35.95],
+    [-2.35, -33.9],
+    [-0.95, -33.9],
+    [-0.95, -35.95]
+   ],
+   "height": 2.2,
+   "stops": [
+    "Deck_01",
+    "Deck_02"
+   ],
+   "note": "A platform beside the stairs, for a stretcher, a wheelchair or a cart of beans. One goes in at one end and out at the other, level with the path."
+  },
+  {
+   "id": "Lift_03",
+   "kind": "lift",
+   "outline": [
+    [-2.35, 1.65],
+    [-2.35, 3.7],
+    [-0.95, 3.7],
+    [-0.95, 1.65]
+   ],
+   "height": 2.2,
+   "stops": [
+    "Deck_01",
+    "Deck_02"
+   ],
+   "note": "A platform beside the stairs, for a stretcher, a wheelchair or a cart of beans. One goes in at one end and out at the other, level with the path."
+  },
+  {
    "id": "Threshold_01",
    "kind": "threshold",
    "outline": [
-    [-4.6, -40.0],
-    [-4.6, -36.3],
-    [-2.2, -36.3],
-    [-2.2, -40.0]
+    [-5.0, -40.0],
+    [-5.0, -36.3],
+    [-2.6, -36.3],
+    [-2.6, -40.0]
    ],
    "height": 2.4,
    "deck": "Deck_01",
@@ -700,10 +752,10 @@
    "id": "Threshold_02",
    "kind": "threshold",
    "outline": [
-    [-4.6, 4.2],
-    [-4.6, 7.9],
-    [-2.2, 7.9],
-    [-2.2, 4.2]
+    [-5.0, 4.2],
+    [-5.0, 7.9],
+    [-2.6, 7.9],
+    [-2.6, 4.2]
    ],
    "height": 2.4,
    "deck": "Deck_01",
@@ -717,14 +769,14 @@
    "kind": "hallway",
    "outline": [
     [-2.11, 3.9],
-    [-2.11, 10.5],
-    [1.9, 10.5],
-    [1.9, 15.2],
-    [-3.4, 15.2],
-    [-3.4, 16.7],
-    [3.4, 16.7],
-    [3.4, 10.5],
-    [2.11, 10.5],
+    [-2.84, 7.5],
+    [-2.84, 10.5],
+    [-0.95, 10.5],
+    [-0.95, 14.1],
+    [0.75, 14.1],
+    [0.75, 10.5],
+    [2.84, 10.5],
+    [2.84, 7.5],
     [2.11, 3.9]
    ],
    "height": 2.4,
@@ -735,25 +787,23 @@
    "id": "Hallway_06",
    "kind": "hallway",
    "outline": [
-    [-3.2, 8.9],
-    [-3.2, 10.5],
-    [0.3, 10.5],
-    [0.3, 12.2],
-    [1.9, 12.2],
-    [1.9, 8.9]
+    [-0.95, 10.6],
+    [-0.95, 14.1],
+    [0.75, 14.1],
+    [0.75, 10.6]
    ],
    "height": 2.4,
    "deck": "Deck_03",
-   "note": "Landing of the lower deck."
+   "note": "Landing at the shafts."
   },
   {
-   "id": "Lift_02",
+   "id": "Lift_04",
    "kind": "lift",
    "outline": [
-    [-3.1, 10.6],
-    [-3.1, 12.2],
-    [-1.5, 12.2],
-    [-1.5, 10.6]
+    [-2.6, 10.6],
+    [-2.6, 12.7],
+    [-1.05, 12.7],
+    [-1.05, 10.6]
    ],
    "height": 2.2,
    "stops": [
@@ -761,16 +811,17 @@
     "Deck_01",
     "Deck_02",
     "Deck_03"
-   ]
+   ],
+   "note": "Long enough for a stretcher."
   },
   {
    "id": "Ladder_02",
    "kind": "ladder",
    "outline": [
-    [-1.2, 10.6],
-    [-1.2, 12.2],
-    [0.2, 12.2],
-    [0.2, 10.6]
+    [-2.6, 12.8],
+    [-2.6, 14.0],
+    [-1.05, 14.0],
+    [-1.05, 12.8]
    ],
    "height": 2.2,
    "stops": [
@@ -799,26 +850,31 @@
    ],
    "height": 1.3,
    "deck": "Deck_02",
-   "note": "For emergencies: 41 m on hands and knees between the water tanks, in the dark, with one rope to follow."
+   "note": "For emergencies: 41 m on hands and knees between the water tanks, in the dark, with one rope to follow. Halfway a hatch opens up into the beds."
   },
   {
    "id": "Hallway_07",
    "kind": "hallway",
    "outline": [
     [-3.06, -49.0],
-    [-3.15, -47.5],
-    [1.9, -47.5],
-    [1.9, -38.8],
-    [-3.1, -38.8],
-    [-3.1, -36.9],
-    [3.4, -36.9],
-    [3.4, -47.5],
-    [3.15, -47.5],
-    [3.06, -49.0]
+    [-3.18, -47.0],
+    [-1.95, -47.0],
+    [-1.95, -43.4],
+    [-3.21, -43.4],
+    [-3.08, -40.0],
+    [-2.78, -36.9],
+    [-2.45, -36.9],
+    [-2.45, -36.05],
+    [-0.95, -36.05],
+    [-0.95, -36.9],
+    [2.1, -36.9],
+    [2.1, -38.8],
+    [-0.35, -38.8],
+    [-0.35, -49.0]
    ],
    "height": 2.4,
    "deck": "Deck_06",
-   "note": "Lobby behind the bow, the lane past the room beside it, and the landing below the garden's stairs."
+   "note": "The lane from the bow to the garden. Behind the shafts it widens to a sitting place: a bench along the windows, facing the stairs, where one sees the trees of all three grounds above."
   },
   {
    "id": "Hallway_08",
@@ -837,47 +893,45 @@
    ],
    "height": 2.45,
    "deck": "Deck_06",
-   "note": "Arrivals: one crouches in through the collar and stands in the bow. The helm of hull 2 is here, folded away until the hull casts off."
+   "note": "Arrivals: one crouches in through the collar and stands in the bow. The helm of hull 2 is here, folded away. It stays dead until Room_Bridge releases it."
   },
   {
    "id": "Hallway_09",
    "kind": "hallway",
    "outline": [
-    [-3.23, -49.0],
-    [-3.48, -47.5],
-    [0.3, -47.5],
-    [0.3, -45.8],
-    [3.48, -45.8],
-    [3.48, -47.5],
-    [3.23, -49.0]
+    [-1.95, -47.0],
+    [-1.95, -43.4],
+    [-0.35, -43.4],
+    [-0.35, -47.0]
    ],
    "height": 2.4,
    "deck": "Deck_07",
-   "note": "Landing below the lobby."
+   "note": "Landing at the shafts."
   },
   {
-   "id": "Lift_03",
+   "id": "Lift_05",
    "kind": "lift",
    "outline": [
-    [-3.5, -47.4],
-    [-3.5, -45.8],
-    [-1.9, -45.8],
-    [-1.9, -47.4]
+    [-3.6, -46.9],
+    [-3.6, -44.8],
+    [-2.05, -44.8],
+    [-2.05, -46.9]
    ],
    "height": 2.2,
    "stops": [
     "Deck_06",
     "Deck_07"
-   ]
+   ],
+   "note": "Long enough for a stretcher."
   },
   {
    "id": "Ladder_03",
    "kind": "ladder",
    "outline": [
-    [-1.6, -47.4],
-    [-1.6, -45.8],
-    [-0.2, -45.8],
-    [-0.2, -47.4]
+    [-3.6, -44.7],
+    [-3.6, -43.5],
+    [-2.05, -43.5],
+    [-2.05, -44.7]
    ],
    "height": 2.2,
    "stops": [
@@ -920,13 +974,45 @@
    "note": "Stairs down from the garden."
   },
   {
+   "id": "Lift_06",
+   "kind": "lift",
+   "outline": [
+    [-2.35, -35.95],
+    [-2.35, -33.9],
+    [-0.95, -33.9],
+    [-0.95, -35.95]
+   ],
+   "height": 2.2,
+   "stops": [
+    "Deck_05",
+    "Deck_06"
+   ],
+   "note": "A platform beside the stairs, for a stretcher, a wheelchair or a cart of beans. One goes in at one end and out at the other, level with the path."
+  },
+  {
+   "id": "Lift_07",
+   "kind": "lift",
+   "outline": [
+    [-2.35, 1.65],
+    [-2.35, 3.7],
+    [-0.95, 3.7],
+    [-0.95, 1.65]
+   ],
+   "height": 2.2,
+   "stops": [
+    "Deck_05",
+    "Deck_06"
+   ],
+   "note": "A platform beside the stairs, for a stretcher, a wheelchair or a cart of beans. One goes in at one end and out at the other, level with the path."
+  },
+  {
    "id": "Threshold_03",
    "kind": "threshold",
    "outline": [
-    [-4.6, -40.0],
-    [-4.6, -36.3],
-    [-2.2, -36.3],
-    [-2.2, -40.0]
+    [-5.0, -40.0],
+    [-5.0, -36.3],
+    [-2.6, -36.3],
+    [-2.6, -40.0]
    ],
    "height": 2.4,
    "deck": "Deck_05",
@@ -939,10 +1025,10 @@
    "id": "Threshold_04",
    "kind": "threshold",
    "outline": [
-    [-4.6, 4.2],
-    [-4.6, 7.9],
-    [-2.2, 7.9],
-    [-2.2, 4.2]
+    [-5.0, 4.2],
+    [-5.0, 7.9],
+    [-2.6, 7.9],
+    [-2.6, 4.2]
    ],
    "height": 2.4,
    "deck": "Deck_05",
@@ -956,14 +1042,14 @@
    "kind": "hallway",
    "outline": [
     [-2.11, 3.9],
-    [-2.11, 10.5],
-    [1.9, 10.5],
-    [1.9, 15.2],
-    [-3.4, 15.2],
-    [-3.4, 16.7],
-    [3.4, 16.7],
-    [3.4, 10.5],
-    [2.11, 10.5],
+    [-2.84, 7.5],
+    [-2.84, 10.5],
+    [-0.95, 10.5],
+    [-0.95, 14.1],
+    [0.75, 14.1],
+    [0.75, 10.5],
+    [2.84, 10.5],
+    [2.84, 7.5],
     [2.11, 3.9]
    ],
    "height": 2.4,
@@ -974,40 +1060,39 @@
    "id": "Hallway_13",
    "kind": "hallway",
    "outline": [
-    [-3.2, 8.9],
-    [-3.2, 10.5],
-    [0.3, 10.5],
-    [0.3, 12.2],
-    [1.9, 12.2],
-    [1.9, 8.9]
+    [-0.95, 10.6],
+    [-0.95, 14.1],
+    [0.75, 14.1],
+    [0.75, 10.6]
    ],
    "height": 2.4,
    "deck": "Deck_07",
-   "note": "Landing of the lower deck."
+   "note": "Landing at the shafts."
   },
   {
-   "id": "Lift_04",
+   "id": "Lift_08",
    "kind": "lift",
    "outline": [
-    [-3.1, 10.6],
-    [-3.1, 12.2],
-    [-1.5, 12.2],
-    [-1.5, 10.6]
+    [-2.6, 10.6],
+    [-2.6, 12.7],
+    [-1.05, 12.7],
+    [-1.05, 10.6]
    ],
    "height": 2.2,
    "stops": [
     "Deck_06",
     "Deck_07"
-   ]
+   ],
+   "note": "Long enough for a stretcher."
   },
   {
    "id": "Ladder_04",
    "kind": "ladder",
    "outline": [
-    [-1.2, 10.6],
-    [-1.2, 12.2],
-    [0.2, 12.2],
-    [0.2, 10.6]
+    [-2.6, 12.8],
+    [-2.6, 14.0],
+    [-1.05, 14.0],
+    [-1.05, 12.8]
    ],
    "height": 2.2,
    "stops": [
@@ -1034,66 +1119,69 @@
    ],
    "height": 1.3,
    "deck": "Deck_06",
-   "note": "For emergencies: 41 m on hands and knees between the water tanks, in the dark, with one rope to follow."
+   "note": "For emergencies: 41 m on hands and knees between the water tanks, in the dark, with one rope to follow. Halfway a hatch opens up into the beds."
   },
   {
    "id": "Hallway_14",
    "kind": "hallway",
    "outline": [
     [-3.06, -49.0],
-    [-3.15, -47.5],
-    [1.9, -47.5],
-    [1.9, -38.8],
-    [-3.1, -38.8],
-    [-3.1, -36.9],
-    [3.4, -36.9],
-    [3.4, -47.5],
-    [3.15, -47.5],
-    [3.06, -49.0]
+    [-3.18, -47.0],
+    [-1.95, -47.0],
+    [-1.95, -43.4],
+    [-3.21, -43.4],
+    [-3.08, -40.0],
+    [-2.78, -36.9],
+    [-2.45, -36.9],
+    [-2.45, -36.05],
+    [-0.95, -36.05],
+    [-0.95, -36.9],
+    [2.1, -36.9],
+    [2.1, -38.8],
+    [-0.35, -38.8],
+    [-0.35, -49.0]
    ],
    "height": 2.4,
    "deck": "Deck_09",
-   "note": "Lobby behind the bow, the lane past the room beside it, and the landing below the garden's stairs."
+   "note": "The lane from the bow to the garden. Behind the shafts it widens to a sitting place: a bench along the windows, facing the stairs, where one sees the trees of all three grounds above."
   },
   {
    "id": "Hallway_15",
    "kind": "hallway",
    "outline": [
-    [-3.23, -49.0],
-    [-3.48, -47.5],
-    [0.3, -47.5],
-    [0.3, -45.8],
-    [3.48, -45.8],
-    [3.48, -47.5],
-    [3.23, -49.0]
+    [-1.95, -47.0],
+    [-1.95, -43.4],
+    [-0.35, -43.4],
+    [-0.35, -47.0]
    ],
    "height": 2.4,
    "deck": "Deck_10",
-   "note": "Landing below the lobby."
+   "note": "Landing at the shafts."
   },
   {
-   "id": "Lift_05",
+   "id": "Lift_09",
    "kind": "lift",
    "outline": [
-    [-3.5, -47.4],
-    [-3.5, -45.8],
-    [-1.9, -45.8],
-    [-1.9, -47.4]
+    [-3.6, -46.9],
+    [-3.6, -44.8],
+    [-2.05, -44.8],
+    [-2.05, -46.9]
    ],
    "height": 2.2,
    "stops": [
     "Deck_09",
     "Deck_10"
-   ]
+   ],
+   "note": "Long enough for a stretcher."
   },
   {
    "id": "Ladder_05",
    "kind": "ladder",
    "outline": [
-    [-1.6, -47.4],
-    [-1.6, -45.8],
-    [-0.2, -45.8],
-    [-0.2, -47.4]
+    [-3.6, -44.7],
+    [-3.6, -43.5],
+    [-2.05, -43.5],
+    [-2.05, -44.7]
    ],
    "height": 2.2,
    "stops": [
@@ -1136,13 +1224,45 @@
    "note": "Stairs down from the garden."
   },
   {
+   "id": "Lift_10",
+   "kind": "lift",
+   "outline": [
+    [-2.35, -35.95],
+    [-2.35, -33.9],
+    [-0.95, -33.9],
+    [-0.95, -35.95]
+   ],
+   "height": 2.2,
+   "stops": [
+    "Deck_08",
+    "Deck_09"
+   ],
+   "note": "A platform beside the stairs, for a stretcher, a wheelchair or a cart of beans. One goes in at one end and out at the other, level with the path."
+  },
+  {
+   "id": "Lift_11",
+   "kind": "lift",
+   "outline": [
+    [-2.35, 1.65],
+    [-2.35, 3.7],
+    [-0.95, 3.7],
+    [-0.95, 1.65]
+   ],
+   "height": 2.2,
+   "stops": [
+    "Deck_08",
+    "Deck_09"
+   ],
+   "note": "A platform beside the stairs, for a stretcher, a wheelchair or a cart of beans. One goes in at one end and out at the other, level with the path."
+  },
+  {
    "id": "Threshold_05",
    "kind": "threshold",
    "outline": [
-    [-4.6, -40.0],
-    [-4.6, -36.3],
-    [-2.2, -36.3],
-    [-2.2, -40.0]
+    [-5.0, -40.0],
+    [-5.0, -36.3],
+    [-2.6, -36.3],
+    [-2.6, -40.0]
    ],
    "height": 2.4,
    "deck": "Deck_08",
@@ -1155,10 +1275,10 @@
    "id": "Threshold_06",
    "kind": "threshold",
    "outline": [
-    [-4.6, 4.2],
-    [-4.6, 7.9],
-    [-2.2, 7.9],
-    [-2.2, 4.2]
+    [-5.0, 4.2],
+    [-5.0, 7.9],
+    [-2.6, 7.9],
+    [-2.6, 4.2]
    ],
    "height": 2.4,
    "deck": "Deck_08",
@@ -1172,14 +1292,14 @@
    "kind": "hallway",
    "outline": [
     [-2.11, 3.9],
-    [-2.11, 10.5],
-    [1.9, 10.5],
-    [1.9, 15.2],
-    [-3.4, 15.2],
-    [-3.4, 16.7],
-    [3.4, 16.7],
-    [3.4, 10.5],
-    [2.11, 10.5],
+    [-2.84, 7.5],
+    [-2.84, 10.5],
+    [-0.95, 10.5],
+    [-0.95, 14.1],
+    [0.75, 14.1],
+    [0.75, 10.5],
+    [2.84, 10.5],
+    [2.84, 7.5],
     [2.11, 3.9]
    ],
    "height": 2.4,
@@ -1190,40 +1310,39 @@
    "id": "Hallway_19",
    "kind": "hallway",
    "outline": [
-    [-3.2, 8.9],
-    [-3.2, 10.5],
-    [0.3, 10.5],
-    [0.3, 12.2],
-    [1.9, 12.2],
-    [1.9, 8.9]
+    [-0.95, 10.6],
+    [-0.95, 14.1],
+    [0.75, 14.1],
+    [0.75, 10.6]
    ],
    "height": 2.4,
    "deck": "Deck_10",
-   "note": "Landing of the lower deck."
+   "note": "Landing at the shafts."
   },
   {
-   "id": "Lift_06",
+   "id": "Lift_12",
    "kind": "lift",
    "outline": [
-    [-3.1, 10.6],
-    [-3.1, 12.2],
-    [-1.5, 12.2],
-    [-1.5, 10.6]
+    [-2.6, 10.6],
+    [-2.6, 12.7],
+    [-1.05, 12.7],
+    [-1.05, 10.6]
    ],
    "height": 2.2,
    "stops": [
     "Deck_09",
     "Deck_10"
-   ]
+   ],
+   "note": "Long enough for a stretcher."
   },
   {
    "id": "Ladder_06",
    "kind": "ladder",
    "outline": [
-    [-1.2, 10.6],
-    [-1.2, 12.2],
-    [0.2, 12.2],
-    [0.2, 10.6]
+    [-2.6, 12.8],
+    [-2.6, 14.0],
+    [-1.05, 14.0],
+    [-1.05, 12.8]
    ],
    "height": 2.2,
    "stops": [
@@ -1250,16 +1369,18 @@
    ],
    "height": 1.3,
    "deck": "Deck_09",
-   "note": "For emergencies: 41 m on hands and knees between the water tanks, in the dark, with one rope to follow."
+   "note": "For emergencies: 41 m on hands and knees between the water tanks, in the dark, with one rope to follow. Halfway a hatch opens up into the beds."
   },
   {
    "id": "Hallway_20",
    "kind": "hallway",
    "outline": [
-    [-4.6, 8.0],
-    [-4.6, 10.5],
-    [0.4, 10.5],
-    [0.4, 8.0]
+    [-5.0, 8.0],
+    [-5.0, 10.5],
+    [-0.95, 10.5],
+    [-0.95, 14.1],
+    [0.75, 14.1],
+    [0.75, 8.0]
    ],
    "height": 2.4,
    "deck": "Deck_01",
@@ -1269,10 +1390,10 @@
    "id": "Hallway_21",
    "kind": "hallway",
    "outline": [
-    [-3.3, 12.3],
-    [-3.3, 13.9],
-    [2.2, 13.9],
-    [2.2, 12.3]
+    [-0.95, 10.6],
+    [-0.95, 14.0],
+    [0.75, 14.0],
+    [0.75, 10.6]
    ],
    "height": 2.4,
    "deck": "Deck_04",
@@ -1286,7 +1407,7 @@
     "Room_Bridge",
     "Hallway_01"
    ],
-   "at": [0, -49.05],
+   "at": [-1.15, -49.05],
    "deck": "Deck_02"
   },
   {
@@ -1295,7 +1416,7 @@
     "Room_Briefing",
     "Hallway_01"
    ],
-   "at": [1.82, -42.5],
+   "at": [-0.3, -48.1],
    "deck": "Deck_02"
   },
   {
@@ -1304,7 +1425,7 @@
     "Hallway_02",
     "Room_Officer_Quarters"
    ],
-   "at": [1.5, -45.75],
+   "at": [-1.15, -43.35],
    "deck": "Deck_03"
   },
   {
@@ -1313,7 +1434,7 @@
     "Lift_01",
     "Hallway_01"
    ],
-   "at": [-2.7, -47.45],
+   "at": [-2.0, -45.85],
    "deck": "Deck_02"
   },
   {
@@ -1322,7 +1443,7 @@
     "Ladder_01",
     "Hallway_01"
    ],
-   "at": [-0.9, -47.45],
+   "at": [-2.0, -44.1],
    "deck": "Deck_02",
    "width": 1.0
   },
@@ -1332,7 +1453,7 @@
     "Lift_01",
     "Hallway_02"
    ],
-   "at": [-2.7, -47.45],
+   "at": [-2.0, -45.85],
    "deck": "Deck_03"
   },
   {
@@ -1341,7 +1462,7 @@
     "Ladder_01",
     "Hallway_02"
    ],
-   "at": [-0.9, -47.45],
+   "at": [-2.0, -44.1],
    "deck": "Deck_03",
    "width": 1.0
   },
@@ -1366,23 +1487,41 @@
   {
    "id": "Door_10",
    "between": [
-    "Threshold_01",
-    "Room_Garden"
+    "Hallway_01",
+    "Lift_02"
    ],
-   "at": [-3.4, -36.2],
-   "deck": "Deck_01"
+   "at": [-1.65, -36.0],
+   "deck": "Deck_02"
   },
   {
    "id": "Door_11",
    "between": [
-    "Threshold_02",
+    "Lift_02",
     "Room_Garden"
    ],
-   "at": [-3.4, 4.05],
+   "at": [-1.65, -33.85],
    "deck": "Deck_01"
   },
   {
    "id": "Door_12",
+   "between": [
+    "Threshold_01",
+    "Room_Garden"
+   ],
+   "at": [-3.8, -36.2],
+   "deck": "Deck_01"
+  },
+  {
+   "id": "Door_13",
+   "between": [
+    "Threshold_02",
+    "Room_Garden"
+   ],
+   "at": [-3.8, 4.05],
+   "deck": "Deck_01"
+  },
+  {
+   "id": "Door_14",
    "between": [
     "Hallway_04",
     "Hallway_05"
@@ -1391,72 +1530,100 @@
    "deck": "Deck_02"
   },
   {
-   "id": "Door_13",
-   "between": [
-    "Hallway_06",
-    "Room_Stores"
-   ],
-   "at": [1.1, 12.25],
-   "deck": "Deck_03"
-  },
-  {
-   "id": "Door_14",
-   "between": [
-    "Lift_02",
-    "Hallway_05"
-   ],
-   "at": [-2.3, 10.55],
-   "deck": "Deck_02"
-  },
-  {
    "id": "Door_15",
    "between": [
-    "Ladder_02",
-    "Hallway_05"
+    "Hallway_04",
+    "Room_Garden"
    ],
-   "at": [-0.5, 10.55],
-   "deck": "Deck_02",
-   "width": 1.0
+   "at": [0, -1.82],
+   "deck": "Deck_01"
   },
   {
    "id": "Door_16",
    "between": [
-    "Lift_02",
-    "Hallway_06"
+    "Lift_03",
+    "Hallway_05"
    ],
-   "at": [-2.3, 10.55],
-   "deck": "Deck_03"
+   "at": [-1.53, 3.8],
+   "deck": "Deck_02",
+   "width": 1.1
   },
   {
    "id": "Door_17",
    "between": [
-    "Ladder_02",
-    "Hallway_06"
+    "Lift_03",
+    "Room_Garden"
    ],
-   "at": [-0.5, 10.55],
-   "deck": "Deck_03",
-   "width": 1.0
+   "at": [-1.65, 1.6],
+   "deck": "Deck_01"
   },
   {
    "id": "Door_18",
    "between": [
-    "Room_Airlock_02",
-    "Hallway_05"
+    "Hallway_06",
+    "Room_Stores"
    ],
-   "at": [1.82, 13.7],
-   "deck": "Deck_02"
+   "at": [-0.1, 14.15],
+   "deck": "Deck_03"
   },
   {
    "id": "Door_19",
    "between": [
-    "Hallway_05",
-    "Room_Science_Lab"
+    "Lift_04",
+    "Hallway_05"
    ],
-   "at": [0, 16.75],
+   "at": [-1.0, 11.65],
    "deck": "Deck_02"
   },
   {
    "id": "Door_20",
+   "between": [
+    "Ladder_02",
+    "Hallway_05"
+   ],
+   "at": [-1.0, 13.4],
+   "deck": "Deck_02",
+   "width": 1.0
+  },
+  {
+   "id": "Door_21",
+   "between": [
+    "Lift_04",
+    "Hallway_06"
+   ],
+   "at": [-1.0, 11.65],
+   "deck": "Deck_03"
+  },
+  {
+   "id": "Door_22",
+   "between": [
+    "Ladder_02",
+    "Hallway_06"
+   ],
+   "at": [-1.0, 13.4],
+   "deck": "Deck_03",
+   "width": 1.0
+  },
+  {
+   "id": "Door_23",
+   "between": [
+    "Room_Airlock_02",
+    "Hallway_05"
+   ],
+   "at": [0.8, 12.4],
+   "deck": "Deck_02"
+  },
+  {
+   "id": "Door_24",
+   "between": [
+    "Hallway_05",
+    "Room_Science_Lab"
+   ],
+   "at": [-0.1, 14.15],
+   "deck": "Deck_02"
+  },
+  {
+   "id": "Door_25",
    "between": [
     "Hallway_01",
     "Crawlway_01"
@@ -1467,7 +1634,7 @@
    "height": 1.2
   },
   {
-   "id": "Door_21",
+   "id": "Door_26",
    "between": [
     "Crawlway_01",
     "Hallway_05"
@@ -1478,72 +1645,84 @@
    "height": 1.2
   },
   {
-   "id": "Door_22",
-   "between": [
-    "Hallway_08",
-    "Hallway_07"
-   ],
-   "at": [0, -49.05],
-   "deck": "Deck_06"
-  },
-  {
-   "id": "Door_23",
-   "between": [
-    "Room_Transporter",
-    "Hallway_07"
-   ],
-   "at": [1.82, -42.5],
-   "deck": "Deck_06"
-  },
-  {
-   "id": "Door_24",
-   "between": [
-    "Hallway_09",
-    "Room_Security"
-   ],
-   "at": [1.5, -45.75],
-   "deck": "Deck_07"
-  },
-  {
-   "id": "Door_25",
-   "between": [
-    "Lift_03",
-    "Hallway_07"
-   ],
-   "at": [-2.7, -47.45],
-   "deck": "Deck_06"
-  },
-  {
-   "id": "Door_26",
-   "between": [
-    "Ladder_03",
-    "Hallway_07"
-   ],
-   "at": [-0.9, -47.45],
-   "deck": "Deck_06",
-   "width": 1.0
-  },
-  {
    "id": "Door_27",
    "between": [
-    "Lift_03",
-    "Hallway_09"
+    "Crawlway_01",
+    "Room_Garden"
    ],
-   "at": [-2.7, -47.45],
-   "deck": "Deck_07"
+   "at": [0, -16.0],
+   "deck": "Deck_01",
+   "width": 0.8,
+   "height": 0.8,
+   "hatch": true
   },
   {
    "id": "Door_28",
    "between": [
+    "Hallway_08",
+    "Hallway_07"
+   ],
+   "at": [-1.15, -49.05],
+   "deck": "Deck_06"
+  },
+  {
+   "id": "Door_29",
+   "between": [
+    "Room_Transporter",
+    "Hallway_07"
+   ],
+   "at": [-0.3, -47.5],
+   "deck": "Deck_06"
+  },
+  {
+   "id": "Door_30",
+   "between": [
+    "Hallway_09",
+    "Room_Security"
+   ],
+   "at": [-1.15, -43.35],
+   "deck": "Deck_07"
+  },
+  {
+   "id": "Door_31",
+   "between": [
+    "Lift_05",
+    "Hallway_07"
+   ],
+   "at": [-2.0, -45.85],
+   "deck": "Deck_06"
+  },
+  {
+   "id": "Door_32",
+   "between": [
+    "Ladder_03",
+    "Hallway_07"
+   ],
+   "at": [-2.0, -44.1],
+   "deck": "Deck_06",
+   "width": 1.0
+  },
+  {
+   "id": "Door_33",
+   "between": [
+    "Lift_05",
+    "Hallway_09"
+   ],
+   "at": [-2.0, -45.85],
+   "deck": "Deck_07"
+  },
+  {
+   "id": "Door_34",
+   "between": [
     "Ladder_03",
     "Hallway_09"
    ],
-   "at": [-0.9, -47.45],
+   "at": [-2.0, -44.1],
    "deck": "Deck_07",
    "width": 1.0
   },
   {
-   "id": "Door_29",
+   "id": "Door_35",
    "between": [
     "Hallway_07",
     "Hallway_10"
@@ -1552,7 +1731,7 @@
    "deck": "Deck_06"
   },
   {
-   "id": "Door_30",
+   "id": "Door_36",
    "between": [
     "Hallway_10",
     "Room_Garden_02"
@@ -1561,25 +1740,43 @@
    "deck": "Deck_05"
   },
   {
-   "id": "Door_31",
+   "id": "Door_37",
+   "between": [
+    "Hallway_07",
+    "Lift_06"
+   ],
+   "at": [-1.65, -36.0],
+   "deck": "Deck_06"
+  },
+  {
+   "id": "Door_38",
+   "between": [
+    "Lift_06",
+    "Room_Garden_02"
+   ],
+   "at": [-1.65, -33.85],
+   "deck": "Deck_05"
+  },
+  {
+   "id": "Door_39",
    "between": [
     "Threshold_03",
     "Room_Garden_02"
    ],
-   "at": [-3.4, -36.2],
+   "at": [-3.8, -36.2],
    "deck": "Deck_05"
   },
   {
-   "id": "Door_32",
+   "id": "Door_40",
    "between": [
     "Threshold_04",
     "Room_Garden_02"
    ],
-   "at": [-3.4, 4.05],
+   "at": [-3.8, 4.05],
    "deck": "Deck_05"
   },
   {
-   "id": "Door_33",
+   "id": "Door_41",
    "between": [
     "Hallway_11",
     "Hallway_12"
@@ -1588,72 +1785,100 @@
    "deck": "Deck_06"
   },
   {
-   "id": "Door_34",
+   "id": "Door_42",
+   "between": [
+    "Hallway_11",
+    "Room_Garden_02"
+   ],
+   "at": [0, -1.82],
+   "deck": "Deck_05"
+  },
+  {
+   "id": "Door_43",
+   "between": [
+    "Lift_07",
+    "Hallway_12"
+   ],
+   "at": [-1.53, 3.8],
+   "deck": "Deck_06",
+   "width": 1.1
+  },
+  {
+   "id": "Door_44",
+   "between": [
+    "Lift_07",
+    "Room_Garden_02"
+   ],
+   "at": [-1.65, 1.6],
+   "deck": "Deck_05"
+  },
+  {
+   "id": "Door_45",
    "between": [
     "Hallway_13",
     "Room_Crew_Quarters_03"
    ],
-   "at": [1.1, 12.25],
+   "at": [-0.1, 14.15],
    "deck": "Deck_07"
   },
   {
-   "id": "Door_35",
+   "id": "Door_46",
    "between": [
-    "Lift_04",
+    "Lift_08",
     "Hallway_12"
    ],
-   "at": [-2.3, 10.55],
+   "at": [-1.0, 11.65],
    "deck": "Deck_06"
   },
   {
-   "id": "Door_36",
+   "id": "Door_47",
    "between": [
     "Ladder_04",
     "Hallway_12"
    ],
-   "at": [-0.5, 10.55],
+   "at": [-1.0, 13.4],
    "deck": "Deck_06",
    "width": 1.0
   },
   {
-   "id": "Door_37",
+   "id": "Door_48",
    "between": [
-    "Lift_04",
+    "Lift_08",
     "Hallway_13"
    ],
-   "at": [-2.3, 10.55],
+   "at": [-1.0, 11.65],
    "deck": "Deck_07"
   },
   {
-   "id": "Door_38",
+   "id": "Door_49",
    "between": [
     "Ladder_04",
     "Hallway_13"
    ],
-   "at": [-0.5, 10.55],
+   "at": [-1.0, 13.4],
    "deck": "Deck_07",
    "width": 1.0
   },
   {
-   "id": "Door_39",
+   "id": "Door_50",
    "between": [
     "Room_Airlock",
     "Hallway_12"
    ],
-   "at": [1.82, 13.7],
+   "at": [0.8, 12.4],
    "deck": "Deck_06"
   },
   {
-   "id": "Door_40",
+   "id": "Door_51",
    "between": [
     "Hallway_12",
     "Room_Medical"
    ],
-   "at": [0, 16.75],
+   "at": [-0.1, 14.15],
    "deck": "Deck_06"
   },
   {
-   "id": "Door_41",
+   "id": "Door_52",
    "between": [
     "Hallway_07",
     "Crawlway_02"
@@ -1664,7 +1889,7 @@
    "height": 1.2
   },
   {
-   "id": "Door_42",
+   "id": "Door_53",
    "between": [
     "Crawlway_02",
     "Hallway_12"
@@ -1675,72 +1900,84 @@
    "height": 1.2
   },
   {
-   "id": "Door_43",
+   "id": "Door_54",
+   "between": [
+    "Crawlway_02",
+    "Room_Garden_02"
+   ],
+   "at": [0, -16.0],
+   "deck": "Deck_05",
+   "width": 0.8,
+   "height": 0.8,
+   "hatch": true
+  },
+  {
+   "id": "Door_55",
    "between": [
     "Room_School",
     "Hallway_14"
    ],
-   "at": [0, -49.05],
+   "at": [-1.15, -49.05],
    "deck": "Deck_09"
   },
   {
-   "id": "Door_44",
+   "id": "Door_56",
    "between": [
     "Room_Crew_Quarters",
     "Hallway_14"
    ],
-   "at": [1.82, -42.5],
+   "at": [-0.3, -47.5],
    "deck": "Deck_09"
   },
   {
-   "id": "Door_45",
+   "id": "Door_57",
    "between": [
     "Hallway_15",
     "Room_Crew_Quarters_02"
    ],
-   "at": [1.5, -45.75],
+   "at": [-1.15, -43.35],
    "deck": "Deck_10"
   },
   {
-   "id": "Door_46",
+   "id": "Door_58",
    "between": [
-    "Lift_05",
+    "Lift_09",
     "Hallway_14"
    ],
-   "at": [-2.7, -47.45],
+   "at": [-2.0, -45.85],
    "deck": "Deck_09"
   },
   {
-   "id": "Door_47",
+   "id": "Door_59",
    "between": [
     "Ladder_05",
     "Hallway_14"
    ],
-   "at": [-0.9, -47.45],
+   "at": [-2.0, -44.1],
    "deck": "Deck_09",
    "width": 1.0
   },
   {
-   "id": "Door_48",
+   "id": "Door_60",
    "between": [
-    "Lift_05",
+    "Lift_09",
     "Hallway_15"
    ],
-   "at": [-2.7, -47.45],
+   "at": [-2.0, -45.85],
    "deck": "Deck_10"
   },
   {
-   "id": "Door_49",
+   "id": "Door_61",
    "between": [
     "Ladder_05",
     "Hallway_15"
    ],
-   "at": [-0.9, -47.45],
+   "at": [-2.0, -44.1],
    "deck": "Deck_10",
    "width": 1.0
   },
   {
-   "id": "Door_50",
+   "id": "Door_62",
    "between": [
     "Hallway_14",
     "Hallway_16"
@@ -1749,7 +1986,7 @@
    "deck": "Deck_09"
   },
   {
-   "id": "Door_51",
+   "id": "Door_63",
    "between": [
     "Hallway_16",
     "Room_Garden_03"
@@ -1758,25 +1995,43 @@
    "deck": "Deck_08"
   },
   {
-   "id": "Door_52",
+   "id": "Door_64",
+   "between": [
+    "Hallway_14",
+    "Lift_10"
+   ],
+   "at": [-1.65, -36.0],
+   "deck": "Deck_09"
+  },
+  {
+   "id": "Door_65",
+   "between": [
+    "Lift_10",
+    "Room_Garden_03"
+   ],
+   "at": [-1.65, -33.85],
+   "deck": "Deck_08"
+  },
+  {
+   "id": "Door_66",
    "between": [
     "Threshold_05",
     "Room_Garden_03"
    ],
-   "at": [-3.4, -36.2],
+   "at": [-3.8, -36.2],
    "deck": "Deck_08"
   },
   {
-   "id": "Door_53",
+   "id": "Door_67",
    "between": [
     "Threshold_06",
     "Room_Garden_03"
    ],
-   "at": [-3.4, 4.05],
+   "at": [-3.8, 4.05],
    "deck": "Deck_08"
   },
   {
-   "id": "Door_54",
+   "id": "Door_68",
    "between": [
     "Hallway_17",
     "Hallway_18"
@@ -1785,72 +2040,100 @@
    "deck": "Deck_09"
   },
   {
-   "id": "Door_55",
+   "id": "Door_69",
+   "between": [
+    "Hallway_17",
+    "Room_Garden_03"
+   ],
+   "at": [0, -1.82],
+   "deck": "Deck_08"
+  },
+  {
+   "id": "Door_70",
+   "between": [
+    "Lift_11",
+    "Hallway_18"
+   ],
+   "at": [-1.53, 3.8],
+   "deck": "Deck_09",
+   "width": 1.1
+  },
+  {
+   "id": "Door_71",
+   "between": [
+    "Lift_11",
+    "Room_Garden_03"
+   ],
+   "at": [-1.65, 1.6],
+   "deck": "Deck_08"
+  },
+  {
+   "id": "Door_72",
    "between": [
     "Hallway_19",
     "Room_Crew_Quarters_04"
    ],
-   "at": [1.1, 12.25],
+   "at": [-0.1, 14.15],
    "deck": "Deck_10"
   },
   {
-   "id": "Door_56",
+   "id": "Door_73",
    "between": [
-    "Lift_06",
+    "Lift_12",
     "Hallway_18"
    ],
-   "at": [-2.3, 10.55],
+   "at": [-1.0, 11.65],
    "deck": "Deck_09"
   },
   {
-   "id": "Door_57",
+   "id": "Door_74",
    "between": [
     "Ladder_06",
     "Hallway_18"
    ],
-   "at": [-0.5, 10.55],
+   "at": [-1.0, 13.4],
    "deck": "Deck_09",
    "width": 1.0
   },
   {
-   "id": "Door_58",
+   "id": "Door_75",
    "between": [
-    "Lift_06",
+    "Lift_12",
     "Hallway_19"
    ],
-   "at": [-2.3, 10.55],
+   "at": [-1.0, 11.65],
    "deck": "Deck_10"
   },
   {
-   "id": "Door_59",
+   "id": "Door_76",
    "between": [
     "Ladder_06",
     "Hallway_19"
    ],
-   "at": [-0.5, 10.55],
+   "at": [-1.0, 13.4],
    "deck": "Deck_10",
    "width": 1.0
   },
   {
-   "id": "Door_60",
+   "id": "Door_77",
    "between": [
     "Room_Airlock_03",
     "Hallway_18"
    ],
-   "at": [1.82, 13.7],
+   "at": [0.8, 12.4],
    "deck": "Deck_09"
   },
   {
-   "id": "Door_61",
+   "id": "Door_78",
    "between": [
     "Hallway_18",
     "Room_Engine"
    ],
-   "at": [0, 16.75],
+   "at": [-0.1, 14.15],
    "deck": "Deck_09"
   },
   {
-   "id": "Door_62",
+   "id": "Door_79",
    "between": [
     "Hallway_14",
     "Crawlway_03"
@@ -1861,7 +2144,7 @@
    "height": 1.2
   },
   {
-   "id": "Door_63",
+   "id": "Door_80",
    "between": [
     "Crawlway_03",
     "Hallway_18"
@@ -1872,87 +2155,99 @@
    "height": 1.2
   },
   {
-   "id": "Door_64",
+   "id": "Door_81",
+   "between": [
+    "Crawlway_03",
+    "Room_Garden_03"
+   ],
+   "at": [0, -16.0],
+   "deck": "Deck_08",
+   "width": 0.8,
+   "height": 0.8,
+   "hatch": true
+  },
+  {
+   "id": "Door_82",
    "between": [
     "Threshold_01",
     "Room_Commons"
    ],
-   "at": [-3.4, -40.08],
+   "at": [-3.8, -40.08],
    "deck": "Deck_01"
   },
   {
-   "id": "Door_65",
+   "id": "Door_83",
    "between": [
     "Lift_01",
     "Room_Commons"
    ],
-   "at": [-2.7, -45.72],
+   "at": [-2.0, -45.85],
    "deck": "Deck_01"
   },
   {
-   "id": "Door_66",
+   "id": "Door_84",
    "between": [
     "Ladder_01",
     "Room_Commons"
    ],
-   "at": [-0.9, -45.72],
+   "at": [-2.0, -44.1],
    "deck": "Deck_01",
    "width": 1.0
   },
   {
-   "id": "Door_67",
+   "id": "Door_85",
    "between": [
     "Threshold_02",
     "Hallway_20"
    ],
-   "at": [-3.4, 7.95],
+   "at": [-3.8, 7.95],
    "deck": "Deck_01"
   },
   {
-   "id": "Door_68",
+   "id": "Door_86",
    "between": [
-    "Lift_02",
+    "Lift_04",
     "Hallway_20"
    ],
-   "at": [-2.3, 10.55],
+   "at": [-1.0, 11.65],
    "deck": "Deck_01"
   },
   {
-   "id": "Door_69",
-   "between": [
-    "Lift_02",
-    "Hallway_21"
-   ],
-   "at": [-2.3, 12.25],
-   "deck": "Deck_04"
-  },
-  {
-   "id": "Door_70",
+   "id": "Door_87",
    "between": [
     "Ladder_02",
     "Hallway_20"
    ],
-   "at": [-0.5, 10.55],
+   "at": [-1.0, 13.4],
    "deck": "Deck_01",
    "width": 1.0
   },
   {
-   "id": "Door_71",
+   "id": "Door_88",
+   "between": [
+    "Lift_04",
+    "Hallway_21"
+   ],
+   "at": [-1.0, 11.65],
+   "deck": "Deck_04"
+  },
+  {
+   "id": "Door_89",
    "between": [
     "Ladder_02",
     "Hallway_21"
    ],
-   "at": [-0.5, 12.25],
+   "at": [-1.0, 13.4],
    "deck": "Deck_04",
    "width": 1.0
   },
   {
-   "id": "Door_72",
+   "id": "Door_90",
    "between": [
     "Hallway_21",
     "Room_Cargo"
    ],
-   "at": [0, 14.0],
+   "at": [-0.1, 14.05],
    "deck": "Deck_04"
   }
  ],
@@ -1964,5 +2259,6 @@
    "deck": "Deck_06"
   }
  ],
- "hull_changes": []
+ "hull_changes": [],
+ "step_free": true
 }

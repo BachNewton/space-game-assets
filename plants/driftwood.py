@@ -168,6 +168,44 @@ def paint():
     save(A[0], "driftwood_color.jpg"), save(A[1], "driftwood_normal.jpg"), save(A[2], "driftwood_orm.jpg")
 
 
+def cut(T, V, N, shade, s, a, raw):
+    """Cuts the triangles where the grain is mirrored, so that no fiber has to turn back inside one."""
+    k = np.sin(a)
+    k[np.abs(k) < .02] = 0
+    new, made, out = [], {}, []
+
+    def at(i, j):
+        key = (min(i, j), max(i, j))
+        if key not in made:
+            made[key] = len(V) + len(new)
+            f = k[key[0]] / (k[key[0]] - k[key[1]])
+            new.append((*key, f))
+        return made[key]
+    sign = np.sign(k[T])
+    both = (sign.min(1) < 0) & (sign.max(1) > 0)
+    for t in T[both]:
+        g = np.sign(k[t])
+        if (g == 0).any():
+            z = int(np.argmin(np.abs(g)))
+            o, p, q = t[z], t[(z + 1) % 3], t[(z + 2) % 3]
+            m = at(p, q)
+            out += [(o, p, m), (o, m, q)]
+        else:
+            z = int(np.argmax(g != np.sign(g.sum())))
+            o, p, q = t[z], t[(z + 1) % 3], t[(z + 2) % 3]
+            m, n = at(o, p), at(q, o)
+            out += [(o, m, n), (m, p, q), (m, q, n)]
+    flat = np.where(k == 0, np.where(np.cos(a) > 0, 0, math.pi), np.abs(a))
+    if new:
+        i, j, f = (np.array(x) for x in zip(*new))
+        f = f[:, None]
+        V, N = np.r_[V, V[i] * (1 - f) + V[j] * f], np.r_[N, norm(N[i] * (1 - f) + N[j] * f)]
+        f = f[:, 0]
+        shade, s, raw = (np.r_[x, x[i] * (1 - f) + x[j] * f] for x in (shade, s, raw))
+        flat = np.r_[flat, np.where(np.cos(a[i]) + np.cos(a[j]) > 0, 0, math.pi)]
+    return np.r_[T[~both], np.array(out, int).reshape(-1, 3)], V, N, shade, s, flat, raw
+
+
 def build(name):
     q = PIECES[name]
     lines = [curve(*r) for r in q["rods"]]
@@ -191,12 +229,14 @@ def build(name):
     who = gap[F].mean(1).argmin(1)
     w = Wood()
     shade = np.clip(.62 + .38 * step(-.01, .05, V[:, 2] + .02 * N[:, 2]) * (.72 + .28 * (N[:, 2] * .5 + .5)), 0, 1)
+    V0, N0, shade0, hulls = V, N, shade, []
     for i, (s, r, R, a, raw, L) in enumerate(at):
-        T = F[who == i]
+        hulls.append(V0[np.unique(F[who == i])] - (0, 0, q["down"]))
+        T, V, N, shade, s, a, raw = cut(F[who == i], V0, N0, shade0, s, a, raw)
         end = np.abs(raw[T]).min(1) > .12 * lines[i][1].min()
         r0 = float(lines[i][1].max())
         wide = min(.97, math.pi * r0 / ACROSS)
-        grain = np.stack([(.012 + wide * np.abs(a) / math.pi) * WIDE / SHEET, -(s + .37 * i) / LONG], 1)
+        grain = np.stack([(.012 + wide * a / math.pi) * WIDE / SHEET, -(s + .37 * i) / LONG], 1)
         p, d = lines[i][0], lines[i][0][-1] - lines[i][0][-2]
         n0 = 1 - WIDE / SHEET
         ends = []
@@ -208,7 +248,7 @@ def build(name):
             if m.any():
                 used, t = np.unique(T[m], return_inverse=True)
                 w.add(V[used] - (0, 0, q["down"]), N[used], U[used], np.c_[np.repeat(shade[used, None], 3, 1), np.ones(len(used))], np.zeros((len(used), 4)), t.reshape(-1, 3))
-    return w.all()
+    return w.all(), hulls
 
 
 def main():
@@ -220,10 +260,13 @@ def main():
     nodes = g.j["nodes"]
     nodes.append(dict(name="Driftwood", children=[]))
     for i, name in enumerate(PIECES):
-        a = build(name)
+        a, hulls = build(name)
         nodes[0]["children"].append(len(nodes))
         nodes.append(dict(name=name, translation=[round(i * 1.4, 2), 0, 0], children=[len(nodes) + 1]))
         nodes.append(dict(name=name + "_Wood", mesh=g.mesh(name + "_Wood", *a, 0)))
+        for j, P in enumerate(hulls):
+            nodes[-2 - j]["children"].append(len(nodes))
+            nodes.append(dict(name=f"Collision_{name}_{j + 1:02}", mesh=stones.hull(g, f"Collision_{name}_{j + 1:02}", P)))
         print(f"{name}: {len(a[5])} triangles, size {np.ptp(a[0], 0).round(3)}, z {a[0][:, 2].min():.3f} to {a[0][:, 2].max():.3f}")
     path = os.path.join(HERE, "driftwood", "driftwood.glb")
     g.write(path)

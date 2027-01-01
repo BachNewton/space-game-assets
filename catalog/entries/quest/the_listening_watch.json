@@ -16,9 +16,41 @@
   "place": "human_ship",
   "story": "voyage",
   "starts_when": {
-   "did": "visited",
-   "to": "human_planet_6_moon_1",
-   "at_least": 1
+   "all": [
+    {
+     "did": "visited",
+     "to": "human_planet_6_moon_1",
+     "at_least": 1
+    },
+    {
+     "not": {
+      "quest": "the_second_call",
+      "is": "open"
+     }
+    },
+    {
+     "not": {
+      "all": [
+       {
+        "quest": "nine_days",
+        "is": "open"
+       },
+       {
+        "any": [
+         {
+          "fact": "gate_outcome",
+          "is": "open"
+         },
+         {
+          "fact": "gate_outcome",
+          "is": "going"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "because": "The player set the course to {human_planet_6_moon_1}, whether for Joon's sake, for the captain's or because it is on the chart. Ines Aalto has sat there for sixteen months, and nobody else has come.",
   "steps": [

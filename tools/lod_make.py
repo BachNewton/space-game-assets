@@ -1537,9 +1537,13 @@ def paint(m, s, T, N, Tn, sign, UV, G, C, E, R, over, px, steepest=None):
         under_hair(m, T, C, which, P, n, tri, at, flip, px)
     look = m.look(tri, barycentric(m.pos[tri], at), px * .6, flip)
     # a low triangle whose full surface is mostly paint that the game may recolor takes that paint's material, factor and all
+    # and one under a coat of clear lacquer takes a material with that coat: all such paints share one
     special = [-1] + [k for k, x in enumerate(m.mats) if RECOLOR.match(x.get("name", ""))]
+    coated = [k for k, x in enumerate(m.mats) if k not in special and x.get("extensions", {}).get("KHR_materials_clearcoat", {}).get("clearcoatFactor", 0) > .3] if over < 6 else []
+    if coated:
+        special.append(max(coated, key=lambda k: (m.mat[tri] == k).sum()))
     votes = np.zeros((len(T), len(special)))
-    of = np.array([special.index(k) if k in special else 0 for k in range(len(m.mats))])[m.mat[tri]]
+    of = np.array([len(special) - 1 if k in coated else special.index(k) if k in special else 0 for k in range(len(m.mats))])[m.mat[tri]]
     np.add.at(votes, (which, of), 1)
     slot = votes.argmax(1)
     b = np.cross(n, unit(np.einsum("nk,nkd->nd", place, Tn[which]))) * sign[which, 0][:, None]
@@ -1553,6 +1557,8 @@ def paint(m, s, T, N, Tn, sign, UV, G, C, E, R, over, px, steepest=None):
     base_ref, glow_ref = np.ones((len(special), 3)), np.full((len(special), 3), top)
     for q, k in enumerate(special[1:], 1):
         x = m.mats[k]
+        if k in coated:
+            continue
         base_ref[q] = np.maximum(x.get("pbrMetallicRoughness", {}).get("baseColorFactor", [1, 1, 1, 1])[:3], 1e-4)
         e = np.array(x.get("emissiveFactor", [0, 0, 0]), float) * x.get("extensions", {}).get("KHR_materials_emissive_strength", {}).get("emissiveStrength", 1)
         if e.max() > 0:

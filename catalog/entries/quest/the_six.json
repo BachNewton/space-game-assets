@@ -16,9 +16,41 @@
   "story": "voyage",
   "giver": "crew_captain",
   "starts_when": {
-   "did": "visited",
-   "to": "human_ice_station",
-   "at_least": 1
+   "all": [
+    {
+     "did": "visited",
+     "to": "human_ice_station",
+     "at_least": 1
+    },
+    {
+     "not": {
+      "quest": "the_second_call",
+      "is": "open"
+     }
+    },
+    {
+     "not": {
+      "all": [
+       {
+        "quest": "nine_days",
+        "is": "open"
+       },
+       {
+        "any": [
+         {
+          "fact": "gate_outcome",
+          "is": "open"
+         },
+         {
+          "fact": "gate_outcome",
+          "is": "going"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "because": "The player set the course to the six, as the captain had promised them for four months. How long they still had to wait came from the player's own evenings, nights and detours.",
   "steps": [

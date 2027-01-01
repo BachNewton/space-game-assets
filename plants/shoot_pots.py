@@ -50,7 +50,7 @@ cam = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
 bpy.context.collection.objects.link(cam)
 S.camera, cam.data.clip_start = cam, .01
 MADE = {}
-STILL = dict(stones=("stone_", "pebbles"), driftwood=("driftwood_",), pots=("bowl_", "pot_", "vase_", "glass_"))      # what does not grow, by the folder of its file
+STILL = dict(stones=("stone_", "pebbles"), driftwood=("driftwood_",), pots=("ration_", "bowl_", "pot_", "vase_", "glass_"))      # what does not grow, by the folder of its file
 
 
 def load(path):
@@ -139,15 +139,16 @@ if A[0] == "table":
                 for m in mats:
                     if m.name.startswith("Clear glass"):
                         look.glass_material(m, dict(edge=.75, edge_power=4))
-                MADE["pots"] = {o.name: [(c.data, c.matrix_local.copy()) for c in o.children if c.type == "MESH"] for o in new if o.type == "EMPTY" and not o.name.startswith("Soil_")}
+                MADE["pots"] = {o.name: [(c.data, c.matrix_local.copy()) for c in o.children if c.type == "MESH"] for o in new if o.type == "EMPTY" and not o.name.startswith(("Soil_", "Stand_"))}
                 MADE["soil"] = {o.name[5:]: o.location.z for o in new if o.name.startswith("Soil_")}
+                MADE["stand"] = {o.name[6:]: o.location.z for o in new if o.name.startswith("Stand_")}
                 for o in new:
                     bpy.data.objects.remove(o)
             for me, m in MADE["pots"][pot]:
                 o = bpy.data.objects.new(pot, me)
                 bpy.context.collection.objects.link(o)
                 o.matrix_world = Matrix.Translation((x, y, T)) @ m
-            put(node, Matrix.Translation((x, y, T + MADE["soil"][pot])) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))
+            put(node, Matrix.Translation((x, y, T + (MADE["stand"] if "branch" in node and pot in MADE["stand"] else MADE["soil"])[pot])) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))
             continue
         if pot == "bare":
             put(node, Matrix.Translation((x, y, T + float(turn[2] if len(turn) > 2 else 0))) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))

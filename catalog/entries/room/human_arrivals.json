@@ -1,0 +1,11 @@
+{
+ "id": "human_arrivals",
+ "kind": "room",
+ "culture": "human",
+ "name": "Arrivals",
+ "state": "ready",
+ "short": "The hall of {human_station} behind the berths, where everyone is met and every weapon stays at the counter.",
+ "long": "Every people finds its own name over the gates, in its own script, and the same promise beside it. On one side somebody at the desk answers questions. On the other are blankets, water, a bed and a corner for children, for those who came with nothing.",
+ "model": "common-resolve/open_door_arrivals.glb",
+ "values": {"place": "human_station", "room": "arrivals"}
+}

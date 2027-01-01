@@ -3,7 +3,7 @@
 Built by `python tools/catalog.py`, so don't edit. Nobody flags these by hand: a piece leaves the list when an entry says under `tells` where the player meets it (`catalog/README.md`, "Lore and its way to the player").
 **Each line is a promise:** it gets its quest, conversation, place or object one day. Look here before inventing anything new. It gives secrets away.
 
-Lore: 1772 pieces, 0 reach the player, 5 are told in a draft, 1767 wait for a story.
+Lore: 1774 pieces, 0 reach the player, 5 are told in a draft, 1769 wait for a story.
 
 The list shows the beginning of each piece. `python tools/lore_told.py <people> [word]` prints them in full.
 
@@ -12,7 +12,7 @@ The list shows the beginning of each piece. `python tools/lore_told.py <people> 
 | [amarit](#amarit) | 117 | 117 |
 | [brannoc](#brannoc) | 137 | 137 |
 | [hallin](#hallin) | 114 | 112 |
-| [human](#human) | 174 | 171 |
+| [human](#human) | 176 | 173 |
 | [idrin](#idrin) | 11 | 11 |
 | [joined](#joined) | 105 | 105 |
 | [kesh](#kesh) | 137 | 137 |
@@ -382,7 +382,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - shuttlecraft: `human_shuttle`
 - satellite: `human_satellite_a`, `human_satellite_b`
 - beacon: `human_beacon`
-- room: `human_airlock_room`, `human_bridge`, `human_briefing`, `human_cargo`, `human_commons`, `human_crew_quarters`, `human_engine_room`, `human_medical_bay`, `human_officer_quarters`, `human_promenade`, `human_science_lab`, `human_security`, `human_transporter`
+- room: `human_airlock_room`, `human_arrivals`, `human_bridge`, `human_briefing`, `human_cargo`, `human_commons`, `human_crew_quarters`, `human_engine_room`, `human_medical_bay`, `human_officer_quarters`, `human_promenade`, `human_register`, `human_science_lab`, `human_security`, `human_transporter`
 - system: `human_system`
 - good: `good_air_scrubber`, `good_music`, `good_translator`, `good_water_filter`
 - currency: `human_money`

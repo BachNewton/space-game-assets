@@ -5052,6 +5052,11 @@
    "text": "The Kitchen Table is in the Standing Order. We were beside her the whole time.",
    "spoken": false
   },
+  "nine_days.nine.back": {
+   "who": "crew_captain",
+   "text": "From the gate there's no news, First Officer. I ask every morning.",
+   "spoken": true
+  },
   "nine_days.nine.goal": {
    "who": null,
    "text": "Nine days.",

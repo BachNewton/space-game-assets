@@ -2,7 +2,7 @@
 
 Every ship and station is brought in at true size, closed into one skin, reduced, and colored from its own paint. Each piece is
 stored lying in its cradle: X along its length, Z out of the hull that is taking it in, z = 0 at the porcelain's surface.
-Needs the other sets' .glb files. Run:  python ../tools/run_blender.py build_taken.py [name ...]
+Needs the other sets' .glb files, and the old human station that build_old_station.py makes. Run:  python ../tools/run_blender.py build_taken.py [name ...]
 """
 import os
 import sys
@@ -20,7 +20,7 @@ SHIPS = {
     "interest": (FLEET + "/compound-interest/compound_interest.glb", 1100, 400, 0, .50), "winter": (FLEET + "/long-winter/long_winter.glb", 1200, 420, 0, .36),
     "order": (FLEET + "/standing-order/standing_order.glb", 1000, 360, 0, .34), "lamp": (FLEET + "/lamp-unbroken/lamp_unbroken.glb", 1500, 460, 0, .36),
     "memory": (FLEET + "/second-memory/second_memory.glb", 1500, 460, 0, .34),
-    "door": (RES + "/open_door.glb", 2200, 700, 0, .30), "exchange": (FLEET + "/compound-interest/fair_exchange.glb", 1700, 600, 0, .50),
+    "door": (HERE + "/parts/old_station.glb", 2200, 700, 0, .30), "exchange": (FLEET + "/compound-interest/fair_exchange.glb", 1700, 600, 0, .50),
     "proof": (FLEET + "/still-reckoning/long_proof.glb", 1000, 420, 90, .42), "stacks": (FLEET + "/second-memory/open_stacks.glb", 1300, 460, 90, .45)}
 PATH = os.path.join(HERE, "taken_library.npz")
 store = dict(np.load(PATH)) if os.path.exists(PATH) and PICK else {}
