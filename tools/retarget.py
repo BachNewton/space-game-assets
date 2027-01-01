@@ -31,20 +31,27 @@ WHAT HOLDS FOR EVERY CLIP
 
             Run folds.py afterward: it lets the clothes' folds follow the new clips.
 
+SPEED     About ten seconds for all clips of a person, on two processor threads at most (set OPENBLAS_NUM_THREADS for another number). The library's clips are
+          kept beside it, ready to use, in UAL1_Standard_RM.cache.npz, which is made again when the library changes and may be deleted at any time.
+
 SETTINGS  A person's own settings are those of movement.py (stride, cadence, bounce, sway, arm_swing, stoop, energy, seat_height ...), found in
           <person>.movement.json or given as a file. CULTURE, below, holds what a whole species shares; the two are multiplied or added.
 """
+import functools
 import json
 import math
 import os
 import sys
+import zipfile
 
+for _lib in ("OPENBLAS", "OMP", "MKL"):                                       # several people are often made at once: two threads each, unless the caller says otherwise
+    os.environ.setdefault(f"{_lib}_NUM_THREADS", "2")
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
 import movement as mv  # noqa: E402
-from movement import ARM, C, DIGITS, FPS, SIDE, T, Glb, Pose, act, curve, euler, frame, rot, rx, ry, rz, slerp, smooth, to_quat, unit, vec  # noqa: E402
+from movement import ARM, C, DIGITS, FPS, SIDE, T, Glb, curve, smooth, vec  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBRARY = os.path.join(HERE, "downloads", "universal-animation-library", "UAL1_Standard_RM.glb")
@@ -106,7 +113,7 @@ def held(species):
         e = E.get(f"{species}_{what}")
         return e if e and "markers" in e and "Grip_Main" in e["markers"] else E[f"human_{what}"]
     at = lambda e, n: np.array(e["markers"][n]["position"], float)            # x to its left, y up, z ahead
-    axes = lambda e, n: mv.from_quat(np.array(e["markers"][n]["rotation"])[[3, 0, 1, 2]])      # second column: toward the thumb, third: out past the knuckles
+    axes = lambda e, n: from_quat(np.array(e["markers"][n]["rotation"])[[3, 0, 1, 2]])      # second column: toward the thumb, third: out past the knuckles
     g, m, s = find("ranged_weapon"), find("melee_weapon"), find("scanner")
     main, mid, size = at(g, "Grip_Main"), np.array(g["center_m"]), g["size_m"]
     off = at(g, "Grip_Off") - main
@@ -141,6 +148,353 @@ PART = {"shoulder": "clavicle", "upper_arm": "upperarm", "forearm": "lowerarm", 
 BACK = ("hips", "spine", "chest", "neck", "head")
 
 
+# ================================================================ quick arithmetic: the same results as in movement.py, on whole clips and many bones at once
+def rot(axis, deg):
+    a = np.radians(np.atleast_1d(np.asarray(deg, float)))
+    x, y, z = (float(v) for v in axis)
+    n = math.sqrt(x * x + y * y + z * z)
+    x, y, z = x / n, y / n, z / n
+    s, c = np.sin(a), np.cos(a)
+    k = 1 - c
+    out = np.empty(a.shape + (3, 3))
+    out[..., 0, 0], out[..., 1, 1], out[..., 2, 2] = c + k * x * x, c + k * y * y, c + k * z * z
+    u, v = k * (x * y), s * z
+    out[..., 0, 1], out[..., 1, 0] = u - v, u + v
+    u, v = k * (x * z), s * y
+    out[..., 0, 2], out[..., 2, 0] = u + v, u - v
+    u, v = k * (y * z), s * x
+    out[..., 1, 2], out[..., 2, 1] = u - v, u + v
+    return out
+
+
+rx, ry, rz = (lambda d: rot((1., 0, 0), d)), (lambda d: rot((0, 1., 0), d)), (lambda d: rot((0, 0, 1.), d))
+euler = lambda yaw, pitch, roll: rz(yaw) @ rx(pitch) @ ry(roll)
+
+
+def act(m, v):
+    """Turns directions or places. Both may have any number of leading sizes."""
+    v = np.asarray(v, float)
+    return m @ v if v.ndim == 1 else (m @ v[..., None])[..., 0]
+
+
+def unit(v):
+    v = np.asarray(v, float)
+    if v.ndim == 1:
+        return v / max(math.sqrt(v @ v), 1e-9)
+    return v / np.maximum(np.sqrt(np.einsum("...i,...i->...", v, v)), 1e-9)[..., None]
+
+
+def cross(a, b):
+    a, b = np.asarray(a), np.asarray(b)
+    out = np.empty(np.broadcast_shapes(a.shape, b.shape))
+    (ax, ay, az), (bx, by, bz) = (a[..., 0], a[..., 1], a[..., 2]), (b[..., 0], b[..., 1], b[..., 2])
+    out[..., 0], out[..., 1], out[..., 2] = ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx
+    return out
+
+
+def frame(along, side):
+    """Right-handed frame whose first column is `along` and second is the part of `side` square to it."""
+    a, side = unit(along), np.asarray(side, float)
+    s = unit(side - a * np.einsum("...i,...i->...", *np.broadcast_arrays(side, a))[..., None])
+    out = np.empty(s.shape + (3,))
+    out[..., 0], out[..., 1], out[..., 2] = a, s, cross(a, s)
+    return out
+
+
+def to_quat(m):
+    """w, x, y, z."""
+    m = np.asarray(m)
+    a, b, c = m[..., 0, 0], m[..., 1, 1], m[..., 2, 2]
+    size = np.stack([1 + a + b + c, 1 + a - b - c, 1 - a + b - c, 1 - a - b + c], -1)
+    best = size.argmax(-1)
+    x, y, z = m[..., 2, 1] - m[..., 1, 2], m[..., 0, 2] - m[..., 2, 0], m[..., 1, 0] - m[..., 0, 1]
+    q = np.empty(best.shape + (4,))
+    q[..., 0], q[..., 1], q[..., 2], q[..., 3] = size[..., 0], x, y, z
+    if best.any():                                                            # more than a third of a turn: start from the largest part, for accuracy
+        xy, xz, yz = m[..., 0, 1] + m[..., 1, 0], m[..., 0, 2] + m[..., 2, 0], m[..., 1, 2] + m[..., 2, 1]
+        for k, parts in ((1, (x, size[..., 1], xy, xz)), (2, (y, xy, size[..., 2], yz)), (3, (z, xz, yz, size[..., 3]))):
+            on = best == k
+            if on.any():
+                for i, v in enumerate(parts):
+                    q[..., i] = np.where(on, v, q[..., i])
+    return unit(q)
+
+
+def from_quat(q):
+    q = unit(q)
+    w, x, y, z = q[..., 0], q[..., 1], q[..., 2], q[..., 3]
+    x2, y2, z2 = 2 * x, 2 * y, 2 * z
+    xx, yy, zz, xy, xz, yz, wx, wy, wz = x * x2, y * y2, z * z2, x * y2, x * z2, y * z2, w * x2, w * y2, w * z2
+    out = np.empty(q.shape[:-1] + (3, 3))
+    out[..., 0, 0], out[..., 0, 1], out[..., 0, 2] = 1 - (yy + zz), xy - wz, xz + wy
+    out[..., 1, 0], out[..., 1, 1], out[..., 1, 2] = xy + wz, 1 - (xx + zz), yz - wx
+    out[..., 2, 0], out[..., 2, 1], out[..., 2, 2] = xz - wy, yz + wx, 1 - (xx + yy)
+    return out
+
+
+def between(qa, qb, w):
+    """Blends quaternions along the shortest way; w has one value for each."""
+    d = np.einsum("...i,...i->...", qa, qb)
+    th = np.arccos(np.minimum(np.abs(d), 1))
+    s = np.sin(th)
+    flat = s < 1e-5
+    s = np.where(flat, 1, s)
+    ka, kb = np.where(flat, 1 - w, np.sin((1 - w) * th) / s), np.where(flat, w, np.sin(w * th) / s)
+    return ka[..., None] * qa + np.where(d < 0, -kb, kb)[..., None] * qb
+
+
+def slerp(a, b, w):
+    """Blends rotation matrices a to b by w (0 to 1 per frame). Further sizes may stand before the frames."""
+    return from_quat(between(*np.broadcast_arrays(to_quat(a), to_quat(b)), np.asarray(w, float).reshape(-1)))
+
+
+class Turns(dict):
+    """The turns of a pose by bone name. A bone that gets a new turn takes the remembered places of everything that hangs from it along."""
+
+    def __init__(self, pose, turns=()):
+        super().__init__(turns)
+        self.pose = pose
+
+    def __setitem__(self, name, m):
+        super().__setitem__(name, m)
+        known = self.pose.known
+        if known:
+            for n in self.pose.rig.below[name]:
+                known.pop(n, None)
+
+    def update(self, other):
+        for n, m in other.items():
+            self[n] = m
+
+
+class Pose(mv.Pose):
+    """movement.py's pose, which remembers where its bones are in the world until one of them turns."""
+
+    def __init__(self, rig, F):
+        self.known = {}
+        super().__init__(rig, F)
+
+    @property
+    def Q(self):
+        return self._Q
+
+    @Q.setter
+    def Q(self, turns):
+        self.known.clear()
+        self._Q = Turns(self, turns)
+
+    def place(self, name):
+        """World turn of a bone, and its place against the hips."""
+        if name in self.known:
+            return self.known[name]
+        r, k = self.rig, self.rig.at[name]
+        pk = r.parent[k]
+        if name == "hips" or pk < 0:
+            out = self.q(name), None if name == "hips" else r.P[k]
+        else:
+            D, p = self.place(r.names[pk])
+            step = D @ (r.P[k] - r.P[pk])
+            out = D @ self.q(name), step if p is None else p + step
+        self.known[name] = out
+        return out
+
+    def world(self, name):
+        D, p = self.place(name)
+        if p is None:
+            return D, self.root
+        return D, p + self.root if name in self.rig.hung else np.broadcast_to(p, (self.F, 3))
+
+    def above(self, name):
+        pk = self.rig.parent[self.rig.at[name]]
+        return self.place(self.rig.names[pk])[0] if pk >= 0 else np.broadcast_to(np.eye(3), (self.F, 3, 3))
+
+    def turn(self, name, q):
+        if name in self.rig.at:
+            self.Q[name] = np.broadcast_to(q, (self.F, 3, 3))
+
+    def all(self):
+        names = self.rig.names
+        D, p = np.empty((self.F, len(names), 3, 3)), np.empty((self.F, len(names), 3))
+        for k, n in enumerate(names):
+            D[:, k], p[:, k] = self.world(n)
+        return D, p
+
+    def skin(self, idx, axes=slice(None)):
+        """Places of skinned points: frames x points x 3, or x the chosen axes."""
+        joints, M = self.rig.plan(np.asarray(idx))
+        names = self.rig.names
+        A = np.empty((self.F, 3, len(joints), 4), M.dtype)
+        for i, k in enumerate(joints):
+            A[:, :, i, :3], A[:, :, i, 3] = self.world(names[k])
+        A = A[:, axes]
+        return np.moveaxis((A.reshape(-1, 4 * len(joints)) @ M).reshape(self.F, -1, M.shape[1]), 1, 2)
+
+    def heights(self, idx):
+        return self.skin(idx, slice(2, 3))[..., 0]
+
+    def reach(self, t, wrist, point, palm, elbow, sleeve=.6):
+        """Arm that puts the wrist at a place, fingers along `point`, palm facing `palm`, elbow toward `elbow`."""
+        r = self.rig
+        d, back = r.dir[t], np.array([0, 1., 0])
+        h, t0, s0, t1, s1 = self.two_bone(f"upper_arm_{t}", f"forearm_{t}", f"hand_{t}", wrist, unit(elbow), 148)
+        h0 = cross(back, d)
+        fore = frame(s1, h) @ T(frame(s0, h0))
+        hand = frame(np.broadcast_to(point, s1.shape), np.broadcast_to(palm, s1.shape)) @ T(frame(r.along[t], r.palm[t]))
+        q = to_quat(T(fore) @ hand)                                           # share the wrist's roll with the sleeve
+        q = np.where(q[:, :1] < 0, -q, q)
+        roll = np.degrees(2 * np.arctan2(q[:, 1:] @ d, q[:, 0]))
+        roll = (roll + 180) % 360 - 180
+        self.aim(f"upper_arm_{t}", frame(t1, h) @ T(frame(t0, h0)))
+        self.aim(f"forearm_{t}", fore @ rot(d, roll * sleeve))
+        self.aim(f"hand_{t}", hand)
+
+    def curl(self, t, deg, s):
+        """movement.py's curl: every finger bone turns by its share of `deg`."""
+        deg = np.asarray(deg, float)
+        if self.F > 1 and (deg == deg.flat[0]).all():                         # a hand that holds still is worked out for one frame
+            one = Pose(self.rig, 1)
+            mv.Pose.curl(one, t, float(deg.flat[0]), s)
+            for n, m in one.Q.items():
+                self.turn(n, m)
+        else:
+            super().curl(t, deg, s)
+
+    def mix(self, other, w, names):
+        """Blends named bones toward another pose, w from 0 to 1 a frame."""
+        names = [n for n in names if n in self.rig.at]
+        blend(self, names, np.stack([self.q(n) for n in names]), np.stack([np.broadcast_to(other.q(n), (self.F, 3, 3)) for n in names]), np.broadcast_to(w, (self.F,)))
+
+    def copy(self):
+        o = Pose(self.rig, self.F)
+        o.Q, o.root, o.pitch = self.Q, self.root.copy(), getattr(self, "pitch", 0)
+        o.known = dict(self.known)
+        return o
+
+
+def blend(p, names, a, b, w):
+    """Gives the named bones turns between a and b: bones x frames x 3 x 3."""
+    for n, m in zip(names, slerp(a, b, w)):
+        p.Q[n] = m
+
+
+class Rig(mv.Rig):
+    """movement.py's rig, which remembers how much every bone holds of every vertex."""
+
+    def __init__(self, glb, s):
+        self.held_by, self.plans, self.settled = {}, {}, True
+        super().__init__(glb, s)
+        self.below = {n: [] for n in self.names}
+        self.hung = set()                                                     # bones that go where the hips go
+        for k, n in enumerate(self.names):
+            up = k
+            while up >= 0:
+                self.below[self.names[up]].append(n)
+                if self.names[up] == "hips":
+                    self.hung.add(n)
+                up = self.parent[up]
+
+    def weight(self, *names):
+        names = [n for n in names if n in self.at]
+        if not self.settled:
+            return super().weight(*names)
+        out = np.zeros(len(self.V)) if names else 0
+        for n in names:
+            if n not in self.held_by:
+                i, c = np.nonzero(self.J == self.at[n])
+                self.held_by[n] = np.bincount(i, self.W[i, c], len(self.V))
+            out += self.held_by[n]
+        return out
+
+    def fix_weights(self, sole, hem):
+        self.settled = False                                                  # weights are on the move
+        super().fix_weights(sole, hem)
+        self.settled = True
+        self.held_by.clear(), self.plans.clear()
+
+    def plan(self, idx):
+        """The bones that hold some points, and a matrix that turns 3 x 4 frames of those bones into the places of the points. Small sets are kept to full precision."""
+        key = idx.tobytes()
+        if key not in self.plans:
+            J, W = self.J[idx], self.W[idx]
+            joints, at = np.unique(np.where(W > 0, J, J[np.arange(len(J)), W.argmax(1)][:, None]), return_inverse=True)
+            at = at.reshape(J.shape)
+            M = np.zeros((len(joints), 4, len(idx)))
+            n = np.arange(len(idx))
+            for c in range(4):
+                for a in range(3):
+                    np.add.at(M, (at[:, c], a, n), W[:, c] * (self.V[idx, a] - self.P[joints[at[:, c]], a]))
+                np.add.at(M, (at[:, c], 3, n), W[:, c])
+            self.plans[key] = joints, M.reshape(-1, len(idx)).astype(float if len(idx) < 400 else np.float32)
+        return self.plans[key]
+
+    def inside(self, pose, idx, least=-9.0):
+        """How deep the deepest of some points sits inside the torso: frames x 1, meters, negative outside. Nothing shallower than `least` is looked at."""
+        q = pose.skin(idx).transpose(2, 0, 1)
+        kind = q.dtype.type
+        best = np.full(pose.F, least)
+        cuts = [("hips", -9, self.p("spine" if "spine" in self.at else "chest")[2])]
+        if "spine" in self.at:
+            cuts.append(("spine", self.p("spine")[2], self.p("chest")[2]))
+        cuts.append(("chest", self.p("chest")[2], 9))
+        tz, tall = self.tz, self.tz[1] - self.tz[0]
+        most, widest = self.prof.max(1).astype(q.dtype), float(self.prof.max() + np.abs(self.cy - self.cy.mean()).max())
+        for b, lo, hi in cuts:
+            D, p = pose.world(b)
+            D, p, o = D.astype(q.dtype), p.astype(q.dtype), self.p(b)
+            lo, hi = max(lo, tz[0]) - o[2], min(hi, tz[-1]) - o[2]
+            side = np.array([-o[0], self.cy.mean() - o[1], (lo + hi) / 2])    # the middle of this part of the torso, and a ball around it
+            mid = p + act(D, side).astype(q.dtype)
+            round_ = kind((math.hypot((hi - lo) / 2, widest - min(least, 0)) + 1e-4) ** 2) if least > -1 else kind(1e9)
+            for at in range(0, pose.F, 64):                                   # a stretch that stays in the processor's own memory
+                cut = slice(at, at + 64)
+                x, y, z = q[:, cut]
+                m = mid[cut, :, None]
+                near = np.flatnonzero((x - m[:, 0]) ** 2 + (y - m[:, 1]) ** 2 + (z - m[:, 2]) ** 2 < round_) if least > -1 else np.arange(x.size)
+                if not len(near):
+                    continue
+                f = near // x.shape[1]
+                x, y, z = (v.ravel()[near] - w[f] for v, w in zip((x, y, z), p[cut].T))
+                d = D[cut].transpose(1, 2, 0)
+                up = x * d[0, 2][f] + y * d[1, 2][f] + z * d[2, 2][f]
+                ok = np.flatnonzero((up >= lo) & (up < hi))
+                if not len(ok):
+                    continue
+                f, x, y, z, up = f[ok], x[ok], y[ok], z[ok], up[ok]
+                i = np.clip(np.round((up + (o[2] - tz[0])) / tall).astype(int), 0, len(tz) - 1)
+                vx = x * d[0, 0][f] + y * d[1, 0][f] + z * d[2, 0][f] + o[0]
+                vy = x * d[0, 1][f] + y * d[1, 1][f] + z * d[2, 1][f] + o[1] - self.cy[i]
+                far = np.sqrt(vx * vx + vy * vy)
+                hope, top = most[i] - far, best[cut]                          # no point is deeper than the widest part of its slice allows
+                some = np.flatnonzero(hope[::7] > top[f[::7]]) * 7
+                np.maximum.at(top, f[some], self._depth_at(vx[some], vy[some], i[some], far[some]))
+                go = np.flatnonzero(hope > top[f])
+                np.maximum.at(top, f[go], self._depth_at(vx[go], vy[go], i[go], far[go]))
+        return best[:, None]
+
+    def _depth_at(self, x, y, i, far):
+        k = (np.degrees(np.arctan2(y, x)) + 180) / 10 - .5
+        k0 = np.floor(k).astype(int)
+        u = k - k0
+        return self.prof[i, k0 % 36] * (1 - u) + self.prof[i, (k0 + 1) % 36] * u - far
+
+
+mv.Pose, mv.Rig = Pose, Rig                                                   # movement.py's own clips use these too
+mv.rot, mv.rx, mv.ry, mv.rz, mv.act, mv.unit, mv.frame, mv.to_quat, mv.from_quat, mv.slerp, mv.euler = rot, rx, ry, rz, act, unit, frame, to_quat, from_quat, slerp, euler
+
+
+def kept(make):
+    """A clip that others start from is made once for each set of settings."""
+    @functools.wraps(make)
+    def get(self, *args):
+        key = make.__name__, args, self.more, self.arm_out, self.seat, self.sit_back, repr(self.s), repr(self.c)
+        if key not in self.made:
+            p, note = make(self, *args)
+            self.made[key] = p.copy(), note
+        p, note = self.made[key]
+        return p.copy(), dict(note) if isinstance(note, dict) else np.array(note)
+    return get
+
+
 def lean(D):
     """Degrees an upright part tips forward."""
     z = D[..., :, 2]
@@ -165,7 +519,7 @@ def soft(v, width, loop):
         v = np.concatenate([v[-width - 1:-1], v, v[1:width + 1]])
     else:
         v = np.concatenate([np.repeat(v[:1], width, 0), v, np.repeat(v[-1:], width, 0)])
-    return np.apply_along_axis(lambda c: np.convolve(c, k, "valid"), 0, v)
+    return np.lib.stride_tricks.sliding_window_view(v, len(k), 0) @ k
 
 
 def runs(mask):
@@ -175,35 +529,91 @@ def runs(mask):
 
 
 # ================================================================ the library
+def spot(t, now):
+    """Where moments lie among keys: the key before, the key after, and how far between them."""
+    i = np.clip(np.searchsorted(t, now, side="right") - 1, 0, max(len(t) - 2, 0))
+    j = np.minimum(i + 1, len(t) - 1)
+    return i, j, np.clip((now - t[i]) / np.maximum(t[j] - t[i], 1e-9), 0, 1)
+
+
 class Library:
+    """The clips, read from the .glb once and kept beside it in a form that loads at once."""
+    FORM = 1                                                                  # raise it when what is kept changes
+
     def __init__(self, path=LIBRARY):
         if not os.path.exists(path):
             raise SystemExit(f"retarget: {path} is missing. It is the free Universal Animation Library by Quaternius (CC0)")
-        g = self.g = Glb(path)
+        side, was = os.path.splitext(path)[0] + ".cache.npz", os.stat(path)
+        stamp = np.array([self.FORM, was.st_size, was.st_mtime_ns])
+        data = None
+        try:
+            with np.load(side) as f:
+                if (f["stamp"] == stamp).all():
+                    data = {k: f[k] for k in f.files}
+        except (OSError, KeyError, ValueError, EOFError, zipfile.BadZipFile):
+            pass
+        if data is None:
+            data = self.read(path)
+            part = f"{side}.{os.getpid()}.npz"                                # several people may be made at once
+            try:
+                np.savez(part, stamp=stamp, **data)
+                os.replace(part, side)
+            except OSError:
+                if os.path.exists(part):
+                    os.remove(part)
+        self.data, self.bones, self.played = data, [str(n) for n in data["bones"]], {}
+        self.R, self.P = dict(zip(self.bones, data["R"])), dict(zip(self.bones, data["P"]))
+        self.shoe = {t: (data[f"shoe_{t}"], data[f"ball_{t}"]) for t in "LR"}
+        self.hip_h = self.P["thigh_l"][2]
+        idle = self.play("Idle_Loop")
+        self.idle = {b: idle.D[b][0] for b in idle.D}
+        self.idle_hips = (idle.P["thigh_l"][0] + idle.P["thigh_r"][0]) / 2
+
+    @staticmethod
+    def read(path):
+        g = Glb(path)
         nodes = g.j["nodes"]
-        self.at = {n.get("name", str(i)): i for i, n in enumerate(nodes)}
-        self.up = {c: i for i, n in enumerate(nodes) for c in n.get("children", [])}
+        up = {c: i for i, n in enumerate(nodes) for c in n.get("children", [])}
         skin = g.j["skins"][0]
+        joint = [nodes[i]["name"] for i in skin["joints"]]
         world = np.linalg.inv(g.floats(skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1))
-        self.R = {nodes[i]["name"]: C @ (w[:3, :3] / np.linalg.norm(w[:3, :3], axis=0)) for i, w in zip(skin["joints"], world)}
-        self.P = {nodes[i]["name"]: C @ w[:3, 3] for i, w in zip(skin["joints"], world)}
+        out = dict(bones=np.array(joint), R=np.array([C @ (w[:3, :3] / np.linalg.norm(w[:3, :3], axis=0)) for w in world]), P=np.array([C @ w[:3, 3] for w in world]))
         mesh = next(n for n in nodes if "mesh" in n and "skin" in n)
         V, J, W = [], [], []
         for prim in g.j["meshes"][mesh["mesh"]]["primitives"]:
             a = prim["attributes"]
             V.append(g.floats(a["POSITION"]) @ C.T), J.append(g.array(a["JOINTS_0"]).astype(int)), W.append(g.floats(a["WEIGHTS_0"]))
         V, J, W = map(np.concatenate, (V, J, W))
-        joint = [nodes[i]["name"] for i in skin["joints"]]
-        self.shoe = {}
         for t in "LR":
             f, b = (np.where(J == joint.index(f"{n}_{t.lower()}"), W, 0).sum(1) for n in ("foot", "ball"))
             low = (f + b > .95) & (V[:, 2] < .05)
-            self.shoe[t] = V[low], b[low]
-        self.names = {a["name"]: a for a in g.j["animations"]}
-        self.hip_h = self.P["thigh_l"][2]
-        idle = self.play("Idle_Loop")
-        self.idle = {b: idle.D[b][0] for b in idle.D}
-        self.idle_hips = (idle.P["thigh_l"][0] + idle.P["thigh_r"][0]) / 2
+            out[f"shoe_{t}"], out[f"ball_{t}"] = V[low], b[low]
+        need = set()                                                          # the joints and whatever they hang from, parents first
+        for i in skin["joints"]:
+            while i is not None and i not in need:
+                need.add(i)
+                i = up.get(i)
+
+        def depth(i):
+            return 1 + depth(up[i]) if i in up else 0
+        order = sorted(need, key=lambda i: (depth(i), i))
+        out["up"] = np.array([order.index(up[i]) if i in up else -1 for i in order])
+        out["joint"] = np.array([order.index(i) for i in skin["joints"]])
+        for a in g.j["animations"]:
+            ch = {}
+            for c in a["channels"]:
+                sm = a["samplers"][c["sampler"]]
+                ch[c["target"]["node"], c["target"]["path"]] = g.floats(sm["input"])[:, 0], g.floats(sm["output"])
+            keys = np.unique(np.concatenate([t for t, _ in ch.values()]))     # every bone on the same keys; a turn halfway between two keys stays on its way
+            Q, X = np.empty((len(keys), len(order), 4)), np.empty((len(keys), len(order), 3))
+            for k, i in enumerate(order):
+                t, v = ch.get((i, "rotation"), (np.zeros(1), np.array([nodes[i].get("rotation", [0, 0, 0, 1.])])))
+                j, l, w = spot(t, keys)
+                Q[:, k] = unit(between(unit(v[j][:, [3, 0, 1, 2]]), unit(v[l][:, [3, 0, 1, 2]]), w))
+                t, v = ch.get((i, "translation"), (np.zeros(1), np.array([nodes[i].get("translation", [0, 0, 0.])])))
+                X[:, k] = np.stack([np.interp(keys, t, v[:, c]) for c in range(3)], -1)
+            out[f"{a['name']}/t"], out[f"{a['name']}/q"], out[f"{a['name']}/x"] = keys, Q, X
+        return out
 
     def bone(self, ours):
         """Our bone name, in the library's words."""
@@ -217,41 +627,26 @@ class Library:
 
     def play(self, name, start=0.0, end=None, tempo=1.0, back=False):
         """A clip at 30 frames a second. D: turn of each bone away from the T-pose, P: where it is."""
-        g, ch = self.g, {}
-        for c in self.names[name]["channels"]:
-            sm = self.names[name]["samplers"][c["sampler"]]
-            ch[c["target"]["node"], c["target"]["path"]] = g.floats(sm["input"])[:, 0], g.floats(sm["output"])
-        full = max(t[-1] for t, _ in ch.values())
-        end = full if end is None else end
+        asked = name, start, end, tempo, back
+        if asked not in self.played:
+            self.played[asked] = self.sample(*asked)
+        return self.played[asked].copy()                                      # clips get bent to fit
+
+    def sample(self, name, start, end, tempo, back):
+        t, q, x = (self.data[f"{name}/{k}"] for k in "tqx")
+        end = t[-1] if end is None else end
         F = max(2, round((end - start) / tempo * FPS) + 1)
         now = np.linspace(start, end, F)[::-1 if back else 1]
-        out, done = Clip(), {}
+        out = Clip()
         out.F, out.seconds = F, (F - 1) / FPS
-
-        def world(i):
-            if i in done:
-                return done[i]
-            n = g.j["nodes"][i]
-            q, p = np.array(n.get("rotation", [0, 0, 0, 1.])), np.array(n.get("translation", [0, 0, 0.]))
-            m, p = np.tile(mv.from_quat(q[[3, 0, 1, 2]]), (F, 1, 1)), np.tile(p, (F, 1))
-            if (i, "rotation") in ch:
-                t, v = ch[i, "rotation"]
-                k = np.clip(np.searchsorted(t, now, side="right") - 1, 0, max(len(t) - 2, 0))
-                j = np.minimum(k + 1, len(t) - 1)
-                w = np.clip((now - t[k]) / np.maximum(t[j] - t[k], 1e-9), 0, 1)
-                m = slerp(mv.from_quat(v[k][:, [3, 0, 1, 2]]), mv.from_quat(v[j][:, [3, 0, 1, 2]]), w)
-            if (i, "translation") in ch:
-                t, v = ch[i, "translation"]
-                p = np.stack([np.interp(now, t, v[:, c]) for c in range(3)], -1)
-            if i in self.up:
-                M, o = world(self.up[i])
-                m, p = M @ m, o + act(M, p)
-            done[i] = m, p
-            return done[i]
-
-        for b in self.R:
-            m, p = world(self.at[b])
-            out.D[b], out.P[b] = C @ m @ self.R[b].T, p @ C.T
+        i, j, w = spot(t, now)
+        M, X = from_quat(between(q[i], q[j], w[:, None])), x[i] + (x[j] - x[i]) * w[:, None, None]
+        for k, up in enumerate(self.data["up"]):
+            if up >= 0:
+                X[:, k] = X[:, up] + act(M[:, up], X[:, k])
+                M[:, k] = M[:, up] @ M[:, k]
+        for b, k in zip(self.bones, self.data["joint"]):
+            out.D[b], out.P[b] = C @ M[:, k] @ self.R[b].T, X[:, k] @ C.T
         out.ground = (out.P["root"] - out.P["root"][:1]) * (1, 1, 0)           # how far the library moved the whole person
         return out
 
@@ -259,6 +654,12 @@ class Library:
 class Clip:
     def __init__(self):
         self.D, self.P = {}, {}
+
+    def copy(self):
+        o = Clip()
+        o.F, o.seconds, o.ground = self.F, self.seconds, self.ground.copy()
+        o.D, o.P = ({b: m.copy() for b, m in d.items()} for d in (self.D, self.P))
+        return o
 
     def mirrored(self):
         """The same clip with left and right changed over."""
@@ -275,7 +676,7 @@ class Body(mv.Mover):
     """movement.py's clips on straighter legs and with feet that stand as a person's do, plus everything taken from the library."""
 
     def __init__(self, rig, s, culture, lib, species="human"):
-        self.held = held(species)
+        self.held, self.made, self.sit_back, self.lap_legs = held(species), {}, 0, (None, None)
         self.c, self.lib, self.seated_y = culture, lib, 0
         self.r = rig
         self.more = 0
@@ -317,12 +718,12 @@ class Body(mv.Mover):
             P = lambda b: lib.P[b]
             us, fs = P(f"lowerarm_{k}") - P(f"upperarm_{k}"), P(f"hand_{k}") - P(f"lowerarm_{k}")
             ut, ft = r.p(f"forearm_{t}") - r.p(f"upper_arm_{t}"), r.p(f"hand_{t}") - r.p(f"forearm_{t}")
-            hs, ht = np.array([0, 0, -s]), unit(np.cross(ut, ft)) if unit(ut) @ unit(ft) < .995 else unit(np.cross(unit(ut), [0, -1., 0]))
+            hs, ht = np.array([0, 0, -s]), unit(cross(ut, ft)) if unit(ut) @ unit(ft) < .995 else unit(cross(unit(ut), [0, -1., 0]))
             self.hinge_s[t], self.fore = hs, {**getattr(self, "fore", {}), t: (fs, ft, ht)}
             self.A[f"upper_arm_{t}"] = frame(us, hs) @ T(frame(ut, ht))
             a_s, a_t = P(f"middle_01_{k}") - P(f"hand_{k}"), r.along[t]
             side_s = P(f"index_01_{k}") - P(f"pinky_01_{k}")
-            palm_s = s * unit(np.cross(unit(a_s), side_s))
+            palm_s = s * unit(cross(unit(a_s), side_s))
             self.A[f"hand_{t}"] = frame(a_s, palm_s) @ T(frame(a_t, r.palm[t]))
             for f in ("index", "middle", "ring", "little", "thumb"):
                 for n in (1, 2, 3):
@@ -332,7 +733,7 @@ class Body(mv.Mover):
                     b = lib.bone(ours)
                     ds = P(b.replace(f"0{n}", f"0{n + 1}") + "" if n < 3 else b.replace("03_", "04_leaf_")) - P(b)
                     dt = r.p(f"{f}_0{n + 1}_{t}") - r.p(ours) if n < 3 else r.p(ours) - r.p(f"{f}_02_{t}")
-                    self.A[ours] = (frame(ds, unit(a_s)) @ T(frame(dt, a_t))) if f == "thumb" else frame(ds, np.cross(unit(a_s), palm_s)) @ T(frame(dt, np.cross(a_t, r.palm[t])))
+                    self.A[ours] = (frame(ds, unit(a_s)) @ T(frame(dt, a_t))) if f == "thumb" else frame(ds, cross(unit(a_s), palm_s)) @ T(frame(dt, cross(a_t, r.palm[t])))
 
     def sole_points(self):
         """Underside of each shoe, and how much of it bends with the toes."""
@@ -350,11 +751,11 @@ class Body(mv.Mover):
         r = self.r
         V, w, _ = self.under_shoe[t]
         a = r.p(f"foot_{t}")
-        whole = np.einsum("fij,vj->fvi", D, V - a)
+        whole = (V - a) @ T(D)
         if f"toes_{t}" not in r.at:
             return whole
         b = r.p(f"toes_{t}")
-        return whole * (1 - w)[None, :, None] + (act(D, b - a)[:, None] + np.einsum("fij,vj->fvi", Dt, V - b)) * w[None, :, None]
+        return whole * (1 - w)[None, :, None] + (act(D, b - a)[:, None] + (V - b) @ T(Dt)) * w[None, :, None]
 
     # ---- upper body from the library
     def borrow(self, src, straight=1.0, square=False, arms="world", hands=None, chest=0.0, head=0.0, swing=1.0, arms_of=None, calm=1.0, draw_in=0.0):
@@ -409,7 +810,7 @@ class Body(mv.Mover):
     def around(m, amount):
         q = to_quat(m[:-1] if len(m) > 2 else m)
         q = np.where(q @ q[0][:, None] < 0, -q, q)
-        mid = mv.from_quat(unit(q.mean(0)))
+        mid = from_quat(unit(q.mean(0)))
         return np.broadcast_to(mid, m.shape) @ scaled(mid.T @ m, amount)
 
     def sleeve(self, p, t, along, hinge, hand, share=.6):
@@ -429,7 +830,7 @@ class Body(mv.Mover):
         """A leg that reaches the ankle with its knee bending about `hinge`."""
         r = self.r
         line = unit(ankle - p.world(f"thigh_{t}")[1])
-        h, t0, s0, t1, s1 = p.two_bone(f"thigh_{t}", f"shin_{t}", f"foot_{t}", ankle, np.cross(line, np.broadcast_to(hinge, line.shape)), 152)
+        h, t0, s0, t1, s1 = p.two_bone(f"thigh_{t}", f"shin_{t}", f"foot_{t}", ankle, cross(line, np.broadcast_to(hinge, line.shape)), 152)
         X = np.array([1., 0, 0])
         p.aim(f"thigh_{t}", frame(t1, h) @ T(frame(t0, X)))
         p.aim(f"shin_{t}", frame(s1, h) @ T(frame(s0, X)))
@@ -444,7 +845,7 @@ class Body(mv.Mover):
         fwd = act(D, unit(toe0 * (1, 1, 0)))
         V, w = lib.shoe[t]
         Dt = src.D[f"ball_{k}"]
-        V_ = lambda D_, b: src.P[b][:, None] + np.einsum("fij,vj->fvi", D_, V - lib.P[b])
+        V_ = lambda D_, b: src.P[b][:, None] + (V - lib.P[b]) @ T(D_)
         shoe = V_(D, f"foot_{k}") * (1 - w)[None, :, None] + V_(Dt, f"ball_{k}") * w[None, :, None]
         low = shoe[..., 2].min(1)
         pace = np.linalg.norm(np.gradient(shoe, axis=0)[..., :2], axis=-1).min(1) * FPS      # the stillest point of the shoe, against the floor
@@ -647,11 +1048,11 @@ class Body(mv.Mover):
         if other.F == 1:
             there = {b: np.repeat(m, p.F, 0) for b, m in there.items()}
         names = [n for n in self.r.names if n not in BACK and not n.startswith(("thigh", "shin", "foot", "toes"))]
-        for n in names:
-            p.Q[n] = slerp(p.q(n), np.broadcast_to(other.q(n), (p.F, 3, 3)), w)
-        p.Q["hips"] = slerp(here["hips"], there["hips"], w)
+        p.mix(other, w, names)
+        D = dict(zip(BACK, slerp(np.stack([here[b] for b in BACK]), np.stack([there[b] for b in BACK]), w)))
+        p.Q["hips"] = D["hips"]
         for b in BACK[1:]:
-            p.aim(b, slerp(here[b], there[b], w))
+            p.aim(b, D[b])
         p.root = p.root + (other.root - p.root) * w[:, None]
 
     def settle(self, p):
@@ -705,6 +1106,26 @@ class Body(mv.Mover):
         return p2, {}
 
     # ---- sitting: the hips come to rest over the origin
+    def sunk(self, p, t):
+        """How far the hand of a seated pose reaches below the top of the legs under it, meters."""
+        r, wide = self.r, .012 * self.r.size
+        hand = np.where(r.weight(*[n for n in r.names if n.endswith(f"_{t}") and n.startswith(("hand", *DIGITS))]) > .7)[0]
+        legs = np.where(r.weight("thigh_L", "thigh_R", "shin_L", "shin_R") > .5)[0]
+        stand = b"".join(m.tobytes() for b in ("thigh", "shin", "foot") for k in "LR" for m in p.world(f"{b}_{k}")) + p.root.tobytes() + p.q("hips").tobytes()
+        if self.lap_legs[0] != stand:                                         # the hands feel their way over legs that keep still
+            self.lap_legs = stand, p.skin(legs)[0]
+        h, g = p.skin(hand)[0], self.lap_legs[1]
+        g = g[((g[:, :2] > h[:, :2].min(0) - wide) & (g[:, :2] < h[:, :2].max(0) + wide)).all(1)]
+        g = g[np.argsort(g[:, 0])]
+        lo, hi = np.searchsorted(g[:, 0], h[:, 0] - wide), np.searchsorted(g[:, 0], h[:, 0] + wide, side="right")
+        n = hi - lo                                                           # for each point of the hand, the leg's points in a narrow strip under it
+        i = np.repeat(np.arange(len(h)), n)
+        j = np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n) + np.repeat(lo, n)
+        near = (h[i, 0] - g[j, 0]) ** 2 + (h[i, 1] - g[j, 1]) ** 2 < wide ** 2
+        top = np.full(len(h), -9.0)
+        np.maximum.at(top, i[near], g[j[near], 2])
+        return float(np.percentile(top - h[:, 2], 99))
+
     def seated_pose(self):
         p, b = super().sit_down(np.array([0., .999, 1.]), False)
         q = Pose(self.r, 1)
@@ -799,7 +1220,7 @@ class Body(mv.Mover):
         if keep is None:
             hem = r.hem()
             keep = np.where(~hem)[0][::7]
-        under = np.maximum(floor - p.skin(keep)[..., 2].min(1), 0)
+        under = np.maximum(floor - p.heights(keep).min(1), 0)
         ring = [np.r_[under[k:], np.repeat(under[-1], k)] for k in range(width + 1)] + [np.r_[np.repeat(under[0], k), under[:len(under) - k]] for k in range(1, width + 1)]
         up = np.maximum(soft(np.max(ring, 0), width, loop), under)
         p.root[:, 2] += up
@@ -854,9 +1275,9 @@ class Body(mv.Mover):
             for _ in range(4):
                 far = np.sqrt(np.maximum((.965 * r.arm) ** 2 - (sh[:, 2] - z) ** 2, .01))
                 wrist = np.c_[(sh + way * far[:, None])[:, :2], np.full(F, z)]
-                self.reach(q, t, wrist, way, vec(0, 0, -1) if t == "L" else vec(.25 * sd, 0, 1), np.cross(way, [0, 0, sd]) * 1.0 + vec(0, 0, .15))
+                self.reach(q, t, wrist, way, vec(0, 0, -1) if t == "L" else vec(.25 * sd, 0, 1), cross(way, [0, 0, sd]) * 1.0 + vec(0, 0, .15))
                 q.curl(t, 24, self.s)
-                z -= q.skin(arm)[-1, :, 2].min() - .002
+                z -= q.heights(arm)[-1].min() - .002
             p.mix(q, smooth(u, 1.25, 1.75), ARM(t, r.names))
         self.rest_on_floor(p)
         return p, dict(lands_at_s=round(float(u[np.argmax(mid[:, 2] < .25)]), 2), ends="lying on the back, head toward +Y in Blender (-Z in glTF), legs loose")
@@ -926,7 +1347,7 @@ class Body(mv.Mover):
         for _ in range(4):
             self.reach(q, "R", np.repeat(wrist[None], F, 0), vec(.10, -.42, -1), vec(.75, .25, -.25), vec(-.8, .5, .3))
             q.curl("R", grip, self.s)
-            wrist[2] += spot[2] - q.skin(tips)[int(b), :, 2].min()
+            wrist[2] += spot[2] - q.heights(tips)[int(b)].min()
         p.mix(q, w, ARM("R", r.names))
         D = p.world("head")[0]
         gaze = smooth(t_, 6, down.F - 10) * (1 - smooth(t_, down.F + hold + 2, F - 14))
@@ -961,15 +1382,15 @@ class Body(mv.Mover):
         heel = dict(L=.08 * r.size, R=.08 * r.size)
         for _ in range(4):
             legs()
-            v = p.skin(body)[..., 2]
+            v = p.heights(body)
             p.root[:, 2] -= v[0].min() + .015 * r.size           # the mattress gives a little
             for t in "LR":
                 shoe = np.where(r.weight(f"foot_{t}", f"toes_{t}", f"shin_{t}") > .9)[0][::3]
-                heel[t] -= p.skin(shoe)[0, :, 2].min() + .004 * r.size
+                heel[t] -= p.heights(shoe)[0].min() + .004 * r.size
         legs()
         skull = np.where(r.weight("head") > .6)[0][::5]
         for _ in range(40):                                                   # the head comes to rest in the pillow, whatever hangs from it
-            deep = np.percentile(p.skin(skull)[0, :, 2], 2) - .075
+            deep = np.percentile(p.heights(skull)[0], 2) - .075
             if abs(deep) < .003:
                 break
             turn = float(np.clip(deep * 120, -2, 2))
@@ -978,20 +1399,20 @@ class Body(mv.Mover):
         sh = {t: p.world(f"upper_arm_{t}")[1] for t in "LR"}
         rise = .010 * r.size * breath * e
         belly = np.where((r.weight("spine", "hips", "chest") > .9) & (np.abs(r.V[:, 2] - r.p("spine")[2] - .03 * r.size) < .05 * r.size) & (r.V[:, 1] < r.p("spine")[1]))[0]
-        top = p.skin(belly)[..., 2].max(1)
+        top = p.heights(belly).max(1)
         y = p.world("spine")[1][:, 1]
         palm = np.where(r.weight("hand_R", "middle_01_R", "middle_02_R") > .7)[0][::3]
         lift = .05 * r.size
         for _ in range(5):
             self.reach(p, "R", vec(-.125 * r.size, y + .01 * r.size, top + lift), vec(1, -.25, -.12), vec(.1, 0, -1), vec(-1, -.15, -.25))
             p.curl("R", 16, s)
-            lift += float((top + .002 - p.skin(palm)[..., 2].min(1)).mean())
+            lift += float((top + .002 - p.heights(palm).min(1)).mean())
         flat = np.where(r.weight(*[n for n in r.names if n.endswith("_L") and n.startswith(("forearm", "hand", *DIGITS))]) > .8)[0][::3]
         z = .05 * r.size
         for _ in range(4):
             self.reach(p, "L", vec(sh["L"][:, 0] + .17 * r.size, sh["L"][:, 1] - .90 * r.arm, z), vec(.10, -1, -.06), vec(-.20, 0, -1), vec(1, .1, .05))
             p.curl("L", 9, s)
-            z = z - p.skin(flat)[..., 2].min() + .006
+            z = z - p.heights(flat).min() + .006
         return p, dict(place="put the person on the Bed_ marker: the origin is on the mattress, the head toward +Y in Blender (-Z in glTF)", length_m=round(float(r.height), 2))
 
     # ---- without weight
@@ -1028,8 +1449,7 @@ class Body(mv.Mover):
 
     def whole(self, p, q, w):
         """Blends every joint, legs too, from p to q."""
-        for n in self.r.names:
-            p.Q[n] = slerp(p.q(n), np.broadcast_to(q.q(n), (p.F, 3, 3)), w)
+        p.mix(q, w, self.r.names)
         p.root = p.root + (q.root - p.root) * np.reshape(w, (-1, 1))
 
     def leap(self, src, straight=.7):
@@ -1069,12 +1489,10 @@ class Body(mv.Mover):
             self.free_leg(free, s_, curve([(0, 0), (leave, 2), (.9, 2 if s_ == "L" else 8), (2, 31 if s_ == "L" else 24)], t), curve([(0, 0), (leave, 6), (.9, 10 if s_ == "L" else 20), (2, 58 if s_ == "L" else 46)], t),
                           curve([(0, 3), (2, 9)], t), curve([(0, 20), (leave, 44), (.9, 46), (2, 24)], t))
         w = smooth(t, leave, leave + .22)
-        for n in self.r.names:
-            if n.startswith(("thigh", "shin", "foot", "toes")):
-                p.Q[n] = slerp(p.q(n), free.q(n), w)
+        p.mix(free, w, [n for n in self.r.names if n.startswith(("thigh", "shin", "foot", "toes"))])
         self.whole(p, self.adrift(1), smooth(t, .95, 2.0))
         shoes = np.concatenate([self.under_shoe[x][2] for x in "LR"])
-        p.root[:, 2] += -p.root[:, 2] * 0 + np.where(t > leave, np.maximum(.004 - p.skin(shoes)[..., 2].min(1), 0), 0)
+        p.root[:, 2] += -p.root[:, 2] * 0 + np.where(t > leave, np.maximum(.004 - p.heights(shoes).min(1), 0), 0)
         return p, dict(leaves_floor_at_s=leave, direction="straight up; turn the person to push off along another way")
 
     def Catch_Grip(self):
@@ -1362,7 +1780,7 @@ class Body(mv.Mover):
             o.root = o.root - vec(0, near, 0)
         q.curl("R", 42, self.s)
         for n in ("index_01_R", "index_02_R", "index_03_R"):
-            q.turn(n, rot(np.cross(r.along["R"], r.palm["R"]), 4))
+            q.turn(n, rot(cross(r.along["R"], r.palm["R"]), 4))
         pad = np.where(r.weight("index_03_R") > .9)[0] if "index_03_R" in r.at else r.tips["R"]
         for _ in range(3):
             self.reach(q, "R", spot + vec(0, .025 * r.size - push + .14 * r.size * (1 - w), -.005), vec(.02, -1, .12), vec(.25, .1, -1), vec(-.6, .3, -1))
@@ -1416,17 +1834,17 @@ class Body(mv.Mover):
         r, self.grip, self.slip = self.r, {}, {}
         for t, s in SIDE.items():
             F = unit(r.along[t])
-            thumb = r.p(f"index_01_{t}") - r.p(f"little_01_{t}") if f"index_01_{t}" in r.at and f"little_01_{t}" in r.at else s * np.cross(r.palm[t], F)
+            thumb = r.p(f"index_01_{t}") - r.p(f"little_01_{t}") if f"index_01_{t}" in r.at and f"little_01_{t}" in r.at else s * cross(r.palm[t], F)
             U = unit(thumb - F * (thumb @ F))
             far = np.linalg.norm(r.p(f"middle_01_{t}") - r.p(f"hand_{t}")) if f"middle_01_{t}" in r.at else .095 * r.size
-            self.grip[t] = F * far * .96 + r.palm[t] * .36 * far, np.stack([np.cross(U, F), U, F], -1)
+            self.grip[t] = F * far * .96 + r.palm[t] * .36 * far, np.stack([cross(U, F), U, F], -1)
 
     def reach(self, p, t, wrist, point, palm, elbow):
         """movement.py's reach, for arms whose rest pose has a bent elbow: rolling the sleeve doesn't carry the hand away."""
         p.reach(t, wrist, point, palm, elbow)
         (fore, at), (hand, now) = p.world(f"forearm_{t}"), p.world(f"hand_{t}")
         u, v = unit(now - at), unit(wrist - at)
-        k = np.cross(u, v)
+        k = cross(u, v)
         K = np.stack([np.stack([0 * k[:, 0], -k[:, 2], k[:, 1]], -1), np.stack([k[:, 2], 0 * k[:, 0], -k[:, 0]], -1), np.stack([-k[:, 1], k[:, 0], 0 * k[:, 0]], -1)], -2)
         p.aim(f"forearm_{t}", (np.eye(3) + K + K @ K / (1 + np.sum(u * v, -1))[:, None, None]) @ fore)
         p.aim(f"hand_{t}", hand)
@@ -1437,24 +1855,29 @@ class Body(mv.Mover):
         at, U = np.broadcast_to(at, (p.F, 3)), np.broadcast_to(unit(np.asarray(U, float)), (p.F, 3))
         elbow = np.broadcast_to(np.asarray(elbow, float), (p.F, 3))
 
-        def put(F):
+        def put(F, p=p, at=at, U=U, elbow=elbow):
             F = unit(F - U * np.sum(F * U, -1, keepdims=True))
-            D = np.stack([np.cross(U, F), U, F], -1) @ M.T
+            D = np.stack([cross(U, F), U, F], -1) @ M.T
             self.reach(p, t, at - act(D, off), act(D, r.along[t]), act(D, r.palm[t]), elbow)
             Dh, w = p.world(f"hand_{t}")
             return w + act(Dh, off), unit(w - p.world(f"forearm_{t}")[1]), act(Dh, r.along[t])
 
         if F is None:
-            side = unit(np.cross(U, np.array([0, 0, 1.]) + 1e-3))
-            front = np.cross(side, U)
+            side = unit(cross(U, np.array([0, 0, 1.]) + 1e-3))
+            front = cross(side, U)
             turn = np.radians(np.arange(0, 360, 15))
             way = lambda a: side * np.cos(a)[:, None] + front * np.sin(a)[:, None]
-            cost = []
-            for a in turn:
-                there, fore, hand = put(way(np.full(p.F, a)))
-                bent = np.degrees(np.arccos(np.clip(np.sum(fore * hand, -1), -1, 1)))
-                cost.append(bent + .03 * np.maximum(bent - 45, 0) ** 2 + 400 * np.linalg.norm(there - at, axis=-1))
-            cost, n = np.array(cost).T, len(turn)
+            n = len(turn)
+            every = Pose(r, p.F * n)                                          # one long clip that tries each way in turn
+            every.root = np.tile(p.root, (n, 1))
+            for b in ("hips", *self.r.below["hips"]):                         # what the arm hangs from stands as it stands
+                if f"upper_arm_{t}" in r.below[b] and b != f"upper_arm_{t}":
+                    D, o = p.place(b)
+                    every.known[b] = np.tile(D, (n, 1, 1)), None if o is None else np.tile(o, (n, 1))
+            a, still = np.repeat(turn, p.F)[:, None], lambda v: np.tile(v, (n, 1))
+            there, fore, hand = put(still(side) * np.cos(a) + still(front) * np.sin(a), every, still(at), still(U), still(elbow))
+            bent = np.degrees(np.arccos(np.clip(np.sum(fore * hand, -1), -1, 1)))
+            cost = (bent + .03 * np.maximum(bent - 45, 0) ** 2 + 400 * np.linalg.norm(there - still(at), axis=-1)).reshape(n, p.F).T
             far = np.abs((np.arange(n)[:, None] - np.arange(n) + n // 2) % n - n // 2)
             total, back = cost[0], []                                         # the cheapest way through all frames that never spins
             for c in cost[1:]:
@@ -1490,7 +1913,7 @@ class Body(mv.Mover):
             self.grasp(p, "R", at, fist[..., 1], fist[..., 2], g["elbow"])
             x, y, f = g["off"]
             f = min(f, .30 * k + .02)
-            off = at + np.cross(U, F) * x + U * y + F * f
+            off = at + cross(U, F) * x + U * y + F * f
             U = fist[..., 1] if g["fore"] else F                              # a handle below, or the barrel itself in the palm
             self.grasp(p, "L", off - tilt[..., 1] * (0 if g["fore"] else .02), U, None, (.55, .1, -1), 74 if g["fore"] else 48)
         else:
@@ -1848,7 +2271,7 @@ class Body(mv.Mover):
             a = act(Dh, r.along[t])
             deg = np.degrees(np.arccos(np.clip(np.sum(a * line, -1), -1, 1)))
             over = np.maximum(soft(np.maximum(deg - most, 0), 2, False), np.maximum(deg - most, 0))
-            axis = unit(np.cross(a, line))
+            axis = unit(cross(a, line))
             K = np.zeros((p.F, 3, 3))
             K[:, 0, 1], K[:, 0, 2], K[:, 1, 0], K[:, 1, 2], K[:, 2, 0], K[:, 2, 1] = -axis[:, 2], axis[:, 1], axis[:, 2], -axis[:, 0], -axis[:, 1], axis[:, 0]
             w = np.radians(over)[:, None, None]
@@ -1892,7 +2315,7 @@ class Body(mv.Mover):
             if name in ("Sit", "Stand_Up", "Seated", "Idle", "Lying", "Greeting", "Aim", "Shoot", "Crouch_Aim", "Crouch_Shoot", "Climb", "Guard", "Strike_Light", "Strike_Heavy", "Block", "Dodge",
                         "Talk", "Talk_Firm", "Listen", "Draw", "Put_Away", "Carry", "Carry_Walk", "Scan", "Treat") or name.startswith("Melee"):
                 break
-            deep = max(0, self.r.inside(p, self.r.armpart).max() - .004)
+            deep = max(0, self.r.inside(p, self.r.armpart, 0.0).max() - .004)
             if best is None or deep < best[0] - .002:
                 best = deep, p, note
             if deep <= 0:
@@ -1912,7 +2335,7 @@ def scaled(m, k):
     q = to_quat(m)
     q = np.where(q[:, :1] < 0, -q, q)
     half = np.arctan2(np.linalg.norm(q[:, 1:], axis=1), q[:, 0]) * k
-    return mv.from_quat(np.c_[np.cos(half), unit(q[:, 1:]) * np.sin(half)[:, None]])
+    return from_quat(np.c_[np.cos(half), unit(q[:, 1:]) * np.sin(half)[:, None]])
 
 
 def clean(on):
@@ -1929,11 +2352,15 @@ def loopy(p):
     """Spreads what little gap is left between the last and the first frame over the end of a loop."""
     F = p.F
     w = smooth(np.arange(F), F - 1 - max(6, F // 6), F - 1)
-    for n in list(p.Q):
-        m = p.Q[n]
-        if len(m) == F:
-            p.Q[n] = m @ slerp(np.broadcast_to(np.eye(3), m.shape), T(m[-1:]) @ m[:1], w)
+    names = [n for n, m in p.Q.items() if len(m) == F]
+    M = np.stack([p.Q[n] for n in names])
+    for n, m in zip(names, M @ slerp(np.eye(3), T(M[:, -1:]) @ M[:, :1], w)):
+        p.Q[n] = m
     p.root = p.root + (p.root[:1] - p.root[-1:]) * w[:, None]
+
+
+for _n in ("Idle", "Guard", "Aim", "Crouch_Aim", "Melee_Guard", "Draw", "Melee_Draw", "seated_pose"):      # clips that others start from
+    setattr(Body, _n, kept(getattr(Body, _n)))
 
 
 # ================================================================ writing and measuring
@@ -1987,10 +2414,41 @@ def tidy(j, blob):
     return out
 
 
+def read_clip(rig, anim, fine=4):
+    """Plays a clip from the saved file at 120 samples a second, the way an engine would."""
+    g, ch, known = rig.glb, {}, {}
+    for c in anim["channels"]:
+        sm = anim["samplers"][c["sampler"]]
+        if sm["input"] not in known:
+            known[sm["input"]] = g.floats(sm["input"])[:, 0]
+        ch[c["target"]["node"], c["target"]["path"]] = sm["input"], g.floats(sm["output"])
+    end = max(t[-1] for t in known.values())
+    F = int(round(end * FPS)) * fine + 1
+    now = np.linspace(0, end, F)
+    p = Pose(rig, F)
+    turn = {}                                                                 # bones with the same keys go together
+    for k, n in enumerate(rig.ids):
+        if (n, "rotation") in ch:
+            turn.setdefault(ch[n, "rotation"][0], []).append(k)
+    for keys, bones in turn.items():
+        i, j, w = spot(known[keys], now)
+        q = unit(np.stack([ch[rig.ids[k], "rotation"][1] for k in bones])[..., [3, 0, 1, 2]])
+        M = from_quat(between(q[:, i], q[:, j], w))
+        up = np.stack([rig.R[rig.parent[k]] if rig.parent[k] >= 0 else C @ rig.base[k][:3, :3] for k in bones])
+        for k, m in zip(bones, up[:, None] @ M @ T(rig.R[bones])[:, None]):
+            p.Q[rig.names[k]] = m
+    k = rig.at["hips"]
+    if (rig.ids[k], "translation") in ch:
+        keys, v = ch[rig.ids[k], "translation"]
+        v = np.stack([np.interp(now, known[keys], v[:, c]) for c in range(3)], -1)
+        p.root = (v @ rig.base[k][:3, :3].T + rig.base[k][:3, 3]) @ C.T
+    return p, now
+
+
 def measure(body, anim, name, note, planted):
     """What was really written, played at 120 frames a second."""
     rig = body.r
-    p, now = mv.read_clip(rig, anim)
+    p, now = read_clip(rig, anim)
     out, n = {}, p.F
     if name not in ("Fall", "Lying", "Float", "Catch_Grip", "Climb"):
         sink = gap = slide = worst = 0
@@ -2020,7 +2478,7 @@ def measure(body, anim, name, note, planted):
     q = Pose(rig, len(few))
     q.Q, q.root = {k: v[few] for k, v in p.Q.items()}, p.root[few]
     hem = rig.hem()
-    out["lowest_point_cm"] = round(100 * float(q.skin(some[~hem[some]])[..., 2].min()), 2)
+    out["lowest_point_cm"] = round(100 * float(q.heights(some[~hem[some]]).min()), 2)
     ang = {}
     for t in "LR":
         P = {b: p.world(f"{b}_{t}")[1] for b in ("thigh", "shin", "foot", "upper_arm", "forearm", "hand")}
@@ -2028,7 +2486,7 @@ def measure(body, anim, name, note, planted):
         ang.setdefault("elbow", []).append(mv.bend(P["forearm"] - P["upper_arm"], P["hand"] - P["forearm"]))
         ang.setdefault("wrist", []).append(mv.bend(P["hand"] - P["forearm"], act(p.world(f"hand_{t}")[0], rig.along[t])))
     out["joints_deg"] = {k: [round(float(np.min(v))), round(float(np.max(v)))] for k, v in ang.items()}
-    out["arm_in_body_cm"] = round(100 * max(0, float(rig.inside(p, rig.armpart).max())), 1)
+    out["arm_in_body_cm"] = round(100 * max(0, float(rig.inside(p, rig.armpart, 0.0).max())), 1)
     D, at = p.all()
     step = np.linalg.norm(np.diff(at[::4], axis=0), axis=-1)
     out["fastest_joint_cm_per_frame"] = round(100 * float(step.max()), 1)
@@ -2136,6 +2594,8 @@ def build(source, target=None, species="human", settings=None, only=None):
     done = Glb(target)
     body.r = rig2 = mv.Rig(done, s)
     rig2.torso()
+    if np.array_equal(rig2.V, rig.V) and hasattr(rig, "_hem"):                # the same cloth
+        rig2._hem = rig._hem
     print(f"\n{os.path.basename(target)} ({species})\n{'clip':11}{'sec':>5} {'m/s':>5} | {'sink':>5} {'float':>5} {'slide':>5} cm | {'loop gap':>8} {'jerk':>5} ratio | {'hardest':>7} | {'lowest':>6} | arm in | knee / elbow / wrist")
     for a in done.j["animations"]:
         n = a["name"]
