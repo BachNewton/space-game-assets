@@ -34,9 +34,23 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
   | Scrappy or gritty: patches, mends, soot, bare metal | Borrowed Fortune, Lamp Unbroken (every mend on show), Oathkeeper's Anvil (forge black and heat marks) |
 
 - Three sizes of detail, about 60% calm hull, 30% medium structure, 10% small detail. No area is evenly busy.
-- One shaped hull with curves, tapers and purposeful edges. A pile of boxes reads as unfinished.
+- A designed shape with a clear idea. A pile of boxes reads as unfinished.
 - Hull paint: metallic 0.2 to 0.4, roughness 0.35 to 0.55. Bare metal: metallic 0.9 or more, roughness 0.25 to 0.4.
 - Colors: about 70% main hull tone, 20% second tone, 10% accent.
+
+**Shape and gravity**
+- A starship is not an airplane, a boat or a car. Nothing pushes against it in space, so it needs no wings, fins, pointed nose or smooth
+  belly. Its shape comes from what it does: its drive, tanks, cargo, living space, shields, sensors and what it must carry or protect.
+- The outside has no up. Don't put the bridge in a bump on top, the landing gear underneath or the detail on one side. Look at the ship
+  upside down and on its side: it should look just as right. Inside, every room has a clear floor, but decks need not all face the same way.
+- Only craft that land on worlds with air are shaped for air, and only as much as that needs.
+- **Gravity** is a choice that shapes the whole ship, and each culture has a reason for its own:
+  - **Made**: floors pull. Decks can lie in any direction.
+  - **Spin**: living space turns, in a ring, in arms, or as two halves swinging on a long tether. Floors face outward and curve, and the
+    middle is weightless. Below about 100 m from the center, the spin makes people dizzy, so small rings give only light gravity.
+  - **Thrust**: the engines push and decks stack like the floors of a tower, with the engine below. No push, no weight.
+- A turning ship still docks with everyone: it stops first, or its ports sit on a part that doesn't turn. Spinning up, slowing down and
+  reeling in a tether are clips.
 
 **Light**
 - Cabin windows are warm in every culture, base color near (1.0, 0.72, 0.42), emission strength about 2, because
