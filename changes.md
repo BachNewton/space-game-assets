@@ -13,3 +13,9 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Effects** (`effects/README.md`) and **screens, icons and fonts** (`ui/style.md`) are new. None has been tried in a game engine.
 - **Gone**: `unanimous_LOD1.glb` and `unanimous_LOD2.glb`.
 - **Renamed worlds**: now Touchstone, Anneal, Vigil, Quota, Contingency, Abstention, Acquiescence and Firstfire.
+
+## Coming next, not in the repo yet
+
+- **Common Resolve**: a new hull with petals of armor that open and close, a shield to match, and sections that break away. Node names and places change.
+- **Its rooms** move to new places in the ship: `Ship_Origin` changes in the bridge, medical bay and engine room, and their `Corridor` stand-ins go, because real hallways, lifts and a transporter room take their place.
+- **File names**: eleven ships and places get new names, among them `good_errand` (First Duty), `day_trip` (Landfall) and `slow_and_certain` (Long Haul).
