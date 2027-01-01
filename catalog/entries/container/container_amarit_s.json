@@ -7,6 +7,9 @@
  "short": "Red walls with visible mends, held shut by rope and a knot.",
  "long": "The knot says whose promise this is. Anyone may cut it, so nobody does without thinking first.",
  "model": "trade/containers/amarit_crate_s.glb",
+ "files": {
+  "tag": "trade/tags/amarit_tag.glb"
+ },
  "values": {
   "size": "s",
   "holds": "pieces",

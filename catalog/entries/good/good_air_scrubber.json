@@ -9,7 +9,8 @@
  "look": "A blue-grey drum with bronze clips and a slow fan behind a grille.",
  "model": "trade/goods/air_scrubber.glb",
  "files": {
-  "load": "trade/loads/load_air_scrubber.glb"
+  "load": "trade/loads/load_air_scrubber.glb",
+  "sign": "trade/tags/pictures/contents/air_scrubber.png"
  },
  "values": {
   "group": "ship_parts",

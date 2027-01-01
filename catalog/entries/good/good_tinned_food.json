@@ -9,7 +9,8 @@
  "look": "A plain tin with a pull ring and a paper label that has faded.",
  "model": "trade/goods/tinned_food.glb",
  "files": {
-  "load": "trade/loads/load_tinned_food.glb"
+  "load": "trade/loads/load_tinned_food.glb",
+  "sign": "trade/tags/pictures/contents/tinned_food.png"
  },
  "values": {
   "group": "food",

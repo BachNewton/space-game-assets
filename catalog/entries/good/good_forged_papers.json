@@ -9,7 +9,8 @@
  "look": "A slim wallet with cards, stamps and a worn photograph.",
  "model": "trade/goods/forged_papers.glb",
  "files": {
-  "load": "trade/loads/load_forged_papers.glb"
+  "load": "trade/loads/load_forged_papers.glb",
+  "sign": "trade/tags/pictures/contents/forged_papers.png"
  },
  "values": {
   "group": "documents",

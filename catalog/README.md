@@ -49,9 +49,12 @@ A field that is missing doesn't exist for that thing. Some kinds have more:
 - **Good, material:** `made_by`, `wanted_by` and `banned_by` are cultures. `price`, in marks, is what people there usually pay: for talk, signs and the price board. The player has no account, and nothing is added up.
   A material's `found` says on which kinds of worlds and asteroids it lies, the most common first.
 - **Good:** `files.load` is a tray full of it, and `values.load` the size of crate that it fills and how many pieces it holds. A good without them travels on its own.
+  `files.load_cold` and `files.load_fragile` are the same good laid out for the crates `container_cold` and `container_fragile`.
+- **Good, material:** `files.sign` is its picture for the tag on a crate.
 - **Material:** `files.deposit_ground` and `files.deposit_asteroid` are where it is mined, each as whole, half mined and used up, in that order. `files.pieces` are the loose
   lumps, each a node `Piece_nn`.
-- **Container:** `size` is its place on the shared grid; `suits` names the values of a good's `danger` that it is made for. Set a good's load on its marker `Load_01`.
+- **Container:** `size` is its place on the shared grid; `suits` names the values of a good's `danger` that it is made for. Set a good's load on its marker `Load_01`. `files.tag` is the tag that its people hang on it, on the marker `Tag_01`:
+  whose it is, what is in it, how to treat it (`trade/README.md`, "Tags").
 - **Market:** the counter and the price board. `screens` says what a game draws on each blank screen material.
 - **Clothing:** `kit` is the people kit that holds it and `node` is the part to show.
 

@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/iron_ground_whole.glb", "mining/deposits/iron_ground_half.glb", "mining/deposits/iron_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/iron_asteroid_whole.glb", "mining/deposits/iron_asteroid_half.glb", "mining/deposits/iron_asteroid_empty.glb"],
-  "pieces": "mining/materials/iron_pieces.glb"
+  "pieces": "mining/materials/iron_pieces.glb",
+  "sign": "trade/tags/pictures/contents/iron.png"
  },
  "values": {
   "price": 0.12,

@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/copper_ground_whole.glb", "mining/deposits/copper_ground_half.glb", "mining/deposits/copper_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/copper_asteroid_whole.glb", "mining/deposits/copper_asteroid_half.glb", "mining/deposits/copper_asteroid_empty.glb"],
-  "pieces": "mining/materials/copper_pieces.glb"
+  "pieces": "mining/materials/copper_pieces.glb",
+  "sign": "trade/tags/pictures/contents/copper.png"
  },
  "values": {
   "price": 0.9,

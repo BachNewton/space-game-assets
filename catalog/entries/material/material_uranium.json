@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/uranium_ground_whole.glb", "mining/deposits/uranium_ground_half.glb", "mining/deposits/uranium_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/uranium_asteroid_whole.glb", "mining/deposits/uranium_asteroid_half.glb", "mining/deposits/uranium_asteroid_empty.glb"],
-  "pieces": "mining/materials/uranium_pieces.glb"
+  "pieces": "mining/materials/uranium_pieces.glb",
+  "sign": "trade/tags/pictures/contents/uranium.png"
  },
  "values": {
   "price": 9,

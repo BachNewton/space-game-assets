@@ -9,7 +9,8 @@
  "look": "Two black spools of paper strip in a hinged case with one empty slot.",
  "model": "trade/goods/cipher_key.glb",
  "files": {
-  "load": "trade/loads/load_cipher_key.glb"
+  "load": "trade/loads/load_cipher_key.glb",
+  "sign": "trade/tags/pictures/contents/cipher_key.png"
  },
  "values": {
   "group": "documents",

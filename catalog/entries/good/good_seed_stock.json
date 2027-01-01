@@ -9,7 +9,8 @@
  "look": "A cloth roll with forty small pockets, each stitched with a picture of the plant.",
  "model": "trade/goods/seed_stock.glb",
  "files": {
-  "load": "trade/loads/load_seed_stock.glb"
+  "load": "trade/loads/load_seed_stock.glb",
+  "sign": "trade/tags/pictures/contents/seed_stock.png"
  },
  "values": {
   "group": "living",

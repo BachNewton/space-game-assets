@@ -9,7 +9,8 @@
  "look": "A matte black button in a velvet tray with one missing.",
  "model": "trade/goods/listening_device.glb",
  "files": {
-  "load": "trade/loads/load_listening_device.glb"
+  "load": "trade/loads/load_listening_device.glb",
+  "sign": "trade/tags/pictures/contents/listening_device.png"
  },
  "values": {
   "group": "tools",

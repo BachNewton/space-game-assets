@@ -12,7 +12,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # good: crate size, how it lies (degrees around X, Y, Z)
-SIZE = {"s": (.560, .360, .218), "m": (.744, .544, .488), "l": (1.130, .730, .795)}                  # room inside, a little less than the crates have
+SIZE = {"s": (.560, .360, .218), "m": (.744, .544, .488), "l": (1.130, .730, .795), "cold": (.500, .444, .360), "fragile": (.560, .360, .218)}                  # room inside, a little less than the crates have
 LOADS = {
     "air_scrubber": ("l", (0, 0, 0)), "antique": ("l", (0, 0, 0)), "bottled_fuel": ("l", (0, 0, 0)), "cipher_key": ("s", (0, 0, 0)), "contract_seal": ("s", (0, 0, 0)),
     "fever_medicine": ("s", (0, 0, 0)), "fireproof_cloth": ("m", (0, 0, 0)), "forged_papers": ("s", (0, 0, 0)), "glassware": ("m", (0, 0, 0)), "grain": ("m", (0, 0, 0)),
@@ -22,6 +22,10 @@ LOADS = {
     "spirits": ("m", (0, 0, 0)), "star_chart": ("m", (0, 0, 0)), "still_band": ("s", (0, 0, 0)), "stun_cells": ("m", (0, 0, 0)), "tea": ("m", (0, 0, 0)),
     "tinned_food": ("m", (0, 0, 0)), "toy": ("m", (0, 0, 0)), "translator": ("s", (0, 0, 0)),
 }
+LOADS.update({                                                         # laid down for the crates that keep cold or that hang on springs: <good>_<crate>
+    "fever_medicine_cold": ("cold", (0, 0, 0)), "glassware_fragile": ("fragile", (90, 0, 0)), "manuscript_fragile": ("fragile", (0, 0, 0)),
+    "precision_lens_fragile": ("fragile", (0, 0, 0)), "reference_clock_fragile": ("fragile", (90, 0, 0)),
+})
 MOST = 90000                                                           # triangles of all the goods in one load
 ALL = ["load_" + g for g in LOADS]
 if __name__ == "__main__" and "--list" in sys.argv:
@@ -63,17 +67,22 @@ def bounds(path):
     return lo, hi
 
 
+def of(load):
+    """The good that a load holds."""
+    return load.removesuffix("_cold").removesuffix("_fragile")
+
+
 def plan(good):
     """Where each one stands: (x, y, z, turned), and the size of a place."""
     import numpy as np
     from kit import Matrix, R
     size, rot = LOADS[good]
     W, D, H = SIZE[size]
-    lo, hi = bounds(os.path.join(HERE, "goods", good + ".glb"))
+    lo, hi = bounds(os.path.join(HERE, "goods", of(good) + ".glb"))
     turn = R(rot[2], "Z") @ R(rot[1], "Y") @ R(rot[0], "X")
     c = np.array([(turn @ Matrix.Translation((x, y, z))).translation for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
     lo, hi = c.min(0), c.max(0)
-    s, gap = hi - lo, .012 if size == "s" else .018
+    s, gap = hi - lo, .018 if size in "ml" else .012
     best = None
     for q in (0, 1):                                                   # lengthwise or across, whichever holds more
         a, b = (s[1], s[0]) if q else (s[0], s[1])
@@ -94,8 +103,8 @@ def make(name):
     import kit
     import numpy as np
     from kit import Asset, Part, collide, mark, mat, rounded
-    good = name[5:]
-    p = plan(good)
+    good = of(name[5:])
+    p = plan(name[5:])
     W, D, H = p["room"]
     Asset(name, os.path.join(HERE, "loads", name + ".glb"), 2048 if p["size"] != "l" else 4096, .3, .2, 7 + ALL.index(name))
     a, b, h = p["place"]

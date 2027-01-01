@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/carbon_ground_whole.glb", "mining/deposits/carbon_ground_half.glb", "mining/deposits/carbon_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/carbon_asteroid_whole.glb", "mining/deposits/carbon_asteroid_half.glb", "mining/deposits/carbon_asteroid_empty.glb"],
-  "pieces": "mining/materials/carbon_pieces.glb"
+  "pieces": "mining/materials/carbon_pieces.glb",
+  "sign": "trade/tags/pictures/contents/carbon.png"
  },
  "values": {
   "price": 0.25,

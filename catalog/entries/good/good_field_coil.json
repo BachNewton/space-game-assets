@@ -8,6 +8,9 @@
  "long": "There is a field crystal in it, and weeks of a smith's work around it. A ship without a good one doesn't come home.",
  "look": "A heavy ring of dark coils around a clamp with one faint light, bolted in a frame.",
  "model": "trade/goods/field_coil.glb",
+ "files": {
+  "sign": "trade/tags/pictures/contents/field_coil.png"
+ },
  "values": {
   "group": "ship_parts",
   "price": 9500,

@@ -9,7 +9,8 @@
  "look": "A dull yellow-green bar scored in twelve, in paper with a printed number.",
  "model": "trade/goods/ration.glb",
  "files": {
-  "load": "trade/loads/load_ration.glb"
+  "load": "trade/loads/load_ration.glb",
+  "sign": "trade/tags/pictures/contents/ration.png"
  },
  "values": {
   "group": "food",

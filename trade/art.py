@@ -132,17 +132,19 @@ def symbol(d, what, cx, cy, r, ink, hole):
             d.polygon([(cx, cy + r * .35)] + [(cx + s * r * (.08 + .8 * math.sin(t * math.pi / 8) * (1 if t < 5 else .96)), cy + r * (.35 - 1.1 * t / 8)) for t in range(9)], fill=ink)
         d.line([(cx, cy + r * .95), (cx, cy - r * .5)], fill=hole, width=w)
         d.line([(cx, cy + r * .95), (cx, cy + r * .3)], fill=ink, width=w)
-    elif what == "blast":
-        d.polygon([at(k * 15 + 7, 1.0 if k % 2 else .55) for k in range(24)], fill=ink)
-        d.ellipse([cx - r * .22, cy - r * .22, cx + r * .22, cy + r * .22], fill=hole)
+    elif what == "blast":                                              # a charge with a burning fuse, as in ui/icons/dangers
+        d.ellipse([cx - r * .78, cy - r * .35, cx + r * .38, cy + r * .81], fill=ink)
+        d.line([(cx + r * .18, cy - r * .12), (cx + r * .42, cy - r * .36), (cx + r * .62, cy - r * .42), (cx + r * .82, cy - r * .64)], fill=ink, width=round(w * 1.3), joint="curve")
     elif what == "rays":
         for k in range(3):
-            d.pieslice([cx - r * .95, cy - r * .95, cx + r * .95, cy + r * .95], k * 120 - 30 - 90 + 60, k * 120 + 30 - 90 + 60, fill=ink)
+            d.pieslice([cx - r * .95, cy - r * .95, cx + r * .95, cy + r * .95], k * 120 - 120, k * 120 - 60, fill=ink)
         d.ellipse([cx - r * .28, cy - r * .28, cx + r * .28, cy + r * .28], fill=hole)
         d.ellipse([cx - r * .17, cy - r * .17, cx + r * .17, cy + r * .17], fill=ink)
-    elif what == "poison":
-        for s in (-.42, 0, .42):
-            d.line([(cx + s * r, cy + r * .8), (cx + s * r + r * .16, cy + r * .3), (cx + s * r - r * .16, cy - r * .2), (cx + s * r, cy - r * .7)], fill=ink, width=round(w * 1.5), joint="curve")
+    elif what == "poison":                                             # a flask
+        q = lambda *p: [(cx + u * r, cy + v * r) for u, v in p]        # noqa: E731
+        d.polygon(q((-.20, -.85), (.20, -.85), (.20, -.20), (.78, .78), (.66, .92), (-.66, .92), (-.78, .78), (-.20, -.20)), fill=ink)
+        d.polygon(q((-.05, -.76), (.05, -.76), (.05, -.14), (.28, .25), (-.28, .25), (-.05, -.14)), fill=hole)
+        d.rectangle([cx - r * .36, cy - r * .95, cx + r * .36, cy - r * .76], fill=ink)
     elif what == "liquid":
         d.polygon([at(0, .98), (cx + r * .5, cy + r * .05), (cx - r * .5, cy + r * .05)], fill=ink)
         d.ellipse([cx - r * .58, cy - r * .32, cx + r * .58, cy + r * .84], fill=ink)
@@ -211,12 +213,21 @@ def sign(d, W, H, what, ink="ink", back=""):
     symbol(d, what, W / 2, H / 2, min(W, H) * (.40 if back else .49), color(ink), color(back) if back else (0, 0, 0, 0))
 
 
+DANGERS = {                                                            # outline on a square of 48, and where the sign stands in it: middle and size
+    "poison": ([(24, 1.5), (46.5, 24), (24, 46.5), (1.5, 24)], 24, 24, 27),
+    "blast": ([(15, 2), (33, 2), (46, 15), (46, 33), (33, 46), (15, 46), (2, 33), (2, 15)], 22.9, 24.6, 34),
+    "rays": ([(24, 2.5), (47, 44.5), (1, 44.5)], 24, 30.6, 29),
+}
+
+
 def danger(d, W, H, what, back="yellow", ink="ink"):
-    """A square danger sign, set on its corner."""
-    r, c = min(W, H) / 2, (W / 2, H / 2)
-    for q, f in ((1, ink), (.93, back), (.86, ink), (.82, back)):
-        d.polygon([(c[0], c[1] - r * q), (c[0] + r * q, c[1]), (c[0], c[1] + r * q), (c[0] - r * q, c[1])], fill=color(f))
-    symbol(d, what, c[0], c[1], r * .46, color(ink), color(back))
+    """A danger sign. Each danger has an outline of its own, so that it reads without color, and the same one as on a tag (signs.py)."""
+    o, x, y, size = DANGERS[what]
+    q = min(W, H) / 48
+    at = lambda p, f: ((x + (p[0] - x) * f) * q + (W - 48 * q) / 2, (y + (p[1] - y) * f) * q + (H - 48 * q) / 2)     # noqa: E731
+    for f, c in ((1, ink), (.95, back), (.90, ink), (.80, back)):
+        d.polygon([at(p, f) for p in o], fill=color(c))
+    symbol(d, what, *at((x, y), 1), size * q * (.48 if what == "blast" else .42), color(ink), color(back))
 
 
 def stripes(d, W, H, a="yellow", b="ink", n="6"):

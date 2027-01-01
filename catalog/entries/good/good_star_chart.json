@@ -9,7 +9,8 @@
  "look": "A rolled amber sheet with fine lines that change as you tilt it.",
  "model": "trade/goods/star_chart.glb",
  "files": {
-  "load": "trade/loads/load_star_chart.glb"
+  "load": "trade/loads/load_star_chart.glb",
+  "sign": "trade/tags/pictures/contents/star_chart.png"
  },
  "values": {
   "group": "documents",

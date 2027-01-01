@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/ice_ground_whole.glb", "mining/deposits/ice_ground_half.glb", "mining/deposits/ice_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/ice_asteroid_whole.glb", "mining/deposits/ice_asteroid_half.glb", "mining/deposits/ice_asteroid_empty.glb"],
-  "pieces": "mining/materials/ice_pieces.glb"
+  "pieces": "mining/materials/ice_pieces.glb",
+  "sign": "trade/tags/pictures/contents/ice.png"
  },
  "values": {
   "price": 0.02,

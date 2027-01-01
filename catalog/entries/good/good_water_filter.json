@@ -8,6 +8,9 @@
  "long": "Humans sell it at cost and give away the drawings. Three firms on other worlds have sued them for that.",
  "look": "A pearl-grey cylinder with two hoses, a hand crank and a clear window.",
  "model": "trade/goods/water_filter.glb",
+ "files": {
+  "sign": "trade/tags/pictures/contents/water_filter.png"
+ },
  "values": {
   "group": "tools",
   "price": 240,

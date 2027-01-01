@@ -7,6 +7,9 @@
  "short": "Black walls with thin lines of pale gold let into them.",
  "long": "The lines on the lid show the tide at the hour when it was closed. A buyer who can read them knows how long the cargo has waited.",
  "model": "trade/containers/oshene_crate_m.glb",
+ "files": {
+  "tag": "trade/tags/oshene_tag.glb"
+ },
  "values": {
   "size": "m",
   "holds": "pieces",

@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/field_crystal_ground_whole.glb", "mining/deposits/field_crystal_ground_half.glb", "mining/deposits/field_crystal_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/field_crystal_asteroid_whole.glb", "mining/deposits/field_crystal_asteroid_half.glb", "mining/deposits/field_crystal_asteroid_empty.glb"],
-  "pieces": "mining/materials/field_crystal_pieces.glb"
+  "pieces": "mining/materials/field_crystal_pieces.glb",
+  "sign": "trade/tags/pictures/contents/field_crystal.png"
  },
  "values": {
   "price": 420,

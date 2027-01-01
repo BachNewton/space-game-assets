@@ -9,7 +9,8 @@
  "look": "A short dark bar with two thumbprints pressed into it.",
  "model": "trade/goods/oath_iron.glb",
  "files": {
-  "load": "trade/loads/load_oath_iron.glb"
+  "load": "trade/loads/load_oath_iron.glb",
+  "sign": "trade/tags/pictures/contents/oath_iron.png"
  },
  "values": {
   "group": "culture",

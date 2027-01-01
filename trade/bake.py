@@ -70,6 +70,32 @@ class At:
         v = torch.where(ax == 2, p[:, 1], p[:, 2])
         s.uv = torch.stack([u, v], 1)
         s.color = ten(spec["color"])
+        s.touched = None
+        if look.get("contact"):                                        # where hands, straps, floors and other crates touch: (x, y, z, radius, how much)
+            t = torch.zeros(len(p), device=D)
+            for x, y, z, r, k in look["contact"]:
+                t = torch.maximum(t, k * torch.exp(-((p - ten((x, y, z))) ** 2).sum(1) / (r * r)))
+            s.touched = (t * (.50 + .70 * s.wear) + .26 * s.f(.045, 4, 131) - .22).clamp(0, 1) * step(0, .05, s.const(s.wear))
+
+    def worn_edge(s, reach=.010):
+        """0 to 1: how much an edge lost. A patch where the thing is touched, widest in its middle, that breaks up and ends; None where nobody said what touches it."""
+        if s.touched is None:
+            return None
+        q = s.touched * torch.exp(-s.e / (reach * (.25 + 1.3 * s.touched)))
+        return (q + (.26 * s.f(.013, 4, 133, gain=.55) + .08 * s.f(.0018, 2, 135)) * step(.08, .34, q)).clamp(0, 1)
+
+    def smudge(s):
+        """Scuffs and grime low on the sides, and where hands work the locks (look: smudge = height in meters, and points as in contact)."""
+        if not s.look.get("smudge") or s.dirt <= 0:
+            return s.const(0), s.const(0)
+        high, points = s.look["smudge"]
+        side = step(.8, .4, s.n[:, 2].abs())
+        low = side * step(high, 0, s.p[:, 2] + .5 * high * s.f(.09, 4, 141))
+        t = low * (.55 + .6 * s.f(.03, 5, 143))
+        for x, y, z, r, k in points:
+            t = torch.maximum(t, side * k * torch.exp(-((s.p - ten((x, y, z))) ** 2).sum(1) / (r * r)) * (.8 + .5 * s.f(.02, 4, 145)))
+        scuff = (scratches(s.uv, .7, 90, .045, 17, 3) * step(-.1, .5, s.f(.08, 3, 147)) * (.25 + low)).clamp(0, 1)
+        return ((.72 + .5 * s.dirt) * t).clamp(0, .85), scuff * (.65 + .4 * s.wear)
 
     def get(s, k, d=None):
         return s.spec.get(k, d)
@@ -88,6 +114,10 @@ class At:
         """Where the coat is gone: along edges, more on some than on others, and a few spots elsewhere."""
         if s.wear <= 0:
             return s.const(0)
+        worn = s.worn_edge()
+        if worn is not None:
+            spots = step(.60 - .12 * s.wear, .66 - .12 * s.wear, s.f(.022, 5, seed + 41, gain=.62)) * step(.3, .8, s.wear) * step(.02, .30, s.f(.16, 3, seed + 45))
+            return torch.maximum(step(.16, .50, worn), spots)
         big, small = s.f(.09, 3, seed + 31), s.f(.006, 4, seed + 37)
         reach = width * (.10 + 2.6 * s.wear * step(-.35, .75, big)) * (1 + 1.5 * small)
         edge = 1 - step(reach * .8, reach * 1.1 + 1e-5, s.e)
@@ -124,7 +154,7 @@ def metal(s):
         h = h - s.get("dent", .5) * dent + .06 * s.f(.01, 3, 5)
         r, c = r + .10 * (w - .5), c * (.92 + .16 * w)[:, None]
     t = (s.get("tarnish", .25) * (.6 * step(-.3, .6, s.f(.05, 5, 9)) + .9 * step(.1, .7, 1 - s.a))).clamp(0, 1)
-    t = t * (1 - .8 * (1 - step(0, .003, s.e)))
+    t = t * (1 - .8 * (1 - step(0, .003, s.e) if s.touched is None else step(.05, .5, s.worn_edge(.014))))
     c, r = mix(c, s.flat(s.get("tint", [x * .35 for x in s.spec["color"]])), t), r + .22 * t
     m = 1 - .45 * t * s.get("dull", 1)
     if s.get("heat"):
@@ -136,7 +166,7 @@ def metal(s):
         crust = s.flat(s.get("patina")) * (1 + .45 * s.f(.012, 4, 75) + .25 * s.f(.002, 2, 77))[:, None]
         c, r, m, h = mix(c, crust, .93 * k), r + (.88 - r) * k, m * (1 - k), h + k * (.10 + .12 * s.f(.002, 3, 79))
     sc = scratches(s.uv, .4, 260, .03, 3) * s.wear
-    return c * (1 + .25 * sc)[:, None], r + .10 * sc - .06 * (1 - step(0, .002, s.e)) * s.wear, m, h - .012 * sc
+    return c * (1 + .25 * sc)[:, None], r + .10 * sc - .06 * (1 - step(0, .002, s.e) if s.touched is None else s.worn_edge()) * s.wear, m, h - .012 * sc
 
 
 def paint(s):
@@ -148,7 +178,7 @@ def paint(s):
     sc = scratches(s.uv, .5, 300, .035, 5) * step(.1, .8, s.wear + .5 * s.f(.1, 3, 13))
     c, r, h = mix(c, s.flat([min(1, x * 1.35 + .03) for x in s.spec["color"]]), .6 * sc), r + .16 * sc, h - .012 * sc
     chip = s.chips(s.get("chip", 1.6) / 1000)
-    rub = (1 - step(0, s.get("chip", 1.6) / 1000 * 4, s.e)) * s.wear
+    rub = (1 - step(0, s.get("chip", 1.6) / 1000 * 4, s.e)) * s.wear if s.touched is None else s.worn_edge(.022)
     c, r = mix(c, c * 1.12 + .008, .5 * rub), r + .05 * rub
     edge = step(.02, .5, chip) * (1 - step(.5, .98, chip))
     bare = s.flat(s.get("bare", (.36, .36, .37))) * (1 + .15 * s.f(.004, 3, 21))[:, None]
@@ -159,7 +189,7 @@ def paint(s):
     m = m * (1 - worn) + worn * s.get("bare_metal", .95)
     h = h - .07 * step(.3, .6, chip) + .02 * edge
     if s.get("rust"):
-        k = (s.get("rust") * step(.0, .5, s.f(.02, 5, 25) + .7 * worn + .6 * (1 - s.a))).clamp(0, 1)
+        k = (s.get("rust") * step(.0, .5, .55 * s.f(.03, 5, 25) + .8 * s.f(.17, 3, 31) + .30 * (1 - step(.0, .035, s.e)) - .22 + .7 * worn + .6 * (1 - s.a))).clamp(0, 1)   # creeps in from the edges, in a few places
         c, r, m, h = mix(c, s.flat((.16, .055, .018)) * (1 + .6 * s.f(.006, 4, 27))[:, None], k), r + (.85 - r) * k, m * (1 - k), h + .05 * k * s.f(.002, 3, 29)
     return c, r, m, h
 
@@ -174,7 +204,9 @@ def cast(s):
         h = h - s.get("dent", .6) * (1 - d1 * 1.2).clamp(min=0) ** 1.4
         r, c = r + .10 * (w - .5), c * (.85 + .3 * w)[:, None]
     rub = (1 - step(.0002, .0045 * (.2 + s.wear) * (1 + 1.3 * s.f(.03, 4, 11)).clamp(min=.1), s.e)) * step(0, .3, s.wear)
-    c, r = mix(c, s.flat(s.get("bare", (.33, .32, .31))), .85 * rub), r - .22 * rub
+    if s.touched is not None:                                          # rubbed bright in patches: the scale thins out, then the iron shows
+        rub = step(.06, .75, s.worn_edge(.013))
+    c, r = mix(c, s.flat(s.get("bare", (.33, .32, .31) if s.touched is None else (.25, .242, .235))) * (1 + .22 * s.f(.006, 3, 139))[:, None], .85 * rub), r - .22 * rub
     if s.get("rust"):
         k = (s.get("rust") * step(-.1, .45, s.f(.03, 6, 25) + .4 * (1 - s.a)) * (1 - rub)).clamp(0, 1)
         c, r, m, h = mix(c, s.flat((.15, .050, .017)) * (1 + .6 * s.f(.006, 4, 27))[:, None], k), r + (.88 - r) * k, m * (1 - .9 * k), h + .06 * k * s.f(.002, 3, 29)
@@ -188,7 +220,7 @@ def plastic(s):
     h = .022 * g + .02 * s.f(.03, 2, 3)
     c = s.flat() * (1 + .05 * s.f(.12, 4, 5) + .05 * (g - .7))[:, None]
     r = s.const(s.get("rough", .5)) + .05 * s.f(.05, 5, 7) - .03 * g
-    rub = (1 - step(0, .0035 * (1 + s.f(.02, 3, 9)).clamp(min=.2), s.e)) * s.wear
+    rub = (1 - step(0, .0035 * (1 + s.f(.02, 3, 9)).clamp(min=.2), s.e)) * s.wear if s.touched is None else s.worn_edge()
     sc = scratches(s.uv, .5, 260, .03, 7) * s.wear
     k = (.5 * rub + .5 * sc).clamp(0, 1)
     return mix(c, s.flat([min(1, x * 1.5 + .05) for x in s.spec["color"]]), k), r + .08 * sc - .08 * rub, s.const(0), h - .02 * sc
@@ -410,6 +442,9 @@ def dirty(s, c, r, m, h):
     if s.dirt <= 0:
         return c, r, m, h
     g = s.grime() * (.5 if s.spec["kind"] in ("cloth", "foam", "paper", "rock") else 1)
+    more, scuff = s.smudge()
+    more = more * step(.0, .16, c.mean(1))                                # dust from hands hardly shows on a dark crate
+    g, c, r = torch.maximum(g, more), c * (1 - .55 * scuff)[:, None], r + .08 * scuff
     return mix(c, mix(c * .45, ten(DUST).expand_as(c), s.const(.5)), g), r + (.80 - r) * g * .7, m * (1 - .7 * g), h + .02 * g * s.f(.003, 2, 77)
 
 
@@ -485,7 +520,7 @@ def paint_model(path):
     t0 = time.time()
     info = json.load(open(path))
     j, blob = load(path[:-5] + ".glb")
-    px, look, specs = info["px"], info["look"] if "look" in info else dict(wear=info["wear"], dirt=info["dirt"], seed=info["seed"]), info["mats"]
+    px, look, specs = info["px"], info["look"] if "look" in info else dict(wear=info["wear"], dirt=info["dirt"], seed=info["seed"], contact=info.get("contact"), smudge=info.get("smudge")), info["mats"]
     at = {s["name"]: k for k, s in enumerate(specs)}
     kind = [at.get(m["name"].split(".")[0], -1) for m in j.get("materials", [])]
     nodes, M = j["nodes"], world(j["nodes"])

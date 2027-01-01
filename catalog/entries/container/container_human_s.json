@@ -7,6 +7,9 @@
  "short": "A plain gray box with copper latches, built to one drawing everywhere.",
  "long": "The first ones were made for relief flights. Whoever had to open one in the dark, in gloves, got a say in the latches, and it shows.",
  "model": "trade/containers/human_crate_s.glb",
+ "files": {
+  "tag": "trade/tags/human_tag.glb"
+ },
  "values": {
   "size": "s",
   "holds": "pieces",

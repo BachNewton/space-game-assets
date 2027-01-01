@@ -9,7 +9,8 @@
  "look": "A long grey crate with its stencil painted over, foam cut for six.",
  "model": "trade/goods/side_arms.glb",
  "files": {
-  "load": "trade/loads/load_side_arms.glb"
+  "load": "trade/loads/load_side_arms.glb",
+  "sign": "trade/tags/pictures/contents/side_arms.png"
  },
  "values": {
   "group": "arms",

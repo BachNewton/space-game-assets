@@ -9,7 +9,9 @@
  "look": "A branching tube of cloudy amber glass on a wooden foot.",
  "model": "trade/goods/glassware.glb",
  "files": {
-  "load": "trade/loads/load_glassware.glb"
+  "load": "trade/loads/load_glassware.glb",
+  "sign": "trade/tags/pictures/contents/glassware.png",
+  "load_fragile": "trade/loads/load_glassware_fragile.glb"
  },
  "values": {
   "group": "luxury",

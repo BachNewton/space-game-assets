@@ -7,6 +7,9 @@
  "short": "Dark slanted walls and no lock that anyone can find.",
  "long": "A customs officer once asked where the lock was. He was told that the question had been noted, and by whom.",
  "model": "trade/containers/selvane_crate_m.glb",
+ "files": {
+  "tag": "trade/tags/selvane_tag.glb"
+ },
  "values": {
   "size": "m",
   "holds": "pieces",

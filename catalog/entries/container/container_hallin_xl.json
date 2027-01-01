@@ -7,6 +7,9 @@
  "short": "Pale walls of hexagons and one long handle that fits a mitten.",
  "long": "Every edge is rounded, because skin that sticks to frozen metal tears. The red handle can be found in a whiteout.",
  "model": "trade/containers/hallin_crate_xl.glb",
+ "files": {
+  "tag": "trade/tags/hallin_tag.glb"
+ },
  "values": {
   "size": "xl",
   "holds": "pieces",

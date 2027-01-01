@@ -7,6 +7,9 @@
  "short": "Green walls shaped like slow water, with a lilac stamp on the lid.",
  "long": "It was drawn by a scholar who had never packed one, then corrected by a porter. Both names are on the plans.",
  "model": "trade/containers/lorune_crate_xl.glb",
+ "files": {
+  "tag": "trade/tags/lorune_tag.glb"
+ },
  "values": {
   "size": "xl",
   "holds": "pieces",

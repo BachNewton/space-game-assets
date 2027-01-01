@@ -27,7 +27,8 @@ is in `../catalog/` (kind `material`; its `files` lead to the deposits and the p
 - **`mining_beam`, `ore_collector`**: put them in the place of a tractor head or a gun. Set their transform to the ship's `Tractor_nn` or `Muzzle_nn` marker and hide what was there. They are 4.8 m wide
   at the hull, as the Common Resolve's tractor heads are. Beam: `Muzzle_01`, clips `Work` (loop) and `Deploy`. Collector: `Intake_01`, clips `Work` (loop) and `Open`; it rests folded.
 - **`mining_drone`**: 1.9 m long. `Muzzle_01` at the bit, `Thruster_nn` point the way the flame goes (01 is the main engine). Clips: `Work` (loop) and `Open` for the claws.
-- **`survey_stake`**: origin at ground level, its point 0.38 m below. Clip: `Work` (loop, the lamp turns).
+- **`survey_stake`**: origin at ground level, its point 0.38 m below. Clip: `Work` (loop, the lamp turns). `Tag_01` is where the
+  tag of whoever claims the place hangs (`../trade/README.md`, "Tags").
 
 Pieces are nodes of their own, `Piece_nn`, each with its own collision and a `Pick_nn` marker.
 

@@ -9,7 +9,9 @@
  "look": "An ivory upright case without a face, one thin line of light down the middle.",
  "model": "trade/goods/reference_clock.glb",
  "files": {
-  "load": "trade/loads/load_reference_clock.glb"
+  "load": "trade/loads/load_reference_clock.glb",
+  "sign": "trade/tags/pictures/contents/reference_clock.png",
+  "load_fragile": "trade/loads/load_reference_clock_fragile.glb"
  },
  "values": {
   "group": "ship_parts",

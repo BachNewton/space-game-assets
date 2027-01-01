@@ -9,7 +9,8 @@
  "look": "A squat iron-banded bottle, nearly black, with a stopper on a chain.",
  "model": "trade/goods/spirits.glb",
  "files": {
-  "load": "trade/loads/load_spirits.glb"
+  "load": "trade/loads/load_spirits.glb",
+  "sign": "trade/tags/pictures/contents/spirits.png"
  },
  "values": {
   "group": "luxury",

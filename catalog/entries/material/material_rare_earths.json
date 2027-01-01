@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/rare_earths_ground_whole.glb", "mining/deposits/rare_earths_ground_half.glb", "mining/deposits/rare_earths_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/rare_earths_asteroid_whole.glb", "mining/deposits/rare_earths_asteroid_half.glb", "mining/deposits/rare_earths_asteroid_empty.glb"],
-  "pieces": "mining/materials/rare_earths_pieces.glb"
+  "pieces": "mining/materials/rare_earths_pieces.glb",
+  "sign": "trade/tags/pictures/contents/rare_earths.png"
  },
  "values": {
   "price": 14,

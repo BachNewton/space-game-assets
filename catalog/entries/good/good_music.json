@@ -9,7 +9,8 @@
  "look": "A thin blue card in a hand-painted sleeve.",
  "model": "trade/goods/music.glb",
  "files": {
-  "load": "trade/loads/load_music.glb"
+  "load": "trade/loads/load_music.glb",
+  "sign": "trade/tags/pictures/contents/music.png"
  },
  "values": {
   "group": "culture",

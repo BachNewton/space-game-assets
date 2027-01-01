@@ -9,7 +9,8 @@
  "look": "A hard coral-red case with a handle and a large white cross of light, unfolding into three trays.",
  "model": "trade/goods/medical_kit.glb",
  "files": {
-  "load": "trade/loads/load_medical_kit.glb"
+  "load": "trade/loads/load_medical_kit.glb",
+  "sign": "trade/tags/pictures/contents/medical_kit.png"
  },
  "values": {
   "group": "medicine",

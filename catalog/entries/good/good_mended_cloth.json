@@ -9,7 +9,8 @@
  "look": "A folded indigo and terracotta weave crossed by thin gold seams.",
  "model": "trade/goods/mended_cloth.glb",
  "files": {
-  "load": "trade/loads/load_mended_cloth.glb"
+  "load": "trade/loads/load_mended_cloth.glb",
+  "sign": "trade/tags/pictures/contents/mended_cloth.png"
  },
  "values": {
   "group": "culture",

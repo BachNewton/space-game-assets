@@ -9,7 +9,8 @@
  "look": "A palm-sized bronze-edged disc on a cord, with a ring of sapphire light.",
  "model": "trade/goods/translator.glb",
  "files": {
-  "load": "trade/loads/load_translator.glb"
+  "load": "trade/loads/load_translator.glb",
+  "sign": "trade/tags/pictures/contents/translator.png"
  },
  "values": {
   "group": "tools",

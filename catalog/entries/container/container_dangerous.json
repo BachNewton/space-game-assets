@@ -7,6 +7,9 @@
  "short": "A bolted drum in a steel cage, for what must never get out.",
  "long": "Every port asks what is in it, and every port is right to. The bolts take four minutes, which is long enough to think.",
  "model": "trade/containers/crate_dangerous.glb",
+ "files": {
+  "tag": "trade/tags/plain_tag.glb"
+ },
  "values": {
   "size": "m",
   "holds": "pieces",

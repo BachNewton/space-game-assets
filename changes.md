@@ -38,11 +38,12 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Effects** (`effects/README.md`) and **menus, instruments, icons and fonts** (`ui/style.md`) are new. None has been tried in a game engine.
 - **Trade** (`trade/README.md`) is new: 39 goods, 14 kinds of money, 33 crate loads, a shop counter, a price board, and 58 containers. Each of 13 peoples builds its crates in four sizes that all stack on each other.
   Every container has the clip `Open`, its place for cargo is the marker `Load_01`, and the next crate stands at `Stack_01`.
+  **Tags** (`trade/tags/`) hang on the markers `Tag_01` and `Tag_02` of every container: their materials `Field_Owner`, `Field_Contents` and `Field_Handling` take a picture each (`trade/README.md`, "Tags").
 - **Mining** (`mining/README.md`) is new: 75 deposits, each material whole, half mined and used up, in the ground and in asteroids (sulfur only in the ground), 13 packed materials, loose pieces of each, and five tools.
-  The drill aims at the markers `Ore_nn`.
+  The drill aims at the markers `Ore_nn`. Deposits carry no warning signs: somebody aboard or the hand scanner says what they are.
 - **Catalog, trade and mining**: every good, currency and material has its model now. New kinds: `container` (size, room, load in kilograms, and in `suits` the dangers it is made for) and `market` (the counter and the price board).
   A good's `files.load` is a tray full of it, and `values.load` says the crate size and the number of pieces. A material's `files` hold `deposit_ground`, `deposit_asteroid` (each whole, half, empty, in that order)
-  and `pieces`. No id was renamed or retired.
+  and `pieces`. `files.sign` is the picture of a good or material for a tag, `files.tag` the tag of a container, `files.load_cold` and `files.load_fragile` a load for those two crates. No id was renamed or retired.
 - **The economy is a few states, and no amounts** (`supply`, `trade_with`, `terms` of a deal, in `catalog/README.md`). Gone from the catalog: how rich a world or asteroid is in a material (`materials` is a list of ids now),
   `mining.hardness` and `mining.kg_per_m3`, `cost_marks_per_day` of ships, and the price factors in `balance.json`. `price` stays, as what people usually pay.
 - **How each people lives with plenty and want** is in its entry: `values.economy` (`runs_on`, `way`, `standing`, `lacks`). Background: `universe-guide.md`, section 26.

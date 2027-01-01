@@ -9,7 +9,9 @@
  "look": "A flat white box with a gold House seal and a temperature strip, twelve glass vials inside.",
  "model": "trade/goods/fever_medicine.glb",
  "files": {
-  "load": "trade/loads/load_fever_medicine.glb"
+  "load": "trade/loads/load_fever_medicine.glb",
+  "sign": "trade/tags/pictures/contents/fever_medicine.png",
+  "load_cold": "trade/loads/load_fever_medicine_cold.glb"
  },
  "values": {
   "group": "medicine",

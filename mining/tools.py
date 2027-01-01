@@ -421,6 +421,11 @@ def survey_stake():
     grip("Grip_Main", (.065, 0, .80), (0, -1, 0), (-1, 0, 0))
     grip("Grip_Off", (-.065, 0, .80), (0, -1, 0), (1, 0, 0))
     mark("Interact_01", (0, -.05, .88), (0, -1, 0))
+    b.box((.256, .0026, .126), (0, -.0260, .683), dk, .001, 2)          # a sheet for the tag of whoever claims the place, clamped to the staff
+    for z in (.650, .716):
+        b.lathe([(.0152, z - .009), (.0205, z - .008), (.0205, z + .008), (.0152, z + .009)], dk, seg=32, cap=False)
+        b.box((.030, .012, .016), (0, -.0205, z), dk, .002, 2)
+    mark("Tag_01", (0, -.0274, .670), (0, -1, 0))
     hull_all()
 
 

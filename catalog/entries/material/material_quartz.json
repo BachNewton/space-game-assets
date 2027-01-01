@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/quartz_ground_whole.glb", "mining/deposits/quartz_ground_half.glb", "mining/deposits/quartz_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/quartz_asteroid_whole.glb", "mining/deposits/quartz_asteroid_half.glb", "mining/deposits/quartz_asteroid_empty.glb"],
-  "pieces": "mining/materials/quartz_pieces.glb"
+  "pieces": "mining/materials/quartz_pieces.glb",
+  "sign": "trade/tags/pictures/contents/quartz.png"
  },
  "values": {
   "price": 0.8,

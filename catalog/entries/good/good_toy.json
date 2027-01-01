@@ -9,7 +9,8 @@
  "look": "A palm-sized wooden ship, painted turquoise and coral, worn at the edges.",
  "model": "trade/goods/toy.glb",
  "files": {
-  "load": "trade/loads/load_toy.glb"
+  "load": "trade/loads/load_toy.glb",
+  "sign": "trade/tags/pictures/contents/toy.png"
  },
  "values": {
   "group": "culture",

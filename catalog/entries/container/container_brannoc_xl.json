@@ -7,6 +7,9 @@
  "short": "Riveted iron with straps and an open padlock that says who answers for it.",
  "long": "The smith's mark stands where every handler must see it. If the crate fails, its maker owes the cargo.",
  "model": "trade/containers/brannoc_crate_xl.glb",
+ "files": {
+  "tag": "trade/tags/brannoc_tag.glb"
+ },
  "values": {
   "size": "xl",
   "holds": "pieces",

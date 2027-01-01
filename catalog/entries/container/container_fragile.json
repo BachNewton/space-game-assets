@@ -7,6 +7,9 @@
  "short": "A cradle hung on springs inside a crate.",
  "long": "Drop it and the crate takes the blow. Lenses ground for a year have crossed a war in one of these.",
  "model": "trade/containers/crate_fragile.glb",
+ "files": {
+  "tag": "trade/tags/plain_tag.glb"
+ },
  "values": {
   "size": "m",
   "holds": "pieces",

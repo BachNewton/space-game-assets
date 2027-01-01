@@ -9,7 +9,8 @@
  "look": "A dented turquoise pressure bottle with a handle and a rope net.",
  "model": "trade/goods/bottled_fuel.glb",
  "files": {
-  "load": "trade/loads/load_bottled_fuel.glb"
+  "load": "trade/loads/load_bottled_fuel.glb",
+  "sign": "trade/tags/pictures/contents/bottled_fuel.png"
  },
  "values": {
   "group": "fuel",

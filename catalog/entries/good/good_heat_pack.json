@@ -9,7 +9,8 @@
  "look": "A soft palm-sized pouch with a coral zigzag that glows when it is warm.",
  "model": "trade/goods/heat_pack.glb",
  "files": {
-  "load": "trade/loads/load_heat_pack.glb"
+  "load": "trade/loads/load_heat_pack.glb",
+  "sign": "trade/tags/pictures/contents/heat_pack.png"
  },
  "values": {
   "group": "tools",

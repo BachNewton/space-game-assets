@@ -9,7 +9,8 @@
  "look": "A tall tin with a lilac paper band, loose dark leaves rolled like scrolls.",
  "model": "trade/goods/tea.glb",
  "files": {
-  "load": "trade/loads/load_tea.glb"
+  "load": "trade/loads/load_tea.glb",
+  "sign": "trade/tags/pictures/contents/tea.png"
  },
  "values": {
   "group": "food",

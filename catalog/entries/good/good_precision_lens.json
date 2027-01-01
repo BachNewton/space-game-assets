@@ -9,7 +9,9 @@
  "look": "A heavy clear disc in a pale gold ring, in a felt-lined charcoal box.",
  "model": "trade/goods/precision_lens.glb",
  "files": {
-  "load": "trade/loads/load_precision_lens.glb"
+  "load": "trade/loads/load_precision_lens.glb",
+  "sign": "trade/tags/pictures/contents/precision_lens.png",
+  "load_fragile": "trade/loads/load_precision_lens_fragile.glb"
  },
  "values": {
   "group": "tools",

@@ -9,7 +9,9 @@
  "look": "A thick book in moss-green boards, its pages edged in small handwriting, in a dry case.",
  "model": "trade/goods/manuscript.glb",
  "files": {
-  "load": "trade/loads/load_manuscript.glb"
+  "load": "trade/loads/load_manuscript.glb",
+  "sign": "trade/tags/pictures/contents/manuscript.png",
+  "load_fragile": "trade/loads/load_manuscript_fragile.glb"
  },
  "values": {
   "group": "culture",

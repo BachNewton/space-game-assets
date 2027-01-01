@@ -9,7 +9,8 @@
  "look": "A caged lantern with a coral flame behind thick six-sided glass.",
  "model": "trade/goods/ship_lamp.glb",
  "files": {
-  "load": "trade/loads/load_ship_lamp.glb"
+  "load": "trade/loads/load_ship_lamp.glb",
+  "sign": "trade/tags/pictures/contents/ship_lamp.png"
  },
  "values": {
   "group": "tools",

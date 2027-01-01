@@ -8,6 +8,9 @@
  "long": "Each is struck by hand, and rings. A smith listens to that ring and then signs or melts it down.",
  "look": "A thick black wedge-edged plate with hammer marks and a brass name.",
  "model": "trade/goods/ram_plate.glb",
+ "files": {
+  "sign": "trade/tags/pictures/contents/ram_plate.png"
+ },
  "values": {
   "group": "arms",
   "price": 5200,

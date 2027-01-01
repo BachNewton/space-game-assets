@@ -9,7 +9,8 @@
  "look": "A heavy pale blanket with a silky shine, rolled and tied with indigo cord.",
  "model": "trade/goods/fireproof_cloth.glb",
  "files": {
-  "load": "trade/loads/load_fireproof_cloth.glb"
+  "load": "trade/loads/load_fireproof_cloth.glb",
+  "sign": "trade/tags/pictures/contents/fireproof_cloth.png"
  },
  "values": {
   "group": "tools",

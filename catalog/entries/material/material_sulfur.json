@@ -10,7 +10,8 @@
  "model": "mining/materials/sulfur.glb",
  "files": {
   "deposit_ground": ["mining/deposits/sulfur_ground_whole.glb", "mining/deposits/sulfur_ground_half.glb", "mining/deposits/sulfur_ground_empty.glb"],
-  "pieces": "mining/materials/sulfur_pieces.glb"
+  "pieces": "mining/materials/sulfur_pieces.glb",
+  "sign": "trade/tags/pictures/contents/sulfur.png"
  },
  "values": {
   "price": 0.15,

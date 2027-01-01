@@ -7,6 +7,9 @@
  "short": "Deep red panels in a gilded frame, with a seal stamped across the lid.",
  "long": "A broken seal costs more than most cargo. Houses have paid it gladly to learn what a rival was shipping.",
  "model": "trade/containers/ombrey_crate_m.glb",
+ "files": {
+  "tag": "trade/tags/ombrey_tag.glb"
+ },
  "values": {
   "size": "m",
   "holds": "pieces",

@@ -8,6 +8,9 @@
  "long": "It is good metal, already tested. Clan buyers want to know the ship's name first, and will pay for that alone.",
  "look": "A curved scorched plate with a row of cut bolts and half a letter.",
  "model": "trade/goods/hull_plate.glb",
+ "files": {
+  "sign": "trade/tags/pictures/contents/hull_plate.png"
+ },
  "values": {
   "group": "ship_parts",
   "price": 160,

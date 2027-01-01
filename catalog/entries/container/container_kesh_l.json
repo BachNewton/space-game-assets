@@ -7,6 +7,9 @@
  "short": "Pale green walls with twelve ribs and a yellow-green catch.",
  "long": "It can be counted by touch. A row of them tells a Kesh crew how much is left without a light or a word.",
  "model": "trade/containers/kesh_crate_l.glb",
+ "files": {
+  "tag": "trade/tags/kesh_tag.glb"
+ },
  "values": {
   "size": "l",
   "holds": "pieces",

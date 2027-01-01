@@ -9,7 +9,8 @@
  "look": "Woven sacks with an amber stripe and a harbor stamp, stacked on a net.",
  "model": "trade/goods/grain.glb",
  "files": {
-  "load": "trade/loads/load_grain.glb"
+  "load": "trade/loads/load_grain.glb",
+  "sign": "trade/tags/pictures/contents/grain.png"
  },
  "values": {
   "group": "food",

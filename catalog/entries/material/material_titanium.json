@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/titanium_ground_whole.glb", "mining/deposits/titanium_ground_half.glb", "mining/deposits/titanium_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/titanium_asteroid_whole.glb", "mining/deposits/titanium_asteroid_half.glb", "mining/deposits/titanium_asteroid_empty.glb"],
-  "pieces": "mining/materials/titanium_pieces.glb"
+  "pieces": "mining/materials/titanium_pieces.glb",
+  "sign": "trade/tags/pictures/contents/titanium.png"
  },
  "values": {
   "price": 1.1,

@@ -7,6 +7,9 @@
  "short": "Lapped planks held by wooden pegs, with a brown brand on the side.",
  "long": "It comes apart without a tool. In a harbor that is short of something, an empty crate becomes a bench, a bunk or a repair before the next ship calls.",
  "model": "trade/containers/marowen_crate_m.glb",
+ "files": {
+  "tag": "trade/tags/marowen_tag.glb"
+ },
  "values": {
   "size": "m",
   "holds": "pieces",

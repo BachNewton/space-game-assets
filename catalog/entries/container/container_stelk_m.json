@@ -7,6 +7,9 @@
  "short": "Ribbed gray walls, closed by a bar with two lead seals.",
  "long": "Each seal is pressed by a different office. They must agree before it may be opened, and the cargo inside has had time to prove it was needed.",
  "model": "trade/containers/stelk_crate_m.glb",
+ "files": {
+  "tag": "trade/tags/stelk_tag.glb"
+ },
  "values": {
   "size": "m",
   "holds": "pieces",

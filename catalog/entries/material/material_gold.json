@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/gold_ground_whole.glb", "mining/deposits/gold_ground_half.glb", "mining/deposits/gold_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/gold_asteroid_whole.glb", "mining/deposits/gold_asteroid_half.glb", "mining/deposits/gold_asteroid_empty.glb"],
-  "pieces": "mining/materials/gold_pieces.glb"
+  "pieces": "mining/materials/gold_pieces.glb",
+  "sign": "trade/tags/pictures/contents/gold.png"
  },
  "values": {
   "price": 48,

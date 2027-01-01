@@ -7,6 +7,9 @@
  "short": "Three crates' worth of plates made into one good box.",
  "long": "None of its panels began as part of it. The registry numbers of older ships still show, and nobody paints over them.",
  "model": "trade/containers/pellin_crate_l.glb",
+ "files": {
+  "tag": "trade/tags/pellin_tag.glb"
+ },
  "values": {
   "size": "l",
   "holds": "pieces",

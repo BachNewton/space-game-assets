@@ -9,7 +9,8 @@
  "look": "A burgundy folder with a brass seal as large as a palm and two signatures.",
  "model": "trade/goods/contract_seal.glb",
  "files": {
-  "load": "trade/loads/load_contract_seal.glb"
+  "load": "trade/loads/load_contract_seal.glb",
+  "sign": "trade/tags/pictures/contents/contract_seal.png"
  },
  "values": {
   "group": "documents",

@@ -9,7 +9,8 @@
  "look": "A yellow-green block of six short cells with a folding strap.",
  "model": "trade/goods/stun_cells.glb",
  "files": {
-  "load": "trade/loads/load_stun_cells.glb"
+  "load": "trade/loads/load_stun_cells.glb",
+  "sign": "trade/tags/pictures/contents/stun_cells.png"
  },
  "values": {
   "group": "arms",

@@ -9,7 +9,8 @@
  "look": "A seamless white band for the wrist that is never cold to the touch.",
  "model": "trade/goods/still_band.glb",
  "files": {
-  "load": "trade/loads/load_still_band.glb"
+  "load": "trade/loads/load_still_band.glb",
+  "sign": "trade/tags/pictures/contents/still_band.png"
  },
  "values": {
   "group": "medicine",

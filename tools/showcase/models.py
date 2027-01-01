@@ -53,13 +53,17 @@ def describe(path):
     if place in ("damage", "space", "asteroids", "debris"):
         return nice(f), {"damage": "Damage and wreck", "space": "In space"}.get(place, nice(place)), "thing"
     if top in ("trade", "mining") and sub:                              # crates by people and size, deposits by what is left in them
-        group = {"containers": "Crates and containers", "loads": "Crate loads", "market": "At the market", "materials": "Raw materials"}.get(sub[0], nice(sub[0]))
+        group = {"containers": "Crates and containers", "loads": "Crate loads", "market": "At the market", "materials": "Raw materials", "tags": "Tags for crates"}.get(sub[0], nice(sub[0]))
         if m := re.match(r"(\w+)_crate_(s|m|l|xl)$", f):
             return f"{nice(m[1])} crate, {dict(s='small', m='medium', l='large', xl='walk-in')[m[2]]}", group, "thing"
         if m := re.match(r"(crate|tank)_(\w+)$", f):
             return f"{nice(m[2])} {m[1]}", group, "thing"
         if m := re.match(r"(\w+)_(ground|asteroid)_(whole|half|empty)$", f):
             return f"{nice(m[1])} {dict(ground='in the ground', asteroid='in an asteroid')[m[2]]}, {dict(whole='whole', half='half mined', empty='used up')[m[3]]}", group, "thing"
+        if sub[0] == "tags":
+            return f"{nice(f[:-4])} tag", group, "thing"
+        if m := re.match(r"load_(\w+)_(cold|fragile)$", f):
+            return f"{nice(m[1])}, for the {m[2]} crate", group, "thing"
         return nice(f[5:] if sub[0] == "loads" else f) + (", packed" if sub[0] == "materials" and not f.endswith("_pieces") else ""), group, "thing"
     if sub:
         return nice(f), nice(sub[-1]), "thing"

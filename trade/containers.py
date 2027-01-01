@@ -66,6 +66,39 @@ class Box:
         self.room = self.inset * .80                                   # what may stand out from a wall without leaving the grid
 
 
+def tag(n, part, x, z, side=-1, w=.246, h=.115):
+    """Marker Tag_nn: where a tag of tags.py hangs, side -1 on the front, 1 on the back. It lies on whatever stands out farthest behind the tag, so that no rib or rivet pokes through."""
+    from mathutils.bvhtree import BVHTree
+    tree, up = BVHTree.FromBMesh(part.bm), .013                        # a tag's hook reaches higher than its fields
+    hit = [q[0].y for i in range(21) for j in range(13) for q in [tree.ray_cast(Vector((x + (i / 20 - .5) * w, side * 9, z + up + (j / 12 - .5) * h)), Vector((0, -side, 0)))] if q[0]]
+    mark(f"Tag_{n:02d}", (x, max(hit) if side > 0 else min(hit), z), (0, side, 0), parent=part)
+
+
+def board(p, x, z, side, y, m, w=.256, h=.126):
+    """A sheet of steel on an open frame, for a tag."""
+    p.box((w, .003, h), (x, side * y, z + .013), m, .001, 1)
+
+
+def touched(W, D_, H, lip=None, grips=(), k=1.0):
+    """What rubs on a container, for the painter: the corners that meet other crates, the grips, the lip where hands lift the lid, the bottom edge that gets dragged, the two runs of a strap."""
+    rnd = random.Random(f"{W}{kit.S.name}")
+    c = [(x * W / 2, y * D_ / 2, z, r * k, f) for x in (-1, 1) for y in (-1, 1) for z, r, f in ((0, .060 + .020 * rnd.random(), .80 + .25 * rnd.random()), (H, .045 + .025 * rnd.random(), .70 + .30 * rnd.random()))]
+    c += [(*g, .085 * k, .95) for g in grips]
+    if lip:
+        x = rnd.uniform(-.14, .14)                                     # most people take it with one hand in the same place, and the other anywhere
+        c += [(x * W, -D_ / 2, lip, .065 * k, .80), ((x + (.13 if x < 0 else -.16)) * W, -D_ / 2, lip + .01, .045 * k, .58)]
+    c += [(x * W, y * D_ / 2, 0, .080 * k, .62) for x in (-.21, .16) for y in (-1, 1)] + [(x * W / 2, .12 * D_, 0, .070 * k, .55) for x in (-1, 1)]
+    c += [(x * W, y * D_ / 2, H, .030 * k, .70) for x in (-.27, .27) for y in (-1, 1)]
+    for _ in range(round(1 + 9 * kit.S.look["wear"])):                # knocks: anywhere along an edge, one or two on a cared-for crate, many on one that has been thrown about
+        a, b, t = rnd.choice((-1, 1)), rnd.choice((-1, 1)), rnd.uniform(-.44, .44)
+        at = rnd.choice(((t * W, a * D_ / 2, H if b > 0 else 0), (a * W / 2, t * D_, H if b > 0 else 0), (a * W / 2, b * D_ / 2, (t + .5) * H)))
+        c.append((*at, rnd.uniform(.032, .060) * k, rnd.uniform(.8, 1.0)))
+    kit.S.look["contact"] = c
+    smear = random.Random("smudge" + kit.S.name)
+    kit.S.look["smudge"] = [.26 * H, [(smear.uniform(a, b) * W, -D_ / 2, lip - .03 * k + smear.uniform(-.03, .02) * k, smear.uniform(.05, .11) * k, smear.uniform(.25, .9))
+                                         for a, b in ((-.40, -.18), (-.12, .14), (.18, .40))] if lip else []]
+
+
 def casting(p, b, m, x, y, z, top):
     """The corner that locks: an oblong slot on top, a foot that fits it below."""
     w, c, sx, sy = b.post, b.cast, math.copysign(1, x), math.copysign(1, y)
@@ -430,12 +463,14 @@ def crate(name, who, size):
     ink, face = st["print"], dict(depth=.030, facing=.7)
     n = WHO.index(who) * 37 + list(SIZES).index(size) * 11
     zl = zi + (cut - zi) * .5
+    zt = zl + {"s": 0, "m": .075, "l": .115}[size]                     # the tag hangs here, the printed label below it; a small crate has room for one
     if ink and who != "oshene":
         lw = {"s": .13, "m": .19, "l": .26}[size]
         if st["panel"] in ("planks", "hex", "flowing", "twelve"):      # boards to write on, where the wall itself has no flat place
-            for x, z, a, q in ((-W * .24, zl, lw + .014, lw * .56 + .014), (W * .20, zl + .002 * k, .33 * k, .125 * k)):
+            for x, z, a, q in ((-W * .24, zl - {"m": .060, "l": .080}.get(size, 0), lw + .014, lw * .56 + .014), (W * .20, zl + .002 * k, .33 * k, .125 * k))[size == "s":]:
                 body.box((a, b.room * .5, q), (x, yw - b.room * .74, z), wl, .0015, 2)
-        decal(body, f"label:{who}:{n}:{'pale' if who != 'pellin' else 'yellow'}:ink:{['up', 'dry', 'stack', 'fragile'][n % 4]}", (-W * .24, yw, zl), f, Z, lw, lw * .56, worn=c["wear"] * .6, rough=.55, coat_mm=.10, **face)
+        if size != "s":
+            decal(body, f"label:{who}:{n}:{'pale' if who != 'pellin' else 'yellow'}:ink", (-W * .24, yw, zl - {"m": .060, "l": .080}[size]), f, Z, lw, lw * .56, worn=c["wear"] * .6, rough=.55, coat_mm=.10, **face)
         decal(body, f"num:{n % 90 + 10}-{(n * 7919) % 9000 + 1000}:{ink}", (W * .20, yw, zl + .02 * k), f, Z, .30 * k, .066 * k, worn=c["wear"] * .8, **face)
         decal(body, f"script:{who}:{n}:{ink}", (W * .20, yw, zl - .035 * k), f, Z, .27 * k, .024 * k, worn=c["wear"] * .8, **face)
         for s in (-1, 1):
@@ -448,7 +483,10 @@ def crate(name, who, size):
         body.cyl((W * .34, yw + .004, zl), (W * .34, yw - .0012, zl), .009 * k, mat("light", C[who]["light"], glow=.9, label="Light_Selvane"), seg=24)
     if who == "joined":
         body.lathe([(.006 * k, 0), (.0062 * k, .0006), (0, .0008)], mat("light", C[who]["light"], glow=1.2, label="Light_Joined"), T(W * .34, -D_ / 2 + .0025, zl) @ R(90, "X"), 24)
+    touched(W, D_, H, cut, [(s * W / 2, y, hz) for s in (-1, 1) for y in (-.06, .06)], {"s": .70, "m": .9, "l": 1.1}[size])
     # markers, collision, clip
+    tag(1, body, -W * .24, zt)
+    tag(2, body, W * .24, zt, 1)
     clip("Open", L, "rotation_euler", [(0, (0, 0, 0)), (.25, (-4, 0, 0)), (1.3, (-105, 0, 0))])
     for x in (-1, 1):
         collide((.020, D_ - .01, cut), (x * (W / 2 - .012), 0, cut / 2))
@@ -534,7 +572,7 @@ def crate_xl(name, who):
     n = WHO.index(who) * 37 + 33
     ink, face = st["print"], dict(depth=.022, facing=.7)
     if ink and who != "oshene":
-        decal(L, f"label:{who}:{n}:{'pale' if who != 'pellin' else 'yellow'}:ink:{['up', 'dry', 'stack', 'fragile'][n % 4]}", (dw * .42, -.006, dh * .17), -Y, Z, .44, .25, worn=c["wear"] * .6, rough=.55, **face)
+        decal(L, f"label:{who}:{n}:{'pale' if who != 'pellin' else 'yellow'}:ink", (dw * .42, -.006, dh * .17), -Y, Z, .44, .25, worn=c["wear"] * .6, rough=.55, **face)
         decal(Rr, f"num:{n % 90 + 10}:{ink}", (-dw * .48, -.006, dh * .22), -Y, Z, .44, .32, worn=c["wear"] * .8, **face)
         decal(Rr, f"num:{(n * 7919) % 9000 + 1000}:{ink}", (-dw * .48, -.006, -dh * .02), -Y, Z, .46, .085, worn=c["wear"] * .8, **face)
         decal(Rr, f"script:{who}:{n}:{ink}", (-dw * .48, -.006, -dh * .09), -Y, Z, .46, .045, worn=c["wear"] * .8, **face)
@@ -549,8 +587,11 @@ def crate_xl(name, who):
     collide((W - .1, .055, H - .02), (0, D_ / 2 - .030, H / 2))
     collide((W - .01, D_ - .01, zi), (0, 0, zi / 2 + .001))
     collide((W - .01, D_ - .01, .075), (0, 0, H - .0385))
+    touched(W, D_, H, None, [(s * .115, -D_ / 2, zc - .14) for s in (-1, 1)], 2.0)
     mark("Stack_01", (0, 0, H))
     mark("Load_01", (0, .02, zi + .001))
+    tag(1, L, dw * .42, dh * .17 + .20)
+    tag(2, body, W * .24, zc + dh * .17 + .20, 1)
     mark("Interact_01", (0, -D_ / 2, 1.0), (0, -1, 0))
 
 
@@ -572,6 +613,7 @@ def frame(body, b, fr, H=None, top=True, rails=True):
 
 def ends(b, H=None):
     H = H or b.H
+    touched(b.W, b.D, H, None, [], .9 if b.k == "m" else 1.1)
     mark("Stack_01", (0, 0, H))
     mark("Interact_01", (0, -b.D / 2, min(1.0, H * .7)), (0, -1, 0))
 
@@ -627,7 +669,7 @@ def crate_cold():
     body.box((.006, .15, .030), (-W / 2 + .006, 0, .40), dark, .002, 2)
     body.handle((-W / 2 + .009, -.06, .42), (-W / 2 + .009, .06, .42), .008, .0045, s, None, (-1, 0, 0))
     decal(body, "sign:cold:blue", (-.25, -D_ / 2 + .008, .27), -Y, Z, .17, .17, .01, worn=.4)
-    decal(body, "label:none:44:white:ink:dry", (-.03, -D_ / 2 + .008, .27), -Y, Z, .20, .112, .01, worn=.3)
+    decal(body, "label:none:44:white:ink", (.045, -D_ / 2 + .008, .185), -Y, Z, .20, .112, .01, worn=.3)
     decal(body, "band:blue", ((X0 + X1) / 2, -D_ / 2 + .008, .085), -Y, Z, X1 - X0 - .01, .030, .01, worn=.5)
     clip("Open", L, "rotation_euler", [(0, (0, 0, 0)), (.3, (-4, 0, 0)), (1.3, (-102, 0, 0))])
     collide((W - .01, D_ - .01, cut), (0, 0, cut / 2))
@@ -635,6 +677,8 @@ def crate_cold():
     collide((uw, D_ - .016, H - .01), (u, 0, H / 2))
     ends(b)
     mark("Load_01", ((X0 + X1) / 2, 0, .08))
+    tag(1, body, .045, .310)
+    tag(2, body, -.045, .310, 1)
     return [(body, "Screen")]
 
 
@@ -651,8 +695,7 @@ def crate_fragile():
     w2, d2, z0, z1 = W - .190, D_ - .190, .135, .400
     c = Part("Case")
     c.slab(rounded(w2, d2, .035, 7), [rounded(w2 - .030, d2 - .030, .026, 6)], z1 - z0, shell, z1 - z0 - .016, at=(0, 0, z0))
-    egg = [(x, y) for x in (-.18, 0, .18) for y in (-.085, .085)]
-    c.slab(rounded(w2 - .032, d2 - .032, .025, 5), [[(x + px_, y + py) for px_, py in super_(.140, .130, 3, 28)] for x, y in egg], z1 - z0 - .046, foam_, .150, at=(0, 0, z0 + .017))
+    c.slab(rounded(w2 - .0304, d2 - .0304, .0258, 6), [rounded(w2 - .040, d2 - .040, .021, 6)], z1 - z0 - .022, foam_, z1 - z0 - .034, at=(0, 0, z0 + .016))
     for z in (z0 + .045, z1 - .030):
         c.loft([[(x, y, z + dz) for x, y in rounded(w2 + q, d2 + q, .036, 7)] for dz, q in ((-.014, -.001), (-.010, .010), (.010, .010), (.014, -.001))], shell, cap=False)
     L = Part("Lid", c, at=(0, d2 / 2, z1 + .002))
@@ -675,9 +718,8 @@ def crate_fragile():
                 body.tube([m @ Vector((r * math.cos(t), r * math.sin(t), L_ * t / (TAU * n))) for t in [TAU * n * i / 130 for i in range(131)]], .0028, s, 6)
                 body.cyl(a - (q - a).normalized() * .010, a + (q - a).normalized() * .006, .023, dark, seg=20)
                 body.cyl(q - (q - a).normalized() * .006, q + (q - a).normalized() * .004, .023, dark, seg=20)
-    decal(c, "sign:fragile:pale", (-.16, -d2 / 2 - .004, .262), -Y, Z, .105, .105, .012, worn=.3)
-    decal(c, "sign:up:pale", (.0, -d2 / 2 - .004, .262), -Y, Z, .105, .105, .012, worn=.3)
-    decal(c, "label:none:51:pale:ink:fragile", (.165, -d2 / 2 - .004, .262), -Y, Z, .150, .084, .012, worn=.3)
+    decal(c, "sign:fragile:pale", (-.215, -d2 / 2 - .004, .262), -Y, Z, .105, .105, .012, worn=.3)
+    decal(c, "sign:up:pale", (-.085, -d2 / 2 - .004, .262), -Y, Z, .105, .105, .012, worn=.3)
     clip("Open", L, "rotation_euler", [(0, (0, 0, 0)), (1.1, (-82, 0, 0))])
     for x in (-1, 1):
         for y in (-1, 1):
@@ -686,7 +728,9 @@ def crate_fragile():
     collide((w2, d2, z1 - z0), (0, 0, (z0 + z1) / 2))
     collide((w2, d2, .055), (0, -d2 / 2, .0275), L)
     ends(b)
-    mark("Load_01", (0, 0, z0 + .05))
+    mark("Load_01", (0, 0, z0 + .0285))
+    tag(1, c, .135, .262)
+    tag(2, c, -.135, .262, 1)
 
 
 def crate_live():
@@ -735,7 +779,6 @@ def crate_live():
     body.lathe([(.0, .022), (.0775, .022)], mat("glass", (.55, .70, .75), rough=.03, alpha=.35, label="Water"), T(x1 - .13, y0 + .13, .165), 40, cap=False)
     decal(body, "sign:live:pale", (-.34, y0, z0 + .080), -Y, Z, .10, .10, .012, worn=.3)
     decal(body, "sign:up:pale", (-.22, y0, z0 + .080), -Y, Z, .10, .10, .012, worn=.3)
-    decal(body, "label:none:58:pale:ink:live", (.05, y0, z0 + .080), -Y, Z, .20, .112, .012, worn=.3)
     clip("Open", d, "rotation_euler", [(0, (0, 0, 0)), (.3, (0, 0, -3)), (1.5, (0, 0, -115))])
     collide((W, D_, .17), (0, 0, .085))
     collide((W, D_, .11), (0, 0, H - .055))
@@ -745,6 +788,8 @@ def crate_live():
     collide((dw, .03, dh), (dw / 2, 0, 0), d)
     ends(b)
     mark("Load_01", (0, 0, .17))
+    tag(1, body, .02, z0 + .078)
+    tag(2, body, 0, H * .7, 1)
 
 
 def crate_dangerous():
@@ -774,12 +819,11 @@ def crate_dangerous():
     L.handle((-.055, 0, .047), (.055, 0, .047), .030, .0075, s, s)
     L.cyl((0, .120, .045), (0, .120, .062), .020, s)                   # a gauge that shows whether anything leaks
     L.cyl((0, .120, .060), (0, .120, .064), .017, mat("light", (.25, .85, .20), glow=1.6, label="Light_Tight"), seg=28)
-    for a in (-90, 90):
+    for a, print_ in ((-90 - 28, "label:none:63:pale:ink"), (-90 + 28, "num:3-0771:ink")):
         t = math.radians(a)
-        decal(body, "danger:poison" if a > 0 else "danger:blast", (r * math.cos(t), r * math.sin(t), .262), (math.cos(t), math.sin(t), 0), Z, .125, .125, .05, worn=.4)
-    for a in (-90 - 42, -90 + 42):
-        t = math.radians(a)
-        decal(body, "label:none:63:pale:ink:dry" if a < -90 else "num:3-0771:ink", (r * math.cos(t), r * math.sin(t), .262), (math.cos(t), math.sin(t), 0), Z, .135, .075 if a < -90 else .034, .05, worn=.4)
+        decal(body, print_, (r * math.cos(t), r * math.sin(t), .262), (math.cos(t), math.sin(t), 0), Z, .135, .075 if a < -90 else .034, .05, worn=.4)
+    for s_ in (-1, 1):                                                 # what is in it, and what it does to you, stands on its tag
+        board(body, 0, H - .104, s_, D_ / 2 - .010, fr)
     for s_ in (-1, 1):
         decal(body, "stripes:yellow:ink:16", (0, s_ * (D_ / 2 - w * .09), H - b.cast / 2 - .002), (0, s_, 0), Z, W - 2 * w - .02, b.cast * .70, .02, worn=.6)
     clip("Open", L, "location", [(0, (0, 0, z1 + .001)), (.9, (0, 0, z1 + .120)), (1.8, (0, 0, z1 + .340))])
@@ -791,6 +835,8 @@ def crate_dangerous():
     hull([((r + .02) * math.cos(TAU * k / 16), (r + .02) * math.sin(TAU * k / 16), z) for k in range(16) for z in (0, .05)], L)
     ends(b)
     mark("Load_01", (0, 0, z0 + .075))
+    tag(1, body, 0, H - .104)
+    tag(2, body, 0, H - .104, 1)
 
 
 def tank_liquid():
@@ -847,12 +893,15 @@ def tank_liquid():
             body.cyl((-W / 2 + w * .7, y * (D_ / 2 - .024), z), (W / 2 - w * .7, y * (D_ / 2 - .024), z), .008, s, seg=14)
         for x in (-1, 1):
             body.cyl((x * (W / 2 - .024), -D_ / 2 + w * .7, z), (x * (W / 2 - .024), D_ / 2 - w * .7, z), .008, s, seg=14)
-    body.box((.26, .004, .16), (-.20, -D_ / 2 + .0125, .465), s, .001, 1)
-    decal(body, "label:none:71:white:ink:dry", (-.20, -D_ / 2 + .0105, .465), -Y, Z, .25, .15, .006, worn=.3)
+    body.box((.27, .004, .28), (-.20, -D_ / 2 + .0125, .465), s, .001, 1)
+    decal(body, "label:none:71:white:ink", (-.20, -D_ / 2 + .0105, .410), -Y, Z, .25, .15, .006, worn=.3)
+    body.box((.27, .004, .28), (.20, D_ / 2 - .0125, .465), s, .001, 1)
     clip("Open", L, "location", [(0, (-.18, 0, z1 + .018)), (.6, (-.18, 0, z1 + .085)), (1.3, (.10, 0, z1 + .100))])
     clip("Pour", h, "rotation_euler", [(0, (0, 0, 0)), (.5, (0, 0, -90))])
     collide((W, D_, H), (0, 0, H / 2))
     ends(b)
+    tag(1, body, -.20, .535)
+    tag(2, body, .20, .535, 1)
     mark("Interact_02", (0, -D_ / 2, .150), (0, -1, 0))
     mark("Flow_01", (0, -D_ / 2 + .004, .150), (0, -1, 0))
 
@@ -901,14 +950,17 @@ def tank_gas():
     body.cyl((.33, -.351, zp - .02), (.33, -.3535, zp - .02), .030, mat("plastic", (.72, .73, .71), rough=.4), seg=40)
     body.box((.0022, .0010, .022), T(.33, -.3545, zp - .02) @ R(38, "Y") @ T(0, 0, .009), red, 0)
     body.cyl((.33, -.335, zp - .02), (.44, -.335, zp - .02), .006, br)
-    body.box((.34, .004, .17), (-.17, -D_ / 2 + .0125, .350), s, .001, 1)
-    decal(body, "label:none:77:white:ink:stack", (-.245, -D_ / 2 + .0105, .350), -Y, Z, .175, .11, .006, worn=.3)
-    decal(body, "danger:blast", (-.065, -D_ / 2 + .0105, .350), -Y, Z, .125, .125, .006, worn=.3)
+    for y in (-1, 1):
+        body.box((.43, .004, .17), (y * .19, y * (D_ / 2 - .0125), .350), s, .001, 1)
+    decal(body, "label:none:77:white:ink", (-.31, -D_ / 2 + .0105, .350), -Y, Z, .175, .11, .006, worn=.3)
     clip("Open", v, "rotation_euler", [(0, (0, 0, 0)), (.5, (0, 0, 120)), (1.0, (0, 0, 240)), (1.5, (0, 0, 360))], linear=True)
     collide((W, D_, H), (0, 0, H / 2))
+    touched(W, D_, H, None, [], 1.1)
     mark("Stack_01", (0, 0, H))
     mark("Interact_01", (.44, -D_ / 2, zp), (0, -1, 0))
     mark("Flow_01", (.44, -.394, zp - .02), (0, -1, 0))
+    tag(1, body, -.100, .345)
+    tag(2, body, .19, .345, 1)
 
 
 def make(n):

@@ -9,7 +9,8 @@
  "look": "A grey booklet with numbered pages and a yellow-green stamp on each.",
  "model": "trade/goods/permit_stamp.glb",
  "files": {
-  "load": "trade/loads/load_permit_stamp.glb"
+  "load": "trade/loads/load_permit_stamp.glb",
+  "sign": "trade/tags/pictures/contents/permit_stamp.png"
  },
  "values": {
   "group": "documents",

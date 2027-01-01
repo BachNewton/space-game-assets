@@ -11,7 +11,8 @@
  "files": {
   "deposit_ground": ["mining/deposits/platinum_ground_whole.glb", "mining/deposits/platinum_ground_half.glb", "mining/deposits/platinum_ground_empty.glb"],
   "deposit_asteroid": ["mining/deposits/platinum_asteroid_whole.glb", "mining/deposits/platinum_asteroid_half.glb", "mining/deposits/platinum_asteroid_empty.glb"],
-  "pieces": "mining/materials/platinum_pieces.glb"
+  "pieces": "mining/materials/platinum_pieces.glb",
+  "sign": "trade/tags/pictures/contents/platinum.png"
  },
  "values": {
   "price": 32,

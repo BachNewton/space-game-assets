@@ -7,6 +7,9 @@
  "short": "White, smooth and rounded, with a lid that hardly shows where it begins.",
  "long": "No label says what is in it. Among those who made it nobody has to ask, and it seems not to have occurred to them that others might.",
  "model": "trade/containers/joined_crate_l.glb",
+ "files": {
+  "tag": "trade/tags/joined_tag.glb"
+ },
  "values": {
   "size": "l",
   "holds": "pieces",

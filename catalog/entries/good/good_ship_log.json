@@ -9,7 +9,8 @@
  "look": "A scorched palm-sized memory block in a steel frame, with a name plate.",
  "model": "trade/goods/ship_log.glb",
  "files": {
-  "load": "trade/loads/load_ship_log.glb"
+  "load": "trade/loads/load_ship_log.glb",
+  "sign": "trade/tags/pictures/contents/ship_log.png"
  },
  "values": {
   "group": "documents",
