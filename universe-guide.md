@@ -11,6 +11,7 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
   could believe in. Ships are places where crews live and work, and the technology looks like it has a job.
 - Each species' history, values and technology shape its ships, rooms, clothes, tools and wear. One look for everyone is wrong.
 - Every design is our own: no ship, emblem, uniform, species or name from Star Trek or any other series.
+- **No people may bring a caricature of real people to mind,** in face, voice, trade, faith or manners. Look at every face and every custom with that question, and change it if the answer is anything but a clear no.
 
 **Art style**
 - Everything looks real under a game engine's lighting: ships, rooms, people, clothes and gear. The shapes are designed, the materials are
