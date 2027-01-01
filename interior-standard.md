@@ -34,6 +34,9 @@ cabins on a large ship. Extra rooms of a culture's own are welcome, with `other`
 - If a ship has a lift, a ladder or stairs also reach every deck, for when the power is out.
 - Hallways are at least 1.2 m wide everywhere and 2.2 m high. Doors are 1.2 m wide and 2.2 m high unless the layout file says otherwise.
 - Lifts are closed cars, so a ride may cover any distance.
+- **A damaged ship stays walkable.** All twelve rooms, and a route between them, lie in the core section, which never breaks away
+  (`universe-guide.md`, section 11). Where the layout can't manage that, each way into a section that can be lost has a door at the joint, which
+  seals when the section goes, and the bridge is never behind one.
 
 ## Which way is down
 
