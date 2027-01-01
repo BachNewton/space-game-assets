@@ -5,6 +5,8 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **The contract**: `contract.json` is the one file for whoever builds the engine: one JSON Schema for `catalog/catalog.json`, schemas for the other content files, the guides, and an example of each kind. Its number `contract` rises when a format changes. Everything in `catalog/catalog.json` is checked against it.
 - **New in the catalog**: `new_game` at the top says where a game begins. A room's `layout_rooms` names the rooms of the floor plan that its model fills, a station's `docks` says which dock is for a starship and which for shuttlecraft,
   and a culture's `trade_with` how it trades at the start. The order in which stories move on, docking step by step, doors, reach and eye height are written down (`catalog/README.md`, `docking-standard.md`, `building-a-game.md`).
+- **Plants** are new, a folder `plants/` and a kind `plant` of the catalog: an elm in four shapes with three lighter versions, aspidistra, lily, pothos, tulips, violets, daisies, periwinkle as ground cover, pots and vases.
+  All but the elm come fresh, thirsty and dead. Wind is in `COLOR_1`, and light goes through the leaves (`plants/README.md`).
 - **Rooms of the Common Resolve** (`common_resolve_bridge`, `_engine_room`, `_medical_bay`): new look. Every lamp carries its settings for three states in its extras:
   normal, `alert` and `power_loss` (`interior-standard.md`). Gone: in the bridge `Planters`, `Collision_Planter_P`, `Collision_Planter_S`; in the medical bay `Collision_Tub_P`,
   `Collision_Tub_S`, `Tub_Pebbles_01`, `Tub_Pebbles_02` and `Plant_15` to `Plant_20`.
@@ -16,6 +18,9 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **The three officers** have 48 body movements. `Hand_L` and `Hand_R` sit inside the closed fist. `Talk` begins and ends in the pose of `Idle`.
   New clothes, hair, faces and bodies; Moss is clearly a woman now, with hair to the jaw. `Tunic`, `Trousers` and some badges have blend shapes named `Fold_…`, which every body clip moves, so import blend shapes and their weights. Short hair has a
   material of its own, `HairClose`. Cloth uses `KHR_materials_sheen`, and bone weights are 16-bit normalized numbers.
+- **Physics for what hangs loose**, where a person has it: bones `Sway_<what>_<nn>` with the numbers of `VRMC_springBone` 1.0 in their extras, capsules in `extras.sway_body` of the hips, and loose cloth in `TEXCOORD_1` with
+  `extras.cloth`. It is optional: everything looks right without it (`building-a-game.md`, "Importing").
+- **Children** are a kind of their own: their files end in `_child.glb`, and they have every clip of an adult except fighting and weapons.
 - **Weapons, scanners and tools**: `Grip_Main` and `Grip_Off` follow one rule (`universe-guide.md`, section 10). Put an item under `Hand_R` so that its `Grip_Main` lies exactly on it.
   15 items changed. The Brannoc crew's hand markers still point the old way.
 - **Catalog**: format version 3. Every planet and moon has its whole orbit, tilt, seasons, light, air, ground and composition, described in `catalog/schema/built/world.json`. `values.model_faults` names known faults of a model, such as a blocked marker.
@@ -105,7 +110,7 @@ For engineers who already load these assets. The notes of release v3 come from t
 
   New: `Near_Section_nn`, `Near_Turret_nn`, `Near_AirlockDoor_nn`, `Near_PortReach_nn`, `Near_PortHatch_nn`, `Petal_nn` (and `_Lights`), `PetalRam_nn`, `PetalRod_nn`, `PortSleeve_nn`, `PortReach_nn`, `PortGangway_nn`, `PortHatch_nn`, `PortCover_nn_Left`, `PortCover_nn_Right`,
   `PortMedium_01`, `PortMedium_02`, `Port_nn_Light_Safe`, `Port_nn_Light_Unsafe`, `Bridge_Windows`, `View_Room_Science_Lab`, `View_Room_Officer_Quarters`, `View_Room_Crew_Quarters`,
-  `View_Room_Commons`, `View_Hallway_02`, `View_Airlock_01` to `_04` (with `AirlockInnerDoor_nn` below it), `Lamp_Airlock_nn`, `Lamp_Bay_nn_mm`, `Lamp_Port_nn_mm`, and collision for petals, ports and hangar crates.
+  `View_Room_Commons`, `View_Room_Cargo` and `View_Room_Cargo_02` (the insides of the hangars, with their lamps and `Collision_Bay_nn_…` below them), `View_Hallway_02`, `View_Airlock_01` to `_04` (with `AirlockInnerDoor_nn` below it), `Lamp_Airlock_nn`, `Lamp_Bay_nn_mm`, `Lamp_Port_nn_mm`, and collision for petals, ports and hangar crates.
   More of: `Escape_nn` (28) and `Grab_nn` (254).
 
 ## Coming next, not in the repo yet

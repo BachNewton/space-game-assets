@@ -1,0 +1,28 @@
+{
+ "id": "plant_elm",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Field elm",
+ "state": "ready",
+ "short": "A broad tree from Earth, pruned so that people can walk beneath it.",
+ "long": "A disease took nearly all of Earth's elms. Those aboard human ships and stations come from the few that lived. They are kept in many places at once, so that no single blight can reach them all.",
+ "model": "plants/elm/elm.glb",
+ "values": {
+  "form": "tree",
+  "species": "Ulmus minor",
+  "shapes": {
+   "elm_a": {
+    "height_m": 5.29
+   },
+   "elm_b": {
+    "height_m": 4.76
+   },
+   "elm_c": {
+    "height_m": 4.24
+   },
+   "elm_young": {
+    "height_m": 3.42
+   }
+  }
+ }
+}

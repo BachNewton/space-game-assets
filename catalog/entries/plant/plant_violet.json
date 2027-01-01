@@ -1,0 +1,28 @@
+{
+ "id": "plant_violet",
+ "kind": "plant",
+ "culture": "human",
+ "name": "African violet",
+ "state": "ready",
+ "short": "Soft leaves and small purple flowers, for a windowsill.",
+ "long": "It comes from shaded rocks in the mountains of East Africa. A single leaf put into soil becomes a new plant.",
+ "model": "plants/violet/violet.glb",
+ "values": {
+  "form": "flower",
+  "species": "Streptocarpus ionanthus",
+  "shapes": {
+   "violet_a": {
+    "height_m": 0.12
+   },
+   "violet_b": {
+    "height_m": 0.1
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ],
+  "stands_in": "plant_pots"
+ }
+}

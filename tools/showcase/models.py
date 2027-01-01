@@ -38,6 +38,8 @@ def describe(path):
         return "People from the kit" + (f": {nice(sub[1])}" if len(sub) > 1 else ": " + nice(f[:-4]) if top == "made-people" else ""), "People", "kit"
     if place == "home-system/bodies":
         return nice(f), "Worlds", "world"
+    if top == "plants":
+        return nice(f), "Plants", "thing"
     if place == "capital":
         return "Capital city", "Worlds", "city"
     if place == "crew":
@@ -121,7 +123,7 @@ held = tuple(open(HOLD, encoding="utf-8").read().split()) if os.path.exists(HOLD
 for a, ds, fs in os.walk(ROOT):
     ds[:] = sorted(d for d in ds if d not in SKIP)
     for f in sorted(fs):
-        if not f.endswith(".glb") or re.search(r"_LOD\d\.glb$|_flythrough\.glb$", f):       # lighter versions belong to their full model, which lists them; the page shows nebulae as volumes
+        if not f.endswith(".glb") or re.search(r"_LOD\d\.glb$|_flythrough\.glb$|_sections\.glb$", f):       # lighter versions belong to their full model, which lists them; the page shows nebulae as volumes; breakaway sections need a game that hides what is whole or hurt
             continue
         src = os.path.join(a, f)
         rel = os.path.relpath(src, ROOT).replace(os.sep, "/")

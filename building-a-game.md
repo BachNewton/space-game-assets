@@ -84,6 +84,11 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Clips** use linear and step keys. Keep the steps. Some mirrored parts have a negative scale.
 - **Import blend shapes and their animation for people.** The body clips also move shapes named `Fold_…` on the clothes. Without them, cloth doesn't fold and thighs come through the
   tunic. To bend a joint yourself, work out the weights from `extras.folds` of the mesh.
+- **Hair and clothes that hang loose can move by physics,** for people near the player. It is optional: the clips already swing the hair, and everything looks right without it. Not tried in an engine yet, so expect to adjust the numbers.
+  - Bones named `Sway_<what>_<nn>` are a chain, root first. The names in their `extras` (`stiffness`, `gravityPower`, `gravityDir`, `dragForce`, `hitRadius`) mean what they mean in `VRMC_springBone` 1.0, so a spring bone part for
+    VRM can use them directly. Lengths are in meters. Simulate on top of the clip, and let the chain rest on the capsules in `extras.sway_body` of the hips (`bone`, `from`, `to` in that bone's own axes, `radius`).
+  - A mesh with `cloth` in its `extras` can be simulated as cloth. The first number of `TEXCOORD_1` times `max_m` is how far a point may move from where the clip puts it, and `inward_m` how far it may sink toward the body along its
+    normal. These are Unity's max distance and surface penetration, and Unreal's max distance and backstop. That `TEXCOORD_1` is no picture coordinate: don't use it for light maps.
 - **Triangles are counted for a modern dedicated graphics card.** Where `files` has `lod`, switch by the share of the screen's height: `_LOD1` below 30%, `_LOD2` below 8%,
   `_LOD3` below 2%. Only the full model has markers and collision. Parts that change the outline still move, under the same node and clip
   names; a clip whose parts are too small to see is left out.
@@ -151,7 +156,7 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
   what lies in a section, `hull` says which part of `values.hull.sections` it counts toward (`core`, `bow`, `stern`, `port`, `starboard`), and `stops` lists the parts and clips that no longer work once it is hurt or gone. Turrets and their lights are among the `stops`.
 - **`Near_…`**: handrails, tether rings, bolts, grips, signs, handwheels and racked suits, one node for each section and moving part: `Near_Section_07`, `Near_Turret_02`, `Near_AirlockDoor_01`.
   Show it only when the eye is closer to it than `visible_within_m` in its `extras`, in meters; from farther away these things are thinner than a pixel. Measure to the
-  node's box, not to its origin. On the Common Resolve that saves four triangles out of ten and 248 draw calls. In the breakaway file each one hangs below its section or moving
+  node's box, not to its origin. On the Common Resolve that saves four triangles out of ten and 247 draw calls. In the breakaway file each one hangs below its section or moving
   part and goes along when that breaks away. It belongs to both the whole and the hurt state; `Near_Section_nn_Intact` is the part that a hit tears off, and hides with `Section_nn_Hull`.
 - **`View_…` and `Bridge_Windows`** on a ship are what you see through its windows from outside: painted rooms and the bridge's glass. Hide each one, with everything below it, as soon as the real room is loaded.
   `View_Airlock_nn` is the inside of an airlock with its inner door, `AirlockInnerDoor_nn`. The two suits on its rack, `SuitOnRack_mm`, hang below `Near_Section_nn`; hide them too if the
@@ -184,6 +189,12 @@ Every quest says in `story` which it is. The fields are in `catalog/README.md`, 
 - **echo**: begin it when one of `echo_of` is true, and leave it to the player to recognize what it comes from.
 
 A `thing` is what the player looks at and handles without a conversation. Show what `looks` describes, with the words in `reads` really on it, and offer its `uses` only while the player is looking at it.
+
+## Plants
+
+- `plants/<kind>/<kind>.glb` holds all shapes of a kind as nodes side by side. Take one and set its translation to zero.
+- All but trees and pots come as `<shape>_fresh`, `_thirsty` and `_dead`: show one. Who cares for a plant, and who has stopped, is a part of stories.
+- `COLOR_1` holds how far each part sways in moving air. Tell your importer to keep it, and keep the covered share of a leaf's cut-out the same in each mipmap. Light through leaves is `KHR_materials_diffuse_transmission`. Details: `plants/README.md`.
 
 ## Making people speak and move
 

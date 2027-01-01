@@ -1,0 +1,31 @@
+{
+ "id": "plant_lily",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Peace lily",
+ "state": "ready",
+ "short": "Arching leaves and white flowers. The first to hang when nobody waters.",
+ "long": "What looks like one white petal is a leaf around a spike of very small flowers. Without water it hangs within days, and stands up again hours after someone remembers it.",
+ "model": "plants/lily/lily.glb",
+ "values": {
+  "form": "pot_plant",
+  "species": "Spathiphyllum wallisii",
+  "shapes": {
+   "lily_a": {
+    "height_m": 0.5
+   },
+   "lily_b": {
+    "height_m": 0.36
+   },
+   "lily_small": {
+    "height_m": 0.25
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ],
+  "stands_in": "plant_pots"
+ }
+}

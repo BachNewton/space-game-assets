@@ -1,0 +1,31 @@
+{
+ "id": "plant_daisy",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Oxeye daisy",
+ "state": "ready",
+ "short": "White rays around a yellow middle, from the meadows of Earth.",
+ "long": "Each flower is many: the white rays are flowers of one kind, and the yellow middle is made of hundreds of another.",
+ "model": "plants/daisy/daisy.glb",
+ "values": {
+  "form": "flower",
+  "species": "Leucanthemum vulgare",
+  "shapes": {
+   "daisy_a": {
+    "height_m": 0.25
+   },
+   "daisy_b": {
+    "height_m": 0.2
+   },
+   "daisy_cut": {
+    "height_m": 0.13
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ],
+  "stands_in": "plant_pots"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "plant_pots",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Pots and vases",
+ "state": "ready",
+ "short": "What plants stand in aboard a ship.",
+ "long": "Their feet grip the table, a net holds the soil, and a rubber mouth closes round the stems: made so that nothing floats away when the weight is gone for a while.",
+ "model": "plants/pots/pots.glb",
+ "values": {
+  "form": "container",
+  "shapes": {
+   "pot_small": {
+    "height_m": 0.12
+   },
+   "pot_violet": {
+    "height_m": 0.08
+   },
+   "pot_large": {
+    "height_m": 0.24
+   },
+   "vase_tulip": {
+    "height_m": 0.2
+   },
+   "glass_daisy": {
+    "height_m": 0.21
+   }
+  }
+ }
+}

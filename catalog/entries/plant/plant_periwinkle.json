@@ -1,0 +1,30 @@
+{
+ "id": "plant_periwinkle",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Periwinkle",
+ "state": "ready",
+ "short": "Evergreen shoots that cover the soil, with blue flowers between them.",
+ "long": "Its shoots take root wherever they touch the soil, and hold it in place. That is useful in a bed that may lose its weight.",
+ "model": "plants/periwinkle/periwinkle.glb",
+ "values": {
+  "form": "ground_cover",
+  "species": "Vinca minor",
+  "shapes": {
+   "periwinkle_a": {
+    "height_m": 0.11
+   },
+   "periwinkle_b": {
+    "height_m": 0.12
+   },
+   "periwinkle_c": {
+    "height_m": 0.1
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

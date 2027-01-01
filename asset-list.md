@@ -118,7 +118,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | The same names, clips and markers on everything of one kind | Ready |
 | A catalog of every asset that a game can read: name, kind, culture, files, size, markers, clips, values, text (`catalog/`) | Ready |
 | Templates and a check, so that somebody new can add a ship, item, person, place or mission | Partly: the guides and tools |
-| Plants and trees for gardens on ships and stations, city quarters and nature areas (`universe-guide.md`, section 21) | Planters in rooms are ready. Trees are missing: those in the gardens of the Open Horizon and the Open Door are posts with balls, and go with the rebuild |
+| Plants and trees for gardens on ships and stations, city quarters and nature areas (`universe-guide.md`, section 21) | Ready in `plants/`: elm, aspidistra, peace lily, pothos, tulips, African violet, daisies, periwinkle, pots and vases. Missing: fern, moss, grass, shrubs, a second tree, food plants, and the plants of other worlds. The gardens of the Open Horizon and the Open Door still have posts with balls, and go with the rebuild |
 | Loose cloth and hair that an engine can move by physics: bones `Sway_…` for hair, and how loose each point of the cloth is (`universe-guide.md`, section 10) | Missing. Folds and hair of the remade officers are shaped by a cloth simulation when they are made, and follow the clips |
 | Lanes and holding places for ship traffic, and walking routes for people | Missing |
 | Collision shapes | On 276 of 737 files; check which of the rest need one |

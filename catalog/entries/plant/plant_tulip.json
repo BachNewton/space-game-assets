@@ -1,0 +1,28 @@
+{
+ "id": "plant_tulip",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Tulips",
+ "state": "ready",
+ "short": "Cut tulips, red with a yellow ground.",
+ "long": "Tulips go on growing in the vase, and turn toward the light. After some days they open wide, pale, and let their petals fall on the table.",
+ "model": "plants/tulip/tulip.glb",
+ "values": {
+  "form": "flower",
+  "species": "Tulipa gesneriana",
+  "shapes": {
+   "tulip_a": {
+    "height_m": 0.5
+   },
+   "tulip_b": {
+    "height_m": 0.49
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ],
+  "stands_in": "plant_pots"
+ }
+}
