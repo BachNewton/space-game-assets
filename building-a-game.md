@@ -20,8 +20,9 @@ A release's zips hold only models and textures. The data, shaders, screens, font
 
 ## Read in this order
 
-1. **`catalog/README.md`**, then load **`catalog/catalog.json`**: one entry for every thing in the game, with its text, numbers, files, size, named points and clips.
-   It is large, so query it with a script instead of reading it.
+1. **`catalog/catalog.json`** is the one file that holds everything but models, pictures and shaders: one entry for every thing in the game, with its text, numbers, files, size, named points and clips,
+   and also this guide, every guide named here, the formats and the other data files. Its first lines, `start`, say what is where. It is large, so query it with a script instead of reading it.
+   `catalog/README.md` explains each field.
 2. **`animations.json`**: the clips that every asset of a kind has.
 3. The guide for what you are working on:
 
@@ -122,6 +123,20 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
 | `Ship_Origin` in a room | Where the ship's own origin lies. Line the two up and the room sits in its hull. A room without it hasn't been fitted yet |
 
 `marker_directions` in the catalog says which way each kind points: along its own +Z, with +Y up. Markers move with the clips, so read the node while the game runs.
+
+## Seven ways in which a story holds the player
+
+Every quest says in `story` which it is. The fields are in `catalog/README.md`, "Stories", and `tools/play.py` is a small reader that does all of it.
+
+- **crossing**: once it has begun, close every way out of the place and keep other quests from starting, until it ends. Let the player save and stop at any moment.
+- **voyage**: let go of the player at every step without `holds`, and let somebody say the line in `back` when they return after a day or more.
+- **detour**: show no mark and no message before the player has found it.
+- **encounter**: bring it to the player. If they go on their way, end it with `if_passed`, and say nothing about it.
+- **bond**: move it only through hours that the player chooses to spend with that person.
+- **mystery**: write nothing down before `noticed_when` is true, and give no hint that there is something.
+- **echo**: begin it when one of `echo_of` is true, and leave it to the player to recognize what it comes from.
+
+A `thing` is what the player looks at and handles without a conversation. Show what `looks` describes, with the words in `reads` really on it, and offer its `uses` only while the player is looking at it.
 
 ## Making people speak and move
 

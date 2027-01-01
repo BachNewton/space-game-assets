@@ -2,6 +2,7 @@
 
 For engineers who already load these assets. The notes of release v3 come from this list.
 
+- **One file**: `catalog/catalog.json` now also holds the guides (`guides`), the JSON Schemas (`formats`, `formats_built`), the other data files (`data`, by path) and instructions for an agent (`start`). `entries` is as before.
 - **Rooms of the Common Resolve** (`common_resolve_bridge`, `_engine_room`, `_medical_bay`): new look. Every lamp carries its settings for three states in its extras:
   normal, `alert` and `power_loss` (`interior-standard.md`). Gone: in the bridge `Planters`, `Collision_Planter_P`, `Collision_Planter_S`; in the medical bay `Collision_Tub_P`,
   `Collision_Tub_S`, `Tub_Pebbles_01`, `Tub_Pebbles_02` and `Plant_15` to `Plant_20`.
@@ -70,3 +71,6 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Common Resolve**: a new hull with petals of armor that open and close, a shield to match, and sections that break away. Node names and places change.
 - **More rooms for it**: officer quarters, crew quarters, transporter room, hallways and lifts. The places in `Ship_Origin` belong to the new hull.
 - **File names**: eleven ships and places get new names, among them `good_errand` (First Duty), `day_trip` (Landfall) and `slow_and_certain` (Long Haul).
+- **The first stories** are in the catalog, all of them drafts: the quests `the_watch_list`, `the_kettle`, `the_day_that_is_missing` and `first_night`, with their people, conversations, scenes, facts and things. A new game begins with them, at 16:00 in the transporter room. `python tools/play.py` plays them in the terminal.
+  New in the format: the kind `thing`; `story` in every quest, with `holds`, `away` and `back`, `meets`, `if_passed`, `bond`, `noticed_when` and `echo_of`; `begins` and `branches` in dialogues; an ending in a `branch` of a quest; `by_voice`; the conditions `speaks_to` and `talked`; the effect `pass_until`; the deed
+  `nights_under_way`; `silent` facts. What an engine does for each of the seven kinds of stories is in `building-a-game.md`.

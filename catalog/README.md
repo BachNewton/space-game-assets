@@ -3,7 +3,7 @@
 Everything in the game has one entry here: ships, people, worlds, weapons, goods, places. A game reads the entries and needs no code for a
 single thing by name, so new content is a new entry.
 
-**For engineers:** read `catalog.json`, and only that. **To add or change content:** edit a file in `entries/`, then run
+**For engineers:** `catalog.json` is the only file to hand over. It holds the entries, and with them the guides, the formats and the other data, each under the path of its file. **To add or change content:** edit a file in `entries/`, then run
 `python tools/catalog.py`. All numbers are starting values; `balance.md` explains them.
 
 ## What is where
@@ -11,7 +11,7 @@ single thing by name, so new content is a new entry.
 | | |
 |---|---|
 | `entries/<kind>/<id>.json` | What people write: names, text and choices. One file for each thing. The script never changes these |
-| `catalog.json` | What the game reads. The script builds it: the same entries, plus what it measured in the models and worked out. Don't edit it |
+| `catalog.json` | What the game reads, and what an agent needs to build it. The script builds it: the same entries, plus what it measured in the models and worked out, and copies of the guides, formats and data files (`tools/one_file.py`). Don't edit it |
 | `schema/<kind>.json` | A JSON Schema for the files in `entries/`: every field of a kind, with its limits and what it means |
 | `schema/built/<kind>.json` | The same for `values` in `catalog.json`, which the game reads. Worlds and anomalies have one so far |
 | `balance.json`, `balance.md` | The few numbers from which ships and weapons follow, and why |
@@ -22,7 +22,7 @@ single thing by name, so new content is a new entry.
 
 ## An entry in `catalog.json`
 
-`{"about", "version", "counts", "retired", "marker_directions", "entries": {id: entry}}`. Every entry has:
+`{"start", "about", "version", "counts", "retired", "marker_directions", "noted_deeds", "performance", "guides": {path: lines}, "formats": {kind: schema}, "formats_built", "data": {path: content}, "entries": {id: entry}}`. Every entry has:
 
 | Field | Meaning |
 |---|---|
