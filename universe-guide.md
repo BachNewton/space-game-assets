@@ -413,9 +413,19 @@ shoulder bone, room at the elbow, folds where a body bends, and no shine on wool
   the same cut and fabric share the same pictures, byte for byte. The pictures are gray, and `uniform.cloth`, `trousers` and `leather` color them in the material's base color factor.
 - **What a culture can choose** in `uniform.cut`: `hem`, `collar`, `ease`, `sleeve`, `leg`, `fabric` (`wool`, `twill`, `canvas`, `knit`, `linen`), `trouser_fabric`, and `kind` for
   clothes without the uniform's button band, yoke and pocket. `tools/tailor.py` explains each. Things worn over them are in `tools/garments.py`.
-- **Folds.** The cloth is hung over the body standing, seated, reaching and with raised arms. Standing is the shape of the model. The other poses are ordinary blend shapes
+- **Shoulders.** Cloth adds at most 2 cm a side to the shoulders, and a person stays at about two head heights wide there. MakeHuman's strong men are wider: narrow them with
+  `shape` in the description, as the officers of `common-resolve/crew/` do.
+- **Soft folds** from the armpits, above the belt and round the elbows belong to the model itself, so cloth never looks sprayed on, even on somebody who only stands there.
+- **Folds of a pose.** The cloth is hung over the body standing, seated, reaching and with raised arms. Standing is the shape of the model. The other poses are ordinary blend shapes
   (`Fold_Elbow_L`, `Fold_Sit_L`, `Fold_Knee_L`, `Fold_Reach_L`, `Fold_Raise_L`, and `_R`), and every body clip animates their weights, so any engine that plays glTF shows them.
+  `Fold_Half_L`, `Fold_Step_L`, `Fold_Deep_L` and `Fold_Crouch_L` (and `_R`) keep the skirt of a tunic over the thighs in a stride, a crouch and a climb; they are fitted to leg poses of the clips
+  (`tools/garment_steps.json`).
   When a game bends a joint itself, it can set the weights from the joint's angle: the numbers are in the mesh's `extras.folds`.
+- **Hair** is `style` in the description: cropped without it, or `short`, `bob`, `bun`, `swept` and `curls`, with `part` for a parting and `wisps` for loose hairs at ears and nape
+  (`tools/hair.py`). Clipped hair thins out toward its edge until skin shows. No hairline is one clean curve, and no lock at it
+  ends in a point: in front it begins hair by hair.
+- **A built hand** is `built_hand` in the description: `side`, and the colors `shell`, `grip` and `metal` (`tools/built_hand.py`). It is shaped from the person's own hand, so it grips and moves
+  like a grown one in every clip. Whether a people shows such a thing openly is in `body` of its catalog entry.
 - **Order.** `tools/retarget.py` rewrites the clips and drops those weights, so always run `tools/folds.py <person.glb>` after it.
 
 ## 11. Damage, derelicts, beacons and satellites

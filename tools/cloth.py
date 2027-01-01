@@ -1,27 +1,33 @@
-"""Paints a garment: weave, seams, piping, panels and wear, over the folds that uniform_bake.py measured.
+"""Paints the cloth of the clothes that tailor.py cuts: weave, seams, stitching, pressed edges and wear. One set of pictures serves everybody who wears the cut.
 
-    python tools/cloth.py <person.json> <folder> tunic|trousers|leather
+    python tools/cloth.py <out folder> tunic|trousers cut=<any person's piece_cut.npz> [fabric=wool|twill|canvas|knit|linen] [size=4096] [plain=1]
+    python tools/cloth.py <out folder> leather [shoes=shoes03]
 
-The officer's tunic is the default. "cut": {"kind": ...} in the uniform makes other clothes: "sweater" (coarse knit, ribbed edges),
-"cardigan" (fine knit with a button band, over a shirt in the color "shirt") or "jacket" (canvas with a covered closure and a yoke).
+The cloth is painted in a neutral gray: a person's own color is the material's base color factor, so a crew in three colors shares the same three pictures.
+Writes <piece>_color.jpg, <piece>_normal.jpg (OpenGL) and <piece>_orm.jpg (occlusion, roughness, metal). Everything lies on the flat pattern in
+garment_pattern.npz, so lines are measured in real millimeters from the real seams. Folds are in the model, not here. plain=1 leaves out what belongs to
+the uniform: yoke, shaping seams, button band, pocket and elbow patches.
+
+Also writes weave.jpg, a tile of 64 x 64 mm of the bare weave, for engines that can add a detail normal map close up (16 repeats across a meter).
 """
 import glob
-import json
 import os
 import sys
 
+import cv2
 import numpy as np
 import torch
 import torch.nn.functional as F
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import skin
 from skin import D, blur, cells, noise, save
 
-WHO, FOLDER, PIECE = sys.argv[1:4]
-who = json.load(open(WHO, encoding="utf8"))["uniform"]
-KIND = who.get("cut", {}).get("kind")
-out = os.path.join(FOLDER, "skin")
+OUT, PIECE, *REST = sys.argv[1:]
+OPT = dict(a.split("=") for a in REST)
+os.makedirs(OUT, exist_ok=True)
+NEUTRAL = .62                                    # linear gray of plain cloth: a person's color is divided by this
 ramp = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(((v - a) / (b - a)).clamp(0, 1))
 srgb = lambda c: torch.where(c <= .0031308, c * 12.92, 1.055 * c.clamp(min=1e-6) ** (1 / 2.4) - .055)
 rgb = lambda c: torch.tensor(c, device=D, dtype=torch.float32)[None, :, None, None]
@@ -32,248 +38,363 @@ def slope(h):
     return -(torch.roll(h, -1, -1) - torch.roll(h, 1, -1)) / 2, (torch.roll(h, -1, -2) - torch.roll(h, 1, -2)) / 2
 
 
-if PIECE == "leather":                           # the shoes' own picture, with a grain and creases of its own; the belt uses its plain part
-    shoes = json.load(open(WHO, encoding="utf8")).get("shoes", "shoes03")
-    src = skin.load(glob.glob(os.path.join(skin.ASSETS, "clothes", shoes, "*diffuse*.png"))[0])
-    src = F.interpolate(src, (2048, 2048), mode="bicubic").clamp(0, 1)
-    g = src.mean(1, keepdim=True)
-    g[..., int(.885 * 2048):] = g.mean()           # the shoes leave this strip free: smooth, tight leather for the belt
-    d1, d2, who_ = cells(2048, 2048, 7, 4)
-    e1, e2, _ = cells(2048, 2048, 19, 6)
-    grain = (-torch.exp(-((d2 - d1) / .13) ** 2) * .5 - torch.exp(-((e2 - e1) / .08) ** 2) * .6)[None, None]
-    h = grain * .9 + (blur(g, 1.2) - blur(g, 7)).clamp(-.1, .1) * 26
-    x, y = slope(h * .45)
+def relief(h):
+    x, y = slope(h)
     n = torch.cat([x, y, torch.ones_like(x)], 1)
-    save(n / n.norm(dim=1, keepdim=True) * .5 + .5, os.path.join(out, "leather_normal.jpg"))
-    lin = rgb(who["leather"]) * (.75 + 2.2 * (blur(g, 2) - g.mean())).clamp(.35, 2.4) * (1 + .10 * noise(2048, 2048, 60, 3) + .10 * grain)
-    save(srgb(lin), os.path.join(out, "leather_color.jpg"))
-    r = (.36 + .06 * noise(2048, 2048, 90, 5) - .10 * grain).clamp(.2, .8)
-    save(torch.cat([torch.ones_like(r), r, torch.zeros_like(r)], 1), os.path.join(out, "leather_orm.jpg"))
+    return n / n.norm(dim=1, keepdim=True) * .5 + .5
+
+
+def small(x, n):
+    """A picture painted large and kept small: people come in numbers, and half the size costs a quarter."""
+    return F.interpolate(x, (n, n), mode="area")
+
+
+def small_relief(x, n):
+    d = small(x, n) * 2 - 1
+    return d / d.norm(dim=1, keepdim=True) * .5 + .5
+
+
+if PIECE == "leather":                           # the shoes' own picture, with a grain and creases of its own; the belt uses its plain part
+    N = 2048
+    shoes = OPT.get("shoes", "shoes03")
+    src = skin.load(glob.glob(os.path.join(skin.ASSETS, "clothes", shoes, "*diffuse*.png"))[0])
+    src = F.interpolate(src, (N, N), mode="bicubic").clamp(0, 1)
+    g = src.mean(1, keepdim=True)
+    g[..., int(.885 * N):] = g.mean()            # the shoes leave this strip free: smooth, tight leather for the belt
+    d1, d2, _ = cells(N, N, 6, 4)
+    e1, e2, _ = cells(N, N, 15, 6)
+    f1, f2, _ = cells(N, N, 3, 4)
+    g1, g2, _ = cells(N, N, 7.5, 6)
+    d1[..., int(.885 * N):], d2[..., int(.885 * N):] = f1[..., int(.885 * N):], f2[..., int(.885 * N):]        # the belt's grain is finer
+    e1[..., int(.885 * N):], e2[..., int(.885 * N):] = g1[..., int(.885 * N):], g2[..., int(.885 * N):]
+    grain = (-torch.exp(-((d2 - d1) / .15) ** 2) * .5 - torch.exp(-((e2 - e1) / .09) ** 2) * .6)[None, None]
+    creases = F.interpolate(noise(N // 10, N, 3, 8), (N, N), mode="bilinear")
+    creases = -ramp(.9, 2.0, creases.abs())
+    strip = torch.zeros(1, 1, N, N, device=D)
+    strip[..., int(.885 * N):] = 1
+    h = grain * .9 + (blur(g, 1.2) - blur(g, 7)).clamp(-.1, .1) * 26 + creases * .5 * (1 - strip)
+    # the belt: two rows of stitching along its edges
+    u = torch.linspace(0, 1, N, device=D)[None, None, None, :].expand(1, 1, N, N)
+    v = torch.linspace(0, 1, N, device=D)[None, None, :, None].expand(1, 1, N, N)
+    across = ((u - .90) / .09 - .5).abs() * 41                                     # mm from its middle
+    row = torch.exp(-((across - 16.2) / .5) ** 2) * strip
+    dash = ramp(-.3, .1, torch.sin(v * 2 * np.pi * 130))
+    h = h - row * 1.6 + row * dash * 3.2
+    save(small_relief(relief(h * .45), 1024), os.path.join(OUT, "leather_normal.jpg"), quality=72)
+    worn = (noise(N, N, 130, 3) * .5 + noise(N, N, 30, 5) * .3).clamp(-1, 1)
+    lin = rgb([NEUTRAL] * 3) * (.75 + 2.2 * (blur(g, 2) - g.mean())).clamp(.35, 1.6) * (1 + .08 * noise(N, N, 60, 3) + .10 * grain) * (1 + .5 * row * dash)
+    save(small(srgb(lin.clamp(0, 1)), 1024), os.path.join(OUT, "leather_color.jpg"))
+    r = (.50 + .06 * worn - .12 * grain - .05 * creases + .15 * row).clamp(.34, .85)
+    save(small(torch.cat([1 + grain * .3, r, torch.zeros_like(r)], 1), 1024), os.path.join(OUT, "leather_orm.jpg"))
     sys.exit()
 
-get = lambda n: torch.tensor(np.load(os.path.join(FOLDER, f"{PIECE}_{n}.npy")).astype(np.float32), device=D).permute(2, 0, 1)[None]
-fold, at, shade = get("fold"), get("at"), get("shade")
-fit = np.load(os.path.join(FOLDER, "fit.npz"), allow_pickle=True)
-J = {str(k): np.array(v) for k, v in zip(fit["joint_names"], fit["joints"])}
-N = fold.shape[2]
-data = np.load(os.path.join(FOLDER, PIECE + ".npz"))
-import cv2                                       # noqa: E402
-cover = np.zeros((N, N), np.uint8)               # where cloth is, from the light mesh's own UVs
-k = 0
-for f in data["faces"]:
-    n = int((f >= 0).sum())
-    q = data["uv"][k:k + n]
-    k += n
-    cv2.fillPoly(cover, [np.round(np.stack([q[:, 0] * N, (1 - q[:, 1]) * N], 1) * 16).astype(np.int32)], 1, shift=4)
+import sew  # noqa: E402
+from tailor import CROTCH, FRONT, LEG, SIDE, SLEEVE, UP  # noqa: E402
+
+N = int(OPT.get("size", 4096))
+PLAIN = "plain" in OPT
+FABRIC = OPT.get("fabric", "wool" if PIECE == "tunic" else "twill")
+MM = N / (sew.SHEET[PIECE] * 1000)               # pixels per millimeter
+cut = np.load(OPT["cut"], allow_pickle=True)     # any person's cut: the seams run through the same points for everybody
+G, name, uv = cut["F"], cut["piece"], np.load(sew.PATTERN)[PIECE] / 65535.0
+px = np.stack([uv[..., 0] * N, (1 - uv[..., 1]) * N], -1)
+
+
+def paint(mask, face, value=1):
+    cv2.fillConvexPoly(mask, np.round(px[face] * 16).astype(np.int32), value, shift=4)
+
+
+cover = np.zeros((N, N), np.uint8)
+for i in range(len(G)):
+    paint(cover, i)
+if PIECE == "tunic":                             # and the collar's strip
+    q = np.array([[1.00, .850], [1.10, .850], [1.10, 1.355], [1.00, 1.355]]) / sew.SHEET["tunic"]
+    cv2.fillConvexPoly(cover, np.round(np.stack([q[:, 0], 1 - q[:, 1]], 1) * N).astype(np.int32), 1)
 on = torch.tensor(cover, device=D)[None, None].float()
-A, B = data["start"][:int(data["faces"].max()) + 1], data["uv"]
-f0 = data["faces"]
-starts = np.concatenate([[0], np.cumsum((f0 >= 0).sum(1))])[:-1]
-real = np.linalg.norm(A[f0[:, 1]] - A[f0[:, 0]], axis=1)
-drawn = np.linalg.norm(B[starts + 1] - B[starts], axis=1) * N
-MM = float(np.median(drawn / real)) / 1000       # pixels per millimeter
-print(f"{PIECE}: {1 / MM:.2f} mm a pixel, {on.mean().item():.0%} of the picture used")
-x, y, z = at[:, 0:1], at[:, 1:2], at[:, 2:3]
-v, u = torch.meshgrid(torch.arange(N, device=D).float(), torch.arange(N, device=D).float(), indexing="ij")
+corner = {}
+for i, f in enumerate(G):
+    for a in range(4):
+        corner.setdefault((name[i], int(f[a])), []).append(px[i, a])
+
+
+class Line:
+    """Distance to a line drawn on the pattern, and how far along it, in millimeters."""
+
+    def __init__(self, runs, reach=40):
+        zero, far = np.ones((N, N), np.uint8), np.zeros((N, N), np.float32)
+        at = 0.0
+        for run in runs:
+            run = np.asarray(run)
+            for p, q in zip(run[:-1], run[1:]):
+                n = max(2, int(np.linalg.norm(q - p) * 2))
+                t = np.linspace(0, 1, n)
+                xy = np.clip(np.round(p + (q - p) * t[:, None]).astype(int), 0, N - 1)
+                zero[xy[:, 1], xy[:, 0]] = 0
+                far[xy[:, 1], xy[:, 0]] = at + np.linalg.norm(q - p) * t
+                at += np.linalg.norm(q - p)
+        d, lab = cv2.distanceTransformWithLabels(zero, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+        table = np.zeros(lab.max() + 1, np.float32)
+        ys, xs = np.nonzero(zero == 0)
+        table[lab[ys, xs]] = far[ys, xs]
+        self.d = torch.tensor(d / MM, device=D)[None, None]
+        self.s = torch.tensor(table[lab] / MM, device=D)[None, None]
+
+
+def border(test):
+    """Edges of the flat pieces whose two ends pass a test, as short runs."""
+    use = {}
+    for i, f in enumerate(G):
+        for a in range(4):
+            p, q = px[i, a], px[i, (a + 1) % 4]
+            key = (name[i], *sorted([tuple(np.round(p, 1)), tuple(np.round(q, 1))]))
+            use.setdefault(key, []).append((int(f[a]), int(f[(a + 1) % 4]), p, q, name[i]))
+    global _rim
+    _rim = [v[0] for v in use.values() if len(v) == 1] if "_rim" not in globals() else _rim
+    hit = [(p, q) for a, b, p, q, n in _rim if test(a, b, n)]
+    # chained, so that stitches run on from one short edge to the next
+    after = {}
+    for k, (p, q) in enumerate(hit):
+        after[tuple(np.round(p, 1))] = k
+    ends, runs, left = {tuple(np.round(q, 1)) for _, q in hit}, [], set(range(len(hit)))
+    firsts = [k for k, (p, _) in enumerate(hit) if tuple(np.round(p, 1)) not in ends] + list(range(len(hit)))
+    for k in firsts:
+        if k not in left:
+            continue
+        run = [hit[k][0]]
+        while k is not None and k in left:
+            left.discard(k)
+            run.append(hit[k][1])
+            k = after.get(tuple(np.round(hit[k][1], 1)))
+        runs.append(run)
+    return runs
+
+
+def along(piece, ids):
+    """A line through points of the cloth, on one flat piece."""
+    return [[corner[(piece, int(i))][0] for i in ids if (piece, int(i)) in corner]]
+
+
 line = lambda q, at_, w: torch.exp(-((q - at_) / w) ** 2)
-
-
-def stitches(q, at_, along):
-    """A row of thread at distance at_ (mm) from a line: short raised dashes."""
-    return line(q, at_, .55) * ramp(-.35, .1, torch.sin(along * 2 * np.pi / 3.4))
-
-
 h = torch.zeros(1, 1, N, N, device=D)            # height in mm
 tone = torch.ones(1, 1, N, N, device=D)
-trim = torch.zeros(1, 1, N, N, device=D)
-run = (u + v)[None, None] / MM * .72
-diag = lambda pitch: torch.sin((u + v)[None, None] / MM * 2 * np.pi / pitch)
-shirt = torch.zeros(1, 1, N, N, device=D)        # where another garment shows
-knit = None
+worn = torch.zeros(1, 1, N, N, device=D)
+occ = torch.ones(1, 1, N, N, device=D)
+thread = torch.zeros(1, 1, N, N, device=D)
+slow, mid_ = noise(N, N, 30 * MM, 61), noise(N, N, 9 * MM, 62)
 
 
-def upright():
-    """Millimeters across and along the cloth for each pixel: every piece's own up and down, however it lies in the picture."""
-    s = torch.where(x > 0, 1., -1.)
-    el, wr = (torch.tensor(J[b + "L"], device=D, dtype=torch.float32) for b in ("forearm_", "hand_"))
-    ax = (el - wr) / (el - wr).norm()
-    sleeve = x.abs() * ax[0] + z * ax[2]
-    long = torch.where(x.abs() > .235, sleeve, z)
-    gx, gy = (torch.roll(long, -4, 3) - torch.roll(long, 4, 3)), (torch.roll(long, -4, 2) - torch.roll(long, 4, 2))
-    count, label = cv2.connectedComponents(cover)
-    a, b = torch.zeros_like(x), torch.zeros_like(x)
-    lab = torch.tensor(label, device=D)[None, None]
-    calm = torch.hypot(gx, gy) < .02
-    for k_ in range(1, count):
-        m = lab == k_
-        if m.sum() < 400:
-            continue
-        w = m & calm
-        dx, dy = gx[w].mean(), gy[w].mean()
-        n_ = torch.hypot(dx, dy)
-        dx, dy = dx / n_, dy / n_
-        a = torch.where(m, (-dy * u + dx * v) / MM, a)
-        b = torch.where(m, (dx * u + dy * v) / MM, b)
-    return a, b
+def stitch(L, at_, side=None, pitch=3.0):
+    """A row of thread at distance at_ from a line: it sinks into the cloth, and each stitch is a small raised dash."""
+    global h, thread
+    row = line(L.d, at_, .34) * (1 if side is None else side)
+    dash = ramp(-.55, -.05, torch.sin(L.s * 2 * np.pi / pitch))
+    dent = line(L.d, at_, 1.1) * (1 if side is None else side)
+    h = h - dent * (.20 - .06 * dash) + row * dash * .34
+    thread = torch.maximum(thread, row * dash)
 
 
-def stitched(a, b, wide, tall):
-    """Knitting: columns of leaning loops, height 0 to 1."""
-    q = (a / wide) % 1
-    q = (q - .5) * 2
-    best = torch.zeros_like(a)
-    v_ = b / tall
-    for k_ in (-1, 0, 1):
-        e = v_ - v_.floor() - k_ - .5
-        dx = q.abs() - .50 - .26 * e
-        best = torch.maximum(best, (1 - (dx / .52) ** 2 - (e / .86) ** 2).clamp(min=0).sqrt() * (1 + .18 * e))
-    return best
+def seam(L, where=None, press=7.0, pucker=.22):
+    """Two pieces sewn together: a groove, the turned cloth under it, and the slight pucker of thread pulled tight."""
+    global h, occ, tone
+    w = 1 if where is None else where
+    h = h + w * (-.60 * line(L.d, 0, 1.1) + .10 * ramp(press + 2.5, press - 2.5, L.d) * ramp(0, 2.5, L.d))
+    wave = torch.sin(L.s / 2.3 + slow * 2.5) * .5 + torch.sin(L.s / 3.9 + mid_ * 2) * .5
+    h = h + w * wave * pucker * .6 * torch.exp(-L.d / 6.5) * ramp(0, 2, L.d)
+    occ = occ * (1 - w * .45 * line(L.d, 0, 1.1))
+    tone = tone * (1 - w * .16 * line(L.d, 0, 1.0))
 
 
-if PIECE == "tunic" and KIND:
-    front = (y < J["chest"][1] - .02).float()
-    pad, cuff = torch.zeros_like(x), torch.full_like(x, 999.)
-    for s, t in ((1, "L"), (-1, "R")):
-        el, wr = (torch.tensor(J[b + t], device=D, dtype=torch.float32) for b in ("forearm_", "hand_"))
-        ax = (wr - el) / (wr - el).norm()
-        p = at[:, :3]
-        along = ((p - el[None, :, None, None]) * ax[None, :, None, None]).sum(1, keepdim=True)
-        far_ = ((p - el[None, :, None, None] - ax[None, :, None, None] * along)).norm(dim=1, keepdim=True)
-        cuff = torch.where((x * s > .16) & (far_ < .14), ((wr - el).norm() - along) * 1000, cuff)
-    trunk = (x.abs() < .27) & (cuff > 900)
-    hem = torch.where(trunk, (z - z[(on > 0) & trunk].min()) * 1000, torch.full_like(z, 999.))
-    top = (z - (J["neck"][2] - .008)) * 1000
-    neck_ = (x.abs() < .1) * ramp(-2, 2, top)
-    base = who["cloth"]
-    if KIND in ("sweater", "cardigan"):
-        a, b = upright()
-        wide, tall = (5.2, 3.9) if KIND == "sweater" else (3.6, 2.8)
-        knit = stitched(a, b, wide, tall)
-        ribbed = torch.maximum(ramp(62, 58, hem), ramp(62, 58, cuff) * (cuff > -60))
-        if KIND == "sweater":
-            ribbed = torch.maximum(ribbed, neck_)
-        else:
-            # the neckline runs round the throat, with a ribbed edge
-            throat = torch.hypot(x, (y - J["neck"][1]) * .85)
-            open_ = (z - J["neck"][2]) * 700 + (.090 - throat) * 900 + 32 * ((y - J["neck"][1]) / .05).clamp(0, 1)      # the shirt shows further down inside the back
-            neck_ = shirt = (x.abs() < .15) * ramp(-1, 1, open_)
-            edge_ = (x.abs() < .15) * ramp(-15, -14, open_) * (1 - neck_)
-            h += edge_ * (.9 + .5 * torch.sin(torch.atan2(x, J["neck"][1] - y) * 2 * np.pi * 24)) - (x.abs() < .15) * line(open_, 0, 1.2) * 1.2
-            knit = knit * (1 - edge_)
-            band_ = front * ramp(23, 21, (x * 1000).abs()) * trunk * (1 - neck_)
-            ribbed = torch.maximum(ribbed, band_ * .0)
-            knit = knit * (1 - band_) + band_ * (.55 + .45 * torch.sin(b * 2 * np.pi / 3.4))
-            h += band_ * 1.1 - front * trunk * line((x * 1000).abs(), 23, 1.6) * .9
-            h -= front * trunk * line(x * 1000, -21, 1.0) * 1.0
-        rib = torch.sin(a * 2 * np.pi / (wide * 4)).clamp(-.35, .6)
-        h += ribbed * rib * 2.0 - line(hem, 61, 2.0) * .7 - line(cuff, 61, 2.0) * .7
-        tone = tone * (1 + .10 * ribbed * rib)
-        wool, pitch, rough = 0., 2., .92
-    else:                                         # jacket
-        cx = x * 1000
-        flap = front * trunk * (1 - neck_)
-        h += flap * ramp(33, 31, cx) * ramp(-33, -31, cx) * 1.7 - flap * (line(cx.abs(), 33.5, 1.3)) * .9
-        for q in (27, 21):
-            h += flap * stitches(cx.abs(), q, z * 1000) * .4
-        yoke = (z - (J["upper_arm_L"][2] - .055)) * 1000
-        body_ = trunk.float() * (1 - flap * (cx.abs() < 34))
-        h += body_ * (ramp(-1, 1, yoke) * .8 - line(yoke, -1, 1.2) * .8 + stitches(yoke, 4, x * 1000) * .4 + stitches(yoke, 9, x * 1000) * .4)
-        for q in (6, 26, 32):
-            h += stitches(hem, q, run) * .4 + stitches(cuff, q, run) * .4
-        h -= line(hem, 29, 3) * .3 + line(cuff, 58, 1.6) * 1.0
-        h += stitches(cuff, 63, run) * .4 - line(top, 0, 1.6) * (x.abs() < .1) * 1.2
-        tone = tone * (1 - .07 * (torch.rand(1, device=D) * 0 + ramp(30, 0, hem) + ramp(24, 0, cuff) * (cuff > -40)))        # worn paler or darker where it rubs
-        wool, pitch, rough = .8, 1.1, .74
-elif PIECE == "tunic":
-    front = (y < J["chest"][1] - .02).float()
-    arm = torch.zeros_like(x)
-    cuff = torch.full_like(x, 999.)
-    pad = torch.zeros_like(x)
-    for s, t in ((1, "L"), (-1, "R")):
-        el, wr, sh = (torch.tensor(J[b + t], device=D, dtype=torch.float32) for b in ("forearm_", "hand_", "upper_arm_"))
-        p = at[:, :3]
-        ax = (wr - el) / (wr - el).norm()
-        side = (x * s > .16)
-        along = ((p - el[None, :, None, None]) * ax[None, :, None, None]).sum(1, keepdim=True)
-        far_ = ((p - el[None, :, None, None] - ax[None, :, None, None] * along)).norm(dim=1, keepdim=True)
-        cuff = torch.where(side & (far_ < .12), ((wr - el).norm() - along) * 1000, cuff)
-        ua = (el - sh) / (el - sh).norm()
-        q = ((p - sh[None, :, None, None]) * ua[None, :, None, None]).sum(1, keepdim=True) * 1000
-        r_ = ((y - sh[1]) / .056) ** 2 + ((q - 6) / 74) ** 2
-        up_ = (z > sh[2] + .012 - q / 1000 * .62)
-        inside_ = ramp(1.0, .94, r_) * up_ * (x * s > .06)
-        pad = torch.maximum(pad, inside_)
-        h += inside_ * (torch.sin(q * 2 * np.pi / 8.5).abs() ** .6 * 1.5)
-        h -= line(r_, .97, .035) * up_ * (x * s > .06) * .9
-    tone = tone * (1 - .20 * pad)
-    # the closure runs down his left side of the chest, from the collar to the hem
-    cx = (x - .052 - .10 * ramp(J["neck"][2] - .02, J["neck"][2] - .16, z) * .35) * 1000
-    lap = front * (cx.abs() < 40)
-    h += lap * (ramp(-1.2, .4, -cx) * 1.0 * ramp(-34, -20, cx)) - lap * line(cx, 1.4, 1.0) * 1.1
-    trim = torch.maximum(trim, lap * ramp(1.5, .8, (cx + 1.6).abs()))
-    h += lap * stitches(cx, -7, z * 1000) * .35
-    # cuffs, hem, collar
-    trim = torch.maximum(trim, ramp(1.4, .8, (cuff - 78).abs()))
-    h += ramp(1.8, .4, (cuff - 78).abs()) * .8
-    tone = tone * (1 - .22 * ramp(78, 77, cuff) * (cuff > -40))
-    h += stitches(cuff, 72, run) * .35 + stitches(cuff, -4, run) * .35
-    hem = (z - z[on > 0].min()) * 1000
-    h += stitches(hem, 14, run) * .40 - line(hem, 14, 3) * .25
-    top = (z - (J["neck"][2] - .008)) * 1000 * (x.abs() < .1)
-    h -= line(top, 0, 1.6) * (x.abs() < .1) * 1.2
-    belt = (z - float(data["waist"])) * 1000 * (cuff > 900)
-    base, wool, pitch, rough = who["cloth"], 1.0, 1.9, .82
-else:
-    s = torch.where(x > 0, 1., -1.)
-    base, wool, pitch, rough = who["trousers"], .7, 1.5, .80
-    hem = (z - z[on > 0].min()) * 1000
-    h += stitches(hem, 26, run) * .30
-    # a pressed crease down the front and back of each leg
-    kx = torch.where(z > J["shin_L"][2], J["shin_L"][0] + (J["thigh_L"][0] - J["shin_L"][0]) * (z - J["shin_L"][2]) / (J["thigh_L"][2] - J["shin_L"][2]),
-                     J["foot_L"][0] + (J["shin_L"][0] - J["foot_L"][0]) * (z - J["foot_L"][2]) / (J["shin_L"][2] - J["foot_L"][2]))
-    h += torch.exp(-((x.abs() - kx).abs() * 1000 / 3.2)) * 1.6
-# sewn seams: a groove with a row of stitches on either side
-def sewn(q, among, along):
-    global h
-    h = h - among * line(q, 0, 1.2) * 1.3 + among * (stitches(q.abs(), 5.5, along) * .38 - line(q.abs(), 5.5, 2.2) * .18)
+def rub(L, reach, much=1.0, where=1):
+    global worn
+    worn = torch.maximum(worn, torch.exp(-L.d / reach) * much * where)
 
 
+piece_mask = lambda *names: block(np.flatnonzero(np.isin(name, names)))
+
+
+def block(faces):
+    m = np.zeros((N, N), np.uint8)
+    for i in faces:
+        paint(m, i)
+    return torch.tensor(m, device=D)[None, None].float()
+
+
+def faces_of(ids):
+    """Squares whose corners all lie in a block of points."""
+    return np.flatnonzero(np.isin(G, np.unique(ids)).all(1))
+
+
+has = lambda *sets: (lambda s: lambda a, b, n: a in s and b in s)(set(int(i) for q in sets for i in np.ravel(q)))
+patch = torch.zeros(1, 1, N, N, device=D)        # where the grain of the cloth runs the other way
 if PIECE == "tunic":
-    for s_, t in ((1, "L"), (-1, "R")):
-        sh = J["upper_arm_" + t]
-        c0 = sh + np.array([-s_ * .020, 0, 0])
-        q = ((x - c0[0]) * s_ * .88 - (z - c0[2]) * .47) * 1000
-        near_ = ((x - c0[0]) ** 2 + (y - c0[1]) ** 2 + (z - c0[2]) ** 2 < .118 ** 2).float() * (1 - pad)
-        sewn(q, near_, torch.atan2(y - c0[1], z - c0[2]) * 75)
-        sewn((y - J["chest"][1] - .012) * 1000, ((x * s_ > .10) & (z < sh[2] - .16) & (cuff > 900)).float(), z * 1000)
+    fr, bk, low, sl = cut["id_front"], cut["id_back"], cut["id_low"], {t: cut["id_sleeve_" + t] for t in "LR"}
+    sc = int(cut["sc"])
+    neck = np.r_[fr[UP, sc:-sc], bk[UP, sc:-sc]]
+    shoulder = np.r_[fr[UP, :sc + 1], fr[UP, -sc - 1:]]
+    arm0 = np.r_[sl["L"][0], sl["R"][0]]
+    hemline, wrist = low[-1], np.r_[sl["L"][-1], sl["R"][-1]]
+    whole_front = np.concatenate([low[::-1][:-1, :FRONT + 1], fr])
+    whole_back = np.concatenate([low[::-1][:-1, FRONT + SIDE:2 * FRONT + SIDE + 1][:, ::-1], bk])
+    body_, sleeves = piece_mask("front", "back"), piece_mask("sleeve_L", "sleeve_R")
+    known = has(neck, shoulder, arm0, hemline, wrist)
+    L_hem, L_neck, L_sh, L_arm, L_wr = (Line(border(has(s))) for s in (hemline, neck, shoulder, arm0, wrist))
+    sides = Line(border(lambda a, b, n: n in ("front", "back") and not known(a, b, n)))
+    under = Line(border(lambda a, b, n: n.startswith("sleeve") and not known(a, b, n)))
+    seam(L_sh)
+    stitch(L_sh, 6, body_)
+    seam(L_arm, press=9, pucker=.34)
+    stitch(L_arm, 5.5, body_)
+    seam(sides)
+    seam(under)
+    seam(L_neck, pucker=.12)
+    if not PLAIN:
+        yokes = Line(along("front", fr[UP - sew.YOKE_F]) + along("back", bk[UP - sew.YOKE_B]))
+        seam(yokes, body_)
+        yoke = block(np.r_[faces_of(fr[UP - sew.YOKE_F:]), faces_of(bk[UP - sew.YOKE_B:])])
+        for q in (2.2, 8.0):
+            stitch(yokes, q, yoke)
+        tone = tone * (1 - .07 * yoke)
+        # shaping seams from the yoke to the hem, in front and behind
+        down_f = [whole_front[:-sew.YOKE_F, c] for c in (15, FRONT - 15)]
+        down_b = [whole_back[:-sew.YOKE_B, c] for c in (17, FRONT - 17)]
+        shaping = Line([r for c in down_f for r in along("front", c)] + [r for c in down_b for r in along("back", c)])
+        seam(shaping, body_, press=6)
+        stitch(shaping, 2.4, body_)
+        # the button band and its stitching
+        c0, c1 = sew.PLACKET
+        band = block(faces_of(whole_front[:, c0:c1 + 1]))
+        edge, back_ = Line(along("front", whole_front[:, c0])), Line(along("front", whole_front[:, c1]))
+        stitch(edge, 7, band)
+        stitch(edge, 34, band)
+        seam(back_, body_, press=4)
+        occ = occ * (1 - .5 * line(edge.d, 1.5, 2.5) * (1 - band) * body_)
+        # the welt pocket
+        a, b, r0, r1 = sew.POCKET
+        ids = fr[r0:r1 + 1, a:b + 1]
+        rim = Line(along("front", np.r_[ids[0], ids[1:, -1], ids[-1][::-1][1:], ids[::-1, 0][1:]]))
+        welt = block(faces_of(ids))
+        stitch(rim, 2.2, welt)
+        occ = occ * (1 - .45 * torch.exp(-rim.d / 1.6) * (1 - welt) * body_)
+        patch = torch.maximum(patch, welt)
+    for t in "LR":                               # cuffs and elbow patches
+        p = "sleeve_" + t
+        cuff = block(faces_of(sl[t][-sew.CUFF - 1:]))
+        ring = Line(along(p, sl[t][-sew.CUFF - 1]))
+        seam(ring, sleeves * (1 - cuff), press=.1, pucker=.25)
+        for q in (5, 8):
+            stitch(ring, q, cuff)
+        if PLAIN:
+            continue
+        r_, c_ = np.mgrid[0:SLEEVE + 1, 0:sl[t].shape[1]]
+        mid_c, mid_r = UP + UP * .62, SLEEVE * .505
+        inside = (np.abs((r_ - mid_r) / 15.5) ** 2.6 + np.abs((c_ - mid_c) / 10.5) ** 2.6) < 1
+        fs = [f for f in faces_of(sl[t][inside]) if name[f] == p]
+        raw = block(fs)
+        soft = (blur(raw, 2.2 * MM) > .5).float()
+        cont, _ = cv2.findContours((soft[0, 0].cpu().numpy() * 255).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        L = Line([np.r_[c[:, 0], c[:1, 0]].astype(float) for c in cont[:1]])
+        h = h + soft * .55 * ramp(0, 1.2, L.d)
+        occ = occ * (1 - .35 * torch.exp(-L.d / 1.4) * (1 - soft) * sleeves)
+        for q in (2.0, 6.5):
+            stitch(L, q, soft)
+        patch = torch.maximum(patch, soft)
+        worn = torch.maximum(worn, soft * (.55 + .25 * slow).clamp(0, 1))
+        tone = tone * (1 - .05 * soft)
+    stitch(L_hem, 20, body_)
+    h = h + .35 * ramp(22, 19, L_hem.d) * body_
+    stitch(L_wr, 5, sleeves)
+    rub(L_wr, 7, .9)
+    rub(L_hem, 5, .6)
+    if not PLAIN:
+        rub(edge, 4, .6, band)
+    # the collar's strip: stitched along its edge
+    S = sew.SHEET["tunic"]
+    y_, x_ = torch.meshgrid(torch.arange(N, device=D).float(), torch.arange(N, device=D).float(), indexing="ij")
+    cu, cv_ = (x_ / N * S - 1.00) * 1000, ((1 - y_ / N) * S - .850) * 1000
+    strip = ((cu > -2) & (cu < 103) & (cv_ > -3) & (cv_ < 506)).float()[None, None]
+
+    class Edge:
+        d, s = ((cu - 44.5).abs())[None, None], cv_[None, None]
+    for q in (6.0,):
+        stitch(Edge, q, strip)
+    rub(Edge, 5, .8, strip)
 else:
-    for s_, t in ((1, "L"), (-1, "R")):
-        sewn((y - J["shin_" + t][1] - .012) * 1000, ((x - kx * s_) * s_ > .02).float() * (x * s_ > 0), z * 1000)
-# twill, uneven yarn, and the fuzz of wool
-yarn = noise(N, N, 3, 41) * .35 + noise(N, N, 9, 42) * .25
-if knit is not None:
-    h = h + knit * (1.0 if KIND == "sweater" else .7) * (1 - shirt)
-    wool = .9 * shirt                            # the shirt is plain woven cloth
-weave = (diag(pitch) * .5 + torch.sin((u - v)[None, None] / MM * 2 * np.pi / (pitch * .62)) * .22) * (1 + yarn)
-fuzz = noise(N, N, 1.6, 43) * .25
-h = h + (weave * .20 + fuzz * .09) * wool * (1 - trim)
-hp = blur(h, .7) * MM
-sx, sy = slope(hp)
-f3 = fold[:, :3] * 2 - 1 if fold[:, 2:3][on > 0].min() >= 0 else fold[:, :3]
-good = blur(((on > 0) & (f3[:, 2:3] > .50)).float(), 4).clamp(0, 1) ** 3
-f3 = f3 * good + rgb([0., 0., 1.]) * (1 - good)     # under the arms the cloth folds over itself: no relief there
-n = torch.cat([f3[:, 0:1] * 1.08 / f3[:, 2:3].clamp(min=.2) + sx, f3[:, 1:2] * 1.08 / f3[:, 2:3].clamp(min=.2) + sy, torch.ones_like(sx)], 1)
-save(n / n.norm(dim=1, keepdim=True) * .5 + .5, os.path.join(out, PIECE + "_normal.jpg"))
-occ = shade[:, 0:1].clamp(.35, 1)
-occ = torch.where(on > 0, occ, torch.ones_like(occ))
-seen = blur(h - blur(h, 2.5 * MM * 2), .6)
-base_ = rgb(base) if KIND is None or PIECE != "tunic" else rgb(base) * (1 - shirt) + rgb(who.get("shirt", base)) * shirt
-if knit is not None:
-    tone = tone * (1 - (1 - shirt) * (.30 - .34 * knit))
-c = base_ * tone * (1 + .20 * weave + .24 * fuzz + .05 * noise(N, N, 60 * MM, 44) + .035 * noise(N, N, 8 * MM, 45)) * (1 + .22 * seen.clamp(-1, .6)) * (.72 + .28 * occ)
-c = c * (1 - trim) + rgb(who["trim"]) * trim * (1 + .1 * weave)
-col = srgb(c.clamp(0, 1))
-ro = (rough + .06 * noise(N, N, 30 * MM, 46) - .05 * weave) * (1 - trim) + .42 * trim
-half = lambda t: F.interpolate(t, (2048, 2048), mode="area")
-save(half(col), os.path.join(out, PIECE + "_color.jpg"))
-save(half(torch.cat([occ, ro.clamp(.1, 1), torch.zeros_like(ro)], 1)), os.path.join(out, PIECE + "_orm.jpg"))
+    hipid, lg = cut["id_hips"], {t: cut["id_leg_" + t] for t in "LR"}
+    hemline = np.r_[lg["L"][-1], lg["R"][-1]]
+    waistline = hipid[-1]
+    known = has(hemline, waistline)
+    L_hem = Line(border(has(hemline)))
+    seams = Line(border(lambda a, b, n: not known(a, b, n)))
+    seam(seams)
+    stitch(seams, 2.2)
+    stitch(L_hem, 32)
+    h = h + .30 * ramp(34, 31, L_hem.d)
+    rub(L_hem, 6, .7)
+    hf, inn = (LEG - CROTCH) // 2, LEG - CROTCH // 2
+    lines = []
+    for t in "LR":                               # creases pressed down the front and the back, slanted pockets
+        lines += along("front_" + t, lg[t][4:, (hf + inn - LEG) // 2]) + along("back_" + t, lg[t][4:, (hf + inn) // 2])
+    crease = Line(lines)
+    h = h + torch.exp(-crease.d / 1.5) * .9
+    worn = torch.maximum(worn, torch.exp(-crease.d / 1.0) * .45)
+    for t in "LR":                               # knees and seat shine a little from use
+        ids = lg[t][int(len(lg[t]) * .36):int(len(lg[t]) * .56)]
+        knee = block([f for f in faces_of(ids) if name[f] == "front_" + t])
+        worn = torch.maximum(worn, blur(knee, 22 * MM / 2) * (.50 + .20 * slow).clamp(0, 1))
+    seat = block([f for f in range(len(G)) if name[f].startswith("back") and px[f][:, 1].mean() < np.percentile(px[name == name[f]][:, :, 1], 24)])
+    worn = torch.maximum(worn, blur(seat, 20 * MM / 2) * (.42 + .2 * slow).clamp(0, 1))
+
+# ---- the cloth itself
+v, u = torch.meshgrid(torch.arange(N, device=D).float() / MM, torch.arange(N, device=D).float() / MM, indexing="ij")
+u, v = u[None, None], v[None, None]
+
+
+def weave(a, b, kind):
+    """Height of the yarns, about -1 to 1, at millimeters a across and b along the cloth, and how rough they are."""
+    w1, w2 = noise(N, N, 2.0 * MM, 41) * .5, noise(N, N, 7 * MM, 42) * .5
+    thick = F.interpolate(noise(N // 50, N, 1.1 * MM, 43), (N, N), mode="bilinear") * .14          # single yarns are thicker and thinner
+    if kind in ("wool", "twill"):
+        pitch = 1.70 if kind == "wool" else 1.45
+        q = (a * .86 + b * .50) / pitch * 2 * np.pi + w2 * .7
+        rib = torch.sin(q) * .75 + torch.sin(2 * q + 1) * .15
+        across = torch.sin((a * .5 - b * .86) / (pitch * .62) * 2 * np.pi) * .35
+        return (rib + across * (rib > -.2)) * (1 + w1) + thick * .8
+    if kind == "knit":
+        wide, tall = 3.4, 2.7
+        x = ((a / wide) % 1 - .5) * 2
+        best = torch.zeros_like(a)
+        t = b / tall
+        for k_ in (-1, 0, 1):
+            e = t - t.floor() - k_ - .5
+            dx = x.abs() - .50 - .26 * e
+            best = torch.maximum(best, (1 - (dx / .52) ** 2 - (e / .86) ** 2).clamp(min=0).sqrt() * (1 + .18 * e))
+        return (best * 2 - 1) * 2.2 + w1 * .4
+    pitch = 1.5 if kind == "canvas" else 1.25
+    over = torch.sin(a * np.pi / pitch * 1.0) * torch.sin(b * np.pi / pitch * 1.0)
+    return (torch.where(over > 0, torch.cos(a * 2 * np.pi / pitch).abs(), torch.cos(b * 2 * np.pi / pitch).abs()) * 1.6 - .8) * (1 + w1) + thick * 1.6
+
+
+DEEP = dict(wool=.105, twill=.070, canvas=.13, knit=.20, linen=.10)[FABRIC]
+W = weave(u, v, FABRIC) * (1 - patch) + weave(v, -u, FABRIC) * patch
+hairy = F.interpolate(noise(N, N // 6, 1.5, 44), (N, N), mode="bilinear") * .5 + F.interpolate(noise(N // 6, N, 1.5, 45), (N, N), mode="bilinear") * .5
+nap = {"wool": .050, "knit": .05}.get(FABRIC, .015)
+fine = h + (W * DEEP * (1 - .35 * worn) + hairy * nap) * (1 - thread)
+save(small_relief(relief(blur(fine, .6) * MM), 2048), os.path.join(OUT, PIECE + "_normal.jpg"), quality=80)
+shade = (blur(h, 1.5) - blur(h, 6 * MM)).clamp(-.8, .5)
+melange = hairy * .035 + noise(N, N, 1.4, 47) * .035       # wool is spun from light and dark fibers
+c = NEUTRAL * tone * (1 + .11 * W.clamp(-1.5, 1.5) * (1 - thread) + melange) * (1 + .020 * slow + .020 * mid_) * (1 + .12 * shade) * (1 + .13 * worn) * (1 - .22 * thread)
+c = c * (.80 + .20 * occ)
+c = srgb(c.clamp(0, 1)).expand(1, 3, N, N)
+save(F.interpolate(c, (min(N, 2048),) * 2, mode="area"), os.path.join(OUT, PIECE + "_color.jpg"))
+base = dict(wool=.88, twill=.82, canvas=.84, knit=.92, linen=.86)[FABRIC]
+ro = base + .05 * (1 - occ) + .025 * slow + .02 * mid_ - .035 * W.clamp(-1, 1) - .085 * worn + .03 * hairy - .12 * thread
+orm = torch.cat([occ * (1 - .10 * (W < -.5).float()), ro.clamp(.66, .96), torch.zeros_like(ro)], 1)
+save(small(orm, 1024), os.path.join(OUT, PIECE + "_orm.jpg"))
+# ---- a tile of the bare weave
+n = 1024
+a = torch.arange(n, device=D).float() / n * 2 * np.pi
+q = (torch.round(torch.tensor(64 * .86 / 1.7)) * a[None, :] + torch.round(torch.tensor(64 * .5 / 1.7)) * a[:, None])
+r = (torch.round(torch.tensor(64 * .5 / 1.05)) * a[None, :] - torch.round(torch.tensor(64 * .86 / 1.05)) * a[:, None])
+t = (torch.sin(q) * .75 + torch.sin(r) * .35)[None, None]
+save(relief(t * .10 * n / 64), os.path.join(OUT, "weave.jpg"))
+print(f"PAINTED {PIECE} in {FABRIC}: {1 / MM:.2f} mm a pixel, {on.mean().item():.0%} of the picture used,", {f: os.path.getsize(os.path.join(OUT, f)) // 1024 for f in os.listdir(OUT) if f.startswith(PIECE) and f.endswith("jpg")})

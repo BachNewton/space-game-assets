@@ -93,7 +93,7 @@ def picture(path, data=False):
     return im
 
 
-def material(name, color=None, normal=None, orm=None, alpha=None, flat=None, rough=.6, metal=0.0, relief=1.0, cut=None, tint=None, shine=.5):
+def material(name, color=None, normal=None, orm=None, alpha=None, flat=None, rough=.6, metal=0.0, relief=1.0, cut=None, shine=.5, factor=None):
     """A material that glTF carries whole."""
     m = bpy.data.materials.new(name)
     m.use_nodes, m.use_fake_user = True, True
@@ -106,7 +106,17 @@ def material(name, color=None, normal=None, orm=None, alpha=None, flat=None, rou
     if color:
         t = nt.nodes.new("ShaderNodeTexImage")
         t.image = picture(color)
-        nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+        if factor is None:
+            nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+        else:                                    # the exporter turns this into the material's base color factor
+            x = nt.nodes.new("ShaderNodeMix")
+            x.data_type, x.blend_type = "RGBA", "MULTIPLY"
+            x.inputs["Factor"].default_value = 1
+            for i in x.inputs:
+                if i.name == "B" and i.type == "RGBA":
+                    i.default_value = (*factor, 1)
+            nt.links.new(t.outputs["Color"], next(i for i in x.inputs if i.name == "A" and i.type == "RGBA"))
+            nt.links.new(next(o for o in x.outputs if o.type == "RGBA"), b.inputs["Base Color"])
         if alpha:
             if cut is not None:
                 r = nt.nodes.new("ShaderNodeMath")
@@ -156,7 +166,7 @@ class Person:
         m = dict(who["body"])
         m["race"] = dict(who["origin"])
         self.base = HumanService.create_human(macro_detail_dict=m, scale=.1)
-        for name, w in who["face"].items():
+        for name, w in {**who["face"], **who.get("shape", {})}.items():             # "shape": the same for the rest of the body
             for s in (("l-", "r-") if not name.startswith("*") else ("",)):
                 kind, t = name.lstrip("*").split("/")
                 TargetService.load_target(self.base, os.path.join(TARGETS, kind, s + t + ".target.gz"), weight=w, name=f"face {s}{t}")
@@ -185,6 +195,7 @@ class Person:
             if key not in keys:
                 path = next(p for d in ("faceunits", "visemes") for p in [os.path.join(ASSETS, "targets", d, name + ".target")] if os.path.exists(p))
                 self.T.load_target(self.base, path, weight=0, name=key)
+            keys[key].slider_min = -1            # a weight may be negative, and Blender holds it at the slider's end
             keys[key].value = w
         bpy.context.view_layer.update()
         out = {"body": points(self.base), **{p: self.fitted(p) for p in self.extra}}
@@ -241,7 +252,7 @@ class Person:
         # hair in layers: the scalp's own faces, a little further out each time
         H, W = self.mask.shape
         look = lambda u: self.mask[np.clip(((1 - u[:, 1]) * H).astype(int), 0, H - 1), np.clip((u[:, 0] * W).astype(int), 0, W - 1)]
-        hairy = np.array([look(u).max() > .12 and (u[:, 0] < (.892 if self.who.get("style") else SCALP[2])).all() for u in head.uv])
+        hairy = np.array([look(u).max() > .12 and (u[:, 0] < (.892 if self.who.get("style", {}).get("kind", "short") != "short" else SCALP[2])).all() for u in head.uv])
         scalp = [f for f, h in zip(head.faces, hairy) if h]
         suv = [u for u, h in zip(head.uv, hairy) if h]
         P = body[head.of]
@@ -265,10 +276,21 @@ class Person:
             thick = np.array([thick[list(near[i])].mean() * .5 + thick[i] * .5 if i in near else thick[i] for i in range(len(P))])
         thick = np.clip(thick[used] * 1.05, .10, 1)
         self.shells, self.lit, style = [], None, self.who.get("style")
+        full_ = np.zeros(len(P))
+        full_[used] = thick
+        head.faces = [tuple(int(i) for i in f) for f in head.faces]
+        long_ = bool(style) and style["kind"] != "short"
+        eye = rest["eyes"].mean(0)
+
+        def hidden(f, u):
+            """What nobody sees needs no fine shape: the scalp under long hair, ears under a bob, and the inside of mouth and nose."""
+            m = move_uv("head" if on_head(u) else "neck", u).mean(0)
+            q = P[list(f)]
+            ear = long_ and style["kind"] == "bob" and np.abs(q[:, 0]).min() > .066 and abs(q[:, 2].mean() - eye[2]) < .07
+            return not 0 <= m[0] <= 1 or not 0 <= m[1] <= 1 or ear or long_ and min(full_[list(f)]) > .80
+        head.hidden = [bool(hidden(f, u)) for f, u in zip(head.faces, head.uv)]
         if style:                                # longer hair stands on the skin; the head shapes move each strip by its root
             import hair
-            full_ = np.zeros(len(P))
-            full_[used] = thick
             hv, hn, hf, hu, root = hair.grow(P, head.faces, scalp, full_, rest["eyes"].mean(0), style)
             at = sum(len(v) for v in V)
             V.append(hv)
@@ -279,29 +301,32 @@ class Person:
             layer = type("Layer", (), {})()
             layer.of, layer.faces, layer.points, layer.normals = head.of[root], hf, hv, hn
             self.pieces.append(("strips", layer, hu, 3, None))
-        for k in range(0 if style else LAYERS):
+        close = not style or style["kind"] == "short"            # clipped hair: layers over the whole scalp, and for a short cut the strips of the top grow out of them
+        for k in range(LAYERS if close else 0):
             at = sum(len(v) for v in V)
             off = nrm[used] * (self.who["hair_length"] * (k + .4) / LAYERS * thick)[:, None]
             V.append(P[used] + off)
             F.extend(tuple(int(new[i]) + at for i in f) for f in scalp)
             U.extend(scalp_uv(k, u) for u in suv)
-            M.extend([3] * len(scalp))
+            M.extend([4 if style else 3] * len(scalp))
             OF.append(("body", head.of[used]))
             self.shells.append((at, len(used)))
             layer = type("Layer", (), {})()
             layer.used, layer.of, layer.faces = used, head.of[used], [tuple(int(new[i]) for i in f) for f in scalp]
-            self.pieces.append(("hair", layer, [scalp_uv(k, u) for u in suv], 3, off))
+            self.pieces.append(("hair", layer, [scalp_uv(k, u) for u in suv], 4 if style else 3, off))
         pic = lambda n: os.path.join(self.pics, n)
         skin = material("Skin", pic("color.jpg"), pic("normal.jpg"), pic("orm.jpg"))
         mats = [skin, material("Brows", pic("brows.png"), alpha=True, rough=.7), material("Lashes", pic("lashes.png"), alpha=True, rough=.6),
-                material("Hair", pic("strands.png"), pic("strands_normal.jpg"), alpha=True, cut=.5, rough=.68, shine=.2) if style else material("Hair", pic("hair.png"), alpha=True, cut=.5, rough=.85)]
+                material("Hair", pic("strands.png"), pic("strands_normal.jpg"), alpha=True, cut=.5, rough=.78, shine=.10) if style else material("Hair", pic("hair.png"), alpha=True, cut=.5, rough=.85)]
+        if style and close:
+            mats.append(material("HairClose", pic("hair.png"), alpha=True, cut=.5, rough=.85))
         self.mats, self.on_head = mats, body[head.of]
         ob = mesh("HeadPreview", np.concatenate(V), F, U, mats, M)
         self.of, self.rest = OF, np.concatenate(V)
         hob = mesh("HandsPreview", body[hands.of], hands.faces, [move_uv("hands", u) for u in hands.uv], [skin])
         self.hands_of = hands.of
         count = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
-        print("TRIANGLES head", count(ob), "of which hair", 2 * len(hf) if style else LAYERS * sum(len(f) - 2 for f in scalp), "hands", count(hob), "neck bottom", round(self.neck_z, 3))
+        print("TRIANGLES head", count(ob), "of which hair", (2 * len(hf) if style else 0) + (LAYERS * sum(len(f) - 2 for f in scalp) if close else 0), "hands", count(hob), "neck bottom", round(self.neck_z, 3))
         return ob, hob
 
 
@@ -319,7 +344,7 @@ def shared(name):
 
 
 def fit(p, out):
-    """The skeleton, and everything uniform.py needs to cut clothes."""
+    """The skeleton, and everything tailor.py needs to cut clothes."""
     rig = p.H.add_builtin_rig(p.base, "game_engine")
     p.rig = rig
     me = p.base.data
@@ -350,6 +375,22 @@ def fit(p, out):
         for i, f in enumerate(fs):
             F[i, :len(f)] = new[list(f)]
         data[key], data[key + "_faces"], data[key + "_weights"] = body[used], F, p.weights[used]
+    before = set(bpy.data.objects)               # the shoes: cloth falls over them too
+    name = p.who.get("shoes", "shoes03")
+    p.H.add_mhclo_asset(os.path.join(ASSETS, "clothes", name, name + ".mhclo"), p.base, asset_type="Clothes", subdiv_levels=0, material_type="MAKESKIN", set_up_rigging=False)
+    shoe = (set(bpy.data.objects) - before).pop()
+    q, P = Part(shoe), points(shoe)
+    F = np.full((len(q.faces), 4), -1)
+    for i, f in enumerate(q.faces):
+        F[i, :len(f)] = f
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(data["body"]))
+    for i, v in enumerate(data["body"]):
+        kd.insert(v, i)
+    kd.balance()
+    data["shoes"], data["shoes_faces"], data["shoes_uv"] = P[q.of], F, np.concatenate(q.uv)
+    data["shoes_weights"] = np.array([data["body_weights"][[i for _, i, _ in kd.find_n(v, 4)]].mean(0) for v in P[q.of]])
+    bpy.data.objects.remove(shoe)
     np.savez(os.path.join(out, "fit.npz"), cut=json.dumps(p.who["uniform"].get("cut", {})), bones=np.array(bones), joint_names=np.array(bones), joints=np.array([joints[b][0] for b in bones]), tails=np.array([joints[b][1] for b in bones]), **data)
     print("FIT", len(bones), "bones")
 
@@ -398,10 +439,10 @@ def studio(c):
 SHAPES = {
     **{f"viseme_{v}": {f"viseme_{v}": 1} for v in "sil PP FF TH DD kk CH SS nn RR aa E I O U".split()},
     "blink": {"eyeBlinkLeft": 1, "eyeBlinkRight": 1},
-    "smile": {"mouthSmileLeft": .85, "mouthSmileRight": .85, "cheekSquintLeft": .5, "cheekSquintRight": .5},
-    "frown": {"mouthFrownLeft": .9, "mouthFrownRight": .9, "browDownLeft": .25, "browDownRight": .25},
+    "smile": {"mouthSmileLeft": .85, "mouthSmileRight": .85, "cheekSquintLeft": 1, "cheekSquintRight": 1, "eyeSquintLeft": .30, "eyeSquintRight": .30},
+    "frown": {"mouthFrownLeft": .9, "mouthFrownRight": .9, "browDownLeft": .20, "browDownRight": .20, "browInnerUp": -.20},
     "brows_up": {"browInnerUp": .8, "browOuterUpLeft": .9, "browOuterUpRight": .9},
-    "brows_down": {"browDownLeft": 1, "browDownRight": 1}, "brows_worried": {"browInnerUp": 1, "mouthFrownLeft": .2, "mouthFrownRight": .2},
+    "brows_down": {"browDownLeft": .75, "browDownRight": .75, "browInnerUp": -.70}, "brows_worried": {"browInnerUp": 1, "mouthFrownLeft": .2, "mouthFrownRight": .2},
     "eyes_wide": {"eyeWideLeft": 1, "eyeWideRight": 1}, "squint": {"eyeSquintLeft": 1, "eyeSquintRight": 1},
     "look_left": {"eyeLookOutLeft": 1, "eyeLookInRight": 1}, "look_right": {"eyeLookInLeft": 1, "eyeLookOutRight": 1},
     "look_up": {"eyeLookUpLeft": 1, "eyeLookUpRight": 1}, "look_down": {"eyeLookDownLeft": 1, "eyeLookDownRight": 1}}
@@ -440,6 +481,37 @@ def finer(V, faces, uv=None, weights=None):
         res.append(W)
     bpy.data.objects.remove(ob)
     return res[0] if len(res) == 1 else res
+
+
+def coarse(v, f, u, w, faces, deep):
+    """Undo that subdivision for the faces that are hidden: each is one face again, with a point more where its neighbor is fine, so nothing gapes.
+    Gives the arrays and which points are left."""
+    at = np.concatenate([[0], np.cumsum([len(q) for q in faces])])
+    shared = {}
+    for q, d in zip(faces, deep):
+        for a, b in zip(q, q[1:] + q[:1]):
+            shared.setdefault((min(a, b), max(a, b)), []).append(d)
+    F, U = [], []
+    for i, (q, d) in enumerate(zip(faces, deep)):
+        if not d:
+            F += f[at[i]:at[i + 1]]
+            U += u[at[i]:at[i + 1]]
+            continue
+        ring, corner = [], []
+        for j in range(len(q)):
+            part, pu = f[at[i] + j], u[at[i] + j]          # a corner, the middle of the next edge, the middle of the face, the middle of the edge before
+            k = part.index(q[j])
+            ring.append(q[j])
+            corner.append(pu[k])
+            if not all(shared[min(q[j], q[(j + 1) % len(q)]), max(q[j], q[(j + 1) % len(q)])]):
+                ring.append(part[(k + 1) % 4])
+                corner.append(pu[(k + 1) % 4])
+        F.append(tuple(ring))
+        U.append(np.array(corner))
+    left = np.unique(np.concatenate([list(q) for q in F]))
+    new = np.zeros(len(v), int)
+    new[left] = np.arange(len(left))
+    return v[left], [tuple(int(new[i]) for i in q) for q in F], U, w[left], left
 
 
 def rims(F):
@@ -562,7 +634,14 @@ def bevelled(name, outline, height, project, mat, edge=.0008):
     k = len(o)
     for r_ in range(len(rows) - 1):
         F += [(r_ * k + i, r_ * k + (i + 1) % k, (r_ + 1) * k + (i + 1) % k, (r_ + 1) * k + i) for i in range(k)]
-    F.append(tuple((len(rows) - 1) * k + i for i in range(k)))
+    last = (len(rows) - 1) * k
+    if name in ("b", "r"):                       # a bar: a ladder from end to end
+        i, j = 0, k - 1
+        while j - i > 1:
+            F.append((last + i, last + i + 1, last + j - 1, last + j) if j - i > 2 else (last + i, last + i + 1, last + j))
+            i, j = i + 1, j - 1
+    else:
+        F.append(tuple(last + i for i in range(k)))
     return np.array(V), F
 
 
@@ -574,71 +653,40 @@ def dress(p, folder, out):
     J = dict(zip(bones, fitd["joints"]))
     rig = skeleton(fitd["joints"], fitd["tails"], bones)
     pic = lambda n: os.path.join(p.pics, n)
-    piece_mat = lambda n, k: material(n, pic(k + "_color.jpg"), pic(k + "_normal.jpg"), pic(k + "_orm.jpg"))
-    tunic_mat, trouser_mat, leather = piece_mat("Tunic", "tunic"), piece_mat("Trousers", "trousers"), piece_mat("Leather", "leather")
+    look, made, cloth = p.who["uniform"], [], {}
+    wardrobe = next((w[9:] for w in sys.argv if w.startswith("wardrobe=")), p.pics)
+    shared_pic = lambda n: os.path.join(wardrobe, n)
+
+    def woven(name, key, color, fuzz=0.0):
+        """Cloth from the shared gray pictures, in this person's color, with the soft light of its fibers at the edges."""
+        m = material(name, shared_pic(key + "_color.jpg"), shared_pic(key + "_normal.jpg"), shared_pic(key + "_orm.jpg"), factor=[min(1, c / .62) for c in color])
+        b = m.node_tree.nodes["Principled BSDF"]
+        if fuzz:
+            b.inputs["Sheen Weight"].default_value, b.inputs["Sheen Roughness"].default_value = fuzz, .5
+            b.inputs["Sheen Tint"].default_value = (*[min(1, 2.2 * c + .06) for c in color], 1)
+        return m
+    leather = woven("Leather", "leather", look["leather"])
     metal = material("Insignia", flat=(.62, .42, .22), rough=.30, metal=1.0)
-    made, cloth = [], {}
-    for name, key, mat in (("Tunic", "tunic", tunic_mat), ("Trousers", "trousers", trouser_mat)):
-        d = np.load(os.path.join(folder, key + ".npz"))
-        F = [tuple(int(i) for i in f if i >= 0) for f in d["faces"]]
-        nl = max(max(f) for f in F) + 1
-        uv, k = [], 0
-        for f in F:
-            uv.append(d["uv"][k:k + len(f)])
-            k += len(f)
-        V, W = d["end"][:nl], d["weights"]
-        cloth[key] = (V, F, d)
-        if key == "tunic":                       # the skirt goes with the thighs, so a raised knee lifts it
-            top = float(J["thigh_L"][2])
-            ease = lambda x: (lambda q: q * q * (3 - 2 * q))(np.clip(x, 0, 1))
-            leg = (ease((top + .05 - V[:, 2]) / .17) * (np.abs(V[:, 0]) < .30))[:, None]
-            left = ease((V[:, 0] + .07) / .14)
-            skirt = np.zeros_like(W)
-            skirt[:, bones.index("thigh_L")], skirt[:, bones.index("thigh_R")] = left, 1 - left
-            W = W * (1 - leg) + skirt * leg
-        if key == "trousers":                    # an even hem: a little higher over the shoe than at the heel, and clear of the shoe
-            V, W, edge = V.copy(), W.copy(), rims(F)
-            n = np.zeros_like(V)                 # tucked in under the skirt, so nothing comes through it when sitting
-            for f in F:
-                n[list(f)] += np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]])
-            n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-            V -= n * .014 * np.clip((V[:, 2] - cloth["tunic"][0][np.abs(cloth["tunic"][0][:, 0]) < .27][:, 2].min() - .02) / .08, 0, 1)[:, None]
-            crotch = np.abs(V[:, 0]) < .03
-            top_ = float(J["thigh_L"][2])        # the hips of the trousers bend exactly as the skirt does
-            soft = lambda x: (lambda q: q * q * (3 - 2 * q))(np.clip(x, 0, 1))
-            leg_, left_ = soft((top_ + .05 - V[:, 2]) / .17)[:, None], soft((V[:, 0] + .07) / .14)
-            same = np.zeros_like(W)
-            same[:, bones.index("thigh_L")], same[:, bones.index("thigh_R")], same[:, bones.index("hips")] = left_ * leg_[:, 0], (1 - left_) * leg_[:, 0], 1 - leg_[:, 0]
-            high = (soft((V[:, 2] - top_ + .16) / .08) * ~crotch)[:, None]
-            W = W * (1 - high) + same * high
-            for s, t in ((1, "L"), (-1, "R")):
-                on = np.flatnonzero((V[:, 0] * s > 0) & (V[:, 2] < .24))
-                low = np.array([i for i in on if i in edge])
-                c = V[low].mean(0)
-                a, h = np.arctan2(V[low, 0] - c[0], c[1] - V[low, 1]), V[low, 2]
-                o = np.argsort(a)
-                turn_ = np.arctan2(V[on, 0] - c[0], c[1] - V[on, 1])
-                was = np.interp(turn_, a[o], h[o], period=2 * np.pi)
-                want = .060 + .023 * np.cos(turn_)
-                near = np.clip((.24 - V[on, 2]) / (.24 - was), 0, 1)
-                V[on, 2] += (want - was) * near ** 1.5
-                V[on, 1] -= .020 * np.clip(np.cos(turn_), 0, 1) * near ** 2
-                shin = np.zeros_like(W[0])
-                shin[bones.index("shin_" + t)] = 1
-                k_ = np.clip((.30 - V[on, 2]) / .12, 0, 1)[:, None]
-                W[on] = W[on] * (1 - k_) + shin * k_
-        if key == "trousers":                    # above the belt nothing of them ever shows
-            keep = [i for i, f in enumerate(F) if V[list(f)][:, 2].min() < float(cloth["tunic"][2]["waist"]) - .03]
-            F, uv = [F[i] for i in keep], [uv[i] for i in keep]
-        if key == "trousers":
-            legs = BVHTree.FromPolygons([tuple(v) for v in V], [tuple(f) for f in F])
-        V, F, uv, W = hems(V, F, uv, W)
-        used = np.unique(np.concatenate([list(f) for f in F]))
+    cord = material("Trim", flat=look["trim"], rough=.55, metal=.35)
+    for name, key, mat in (("Tunic", "tunic", woven("Tunic", "tunic", look["cloth"], .12)), ("Trousers", "trousers", woven("Trousers", "trousers", look["trousers"], .07))):
+        d = dict(np.load(os.path.join(folder, key + "_shape.npz")))          # sew.py's finished garment
+        V, F = d["V"], d["F"]
+        cloth[key] = (V, [tuple(int(i) for i in f) for f in F], {"end": V, "fine": F, "weights": d["W"], "names": d["names"], "moves": d["moves"], "waist": d["waist"] if "waist" in d else 0})
+        used = np.unique(F)
         new = np.full(len(V), -1)
         new[used] = np.arange(len(used))
-        ob = mesh(name, V[used], [tuple(int(new[i]) for i in f) for f in F], uv, [mat])
-        bind(ob, rig, W[used], bones)
+        show = d["kind"] == 0
+        order = np.r_[np.flatnonzero(show), np.flatnonzero(~show)]
+        ob = mesh(name, V[used], [tuple(int(i) for i in new[F[i]]) for i in order], [d["uv"][i] for i in order], [mat, cord] if (~show).any() else [mat], [int(not show[i]) for i in order])
+        if len(ob.data.vertices) != len(used):
+            raise SystemExit(name + ": points were lost")
+        ob.shape_key_add(name="Basis")
+        for n, q in zip(d["names"], d["moves"]):                        # folds that come with a bent joint
+            ob.shape_key_add(name=str(n)).data.foreach_set("co", (V + q * np.clip(np.linalg.norm(q, axis=1, keepdims=True) / 8e-4 - 1, 0, 1))[used].ravel())
+        bind(ob, rig, d["W"][used], bones)
         made.append(ob)
+        if key == "trousers":
+            legs = BVHTree.FromPolygons([tuple(v) for v in V], [tuple(int(i) for i in f) for f in F])
     # shoes: MakeHuman's, fitted to these feet
     from bl_ext.user_default.mpfb.entities.clothes.mhclo import Mhclo
     path = os.path.join(ASSETS, "clothes", p.who.get("shoes", "shoes03"), p.who.get("shoes", "shoes03") + ".mhclo")
@@ -656,7 +704,7 @@ def dress(p, folder, out):
     near = [[i for _, i, _ in kd.find_n(P[j], 4)] for j in q.of]
     for s, t in ((1, "L"), (-1, "R")):           # the top of the shoe stays inside the trouser leg
         low, high = J["foot_" + t], J["shin_" + t]
-        for i in np.flatnonzero((P[:, 0] * s > 0) & (P[:, 2] > .050)):
+        for i in np.flatnonzero((P[:, 0] * s > 0) & (P[:, 2] > .088)):        # laces and tongue stay as they are
             c = low + (high - low) * (P[i, 2] - low[2]) / (high[2] - low[2])
             d = (P[i] - c) * [1, 1, 0]
             far = np.linalg.norm(d)
@@ -664,7 +712,8 @@ def dress(p, folder, out):
                 for up in (0, .010, .020, .030):          # just under the hem, look a little higher
                     hit = legs.ray_cast(Vector(c + [0, 0, up]), Vector(d / far), .2)
                     if hit[0] is not None:
-                        P[i] = c + d * min(1, max(.02, hit[3] - .008 + up * .3) / far)
+                        small = min(1, max(.02, hit[3] - .008 + up * .3) / far)
+                        P[i] = c + d * (1 - (1 - small) * min(1, (P[i, 2] - .088) / .016))
                         break
     show = [k for k, f in enumerate(q.faces) if P[q.of][list(f)][:, 2].min() < .135]
     ob = mesh("Shoes", P[q.of], [q.faces[k] for k in show], [q.uv[k] for k in show], [leather])
@@ -672,35 +721,65 @@ def dress(p, folder, out):
     made.append(ob)
     bpy.data.objects.remove(shoe)
     belt_at = len(made)
-    # belt: a strap that follows the draped waist
+    # belt: a strap that follows the draped waist, with its end drawn through a keeper, and loops of cloth that carry it
     TV, TF, td = cloth["tunic"]
-    zw = float(td["waist"])
-    fine = td["end"]
-    ring = fine[(np.abs(fine[:, 2] - zw) < .026) & (np.abs(fine[:, 0]) < .24)]
-    c = ring[:, :2].mean(0)
-    m = 96
+    zw, fine, wt = float(td["waist"]), td["end"], td["weights"]
+    near_ = (np.abs(fine[:, 2] - zw) < .024) & (np.abs(fine[:, 0]) < .24) & (wt[:, [i for i, b_ in enumerate(bones) if b_.startswith(("upper_arm", "forearm", "hand"))]].sum(1) < .2)
+    ring = fine[near_]
+    c = (ring[:, :2].max(0) + ring[:, :2].min(0)) / 2
+    m = 128
     ang = np.linspace(0, 2 * np.pi, m, endpoint=False)
     a, rr = np.arctan2(ring[:, 1] - c[1], ring[:, 0] - c[0]) % (2 * np.pi), np.linalg.norm(ring[:, :2] - c, axis=1)
-    rad = np.array([np.percentile(rr[np.abs((a - g + np.pi) % (2 * np.pi) - np.pi) < .10], 85) for g in ang])
+    close = np.abs((a[None] - ang[:, None] + np.pi) % (2 * np.pi) - np.pi) < .07
+    rims = []
+    for h in (-.021, 0, .021):                   # the strap leans as the cloth does: snug at both edges
+        on = np.abs(ring[:, 2] - zw - h) < .009
+        rad = np.array([np.percentile(rr[c_ & on], 85) if (c_ & on).any() else np.percentile(rr[c_], 85) for c_ in close]) + .0008
+        for _ in range(8):
+            rad = np.maximum(rad - .0004, (np.roll(rad, 1) + np.roll(rad, -1)) / 2 * .6 + rad * .4)
+        rims.append(rad)
+    lean = np.clip((rims[2] - rims[0]) / .042, -.35, .35)
     for _ in range(6):
-        rad = np.maximum(rad, (np.roll(rad, 1) + np.roll(rad, -1)) / 2 * .5 + rad * .5)
-    prof = [(-.004, -.0205), (.0014, -.0205), (.0030, -.0190), (.0034, -.016), (.0034, .016), (.0030, .0190), (.0014, .0205), (-.004, .0205)]
-    V = np.array([[c[0] + (rad[i] + o) * math.cos(g), c[1] + (rad[i] + o) * math.sin(g), zw + h] for i, g in enumerate(ang) for o, h in prof])
-    k = len(prof)
-    F = [(i * k + j, ((i + 1) % m) * k + j, ((i + 1) % m) * k + j + 1, i * k + j + 1) for i in range(m) for j in range(k - 1)]
-    run_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(prof), axis=0), axis=1))]
-    run_ /= run_[-1]
-    U = [np.array([[.90 + .09 * run_[j_], i_ / m * 2] for i_, j_ in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]) for i in range(m) for j in range(k - 1)]
-    officer = "kind" not in p.who["uniform"].get("cut", {})      # belt, buckle, emblem and rank belong to the uniform
-    ob = mesh("Belt", V, F, U, [leather])
-    wt = td["weights"]                           # the strap goes where the cloth under it goes, evenly across its width
+        lean = (np.roll(lean, 1) + 2 * lean + np.roll(lean, -1)) / 4
+    rad = np.max([rims[i] - lean * h for i, h in enumerate((-.021, 0, .021))], axis=0)
+    sag = -.0035 * np.clip(-np.sin(ang), 0, 1) ** 2              # the buckle's weight
     at_ = [np.argsort(np.linalg.norm(TV - [c[0] + rad[i] * math.cos(g), c[1] + rad[i] * math.sin(g), zw], axis=1))[:10] for i, g in enumerate(ang)]
-    around = np.array([wt[n].mean(0) for n in at_])
+    around = np.array([wt[n].mean(0) for n in at_])              # the strap goes where the cloth under it goes, evenly across its width
     for _ in range(4):
         around = (np.roll(around, 1, 0) + around * 2 + np.roll(around, -1, 0)) / 4
-    bind(ob, rig, np.repeat(around, len(prof), 0), bones)
+    rim_ = lambda g: np.interp(g, np.r_[ang, 2 * np.pi], np.r_[rad, rad[0]], period=2 * np.pi)
+    lean_ = lambda g: np.interp(g, np.r_[ang, 2 * np.pi], np.r_[lean, lean[0]], period=2 * np.pi)
+    low_ = lambda g: np.interp(g, np.r_[ang, 2 * np.pi], np.r_[sag, sag[0]], period=2 * np.pi)
+    on_belt = lambda g, lift, h: np.array([c[0] + (rim_(g) + lift + lean_(g) * h) * math.cos(g), c[1] + (rim_(g) + lift + lean_(g) * h) * math.sin(g), zw + low_(g) + h])
+    weight_at = lambda g: around[int(round((g % (2 * np.pi)) / (2 * np.pi) * m)) % m]
+    V, F, U, WB = [], [], [], []
+
+    def strap(gs, prof, close=False, ends=False, uv0=0.0):
+        """A band along the belt: prof is its cross section as (lift, height)."""
+        k, at = len(prof), len(V)
+        run_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(prof), axis=0), axis=1))]
+        run_ /= run_[-1]
+        V.extend(on_belt(g, o, h) for g in gs for o, h in prof)
+        WB.extend(weight_at(g) for g in gs for _ in prof)
+        n = len(gs)
+        for i in range(n if close else n - 1):
+            for j in range(k - 1):
+                F.append((at + i * k + j, at + (i + 1) % n * k + j, at + (i + 1) % n * k + j + 1, at + i * k + j + 1))
+                U.append(np.array([[.90 + .09 * run_[j_], uv0 + i_ / m * 2] for i_, j_ in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]))
+        if ends:
+            for i, flip in ((0, 1), (n - 1, -1)):
+                F.append(tuple(at + i * k + j for j in range(k))[::-flip])
+                U.append(np.array([[.945, .5]] * k))
+    flatb = lambda lo, hi, half: [(lo, -half), (hi - .0016, -half), (hi - .0004, -half + .0013), (hi, -half + .0042), (hi, half - .0042), (hi - .0004, half - .0013), (hi - .0016, half), (lo, half)]
+    strap(ang, flatb(-.004, .0042, .0205), close=True)
+    gf = 1.5 * np.pi
+    strap(np.linspace(gf + .15, gf + .86, 20), flatb(.0035, .0074, .0200), ends=True, uv0=.31)        # the tail, on his left of the buckle
+    strap(np.linspace(gf + .40, gf + .475, 4), flatb(.0035, .0096, .0235), ends=True, uv0=.77)        # its keeper
+    officer = look.get("cut", {}).get("belt", True)                         # belt, buckle, emblem and rank belong to the uniform
+    ob = mesh("Belt", V, F, U, [leather])
+    bind(ob, rig, np.array(WB), bones)
     made.append(ob)
-    tree = BVHTree.FromPolygons([tuple(v) for v in fine], [tuple(int(i) for i in f if i >= 0) for f in td["fine"]])
+    tree = BVHTree.FromPolygons([tuple(v) for v in fine], [tuple(int(i) for i in f) for f in td["fine"]])
     fw = td["weights"]
     kt = KDTree(len(TV))
     for i, v in enumerate(TV):
@@ -718,15 +797,22 @@ def dress(p, folder, out):
         W = np.zeros((len(V), len(bones)))
         if fixed is not None:
             W[:] = fixed
-        else:                                    # stiff: each piece moves with the cloth at its middle
-            at = 0
-            for vs, _ in shapes:
-                W[at:at + len(vs)] = fw[[i for _, i, _ in kt.find_n(vs.mean(0), 6)]].mean(0)
-                at += len(vs)
+        else:                                    # it moves and folds with the cloth round each point, so that parts next to each other stay together
+            near = [kt.find_n(Vector(v), 40) for v in V]
+            share = np.array([[math.exp(-((d - q[0][2]) / .008) ** 2) for _, _, d in q] for q in near])
+            share /= share.sum(1, keepdims=True)
+            near = np.array([[i for _, i, _ in q] for q in near])
+            W = (fw[near] * share[:, :, None]).sum(1)
+            ob.shape_key_add(name="Basis")
+            for n, q in zip(td["names"], td["moves"]):
+                go = (q[near] * share[:, :, None]).sum(1)
+                if np.linalg.norm(go, axis=1).max() > 4e-4:
+                    ob.shape_key_add(name=str(n)).data.foreach_set("co", (V + go).ravel())
         bind(ob, rig, W, bones)
         made.append(ob)
-    def flat_on(o, n, across, up):
-        """A stiff badge: it lies on the highest points of the cloth under it, never in the folds."""
+
+    def flat_on(o, n, across, up, high=100):
+        """A badge, curved a little as the cloth under it is. It lies on the highest points, never in the folds; below 100, high lets the cloth rise round it a little."""
         n = n / np.linalg.norm(n)
         hits = []
         for a in np.linspace(-1, 1, 15):
@@ -735,20 +821,23 @@ def dress(p, folder, out):
                 if h[0] is not None:
                     hits.append((*(a, b), (np.array(h[0]) - o) @ n))
         H = np.array(hits)
-        A_ = np.c_[H[:, :2], np.ones(len(H))]
+        form = lambda a, b: np.stack([a, b, np.ones_like(a), a * a, a * b, b * b], -1)
+        A_ = form(H[:, 0], H[:, 1])
         tilt = np.linalg.lstsq(A_, H[:, 2], rcond=None)[0]
-        rise = (H[:, 2] - A_ @ tilt).max() + .0006
+        rise = np.percentile(H[:, 2] - A_ @ tilt, high) + .0004
         la, lu = np.linalg.norm(across), np.linalg.norm(up)
-        return lambda q, lift: o + across * q[0] / la + up * q[1] / lu + n * (tilt[0] * q[0] / la + tilt[1] * q[1] / lu + tilt[2] + rise + lift)
+        return lambda q, lift: o + across * q[0] / la + up * q[1] / lu + n * (form(np.float64(q[0] / la), np.float64(q[1] / lu)) @ tilt + rise + lift)
+    # a bar has points all along it, so that it can follow the cloth
+    bar = lambda w, h, r: [(x, z) for x, z in rrect(w, h, r)[:6]] + [(x, h / 2) for x in np.linspace(w / 2 - r, r - w / 2, 9)[1:-1]] + [(x, z) for x, z in rrect(w, h, r)[6:18]] + [(x, -h / 2) for x in np.linspace(r - w / 2, w / 2 - r, 9)[1:-1]] + [(x, z) for x, z in rrect(w, h, r)[18:]]
     rrect = lambda w, h, r: [(sx * (w / 2 - r) + r * math.cos(t), sy * (h / 2 - r) + r * math.sin(t)) for sx, sy, t0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for t in np.radians(np.linspace(t0, t0 + 90, 6))]
     arch = lambda r0, r1: [(r1 * math.cos(t), r1 * math.sin(t)) for t in np.linspace(0, np.pi, 25)] + [(r0 * math.cos(t), r0 * math.sin(t)) for t in np.linspace(np.pi, 0, 25)]
     ez = float(J["upper_arm_L"][2]) - .085
-    on = flat_on(np.array([.118, -.1, ez]), np.array([.22, -1, .12]), np.array([.026, 0, 0]), np.array([0, 0, .016]))
-    badge("Emblem", [bevelled("a", arch(.0118, .0158), .0034, on, metal), bevelled("b", [(x, z - .0062) for x, z in rrect(.052, .0040, .0019)], .0034, on, metal)])
-    yb = c[1] - (rad[int(m * .75)] + .0034)
-    plate = lambda q, lift: np.array([c[0] + q[0], yb - lift + (q[0] / .05) ** 2 * .002, zw + q[1]])
-    badge("Buckle", [bevelled("p", rrect(.058, .048, .007), .0042, plate, metal, .0012),
-                     bevelled("a", [(x, z - .002) for x, z in arch(.0085, .0115)], .0058, plate, metal, .0006), bevelled("b", [(x, z - .0075) for x, z in rrect(.036, .003, .0014)], .0058, plate, metal, .0006)], fixed=around[int(m * .75)])
+    on = flat_on(np.array([.56 * float(J["upper_arm_L"][0]), -.1, ez]), np.array([.22, -1, .12]), np.array([.026, 0, 0]), np.array([0, 0, .016]), 85)
+    badge("Emblem", [bevelled("a", arch(.0118, .0158), .0034, on, metal), bevelled("b", [(x, z - .0062) for x, z in bar(.052, .0040, .0019)], .0034, on, metal)])
+    yb = c[1] - (rad[int(m * .75)] + .0056)
+    plate = lambda q, lift: np.array([c[0] + q[0], yb - lift + (q[0] / .05) ** 2 * .002, zw + sag[int(m * .75)] + q[1]])
+    badge("Buckle", [bevelled("p", rrect(.058, .048, .007), .0064, plate, metal, .0012),
+                     bevelled("a", [(x, z - .002) for x, z in arch(.0085, .0115)], .0080, plate, metal, .0006), bevelled("b", [(x, z - .0075) for x, z in rrect(.036, .003, .0014)], .0080, plate, metal, .0006)], fixed=around[int(m * .75)])
     for n in range(1, 5):                        # rank: bars across the outside of both cuffs
         shapes = []
         for s in "LR":
@@ -760,10 +849,10 @@ def dress(p, folder, out):
             out_ = np.cross(th, ax) * (1 if s == "L" else -1)
             if out_[0] * (1 if s == "L" else -1) < 0:
                 out_ = -out_
-            mid = w - ax * (.010 + .0115 * n)
+            mid = w - ax * (.0015 + .0088 * n)
 
             lay = flat_on(mid, out_, th * .015, ax * .0040)
-            shapes.append(bevelled("r", rrect(.030, .0052, .0024), .0018, lay, metal, .0007))
+            shapes.append(bevelled("r", bar(.030, .0052, .0024), .0018, lay, metal, .0007))
         badge(f"RankBar_{n}", shapes)
     if not officer:
         for o in made[belt_at:]:
@@ -789,8 +878,11 @@ def dress(p, folder, out):
         if kind == "skin":
             v, f, u, w = finer(rest["body"][part.of], part.faces, uv, p.weights[part.of])
             smooth_skin = v[:len(part.of)]       # the hair stands on the skin as it ends up
+            fine_ = v
+            v, f, u, w, left = coarse(v, f, u, w, part.faces, part.hidden)
+            print("HIDDEN", sum(part.hidden), "of", len(part.hidden), "faces of the head are never seen")
             for n in SHAPES:
-                D[n].append(finer(shapes[n]["body"][part.of], part.faces) - v)
+                D[n].append((finer(shapes[n]["body"][part.of], part.faces) - fine_)[left])
         elif kind == "hair":
             v, f, u = smooth_skin[part.used] + offs * (1 + .0006 / np.maximum(np.linalg.norm(offs, axis=1, keepdims=True), 1e-5)), part.faces, uv
             w = np.tile(hw, (len(v), 1))
@@ -825,7 +917,7 @@ def dress(p, folder, out):
     head.shape_key_add(name="Basis")
     for n in SHAPES:
         d = np.concatenate(D[n])
-        d[np.linalg.norm(d, axis=1) < 2e-5] = 0
+        d *= np.clip(np.linalg.norm(d, axis=1, keepdims=True) / 1.2e-4 - 1, 0, 1)
         head.shape_key_add(name=n).data.foreach_set("co", (V + d).ravel())
     if lit:                                      # long hair is lit like the round head under it
         N_ = np.zeros((len(V), 3))
@@ -838,7 +930,29 @@ def dress(p, folder, out):
     clip(head, "Blink", {"blink": [(1, 0), (60, 0), (62, 1), (63, 1), (66, 0), (96, 0)]})
     h = p.hand_part
     v, f, u, w = finer(rest["body"][h.of], h.faces, [move_uv("hands", x) for x in h.uv], p.weights[h.of]) if p.who.get("fine_hands", True) else (rest["body"][h.of], h.faces, [move_uv("hands", x) for x in h.uv], p.weights[h.of])
-    hands = mesh("Hands", v, f, u, [p.mats[0]])
+    which, mats = [0] * len(f), [p.mats[0]]
+    if p.who.get("built_hand"):                  # one of them was lost, and built again
+        import built_hand
+        ask = {"side": "L", **built_hand.COLORS, **p.who["built_hand"]}
+        mine = [bool((v[list(q)].mean(0)[0] > 0) == (ask["side"] == "L")) for q in f]
+        keep, lost = [i for i, k in enumerate(mine) if not k], [i for i, k in enumerate(mine) if k]
+        old = np.unique(np.concatenate([list(f[i]) for i in lost]))
+        new = np.full(len(v), -1)
+        new[old] = np.arange(len(old))
+        bv, bf, bw_, bm = built_hand.build(v[old], [tuple(int(new[i]) for i in f[k]) for k in lost], w[old], bones, J, ask["side"])
+        stay = np.unique(np.concatenate([list(f[i]) for i in keep]))
+        new[:] = -1
+        new[stay] = np.arange(len(stay))
+        f, u = [tuple(int(new[i]) for i in f[k]) for k in keep] + [tuple(i + len(stay) for i in q) for q in bf], [u[k] for k in keep] + [np.stack([bv[list(q)][:, 0], bv[list(q)][:, 2]], 1) * 9 for q in bf]
+        v, w = np.concatenate([v[stay], bv]), np.concatenate([w[stay], bw_])
+        which = [0] * len(keep) + [1 + k for k in bm]
+        mats += [material("Hand_Grip", normal=shared_pic("leather_normal.jpg"), flat=ask["grip"], rough=.62, relief=.6), material("Hand_Shell", flat=ask["shell"], rough=.34), material("Hand_Metal", flat=ask["metal"], rough=.28, metal=1.0)]
+    hands = mesh("Hands", v, f, u, mats, which)
+    if len(mats) > 1:                            # the plates have edges, skin has none
+        hands.data.set_sharp_from_angle(angle=math.radians(38))
+        hard = {tuple(sorted(e)) for q in hands.data.polygons if q.material_index > 1 for e in q.edge_keys}
+        for e in hands.data.edges:
+            e.use_edge_sharp = e.use_edge_sharp and tuple(sorted(e.vertices)) in hard
     bind(hands, rig, w, bones)
     made += [head, hands]
     # where tools and weapons go: +Z (glTF) along the hand, +Y towards the thumb

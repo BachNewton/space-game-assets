@@ -72,9 +72,11 @@ The rest is for the people who make the assets. To see any model, open https://b
   models in one place, the importer, and not in each script.
 - **Depth:** use a reversed floating-point depth buffer. A ship is hundreds of meters long and its rails stand millimeters off the hull, so an ordinary one flickers from afar.
 - **Keep the node tree and the names.** Turn off any option that merges meshes, removes empty nodes or renames duplicates. Gameplay hangs on the empty nodes.
-- **Extensions used:** `KHR_materials_emissive_strength`, `KHR_materials_specular`, `KHR_materials_clearcoat`, and `KHR_lights_punctual`, which the files with real lamps require.
+- **Extensions used:** `KHR_materials_emissive_strength`, `KHR_materials_specular`, `KHR_materials_clearcoat`, `KHR_materials_sheen` (the soft edge of wool; without it cloth only looks a little plainer), and `KHR_lights_punctual`, which the files with real lamps require.
 - **Node extras** hold what each lamp in a room does in an alert and in a power loss. Many importers drop them. If yours does, read them from the `.glb` itself.
 - **Clips** use linear and step keys. Keep the steps. Some mirrored parts have a negative scale.
+- **Import blend shapes and their animation for people.** The body clips also move shapes named `Fold_…` on the clothes. Without them, cloth doesn't fold and thighs come through the
+  tunic. To bend a joint yourself, work out the weights from `extras.folds` of the mesh.
 - **Triangles are counted for a modern dedicated graphics card.** Where `files` has `lod`, switch by the share of the screen's height: `_LOD1` below 30%, `_LOD2` below 8%,
   `_LOD3` below 2%. Only the full model has markers and collision.
 - **Textures:** turn on GPU compression such as BC7. The largest worlds need about 800 MB of graphics memory without it.

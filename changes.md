@@ -11,6 +11,8 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **New room**: `common_resolve_security`, with two cells, lockers and a watch desk. Whoever is searched stands at `Stand_05`, and whoever writes it down uses `Interact_04`.
   The engine room has new lamps at its desk, `Lamp_Desk_01` to `_03`, on `DeskLight`.
 - **The three officers** have 48 body movements. `Hand_L` and `Hand_R` sit inside the closed fist. `Talk` begins and ends in the pose of `Idle`.
+  New clothes, hair, faces and bodies; Moss is clearly a woman now, with hair to the jaw. `Tunic`, `Trousers` and some badges have blend shapes named `Fold_…`, which every body clip moves, so import blend shapes and their weights. Short hair has a
+  material of its own, `HairClose`. Cloth uses `KHR_materials_sheen`, and bone weights are 16-bit normalized numbers.
 - **Weapons, scanners and tools**: `Grip_Main` and `Grip_Off` follow one rule (`universe-guide.md`, section 10). Put an item under `Hand_R` so that its `Grip_Main` lies exactly on it.
   15 items changed. The Brannoc crew's hand markers still point the old way.
 - **Catalog**: format version 3. Every planet and moon has its whole orbit, tilt, seasons, light, air, ground and composition, described in `catalog/schema/built/world.json`. `values.model_faults` names known faults of a model, such as a blocked marker.

@@ -21,9 +21,9 @@
   "young_asian_female"
  ],
  "hair": [
-  0.022,
-  0.016,
-  0.013
+  0.036,
+  0.024,
+  0.018
  ],
  "hair_length": 0.004,
  "brows": "eyebrow005",
@@ -40,10 +40,16 @@
  ],
  "lashes": "eyelashes01",
  "face": {
-  "*head/head-oval": 0.4,
-  "*chin/chin-width-decr": 0.15,
+  "*head/head-oval": 0.65,
+  "*chin/chin-width-decr": 0.35,
   "cheek/cheek-bones-incr": 0.3,
-  "*nose/nose-scale-horiz-decr": 0.15
+  "*nose/nose-scale-horiz-decr": 0.15,
+  "*chin/chin-bones-decr": 0.25,
+  "*mouth/mouth-upperlip-volume-incr": 0.25,
+  "*mouth/mouth-lowerlip-volume-incr": 0.2,
+  "*eyebrows/eyebrows-trans-up": 0.25,
+  "*forehead/forehead-scale-vert-decr": 0.3,
+  "*eyebrows/eyebrows-angle-up": 0.5
  },
  "uniform": {
   "cloth": [
@@ -70,23 +76,30 @@
  "fine_hands": false,
  "style": {
   "kind": "bun",
-  "lift": 0.006,
-  "cards": 470,
-  "width": 0.0135,
+  "lift": 0.009,
+  "cards": 430,
+  "width": 0.015,
   "knot": [
    0.098,
    0.052,
    0.034
   ],
-  "hairline": 0.004
+  "hairline": 0.008,
+  "part": 0.35,
+  "wisps": 40
  },
  "movement": {
-  "hem_fix": 0.9,
+  "hem_fix": 0,
   "greeting": true,
   "stance_width": 0.76,
   "fall_back": 0.05,
   "stride": 0.98,
   "cadence": 1.03,
   "sway": 1.12
+ },
+ "shape": {
+  "*torso/measure-shoulder-dist-decr": 0.15,
+  "arms/upperarm-shoulder-muscle-decr": 0.25,
+  "*arms/measure-upperarm-circ-decr": 0.2
  }
 }

@@ -21,7 +21,7 @@
   0.35,
   0.34
  ],
- "hair_length": 0.0036,
+ "hair_length": 0.0032,
  "brows": "eyebrow012",
  "brow_color": [
   0.24,
@@ -76,9 +76,15 @@
  },
  "fine_hands": false,
  "movement": {
-  "hem_fix": 0.9,
+  "hem_fix": 0,
   "greeting": true,
   "stance_width": 0.76,
   "fall_back": 0.05
+ },
+ "shape": {
+  "*torso/measure-shoulder-dist-decr": 1.6,
+  "arms/upperarm-shoulder-muscle-decr": 0.9,
+  "*arms/measure-upperarm-circ-decr": 0.55,
+  "*head/head-scale-horiz-incr": 0.25
  }
 }

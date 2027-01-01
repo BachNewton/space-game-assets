@@ -1,32 +1,35 @@
 {
  "species": "human",
  "body": {
-  "gender": 0.96,
-  "age": 0.4,
-  "muscle": 0.52,
-  "weight": 0.44,
-  "height": 0.66,
-  "proportions": 0.72,
-  "cupsize": 0.5,
-  "firmness": 0.5
+  "gender": 0.04,
+  "age": 0.46,
+  "muscle": 0.5,
+  "weight": 0.45,
+  "height": 0.56,
+  "proportions": 0.74,
+  "cupsize": 0.42,
+  "firmness": 0.6
  },
  "origin": {
   "asian": 0.02,
   "caucasian": 0.96,
   "african": 0.02
  },
- "skin": "young_caucasian_male",
- "hair": [
-  0.52,
-  0.35,
-  0.2
+ "skin": [
+  "young_caucasian_female",
+  "middleage_caucasian_female"
  ],
- "hair_length": 0.004,
- "brows": "eyebrow012",
+ "hair": [
+  0.27,
+  0.165,
+  0.095
+ ],
+ "hair_length": 0.0045,
+ "brows": "eyebrow005",
  "brow_color": [
-  0.34,
-  0.21,
-  0.11
+  0.2,
+  0.115,
+  0.06
  ],
  "eyes": "green",
  "warm": [
@@ -36,12 +39,16 @@
  ],
  "lashes": "eyelashes01",
  "face": {
-  "*chin/chin-prominent-incr": 0.15,
-  "*nose/nose-hump-incr": 0.15,
-  "ears/ear-scale-incr": 0.15,
-  "*chin/chin-width-incr": 0.45,
-  "*chin/chin-bones-incr": 0.4,
-  "*head/head-rectangular": 0.3
+  "*head/head-oval": 0.55,
+  "*head/head-rectangular": 0.15,
+  "*nose/nose-hump-incr": 0.12,
+  "cheek/cheek-bones-incr": 0.25,
+  "*nose/nose-point-up": 0.15,
+  "*mouth/mouth-upperlip-volume-incr": 0.15,
+  "*mouth/mouth-lowerlip-volume-incr": 0.15,
+  "*chin/chin-width-decr": 0.35,
+  "*chin/chin-bones-decr": 0.2,
+  "*eyebrows/eyebrows-angle-up": 0.8
  },
  "uniform": {
   "cloth": [
@@ -67,24 +74,30 @@
  },
  "fine_hands": false,
  "style": {
-  "kind": "curls",
-  "length": 0.07,
-  "lift": 0.022,
-  "wave": 0.005,
-  "turns": 1.2,
-  "part": 0.5,
-  "cards": 520,
-  "width": 0.0135,
-  "hairline": -0.004,
-  "fine": 420
+  "kind": "bob",
+  "cards": 1000,
+  "fine": 200,
+  "width": 0.0115,
+  "part": 0.42,
+  "end": 0.104,
+  "lift": 0.017,
+  "hairline": 0.007,
+  "fringe": 0.027
  },
  "movement": {
-  "hem_fix": 0.9,
+  "hem_fix": 0,
   "greeting": true,
   "stance_width": 0.76,
   "fall_back": 0.05,
   "stride": 1.02,
   "bounce": 1.1,
-  "energy": 1.05
- }
+  "energy": 1.05,
+  "sway": 1.08
+ },
+ "shape": {
+  "*torso/measure-shoulder-dist-decr": 0.15,
+  "arms/upperarm-shoulder-muscle-decr": 0.25,
+  "*arms/measure-upperarm-circ-decr": 0.2
+ },
+ "freckles": 0.6
 }

@@ -15,7 +15,8 @@ go in the node's "extras", because glTF has no lights with a size:
     width_m      across, or the diameter of a disc or point
     length_m     along length_axis; the same as width_m for a disc or point
     length_axis  which local axis the length runs along: "X" or "Y"
-    surface      the material that glows, or "node/material" if it glows in more places than this: leave its light out, or it counts twice
+    surface      the material that glows, or "node/material" if it glows in more places than this: leave its light out, or it counts twice.
+                 A * in the node stands for any ending, for a light from several panes: "Screen_Helm_*/Displays"
     alert        what the lamp does in an alert, in one word:
     power_loss   and what it does when the ship's power is gone. "same", "dim" (a quarter), "red" (red, at three times its strength: these lamps are faint ones), "off", "on" or "flash"
     full_cd      only on a lamp that is dark in the normal setting: the candela that "on" and "flash" mean
@@ -29,6 +30,7 @@ In Blender, for baking and pictures, after importing the file:
     room_lamps.as_area(lights)                turns the wide lamps into true area lights
     room_lamps.glow_for_the_eye()             glowing surfaces stay visible and leave the lighting to the lamps
 """
+import fnmatch
 import math
 from collections import defaultdict
 
@@ -200,7 +202,7 @@ def setting(objects, name):
         done[o["surface"]] = min(share, 1) or (STANDBY if "full_cd" in o else 0), word == "red", "full_cd" in o
     for surface, (share, red, waits) in done.items():
         node, _, mat = surface.rpartition("/")
-        for ob in [q for q in bpy.data.objects if q.type == "MESH" and (q.name == node or not node)]:
+        for ob in [q for q in bpy.data.objects if q.type == "MESH" and (fnmatch.fnmatchcase(q.name, node) or not node)]:
             for slot in ob.material_slots:
                 m = slot.material
                 if m and m.name.split(".")[0] == mat and m not in ready:      # lamps of one kind share a mesh, and so its material
