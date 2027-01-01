@@ -1,7 +1,8 @@
 """Hands processor work to GitHub's free runners, and puts the results in place here.
 
     import farm
-    failed = farm.run("lighter-versions", jobs, check)       packs, uploads, starts, waits, fetches, checks. Returns {number of the job: what went wrong}
+    failed = farm.run("lighter-versions", jobs, check)       packs, uploads, starts, waits, fetches, checks. Returns {number of the job: what went wrong};
+                                                             a dictionary given as said gets {number of the job: what its script said}
     python tools/farm.py                                     lists the batches that are not finished
     python tools/farm.py --fetch <batch>                     waits for a batch and puts its results in place, when whoever started it is gone
 
@@ -11,6 +12,7 @@ A batch is a list of jobs, each a dictionary. Every path in it is as the scripts
     blender  True runs it inside Blender, through soft_glow.py as run_blender.py does. Scripts that start run_blender.py themselves work too
     files    {path there: file here, or the bytes of one}. What lies in the repo should keep its place, because many tools read a thing's kind from its path
     out      {path there: where it goes here}. A job is good only when it ends well and all of these exist
+    fine     exit codes that are no mishap, such as [0, 1] for a check that answers with 1. Without it, [0]
     cost     how much work it is against the others, such as its triangles. Without it, the size of its files
 
 The work is .github/workflows/build.yml, and farm_run.py does it there: 4 jobs at once on each of up to PARTS computers, with the same Blender as here and no graphics card.
@@ -38,6 +40,11 @@ LOOK = 60                                                              # seconds
 NEED = "numpy", "scipy", "pillow"
 
 
+def there():
+    """True on a runner."""
+    return bool(os.environ.get("BLENDER_EXE"))
+
+
 def gh(*a, ok=False):
     """One call to GitHub as the repository's owner, without switching the account that is signed in."""
     token = subprocess.run(["gh", "auth", "token", "--user", OWNER], capture_output=True, text=True, check=True).stdout.strip()
@@ -55,11 +62,11 @@ def ready():
     """Stops unless the repository is public, where standard runners are free. {file in the release: its size}"""
     if json.loads(gh("repo", "view", REPO, "--json", "visibility"))["visibility"] != "PUBLIC":
         raise SystemExit("FARM: the repository is not public, so its runners are not free. Nothing was sent.")
-    there = gh("release", "view", DRAFT, "--repo", REPO, "--json", "assets", ok=True)
-    if there is None:
+    seen = gh("release", "view", DRAFT, "--repo", REPO, "--json", "assets", ok=True)
+    if seen is None:
         gh("release", "create", DRAFT, "--repo", REPO, "--draft", "--title", "Work in progress", "--notes", "_🤖 Written by Claude for Kyle_\n\nFiles on their way to and from tools/farm.py.")
-        there = gh("release", "view", DRAFT, "--repo", REPO, "--json", "assets")
-    return {a["name"]: a["size"] for a in json.loads(there)["assets"]}
+        seen = gh("release", "view", DRAFT, "--repo", REPO, "--json", "assets")
+    return {a["name"]: a["size"] for a in json.loads(seen)["assets"]}
 
 
 def clean(name, data):
@@ -70,6 +77,16 @@ def clean(name, data):
         if a + me in low:
             raise SystemExit(f"FARM: {name} holds the path of a personal folder. Nothing was sent.")
     return data
+
+
+def place(path):
+    """Where a file goes in the bundle: what lies in the repo keeps its place there."""
+    r = os.path.relpath(os.path.abspath(path), ROOT).replace("\\", "/")
+    return f"elsewhere/{hashlib.md5(os.path.abspath(path).encode()).hexdigest()[:8]}/{os.path.basename(path)}" if r.startswith("..") or ":" in r else r
+
+
+def digest(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
 def read(x):
@@ -106,54 +123,60 @@ def pack(batch, jobs, folder):
     return n
 
 
-def busy():
-    runs = json.loads(gh("run", "list", "--repo", REPO, "--workflow", FLOW, "--limit", "20", "--json", "databaseId,displayTitle,status,conclusion"))
-    return [r for r in runs if r["status"] != "completed"], runs
+def runs():
+    return json.loads(gh("run", "list", "--repo", REPO, "--workflow", FLOW, "--limit", "100", "--json", "displayTitle,status"))
 
 
 def send(name, jobs):
     """Packs, uploads and starts a batch. Returns its name."""
-    batch = f"{name}-{time.strftime('%m%d-%H%M%S')}"
-    folder = os.path.join(KEEP, batch)
-    os.makedirs(folder)
+    while True:
+        batch = f"{name}-{time.strftime('%m%d-%H%M%S')}"
+        folder = os.path.join(KEEP, batch)
+        try:
+            os.makedirs(folder)
+            break
+        except FileExistsError:                                        # another batch began in this second
+            time.sleep(1)
     ready()
     n = pack(batch, jobs, folder)
     ins = [os.path.join(folder, f"{batch}.in.{k}.zip") for k in range(n)]
-    note = dict(parts=n, out={str(i): {k: os.path.abspath(v) for k, v in j["out"].items()} for i, j in enumerate(jobs)}, sent=sum(map(os.path.getsize, ins)))
+    note = dict(parts=n, out={str(i): {k: os.path.abspath(v) for k, v in j["out"].items()} for i, j in enumerate(jobs)}, fine={str(i): j.get("fine", [0]) for i, j in enumerate(jobs)},
+                was={os.path.abspath(v): digest(v) for j in jobs for k, v in j.get("files", {}).items() if k in j["out"] and not isinstance(v, bytes)}, sent=sum(map(os.path.getsize, ins)))
     json.dump(note, open(os.path.join(folder, "batch.json"), "w"), indent=1)
     gh("release", "upload", DRAFT, *ins, "--repo", REPO, "--clobber")
-    while busy()[0]:                                                   # GitHub would cancel a batch that waits when a third one comes
-        time.sleep(LOOK)
     gh("workflow", "run", FLOW, "--repo", REPO, "--ref", "main", "-f", f"batch={batch}", "-f", f"parts={json.dumps(list(range(n)))}")
     print(f"FARM {batch}: {len(jobs)} jobs in {n} parts, {note['sent'] / 1e6:.1f} MB sent", flush=True)
     return batch
 
 
-def fetch(batch, check=None):
+def fetch(batch, check=None, said=None):
     """Waits for a batch, checks its results and puts them in place. {number of the job: what went wrong}. check(number, {path there: file}) may return what is wrong with a job's files."""
     folder = os.path.join(KEEP, batch)
     note = json.load(open(os.path.join(folder, "batch.json")))
     missed = 0
     while True:
-        run = next((r for r in busy()[1] if r["displayTitle"] == f"Build {batch}"), None)
+        run = next((r for r in runs() if r["displayTitle"] == f"Build {batch}"), None)
         missed += run is None
         if run and run["status"] == "completed":
             break
         if missed > 5:
             raise SystemExit(f"FARM: {batch} never started. Its files are still in the draft release.")
         time.sleep(LOOK)
-    there, bad, got = ready(), {}, {}
+    have, bad, got = ready(), {}, {}
     for k in range(note["parts"]):
         name = f"{batch}.out.{k}.zip"
-        if name not in there:
+        if name not in have:
             continue
         gh("release", "download", DRAFT, "--repo", REPO, "--pattern", name, "--dir", folder, "--clobber")
         with zipfile.ZipFile(os.path.join(folder, name)) as z:
             for r in json.loads(z.read("results.json")):
                 i = str(r["number"])
                 got[i] = r
-                open(os.path.join(folder, f"{i}.txt"), "wb").write(z.read(f"said/{i}.txt"))
-                if r["code"] or set(r["files"]) != set(note["out"][i]):
+                text = z.read(f"said/{i}.txt")
+                open(os.path.join(folder, f"{i}.txt"), "wb").write(text)
+                if said is not None:
+                    said[int(i)] = text.decode("utf-8", "replace")
+                if r["code"] not in note["fine"][i] or set(r["files"]) != set(note["out"][i]):
                     bad[int(i)] = f"ended with {r['code']}, {len(r['files'])} of {len(note['out'][i])} files. See downloads/farm/{batch}/{i}.txt"
                     continue
                 new = {}
@@ -166,6 +189,8 @@ def fetch(batch, check=None):
                     os.makedirs(os.path.dirname(to), exist_ok=True)
                     open(to, "wb").write(data)
                     new[path] = to
+                if any(digest(v) != note["was"][v] for v in map(note["out"][i].get, new) if v in note["was"]):
+                    bad[int(i)] = "the file changed here in the meantime, so it was not replaced"
                 wrong = bad.get(int(i)) or check and check(int(i), new)
                 if wrong:
                     bad[int(i)] = wrong
@@ -175,12 +200,12 @@ def fetch(batch, check=None):
                     os.replace(f, note["out"][i][path])
     for i in set(note["out"]) - set(got):
         bad[int(i)] = "never came back"
-    back = sum(there.get(f"{batch}.out.{k}.zip", 0) for k in range(note["parts"]))
+    back = sum(have.get(f"{batch}.out.{k}.zip", 0) for k in range(note["parts"]))
     print(f"FARM {batch}: {len(note['out']) - len(bad)} of {len(note['out'])} jobs good, {back / 1e6:.1f} MB came back", flush=True)
     for k in range(note["parts"]):                                     # only what this batch put there itself, and only parts that are safely here
-        if f"{batch}.out.{k}.zip" in there:
+        if f"{batch}.out.{k}.zip" in have:
             for name in (f"{batch}.in.{k}.zip", f"{batch}.out.{k}.zip"):
-                if name in there:
+                if name in have:
                     gh("release", "delete-asset", DRAFT, name, "--repo", REPO, "--yes")
                 if name.find(".in.") > 0 and os.path.exists(os.path.join(folder, name)):
                     os.remove(os.path.join(folder, name))
@@ -189,8 +214,8 @@ def fetch(batch, check=None):
     return bad
 
 
-def run(name, jobs, check=None):
-    return fetch(send(name, jobs), check) if jobs else {}
+def run(name, jobs, check=None, said=None):
+    return fetch(send(name, jobs), check, said) if jobs else {}
 
 
 if __name__ == "__main__":

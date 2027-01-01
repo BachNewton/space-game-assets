@@ -5,7 +5,7 @@
     python tools/lod.py --view <file or folder> ...     shows ships and stations as a player sees them, 2 km and 20 km away from a slightly moving eye
     python tools/lod.py --holes <file or folder> ...    looks for holes in versions that are there, without drawing them (lod_holes.py), and writes into each what it found
     python tools/lod.py --missing [file or folder ...]  lists models that must have lighter versions and lack them, or whose versions are out of date or have holes
-    options: --farm does all of it on GitHub's runners (farm.py), and puts the files, pictures and numbers in the same places; --to <folder> writes there instead of beside the model; --new skips models whose versions are up to date; --at-once <n> runs (2); --more <n> gives them n times the triangles (1)
+    options: more than two models are done on GitHub's runners (farm.py), and the files, pictures and numbers come back to the same places: --farm does that for any number, --here for none; --to <folder> writes there instead of beside the model; --new skips models whose versions are up to date; --at-once <n> runs (2); --more <n> gives them n times the triangles (1)
 
 The rule is in universe-guide.md, "Lighter versions for a distance". A thing takes LOD1 when its longest side fills less than 30% of the screen's height,
 LOD2 below 8% and LOD3 below 2%. lod_make.py says how they are made. What an engineer can count on in them:
@@ -41,7 +41,7 @@ OUT = os.path.join(ROOT, "downloads", "lod")
 HEIGHT, SCREEN = 1440, {1: .30, 2: .08, 3: .02}                        # pixels of the screen, and how much of them a thing fills when a version takes over
 SHARE, LEAST = (.25, .03), (600, 400)                                  # triangles against the full model; fewer than LEAST saves nothing worth having
 IS_LOD = re.compile(r"_LOD\d\.glb$")
-HIDDEN = re.compile(r"^(Collision|Trigger|Icosphere|Helper_|BayField_|AirlockPlug_|Shield)|_Light_Unsafe|LOD[1-9]")      # never part of the picture
+HIDDEN = re.compile(r"^(Collision|Trigger|Icosphere|Helper_|BayField_|AirlockPlug_|Shield|Near_)|_Light_Unsafe|LOD[1-9]")      # never part of the picture
 EMPTY = re.compile(r"invisible", re.I)                                 # materials that draw nothing
 RECOLOR = re.compile(r"^(Livery|Drive_Light)")
 SWITCH = re.compile(r"^(Emblem|Piece_)")
@@ -51,6 +51,7 @@ CROWDS, UPRIGHT = "asteroid debris person helper animal plant building container
 OTHER = {"world": "smaller pictures instead of fewer triangles", "city": "lighter copies inside its own file", "people kit": "lighter parts for the whole wardrobe"}      # this tool doesn't make them
 # how far a version may be from the full model. outline: pixels its edge is off, on average. area: the share of it drawn too much or too little.
 # color: levels of 255, looked at a few pixels at a time. bright, glow: how much lighter or darker, over all sides together.
+MORE = 4                                                               # a version that fails may have this many times the triangles of SHARE
 MOST = {1: 40, 2: 10}                                                  # square pixels of holes from the worst side, as lod_holes.py counts them
 HOLED = "with holes that one can see"
 LIMIT = {1: dict(outline=1.0, area=.05, color=8, bright=.06, glow=.15), 2: dict(outline=1.0, area=.08, color=14, bright=.10, glow=.20), 3: dict(outline=1.0, area=.15, color=14, bright=.25, glow=.35)}
@@ -597,10 +598,11 @@ def add_to_report(to, new):
     json.dump({**all_, **new}, open(there, "w", encoding="utf-8"), indent=1)
 
 
-def work_there(files, to, compare_only, more):
-    """The same as work(), with one job for each model on GitHub's runners. They have no graphics card: EEVEE draws by processor there, with the same
+def work_there(files, to, more, *how):
+    """The same as work(), or as look_for_holes() for all of them with how = --holes, with one job for each model on GitHub's runners. They have no graphics card: EEVEE draws by processor there, with the same
     outlines and with colors that are off by half a level of 255 at most, measured on three models."""
     import farm
+    there, only_holes = bool(how), "--holes" in how                    # are there versions already
     pictures, made = "downloads/lod/pictures/", lambda f: {rel(beside(f, k)): beside(f, k, to) for k in levels(kind_of(f))}
     picture = lambda f: rel(f)[:-4].replace("/", "__") + ".jpg"
     with tempfile.TemporaryDirectory(prefix="lod_") as tmp:
@@ -611,11 +613,15 @@ def work_there(files, to, compare_only, more):
                         return "an empty version"
                     if made_from(x) != stamp(files[i]):
                         return "the model changed here in the meantime"
-        jobs = [dict(script="tools/lod.py", args=["--there", "--more", more, *["--compare"] * compare_only, rel(f)], files={rel(f): f, **(made(f) if compare_only else {})}, cost=triangles(f) + 20000,
-                     out={**made(f), "downloads/lod/report.json": os.path.join(tmp, f"{i}.json"), pictures + picture(f): os.path.join(to or OUT, "pictures", picture(f))}) for i, f in enumerate(files)]
+        jobs = [dict(script="tools/lod.py", args=["--there", "--more", more, *how, rel(f)], files={rel(f): f, **(made(f) if there else {})}, cost=triangles(f) + 20000,
+                     out={**made(f), **({} if only_holes else {"downloads/lod/report.json": os.path.join(tmp, f"{i}.json"), pictures + picture(f): os.path.join(to or OUT, "pictures", picture(f))})}) for i, f in enumerate(files)]
         bad = {files[i]: [what] for i, what in farm.run("lighter", jobs, wrong).items()}
         for i, f in enumerate(files):
-            if f not in bad:
+            if f not in bad and only_holes:
+                much = {k: read_note(beside(f, k, to), "holes") for k in MOST}
+                if any(n > MOST[k] for k, n in much.items()):
+                    bad[f] = [f"LOD{k} holes of {n:.0f} square pixels" for k, n in much.items() if n > MOST[k]]
+            elif f not in bad:
                 new = json.load(open(os.path.join(tmp, f"{i}.json"), encoding="utf-8"))
                 add_to_report(to, new)
                 x = new[rel(f)]
@@ -626,7 +632,7 @@ def work_there(files, to, compare_only, more):
 
 
 def work(files, to, compare_only, n, more=1):
-    """All models, from start to finish: made in short lots, n at once, then drawn in one run. Those that fail are made once again with more triangles."""
+    """All models, from start to finish: made in short lots, n at once, then drawn in one run. Those that fail are made again with more triangles each time, up to MORE times as many."""
     bad = {}
     with tempfile.TemporaryDirectory(prefix="lod_", delete="--keep" not in sys.argv) as tmp:
         at = {f: os.path.join(tmp, str(i)) for i, f in enumerate(files)}
@@ -685,7 +691,7 @@ def work(files, to, compare_only, n, more=1):
                 folder = os.path.join(to, "pictures") if to else os.path.join(OUT, "pictures")
                 os.makedirs(folder, exist_ok=True)
                 sheet(at[f], rel(f), list(notes), notes, os.path.join(folder, rel(f)[:-4].replace("../", "").replace("/", "__") + ".jpg"), counts)
-            if wrong and more == 1 and not compare_only and any(x.startswith(("LOD1", "LOD2")) for x in wrong):
+            if wrong and more < MORE and not compare_only and any(x.startswith(("LOD1", "LOD2")) for x in wrong):
                 again.append(f)
                 continue
             if wrong:
@@ -694,7 +700,7 @@ def work(files, to, compare_only, n, more=1):
             print(("FAIL " if wrong else "OK   ") + f"{1 + ready.index(f)} of {len(ready)}", rel(f), "triangles", " > ".join(f"{counts[k]:,}" for k in [0, *lv]),
                   "| draw calls", " > ".join(str(costs[k]["draws"]) for k in [0, *lv]), "| textures MB", " > ".join(f"{costs[k]['textures'] / 1e6:.2f}" for k in [0, *lv]), "| file MB", " > ".join(f"{os.path.getsize(p) / 1e6:.2f}" for p in [f] + [beside(f, k, to) for k in lv]),
                   "| outline", " ".join(f"{result[k]['outline']:.2f}" for k in result), "| color", " ".join(f"{result[k]['color']:.1f}" for k in result), "| " + "; ".join(wrong) if wrong else "", flush=True)
-    return {**bad, **work(again, to, compare_only, n, 1.6)} if again else bad
+    return {**bad, **work(again, to, compare_only, n, more * 1.6)} if again else bad
 
 
 EYES = {"three quarters": (30, 20), "side": (90, 5), "behind and above": (150, 30)}
@@ -801,22 +807,24 @@ def main():
     if to:
         os.makedirs(to, exist_ok=True)
     files.sort(key=os.path.getsize, reverse=True)
-    if "--holes" in a:
+    import farm
+    away = not farm.there() and "--here" not in a and ("--farm" in a or len(files) > 2) and not any(rel(f).startswith("..") for f in files)      # one laptop is no match for twenty computers
+    if "--holes" in a and not away:
         bad = {f: found for f in files for found in [look_for_holes(f, to)] if any(n > MOST[k] for k, n in found.items())}
         print(f"LOOKED FOR HOLES in the versions of {len(files)} models, {len(bad)} have some")
         for f, found in bad.items():
             print("FAIL", rel(f), ", ".join(f"LOD{k} {n:.0f} square pixels" for k, n in found.items()))
-        return 1 if bad else 0
+        return 1 if bad and "--there" not in a else 0
     if "--view" in a:
         bad = view([f for f in files if kind_of(f) not in CROWDS], to)
         print(f"SEEN FROM SPACE: {len(files)} models, {len(bad)} fail. Pictures: {os.path.join(to or OUT, 'views')}")
         for f, w in bad.items():
             print("FAIL", rel(f), "; ".join(w))
         return 1 if bad else 0
-    bad = {} if not files else work_there(files, to, "--compare" in a, more) if "--farm" in a else work(files, to, "--compare" in a, lots, more)
+    bad = {} if not files else work_there(files, to, more, *[x for x in ("--compare", "--holes") if x in a]) if away else work(files, to, "--compare" in a, lots, more)
     if "--there" in a:                                                 # on a runner: the job went well even when a version fails, and the report says so
         return 0
-    print(f"LIGHTER VERSIONS of {len(files)} models {'compared' if '--compare' in a else 'made'}, {len(bad)} fail. Pictures: {os.path.join(to or OUT, 'pictures')}")
+    print(f"LIGHTER VERSIONS of {len(files)} models {'looked into' if '--holes' in a else 'compared' if '--compare' in a else 'made'}, {len(bad)} fail. Pictures: {os.path.join(to or OUT, 'pictures')}")
     for f, w in bad.items():
         print("FAIL", rel(f), "; ".join(w))
     return 1 if bad else 0

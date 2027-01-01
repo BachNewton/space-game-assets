@@ -1,6 +1,7 @@
 """Finds surfaces that flicker (z-fighting): two faces of different color that lie in the same place and look the same way.
 
     python tools/zfight.py <file.glb or folder> [...]     prints one line per model; exit code 1 if any model fails
+    python tools/zfight.py --farm ...                     on GitHub's runners (farm.py), as happens by itself above MANY triangles in all; --here never does
     python tools/zfight.py --fix <file or folder> [...]   also lifts the detail off the surface under it, and checks again
     python tools/zfight.py --published                    every model on the site; publishing and releasing stop if this fails
 
@@ -22,8 +23,6 @@ import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
-from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import connected_components
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_set import KIND, load, values
@@ -190,6 +189,8 @@ def look(path, gap=None):
 
 def groups(corner, tris):
     """Number of the connected piece each triangle belongs to; corner holds the id of the point at each corner."""
+    from scipy.sparse import coo_matrix                                # Blender's own Python, which layers.py runs in, has no scipy
+    from scipy.sparse.csgraph import connected_components
     n = len(tris)
     points = corner.max() + 1
     link = coo_matrix((np.ones(n * 3), (np.repeat(np.arange(n), 3), n + corner.ravel())), shape=(n + points, n + points))
@@ -365,6 +366,9 @@ def report(path, mend=False):
     return path, f"{len(R)} pairs, {R[:, 2].sum():.3g} m2, same color {len(same)}, exact {int((np.abs(R[:, 3]) < gap * .05).sum())} (size {size:.4g} m, {len(T)} triangles) {worst}", R[:, 2].sum() > max((size * 5e-4) ** 2, 2.5e-5), len(R), time.time() - start
 
 
+MANY = 200000                                                         # triangles that are quick enough to check here
+
+
 def published():
     """Every model on the site, by the list tools/showcase/models.py makes. Planets and nebulae are built from shells and cards on purpose."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -372,21 +376,40 @@ def published():
     return {os.path.join(root, m["file"]): m["sum"] for m in found if m["kind"] not in ("world", "nebula")}
 
 
+def report_there(files, mend):
+    """The same as report() for all files, on GitHub's runners."""
+    import farm
+    said = {}
+    jobs = [dict(script="tools/zfight.py", args=["--fix"] * mend + ["--here", farm.place(f)], files={farm.place(f): f}, out={farm.place(f): f} if mend else {}, fine=[0, 1], cost=how_many(f)) for f in files]
+    bad = farm.run("flicker", jobs, said=said)
+    for i, f in enumerate(files):
+        line = next((x for x in said.get(i, "").splitlines() if x.startswith(("FIX ", "OK  "))), "")
+        if i in bad or not line:
+            yield f, f"FAILED on GitHub: {bad.get(i, 'no answer')}", True, 0, 0
+        else:
+            yield f, line.split(".glb ", 1)[1].rsplit(" [", 1)[0], line.startswith("FIX"), 0, 0
+
+
+def how_many(path):
+    j, _ = load(path)
+    return sum(j["accessors"][p["indices"] if "indices" in p else p["attributes"]["POSITION"]]["count"] // 3 for m in j.get("meshes", []) for p in m["primitives"])
+
+
 def main(args):
     mend, sums, old = "--fix" in args, {}, {}
     memory = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "downloads", "zfight.json")
     if "--published" in args:                                          # models that passed before and haven't changed are skipped
         sums = published()
-        rule = hashlib.md5(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:8]
+        rule = hashlib.md5(open(os.path.abspath(__file__), "rb").read().split(b"def published")[0]).hexdigest()[:8]
         old = set(json.load(open(memory))) if os.path.exists(memory) else set()
         files = [f for f, s in sums.items() if f"{rule} {s}" not in old]
     else:
         files = [f for a in args if not a.startswith("--") for f in ([f for f in sorted(glob.glob(os.path.join(a, "**", "*.glb"), recursive=True)) if not re.search(r"_LOD\d\.glb$", f)] if os.path.isdir(a) else [a])]
     failed = 0
     files.sort(key=os.path.getsize, reverse=True)                      # the slow ones first
+    away = "--here" not in args and ("--farm" in args or sum(map(how_many, files)) > MANY)
     with ProcessPoolExecutor(min(6, len(files) or 1)) as ex:
-        for one in as_completed([ex.submit(report, f, mend) for f in files]):
-            path, text, bad, count, took = one.result()
+        for path, text, bad, count, took in report_there(files, mend) if away else (x.result() for x in as_completed([ex.submit(report, f, mend) for f in files])):
             failed += bad
             if bad or not sums:
                 print("FIX " if bad else "OK  ", path.replace("\\", "/"), text, f"[{took:.0f} s]", flush=True)
