@@ -100,6 +100,8 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 **Tone**
 - This is a serious space drama in the spirit of Star Trek: exploration, duty, diplomacy and war, with questions that have no easy answer. It is hopeful
   because people do the right thing when it costs them something, not because life is pleasant.
+- The future is worth believing in: curiosity, discovery, principle, real progress, and peoples with nothing in common who still find a way to work together. That
+  stays at the heart, beside danger, conflict and cost. Grim is as wrong as cozy.
 - Every culture wants something that another can't give up. Every place has something at stake: lives, land, knowledge, freedom, a debt. Space is dangerous, and
   mistakes kill.
 - People are professionals, explorers, soldiers, officials, refugees. They are capable and under pressure, and they disagree for good reasons.
