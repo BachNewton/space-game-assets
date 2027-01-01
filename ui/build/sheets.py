@@ -20,13 +20,10 @@ import marks
 UI = os.path.join(HERE, "..")
 OUT = os.path.join(UI, "renders")
 CHAPTERS = [
-    ("Flight and battle", ["flight", "combat", "orders_wheel", "docking", "orbit", "jump", "mining", "scan_result", "tutorial", "defeated"]),
-    ("On foot", ["first_person", "away_team", "foot_fight", "treat_wounded", "container", "invitation"]),
-    ("Talking and trading", ["hailing", "dialogue", "trade"]),
-    ("Map, quests and crew", ["star_map", "quest_log", "cargo", "ship_status", "crew", "lobby"]),
-    ("Menus", ["main_menu", "save_load", "settings", "settings_sound", "settings_picture", "settings_language", "settings_together", "controls_foot", "controls_flight", "controls", "controls_menus", "loading", "credits"])]
-MORE = [("--text=150", "1920x1080_text150", "Text at 150%", ["combat", "docking", "settings", "trade"]), ("--lang=de", "1920x1080_de", "German", ["flight", "settings_together", "dialogue"]), ("--lang=fi", "1920x1080_fi", "Finnish", ["treat_wounded", "cargo"]),
-        ("--keys", "1920x1080_keyboard", "Keyboard", ["controls", "controls_flight", "flight"])]
+    ("Through your eyes", ["first_person", "dialogue", "invitation", "defeated"]),
+    ("Menus", ["main_menu", "save_load", "settings", "settings_sound", "settings_picture", "settings_language", "settings_together", "controls_foot", "controls", "controls_tactical", "controls_menus", "loading", "credits"])]
+MORE = [("--text=150", "1920x1080_text150", "Text at 150%", ["settings", "dialogue"]), ("--lang=de", "1920x1080_de", "German", ["settings_together", "dialogue"]), ("--lang=fi", "1920x1080_fi", "Finnish", ["dialogue"]),
+        ("--keys", "1920x1080_keyboard", "Keyboard", ["controls_foot", "controls"])]
 GROUPS = [("Kinds of things", ["kinds"]), ("Ship's systems", ["systems", "dangers"]), ("Actions", ["actions"]), ("Status", ["status"]), ("Goods and materials", ["goods", "materials"]), ("Map", ["map"]), ("Menus", ["menu"]), ("Quests and answers", ["quests", "dialogue"]), ("Controller", ["controller"]), ("Keyboard and mouse", ["keyboard"])]
 number = [0]
 
@@ -88,6 +85,9 @@ def main():
     for chapter, ids in CHAPTERS:
         for id in ids:
             shutil.copyfile(os.path.join(UI, "screens", "1920x1080", id + ".png"), name(chapter, said[id]))
+    glass = json.load(open(os.path.join(UI, "instruments", "instruments.json"), encoding="utf-8"))["glass"]
+    for id in glass:
+        shutil.copyfile(os.path.join(UI, "instruments", id + ".png"), name("The glass in a ship", glass[id]["name"]))
     for arg, folder, title, ids in MORE:
         subprocess.run([sys.executable, os.path.join(HERE, "shots.py"), arg, *ids], check=True)
         for id in ids:

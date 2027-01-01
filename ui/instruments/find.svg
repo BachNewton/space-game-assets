@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<circle cx="840.0" cy="400.0" r="80.0" fill="none" stroke="#265CB0" stroke-width="4"/>
+<circle cx="840.0" cy="400.0" r="150.0" fill="none" stroke="#265CB0" stroke-width="4"/>
+<circle cx="840.0" cy="400.0" r="220.0" fill="none" stroke="#265CB0" stroke-width="4"/>
+<circle cx="840.0" cy="400.0" r="290.0" fill="none" stroke="#265CB0" stroke-width="4"/>
+<circle cx="840.0" cy="400.0" r="360.0" fill="none" stroke="#265CB0" stroke-width="4"/>
+<g id="trace">
+<circle cx="990.0" cy="290.0" r="74.0" fill="#FFB85C" stroke="none" stroke-width="0" opacity="0.25"/>
+<circle cx="990.0" cy="290.0" r="40.0" fill="#FFB85C" stroke="none" stroke-width="0"/>
+</g>
+<path d="M840 374v52M814 400h52" fill="none" stroke="#CEE8FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

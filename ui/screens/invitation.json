@@ -6,9 +6,8 @@
   1920,
   1080
  ],
- "about": "Comes in at the side without stopping the game. It says who, where they are, and what joining would do. It waits; nothing is accepted by accident, because the button has to be held.",
+ "about": "A friend asks the player to come. It stands at the side without stopping the game and waits. Joining takes a held button, so nobody joins by accident.",
  "layers": [
-  "world",
   "panels"
  ],
  "first_focus": null,
@@ -16,8 +15,7 @@
   {
    "button": "a",
    "key": "key_j",
-   "does": "Hold to join",
-   "go": "lobby"
+   "does": "Hold to join"
   },
   {
    "button": "b",
@@ -28,70 +26,21 @@
  ],
  "elements": [
   {
-   "name": "looking_at",
-   "layer": "world",
-   "anchor": "center",
-   "offset": [
-    -4,
-    -4
-   ],
-   "size": [
-    8,
-    8
-   ]
-  },
-  {
-   "name": "quest",
-   "layer": "panels",
-   "anchor": "top left",
-   "offset": [
-    96,
-    48
-   ],
-   "size": [
-    560,
-    115
-   ],
-   "about": "The quest that the player follows. Fades 8 s after it changes; hold View to see it again.",
-   "data": {
-    "quest": {
-     "source": "quest.name",
-     "sample": "The second call"
-    },
-    "step": {
-     "source": "quest.step",
-     "sample": "Set a course for Ember Reach"
-    }
-   }
-  },
-  {
    "name": "invitation",
    "layer": "panels",
    "anchor": "right",
    "offset": [
-    -796,
+    -656,
     -490
    ],
    "size": [
-    700,
-    416
+    560,
+    163
    ],
    "data": {
     "who": {
      "source": "invite.from",
      "sample": "Ines"
-    },
-    "ship": {
-     "source": "invite.ship",
-     "sample": "Lamp Unbroken"
-    },
-    "place": {
-     "source": "invite.place",
-     "sample": "Ember Reach"
-    },
-    "ping": {
-     "source": "invite.ms",
-     "sample": 34
     }
    }
   }

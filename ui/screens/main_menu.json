@@ -156,7 +156,7 @@
    ],
    "focusable": true,
    "press": "Play together",
-   "go": "lobby",
+   "go": "settings_together",
    "directions": {
     "up": "load",
     "down": "settings"

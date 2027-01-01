@@ -146,6 +146,22 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 - No lecture on the galaxy. The player needs what it takes to follow this scene; the rest can wait until somebody cares about it.
 - Something small is already tangled, and the people aboard disagree about it. Sorting it out is how the player gets to know them.
 
+## Who the player is
+
+- **A first officer knows every station a little and owns none.** They can take the helm for an hour or hold a lamp in the engine room, and somebody else there is better at it. What only they can do is understand the whole, listen, guide, and help to decide.
+- **Story comes through what that person can see and hear.** No scene that the player isn't in. What happens elsewhere arrives by a voice, a face or a trace.
+- **Co-op is part of the game,** but a second player never fills a crew station. Who they are is open.
+
+## Heard, not read
+
+**Every line is spoken aloud,** later by a text-to-speech model. Players listen and look; they don't read.
+
+- Write for the ear: short sentences, words that are easy to tell apart, no brackets, no lists, no abbreviations. Read each line aloud before it stays.
+- One person says at most three sentences before somebody answers, or something happens.
+- What a player finds in writing is a few words: a name that returns fourteen times, a crossed-out line, a drawing. If more has to be said, the one who wrote it speaks it, or somebody aboard reads it out.
+- What happens in flight and in a fight is called out by the crew. Each call is under eight words, and there are several ways of saying it, so that it doesn't wear out.
+- Names can be said at first sight, and no two people who talk together have names that sound alike.
+
 ## Writing the lines
 
 - **A spoken line is what that person would say,** to this listener, now, for a reason of their own. A fact that the plot needs is never handed to whoever stands nearby.

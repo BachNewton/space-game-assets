@@ -37,7 +37,7 @@ const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [..
 const KEYS = {key_enter: "Enter", key_esc: "Escape", key_space: " ", key_tab: "Tab", key_up: "ArrowUp", key_left: "ArrowLeft", key_right: "ArrowRight", key_1: "1"};
 const PAD = ["a", "b", "x", "y", "lb", "rb", "lt", "rt", "view", "menu", "ls_click", "rs_click", "up", "down", "left", "right"];
 const shown = new URLSearchParams(location.search);
-let SCREENS = [], at = 0, focus = null, svg, past = [], listAt = 0, collar = [34, -22];
+let SCREENS = [], at = 0, focus = null, svg, past = [], listAt = 0;
 // What the Settings screen really changes here. Also in the address: ?text=150&lang=de&colors=1&ground=70
 const set = {text: shown.get("text") || "100", lang: shown.get("lang") || "en", colors: +(shown.get("colors") || 0), ground: +(shown.get("ground") || 90)};
 const LANGS = ["en", "de", "fi"];
@@ -72,7 +72,7 @@ function show(i, back, keep) {
   if (typeof i === "string") i = SCREENS.findIndex(s => s.id === i);
   i = (i + SCREENS.length) % SCREENS.length;
   if (!back && svg && i !== at) past.push(at);
-  at = i; collar = [34, -22];
+  at = i;
   const s = screen_();
   if (!keep) $("#stage").classList.add("in");
   $("#stage").innerHTML = `<svg class="screen" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><style>${look(STYLE)}</style>${look(s.body)}</svg>`;
@@ -121,18 +121,7 @@ function change(by) {
   r.value = Math.max(r.low, Math.min(r.high, r.value + by * r.step)); draw(g);
   if (g.dataset.does) does(g); return true;
 }
-function moveCollar(dx, dy) {
-  collar = [collar[0] + dx, collar[1] + dy].map(v => Math.max(-90, Math.min(90, v)));
-  const k = set.text === "100" || set.text === "110" ? 1.24 : 1.1;
-  $('[data-live="collar"]', svg).setAttribute("transform", `translate(${(collar[0] - 34) * k} ${(collar[1] + 22) * k})`);
-  const m = collar.map(v => (Math.abs(v) / 100).toFixed(2)), ok = collar.map(v => Math.abs(v) <= 10);
-  collar.forEach((v, i) => { $(".value" + i, svg).textContent = m[i] + " m"; $(".good" + i, svg).classList.toggle("off", !ok[i]); $(".bad" + i, svg).classList.toggle("off", ok[i]); });
-  const say = (DOCK[set.lang] || DOCK.en)[ok[0] && ok[1] ? "good" : (collar[0] > 0 ? "left" : "right") + "_" + (collar[1] < 0 ? "down" : "up")].replace("{}", m[0]).replace("{}", m[1]).split(" ");
-  const lines = $$('[id="next"] text[font-weight="700"]', svg), n = Math.ceil(say.length / lines.length);
-  lines.forEach((t, i) => t.textContent = say.slice(i * n, i * n + n).join(" "));
-}
 function go(d) {
-  if (screen_().id === "docking") return moveCollar({left: -4, right: 4}[d] || 0, {up: -4, down: 4}[d] || 0);
   if (d === "left" || d === "right") if (change(d === "left" ? -1 : 1)) return;
   if (focus) setFocus(info(focus)?.directions?.[d]); else if (d === "up" || d === "down") readOn(d === "up" ? -120 : 120);
 }
@@ -195,10 +184,8 @@ function pad(now) {
       if (on[n] && (!held[n] || (turn && now > wait[n]))) { wait[n] = now + (held[n] ? 90 : 380); device(false); act(n); }
       held[n] = on[n];
     }
-    const r = [p.axes[2] || 0, p.axes[3] || 0]; if (Math.hypot(...r) > .2) { device(false); if (screen_().id === "docking") moveCollar(r[0] * 1.5, r[1] * 1.5); else readOn(r[1] * 14); }
+    const r = [p.axes[2] || 0, p.axes[3] || 0]; if (Math.hypot(...r) > .2) { device(false); readOn(r[1] * 14); }
   }
-  const d = svg && $('[data-live="drift"]', svg);
-  if (d && !shown.has("still")) { d.setAttribute("transform", `translate(${Math.sin(now / 1700) * 5} ${Math.cos(now / 2300) * 4})`); }
   requestAnimationFrame(pad);
 }
 addEventListener("resize", fit);

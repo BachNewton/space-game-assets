@@ -1,6 +1,6 @@
 {
  "id": "controls",
- "name": "Controls: battle",
+ "name": "Controls: at the helm",
  "view": "menu",
  "size": [
   1920,
@@ -42,8 +42,8 @@
  ],
  "tabs": [
   "controls_foot",
-  "controls_flight",
   "controls",
+  "controls_tactical",
   "controls_menus"
  ],
  "elements": [
@@ -103,12 +103,12 @@
    ],
    "data": {
     "action": {
-     "source": "controls.battle.lt",
-     "sample": "Launch torpedo"
+     "source": "controls.at the helm.lt",
+     "sample": "Brake"
     },
     "key": {
-     "source": "controls.battle.key.lt",
-     "sample": "mouse_right"
+     "source": "controls.at the helm.key.lt",
+     "sample": "key_x"
     }
    },
    "focusable": true,
@@ -132,11 +132,11 @@
    ],
    "data": {
     "action": {
-     "source": "controls.battle.lb",
+     "source": "controls.at the helm.lb",
      "sample": "Roll left"
     },
     "key": {
-     "source": "controls.battle.key.lb",
+     "source": "controls.at the helm.key.lb",
      "sample": "key_q"
     }
    },
@@ -162,11 +162,11 @@
    ],
    "data": {
     "action": {
-     "source": "controls.battle.ls",
+     "source": "controls.at the helm.ls",
      "sample": "Turn"
     },
     "key": {
-     "source": "controls.battle.key.ls",
+     "source": "controls.at the helm.key.ls",
      "sample": "mouse_move"
     }
    },
@@ -192,11 +192,11 @@
    ],
    "data": {
     "action": {
-     "source": "controls.battle.ls_click",
-     "sample": "Match speed with target"
+     "source": "controls.at the helm.ls_click",
+     "sample": "Keep beside them"
     },
     "key": {
-     "source": "controls.battle.key.ls_click",
+     "source": "controls.at the helm.key.ls_click",
      "sample": "key_f"
     }
    },
@@ -218,16 +218,16 @@
    ],
    "size": [
     480,
-    95
+    88
    ],
    "data": {
     "action": {
-     "source": "controls.battle.dpad",
-     "sample": "Speed and targets"
+     "source": "controls.at the helm.dpad",
+     "sample": "What the glass shows"
     },
     "key": {
-     "source": "controls.battle.key.dpad",
-     "sample": "mouse_wheel"
+     "source": "controls.at the helm.key.dpad",
+     "sample": "key_1"
     }
    },
    "focusable": true,
@@ -244,7 +244,7 @@
    "anchor": "center",
    "offset": [
     -864,
-    158
+    151
    ],
    "size": [
     480,
@@ -252,11 +252,11 @@
    ],
    "data": {
     "action": {
-     "source": "controls.battle.view",
-     "sample": "Star map"
+     "source": "controls.at the helm.view",
+     "sample": "Your notes"
     },
     "key": {
-     "source": "controls.battle.key.view",
+     "source": "controls.at the helm.key.view",
      "sample": "key_m"
     }
    },
@@ -282,12 +282,12 @@
    ],
    "data": {
     "action": {
-     "source": "controls.battle.rt",
-     "sample": "Fire beams"
+     "source": "controls.at the helm.rt",
+     "sample": "Full thrust"
     },
     "key": {
-     "source": "controls.battle.key.rt",
-     "sample": "mouse_left"
+     "source": "controls.at the helm.key.rt",
+     "sample": "key_shift"
     }
    },
    "focusable": true,
@@ -311,11 +311,11 @@
    ],
    "data": {
     "action": {
-     "source": "controls.battle.rb",
+     "source": "controls.at the helm.rb",
      "sample": "Roll right"
     },
     "key": {
-     "source": "controls.battle.key.rb",
+     "source": "controls.at the helm.key.rb",
      "sample": "key_e"
     }
    },
@@ -341,11 +341,11 @@
    ],
    "data": {
     "action": {
-     "source": "controls.battle.y",
-     "sample": "Orders"
+     "source": "controls.at the helm.y",
+     "sample": "Speak to the crew"
     },
     "key": {
-     "source": "controls.battle.key.y",
+     "source": "controls.at the helm.key.y",
      "sample": "key_tab"
     }
    },
@@ -367,16 +367,16 @@
    ],
    "size": [
     480,
-    88
+    95
    ],
    "data": {
     "action": {
-     "source": "controls.battle.x",
-     "sample": "Next enemy"
+     "source": "controls.at the helm.x",
+     "sample": "Look around"
     },
     "key": {
-     "source": "controls.battle.key.x",
-     "sample": "key_r"
+     "source": "controls.at the helm.key.x",
+     "sample": "key_alt"
     }
    },
    "focusable": true,
@@ -393,20 +393,20 @@
    "anchor": "center",
    "offset": [
     384,
-    61
+    68
    ],
    "size": [
     480,
-    95
+    88
    ],
    "data": {
     "action": {
-     "source": "controls.battle.b",
-     "sample": "Evade"
+     "source": "controls.at the helm.b",
+     "sample": "Stand up"
     },
     "key": {
-     "source": "controls.battle.key.b",
-     "sample": "key_space"
+     "source": "controls.at the helm.key.b",
+     "sample": "key_r"
     }
    },
    "focusable": true,
@@ -427,16 +427,16 @@
    ],
    "size": [
     480,
-    95
+    88
    ],
    "data": {
     "action": {
-     "source": "controls.battle.a",
-     "sample": "Act on target"
+     "source": "controls.at the helm.a",
+     "sample": "Stop the ship"
     },
     "key": {
-     "source": "controls.battle.key.a",
-     "sample": "key_g"
+     "source": "controls.at the helm.key.a",
+     "sample": "key_space"
     }
    },
    "focusable": true,
@@ -453,7 +453,7 @@
    "anchor": "center",
    "offset": [
     384,
-    254
+    248
    ],
    "size": [
     480,
@@ -461,11 +461,11 @@
    ],
    "data": {
     "action": {
-     "source": "controls.battle.rs",
+     "source": "controls.at the helm.rs",
      "sample": "Slide"
     },
     "key": {
-     "source": "controls.battle.key.rs",
+     "source": "controls.at the helm.key.rs",
      "sample": "key_wasd"
     }
    },

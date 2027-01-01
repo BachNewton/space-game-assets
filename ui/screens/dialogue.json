@@ -1,108 +1,42 @@
 {
  "id": "dialogue",
- "name": "Dialogue",
+ "name": "Talking",
  "view": "first person",
  "size": [
   1920,
   1080
  ],
- "about": "Face to face. The face stays free: words stand below it and never cover it.",
+ "about": "Face to face, also when the other one is on the main screen of the bridge. What they say is heard; the words below are subtitles and can be turned off. What the player can answer appears when it is their turn, and looking away or walking off is an answer too.",
  "layers": [
-  "panels",
-  "prompts"
+  "panels"
  ],
  "first_focus": "answer_1",
- "buttons": [
-  {
-   "button": "a",
-   "key": "key_enter",
-   "does": "Say it",
-   "side": "left"
-  },
-  {
-   "button": "x",
-   "key": "key_x",
-   "does": "Hear it again",
-   "side": "left"
-  },
-  {
-   "button": "y",
-   "key": "key_y",
-   "does": "What was said",
-   "side": "left"
-  },
-  {
-   "button": "b",
-   "key": "key_esc",
-   "does": "Leave",
-   "side": "right",
-   "go": "first_person"
-  }
- ],
+ "buttons": [],
  "elements": [
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -116
-   ],
-   "size": [
-    1920,
-    116
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
-  },
-  {
-   "name": "trust",
-   "layer": "panels",
-   "anchor": "top right",
-   "offset": [
-    -516,
-    50
-   ],
-   "size": [
-    420,
-    124
-   ],
-   "about": "The mark is where the captain tells you things that are not in the record",
-   "data": {
-    "person": {
-     "source": "person.name",
-     "sample": "The captain"
-    },
-    "trust": {
-     "source": "person.trust",
-     "sample": 72
-    }
-   }
-  },
   {
    "name": "answer_1",
    "layer": "panels",
    "anchor": "center",
    "offset": [
     -600,
-    89
+    210
    ],
    "size": [
     1200,
-    99
+    88
    ],
    "data": {
     "text": {
      "source": "dialogue.answers[].text",
-     "sample": "“The truth. They asked for shelter and we gave it.”"
+     "sample": "Tell them the truth."
     },
     "means": {
      "source": "dialogue.answers[].means",
-     "sample": "The crew will remember it. So will the Directorate"
+     "sample": null
     }
    },
    "focusable": true,
    "press": "Say this",
-   "go": "hailing",
    "directions": {
     "down": "answer_2"
    }
@@ -113,25 +47,24 @@
    "anchor": "center",
    "offset": [
     -600,
-    194
+    304
    ],
    "size": [
     1200,
-    99
+    88
    ],
    "data": {
     "text": {
      "source": "dialogue.answers[].text",
-     "sample": "“Let them decide. Ask the two of them first.”"
+     "sample": "Ask the two of them first."
     },
     "means": {
      "source": "dialogue.answers[].means",
-     "sample": "Takes 4 minutes"
+     "sample": null
     }
    },
    "focusable": true,
    "press": "Say this",
-   "go": "hailing",
    "directions": {
     "up": "answer_1",
     "down": "answer_3"
@@ -143,25 +76,24 @@
    "anchor": "center",
    "offset": [
     -600,
-    299
+    398
    ],
    "size": [
     1200,
-    99
+    88
    ],
    "data": {
     "text": {
      "source": "dialogue.answers[].text",
-     "sample": "“Their own record needs two signatures. Ask for the second.”"
+     "sample": "Ask for the second signature."
     },
     "means": {
      "source": "dialogue.answers[].means",
-     "sample": "You know this because you studied Central Registry"
+     "sample": null
     }
    },
    "focusable": true,
    "press": "Say this",
-   "go": "hailing",
    "directions": {
     "up": "answer_2"
    }
@@ -172,11 +104,11 @@
    "anchor": "center",
    "offset": [
     -600,
-    -68
+    97
    ],
    "size": [
     1200,
-    143
+    99
    ],
    "data": {
     "speaker": {
@@ -185,7 +117,7 @@
     },
     "text": {
      "source": "line.text",
-     "sample": "Two people in our guest cabins wouldn't sign a page, and the Directorate wants them for it. What do I tell it?"
+     "sample": "The Directorate wants them for it. What do I tell it?"
     }
    }
   }

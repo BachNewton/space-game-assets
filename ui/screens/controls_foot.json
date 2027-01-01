@@ -42,8 +42,8 @@
  ],
  "tabs": [
   "controls_foot",
-  "controls_flight",
   "controls",
+  "controls_tactical",
   "controls_menus"
  ],
  "elements": [
@@ -253,7 +253,7 @@
    "data": {
     "action": {
      "source": "controls.on foot.view",
-     "sample": "Star map"
+     "sample": "Your notes"
     },
     "key": {
      "source": "controls.on foot.key.view",
@@ -278,12 +278,12 @@
    ],
    "size": [
     480,
-    96
+    88
    ],
    "data": {
     "action": {
      "source": "controls.on foot.rt",
-     "sample": "Fire, or use what you hold"
+     "sample": "Use what you hold"
     },
     "key": {
      "source": "controls.on foot.key.rt",
@@ -303,20 +303,20 @@
    "anchor": "center",
    "offset": [
     384,
-    -215
+    -222
    ],
    "size": [
     480,
-    95
+    88
    ],
    "data": {
     "action": {
      "source": "controls.on foot.rb",
-     "sample": "Order to your team"
+     "sample": "Crouch"
     },
     "key": {
      "source": "controls.on foot.key.rb",
-     "sample": "key_tab"
+     "sample": "key_c"
     }
    },
    "focusable": true,
@@ -333,20 +333,20 @@
    "anchor": "center",
    "offset": [
     384,
-    -118
+    -132
    ],
    "size": [
     480,
-    88
+    95
    ],
    "data": {
     "action": {
      "source": "controls.on foot.y",
-     "sample": "Change weapon"
+     "sample": "Speak to the crew"
     },
     "key": {
      "source": "controls.on foot.key.y",
-     "sample": "key_r"
+     "sample": "key_tab"
     }
    },
    "focusable": true,
@@ -363,7 +363,7 @@
    "anchor": "center",
    "offset": [
     384,
-    -28
+    -36
    ],
    "size": [
     480,
@@ -393,7 +393,7 @@
    "anchor": "center",
    "offset": [
     384,
-    69
+    61
    ],
    "size": [
     480,
@@ -402,11 +402,11 @@
    "data": {
     "action": {
      "source": "controls.on foot.b",
-     "sample": "Take cover"
+     "sample": "Put away"
     },
     "key": {
      "source": "controls.on foot.key.b",
-     "sample": "key_c"
+     "sample": "key_r"
     }
    },
    "focusable": true,
@@ -423,7 +423,7 @@
    "anchor": "center",
    "offset": [
     384,
-    159
+    151
    ],
    "size": [
     480,
@@ -453,7 +453,7 @@
    "anchor": "center",
    "offset": [
     384,
-    249
+    241
    ],
    "size": [
     480,

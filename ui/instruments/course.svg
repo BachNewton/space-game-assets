@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<circle cx="700.0" cy="420.0" r="44.0" fill="#FFB85C" stroke="none" stroke-width="0"/>
+<ellipse cx="700" cy="420" rx="202.5" ry="120.0" fill="none" stroke="#265CB0" stroke-width="4"/>
+<ellipse cx="700" cy="420" rx="351.0" ry="208.0" fill="none" stroke="#265CB0" stroke-width="4"/>
+<ellipse cx="700" cy="420" rx="526.5" ry="312.0" fill="none" stroke="#265CB0" stroke-width="4"/>
+<circle cx="509.7" cy="379.0" r="20.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<circle cx="474.4" cy="579.3" r="20.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<g id="course">
+<path d="M330 660C620 760 1010 640 1180 280" fill="none" stroke="#CEE8FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 22"/>
+<path d="M330 612l30 78l-30 -18l-30 18z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="goal">
+<circle cx="1190.0" cy="250.0" r="40.0" fill="none" stroke="#FFB85C" stroke-width="10"/>
+<text x="1256" y="226" font-size="80" font-weight="700" fill="#CEE8FF" text-anchor="start">Near</text>
+<text x="1256" y="312" font-size="80" font-weight="700" fill="#CEE8FF" text-anchor="start">Shelter</text>
+</g>
+</svg>

@@ -111,7 +111,7 @@
     -376
    ],
    "size": [
-    1120,
+    1728,
     184
    ],
    "data": {
@@ -138,7 +138,7 @@
    },
    "focusable": true,
    "press": "Load",
-   "go": "combat",
+   "go": "first_person",
    "also": {
     "x": "Delete",
     "y": "Rename"
@@ -156,7 +156,7 @@
     -186
    ],
    "size": [
-    1120,
+    1728,
     184
    ],
    "data": {
@@ -183,7 +183,7 @@
    },
    "focusable": true,
    "press": "Load",
-   "go": "away_team",
+   "go": "first_person",
    "also": {
     "x": "Delete",
     "y": "Rename"
@@ -202,7 +202,7 @@
     4
    ],
    "size": [
-    1120,
+    1728,
     184
    ],
    "data": {
@@ -229,7 +229,7 @@
    },
    "focusable": true,
    "press": "Load",
-   "go": "trade",
+   "go": "first_person",
    "also": {
     "x": "Delete",
     "y": "Rename"
@@ -248,7 +248,7 @@
     194
    ],
    "size": [
-    1120,
+    1728,
     184
    ],
    "data": {
@@ -275,36 +275,13 @@
    },
    "focusable": true,
    "press": "Load",
-   "go": "orbit",
+   "go": "first_person",
    "also": {
     "x": "Delete",
     "y": "Rename"
    },
    "directions": {
     "up": "save_3"
-   }
-  },
-  {
-   "name": "details",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
-    316,
-    -376
-   ],
-   "size": [
-    548,
-    410
-   ],
-   "data": {
-    "quest": {
-     "source": "save.quest",
-     "sample": "The second call"
-    },
-    "crew": {
-     "source": "save.crew",
-     "sample": 310
-    }
    }
   }
  ],

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" width="1600" height="1600"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1600" height="1600" fill="#050A15"/>
+<circle cx="800.0" cy="800.0" r="230.0" fill="none" stroke="#102854" stroke-width="5"/>
+<circle cx="800.0" cy="800.0" r="460.0" fill="none" stroke="#102854" stroke-width="5"/>
+<circle cx="800.0" cy="800.0" r="690.0" fill="none" stroke="#102854" stroke-width="5"/>
+<g id="star_hallin">
+<circle cx="553.5" cy="1249.5" r="22.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="615.5" y="1269.5" font-size="60" font-weight="700" fill="#CEE8FF" text-anchor="start">Ember Reach</text>
+</g>
+<g id="star_human">
+<circle cx="669.5" cy="887.0" r="22.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="703.5" y="907.0" font-size="60" font-weight="700" fill="#CEE8FF" text-anchor="start">Meridian</text>
+</g>
+<g id="star_amarit">
+<circle cx="234.5" cy="684.0" r="15.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<text x="268.5" y="704.0" font-size="60" font-weight="400" fill="#4A9CFF" text-anchor="start">Kindling</text>
+</g>
+<g id="star_stelk">
+<circle cx="350.5" cy="452.0" r="15.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<text x="384.5" y="472.0" font-size="60" font-weight="400" fill="#4A9CFF" text-anchor="start">Assize</text>
+</g>
+<g id="star_oshene">
+<circle cx="437.5" cy="988.5" r="15.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<text x="403.5" y="1008.5" font-size="60" font-weight="400" fill="#4A9CFF" text-anchor="end">Long Count</text>
+</g>
+<g id="star_ombrey">
+<circle cx="626.0" cy="553.5" r="15.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<text x="660.0" y="573.5" font-size="60" font-weight="400" fill="#4A9CFF" text-anchor="start">Surety</text>
+</g>
+<g id="star_pellin">
+<circle cx="858.0" cy="611.5" r="15.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<text x="892.0" y="631.5" font-size="60" font-weight="400" fill="#4A9CFF" text-anchor="start">Haggle</text>
+</g>
+<g id="star_marowen">
+<circle cx="887.0" cy="1075.5" r="15.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<text x="921.0" y="1095.5" font-size="60" font-weight="400" fill="#4A9CFF" text-anchor="start">Fairhaven</text>
+</g>
+<g id="star_lorune">
+<circle cx="988.5" cy="829.0" r="15.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<text x="1022.5" y="849.0" font-size="60" font-weight="400" fill="#4A9CFF" text-anchor="start">Emberwick</text>
+</g>
+<g id="star_brannoc">
+<circle cx="1119.0" cy="394.0" r="15.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<text x="1153.0" y="414.0" font-size="60" font-weight="400" fill="#4A9CFF" text-anchor="start">Orrhold</text>
+</g>
+<g id="star_selvane">
+<circle cx="1249.5" cy="669.5" r="15.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<text x="1283.5" y="689.5" font-size="60" font-weight="400" fill="#4A9CFF" text-anchor="start">Lowlight</text>
+</g>
+<g id="course">
+<path d="M669.5 887.0L553.5 1249.5" fill="none" stroke="#FFB85C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="553.5" cy="1249.5" r="44.0" fill="none" stroke="#FFB85C" stroke-width="10"/>
+</g>
+</svg>

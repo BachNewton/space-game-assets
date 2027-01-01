@@ -40,7 +40,7 @@ A release's zips hold only models and textures. The data, shaders, screens, font
 | Goods, crates and how to fill them, shop counter | `trade/README.md` |
 | Mining: deposits, loose pieces, tools | `mining/README.md` |
 | Fire, beams, engines, transporter, weather | `effects/README.md` |
-| Menus, HUD, icons, fonts | `ui/style.md`, `ui/screens/*.json`, `ui/tokens.json` |
+| What the player sees: consoles and other glass, menus, icons, fonts | `ui/style.md`, `ui/instruments/instruments.json`, `ui/screens/*.json`, `ui/tokens.json` |
 
 The rest is for the people who make the assets. To see any model, open https://bachnewton.github.io/space-game-assets/.
 
@@ -48,6 +48,8 @@ The rest is for the people who make the assets. To see any model, open https://b
 
 - **Write code for a kind, never for one ship.** All ships share their clips, kinds of markers and rooms, and so do all stations, people and weapons. Wire up
   one, then loop over the catalog. If you are typing the name of a ship into code, stop: read it from the entry.
+- **First person, always.** No camera behind the ship or the person, and no HUD. The player flies from the seat at the helm (`Seat_nn`), reads the glass on the console, and hears the crew. `ui/style.md`, "Through your own eyes", says where each thing is shown.
+- **The player is the first officer.** They can help at any station and are responsible for none. Other players never fill crew stations.
 - **Don't build an economy.** No stock, purse, yield, crafting or prices that add up. Goods and materials are states of the world that stories change: `catalog/README.md`, "Stories".
 - **Store only the catalog's `id`.** Names and file paths can change, and an id is never used again. Take paths from `files`, never build them yourself.
 - **Expect gaps.** An entry with the state `planned` has no model yet. A field that is missing doesn't exist for that thing. `model_lacks` and `model_faults`

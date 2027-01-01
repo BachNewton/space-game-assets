@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<circle cx="840.0" cy="400.0" r="340.0" fill="none" stroke="#265CB0" stroke-width="5"/>
+<path d="M840 334.0C877.4 367.0 881.8 422.0 875.2 466.0H857.6L840 406.6L822.4 466.0H804.8C798.2 422.0 802.6 367.0 840 334.0z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="caller">
+<path d="M957.0 250.3A190 190 0 0 1 1022.6 347.6" fill="none" stroke="#FFB85C" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M993.9 203.0A250 250 0 0 1 1080.3 331.1" fill="none" stroke="#FFB85C" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1030.9 155.7A310 310 0 0 1 1138.0 314.6" fill="none" stroke="#FFB85C" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

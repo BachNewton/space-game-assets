@@ -1,22 +1,46 @@
-# The game's screens: how they look and behave
-
-One look for everything that belongs to the game itself. What a culture shows on its own consoles and signs has that culture's look, not this one.
+# What the player sees and reads
 
 **To see it:** run `python ui/build/screens.py` once, then open `preview/index.html` in a browser. It needs no server. Arrows or a controller move, Enter or A selects, Page Up and Page Down go through
 all screens. Text size, colors, ground and language under Settings change every screen.
 
-## What it should feel like
+## Through your own eyes
 
-An instrument that a tired officer can trust at the end of a long watch. It is calm because every mark means something, and serious because it says plainly what
-can go wrong.
+**The player is somebody in this world and sees it with that person's eyes.** There is no camera behind the ship or the person, and no display over the view. Everything a player needs to know is in the world: it is seen, heard, felt, said by somebody, or shown on a thing that stands there.
 
-- **Show the limit beside the value.** This is the idea that holds the look together. A gauge is a ruled length with a mark at the point where something changes:
-  the hull at which the ship is disabled, the air needed for the way back, the distance at which their tractor beam reaches us. A player sees how much is left before
-  it matters, not only how much there is.
-- **Nothing without information.** No frames, corner brackets, glow, scan lines, fake numbers or panels that only look technical.
-- **Say it in words.** "Their tractor beam reaches us in 9 s", not "WARNING". A message names what is happening and how long there is.
-- **Show what an order costs before it is given.** So does every answer in a conversation whose result the character could foresee.
-- **Less on foot, more in battle.** On a safe ship almost nothing shows. An instrument appears when it starts to matter and leaves when it stops.
+| What a player needs to know | Where it is |
+|---|---|
+| Where the ship goes, how to dock, when to brake | Through the window, and on the glass at the helm |
+| How a fight is going | The hull shakes and groans, lamps fail, people call out what they see. On the glass at tactical: our shields, their weak side |
+| How the ship is | Engineering's glass, the sound of the engine, the face of the one who keeps it running |
+| What to do next | Somebody asked for it. The player's own notes hold what was promised, in a few words |
+| Where to go | Signs and wall maps, or ask |
+| What is in a crate, a hold, a shop | Look inside. Ask whose it is |
+| What is wrong with somebody | Look at them. The glass over the bed shows heart and blood |
+| The player's own health | Breath, heartbeat, unsteady hands, a narrowing view. No number |
+| Air in a spacesuit | A ring on the wrist, and the sound of breathing |
+| How many shots are left | A strip of light on the weapon itself |
+| The stars | The chart table, with everybody standing round it |
+| An order | Look at the person and say it |
+
+- **Only four things lie over the view,** and each goes as soon as it can: a line of a few words at something that can be used, subtitles, what the player can answer, and a friend's invitation to play. Subtitles and the line can be turned off.
+- **Nothing to manage.** No lists to sort, no amounts to move, no points to hand out. An order is something one says to a person: "Everything to the shields." They do the rest.
+- **The view belongs to the player.** No cut to a camera elsewhere, not for a landing, a battle or a beautiful ship either. Whoever wants to see the ship from outside looks out of a shuttlecraft, a station's window or a helmet.
+- **The body is there.** Looking down shows one's own body, clothes and hands, and the hands do what the player does: they close round the stick, lift the crate, take the other one's hand.
+- **Menus only outside the game:** start, save, settings, controls.
+
+## The glass in the world
+
+`instruments/` holds 18 pictures for consoles, tables, beds, wrists and hand scanners. `instruments.json` says for each part with an id what it stands for and how it moves.
+
+- **One glass answers one question,** at a glance and from the seat. "Where does the ship really go, and when must I brake?" What answers no question isn't on it: no decoration, no made-up readings.
+- **Shapes, not numbers.** A length with a mark where something changes, a ring that closes, two circles that must meet. Words only for names, at least 56 units high of 800, which is 17 mm on a console.
+- **The colors belong to the people who own the ship** (`look`), the drawing stays the same, so a player can read any helm.
+- **Calm by day, calm in a fight.** Amber is the one thing to look at. Nothing blinks.
+- **A glass can show another picture** when it is needed: docking beside the stick near a station, the jump drive while it charges.
+
+## The menus
+
+An instrument that a tired officer can trust at the end of a long watch: calm, plain, every mark with a meaning. One page with one thing on it, at most seven rows. No frames, corner brackets, glow or panels that only look technical.
 
 ## Size
 
@@ -60,9 +84,8 @@ The values are in `tokens.json`. `python ui/build/check.py` measures them.
 
 - **Never color alone.** Friend is a circle, undecided a square, enemy a diamond. Good has a check, caution a triangle, alert a filled bar with words. Damaged hull is hatched. In black and white nothing is lost.
 - **Blue, amber and orange-red** stay apart for all three kinds of color blindness. Green and red are never a pair.
-- **Contrast** is at least 7 to 1 for text and labels on a plate, and 4.5 to 1 for a colored word, even over a white picture. Lighter plates in the first person view keep 4.5 to 1 for text.
+- **Contrast** is at least 7 to 1 for text and labels on a plate, and 4.5 to 1 for a colored word, even over a white picture. Words on a plate over the view keep 4.5 to 1.
 - **Text over a bright picture stands on a plate.** Over dark space a dark edge is enough.
-- **Over a busy picture, quiet the picture.** When docking, all but the collars is darkened to a fifth. One sentence says what to do next, and the numbers stand beside it.
 - **Players can change the three meaning colors** to green and violet, or do without them (`color_sets` in `tokens.json`). The shapes stay.
 - **Signature colors** of the cultures belong to their emblems, and never say friend or enemy.
 
@@ -83,27 +106,26 @@ The values are in `tokens.json`. `python ui/build/check.py` measures them.
 - Focus moves in 90 ms, a screen changes in 180 ms, a value in 250 ms. Nothing bounces.
 - **A button works at once.** Motion never makes a player wait: a second press during it counts.
 - **Nothing blinks.** An alert arrives with one short movement and a sound, and then stands still.
-- Marks that belong to the world, such as the drift ring, move exactly with it, without smoothing.
+- The glass on a console moves exactly with the ship, without smoothing.
 
 ## Controller first
 
 The controller is the plan; keyboard and mouse get the same screens with their own pictures. Whichever was touched last decides what is shown.
 
-- **A** does the main thing, **B** goes back, everywhere. **LB and RB** change the tab, **LT and RT** the list. **View** opens the map, **Menu** the ship's menus.
-- **No free pointer.** Every direction goes to the nearest thing that way; `directions` in each JSON lists it. On the star map the stick snaps from star to star.
+- **A** does the main thing, **B** goes back, everywhere. **LB and RB** change the tab, **LT and RT** the list. **View** takes out the player's notes, **Menu** leaves the game for its menus.
+- **No free pointer.** Every direction goes to the nearest thing that way; `directions` in each JSON lists it.
 - **Left and right change a value** in place. No row needs a window of its own.
-- **Both thumbs stay on the sticks in flight.** The left one turns, the right one slides the ship sideways, up and down. LB and RB roll, the cross sets speed and target. In battle the triggers are beams and torpedoes.
-- **Orders on a wheel:** hold Y, point, let go. The fight slows to a quarter meanwhile. In co-op it can't slow down, so the wheel leaves the middle of the view free there and the helm holds the course.
-- **Foot line:** the buttons that do something now, main one first, at most seven. In flight the prompts stand beside what they act on instead.
+- **Both thumbs stay on the sticks at the helm.** The left one turns, the right one slides the ship sideways, up and down. LB and RB roll. Holding X lets the player look around the bridge.
+- **Speaking to the crew:** look at somebody, hold Y, and what one could say to them appears. Without looking at anybody, it goes to the one in charge. Time goes on meanwhile.
+- **Foot line:** the buttons that do something now, main one first, at most seven.
 - **Holding can be changed to pressing**, for every button that is held.
 
 ## Moments that need care
 
-- **Teaching:** one thing at a time, in the real place, at the side of the view, with a bar of 8 px in our color at its left. It names the goal and shows how far along it is. It goes on when the player has done it, never on a timer, and can be skipped.
-- **An invitation** says who, where, and what becomes of one's own ship. Joining takes a held button, so nobody joins by accident.
-- **Wounds:** what is wrong, what it does if left alone, and how long each step takes, before it is taken.
-- **Losing:** what happened, in one sentence; then the people, then what is kept and what is lost, then the ways on. No mockery and no red screen.
-- **Taking what belongs to somebody** says so first.
+- **Teaching:** somebody aboard shows it, in the real place, one thing at a time. They go on when the player has done it, never on a timer. Whoever already knows it says so.
+- **An invitation** is one sentence. Joining takes a held button, so nobody joins by accident.
+- **Losing the ship:** what happened, in one sentence; then the people; then the ways on. No mockery and no red screen.
+- **Taking what belongs to somebody:** its owner's mark is on it, and somebody may be looking.
 
 ## Files
 
@@ -118,9 +140,10 @@ The controller is the plan; keyboard and mouse get the same screens with their o
 | `build/words.json` | German and Finnish samples, drafts for a translator to check |
 | `marks/` | Three drafts of a mark for the game and its app icon. None is chosen |
 | `renders/` | Pictures for the showcase site |
+| `instruments/<id>.svg`, `.png` | What the glass in a ship shows. `instruments.json` names the parts that move |
 | `tokens.json` | Colors, sizes and times |
 
-`source` in a screen's JSON is a path in `catalog/catalog.json` when it begins with an entry's id. Otherwise it names something that the game keeps, such as `ship.shield.now`.
+`source` in a screen's JSON is a path in `catalog/catalog.json` when it begins with an entry's id. Otherwise it names something that the game keeps, such as `save.place`.
 
-To make everything again, in this order: `python ui/build/font.py`, `scripts.py`, `icons.py`, `marks.py`, `screens.py`, `shots.py`, `shots.py --keys`, `sheets.py`. Most take a minute or two.
+To make everything again, in this order: `python ui/build/font.py`, `scripts.py`, `icons.py`, `marks.py`, `instruments.py`, `screens.py`, `shots.py`, `shots.py --keys`, `sheets.py`. Most take a minute or two.
 After a change to a screen, run `shots.py --test` and `check.py`. After a change to a script, run `alike.py`: no sign may look like a Latin letter or its mirror image, or like another sign of its script.

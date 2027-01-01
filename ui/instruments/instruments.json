@@ -1,0 +1,422 @@
+{
+ "about": "What each glass in a ship shows. A part is the group with that id in <id>.svg. Redraw it in the engine, or move the groups.",
+ "look": {
+  "human": {
+   "ink": "#CEE8FF",
+   "line": "#4A9CFF",
+   "dim": "#265CB0",
+   "deep": "#102854",
+   "look": "#FFB85C",
+   "act": "#FF7A59",
+   "back": "#050A15"
+  }
+ },
+ "glass": {
+  "flight": {
+   "name": "Flight",
+   "asks": "Where does the ship really go, and when must I brake?",
+   "where": "helm, in the middle",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "nose": {
+     "shows": "where the bow points",
+     "moves": "stands still: it is the ship"
+    },
+    "drift": {
+     "shows": "the direction that the ship moves in, seen from the bow",
+     "moves": "goes from the middle toward that side; the rim is 90 degrees"
+    },
+    "way": {
+     "shows": "the distance to where we are going",
+     "moves": "shrinks from the right until it is gone"
+    },
+    "brake": {
+     "shows": "the distance needed to stop",
+     "moves": "stands where braking must begin; lights up when the way reaches it"
+    }
+   }
+  },
+  "around": {
+   "name": "Around us",
+   "asks": "Who is near, and whose weapons reach whom?",
+   "where": "tactical, and a shuttlecraft's second glass",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "our_reach": {
+     "shows": "how far our beams reach",
+     "moves": "its radius"
+    },
+    "contact_1": {
+     "shows": "another ship: a diamond for an enemy, a circle for a friend, a square for anybody else",
+     "moves": "sits where the ship is, bow up; a stem shows above or below"
+    },
+    "contact_2": {
+     "shows": "another ship",
+     "moves": "as contact_1"
+    }
+   }
+  },
+  "course": {
+   "name": "Course",
+   "asks": "Where are we going?",
+   "where": "helm, beside the throttle",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "course": {
+     "shows": "the way to the goal",
+     "moves": "its start follows the ship"
+    },
+    "goal": {
+     "shows": "where we are going",
+     "moves": "its place and its name"
+    }
+   }
+  },
+  "docking": {
+   "name": "Docking",
+   "asks": "Are the two collars in line?",
+   "where": "helm, beside the stick",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "our_collar": {
+     "shows": "our own collar, as the camera in our port sees it",
+     "moves": "slides and turns; lies on the other one when we are in line, and turns white"
+    },
+    "nearer": {
+     "shows": "how far the collars are apart",
+     "moves": "both bars grow toward the middle and meet at contact"
+    }
+   }
+  },
+  "ship": {
+   "name": "Our ship",
+   "asks": "Where are we hurt?",
+   "where": "engineering, operations and the captain's seat",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "hurt": {
+     "shows": "a damaged part: bow, core, port, starboard or stern",
+     "moves": "fills that part; orange when it is lost"
+    },
+    "team": {
+     "shows": "where a repair team works",
+     "moves": "stands at that part"
+    }
+   }
+  },
+  "shields": {
+   "name": "Shields",
+   "asks": "Which side is open?",
+   "where": "tactical",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "shield_bow": {
+     "shows": "how strong the shield is at the bow",
+     "moves": "three arcs when full, none when it is open"
+    },
+    "shield_starboard": {
+     "shows": "how strong the shield is at the starboard",
+     "moves": "three arcs when full, none when it is open"
+    },
+    "shield_stern": {
+     "shows": "how strong the shield is at the stern",
+     "moves": "three arcs when full, none when it is open"
+    },
+    "shield_port": {
+     "shows": "how strong the shield is at the port",
+     "moves": "three arcs when full, none when it is open"
+    }
+   }
+  },
+  "target": {
+   "name": "Their ship",
+   "asks": "Where are they weak?",
+   "where": "tactical",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "aim": {
+     "shows": "the part that we aim at",
+     "moves": "frames that part"
+    }
+   }
+  },
+  "jump": {
+   "name": "Jump drive",
+   "asks": "Can we leave yet?",
+   "where": "helm and engineering, while the drive charges",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "charge": {
+     "shows": "how far the jump drive is charged",
+     "moves": "the ring closes, and then turns white"
+    }
+   }
+  },
+  "drive": {
+   "name": "Drive",
+   "asks": "Is the drive well?",
+   "where": "engineering and the engine room",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "coil_1": {
+     "shows": "how hot field coil 1 is",
+     "moves": "its height; amber above the mark"
+    },
+    "coil_2": {
+     "shows": "how hot field coil 2 is",
+     "moves": "its height; amber above the mark"
+    },
+    "coil_3": {
+     "shows": "how hot field coil 3 is",
+     "moves": "its height; amber above the mark"
+    },
+    "coil_4": {
+     "shows": "how hot field coil 4 is",
+     "moves": "its height; amber above the mark"
+    },
+    "coil_5": {
+     "shows": "how hot field coil 5 is",
+     "moves": "its height; amber above the mark"
+    },
+    "coil_6": {
+     "shows": "how hot field coil 6 is",
+     "moves": "its height; amber above the mark"
+    }
+   }
+  },
+  "power": {
+   "name": "Power",
+   "asks": "Where does the power go?",
+   "where": "engineering and operations",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "power_shields": {
+     "shows": "how much power goes to: shields",
+     "moves": "its length"
+    },
+    "power_weapons": {
+     "shows": "how much power goes to: weapons",
+     "moves": "its length"
+    },
+    "power_engines": {
+     "shows": "how much power goes to: engines",
+     "moves": "its length"
+    },
+    "power_ship": {
+     "shows": "how much power goes to: ship",
+     "moves": "its length"
+    }
+   }
+  },
+  "signal": {
+   "name": "Signal",
+   "asks": "Is somebody calling?",
+   "where": "communications",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "wave": {
+     "shows": "the signal that comes in",
+     "moves": "moves with the voice; flat when nobody calls"
+    }
+   }
+  },
+  "bearing": {
+   "name": "Bearing",
+   "asks": "Where does the call come from?",
+   "where": "communications and sciences",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "caller": {
+     "shows": "where the caller is",
+     "moves": "turns round the ship"
+    }
+   }
+  },
+  "world": {
+   "name": "World",
+   "asks": "Where could we go down?",
+   "where": "sciences",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "place_1": {
+     "shows": "a place where a shuttlecraft can land",
+     "moves": "lies on the ground there; the chosen one is ringed"
+    },
+    "place_2": {
+     "shows": "another such place",
+     "moves": "as place_1"
+    },
+    "orbit": {
+     "shows": "where the ship is",
+     "moves": "goes round"
+    }
+   }
+  },
+  "find": {
+   "name": "What the scan found",
+   "asks": "Is there anything there?",
+   "where": "sciences and the hand scanner",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "trace": {
+     "shows": "something that is not rock or ice",
+     "moves": "shows where it is; grows as the scanner comes nearer"
+    }
+   }
+  },
+  "doors": {
+   "name": "Aboard",
+   "asks": "Is everybody where they should be?",
+   "where": "operations, security and communications",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "call": {
+     "shows": "a room that needs somebody",
+     "moves": "lights that room"
+    }
+   }
+  },
+  "heart": {
+   "name": "Patient",
+   "asks": "Will they live?",
+   "where": "over a bed in the medical bay",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "beat": {
+     "shows": "the patient's heart",
+     "moves": "runs to the left with each beat; slows, and stops"
+    },
+    "blood": {
+     "shows": "how much blood is left",
+     "moves": "shrinks; the mark is where they die"
+    }
+   }
+  },
+  "air": {
+   "name": "Air",
+   "asks": "How long can I stay?",
+   "where": "the wrist of a spacesuit",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "air": {
+     "shows": "the air that is left",
+     "moves": "the ring shortens toward the left"
+    },
+    "way_back": {
+     "shows": "the air needed for the way back",
+     "moves": "stands where it is time to turn round"
+    }
+   }
+  },
+  "chart": {
+   "name": "Star chart",
+   "asks": "What lies around us?",
+   "where": "the chart table on the bridge, and the briefing table",
+   "size": [
+    1600,
+    1600
+   ],
+   "parts": {
+    "star_hallin": {
+     "shows": "the home system of: hallin",
+     "moves": "its real place in light-years"
+    },
+    "star_human": {
+     "shows": "the home system of: human",
+     "moves": "its real place in light-years"
+    },
+    "star_amarit": {
+     "shows": "the home system of: amarit",
+     "moves": "its real place in light-years"
+    },
+    "star_stelk": {
+     "shows": "the home system of: stelk",
+     "moves": "its real place in light-years"
+    },
+    "star_oshene": {
+     "shows": "the home system of: oshene",
+     "moves": "its real place in light-years"
+    },
+    "star_ombrey": {
+     "shows": "the home system of: ombrey",
+     "moves": "its real place in light-years"
+    },
+    "star_pellin": {
+     "shows": "the home system of: pellin",
+     "moves": "its real place in light-years"
+    },
+    "star_marowen": {
+     "shows": "the home system of: marowen",
+     "moves": "its real place in light-years"
+    },
+    "star_lorune": {
+     "shows": "the home system of: lorune",
+     "moves": "its real place in light-years"
+    },
+    "star_brannoc": {
+     "shows": "the home system of: brannoc",
+     "moves": "its real place in light-years"
+    },
+    "star_selvane": {
+     "shows": "the home system of: selvane",
+     "moves": "its real place in light-years"
+    },
+    "course": {
+     "shows": "the course that is set",
+     "moves": "from the ship to the goal"
+    }
+   }
+  }
+ }
+}

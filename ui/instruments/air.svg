@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<path d="M634.9 605.1A290 290 0 1 1 1045.1 605.1" fill="none" stroke="#102854" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="air">
+<path d="M634.9 605.1A290 290 0 1 1 1096.1 263.9" fill="none" stroke="#CEE8FF" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="way_back">
+<path d="M510.0 272.0L628.0 318.0" fill="none" stroke="#FFB85C" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M770 310h140v180a24 24 0 0 1 -24 24h-92a24 24 0 0 1 -24 -24zM810 310v-40h60v40" fill="none" stroke="#CEE8FF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

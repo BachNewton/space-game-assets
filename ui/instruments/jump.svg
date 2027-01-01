@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<circle cx="840.0" cy="400.0" r="290.0" fill="none" stroke="#102854" stroke-width="54"/>
+<g id="charge">
+<path d="M840.0 110.0A290 290 0 1 1 564.2 489.6" fill="none" stroke="#4A9CFF" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M840 286.0C904.6 343.0 912.2 438.0 900.8 514.0H870.4L840 411.4L809.6 514.0H779.2C767.8 438.0 775.4 343.0 840 286.0z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

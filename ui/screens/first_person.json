@@ -1,154 +1,41 @@
 {
  "id": "first_person",
- "name": "On foot, aboard",
+ "name": "Through your eyes",
  "view": "first person",
  "size": [
   1920,
   1080
  ],
- "about": "Aboard a safe ship nearly nothing shows. What can be used says so when the player looks at it.",
+ "about": "There is no display over the view. One line appears beside a thing that can be used, when the player looks at it from near by, and goes again.",
  "layers": [
-  "world",
-  "panels"
+  "world"
  ],
  "first_focus": null,
  "buttons": [
   {
    "button": "a",
    "key": "key_f",
-   "does": "Take the helm",
-   "go": "flight"
-  },
-  {
-   "button": "view",
-   "key": "key_m",
-   "does": "Map",
-   "go": "star_map"
-  },
-  {
-   "button": "menu",
-   "key": "key_esc",
-   "does": "Ship's menus",
-   "go": "ship_status"
-  },
-  {
-   "button": "dpad_right",
-   "key": "key_1",
-   "does": "Fieldglass"
+   "does": "Take the helm"
   }
  ],
  "elements": [
-  {
-   "name": "looking_at",
-   "layer": "world",
-   "anchor": "center",
-   "offset": [
-    -4,
-    -4
-   ],
-   "size": [
-    8,
-    8
-   ],
-   "about": "The middle of the view"
-  },
   {
    "name": "use",
    "layer": "world",
    "anchor": "center",
    "offset": [
-    50,
-    -70
+    -126,
+    90
    ],
    "size": [
-    292,
-    139
+    252,
+    46
    ],
    "about": "What A does with the thing in the middle of the view",
    "data": {
-    "name": {
-     "source": "target.name",
-     "sample": "Helm"
-    },
     "action": {
      "source": "target.action",
      "sample": "Take the helm"
-    }
-   }
-  },
-  {
-   "name": "quest",
-   "layer": "panels",
-   "anchor": "top left",
-   "offset": [
-    96,
-    48
-   ],
-   "size": [
-    620,
-    115
-   ],
-   "about": "The quest that the player follows. Fades 8 s after it changes; hold View to see it again.",
-   "data": {
-    "quest": {
-     "source": "quest.name",
-     "sample": "The second call"
-    },
-    "step": {
-     "source": "quest.step",
-     "sample": "Set a course for Ember Reach"
-    }
-   }
-  },
-  {
-   "name": "player_name",
-   "layer": "world",
-   "anchor": "center",
-   "offset": [
-    -183,
-    -240
-   ],
-   "size": [
-    93,
-    90
-   ],
-   "about": "Another player, seen through walls up to 50 m away",
-   "data": {
-    "name": {
-     "source": "player.name",
-     "sample": "Ines"
-    }
-   }
-  },
-  {
-   "name": "menus",
-   "layer": "panels",
-   "anchor": "bottom left",
-   "offset": [
-    80,
-    -134
-   ],
-   "size": [
-    444,
-    80
-   ]
-  },
-  {
-   "name": "held",
-   "layer": "panels",
-   "anchor": "bottom right",
-   "offset": [
-    -383,
-    -134
-   ],
-   "size": [
-    303,
-    80
-   ],
-   "data": {
-    "item": {
-     "source": "player.held",
-     "sample": "Fieldglass"
     }
    }
   }

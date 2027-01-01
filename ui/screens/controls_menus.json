@@ -42,8 +42,8 @@
  ],
  "tabs": [
   "controls_foot",
-  "controls_flight",
   "controls",
+  "controls_tactical",
   "controls_menus"
  ],
  "elements": [
@@ -204,38 +204,8 @@
    "press": "Change this button",
    "directions": {
     "up": "button_ls",
-    "down": "button_view",
+    "down": "button_b",
     "right": "button_x"
-   }
-  },
-  {
-   "name": "button_view",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
-    -864,
-    48
-   ],
-   "size": [
-    480,
-    88
-   ],
-   "data": {
-    "action": {
-     "source": "controls.menus.view",
-     "sample": "Star map"
-    },
-    "key": {
-     "source": "controls.menus.key.view",
-     "sample": "key_m"
-    }
-   },
-   "focusable": true,
-   "press": "Change this button",
-   "directions": {
-    "up": "button_dpad",
-    "down": "button_a",
-    "right": "button_b"
    }
   },
   {
@@ -384,7 +354,7 @@
    "directions": {
     "up": "button_x",
     "down": "button_a",
-    "left": "button_view"
+    "left": "button_dpad"
    }
   },
   {
@@ -414,7 +384,7 @@
    "directions": {
     "up": "button_b",
     "down": "button_rs",
-    "left": "button_view"
+    "left": "button_dpad"
    }
   },
   {
@@ -443,7 +413,7 @@
    "press": "Change this button",
    "directions": {
     "up": "button_a",
-    "left": "button_view"
+    "left": "button_dpad"
    }
   },
   {

@@ -52,13 +52,16 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | Sound effects: ships, weapons, doors, consoles, footsteps, equipment, impacts | Later |
 | Background sound of every room, city, wild place and nebula | Later |
 | Music: a main theme, one for each culture, and calm, tense and battle versions | Later |
-| Voices: crew lines, computer voices, greetings, crowds | Later |
+| Voices: every line of the story, crew reports, computer voices, greetings, crowds. Spoken by a text-to-speech model, with one voice for each character. Every line already has an id, a speaker and the mark `spoken` in `catalog/text/en.json`. Still to do: choose the model and its license, give each character a voice, and write how the names are pronounced | Later |
 
 ## On the screen
 
 | Asset | State |
 |---|---|
-| Flight and battle display, targeting, scanning, hailing, dialogue, map, inventory, menus, settings, co-op: 38 designed screens with their data (`ui/`) | Ready; untested in a game engine |
+| What the glass in a ship shows: flight, docking, shields, their ship, chart and more, 18 pictures with their moving parts (`ui/instruments/`) | Ready; only in the human colors |
+| Glass that an engine can draw on, in every room, shuttlecraft, suit and device: a part of its own with its own coordinates | Missing |
+| The player's notes, a strip of light for the shots on each weapon, an air ring on the wrist of each suit | Missing |
+| Menus, settings, controls, answers in a talk: 17 screens with their data (`ui/screens/`) | Ready; untested in a game engine |
 | Icons: 377, for every kind of thing, action, status and danger, and an emblem for each culture (`ui/icons/`) | Ready |
 | Controller, keyboard and mouse pictures, our own design, and menus laid out for a controller first (`ui/`) | Ready; untried with a real controller |
 | Lettering: a readable font with Latin, Greek and Cyrillic letters, and each culture's own script as a font (`ui/fonts/`) | Ready; the scripts are not on consoles and signs yet |

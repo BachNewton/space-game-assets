@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<circle cx="840.0" cy="400.0" r="360.0" fill="none" stroke="#265CB0" stroke-width="4"/>
+<g id="our_reach">
+<circle cx="840.0" cy="400.0" r="215.0" fill="none" stroke="#4A9CFF" stroke-width="8"/>
+</g>
+<path d="M840 352.0C867.2 376.0 870.4 416.0 865.6 448.0H852.8L840 404.8L827.2 448.0H814.4C809.6 416.0 812.8 376.0 840 352.0z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="contact_1">
+<circle cx="1030.0" cy="210.0" r="150.0" fill="none" stroke="#FF7A59" stroke-width="7" stroke-dasharray="18 14"/>
+<path d="M1030.0 210.0L1030.0 260.0" fill="none" stroke="#FF7A59" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1030 172l38 38l-38 38l-38 -38z" fill="#FF7A59" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="contact_2">
+<path d="M630.0 520.0L630.0 570.0" fill="none" stroke="#4A9CFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="630.0" cy="520.0" r="26.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+</g>
+</svg>

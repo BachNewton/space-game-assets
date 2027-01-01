@@ -6,7 +6,7 @@
   1920,
   1080
  ],
- "about": "Who may join, and what happens to a station when its player leaves.",
+ "about": "Who may join, and how players talk to each other.",
  "layers": [
   "ground",
   "panels",
@@ -138,36 +138,6 @@
    ],
    "sideways": "changes the value",
    "directions": {
-    "down": "leave"
-   }
-  },
-  {
-   "name": "leave",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
-    -480,
-    -286
-   ],
-   "size": [
-    800,
-    84
-   ],
-   "data": {
-    "value": {
-     "source": "settings.leave",
-     "sample": "The crew takes over"
-    }
-   },
-   "focusable": true,
-   "press": "Change",
-   "options": [
-    "The crew takes over",
-    "The station stays empty"
-   ],
-   "sideways": "changes the value",
-   "directions": {
-    "up": "who_joins",
     "down": "strength"
    }
   },
@@ -177,7 +147,7 @@
    "anchor": "center",
    "offset": [
     -480,
-    -196
+    -286
    ],
    "size": [
     800,
@@ -197,7 +167,7 @@
    ],
    "sideways": "changes the value",
    "directions": {
-    "up": "leave",
+    "up": "who_joins",
     "down": "friendly_fire"
    }
   },
@@ -207,7 +177,7 @@
    "anchor": "center",
    "offset": [
     -480,
-    -106
+    -196
    ],
    "size": [
     800,
@@ -237,7 +207,7 @@
    "anchor": "center",
    "offset": [
     -480,
-    -16
+    -106
    ],
    "size": [
     800,
@@ -268,7 +238,7 @@
    "anchor": "center",
    "offset": [
     -480,
-    74
+    -16
    ],
    "size": [
     800,
@@ -298,7 +268,7 @@
    "anchor": "center",
    "offset": [
     -480,
-    164
+    74
    ],
    "size": [
     800,

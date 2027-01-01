@@ -13,9 +13,17 @@
    "de": "24 Stunden",
    "fi": "24 tuntia"
   },
+  "A Pellin family works this rock": {
+   "de": "Eine Pellin-Familie arbeitet an diesem Fels",
+   "fi": "Pellin-perhe louhii tätä kiveä"
+  },
   "A full hold turns and brakes slower": {
    "de": "Ein voller Laderaum dreht und bremst langsamer",
    "fi": "Täysi ruuma kääntyy ja jarruttaa hitaammin"
+  },
+  "A gift from a harbor": {
+   "de": "Geschenk eines Hafens",
+   "fi": "Lahja satamasta"
   },
   "A held ship can't jump. Stay more than 1,500 m away from her until the drive is charged.": {
    "de": "Ein festgehaltenes Schiff kann nicht springen. Bleib mehr als 1.500 m entfernt, bis der Antrieb geladen ist.",
@@ -40,6 +48,10 @@
   "Add to the quest log": {
    "de": "Ins Auftragsbuch eintragen",
    "fi": "Lisää tehtäväkirjaan"
+  },
+  "Agree": {
+   "de": "Annehmen",
+   "fi": "Hyväksy"
   },
   "Aim": {
    "de": "Zielen",
@@ -76,6 +88,10 @@
   "An unlit town": {
    "de": "Eine dunkle Stadt",
    "fi": "Pimeä kaupunki"
+  },
+  "And that you don't say where you got it": {
+   "de": "Und dass du nicht sagst, woher du es hast",
+   "fi": "Ja ettet kerro, mistä sait sen"
   },
   "Angle": {
    "de": "Neigung",
@@ -116,6 +132,10 @@
   "Ask to dock": {
    "de": "Um Andockerlaubnis bitten",
    "fi": "Pyydä telakointilupaa"
+  },
+  "Ask whoever packed it": {
+   "de": "Wer hat es gepackt? Fragen",
+   "fi": "Kysy pakkaajalta"
   },
   "Asked by": {
    "de": "Auftrag von",
@@ -457,6 +477,10 @@
    "de": "Triebwerke",
    "fi": "Moottorit"
   },
+  "Enough": {
+   "de": "Genug",
+   "fi": "Riittävästi"
+  },
   "Evade": {
    "de": "Ausweichen",
    "fi": "Väistä"
@@ -533,6 +557,10 @@
    "de": "Für die Stationen auf Near Shelter",
    "fi": "Near Shelterin osastoille"
   },
+  "Found in a wreck": {
+   "de": "In einem Wrack gefunden",
+   "fi": "Löytyi hylystä"
+  },
   "Founders' antiques": {
    "de": "Antiquitäten der Gründer",
    "fi": "Perustajien antiikki"
@@ -556,6 +584,18 @@
   "Friends": {
    "de": "Freunde",
    "fi": "Ystävät"
+  },
+  "From Cleft iron": {
+   "de": "Von Cleft iron",
+   "fi": "Kohteesta Cleft iron"
+  },
+  "From Fair Exchange": {
+   "de": "Von Fair Exchange",
+   "fi": "Fair Exchangesta"
+  },
+  "From home": {
+   "de": "Von zu Hause",
+   "fi": "Kotoa"
   },
   "Fuel": {
    "de": "Treibstoff",
@@ -588,6 +628,10 @@
   "Go down": {
    "de": "Landen",
    "fi": "Laskeudu"
+  },
+  "Go down to the guest cabins first": {
+   "de": "Erst zu den Gästekabinen gehen",
+   "fi": "Käy ensin vierashyteissä"
   },
   "Go on from the lifeboats": {
    "de": "Von den Rettungsbooten aus weiter",
@@ -813,6 +857,10 @@
    "de": "Kühl halten. Verdirbt draußen in 6 h",
    "fi": "Pidä kylmänä. Pilaantuu ulkona 6 tunnissa"
   },
+  "Keep them talking": {
+   "de": "Sie im Gespräch halten",
+   "fi": "Pidä heidät puheissa"
+  },
   "Keep this distance": {
    "de": "Diesen Abstand halten",
    "fi": "Pidä tämä etäisyys"
@@ -901,6 +949,10 @@
    "de": "Umsehen",
    "fi": "Katso"
   },
+  "Look at it": {
+   "de": "Ansehen",
+   "fi": "Katso sitä"
+  },
   "Look closer": {
    "de": "Genauer ansehen",
    "fi": "Katso tarkemmin"
@@ -936,6 +988,10 @@
   "Menus": {
    "de": "Menüs",
    "fi": "Valikot"
+  },
+  "Metal, {} m": {
+   "de": "Metall, {} m",
+   "fi": "Metallia, {} m"
   },
   "Metal, {} m. How rich it is in": {
    "de": "Metall, {} m. Wie reich er ist an",
@@ -976,6 +1032,10 @@
   "Music and sound": {
    "de": "Musik und Ton",
    "fi": "Musiikki ja äänet"
+  },
+  "Must stay cold": {
+   "de": "Muss kalt bleiben",
+   "fi": "Pidettävä kylmänä"
   },
   "Mute them": {
    "de": "Stumm schalten",
@@ -1040,6 +1100,10 @@
   "Nobody": {
    "de": "Niemand",
    "fi": "Ei kukaan"
+  },
+  "Nobody yet": {
+   "de": "Noch niemand",
+   "fi": "Ei vielä kukaan"
   },
   "Nose up, down, left, right": {
    "de": "Bug hoch, runter, links, rechts",
@@ -1137,6 +1201,14 @@
    "de": "Unsere Strahlen voll",
    "fi": "Säteemme täydellä teholla"
   },
+  "Our bridge": {
+   "de": "Unsere Brücke",
+   "fi": "Oma komentosilta"
+  },
+  "Our medical bay": {
+   "de": "Unsere Krankenstation",
+   "fi": "Oma sairasosasto"
+  },
   "Our reach": {
    "de": "Unsere Reichweite",
    "fi": "Kantamamme"
@@ -1157,6 +1229,10 @@
    "de": "Bild",
    "fi": "Kuva"
   },
+  "Platinum for the air plant at Near Shelter": {
+   "de": "Platin für die Luftanlage von Near Shelter",
+   "fi": "Platinaa Near Shelterin ilmalaitokselle"
+  },
   "Platinum metals": {
    "de": "Platinmetalle",
    "fi": "Platinametallit"
@@ -1172,6 +1248,10 @@
   "Playing together": {
    "de": "Zusammen gespielt",
    "fi": "Pelaa yhdessä"
+  },
+  "Plenty": {
+   "de": "Reichlich",
+   "fi": "Runsaasti"
   },
   "Point": {
    "de": "Zeigen",
@@ -1320,6 +1400,10 @@
   "Say it": {
    "de": "Sagen",
    "fi": "Sano se"
+  },
+  "Say who they are, and that we hid them": {
+   "de": "Sagen, wer sie sind und dass wir sie versteckt haben",
+   "fi": "Kerro, keitä he ovat ja että piilotimme heidät"
   },
   "Scan": {
    "de": "Scannen",
@@ -1476,6 +1560,14 @@
   "Ships, people and worlds": {
    "de": "Schiffe, Menschen und Welten",
    "fi": "Alukset, ihmiset ja maailmat"
+  },
+  "Short": {
+   "de": "Knapp",
+   "fi": "Niukasti"
+  },
+  "Short of it": {
+   "de": "Hier fehlt es",
+   "fi": "Pulaa siitä"
   },
   "Shots hurt friends": {
    "de": "Schüsse verletzen Freunde",
@@ -1701,6 +1793,10 @@
    "de": "Dauert 4 Minuten",
    "fi": "Kestää 4 minuuttia"
   },
+  "Talk about terms": {
+   "de": "Über Bedingungen reden",
+   "fi": "Keskustele ehdoista"
+  },
   "Talk to everyone": {
    "de": "Mit allen sprechen",
    "fi": "Puhu kaikille"
@@ -1761,6 +1857,10 @@
    "de": "Der dunkelste Stern muss gerade noch zu sehen sein.",
    "fi": "Himmeimmän tähden pitää juuri ja juuri näkyä."
   },
+  "The last one": {
+   "de": "Das letzte",
+   "fi": "Viimeinen"
+  },
   "The letters that are ready": {
    "de": "Diese Buchstaben sind fertig",
    "fi": "Nämä kirjaimet ovat valmiina"
@@ -1792,6 +1892,10 @@
   "The treaty line": {
    "de": "Die Vertragslinie",
    "fi": "Sopimuslinja"
+  },
+  "The usual price. The ship pays it.": {
+   "de": "Den üblichen Preis. Das Schiff zahlt ihn.",
+   "fi": "Tavallista hintaa. Alus maksaa sen."
   },
   "The wall chart aboard has two positions on it": {
    "de": "Auf der Wandkarte an Bord stehen zwei Positionen",
@@ -1828,6 +1932,10 @@
   "Then roll left {}°": {
    "de": "Dann {}° nach links rollen",
    "fi": "Kierähdä sitten {}° vasemmalle"
+  },
+  "They are away until tomorrow.": {
+   "de": "Sie sind bis morgen fort.",
+   "fi": "He ovat poissa huomiseen asti."
   },
   "They may find the two people in our guest cabins": {
    "de": "Sie könnten die beiden in unseren Gästekabinen finden",
@@ -1869,6 +1977,14 @@
    "de": "Torpedos",
    "fi": "Torpedot"
   },
+  "Trades with you": {
+   "de": "Handelt mit dir",
+   "fi": "Käy kauppaa kanssasi"
+  },
+  "True, and not all of it": {
+   "de": "Wahr, aber nicht alles",
+   "fi": "Totta, mutta ei kaikki"
+  },
   "True. They will call it a violation": {
    "de": "Wahr. Sie werden es einen Verstoß nennen",
    "fi": "Totta. He kutsuvat sitä rikkomukseksi"
@@ -1908,6 +2024,10 @@
   "Two on one screen": {
    "de": "Zwei an einem Bildschirm",
    "fi": "Kaksi samalla näytöllä"
+  },
+  "Two people are in our guest cabins": {
+   "de": "Zwei Menschen sind in unseren Gästekabinen",
+   "fi": "Kaksi ihmistä on vierashyteissämme"
   },
   "Two people in our guest cabins wouldn't sign a page, and the Directorate wants them for it. What do I tell it?": {
    "de": "Zwei Leute in unseren Gästekabinen wollten eine Seite nicht unterschreiben, und das Direktorat will sie dafür haben. Was sage ich ihm?",
@@ -1969,6 +2089,10 @@
    "de": "Gesucht bei",
    "fi": "Haluttu"
   },
+  "Warden Sabine asks": {
+   "de": "Wardein Sabine verlangt",
+   "fi": "Vartija Sabine pyytää"
+  },
   "Way back to the lock: 40 min": {
    "de": "Rückweg zur Schleuse: 40 min",
    "fi": "Paluumatka lukolle: 40 min"
@@ -1984,6 +2108,14 @@
   "What comes first": {
    "de": "Was zuerst kommt",
    "fi": "Mikä on tärkeintä"
+  },
+  "What they have": {
+   "de": "Was sie haben",
+   "fi": "Mitä heillä on"
+  },
+  "What they lack": {
+   "de": "Was ihnen fehlt",
+   "fi": "Mitä heiltä puuttuu"
   },
   "What to show": {
    "de": "Was gezeigt wird",
@@ -2084,6 +2216,10 @@
   "You know this because you studied Central Registry": {
    "de": "Du weißt das, weil du das Zentralregister untersucht hast",
    "fi": "Tiedät tämän, koska tutkit Keskusrekisteriä"
+  },
+  "You read it in Central Registry": {
+   "de": "Du hast es in Central Registry gelesen",
+   "fi": "Luit sen Central Registryssä"
   },
   "Your account: {} marks": {
    "de": "Dein Konto: {} Mark",
@@ -2240,6 +2376,94 @@
   "−{} °C. Dress for it": {
    "de": "−{} °C. Warm anziehen",
    "fi": "−{} °C. Pukeudu lämpimästi"
+  },
+  "Ask for the second signature.": {
+   "de": "Die zweite Unterschrift verlangen.",
+   "fi": "Pyydä toinen allekirjoitus."
+  },
+  "Ask the two of them first.": {
+   "de": "Erst die beiden fragen.",
+   "fi": "Kysy ensin heiltä kahdelta."
+  },
+  "Tell them the truth.": {
+   "de": "Die Wahrheit sagen.",
+   "fi": "Kerro heille totuus."
+  },
+  "At tactical": {
+   "de": "An der Taktik",
+   "fi": "Taktiikassa"
+  },
+  "At the helm": {
+   "de": "Am Steuer",
+   "fi": "Ruorissa"
+  },
+  "Cease fire": {
+   "de": "Feuer einstellen",
+   "fi": "Lopeta tuli"
+  },
+  "Choose what to hit": {
+   "de": "Ziel am Schiff wählen",
+   "fi": "Valitse osumakohta"
+  },
+  "Crouch": {
+   "de": "Ducken",
+   "fi": "Kyykisty"
+  },
+  "Enemy before": {
+   "de": "Voriger Gegner",
+   "fi": "Edellinen vihollinen"
+  },
+  "First officer": {
+   "de": "Erster Offizier",
+   "fi": "Perämies"
+  },
+  "Hold, then choose": {
+   "de": "Halten, dann wählen",
+   "fi": "Pidä, sitten valitse"
+  },
+  "Keep beside them": {
+   "de": "Auf gleicher Höhe bleiben",
+   "fi": "Pysy rinnalla"
+  },
+  "Look around": {
+   "de": "Umsehen",
+   "fi": "Katso ympärille"
+  },
+  "Move the aim": {
+   "de": "Ziel bewegen",
+   "fi": "Siirrä tähtäintä"
+  },
+  "Put away": {
+   "de": "Wegstecken",
+   "fi": "Laita pois"
+  },
+  "Speak to the crew": {
+   "de": "Mit der Crew sprechen",
+   "fi": "Puhu miehistölle"
+  },
+  "Stand up": {
+   "de": "Aufstehen",
+   "fi": "Nouse"
+  },
+  "The Directorate wants them for it. What do I tell it?": {
+   "de": "Das Direktorat will sie dafür haben. Was sage ich ihm?",
+   "fi": "Direktoraatti vaatii heitä siitä. Mitä vastaan sille?"
+  },
+  "The stern broke away. You held long enough for the lifeboats.": {
+   "de": "Das Heck ist abgebrochen. Ihr habt lange genug für die Rettungsboote durchgehalten.",
+   "fi": "Perä murtui irti. Kestitte tarpeeksi kauan pelastusveneille."
+  },
+  "Use what you hold": {
+   "de": "Gegenstand benutzen",
+   "fi": "Käytä esinettä"
+  },
+  "What the glass shows": {
+   "de": "Anzeige wechseln",
+   "fi": "Vaihda näyttöä"
+  },
+  "Your notes": {
+   "de": "Deine Notizen",
+   "fi": "Muistiinpanosi"
   }
  }
 }

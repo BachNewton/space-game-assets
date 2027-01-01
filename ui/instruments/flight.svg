@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<circle cx="840.0" cy="340.0" r="270.0" fill="none" stroke="#265CB0" stroke-width="5"/>
+<circle cx="840.0" cy="340.0" r="135.0" fill="none" stroke="#265CB0" stroke-width="3"/>
+<g id="nose">
+<path d="M754 340H806M874 340H926M840 374V410" fill="none" stroke="#CEE8FF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="drift">
+<path d="M870.0 318.0L950.0 258.0" fill="none" stroke="#4A9CFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 16"/>
+<circle cx="980.0" cy="236.0" r="36.0" fill="none" stroke="#FFB85C" stroke-width="12"/>
+</g>
+<path d="M220.0 714.0L1460.0 714.0" fill="none" stroke="#265CB0" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="way">
+<path d="M220.0 714.0L1210.0 714.0" fill="none" stroke="#CEE8FF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="brake">
+<path d="M620 666V762" fill="none" stroke="#FFB85C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

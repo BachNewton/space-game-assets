@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<text x="110" y="156" font-size="78" font-weight="700" fill="#CEE8FF" text-anchor="start">Shields</text>
+<path d="M560.0 130.0L1560.0 130.0" fill="none" stroke="#102854" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="power_shields">
+<path d="M560.0 130.0L1560.0 130.0" fill="none" stroke="#CEE8FF" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="110" y="336" font-size="78" font-weight="700" fill="#CEE8FF" text-anchor="start">Weapons</text>
+<path d="M560.0 310.0L1560.0 310.0" fill="none" stroke="#102854" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="power_weapons">
+<path d="M560.0 310.0L1110.0 310.0" fill="none" stroke="#4A9CFF" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="110" y="516" font-size="78" font-weight="700" fill="#CEE8FF" text-anchor="start">Engines</text>
+<path d="M560.0 490.0L1560.0 490.0" fill="none" stroke="#102854" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="power_engines">
+<path d="M560.0 490.0L1060.0 490.0" fill="none" stroke="#4A9CFF" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="110" y="696" font-size="78" font-weight="700" fill="#CEE8FF" text-anchor="start">Ship</text>
+<path d="M560.0 670.0L1560.0 670.0" fill="none" stroke="#102854" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="power_ship">
+<path d="M560.0 670.0L910.0 670.0" fill="none" stroke="#4A9CFF" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
