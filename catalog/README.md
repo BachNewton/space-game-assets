@@ -94,7 +94,7 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | Kind | What it is |
 |---|---|
 | `fact` | One thing that the story remembers: yes or no, a number, or one of several words. A saved game stores its value, under its id |
-| `character` | Somebody with a name: their role, where they usually are, whose model they use (`stand_in` says that it is only borrowed), how much they trust the player at the start, 0 to 100, and how they spend their `day` |
+| `character` | Somebody with a name: their role, where they usually are, whose model they use (with `stand_in: true` it is only borrowed; without it, it is their own), how much they trust the player at the start, 0 to 100, and how they spend their `day` |
 | `dialogue` | Nodes that lead to each other, starting with `first`, or with the first of `begins` that is true. A node has a speaker and a line, and then `next` (or the first of its `branches` that is true), or `answers` for the player, or `answers_of` (the answers of an earlier node again, without those given already in this talk), or none of these: then it ends |
 | `thing` | Something that the player looks at closely: `looks` says what they see (the first that fits), `uses` what they can do with it, without a word said. A list to write on, a wall to listen at, a tray to carry |
 | `scene` | Acts in order, seen through the player's own eyes. It never asks the player to be quick, and never decides anything for them |
@@ -156,7 +156,7 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 - **Conditions about places** mean the `place` of the quest, dialogue or scene that asks; without one, `human_ship`. `in_room`: the player is in that room. `at`: within 1 m of that marker. `used`: they have used what is there, and it stays true.
 - `has` is true for what `give` gave and `take` hasn't taken. `did` without a number means at least once. `talked` is true from the first line on.
 - **Time** is hours since 00:00 of day 1, and a day begins at 00:00. `pass_hours` adds `hours_with` and `hours_at` only for the `with` and `at` that it names.
-- **Who is where:** the first entry of `day` whose `watch` and `when` fit; else `room`. An entry without `room` means their own cabin, where nobody can go. `appear` and `leave` win over both, until somebody is made to `appear` at their own `place`: then `day` counts again.
+- **Who is where:** the first entry of `day` whose `watch` and `when` fit; else `room`. An entry without `room` means their own cabin, where nobody can go. `appear` and `leave` win over both, until somebody is made to `appear` at their own `place`: then `day` counts again. A `when` in `day` may ask for `in_room`: somebody who comes when the player is there, such as the captain in the hangar.
 - **`again`** with a `starts_when` that asks for no `speaks_to`: once for each time that the condition becomes true, not again while it stays true.
 - **Someone in `by_voice`** needn't be in the room. Everybody else who speaks has to be; put them there before the first line.
 - **Notes:** an answer's or use's `note` is the line that is written. A noted deed without one shows only the sign that something was noted.

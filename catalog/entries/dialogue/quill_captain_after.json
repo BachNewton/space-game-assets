@@ -18,9 +18,9 @@
      "speaks_to": "crew_captain"
     },
     {
-     "did": "visited",
-     "to": "human_planet_6_moon_1",
-     "at_least": 1,
+     "did": "hours_with",
+     "to": "observer_aalto",
+     "at_least": 4,
      "days_since": 3
     },
     {
@@ -41,6 +41,13 @@
      "is": "joon_stays"
     },
     "next": "another"
+   },
+   {
+    "when": {
+     "fact": "quill_outcome",
+     "is": "home_ordered"
+    },
+    "next": "long_tea"
    },
    {
     "when": {
@@ -125,6 +132,22 @@
       "on": "You'll",
       "mark": "you_ll",
       "look": "player"
+     }
+    ]
+   },
+   "long_tea": {
+    "who": "crew_captain",
+    "line": "Ines says that it was an order. She has told me four times. So I told her about mine, and then we had tea. It was a very long tea.",
+    "intent": "He folds his hands behind his back, and lets them go again.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "It was a very",
+      "mark": "it_was_a_very",
+      "look": "away"
      }
     ]
    }

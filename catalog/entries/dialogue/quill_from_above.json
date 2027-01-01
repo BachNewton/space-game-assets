@@ -76,7 +76,7 @@
    },
    "not_before_noon": {
     "who": "crew_captain",
-    "line": "Her signal goes out at noon, and whoever goes in stays in until it has. So you won't be back before noon tomorrow. The shuttle has three seats, and I should like one of them to be for her.",
+    "line": "Her signal goes out at noon, and whoever goes in stays in until it has. So you won't be back before noon tomorrow. The shuttle has three seats, and I should like one of them to be for Ines Aalto.",
     "intent": "He asks for it without asking.",
     "performance": [
      {

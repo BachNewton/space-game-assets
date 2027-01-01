@@ -173,3 +173,14 @@ The third clamp is decided by what the player did in the simulator. Whoever show
 
 **What is still missing for it:** the moon's ground with a ridge, 712 steps of ice, the dish and one dark window; the shelter with its airlock, as rooms with a floor plan (`Room_Shelter_Lock`, `Room_Shelter`); the key, a bunk that has slid from the wall, strips of paper, a stack of reports with a
 spoon, soup; Joon's list; a model of Ines Aalto; the voices of the Joined, many in one breath; the clips lifting a stuck door, writing, kneeling on a bunk, a hand resting on a key.
+
+`the_two_tones` follows if she stays: Ines had said that a tone on time is the bad sign, and one day it is on time, and then comes once more. Joon waits for one noon, and the player can only wait with him.
+
+**What four readers said** (2 January 2027). Three played everything from the beginning, and one played the voyage with the captain. All four believe that somebody in there answers, all four doubt it, and none saw a right answer in the shelter. They found the Joined strange and not creepy, because they are kind.
+Now better through them: whoever walks away in the hangar can come back; nobody asks about a night that they stood through themselves; the missing night costs Brandt something when Wen tells her; Wen's wish to leave knows who leads the nights; fewer scenes end in an interruption.
+
+**Still owed:**
+
+- **The flight to the six.** The captain speaks of them on the first day and says that the course is the player's to plan, and no story waits there yet.
+- **The second month aboard.** About ten days after the long night, nearly everybody has said what they have to say.
+- **The day by which the departure was put off** on the first day is mentioned by nobody.

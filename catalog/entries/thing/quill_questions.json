@@ -11,6 +11,14 @@
   "room": "Room_Shelter",
   "looks": [
    {
+    "shows": "Two columns. On the left questions: What did you last buy? Who cut your hair? Are your feet cold? On the right one word each, and a number. At the bottom hangs a new strip. The ink is still wet.",
+    "reads": "Plums, 3. Coat, 11. Thursday, 2",
+    "when": {
+     "fact": "quill_noon_heard",
+     "is": true
+    }
+   },
+   {
     "shows": "Two columns. On the left questions: What did you last buy? Who cut your hair? Are your feet cold? On the right one word each, and a number.",
     "reads": "Plums, 3. Coat, 11. Thursday, 2"
    }

@@ -499,7 +499,7 @@ def onward(g):
                     words |= {u["text"], "Look at: " + next(g.es[i]["name"] for i, x in g.of["thing"].items() if x is t)}
                     want = t.get("room", here)
         words |= {a["text"] for d in g.of["dialogue"].values() for n in d["nodes"].values() for a in n.get("answers", []) if brings(a)}
-        want = want or next((g.of["dialogue"][d].get("room") for d in g.s["paused"]), next((d["room"] for k, d in g.of["dialogue"].items() if "starts_when" in d and "room" in d and k not in g.s["done"] and g.true(d["starts_when"])), None))
+        want = want or next((d["room"] for x in ("scene", "dialogue") for k, d in g.of[x].items() if "starts_when" in d and "room" in d and k not in g.s["done"] and g.true(d["starts_when"])), None) or next((g.of["dialogue"][d].get("room") for d in g.s["paused"]), None)
     else:
         want = next((g.step(q)["where"]["room"] for q, x in g.s["quests"].items() if "step" in x and "where" in g.step(q)), None)
         if want is None:

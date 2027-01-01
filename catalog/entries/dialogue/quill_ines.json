@@ -344,6 +344,22 @@
      }
     ],
     "next": "nobody_else"
+   },
+   "came_back": {
+    "who": "observer_aalto",
+    "line": "Did I say that already? I lose track of what I've said, and to whom.",
+    "intent": "She makes room.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "on": "and to",
+      "mark": "and_to",
+      "look": "player"
+     }
+    ],
+    "answers_of": "hub"
    }
   },
   "begins": [
@@ -351,7 +367,7 @@
     "when": {
      "talked": "quill_ines"
     },
-    "next": "hub"
+    "next": "came_back"
    }
   ]
  }

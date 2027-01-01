@@ -244,19 +244,8 @@
      {
       "text": "“Then we'll wait for one more noon.”",
       "means": "Another night here",
-      "does": [
-       {
-        "pass_until": "day"
-       },
-       {
-        "pass_hours": 4,
-        "with": "observer_aalto"
-       },
-       {
-        "start": "quill_last_noon"
-       }
-      ],
-      "next": "thank_you_"
+      "next": "thank_you_",
+      "note": "Waited for one more noon."
      },
      {
       "text": "“We have to go today.”",
@@ -277,11 +266,23 @@
    },
    "thank_you_": {
     "who": "observer_aalto",
-    "line": "Good. Good. What does one say? You don't know, either.",
+    "line": "Good. Good. What do I say to her? You don't know, either.",
     "intent": "She is already looking for paper.",
     "performance": [
      {
       "look": "down"
+     }
+    ],
+    "does": [
+     {
+      "pass_until": "day"
+     },
+     {
+      "pass_hours": 4,
+      "with": "observer_aalto"
+     },
+     {
+      "start": "quill_last_noon"
      }
     ]
    },

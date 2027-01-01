@@ -56,16 +56,16 @@
   "nodes": {
    "loud": {
     "who": "observer_aalto",
-    "line": "It's so loud here. Is that always on? What is that?",
-    "intent": "It is the ordinary hum of the ship.",
+    "line": "I've still got the spoon. I told the machine where it is, and it's here, in my pocket. Can we send it down?",
+    "intent": "She is holding on to the smallest thing that went wrong.",
     "performance": [
      {
       "when": "before",
-      "look": "up"
+      "look": "down"
      },
      {
-      "on": "What",
-      "mark": "what",
+      "on": "Can we",
+      "mark": "can_we",
       "look": "player"
      }
     ]

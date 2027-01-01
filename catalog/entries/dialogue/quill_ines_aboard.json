@@ -18,9 +18,9 @@
      "speaks_to": "observer_aalto"
     },
     {
-     "did": "visited",
-     "to": "human_planet_6_moon_1",
-     "at_least": 1,
+     "did": "hours_with",
+     "to": "observer_aalto",
+     "at_least": 4,
      "days_since": 3
     }
    ]

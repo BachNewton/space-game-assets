@@ -4952,6 +4952,11 @@
    "text": "The rest of the night",
    "spoken": false
   },
+  "quill_bunk.stay_up.note": {
+   "who": "player",
+   "text": "Sat up with Ines until the morning.",
+   "spoken": false
+  },
   "quill_bunk.stay_up.shows": {
    "who": null,
    "text": "She talks until three, about socks, and about a dog that she had. Then she looks at the clock, and doesn't look away again.",
@@ -4977,6 +4982,12 @@
    "who": "crew_captain",
    "text": "I shall. I have stood outside that door on two evenings already.",
    "spoken": true
+  },
+  "quill_captain_after.long_tea": {
+   "who": "crew_captain",
+   "text": "Ines says that it was an order. She has told me four times. So I told her about mine, and then we had tea. It was a very long tea.",
+   "spoken": true,
+   "marked": "Ines says that it was an order. She has told me four times. So I told her about mine, and then we had tea. [it_was_a_very]It was a very long tea."
   },
   "quill_captain_after.no_word": {
    "who": "crew_captain",
@@ -5179,6 +5190,11 @@
    "text": "Another night here",
    "spoken": false
   },
+  "quill_decide.one_more.answer_1.note": {
+   "who": "player",
+   "text": "Waited for one more noon.",
+   "spoken": false
+  },
   "quill_decide.one_more.answer_2": {
    "who": "player",
    "text": "“We have to go today.”",
@@ -5218,7 +5234,7 @@
   },
   "quill_decide.thank_you_": {
    "who": "observer_aalto",
-   "text": "Good. Good. What does one say? You don't know, either.",
+   "text": "Good. Good. What do I say to her? You don't know, either.",
    "spoken": true
   },
   "quill_decide.yes_all_right": {
@@ -5326,7 +5342,7 @@
   },
   "quill_from_above.not_before_noon": {
    "who": "crew_captain",
-   "text": "Her signal goes out at noon, and whoever goes in stays in until it has. So you won't be back before noon tomorrow. The shuttle has three seats, and I should like one of them to be for her.",
+   "text": "Her signal goes out at noon, and whoever goes in stays in until it has. So you won't be back before noon tomorrow. The shuttle has three seats, and I should like one of them to be for Ines Aalto.",
    "spoken": true
   },
   "quill_from_above.not_before_noon.answer_1": {
@@ -5405,6 +5421,12 @@
    "text": "Whoever's called by name has to report it, and is fetched the same day. They've called me by name since the spring. So I'd have to write that, or lie. I get as far as: all is well here.",
    "spoken": true,
    "marked": "Whoever's called by name has to report it, and is fetched the same day. They've called me by name since the spring. [so_i_d]So I'd have to write that, or lie. I get as far as: all is well here."
+  },
+  "quill_ines.came_back": {
+   "who": "observer_aalto",
+   "text": "Did I say that already? I lose track of what I've said, and to whom.",
+   "spoken": true,
+   "marked": "Did I say that already? I lose track of what I've said, [and_to]and to whom."
   },
   "quill_ines.every_evening": {
    "who": "crew_scientist",
@@ -5833,6 +5855,16 @@
   },
   "quill_questions.look_1.shows": {
    "who": null,
+   "text": "Two columns. On the left questions: What did you last buy? Who cut your hair? Are your feet cold? On the right one word each, and a number. At the bottom hangs a new strip. The ink is still wet.",
+   "spoken": false
+  },
+  "quill_questions.look_2.reads": {
+   "who": null,
+   "text": "Plums, 3. Coat, 11. Thursday, 2",
+   "spoken": false
+  },
+  "quill_questions.look_2.shows": {
+   "who": null,
    "text": "Two columns. On the left questions: What did you last buy? Who cut your hair? Are your feet cold? On the right one word each, and a number.",
    "spoken": false
   },
@@ -5933,9 +5965,9 @@
   },
   "quill_way_back.loud": {
    "who": "observer_aalto",
-   "text": "It's so loud here. Is that always on? What is that?",
+   "text": "I've still got the spoon. I told the machine where it is, and it's here, in my pocket. Can we send it down?",
    "spoken": true,
-   "marked": "It's so loud here. Is that always on? [what]What is that?"
+   "marked": "I've still got the spoon. I told the machine where it is, and it's here, in my pocket. [can_we]Can we send it down?"
   },
   "quill_way_back.one_seat": {
    "who": "crew_captain",
