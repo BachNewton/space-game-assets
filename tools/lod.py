@@ -5,7 +5,7 @@
     python tools/lod.py --view <file or folder> ...     shows ships and stations as a player sees them, 2 km and 20 km away from a slightly moving eye
     python tools/lod.py --holes <file or folder> ...    looks for holes in versions that are there, without drawing them (lod_holes.py), and writes into each what it found
     python tools/lod.py --missing [file or folder ...]  lists models that must have lighter versions and lack them, or whose versions are out of date or have holes
-    options: --farm makes them on GitHub's runners (farm.py) and compares them here; --to <folder> writes there instead of beside the model; --new skips models whose versions are up to date; --at-once <n> runs (2); --more <n> gives them n times the triangles (1)
+    options: --farm does all of it on GitHub's runners (farm.py), and puts the files, pictures and numbers in the same places; --to <folder> writes there instead of beside the model; --new skips models whose versions are up to date; --at-once <n> runs (2); --more <n> gives them n times the triangles (1)
 
 The rule is in universe-guide.md, "Lighter versions for a distance". A thing takes LOD1 when its longest side fills less than 30% of the screen's height,
 LOD2 below 8% and LOD3 below 2%. lod_make.py says how they are made. What an engineer can count on in them:
@@ -511,10 +511,18 @@ def brighten(path, by):
     save(path, j, blob)
 
 
+def letters(size):
+    from PIL import ImageFont
+    try:
+        return ImageFont.truetype("arial.ttf", size)
+    except OSError:                                                    # no Windows
+        return ImageFont.load_default(size)
+
+
 def sheet(folder, name, lv, notes, path, counts):
     """Side by side: the full model and each version, as large as they are on the screen, or several times larger when that is tiny."""
-    from PIL import Image, ImageDraw, ImageFont
-    font, big = (ImageFont.truetype("arial.ttf", s) for s in (19, 26))
+    from PIL import Image, ImageDraw
+    font, big = (letters(s) for s in (19, 26))
     cell, show = 440, [0, 4]
     im = Image.new("RGB", (cell * 4 + 50, 60 + len(lv) * (cell + 64)), (38, 40, 45))
     d = ImageDraw.Draw(im)
@@ -582,19 +590,39 @@ def make(files, at, to, tmp, more):
     return {f: ["could not be made"] for f in files if not os.path.exists(at[f] + ".json")}
 
 
-def make_there(files, to, more):
-    """The same as make(), on GitHub's runners, and with the look for holes. Returns those that could not be made."""
-    import farm
-    out = lambda f, t=None: {k: beside(f, k, t) for k in levels(kind_of(f))}
+def add_to_report(to, new):
+    there = os.path.join(to or OUT, "report.json")
+    os.makedirs(to or OUT, exist_ok=True)
+    all_ = json.load(open(there, encoding="utf-8")) if os.path.exists(there) else {}
+    json.dump({**all_, **new}, open(there, "w", encoding="utf-8"), indent=1)
 
-    def wrong(i, new):
-        for x in new.values():
-            if not triangles(x):
-                return "an empty version"
-            if made_from(x) != stamp(files[i]):
-                return "the model changed here in the meantime"
-    jobs = [dict(script="tools/lod.py", args=["--build", "--more", more, rel(f)], files={rel(f): f}, out={rel(x): out(f, to)[k] for k, x in out(f).items()}, cost=triangles(f) + 20000) for f in files]
-    return {files[i]: ["could not be made: " + what] for i, what in farm.run("lighter", jobs, wrong).items()}
+
+def work_there(files, to, compare_only, more):
+    """The same as work(), with one job for each model on GitHub's runners. They have no graphics card: EEVEE draws by processor there, with the same
+    outlines and with colors that are off by half a level of 255 at most, measured on three models."""
+    import farm
+    pictures, made = "downloads/lod/pictures/", lambda f: {rel(beside(f, k)): beside(f, k, to) for k in levels(kind_of(f))}
+    picture = lambda f: rel(f)[:-4].replace("/", "__") + ".jpg"
+    with tempfile.TemporaryDirectory(prefix="lod_") as tmp:
+        def wrong(i, new):
+            for path, x in new.items():
+                if path.endswith(".glb"):
+                    if not triangles(x):
+                        return "an empty version"
+                    if made_from(x) != stamp(files[i]):
+                        return "the model changed here in the meantime"
+        jobs = [dict(script="tools/lod.py", args=["--there", "--more", more, *["--compare"] * compare_only, rel(f)], files={rel(f): f, **(made(f) if compare_only else {})}, cost=triangles(f) + 20000,
+                     out={**made(f), "downloads/lod/report.json": os.path.join(tmp, f"{i}.json"), pictures + picture(f): os.path.join(to or OUT, "pictures", picture(f))}) for i, f in enumerate(files)]
+        bad = {files[i]: [what] for i, what in farm.run("lighter", jobs, wrong).items()}
+        for i, f in enumerate(files):
+            if f not in bad:
+                new = json.load(open(os.path.join(tmp, f"{i}.json"), encoding="utf-8"))
+                add_to_report(to, new)
+                x = new[rel(f)]
+                if x["fails"]:
+                    bad[f] = x["fails"]
+                print("FAIL" if x["fails"] else "OK  ", rel(f), "triangles", " > ".join(f"{v['triangles']:,}" for v in [x, *x["versions"].values()]), "; ".join(x["fails"]), flush=True)
+    return bad
 
 
 def work(files, to, compare_only, n, more=1):
@@ -602,9 +630,7 @@ def work(files, to, compare_only, n, more=1):
     bad = {}
     with tempfile.TemporaryDirectory(prefix="lod_", delete="--keep" not in sys.argv) as tmp:
         at = {f: os.path.join(tmp, str(i)) for i, f in enumerate(files)}
-        if "--farm" in sys.argv and not compare_only:
-            bad.update(make_there(files, to, more))
-        elif not compare_only:
+        if not compare_only:
             lots = max(1, math.ceil(len(files) / 12))
             with ThreadPoolExecutor(n) as ex:
                 done = 0
@@ -664,11 +690,7 @@ def work(files, to, compare_only, n, more=1):
                 continue
             if wrong:
                 bad[f] = wrong
-            there = os.path.join(to or OUT, "report.json")
-            os.makedirs(to or OUT, exist_ok=True)
-            all_ = json.load(open(there, encoding="utf-8")) if os.path.exists(there) else {}
-            all_[rel(f)] = dict(costs[0], bytes=os.path.getsize(f), passes=not wrong, versions=result)
-            json.dump(all_, open(there, "w", encoding="utf-8"), indent=1)
+            add_to_report(to, {rel(f): dict(costs[0], bytes=os.path.getsize(f), passes=not wrong, fails=wrong, versions=result)})
             print(("FAIL " if wrong else "OK   ") + f"{1 + ready.index(f)} of {len(ready)}", rel(f), "triangles", " > ".join(f"{counts[k]:,}" for k in [0, *lv]),
                   "| draw calls", " > ".join(str(costs[k]["draws"]) for k in [0, *lv]), "| textures MB", " > ".join(f"{costs[k]['textures'] / 1e6:.2f}" for k in [0, *lv]), "| file MB", " > ".join(f"{os.path.getsize(p) / 1e6:.2f}" for p in [f] + [beside(f, k, to) for k in lv]),
                   "| outline", " ".join(f"{result[k]['outline']:.2f}" for k in result), "| color", " ".join(f"{result[k]['color']:.1f}" for k in result), "| " + "; ".join(wrong) if wrong else "", flush=True)
@@ -681,8 +703,8 @@ FAR = (2000, 20000)                                                    # meters:
 
 def view(files, to):
     """Ships and stations as a player sees them in space. {model: what is wrong}. The lighter version may not shimmer more than the full model does."""
-    from PIL import Image, ImageDraw, ImageFont
-    font, big = (ImageFont.truetype("arial.ttf", s) for s in (19, 26))
+    from PIL import Image, ImageDraw
+    font, big = (letters(s) for s in (19, 26))
     bad, frames, jobs = {}, 6, []
     folder = os.path.join(to or OUT, "views")
     os.makedirs(folder, exist_ok=True)
@@ -791,14 +813,9 @@ def main():
         for f, w in bad.items():
             print("FAIL", rel(f), "; ".join(w))
         return 1 if bad else 0
-    if "--build" in a:                                                 # what a runner does of it: everything but the drawing
-        with tempfile.TemporaryDirectory(prefix="lod_") as tmp:
-            bad = make(files, {f: os.path.join(tmp, str(i)) for i, f in enumerate(files)}, to, tmp, more)
-        for f in files:
-            if f not in bad:
-                print(rel(f), look_for_holes(f, to))
-        return 1 if bad else 0
-    bad = work(files, to, "--compare" in a, lots, more) if files else {}
+    bad = {} if not files else work_there(files, to, "--compare" in a, more) if "--farm" in a else work(files, to, "--compare" in a, lots, more)
+    if "--there" in a:                                                 # on a runner: the job went well even when a version fails, and the report says so
+        return 0
     print(f"LIGHTER VERSIONS of {len(files)} models {'compared' if '--compare' in a else 'made'}, {len(bad)} fail. Pictures: {os.path.join(to or OUT, 'pictures')}")
     for f, w in bad.items():
         print("FAIL", rel(f), "; ".join(w))
