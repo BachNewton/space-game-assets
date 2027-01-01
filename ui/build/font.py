@@ -550,7 +550,7 @@ def build(style, w, h, number):
     fb.setupHorizontalMetrics(metric)
     fb.setupHorizontalHeader(ascent=960, descent=-260)
     full = f"{NAME} {style}"
-    fb.setupNameTable(dict(copyright="Copyright (c) 2026 BachNewton, familyName=NAME, styleName=style, uniqueFontIdentifier=f"1.0;{full}", fullName=full,
+    fb.setupNameTable(dict(copyright="Copyright (c) 2026 BachNewton", familyName=NAME, styleName=style, uniqueFontIdentifier=f"1.0;{full}", fullName=full,
                            psName=full.replace(" ", "").replace("SansR", "Sans-R").replace("SansB", "Sans-B"), version="Version 1.000", licenseDescription=LICENSE, licenseInfoURL=LICENSE_URL))
     fb.setupOS2(sTypoAscender=960, sTypoDescender=-260, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300, sxHeight=XH, sCapHeight=CAP, usWeightClass=number, achVendID="WTCH",
                 fsSelection=0x20 if style == "Bold" else 0x40, fsType=0, ulUnicodeRange1=0b111, ulCodePageRange1=0b10011011)
