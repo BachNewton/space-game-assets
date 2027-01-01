@@ -11,7 +11,9 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Asset | State |
 |---|---|
 | Starships, small craft, stations, civilian ships | Ready |
-| Damaged ships, wrecks, derelicts, satellites, beacons, debris, asteroids | Ready |
+| Damaged starships, wrecks, derelicts, satellites, beacons, debris, asteroids | Ready |
+| Damaged and destroyed shuttlecraft, damaged stations | Missing for all 13 cultures |
+| Shields, beams and torpedoes on shuttlecraft and stations, as `universe-guide.md` section 3 divides them | Beams on 3 shuttlecraft and 4 stations; no shields, no torpedoes |
 | Crew, civilians, spacesuits, equipment | Being raised |
 | Bridge, medical bay, engine room | Being raised |
 | The other rooms, hallways and lifts (`interior-standard.md`) | Planned |
@@ -21,7 +23,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | People of all ages, and crowds (`universe-guide.md` 24) | Planned |
 | Star backdrop: a list of stars with real positions, and a picture of the galaxy's band | Planned |
 | Nebulae to fly into, as 3D clouds | Planned; today's are flat cards |
-| Explosions, shields, beams, torpedoes, tractor beams | Ready |
+| Explosions, and the starships' shields, beams, torpedoes and tractor beams | Ready |
 | Engine glow and trails, faster-than-light jump, transporter, hand weapon fire, sparks, smoke, fire, dust, weather | Missing as effects ready to use |
 
 ## Heard

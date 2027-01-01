@@ -151,12 +151,42 @@ two cultures would build the same chair, one of them is wrong.
 | The Provident Mandate (Foregone Conclusion) | Function, by instruction | Made to the founders' drawings, which nobody may improve. Oddities are copied faithfully, because there must have been a reason |
 | Directorate (Standing Order) | Function, used as a message | Repeated, oversized and bare. It could be kinder at no cost, and nobody has been authorized to make it so |
 
-## 3. Ship weapons, tractor beam and shield
+## 3. Weapons, tractor beams and shields
+
+Every culture has a starship, a shuttlecraft and a space station. What each of them must have:
+
+| | Starship | Shuttlecraft | Space station |
+|---|---|---|---|
+| Shield | always | some cultures | always |
+| Beam weapons | always | some cultures | some cultures |
+| Torpedoes | always | some cultures | some cultures |
+| Damaged model | always | always | always |
+| Destroyed model | always | always | not needed |
+
+**Who carries what.** What a culture arms, and what it leaves bare, says what it is ready to fight for. The design shows it: armor, emitters, tubes and
+clear fields of fire where this table says so, and none where it doesn't.
+
+| Culture | In a fight, they want to | Shuttlecraft | Station, besides its shield |
+|---|---|---|---|
+| Common Resolve | Hold, talk, and get everyone home | Good Errand: shield, beam | Open Door: beams |
+| Open Horizon | Leave together | Day Trip: shield | Common Harbor: nothing; its allies defend it |
+| Still Reckoning | Not be there; weapons disturb the measurements | Small Proof: nothing | Long Proof: nothing |
+| Unspoken Answer | Strike once, unseen, and be gone | Sealed Note: torpedoes; a shield would give it away | Quiet Address: torpedoes, hidden |
+| Oathkeeper's Anvil | Go through the door first and take the fire | First Spark: shield, beams, breaching torpedoes | Common Hearth: beams, torpedoes |
+| Borrowed Fortune | Run, and make chasing them expensive | Loose Change: one beam behind a false panel | Finders' Wharf: beams that don't match |
+| Compound Interest | Make attacking them a bad investment | Petty Cash: shield, beam | Fair Exchange: beams, torpedoes |
+| Long Winter | Stand between the danger and the people | Short Thaw: a shield wide enough to shelter another craft | Near Shelter: beams |
+| Standing Order | Stop a ship and take it whole | Second Notice: shield, beam | Central Registry: beams, torpedoes |
+| Lamp Unbroken | Cover those who are leaving | Carried Ember: shield | Returning Place: beams |
+| Second Memory | Protect the archive | Margin Note: nothing | Open Stacks: beams |
+| Foregone Conclusion | Arrive on schedule, in numbers, at any cost | Settled Matter: beams, torpedoes, no shield; the plan allows for losses | Ample Provision: beams, torpedoes |
+| Unanimous | Lose nobody they could take in | Every Courtesy: shield | The Threshold: nothing |
 
 The game controls aiming, firing, movement and hits. You supply hardware on the ship, marked points, and separate
 effect models. Style and invent all of it for your culture, including what each weapon is called.
 
-**On the ship**
+**On the hull.** The names are the same on a starship, a shuttlecraft and a station. The numbers below are for starships; a shuttlecraft needs one of each that it
+carries, and a station enough to cover every side.
 - Main beam weapon: at least two emitters that together cover most directions. `Muzzle_<nn>` at each, with -Y as
   the firing direction. `Weapons_Deploy` brings them out or makes them ready.
 - Guided torpedo launchers: at least two tubes, wide enough for your torpedo, with clear space ahead.
@@ -171,7 +201,7 @@ effect models. Style and invent all of it for your culture, including what each 
 - `torpedo.glb`: a believable guided weapon, 2 to 6 m long, that fits your tube. Nose along -Y, `Exhaust` empty at the tail.
 - `tractor_beam.glb`: 1 m long along -Y, widening away from the origin, transparent, clearly not a weapon beam.
 - `shield.glb`: a thin skin of energy that follows the shape of the hull, 3 to 7 m out from its main surfaces, at
-  true scale, origin matching the ship's. It reads as flowing light: soft wisps and currents, brighter along the
+  true scale, origin matching the ship's. A shielded shuttlecraft and every station have their own, `<name>_shield.glb`. It reads as flowing light: soft wisps and currents, brighter along the
   outline, mostly clear so the ship shows through. Use two parts: `ShieldFlow` with a seamless, tileable texture the
   game can scroll, and `ShieldEdge` with a soft edge glow. Vary the character of the flow to suit your culture.
 - Transparency is plain alpha on the Principled material, so it survives glTF. Energy effects may use embedded PNG
@@ -295,6 +325,10 @@ Per culture, made by you:
 - **Damage states** of your flagship: `damage/<ship>_damaged.glb` (scorched, breached, some systems dark) and
   `damage/<ship>_wreck.glb` (broken into 4 to 8 named pieces `Piece_nn`, each with its own pivot and collision). Show
   real structure inside a breach: decks, frames, pipes. Never a hollow shell.
+- **Shuttlecraft**: `damage/<craft>_damaged.glb`, and `damage/<craft>_wreck.glb` in 2 to 5 pieces named the same way.
+- **Station**: `damage/<station>_damaged.glb`. It is big enough to be hurt in one place and busy in another: a breached section, dark decks, one
+  berth out of use, while the rest carries on. At least one berth still takes ships, because that is when help comes.
+- Damage follows the build and the culture: armor spalls and glows, a bundle of homes loses one home, a mended ship tears along its mends.
 - **Derelict**: `space/derelict.glb`, an older or smaller ship of yours, long abandoned, with one way in (`Entry_01`).
 - **Beacon**: `space/beacon.glb`, 6 to 20 m, with an `Idle` clip and `Interact_01`.
 - **Satellites**: `space/satellite_a.glb` and `satellite_b.glb`, 3 to 25 m, with different jobs.
