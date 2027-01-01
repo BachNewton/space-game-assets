@@ -5,7 +5,7 @@
     python tools/lod.py --view <file or folder> ...     shows ships and stations as a player sees them, 2 km and 20 km away from a slightly moving eye
     python tools/lod.py --holes <file or folder> ...    looks for holes in versions that are there, without drawing them (lod_holes.py), and writes into each what it found
     python tools/lod.py --missing [file or folder ...]  lists models that must have lighter versions and lack them, or whose versions are out of date or have holes
-    options: more than two models are done on GitHub's runners (farm.py), and the files, pictures and numbers come back to the same places: --farm does that for any number, --here for none; --to <folder> writes there instead of beside the model; --new skips models whose versions are up to date; --at-once <n> runs (2); --more <n> gives them n times the triangles (1)
+    options: more than two models are done on other computers (farm.py), and the files, pictures and numbers come back to the same places: --farm does that on GitHub's runners and --there on our other computer for any number, --here for none; --to <folder> writes there instead of beside the model; --new skips models whose versions are up to date; --at-once <n> runs (2); --more <n> gives them n times the triangles (1)
 
 The rule is in universe-guide.md, "Lighter versions for a distance". A thing takes LOD1 when its longest side fills less than 30% of the screen's height,
 LOD2 below 8% and LOD3 below 2%. lod_make.py says how they are made. What an engineer can count on in them:
@@ -13,10 +13,10 @@ LOD2 below 8% and LOD3 below 2%. lod_make.py says how they are made. What an eng
   - One material, with its own small textures. Paint that the game may change (RECOLOR) keeps its material and its name, and so does a part that it may hide (SWITCH).
   - Parts whose movement shows at that size keep their name and their clips. Everything that stands still is one part, Body.
   - People keep the whole skeleton and no clips: the full model's clips play on them. LOD1 also keeps the face shapes.
-  - LOD3 is one simple shape of 60 to 150 triangles that stands still, people as in their Idle clip. Something flat is one card with its picture on each side.
+  - LOD3 is one simple shape of 60 to 150 triangles (200 for a deposit) that stands still, people as in their Idle clip. Something flat is one card with its picture on each side.
 
 The comparison draws both at the size where the version takes over, from seven sides and in the same light, and once halfway through the clips. It fails when the
-outline, the color, the brightness or the lit windows differ more than LIMIT allows. Pictures and numbers go to downloads/lod/.
+outline, the color, the brightness or the lit windows differ more than LIMIT allows, and for people also when the hair does, by itself. Pictures and numbers go to downloads/lod/.
 """
 import glob
 import hashlib
@@ -51,10 +51,12 @@ CROWDS, UPRIGHT = "asteroid debris person helper animal plant building container
 OTHER = {"world": "smaller pictures instead of fewer triangles", "city": "lighter copies inside its own file", "people kit": "lighter parts for the whole wardrobe"}      # this tool doesn't make them
 # how far a version may be from the full model. outline: pixels its edge is off, on average. area: the share of it drawn too much or too little.
 # color: levels of 255, looked at a few pixels at a time. bright, glow: how much lighter or darker, over all sides together.
+ROCK = 1500                                                            # triangles in LOD2 of a rock in layers, whose outline is all notches
+PATCH = 20                                                             # of 255: so far off, hair counts as gone
 MORE = 4                                                               # a version that fails may have this many times the triangles of SHARE
 MOST = {1: 40, 2: 10}                                                  # square pixels of holes from the worst side, as lod_holes.py counts them
 HOLED = "with holes that one can see"
-LIMIT = {1: dict(outline=1.0, area=.05, color=8, bright=.06, glow=.15), 2: dict(outline=1.0, area=.08, color=14, bright=.10, glow=.20), 3: dict(outline=1.0, area=.15, color=14, bright=.25, glow=.35)}
+LIMIT = {1: dict(outline=1.0, area=.05, color=8, bright=.06, glow=.15, hair=.08, hair_color=6), 2: dict(outline=1.0, area=.08, color=14, bright=.10, glow=.20, hair=.12, hair_color=8), 3: dict(outline=1.0, area=.15, color=14, bright=.25, glow=.35)}
 
 
 def matrix(n):
@@ -179,7 +181,7 @@ def look_for_holes(full, to=None):
     there = [k for k in (1, 2) if os.path.exists(beside(full, k, to))]
     whole, out = surface(full) if there else None, {}
     for k in there:
-        out[k] = round(holes(whole, surface(beside(full, k, to)), SCREEN[k] * HEIGHT)[0], 1)
+        out[k] = round(holes(whole, surface(beside(full, k, to)), SCREEN[k] * HEIGHT, kind_of(full) == "deposit")[0], 1)
         note(beside(full, k, to), "holes", out[k])
     return out
 
@@ -326,7 +328,12 @@ def pack(full, npz, level, path):
                 m.setdefault("emissiveFactor", [1, 1, 1])
                 m["emissiveTexture"] = dict(index=tex["glow"])
                 m["extensions"] = dict(KHR_materials_emissive_strength=dict(emissiveStrength=strength))
-                w.j["extensionsUsed"] = ["KHR_materials_emissive_strength"]
+            shine = (full_mat or src["materials"][c] if c >= 0 or full_mat else {}).get("extensions", {}).get("KHR_materials_specular", {}).get("specularFactor")
+            if shine is not None:                                      # hair that reflects like plastic looks grey
+                m.setdefault("extensions", {})["KHR_materials_specular"] = dict(specularFactor=shine)
+            w.j["extensionsUsed"] = sorted({*w.j.get("extensionsUsed", []), *m.get("extensions", {})})
+            if not w.j["extensionsUsed"]:
+                del w.j["extensionsUsed"]
             known[name] = len(w.j["materials"])
             w.j["materials"].append(m)
         return known[name]
@@ -469,6 +476,11 @@ def extent(path):
 VIEWS = {"three quarters": (30, 20), "front": (0, 0), "side": (90, 0), "top": (0, 89), "behind and below": (205, -30), "behind and above": (140, 45), "low": (-50, -12)}
 
 
+def soft(x):
+    p = np.pad(x, ((1, 1), (1, 1), (0, 0)), "edge")
+    return sum(p[1 + y:p.shape[0] - 1 + y, 1 + z:p.shape[1] - 1 + z] for y in (-1, 0, 1) for z in (-1, 0, 1)) / 9
+
+
 def measure(a, b):
     """Full model against lighter version, both as RGBA from 0 to 1."""
     fa, la = a[..., 3], b[..., 3]
@@ -477,9 +489,6 @@ def measure(a, b):
     bg = np.array([.20, .21, .23])                                     # seen against a dim sky, so that an edge counts as little as it shows
     A, B = (x[..., :3] * x[..., 3:] + bg * (1 - x[..., 3:]) for x in (a, b))
 
-    def soft(x):
-        p = np.pad(x, ((1, 1), (1, 1), (0, 0)), "edge")
-        return sum(p[1 + y:p.shape[0] - 1 + y, 1 + z:p.shape[1] - 1 + z] for y in (-1, 0, 1) for z in (-1, 0, 1)) / 9
     on = np.maximum(fa, la)
     lum = lambda x: float(((x[..., :3] @ (.2126, .7152, .0722)) * x[..., 3]).sum())
     return dict(outline=float(np.abs(fa - la).sum() / edge), area=float(la.sum() / max(fa.sum(), 1e-9) - 1), color=float((np.abs(soft(A) - soft(B)).mean(2) * on).sum() / max(on.sum(), 1e-9) * 255),
@@ -498,6 +507,18 @@ def judge(folder, level, glow):
         lin = lambda x: float(((np.where(x[..., :3] <= .04045, x[..., :3] / 12.92, ((x[..., :3] + .055) / 1.055) ** 2.4) @ (.2126, .7152, .0722)) * x[..., 3]).sum())
         a, b = sum(lin(x) for x, _ in g), sum(lin(x) for _, x in g)
         out["glow"] = b / a - 1 if a > 1e-4 * len(g) else 0.0
+    if os.path.exists(os.path.join(folder, f"{level}_0_full_hair.png")):       # where the full model shows hair: how much of it looks otherwise now, and how far the whole is off
+        full = lost = 0
+        off = []
+        for v in range(len(VIEWS)):
+            f = read(f"{level}_{v}_full_hair.png")
+            f = f[..., 0] * f[..., 3]
+            if f.sum() > 4:
+                a, b = (x[..., :3] * x[..., 3:] + .22 * (1 - x[..., 3:]) for x in (read(f"{level}_{v}_{who}.png") for who in ("full", "light")))
+                full, lost = full + f.sum(), lost + (f * (np.abs(soft(a) - soft(b)).max(2) * 255 > PATCH)).sum()
+                off.append(np.abs(((a - b) * f[..., None]).sum((0, 1)) / f.sum()).max() * 255)
+        if off:
+            out.update(hair=float(-lost / full), hair_color=float(np.mean(off)))
     return out
 
 
@@ -578,10 +599,10 @@ def blender(script, jobs, tmp, *how):
         print("\n".join(said), flush=True)
 
 
-def make(files, at, to, tmp, more):
+def make(files, at, to, tmp, more, deep=(), extra={}):
     """Writes the lighter versions of one lot of models. Returns those that could not be made."""
     from zfight import fix as part                                     # here, because Blender's own Python can't load it
-    blender("lod_make.py", [dict(full=f, out=at[f], share=SHARE, least=LEAST, more=more, far=kind_of(f) in CROWDS, upright=kind_of(f) in UPRIGHT) for f in files], tmp, "--shape")
+    blender("lod_make.py", [dict(full=f, out=at[f], share=SHARE, least=(LEAST[0], ROCK) if kind_of(f) == "deposit" else LEAST, more=extra.get(f, (more, more)), rock=kind_of(f) == "deposit", deep=f in deep, far=kind_of(f) in CROWDS, upright=kind_of(f) in UPRIGHT) for f in files], tmp, "--shape")
     for f in files:
         if os.path.exists(at[f] + ".json"):
             for k in levels(kind_of(f)):
@@ -631,8 +652,8 @@ def work_there(files, to, more, *how):
     return bad
 
 
-def work(files, to, compare_only, n, more=1):
-    """All models, from start to finish: made in short lots, n at once, then drawn in one run. Those that fail are made again with more triangles each time, up to MORE times as many."""
+def work(files, to, compare_only, n, more=1, deep=(), extra={}):
+    """All models, from start to finish: made in short lots, n at once, then drawn in one run. Those that fail are made again, each time with more triangles in the version that fails, up to MORE times as many. deep: models that had holes; for these, what shows only far inside stays too."""
     bad = {}
     with tempfile.TemporaryDirectory(prefix="lod_", delete="--keep" not in sys.argv) as tmp:
         at = {f: os.path.join(tmp, str(i)) for i, f in enumerate(files)}
@@ -640,7 +661,7 @@ def work(files, to, compare_only, n, more=1):
             lots = max(1, math.ceil(len(files) / 12))
             with ThreadPoolExecutor(n) as ex:
                 done = 0
-                for i, b in enumerate(ex.map(lambda i: make(files[i::lots], at, to, tmp, more), range(lots))):
+                for i, b in enumerate(ex.map(lambda i: make(files[i::lots], at, to, tmp, more, deep, extra), range(lots))):
                     bad.update(b)
                     done += len(files[i::lots])
                     print(f"MADE {done} of {len(files)} models", flush=True)
@@ -658,14 +679,15 @@ def work(files, to, compare_only, n, more=1):
                 # the lighter version goes through the full model's clips, as it would in the game
                 still(f, os.path.join(at[f], "full_moved.glb"), True)
                 pose(f, beside(f, 1, to), os.path.join(at[f], "light1_moved.glb"))
-            jobs.append(dict(folder=at[f], levels=lv, size=size, middle=middle, across=across, light=light, views=list(VIEWS.values()), mend=True, pixels={k: SCREEN[k] * HEIGHT for k in lv}, moved=clips))
+            jobs.append(dict(folder=at[f], levels=lv, size=size, middle=middle, across=across, light=light, views=list(VIEWS.values()), mend=True, pixels={k: SCREEN[k] * HEIGHT for k in lv}, moved=clips,
+                             hair=[m["name"] for m in load(f)[0].get("materials", []) if m.get("alphaMode") == "MASK" and load(f)[0].get("skins")]))
         if jobs:
             blender("lod_compare.py", jobs, tmp)
         for f in ready:
             by = os.path.join(at[f], "by.json")
             for k, x in json.load(open(by)).items() if os.path.exists(by) else ():
                 brighten(beside(f, int(k), to), x)
-        again = []
+        again, inside, extra = [], set(deep), dict(extra)
         for f, job in zip(ready, jobs):
             lv, result, notes, wrong = job["levels"], {}, {}, []
             open_ = {k: read_note(beside(f, k, to), "holes") for k in lv if k in MOST}
@@ -679,20 +701,23 @@ def work(files, to, compare_only, n, more=1):
                 except FileNotFoundError as e:
                     wrong.append(f"LOD{k} could not be drawn: {e}")
                     continue
-                over = [f"{n} {r[n]:+.2f}" if n not in ("outline", "color") else f"{n} {r[n]:.2f}" for n, most in LIMIT[k].items() if n in r and abs(r[n]) > most]
+                over = [f"{n} {r[n]:+.2f}" if n not in ("outline", "color", "hair_color") else f"{n} {r[n]:.2f}" for n, most in LIMIT[k].items() if n in r and abs(r[n]) > most]
                 if k in open_:
                     r["holes"] = open_[k]
                     over += [f"holes of {open_[k]:.0f} square pixels"] if open_[k] > MOST[k] else []
                 wrong += [f"LOD{k} {x}" for x in over]
                 result[k] = dict(r, **costs[k], bytes=os.path.getsize(beside(f, k, to)))
                 notes[k] = (f"LOD{k} at {SCREEN[k]:.0%} of the screen: outline {r['outline']:.2f} px off, drawn area {r['area']:+.1%}, color {r['color']:.1f} of 255 off, brightness {r['bright']:+.1%}"
-                            + (f", lights {r['glow']:+.0%}" if "glow" in r else "") + ("   FAILS: " + ", ".join(over) if over else ""))
+                            + (f", lights {r['glow']:+.0%}" if "glow" in r else "") + (f", hair {r['hair']:+.0%} and its color {r['hair_color']:.1f} off" if "hair" in r else "") + ("   FAILS: " + ", ".join(over) if over else ""))
             if notes:
                 folder = os.path.join(to, "pictures") if to else os.path.join(OUT, "pictures")
                 os.makedirs(folder, exist_ok=True)
                 sheet(at[f], rel(f), list(notes), notes, os.path.join(folder, rel(f)[:-4].replace("../", "").replace("/", "__") + ".jpg"), counts)
-            if wrong and more < MORE and not compare_only and any(x.startswith(("LOD1", "LOD2")) for x in wrong):
+            if wrong and more < MORE and not compare_only and any(x.startswith(("LOD1", "LOD2")) and not re.match(r"LOD\d (bright|glow|hair_color) ", x) for x in wrong):        # more triangles don't mend a light or a color
                 again.append(f)
+                inside |= {f} if any("holes" in x for x in wrong) else set()
+                extra[f] = [x * 1.6 if any(w.startswith(f"LOD{k} ") for w in wrong) else x for k, x in enumerate(extra.get(f, (more, more)), 1)]
+                print("AGAIN", rel(f), "; ".join(wrong), flush=True)
                 continue
             if wrong:
                 bad[f] = wrong
@@ -700,7 +725,7 @@ def work(files, to, compare_only, n, more=1):
             print(("FAIL " if wrong else "OK   ") + f"{1 + ready.index(f)} of {len(ready)}", rel(f), "triangles", " > ".join(f"{counts[k]:,}" for k in [0, *lv]),
                   "| draw calls", " > ".join(str(costs[k]["draws"]) for k in [0, *lv]), "| textures MB", " > ".join(f"{costs[k]['textures'] / 1e6:.2f}" for k in [0, *lv]), "| file MB", " > ".join(f"{os.path.getsize(p) / 1e6:.2f}" for p in [f] + [beside(f, k, to) for k in lv]),
                   "| outline", " ".join(f"{result[k]['outline']:.2f}" for k in result), "| color", " ".join(f"{result[k]['color']:.1f}" for k in result), "| " + "; ".join(wrong) if wrong else "", flush=True)
-    return {**bad, **work(again, to, compare_only, n, more * 1.6)} if again else bad
+    return {**bad, **work(again, to, compare_only, n, more * 1.6, inside, extra)} if again else bad
 
 
 EYES = {"three quarters": (30, 20), "side": (90, 5), "behind and above": (150, 30)}
@@ -808,7 +833,7 @@ def main():
         os.makedirs(to, exist_ok=True)
     files.sort(key=os.path.getsize, reverse=True)
     import farm
-    away = not farm.there() and "--here" not in a and ("--farm" in a or len(files) > 2) and not any(rel(f).startswith("..") for f in files)      # one laptop is no match for twenty computers
+    away = not farm.there() and "--here" not in a and ({"--farm", "--there"} & set(a) or len(files) > 2) and not any(rel(f).startswith("..") for f in files)      # one laptop is no match for twenty computers
     if "--holes" in a and not away:
         bad = {f: found for f in files for found in [look_for_holes(f, to)] if any(n > MOST[k] for k, n in found.items())}
         print(f"LOOKED FOR HOLES in the versions of {len(files)} models, {len(bad)} have some")

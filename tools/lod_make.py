@@ -31,6 +31,7 @@ from check_set import load, values  # noqa: E402
 from lod import EMPTY, HEIGHT, HIDDEN, RECOLOR, SCREEN, SWITCH, matrix  # noqa: E402
 
 rng = np.random.default_rng(1)
+SHEEN = .09                                                            # how much of a fuzz color (KHR_materials_sheen) an eye sees on average over a round body
 COUNT, STEP = {}, [""]                                                 # with LOD_COUNT set: how often each step asks what a ray meets or what lies nearest
 
 
@@ -333,6 +334,9 @@ class Full:
             if "baseColorTexture" in p:
                 x = tex(p["baseColorTexture"])
                 c = c * np.c_[linear(x[:, :3]), x[:, 3]]
+            fuzz = m.get("extensions", {}).get("KHR_materials_sheen", {}).get("sheenColorFactor")
+            if fuzz:                                                   # one material has to do for cloth, skin and metal: what the fuzz adds from all sides together goes into the color
+                c[:, :3] = c[:, :3] * (1 - SHEEN * max(fuzz)) + SHEEN * np.array(fuzz)
             out["rgb"][s] = c[:, :3]
             mode = m.get("alphaMode", "OPAQUE")
             out["a"][s] = 1 if mode == "OPAQUE" else c[:, 3] if mode == "BLEND" else c[:, 3] >= m.get("alphaCutoff", .5)
@@ -471,14 +475,25 @@ def groups(m, px, least, most):
     return tris, {c: [m.names[c]] for c in kept if c != -1}
 
 
-def seen(pos, face, two, trees, n_most=6, px=None, aim=None, any_=False):
+def seen(pos, face, two, trees, n_most=6, px=None, aim=None, any_=False, sides=None):
     """How much of each triangle can be seen from outside, 0 to 1: a ray from points on it in all directions, until one gets away. The way out of the
     last point is tried first, as its neighbor often has the same. With `any_`, one visible point is enough to know. A large triangle that seems hidden is looked at closely:
-    a wall behind panels may show in a narrow gap between them, and would leave a hole there."""
+    a wall behind panels may show in a narrow gap between them, and would leave a hole there. `sides`: for each tree, which of its triangles
+    have two sides. The back of a surface with one side isn't drawn, so it hides nothing."""
     a = area_of(pos)
     out = np.zeros(len(pos))
     eps, last, sky = aim, 0, [Vector(w) for w in AROUND.tolist()]
-    clear = lambda q, w: all(tree.ray_cast(q, w)[0] is None for tree in trees)
+
+    def free(tree, way, q, w):
+        for _ in range(12):
+            at, faces, k, _ = tree.ray_cast(q, w)
+            if at is None:
+                return True
+            if way is None or way[k] or faces.dot(w) > -1e-3:
+                return False
+            q = at + w * eps
+        return False
+    clear = lambda q, w: all(free(tree, way, q, w) for tree, way in zip(trees, sides or [None] * len(trees)))
     for i in range(len(pos)):
         k = min(n_most, 1 + int(a[i] / (px * px) / 4))
         u = rng.random((k, 2))
@@ -514,6 +529,25 @@ def seen(pos, face, two, trees, n_most=6, px=None, aim=None, any_=False):
                 hit = sum(any(clear(q, sky[w]) for w in ways) for q in map(Vector, (scatter(pos[i:i + 1], many)[0] + n * eps).tolist()))
                 out[i] = max(out[i], hit / many)
     return out
+
+
+def drawn_deep(pos, two, ask, middle, size, px):
+    """Which of the triangles `ask` show in a picture from one of the sides from which lod_holes.py looks: far inside a pipe, for example, where hardly any ray of seen() gets out."""
+    from lod_holes import SIDES, depth
+    n = int(size / px / .9 * 2)
+    i = np.arange(SIDES) + .5
+    up, a = 1 - 2 * i / SIDES, i * math.pi * (1 + 5 ** .5)
+    face, found = np.cross(pos[ask, 1] - pos[ask, 0], pos[ask, 2] - pos[ask, 0]), np.zeros(len(ask), bool)
+    mix = np.array([(x, y, 6 - x - y) for x in range(7) for y in range(7 - x)]) / 6 * .97 + .01
+    dots = np.einsum("sk,ikd->isd", mix, pos[ask]) - middle
+    for w in np.stack([np.sqrt(1 - up ** 2) * np.cos(a), up, np.sqrt(1 - up ** 2) * np.sin(a)], 1):
+        Z = depth(pos, two, w, middle, size, n)[0]
+        x = np.cross((0, 1, 0) if abs(w[1]) < .9 else (1, 0, 0), w)
+        x = x / np.linalg.norm(x)
+        u, v, z = (dots @ x / size * n * .9 + n / 2 - .5, dots @ np.cross(w, x) / size * n * .9 + n / 2 - .5, dots @ w / size * n * .9)
+        u, v = (np.clip(np.round(q), 0, n - 1).astype(int) for q in (u, v))
+        found |= ((z > Z[v, u] - 2).any(1)) & ((face @ w > 0) | two[ask])
+    return found
 
 
 def openness(pos, face, tree, step, px):
@@ -1038,7 +1072,10 @@ def assemble(m, ps, chosen, px):
             tree = bvh(T[s[C[s] < 0]])
             face = unit(np.cross(T[s][:, 1] - T[s][:, 0], T[s][:, 2] - T[s][:, 0]))
             if tree:
-                keep[s] = seen(T[s], face, np.full(len(s), two), [tree], 14, px * .35, m.size * 2e-6, True) > 0
+                keep[s] = seen(T[s], face, np.full(len(s), two), [tree], 14, px * .35, m.size * 2e-6, True, [[two] * int((C[s] < 0).sum())]) > 0
+        if m.deep and (~keep).any():
+            gone = np.nonzero(~keep)[0]
+            keep[gone[drawn_deep(T, np.full(len(T), two), gone, (T.min((0, 1)) + T.max((0, 1))) / 2, m.size, px)]] = True
     return T[keep], G[keep], C[keep], E[keep]
 
 
@@ -1125,6 +1162,29 @@ def plug(m, s, T, G, C, E, px):
         T = np.concatenate([T, np.array([x[0] for x in more])])
         G, C, E = np.r_[G, [x[1] for x in more]], np.r_[C, [-1] * len(more)], np.r_[E, [x[2] for x in more]]
     return T, G, C, E
+
+
+def mend(m, s, T, G, C, E, level, stands, patches=None):
+    """Looks at the finished shape as lod_holes.py does and from some more sides. Where it has a hole, the triangles of the full model that show there come back,
+    or those of `patches` that lie nearest to them: a rock has thousands of tiny ones."""
+    from lod_holes import gaps
+    solid = np.nonzero(m.ok & ~m.alpha & ~np.isin(m.node, list(m.away)))[0]
+    full, here, back = (m.pos[solid], m.two[solid]), C < 0, set()
+    for sides in (16, 25):
+        for bad, who, _ in gaps(full, (T[here], np.full(here.sum(), m.two.any())), SCREEN[level] * HEIGHT, stands, sides):
+            back |= set(np.unique(who[bad]).tolist())
+    back = solid[sorted(back - {-1})]
+    if patches is not None and len(back):
+        tree = bvh(patches)
+        new = patches[np.unique([tree.find_nearest(p)[2] for p in m.pos[back].mean(1).tolist()])]
+        n = len(new)
+        return np.concatenate([T, new]), np.r_[G, np.full(n, G[0])], np.r_[C, np.full(n, -1)], np.r_[E, np.full(n, E[0])], n
+    group = np.full(len(m.pos), min(s["tris"]))
+    for g, t in s["tris"].items():
+        group[t] = g
+    s["vis"][back] = np.maximum(s["vis"][back], .1)                    # so that the bake finds them
+    n = len(back)
+    return np.concatenate([T, m.pos[back]]), np.r_[G, group[back]], np.r_[C, np.full(n, -1)], np.r_[E, np.zeros(n)], n
 
 
 def borders(m, s, T, G, C, E, px, fine):
@@ -1432,6 +1492,34 @@ def fill(a, have):
     return out
 
 
+def under_hair(m, T, C, which, P, n, tri, at, flip, px):
+    """Skin takes the look of the hair that lies over it. So it doesn't shine through where strands are gone, and short hair stays when its own surface sinks into a coarser head."""
+    hair = np.nonzero(np.array([x.get("alphaMode") == "MASK" for x in m.mats])[m.mat])[0]
+    if not len(hair):
+        return
+    tree, reach = bvh(m.pos[hair]), float(np.clip(2.5 * px, .006 * m.size, .03 * m.size))
+    middle = T.mean(1)
+    close = nearest(tree, middle) < reach + np.linalg.norm(T - middle[:, None], axis=2).max(1)
+    k = np.nonzero(close[which] & (C[which] < 0))[0]
+    below = .003 * m.size
+    o, d, left = P[k] + n[k] * reach, -n[k], np.full(len(k), reach + below)
+    for _ in range(8):                                                 # through the gaps between strands to those behind
+        if not len(k):
+            break
+        hit = [tree.ray_cast(Vector(a), Vector(b), c) for a, b, c in zip(o.tolist(), d.tolist(), left.tolist())]
+        met = np.array([h[2] is not None for h in hit], bool)
+        k, o, d, left, hit = k[met], o[met], d[met], left[met], [h for h in hit if h[2] is not None]
+        if not len(k):
+            break
+        t, q, far = hair[[h[2] for h in hit]], np.array([h[0] for h in hit], float), np.array([h[3] for h in hit])
+        solid = m.look(t, barycentric(m.pos[t], q), px * .3, np.zeros(len(t), bool))["a"] > .5
+        i = k[solid]
+        tri[i], at[i], flip[i] = t[solid], q[solid], (m.face[t[solid]] * n[i]).sum(1) < 0
+        o, left = q + d * 1e-5, left - far - 1e-5
+        on = ~solid & (left > 0)
+        k, o, d, left = k[on], o[on], d[on], left[on]
+
+
 def paint(m, s, T, N, Tn, sign, UV, G, C, E, R, over, px, steepest=None):
     """Bakes the full model onto the lighter one. Each low triangle only sees the part of the model it stands for."""
     texel, which, place = spread(UV, R, over)
@@ -1445,6 +1533,8 @@ def paint(m, s, T, N, Tn, sign, UV, G, C, E, R, over, px, steepest=None):
             continue
         reach = np.clip(2.5 * E[which[k]] + .7 * px, 0, m.size * .08)
         tri[k], at[k], flip[k] = find(m, bvh(m.pos[ids]), ids, P[k], n[k], reach, px, s.get("lost", {}).get((int(g), int(c))))
+    if m.skin:
+        under_hair(m, T, C, which, P, n, tri, at, flip, px)
     look = m.look(tri, barycentric(m.pos[tri], at), px * .6, flip)
     # a low triangle whose full surface is mostly paint that the game may recolor takes that paint's material, factor and all
     special = [-1] + [k for k, x in enumerate(m.mats) if RECOLOR.match(x.get("name", ""))]
@@ -1485,7 +1575,13 @@ def paint(m, s, T, N, Tn, sign, UV, G, C, E, R, over, px, steepest=None):
     if look["glow"].max() > 0:
         maps["glow"] = grid(mean(glow))
     if (C >= 0).any():
-        maps["alpha"] = grid((np.bincount(texel, solid, R * R) / np.maximum(count, 1))[:, None])
+        cover = np.bincount(texel, solid, R * R) / np.maximum(count, 1)
+        for c in np.unique(C[C >= 0]):                                 # a texel holds the mean of many strands, and the cut at one half would thin the hair out: so as many texels stay as were covered
+            if m.mats[c].get("alphaMode") == "MASK":
+                here = np.unique(texel[C[which] == c])
+                cut = float(np.quantile(cover[here], 1 - min(1, cover[here].mean()))) if len(here) else .5
+                cover[here] = np.clip(cover[here] * .5 / max(cut, .02), 0, 1)
+        maps["alpha"] = grid(cover[:, None])
     return maps, slot, special, top, look["has_ao"], float(have.mean())
 
 
@@ -1598,6 +1694,32 @@ def wrap(m, tri, n=44):
     return V, np.concatenate([Q[:, [0, 1, 2]], Q[:, [0, 2, 3]]]), near
 
 
+def crust(m, tri, face, n):
+    """The outside of a layered rock as one sheet: wrapped, moved close to the real surface, and without what the wrapping closed or what it drew on the inside. Points, triangles,
+    and every triangle of the wrapping that faces the way the rock does there."""
+    V, F, near = wrap(m, tri, n)
+    V = V + (near - V) * .8
+    t = V[F]
+    way = unit(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]))
+    step = np.ptp(tri.reshape(-1, 3), axis=0).max() / n
+    hit = [bvh_.find_nearest(p) for bvh_ in (bvh(tri),) for p in t.mean(1).tolist()]
+    out = (face[[h[2] for h in hit]] * way).sum(1) > 0
+    keep, size = out & (np.array([h[3] for h in hit]) < 1.5 * step), area_of(t)
+    for _ in range(3):                                                 # a ragged edge becomes smooth
+        part, all_ = (np.bincount(F.ravel(), np.repeat(size * k, 3), len(V)) for k in (keep, 1))
+        keep = (part / np.maximum(all_, 1e-30))[F].mean(1) > .45
+    gone = np.nonzero(~keep)[0]                                        # and a hole stays only when it is as large as the underside
+    if len(gone):
+        lab = pieces(F[gone], len(V))
+        keep[gone[(np.bincount(lab, size[gone]) < .03 * size.sum())[lab]]] = True
+    F = F[keep]
+    lab = pieces(F, len(V))
+    area = np.bincount(lab, area_of(V[F]))
+    F = F[area[lab] > .01 * area.sum()]                                # crumbs
+    used, F = np.unique(F, return_inverse=True)
+    return V[used], F.reshape(-1, 3), t[out]
+
+
 def thicker(T, by, step):
     """A soup of triangles with every point moved outward."""
     if not by:
@@ -1653,7 +1775,7 @@ class Silhouettes:
         return float(.7 * cover + np.mean([(self.mask(P, v) ^ r).sum() / r.sum() for v, r in zip(self.views, self.real)]))
 
 
-def far_shape(m, s, upright, cutter, say, most=150):
+def far_shape(m, s, upright, cutter, say, most=150, rock=False):
     """The version for the farthest view: one closed shape of 60 to 150 triangles, or a flat picture of what is flat. Takes whichever keeps the outline best;
     a few separate pieces have to be clearly better than one skin. `most`: as many triangles as it may have."""
     if m.skin:
@@ -1671,9 +1793,10 @@ def far_shape(m, s, upright, cutter, say, most=150):
     vis[ids] = seen(tri, m.face[ids], m.two[ids], [bvh(tri)], 3, px / 4, m.size * 2e-6)
     tri = m.pos[vis > 0]
     like, found = Silhouettes(tri, upright), []
-    for n in (44, 30, 20):                                             # a coarser skin closes more holes, and each hole costs triangles
-        V, F, near = wrap(m, tri, n)
-        for by in (.4, .75, 1):
+    for n in (44, 30, 20, 14, 10) if rock else (44, 30, 20):                                             # a coarser skin closes more holes, and each hole costs triangles
+        V, F, near = (*crust(m, tri, m.face[vis > 0], n)[:2], None) if rock else wrap(m, tri, n)
+        near = V if rock else near
+        for by in (1,) if rock else (.4, .75, 1):
             cutter.set(V + (near - V) * by, F)
             for part in (.6, .8, 1):
                 goal = part * most
@@ -1791,6 +1914,7 @@ def make(job):
     m = Full(job["full"])
     say = lambda *a: print("LOD", os.path.basename(job["full"]), *a, flush=True)
     m.px1 = m.size / (SCREEN[1] * HEIGHT)
+    m.deep = bool(job.get("deep"))
     cutter = Cutter()
     say(f"{m.drawn} triangles, {m.size:.3g} m")
     info = dict(size=m.size, drawn=m.drawn)
@@ -1800,7 +1924,8 @@ def make(job):
         tris, movers = groups(m, px, (3, 8) if level == 1 else (5, 14), 60 if level == 1 else 8)
         key = tuple(sorted((int(g), int(t.sum())) for g, t in tris.items()))
         solid, before = m.ok & ~m.alpha, made.get(key)
-        if level == 2 and not m.skin and solid.any():                  # more holes are small now, so pieces with such holes are made anew
+        rock = level == 2 and job.get("rock")                          # layers of stone fall apart when they are made of fewer triangles, so the whole becomes one sheet
+        if level == 2 and not m.skin and solid.any() and not rock:                  # more holes are small now, so pieces with such holes are made anew
             near = small_holes(*weld(m.pos[solid], max(1e-7, m.size * 2e-6)), 18 * px)
             key = (level, *key) if len(near) > 20 else key
         if key not in made:
@@ -1816,11 +1941,17 @@ def make(job):
                 for g, t in tris.items():
                     s = np.nonzero(t)[0]
                     alone = bvh(m.pos[t & ~m.alpha]) if len(tris) > 1 and (t & ~m.alpha).any() else None
-                    v = seen(m.pos[s], m.face[s], m.two[s], [whole] if whole else [], 6, px, m.size * 2e-6)
+                    v = seen(m.pos[s], m.face[s], m.two[s], [whole] if whole else [], 6, px, m.size * 2e-6, sides=[m.two[everything].tolist()])
                     if alone and not m.skin:                               # uncovered only when something in front moves away
                         hid = np.nonzero(v == 0)[0]
-                        v[hid] = .12 * seen(m.pos[s[hid]], m.face[s[hid]], m.two[s[hid]], [alone], 3, px, m.size * 2e-6)
+                        v[hid] = .12 * seen(m.pos[s[hid]], m.face[s[hid]], m.two[s[hid]], [alone], 3, px, m.size * 2e-6, sides=[m.two[t & ~m.alpha].tolist()])
                     vis[s] = v
+                if job.get("deep"):
+                    solid_, hid = np.nonzero(everything)[0], vis[everything] == 0
+                    P = m.pos[solid_]
+                    shows = drawn_deep(P, m.two[solid_], np.nonzero(hid)[0], (P.min((0, 1)) + P.max((0, 1))) / 2, m.size, m.px1)
+                    vis[solid_[np.nonzero(hid)[0][shows]]] = .3
+                    say(f"level {level}: {shows.sum()} more triangles show deep inside")
                 if m.skin:                                                 # skin just under a hem has to stay: the hem moves
                     hid = np.nonzero((vis == 0) & m.ok)[0]
                     show = bvh(m.pos[vis > 0])
@@ -1859,11 +1990,11 @@ def make(job):
             say(f"level {level}: {shut} window holes closed, {len(ps)} loose pieces, {sum(len(p.ways) for p in ps)} stand-ins")
         s = made[key]
         ps = s["ps"]
-        goal = min(m.drawn * min((.6, .3)[level - 1] * job["more"], .9), max(job["share"][level - 1] * m.drawn, job["least"][level - 1]) * job["more"])
+        goal = min(m.drawn * min((.6, .3)[level - 1] * job["more"][level - 1], .9), max(job["share"][level - 1] * m.drawn, job["least"][level - 1]) * job["more"][level - 1])
         budget = goal
         for p in ps:
             p.first = p.gone, p.stands
-        for turn in range(4):
+        for turn in range(0 if rock else 4):
             step("leaving out")
             chosen, used = choose(m, ps, budget, px)
             for p in ps:
@@ -1884,8 +2015,24 @@ def make(job):
             if goal * .93 < cost < goal * 1.05 or cost < goal and used < budget * .9 or turn == 3:
                 break
             budget *= min(1.8, goal / max(cost, 1))
+        if rock:
+            step("putting together")
+            shows, n = solid & (s["vis"] > 0), 72
+            v, f, patches = crust(m, m.pos[shows], m.face[shows], n)
+            cutter.set(v, f)
+            v, f = cutter.cut(min(1, goal / len(f)))
+            T, s["lost"], plugs = v[f], {}, 0
+            main = max(s["tris"], key=lambda g: s["tris"][g].sum())
+            s["tris"] = {main: solid}
+            G, C, E = np.full(len(T), main), np.full(len(T), -1), np.full(len(T), .5 * m.size / n)
         for p in ps:
             p.gone, p.stands = p.first
+        mended = 0
+        if not m.skin:
+            step("mending")
+            for lot in (patches, None) if rock else (None,):
+                T, G, C, E, more = mend(m, s, T, G, C, E, level, bool(job.get("rock")), lot)
+                mended += more
         step(f"baking LOD{level}")
         V, N, Tn, sign, UV, good, R = unfold(T, G, C, bool(m.skin), px, *((128, 1024) if level == 1 else (64, 512)))
         G, C, E = G[good], C[good], E[good]
@@ -1903,10 +2050,10 @@ def make(job):
                     V[k], N[k] = apply(back, V[k].reshape(-1, 3)).reshape(-1, 3, 3), unit(N[k] @ w[:3, :3])
         np.savez(job["out"] + f"_{level}.npz", **out)
         info[str(level)] = dict(triangles=len(V), texture=R, filled=round(filled, 2), moving=sorted(m.names[int(g)] for g in np.unique(G) if g >= 0), goal=int(goal))
-        say(f"LOD{level}: {len(V)} triangles of {int(goal)}, {plugs} close small holes, {R} px, map {filled:.0%} full")
+        say(f"LOD{level}: {len(V)} triangles of {int(goal)}, {plugs} close small holes, {mended} came back where a hole was, {R} px, map {filled:.0%} full")
     if job["far"]:
         step("LOD3 shapes")
-        found, across, vis, mask, px = far_shape(m, made.get(key), job["upright"], cutter, say, min(150, int(.8 * info["2"]["triangles"])) if "2" in info else 150)
+        found, across, vis, mask, px = far_shape(m, made.get(key), job["upright"], cutter, say, min(200 if job.get("rock") else 150, int(.8 * info["2"]["triangles"])) if "2" in info else 150, job.get("rock"))
         if found:
             off, name, T, E = found
             G = C = np.full(len(T), -1)

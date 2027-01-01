@@ -123,6 +123,22 @@ for job in ARGS:
             if job["moved"] and not glow:
                 for who in ("full", "light"):
                     shoot("full_moved" if who == "full" else "light1_moved", f"1_{len(job['views'])}_{who}", job["views"][0], job["pixels"]["1"])
+        if job.get("hair"):              # last, because it spoils the materials: hair white, all else black
+            sky.inputs[1].default_value = sc.view_settings.exposure = 0
+            for s in suns:
+                s.hide_render = True
+            for m in bpy.data.materials:
+                for n in m.node_tree.nodes if m.use_nodes else ():
+                    if n.type == "BSDF_PRINCIPLED":
+                        for x in ("Base Color", "Emission Color", "Emission Strength"):
+                            for link in list(n.inputs[x].links):
+                                m.node_tree.links.remove(link)
+                        n.inputs["Base Color"].default_value = (0, 0, 0, 1)
+                        n.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+                        n.inputs["Emission Strength"].default_value = float(m.name.split(".")[0] in job["hair"])
+            for k in job["levels"]:
+                for v, view in enumerate(job["views"]) if k < 3 else ():
+                    shoot("full", f"{k}_{v}_full_hair", view, job["pixels"][str(k)])
     except Exception:
         import traceback
         print("LOD FAILED to compare", job["folder"])
