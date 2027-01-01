@@ -333,13 +333,22 @@ Per culture, made by you:
   - `<name>.glb`, the whole thing, light to draw. The engine shows it until the first section breaks.
   - `damage/<name>_sections.glb`, the same outside cut into nodes `Section_<nn>_<what>`: 15 to 40 on a starship, 5 to 10 on a shuttlecraft, 20 to
     60 on a station. Whole, it looks exactly like the first file, and swapping them can't be seen.
-  - `damage/<name>_sections.json`, for each section: `joins` (the sections it is attached to, with the place of each joint), `mass_kg`, `strength` (relative to
-    the others), `core` (true for the one that everything hangs on), and `stops` (nodes, clips and markers that no longer work without it).
+  - `damage/<name>_sections.json`, positions in the whole ship's axes as in its `.glb`:
+    - `version`
+    - `joins`, each listed once: `between` (two section names), `at`, `direction` (from the first to the second), `area_m2` (contact)
+    - `sections`, by name: `mass_kg`, `strength` (relative to the others), `core` (true for the one that everything hangs on), `rooms` (walkable rooms
+      inside it), `stops` (nodes, clips and markers that no longer work without it)
 - Cut where the thing was built: at frames, bulkheads, hinges and collars, never in an even grid. What can be lost first lies outside.
-- Each section is closed and has its own origin at its center of mass, its own `Collision_` shape, and an inside: decks, frames, pipes and torn edges, which
-  show only when a neighbor is gone. Never a hollow shell. Nothing of the inside shows while the ship is whole.
-- A section has a second state, `Section_<nn>_Hurt`, hidden at first: scorched, dented, holed, lights out. Smaller marks can go anywhere: the engine places
-  the shared scorch, dent and hole decals.
+- The bridge is always in the core, and the other walkable rooms too where the layout allows, so that nobody drifts away in a room.
+- Each section is closed, with its origin at its center of mass. Its inside is a node of its own, `Section_<nn>_Inside`: decks, frames, pipes and torn
+  edges, which the engine shows only when a neighbor is gone. Never a hollow shell.
+- Collision is convex. A ring or a hollow shape takes several pieces: `Collision_Section_<nn>_<a, b, c>`.
+- A second state, `Section_<nn>_Hurt`, hidden at first, is a mesh of its own with the same origin: scorched, dented, torn, with holes one can see through. Lights
+  are separate parts, so that they can go dark. Smaller marks can go anywhere: the engine places the shared scorch, dent and hole decals.
+- Engines, thrusters and markers hang under their section, with the same names as in the whole ship. A clip moves parts of one section only.
+- Both files share axes, scale, materials and textures, and the surfaces match at the swap. Hurt uses the same textures too.
+- Budget for one broken ship near the camera, until measured: 150 visible surfaces (each material on each mesh counts as one, so 3 or 4 materials a
+  section) and 500,000 triangles, insides and Hurt included.
 - **Rooms that players walk in** don't break apart. They get planned damage in set places: sparks, a cracked window, a fallen beam, a sealed breach.
 - **Station**: it is big enough to be hurt in one place and busy in another. However it is hurt, one berth still takes ships, because that is when
   help comes, so that berth belongs to the core.
