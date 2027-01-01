@@ -63,6 +63,14 @@
      "heard": "Whispered. Some have begun to use it as a greeting"
     }
    ]
+  },
+  "transporter": {
+   "use": "everyday",
+   "pads": "for_all",
+   "believes": "The order says: the soldier is moved. No order says what is moved. They step on in rows of six, and nobody has told them that there is a question.",
+   "travels": "As ordered, and so mostly by transporter.",
+   "with_guests": "They wait for the guest to step off, and look at the ground while it happens.",
+   "doubt": "Somebody asked whether the gap in the row should stay open for the one who left. It went through the whole barracks in one night."
   }
  },
  "hail": {

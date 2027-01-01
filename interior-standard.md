@@ -21,7 +21,7 @@ Every ship has all twelve. A small crew gets small rooms, not fewer.
 | `Room_Airlock` | Airlock, with spacesuits and tools |
 | `Room_Security` | Brig and weapons storage in one security room |
 | `Room_Science_Lab` | Science lab |
-| `Room_Transporter` | Transporter room, where guests are welcomed aboard, whether they beam in or come through the docking port |
+| `Room_Transporter` | Transporter room, where guests are welcomed aboard, whether they beam in or come through the docking port. A people that refuses the transporter has the room without pads |
 
 A second room of a kind adds a number: `Room_Airlock_02`. One crew quarters and one officer quarters stand for the rest of the
 cabins on a large ship. Extra rooms of a culture's own are welcome, with `other` as their kind.
@@ -117,7 +117,7 @@ Crew and players find their way with maps of the ship, drawn from its layout fil
 
 ## Space stations
 
-**Three ways in, on every station**: by transporter, by docking a starship, and by landing a shuttlecraft in the cargo bay. Each works for
+**Three ways in, on every station** (two where a people refuses the transporter): by transporter, by docking a starship, and by landing a shuttlecraft in the cargo bay. Each works for
 visitors of every culture.
 
 Every station has all eleven rooms:
@@ -163,6 +163,14 @@ from places that have no pad, within range, but never through raised shields.
 | Field | Holds |
 |---|---|
 | `ship` | the ship's folder |
+**Not everybody steps onto one.** Each people has its own answer to who it is that arrives (`transporter` in `catalog/entries/culture/`, and `universe-guide.md` section 28), and the room shows it:
+
+- `pads` is `for_all`: the platform is the middle of the room.
+- `for_guests`: it is there, cared for and hardly worn. Their own way in, from the docking port, is the one with the scuffed floor.
+- `none`: no platform and no console. The room keeps its name, place and doors, so that every ship is wired alike. What stands in the middle is how this people receives a guest, such as a fire. Nobody can be beamed aboard from here, though a ship of others can
+  still fetch somebody out.
+- Every ship that has pads also has a way to come and go without them, close by, and nobody has to ask twice for it.
+
 | `axes` | optional, for ships whose decks lie across the hull: `x`, `y` and `z` of the plan as unit vectors in the ship's Blender axes. Normally x is port, y is aft, z is up |
 | `decks` | `id` (`Deck_01` ...), `name`, `floor` (height of the floor) |
 | `gravity` | one entry for each part with its own down: `id`, `kind` (`made`, `spin`, `tether`, `thrust` or `none`), `strength` in g, `holds` (ids of its rooms and connectors), and `down` as a unit vector or, for a spin, `axis` (two points) and `floor_radius`. Without this field, the whole ship has made gravity of 1 g, down toward the decks |

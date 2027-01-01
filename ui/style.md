@@ -5,7 +5,7 @@ all screens. Text size, colors, ground and language under Settings change every 
 
 ## Through your own eyes
 
-**The player is somebody in this world and sees it with that person's eyes.** There is no camera behind the ship or the person, and no display over the view. Everything a player needs to know is in the world: it is seen, heard, felt, said by somebody, or shown on a thing that stands there.
+**The player is somebody in this world and sees it with that person's eyes.** There is no camera behind the ship or the person. What a player needs to know is in the world wherever the world can say it: it is seen, heard, felt, said by somebody, or shown on a thing that stands there.
 
 | What a player needs to know | Where it is |
 |---|---|
@@ -22,8 +22,23 @@ all screens. Text size, colors, ground and language under Settings change every 
 | The stars | The chart table, with everybody standing round it |
 | An order | Look at the person and say it |
 
-- **Only four things lie over the view,** and each goes as soon as it can: a line of a few words at something that can be used, subtitles, what the player can answer, and a friend's invitation to play. Subtitles and the line can be turned off.
+- **A small HUD, for what only a HUD does well,** and the world for everything else. It is earned, one thing at a time: it belongs there only if the world would say it later, less clearly or not at all. Then it is a few words or one line, without a plate, and it is gone as soon as it
+  has been understood. This is all of it:
+
+  | On the HUD | When | Why not in the world |
+  |---|---|---|
+  | What A does here: "Take the helm" | While one looks at something usable from near by | Nothing else says what can be used without labeling the whole ship |
+  | Subtitles | While somebody speaks | One has to be able to read along |
+  | What the player can answer | When it is their turn | Their own thoughts are nowhere else |
+  | A note was made: a small page and the line | For a moment, after a choice or deed that will matter later | It is meant for the player, and nobody aboard can know it |
+  | A ring for where the ship really goes, and a bracket round what was chosen, with an arrow at the edge when it is out of sight | At the helm, at the weapons, in a shuttlecraft and on a spacewalk | It has to lie exactly over what one sees through the window |
+  | A dot for where the shot goes | Only while a weapon is raised | Without it one doesn't know where the hand points |
+  | Which way, and what was promised last | For a moment, when the player asks for it | Lost isn't the same as exploring |
+  | A friend calls | Until it is answered | It comes from outside the world |
+
+  Each can be turned off by itself. **Not on it:** health, shields, air, shots, maps, lists, numbers, marks over people's heads, or what somebody has just said.
 - **Nothing rushes the player.** No clock, no countdown, no answer that vanishes: `story-guide.md`, "The world never freezes, and never hurries".
+- **A note was made:** when something will matter later, a small page and the line that the character writes stand at the lower left for a moment. One hears the pen and feels it in the controller.
 - **Nothing to manage.** No lists to sort, no amounts to move, no points to hand out. An order is something one says to a person: "Everything to the shields." They do the rest.
 - **The view belongs to the player.** No cut to a camera elsewhere, not for a landing, a battle or a beautiful ship either. Whoever wants to see the ship from outside looks out of a shuttlecraft, a station's window or a helmet.
 - **The body is there.** Looking down shows one's own body, clothes and hands, and the hands do what the player does: they close round the stick, lift the crate, take the other one's hand.
@@ -34,6 +49,12 @@ all screens. Text size, colors, ground and language under Settings change every 
 `instruments/` holds 18 pictures for consoles, tables, beds, wrists and hand scanners. `instruments.json` says for each part with an id what it stands for and how it moves.
 
 - **One glass answers one question,** at a glance and from the seat. "Where does the ship really go, and when must I brake?" What answers no question isn't on it: no decoration, no made-up readings.
+- **2D or 3D: whichever makes the situation easier to grasp.** `format` says it for each, and `because` says why.
+  - **3D** when height, depth or the far side is part of the question: who is around us, where they are weak, what a world looks like, how the stars lie. The thing stands behind the glass as in a small lit room, or above the chart table, where one walks round it. It is drawn with
+    the real models in their lighter versions, in the colors of the glass.
+  - **2D** when something is compared, aligned or read in passing: power, air, a heartbeat, two collars that must meet.
+  - **A 3D picture turns by itself** so that what matters faces the viewer, and back to the ship's own heading after that. Whoever sits there can turn it with the stick. Nobody has to turn it to find out what is wrong.
+  - Each keeps its flat picture as well, for far away and for glass that nobody is looking at.
 - **Shapes, not numbers.** A length with a mark where something changes, a ring that closes, two circles that must meet. Words only for names, at least 56 units high of 800, which is 17 mm on a console.
 - **The colors belong to the people who own the ship** (`look`), the drawing stays the same, so a player can read any helm.
 - **Calm by day, calm in a fight.** Amber is the one thing to look at. Nothing blinks.

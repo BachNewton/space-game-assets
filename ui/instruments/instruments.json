@@ -16,6 +16,8 @@
    "name": "Flight",
    "asks": "Where does the ship really go, and when must I brake?",
    "where": "helm, in the middle",
+   "format": "2D",
+   "because": "Only the direction against the bow counts, and that is flat",
    "size": [
     1680,
     800
@@ -43,6 +45,8 @@
    "name": "Around us",
    "asks": "Who is near, and whose weapons reach whom?",
    "where": "tactical, and a shuttlecraft's second glass",
+   "format": "3D",
+   "because": "Ships stand above and below us too. Flat, a near one overhead looks like a far one ahead",
    "size": [
     1680,
     800
@@ -66,6 +70,8 @@
    "name": "Course",
    "asks": "Where are we going?",
    "where": "helm, beside the throttle",
+   "format": "3D",
+   "because": "A path bends round worlds and out of their plane",
    "size": [
     1680,
     800
@@ -85,6 +91,8 @@
    "name": "Docking",
    "asks": "Are the two collars in line?",
    "where": "helm, beside the stick",
+   "format": "2D",
+   "because": "Two circles that must meet. Depth would hide how far off they are",
    "size": [
     1680,
     800
@@ -104,6 +112,8 @@
    "name": "Our ship",
    "asks": "Where are we hurt?",
    "where": "engineering, operations and the captain's seat",
+   "format": "3D",
+   "because": "One finds the place at once on the ship's own shape, and the far side by turning it",
    "size": [
     1680,
     800
@@ -123,6 +133,8 @@
    "name": "Shields",
    "asks": "Which side is open?",
    "where": "tactical",
+   "format": "3D",
+   "because": "There are six sides, and over and under are the ones that one forgets",
    "size": [
     1680,
     800
@@ -150,6 +162,8 @@
    "name": "Their ship",
    "asks": "Where are they weak?",
    "where": "tactical",
+   "format": "3D",
+   "because": "One aims at a part of their ship as it lies right now, and sees what is turned away",
    "size": [
     1680,
     800
@@ -165,6 +179,8 @@
    "name": "Jump drive",
    "asks": "Can we leave yet?",
    "where": "helm and engineering, while the drive charges",
+   "format": "2D",
+   "because": "One value that fills up",
    "size": [
     1680,
     800
@@ -180,6 +196,8 @@
    "name": "Drive",
    "asks": "Is the drive well?",
    "where": "engineering and the engine room",
+   "format": "2D",
+   "because": "A few values against their limits",
    "size": [
     1680,
     800
@@ -215,6 +233,8 @@
    "name": "Power",
    "asks": "Where does the power go?",
    "where": "engineering and operations",
+   "format": "2D",
+   "because": "Shares of a whole are compared best side by side",
    "size": [
     1680,
     800
@@ -242,6 +262,8 @@
    "name": "Signal",
    "asks": "Is somebody calling?",
    "where": "communications",
+   "format": "2D",
+   "because": "A voice is a line in time",
    "size": [
     1680,
     800
@@ -257,6 +279,8 @@
    "name": "Bearing",
    "asks": "Where does the call come from?",
    "where": "communications and sciences",
+   "format": "3D",
+   "because": "A call comes from somewhere on the whole sky, not from a compass",
    "size": [
     1680,
     800
@@ -272,6 +296,8 @@
    "name": "World",
    "asks": "Where could we go down?",
    "where": "sciences",
+   "format": "3D",
+   "because": "A globe to look round: the far side and the edge of night belong to the question",
    "size": [
     1680,
     800
@@ -295,6 +321,8 @@
    "name": "What the scan found",
    "asks": "Is there anything there?",
    "where": "sciences and the hand scanner",
+   "format": "2D",
+   "because": "It compares what was found with what is known",
    "size": [
     1680,
     800
@@ -310,6 +338,8 @@
    "name": "Aboard",
    "asks": "Is everybody where they should be?",
    "where": "operations, security and communications",
+   "format": "2D",
+   "because": "One deck at a time, like the wall maps. Stacked decks would hide each other",
    "size": [
     1680,
     800
@@ -325,6 +355,8 @@
    "name": "Patient",
    "asks": "Will they live?",
    "where": "over a bed in the medical bay",
+   "format": "2D",
+   "because": "A line in time and a level",
    "size": [
     1680,
     800
@@ -344,6 +376,8 @@
    "name": "Air",
    "asks": "How far can I go?",
    "where": "the wrist of a spacesuit",
+   "format": "2D",
+   "because": "One ring, read in passing on a wrist",
    "size": [
     1680,
     800
@@ -363,6 +397,8 @@
    "name": "Star chart",
    "asks": "What lies around us?",
    "where": "the chart table on the bridge, and the briefing table",
+   "format": "3D",
+   "because": "The stars lie at different heights, and flat a far one can look like a neighbor. The flat picture is for walls and paper",
    "size": [
     1600,
     1600

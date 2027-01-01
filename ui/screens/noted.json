@@ -1,0 +1,38 @@
+{
+ "id": "noted",
+ "name": "Something was noted",
+ "view": "first person",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "After a choice or deed that a later story asks about. A small page and the line that the character writes, for about three seconds, with the sound of the pen. It says what was done, and never what may come of it.",
+ "layers": [
+  "panels"
+ ],
+ "first_focus": null,
+ "buttons": [],
+ "elements": [
+  {
+   "name": "note",
+   "layer": "panels",
+   "anchor": "bottom left",
+   "offset": [
+    96,
+    -124
+   ],
+   "size": [
+    760,
+    56
+   ],
+   "about": "The line from the player's own notes",
+   "data": {
+    "note": {
+     "source": "dialogue.answer.note",
+     "sample": "Told Sarkis to stay off nights."
+    }
+   }
+  }
+ ],
+ "picture": "common-resolve/renders/12_bridge_wide.png"
+}

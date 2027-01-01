@@ -63,6 +63,14 @@
      "heard": "A harbor master says it when a captain asks why that berth is free"
     }
    ]
+  },
+  "transporter": {
+   "use": "seldom",
+   "pads": "for_guests",
+   "believes": "Perhaps it is still you. But you were nowhere in between, and nobody could have warned you or come for you.",
+   "travels": "By boat, always. An arrival is something that a harbor sees coming, and somebody stands on the quay.",
+   "with_guests": "The pads are kept in order for peoples who like them. Then the guest is walked to the quay all the same, and greeted there.",
+   "doubt": "The young in the large harbors use it to get to work, and don't tell their grandparents."
   }
  },
  "hail": {

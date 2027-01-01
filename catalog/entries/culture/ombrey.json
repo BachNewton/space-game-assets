@@ -63,6 +63,14 @@
      "heard": "Kindly, as a refusal"
     }
    ]
+  },
+  "transporter": {
+   "use": "everyday",
+   "pads": "for_all",
+   "believes": "Whoever arrives takes over all debts and all claims. That is written in every passage, and with it the question is closed.",
+   "travels": "By transporter to a business meeting, by ship to a wedding. Valuables go by ship, because a thing that was beamed is no longer sold as an original.",
+   "with_guests": "There is one line to sign. It says that you are you.",
+   "doubt": "The old families have noticed that the rule for a vase is stricter than the one for a daughter."
   }
  },
  "hail": {

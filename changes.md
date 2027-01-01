@@ -26,10 +26,13 @@ For engineers who already load these assets. The notes of release v3 come from t
   and Brinewell have weather now.
 - **New culture** `idrin`, the administrators of the Mandate: planned, no model yet.
 - **Co-op:** a player who joins a friend's world is the captain of a different ship, and may come aboard the friend's ship.
+- **Instruments have a `format`,** 2D or 3D, and the reason for it.
+- **`noted`, `note` and `noted_deeds`:** what a later story asks about. The player gets a quiet sign for it.
+- **Transporters:** each `culture` says in `transporter` whether it uses them and who the pads are for. With `pads: none` the room `Room_Transporter` has no `Pad_nn`.
 - **Names and languages.** Each `culture` has `language` (sound, own name, names that others use, words that stay untranslated), and each home world has `names`.
 - **`meanwhile`** in a dialogue says what goes on around a decision, for as long as the player thinks.
 - **The world never freezes, and nothing rushes the player.** The story's hours pass only through the new effect `pass_hours`. No timers. Scenes have lost `view` and `camera`: everything is seen through the player's eyes.
-- **First person only.** There is no camera behind the ship or the person, and no display over the view (`ui/style.md`, "Through your own eyes"). Flight, battle, docking, scans, maps, cargo and trade have no screens:
+- **First person only.** There is no camera behind the ship or the person, and the HUD is small (`ui/style.md`, "Through your own eyes"). Flight, battle, docking, scans, maps, cargo and trade have no screens:
   they happen in the world, on the glass of consoles, tables, wrists and beds (`ui/instruments/instruments.json`).
 - **Effects** (`effects/README.md`) and **menus, instruments, icons and fonts** (`ui/style.md`) are new. None has been tried in a game engine.
 - **Trade** (`trade/README.md`) is new: 39 goods, 14 kinds of money, 33 crate loads, a shop counter, a price board, and 58 containers. Each of 13 peoples builds its crates in four sizes that all stack on each other.

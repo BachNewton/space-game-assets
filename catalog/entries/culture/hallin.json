@@ -63,6 +63,14 @@
      "heard": "Only watch-keepers say it, and only to each other. Whoever else hears it has been trusted"
     }
    ]
+  },
+  "transporter": {
+   "use": "emergency",
+   "pads": "for_all",
+   "believes": "They don't know whether the one who arrives is the same. They know who was lying in the ice. First one fetches them, and then there is somebody who can ask.",
+   "travels": "By ship, with lights on, so that one is seen coming. Nobody beams home after a watch.",
+   "with_guests": "Whoever was fetched like that is told so, with the hour. Then somebody stays with them, as long as they want.",
+   "doubt": "A few of the rescued have said that they would rather have been asked. The watch keeps a list of those who don't want it, and has held to it once."
   }
  },
  "hail": {

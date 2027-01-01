@@ -62,6 +62,14 @@
      "heard": "When one of them is opened up for a repair"
     }
    ]
+  },
+  "transporter": {
+   "use": "everyday",
+   "pads": "for_all",
+   "believes": "After two hundred years not one part is the first one. Each was changed in the middle of work, and nobody held a funeral.",
+   "travels": "By transporter. It saves wear.",
+   "with_guests": "\"All there? Good.\" They check the machine before each passage, and never the passenger.",
+   "doubt": "The oldest of them has one rule: never to be sent while switched off. Somebody did that to her when she was still equipment."
   }
  },
  "hail": {

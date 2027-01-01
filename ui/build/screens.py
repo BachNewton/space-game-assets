@@ -320,7 +320,7 @@ for _n, (_id, *_r) in SETS.items():
 
 
 # ==================================================================== on foot
-@screen("first_person", "Through your eyes", "first person", CR + "12_bridge_wide.png", about="There is no display over the view. One line appears beside a thing that can be used, when the player looks at it from near by, and goes again.")
+@screen("first_person", "Through your eyes", "first person", CR + "12_bridge_wide.png", about="The HUD is almost empty. One line appears beside a thing that can be used, when the player looks at it from near by, and goes again.")
 def _(s):
     n = 46 * s.g
     w = s.key_width("a", n, "Take the helm", dict(a="key_f"), BODY)
@@ -398,6 +398,14 @@ def choices(s, rows, words, who, script=None, top=0, size=42):
 def _(s):
     s.fade(420, 640, .9)
     choices(s, (("say", "Tell them the truth.", None, None), ("consult", "Ask the two of them first.", None, None), ("science", "Ask for the second signature.", None, None)), "The Directorate wants them for it. What do I tell it?", "The captain", None, 420, 36)
+
+
+@screen("noted", "Something was noted", "first person", CR + "12_bridge_wide.png", about="After a choice or deed that a later story asks about. A small page and the line that the character writes, for about three seconds, with the sound of the pen. It says what was done, and never what may come of it.")
+def _(s):
+    n, text = 40 * s.g, "Told Sarkis to stay off nights."
+    with s.el("note", "bottom left", MX, H - MY - 70 * s.g, 760 * s.g, 56 * s.g, data=dict(note=("dialogue.answer.note", text)), about="The line from the player's own notes"):
+        s.icon("menu/log", MX, H - MY - 62 * s.g, n, hud=True)
+        s.t(MX + n + 18, H - MY - 62 * s.g + n * .72, text, BODY, hud=True)
 
 
 @screen("invitation", "An invitation", "first person", CR + "12_bridge_wide.png", about="A friend asks the player to come. It stands at the side while the world goes on, until it is answered. Joining takes a held button, so nobody joins by accident.")

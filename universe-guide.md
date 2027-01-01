@@ -490,6 +490,16 @@ report. Then look closely at the hands in Aim, Console, Sit and Talk, and at the
 
 Most people in this universe don't serve on a ship. Each species has three civilians in `civilians/`, all adults. Children and the full range of ages are in section 24.
 - `<species>_resident.glb`: someone who lives aboard the ship, or at the station if the crew profile allows no families
+**Three distances, for everything that flies** (starships, shuttlecraft, stations, civilian ships, derelicts). A player sees them only with their own eyes, and so from all three. Render each, at 1920 x 1080 with a view of 85 degrees, and look at it at full size:
+
+| | From where | It is right when |
+|---|---|---|
+| Far | 2 km and 20 km, through a bridge window, full model and lighter versions | One knows whose ship it is by its outline alone, and which way it points. Nothing shimmers, and windows and engines still read as light |
+| Near | 30 to 150 m: from the helm while docking, from a shuttlecraft going round it, from a station's window | The size is plain from hatches and windows. Plates, seams and paint hold up, and rooms with depth are behind the windows. There are no bare areas, and no detail that is only noise |
+| At the hull | 0.5 to 2 m: on a spacewalk, with a helmet lamp, in sunlight and in shade, at the airlock, a docking port, a window, a weapon, an engine and the middle of a large plain plate | Paint has a coat and wear, metal has a grain, and edges catch the light. Bolts, handrails, labels and hinges are real shapes, made for a gloved hand. No blurred texture, no corners in curves, nothing that stops in the air. One could find the way back along the handrails |
+
+A hull is too large for one texture that is sharp at arm's length. Lay the tiling sets of `tools/materials.py` over it as a second, fine layer, and give the places that people touch shapes of their own.
+
 - `<species>_townsperson.glb`: someone who lives and works in the capital
 - `<species>_elder.glb`
 
@@ -765,3 +775,26 @@ Stillmere and Vaultmere sound alike because one human crew named all three.
 - **A chart belongs to whoever drew it.** The same world has another name on the chart of a neighbor, and a few are missing there.
 - **Every people keeps its own script and its own voice.** `sound` says how it should be heard. Signs are never in the human alphabet alone, except on human ships.
 - **A new name** comes with who gave it, when and why, sounds like the language that it comes from, and is easy to say at first sight.
+
+## 28. Who arrives? The transporter
+
+**It takes a person apart in one place and puts them together in another. Whether the one who arrives is the one who left, nobody can prove.** Whoever steps off remembers everything, and says that it was nothing. They would say so in either case.
+
+So each people has found an answer, or refuses to give one. It follows from what they already believe a person is: what they remember, what they swore, what the record says, a body, a soul, a story, those who know them. The answers are in each people's
+entry, under `transporter`.
+
+| | Peoples |
+|---|---|
+| Use it every day, and see no question | Stelk, Tenders, the Joined, Ombrey (a clause settles it), Lorune |
+| Use it every day, and leave everybody the choice | Humans, Likewise |
+| Use it on orders, and have begun to wonder | Kesh |
+| Seldom, and after thinking it over | Oshene, Marowen, Pellin |
+| To save a life, and otherwise not | Hallin, Amarit |
+| Never, and keep pads only for guests | Selvane |
+| Never, and have none aboard. They find it revolting | Brannoc. The Idrin don't use it either, and don't say why |
+
+- **Nobody is shown to be right.** No story finds the soul, and none proves that there isn't one. The machine works perfectly, and that is exactly why the question stays.
+- **It is never a joke about the superstitious.** Whoever refuses has a reason as good as that of whoever steps on.
+- **It has consequences.** Without pads a rescue takes longer. Among the Brannoc, how one came aboard decides how one is received.
+- **How somebody travels is part of their character,** also against the custom of their own people.
+

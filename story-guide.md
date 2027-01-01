@@ -133,7 +133,7 @@ A novel decides what its people do. A game hands that to the player, and much th
 - **No marking of answers** as kind, hard or clever, and no icon for "important choice".
 - **Three ways of being agreeable are no choice.** Answers differ in what the player *does*: what they give away, ask, promise, refuse, or leave unsaid. If all lead to the same next line with nothing remembered, there is one answer.
 - **No punishment for honesty about not knowing.** "I don't know" and saying nothing are real answers.
-- **Don't promise reactions that aren't there.** A line such as "she will remember that" is a debt. Either the story pays it, or the line goes.
+- **Don't promise reactions that aren't there.** A sign that something was noted is a debt, and the story pays it ("When something was noted", below).
 - **The gun doesn't solve it.** Force can end a scene, and what it ends stays ended.
 
 **How to afford it.** Branches that split and stay split double the work each time. Instead, a story opens, lets the player do things in any order, and comes together again, while **facts**, **trust** and the diary of the player's **deeds** remember what
@@ -233,6 +233,17 @@ For both:
 - **Illness, faith, grief and other cultures are written from the inside.** Nobody is wise because they suffer, and no custom exists to seem strange.
 - **Lines are heard once,** often while the player is looking elsewhere: one thought to a sentence, and nothing vital that is said only once.
 - Numbers appear only where someone feels them.
+
+## When something was noted
+
+**The player is told that a choice or a deed will matter later, and never how.** So they can tell a fork in the story from a matter of taste, and may enjoy both.
+
+- **The sign is their own hand.** The character makes a note: one soft stroke of a pen, a short tremble in the controller, and the line stands in their notes. It says what they did, in plain words: "Told Sarkis to stay off nights." Never what may come of it.
+- **After the choice, never before.** Nothing in an answer shows that it is an important one.
+- **It is never a lie.** `python tools/catalog.py` marks an answer as `noted` only if another story really asks about it, and lists the deeds for which that is so (`noted_deeds`). If nothing asks anymore, the sign is gone as well.
+- **It is the same for all forks,** small or large, and doesn't say good or bad. Two roads that are both remembered both have it.
+- **Flavor stays flavor:** how somebody says hello, what they drink, what hangs in their quarters. People may react to it, warmly and at once. It has no sign.
+- **No tally.** The notes are a few lines by hand in the order in which things happened. They aren't counted, sorted or rated.
 
 ## How a story is made
 

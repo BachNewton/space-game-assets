@@ -20,7 +20,7 @@ import marks
 UI = os.path.join(HERE, "..")
 OUT = os.path.join(UI, "renders")
 CHAPTERS = [
-    ("Through your eyes", ["first_person", "dialogue", "invitation", "defeated"]),
+    ("Through your eyes", ["first_person", "dialogue", "noted", "invitation", "defeated"]),
     ("Menus", ["main_menu", "save_load", "settings", "settings_sound", "settings_picture", "settings_language", "settings_together", "controls_foot", "controls", "controls_tactical", "controls_menus", "loading", "credits"])]
 MORE = [("--text=150", "1920x1080_text150", "Text at 150%", ["settings", "dialogue"]), ("--lang=de", "1920x1080_de", "German", ["settings_together", "dialogue"]), ("--lang=fi", "1920x1080_fi", "Finnish", ["dialogue"]),
         ("--keys", "1920x1080_keyboard", "Keyboard", ["controls_foot", "controls"])]

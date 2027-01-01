@@ -74,6 +74,14 @@
      "heard": "When somebody asks why the ship turned back for one"
     }
    ]
+  },
+  "transporter": {
+   "use": "everyday",
+   "pads": "for_all",
+   "believes": "They argued about it for a century and never agreed. Most go by what stays: memory, character, those who know you. Some faiths hold that the soul finds its way, and some say that it isn't ours to try.",
+   "travels": "By transporter when it is practical, and by shuttlecraft when there is time to look out. A shuttlecraft is always ready for whoever prefers it.",
+   "with_guests": "Nobody has to give a reason for saying no. Asking for one counts as rude.",
+   "doubt": "Nearly every crew has somebody who takes the shuttlecraft each time, and somebody who stopped after one bad night."
   }
  },
  "hail": {

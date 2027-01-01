@@ -65,6 +65,28 @@ class Glass:
                 f'<rect width="{self.w}" height="{self.h}" fill="{self.c["back"]}"/>\n' + "\n".join(self.out) + "\n</svg>\n")
 
 
+FORMAT = {          # 3D where height, the far side or depth is part of the question; otherwise 2D. The reason goes into the JSON
+    "flight": ("2D", "Only the direction against the bow counts, and that is flat"),
+    "around": ("3D", "Ships stand above and below us too. Flat, a near one overhead looks like a far one ahead"),
+    "course": ("3D", "A path bends round worlds and out of their plane"),
+    "docking": ("2D", "Two circles that must meet. Depth would hide how far off they are"),
+    "ship": ("3D", "One finds the place at once on the ship's own shape, and the far side by turning it"),
+    "shields": ("3D", "There are six sides, and over and under are the ones that one forgets"),
+    "target": ("3D", "One aims at a part of their ship as it lies right now, and sees what is turned away"),
+    "jump": ("2D", "One value that fills up"),
+    "drive": ("2D", "A few values against their limits"),
+    "power": ("2D", "Shares of a whole are compared best side by side"),
+    "signal": ("2D", "A voice is a line in time"),
+    "bearing": ("3D", "A call comes from somewhere on the whole sky, not from a compass"),
+    "world": ("3D", "A globe to look round: the far side and the edge of night belong to the question"),
+    "find": ("2D", "It compares what was found with what is known"),
+    "doors": ("2D", "One deck at a time, like the wall maps. Stacked decks would hide each other"),
+    "heart": ("2D", "A line in time and a level"),
+    "air": ("2D", "One ring, read in passing on a wrist"),
+    "chart": ("3D", "The stars lie at different heights, and flat a far one can look like a neighbor. The flat picture is for walls and paper"),
+}
+
+
 def glass(id, name, asks, where, w=W, h=H):
     def keep(f):
         MADE[id] = (f, name, asks, where, w, h)
@@ -328,7 +350,7 @@ def main():
             page.wait_for_timeout(60)
             page.screenshot(path=path[:-4] + ".png")
             page.close()
-            info[id] = dict(name=name, asks=asks, where=where, size=[w, h], parts=g.parts)
+            info[id] = dict(name=name, asks=asks, where=where, format=FORMAT[id][0], because=FORMAT[id][1], size=[w, h], parts=g.parts)
     json.dump(dict(about="What each glass in a ship shows. A part is the group with that id in <id>.svg. Redraw it in the engine, or move the groups.", look=LOOK, glass=info), open(os.path.join(OUT, "instruments.json"), "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False)
     print("INSTRUMENTS", len(info), "parts", sum(len(i["parts"]) for i in info.values()))
 

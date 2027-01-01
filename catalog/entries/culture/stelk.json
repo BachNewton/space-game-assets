@@ -63,6 +63,14 @@
      "heard": "Only a friend may ask for somebody's ekkar. Giving it unasked is a great deal"
     }
    ]
+  },
+  "transporter": {
+   "use": "everyday",
+   "pads": "for_all",
+   "believes": "A person is whoever the record says. Each passage is entered, the file goes on, and so the person does. Before there was a stamp for it, it was forbidden.",
+   "travels": "By transporter, on time and with a stamp. Two minutes of waiting are planned in.",
+   "with_guests": "One is asked for name and number on arrival, each time, also if one left only an hour ago.",
+   "doubt": "Clerks who once saw a passage without a stamp. For eleven days there was, officially, nobody there."
   }
  },
  "hail": {

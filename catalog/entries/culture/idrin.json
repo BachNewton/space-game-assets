@@ -48,6 +48,14 @@
      "heard": "Politely, in place of an answer"
     }
    ]
+  },
+  "transporter": {
+   "use": "refused",
+   "pads": "none",
+   "believes": "What they say about it is that a seal which has gone through the machine has been opened. What they believe themselves they have never said.",
+   "travels": "By ship, with the orders on their lap.",
+   "with_guests": "They thank you for the offer.",
+   "doubt": "One of them has been seen standing before a pad for a long time."
   }
  },
  "hail": {

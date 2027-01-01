@@ -64,9 +64,13 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | Each people's and home world's own name, what others call it, and words that stay untranslated | Ready as a starting place. The same for capitals, stations and other worlds: missing |
 | Enough for a battle that goes on around a decision: different hits, shakes, sparks, smoke, failing lamps, ways to brace, stumble and call out, seen from every seat | Partly: effects and clips exist, and haven't been counted and tried together on the bridge |
 | Battles in the story format: who is there, what each side wants, the large orders, and the decisions in the middle | Missing |
+| Every ship, shuttlecraft and station checked from far, near and right at the hull (`universe-guide.md` section 13) | Missing. The Common Resolve comes first |
 | Signs, maps and chart tables with a people's own name first | Missing |
+| The sign that something was noted: a small page and the line | Ready as a screen (`ui/screens/noted.json`). Its sound: later |
+| The HUD at the helm, at the weapons and on a spacewalk: ring, bracket, arrow; the dot of a raised weapon; which way | Missing |
+| The 3D instruments: around us, course, our ship, shields, their ship, bearing, world, star chart | Flat pictures ready; how they look in 3D: missing |
 | The player's notes, a strip of light for the shots on each weapon, an air ring on the wrist of each suit | Missing |
-| Menus, settings, controls, answers in a talk: 17 screens with their data (`ui/screens/`) | Ready; untested in a game engine |
+| Menus, settings, controls, answers in a talk, the HUD on foot: 18 screens with their data (`ui/screens/`) | Ready; untested in a game engine |
 | Icons: 377, for every kind of thing, action, status and danger, and an emblem for each culture (`ui/icons/`) | Ready |
 | Controller, keyboard and mouse pictures, our own design, and menus laid out for a controller first (`ui/`) | Ready; untried with a real controller |
 | Lettering: a readable font with Latin, Greek and Cyrillic letters, and each culture's own script as a font (`ui/fonts/`) | Ready; the scripts are not on consoles and signs yet |

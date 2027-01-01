@@ -346,6 +346,36 @@ def finish(i, e, entries, mine, problem):
         problem(i, f"nobody ever gets to the ending {n}")
 
 
+def remembered(built):
+    """Which answers and deeds another story asks about later. Only these get the sign that something was noted, so the sign is never a lie.
+
+    Writes `noted` into each answer of a dialogue, and returns the deeds that count."""
+    asked, deeds = {}, {}                                                              # what is asked for: by which entries
+    for i, e in built.items():
+        for k, o in walk(e["values"]) if e["kind"] in ("dialogue", "scene", "quest") else ():
+            if k in ("done_when", "starts_when", "needs", "when", "not", "all", "any"):
+                for a in ("fact", "trust", "has", "quest", "supply", "trade_with"):
+                    if a in o:
+                        asked.setdefault((a, o[a]), set()).add(i)
+                if "did" in o:
+                    deeds.setdefault((o["did"], o["to"]), set()).add(i)
+    same = {"set": "fact", "add": "fact", "give": "has", "take": "has", "start": "quest"}
+    for i, e in built.items():
+        if e["kind"] != "dialogue":
+            continue
+        nodes = e["values"]["nodes"]
+        for x in nodes.values():
+            for a in x.get("answers", []):
+                does, n, seen = list(a.get("does", [])), a.get("next"), set()
+                while n in nodes and n not in seen:                                    # what follows by itself, up to the next answer
+                    seen.add(n)
+                    does += nodes[n].get("does", [])
+                    n = None if "answers" in nodes[n] else nodes[n].get("next")
+                a["noted"] = any(k in ("appear", "leave") or k == "pass_hours" and ("hours_with", d.get("with")) in deeds or asked.get((same.get(k, k), d[k]), set()) - {i}
+                                 for d in does for k in d if k in CHANGES)
+    return [{"did": d, "to": t} for d, t in sorted(deeds)]
+
+
 def lines(built):
     """Every text of the story that a player reads or hears: id of the line, who says it, the words. For translators and voices."""
     out = {}
@@ -359,6 +389,8 @@ def lines(built):
                         out[f"{i}.{n}.meanwhile_{m}"] = {"who": a["who"], "text": a["line"], "spoken": True}
                 for m, a in enumerate(x.get("answers", []), 1):
                     out[f"{i}.{n}.answer_{m}"] = {"who": "player", "text": a["text"], "spoken": False}
+                    if "note" in a:
+                        out[f"{i}.{n}.answer_{m}.note"] = {"who": "player", "text": a["note"], "spoken": False}
                     if "means" in a:
                         out[f"{i}.{n}.answer_{m}.means"] = {"who": None, "text": a["means"], "spoken": False}
         elif k == "scene":

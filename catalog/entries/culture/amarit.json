@@ -55,6 +55,14 @@
      "heard": "Before a flight, when somebody asks how many they can carry"
     }
    ]
+  },
+  "transporter": {
+   "use": "emergency",
+   "pads": "for_all",
+   "believes": "Something is lost each time, and one goes on with the rest. They know that from home. So one doesn't do it lightly, and doesn't let anybody lie there because of it.",
+   "travels": "Together, in one ship, close enough to touch. In a retreat the pads are for strangers, and the crew walks.",
+   "with_guests": "Somebody takes your hand as you step off and says your name. Later you may sew a stitch into the cloth on the wall.",
+   "doubt": "Those who came off a field in this way, while the rest of their family came by ship. Nobody treats them differently, and they notice how carefully."
   }
  },
  "hail": {

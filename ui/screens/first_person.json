@@ -6,7 +6,7 @@
   1920,
   1080
  ],
- "about": "There is no display over the view. One line appears beside a thing that can be used, when the player looks at it from near by, and goes again.",
+ "about": "The HUD is almost empty. One line appears beside a thing that can be used, when the player looks at it from near by, and goes again.",
  "layers": [
   "world"
  ],

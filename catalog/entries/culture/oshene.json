@@ -63,6 +63,14 @@
      "heard": "Nobody speaks. Afterward somebody says what it was"
     }
    ]
+  },
+  "transporter": {
+   "use": "seldom",
+   "pads": "for_all",
+   "believes": "Nobody knows. Whoever arrives says that they are the same, but would say so in either case. What can't be measured apart from itself isn't known, and they won't act as if it were.",
+   "travels": "By ship. Whoever has to beam decides it alone, writes it down beforehand, and reads the page again afterward.",
+   "with_guests": "They ask whether you know what you are agreeing to, listen to the answer, and then work the machine with great care.",
+   "doubt": "Their engineers, who have measured every atom twice and find the question empty."
   }
  },
  "hail": {

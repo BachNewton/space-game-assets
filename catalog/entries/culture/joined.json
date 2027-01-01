@@ -60,6 +60,14 @@
      "heard": "When they ask whether somebody would like to come"
     }
    ]
+  },
+  "transporter": {
+   "use": "everyday",
+   "pads": "for_all",
+   "believes": "What is supposed to be lost? The body that leaves was never what they are. They find the question touching.",
+   "travels": "It makes no difference to them. They go whichever way others find less frightening.",
+   "with_guests": "They offer it kindly. Nobody knows of anyone whom they have read and then forgotten.",
+   "doubt": "None that anyone has heard. One who was freed said: I was afraid each time, and nobody was there to notice."
   }
  },
  "hail": {

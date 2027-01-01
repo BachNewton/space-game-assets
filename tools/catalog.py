@@ -858,6 +858,14 @@ def main(args):
         problem("build", f"stopped ({type(err).__name__}: {err}). Fix what is listed above first")
     if built is not None:
         story_check.check(entries, built, problem, notes.append)
+        noted_deeds = story_check.remembered(built)
+        for i, e in built.items():
+            for n, x in e["values"].get("nodes", {}).items() if e["kind"] == "dialogue" else ():
+                for k, answer in enumerate(x.get("answers", []), 1):
+                    if answer["noted"] and "note" not in answer:
+                        (notes.append if e.get("draft") else lambda w, i=i: problem(i, w))(f"{i}: answer {k} of {n} is asked about later, so it needs a note for the player's own notes")
+                    if not answer["noted"] and "note" in answer:
+                        problem(i, f"answer {k} of {n} has a note, and nothing ever asks about it: that promises something that won't come")
     counts = {}
     for e in entries.values():
         counts[e.get("kind")] = counts.get(e.get("kind"), 0) + 1
@@ -871,7 +879,7 @@ def main(args):
     elif "--check" not in args and built is not None:
         models.save()
         head = {"about": "Built by tools/catalog.py from catalog/entries. Don't edit. README.md explains it. Meters, seconds, kilograms, degrees Celsius; positions in the model's glTF axes (Y up).", "version": past["version"],
-                "counts": dict(sorted(counts.items())), "retired": past["retired"], "marker_directions": MARKERS}
+                "counts": dict(sorted(counts.items())), "retired": past["retired"], "marker_directions": MARKERS, "noted_deeds": noted_deeds}
         text = json.dumps(head, ensure_ascii=False)[:-1] + ', "entries": {\n' + ",\n".join(f"{json.dumps(i)}: {json.dumps(built[i], ensure_ascii=False, separators=(',', ':'))}" for i in sorted(built)) + "\n}}\n"
         write_json(os.path.join(HOME, "text", "en.json"), json.dumps({"about": "Every line of the story. Built by tools/catalog.py, so don't edit. A translation is a copy with the same ids: text/de.json", "lines": story_check.lines(built)}, indent=1, ensure_ascii=False) + "\n")
         wrote = "catalog.json written. " if write_json(OUT, text) else "catalog.json was up to date. "

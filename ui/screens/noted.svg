@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080"><title>Something was noted</title><style>@font-face{font-family:'Watchkeeper Sans';font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:'Watchkeeper Sans';font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}@font-face{font-family:'Script Stelk';src:url(../fonts/scripts/stelk.ttf)}text{font-family:'Watchkeeper Sans',sans-serif} text[font-family]{font-family:'Script Stelk'} .scrim{fill-opacity:.8}
+.item.focus>.plate{fill:#F5F2EB;fill-opacity:1} .item.focus text.t,.item.focus text.ts{fill:#0A1017} .item.focus svg{color:#0A1017}
+.item.focus .track{fill:#0A1017;fill-opacity:.25} .item.focus .fill{fill:#0A1017} .item.focus .ts:not(text){stroke:#0A1017}
+.keys,.off{display:none}</style>
+
+<g id="layer_panels" class="layer">
+<g id="note" data-anchor="bottom left"><svg class="t" x="96" y="964" width="40" height="40" viewBox="0 0 24 24" color="#F5F2EB" overflow="visible"><g stroke="#0A1017" stroke-width="3.00" stroke-opacity=".8" stroke-linejoin="round"><g fill="none"   stroke-miterlimit="8"><path d="M5 2.5H19V21.5H5z"/><path d="M9 7.5H15M9 12H15M9 16.5H12"/></g></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M5 2.5H19V21.5H5z"/><path d="M9 7.5H15M9 12H15M9 16.5H12"/></g></svg><text class="t " x="154" y="992.8" font-size="30" fill="#F5F2EB" stroke="#0A1017" stroke-width="5" stroke-opacity=".82" stroke-linejoin="round" paint-order="stroke">Told Sarkis to stay off nights.</text></g></g>
+</svg>

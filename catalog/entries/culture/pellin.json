@@ -63,6 +63,14 @@
      "heard": "As an excuse, and it counts as one"
     }
    ]
+  },
+  "transporter": {
+   "use": "seldom",
+   "pads": "for_all",
+   "believes": "Everybody settles that for themself. Aboard the same ship one crosses herself in her own way, one laughs, and one climbs down a rope.",
+   "travels": "On whatever is flying. Most don't refuse the idea, but that particular machine: it came out of a wreck.",
+   "with_guests": "\"It works. Mostly for crates.\" Then they show you the rope.",
+   "doubt": "When one of them didn't arrive, they paid out the share of a dead man, and quarreled for a year about whether a pattern in the machine was still a partner."
   }
  },
  "hail": {

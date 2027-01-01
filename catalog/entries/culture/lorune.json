@@ -63,6 +63,14 @@
      "heard": "An archivist who asks a colleague how long their velloun is asks for a confession"
     }
    ]
+  },
+  "transporter": {
+   "use": "everyday",
+   "pads": "for_all",
+   "believes": "A text lives by being copied. What counts is that no word is missing, and nobody asks a page whether it is still the first one.",
+   "travels": "By transporter, without a thought. By ship when they carry a manuscript: an original is never sent through, and they are aware of how that sounds.",
+   "with_guests": "They ask politely whether everything has arrived, and mean memories.",
+   "doubt": "The keepers of originals. If the first page matters so much, they say, then why not the first body?"
   }
  },
  "hail": {

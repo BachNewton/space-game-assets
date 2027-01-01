@@ -48,10 +48,13 @@ The rest is for the people who make the assets. To see any model, open https://b
 
 - **Write code for a kind, never for one ship.** All ships share their clips, kinds of markers and rooms, and so do all stations, people and weapons. Wire up
   one, then loop over the catalog. If you are typing the name of a ship into code, stop: read it from the entry.
-- **First person, always.** No camera behind the ship or the person, and no HUD. The player flies from the seat at the helm (`Seat_nn`), reads the glass on the console, and hears the crew. `ui/style.md`, "Through your own eyes", says where each thing is shown.
+- **First person, always.** No camera behind the ship or the person. The HUD is small and holds only what the world can't say. The player flies from the seat at the helm (`Seat_nn`), reads the glass on the console, and hears the crew. `ui/style.md`, "Through your own eyes", says where each thing is shown.
 - **The player is the first officer.** They can help at any station and are responsible for none. A friend who joins is the captain of another ship: two bridges, two crews, and either can go aboard the other
   (`story-guide.md`, "A friend comes"). The host's world and story count. Write down for each deed (`did`) which player did it.
 - **Names depend on who speaks.** A people and its home world have a name of their own and names that others use (`language` of a `culture`, `names` of a `world`). Show the name that belongs to whoever drew the chart or made the sign. `say` is the pronunciation for voices.
+- **Not every people uses the transporter,** and some ships have no pads: `transporter` of a `culture` (`use`, `pads`). The room exists on every ship all the same.
+- **Tell the player that something was noted, and never what follows.** After an answer with `noted: true`, or a deed from `noted_deeds` of the catalog, play the sound of a pen and add `note` to the player's notes.
+- **Some glass is 3D** (`format` in `instruments.json`): draw the real models there, in their lighter versions, in the colors of the glass.
 - **No cursor.** Looking at a thing and pressing one button is the whole of it. On charts and targets each push of the stick jumps to the next thing (`ui/style.md`, "Controller first").
 - **The world never freezes, and nothing rushes the player.** People go about their day without end, also during a talk. The story moves only when the player decides something, never because time went by: its hours and days pass
   through the effect `pass_hours`. No timers. Battles run in real time: the player gives a few large orders or takes the controls, and

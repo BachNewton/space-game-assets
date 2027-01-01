@@ -56,6 +56,14 @@
      "heard": "Among themselves, with humor, and sometimes without"
     }
    ]
+  },
+  "transporter": {
+   "use": "everyday",
+   "pads": "for_all",
+   "believes": "They know how they were put together, and that they could be again. They remember, they can say no, and those who love them know them. More proof than that, nobody has.",
+   "travels": "By transporter, and on foot when they want to think.",
+   "with_guests": "They ask whether you would like to hold on to somebody. It helps, they say, and it is not clear why.",
+   "doubt": "One always takes the shuttlecraft. When asked, they say: I only have the one life that I know of, just as you do."
   }
  },
  "hail": {

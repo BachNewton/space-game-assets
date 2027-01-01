@@ -2480,6 +2480,14 @@
   "Captain": {
    "de": "Captain",
    "fi": "Kapteeni"
+  },
+  "Told Sarkis to stay off nights.": {
+   "de": "Sarkis gesagt: keine Nachtwachen.",
+   "fi": "Sanoin Sarkisille: ei yövuoroja."
+  },
+  "Something was noted": {
+   "de": "Etwas wurde notiert",
+   "fi": "Jotain merkittiin muistiin"
   }
  }
 }

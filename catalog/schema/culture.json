@@ -159,6 +159,61 @@
       "words"
      ],
      "additionalProperties": false
+    },
+    "transporter": {
+     "type": "object",
+     "properties": {
+      "use": {
+       "enum": [
+        "everyday",
+        "seldom",
+        "emergency",
+        "refused"
+       ],
+       "description": "How they use it themselves"
+      },
+      "pads": {
+       "enum": [
+        "for_all",
+        "for_guests",
+        "none"
+       ],
+       "description": "Who the pads on their ships and stations are for. none: the room has no platform, and nobody can be beamed from it"
+      },
+      "believes": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 360,
+       "description": "Who arrives, in their view"
+      },
+      "travels": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 240,
+       "description": "How they like to travel, and why"
+      },
+      "with_guests": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 260,
+       "description": "What a visitor meets with who steps off a pad, or asks for one"
+      },
+      "doubt": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 260,
+       "description": "Who among them sees it differently"
+      }
+     },
+     "required": [
+      "use",
+      "pads",
+      "believes",
+      "travels",
+      "with_guests",
+      "doubt"
+     ],
+     "additionalProperties": false
     }
    },
    "required": [
@@ -172,7 +227,8 @@
     "opening_reputation",
     "trade_manners",
     "economy",
-    "language"
+    "language",
+    "transporter"
    ],
    "additionalProperties": false
   },

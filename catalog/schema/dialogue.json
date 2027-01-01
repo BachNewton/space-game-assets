@@ -143,6 +143,12 @@
           "next": {
            "type": "string",
            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          },
+          "note": {
+           "type": "string",
+           "minLength": 4,
+           "maxLength": 90,
+           "description": "What the player's character writes down after it: what was done, in their own plain words, and never what may come of it"
           }
          },
          "required": [

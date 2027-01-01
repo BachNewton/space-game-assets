@@ -97,7 +97,8 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 **Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave`, `supply` (with `in` and `to`) or `trade_with` (with `to`) or `pass_hours` (with `with` and `at`). Both are the same everywhere, in `catalog/schema/story.json`.
 
 **Deeds** (`did`) are what the player does in the world, without a word. The engine keeps a diary of them in the saved game: what, to which id, where, and when (in days of the game). It writes down
-**every** deed from the first minute, also those that no story asks for yet, because a later story may. Nothing on the screen says that a deed was noted.
+**every** deed from the first minute, also those that no story asks for yet, because a later story may. A deed that stands in `noted_deeds` is asked about by some story: then the player's character makes a note of it, seen and heard.
+Answers say the same with `noted`, and `note` is the line that they write (`story-guide.md`, "When something was noted").
 
 | Deed | Counts | When to write it down |
 |---|---|---|

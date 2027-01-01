@@ -39,3 +39,14 @@ and not the narrator.
 | Hallin | It was carried out of the cold by people who died of it. The copy was never cold |
 
 **What could come back later:** the copy has become holy by itself, because people have prayed before it for a year. A child has been named on it. Somebody from the crew wants to tell after all.
+
+## Fetched against their will
+
+**From Kyle's idea that peoples disagree about the transporter.** A Brannoc ship is breaking up. Its people can't be reached by shuttlecraft in time, and could be beamed out. They have said, calmly and more than once, that they would rather die. Some of them are young. One
+hasn't said anything.
+
+**What it is about:** whether one may save somebody from their own conviction, and who speaks for the one who is silent.
+
+**What it needs:** the player knows some of them, and what they think about it, from before. The saved go on living, and what they are to their own people afterward is the real story. Nobody thanks or damns the player on behalf of all of them.
+
+**Goes well with** the perfect copy: a player who kept silent there will be asked here what they believe.

@@ -60,6 +60,14 @@
      "heard": "As a warning: don't let them finish, it is vaisel"
     }
    ]
+  },
+  "transporter": {
+   "use": "refused",
+   "pads": "for_guests",
+   "believes": "Who arrives isn't what troubles them. To send you, the machine has to read you, all of you. They would never let anybody hold that, not even for a second.",
+   "travels": "In small dark ships, by ways that nobody is told.",
+   "with_guests": "The pads are spotless, and a polite person offers them to every guest. No Selvane has ever been seen on one. Wise guests ask for a boat.",
+   "doubt": "A few say that whoever has nothing to hide could use it. The others find that the saddest sentence they know."
   }
  },
  "hail": {
