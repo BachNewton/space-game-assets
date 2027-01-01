@@ -16,6 +16,10 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Scorch, dent and hole decals, shared by everyone | Missing |
 | Shields, beams and torpedoes on shuttlecraft and stations, as `universe-guide.md` section 3 divides them | Beams on 3 shuttlecraft and 4 stations; no shields, no torpedoes |
 | Crew, civilians, spacesuits, equipment | Being raised |
+| First-person arms and hands for every species, bare, in uniform and in a spacesuit | Missing |
+| Movements for playing: hand to hand attacks, block, dodge and stagger, aim and shoot from cover, climb a ladder, press, pull, pick up, carry, use a tool, scan, mine | Missing or being made; `tools/clips.py` has the list |
+| Player characters: a choice of faces, bodies, hair and clothes, so that two players on one ship look different | Partly: the people's kits |
+| Shuttlecraft cockpits that hold up in first person, with working controls | Missing; cabins are simple |
 | Bridge, medical bay, engine room | Being raised |
 | The other rooms, hallways and lifts (`interior-standard.md`) | Planned |
 | Walkable space stations, eleven rooms each (`interior-standard.md`) | Planned, *Open Door* first. Stations have bays on the outside today, not yet measured against the cargo bay rule |
@@ -26,8 +30,13 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | People of all ages, and crowds (`universe-guide.md` 24) | Planned |
 | Star backdrop: a list of stars with real positions, and a picture of the galaxy's band | Planned |
 | Nebulae to fly into, as 3D clouds | Planned; today's are flat cards |
+| Mining: ores and crystals in the ground and in asteroids, whole and broken, a hand drill, a ship's mining beam and its collector, the raw materials | Missing; there are 14 kinds of asteroid, one of them mined out |
+| Trade: 30 to 40 goods with their crates and containers, each culture's money, shop counters and price boards | Missing |
+| Ground vehicles and cargo handlers | Missing; a few machines stand in bays |
+| Day and night on the ground: sky, sun, clouds and stars for each world, and lit windows, lamps and signs in cities | Planned with the cities and wild places |
 | Explosions, and the starships' shields, beams, torpedoes and tractor beams | Ready |
 | Engine glow and trails, faster-than-light jump, transporter, hand weapon fire, sparks, smoke, fire, dust, weather | Missing as effects ready to use |
+| Scanning and mining effects: scan beam, outline of a scanned thing, drill dust, rock breaking, tractor pull | Missing |
 
 ## Heard
 
@@ -46,6 +55,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 |---|---|
 | Flight and battle display, targeting, scanning, hailing, dialogue, map, inventory, menus | Missing |
 | Icons for every ship, item, action, status and culture | Missing |
+| Controller button pictures, our own design, and menus laid out for a controller first | Missing |
 | Lettering: a readable font, and each culture's own script as a font | Missing; scripts exist only as pictures on consoles and signs |
 | Portraits and pictures of every item, ship and world | Missing; can be made from the models |
 
@@ -57,12 +67,17 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | Names of people, ships and places, in each culture's style | Missing |
 | Descriptions of every item, ship, world and place | Missing |
 | Dialogue and missions | Missing |
+| Scan results: what a player learns about each world, plant, animal, material, ship and ruin | Partly: every world has its physical facts |
+| Values for trade and combat: price, mass, strength, damage, range, for every item and ship | Missing |
 
 ## What makes it plug in
 
 | Asset | State |
 |---|---|
 | The same names, clips and markers on everything of one kind | Ready |
+| A catalog of every asset that a game can read: name, kind, culture, files, size, markers, clips, values, text. New content is then a new entry, without code | Missing; the site has a simple list |
+| Templates and a check, so that somebody new can add a ship, item, person, place or mission | Partly: the guides and tools |
+| Lanes and holding places for ship traffic, and walking routes for people | Missing |
 | Collision shapes | On 276 of 737 files; check which of the rest need one |
 | Lighter versions for a distance (`universe-guide.md`, section 1) | Only asteroids, capitals and *Unanimous* have them, in three older arrangements. Missing on all other ships, stations, people, satellites, debris and worlds |
 | A tool that makes lighter versions and compares them with the full model | Missing; to be made with the new Common Resolve |
