@@ -2,7 +2,7 @@
 
 For engineers who already load these assets. The notes of release v3 come from this list.
 
-- **One file**: `catalog/catalog.json` now also holds the guides (`guides`), the JSON Schemas (`formats`, `formats_built`), the other data files (`data`, by path) and instructions for an agent (`start`). `entries` is as before.
+- **The contract**: `contract.json` is the one file for whoever builds the engine: one JSON Schema for `catalog/catalog.json`, schemas for the other content files, the guides, and an example of each kind. Its number `contract` rises when a format changes. Everything in `catalog/catalog.json` is checked against it.
 - **Rooms of the Common Resolve** (`common_resolve_bridge`, `_engine_room`, `_medical_bay`): new look. Every lamp carries its settings for three states in its extras:
   normal, `alert` and `power_loss` (`interior-standard.md`). Gone: in the bridge `Planters`, `Collision_Planter_P`, `Collision_Planter_S`; in the medical bay `Collision_Tub_P`,
   `Collision_Tub_S`, `Tub_Pebbles_01`, `Tub_Pebbles_02` and `Plant_15` to `Plant_20`.
@@ -65,10 +65,49 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **How each people lives with plenty and want** is in its entry: `values.economy` (`runs_on`, `way`, `standing`, `lacks`). Background: `universe-guide.md`, section 26.
 - **Gone**: `unanimous_LOD1.glb` and `unanimous_LOD2.glb`.
 - **Renamed worlds**: now Touchstone, Anneal, Vigil, Quota, Contingency, Abstention, Acquiescence and Firstfire.
+- **Common Resolve**: a new ship under the same file name, `common_resolve.glb`. It is 240 m long: a sphere of homes behind six armor petals that close and spread, six tanks, an
+  engineering block with two hangars, and the drive coil. Its place, axes and top node `CommonResolve` are as before. All clips of before are still there.
+  - **New clips**: `Petal_01_Close` to `Petal_06_Close`, `Petal_01_Spread` to `Petal_06_Spread`, `Port_01_Extend` and `Port_02_Extend`.
+  - **Engines**: `Drive_Ignite` stretches `EngineLight_nn` along the thrust only. The bells glow with the materials `Engine core` and `Engine rim`.
+  - **Running lights**: the markers `RunningLight_01` to `_10` carry `color`, `candela` and, if they flash, `seconds_on` and `seconds_off` in their `extras`; `EngineLight_nn` carries `color` and
+    `candela`. So a game can draw the ship as points of light from far away.
+  - **Shield**: `effects/shield.glb` fits the new shape and has the blend shapes `Petals_Closed` and `Petals_Spread`.
+  - **Damage**: `damage/common_resolve_sections.glb` and `.json` replace `common_resolve_damaged.glb` and `common_resolve_wreck.glb`, which are gone. 34 sections can be hurt or break
+    away; `states` in the `.json` holds the two old looks and one between them.
+  - **At arm's length**: one connected handrail network leads from every airlock to the docking ports, hangars, beam turrets, launchers, tractor beams, tanks and the spine. Posts
+    stand about 1.4 m apart, each with a ring for a tether. Every fifth has an amber sleeve, the marker `Grab_nn`, and mostly a sign with the way back to the airlock.
+    The petals carry hooks for a tether and plate numbers, such as `3-12`: petal 3, plate 12. On their inside, lamps run along the ribs, and signs name each rib for whoever looks out of a window.
+    All of it is in `Near_…` nodes, which a game leaves out beyond 100 m: `building-a-game.md`.
+  - **Paint**: every plate and painted part has a second, fine picture that repeats, at 0.6 mm for each pixel. It uses `KHR_texture_transform` on the same picture places (`TEXCOORD_0`).
+  - **Docking ports**: the collar is 6 m from the lobby when pulled in and 13 m when extended. People crouch through a lit gangway, `PortGangway_nn`, to the hatch `PortHatch_nn`.
+  - **Inside**: both quarters reach out to the hull and have four wide windows each. Behind every other window lies a room 5 m deep, lit, dim or dark. The places of all rooms are in `floor-plans/common-resolve.json`.
+  - **Shading is stored as bytes**: `COLOR_0` is 8 bits for each channel, normalized, instead of decimals. Any glTF importer reads both.
+
+  Old and new names:
+
+  | Old | New |
+  |---|---|
+  | `BayDoor_P_Fore`, `BayDoor_P_Aft` (and `_Panel`) | `BayDoor_01_Upper`, `BayDoor_01_Lower`: the door of each hangar now parts up and down |
+  | `BayDoor_S_Fore`, `BayDoor_S_Aft` (and `_Panel`) | `BayDoor_02_Upper`, `BayDoor_02_Lower` |
+  | `Collision_BayP_…`, `Collision_BayS_…`, `Collision_BayDoor_P_…`, `Collision_BayDoor_S_…` | `Collision_Bay_01_…`, `Collision_Bay_02_…`, `Collision_BayDoor_01_…`, `Collision_BayDoor_02_…` |
+  | `AirlockDoor_nn_Panel`, `AirlockInnerDoor_nn_Panel` | `AirlockDoor_nn`, `AirlockInnerDoor_nn`: the door itself carries this name now, where a marker stood |
+  | `Turret_nn` as a marker, with `Turret_nn_Gun` | `Turret_nn` and `Turret_nn_Gun` are the turret's own parts, 01 to 06, with `Turret_nn_Gun_Lights`. 07 to 10 are gone, and so are `Muzzle_07` to `_10` |
+  | `Collision_AirlockFloor_nn`, `…BackA_nn`, `…BackB_nn`, `…WallA_nn`, `…WallB_nn` | `Collision_Airlock_nn_Floor`, `…_Back_a` to `_c`, `…_Wall_a`, `…_Wall_b`, `…_Front_a` to `_c`, `…_Roof` |
+  | `Collision_Bow`, `_Core`, `_Mid`, `_Shoulder_…`, `_ArmP_…`, `_ArmS_…` | `Collision_Section_nn_…`, one set for each section |
+  | `FTLCore`, `FTLCell_nn`, `FTLRail_P_nn`, `FTLRail_S_nn` | `FTLCore_01` to `_08` |
+  | `RunningLights`, `Windows`, `CommonsSkylights` | `Lights` |
+  | `Handrails` | `Near_Section_nn`, one for each section |
+  | `AccessPlates`, `Airlocks`, `HangarFittings_nn`, `HangarShell`, `LifeboatHatches`, `MainEngines`, `PortsAndShieldNodes`, `ThrusterPods`, `TractorBase_nn`, `TractorMount_nn`, `WeaponMounts` | part of `Hull` |
+  | `EngineLight_1` to `EngineLight_4` | `EngineLight_01` to `EngineLight_04` |
+  | `Tractor_03`, `TractorVanes_03` | gone: there are two tractor beams |
+
+  New: `Near_Section_nn`, `Near_Turret_nn`, `Near_AirlockDoor_nn`, `Near_PortReach_nn`, `Near_PortHatch_nn`, `Petal_nn` (and `_Lights`), `PetalRam_nn`, `PetalRod_nn`, `PortSleeve_nn`, `PortReach_nn`, `PortGangway_nn`, `PortHatch_nn`, `PortCover_nn_Left`, `PortCover_nn_Right`,
+  `PortMedium_01`, `PortMedium_02`, `Port_nn_Light_Safe`, `Port_nn_Light_Unsafe`, `Bridge_Windows`, `View_Room_Science_Lab`, `View_Room_Officer_Quarters`, `View_Room_Crew_Quarters`,
+  `View_Room_Commons`, `View_Hallway_02`, `View_Airlock_01` to `_04` (with `AirlockInnerDoor_nn` below it), `Lamp_Airlock_nn`, `Lamp_Bay_nn_mm`, `Lamp_Port_nn_mm`, and collision for petals, ports and hangar crates.
+  More of: `Escape_nn` (28) and `Grab_nn` (254).
 
 ## Coming next, not in the repo yet
 
-- **Common Resolve**: a new hull with petals of armor that open and close, a shield to match, and sections that break away. Node names and places change.
 - **More rooms for it**: officer quarters, crew quarters, transporter room, hallways and lifts. The places in `Ship_Origin` belong to the new hull.
 - **File names**: eleven ships and places get new names, among them `good_errand` (First Duty), `day_trip` (Landfall) and `slow_and_certain` (Long Haul).
 - **The first stories** are in the catalog, all of them drafts: the quests `the_watch_list`, `the_kettle`, `the_day_that_is_missing` and `first_night`, with their people, conversations, scenes, facts and things. A new game begins with them, at 16:00 in the transporter room. `python tools/play.py` plays them in the terminal.

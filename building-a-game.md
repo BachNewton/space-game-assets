@@ -20,8 +20,9 @@ A release's zips hold only models and textures. The data, shaders, screens, font
 
 ## Read in this order
 
-1. **`catalog/catalog.json`** is the one file that holds everything but models, pictures and shaders: one entry for every thing in the game, with its text, numbers, files, size, named points and clips,
-   and also this guide, every guide named here, the formats and the other data files. Its first lines, `start`, say what is where. It is large, so query it with a script instead of reading it.
+1. **`contract.json`**: what every piece of content looks like and what an engine does with it. It is all that an engine's builder needs: it holds this guide, the other guides named here, the formats as
+   one JSON Schema, and an example of each kind. Its first lines, `start`, say what is where.
+   Then **`catalog/catalog.json`**, the content that follows the contract: one entry for every thing in the game, with its text, numbers, files, size, named points and clips. It is large, so query it with a script instead of reading it.
    `catalog/README.md` explains each field.
 2. **`animations.json`**: the clips that every asset of a kind has.
 3. The guide for what you are working on:
@@ -78,7 +79,7 @@ The rest is for the people who make the assets. To see any model, open https://b
   models in one place, the importer, and not in each script.
 - **Depth:** use a reversed floating-point depth buffer. A ship is hundreds of meters long and its rails stand millimeters off the hull, so an ordinary one flickers from afar.
 - **Keep the node tree and the names.** Turn off any option that merges meshes, removes empty nodes or renames duplicates. Gameplay hangs on the empty nodes.
-- **Extensions used:** `KHR_materials_emissive_strength`, `KHR_materials_specular`, `KHR_materials_clearcoat`, `KHR_materials_sheen` (the soft edge of wool; without it cloth only looks a little plainer), and `KHR_lights_punctual`, which the files with real lamps require.
+- **Extensions used:** `KHR_materials_emissive_strength`, `KHR_materials_specular`, `KHR_materials_clearcoat`, `KHR_materials_sheen` (the soft edge of wool; without it cloth only looks a little plainer), and `KHR_lights_punctual`, which the files with real lamps require. The Common Resolve also requires `KHR_texture_transform`: its fine pictures repeat at a scale of their own.
 - **Node extras** hold what each lamp in a room does in an alert and in a power loss. Many importers drop them. If yours does, read them from the `.glb` itself.
 - **Clips** use linear and step keys. Keep the steps. Some mirrored parts have a negative scale.
 - **Import blend shapes and their animation for people.** The body clips also move shapes named `Fold_…` on the clothes. Without them, cloth doesn't fold and thighs come through the
@@ -115,7 +116,7 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
 | `Collision_…` | A convex shape for physics. Never draw it. Keep the pieces apart: one hull around them all closes every opening |
 | `Trigger_…` | A volume that starts something. Never draw it |
 | `Lamp_…` | A light, or the place of one |
-| `Port_nn` | Docking. Two ships are docked when two of these meet face to face. The standard has medium and large ports too, which no model has yet |
+| `Port_nn` | Docking. Two ships are docked when two of these meet face to face. Larger ones are `PortMedium_nn` and `PortLarge_nn`; so far only the Common Resolve has medium ones |
 | `Muzzle`, `Launcher`, `Main`, `RCS`, `Tractor`, `FTL` | Where shots, exhaust, thrust and beams start |
 | `Seat`, `Stand` | Where a person goes |
 | `AirlockPlug` | Fills an opening in the hull. Hide it when the room behind it is loaded |
@@ -123,6 +124,43 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
 | `Ship_Origin` in a room | Where the ship's own origin lies. Line the two up and the room sits in its hull. A room without it hasn't been fitted yet |
 
 `marker_directions` in the catalog says which way each kind points: along its own +Z, with +Y up. Markers move with the clips, so read the node while the game runs.
+
+**On a ship, more names switch what is drawn.** So far only the Common Resolve has most of them:
+
+- **Breakaway sections** (`<ship>/damage/<ship>_sections.glb`, with a `.json` beside it; so far only the Common Resolve has them): use this file in place of the whole ship
+  once it takes damage. Put together it looks the same. Show or hide a node with everything below it:
+
+  | Section `nn` is | Shown | Hidden |
+  |---|---|---|
+  | whole | `Section_nn_Hull`, `Section_nn_Lights` | `Section_nn_Hurt`, `Section_nn_Inside` |
+  | whole, and a neighbor is gone | `Section_nn_Hull`, `Section_nn_Lights`, `Section_nn_Inside` | `Section_nn_Hurt` |
+  | hurt | `Section_nn_Hurt`, `Section_nn_Inside` | `Section_nn_Hull`, `Section_nn_Lights` |
+  | gone | nothing | the section's top node, such as `Section_08_Homes_TopPortFore` |
+
+  A petal is built the same way: `Petal_nn` holds `Petal_nn_Hull`, `_Lights`, `_Hurt` and `_Inside`, each shown with its section's part of the same ending.
+  In the `.json`, `joins` says which sections hold on to each other, `states` gives three ready looks (`damaged`, `heavily_damaged`, `destroyed`), `rooms` lists
+  what lies in a section, and `stops` lists the parts and clips that no longer work once it is hurt or gone. Turrets and their lights are among the `stops`.
+- **`Near_…`**: handrails, tether rings, bolts, grips, signs, handwheels and racked suits, one node for each section and moving part: `Near_Section_07`, `Near_Turret_02`, `Near_AirlockDoor_01`.
+  Show it only when the eye is closer to it than `visible_within_m` in its `extras`, in meters; from farther away these things are thinner than a pixel. Measure to the
+  node's box, not to its origin. On the Common Resolve that saves four triangles out of ten and 248 draw calls. In the breakaway file each one hangs below its section or moving
+  part and goes along when that breaks away. It belongs to both the whole and the hurt state; `Near_Section_nn_Intact` is the part that a hit tears off, and hides with `Section_nn_Hull`.
+- **`View_…` and `Bridge_Windows`** on a ship are what you see through its windows from outside: painted rooms and the bridge's glass. Hide each one, with everything below it, as soon as the real room is loaded.
+  `View_Airlock_nn` is the inside of an airlock with its inner door, `AirlockInnerDoor_nn`. The two suits on its rack, `SuitOnRack_mm`, hang below `Near_Section_nn`; hide them too if the
+  real room brings its own. The markers `SuitRack_mm` and `Interact_Airlock_nn` hang below `View_Airlock_nn` and go with it.
+- **Lamps that end in `_Light_Safe` and `_Light_Unsafe`**: show one of the two. Green means that there is air on the other side, red that there is none. Airlocks have them, and so do the small
+  hatches of the Common Resolve's docking ports.
+- **`RunningLight_nn`** and **`EngineLight_nn`** tell how far a ship is seen. A 30 cm lamp is smaller than a pixel from a few hundred meters, so draw a point of light at each one
+  yourself: at least one pixel wide, its strength `candela` divided by the square of the distance in meters. 0.0000025 is as bright as the brightest stars, and a ship's steady running
+  light has that at 20 km. Both `candela` and `color` (red, green, blue, linear) are in the node's `extras`. A running light shines into the half of space that its -Y points to (+Z in the
+  file): red to port, green to starboard, white aft. One with `seconds_on` and `seconds_off` flashes; the others are steady. Never let anything flash more than three times a second. The
+  drive shines aft, 60 degrees to each side; multiply it by the thrust, as `Drive_Ignite` does with its length. Hide the points of a section whose lights are out. So far only the
+  Common Resolve has these markers.
+- **`Petal_nn_Close` and `Petal_nn_Spread`** (the Common Resolve's six armor petals): both clips start from the pose in the file, in which the petals stand 20 degrees open over the homes.
+  `Petal_nn_Close` shuts a petal in 2 seconds: under attack, or in a storm of dust or radiation. `Petal_nn_Spread` opens it to 52 degrees in 4 seconds. Play that when the crew repairs the armor or
+  the homes beneath it, when the ship shows trust at a meeting, or to give the radiators and windows the sun. A petal in one of the two clips goes back by playing it in reverse; never play both
+  on one petal at the same time. Every petal moves alone, so one can close toward a shooter while the others stay.
+- **`Petals_Closed` and `Petals_Spread`** are blend shapes of that ship's shield (`effects/shield.glb`), both 0 at rest. Move each from 0 to 1 together with the clips of the same name. Nothing moves them for you.
+- **`Port_nn_Extend`** opens the armor in front of a docking port, then reaches out 7 m with the collar. Play it backward to pull in and close. The marker `Port_nn` moves with it.
 
 ## Seven ways in which a story holds the player
 
@@ -191,6 +229,10 @@ missing, play its cue in the middle of the line.
 - **Mixing axes.** `floor-plans/*.json` and the guides use Blender's axes: front -Y, up +Z. A point `(x, y, z)` there is `(x, z, -y)` in a model.
   `star-map.json` and the stars convert the same way. A floor plan with a field `axes` has its decks across the hull: apply that first. The catalog already uses the model's axes.
 - **Showing a secret.** A point of interest's `secret` is what there is to find out. Show it only once the player has earned it.
+- **Walking upright through a docking port.** People crouch through small ports (`docking-standard.md`). On the Common Resolve that goes for `PortMedium_nn` too: the medium collar is a
+  stronger hold for larger partners, and people still pass through the small hatch in its middle.
+- **Opening the hatch too early.** `PortHatch_nn` has no clip. Hide it, or swing it aside, once two ships are joined and `Port_nn_Light_Safe` shows.
+- **Showing all parts of a section at once.** Whole and hurt surfaces then lie in each other and flicker.
 
 ## Check your import before you build on it
 

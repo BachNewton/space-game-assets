@@ -21,7 +21,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lore  # noqa: E402
 import lore_told  # noqa: E402
-import one_file  # noqa: E402
+import contract  # noqa: E402
 import performance  # noqa: E402
 import story_check  # noqa: E402
 import world_facts  # noqa: E402
@@ -892,6 +892,9 @@ def main(args):
     counts = {}
     for e in entries.values():
         counts[e.get("kind")] = counts.get(e.get("kind"), 0) + 1
+    if built is not None:
+        for i, t in contract.broken(built):
+            problem(i, t)
     for n in notes:
         print("NOTE   ", n)
     for p in problems:
@@ -903,7 +906,7 @@ def main(args):
         models.save()
         head = {"about": "Built by tools/catalog.py from catalog/entries. Don't edit it. Meters, seconds, kilograms, degrees Celsius; positions in the model's glTF axes (Y up).", "version": past["version"],
                 "counts": dict(sorted(counts.items())), "retired": past["retired"], "marker_directions": MARKERS, "noted_deeds": noted_deeds, "performance": played}
-        text = one_file.write(head, built)
+        text = json.dumps(head, ensure_ascii=False)[:-1] + ', "entries": {\n' + ",\n".join(f"{json.dumps(i)}: {json.dumps(built[i], ensure_ascii=False, separators=(',', ':'))}" for i in sorted(built)) + "\n}}\n"
         write_json(os.path.join(HOME, "text", "en.json"), json.dumps({"about": "Every line of the story. Built by tools/catalog.py, so don't edit. A translation is a copy with the same ids: text/de.json", "lines": story_check.lines(built)}, indent=1, ensure_ascii=False) + "\n")
         write_json(lore_told.LIST, lore_told.page(entries, found, told, ideas))
         wrote = "catalog.json written. " if write_json(OUT, text) else "catalog.json was up to date. "
