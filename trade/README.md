@@ -34,6 +34,26 @@ Everyone's crates stack on everyone else's. The outer size is exact, and nothing
 - **Special:** `crate_cold` (m, cooled), `crate_fragile` (m, hung on springs), `crate_live` (l, air, water and a day lamp), `crate_dangerous` (m, a bolted drum in a cage), `tank_liquid`
   (l, 600 liters), `tank_gas` (l, six bottles). Same grid, same corners.
 
+## Tags
+
+**A player reads the crate itself.** Set a tag to a container's `Tag_01` marker (front) or `Tag_02` (back). From 1.5 m each of its three fields is as large as a playing card in the hand.
+
+| Material, left to right | Says | Pictures in `tags/pictures/` |
+|---|---|---|
+| `Field_Owner` | whose it is | `owner/<culture>.png`, or the mark of a ship, a house or a person |
+| `Field_Contents` | what is in it | `contents/<good or material>.png`; `contents/group_<group>.png` for a kind of good |
+| `Field_Handling` | how to treat it | `handling/` `cold`, `fragile`, `dry`, `upright`, `alive`, `poison`, `blast`, `radiation`. Blank if nothing special |
+
+- Set the picture as the color of that material. Each field is a square of its own with coordinates from 0 to 1. **The pictures in the file are only examples:** replace all three by material name
+  on every tag you hang, so that no tag says something by accident. Where nothing is to be said, set a plain color.
+- A good's `danger` in the catalog gives its sign: `cold_chain` is `cold`, `toxic` is `poison`, `explosive` is `blast`, `radioactive` is `radiation`; `fragile` and `alive` keep their names.
+- **Every danger has an outline of its own:** poison a diamond, blast an octagon, radiation a triangle. So they read without color. Care has no outline.
+- **Selvane and Joined name no owner.** The Selvane keep that field folded shut, on the tag of the Joined it is part of the smooth plate. An empty first field on their tags is not a fault: whoever
+  knows them knows whose crate it is. The same empty field on anyone else's tag means that somebody took the mark off.
+- **A tag can lie.** It says what somebody wants it to say, and the crate can be opened. Nothing on a tag counts anything.
+- A tag stands out about 5 mm from the crate's outer size. Leave it off a side that touches another crate.
+- A survey stake has the same marker (`../mining/README.md`).
+
 ## Nodes and clips
 
 - **`Open`** opens a lid, a door or a valve; every file with something to open rests closed. Every container has it. `tank_liquid` also has `Pour`, the counter's scale `Weigh`.
