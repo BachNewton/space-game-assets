@@ -66,6 +66,20 @@ class Box:
         self.room = self.inset * .80                                   # what may stand out from a wall without leaving the grid
 
 
+def sign_board(part, at, n, w, h, m):
+    """A flat board to print on, wherever something raised runs behind the print: ribs, struts, cracks, patches or rivets. It is exactly as thick as it must be.
+    at: middle of the print, near the wall. n: the way the wall faces, along X or Y. On a wall that is flat there, nothing is made."""
+    from mathutils.bvhtree import BVHTree
+    tree, n = BVHTree.FromBMesh(part.bm), Vector(n)
+    at, u = Vector(at), Vector((-n.y, n.x, 0))
+    hit = [(q[0] - at).dot(n) for i in range(41) for j in range(25) for q in [tree.ray_cast(at + u * ((i / 40 - .5) * w) + Z * ((j / 24 - .5) * h) + n * .1, -n, .2)] if q[0]]
+    if not hit or max(hit) - min(hit) < .0003:
+        return
+    a, b = min(hit) - .0010, max(hit) + .0008
+    size = (w, b - a, h) if abs(n.y) > .5 else (b - a, w, h)
+    part.box(size, at + n * ((a + b) / 2), m, min(.0015, (b - a) * .3), 2)
+
+
 def tag(n, part, x, z, side=-1, w=.246, h=.115):
     """Marker Tag_nn: where a tag of tags.py hangs, side -1 on the front, 1 on the back. It lies on whatever stands out farthest behind the tag, so that no rib or rivet pokes through."""
     from mathutils.bvhtree import BVHTree
@@ -466,9 +480,10 @@ def crate(name, who, size):
     zt = zl + {"s": 0, "m": .075, "l": .115}[size]                     # the tag hangs here, the printed label below it; a small crate has room for one
     if ink and who != "oshene":
         lw = {"s": .13, "m": .19, "l": .26}[size]
-        if st["panel"] in ("planks", "hex", "flowing", "twelve"):      # boards to write on, where the wall itself has no flat place
-            for x, z, a, q in ((-W * .24, zl - {"m": .060, "l": .080}.get(size, 0), lw + .014, lw * .56 + .014), (W * .20, zl + .002 * k, .33 * k, .125 * k))[size == "s":]:
-                body.box((a, b.room * .5, q), (x, yw - b.room * .74, z), wl, .0015, 2)
+        for x, z, a, q in ((-W * .24, zl - {"m": .060, "l": .080}.get(size, 0), lw + .014, lw * .56 + .014), (W * .20, zl + .002 * k, .33 * k, .125 * k))[size == "s":]:
+            sign_board(body, (x, yw, z), f, a, q, wl)
+        for s in (-1, 1):
+            sign_board(body, (s * (W / 2 - e), 0, zi + (cut - {"s": .118, "m": .180, "l": .235}[size] - zi) * .5), (s, 0, 0), .18 * k, .070 * k, wl)
         if size != "s":
             decal(body, f"label:{who}:{n}:{'pale' if who != 'pellin' else 'yellow'}:ink", (-W * .24, yw, zl - {"m": .060, "l": .080}[size]), f, Z, lw, lw * .56, worn=c["wear"] * .6, rough=.55, coat_mm=.10, **face)
         decal(body, f"num:{n % 90 + 10}-{(n * 7919) % 9000 + 1000}:{ink}", (W * .20, yw, zl + .02 * k), f, Z, .30 * k, .066 * k, worn=c["wear"] * .8, **face)
@@ -572,6 +587,10 @@ def crate_xl(name, who):
     n = WHO.index(who) * 37 + 33
     ink, face = st["print"], dict(depth=.022, facing=.7)
     if ink and who != "oshene":
+        sign_board(L, (dw * .42, -.006, dh * .17), -Y, .462, .272, wl)
+        sign_board(Rr, (-dw * .48, -.006, dh * .109), -Y, .50, .70, wl)
+        for s in (-1, 1):
+            sign_board(body, (s * (W / 2 - e), .30, zc + .345), (s, 0, 0), .56, .27, wl)
         decal(L, f"label:{who}:{n}:{'pale' if who != 'pellin' else 'yellow'}:ink", (dw * .42, -.006, dh * .17), -Y, Z, .44, .25, worn=c["wear"] * .6, rough=.55, **face)
         decal(Rr, f"num:{n % 90 + 10}:{ink}", (-dw * .48, -.006, dh * .22), -Y, Z, .44, .32, worn=c["wear"] * .8, **face)
         decal(Rr, f"num:{(n * 7919) % 9000 + 1000}:{ink}", (-dw * .48, -.006, -dh * .02), -Y, Z, .46, .085, worn=c["wear"] * .8, **face)
@@ -587,7 +606,7 @@ def crate_xl(name, who):
     collide((W - .1, .055, H - .02), (0, D_ / 2 - .030, H / 2))
     collide((W - .01, D_ - .01, zi), (0, 0, zi / 2 + .001))
     collide((W - .01, D_ - .01, .075), (0, 0, H - .0385))
-    touched(W, D_, H, None, [(s * .115, -D_ / 2, zc - .14) for s in (-1, 1)], 2.0)
+    touched(W, D_, H, k=2.0)
     mark("Stack_01", (0, 0, H))
     mark("Load_01", (0, .02, zi + .001))
     tag(1, L, dw * .42, dh * .17 + .20)
@@ -777,8 +796,7 @@ def crate_live():
     body.cyl((x1 - .10, y0 - .022, z0 + .11), (x1 - .10, y0 - .008, z0 + .11), .024, mat("paint", (.035, .16, .30)))
     body.lathe([(.0, .0), (.075, .0), (.085, .034), (.081, .034), (.070, .006), (0, .006)], s, T(x1 - .13, y0 + .13, .165), 40)
     body.lathe([(.0, .022), (.0775, .022)], mat("glass", (.55, .70, .75), rough=.03, alpha=.35, label="Water"), T(x1 - .13, y0 + .13, .165), 40, cap=False)
-    decal(body, "sign:live:pale", (-.34, y0, z0 + .080), -Y, Z, .10, .10, .012, worn=.3)
-    decal(body, "sign:up:pale", (-.22, y0, z0 + .080), -Y, Z, .10, .10, .012, worn=.3)
+    decal(body, "sign:up:ink", (-.22, y0, z0 + .080), -Y, Z, .10, .10, .012, worn=.3)
     clip("Open", d, "rotation_euler", [(0, (0, 0, 0)), (.3, (0, 0, -3)), (1.5, (0, 0, -115))])
     collide((W, D_, .17), (0, 0, .085))
     collide((W, D_, .11), (0, 0, H - .055))
@@ -849,7 +867,7 @@ def tank_liquid():
     body = Part("Body")
     frame(body, b, fr)
     bw, bd, z0, z1 = W - .11, D_ - .11, .075, H - .085
-    body.box((W - .08, D_ - .08, .014), (0, 0, .054), s, .002, 1)
+    body.box((W - .08, D_ - .08, .014), (0, 0, .0556), s, .002, 1)   # its underside clears the corner blocks
     for x in (-.36, 0, .36):
         body.box((.07, D_ - .10, .030), (x, 0, .034), fr, .004, 2)
     o = lambda q: rounded(bw - q, bd - q, .075, 9)                     # noqa: E731
@@ -866,8 +884,8 @@ def tank_liquid():
     liq = mat("glass", (.06, .22, .30), rough=.05, alpha=.85, label="Liquid")
     body.box((gw + .020, .012, z1 - z0 - .12), (.40, yg - .005, (z0 + z1) / 2), fr, .004, 2)
     body.box((gw - .004, .0012, z1 - z0 - .16), (.40, yg - .0116, (z0 + z1) / 2), mat("plastic", (.72, .73, .71), rough=.5), 0)
-    body.box((gw * .36, .004, lv - z0 - .08), (.40, yg - .0140, (lv + z0 + .08) / 2), liq, .001, 1)
-    body.cyl((.40, yg - .0146, z0 + .08), (.40, yg - .0146, z1 - .08), .0125, gl, seg=20)
+    body.box((gw * .36, .0046, lv - z0 - .083), (.40, yg - .0137, (lv + z0 + .083) / 2), liq, .001, 1)
+    body.cyl((.40, yg - .0146, z0 + .076), (.40, yg - .0146, z1 - .076), .0125, gl, seg=20)
     for k in range(13):
         body.box((.012 if k % 3 else .020, .0008, .0016), (.40 - gw / 2 + .012, yg - .0126, z0 + .10 + k * (z1 - z0 - .20) / 12), dark, 0)
     body.cyl((-.18, 0, z1 - .004), (-.18, 0, z1 + .018), .105, poly, hole=.088)

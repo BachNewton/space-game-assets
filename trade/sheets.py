@@ -2,7 +2,7 @@
 
     python sheets.py <folder with the pictures of look.py>
 
-It looks there for <model>.png, open/<crate>.png, lead_trade.png and lead_mining.png, and writes renders/*.png in both folders.
+It looks there for <model>.png, open/<crate>.png, lead_trade.png, lead_mining.png and tags.png (all tags on a wall, four in a row), and writes renders/*.png in both folders.
 """
 import glob
 import json
@@ -83,6 +83,8 @@ def main(src):
         sheet(os.path.join(T, f"{k}_{w}_trade.png"), f"{w.capitalize()} trade", [(at(f"open/{w}_crate_{s}"), SIZE[s].capitalize()) for s in SIZE] + [(at(w + "_money"), "Money")] + goods(w))
     sheet(os.path.join(T, "15_special_containers.png"), "", [(at(f), nice(" ".join(f.split("/")[-1].split("_")[::-1]))) for f in ("open/crate_cold", "open/crate_fragile", "open/crate_live", "open/crate_dangerous", "tank_liquid", "tank_gas")])
     sheet(os.path.join(T, "16_market_and_goods_of_every_port.png"), "Every port", [(at("counter"), "Trader's counter"), (at("price_board"), "Price board"), (at("exchange_money"), "Exchange money")] + goods("none"))
+    hung = "human marowen oshene selvane brannoc pellin ombrey hallin stelk amarit lorune kesh joined plain".split()
+    lead(at("tags"), os.path.join(T, "17_tags_that_say_what_is_inside.png"), [(nice(w), 204 + 398 * (k % 4), 225 + 207 * (k // 4)) for k, w in enumerate(hung)])
     for k, o in enumerate(ORES, 2):
         rocks = [(at(f"{o}_{p}_{s}"), f"{a}, {b}") for p, a in (("ground", "Ground"), ("asteroid", "Asteroid")) for s, b in (("whole", "whole"), ("half", "half mined"), ("empty", "used up")) if os.path.exists(at(f"{o}_{p}_{s}"))]
         sheet(os.path.join(M, f"{k}_{o}.png"), nice(o), rocks + [(at(o + "_pieces"), "Loose pieces"), (at(o), "Packed")])

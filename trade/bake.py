@@ -695,12 +695,12 @@ def paint_model(path):
             pics[name] = cv2.imencode(".jpg", a, [cv2.IMWRITE_JPEG_QUALITY, k, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, sub, cv2.IMWRITE_JPEG_OPTIMIZE, 1])[1].tobytes()
         if sum(map(len, pics.values())) < room:
             break
-    write(j, blob, pics, info)
+    write(j, blob, pics, info, os.path.join(os.path.dirname(path), "ready"))
     print(f"PAINTED {info['name']}: {len(FV)} triangles, {px} px, {1000 * float(size[t].median()):.2f} mm a texel, {len(t) / px / px:.0%} used, {os.path.getsize(info['out']) / 2 ** 20:.1f} MB, {time.time() - t0:.0f} s", flush=True)
 
 
-def write(j, blob, pics, info):
-    """The finished file: what was painted becomes one material, and nothing else changes."""
+def write(j, blob, pics, info, spare):
+    """The finished file: what was painted becomes one material, and nothing else changes. It is put together in the folder `spare`."""
     out, views, acc = bytearray(), [], []
 
     def put(data, target=None):
@@ -764,6 +764,9 @@ def write(j, blob, pics, info):
         if m["name"] in extra:
             images.append(dict(name=m["name"].lower(), mimeType="image/png", bufferView=put(open(extra[m["name"]], "rb").read())))
             m["emissiveTexture"] = dict(index=len(images) - 1)
+    for m in [m for m in mats if m["name"] in info.get("cards", {})]:                                 # cards that show an example until a game puts its own picture there
+        images.append(dict(name=m["name"].lower(), mimeType="image/png", bufferView=put(open(os.path.join(HERE, "tags", "pictures", info["cards"][m["name"]]), "rb").read())))
+        m["pbrMetallicRoughness"] = dict({k: v for k, v in m["pbrMetallicRoughness"].items() if k != "baseColorFactor"}, baseColorTexture=dict(index=len(images) - 1))
     for n in j["nodes"]:
         n.pop("extras", None)
     new = dict(asset=dict(version="2.0", generator="space-game-assets"), scene=0, scenes=j["scenes"], nodes=j["nodes"], meshes=j["meshes"], materials=mats, textures=[dict(source=i, sampler=0) for i in range(len(images))],
@@ -771,11 +774,15 @@ def write(j, blob, pics, info):
     for k in ("animations", "extensionsUsed", "extensions"):
         if j.get(k):
             new[k] = j[k]
-    from zfight import save
+    from zfight import fix, save
     out.extend(b"\0" * (-len(out) % 4))
     new["buffers"][0]["byteLength"] = len(out)
     os.makedirs(os.path.dirname(info["out"]), exist_ok=True)
-    save(info["out"], new, out)
+    ready = os.path.join(spare, os.path.basename(info["out"]))
+    os.makedirs(os.path.dirname(ready), exist_ok=True)
+    save(ready, new, out)
+    fix(ready)                                                         # parts surfaces that would flicker, so that no model ever lies in the repo without it
+    os.replace(ready, info["out"])
 
 
 try:

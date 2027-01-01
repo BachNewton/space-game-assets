@@ -22,6 +22,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get("TAGS_OUT") or os.path.join(HERE, "tags")
 F, STEP = .070, .0765                                                  # side of a field, and from one to the next
 W, H = .242, .084                                                      # the plate
+EXAMPLE = dict(human=("human", "translator", "dry"), marowen=("marowen", "grain", "dry"), oshene=("oshene", "reference_clock", "fragile"), selvane=(None, "cipher_key", "dry"), brannoc=("brannoc", "oath_iron", "upright"),
+               pellin=("pellin", "bottled_fuel", "blast"), ombrey=("ombrey", "fever_medicine", "cold"), hallin=("hallin", "medical_kit", "dry"), stelk=("stelk", "uranium", "radiation"), amarit=("amarit", "seed_stock", "alive"),
+               lorune=("lorune", "manuscript", "fragile"), kesh=("kesh", "ration", "cold"), joined=(None, "still_band", "poison"), plain=("human", "iron", "upright"))
 BLANK = (.72, .69, .60)                                                # an empty card
 
 
@@ -39,7 +42,7 @@ def windows(r=.003, size=F):
 
 
 def human(p):
-    """Pressed and painted plate with windows. Cards slide in from above, a sprung wire keeps them, two quarter-turn screws hold the plate."""
+    """Pressed and painted plate with windows. Cards slide in from behind, two quarter-turn screws hold the plate."""
     c = C["human"]
     blue, al, s = mat("paint", c["second"], rough=.40, chip=1.0), mat("metal", (.56, .57, .58), rough=.38, brush="x"), steel()
     p.prism(rounded(W, H, .006, 5), .0014, al, bevel=.0004)
@@ -49,7 +52,6 @@ def human(p):
         p.slab(rounded(.030, .016, .007, 6), [ngon(20, .0042)], .0026, al, at=T(x * .084, H / 2 + .0062, 0))
         p.lathe([(.0060, .0026), (.0060, .0036), (.0052, .0042), (0, .0042)], s, T(x * .084, H / 2 + .0070, 0), 28)
         p.box((.0084, .0012, .0006), T(x * .084, H / 2 + .0070, .0043) @ R(25 * x, "Z"), rubber(), 0)
-    p.tube(curve([(-W / 2 + .004, -H / 2 + .0017, .0042), (-.03, -H / 2 + .0017, .0046), (.03, -H / 2 + .0017, .0046), (W / 2 - .004, -H / 2 + .0017, .0042)], 5), .0006, s, 8)
 
 
 def brannoc(p):
@@ -267,10 +269,12 @@ def plain(p):
 def make(name):
     who = name[:-4]
     c = C["none" if who == "plain" else who]
-    Asset(name, os.path.join(OUT, name + ".glb"), 1024, c["wear"], c["dirt"], 70 + ALL.index(name))
+    Asset(name, os.path.join(OUT, name + ".glb"), 1024, 0, c["dirt"], 70 + ALL.index(name))
     p = Part("Tag")
     p.m = R(90, "X")
     globals()[who](p)
+    show = dict(zip(("owner", "contents", "handling"), EXAMPLE[who]))   # an example in each field; a game puts its own pictures there
+    kit.S.look["cards"] = {"Field_" + k.capitalize(): f"{k}/{v}.png" for k, v in show.items() if v}
     kit.finish([(p, f"Field_{k}") for k in ("Owner", "Contents", "Handling")])
 
 
