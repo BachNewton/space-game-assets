@@ -181,6 +181,12 @@
      "items": {
       "$ref": "story.json#/$defs/effect"
      }
+    },
+    "starts_when": {
+     "$ref": "story.json#/$defs/condition"
+    },
+    "because": {
+     "$ref": "story.json#/$defs/because"
     }
    },
    "required": [

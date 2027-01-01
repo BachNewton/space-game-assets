@@ -61,11 +61,53 @@
     "quest": {
      "$ref": "common.json#/$defs/id",
      "description": "Goes with is: open, done, or the id of one of its endings"
+    },
+    "did": {
+     "enum": [
+      "attacked",
+      "destroyed",
+      "killed",
+      "stunned",
+      "spared",
+      "rescued",
+      "left_behind",
+      "visited",
+      "landed_on",
+      "searched",
+      "scanned",
+      "hours_with",
+      "hours_at",
+      "traded_with",
+      "profit_percent",
+      "collected",
+      "gave_to",
+      "stole_from",
+      "sent"
+     ],
+     "description": "Something that the player did, in the world and not in words. Goes with to, and at_least or at_most. The table is in catalog/README.md"
+    },
+    "to": {
+     "$ref": "common.json#/$defs/id",
+     "description": "did: to whom or what. A culture stands for everyone and everything of that culture"
+    },
+    "during": {
+     "$ref": "common.json#/$defs/id",
+     "description": "did: only what was done while this quest was open"
+    },
+    "days_since": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3650,
+     "description": "did: the last time was at least this many days of the game ago"
+    },
+    "at_most": {
+     "type": "number",
+     "description": "did: no more than this. 0 means that it never happened"
     }
    },
    "required": [],
    "additionalProperties": false,
-   "description": "Something that is true or not. Exactly one question: all, any, not, fact (with is or at_least), trust (with at_least), in_room, at, used, has, quest (with is)"
+   "description": "Something that is true or not. Exactly one question: all, any, not, fact (with is or at_least), trust (with at_least), in_room, at, used, has, quest (with is), did (with to, and at_least or at_most)"
   },
   "effect": {
    "type": "object",
@@ -101,11 +143,33 @@
     "start": {
      "$ref": "common.json#/$defs/id",
      "description": "A dialogue, scene or quest"
+    },
+    "appear": {
+     "$ref": "common.json#/$defs/id",
+     "description": "A character, ship or thing is at a place from now on. Goes with at"
+    },
+    "at": {
+     "$ref": "common.json#/$defs/id",
+     "description": "appear: a ship, station, world or system"
+    },
+    "leave": {
+     "$ref": "common.json#/$defs/id",
+     "description": "A character, ship or thing is gone from where it was"
+    },
+    "prices_of": {
+     "$ref": "common.json#/$defs/culture",
+     "description": "What this culture asks of the player in trade. Goes with times"
+    },
+    "times": {
+     "type": "number",
+     "minimum": 0.25,
+     "maximum": 4,
+     "description": "prices_of: 1 is the usual price"
     }
    },
    "required": [],
    "additionalProperties": false,
-   "description": "Something that changes. Exactly one: set, add, trust, give, take, start"
+   "description": "Something that changes. Exactly one: set, add, trust, give, take, start, appear (with at), leave, prices_of (with times)"
   },
   "spot": {
    "type": "object",
@@ -141,6 +205,12 @@
   "draft": {
    "type": "boolean",
    "description": "true while the words are a first version that the author of the story has not approved"
+  },
+  "because": {
+   "type": "string",
+   "minLength": 20,
+   "maxLength": 400,
+   "description": "How a deed of the player led here, and how whoever acts on it came to know. Needed when starts_when asks for a deed. For people who build and test, never shown"
   }
  }
 }

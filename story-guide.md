@@ -49,6 +49,44 @@ Then close the holes:
 - **No famous thought experiment,** in any costume. A player who can say "I know this one" has stopped thinking about the people.
 - **Afterward nobody can say for certain that it was right,** and somebody in the story disagrees with what the player did, for a good reason.
 
+## Choices are made by doing
+
+Talk is one way to choose, and often the smallest. **The player's whole behavior is their answer:** whom they attack and whom they let go, whom they go back for, which world they visit and what they do there, whom they trade with and
+how hard they bargain, what they dig up and from whose ground, whom they sit with in the evening. The story takes all of it seriously, as it would take a person seriously: by what they do, more than by what they say.
+
+**While it happens**
+
+- **The world asks, and no menu does.** A beaten ship drifts with its weapons dead. The game says nothing; the player fires, hails it, tows it, or flies on. Each was possible, and each was a choice.
+- **Ask first whether it can be done without words.** A conversation is for what only words can do: promise, lie, ask, tell. If the choice is to help somebody, the player helps, with their hands and their time.
+- **Time is the most honest choice.** An evening with one person is an evening without the others. The story never blocks this or points it out.
+- **The first officer also chooses by sending.** Whom they send, whom they keep back, and whether they go themselves says what they think of people, and the people notice.
+- **Leaving something alone counts,** if the player could know that it was there: a call not answered, a door not opened, a thing found and never reported.
+- **Words and deeds are compared.** Somebody who was promised help and saw the player trading instead has learned something, and so has whoever watched.
+
+**Finding out what can be done is part of deciding**
+
+If the options are always clear, so are their results. The player works out for themself what they could do, as anybody has to.
+
+- **The game never announces how many ways there are.** No list of options, no "choose how to solve this", no note afterward about the road not taken. The task in the log says what is wrong, not what to do about it.
+- **The world shows what is possible, for those who look.** A tool left in a room, a duty list on a wall, somebody's habit, a remark that made no sense an hour ago. The player puts it together; nobody does it for them.
+- **More looking finds more.** The ways seen at first glance work, and so can doing nothing. Someone who reads the log, asks a second person or walks down to the engine room sees another, with a price of its own.
+- **Hidden isn't arbitrary.** Whoever hears about an option afterward thinks "I could have thought of that". If only its writer could have, it needs a trace in the world.
+- **Results stay uncertain in the same way.** The player can judge a risk from what they know of these people. Nobody tells them how it will end.
+
+**Afterward**
+
+- **Unexpected before, obvious after.** The player didn't see it coming, and then says "of course". The test is one sentence: *this happened because the player did that, and these people knew of it because of this*. It is written
+  down with the story (`because`). If that sentence needs luck, the link is false.
+- **News travels through people.** A deed has consequences where somebody saw it, was told, or found the traces. It takes time, and it changes on the way: two worlds may hear two versions. What nobody knows stays between the player and
+  themself, unless they tell.
+- **It comes back in another form.** A hard bargain doesn't return as a higher price only. The trader sold their second engine to pay for it, and now drifts where the player is the nearest ship.
+- **Not as a punishment.** Kindness can come back as trouble and a harsh act as help. If good deeds always pay, they are an investment.
+- **It opens a new choice.** A consequence that only informs is half a consequence. The best ones put the player before someone they made.
+- **A habit weighs more than one act.** Anybody can have a bad day. What the player does every time is who they are, and people aboard have begun to count on it, or to fear it.
+- **An accident is treated as one.** A stray shot isn't a declaration. Before a deed weighs heavily, the player could see roughly what they were doing.
+
+Every story plan lists the deeds beside the talk: for each important turn, what a player can **do** about it without opening a conversation. An opening with only answers to pick is sent back.
+
 ## What changes because it is a game
 
 A novel decides what its people do. A game hands that to the player, and much that works on a page stops working.
@@ -75,7 +113,7 @@ A novel decides what its people do. A game hands that to the player, and much th
 - **Don't promise reactions that aren't there.** A line such as "she will remember that" is a debt. Either the story pays it, or the line goes.
 - **The gun doesn't solve it.** Force can end a scene, and what it ends stays ended.
 
-**How to afford it.** Branches that split and stay split double the work each time. Instead, a story opens, lets the player do things in any order, and comes together again, while **facts** and **trust** remember what
+**How to afford it.** Branches that split and stay split double the work each time. Instead, a story opens, lets the player do things in any order, and comes together again, while **facts**, **trust** and the diary of the player's **deeds** remember what
 was done. Later stories ask for those facts. Small pieces that wait for the right facts are worth more than one big branch.
 
 ## The player's first hours
@@ -103,16 +141,23 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 ## How a story is made
 
 1. **The choice first, with Kyle.** Before a line is written, lay out: the situation and why it is hard; what each person wants and why; what the player can do, including nothing, and what each thing gets and costs, and whom;
-   the ways out a clever player will try; what stays unknown. Kyle decides.
+   the ways out a clever player will try; which of all this is done rather than said; what stays unknown. Kyle decides.
 2. **The plan.** Each quest, step and conversation holds **one change**. Say what would be lost without it. One without a change is cut; one with two is split. Check: who knows what, and from where; what each person
    wants; what a player has seen by then in the worst order.
-3. **A reader who doesn't know the plan** reads it, and says where it doesn't hold.
-4. **Draft,** whole conversations at a time, each with `notes`: what it is meant to do, and where the writer doubts it. Notes stay in the entry and never reach the game.
-5. **The machine checks logic:** `python tools/catalog.py` finds dead ends, steps that can't be finished, facts that nobody asks for. It can't judge writing, and nobody should add a rule that tries.
-6. **Somebody fresh plays it on paper,** from `catalog/text/en.json` and the entries without notes, two or three times with different answers: where were you lost, which answers felt the same, what did you want to do and couldn't, whom
+3. **The blind review: "What would you do?"** Several fresh readers get only what a player has seen, heard and could touch by then. They never get the plan, the options or a hint that any are missing. Each plays a different kind of person, and
+   writes down everything that they would try, look for, ask and ignore, and what they expect to come of it. Then we compare:
+   - **Wanted, and not possible:** work for us. Make it possible, with a price of its own, or show in the world why it is closed.
+   - **Possible, and nobody thought of it:** it needs a trace in the world, or it goes.
+   - **Everybody wanted the same:** the situation has a right answer, and is built again.
+   - **Expected a result that nobody intended:** a signal in the scene points the wrong way.
+   Repeat with new readers after each larger change, and add what real players try later. What was asked for and what became of it stays in the quest's `notes`.
+4. **A reader who doesn't know the plan** then reads the plan itself, and says where it doesn't hold.
+5. **Draft,** whole conversations at a time, each with `notes`: what it is meant to do, and where the writer doubts it. Notes stay in the entry and never reach the game.
+6. **The machine checks logic:** `python tools/catalog.py` finds dead ends, steps that can't be finished, facts that nobody asks for. It can't judge writing, and nobody should add a rule that tries.
+7. **Somebody fresh plays it on paper,** from `catalog/text/en.json` and the entries without notes, two or three times with different answers: where were you lost, which answers felt the same, what did you want to do and couldn't, whom
    did you believe?
-7. **Redraft what a scene does, reword what a sentence does.** Never fix a scene by adding a line to it. Argue for cuts.
-8. `draft` stays `true` until Kyle has accepted the words.
+8. **Redraft what a scene does, reword what a sentence does.** Never fix a scene by adding a line to it. Argue for cuts.
+9. `draft` stays `true` until Kyle has accepted the words.
 
 ## Sources
 

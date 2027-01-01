@@ -56,6 +56,9 @@
     "starts_when": {
      "$ref": "story.json#/$defs/condition"
     },
+    "because": {
+     "$ref": "story.json#/$defs/because"
+    },
     "again": {
      "type": "boolean",
      "description": "Whether it can be held more than once"

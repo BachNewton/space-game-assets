@@ -92,8 +92,29 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | `scene` | Acts on a timeline, in seconds. `view: "player"` plays through the player's eyes, `"cameras"` through those it names |
 | `quest` | Steps. A step is done when its `done_when` is true. Then comes `next`, the first of its `branches` that is true, or an ending (`ends`) |
 
-**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `has` or `quest` (with `is`).
-**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take` or `start`. Both are the same everywhere, in `catalog/schema/story.json`.
+**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `has`, `quest` (with `is`) or `did` (with `to`, and `at_least` or `at_most`).
+**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave` or `prices_of` (with `times`). Both are the same everywhere, in `catalog/schema/story.json`.
+
+**Deeds** (`did`) are what the player does in the world, without a word. The engine keeps a diary of them in the saved game: what, to which id, where, when (in days of the game), and how much. It writes down
+**every** deed from the first minute, also those that no story asks for yet, because a later story may. Nothing on the screen says that a deed was noted.
+
+| Deed | Counts | When to write it down |
+|---|---|---|
+| `attacked`, `destroyed`, `killed`, `stunned` | times | The player or a weapon of the player's ship did it |
+| `spared` | times | The player could have finished someone who was beaten or fleeing, and the fight ended without it |
+| `rescued` | times | They were in danger, and left it with the player's help |
+| `left_behind` | times | The player knew that they needed help, and left or came too late |
+| `visited`, `landed_on`, `searched`, `scanned` | times | `searched` means that the player has looked at what there was to find |
+| `hours_with`, `hours_at` | hours of the game | The player was near that person, or in that place, and not in a menu |
+| `traded_with` | deals | |
+| `profit_percent` | average of all deals | How far the player came out ahead of the fair prices in the catalog. 0 is fair, 40 is hard bargaining, -20 is generous |
+| `collected` | units | Taken from the ground, a wreck or an asteroid |
+| `gave_to`, `stole_from` | units | Without payment. `stole_from` counts whether or not somebody saw |
+| `sent` | times | The player ordered this person to do something dangerous or unwelcome |
+
+- `to` is an id. A culture's id stands for everyone and everything of that culture. `during` limits it to one quest, and `days_since` waits until the last time is that long ago.
+- `at_most: 0` asks for what the player did **not** do.
+- What begins because of a deed says in `because` how one led to the other, and how whoever acts on it came to know. It is for building and testing, and never shown.
 
 - A dialogue or scene with `starts_when` begins as soon as that is true. Without it, something has to `start` it. It runs once, unless `again` is true.
 - Rooms are ids from the floor plan of `place`, and markers are points in the model of that room.

@@ -8,8 +8,15 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("quest", "dialogue", "scene", "character", "fact")
-ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "has", "quest")
-CHANGES = ("set", "add", "trust", "give", "take", "start")
+ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "has", "quest", "did")
+CHANGES = ("set", "add", "trust", "give", "take", "start", "appear", "leave", "prices_of")
+SHIPS = ("starship", "shuttlecraft", "station", "civilian_ship")
+PLACES = ("world", "system", "station", "capital", "point_of_interest", "derelict", "anomaly", "nebula", "starship", "shuttlecraft", "civilian_ship")
+DEEDS = {"attacked": SHIPS + ("character", "satellite"), "destroyed": SHIPS + ("satellite",), "killed": ("character",), "stunned": ("character",), "spared": SHIPS + ("character",),
+         "rescued": SHIPS + ("character",), "left_behind": SHIPS + ("character",), "visited": PLACES, "landed_on": ("world", "capital", "point_of_interest"),
+         "searched": PLACES, "scanned": PLACES + ("character", "satellite", "debris", "asteroid"), "hours_with": ("character",), "hours_at": PLACES + ("room",),
+         "traded_with": ("character", "station", "civilian_ship"), "profit_percent": ("character", "station", "civilian_ship"), "collected": ("good", "material"),
+         "gave_to": ("character", "station", "civilian_ship"), "stole_from": ("character",) + SHIPS, "sent": ("character",)}   # what each can be done to, besides a culture
 NEEDS = {"walk_to": "spot", "stand_at": "spot", "play": "clip", "open": "clip", "look_at": "at", "say": "line", "effect": "effect", "camera": "camera", "change": "does"}
 
 
@@ -108,6 +115,15 @@ def check(entries, built, problem, note):
                     problem(i, "trust needs a character and at_least")
                 elif a == "quest" and (kind(o["quest"]) != "quest" or o.get("is") not in ["open", "done"] + [x["id"] for x in entries.get(o["quest"], {}).get("values", {}).get("endings", [])]):
                     problem(i, f"asks for a quest or an ending that doesn't exist: {o['quest']}")
+                elif a == "did":
+                    if kind(o.get("to")) not in DEEDS.get(o["did"], ()) + ("culture",):
+                        problem(i, f"asks whether the player {o['did']} {o.get('to')!r}, which can't be")
+                    if ("at_least" in o) == ("at_most" in o):
+                        problem(i, f"did {o['did']} needs either at_least or at_most")
+                    elif "days_since" in o and "at_most" in o:
+                        problem(i, f"did {o['did']}: days_since asks when it last happened, so it goes with at_least")
+                    if "during" in o and kind(o["during"]) != "quest":
+                        problem(i, f"during {o['during']}, which is no quest")
                 elif a == "has" and o["has"] not in entries:
                     problem(i, f"asks for {o['has']}, which doesn't exist")
                 elif a in ("at", "used"):
@@ -129,12 +145,18 @@ def check(entries, built, problem, note):
                     problem(i, "trust needs a character and by")
                 elif w in ("give", "take") and o[w] not in entries:
                     problem(i, f"{w}s {o[w]}, which doesn't exist")
+                elif w in ("appear", "leave") and (kind(o[w]) not in ("character",) + SHIPS + ("container", "derelict", "satellite") or (w == "appear" and kind(o.get("at")) not in PLACES)):
+                    problem(i, f"{o[w]} can't {w} like that")
+                elif w == "prices_of" and (kind(o[w]) != "culture" or "times" not in o):
+                    problem(i, "prices_of needs a culture and times")
                 elif w == "start":
                     started.add(o["start"])
                     if kind(o["start"]) not in ("dialogue", "scene", "quest"):
                         problem(i, f"starts {o['start']}, which is no dialogue, scene or quest")
             elif k == "where":
                 spot(i, e, o)
+        if "because" not in v and "starts_when" in v and any("did" in c for c in conditions(v["starts_when"])):
+            problem(i, "begins because of a deed, so because must say how it led here and who knew")
         for k, o in [("the entry", v)] + list(walk(v)):
             for name in ("does", "on_start", "on_done", "at_end"):
                 both = [x["start"] for x in o.get(name, []) if isinstance(x, dict) and kind(x.get("start")) in ("dialogue", "scene")] if isinstance(o.get(name), list) else []
@@ -228,7 +250,7 @@ def finish(i, e, entries, mine, problem):
             return bool(f) and (json.dumps(c["is"]) in facts[c["fact"]] if "is" in c else c["fact"] in grows or any(json.loads(x) >= c["at_least"] for x in facts[c["fact"]]))
         if "has" in c:
             return c["has"] in has
-        return True                                                    # a place, trust or the other quest: possible in itself
+        return True                                                    # a place, a deed, trust or the other quest: possible in itself
 
     def do(effects):
         for x in effects:
