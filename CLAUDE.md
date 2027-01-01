@@ -1,5 +1,7 @@
 # space-game-assets
 
+**Two guides:** this one is for changing the assets. If you are building a game with them, read [AGENTS.md](AGENTS.md) instead.
+
 **The goal: this repo provides every asset that a space game needs.** Engineers build the engine and plug these in; they create nothing
 of their own. `asset-list.md` lists what is ready and what is missing. Keep it up to date.
 

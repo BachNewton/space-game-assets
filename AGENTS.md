@@ -1,6 +1,6 @@
 # For AI agents: putting these assets into a game
 
-This is for an agent that builds a game with these assets, in any engine. To change the assets themselves, read `CLAUDE.md` instead.
+**Two guides:** this one is for building a game with the assets, in any engine. If you are changing the assets themselves, read [CLAUDE.md](CLAUDE.md) instead, whichever agent you are.
 
 **Permission first.** The assets aren't free to use: a game needs written permission from the owner (`LICENSE.md`). If you don't know whether the people you work
 for have it, ask them before you build on this.

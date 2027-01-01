@@ -40,6 +40,9 @@ def problems(text):
         like = re.compile(re.sub(r"<[^>]*>|\\\*", "[^/]+", re.escape(p).replace(r"\<", "<").replace(r"\>", ">")) + "$")
         if not any(like.match(t) for t in tracked):
             bad.append(f"names {p}, which isn't in Git")
+    for a, b in (("AGENTS.md", "CLAUDE.md"), ("CLAUDE.md", "AGENTS.md")):          # an agent loads only one of them by itself
+        if f"]({b})" not in "\n".join(read(a).split("\n")[:8]):
+            bad.append(f"and CLAUDE.md must point to each other at the top, but {a} doesn't link to {b}")
     for n, word in SECTIONS.items():
         if f"## {n}. {word}" not in read("universe-guide.md"):
             bad.append(f"points to section {n} of universe-guide.md for {word}")
