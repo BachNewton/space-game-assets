@@ -48,7 +48,7 @@ class Herb:
     # ------------------------------------------------------------ parts
     def bend(s, p, d, length, n, give, tip=0.):
         """A curve of n steps that starts at p in direction d and gives way to its weight; give: how much, tip: how much more toward its end."""
-        P, D, h = [p], [d], length / n
+        P, D, h = [p], [d], length / max(1, n)
         for i in range(n):
             g = give * (1 + tip * i / n) / n
             d = unit(d - UP * g * (1 - .5 * max(0, -d[2])))

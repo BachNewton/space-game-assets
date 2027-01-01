@@ -29,7 +29,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       10,
@@ -162,7 +162,7 @@
      "float": 0,
      "slide": 0.16
     },
-    "lowest_point_cm": -0.0,
+    "lowest_point_cm": -0.02,
     "joints_deg": {
      "knee": [
       14,
@@ -199,7 +199,7 @@
      "float": 0,
      "slide": 0.16
     },
-    "lowest_point_cm": -0.0,
+    "lowest_point_cm": -0.02,
     "joints_deg": {
      "knee": [
       14,
@@ -241,7 +241,7 @@
      "float": 0,
      "slide": 0.04
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       14,
@@ -280,7 +280,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       96,
@@ -322,7 +322,7 @@
      "float": 0,
      "slide": 0.04
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       14,
@@ -347,8 +347,8 @@
    "length_s": 4.8,
    "frames": 144,
    "loops": true,
-   "console_height_m": 1.068,
-   "hands_y_blender": -0.494,
+   "console_height_m": 1.067,
+   "hands_y_blender": -0.493,
    "seated": false,
    "place": "put the middle of the controls under the fingers, toward -Y in Blender (+Z in glTF)",
    "measured": {
@@ -357,7 +357,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       15,
@@ -374,7 +374,7 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 2.0,
-    "hardest_change_cm": 2.23,
+    "hardest_change_cm": 2.22,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 1.29,
     "loop_jerk_ratio": 0.58,
@@ -391,7 +391,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       12,
@@ -425,7 +425,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       13,
@@ -450,11 +450,11 @@
    "length_s": 3.0,
    "frames": 90,
    "loops": true,
-   "aim_height_m": 1.519,
+   "aim_height_m": 1.518,
    "grip_main_xyz_m": [
     -0.093,
     -0.349,
-    1.519
+    1.518
    ],
    "two_hands": true,
    "butt_to_grip_m": 0.345,
@@ -464,14 +464,14 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       33,
       37
      ],
      "elbow": [
-      70,
+      71,
       104
      ],
      "wrist": [
@@ -498,7 +498,7 @@
      "float": 0,
      "slide": 0.01
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       14,
@@ -526,7 +526,7 @@
    "lands_at_s": 0.9,
    "ends": "lying on the back, head toward +Y in Blender (-Z in glTF), legs loose",
    "measured": {
-    "lowest_point_cm": -0.05,
+    "lowest_point_cm": -0.32,
     "joints_deg": {
      "knee": [
       5,
@@ -551,14 +551,14 @@
    "length_s": 3.9,
    "frames": 117,
    "loops": true,
-   "eye_height_m": 0.977,
+   "eye_height_m": 0.975,
    "measured": {
     "feet_cm": {
      "sink": 0.0,
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       95,
@@ -599,7 +599,7 @@
      "float": 0,
      "slide": 0.35
     },
-    "lowest_point_cm": -0.48,
+    "lowest_point_cm": -0.27,
     "joints_deg": {
      "knee": [
       14,
@@ -629,7 +629,7 @@
    "place": "put the person on the Bed_ marker: the origin is on the mattress, the head toward +Y in Blender (-Z in glTF)",
    "length_m": 1.91,
    "measured": {
-    "lowest_point_cm": -0.76,
+    "lowest_point_cm": -0.75,
     "joints_deg": {
      "knee": [
       10,
@@ -659,7 +659,7 @@
    "loops": true,
    "place": "hips at standing height over the origin; the game moves and turns the person",
    "measured": {
-    "lowest_point_cm": -4.24,
+    "lowest_point_cm": -3.95,
     "joints_deg": {
      "knee": [
       46,
@@ -729,7 +729,7 @@
    "grip": "a horizontal bar, 3 to 4 cm thick, in the right hand",
    "ends": "holding on: keep the last pose, or go back to Float",
    "measured": {
-    "lowest_point_cm": -0.46,
+    "lowest_point_cm": -0.18,
     "joints_deg": {
      "knee": [
       49,
@@ -761,7 +761,7 @@
      "float": 0,
      "slide": 0.05
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       14,
@@ -792,7 +792,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       33,
@@ -833,7 +833,7 @@
      "float": 0,
      "slide": 0.06
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       25,
@@ -871,7 +871,7 @@
      "float": 0,
      "slide": 0.16
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       17,
@@ -904,7 +904,7 @@
      "float": 0,
      "slide": 0.01
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       33,
@@ -938,7 +938,7 @@
      "float": 0,
      "slide": 0.07
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       33,
@@ -969,7 +969,7 @@
      "float": 0,
      "slide": 0.18
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       14,
@@ -994,11 +994,11 @@
    "length_s": 0.6,
    "frames": 18,
    "loops": false,
-   "aim_height_m": 1.519,
+   "aim_height_m": 1.518,
    "grip_main_xyz_m": [
     -0.093,
     -0.349,
-    1.519
+    1.518
    ],
    "two_hands": true,
    "butt_to_grip_m": 0.345,
@@ -1009,7 +1009,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       33,
@@ -1025,8 +1025,8 @@
      ]
     },
     "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 3.4,
-    "hardest_change_cm": 4.01,
+    "fastest_joint_cm_per_frame": 3.5,
+    "hardest_change_cm": 4.13,
     "check": []
    }
   },
@@ -1044,11 +1044,11 @@
    "butt_to_grip_m": 0.345,
    "measured": {
     "feet_cm": {
-     "sink": 0,
+     "sink": 0.0,
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": -0.35,
+    "lowest_point_cm": -0.27,
     "joints_deg": {
      "knee": [
       109,
@@ -1107,8 +1107,8 @@
      ]
     },
     "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 3.4,
-    "hardest_change_cm": 3.98,
+    "fastest_joint_cm_per_frame": 3.5,
+    "hardest_change_cm": 4.11,
     "check": []
    }
   },
@@ -1130,7 +1130,7 @@
      "float": 0,
      "slide": 0.01
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       10,
@@ -1161,7 +1161,7 @@
    "a_rung_at_z_m": 0.3,
    "place": "rungs run sideways in front of the person; move the person up at climb_mps, or play it backward to go down",
    "measured": {
-    "lowest_point_cm": -7.97,
+    "lowest_point_cm": -8.04,
     "joints_deg": {
      "knee": [
       4,
@@ -1195,7 +1195,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       12,
@@ -1229,7 +1229,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       16,
@@ -1265,7 +1265,7 @@
      "float": 0,
      "slide": 0.09
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       14,
@@ -1298,7 +1298,7 @@
      "float": 0,
      "slide": 0.09
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       14,
@@ -1329,7 +1329,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       33,
@@ -1371,7 +1371,7 @@
      "float": 0,
      "slide": 0.01
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       30,
@@ -1410,7 +1410,7 @@
      "float": 0,
      "slide": 0.02
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       33,
@@ -1441,7 +1441,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       33,
@@ -1483,7 +1483,7 @@
      "float": 0,
      "slide": 0.01
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       29,
@@ -1522,7 +1522,7 @@
      "float": 0,
      "slide": 0.01
     },
-    "lowest_point_cm": 0.04,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       33,
@@ -1555,7 +1555,7 @@
      "float": 0,
      "slide": 0.05
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       14,
@@ -1588,7 +1588,7 @@
      "float": 0,
      "slide": 0.05
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       14,
@@ -1630,7 +1630,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       17,
@@ -1727,7 +1727,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": 0.03,
+    "lowest_point_cm": -0.0,
     "joints_deg": {
      "knee": [
       15,
@@ -1758,7 +1758,7 @@
    "hands_work_at_xyz_m": [
     0.019,
     -0.593,
-    0.155
+    0.157
    ],
    "measured": {
     "feet_cm": {
@@ -1766,7 +1766,7 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": -0.47,
+    "lowest_point_cm": -0.27,
     "joints_deg": {
      "knee": [
       106,

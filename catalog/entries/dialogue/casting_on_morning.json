@@ -52,15 +52,18 @@
    },
    "anton_knows": {
     "who": "crew_night_engineer",
-    "line": "Three weeks, and then one knows whether it takes. I've told Anton. He's outside. He's pretending to read.",
+    "line": "Three weeks, and then one knows whether it takes. I've told Anton. He's outside, and he's... Yes. That's me.",
     "intent": "She is less alone with it than last night.",
     "performance": [
      {
-      "when": "before",
-      "pause": "long"
+      "on": "Yes",
+      "mark": "yes",
+      "look": "away"
      },
      {
-      "look": "away"
+      "on": "That's",
+      "mark": "that_s",
+      "stand": true
      }
     ]
    }

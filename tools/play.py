@@ -495,7 +495,7 @@ def onward(g):
         brings = lambda a: any(d.get("set") == out.get("fact") and d.get("to") == out.get("is") for d in a.get("does", []))
         for t in g.of["thing"].values():
             for u in t.get("uses", []):
-                if (brings(u) or any("start" in d and d["start"] not in g.s["done"] for d in u.get("does", []))) and ("there_when" not in t or g.true(t["there_when"])):
+                if ("needs" not in u or g.true(u["needs"])) and (brings(u) or any("start" in d and d["start"] not in g.s["done"] for d in u.get("does", []))) and ("there_when" not in t or g.true(t["there_when"])):
                     words |= {u["text"], "Look at: " + next(g.es[i]["name"] for i, x in g.of["thing"].items() if x is t)}
                     want = t.get("room", here)
         words |= {a["text"] for d in g.of["dialogue"].values() for n in d["nodes"].values() for a in n.get("answers", []) if brings(a)}

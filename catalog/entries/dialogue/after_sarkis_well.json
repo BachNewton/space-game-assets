@@ -26,6 +26,10 @@
       "fact": "ruiz_hand_burned",
       "is": true
      }
+    },
+    {
+     "fact": "third_clamp",
+     "is": "none"
     }
    ]
   },
@@ -154,7 +158,7 @@
    },
    "slower": {
     "who": "crew_coil_technician",
-    "line": "I go home at eight, and she tells me what Anton got wrong. I've never liked a night watch so much. Sorry.",
+    "line": "I go home at eight, and she tells me what Anton got wrong. Yesterday it was... There. Do you feel that? Sorry. One moment.",
     "intent": "He apologizes for being well.",
     "performance": [
      {
@@ -163,6 +167,11 @@
      },
      {
       "face": "glad"
+     },
+     {
+      "on": "There",
+      "mark": "there",
+      "use": "Interact_04"
      }
     ]
    }

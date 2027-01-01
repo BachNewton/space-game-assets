@@ -1,0 +1,20 @@
+{
+ "id": "third_clamp",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The third clamp",
+ "short": "What became of the clamp that Sarkis asked Ruiz to hold, if the first officer stood beside them.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "none",
+  "choices": [
+   "none",
+   "ruiz_held",
+   "let_go",
+   "player_held",
+   "player_let_go"
+  ]
+ }
+}

@@ -51,7 +51,7 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
   |---|---|---|---|
   | `LOD1` | about a quarter | 30% of the screen's height | Everything above |
   | `LOD2` | about 3%, one or two materials (up to four on ships whose paint can be changed), small textures | 8% | Everything above |
-  | `LOD3` | 60 to 150: one simple closed shape with a small texture, or a few thick pieces for an open frame; what is flat is one flat picture | 2% | Crowds, trees, city buildings |
+  | `LOD3` | 60 to 150, up to 200 for a mining deposit: one simple closed shape with a small texture, or a few thick pieces for an open frame; what is flat is one flat picture | 2% | Crowds, trees, city buildings |
 
 - The switch can't be seen at those sizes: the same outline, colors and brightness, and the same lit windows and engine glow. Detail that is lost in shape goes
   into the normal map. What gives a thing its character goes last.
@@ -423,9 +423,12 @@ shoulder bone, room at the elbow, folds where a body bends, and no shine on wool
   `Fold_Half_L`, `Fold_Step_L`, `Fold_Deep_L` and `Fold_Crouch_L` (and `_R`) keep the skirt of a tunic over the thighs in a stride, a crouch and a climb; they are fitted to leg poses of the clips
   (`tools/garment_steps.json`).
   When a game bends a joint itself, it can set the weights from the joint's angle: the numbers are in the mesh's `extras.folds`.
-- **Hair** is `style` in the description: cropped without it, or `short`, `bob`, `bun`, `swept` and `curls`, with `part` for a parting and `wisps` for loose hairs at ears and nape
-  (`tools/hair.py`). Clipped hair thins out toward its edge until skin shows. No hairline is one clean curve, and no lock at it
-  ends in a point: in front it begins hair by hair.
+- **Hair** is `style` in the description: cropped without it, or `short`, `parted`, `bob`, `bun`, `swept`, `curls` and `bald` (a wreath round a bare crown), with `wisps`, `stray` and `fall` for loose hairs
+  (`tools/hair.py` explains them all). `beard` grows a beard of any length or a mustache, hair by hair.
+  - **Every hairline fades.** No edge of a cap anywhere: single hairs, painted on the skin and standing on it, get fewer until there are none.
+  - **Many narrow strips, not a few broad ones:** 5 to 8 mm wide. Hair may take up to 60,000 triangles of a person; the body under the clothes gives them.
+  - **Brows are level or rise a little toward the nose.** Brows that fall toward the nose look angry, so keep them for somebody who is.
+  - **Judge a face at 1 m**, straight on and from the side, before the rest is built: `python tools/run_blender.py tools/person.py <person.json> <out> head`, after `tools/skin.py`.
 - **A built hand** is `built_hand` in the description: `side`, and the colors `shell`, `grip` and `metal` (`tools/built_hand.py`). It is shaped from the person's own hand, so it grips and moves
   like a grown one in every clip. Whether a people shows such a thing openly is in `body` of its catalog entry.
 - **What hangs loose can move by physics in the game:** long hair, a tail or bun's loose ends, open coats, skirts, scarves, capes, sleeves that hang, earrings, tools on a belt, straps of a suit. Fitted clothes and cropped
@@ -437,7 +440,7 @@ shoulder bone, room at the elbow, folds where a body bends, and no shine on wool
   - **Without physics everything still looks right:** the folds and clips that are in the file play as they are. Physics is an addition for people nearby, and crowds do without.
   - **In a clip the cloth stays close to its fold shapes.** Looseness is small where a fold shape works (a few centimeters), and large only at hems and ends.
   - **Without weight** hair and cloth drift, slowly and in every direction. It is the first thing by which one sees that the gravity has failed.
-- **Order.** `tools/retarget.py` rewrites the clips and drops those weights, so always run `tools/folds.py <person.glb>` after it, and then `tools/sway.py <person.glb>` (with `loose=` as in the `cut`) for whoever has something loose.
+- **Order.** `tools/retarget.py` rewrites the clips and drops those weights, so always run `tools/folds.py <person.glb>` after it, then `tools/clear.py <person.glb>`, which lifts the cloth off the legs wherever a clip would push them through, and then `tools/sway.py <person.glb>` (with `loose=` as in the `cut`) for whoever has something loose.
 
 ## 11. Damage, derelicts, beacons and satellites
 

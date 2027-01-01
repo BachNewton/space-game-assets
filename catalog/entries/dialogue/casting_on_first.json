@@ -48,6 +48,24 @@
   "begins": [
    {
     "when": {
+     "all": [
+      {
+       "fact": "third_clamp",
+       "is": "player_held"
+      },
+      {
+       "not": {
+        "did": "nights_under_way",
+        "to": "human_ship",
+        "at_least": 21
+       }
+      }
+     ]
+    },
+    "next": "one_hand"
+   },
+   {
+    "when": {
      "fact": "koskinen_ear_hurt",
      "is": true
     },
@@ -301,7 +319,7 @@
    },
    "back_": {
     "who": "crew_night_engineer",
-    "line": "Then pull. All of it. It looks worse than it is.",
+    "line": "Then pull. More. Keep pulling.",
     "intent": "She approves of it, and would of the other.",
     "performance": [
      {
@@ -311,14 +329,54 @@
    },
    "leave_": {
     "who": "crew_night_engineer",
-    "line": "Then go on.",
+    "line": "Then go on. No. The other needle.",
     "intent": "She approves of it, and would of the other.",
     "performance": [
      {
       "look": "down"
      }
     ]
+   },
+   "one_hand": {
+    "who": "crew_night_engineer",
+    "line": "Show me that. Hm. The other one still works. You hold the wool, and I'll say what you'd do.",
+    "intent": "She takes the bandaged hand, turns it over, and gives it back.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes.”",
+      "means": "Two hours at the window",
+      "does": [
+       {
+        "pass_hours": 2,
+        "with": "crew_night_engineer"
+       },
+       {
+        "add": "bond_evenings",
+        "by": 1
+       },
+       {
+        "trust": "crew_night_engineer",
+        "by": 10
+       }
+      ],
+      "next": "loop",
+      "note": "Sat down with Ilse and two needles."
+     },
+     {
+      "text": "“Another evening.”"
+     }
+    ]
    }
-  }
+  },
+  "because": "The player held a clamp that night, and the hand is still in a bandage. Everybody in the engine room knows how that came about."
  }
 }

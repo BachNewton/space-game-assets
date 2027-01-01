@@ -1,0 +1,19 @@
+{
+ "id": "human_ruiz",
+ "kind": "person",
+ "culture": "human",
+ "name": "Ruiz, engineer",
+ "state": "ready",
+ "short": "A young engineer with a built left hand.",
+ "long": "Nobody remarks on the hand, and the engine room has long stopped noticing it.",
+ "model": "common-resolve/crew/officer_ochre.glb",
+ "picture": "common-resolve/renders/12_cast_ruiz.png",
+ "values": {
+  "species": "human",
+  "role": "Engineer, built hand",
+  "place": "human_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": []
+ }
+}

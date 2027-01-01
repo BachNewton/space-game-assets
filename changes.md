@@ -5,8 +5,9 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **The contract**: `contract.json` is the one file for whoever builds the engine: one JSON Schema for `catalog/catalog.json`, schemas for the other content files, the guides, and an example of each kind. Its number `contract` rises when a format changes. Everything in `catalog/catalog.json` is checked against it.
 - **New in the catalog**: `new_game` at the top says where a game begins. A room's `layout_rooms` names the rooms of the floor plan that its model fills, a station's `docks` says which dock is for a starship and which for shuttlecraft,
   and a culture's `trade_with` how it trades at the start. The order in which stories move on, docking step by step, doors, reach and eye height are written down (`catalog/README.md`, `docking-standard.md`, `building-a-game.md`).
-- **Plants** are new, a folder `plants/` and a kind `plant` of the catalog: an elm in four shapes with three lighter versions, aspidistra, lily, pothos, tulips, violets, daisies, periwinkle as ground cover, pots and vases.
-  All but the elm come fresh, thirsty and dead. Wind is in `COLOR_1`, and light goes through the leaves (`plants/README.md`).
+- **Plants** are new, a folder `plants/` and a kind `plant` of the catalog: an elm in four shapes with three lighter versions, aspidistra, lily, pothos, tulips, violets, daisies, periwinkle as ground cover, pots and vases;
+  a birch in two shapes with three lighter versions, fern, moss, and lettuce, chard, basil and tomato at several ages, each with a lighter version; and `soil_bed`, a tile of soil for beds.
+  All but the trees come fresh, thirsty and dead. Wind is in `COLOR_1`, and light goes through the leaves (`plants/README.md`).
 - **Rooms of the Common Resolve** (`common_resolve_bridge`, `_engine_room`, `_medical_bay`): new look. Every lamp carries its settings for three states in its extras:
   normal, `alert` and `power_loss` (`interior-standard.md`). Gone: in the bridge `Planters`, `Collision_Planter_P`, `Collision_Planter_S`; in the medical bay `Collision_Tub_P`,
   `Collision_Tub_S`, `Tub_Pebbles_01`, `Tub_Pebbles_02` and `Plant_15` to `Plant_20`.
@@ -23,6 +24,9 @@ For engineers who already load these assets. The notes of release v3 come from t
   with the new ids `duties`, `watches`, `rest` and `room` of `ui/instruments/instruments.json`.
 - **The counselor's room** is part of `common_resolve_medical_bay`, as nodes `Counsel_…`, with `Seat_Counselor`, `Seat_Guest_01` and `_02`, lamps of its own and `Door_34` of the hallways. In the floor plan it is `Room_Counsel`. Its clock has hands to turn,
   `Counsel_Clock_Hour` and `Counsel_Clock_Minute`. The bay's cove light has twelve lamps, `Lamp_Cove_01` to `_12`; the first four are shorter and moved.
+- **Medical bay**: its glass can be drawn on, like the bridge's: `Screen_Medics_nn` (the desk), `Screen_Bed_01` to `_06` (the heart of whoever lies at `Bed_nn`) with `Screen_Keys_01` to `_06` beside them, `Screen_Treatment_nn`,
+  `Screen_Scanner` (it moves with the scanner), `Screen_Care_nn` (the care room, `Bed_07`), `Screen_Bench`, `Screen_Visitor`, `Screen_Wall` and `Screen_Door_nn`. New ids in `ui/instruments/instruments.json`: `body`, `ward`, `keys_bed` and `keys_medical`.
+  The material `Displays` is only on these panes now. Small labels, and the keys on the beds, have `Lit labels`.
 - **Plants in rooms** are named for their kind, `Plant_<kind>_<nn>`, and carry the name of their shape in the extra `plant`. In the medical bay these replace `Plant_01` to `Plant_14`. New there: a daisy in a closed glass beside a bed (`Plant_daisy_01`, `Glass_daisy_01`).
   One part, `GardenLedge_Pebbles`, replaces `GardenLedge_Pebbles_01` to `_12`.
 - **`night`** is a fourth light setting on the lamps of both quarters and of the counselor's room.
@@ -127,13 +131,23 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **The Common Resolve can be walked from end to end.** New: `common_resolve_hallways` (all hallways, lifts, ladders, doors, signs and wall maps) and the rooms `common_resolve_transporter`, `common_resolve_airlock` (one for all four airlocks), `common_resolve_science_lab`,
   `common_resolve_commons` and `common_resolve_cargo` (the port hangar). Lift and ladder stops, port passages and pressure doors are nodes of their own (`building-a-game.md`, "Names that mean something"). What a story can show, hide or turn over in the rooms is
   in `building-a-game.md`, "What a story can change in a room".
+  In the catalog the hallways are `files.hallways` of `human_ship`.
 - **Lamps have a `priority`** and, where it is 1, `alone_cd`, in the hallways and these rooms: which lamps to keep when an engine can't burn them all, and how bright they are then (`interior-standard.md`).
 - **Floor plan of the Common Resolve:** `Door_01` is 2.12 m high and `Door_13` 2.15 m, as in the finished rooms. `Hallway_02` has its bays in the outline. `hull_changes` has the line for `View_Room_Cargo`.
 - **Wall maps** for any ship come from its floor plan: `tools/ship_map.py`.
 - **The first stories** are in the catalog, all of them drafts. A new game begins with them, at 16:00 in the transporter room: `the_watch_list` (voyage), `the_kettle` (mystery), `the_day_that_is_missing` (detour) and `first_night` (crossing). Later come `the_tray` (detour), `the_second_call` (encounter),
-  `casting_on` (bond), `the_quiet_sheet` and `the_other_ship` (echoes). `python tools/play.py` plays them in the terminal.
+  `casting_on` (bond), `the_quiet_sheet` and `the_other_ship` (echoes), and `the_listening_watch` (voyage), which begins when the player has set a course for the world `human_planet_6_moon_1`. `python tools/play.py` plays them in the terminal.
   New in the format: the kind `thing`; `story` in every quest, with `holds`, `away` and `back`, `meets`, `if_passed`, `bond`, `noticed_when` and `echo_of`; `begins`, `branches` and `answers_of` in dialogues; an ending in a `branch` of a quest; `by_voice`; the conditions `speaks_to`, `talked` and `watch`;
-  the effect `pass_until`; the deed `nights_under_way`; `silent` facts; `stays` in `holds`, when the player can't leave the room either; an entry of `day` without `room`, when somebody is in their own cabin and not to be seen. What an engine does for each of the seven kinds of stories is in `building-a-game.md`.
+  the effect `pass_until`; the deed `nights_under_way`; `silent` facts; `stays` in `holds`, when the player can't leave the room either; an entry of `day` without `room`, when somebody is in their own cabin and not to be seen; `appear` at their own `place`, which brings somebody back into their `day`. What an engine does for each of the seven kinds of stories is in `building-a-game.md`.
+- **The station Open Door is new** (`common-resolve/open_door.glb`): new shape, 728 m tall, two starship berths, a cargo bay with two pads, two airlocks, homes behind every window. Same path, origin and axes.
+  Gone: `Berth_01` and `Berth_02` (use `PortMedium_01` and `_02`), `Hangar_*`, `HangarNodes_*`, `BayField_02`, `Dock_03` to `Dock_06` (`_Approach`, `_Hold`, `_Rest`; `Dock_01` and `Dock_02` stay, one for the starship at each berth), `Trigger_05`, `Trigger_06`, `Berth_*_Clamp_*_Jaw`, `Berth_*_ClampSocket_*`, `Berth_*_GangwayFrames`, `Berth_*_Tunnel`, `Berth_*_Boom`, `Garden*`, `Hull`, `HullFittings`, `Tower`, `Windows`, `RunningLights`, `Reactor`, and all old
+  `Collision_*`. Gone materials: `Displays`, `Display force field`, `Leaves`.
+  `Berth_<nn>_Clamp_<n>`, `Berth_<nn>_Gangway_P/S`, `Berth_<nn>_ServiceArm_P/S` and `SensorRing` are meshes themselves now and move with the same clips.
+  New clips: `Airlock_<nn>_Open`, `Airlock_<nn>_Inner_Open`, `BayDoor_01_Open`, `Shutters_Close`, `Bulkheads_Close`, `BlastDoors_Close`, `Weapons_Deploy`, `Scan`.
+  New markers: `PortMedium_`, `BayApproach_`, `Pad_`, `Airlock_`, `Interact_Airlock_`, `SuitRack_`, `Escape_`, `Muzzle_`, `RCS_`, `Tractor_`, `Plant_`. New parts: `Section_`, `Near_`, `View_`, `PortHatch_`, `*_Light_Safe/_Unsafe`, `*_Light_Go/_Wait`.
+  Real lamps: `Lamp_Airlock_*`, `Lamp_Bay_*`, `Lamp_Gangway_*`.
+- **New room: the Promenade of Open Door** (`open_door_promenade.glb`, `human_promenade` in the catalog), with `Prop_`, `Plant_` and `Notice_` nodes, the clips `<Shop>_Close`, and the new ids `station_board`, `station_clinic`, `station_security`, `station_calls`, `station_shop` and `ship_map` of `ui/instruments/instruments.json`.
+  A room's `layout_rooms` now works for stations too. `human_station` has 1 bay, with two pads.
 
 ## Coming next, not in the repo yet
 

@@ -31,14 +31,14 @@
   "lift": 0.016,
   "wave": 0.0045,
   "turns": 1.5,
-  "cards": 1250,
+  "cards": 1050,
   "width": 0.0076,
   "hairline": 0.004,
-  "fine": 420
+  "fine": 380
  },
  "beard": {
   "length": 0.0021,
-  "strips": 11000,
+  "strips": 8500,
   "uneven": 0.6,
   "roots": 1.0
  },

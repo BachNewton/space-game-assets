@@ -1,0 +1,11 @@
+{
+ "id": "human_airlock_room",
+ "kind": "room",
+ "culture": "human",
+ "name": "Human airlock",
+ "state": "ready",
+ "short": "Two suits, two doors and a gauge that a glove can read.",
+ "long": "One bar beside a door means air on the other side, three short ones mean none. Each locker shows the outline of whoever is outside, so an empty one is never overlooked.",
+ "model": "common-resolve/common_resolve_airlock.glb",
+ "values": {"place": "human_ship", "room": "airlock"}
+}

@@ -9,8 +9,6 @@ A node Prop_<name>_<nn> is where one of this project's other things stands. Its 
 Where a file holds several things side by side, `shape` says which one. A plant adds its state to that name: _fresh, _thirsty or _dead.
 The glass, the shutters and the six bulkheads belong to open_door.glb.
 """
-import ast
-import json
 import math
 import os
 import random
@@ -49,12 +47,7 @@ TAN = lambda a: Vector((math.cos(rad(a)), math.sin(rad(a)), 0))       # noqa: E7
 at = lambda a, r, z=0.0: OUTW(a) * r + Z * z                          # noqa: E731
 
 
-def looking(p, n):
-    """A wall frame at p: -Y along n, out of the wall, X to the right of whoever looks at it."""
-    n = Vector(n).normalized()
-    return Matrix.Translation(p) @ Matrix(((-n).cross(Z), -n, Z)).transposed().to_4x4()
-
-
+RZ = kit.RZ
 inner = lambda a, r=RI, z=0.0: looking(at(a, r, z), OUTW(a))          # noqa: E731      a wall on the inner side, seen from the walk
 outer = lambda a, r=RW, z=0.0: looking(at(a, r, z), -OUTW(a))         # noqa: E731      a wall on the glass side
 deg = lambda m, r: math.degrees(m / r)                                # noqa: E731
@@ -74,38 +67,13 @@ os.makedirs(folder, exist_ok=True)
 sheet_file, floor_file = (os.path.join(folder, f"promenade_{n}.jpg") for n in ("sheet", "floor"))
 if not os.path.exists(floor_file) or os.path.getmtime(floor_file) < os.path.getmtime(os.path.join(HERE, "promenade_pictures.py")):
     subprocess.run(["python", os.path.join(HERE, "promenade_pictures.py"), folder], check=True)
-SHEET_IMG = bpy.data.images.load(sheet_file)
-kit.RECTS.update(pics.RECTS)
-OWN = kit.add(kit.material("Display Promenade", (.006, .008, .012), 0, .16, 1.5))
-kit.picture(OWN, SHEET_IMG)
-PAPER = kit.add(kit.material("Display notices", (.5, .5, .5), 0, .82))
-kit.picture(PAPER, SHEET_IMG, "Base Color")
-SIGNP = kit.add(kit.material("Display signs", (.006, .008, .012), 0, .30, .62))
-kit.picture(SIGNP, SHEET_IMG)
-kit.picture(SIGNP, SHEET_IMG, "Base Color")
+import station_kit as st  # noqa: E402
 
+OWN, PAPER, SIGNP = st.pictures(sheet_file, pics.RECTS, "Promenade")
+from station_kit import (B, BAGS, BZ, D, E, EARTH, GREENC, GREYC, HIDE, L, OCHRE, OCHREP, P, PLAIN, PLANTS, PROPS, RUST, RUSTP, S, STEEL, STONE, WHITEP, WOOD, WOODP, YELLOW,  # noqa: E402
+                         bag, hard, lamp_box, looking, pane, plant, prop, sign)  # noqa: E402
 
-def dressed(name, set_, color, rough, metal=0, relief=1):
-    m = kit.material(name, color, metal, rough)
-    materials.dress(m, set_, color, rough, metal, relief)
-    return kit.add(m)
-
-
-WOOD = dressed("Oiled wood", "wood", (.17, .085, .040), .50)
-WOODP = dressed("Pale wood", "wood", (.34, .23, .135), .52)
-STONE = dressed("Cut stone", "cast", (.20, .195, .185), .78, 0, 1.5)
-RUST = dressed("Rust cloth", "canvas", (.22, .060, .030), .90)
-OCHRE = dressed("Ochre cloth", "canvas", (.33, .19, .055), .90)
-GREENC = dressed("Green cloth", "canvas", (.045, .125, .085), .90)
-GREYC = dressed("Gray canvas", "canvas", (.16, .165, .16), .90)
-HIDE = dressed("Worn case", "composite", (.060, .042, .030), .62)
-STEEL = dressed("Brushed steel", "brushed", (.50, .52, .54), .38, 1, 0)
-PLAIN = dressed("Ceiling plates", "ceiling", (.30, .32, .345), .66)
-YELLOW = dressed("Floor paint yellow", "painted", (.50, .30, .035), .60)
-WHITEP = dressed("Floor paint white", "painted", (.55, .56, .57), .62)
-RUSTP = dressed("Rust paint", "painted", (.20, .060, .032), .58)
-OCHREP = dressed("Ochre paint", "painted", (.30, .175, .055), .58)
-EARTH = dressed("Soil", "cast", (.055, .036, .022), .95, 0, 3)
+LIGHTS = []
 WALK = kit.material("Walk plates", (.1, .1, .1), 0, .6)
 materials.dress(WALK, "deck", (.2, .2, .2), .70)
 WALK["tile_m"] = 8.0                             # its picture covers 8 m; the grain of the deck repeats each meter
@@ -123,75 +91,6 @@ for t in [n for n in nt.nodes if n.type == "TEX_IMAGE" and n.name != pic.name]:
     nt.links.new(uv.outputs["UV"], by.inputs["Vector"])
     nt.links.new(by.outputs["Vector"], t.inputs["Vector"])
 WALK = kit.add(WALK)
-P, L, S, B, D, BZ, E = kit.PEARL, kit.PALE, kit.SHADE, kit.BLUE, kit.DARK, kit.BRONZE, kit.EDGE
-SCREENS, COLLIDE, LIGHTS, PROPS = {}, [], [], {}
-
-
-def shown(make, mat):
-    """Draws with one of this room's pictures in place of the kit's."""
-    old, kit.DISPLAY = kit.DISPLAY, mat
-    make()
-    kit.DISPLAY = old
-
-
-def sign(bm, m, name, w, both=False, frame_=S):
-    """A lit enamel plate. m: the middle of its back, Z out, Y up."""
-    h = w * pics.RECTS[name][3] / pics.RECTS[name][2]
-    rounded(bm, m @ T3(0, 0, .012), (w + .05, h + .05, .024), frame_, .008)
-    shown(lambda: kit.middle(bm, m @ T3(0, 0, .024), w, h, name, r=.012, rim=.008, high=.008, mat=frame_), SIGNP)
-    if both:
-        sign(bm, m @ T3(0, 0, -.001) @ Matrix.Rotation(math.pi, 4, "Y"), name, w, frame_=frame_)
-
-
-def pane(name, m, w, h, k, shows, parent=None):
-    """A pane of glass that a game draws on. m: its middle, Z out, Y up. The frame round it is the caller's."""
-    b = bmesh.new()
-    lay = b.loops.layers.uv.verify()
-    f = b.faces.new([b.verts.new(m @ Vector((x * w / 2, y * h / 2, 0))) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
-    f.material_index = OWN
-    for lo, q in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
-        lo[lay].uv = kit.picture_uv(k, *q)
-    SCREENS[name] = (finish(b, name, parent, recalc=False), shows, w, h)
-
-
-def prop(file, M, **more):
-    """One of the project's other things stands here."""
-    n = os.path.basename(file)[:-4]
-    PROPS[n] = PROPS.get(n, 0) + 1
-    o = empty(f"Prop_{n}_{PROPS[n]:02d}", M.translation, -(M.to_3x3() @ Y))
-    o["file"] = file
-    for k, v in more.items():
-        o[k] = v
-    return o
-
-
-PLANTS = {}
-POTS = {"pot_small": .11, "pot_violet": .07, "pot_large": .23, "vase_tulip": 0, "glass_daisy": 0}      # how high the soil is in each. Cut flowers start at the foot of their vase
-
-
-def plant(shape, p, forward=(0, -1, 0), pot=None):
-    """One shape of plants/, in a pot of plants/pots or straight in the soil at p."""
-    kind, p = shape.split("_")[0], Vector(p)
-    PLANTS[kind] = PLANTS.get(kind, 0) + 1
-    if pot:
-        o = empty(f"Prop_{pot}_{PLANTS[kind]:02d}_{kind}", p, forward)
-        o["file"], o["shape"] = "plants/pots/pots.glb", pot
-        p = p + Z * POTS[pot]
-    o = empty(f"Plant_{kind}_{PLANTS[kind]:02d}", p, forward)
-    o["file"], o["shape"] = f"plants/{kind}/{kind}.glb", shape
-
-
-def hard(name, m, size):
-    """Something one bumps into."""
-    COLLIDE.append(name)
-    block(f"Collision_{name}_{COLLIDE.count(name):02d}", m, size)
-
-
-def lamp_box(bm, m, w, l, key, case=S, high=.05):
-    """A light in a slim case. m: on the ceiling, Z down into the room."""
-    rounded(bm, m @ T3(0, 0, high / 2), (w + .06, l + .06, high), case, .012)
-    rounded(bm, m @ T3(0, 0, high), (w, l, .012), key, .004)
-
 
 down = lambda p, a: Matrix.Translation(p) @ Matrix((TAN(a), -OUTW(a), -Z)).transposed().to_4x4()     # noqa: E731      hangs from a ceiling: X along the walk
 
@@ -487,6 +386,8 @@ for k in range(24):
         for p, q in ((a0, min(hit[0][0], a1)), (max(hit[0][1], a0), a1)):
             if q - p > .2:
                 hard("Inner", inner((p + q) / 2) @ T3(0, .12, 1.15), (rad(q - p) * RI, .24, 2.3))
+for s in (-1, 1):                                # and past them, as far as the wall of the court
+    hard("Inner", inner(s * 92.3) @ T3(0, .12, TOP / 2), (1.8, .24, TOP))
 for name, (a, w) in DOORS.items():
     top = kit.door(name, inner(a, RI - .15), w, 2.2, .30, "street")
 b = bmesh.new()
@@ -519,7 +420,7 @@ finish(b, "Court_Wall", recalc=False)
 kit.door("Door_10", W0 @ T3(d0, .15, 0), 1.2, 2.2, .30, "street")
 for x0, x1, z0, z1 in ((-xs, d0 - .7, 0, TOP), (d0 + .7, xs, 0, TOP), (d0 - .7, d0 + .7, 2.3, TOP)):
     hard("CourtWall", W0 @ T3((x0 + x1) / 2, .1, (z0 + z1) / 2), (x1 - x0, .2, z1 - z0))
-hard("Floor", W0 @ T3(0, -9.8, -.11), (43.6, 20.0, .2))
+hard("Floor", W0 @ T3(0, -10.1, -.11), (43.6, 20.6, .2))
 b = bmesh.new()
 for x in np.linspace(-xs + .3, xs - .3, 13):     # ribs up the wall, and seams between
     if abs(x - d0) > 1.3:
@@ -563,25 +464,27 @@ for s in (-1, 1):
         prof = [(5.0, 0), (5.45, 0), (12.9, G - .36), (13.05, G - .36), (13.05, G + .02), (12.75, G + .06), (5.0, .32)]
         for t, mat in ((.0, P),):
             loft(b, [[Vector((s * x, y + d_, z)) for x, z in prof] for d_ in (-.05, .05)], mat)
-        pts = [Vector((s * x, y, z)) for x, z in ((4.95, .35), (4.95, 1.18), (5.10, 1.28), (12.85, G + 1.02), (13.1, G + 1.04), (14.9, G + 1.04))]
+        pts = [Vector((s * x, y, z)) for x, z in ((4.95, .35), (4.95, 1.18), (5.10, 1.28), (12.85, G + 1.02), (13.1, G + 1.04))]
+        if y < 15:                               # on this side the landing is open, so the rail goes on to the gallery's
+            pts += [Vector((s * 14.9, y, G + 1.04)), Vector((s * 16.14, 15.03, G + 1.04))]
         sweep(b, kit.smooth(pts[:3], 4) + pts[3:], .024, BZ, 14)
         for i in range(7):
             x = 5.6 + i * 1.18
             z = .45 + (x - 5.4) * (G / 7.82)
             sweep(b, [Vector((s * x, y, z - .15)), Vector((s * x, y, z + .86))], .013, S, 10)
-    rounded(b, T3(s * 14.35, 16.5, G - .185), (2.7, 3.5, .34), P, .02, 1)      # the landing
-    box(b, T3(s * 14.35, 16.5, G + .002), (2.66, 3.4, .012), kit.WORKDECK)
-    for y in (14.80, 18.20):
-        sweep(b, [Vector((s * 14.9, y, G + 1.04)), Vector((s * 14.9, y, G))], .016, S, 10)
+    rounded(b, T3(s * 14.525, 16.5, G - .185), (3.05, 3.5, .34), P, .02, 1)      # the landing
+    box(b, T3(s * 14.525, 16.5, G + .002), (3.01, 3.4, .012), kit.WORKDECK)
+    for x, y in ((13.1, 18.2), (13.1, 14.8), (14.0, 14.8), (14.9, 14.8), (15.5, 14.91)):
+        sweep(b, [Vector((s * x, y, G + 1.04)), Vector((s * x, y, G))], .016, S, 10)
     for x, y in ((13.3, 15.0), (13.3, 18.0)):
         revolve(b, [(.16, 0), (.16, .02), (.10, .05), (.085, .12), (.085, G - .6), (.15, G - .36)], [S, S, S, S, P], T3(s * x, y), 24, closed=False)
-    for i in range(12):                          # a walker's way up it: a slope
-        pass
     d_ = Vector((7.82, 0, G))
     block(f"Collision_Stair_{'P' if s > 0 else 'S'}", T3(s * 9.11, 16.5, G / 2 - .10) @ Matrix.Rotation(-s * math.atan2(G, 7.82), 4, "Y"), (d_.length, 3.4, .2))
-    hard("Landing", T3(s * 14.35, 16.5, G - .1), (2.7, 3.5, .2))
+    hard("Landing", T3(s * 14.525, 16.5, G - .1), (3.05, 3.5, .2))
     for y in (14.78, 18.22):
-        block(f"Collision_StairRail_{'P' if s > 0 else 'S'}_{1 if y < 15 else 2}", T3(s * 9.8, y, G / 2 + .55) @ Matrix.Rotation(-s * math.atan2(G, 7.82), 4, "Y"), (10.6, .08, 1.2))
+        block(f"Collision_StairRail_{'P' if s > 0 else 'S'}_{1 if y < 15 else 2}", T3(s * 9.0, y, G / 2 + .485) @ Matrix.Rotation(-s * math.atan2(G, 7.82), 4, "Y"), (9.5, .08, 1.2))
+    hard("LandingRail", T3(s * 13.95, 14.78, G + .55), (1.95, .08, 1.1))
+    hard("LandingRail", T3(s * 15.52, 14.90, G + .55) @ RZ(s * 10.5), (1.3, .08, 1.1))
 finish(b, "Stairs")
 
 # the board: every ship that is here, on her way, or overdue. People stop under it before they do anything else
@@ -658,32 +561,9 @@ for s in (-1, 1):
 finish(b, "Tree_Beds")
 
 # ================================================================ places to wait: seats that look out at the berths, with room between them for what people carry
-SEAT = {}
-
-
 def settle(a, r, n=3, turn=0, cloth=None, flat=False):
-    """A bench with a back. turn: 0 looks out through the glass, 180 at the walk."""
-    w, cloth = n * .62, cloth if cloth is not None else kit.CLOTH
-    F = T3(a, r) @ kit.RZ(180 - turn) if flat else looking(at(a, r), OUTW(a) if turn == 0 else -OUTW(a))         # flat: a and r are x and y in the court, turn 0 looks aft
-
-    def make(b):
-        for x in (-w / 2 + .16, w / 2 - .16):    # cast feet, bolted down
-            loft(b, [[Vector((x + q * t, y, z)) for q, y in ((-1, y0), (1, y0), (1, y1), (-1, y1))] for z, y0, y1, t in ((0, -.27, .27, .035), (.014, -.27, .27, .035), (.03, -.24, .24, .018), (.20, -.16, .20, .016), (.36, -.24, .24, .018), (.385, -.26, .26, .030))], S)
-            sweep(b, kit.smooth([Vector((x, .22, .37)), Vector((x, .29, .52)), Vector((x, .35, .86))], 4), .017, S, 10)
-            for y in (-.22, .22):
-                kit.fastener(b, T3(x, y, .0145), .009)
-        for k in range(n):
-            x = (k - (n - 1) / 2) * .62
-            rounded(b, T3(x, 0, .400), (.585, .52, .032), WOODP, .012, 2)
-            kit.cushion(b, T3(x, -.01, .4215), .55, .48, .060, cloth, .02, k, 10, 9, .24)
-            rounded(b, T3(x, .325, .70) @ Matrix.Rotation(-.17, 4, "X"), (.585, .024, .34), WOODP, .010, 2)
-        for x in (-w / 2 - .005, w / 2 + .005):
-            sweep(b, kit.smooth([Vector((x, .30, .62)), Vector((x, .0, .64)), Vector((x, -.20, .63)), Vector((x, -.235, .55)), Vector((x, -.22, .39))], 5), .014, S, 10)
-    name = kit.count("Settle")
-    kit.place(name, kit.again(f"Settle_{n}_{cloth}", make), F)
-    hard("Settle", F @ T3(0, .04, .42), (w, .62, .84))
-    for k in range(n):
-        kit.SEATS.append(((F @ T3((k - (n - 1) / 2) * .62, -.06, 0)).translation, -(F.to_3x3() @ Y), None))
+    """turn: 0 looks out through the glass, 180 at the walk. flat: a and r are x and y in the court, turn 0 looks aft."""
+    st.settle(T3(a, r) @ kit.RZ(180 - turn) if flat else looking(at(a, r), OUTW(a) if turn == 0 else -OUTW(a)), n, cloth)
 
 
 WAIT = [k for k in range(48) if not any(abs(-176.25 + 7.5 * k - q) < 5.0 for q in BUTTRESS)]
@@ -702,65 +582,6 @@ for x in (-6.9, 6.9):
     settle(x, 10.6, 3, 90 if x < 0 else -90, kit.CLOTH, flat=True)
 
 # what they carry. Everything stands beside a seat, because it belongs to somebody
-BAGS = {}
-
-
-def bag(kind, M):
-    """Luggage. Each kind is one mesh."""
-    def case(b):
-        rounded(b, T3(0, 0, .29), (.44, .19, .54), HIDE, .035, 3)
-        for z in (.13, .45):
-            rounded(b, T3(0, 0, z), (.452, .202, .030), S, .004, 1)
-        for x in (-.13, .13):
-            rounded(b, T3(x, -.103, .45), (.05, .016, .055), BZ, .004, 1)
-        sweep(b, kit.smooth([Vector((-.08, 0, .555)), Vector((-.07, 0, .60)), Vector((.07, 0, .60)), Vector((.08, 0, .555))], 4), .010, D, 10)
-        for x in (-.18, .18):
-            for y in (-.07, .07):
-                rounded(b, T3(x, y, .012), (.03, .03, .026), D, .006, 1)
-
-    def duffel(b):
-        rows = []
-        for t in np.linspace(0, 1, 15):
-            k = (1 - abs(2 * t - 1) ** 5) ** .5 * (1 + .05 * math.sin(9 * t)) if 0 < t < 1 else .02
-            rows.append([Vector(((t - .5) * .74, .165 * k * math.cos(q), .155 + .155 * k * max(math.sin(q), -.93) * (1 - .10 * math.sin(7 * t + 2 * q)))) for q in np.linspace(0, math.tau, 22, endpoint=False)])
-        loft(b, rows, GREENC)
-        for x in (-.17, .17):
-            sweep(b, kit.smooth([Vector((x, -.168, .10)), Vector((x * .9, -.15, .25)), Vector((x * .5, -.05, .38)), Vector((0, -.02, .40)), Vector((-x * .0, .0, .40))], 5), .011, HIDE, 8)
-            sweep(b, kit.smooth([Vector((x, y * .172, .155 + .165 * s_)) for y, s_ in ((-.3, -.9), (-1, 0), (-.7, .72), (0, 1.0), (.7, .72), (1, 0), (.3, -.9))], 4), .010, HIDE, 8)
-
-    def bundle(b):                               # a blanket with everything in it, tied twice
-        rows = []
-        for t in np.linspace(0, 1, 13):
-            k = math.sin(math.pi * (t * .92 + .04)) ** .55 * (1 - .22 * (math.exp(-((t - .33) / .05) ** 2) + math.exp(-((t - .67) / .05) ** 2)))
-            rows.append([Vector((.25 * k * math.cos(q) * (1 + .07 * math.sin(5 * q + 9 * t)), (t - .5) * .62, .20 + .20 * k * max(math.sin(q), -.96) * (1 + .06 * math.sin(3 * q + 4 * t)))) for q in np.linspace(0, math.tau, 24, endpoint=False)])
-        loft(b, rows, RUST)
-        for y in (-.105, .105):
-            sweep(b, [Vector((.205 * math.cos(q), y, .20 + .168 * max(math.sin(q), -1))) for q in np.linspace(0, math.tau, 25)], .008, OCHRE, 6)
-
-    def chest(b):                                # a family's box, with its corners mended
-        rounded(b, T3(0, 0, .20), (.72, .42, .36), WOOD, .010, 2)
-        rounded(b, T3(0, 0, .405), (.74, .44, .055), WOOD, .010, 2)
-        for x in (-.35, .35):
-            for y in (-.205, .205):
-                rounded(b, T3(x, y, .20), (.05, .05, .375), STEEL, .006, 1)
-        rounded(b, T3(0, -.222, .36), (.09, .016, .12), BZ, .004, 1)
-        for x in (-.372, .372):
-            sweep(b, kit.smooth([Vector((x, -.08, .27)), Vector((x * 1.08, -.06, .25)), Vector((x * 1.08, .06, .25)), Vector((x, .08, .27))], 4), .011, D, 8)
-
-    def trolley(b):
-        rounded(b, T3(0, 0, .175), (.62, 1.02, .030), S, .012, 2)
-        for x in (-.24, .24):
-            for y in (-.38, .38):
-                m = T3(x, y, .065) @ Matrix.Rotation(math.pi / 2, 4, "Y")
-                revolve(b, [(.063, -.016), (.065, -.012), (.065, .012), (.063, .016), (.030, .018), (.030, -.018)], [D, D, D, S, S, S], m, 20)
-                rounded(b, T3(x, y, .125), (.055, .06, .075), S, .008, 1)
-        sweep(b, kit.smooth([Vector((-.26, .47, .18)), Vector((-.26, .52, .6)), Vector((-.24, .58, .98)), Vector((.24, .58, .98)), Vector((.26, .52, .6)), Vector((.26, .47, .18))], 6), .015, STEEL, 12)
-        rounded(b, T3(0, .525, .62), (.50, .012, .05), STEEL, .004, 1)
-    make = dict(case=case, duffel=duffel, bundle=bundle, chest=chest, trolley=trolley)[kind]
-    kit.place(kit.count(f"Bag_{kind.title()}"), kit.again("Bag_" + kind, make), M)
-    BAGS[kind] = BAGS.get(kind, 0) + 1
-
-
 turned = lambda a, r, t, z=0.0: looking(at(a, r, z), OUTW(a)) @ kit.RZ(t)     # noqa: E731
 for a, r, t, kind in ((-20.4, 31.2, 8, "case"), (-20.9, 30.8, 70, "duffel"), (20.6, 31.3, -12, "chest"), (21.0, 31.25, 15, "bundle"), (43.2, 31.5, 4, "case"), (43.0, 30.85, 82, "case"), (49.6, 31.2, 20, "duffel"), (80.5, 31.3, 0, "trolley"),
                       (57.8, 30.75, 95, "bundle"), (-42.6, 31.3, -7, "chest"), (-80.4, 30.8, 60, "bundle"), (110, 31.3, 3, "case"), (128.2, 31.2, 75, "duffel"), (-118, 31.3, 0, "chest"),
@@ -1391,13 +1212,7 @@ empty("Ship_Origin", (0, 0, 1.6), (0, -1, 0))
 kit.tidy(root)
 import glass  # noqa: E402
 
-for name, (ob, shows, w, h) in SCREENS.items():
-    me = ob.data
-    lay = me.uv_layers.new(name="Screen")
-    for lo, q in zip(me.polygons[0].loop_indices, ((0, 1), (1, 1), (1, 0), (0, 0))):
-        lay.data[lo].uv = q[0], 1 - q[1]
-    me.uv_layers[0].active_render = True
-    ob["shows"], ob["format"], ob["width_m"], ob["height_m"] = shows, "2D", round(w, 3), round(h, 3)
+st.panes()
 if not FAST:
     solid_room.close(root, rays=900, also=[at(a, r, z) for a in range(-180, 180, 15) for r, z in ((28.2, 1.7), (24.2, G + 1.7), (24.4, 1.7), (31.9, 1.5))] + [Vector((x, y, z)) for x in (-15, -7, 0, 7, 15) for y in (4, 9, 14) for z in (1.7, 6.0)]
                      + [inner(a) @ Vector((0, -1.9, 1.6)) for a in (55.2, -15, 79.5, -80, -61.5)])
@@ -1427,7 +1242,7 @@ for p in grouped([q for q in ceiling if radius(q) < 27], 6):
 for p in grouped(downward(room_lamps.glowing("Gallery_Under", "Cabin light")), 8):
     lamps.add("Under", p, 270, color=WHITE, toward=-Z, sizes=(.3, 10.0), cone=150)
 for p in [q for q in downward(room_lamps.glowing("Court_Lights", "Cabin light")) if q.middle[2] < TOP - .5]:
-    lamps.add("Court", room_lamps.round_(p, 2 if radius(p) < 14 else 3, (0, 0)), 2600 if radius(p) > 14 else 1500, color=WHITE, toward=-Z, sizes=(.5, 9.0), cone=150, alert="dim", power_loss="off" if radius(p) > 14 else "dim")        # people gather here when something is wrong, so the inner ring also burns on batteries
+    lamps.add("Court", room_lamps.round_(p, 2 if radius(p) < 14 else 3, (0, 0)), 3200 if radius(p) > 14 else 1500, color=WHITE, toward=-Z, sizes=(.5, 9.0), cone=150, alert="dim", power_loss="off" if radius(p) > 14 else "dim")        # people gather here when something is wrong, so the inner ring also burns on batteries
 up = room_lamps.joined([q for q in (p.side((0, 0, 1)) for p in room_lamps.glowing("Court_Lights", "Cabin light")) if q.area > .01])
 lamps.add("Court_Up", room_lamps.round_(up, 2, (0, 0)), 500, color=WHITE, toward=Z, sizes=(.3, 9.0), cone=160, alert="dim")
 for p in downward(room_lamps.glowing("Tree_Beds", "Work light")):

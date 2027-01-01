@@ -1,0 +1,133 @@
+{
+ "id": "quill_captain_after",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Names",
+ "short": "The captain, some days after {human_planet_6_moon_1}.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_captain"
+    },
+    {
+     "did": "visited",
+     "to": "human_planet_6_moon_1",
+     "at_least": 1,
+     "days_since": 3
+    },
+    {
+     "not": {
+      "fact": "quill_outcome",
+      "is": "open"
+     }
+    }
+   ]
+  },
+  "because": "The player was at {human_planet_6_moon_1} some days ago, and decided who listens there from now on. Those who have to live with it speak of it.",
+  "again": false,
+  "first": "the_order",
+  "begins": [
+   {
+    "when": {
+     "fact": "quill_outcome",
+     "is": "joon_stays"
+    },
+    "next": "another"
+   },
+   {
+    "when": {
+     "fact": "quill_with",
+     "is": "captain"
+    },
+    "next": "aloud"
+   }
+  ],
+  "nodes": {
+   "the_order": {
+    "who": "crew_captain",
+    "line": "I never thanked you for going down there. Did she say anything about the order?",
+    "intent": "He asks it while he is looking at something else.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "Did",
+      "mark": "did",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“No.”",
+      "next": "no_word"
+     },
+     {
+      "text": "“Ask her.”",
+      "next": "i_shall"
+     }
+    ]
+   },
+   "no_word": {
+    "who": "crew_captain",
+    "line": "No. Well. I'd have liked her to be angry. One can answer that.",
+    "intent": "He straightens something that was straight.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "i_shall": {
+    "who": "crew_captain",
+    "line": "I shall. I have stood outside that door on two evenings already.",
+    "intent": "It is the nearest that he comes to a confession.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "aloud": {
+    "who": "crew_captain",
+    "line": "I read the names aloud now, before I sign. All of them. It takes the whole morning, and Halla has asked whether I'm well.",
+    "intent": "It is the only thing that he has changed.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ]
+   },
+   "another": {
+    "who": "crew_captain",
+    "line": "I have signed for Joon Park. One year, as it says in the rules. You'll forgive me if I don't thank you for that one.",
+    "intent": "He is as polite as always.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "You'll",
+      "mark": "you_ll",
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

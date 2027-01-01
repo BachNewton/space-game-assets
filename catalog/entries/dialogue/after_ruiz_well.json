@@ -46,6 +46,15 @@
      }
     },
     "next": "no_name"
+   },
+   {
+    "when": {
+     "not": {
+      "fact": "first_night_log",
+      "is": "whole"
+     }
+    },
+    "next": "not_in_log"
    }
   ],
   "nodes": {
@@ -78,11 +87,27 @@
    },
    "tired": {
     "who": "crew_young_engineer",
-    "line": "The chief came down again last night. I hadn't called.",
-    "intent": "They don't know what to do about it.",
+    "line": "The chief's been down here three times since. I hadn't called her. Do I say something? What do I say?",
+    "intent": "Wen really wants to be told what to do.",
     "performance": [
      {
-      "look": "Interact_02"
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "What",
+      "mark": "what",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Say: I've got it.”",
+      "next": "say_it"
+     },
+     {
+      "text": "“Ask her what she's listening for.”",
+      "next": "ask_her"
      }
     ]
    },
@@ -94,6 +119,53 @@
      {
       "when": "before",
       "pause": "breath"
+     }
+    ]
+   },
+   "not_in_log": {
+    "who": "crew_young_engineer",
+    "line": "It isn't in the log. I looked twice. I know that I called, so that's... it's fine. Is it fine?",
+    "intent": "Wen has checked it twice, and it isn't fine.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "Is it",
+      "mark": "is_it",
+      "look": "player"
+     }
+    ],
+    "next": "tired"
+   },
+   "say_it": {
+    "who": "crew_young_engineer",
+    "line": "I've got it. I've got it. No, that sounds like I haven't got it. How do you say it?",
+    "intent": "Wen tries it out under their breath.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "How",
+      "mark": "how",
+      "look": "player"
+     }
+    ]
+   },
+   "ask_her": {
+    "who": "crew_young_engineer",
+    "line": "She'll say, nothing. And then she'll tell me for an hour. Okay. I've got an hour.",
+    "intent": "Wen nearly looks forward to it.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "Okay",
+      "mark": "okay",
+      "voice": "warm"
      }
     ]
    }

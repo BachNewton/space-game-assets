@@ -14,7 +14,7 @@ import numpy as np
 import grow
 import kinds
 from bark import COLUMNS, GUTTER
-from paint import HERE
+from paint import HERE, small, thin
 
 SIDES = ((.034, 32), (.016, 14), (.0075, 8), (.0036, 5), (.0026, 4), (0, 3))      # radius from which on a tube has this many sides
 LOOSE = dict(fine=.0080, coarse=.0060, held=.0016)                                  # how far a tube may stray from what was grown: a thin twig, a limb, and what hangs low enough to hold
@@ -595,6 +595,7 @@ class Glb:
         return len(s.j["accessors"]) - 1
 
     def image(s, path):
+        path = small(path)
         s.j["images"].append(dict(bufferView=s.view(open(path, "rb").read()), mimeType="image/png" if path.endswith("png") else "image/jpeg", name=os.path.splitext(os.path.basename(path))[0]))
         s.j["textures"].append(dict(sampler=0, source=len(s.j["images"]) - 1))
         return len(s.j["textures"]) - 1
@@ -660,7 +661,11 @@ def leaf_material(g, kind):
         sheet["extensions"]["KHR_materials_diffuse_transmission"] = dict(diffuseTransmissionFactor=share, diffuseTransmissionColorTexture=sheet["pbrMetallicRoughness"]["baseColorTexture"],
                                                                          diffuseTransmissionColorFactor=np.clip(k["through"], 0, 1).tolist())
     back = list(k["back"]) if "back" in k else (np.array(k["back_color"]) / np.array(k["leaf_color"])).round(3).tolist()
+    if "solid" in k:                                                    # cells of thick parts, such as stalks and fruit: no light comes through them
+        sheet["extensions"]["KHR_materials_diffuse_transmission"]["diffuseTransmissionTexture"] = dict(index=g.image(thin(kind, k["solid"])))
     sheet["extras"] = dict(through=share, through_color=list(k["through"]), back_color_factor=back, back_roughness=.78)
+    if "solid" in k:
+        sheet["extras"]["solid"] = [[c % 4 / 4, c // 4 / 2, (c % 4 + 1) / 4, (c // 4 + 1) / 2] for c in k["solid"]]
     return sheet
 
 

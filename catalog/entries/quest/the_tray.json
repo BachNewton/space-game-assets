@@ -8,7 +8,7 @@
  "draft": true,
  "notes": [
   "Nothing points at it. Whoever walks past in the evening can see it.",
-  "It opens the way to the Listening Watch, and that is a later voyage."
+  "It opens the way to the Listening Watch (`the_listening_watch`), which can also be flown to without it."
  ],
  "values": {
   "place": "human_ship",
@@ -23,8 +23,18 @@
     "goal": "Food stands at a door on the main street. Nobody lives there.",
     "hint": "It is warm in the evening and gone in the morning.",
     "done_when": {
-     "fact": "late_tone",
-     "is": true
+     "any": [
+      {
+       "fact": "late_tone",
+       "is": true
+      },
+      {
+       "not": {
+        "fact": "quill_outcome",
+        "is": "open"
+       }
+      }
+     ]
     },
     "away": "Every evening it stands there, and every morning it's gone. Nobody aboard speaks of it, and nobody steps on the spot.",
     "back": {
@@ -32,16 +42,45 @@
      "line": "The tray is still there every evening. I looked.",
      "intent": "She walks past it each day, and has noticed who else does."
     },
-    "next": "late"
+    "next": "late",
+    "branches": [
+     {
+      "when": {
+       "all": [
+        {
+         "not": {
+          "fact": "quill_outcome",
+          "is": "open"
+         }
+        },
+        {
+         "fact": "late_tone_choice",
+         "is": "open"
+        }
+       ]
+      },
+      "ends": "went"
+     }
+    ]
    },
    {
     "id": "late",
     "goal": "Every day at noon a tone comes from the Listening Watch. It comes late.",
     "done_when": {
-     "not": {
-      "fact": "late_tone_choice",
-      "is": "open"
-     }
+     "any": [
+      {
+       "not": {
+        "fact": "late_tone_choice",
+        "is": "open"
+       }
+      },
+      {
+       "not": {
+        "fact": "quill_outcome",
+        "is": "open"
+       }
+      }
+     ]
     },
     "away": "Each day at noon Joon writes down one more number. Nobody else knows what it means.",
     "back": {
@@ -50,6 +89,23 @@
      "intent": "It is the only news that he has, and he has nobody else to tell it to."
     },
     "branches": [
+     {
+      "when": {
+       "all": [
+        {
+         "not": {
+          "fact": "quill_outcome",
+          "is": "open"
+         }
+        },
+        {
+         "fact": "late_tone_choice",
+         "is": "open"
+        }
+       ]
+      },
+      "ends": "went"
+     },
      {
       "when": {
        "fact": "late_tone_choice",
@@ -80,6 +136,10 @@
    {
     "id": "kept",
     "text": "Somebody at the Listening Watch is awake. Joon knows it, and I do."
+   },
+   {
+    "id": "went",
+    "text": "I've met the person for whom the food stands at that door."
    }
   ]
  }

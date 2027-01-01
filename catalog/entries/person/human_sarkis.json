@@ -1,0 +1,19 @@
+{
+ "id": "human_sarkis",
+ "kind": "person",
+ "culture": "human",
+ "name": "Davit Sarkis, technician",
+ "state": "ready",
+ "short": "A tall, tired technician with a beard of nine days.",
+ "long": "He stoops a little, as tall people do who work between pipes.",
+ "model": "common-resolve/crew/officer_sarkis.glb",
+ "picture": "common-resolve/renders/12_cast_sarkis.png",
+ "values": {
+  "species": "human",
+  "role": "Drive technician",
+  "place": "human_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": []
+ }
+}

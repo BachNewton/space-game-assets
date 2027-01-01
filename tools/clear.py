@@ -108,9 +108,12 @@ def main(path, check):
             t, D, X = sway.places(g, rig, a)
             f = np.unique(np.linspace(0, len(t) - 1, LOOKS).round().astype(int))
             clips.append((a["name"], D[f], X[f], top.weights(g, a, t)[f], legs.weights(g, a, t)[f]))
+    fine = set()
     for lap in range(1 if check else PASSES + 1):
         worst, want = {}, [np.zeros_like(top.V) for _ in top.moves]
         for name, D, X, w, u in clips:
+            if name in fine and lap < PASSES:    # what was right at first is looked at again at the end
+                continue
             for f in range(len(D)):
                 L, _ = legs.pose(rig, D[f], X[f], u[f])
                 T, turn = top.pose(rig, D[f], X[f], w[f])
@@ -137,6 +140,8 @@ def main(path, check):
                 want[j][more] = go[more]
         bad = sorted(((n, *v) for n, v in worst.items() if v[0]), key=lambda v: -v[1])
         print(f"round {lap}: {sum(b[1] for b in bad)} points of the skirt under the trousers, in {len(bad)} of {len(clips)} clips:", ", ".join(f"{n} {k} ({mm:.0f} mm)" for n, k, mm in bad[:9]), flush=True)
+        if lap == 0:
+            fine = {c[0] for c in clips if not worst[c[0]][0]}
         if lap < PASSES and not check:
             for j, q in enumerate(want):
                 top.add[j] += q

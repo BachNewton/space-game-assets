@@ -1,0 +1,33 @@
+{
+ "id": "tray_at_joons_door",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A covered tray",
+ "short": "It stands on the floor, in front of a cabin door.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "there_when": {
+   "all": [
+    {
+     "fact": "quill_outcome",
+     "is": "joon_stays"
+    },
+    {
+     "watch": [
+      "evening",
+      "night"
+     ]
+    }
+   ]
+  },
+  "looks": [
+   {
+    "shows": "A tray with a cover. There are marks on the cloth: the cup stood on the left first. The name beside the door is Joon Park.",
+    "reads": "Joon Park"
+   }
+  ]
+ }
+}

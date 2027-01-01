@@ -1,0 +1,30 @@
+{
+ "id": "plant_fern",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Wood fern",
+ "state": "ready",
+ "short": "A ring of fronds for the shade under trees.",
+ "long": "It has no flowers and no seeds. Each young frond comes up rolled, and uncoils over about two weeks.",
+ "model": "plants/fern/fern.glb",
+ "values": {
+  "form": "fern",
+  "species": "Dryopteris filix-mas",
+  "shapes": {
+   "fern_a": {
+    "height_m": 0.65
+   },
+   "fern_b": {
+    "height_m": 0.39
+   },
+   "fern_small": {
+    "height_m": 0.22
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

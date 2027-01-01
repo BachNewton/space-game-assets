@@ -31,6 +31,10 @@
        "is": "we_go"
       }
      ]
+    },
+    {
+     "fact": "quill_outcome",
+     "is": "open"
     }
    ]
   },
@@ -39,7 +43,7 @@
   "nodes": {
    "on_chart": {
     "who": "crew_captain",
-    "line": "The Listening Watch is on your chart. It's a long way, and we'd be alone out there. Plan it when the ship is ready for it.",
+    "line": "The Listening Watch is on your chart, on a moon called {human_planet_6_moon_1}. It's a long way, and we'd be alone out there. Set the course whenever you think that we're ready for it.",
     "intent": "He says ship and means himself as well.",
     "performance": [
      {
@@ -77,8 +81,15 @@
    },
    "of_course_": {
     "who": "crew_captain",
-    "line": "Then he'll need a better coat. It's cold in those stations.",
-    "intent": "He has thought further ahead than he lets on."
+    "line": "Then he'll need a better coat. Do we have one? Somebody aboard must have one.",
+    "intent": "He has thought further ahead than he lets on.",
+    "performance": [
+     {
+      "on": "Somebody",
+      "mark": "somebody",
+      "look": "away"
+     }
+    ]
    }
   }
  }

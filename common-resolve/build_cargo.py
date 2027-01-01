@@ -625,7 +625,9 @@ def well(bm):
     sweep(bm, [Vector((.045 * math.cos(t), .045 * math.sin(t) - .004, .010)) for t in np.linspace(.35, 5.93, 14)], .0055, STEEL, 6)
 
 
-RINGS = [(x, y) for n, (a, b_, c, e) in FIELDS.items() for x in (a + .30, (a + c) / 2, c - .30) for y in (b_ + .22, e - .22)] + [(x, y) for x in (8.2, 17.0) for y in (24.8, 27.6, 33.2, 36.0)]
+# in the floor of each field, where its lashings end
+RINGS = [(x, y) for n, xs in {1: (6.05, 6.75, 7.90), 2: (9.15, 9.97, 10.80), 4: (8.76, 9.45, 10.14), 5: (11.50, 12.15, 13.25), 6: (15.20, 15.90, 16.60, 17.30)}.items() for x in xs for y in (FIELDS[n][1] + .22, FIELDS[n][3] - .22)] + \
+    [(x, y) for x in (11.80, 14.10) for y in (18.25, 19.35)] + [(x, y) for x in (8.2, 17.0) for y in (24.8, 27.6, 33.2, 36.0)]
 for k, (x, y) in enumerate(RINGS):
     kit.place(f"FloorRing_{k + 1:02d}", kit.again("FloorRing", well), T3(x, y) @ kit.RZ(37 * k))
 b = bmesh.new()
@@ -828,11 +830,11 @@ def strap(a, c, top, over, col=0, w=.050, ratchet=.35):
         sweep(b, [p + u * .10, p + u * .03, p + Z * .004], .007, STEEL, 8)
 
 
-def over(box_, along, at, col, ring0=None, ring1=None):
-    """A lashing across a box (x0, y0, x1, y1, height), along x or y, at a place on the other axis."""
+def over(box_, along, at, col, ring0=None, ring1=None, via=()):
+    """A lashing across a box (x0, y0, x1, y1, height), along x or y, at a place on the other axis. via: edges that it bends around on its way down."""
     x0, y0, x1, y1, h = box_
     if along == "y":
-        strap((at, y0 - .30 if ring0 is None else ring0, .012), (at, y1 + .30 if ring1 is None else ring1, .012), 0, [(at, y0 - .004, h + .004), (at, y1 + .004, h + .004)], col)
+        strap((at, y0 - .30 if ring0 is None else ring0, .012), (at, y1 + .30 if ring1 is None else ring1, .012), 0, [(at, y0 - .004, h + .004), (at, y1 + .004, h + .004), *via], col)
     else:
         strap((x0 - .30 if ring0 is None else ring0, at, .012), (x1 + .30 if ring1 is None else ring1, at, .012), 0, [(x0 - .004, at, h + .004), (x1 + .004, at, h + .004)], col)
 
@@ -842,21 +844,21 @@ human = lambda what, care=None: ("human", "human", what, care)     # noqa: E731
 crate("Load_Ship_01", "human_crate_xl", 6.60, 18.75, 180, 0, human("group_food"))
 crate("Load_Ship_02", "human_crate_l", 6.05, 18.35, 180, 1.8, human("water_filter"))
 crate("Load_Ship_03", "human_crate_m", 7.25, 18.55, 172, 1.8, human("medical_kit"))
-over((5.4, 17.95, 7.8, 19.55, 1.8), "y", 6.85, 1, 17.80, 20.20)
-over((5.45, 17.95, 6.65, 18.75, 2.7), "y", 6.05, 1, 17.80, 20.20)
+over((5.4, 17.95, 7.8, 19.55, 1.8), "y", 6.75, 1, 17.82, 20.28)
+over((5.45, 17.95, 6.65, 18.75, 2.7), "y", 6.05, 1, 17.82, 20.28, [(6.05, 19.554, 1.804)])
 # 2: for a town that plants in nine days
-crate("Load_Town_01", "marowen_crate_l", 9.15, 18.20, 180, 0, ("marowen", "marowen", "seed_stock", "dry"))
-crate("Load_Town_02", "marowen_crate_l", 10.38, 18.20, 180, 0, ("marowen", "marowen", "seed_stock", "dry"))
-crate("Load_Town_03", "marowen_crate_l", 9.15, 18.20, 180, .9, ("marowen", "marowen", "mended_cloth", None))
-crate("Load_Town_04", "marowen_crate_m", 10.30, 18.22, 176, .9, ("marowen", "marowen", "reference_clock", "fragile"))
-over((8.55, 17.80, 10.98, 18.60, 1.8), "y", 9.15, 2, 17.72, 20.20)
-over((8.55, 17.80, 10.98, 18.60, .9), "y", 10.80, 2, 17.72, 20.20)
+crate("Load_Town_01", "marowen_crate_l", 9.15, 18.35, 180, 0, ("marowen", "marowen", "seed_stock", "dry"))
+crate("Load_Town_02", "marowen_crate_l", 10.38, 18.35, 180, 0, ("marowen", "marowen", "seed_stock", "dry"))
+crate("Load_Town_03", "marowen_crate_l", 9.15, 18.35, 180, .9, ("marowen", "marowen", "mended_cloth", None))
+crate("Load_Town_04", "marowen_crate_m", 10.30, 18.37, 176, .9, ("marowen", "marowen", "reference_clock", "fragile"))
+over((8.55, 17.95, 10.98, 18.75, 1.8), "y", 9.15, 2, 17.82, 20.28)
+over((8.55, 17.95, 10.98, 18.75, .9), "y", 10.80, 2, 17.82, 20.28)
 # 3: first off. It stands nearest to the way out of the field, and nothing stands on it
 crate("Load_Clinic_01", "crate_cold", 12.35, 19.35, 180, 0, ("hallin", "hallin", "fever_medicine", "cold"))
 crate("Load_Clinic_02", "crate_cold", 13.25, 19.35, 180, 0, ("hallin", "hallin", "fever_medicine", "cold"))
 crate("Load_Clinic_03", "hallin_crate_l", 12.85, 18.25, 180, 0, ("hallin", "hallin", "heat_pack", None))
-over((11.95, 19.05, 13.65, 19.65, .6), "x", 19.35, 0, 11.70, 14.20)
-over((12.25, 17.85, 13.45, 18.65, .9), "x", 18.25, 0, 11.70, 14.20)
+over((11.95, 19.05, 13.65, 19.65, .6), "x", 19.35, 0, 11.80, 14.10)
+over((12.25, 17.85, 13.45, 18.65, .9), "x", 18.25, 0, 11.80, 14.10)
 # 4: titanium, as it came out of the rock, in an open frame
 rounded(b, T3(9.45, 39.55, .10), (2.2, 1.5, .050), TIMBER, .008, 1)
 for y in (-.60, 0, .60):
@@ -879,16 +881,18 @@ for s in (1, -1):
     pts = smooth([q + Vector(p) for p in ((0, -.005, 0), (s * .03, -.016, -.07), (s * .045, -.010, -.15), (s * .035, -.016, -.23))], 4)
     loft(b, [[Vector(p) + X * u for u in (-.013, .013)] + [Vector(p) + Vector((u, .0015, 0)) for u in (.013, -.013)] for p in pts], STRAP[2])
 kit.ball(b, Matrix.Translation(q + Vector((0, -.012, 0))), (.016, .012, .016), STRAP[2], 10)
+crate("Load_Bow_01", "tank_liquid", 16.9, 24.1, 45, 0, human("group_fuel"))       # for the craft: what it drinks stands beside it
+crate("Load_Bow_02", "tank_gas", 17.9, 25.0, 45, 0, human("group_ship_parts"))
+for name, (x, y, a, c) in {"1": (6.6, 18.75, 2.4, 1.6), "1b": (6.05, 18.35, 1.2, .8), "2": (9.77, 18.35, 2.42, .8), "3": (12.8, 19.35, 1.7, .6), "3b": (12.85, 18.25, 1.2, .8), "4": (9.45, 39.55, 2.2, 1.5), "5": (12.61, 39.75, 2.42, .8)}.items():
+    h = {"1": 1.8, "1b": 2.7, "2": 1.8, "3": .6, "3b": .9, "4": .9, "5": 1.5}[name]
+    block("Collision_Lashed_" + name, T3(x, y, h / 2), (a, c, h))
+finish(b, "Lashings")
+b = bmesh.new()
 for x, y, n in ((16.25, 21.4, 0),):              # 6: kept free. Only two straps lie in it, laid out as if for something broad
     for s in (-.55, .55):
         pts = smooth([Vector((x + s, 20.45, .008)), Vector((x + s + .03, 21.0, .004)), Vector((x + s - .02, 21.6, .004)), Vector((x + s + .01, 22.35, .008))], 5)
         loft(b, [[Vector(p) + X * u for u in (-.025, .025)] + [Vector(p) + Vector((u, 0, .003)) for u in (.025, -.025)] for p in pts], STRAP[0])
-crate("Load_Bow_01", "tank_liquid", 16.9, 24.1, 45, 0, human("group_fuel"))       # for the craft: what it drinks stands beside it
-crate("Load_Bow_02", "tank_gas", 17.9, 25.0, 45, 0, human("group_ship_parts"))
-for name, (x, y, a, c) in {"1": (6.6, 18.75, 2.4, 1.6), "1b": (6.05, 18.35, 1.2, .8), "2": (9.77, 18.2, 2.42, .8), "3": (12.8, 19.35, 1.7, .6), "3b": (12.85, 18.25, 1.2, .8), "4": (9.45, 39.55, 2.2, 1.5), "5": (12.61, 39.75, 2.42, .8)}.items():
-    h = {"1": 1.8, "1b": 2.7, "2": 1.8, "3": .6, "3b": .9, "4": .9, "5": 1.5}[name]
-    block("Collision_Lashed_" + name, T3(x, y, h / 2), (a, c, h))
-finish(b, "Lashings")
+finish(b, "Field_06_Straps")
 
 # two things that belong to stories. They rest hidden
 nobodys = pivot("Load_Nobodys", (7.6, 22.5, 0))
@@ -915,7 +919,7 @@ b = bmesh.new()
 crate("Load_Broken_Seal_Crate", "stelk_crate_l", 0, 0, 180, 0, ("stelk", "stelk", "group_documents", None), seal)
 x0, y0, x1, y1 = -.6, -.4, .6, .4
 for s in (-.35, .35):
-    strap((s, -.95, .012), (s, .95, .012), 0, [(s, y0 - .004, .904), (s, y1 + .004, .904)], 0)
+    strap((s, -.98, .012), (s, .98, .012), 0, [(s, y0 - .004, .904), (s, y1 + .004, .904)], 0)
 revolve(b, [(0, .0), (.019, .0), (.021, .003), (.017, .007), (0, .008)], kit.GREY, T3(.18, .78, .0), 16, closed=False)           # half a lead seal on the floor
 sweep(b, smooth([Vector(p) for p in ((.18, .78, .006), (.21, .81, .010), (.20, .86, .006), (.25, .88, .004))], 4), .0011, STEEL, 5)
 finish(b, "Load_Broken_Seal_Things", seal)

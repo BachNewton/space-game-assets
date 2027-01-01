@@ -1,0 +1,213 @@
+{
+ "id": "quill_from_above",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Three seats",
+ "short": "The captain in the hangar, beside the shuttle.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Joon is there only if he has told the player about the late tone."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Cargo",
+  "with": [
+   "crew_captain",
+   "crew_scientist"
+  ],
+  "again": false,
+  "first": "quill",
+  "begins": [
+   {
+    "when": {
+     "fact": "late_tone",
+     "is": true
+    },
+    "next": "the_coat"
+   }
+  ],
+  "nodes": {
+   "the_coat": {
+    "who": "crew_scientist",
+    "line": "I have a coat. It's the cook's, it's two sizes too big. One and a half. I've been standing here for forty minutes. Am I coming along?",
+    "intent": "He has stood beside the shuttle since the course was set.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "ridge"
+   },
+   "quill": {
+    "who": "crew_captain",
+    "line": "That's {human_planet_6_moon_1}. Ice, and the quietest place that we have. One person lives down there, and listens to the Joined. Her name is Ines Aalto.",
+    "intent": "He says it as one introduces somebody.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "written"
+   },
+   "written": {
+    "who": "crew_captain",
+    "line": "She hasn't written for four months. The service believes that they have her. I signed the order that sent her there, First Officer, and I haven't been in a hurry to knock on that door, either.",
+    "intent": "He leaves himself for last.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "and I",
+      "mark": "and_i",
+      "look": "player"
+     }
+    ],
+    "next": "ridge"
+   },
+   "ridge": {
+    "who": "crew_captain",
+    "line": "You'll land behind the ridge and walk. Whatever hums is louder than what she listens for.",
+    "intent": "He has read the instructions for the place more than once.",
+    "next": "not_before_noon"
+   },
+   "not_before_noon": {
+    "who": "crew_captain",
+    "line": "Her signal goes out at noon, and whoever goes in stays in until it has. So you won't be back before noon tomorrow. The shuttle has three seats, and I should like one of them to be for her.",
+    "intent": "He asks for it without asking.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Joon, come with me.”",
+      "means": "Take him down with you",
+      "needs": {
+       "fact": "late_tone",
+       "is": true
+      },
+      "does": [
+       {
+        "set": "quill_with",
+        "to": "joon"
+       },
+       {
+        "appear": "crew_scientist",
+        "at": "human_planet_6_moon_1_site"
+       }
+      ],
+      "next": "how_many",
+      "note": "Took Joon along to {human_planet_6_moon_1}."
+     },
+     {
+      "text": "“Would you come, Captain?”",
+      "means": "Take him to the person he sent there",
+      "does": [
+       {
+        "set": "quill_with",
+        "to": "captain"
+       },
+       {
+        "appear": "crew_captain",
+        "at": "human_planet_6_moon_1_site"
+       }
+      ],
+      "next": "halla_has",
+      "note": "Asked the captain to come along to {human_planet_6_moon_1}."
+     },
+     {
+      "text": "“I'll go alone.”",
+      "means": "Go down by yourself",
+      "does": [
+       {
+        "set": "quill_with",
+        "to": "alone"
+       }
+      ],
+      "next": "alone",
+      "note": "Went down to {human_planet_6_moon_1} alone."
+     }
+    ]
+   },
+   "how_many": {
+    "who": "crew_scientist",
+    "line": "Yes. Good. How many steps is it from the ridge? Doesn't anybody know? Then I'll count them.",
+    "intent": "He is frightened, and has found something to do.",
+    "performance": [
+     {
+      "stand": true
+     }
+    ]
+   },
+   "halla_has": {
+    "who": "crew_captain",
+    "line": "Then Halla has the ship until tomorrow, and she'll take something apart. I'd hoped that you wouldn't ask me. I find that I can't say no.",
+    "intent": "He has already taken his jacket.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     },
+     {
+      "on": "I find",
+      "mark": "i_find",
+      "look": "player"
+     }
+    ]
+   },
+   "alone": {
+    "who": "crew_captain",
+    "line": "As you wish. Mind the ice.",
+    "intent": "He is relieved, and ashamed of it.",
+    "branches": [
+     {
+      "when": {
+       "fact": "late_tone",
+       "is": true
+      },
+      "next": "the_list"
+     }
+    ],
+    "next": "ice_"
+   },
+   "ice_": {
+    "who": "crew_captain",
+    "line": "And if she should ask who sent you... No. She won't ask. Go.",
+    "intent": "He breaks it off himself.",
+    "performance": [
+     {
+      "on": "No",
+      "mark": "no",
+      "look": "away"
+     }
+    ]
+   },
+   "the_list": {
+    "who": "crew_scientist",
+    "line": "Then take this with you. It's the seconds, all of them, every noon. Lay it beside hers, if she has one. Just lay it beside it.",
+    "intent": "He gives away the only copy.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "set": "joon_list_carried",
+      "to": true
+     }
+    ]
+   }
+  }
+ }
+}

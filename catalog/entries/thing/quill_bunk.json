@@ -1,0 +1,114 @@
+{
+ "id": "quill_bunk",
+ "kind": "thing",
+ "culture": "human",
+ "name": "The bunk",
+ "short": "It stands against the wall, a step from the chair.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The list can be seen only by somebody who lies there."
+ ],
+ "values": {
+  "place": "human_planet_6_moon_1_site",
+  "room": "Room_Shelter",
+  "looks": [
+   {
+    "when": {
+     "fact": "quill_list_seen",
+     "is": true
+    },
+    "shows": "A bunk with the blanket folded square. Nobody has slept in it for a long time. In pencil on the wall behind it: Blue coat. Plums. Letters. Thursday.",
+    "reads": "Blue coat. Plums. Letters. Thursday"
+   },
+   {
+    "shows": "A bunk with the blanket folded square. Nobody has slept in it for a long time."
+   }
+  ],
+  "uses": [
+   {
+    "id": "lie_down",
+    "text": "Lie down, and sleep until she wakes you.",
+    "means": "The rest of the night",
+    "needs": {
+     "all": [
+      {
+       "quest": "the_listening_watch",
+       "is": "open"
+      },
+      {
+       "not": {
+        "fact": "quill_noon_heard",
+        "is": true
+       }
+      }
+     ]
+    },
+    "once": true,
+    "shows": "The mattress has slid away from the wall. Behind it, in pencil and old: Blue coat. Plums. Letters. Thursday.",
+    "does": [
+     {
+      "set": "quill_list_seen",
+      "to": true
+     },
+     {
+      "set": "quill_noon_heard",
+      "to": true
+     },
+     {
+      "pass_until": "day"
+     },
+     {
+      "pass_hours": 4,
+      "with": "observer_aalto"
+     },
+     {
+      "start": "quill_noon"
+     }
+    ],
+    "note": "In pencil behind the bunk at {human_planet_6_moon_1}: Blue coat. Plums. Letters. Thursday."
+   },
+   {
+    "id": "stay_up",
+    "text": "Leave it, and sit up with her.",
+    "means": "The rest of the night",
+    "needs": {
+     "all": [
+      {
+       "quest": "the_listening_watch",
+       "is": "open"
+      },
+      {
+       "not": {
+        "fact": "quill_noon_heard",
+        "is": true
+       }
+      }
+     ]
+    },
+    "once": true,
+    "shows": "She talks until three, about socks, and about a dog that she had. Then she looks at the clock, and doesn't look away again.",
+    "does": [
+     {
+      "trust": "observer_aalto",
+      "by": 15
+     },
+     {
+      "set": "quill_noon_heard",
+      "to": true
+     },
+     {
+      "pass_until": "day"
+     },
+     {
+      "pass_hours": 4,
+      "with": "observer_aalto"
+     },
+     {
+      "start": "quill_noon"
+     }
+    ]
+   }
+  ]
+ }
+}

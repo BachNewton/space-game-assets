@@ -7,7 +7,7 @@ hair.py explains "style", tailor.py "cut", garments.py "wears" and movement.py "
 skin.py paints skin and hair, person.py fits the body, tailor.py cuts the clothes from a pattern, drape.py hangs them on the body as cloth in several poses,
 sew.py gives them collar, cuffs, hems and the folds of bent joints, cloth.py weaves the cloth (once for everybody in the same uniform), person.py puts everything
 on one skeleton, movement.py gives it its first clips, retarget.py every clip that a person has, in the way its species moves, and folds.py lets the folds follow
-the joints in those clips, and sway.py lets what hangs loose swing. Whenever retarget.py runs again, folds.py and sway.py have to follow.
+the joints in those clips, clear.py keeps the legs under the cloth, and sway.py lets what hangs loose swing. Whenever retarget.py runs again, those three have to follow.
 Afterwards run finish.py on the model, and look at it with look_person.py.
 """
 import json
@@ -77,6 +77,7 @@ if not waiting:
 step("movement.py", body, OUT, moves)
 step("retarget.py", OUT, "species=" + PERSON.get("species", "human"), blender=None)
 step("folds.py", OUT, blender=None)
+step("clear.py", OUT, blender=None)
 step("sway.py", OUT, *([f"loose={CUT['loose']}"] if CUT.get("loose") else []), blender=None)
 import folds  # noqa: E402
 from movement import Glb  # noqa: E402

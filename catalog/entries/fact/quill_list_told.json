@@ -1,0 +1,13 @@
+{
+ "id": "quill_list_told",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Ines knows the list",
+ "short": "Ines has read the list behind her bunk.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

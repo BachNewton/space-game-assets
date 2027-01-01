@@ -120,6 +120,7 @@ def sheet(w, r, z, mat, n, rings, bump, hole=0., scale=.25, seed=3):
     """Soil, or the net over it: a round, slightly domed sheet, with a hole for the stems."""
     a = np.arange(n + 1) / n * 2 * math.pi
     R = np.linspace(hole, r, rings + 1)[:, None]
+    scale = max(scale, 2 * r)                                          # the tile reaches from rim to rim
     X, Y = R * np.cos(a), R * np.sin(a)
     rough = fbm((X / .3) % 1, (Y / .3) % 1, 6, 6, 3, seed) * bump * (1 - (R / r) ** 6)
     V = np.stack([X, Y, z + .004 * (1 - (R / r) ** 2) + rough], -1)

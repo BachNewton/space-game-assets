@@ -1,0 +1,82 @@
+{
+ "id": "quill_second_sentence",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The second sentence",
+ "short": "Joon Park has had mail from {human_planet_6_moon_1}.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "It explains the two tones and nothing else. Whoever is in there noticed, or two million people did."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Science_Lab",
+  "with": [
+   "crew_scientist"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_scientist"
+    },
+    {
+     "quest": "the_two_tones",
+     "is": "done"
+    }
+   ]
+  },
+  "because": "Ines was left at her post, and has tried something out. Joon is the first who reads her reports.",
+  "again": false,
+  "first": "one_tone",
+  "nodes": {
+   "a_report": {
+    "who": "crew_scientist",
+    "line": "A report. All is well here, and then a second sentence. She never has a second sentence!",
+    "intent": "He holds the sheet out, and doesn't let go of it.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "on": "She never",
+      "mark": "she_never",
+      "look": "player"
+     }
+    ],
+    "next": "twice"
+   },
+   "twice": {
+    "who": "crew_scientist",
+    "line": "The day before yesterday I pressed it on time, to see whether she'd notice. That's what it says. She said: twice? With a question mark. I can't measure a question mark.",
+    "intent": "He would like it to be so, and can't measure it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "I can't",
+      "mark": "i_can_t",
+      "look": "player"
+     }
+    ]
+   },
+   "one_tone": {
+    "who": "crew_scientist",
+    "line": "One tone! One. Forty seconds late. I've never been so glad about forty seconds. And then she wrote.",
+    "intent": "He is still wearing the coat.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "face": "glad"
+     }
+    ],
+    "next": "a_report"
+   }
+  }
+ }
+}

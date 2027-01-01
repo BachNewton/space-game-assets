@@ -27,6 +27,10 @@
     {
      "fact": "tray_keeper_known",
      "is": true
+    },
+    {
+     "fact": "quill_outcome",
+     "is": "open"
     }
    ]
   },
@@ -308,7 +312,7 @@
    },
    "as_long": {
     "who": "crew_scientist",
-    "line": "As long as it comes. Good. And if it doesn't come one day, how long do we wait? An hour? I'd say an hour. No, less.",
+    "line": "As long as it comes. Good. And on the day when it doesn't come, we wait for one hour. Thirty minutes. Twenty.",
     "intent": "He had hoped that somebody else would know that.",
     "performance": [
      {

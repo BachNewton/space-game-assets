@@ -20,6 +20,11 @@
     {
      "quest": "first_night",
      "is": "done"
+    },
+    {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_most": 1
     }
    ]
   },
@@ -49,19 +54,15 @@
    },
    "badly": {
     "who": "crew_counselor",
-    "line": "Yes. Come by tomorrow, and tell me whether it's better.",
-    "intent": "They will remember, and ask.",
-    "performance": [
-     {
-      "face": "attentive"
-     }
-    ]
+    "line": "Yes. Most people do, up here. Tell me sometime whether it gets better.",
+    "intent": "They will remember, and ask."
    },
    "well": {
     "who": "crew_counselor",
     "line": "Good. Then sleep well tonight, too.",
     "intent": "They take it as it was said."
    }
-  }
+  },
+  "because": "The ship has flown its first nights at full power, and the counselor asks everybody who comes by how they slept."
  }
 }

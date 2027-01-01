@@ -14,7 +14,7 @@
   "beam": {"name": "Threshold beams", "range_m": 5000, "interval_s": 2},
   "people": {"live": 950, "guests": 620},
   "berths": 2,
-  "bays": 2,
+  "bays": 1,
   "services": ["repair", "fuel", "medical", "refuge", "talks"],
   "open_to": "everyone"
  },

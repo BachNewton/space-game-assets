@@ -51,6 +51,28 @@
    },
    {
     "when": {
+     "any": [
+      {
+       "fact": "third_clamp",
+       "is": "let_go"
+      },
+      {
+       "fact": "third_clamp",
+       "is": "player_let_go"
+      }
+     ]
+    },
+    "next": "clamp_off"
+   },
+   {
+    "when": {
+     "fact": "third_clamp",
+     "is": "player_held"
+    },
+    "next": "your_hand"
+   },
+   {
+    "when": {
      "fact": "nare_that_night",
      "is": "waited"
     },
@@ -62,6 +84,22 @@
      "is": "by_day"
     },
     "next": "cold"
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "talked": "first_night_brandt"
+      },
+      {
+       "not": {
+        "fact": "first_night_log",
+        "is": "whole"
+       }
+      }
+     ]
+    },
+    "next": "i_stood_there"
    },
    {
     "when": {
@@ -378,7 +416,7 @@
    },
    "quiet_night": {
     "who": "crew_chief_engineer",
-    "line": "Quiet night, Davit says. He was whistling. I've known him six years, and I didn't know that he whistles.",
+    "line": "Quiet night, Davit says. He was whistling. Six years I've known him. Did you know that he whistles?",
     "intent": "She is glad, and a little jealous of whatever did it.",
     "performance": [
      {
@@ -386,8 +424,8 @@
       "look": "player"
      },
      {
-      "on": "I've known",
-      "mark": "i_ve_known",
+      "on": "Did you",
+      "mark": "did_you",
       "face": "glad"
      }
     ]
@@ -406,7 +444,7 @@
    },
    "cold": {
     "who": "crew_chief_engineer",
-    "line": "Three hundred people washed with cold water for me. Nobody's complained. Joon said good morning, and I didn't know what to say.",
+    "line": "Three hundred people washed with cold water for me. Nobody's complained. Joon said good morning, and I didn't... What? Yes. I'm coming!",
     "intent": "She slept, and everybody else paid for it.",
     "performance": [
      {
@@ -417,6 +455,11 @@
       "on": "Joon",
       "mark": "joon",
       "look": "player"
+     },
+     {
+      "on": "What",
+      "mark": "what",
+      "look": "Interact_02"
      }
     ]
    },
@@ -582,19 +625,27 @@
    },
    "which": {
     "who": "crew_chief_engineer",
-    "line": "Which child? No. If somebody asked you not to say, then don't.",
-    "intent": "She has it on the tip of her tongue, and leaves it there.",
+    "line": "A child.",
+    "intent": "She is counting the children aboard.",
     "performance": [
      {
       "when": "before",
-      "face": "surprised"
+      "pause": "beat"
      },
      {
-      "on": "If somebody",
-      "mark": "if_somebody",
-      "look": "away"
+      "look": "player"
      }
-    ]
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "sarkis_secret",
+       "is": "told_by_player"
+      },
+      "next": "nare_again"
+     }
+    ],
+    "next": "dont_say"
    },
    "luck": {
     "who": "crew_chief_engineer",
@@ -730,6 +781,180 @@
       "pause": "long"
      },
      {
+      "look": "away"
+     }
+    ]
+   },
+   "clamp_off": {
+    "who": "crew_chief_engineer",
+    "line": "Four hours, and then from the beginning. I've told the captain it was my order. It wasn't my order. I'd have given it.",
+    "intent": "She has taken it on herself, and wants the player to know.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "Interact_04"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "said_wen",
+    "branches": [
+     {
+      "when": {
+       "fact": "third_clamp",
+       "is": "player_let_go"
+      },
+      "next": "let_it_go_2"
+     }
+    ]
+   },
+   "said_wen": {
+    "who": "crew_chief_engineer",
+    "line": "Wen called me before they let go. Before! Do you know what I did? I stopped on the stairs. I thought, who's that?",
+    "intent": "She is proud of them, and hasn't said so to them.",
+    "performance": [
+     {
+      "face": "glad"
+     },
+     {
+      "look": "Interact_02"
+     }
+    ],
+    "next": "why"
+   },
+   "your_hand": {
+    "who": "crew_chief_engineer",
+    "line": "You can't hold a cup, and you can't sign. I've asked. What am I supposed to do with a first officer who takes a clamp out of Wen's hand?",
+    "intent": "She is angry because she was afraid.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "voice": "firm"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Thank me.”",
+      "next": "not_yet"
+     },
+     {
+      "text": "“Put up a handle.”",
+      "next": "a_handle"
+     }
+    ]
+   },
+   "not_yet": {
+    "who": "crew_chief_engineer",
+    "line": "No. Not yet. Ask me in three weeks.",
+    "intent": "She is too angry, and too fond of both of them.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "a_handle": {
+    "who": "crew_chief_engineer",
+    "line": "I've drawn one. Here, look. It goes round the... Wen! Has the workshop sent the long ones?",
+    "intent": "She has lain awake and drawn it.",
+    "performance": [
+     {
+      "gesture": "Idle"
+     },
+     {
+      "on": "Wen",
+      "mark": "wen",
+      "turn_to": "Interact_02"
+     }
+    ]
+   },
+   "let_it_go_2": {
+    "who": "crew_chief_engineer",
+    "line": "You let go of it. Wen says they don't know if they would have. We have to talk about that, all of us. When do you have an hour?",
+    "intent": "It has frightened her, and she wants to do something about it at once.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "i_stood_there": {
+    "who": "crew_chief_engineer",
+    "line": "I was there, and I still can't find it in here. Is that how you read my log, too? As if nothing had ever been?",
+    "intent": "She has looked for her own night in the log.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "Is that",
+      "mark": "is_that",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes.”",
+      "next": "thanks"
+     },
+     {
+      "text": "“You told me not to write it.”",
+      "next": "hm_said"
+     }
+    ]
+   },
+   "hm_said": {
+    "who": "crew_chief_engineer",
+    "line": "I did, didn't I? I always do. Give me the pen.",
+    "intent": "She holds out her hand for it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "Give",
+      "mark": "give",
+      "look": "down"
+     }
+    ]
+   },
+   "nare_again": {
+    "who": "crew_chief_engineer",
+    "line": "Nare. And I have eleven instruments on that coil. What does she hear that they don't?",
+    "intent": "She isn't hurt. She wants to know it.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "What",
+      "mark": "what",
+      "look": "player"
+     }
+    ]
+   },
+   "dont_say": {
+    "who": "crew_chief_engineer",
+    "line": "Which one? No. If somebody asked you not to say, then don't.",
+    "intent": "She stops herself.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "If",
+      "mark": "if",
       "look": "away"
      }
     ]

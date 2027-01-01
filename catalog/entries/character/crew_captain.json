@@ -19,6 +19,30 @@
   "habit": "Folds his hands behind his back as soon as he knows something that he isn't saying. He lets them go when he has decided to say it.",
   "day": [
    {
+    "when": {
+     "all": [
+      {
+       "quest": "the_listening_watch",
+       "is": "open"
+      },
+      {
+       "fact": "quill_with",
+       "is": "open"
+      },
+      {
+       "in_room": "Room_Cargo"
+      }
+     ]
+    },
+    "room": "Room_Cargo",
+    "about": "Somebody has told him that the first officer is in the hangar. He has come down, and stands beside the shuttle.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
     "watch": [
      "evening"
     ],

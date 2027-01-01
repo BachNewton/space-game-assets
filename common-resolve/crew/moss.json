@@ -83,8 +83,9 @@
   "end": 0.104,
   "lift": 0.017,
   "hairline": 0.007,
-  "fringe": 0.024,
-  "ragged": 0.011
+  "fringe": 0.027,
+  "uneven": 0.011,
+  "sweep": -0.45
  },
  "movement": {
   "hem_fix": 0,

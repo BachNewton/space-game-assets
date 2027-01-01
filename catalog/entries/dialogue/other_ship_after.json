@@ -72,14 +72,16 @@
    },
    "three_weeks": {
     "who": "crew_young_engineer",
-    "line": "They're picking me up at the next harbor. I've started to write down everything I know about this coil. It's for whoever comes.",
+    "line": "They'll pick me up at the next harbor, whenever that is. I'm writing down everything I know about this coil. What do you call that, behind the rail? Does it have a name?",
     "intent": "They write it all in, this time.",
     "performance": [
      {
       "look": "Interact_01"
      },
      {
-      "face": "glad"
+      "on": "What do",
+      "mark": "what_do",
+      "look": "Interact_04"
      }
     ]
    },
@@ -102,13 +104,8 @@
    },
    "is_it": {
     "who": "crew_young_engineer",
-    "line": "You said a month. So is something going to change? I have to answer them.",
+    "line": "They've written again. They want to know by tomorrow. So is something going to change here?",
     "intent": "They want to stay, if there is something to stay for.",
-    "performance": [
-     {
-      "look": "player"
-     }
-    ],
     "answers": [
      {
       "text": "“You'll lead the nights next month.”",
@@ -120,7 +117,29 @@
        }
       ],
       "next": "who_tells",
-      "note": "Promised Wen the nights, from next month on."
+      "note": "Promised Wen the nights, from next month on.",
+      "needs": {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "ruiz"
+       }
+      }
+     },
+     {
+      "text": "“She'll stay upstairs at night. I'll see to it.”",
+      "means": "Keep Brandt out of the engine room at night",
+      "needs": {
+       "fact": "night_watch_leader",
+       "is": "ruiz"
+      },
+      "does": [
+       {
+        "set": "ruiz_gets",
+        "to": "nights"
+       }
+      ],
+      "next": "really_",
+      "note": "Told Wen that Brandt will stay upstairs at night."
      },
      {
       "text": "“I can't promise you anything.”",
@@ -163,6 +182,22 @@
      },
      {
       "look": "down"
+     }
+    ]
+   },
+   "really_": {
+    "who": "crew_young_engineer",
+    "line": "You'd tell her that? To her face? No. I'll tell her. Can I say that it's from you?",
+    "intent": "Wen has wanted it for a year, and is afraid of it.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised"
+     },
+     {
+      "on": "Can",
+      "mark": "can",
+      "look": "player"
      }
     ]
    }

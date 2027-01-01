@@ -1,0 +1,11 @@
+{
+ "id": "human_science_lab",
+ "kind": "room",
+ "culture": "human",
+ "name": "Human science lab",
+ "state": "ready",
+ "short": "Where what the crew finds is studied, and where the questions stay on the wall.",
+ "long": "Whatever comes aboard goes into the chamber first and is touched only through gloves. People write what they don't know beside what they do, and nobody wipes off a question but the one who asked it.",
+ "model": "common-resolve/common_resolve_science_lab.glb",
+ "values": {"place": "human_ship", "room": "science_lab", "stations": 6}
+}

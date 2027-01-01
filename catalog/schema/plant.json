@@ -46,16 +46,23 @@
       "pot_plant",
       "climber",
       "flower",
+      "shrub",
+      "grass",
       "ground_cover",
+      "fern",
+      "moss",
+      "food",
+      "soil",
+      "decoration",
       "container"
      ],
-     "description": "container: pots and vases that plants stand in"
+     "description": "food: grown to be eaten. soil: a tile for beds. decoration: stones, wood, bare branches and bowls. container: pots and vases that plants stand in"
     },
     "species": {
      "type": "string",
      "minLength": 4,
      "maxLength": 60,
-     "description": "Scientific name. Missing for containers"
+     "description": "Scientific name. Missing for soil, containers and most decoration"
     },
     "shapes": {
      "type": "object",

@@ -105,7 +105,7 @@
    },
    "eggs": {
     "who": "crew_night_engineer_husband",
-    "line": "She's here in the mornings. We don't know what to say to each other yet. Isn't that something? I've bought eggs.",
+    "line": "She's here in the mornings. We don't know what to say to each other yet. I've bought eggs, and they're... Oh, no. The pan!",
     "intent": "He is happy, and doesn't trust it.",
     "performance": [
      {
@@ -114,6 +114,11 @@
      },
      {
       "look": "player"
+     },
+     {
+      "on": "The pan",
+      "mark": "the_pan",
+      "turn_to": "Interact_01"
      }
     ]
    },

@@ -1,0 +1,37 @@
+{
+ "id": "quill_questions",
+ "kind": "thing",
+ "culture": "human",
+ "name": "Strips of paper",
+ "short": "They cover one wall, from the floor to the ceiling.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_planet_6_moon_1_site",
+  "room": "Room_Shelter",
+  "looks": [
+   {
+    "shows": "Two columns. On the left questions: What did you last buy? Who cut your hair? Are your feet cold? On the right one word each, and a number.",
+    "reads": "Plums, 3. Coat, 11. Thursday, 2"
+   }
+  ],
+  "uses": [
+   {
+    "id": "lay_beside",
+    "text": "Lay Joon's list beside it.",
+    "needs": {
+     "fact": "joon_list_carried",
+     "is": true
+    },
+    "once": true,
+    "shows": "The numbers are the same, noon for noon. Two people wrote them down, and neither knew of the other.",
+    "does": [
+     {
+      "trust": "observer_aalto",
+      "by": 10
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "human_brandt",
+ "kind": "person",
+ "culture": "human",
+ "name": "Halla Brandt, chief engineer",
+ "state": "ready",
+ "short": "The chief engineer, with her sleeves up.",
+ "long": "She rolled the sleeves up on her first day aboard, and nobody has seen them down.",
+ "model": "common-resolve/crew/officer_brandt.glb",
+ "picture": "common-resolve/renders/12_cast_brandt.png",
+ "values": {
+  "species": "human",
+  "role": "Chief engineer",
+  "place": "human_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": []
+ }
+}

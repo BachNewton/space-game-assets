@@ -47,6 +47,7 @@ file wins.
 - **Shuttlecraft land inside.** Every station has a cargo bay that any shuttlecraft can fly into: `interior-standard.md`, "Space stations".
 - **Docking, step by step**, the same for two ships or a ship and a station: choose a free `Port_nn` on both, play each side's clip that reaches out (`Port_nn_Extend`; on a station `Berth_nn_Gangway_Extend`) where it has one,
   read both markers where they then are, and move the ship until they meet face to face. That works for every pair and needs nothing else.
-- **`Dock_nn_Rest` is for those who belong there.** It is where the origin of the culture's own craft sits, flown in by way of `Dock_nn_Hold` and `Dock_nn_Approach`. In a station's catalog entry, `docks` says for each whether it is for a
+- **`Dock_nn_Rest` is for those who belong there.** It is where the origin of the culture's own craft sits, flown in by way of `Dock_nn_Hold` and `Dock_nn_Approach`, in straight lines between the three and level all the way. Where a hangar has a sill, Hold and Approach
+  lie higher than Rest, so that the craft glides down over it. In a station's catalog entry, `docks` says for each whether it is for a
   `starship` or a `shuttlecraft`; on a ship all are for shuttlecraft. A guest's starship never uses one. `Dock_nn` has nothing to do with `Port_nn` of the same number.
 - **Nothing touches but the collars.** No other part of either hull, or of the station, is in the way.

@@ -1,0 +1,18 @@
+{
+ "id": "plant_soil",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Bed soil",
+ "state": "ready",
+ "short": "Dark soil with crumbs, small stones and dry leaves.",
+ "long": "Nobody can load good soil in a hurry. It is made aboard from whatever is left over, and takes years.",
+ "model": "plants/soil/soil.glb",
+ "values": {
+  "form": "soil",
+  "shapes": {
+   "soil_bed": {
+    "height_m": 0.01
+   }
+  }
+ }
+}

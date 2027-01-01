@@ -20,6 +20,18 @@
       "evening",
       "night"
      ]
+    },
+    {
+     "any": [
+      {
+       "fact": "quill_outcome",
+       "is": "open"
+      },
+      {
+       "fact": "quill_outcome",
+       "is": "stays"
+      }
+     ]
     }
    ]
   },
@@ -85,6 +97,10 @@
        "watch": [
         "evening"
        ]
+      },
+      {
+       "fact": "quill_outcome",
+       "is": "open"
       }
      ]
     },
@@ -119,6 +135,10 @@
        "watch": [
         "night"
        ]
+      },
+      {
+       "fact": "quill_outcome",
+       "is": "open"
       }
      ]
     },

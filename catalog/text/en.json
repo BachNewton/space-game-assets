@@ -3,8 +3,9 @@
  "lines": {
   "after_anton.eggs": {
    "who": "crew_night_engineer_husband",
-   "text": "She's here in the mornings. We don't know what to say to each other yet. Isn't that something? I've bought eggs.",
-   "spoken": true
+   "text": "She's here in the mornings. We don't know what to say to each other yet. I've bought eggs, and they're... Oh, no. The pan!",
+   "spoken": true,
+   "marked": "She's here in the mornings. We don't know what to say to each other yet. I've bought eggs, and they're... Oh, no. [the_pan]The pan!"
   },
   "after_anton.still_six": {
    "who": "crew_night_engineer_husband",
@@ -25,14 +26,15 @@
   },
   "after_brandt_asked.log_now": {
    "who": "crew_chief_engineer",
-   "text": "There's a new rule. Whoever's there writes it in, with names. Mine's the first one in it.",
-   "spoken": true
+   "text": "There's a new rule. Whoever's there writes it in, with names. Wen! Not that one. The blue one!",
+   "spoken": true,
+   "marked": "There's a new rule. Whoever's there writes it in, with names. [wen]Wen! Not that one. The blue one!"
   },
   "after_brandt_asked.word_for_word": {
    "who": "crew_chief_engineer",
-   "text": "They all said the same thing. That they didn't want to worry me. I thought that I was the one who didn't want to worry them.",
+   "text": "Ilse said that she didn't want to worry me. Davit said it, too. Word for word. Have they been talking about it without me?",
    "spoken": true,
-   "marked": "They all said the same thing. That they didn't want to worry me. [i_thought]I thought that I was the one who didn't want to worry them."
+   "marked": "Ilse said that she didn't want to worry me. Davit said it, too. Word for word. [have]Have they been talking about it without me?"
   },
   "after_captain.arrive": {
    "who": "crew_captain",
@@ -46,8 +48,9 @@
   },
   "after_captain.onions": {
    "who": "crew_captain",
-   "text": "Two crates. I had them brought aboard before you were.",
-   "spoken": true
+   "text": "Two crates, in the port hangar. I have been told that he counts them. I haven't told him that we've had soup.",
+   "spoken": true,
+   "marked": "Two crates, in the port hangar. I have been told that he counts them. [i_haven_t]I haven't told him that we've had soup."
   },
   "after_captain.six": {
    "who": "crew_captain",
@@ -64,9 +67,15 @@
    "text": "“And when we arrive?”",
    "spoken": false
   },
+  "after_captain.your_hand": {
+   "who": "crew_captain",
+   "text": "I hear that you held it yourself. I'd have done the same, and then this ship would have been without a captain for a night. You do see what I'm asking you, First Officer.",
+   "spoken": true,
+   "marked": "I hear that you held it yourself. I'd have done the same, and then this ship would have been without a captain for a night. [you_do]You do see what I'm asking you, First Officer."
+  },
   "after_counselor.badly": {
    "who": "crew_counselor",
-   "text": "Yes. Come by tomorrow, and tell me whether it's better.",
+   "text": "Yes. Most people do, up here. Tell me sometime whether it gets better.",
    "spoken": true
   },
   "after_counselor.sleep": {
@@ -113,6 +122,21 @@
    "who": "crew_counselor",
    "text": "Then sit down. You don't have to talk.",
    "spoken": true
+  },
+  "after_counselor_again.up_here": {
+   "who": "crew_counselor",
+   "text": "How do you sleep, up here?",
+   "spoken": true
+  },
+  "after_counselor_again.up_here.answer_1": {
+   "who": "player",
+   "text": "“Better by now.”",
+   "spoken": false
+  },
+  "after_counselor_again.up_here.answer_2": {
+   "who": "player",
+   "text": "“Badly.”",
+   "spoken": false
   },
   "after_koskinen.an_hour": {
    "who": "crew_night_engineer",
@@ -199,6 +223,12 @@
    "text": "Thank you. Okay. Thank you.",
    "spoken": true
   },
+  "after_ruiz_well.ask_her": {
+   "who": "crew_young_engineer",
+   "text": "She'll say, nothing. And then she'll tell me for an hour. Okay. I've got an hour.",
+   "spoken": true,
+   "marked": "She'll say, nothing. And then she'll tell me for an hour. [okay]Okay. I've got an hour."
+  },
   "after_ruiz_well.my_name": {
    "who": "crew_young_engineer",
    "text": "My name's in the log. Somebody from the day watch read it out loud.",
@@ -209,10 +239,33 @@
    "text": "I'd like to run it again. What I did. In the simulator. I want to know where it went wrong.",
    "spoken": true
   },
+  "after_ruiz_well.not_in_log": {
+   "who": "crew_young_engineer",
+   "text": "It isn't in the log. I looked twice. I know that I called, so that's... it's fine. Is it fine?",
+   "spoken": true,
+   "marked": "It isn't in the log. I looked twice. I know that I called, so that's... it's fine. [is_it]Is it fine?"
+  },
+  "after_ruiz_well.say_it": {
+   "who": "crew_young_engineer",
+   "text": "I've got it. I've got it. No, that sounds like I haven't got it. How do you say it?",
+   "spoken": true,
+   "marked": "I've got it. I've got it. No, that sounds like I haven't got it. [how]How do you say it?"
+  },
   "after_ruiz_well.tired": {
    "who": "crew_young_engineer",
-   "text": "The chief came down again last night. I hadn't called.",
-   "spoken": true
+   "text": "The chief's been down here three times since. I hadn't called her. Do I say something? What do I say?",
+   "spoken": true,
+   "marked": "The chief's been down here three times since. I hadn't called her. Do I say something? [what]What do I say?"
+  },
+  "after_ruiz_well.tired.answer_1": {
+   "who": "player",
+   "text": "“Say: I've got it.”",
+   "spoken": false
+  },
+  "after_ruiz_well.tired.answer_2": {
+   "who": "player",
+   "text": "“Ask her what she's listening for.”",
+   "spoken": false
   },
   "after_ruiz_well.tired_not": {
    "who": "crew_young_engineer",
@@ -274,6 +327,69 @@
    "text": "I said, whatever happens.",
    "spoken": true
   },
+  "after_sarkis_clamp.from_the_start": {
+   "who": "crew_coil_technician",
+   "text": "It has to be run in from the beginning. The two weeks in dock, all of it. I know why. Wen told me why.",
+   "spoken": true
+  },
+  "after_sarkis_clamp.i_know": {
+   "who": "crew_coil_technician",
+   "text": "I know. I've put my own hand on it since, to see. Only for a second. Sorry. Did it just change? Did you hear that?",
+   "spoken": true,
+   "marked": "I know. I've put my own hand on it since, to see. Only for a second. Sorry. [did_it_just]Did it just change? Did you hear that?"
+  },
+  "after_sarkis_clamp.my_clamp": {
+   "who": "crew_coil_technician",
+   "text": "It was my clamp. I went, and you took my clamp, and now you can't button your own jacket.",
+   "spoken": true,
+   "marked": "It was my clamp. I went, and you took my clamp, [and_now]and now you can't button your own jacket."
+  },
+  "after_sarkis_clamp.my_clamp.answer_1": {
+   "who": "player",
+   "text": "“I told you to go.”",
+   "spoken": false
+  },
+  "after_sarkis_clamp.my_clamp.answer_2": {
+   "who": "player",
+   "text": "“It'll heal.”",
+   "spoken": false
+  },
+  "after_sarkis_clamp.of_nare": {
+   "who": "crew_coil_technician",
+   "text": "Yes. That's it, yes. I wasn't thinking of Wen at all.",
+   "spoken": true
+  },
+  "after_sarkis_clamp.three_weeks": {
+   "who": "crew_coil_technician",
+   "text": "Three weeks, they said. I asked. Nare wants to know if she may paint the bandage.",
+   "spoken": true
+  },
+  "after_sarkis_clamp.whatever": {
+   "who": "crew_coil_technician",
+   "text": "I said hold it down, whatever happens. I said that to Wen. What did I think would happen?",
+   "spoken": true
+  },
+  "after_sarkis_clamp.whatever.answer_1": {
+   "who": "player",
+   "text": "“You were thinking of Nare.”",
+   "spoken": false
+  },
+  "after_sarkis_clamp.whatever.answer_2": {
+   "who": "player",
+   "text": "“It would have burned them.”",
+   "spoken": false
+  },
+  "after_sarkis_clamp.you_did": {
+   "who": "crew_coil_technician",
+   "text": "You did. And I went. I'd go again. That's what I can't... I'd go again.",
+   "spoken": true,
+   "marked": "You did. And I went. [i_d_go_again_tha]I'd go again. That's what I can't... I'd go again."
+  },
+  "after_sarkis_clamp.your_hand": {
+   "who": "crew_coil_technician",
+   "text": "Is that the hand? Can I see it? No. I'm sorry. You don't have to show me.",
+   "spoken": true
+  },
   "after_sarkis_told.ask_me": {
    "who": "crew_coil_technician",
    "text": "She's been very kind about it. They all are. I can't stand it. Next time ask me. Please.",
@@ -319,8 +435,9 @@
   },
   "after_sarkis_well.slower": {
    "who": "crew_coil_technician",
-   "text": "I go home at eight, and she tells me what Anton got wrong. I've never liked a night watch so much. Sorry.",
-   "spoken": true
+   "text": "I go home at eight, and she tells me what Anton got wrong. Yesterday it was... There. Do you feel that? Sorry. One moment.",
+   "spoken": true,
+   "marked": "I go home at eight, and she tells me what Anton got wrong. Yesterday it was... [there]There. Do you feel that? Sorry. One moment."
   },
   "after_sarkis_well.two_hours": {
    "who": "crew_coil_technician",
@@ -353,6 +470,12 @@
    "text": "He sat in the shuttle for an hour before they left. Nobody hurried him.",
    "spoken": true
   },
+  "after_the_first_night.a_handle": {
+   "who": "crew_chief_engineer",
+   "text": "I've drawn one. Here, look. It goes round the... Wen! Has the workshop sent the long ones?",
+   "spoken": true,
+   "marked": "I've drawn one. Here, look. It goes round the... [wen]Wen! Has the workshop sent the long ones?"
+  },
   "after_the_first_night.and_did": {
    "who": "crew_chief_engineer",
    "text": "And he believed you. He didn't let go of it once.",
@@ -363,16 +486,27 @@
    "text": "You wrote it. I run the coil. We can both lie awake.",
    "spoken": true
   },
+  "after_the_first_night.clamp_off": {
+   "who": "crew_chief_engineer",
+   "text": "Four hours, and then from the beginning. I've told the captain it was my order. It wasn't my order. I'd have given it.",
+   "spoken": true
+  },
   "after_the_first_night.cold": {
    "who": "crew_chief_engineer",
-   "text": "Three hundred people washed with cold water for me. Nobody's complained. Joon said good morning, and I didn't know what to say.",
+   "text": "Three hundred people washed with cold water for me. Nobody's complained. Joon said good morning, and I didn't... What? Yes. I'm coming!",
    "spoken": true,
-   "marked": "Three hundred people washed with cold water for me. Nobody's complained. [joon]Joon said good morning, and I didn't know what to say."
+   "marked": "Three hundred people washed with cold water for me. Nobody's complained. [joon]Joon said good morning, and I didn't... [what]What? Yes. I'm coming!"
   },
   "after_the_first_night.could": {
    "who": "crew_chief_engineer",
    "text": "I knew who was there. I never went and looked where they stand.",
    "spoken": true
+  },
+  "after_the_first_night.dont_say": {
+   "who": "crew_chief_engineer",
+   "text": "Which one? No. If somebody asked you not to say, then don't.",
+   "spoken": true,
+   "marked": "Which one? No. [if]If somebody asked you not to say, then don't."
   },
   "after_the_first_night.ear": {
    "who": "crew_chief_engineer",
@@ -422,6 +556,33 @@
    "text": "You, too.",
    "spoken": true
   },
+  "after_the_first_night.hm_said": {
+   "who": "crew_chief_engineer",
+   "text": "I did, didn't I? I always do. Give me the pen.",
+   "spoken": true,
+   "marked": "I did, didn't I? I always do. [give]Give me the pen."
+  },
+  "after_the_first_night.i_stood_there": {
+   "who": "crew_chief_engineer",
+   "text": "I was there, and I still can't find it in here. Is that how you read my log, too? As if nothing had ever been?",
+   "spoken": true,
+   "marked": "I was there, and I still can't find it in here. [is_that]Is that how you read my log, too? As if nothing had ever been?"
+  },
+  "after_the_first_night.i_stood_there.answer_1": {
+   "who": "player",
+   "text": "“Yes.”",
+   "spoken": false
+  },
+  "after_the_first_night.i_stood_there.answer_2": {
+   "who": "player",
+   "text": "“You told me not to write it.”",
+   "spoken": false
+  },
+  "after_the_first_night.let_it_go_2": {
+   "who": "crew_chief_engineer",
+   "text": "You let go of it. Wen says they don't know if they would have. We have to talk about that, all of us. When do you have an hour?",
+   "spoken": true
+  },
   "after_the_first_night.luck": {
    "who": "crew_chief_engineer",
    "text": "I can't plan with luck. Thank you, anyway.",
@@ -436,6 +597,12 @@
    "who": "crew_chief_engineer",
    "text": "No. Me neither.",
    "spoken": true
+  },
+  "after_the_first_night.nare_again": {
+   "who": "crew_chief_engineer",
+   "text": "Nare. And I have eleven instruments on that coil. What does she hear that they don't?",
+   "spoken": true,
+   "marked": "Nare. And I have eleven instruments on that coil. [what]What does she hear that they don't?"
   },
   "after_the_first_night.never_went": {
    "who": "crew_chief_engineer",
@@ -457,6 +624,11 @@
    "text": "Nobody does that here.",
    "spoken": true
   },
+  "after_the_first_night.not_yet": {
+   "who": "crew_chief_engineer",
+   "text": "No. Not yet. Ask me in three weeks.",
+   "spoken": true
+  },
   "after_the_first_night.one_line": {
    "who": "crew_chief_engineer",
    "text": "Quiet night. That's all it says.",
@@ -469,9 +641,9 @@
   },
   "after_the_first_night.quiet_night": {
    "who": "crew_chief_engineer",
-   "text": "Quiet night, Davit says. He was whistling. I've known him six years, and I didn't know that he whistles.",
+   "text": "Quiet night, Davit says. He was whistling. Six years I've known him. Did you know that he whistles?",
    "spoken": true,
-   "marked": "Quiet night, Davit says. He was whistling. [i_ve_known]I've known him six years, and I didn't know that he whistles."
+   "marked": "Quiet night, Davit says. He was whistling. Six years I've known him. [did_you]Did you know that he whistles?"
   },
   "after_the_first_night.read_it": {
    "who": "crew_chief_engineer",
@@ -538,6 +710,11 @@
    "text": "(Say nothing.)",
    "spoken": false
   },
+  "after_the_first_night.said_wen": {
+   "who": "crew_chief_engineer",
+   "text": "Wen called me before they let go. Before! Do you know what I did? I stopped on the stairs. I thought, who's that?",
+   "spoken": true
+  },
   "after_the_first_night.short": {
    "who": "crew_chief_engineer",
    "text": "Tripped, running again. That's what I always write, too.",
@@ -581,9 +758,8 @@
   },
   "after_the_first_night.which": {
    "who": "crew_chief_engineer",
-   "text": "Which child? No. If somebody asked you not to say, then don't.",
-   "spoken": true,
-   "marked": "Which child? No. [if_somebody]If somebody asked you not to say, then don't."
+   "text": "A child.",
+   "spoken": true
   },
   "after_the_first_night.whole": {
    "who": "crew_chief_engineer",
@@ -625,6 +801,21 @@
    "text": "“I don't know.”",
    "spoken": false
   },
+  "after_the_first_night.your_hand": {
+   "who": "crew_chief_engineer",
+   "text": "You can't hold a cup, and you can't sign. I've asked. What am I supposed to do with a first officer who takes a clamp out of Wen's hand?",
+   "spoken": true
+  },
+  "after_the_first_night.your_hand.answer_1": {
+   "who": "player",
+   "text": "“Thank me.”",
+   "spoken": false
+  },
+  "after_the_first_night.your_hand.answer_2": {
+   "who": "player",
+   "text": "“Put up a handle.”",
+   "spoken": false
+  },
   "after_the_tray.no_idea": {
    "who": "crew_captain",
    "text": "No. Don't wait for that.",
@@ -632,12 +823,13 @@
   },
   "after_the_tray.of_course_": {
    "who": "crew_captain",
-   "text": "Then he'll need a better coat. It's cold in those stations.",
-   "spoken": true
+   "text": "Then he'll need a better coat. Do we have one? Somebody aboard must have one.",
+   "spoken": true,
+   "marked": "Then he'll need a better coat. Do we have one? [somebody]Somebody aboard must have one."
   },
   "after_the_tray.on_chart": {
    "who": "crew_captain",
-   "text": "The Listening Watch is on your chart. It's a long way, and we'd be alone out there. Plan it when the ship is ready for it.",
+   "text": "The Listening Watch is on your chart, on a moon called Quill. It's a long way, and we'd be alone out there. Set the course whenever you think that we're ready for it.",
    "spoken": true
   },
   "after_the_tray.on_chart.answer_1": {
@@ -687,7 +879,7 @@
   },
   "casting_on_first.back_": {
    "who": "crew_night_engineer",
-   "text": "Then pull. All of it. It looks worse than it is.",
+   "text": "Then pull. More. Keep pulling.",
    "spoken": true
   },
   "casting_on_first.dropped": {
@@ -763,7 +955,7 @@
   },
   "casting_on_first.leave_": {
    "who": "crew_night_engineer",
-   "text": "Then go on.",
+   "text": "Then go on. No. The other needle.",
    "spoken": true
   },
   "casting_on_first.loop": {
@@ -792,6 +984,31 @@
    "spoken": false
   },
   "casting_on_first.off_nights.answer_2": {
+   "who": "player",
+   "text": "“Another evening.”",
+   "spoken": false
+  },
+  "casting_on_first.one_hand": {
+   "who": "crew_night_engineer",
+   "text": "Show me that. Hm. The other one still works. You hold the wool, and I'll say what you'd do.",
+   "spoken": true
+  },
+  "casting_on_first.one_hand.answer_1": {
+   "who": "player",
+   "text": "“Yes.”",
+   "spoken": false
+  },
+  "casting_on_first.one_hand.answer_1.means": {
+   "who": null,
+   "text": "Two hours at the window",
+   "spoken": false
+  },
+  "casting_on_first.one_hand.answer_1.note": {
+   "who": "player",
+   "text": "Sat down with Ilse and two needles.",
+   "spoken": false
+  },
+  "casting_on_first.one_hand.answer_2": {
    "who": "player",
    "text": "“Another evening.”",
    "spoken": false
@@ -843,8 +1060,9 @@
   },
   "casting_on_morning.anton_knows": {
    "who": "crew_night_engineer",
-   "text": "Three weeks, and then one knows whether it takes. I've told Anton. He's outside. He's pretending to read.",
-   "spoken": true
+   "text": "Three weeks, and then one knows whether it takes. I've told Anton. He's outside, and he's... Yes. That's me.",
+   "spoken": true,
+   "marked": "Three weeks, and then one knows whether it takes. I've told Anton. He's outside, and he's... [yes]Yes. [that_s]That's me."
   },
   "casting_on_morning.you_came": {
    "who": "crew_night_engineer",
@@ -903,8 +1121,9 @@
   },
   "casting_on_second.walk_": {
    "who": "crew_night_engineer",
-   "text": "I know. I've heard you go by.",
-   "spoken": true
+   "text": "I know. I've heard you go by. Wait. Don't talk now. Nineteen. Twenty.",
+   "spoken": true,
+   "marked": "I know. I've heard you go by. [wait]Wait. Don't talk now. Nineteen. Twenty."
   },
   "casting_on_second.your_nights": {
    "who": "crew_night_engineer",
@@ -1111,25 +1330,40 @@
   },
   "engine_log.look_1.shows": {
    "who": null,
-   "text": "The night of full power fills half a page, with every name in it.",
+   "text": "The night of full power fills half a page, with every name in it. Further up, on a night in dock, somebody has squeezed in an entry between two lines.",
    "spoken": false
   },
   "engine_log.look_2.shows": {
    "who": null,
-   "text": "The night of full power, in one line.",
+   "text": "The night of full power, in one line. Further up, on a night in dock, somebody has squeezed in an entry between two lines.",
    "spoken": false
   },
   "engine_log.look_3.shows": {
    "who": null,
-   "text": "The night of full power has a date, and nothing under it.",
+   "text": "The night of full power has a date, and nothing under it. Further up, on a night in dock, somebody has squeezed in an entry between two lines.",
    "spoken": false
   },
   "engine_log.look_4.shows": {
    "who": null,
-   "text": "Small trips, night after night, mostly in the same handwriting. On one night in dock there is an entry squeezed in between two lines, in another one.",
+   "text": "The night of full power fills half a page, with every name in it.",
    "spoken": false
   },
   "engine_log.look_5.shows": {
+   "who": null,
+   "text": "The night of full power, in one line.",
+   "spoken": false
+  },
+  "engine_log.look_6.shows": {
+   "who": null,
+   "text": "The night of full power has a date, and nothing under it.",
+   "spoken": false
+  },
+  "engine_log.look_7.shows": {
+   "who": null,
+   "text": "Small trips, night after night, mostly in the same handwriting. On one night in dock there is an entry squeezed in between two lines, in another one.",
+   "spoken": false
+  },
+  "engine_log.look_8.shows": {
    "who": null,
    "text": "Small trips, night after night, mostly in the same handwriting. On one night in dock there is nothing at all.",
    "spoken": false
@@ -1947,11 +2181,16 @@
    "spoken": true,
    "marked": "It tripped, and you were both asleep, and I fixed it. [i_didn_t]I didn't want you to, um."
   },
+  "first_day_ruiz_tells.at_the_pump": {
+   "who": "crew_chief_engineer",
+   "text": "Write it in. Me as well, with the time. I'm going to look at the pump. No. Stay here, both of you.",
+   "spoken": true,
+   "marked": "Write it in. Me as well, with the time. [i_m_going]I'm going to look at the pump. No. Stay here, both of you."
+  },
   "first_day_ruiz_tells.fifteen": {
    "who": "crew_chief_engineer",
-   "text": "I'd have needed fifteen. Write it in. All of it. Me as well.",
-   "spoken": true,
-   "marked": "I'd have needed fifteen. Write it in. All of it. [me_as]Me as well."
+   "text": "Ten. And every morning since, you've said good morning to me.",
+   "spoken": true
   },
   "first_day_ruiz_tells.how_long": {
    "who": "crew_chief_engineer",
@@ -1973,6 +2212,11 @@
    "text": "Chief, the log's wrong. There's a night missing. I mean, I made it wrong.",
    "spoken": true,
    "marked": "Chief, the log's wrong. There's a night missing. [i_mean]I mean, I made it wrong."
+  },
+  "first_day_ruiz_tells.yes_": {
+   "who": "crew_young_engineer",
+   "text": "Yes.",
+   "spoken": true
   },
   "first_day_supper.evenings": {
    "who": "crew_night_engineer_husband",
@@ -2943,12 +3187,13 @@
   },
   "first_night_by_day.come": {
    "who": "crew_scientist",
-   "text": "I have eleven. They're for the experiment. They were.",
-   "spoken": true
+   "text": "I have eleven. Two are weak, so nine. Nine and a half. Mind the cable.",
+   "spoken": true,
+   "marked": "I have eleven. Two are weak, so nine. Nine and a half. [mind]Mind the cable."
   },
   "first_night_by_day.go": {
    "who": "crew_scientist",
-   "text": "Of course. I'll go back and switch it off.",
+   "text": "Of course. There's a good deal to switch off. Which does one switch off first?",
    "spoken": true
   },
   "first_night_by_day.noon": {
@@ -3401,8 +3646,9 @@
   },
   "first_night_koskinen.page": {
    "who": "crew_night_engineer",
-   "text": "She said she'd write it down. Then she went to look at a pump.",
-   "spoken": true
+   "text": "She said she'd write it down. Then a pump went. There. It's going again.",
+   "spoken": true,
+   "marked": "She said she'd write it down. Then a pump went. [there]There. It's going again."
   },
   "first_night_koskinen.sisu": {
    "who": "crew_night_engineer",
@@ -3468,7 +3714,7 @@
   },
   "first_night_long_walk.so": {
    "who": "crew_technician_daughter",
-   "text": "Then he can have tonight.",
+   "text": "Then he can have tonight. How long is it until eight?",
    "spoken": true
   },
   "first_night_long_walk.were_you": {
@@ -3739,8 +3985,9 @@
   },
   "first_night_sarkis.low": {
    "who": "crew_coil_technician",
-   "text": "Thank you. I'll write it down, with your name. Sorry. With both our names.",
-   "spoken": true
+   "text": "Thank you. Then I'll... There. It wants to go again. Keep your hand on the rail.",
+   "spoken": true,
+   "marked": "Thank you. Then I'll... [there]There. It wants to go again. Keep your hand on the rail."
   },
   "first_night_sarkis.no_": {
    "who": "crew_coil_technician",
@@ -3837,9 +4084,9 @@
   },
   "first_night_shared.fault": {
    "who": "crew_night_engineer",
-   "text": "Write that it was nobody's fault. That's even true.",
+   "text": "Write that it was nobody's fault. Who has it tomorrow?",
    "spoken": true,
-   "marked": "Write that it was nobody's fault. [that_s_even]That's even true."
+   "marked": "Write that it was nobody's fault. [who_has]Who has it tomorrow?"
   },
   "first_night_shared.hers": {
    "who": "crew_young_engineer",
@@ -3902,6 +4149,16 @@
    "text": "Look for it together",
    "spoken": false
   },
+  "first_night_without_sarkis.all_out": {
+   "who": "crew_young_engineer",
+   "text": "It's out. It's all out. Two weeks in dock, and it's out.",
+   "spoken": true
+  },
+  "first_night_without_sarkis.and_wen": {
+   "who": "crew_young_engineer",
+   "text": "I'd have held it. I would have held it.",
+   "spoken": true
+  },
   "first_night_without_sarkis.bring_them": {
    "who": "crew_chief_engineer",
    "text": "I'm taking Wen to the medical bay. Stay at the coil. Just stay there, and call if it changes.",
@@ -3928,14 +4185,44 @@
    "text": "“Let go of it.”",
    "spoken": false
   },
+  "first_night_without_sarkis.hot.answer_1.means": {
+   "who": null,
+   "text": "The coil will trip",
+   "spoken": false
+  },
+  "first_night_without_sarkis.hot.answer_1.note": {
+   "who": "player",
+   "text": "Told Wen to let go of the clamp.",
+   "spoken": false
+  },
   "first_night_without_sarkis.hot.answer_2": {
+   "who": "player",
+   "text": "“Let go of it.”",
+   "spoken": false
+  },
+  "first_night_without_sarkis.hot.answer_2.means": {
+   "who": null,
+   "text": "The coil will trip",
+   "spoken": false
+  },
+  "first_night_without_sarkis.hot.answer_2.note": {
+   "who": "player",
+   "text": "Told Wen to let go of the clamp.",
+   "spoken": false
+  },
+  "first_night_without_sarkis.hot.answer_3": {
    "who": "player",
    "text": "“Move over. I'll take it.”",
    "spoken": false
   },
+  "first_night_without_sarkis.hot.answer_3.means": {
+   "who": null,
+   "text": "Put your own hand there",
+   "spoken": false
+  },
   "first_night_without_sarkis.if_i": {
    "who": "crew_young_engineer",
-   "text": "Then it trips. No. No, I've got it. I've got it.",
+   "text": "Then it trips, and I have to call her, and I haven't even tried anything! I've got it. I've got it!",
    "spoken": true
   },
   "first_night_without_sarkis.let_me_see": {
@@ -3943,10 +4230,52 @@
    "text": "Let me see. Wen. Let me see it.",
    "spoken": true
   },
-  "first_night_without_sarkis.no_time": {
+  "first_night_without_sarkis.letting_go": {
    "who": "crew_young_engineer",
-   "text": "There's no time. If I let go, it goes. I've got it.",
+   "text": "Okay. Like in the simulator. Okay. Letting go. Chief! I'm letting go!",
+   "spoken": true,
+   "marked": "Okay. Like in the simulator. Okay. Letting go. Chief! [i_m_letting]I'm letting go!"
+  },
+  "first_night_without_sarkis.nearly": {
+   "who": "crew_young_engineer",
+   "text": "Nearly. Nearly. It's coming down. It's down. You can let go now. First Officer? You can let go.",
+   "spoken": true,
+   "marked": "Nearly. Nearly. It's coming down. It's down. You can let go now. [first_officer]First Officer? You can let go."
+  },
+  "first_night_without_sarkis.on_three": {
+   "who": "crew_young_engineer",
+   "text": "On three. One, two... Have you got it? Have you got it?",
    "spoken": true
+  },
+  "first_night_without_sarkis.on_three.answer_1": {
+   "who": "player",
+   "text": "(Hold it down.)",
+   "spoken": false
+  },
+  "first_night_without_sarkis.on_three.answer_1.means": {
+   "who": null,
+   "text": "Whatever happens, as he said",
+   "spoken": false
+  },
+  "first_night_without_sarkis.on_three.answer_1.note": {
+   "who": "player",
+   "text": "Held the third clamp down.",
+   "spoken": false
+  },
+  "first_night_without_sarkis.on_three.answer_2": {
+   "who": "player",
+   "text": "(Let it go.)",
+   "spoken": false
+  },
+  "first_night_without_sarkis.on_three.answer_2.means": {
+   "who": null,
+   "text": "The coil will trip",
+   "spoken": false
+  },
+  "first_night_without_sarkis.on_three.answer_2.note": {
+   "who": "player",
+   "text": "Let go of the third clamp.",
+   "spoken": false
   },
   "first_night_without_sarkis.open_it": {
    "who": "crew_young_engineer",
@@ -3968,10 +4297,42 @@
    "text": "Brandt is on the stairs",
    "spoken": false
   },
+  "first_night_without_sarkis.open_slowly": {
+   "who": "crew_chief_engineer",
+   "text": "Don't pull. Open it slowly. Slowly. Who told you to put your hand there?",
+   "spoken": true
+  },
+  "first_night_without_sarkis.open_slowly.answer_1": {
+   "who": "player",
+   "text": "“Nobody.”",
+   "spoken": false
+  },
+  "first_night_without_sarkis.open_slowly.answer_2": {
+   "who": "player",
+   "text": "“Wen had it first.”",
+   "spoken": false
+  },
   "first_night_without_sarkis.other_one": {
    "who": "crew_young_engineer",
    "text": "My left one's built. It lets go by itself, when it's too hot. So I took this one.",
    "spoken": true
+  },
+  "first_night_without_sarkis.show_me": {
+   "who": "crew_chief_engineer",
+   "text": "Your hands. Both. Show me both. Good. Hold this light.",
+   "spoken": true
+  },
+  "first_night_without_sarkis.water": {
+   "who": "crew_chief_engineer",
+   "text": "I know you would. Get the water. And you, write it down now, before the doctor has you. With the other hand.",
+   "spoken": true,
+   "marked": "I know you would. Get the water. [and_you]And you, write it down now, before the doctor has you. With the other hand."
+  },
+  "first_night_without_sarkis.who_tells": {
+   "who": "crew_chief_engineer",
+   "text": "It has to be run in from the beginning. Higher, Wen. Does Davit know yet? Who's going to tell him?",
+   "spoken": true,
+   "marked": "It has to be run in from the beginning. Higher, Wen. Does Davit know yet? [who_s]Who's going to tell him?"
   },
   "first_officer_bed.look_1.reads": {
    "who": null,
@@ -4238,7 +4599,7 @@
   },
   "other_ship.a_minute": {
    "who": "crew_young_engineer",
-   "text": "Have you got a minute? Davit says one can tell you things.",
+   "text": "Have you got a minute? Davit says that you can keep things to yourself.",
    "spoken": true
   },
   "other_ship.a_month": {
@@ -4253,8 +4614,9 @@
   },
   "other_ship.go_and_ask": {
    "who": "crew_captain",
-   "text": "They won't make it easy for you.",
-   "spoken": true
+   "text": "They won't make it easy for you. I'd be obliged if... Helm, what is that?",
+   "spoken": true,
+   "marked": "They won't make it easy for you. I'd be obliged if... [helm]Helm, what is that?"
   },
   "other_ship.grounds": {
    "who": "crew_captain",
@@ -4264,7 +4626,7 @@
   },
   "other_ship.had_it_once": {
    "who": "crew_young_engineer",
-   "text": "I had the nights here. I liked it. Here she's always standing right behind me. Like, actually behind me.",
+   "text": "I have the nights, and I like them. And every night at two she comes down the stairs and stands behind me. Like, actually behind me.",
    "spoken": true
   },
   "other_ship.in_a_year": {
@@ -4311,6 +4673,12 @@
    "who": "crew_captain",
    "text": "No. They asked me whether I'd have to pass it on to you.",
    "spoken": true
+  },
+  "other_ship.not_the_coil": {
+   "who": "crew_young_engineer",
+   "text": "Have you got a minute? It isn't the coil. The coil's fine.",
+   "spoken": true,
+   "marked": "Have you got a minute? It isn't the coil. [the_coil_s]The coil's fine."
   },
   "other_ship.on_my_desk": {
    "who": "crew_captain",
@@ -4381,7 +4749,7 @@
   },
   "other_ship_after.is_it": {
    "who": "crew_young_engineer",
-   "text": "You said a month. So is something going to change? I have to answer them.",
+   "text": "They've written again. They want to know by tomorrow. So is something going to change here?",
    "spoken": true
   },
   "other_ship_after.is_it.answer_1": {
@@ -4401,18 +4769,39 @@
   },
   "other_ship_after.is_it.answer_2": {
    "who": "player",
-   "text": "“I can't promise you anything.”",
+   "text": "“She'll stay upstairs at night. I'll see to it.”",
    "spoken": false
   },
   "other_ship_after.is_it.answer_2.means": {
    "who": null,
-   "text": "They'll probably go",
+   "text": "Keep Brandt out of the engine room at night",
    "spoken": false
   },
   "other_ship_after.is_it.answer_2.note": {
    "who": "player",
+   "text": "Told Wen that Brandt will stay upstairs at night.",
+   "spoken": false
+  },
+  "other_ship_after.is_it.answer_3": {
+   "who": "player",
+   "text": "“I can't promise you anything.”",
+   "spoken": false
+  },
+  "other_ship_after.is_it.answer_3.means": {
+   "who": null,
+   "text": "They'll probably go",
+   "spoken": false
+  },
+  "other_ship_after.is_it.answer_3.note": {
+   "who": "player",
    "text": "Told Wen that I can't promise them anything.",
    "spoken": false
+  },
+  "other_ship_after.really_": {
+   "who": "crew_young_engineer",
+   "text": "You'd tell her that? To her face? No. I'll tell her. Can I say that it's from you?",
+   "spoken": true,
+   "marked": "You'd tell her that? To her face? No. I'll tell her. [can]Can I say that it's from you?"
   },
   "other_ship_after.then_i_write": {
    "who": "crew_young_engineer",
@@ -4421,8 +4810,9 @@
   },
   "other_ship_after.three_weeks": {
    "who": "crew_young_engineer",
-   "text": "They're picking me up at the next harbor. I've started to write down everything I know about this coil. It's for whoever comes.",
-   "spoken": true
+   "text": "They'll pick me up at the next harbor, whenever that is. I'm writing down everything I know about this coil. What do you call that, behind the rail? Does it have a name?",
+   "spoken": true,
+   "marked": "They'll pick me up at the next harbor, whenever that is. I'm writing down everything I know about this coil. [what_do]What do you call that, behind the rail? Does it have a name?"
   },
   "other_ship_after.told_her": {
    "who": "crew_young_engineer",
@@ -4447,7 +4837,7 @@
   },
   "quiet_sheet.new_one": {
    "who": "crew_technician_daughter",
-   "text": "This one's from last night. It was quiet. You can have it.",
+   "text": "This one's from last night. It was quiet. You can have it. Can I see the engine room again?",
    "spoken": true
   },
   "quiet_sheet.quiet_": {
@@ -4514,12 +4904,1057 @@
   },
   "quiet_sheet.with_date": {
    "who": "crew_technician_daughter",
-   "text": "With the date. I wrote it on the back as well.",
+   "text": "With the date. No. On top. On top!",
    "spoken": true
   },
   "quiet_sheet.you_said": {
    "who": "crew_technician_daughter",
    "text": "You said there was nothing there.",
+   "spoken": true
+  },
+  "quill_bunk.lie_down.means": {
+   "who": null,
+   "text": "The rest of the night",
+   "spoken": false
+  },
+  "quill_bunk.lie_down.note": {
+   "who": "player",
+   "text": "In pencil behind the bunk at Quill: Blue coat. Plums. Letters. Thursday.",
+   "spoken": false
+  },
+  "quill_bunk.lie_down.shows": {
+   "who": null,
+   "text": "The mattress has slid away from the wall. Behind it, in pencil and old: Blue coat. Plums. Letters. Thursday.",
+   "spoken": false
+  },
+  "quill_bunk.lie_down.text": {
+   "who": "player",
+   "text": "Lie down, and sleep until she wakes you.",
+   "spoken": false
+  },
+  "quill_bunk.look_1.reads": {
+   "who": null,
+   "text": "Blue coat. Plums. Letters. Thursday",
+   "spoken": false
+  },
+  "quill_bunk.look_1.shows": {
+   "who": null,
+   "text": "A bunk with the blanket folded square. Nobody has slept in it for a long time. In pencil on the wall behind it: Blue coat. Plums. Letters. Thursday.",
+   "spoken": false
+  },
+  "quill_bunk.look_2.shows": {
+   "who": null,
+   "text": "A bunk with the blanket folded square. Nobody has slept in it for a long time.",
+   "spoken": false
+  },
+  "quill_bunk.stay_up.means": {
+   "who": null,
+   "text": "The rest of the night",
+   "spoken": false
+  },
+  "quill_bunk.stay_up.shows": {
+   "who": null,
+   "text": "She talks until three, about socks, and about a dog that she had. Then she looks at the clock, and doesn't look away again.",
+   "spoken": false
+  },
+  "quill_bunk.stay_up.text": {
+   "who": "player",
+   "text": "Leave it, and sit up with her.",
+   "spoken": false
+  },
+  "quill_captain_after.aloud": {
+   "who": "crew_captain",
+   "text": "I read the names aloud now, before I sign. All of them. It takes the whole morning, and Halla has asked whether I'm well.",
+   "spoken": true
+  },
+  "quill_captain_after.another": {
+   "who": "crew_captain",
+   "text": "I have signed for Joon Park. One year, as it says in the rules. You'll forgive me if I don't thank you for that one.",
+   "spoken": true,
+   "marked": "I have signed for Joon Park. One year, as it says in the rules. [you_ll]You'll forgive me if I don't thank you for that one."
+  },
+  "quill_captain_after.i_shall": {
+   "who": "crew_captain",
+   "text": "I shall. I have stood outside that door on two evenings already.",
+   "spoken": true
+  },
+  "quill_captain_after.no_word": {
+   "who": "crew_captain",
+   "text": "No. Well. I'd have liked her to be angry. One can answer that.",
+   "spoken": true
+  },
+  "quill_captain_after.the_order": {
+   "who": "crew_captain",
+   "text": "I never thanked you for going down there. Did she say anything about the order?",
+   "spoken": true,
+   "marked": "I never thanked you for going down there. [did]Did she say anything about the order?"
+  },
+  "quill_captain_after.the_order.answer_1": {
+   "who": "player",
+   "text": "“No.”",
+   "spoken": false
+  },
+  "quill_captain_after.the_order.answer_2": {
+   "who": "player",
+   "text": "“Ask her.”",
+   "spoken": false
+  },
+  "quill_decide.and_my_weight": {
+   "who": "crew_scientist",
+   "text": "One. Yes. Could somebody look at my weight, in the lab? Not touch it. Only look. And tell the... no. Nobody. Go, or I'll count you to the shuttle.",
+   "spoken": true,
+   "marked": "One. Yes. Could somebody look at my weight, in the lab? Not touch it. Only look. And tell the... no. Nobody. [go]Go, or I'll count you to the shuttle."
+  },
+  "quill_decide.ask_me": {
+   "who": "observer_aalto",
+   "text": "No. I want to know who it is. Is that bad? You'd tell me if it was bad.",
+   "spoken": true,
+   "marked": "No. I want to know who it is. [is_that]Is that bad? You'd tell me if it was bad."
+  },
+  "quill_decide.ask_me.answer_1": {
+   "who": "player",
+   "text": "“I don't know.”",
+   "spoken": false
+  },
+  "quill_decide.ask_me.answer_2": {
+   "who": "player",
+   "text": "“You said we, earlier.”",
+   "spoken": false
+  },
+  "quill_decide.boots": {
+   "who": "observer_aalto",
+   "text": "You've got your boots on. So you're going to say it now.",
+   "spoken": true
+  },
+  "quill_decide.boots.answer_1": {
+   "who": "player",
+   "text": "“Do you want to come home?”",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_2": {
+   "who": "player",
+   "text": "“Do you want to come home?”",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_3": {
+   "who": "player",
+   "text": "“You're coming home. That's an order.”",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_3.means": {
+   "who": null,
+   "text": "Take her along, whatever she wants",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_3.note": {
+   "who": "player",
+   "text": "Ordered Ines home.",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_4": {
+   "who": "player",
+   "text": "“Stay. I'll tell them that you're well.”",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_4.means": {
+   "who": null,
+   "text": "Leave her here, and answer for it",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_4.note": {
+   "who": "player",
+   "text": "Left Ines at Quill, and said that she's well.",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_5": {
+   "who": "player",
+   "text": "“This has to go to the service. All of it.”",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_5.means": {
+   "who": null,
+   "text": "Others will come, and listen with instruments",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_5.note": {
+   "who": "player",
+   "text": "Reported what we heard at Quill.",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_6": {
+   "who": "player",
+   "text": "“There's something written behind your bunk.”",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_7": {
+   "who": "player",
+   "text": "(Look at Joon.)",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_8": {
+   "who": "player",
+   "text": "(Look at the captain.)",
+   "spoken": false
+  },
+  "quill_decide.boots.answer_9": {
+   "who": "player",
+   "text": "“Finish your soup.”",
+   "spoken": false
+  },
+  "quill_decide.i_can_count": {
+   "who": "crew_scientist",
+   "text": "I could stay. I can count. I don't have to sleep near it. It's one year, three hundred and sixty-five noons, and Ines could go home and sleep in a bed.",
+   "spoken": true
+  },
+  "quill_decide.i_can_count.answer_1": {
+   "who": "player",
+   "text": "“One year, Joon.”",
+   "spoken": false
+  },
+  "quill_decide.i_can_count.answer_1.means": {
+   "who": null,
+   "text": "Leave him here in her place",
+   "spoken": false
+  },
+  "quill_decide.i_can_count.answer_1.note": {
+   "who": "player",
+   "text": "Left Joon at Quill in Ines's place.",
+   "spoken": false
+  },
+  "quill_decide.i_can_count.answer_2": {
+   "who": "player",
+   "text": "“No. You're coming back with me.”",
+   "spoken": false
+  },
+  "quill_decide.i_can_count.answer_2.means": {
+   "who": null,
+   "text": "Say no for him",
+   "spoken": false
+  },
+  "quill_decide.i_did_say": {
+   "who": "observer_aalto",
+   "text": "I did. I heard it. I've said it eleven times this month, I write it down. Last month it was four.",
+   "spoken": true
+  },
+  "quill_decide.if_on_time": {
+   "who": "observer_aalto",
+   "text": "Say that I'm eating. And if the tone is ever on time, come quickly. Will you remember that? On time is the bad one.",
+   "spoken": true
+  },
+  "quill_decide.is_it_an_order": {
+   "who": "observer_aalto",
+   "text": "An order? All right. Then I don't have to decide it, do I? The machine can send the tone. Who tells it where the spoon is?",
+   "spoken": true,
+   "marked": "An order? All right. Then I don't have to decide it, do I? [the_machine]The machine can send the tone. Who tells it where the spoon is?"
+  },
+  "quill_decide.marit": {
+   "who": "observer_aalto",
+   "text": "Blue coat, plums. That's Marit's writing. Marit Soler, she was the third one here. She asked to go over to them. That's what she wanted to pack.",
+   "spoken": true
+  },
+  "quill_decide.my_signature": {
+   "who": "crew_captain",
+   "text": "It was my signature, Ines. I'd like very much to take you home. You should also know that I would sign it again.",
+   "spoken": true,
+   "marked": "It was my signature, Ines. I'd like very much to take you home. [you_should]You should also know that I would sign it again."
+  },
+  "quill_decide.nobody_does_": {
+   "who": "observer_aalto",
+   "text": "No. Nobody does. They always know, over there, and I think that's why I like you.",
+   "spoken": true,
+   "marked": "No. Nobody does. They always know, over there, and I think that's why [i_like]I like you."
+  },
+  "quill_decide.one_more": {
+   "who": "observer_aalto",
+   "text": "Yes. Not today. I can't simply not be here at noon. If there's one, somebody has to tell her.",
+   "spoken": true
+  },
+  "quill_decide.one_more.answer_1": {
+   "who": "player",
+   "text": "“Then we'll wait for one more noon.”",
+   "spoken": false
+  },
+  "quill_decide.one_more.answer_1.means": {
+   "who": null,
+   "text": "Another night here",
+   "spoken": false
+  },
+  "quill_decide.one_more.answer_2": {
+   "who": "player",
+   "text": "“We have to go today.”",
+   "spoken": false
+  },
+  "quill_decide.one_more.answer_2.means": {
+   "who": null,
+   "text": "Take her along now",
+   "spoken": false
+  },
+  "quill_decide.one_more.answer_2.note": {
+   "who": "player",
+   "text": "Took Ines home without another noon.",
+   "spoken": false
+  },
+  "quill_decide.one_more.answer_3": {
+   "who": "player",
+   "text": "“Let me think about it.”",
+   "spoken": false
+  },
+  "quill_decide.or_they": {
+   "who": "observer_aalto",
+   "text": "Then it's her. Or... no. What Marit knew, they all know. Anybody in there could say plums. I've never thought of that. How did I never think of that?",
+   "spoken": true,
+   "marked": "Then it's her. Or... no. What Marit knew, they all know. Anybody in there could say plums. I've never thought of that. [how_did]How did I never think of that?"
+  },
+  "quill_decide.right_person": {
+   "who": "observer_aalto",
+   "text": "You said that I was the right person for it. Well, I was! That's what's the matter.",
+   "spoken": true
+  },
+  "quill_decide.small_ones": {
+   "who": "observer_aalto",
+   "text": "Then they'll send twelve people with instruments, and I'd fight them for the key. So I'd better come with you. Tell them to ask small things. Will you write that in?",
+   "spoken": true,
+   "marked": "Then they'll send twelve people with instruments, and I'd fight them for the key. So I'd better come with you. [tell_them]Tell them to ask small things. Will you write that in?"
+  },
+  "quill_decide.thank_you_": {
+   "who": "observer_aalto",
+   "text": "Good. Good. What does one say? You don't know, either.",
+   "spoken": true
+  },
+  "quill_decide.yes_all_right": {
+   "who": "crew_scientist",
+   "text": "Yes. All right. I'd have been good at it.",
+   "spoken": true
+  },
+  "quill_door.adeyemi": {
+   "who": "crew_captain",
+   "text": "Ines, it's Adeyemi. I signed the order. I've come to see what I signed.",
+   "spoken": true
+  },
+  "quill_door.badly": {
+   "who": "observer_aalto",
+   "text": "I'd have thought of that. But they'd have said it better. Wait. It sticks.",
+   "spoken": true,
+   "marked": "I'd have thought of that. But they'd have said it better. [wait]Wait. It sticks."
+  },
+  "quill_door.its_joon": {
+   "who": "observer_aalto",
+   "text": "Joon? That's Joon. You counted the steps. Oh, wait. Wait, it sticks.",
+   "spoken": true,
+   "marked": "Joon? That's Joon. You counted the steps. [oh]Oh, wait. Wait, it sticks."
+  },
+  "quill_door.no_handle": {
+   "who": "crew_captain",
+   "text": "A cup without a handle. You asked me why I kept it, and I talked about something else.",
+   "spoken": true
+  },
+  "quill_door.nobody_does": {
+   "who": "observer_aalto",
+   "text": "They've never done that. They can't wait, you see. Wait. It sticks.",
+   "spoken": true,
+   "marked": "They've never done that. They can't wait, you see. Wait. [it_sticks]It sticks."
+  },
+  "quill_door.open_": {
+   "who": "observer_aalto",
+   "text": "You have to lift it. Lift, and then push. No, you push. I'm pulling.",
+   "spoken": true,
+   "marked": "You have to lift it. Lift, and then push. [no_you]No, you push. I'm pulling."
+  },
+  "quill_door.steps": {
+   "who": "crew_scientist",
+   "text": "Seven hundred and twelve. From the shuttle. Ines? It's seven hundred and twelve steps.",
+   "spoken": true
+  },
+  "quill_door.the_cup": {
+   "who": "observer_aalto",
+   "text": "They'd know that, too. What was on your desk?",
+   "spoken": true
+  },
+  "quill_door.they_know": {
+   "who": "observer_aalto",
+   "text": "No. They always know what to say. Wait. It sticks.",
+   "spoken": true,
+   "marked": "No. They always know what to say. [wait]Wait. It sticks."
+  },
+  "quill_door.who_": {
+   "who": "observer_aalto",
+   "text": "Who's there? No. Don't tell me who. Say something that I wouldn't think of.",
+   "spoken": true
+  },
+  "quill_door.who_.answer_1": {
+   "who": "player",
+   "text": "“I don't know what to say.”",
+   "spoken": false
+  },
+  "quill_door.who_.answer_2": {
+   "who": "player",
+   "text": "“My boots are full of ice.”",
+   "spoken": false
+  },
+  "quill_door.who_.answer_3": {
+   "who": "player",
+   "text": "(Say nothing.)",
+   "spoken": false
+  },
+  "quill_door.you_did": {
+   "who": "observer_aalto",
+   "text": "You did. You talked about the weather, on a ship. Wait. It sticks.",
+   "spoken": true,
+   "marked": "You did. You talked about the weather, on a ship. [wait]Wait. It sticks."
+  },
+  "quill_from_above.alone": {
+   "who": "crew_captain",
+   "text": "As you wish. Mind the ice.",
+   "spoken": true
+  },
+  "quill_from_above.halla_has": {
+   "who": "crew_captain",
+   "text": "Then Halla has the ship until tomorrow, and she'll take something apart. I'd hoped that you wouldn't ask me. I find that I can't say no.",
+   "spoken": true,
+   "marked": "Then Halla has the ship until tomorrow, and she'll take something apart. I'd hoped that you wouldn't ask me. [i_find]I find that I can't say no."
+  },
+  "quill_from_above.how_many": {
+   "who": "crew_scientist",
+   "text": "Yes. Good. How many steps is it from the ridge? Doesn't anybody know? Then I'll count them.",
+   "spoken": true
+  },
+  "quill_from_above.ice_": {
+   "who": "crew_captain",
+   "text": "And if she should ask who sent you... No. She won't ask. Go.",
+   "spoken": true,
+   "marked": "And if she should ask who sent you... [no]No. She won't ask. Go."
+  },
+  "quill_from_above.not_before_noon": {
+   "who": "crew_captain",
+   "text": "Her signal goes out at noon, and whoever goes in stays in until it has. So you won't be back before noon tomorrow. The shuttle has three seats, and I should like one of them to be for her.",
+   "spoken": true
+  },
+  "quill_from_above.not_before_noon.answer_1": {
+   "who": "player",
+   "text": "“Joon, come with me.”",
+   "spoken": false
+  },
+  "quill_from_above.not_before_noon.answer_1.means": {
+   "who": null,
+   "text": "Take him down with you",
+   "spoken": false
+  },
+  "quill_from_above.not_before_noon.answer_1.note": {
+   "who": "player",
+   "text": "Took Joon along to Quill.",
+   "spoken": false
+  },
+  "quill_from_above.not_before_noon.answer_2": {
+   "who": "player",
+   "text": "“Would you come, Captain?”",
+   "spoken": false
+  },
+  "quill_from_above.not_before_noon.answer_2.means": {
+   "who": null,
+   "text": "Take him to the person he sent there",
+   "spoken": false
+  },
+  "quill_from_above.not_before_noon.answer_2.note": {
+   "who": "player",
+   "text": "Asked the captain to come along to Quill.",
+   "spoken": false
+  },
+  "quill_from_above.not_before_noon.answer_3": {
+   "who": "player",
+   "text": "“I'll go alone.”",
+   "spoken": false
+  },
+  "quill_from_above.not_before_noon.answer_3.means": {
+   "who": null,
+   "text": "Go down by yourself",
+   "spoken": false
+  },
+  "quill_from_above.not_before_noon.answer_3.note": {
+   "who": "player",
+   "text": "Went down to Quill alone.",
+   "spoken": false
+  },
+  "quill_from_above.quill": {
+   "who": "crew_captain",
+   "text": "That's Quill. Ice, and the quietest place that we have. One person lives down there, and listens to the Joined. Her name is Ines Aalto.",
+   "spoken": true
+  },
+  "quill_from_above.ridge": {
+   "who": "crew_captain",
+   "text": "You'll land behind the ridge and walk. Whatever hums is louder than what she listens for.",
+   "spoken": true
+  },
+  "quill_from_above.the_coat": {
+   "who": "crew_scientist",
+   "text": "I have a coat. It's the cook's, it's two sizes too big. One and a half. I've been standing here for forty minutes. Am I coming along?",
+   "spoken": true
+  },
+  "quill_from_above.the_list": {
+   "who": "crew_scientist",
+   "text": "Then take this with you. It's the seconds, all of them, every noon. Lay it beside hers, if she has one. Just lay it beside it.",
+   "spoken": true
+  },
+  "quill_from_above.written": {
+   "who": "crew_captain",
+   "text": "She hasn't written for four months. The service believes that they have her. I signed the order that sent her there, First Officer, and I haven't been in a hurry to knock on that door, either.",
+   "spoken": true,
+   "marked": "She hasn't written for four months. The service believes that they have her. I signed the order that sent her there, First Officer, [and_i]and I haven't been in a hurry to knock on that door, either."
+  },
+  "quill_ines.by_name": {
+   "who": "observer_aalto",
+   "text": "Whoever's called by name has to report it, and is fetched the same day. They've called me by name since the spring. So I'd have to write that, or lie. I get as far as: all is well here.",
+   "spoken": true,
+   "marked": "Whoever's called by name has to report it, and is fetched the same day. They've called me by name since the spring. [so_i_d]So I'd have to write that, or lie. I get as far as: all is well here."
+  },
+  "quill_ines.every_evening": {
+   "who": "crew_scientist",
+   "text": "I put your supper at your door. Every evening. With the cup on the left.",
+   "spoken": true
+  },
+  "quill_ines.for_the_key": {
+   "who": "observer_aalto",
+   "text": "One tone, every noon. It tells them at home that somebody's alive here. A machine could do it, and it would be on time. I'm never on time. I wait for her.",
+   "spoken": true,
+   "marked": "One tone, every noon. It tells them at home that somebody's alive here. A machine could do it, and it would be on time. I'm never on time. [i_wait]I wait for her."
+  },
+  "quill_ines.hub": {
+   "who": "observer_aalto",
+   "text": "You can ask. I ask all day.",
+   "spoken": true
+  },
+  "quill_ines.hub.answer_1": {
+   "who": "player",
+   "text": "“Why did you stop writing?”",
+   "spoken": false
+  },
+  "quill_ines.hub.answer_2": {
+   "who": "player",
+   "text": "“What do they say to you?”",
+   "spoken": false
+  },
+  "quill_ines.hub.answer_3": {
+   "who": "player",
+   "text": "“Your tone comes late.”",
+   "spoken": false
+  },
+  "quill_ines.hub.answer_4": {
+   "who": "player",
+   "text": "“What is the key for?”",
+   "spoken": false
+  },
+  "quill_ines.hub.answer_5": {
+   "who": "player",
+   "text": "“Are you all right?”",
+   "spoken": false
+  },
+  "quill_ines.hub.answer_6": {
+   "who": "player",
+   "text": "“I'll stay until noon.”",
+   "spoken": false
+  },
+  "quill_ines.nobody_else": {
+   "who": "observer_aalto",
+   "text": "Nobody in there is ever late. They can't be. So who is that?",
+   "spoken": true
+  },
+  "quill_ines.not_a_machine": {
+   "who": "crew_scientist",
+   "text": "I said that it isn't a machine. I thought it was you. It's not even... who is it?",
+   "spoken": true
+  },
+  "quill_ines.otherwise": {
+   "who": "observer_aalto",
+   "text": "I sleep in a chair, I've got one good sock, and I talk to two million people. Otherwise, yes. Why, how do I look?",
+   "spoken": true,
+   "marked": "I sleep in a chair, I've got one good sock, and I talk to two million people. Otherwise, yes. [why]Why, how do I look?"
+  },
+  "quill_ines.plums": {
+   "who": "observer_aalto",
+   "text": "And then somebody's late. After all the others. I asked what they're afraid of. Nothing, they said. And then, three seconds later, she said: plums.",
+   "spoken": true,
+   "marked": "And then somebody's late. After all the others. I asked what they're afraid of. Nothing, they said. And then, three seconds later, she said: [plums]plums."
+  },
+  "quill_ines.she_is_late": {
+   "who": "observer_aalto",
+   "text": "You've noticed? It isn't me who's late. At noon I ask them something, and they answer, all at once. And then somebody answers once more. When I hear her, I press the key.",
+   "spoken": true
+  },
+  "quill_ines.she_is_late_2": {
+   "who": "observer_aalto",
+   "text": "I ask them something, and they answer, all at once. And then somebody answers once more. When I hear her, I press the key.",
+   "spoken": true
+  },
+  "quill_ines.sit_": {
+   "who": "observer_aalto",
+   "text": "Sit. On the bunk. Not there, that's the questions. Sorry. I've forgotten how this goes. Do you want soup? I've got forty soups.",
+   "spoken": true,
+   "marked": "Sit. On the bunk. [not]Not there, that's the questions. Sorry. I've forgotten how this goes. Do you want soup? I've got forty soups."
+  },
+  "quill_ines.somebody_does": {
+   "who": "crew_scientist",
+   "text": "Somebody does. Every night. It's always empty. Aren't you hungry? You look... have you got anything except soup?",
+   "spoken": true,
+   "marked": "Somebody does. Every night. It's always empty. [aren_t]Aren't you hungry? You look... have you got anything except soup?"
+  },
+  "quill_ines.the_bunk": {
+   "who": "observer_aalto",
+   "text": "Then take the bunk. I sleep in the chair. I don't hear it so well from over there.",
+   "spoken": true
+  },
+  "quill_ines.they_mean_it": {
+   "who": "observer_aalto",
+   "text": "Ines, you sound tired. You may stop whenever you like. All of them, in the same instant. And they mean it! If they didn't mean it, I could sleep.",
+   "spoken": true,
+   "marked": "Ines, you sound tired. You may stop whenever you like. All of them, in the same instant. [and_they]And they mean it! If they didn't mean it, I could sleep."
+  },
+  "quill_ines.two_forks": {
+   "who": "crew_scientist",
+   "text": "The captain does. Every night, on the floor. I put two forks now. Aren't you hungry? Have you got anything except soup?",
+   "spoken": true,
+   "marked": "The captain does. Every night, on the floor. I put two forks now. [aren_t]Aren't you hungry? Have you got anything except soup?"
+  },
+  "quill_ines.who_eats": {
+   "who": "observer_aalto",
+   "text": "Every evening? But who eats it?",
+   "spoken": true
+  },
+  "quill_ines_aboard.good_": {
+   "who": "observer_aalto",
+   "text": "Good. Then it's yours. What time is it?",
+   "spoken": true,
+   "marked": "Good. Then it's yours. [what]What time is it?"
+  },
+  "quill_ines_aboard.hm_": {
+   "who": "observer_aalto",
+   "text": "Yes. That's what Halla said. But which one?",
+   "spoken": true
+  },
+  "quill_ines_aboard.me_too": {
+   "who": "observer_aalto",
+   "text": "No. I sit here at two minutes to twelve, every day, and then it's noon and nobody says anything. What time is it now?",
+   "spoken": true,
+   "marked": "No. I sit here at two minutes to twelve, every day, and then it's noon and nobody says anything. [what]What time is it now?"
+  },
+  "quill_ines_aboard.nine_minutes": {
+   "who": "observer_aalto",
+   "text": "I waited nine minutes, and she didn't say anything. Is that an answer? What would you say?",
+   "spoken": true
+  },
+  "quill_ines_aboard.nine_minutes.answer_1": {
+   "who": "player",
+   "text": "“It's an answer.”",
+   "spoken": false
+  },
+  "quill_ines_aboard.nine_minutes.answer_2": {
+   "who": "player",
+   "text": "“I don't know.”",
+   "spoken": false
+  },
+  "quill_ines_aboard.no_": {
+   "who": "observer_aalto",
+   "text": "No! Never. And now I have three pairs of socks, and I like them, and isn't that awful? What time is it?",
+   "spoken": true,
+   "marked": "No! Never. And now I have three pairs of socks, and I like them, and isn't that awful? [what_time]What time is it?"
+  },
+  "quill_ines_aboard.on_time": {
+   "who": "observer_aalto",
+   "text": "His tone's on time. Every noon, to the instant. I told him, press it when you hear her. Does he not hear her? Or can't he be late? He can't, can he?",
+   "spoken": true,
+   "marked": "His tone's on time. Every noon, to the instant. I told him, press it when you hear her. [does]Does he not hear her? Or can't he be late? He can't, can he?"
+  },
+  "quill_ines_aboard.ordered": {
+   "who": "observer_aalto",
+   "text": "I sleep in a bed. People knock. It was an order, wasn't it? I've told everybody that it was an order.",
+   "spoken": true
+  },
+  "quill_ines_aboard.ordered.answer_1": {
+   "who": "player",
+   "text": "“It was an order.”",
+   "spoken": false
+  },
+  "quill_ines_aboard.ordered.answer_2": {
+   "who": "player",
+   "text": "“Would you have come otherwise?”",
+   "spoken": false
+  },
+  "quill_ines_aboard.six_people": {
+   "who": "observer_aalto",
+   "text": "There are six people there now, and two machines. Not a word from her. They've asked me what I did differently. I asked her if her feet were cold. I can't put that in a report.",
+   "spoken": true,
+   "marked": "There are six people there now, and two machines. Not a word from her. They've asked me what I did differently. I asked her if her feet were cold. [i_can_t]I can't put that in a report."
+  },
+  "quill_last_noon.a_minute": {
+   "who": "observer_aalto",
+   "text": "No, not yet. She's been as late as forty seconds once. Can I have one more minute? One?",
+   "spoken": true,
+   "marked": "No, not yet. She's been as late as forty seconds once. [can_i]Can I have one more minute? One?"
+  },
+  "quill_last_noon.room_": {
+   "who": "joined_at_noon",
+   "text": "There is room, Ines.",
+   "spoken": true
+  },
+  "quill_last_noon.sometimes": {
+   "who": "observer_aalto",
+   "text": "Wait. Sometimes it's eleven.",
+   "spoken": true
+  },
+  "quill_last_noon.this_is": {
+   "who": "observer_aalto",
+   "text": "This is Ines. I'm going home today. Tomorrow there'll be nobody here. If you... I don't mean all of you. I mean the one who comes after. I'm going home.",
+   "spoken": true
+  },
+  "quill_noon.anybody_": {
+   "who": "joined_at_noon",
+   "text": "Everybody is in here. There is room.",
+   "spoken": true
+  },
+  "quill_noon.because_i": {
+   "who": "observer_aalto",
+   "text": "Don't say that because I want it.",
+   "spoken": true
+  },
+  "quill_noon.blue": {
+   "who": "joined_who_comes_after",
+   "text": "Blue.",
+   "spoken": true
+  },
+  "quill_noon.breakfast": {
+   "who": "joined_at_noon",
+   "text": "Bread. Two million kinds of bread. You had nothing, First Officer. You were too early.",
+   "spoken": true
+  },
+  "quill_noon.burnt": {
+   "who": "joined_who_comes_after",
+   "text": "Burnt.",
+   "spoken": true
+  },
+  "quill_noon.goes_out": {
+   "who": "observer_aalto",
+   "text": "Now don't breathe.",
+   "spoken": true
+  },
+  "quill_noon.greets_captain": {
+   "who": "joined_at_noon",
+   "text": "Ines. You have company. Captain, you may put it down.",
+   "spoken": true
+  },
+  "quill_noon.greets_joon": {
+   "who": "joined_at_noon",
+   "text": "Ines. You have company. Joon, you may stop counting.",
+   "spoken": true
+  },
+  "quill_noon.greets_you": {
+   "who": "joined_at_noon",
+   "text": "Ines. You have company. First Officer, you came alone. You needn't do that.",
+   "spoken": true
+  },
+  "quill_noon.ines_asks": {
+   "who": "observer_aalto",
+   "text": "What stood on the shelf, over the bed?",
+   "spoken": true
+  },
+  "quill_noon.miss_": {
+   "who": "joined_at_noon",
+   "text": "Nothing. Whatever we had is here. What is it that you miss?",
+   "spoken": true
+  },
+  "quill_noon.never_asked": {
+   "who": "observer_aalto",
+   "text": "She's never asked me anything.",
+   "spoken": true
+  },
+  "quill_noon.now_": {
+   "who": "observer_aalto",
+   "text": "There. Now.",
+   "spoken": true,
+   "marked": "There. [now]Now."
+  },
+  "quill_noon.one_word": {
+   "who": "observer_aalto",
+   "text": "Yes. One. It's never more than one.",
+   "spoken": true
+  },
+  "quill_noon.plums_late": {
+   "who": "joined_who_comes_after",
+   "text": "Plums.",
+   "spoken": true
+  },
+  "quill_noon.shelf_": {
+   "who": "joined_at_noon",
+   "text": "There were many beds, and many shelves. You have only the one, Ines.",
+   "spoken": true
+  },
+  "quill_noon.sit_down": {
+   "who": "crew_captain",
+   "text": "That was meant for me. It was very kindly said. I believe I should like to sit down.",
+   "spoken": true
+  },
+  "quill_noon.small": {
+   "who": "observer_aalto",
+   "text": "Something small. They're very good at the large ones.",
+   "spoken": true
+  },
+  "quill_noon.small.answer_1": {
+   "who": "player",
+   "text": "“What did you have for breakfast?”",
+   "spoken": false
+  },
+  "quill_noon.small.answer_1.means": {
+   "who": null,
+   "text": "Ask it yourself. Then they know your voice",
+   "spoken": false
+  },
+  "quill_noon.small.answer_2": {
+   "who": "player",
+   "text": "“Then you ask.”",
+   "spoken": false
+  },
+  "quill_noon.small.answer_2.means": {
+   "who": null,
+   "text": "Leave it to her",
+   "spoken": false
+  },
+  "quill_noon.soup_": {
+   "who": "observer_aalto",
+   "text": "We've never missed a noon. Do you want soup now?",
+   "spoken": true
+  },
+  "quill_noon.soup_.answer_1": {
+   "who": "player",
+   "text": "“Who is we?”",
+   "spoken": false
+  },
+  "quill_noon.soup_.answer_2": {
+   "who": "player",
+   "text": "“What kinds are there?”",
+   "spoken": false
+  },
+  "quill_noon.three_four": {
+   "who": "crew_scientist",
+   "text": "Three point four. Three point four one. It said my name, and I still... I counted. I can't not count.",
+   "spoken": true,
+   "marked": "Three point four. Three point four one. It said my name, and I still... I counted. [i_can_t]I can't not count."
+  },
+  "quill_noon.tomato": {
+   "who": "observer_aalto",
+   "text": "Tomato. Forty tomato. There was a leek one, in the winter. Where did I put the spoon?",
+   "spoken": true
+  },
+  "quill_noon.two_people": {
+   "who": "observer_aalto",
+   "text": "She and I. Two people. I know who else says we. I know how it... she and I.",
+   "spoken": true
+  },
+  "quill_noon.who_late": {
+   "who": "joined_who_comes_after",
+   "text": "Who?",
+   "spoken": true
+  },
+  "quill_noon.will_you": {
+   "who": "observer_aalto",
+   "text": "Six minutes. Will you ask today? If they only ever answer me like that, then it's me.",
+   "spoken": true
+  },
+  "quill_noon.will_you.answer_1": {
+   "who": "player",
+   "text": "“What should I ask?”",
+   "spoken": false
+  },
+  "quill_noon.will_you.answer_2": {
+   "who": "player",
+   "text": "“What do you miss?”",
+   "spoken": false
+  },
+  "quill_noon.will_you.answer_2.means": {
+   "who": null,
+   "text": "Ask it yourself. Then they know your voice",
+   "spoken": false
+  },
+  "quill_noon.will_you.answer_3": {
+   "who": "player",
+   "text": "“Is anybody in there?”",
+   "spoken": false
+  },
+  "quill_noon.will_you.answer_3.means": {
+   "who": null,
+   "text": "Ask it yourself. Then they know your voice",
+   "spoken": false
+  },
+  "quill_noon.will_you.answer_4": {
+   "who": "player",
+   "text": "“No. You ask.”",
+   "spoken": false
+  },
+  "quill_noon.will_you.answer_4.means": {
+   "who": null,
+   "text": "Leave it to her",
+   "spoken": false
+  },
+  "quill_noon.write_that": {
+   "who": "observer_aalto",
+   "text": "Good. Would you write that down for me? With the date?",
+   "spoken": true
+  },
+  "quill_noon.you_heard": {
+   "who": "observer_aalto",
+   "text": "You heard it. What did you hear?",
+   "spoken": true
+  },
+  "quill_noon.you_heard.answer_1": {
+   "who": "player",
+   "text": "“Somebody.”",
+   "spoken": false
+  },
+  "quill_noon.you_heard.answer_2": {
+   "who": "player",
+   "text": "“A word.”",
+   "spoken": false
+  },
+  "quill_noon.you_heard.answer_3": {
+   "who": "player",
+   "text": "“I don't know.”",
+   "spoken": false
+  },
+  "quill_questions.lay_beside.shows": {
+   "who": null,
+   "text": "The numbers are the same, noon for noon. Two people wrote them down, and neither knew of the other.",
+   "spoken": false
+  },
+  "quill_questions.lay_beside.text": {
+   "who": "player",
+   "text": "Lay Joon's list beside it.",
+   "spoken": false
+  },
+  "quill_questions.look_1.reads": {
+   "who": null,
+   "text": "Plums, 3. Coat, 11. Thursday, 2",
+   "spoken": false
+  },
+  "quill_questions.look_1.shows": {
+   "who": null,
+   "text": "Two columns. On the left questions: What did you last buy? Who cut your hair? Are your feet cold? On the right one word each, and a number.",
+   "spoken": false
+  },
+  "quill_reports.look_1.reads": {
+   "who": null,
+   "text": "All is well here",
+   "spoken": false
+  },
+  "quill_reports.look_1.shows": {
+   "who": null,
+   "text": "More than a hundred sheets. Each begins: All is well here. None of them goes on.",
+   "spoken": false
+  },
+  "quill_second_sentence.a_report": {
+   "who": "crew_scientist",
+   "text": "A report. All is well here, and then a second sentence. She never has a second sentence!",
+   "spoken": true,
+   "marked": "A report. All is well here, and then a second sentence. [she_never]She never has a second sentence!"
+  },
+  "quill_second_sentence.one_tone": {
+   "who": "crew_scientist",
+   "text": "One tone! One. Forty seconds late. I've never been so glad about forty seconds. And then she wrote.",
+   "spoken": true
+  },
+  "quill_second_sentence.twice": {
+   "who": "crew_scientist",
+   "text": "The day before yesterday I pressed it on time, to see whether she'd notice. That's what it says. She said: twice? With a question mark. I can't measure a question mark.",
+   "spoken": true,
+   "marked": "The day before yesterday I pressed it on time, to see whether she'd notice. That's what it says. She said: twice? With a question mark. [i_can_t]I can't measure a question mark."
+  },
+  "quill_two_tones.one_more_noon": {
+   "who": "crew_scientist",
+   "text": "Yes. I've packed. It's nine hours from here, so we'd arrive after the next noon in any case. So we listen to that one first. I'll sleep in the coat.",
+   "spoken": true
+  },
+  "quill_two_tones.she_doesnt": {
+   "who": "crew_scientist",
+   "text": "She doesn't know that I listen! Does she? You were there. Did you tell her?",
+   "spoken": true
+  },
+  "quill_two_tones.two_": {
+   "who": "crew_scientist",
+   "text": "It was on time yesterday! To the hundredth. I already had my coat on. And then it came again, eleven seconds later. Two tones. Who presses it twice?",
+   "spoken": true
+  },
+  "quill_two_tones.two_.answer_1": {
+   "who": "player",
+   "text": "“She's testing you.”",
+   "spoken": false
+  },
+  "quill_two_tones.two_.answer_2": {
+   "who": "player",
+   "text": "“Somebody is with her.”",
+   "spoken": false
+  },
+  "quill_two_tones.two_.answer_3": {
+   "who": "player",
+   "text": "“Then we're going back.”",
+   "spoken": false
+  },
+  "quill_two_tones.two_.answer_3.means": {
+   "who": null,
+   "text": "She said to come if it's on time",
+   "spoken": false
+  },
+  "quill_two_tones.who_": {
+   "who": "crew_scientist",
+   "text": "Who? It's one person. It's four meters by three. She had forty soups, for one. Nobody's with her. Nobody's with her, are they?",
+   "spoken": true,
+   "marked": "Who? It's one person. It's four meters by three. [she_had]She had forty soups, for one. Nobody's with her. Nobody's with her, [are_they]are they?"
+  },
+  "quill_two_tones.you_were": {
+   "who": "crew_scientist",
+   "text": "You were at Quill. She's three doors from me. Ines. I listen to her tone. She doesn't know that. Nobody knows that. Now you do.",
+   "spoken": true
+  },
+  "quill_way_back.a_tray": {
+   "who": "observer_aalto",
+   "text": "He waved. He counted us to the shuttle, I could see his lips. Where do I get a tray here?",
+   "spoken": true,
+   "marked": "He waved. He counted us to the shuttle, I could see his lips. [where]Where do I get a tray here?"
+  },
+  "quill_way_back.eating": {
+   "who": "crew_captain",
+   "text": "Eating. Good. I'll write to her people that she's eating. What else does one write?",
+   "spoken": true
+  },
+  "quill_way_back.hands": {
+   "who": "crew_captain",
+   "text": "I'll put the shuttle away myself, if you don't mind. I should like to do something with my hands.",
+   "spoken": true
+  },
+  "quill_way_back.honest": {
+   "who": "crew_captain",
+   "text": "Thank you. I'd have preferred the other answer. I won't write that to her people. I shall write that she has soup.",
+   "spoken": true,
+   "marked": "Thank you. I'd have preferred the other answer. I won't write that to her people. [i_shall]I shall write that she has soup."
+  },
+  "quill_way_back.loud": {
+   "who": "observer_aalto",
+   "text": "It's so loud here. Is that always on? What is that?",
+   "spoken": true,
+   "marked": "It's so loud here. Is that always on? [what]What is that?"
+  },
+  "quill_way_back.one_seat": {
+   "who": "crew_captain",
+   "text": "You've brought an empty seat. Is she well?",
+   "spoken": true
+  },
+  "quill_way_back.one_seat.answer_1": {
+   "who": "player",
+   "text": "“She's eating.”",
+   "spoken": false
+  },
+  "quill_way_back.one_seat.answer_2": {
+   "who": "player",
+   "text": "“I don't know.”",
+   "spoken": false
+  },
+  "quill_way_back.small_things": {
+   "who": "observer_aalto",
+   "text": "You did write it in? That they should ask small things? Did you underline it?",
    "spoken": true
   },
   "repair_tape.look_1.reads": {
@@ -4877,6 +6312,51 @@
    "text": "Four nights of six. Nobody has told Nare yet.",
    "spoken": false
   },
+  "the_listening_watch.down.back": {
+   "who": "crew_captain",
+   "text": "We've stayed close to Quill, First Officer. The shuttle is still standing in the hangar. I walk past it rather often.",
+   "spoken": true
+  },
+  "the_listening_watch.down.goal": {
+   "who": null,
+   "text": "Quill. Somebody lives down there.",
+   "spoken": false
+  },
+  "the_listening_watch.down.hint": {
+   "who": null,
+   "text": "The shuttle stands in the hangar.",
+   "spoken": false
+  },
+  "the_listening_watch.ending.home": {
+   "who": null,
+   "text": "Ines Aalto came home with us. We waited for one more noon.",
+   "spoken": false
+  },
+  "the_listening_watch.ending.home_ordered": {
+   "who": null,
+   "text": "Ordered Ines Aalto home. At Quill a machine sends the tone now, and it's on time.",
+   "spoken": false
+  },
+  "the_listening_watch.ending.joon_stays": {
+   "who": null,
+   "text": "Joon Park listens at Quill now. Ines Aalto came back in his seat.",
+   "spoken": false
+  },
+  "the_listening_watch.ending.reported": {
+   "who": null,
+   "text": "Wrote down everything that we heard at Quill. The service is sending people.",
+   "spoken": false
+  },
+  "the_listening_watch.ending.stays": {
+   "who": null,
+   "text": "Ines Aalto is well. She stays at Quill, and the tone is still late.",
+   "spoken": false
+  },
+  "the_listening_watch.shelter.goal": {
+   "who": null,
+   "text": "Stay until noon.",
+   "spoken": false
+  },
   "the_other_ship.ending.from_the_captain": {
    "who": null,
    "text": "Wen wants to leave. I heard it from the captain.",
@@ -5004,10 +6484,65 @@
    "text": "Wen told me what happened on the missing night.",
    "spoken": false
   },
+  "the_tape_later.thought": {
+   "who": "crew_young_engineer",
+   "text": "Have you thought about it? The night that's missing?",
+   "spoken": true
+  },
+  "the_tape_later.thought.answer_1": {
+   "who": "player",
+   "text": "“Tell her about it. I'll come with you.”",
+   "spoken": false
+  },
+  "the_tape_later.thought.answer_1.means": {
+   "who": null,
+   "text": "Go to Brandt together",
+   "spoken": false
+  },
+  "the_tape_later.thought.answer_2": {
+   "who": "player",
+   "text": "“I'll keep it to myself.”",
+   "spoken": false
+  },
+  "the_tape_later.thought.answer_2.note": {
+   "who": "player",
+   "text": "Told Ruiz that the missing night stays between us.",
+   "spoken": false
+  },
+  "the_tape_later.thought.answer_3": {
+   "who": "player",
+   "text": "“Another time.”",
+   "spoken": false
+  },
   "the_tape_later.together": {
    "who": "crew_young_engineer",
    "text": "Now? Okay. Do I say it was me first, or do I say what it was first?",
    "spoken": true
+  },
+  "the_tape_later.yes_": {
+   "who": "crew_young_engineer",
+   "text": "Yes? Is it the tape?",
+   "spoken": true
+  },
+  "the_tape_later.yes_.answer_1": {
+   "who": "player",
+   "text": "“What happened that night?”",
+   "spoken": false
+  },
+  "the_tape_later.yes_.answer_2": {
+   "who": "player",
+   "text": "“Tell her about it. I'll come with you.”",
+   "spoken": false
+  },
+  "the_tape_later.yes_.answer_2.means": {
+   "who": null,
+   "text": "Go to Brandt together",
+   "spoken": false
+  },
+  "the_tape_later.yes_.answer_3": {
+   "who": "player",
+   "text": "“Another time.”",
+   "spoken": false
   },
   "the_tray.ending.captain_told": {
    "who": null,
@@ -5022,6 +6557,11 @@
   "the_tray.ending.we_go": {
    "who": null,
    "text": "Told Joon that we'll fly to the Listening Watch. I haven't said when.",
+   "spoken": false
+  },
+  "the_tray.ending.went": {
+   "who": null,
+   "text": "I've met the person for whom the food stands at that door.",
    "spoken": false
   },
   "the_tray.late.back": {
@@ -5047,6 +6587,16 @@
   "the_tray.who.hint": {
    "who": null,
    "text": "It is warm in the evening and gone in the morning.",
+   "spoken": false
+  },
+  "the_two_tones.ending.one_tone": {
+   "who": null,
+   "text": "One tone from Quill again, and it was late. Joon has had mail.",
+   "spoken": false
+  },
+  "the_two_tones.next_noon.goal": {
+   "who": null,
+   "text": "Two tones from Quill. Joon listens for the next one.",
    "spoken": false
   },
   "the_watch_list.ending.left_open": {
@@ -5082,6 +6632,16 @@
   "the_watch_list.under_way.hint": {
    "who": null,
    "text": "He's on the bridge, behind the middle seat.",
+   "spoken": false
+  },
+  "tray_at_joons_door.look_1.reads": {
+   "who": null,
+   "text": "Joon Park",
+   "spoken": false
+  },
+  "tray_at_joons_door.look_1.shows": {
+   "who": null,
+   "text": "A tray with a cover. There are marks on the cloth: the cup stood on the left first. The name beside the door is Joon Park.",
    "spoken": false
   },
   "tray_at_the_door.lift.shows": {
@@ -5246,7 +6806,7 @@
   },
   "tray_joon.never_looked": {
    "who": "crew_scientist",
-   "text": "I don't know! It's empty at seven, every time, a hundred and twenty-six out of a hundred and twenty-six. I could have measured it. I measure everything. I didn't measure that.",
+   "text": "I don't know! It's empty at seven in the morning, every time, a hundred and twenty-six out of a hundred and twenty-six. I could have measured it. I measure everything. I didn't measure that.",
    "spoken": true
   },
   "tray_joon.not_mine": {
@@ -5301,7 +6861,7 @@
   },
   "tray_two_forks.as_long": {
    "who": "crew_scientist",
-   "text": "As long as it comes. Good. And if it doesn't come one day, how long do we wait? An hour? I'd say an hour. No, less.",
+   "text": "As long as it comes. Good. And on the day when it doesn't come, we wait for one hour. Thirty minutes. Twenty.",
    "spoken": true
   },
   "tray_two_forks.captain": {

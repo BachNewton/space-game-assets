@@ -280,11 +280,13 @@
    },
    "page": {
     "who": "crew_night_engineer",
-    "line": "She said she'd write it down. Then she went to look at a pump.",
+    "line": "She said she'd write it down. Then a pump went. There. It's going again.",
     "intent": "She isn't going to do it for her.",
     "performance": [
      {
-      "look": "Interact_01"
+      "on": "There",
+      "mark": "there",
+      "look": "Interact_04"
      }
     ]
    },

@@ -1,0 +1,34 @@
+{
+ "id": "plant_basil",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Basil",
+ "state": "ready",
+ "short": "A herb for a bed or for a pot in a cabin, from seedling to full size.",
+ "long": "A cut shoot grows roots in a glass of water within ten days. That is how one plant ends up in many cabins.",
+ "model": "plants/basil/basil.glb",
+ "values": {
+  "form": "food",
+  "species": "Ocimum basilicum",
+  "shapes": {
+   "basil_a": {
+    "height_m": 0.31
+   },
+   "basil_b": {
+    "height_m": 0.23
+   },
+   "basil_small": {
+    "height_m": 0.21
+   },
+   "basil_seedling": {
+    "height_m": 0.09
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ],
+  "stands_in": "plant_pots"
+ }
+}

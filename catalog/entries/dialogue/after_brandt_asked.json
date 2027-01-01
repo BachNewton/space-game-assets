@@ -58,31 +58,33 @@
    },
    "word_for_word": {
     "who": "crew_chief_engineer",
-    "line": "They all said the same thing. That they didn't want to worry me. I thought that I was the one who didn't want to worry them.",
-    "intent": "She says it slowly, so that she doesn't lose it again.",
+    "line": "Ilse said that she didn't want to worry me. Davit said it, too. Word for word. Have they been talking about it without me?",
+    "intent": "It hurts her more than any trip.",
+    "next": "log_now",
     "performance": [
      {
       "when": "before",
-      "pause": "beat"
+      "look": "away"
      },
      {
-      "look": "Interact_03"
-     },
-     {
-      "on": "I thought",
-      "mark": "i_thought",
+      "on": "Have",
+      "mark": "have",
       "look": "player"
      }
-    ],
-    "next": "log_now"
+    ]
    },
    "log_now": {
     "who": "crew_chief_engineer",
-    "line": "There's a new rule. Whoever's there writes it in, with names. Mine's the first one in it.",
+    "line": "There's a new rule. Whoever's there writes it in, with names. Wen! Not that one. The blue one!",
     "intent": "It is a small thing, and it costs her something every day.",
     "performance": [
      {
       "look": "Interact_01"
+     },
+     {
+      "on": "Wen",
+      "mark": "wen",
+      "turn_to": "Interact_02"
      }
     ]
    }

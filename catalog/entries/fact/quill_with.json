@@ -1,0 +1,19 @@
+{
+ "id": "quill_with",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Who went along to {human_planet_6_moon_1}",
+ "short": "Who sat beside the first officer in the shuttle.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "open",
+  "choices": [
+   "open",
+   "alone",
+   "joon",
+   "captain"
+  ]
+ }
+}

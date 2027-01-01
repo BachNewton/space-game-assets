@@ -1,0 +1,166 @@
+{
+ "id": "quill_way_back",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "In the hangar",
+ "short": "Back aboard.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Cargo",
+  "with": [
+   "observer_aalto",
+   "crew_captain"
+  ],
+  "again": false,
+  "first": "loud",
+  "begins": [
+   {
+    "when": {
+     "all": [
+      {
+       "fact": "quill_outcome",
+       "is": "stays"
+      },
+      {
+       "fact": "quill_with",
+       "is": "captain"
+      }
+     ]
+    },
+    "next": "hands"
+   },
+   {
+    "when": {
+     "fact": "quill_outcome",
+     "is": "stays"
+    },
+    "next": "one_seat"
+   },
+   {
+    "when": {
+     "fact": "quill_outcome",
+     "is": "joon_stays"
+    },
+    "next": "a_tray"
+   },
+   {
+    "when": {
+     "fact": "quill_outcome",
+     "is": "reported"
+    },
+    "next": "small_things"
+   }
+  ],
+  "nodes": {
+   "loud": {
+    "who": "observer_aalto",
+    "line": "It's so loud here. Is that always on? What is that?",
+    "intent": "It is the ordinary hum of the ship.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "up"
+     },
+     {
+      "on": "What",
+      "mark": "what",
+      "look": "player"
+     }
+    ]
+   },
+   "a_tray": {
+    "who": "observer_aalto",
+    "line": "He waved. He counted us to the shuttle, I could see his lips. Where do I get a tray here?",
+    "intent": "She has to do something for him at once.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "Where",
+      "mark": "where",
+      "look": "player"
+     }
+    ]
+   },
+   "small_things": {
+    "who": "observer_aalto",
+    "line": "You did write it in? That they should ask small things? Did you underline it?",
+    "intent": "She has thought about nothing else on the way.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ]
+   },
+   "one_seat": {
+    "who": "crew_captain",
+    "line": "You've brought an empty seat. Is she well?",
+    "intent": "He has counted them through the glass.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“She's eating.”",
+      "next": "eating"
+     },
+     {
+      "text": "“I don't know.”",
+      "next": "honest"
+     }
+    ]
+   },
+   "eating": {
+    "who": "crew_captain",
+    "line": "Eating. Good. I'll write to her people that she's eating. What else does one write?",
+    "intent": "He has the sheet ready.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "honest": {
+    "who": "crew_captain",
+    "line": "Thank you. I'd have preferred the other answer. I won't write that to her people. I shall write that she has soup.",
+    "intent": "He has to hold on to the wing for a moment.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     },
+     {
+      "on": "I shall",
+      "mark": "i_shall",
+      "look": "player"
+     }
+    ]
+   },
+   "hands": {
+    "who": "crew_captain",
+    "line": "I'll put the shuttle away myself, if you don't mind. I should like to do something with my hands.",
+    "intent": "He hasn't said a word the whole way back.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

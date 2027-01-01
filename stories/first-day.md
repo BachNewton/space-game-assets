@@ -140,7 +140,7 @@ The second four chose four different people: Koskinen, Brandt, Sarkis with Anton
 Three readers played it, and one sorted unnamed lines. They found it too cozy, and too many people witty in the same way. So every arrangement of the nights now costs somebody something that one can see, only Koskinen, Anton and sometimes the captain are dry or funny, and
 people who talk to a newcomer explain in one sentence each what a coil is, what a trip is and where the ship is going. Two more played that version: "All of it felt like a price, not punishment." One sorted 17 of 21 lines right, and mixed up Brandt and Koskinen most often.
 
-Open: the burned hand comes whatever the player says at that moment, and one reader noticed.
+The third clamp is decided by what the player did in the simulator. Whoever showed Ruiz how early one may call is believed at "Let go of it". If the player takes the clamp, it is the player's hand or the coil.
 
 ## The small stories after it
 
@@ -153,4 +153,23 @@ Open: the burned hand comes whatever the player says at that moment, and one rea
 | To hear from the captain about Naehal and about the Listening Watch | On the bridge, the next time one speaks to him |
 | Sarkis to be angry when his secret was told | He is |
 | Joon, Naehal and the captain to sound less alike | Joon runs on and corrects himself, Naehal gives numbers |
-| To fly to the Listening Watch | Not yet. That voyage is owed |
+| To fly to the Listening Watch | `the_listening_watch`, below |
+
+## The voyage to Quill
+
+`the_listening_watch` begins when the player sets the course there, with or without the story of the tray. One shuttle, three seats, one of them for Ines: so Joon comes along, or the captain, or nobody.
+
+- **Who presses the key at noon:** Ines does, when she hears one voice that answers after two million others. It isn't her who is late.
+- **Who that is stays open.** The late words stand in pencil behind the bunk: Marit Soler, the third observer, wanted to pack those things when she went over to the Joined. But what Marit knew, all of them know.
+- **The Joined are kind,** and say to each visitor the sentence that they would most like to hear.
+
+| The player | It gives | It costs |
+|---|---|---|
+| Orders her home | She sleeps in a bed | She needs it to have been an order, and at noon she looks at the clock |
+| Shows her the list, and waits for one more noon | She decides it herself | The voice was hers, and is two things now. No answer comes |
+| Leaves her there | She goes on asking. One day a second sentence arrives | One person alone with two million, and the player has said that she is well |
+| Leaves Joon there | Ines comes home | A year of Joon. His tone is never late |
+| Reports it all | Others look at it with good instruments | The voice says nothing to them |
+
+**What is still missing for it:** the moon's ground with a ridge, 712 steps of ice, the dish and one dark window; the shelter with its airlock, as rooms with a floor plan (`Room_Shelter_Lock`, `Room_Shelter`); the key, a bunk that has slid from the wall, strips of paper, a stack of reports with a
+spoon, soup; Joon's list; a model of Ines Aalto; the voices of the Joined, many in one breath; the clips lifting a stuck door, writing, kneeling on a bunk, a hand resting on a key.

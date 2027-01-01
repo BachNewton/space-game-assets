@@ -1,0 +1,22 @@
+{
+ "id": "plant_birch",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Silver birch",
+ "state": "ready",
+ "short": "Several white stems from one foot, and thin twigs that hang.",
+ "long": "One of the first trees to grow where a forest has burned or ice has melted. Aboard, it is one of the first to grow in new soil.",
+ "model": "plants/birch/birch.glb",
+ "values": {
+  "form": "tree",
+  "species": "Betula pendula",
+  "shapes": {
+   "birch_a": {
+    "height_m": 4.77
+   },
+   "birch_b": {
+    "height_m": 4.22
+   }
+  }
+ }
+}

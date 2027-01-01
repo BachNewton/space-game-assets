@@ -50,6 +50,35 @@ def leaf_material(old, extras, COLOR):
     L(nm.outputs[0], tr.inputs["Normal"])
     mix = N("ShaderNodeMixShader")
     mix.inputs[0].default_value = extras["through"]
+    share = None
+    for u0, v0, u1, v1 in extras.get("solid", []):                     # thick parts let no light through
+        uv, xy = N("ShaderNodeUVMap"), N("ShaderNodeSeparateXYZ")
+        L(uv.outputs[0], xy.inputs[0])
+        inside = None
+        for s, op, at in ((0, "GREATER_THAN", u0), (0, "LESS_THAN", u1), (1, "GREATER_THAN", 1 - v1), (1, "LESS_THAN", 1 - v0)):
+            c = N("ShaderNodeMath")
+            c.operation, c.inputs[1].default_value = op, at
+            L(xy.outputs[s], c.inputs[0])
+            if inside:
+                both = N("ShaderNodeMath")
+                both.operation = "MULTIPLY"
+                L(inside, both.inputs[0]), L(c.outputs[0], both.inputs[1])
+                inside = both.outputs[0]
+            else:
+                inside = c.outputs[0]
+        left = N("ShaderNodeMath")
+        left.operation = "SUBTRACT"
+        left.inputs[0].default_value = 1
+        L(inside, left.inputs[1])
+        x = N("ShaderNodeMath")
+        x.operation = "MULTIPLY"
+        x.inputs[0].default_value = extras["through"]
+        if share:
+            L(share, x.inputs[0])
+        L(left.outputs[0], x.inputs[1])
+        share = x.outputs[0]
+    if share:
+        L(share, mix.inputs[0])
     L(b.outputs[0], mix.inputs[1]), L(tr.outputs[0], mix.inputs[2])
     cut, clear = N("ShaderNodeMixShader"), N("ShaderNodeBsdfTransparent")
     g = N("ShaderNodeMath")

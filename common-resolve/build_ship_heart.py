@@ -1943,8 +1943,8 @@ def hangar(a, sec):
         rod(K, (s * (13.7 + .26 * k), 40.86, -2.5), (s * (13.7 + .26 * k), 40.86, -2.9 - .07 * (k % 3)), .025, GUN if k % 2 else PALE, 6)
     rev(K, [(.5, 0), (.5, .1), (.32, .2), (.32, 1.5), (.2, 1.6), (0, 1.6)], frame((s * 19.6, 40.0, f), (0, 0, 1)), [GUN, BLUE, BLUE, GUN, GUN], 20)     # the post that fuels and charges the craft
     block(K, frame((s * 19.6, 39.67, f + 1.15), (0, -1, 0), (0, 0, 1)), .3, .36, .04, FIELD, .01, .04)
-    for t, x in (("Rest", 12.6), ("Approach", 62), ("Hold", 130)):
-        mark(f"Dock_{n:02d}_{t}", (s * x, 30.4, f + 2.3), (-s, 0, 0), sec)
+    for t, x, z in (("Rest", 12.6, f + 2.3), ("Approach", 62, 4.5), ("Hold", 130, 13.4)):         # it glides in on a slope, so its belly and legs clear the sill of the mouth
+        mark(f"Dock_{n:02d}_{t}", (s * x, 30.4, z), (-s, 0, 0), sec)
     M = frame(on_block(a + 23.5, 30.4), Vector((s, 0, 0)))                        # the tractor beam looks out over the mouth, clear of the open door
     if s < 0:
         M = frame(on_block(180 - 23.5, 30.4), Vector((s, 0, 0)))

@@ -222,9 +222,10 @@ def pinna(k, q, seed):
     C = mix(C, k["stalk_color"], np.clip(rib * 1.2, 0, 1))
     R = k["rough"] + .06 * small
     if q.get("old"):                                                   # single leaflets yellow, and brown from their ends
-        m = np.clip(step(.25, .85, .3 * rnd + .55 * big + .30 * t + .25) + .8 * q["old"] - .55, 0, 1)
+        reach = y + .35 * t + .30 * big + .10 * (rnd - .5)             # from the end of the feather inward, and from the ends of its leaflets
+        m = step(1.25 - q["old"], 1.65 - q["old"], reach)
         C = mix(C, np.float32((.25, .20, .045)) * (1 + .3 * small)[..., None], m)
-        C = mix(C, np.float32(k["dry_color"]) * (1 + .3 * grain)[..., None], step(.45, 1.0, t * (.5 + rnd) + .3 * small) * m)
+        C = mix(C, np.float32(k["dry_color"]) * (1 + .3 * grain)[..., None], step(1.55 - q["old"], 1.85 - q["old"], reach + .12 * small))
     if q.get("dead"):
         C, R = np.float32(k["dry_color"]) * (1 + .40 * big + .35 * small + .3 * (rnd - .5) - .35 * vein - .25 * rib)[..., None], R * 0 + .84
         alpha = alpha * step(-.55, -.45, small - .9 * (rnd > .90))

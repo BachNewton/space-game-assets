@@ -56,8 +56,9 @@ def surface(path):
     return (np.concatenate(T), np.concatenate(two)) if T else (np.zeros((0, 3, 3)), np.zeros(0, bool))
 
 
-def depth(T, two, w, middle, size, n):
-    """What an eye far away in direction w sees on n x n dots: how near the surface is (-inf: nothing), and whether it is an outside."""
+def depth(T, two, w, middle, size, n, who=False):
+    """What an eye far away in direction w sees on n x n dots: how near the surface is (-inf: nothing), and whether it is an outside. With who, also which
+    triangle it is."""
     x = np.cross((0, 1, 0) if abs(w[1]) < .9 else (1, 0, 0), w)
     x = x / np.linalg.norm(x)
     Q = T - middle
@@ -69,26 +70,41 @@ def depth(T, two, w, middle, size, n):
     q, z, area = q[k], z[k], area[k]
     lo = np.clip(np.ceil(q.min(1) - 1e-6), 0, n - 1).astype(int)
     hi = np.clip(np.floor(q.max(1) + 1e-6), -1, n - 1).astype(int)
-    wide = (hi - lo).max(1) + 1
-    spot, near, out = [], [], []
-    for big in 2 ** np.arange(0, int(math.log2(n)) + 2):
-        mine = np.nonzero((wide > big // 2) & (wide <= big) & (hi >= lo).all(1))[0]
-        gy, gx = (g.ravel() for g in np.mgrid[:big, :big])
-        for s in np.array_split(mine, max(1, len(mine) * big * big // 2_000_000 + 1)):
-            if not len(s):
-                continue
-            px, py = lo[s, :1] + gx, lo[s, 1:] + gy
-            edge = [((q[s, i, :1] - px) * (q[s, j, 1:] - py) - (q[s, j, :1] - px) * (q[s, i, 1:] - py)) / area[s, None] for i, j in ((1, 2), (2, 0), (0, 1))]
-            on = (edge[0] >= -1e-6) & (edge[1] >= -1e-6) & (edge[2] >= -1e-6) & (px < n) & (py < n)
-            spot.append((py * n + px)[on])
-            near.append(sum(e * z[s, i, None] for i, e in enumerate(edge))[on])
-            out.append(np.broadcast_to(area[s, None] > 0, on.shape)[on])
-    Z, O = np.full(n * n, -np.inf), np.zeros(n * n, bool)
+    spot, near, out, tri = [], [], [], []
+    mine = np.nonzero((hi >= lo).all(1))[0]
+    rows = hi[mine, 1] - lo[mine, 1] + 1
+    for s in np.split(mine, np.nonzero(np.diff(np.cumsum(rows) // 400_000))[0] + 1):       # row by row: each triangle covers one stretch of dots in each
+        if not len(s):
+            continue
+        many = hi[s, 1] - lo[s, 1] + 1
+        t = np.repeat(s, many)
+        py = lo[t, 1] + np.arange(len(t)) - np.repeat(np.cumsum(many) - many, many)
+        first, last, z0, dz = lo[t, 0].astype(float), hi[t, 0].astype(float), np.zeros(len(t)), np.zeros(len(t))
+        for c, (i, j) in enumerate(((1, 2), (2, 0), (0, 1))):          # how much of corner c there is at x: start + turn * x
+            turn = (q[t, i, 1] - q[t, j, 1]) / area[t]
+            start = (q[t, i, 0] * (q[t, j, 1] - py) - q[t, j, 0] * (q[t, i, 1] - py)) / area[t]
+            z0, dz = z0 + start * z[t, c], dz + turn * z[t, c]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                x = (-1e-6 - start) / turn
+            first = np.where(turn > 0, np.maximum(first, np.ceil(x)), first)
+            last = np.where(turn < 0, np.minimum(last, np.floor(x)), last)
+            last = np.where((turn == 0) & (start < -1e-6), -1, last)
+        wide = np.maximum(last - first + 1, 0).astype(int)
+        u = np.repeat(np.arange(len(t)), wide)
+        px = first[u].astype(int) + np.arange(len(u)) - np.repeat(np.cumsum(wide) - wide, wide)
+        spot.append(py[u] * n + px)
+        near.append(z0[u] + dz[u] * px)
+        out.append(area[t[u]] > 0)
+        if who:
+            tri.append(k[t[u]])
+    Z, O, K = np.full(n * n, -np.inf), np.zeros(n * n, bool), np.full(n * n, -1)
     if spot:
         spot, near, out = (np.concatenate(v) for v in (spot, near, out))
         order = np.argsort(near + out * 1e-3, kind="stable")          # of two at the same depth, the outside counts
         Z[spot[order]], O[spot[order]] = near[order], out[order]
-    return Z.reshape(n, n), O.reshape(n, n)
+        if who:
+            K[spot[order]] = np.concatenate(tri)[order]
+    return (Z.reshape(n, n), O.reshape(n, n), *([K.reshape(n, n)] if who else []))
 
 
 def farthest(z, r):
@@ -106,22 +122,28 @@ def blocks(a, r):
     return np.logical_or.reduce([np.roll(core, (i, k), (0, 1)) for i in range(r) for k in range(r)])[r:-r, r:-r]
 
 
-def holes(full, light, pixels, stands=False, sides=SIDES):
-    """The size of the holes in a version from its worst side, in pixels of a screen on which the model is `pixels` large, and that side. Both as surface() gives them.
-    What stands in the ground or on a rock, like a deposit, is open below: with stands, only sides above that plane count."""
+def gaps(full, light, pixels, stands=False, sides=SIDES):
+    """From each side: where the holes are, which triangle of the full model shows there, and the dots for each pixel of the screen. What the arguments are: holes()."""
     P = full[0].reshape(-1, 3)
     lo, hi = P.min(0), P.max(0)
     size, middle = float(np.linalg.norm(hi - lo)), (lo + hi) / 2
-    dots = 1 if pixels > 300 else 2                                    # per pixel of the screen
+    dots = 1 if pixels > 300 else 2
     n = int(pixels * size / (hi - lo).max() / .9 * dots)
     i = np.arange(sides) + .5
     up, a = 1 - (1 if stands else 2) * i / sides, i * math.pi * (1 + 5 ** .5)
-    worst, side = 0.0, 0
-    for k, w in enumerate(np.stack([np.sqrt(1 - up ** 2) * np.cos(a), up, np.sqrt(1 - up ** 2) * np.sin(a)], 1)):
-        (zf, of), (zl, _) = (depth(*m, w, middle, size, n) for m in (full, light))
+    for w in np.stack([np.sqrt(1 - up ** 2) * np.cos(a), up, np.sqrt(1 - up ** 2) * np.sin(a)], 1):
+        zf, of, who = depth(*full, w, middle, size, n, True)
+        zl = depth(*light, w, middle, size, n)[0]
         back = farthest(zf, REACH * dots)
-        bad = of & np.isfinite(back) & (zl < back - DEEP * dots)
-        found = blocks(bad, 2).sum() / dots ** 2
+        yield blocks(of & np.isfinite(back) & (zl < back - DEEP * dots), 2), who, dots
+
+
+def holes(full, light, pixels, stands=False, sides=SIDES):
+    """The size of the holes in a version from its worst side, in pixels of a screen on which the model is `pixels` large, and that side. Both as surface() gives them.
+    What stands in the ground or on a rock, like a deposit, is open below: with stands, only sides above that plane count."""
+    worst, side = 0.0, 0
+    for k, (bad, _, dots) in enumerate(gaps(full, light, pixels, stands, sides)):
+        found = bad.sum() / dots ** 2
         if found > worst:
             worst, side = float(found), k
     return worst, side

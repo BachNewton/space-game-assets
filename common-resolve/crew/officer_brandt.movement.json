@@ -371,7 +371,7 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 1.7,
-    "hardest_change_cm": 1.93,
+    "hardest_change_cm": 1.92,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 1.12,
     "loop_jerk_ratio": 0.58,
@@ -447,11 +447,11 @@
    "length_s": 3.0,
    "frames": 90,
    "loops": true,
-   "aim_height_m": 1.327,
+   "aim_height_m": 1.326,
    "grip_main_xyz_m": [
     -0.079,
     -0.351,
-    1.327
+    1.326
    ],
    "two_hands": true,
    "butt_to_grip_m": 0.345,
@@ -548,7 +548,7 @@
    "length_s": 3.9,
    "frames": 117,
    "loops": true,
-   "eye_height_m": 0.945,
+   "eye_height_m": 0.944,
    "measured": {
     "feet_cm": {
      "sink": 0.0,
@@ -991,11 +991,11 @@
    "length_s": 0.6,
    "frames": 18,
    "loops": false,
-   "aim_height_m": 1.327,
+   "aim_height_m": 1.326,
    "grip_main_xyz_m": [
     -0.079,
     -0.351,
-    1.327
+    1.326
    ],
    "two_hands": true,
    "butt_to_grip_m": 0.345,
@@ -1031,11 +1031,11 @@
    "length_s": 3.0,
    "frames": 90,
    "loops": true,
-   "aim_height_m": 0.921,
+   "aim_height_m": 0.92,
    "grip_main_xyz_m": [
     -0.079,
     -0.367,
-    0.921
+    0.92
    ],
    "two_hands": true,
    "butt_to_grip_m": 0.345,
@@ -1073,11 +1073,11 @@
    "length_s": 0.6,
    "frames": 18,
    "loops": false,
-   "aim_height_m": 0.921,
+   "aim_height_m": 0.92,
    "grip_main_xyz_m": [
     -0.079,
     -0.367,
-    0.921
+    0.92
    ],
    "two_hands": true,
    "butt_to_grip_m": 0.345,

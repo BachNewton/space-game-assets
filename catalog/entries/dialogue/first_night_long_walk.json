@@ -119,7 +119,7 @@
    },
    "so": {
     "who": "crew_technician_daughter",
-    "line": "Then he can have tonight.",
+    "line": "Then he can have tonight. How long is it until eight?",
     "intent": "She has decided it.",
     "performance": [
      {

@@ -117,7 +117,7 @@
    },
    "never_looked": {
     "who": "crew_scientist",
-    "line": "I don't know! It's empty at seven, every time, a hundred and twenty-six out of a hundred and twenty-six. I could have measured it. I measure everything. I didn't measure that.",
+    "line": "I don't know! It's empty at seven in the morning, every time, a hundred and twenty-six out of a hundred and twenty-six. I could have measured it. I measure everything. I didn't measure that.",
     "intent": "He has thought about it longer than about most things.",
     "performance": [
      {

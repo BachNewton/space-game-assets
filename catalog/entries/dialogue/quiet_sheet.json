@@ -77,7 +77,7 @@
    },
    "with_date": {
     "who": "crew_technician_daughter",
-    "line": "With the date. I wrote it on the back as well.",
+    "line": "With the date. No. On top. On top!",
     "intent": "She stays until it is done.",
     "performance": [
      {
@@ -216,7 +216,7 @@
    },
    "new_one": {
     "who": "crew_technician_daughter",
-    "line": "This one's from last night. It was quiet. You can have it.",
+    "line": "This one's from last night. It was quiet. You can have it. Can I see the engine room again?",
     "intent": "She lays down a sheet with a date on it, and nothing else.",
     "performance": [
      {

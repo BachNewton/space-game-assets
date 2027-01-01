@@ -54,6 +54,8 @@ THINGS = {
     "tinned_food": ("supper", ["warm it or not", "feeds two"], "Beans, roots and something like meat. Pull the ring. Warm it in the tin if you have a fire. Good for ten years, and probably for twenty."),
     "torpedo_body": ("unarmed", ["house arsenal", "no warhead fitted", "for sale to friends only"], ""),
     "toy": ("fish", ["made for you"], ""),
+    "hallin_player": ("rimewatch", ["the lamp is lit", "night watch"], ""),
+    "hallin_letters": ("to the watch", ["to the keeper of the watch", "rimewatch"], ""),
     "translator": ("translator", ["speak slowly", "it learns your voice"], ""),
     "water_filter": ("water plant", ["drink from this side", "clean water for forty", "resolve yards"], ""),
     "brannoc_money": ("sworn weight", ["by my name"], ""),

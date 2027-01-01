@@ -84,3 +84,47 @@ def save(a, name, alpha=None):
     im = Image.fromarray(b)
     im.save(path, **(dict(quality=93, subsampling=0) if path.endswith(".jpg") else {}))
     return path
+
+
+# How many times smaller the pictures in a model are than the painted ones in textures/: color, then normal and orm. A screen shows about 1000 pixels for each meter of leaf at 1 m
+SMALLER = dict(aspidistra_leaf=(2, 4), lily_leaf=(2, 4), pothos_leaf=(2, 4), tomato_leaf=(2, 4), elm_leaf=(2, 4), birch_leaf=(2, 4), pots=(1, 2))
+
+
+def small(path):
+    """The picture that a model takes in place of this one; a cut-out covers as much of each cell as before."""
+    name = os.path.basename(path)
+    what, part = os.path.splitext(name)[0].rsplit("_", 1)
+    if what not in SMALLER:
+        return path
+    to, im = os.path.join(HERE, "textures", "small", name), Image.open(path)
+    k = SMALLER[what][part != "color"]
+    if k == 1:
+        return path
+    size = (im.width // k, im.height // k)
+    os.makedirs(os.path.dirname(to), exist_ok=True)
+    if im.mode != "RGBA":
+        im.resize(size, Image.BOX).save(to, **(dict(quality=93, subsampling=0) if to.endswith(".jpg") else {}))
+        return to
+    full = np.asarray(im.getchannel("A"), np.float32) / 255
+    color, a = np.asarray(im.convert("RGB").resize(size, Image.BOX)), np.asarray(im.getchannel("A").resize(size, Image.BOX), np.float32) / 255
+    w, h = size[0] // 4, size[1] // 2
+    for j in range(2):
+        for i in range(4):
+            at, was = np.s_[j * h:(j + 1) * h, i * w:(i + 1) * w], (full[j * h * k:(j + 1) * h * k, i * w * k:(i + 1) * w * k] >= .5).mean()
+            if 0 < was < 1:
+                a[at] = np.clip(a[at] + .5 - np.quantile(a[at], 1 - was), 0, 1)
+            now = (a[at] >= .5).mean()
+            if abs(now - was) > .01:
+                raise SystemExit(f"{name}: cell {j * 4 + i} covers {now:.3f} of its space instead of {was:.3f}; its parts are too thin to make this picture smaller")
+    Image.fromarray(np.dstack([color, (a * 255 + .5).astype(np.uint8)])).save(to, optimize=True)
+    return to
+
+
+def thin(kind, solid):
+    """Where light comes through a leaf, in the alpha of a small picture: everywhere but in the cells of thick parts."""
+    a = np.full((32, 64), 255, np.uint8)
+    for c in solid:
+        a[c // 4 * 16:(c // 4 + 1) * 16, c % 4 * 16:(c % 4 + 1) * 16] = 0
+    path = os.path.join(HERE, "textures", f"{kind}_leaf_thin.png")
+    Image.fromarray(np.dstack([a, a, a, a])).save(path, optimize=True)
+    return path

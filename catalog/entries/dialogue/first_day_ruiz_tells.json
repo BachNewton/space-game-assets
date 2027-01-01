@@ -97,17 +97,44 @@
    },
    "fifteen": {
     "who": "crew_chief_engineer",
-    "line": "I'd have needed fifteen. Write it in. All of it. Me as well.",
-    "intent": "It is the best thing that she can give them, and costs her something.",
+    "line": "Ten. And every morning since, you've said good morning to me.",
+    "intent": "It isn't the trip that hurts her.",
     "performance": [
      {
       "when": "before",
-      "face": "tired"
+      "pause": "long"
      },
      {
-      "on": "Me as",
-      "mark": "me_as",
-      "voice": "firm"
+      "look": "away"
+     }
+    ],
+    "next": "yes_"
+   },
+   "yes_": {
+    "who": "crew_young_engineer",
+    "line": "Yes.",
+    "intent": "There is nothing to add.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     }
+    ],
+    "next": "at_the_pump"
+   },
+   "at_the_pump": {
+    "who": "crew_chief_engineer",
+    "line": "Write it in. Me as well, with the time. I'm going to look at the pump. No. Stay here, both of you.",
+    "intent": "She needs a minute, and nothing is wrong with the pump.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "I'm going",
+      "mark": "i_m_going",
+      "look": "away"
      }
     ],
     "does": [

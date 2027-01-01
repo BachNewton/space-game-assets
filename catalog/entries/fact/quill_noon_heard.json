@@ -1,0 +1,14 @@
+{
+ "id": "quill_noon_heard",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Noon at {human_planet_6_moon_1}",
+ "short": "The player has heard the answer at noon.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

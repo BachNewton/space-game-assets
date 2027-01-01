@@ -23,9 +23,9 @@
  ],
  "style": {
   "kind": "bob",
-  "cards": 2500,
+  "cards": 2150,
   "fine": 900,
-  "width": 0.0056,
+  "width": 0.006,
   "part": 0.35,
   "end": 0.085,
   "lift": 0.018,

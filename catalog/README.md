@@ -32,7 +32,7 @@ single thing by name, so new content is a new entry.
 | `name`, `short`, `long` | Text for players |
 | `state` | `ready`, `being_remade`, or `planned`: there is no model yet, and `look` says what it should be |
 | `values` | The numbers and links of its kind |
-| `files` | Paths from the top of the repo: `model`, and where they exist `lod` (lighter versions, nearest first), `sections` and `sections_data` (the ship in parts that break away), `shield`, `damaged`, `wreck`, `beam`, `torpedo`, `tractor_beam`, `layout` (floor plan), `ground`, `picture` |
+| `files` | Paths from the top of the repo: `model`, and where they exist `lod` (lighter versions, nearest first), `sections` and `sections_data` (the ship in parts that break away), `hallways` (the hallways, lifts, ladders and doors of a ship), `shield`, `damaged`, `wreck`, `beam`, `torpedo`, `tractor_beam`, `layout` (floor plan), `ground`, `picture` |
 | `size_m`, `center_m` | Width, height and length in meters, in the model's rest pose, and where the middle of that box is |
 | `markers` | Named points in the model: `position` in meters from its origin and `rotation` as a quaternion x, y, z, w, both in the model's own space (Y up, front +Z), with parents and scale worked in. See below |
 | `clips` | Animations: `seconds`, and whether it is a `loop` |
@@ -138,7 +138,7 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 
 - A dialogue or scene with `starts_when` begins as soon as that is true and the player is in its `room`. Without it, something has to `start` it, and then the player is brought to its room. It runs once, unless `again` is true.
 - `speaks_to` in `starts_when` means that it begins when the player goes up to that person, whose `day` has to place them there. If several fit, the one that can be held only once comes first. `talked` asks whether a dialogue was held before, so that nobody introduces themself twice.
-- A talk that the player left in the middle can be taken up again at the same node, in the same room, for as long as its `starts_when` is still true and those who speak are there. Then the last line is said again.
+- A talk that the player left in the middle can be taken up again at the same node, in the same room, for as long as its `starts_when` is still true and whoever speaks next is there. Then the last line is said again.
 - `by_voice`: of those who speak, who is only heard, over the intercom or from a recording.
 - A goal is written into the player's notes when its step begins, unless the step is done at that moment already. A fact with `silent` only keeps the order of things: nothing is noted when it changes.
 - A new game begins where `new_game` at the top of `catalog.json` says: `place`, `room`, `marker` and `hour`, on day 1. No first quest is named: what starts there by itself starts.
@@ -156,7 +156,7 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 - **Conditions about places** mean the `place` of the quest, dialogue or scene that asks; without one, `human_ship`. `in_room`: the player is in that room. `at`: within 1 m of that marker. `used`: they have used what is there, and it stays true.
 - `has` is true for what `give` gave and `take` hasn't taken. `did` without a number means at least once. `talked` is true from the first line on.
 - **Time** is hours since 00:00 of day 1, and a day begins at 00:00. `pass_hours` adds `hours_with` and `hours_at` only for the `with` and `at` that it names.
-- **Who is where:** the first entry of `day` whose `watch` and `when` fit; else `room`. An entry without `room` means their own cabin, where nobody can go. `appear` and `leave` win over both.
+- **Who is where:** the first entry of `day` whose `watch` and `when` fit; else `room`. An entry without `room` means their own cabin, where nobody can go. `appear` and `leave` win over both, until somebody is made to `appear` at their own `place`: then `day` counts again.
 - **`again`** with a `starts_when` that asks for no `speaks_to`: once for each time that the condition becomes true, not again while it stays true.
 - **Someone in `by_voice`** needn't be in the room. Everybody else who speaks has to be; put them there before the first line.
 - **Notes:** an answer's or use's `note` is the line that is written. A noted deed without one shows only the sign that something was noted.

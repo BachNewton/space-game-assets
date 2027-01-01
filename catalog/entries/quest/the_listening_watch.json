@@ -1,0 +1,217 @@
+{
+ "id": "the_listening_watch",
+ "kind": "quest",
+ "culture": "human",
+ "name": "The Listening Watch",
+ "short": "One person, and two million.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Nobody is the villain, the Joined least of all: they are kind, and that is what is hard to bear.",
+  "Whether somebody is in there stays open. The words fit Marit Soler's list. Whatever Marit knew, all of them know.",
+  "It works without the story of the tray: then nobody aboard has told the player about the late tone, and Ines does.",
+  "On the way down: the shuttle lands behind a ridge, and it is 712 steps on foot over ice, in a suit, toward one dark window. The transporter isn't used, because its noise would deafen the dish for a week."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "voyage",
+  "starts_when": {
+   "did": "visited",
+   "to": "human_planet_6_moon_1",
+   "at_least": 1
+  },
+  "because": "The player set the course to {human_planet_6_moon_1}, whether for Joon's sake, for the captain's or because it is on the chart. Ines Aalto has sat there for sixteen months, and nobody else has come.",
+  "steps": [
+   {
+    "id": "down",
+    "goal": "{human_planet_6_moon_1}. Somebody lives down there.",
+    "hint": "The shuttle stands in the hangar.",
+    "on_start": [
+     {
+      "start": "quill_from_above"
+     }
+    ],
+    "done_when": {
+     "not": {
+      "fact": "quill_with",
+      "is": "open"
+     }
+    },
+    "away": "The shuttle stands ready in the hangar, and the ship stays close to {human_planet_6_moon_1}.",
+    "back": {
+     "who": "crew_captain",
+     "line": "We've stayed close to {human_planet_6_moon_1}, First Officer. The shuttle is still standing in the hangar. I walk past it rather often.",
+     "intent": "He won't press for it, and would like it to be over."
+    },
+    "next": "shelter"
+   },
+   {
+    "id": "shelter",
+    "goal": "Stay until noon.",
+    "holds": {
+     "threshold": "quill_from_above.not_before_noon",
+     "way_out": {
+      "fact": "quill_outcome",
+      "is": "stays"
+     }
+    },
+    "on_start": [
+     {
+      "appear": "observer_aalto",
+      "at": "human_planet_6_moon_1_site"
+     },
+     {
+      "pass_until": "evening"
+     },
+     {
+      "start": "quill_door"
+     }
+    ],
+    "done_when": {
+     "any": [
+      {
+       "fact": "quill_outcome",
+       "is": "stays"
+      },
+      {
+       "not": {
+        "fact": "quill_outcome",
+        "is": "open"
+       }
+      }
+     ]
+    },
+    "branches": [
+     {
+      "when": {
+       "fact": "quill_outcome",
+       "is": "home"
+      },
+      "ends": "home"
+     },
+     {
+      "when": {
+       "fact": "quill_outcome",
+       "is": "stays"
+      },
+      "ends": "stays"
+     },
+     {
+      "when": {
+       "fact": "quill_outcome",
+       "is": "joon_stays"
+      },
+      "ends": "joon_stays"
+     },
+     {
+      "when": {
+       "fact": "quill_outcome",
+       "is": "reported"
+      },
+      "ends": "reported"
+     }
+    ],
+    "ends": "home_ordered"
+   }
+  ],
+  "endings": [
+   {
+    "id": "home_ordered",
+    "text": "Ordered Ines Aalto home. At {human_planet_6_moon_1} a machine sends the tone now, and it's on time.",
+    "does": [
+     {
+      "appear": "crew_captain",
+      "at": "human_ship"
+     },
+     {
+      "appear": "crew_scientist",
+      "at": "human_ship"
+     },
+     {
+      "appear": "observer_aalto",
+      "at": "human_ship"
+     },
+     {
+      "start": "quill_way_back"
+     }
+    ]
+   },
+   {
+    "id": "home",
+    "text": "Ines Aalto came home with us. We waited for one more noon.",
+    "does": [
+     {
+      "appear": "crew_captain",
+      "at": "human_ship"
+     },
+     {
+      "appear": "crew_scientist",
+      "at": "human_ship"
+     },
+     {
+      "appear": "observer_aalto",
+      "at": "human_ship"
+     },
+     {
+      "start": "quill_way_back"
+     }
+    ]
+   },
+   {
+    "id": "stays",
+    "text": "Ines Aalto is well. She stays at {human_planet_6_moon_1}, and the tone is still late.",
+    "does": [
+     {
+      "appear": "crew_captain",
+      "at": "human_ship"
+     },
+     {
+      "appear": "crew_scientist",
+      "at": "human_ship"
+     },
+     {
+      "start": "quill_way_back"
+     }
+    ]
+   },
+   {
+    "id": "joon_stays",
+    "text": "Joon Park listens at {human_planet_6_moon_1} now. Ines Aalto came back in his seat.",
+    "does": [
+     {
+      "appear": "crew_captain",
+      "at": "human_ship"
+     },
+     {
+      "appear": "observer_aalto",
+      "at": "human_ship"
+     },
+     {
+      "start": "quill_way_back"
+     }
+    ]
+   },
+   {
+    "id": "reported",
+    "text": "Wrote down everything that we heard at {human_planet_6_moon_1}. The service is sending people.",
+    "does": [
+     {
+      "appear": "crew_captain",
+      "at": "human_ship"
+     },
+     {
+      "appear": "crew_scientist",
+      "at": "human_ship"
+     },
+     {
+      "appear": "observer_aalto",
+      "at": "human_ship"
+     },
+     {
+      "start": "quill_way_back"
+     }
+    ]
+   }
+  ]
+ }
+}

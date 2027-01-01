@@ -127,14 +127,19 @@ def shape(name, state):
         d = ((x[..., None] - P[:, 0]) ** 2 + (y[..., None] - P[:, 1]) ** 2) / R ** 2
         e = np.exp(14 * (Z * np.sqrt(np.clip(1 - d, 0, 1)) + .004 * np.minimum(0, 1 - d)) / q["high"])
         return np.log(e.mean(-1)) * q["high"] / 14 * small
-    A = np.linspace(0, 2 * np.pi, 49 if n < 10 else 73)
+    A = np.linspace(0, 2 * np.pi, 49 if n < 10 else 145)
     rim = np.array([max(np.max(np.where((det := (P @ (c, s)) ** 2 - ((P ** 2).sum(1) - R ** 2)) > 0, P @ (c, s) + np.sqrt(np.maximum(det, 0)), 0)), .01) for c, s in zip(np.cos(A), np.sin(A))])
     rim = np.r_[gaussian_filter(rim[:-1], 1.0, mode="wrap"), 0]
     rim[-1] = rim[0]
-    t = np.linspace(0, 1, 15 if n < 10 else 20) ** .85
+    if n >= 10:                                                        # the edge of a patch is ragged
+        for wide, much in ((5, .07), (1.6, .045), (.5, .025)):
+            rough = gaussian_filter(rng.normal(size=len(rim) - 1), wide, mode="wrap")
+            rim = rim * (1 + much * np.r_[rough, rough[0]] / rough.std())
+    t = np.linspace(0, 1, 15 if n < 10 else 13) ** .85
     X, Y = t[:, None] * rim * np.cos(A), t[:, None] * rim * np.sin(A)
     H = height(X, Y)
-    H = H - H[-1:].max() * 0
+    if n >= 10:                                                        # and thins out toward it
+        H = H * (.12 + .88 * (1 - np.exp(-(1 - t[:, None]) * rim / .022)))
     lo = np.minimum(H[-1], 0)
     H = np.where(t[:, None] > .985, -.006, np.maximum(H, .002 * (1 - t[:, None])))
     V = np.stack([X, Y, H], -1)
@@ -175,15 +180,33 @@ def shape(name, state):
     at = np.einsum("nk,nkd->nd", w, VV[F[pick]])
     nn = norm(np.einsum("nk,nkd->nd", w, NN[F[pick]]))
     at = np.maximum(at, (-9, -9, -.001))
+    if n >= 10:                                                        # beyond the edge stand single tufts and small groups of them, fewer with every centimeter
+        m = q["loose"]
+        a_ = rng.uniform(0, 2 * np.pi, m)
+        group = rng.uniform(0, 2 * np.pi, m // 14)
+        far_ = np.r_[np.abs(rng.normal(0, .010, m // 2)) - .004, rng.exponential(.018, m - m // 2)]
+        of = rng.integers(0, len(group), m // 4)
+        a_[-len(of):], far_[-len(of):] = group[of] + .022 * rng.normal(size=len(of)), .012 + .035 * (of / len(group)) + .006 * rng.normal(size=len(of))
+        r_ = np.interp(a_ % (2 * np.pi), A, rim) + far_ - .004
+        at = np.r_[at, np.stack([r_ * np.cos(a_), r_ * np.sin(a_), 0 * a_], 1)]
+        nn = np.r_[nn, norm(np.stack([.35 * np.cos(a_), .35 * np.sin(a_), 0 * a_ + 1], 1))]
+        pick = np.r_[pick, np.zeros(m, int)]
     L = K["high"] * rng.uniform(.65, 1.15, len(pick)) * small * (.75 if n < 10 else 1)
     way = norm(np.cross(nn, rng.normal(size=nn.shape)))                # they lean like grass that was stroked, each its own way, so that a viewer sees their upper side
-    d = norm(nn + rng.uniform(.5, 1.1, len(pick))[:, None] * way + .2 * np.array((0, 0, 1)))
+    if n >= 10:
+        L[-m:] *= np.clip(1.05 - 9 * far_, .45, 1)
+    lean = rng.uniform(.5, 1.1, len(pick)) if n < 10 else rng.uniform(.9, 1.6, len(pick))
+    if n >= 10:                                                        # alone on the soil they lie flatter
+        lean[-m:] = rng.uniform(1.7, 3.2, m)
+    d = norm(nn + lean[:, None] * way + .2 * np.array((0, 0, 1)))
     side = norm(np.cross(nn, way))
     j = rng.integers(0, 2, len(pick))
     TV = np.stack([at - d * .0025 * 1. + side * s * L[:, None] * .5 + d * h * L[:, None] for s, h in ((-1, 0), (1, 0), (1, 1), (-1, 1))], 1)
     u0 = (i + j * .5) / 3
     TU = np.stack([np.stack([u0 + (.003 if s < 0 else .497) / 3, np.full(len(pick), .999 if h == 0 else .502)], 1) for s, h in ((-1, 0), (1, 0), (1, 1), (-1, 1))], 1)
     TC = np.clip(.66 + .38 * at[:, 2] / q["high"] * rng.uniform(.8, 1.1, len(pick)), .4, 1)
+    if n >= 10:
+        TC[-m:] = rng.uniform(.75, 1, m)
     k = np.arange(len(pick))[:, None] * 4 + len(VV)
     f0 = np.concatenate([k + (0, 1, 2), k + (0, 2, 3)])
     X = np.r_[VV, TV.reshape(-1, 3)]

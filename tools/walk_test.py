@@ -157,7 +157,7 @@ def flood(start):
             if k in been:
                 continue
             g = ground(x, y, z)
-            if g is None or abs(g - z) > .22 or not fits(x, y, max(g, z)):
+            if g is None or abs(g - z) > .22 or cell(x, y, g) in been or not fits(x, y, max(g, z)):
                 continue
             if abs(g - z) > .02:
                 steps[k] = (x, y, g, g - z)
@@ -244,7 +244,8 @@ if STATION:
         doorsteps = [Vector((*d["at"], FLOOR[d["deck"]])) for d in PLAN["doors"] if r in d["between"]]           # behind a door comes a room or a hallway that has no model yet
         falls = [f for f in falls if all((Vector(f) - p).length > 1.6 for p in doorsteps)]
         if falls:
-            wrong(f"{r}: one can fall at {len(falls)} places, for example at {falls[0]} and {falls[-1]}")
+            spots = {tuple(round(v / 2) for v in f): f for f in falls}
+            wrong(f"{r}: one can fall at {len(falls)} places, near " + ", ".join(map(str, list(spots.values())[:12])))
         notes.append(f"{r}: {len(out_)} looks of {len(been) // 17 * 36} end in open space" + (f", for example from {out_[0]}" if out_ else ""))
         for o in new:
             bpy.data.objects.remove(o)

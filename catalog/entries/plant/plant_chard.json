@@ -1,0 +1,30 @@
+{
+ "id": "plant_chard",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Chard",
+ "state": "ready",
+ "short": "Large leaves on red stalks, at three ages.",
+ "long": "Cut the outer leaves, and it grows new ones from the middle for months.",
+ "model": "plants/chard/chard.glb",
+ "values": {
+  "form": "food",
+  "species": "Beta vulgaris",
+  "shapes": {
+   "chard_a": {
+    "height_m": 0.33
+   },
+   "chard_b": {
+    "height_m": 0.25
+   },
+   "chard_young": {
+    "height_m": 0.13
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

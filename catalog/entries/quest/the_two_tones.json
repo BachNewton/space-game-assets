@@ -1,0 +1,54 @@
+{
+ "id": "the_two_tones",
+ "kind": "quest",
+ "culture": "human",
+ "name": "Two tones",
+ "short": "At noon there should be one.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "It costs one night and decides nothing. It gives the worry one noon to last."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "echo",
+  "echo_of": [
+   {
+    "fact": "quill_outcome",
+    "is": "stays"
+   }
+  ],
+  "because": "Ines Aalto was left at her post, and she had asked the player to come if her tone were ever on time. Joon has heard it on time, and then once more.",
+  "starts_when": {
+   "all": [
+    {
+     "talked": "quill_two_tones"
+    },
+    {
+     "fact": "quill_outcome",
+     "is": "stays"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "id": "next_noon",
+    "goal": "Two tones from {human_planet_6_moon_1}. Joon listens for the next one.",
+    "done_when": {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 1,
+     "during": "the_two_tones"
+    },
+    "away": "Joon sits beside the receiver in a coat, and has eaten nothing.",
+    "ends": "one_tone"
+   }
+  ],
+  "endings": [
+   {
+    "id": "one_tone",
+    "text": "One tone from {human_planet_6_moon_1} again, and it was late. Joon has had mail."
+   }
+  ]
+ }
+}

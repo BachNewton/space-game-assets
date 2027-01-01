@@ -1,0 +1,20 @@
+{
+ "id": "quill_question",
+ "kind": "fact",
+ "culture": "human",
+ "name": "What was asked at noon",
+ "short": "Which question went out to the Joined.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "ines",
+  "choices": [
+   "ines",
+   "miss",
+   "anybody",
+   "small"
+  ],
+  "silent": true
+ }
+}

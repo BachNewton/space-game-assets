@@ -1,0 +1,22 @@
+{
+ "id": "joined_at_noon",
+ "kind": "character",
+ "culture": "joined",
+ "name": "The Joined",
+ "short": "Two million people with one voice.",
+ "long": "They speak to whoever is there, in that person's own words, and they mean it kindly.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Only heard. Many voices of every age at exactly the same instant, and not one of them loud. No effect, no echo: what is strange is that nobody breathes at a different moment."
+ ],
+ "values": {
+  "species": "joined",
+  "place": "joined_ship",
+  "role": "The Assent",
+  "speaks": "Gentle, unhurried, and in the words of whoever they are talking to. They say we. They never ask twice and never sound like a machine.",
+  "person": "joined_human",
+  "stand_in": true,
+  "trust": 0
+ }
+}

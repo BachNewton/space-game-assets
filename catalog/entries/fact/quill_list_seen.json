@@ -1,0 +1,13 @@
+{
+ "id": "quill_list_seen",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Behind the bunk",
+ "short": "The player has read the pencil list on the wall behind the bunk.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

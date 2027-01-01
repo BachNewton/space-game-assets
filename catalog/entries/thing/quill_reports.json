@@ -1,0 +1,19 @@
+{
+ "id": "quill_reports",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A stack of reports",
+ "short": "It lies beside the key, weighted down with a spoon.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_planet_6_moon_1_site",
+  "room": "Room_Shelter",
+  "looks": [
+   {
+    "shows": "More than a hundred sheets. Each begins: All is well here. None of them goes on.",
+    "reads": "All is well here"
+   }
+  ]
+ }
+}

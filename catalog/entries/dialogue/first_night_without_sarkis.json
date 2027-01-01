@@ -8,6 +8,8 @@
  "draft": true,
  "notes": [
   "The price of letting a father go and look for his child. Nobody did anything wrong, and nobody is funny.",
+  "What happens at \"Let go of it\" was decided in the simulator. Whoever showed Ruiz how early one may call is believed here: the hand stays whole, the ship stops for hours, and Sarkis begins again from nothing. Otherwise Ruiz holds on.",
+  "If the player takes the clamp and holds it, the player's own hand is burned: show a bandage on the right hand for three weeks.",
   "Ruiz's left hand is a built one and opens by itself when it gets too hot. The right one is their own."
  ],
  "values": {
@@ -44,29 +46,57 @@
     "answers": [
      {
       "text": "“Let go of it.”",
-      "next": "if_i"
+      "means": "The coil will trip",
+      "needs": {
+       "fact": "ruiz_calls_early",
+       "is": true
+      },
+      "does": [
+       {
+        "set": "third_clamp",
+        "to": "let_go"
+       },
+       {
+        "set": "first_night_drive",
+        "to": "hours"
+       }
+      ],
+      "next": "letting_go",
+      "note": "Told Wen to let go of the clamp."
+     },
+     {
+      "text": "“Let go of it.”",
+      "means": "The coil will trip",
+      "needs": {
+       "not": {
+        "fact": "ruiz_calls_early",
+        "is": true
+       }
+      },
+      "does": [
+       {
+        "set": "third_clamp",
+        "to": "ruiz_held"
+       },
+       {
+        "set": "ruiz_hand_burned",
+        "to": true
+       }
+      ],
+      "next": "if_i",
+      "note": "Told Wen to let go of the clamp."
      },
      {
       "text": "“Move over. I'll take it.”",
-      "next": "no_time"
+      "means": "Put your own hand there",
+      "next": "on_three"
      }
     ]
    },
    "if_i": {
     "who": "crew_young_engineer",
-    "line": "Then it trips. No. No, I've got it. I've got it.",
-    "intent": "They have decided before the player had finished.",
-    "performance": [
-     {
-      "voice": "strained"
-     }
-    ],
-    "next": "done"
-   },
-   "no_time": {
-    "who": "crew_young_engineer",
-    "line": "There's no time. If I let go, it goes. I've got it.",
-    "intent": "They are right about that.",
+    "line": "Then it trips, and I have to call her, and I haven't even tried anything! I've got it. I've got it!",
+    "intent": "It is the simulator again: first have it fixed, then call.",
     "performance": [
      {
       "voice": "strained"
@@ -168,6 +198,178 @@
     "performance": [
      {
       "stand": true
+     }
+    ]
+   },
+   "letting_go": {
+    "who": "crew_young_engineer",
+    "line": "Okay. Like in the simulator. Okay. Letting go. Chief! I'm letting go!",
+    "intent": "They do what the player showed them, and it goes against everything in them.",
+    "performance": [
+     {
+      "voice": "hurried"
+     },
+     {
+      "on": "I'm letting",
+      "mark": "i_m_letting",
+      "stand": true
+     }
+    ],
+    "next": "all_out"
+   },
+   "on_three": {
+    "who": "crew_young_engineer",
+    "line": "On three. One, two... Have you got it? Have you got it?",
+    "intent": "They take their hand away only when the player's is there.",
+    "performance": [
+     {
+      "voice": "hurried"
+     }
+    ],
+    "answers": [
+     {
+      "text": "(Hold it down.)",
+      "means": "Whatever happens, as he said",
+      "does": [
+       {
+        "set": "third_clamp",
+        "to": "player_held"
+       }
+      ],
+      "next": "nearly",
+      "note": "Held the third clamp down."
+     },
+     {
+      "text": "(Let it go.)",
+      "means": "The coil will trip",
+      "does": [
+       {
+        "set": "third_clamp",
+        "to": "player_let_go"
+       },
+       {
+        "set": "first_night_drive",
+        "to": "hours"
+       }
+      ],
+      "next": "all_out",
+      "note": "Let go of the third clamp."
+     }
+    ]
+   },
+   "nearly": {
+    "who": "crew_young_engineer",
+    "line": "Nearly. Nearly. It's coming down. It's down. You can let go now. First Officer? You can let go.",
+    "intent": "They watch the hand, and not the coil.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "on": "First Officer",
+      "mark": "first_officer",
+      "voice": "quiet"
+     }
+    ],
+    "next": "open_slowly"
+   },
+   "open_slowly": {
+    "who": "crew_chief_engineer",
+    "line": "Don't pull. Open it slowly. Slowly. Who told you to put your hand there?",
+    "intent": "She has come down the stairs three at a time.",
+    "performance": [
+     {
+      "when": "before",
+      "walk_to": "Interact_04"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Nobody.”",
+      "next": "and_wen"
+     },
+     {
+      "text": "“Wen had it first.”",
+      "next": "and_wen"
+     }
+    ]
+   },
+   "and_wen": {
+    "who": "crew_young_engineer",
+    "line": "I'd have held it. I would have held it.",
+    "intent": "They don't know whether they are sorry or glad.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "crew_chief_engineer"
+     }
+    ],
+    "next": "water"
+   },
+   "water": {
+    "who": "crew_chief_engineer",
+    "line": "I know you would. Get the water. And you, write it down now, before the doctor has you. With the other hand.",
+    "intent": "She gives each of them something to do.",
+    "performance": [
+     {
+      "look": "crew_young_engineer"
+     },
+     {
+      "on": "And you",
+      "mark": "and_you",
+      "look": "player"
+     }
+    ]
+   },
+   "all_out": {
+    "who": "crew_young_engineer",
+    "line": "It's out. It's all out. Two weeks in dock, and it's out.",
+    "intent": "The coil is dark, and it is very quiet.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "Interact_04"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "next": "show_me"
+   },
+   "show_me": {
+    "who": "crew_chief_engineer",
+    "line": "Your hands. Both. Show me both. Good. Hold this light.",
+    "intent": "She looks at the hands first, and at the coil afterward.",
+    "performance": [
+     {
+      "when": "before",
+      "walk_to": "Interact_04"
+     },
+     {
+      "look": "crew_young_engineer"
+     }
+    ],
+    "next": "who_tells"
+   },
+   "who_tells": {
+    "who": "crew_chief_engineer",
+    "line": "It has to be run in from the beginning. Higher, Wen. Does Davit know yet? Who's going to tell him?",
+    "intent": "She is already lying on her back under the rail.",
+    "performance": [
+     {
+      "look": "Interact_04"
+     },
+     {
+      "on": "Who's",
+      "mark": "who_s",
+      "look": "player"
      }
     ]
    }

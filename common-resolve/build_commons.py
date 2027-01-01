@@ -401,11 +401,13 @@ for s, who in ((1, "Port"), (-1, "Starboard")):
             for cu, cv in ((e0, c0), (e1, c0), (e1, c1), (e0, c1)):              # the corner that lies between the last point on one edge and the first on the next
                 i = min((i for i in range(len(cell)) if (abs(cell[i][0] - cu) < 1e-6) != (abs(cell[(i + 1) % len(cell)][0] - cu) < 1e-6) or (abs(cell[i][1] - cv) < 1e-6) != (abs(cell[(i + 1) % len(cell)][1] - cv) < 1e-6)),
                         key=lambda i: max(math.hypot(cell[q][0] - cu, cell[q][1] - cv) for q in (i, (i + 1) % len(cell))))
-                f = b.faces.new([b.verts.new(at(*q, 0)) for q in (cell[i], (cu, cv), cell[(i + 1) % len(cell)])])
-                f.material_index = kit.PALE
-                f.normal_update()
-                if f.normal.dot(Vector((-s, 0, 0))) < 0:
-                    f.normal_flip()
+                for l, m, way in ((0, kit.PALE, -s), (-.04, kit.SHADE, s)):
+                    f = b.faces.new([b.verts.new(at(*q, l)) for q in (cell[i], (cu, cv), cell[(i + 1) % len(cell)])])
+                    f.material_index = m
+                    f.normal_update()
+                    if f.normal.dot(Vector((way, 0, 0))) < 0:
+                        f.normal_flip()
+            loft(b, [[at(u, v, -.04) for u, v in flat(.055)], [at(u, v, -.04) for u, v in cell]], kit.SHADE, cap=False)           # the back of the wall round the glass
             for g, l in ((.050, 0), (.046, .010), (.036, .014), (.010, .014), (.002, .008), (0, -.01)):
                 rows.append([at(u, v, l) for u, v in flat(g)])
             rows += [[at(u, v, l, SKIN) for u, v in flat(0)] for l in (.30, .06, .0)] + [[at(u, v, 0, SKIN) for u, v in flat(.14)]]
@@ -413,6 +415,8 @@ for s, who in ((1, "Port"), (-1, "Starboard")):
             for l in (.27, .04):
                 loft(b, [[at(u, v, l + q, SKIN) for u, v in flat(g)] for g, q in ((.002, .022), (-.026, .022), (-.030, .018), (-.030, -.018), (-.026, -.022), (.002, -.022))], kit.DARK, cap=False)
                 b.faces.new([b.verts.new(at(u, v, l, SKIN)) for u, v in flat(-.024)]).material_index = kit.GLASS
+    finish(b, f"Window_{who}_Frames", recalc=False)
+    b = bmesh.new()
     N = 40
     arc = lambda z, l=0.0: [hull(s, -15 + 30 * i / N, z, l) for i in range(N + 1)]     # noqa: E731
     clamp = lambda pts: [Vector((p.x, max(-B + .01, min(B - .01, p.y)), p.z)) for p in pts]     # noqa: E731
@@ -1463,7 +1467,7 @@ for k, (x, y, d) in enumerate(((15.5, 5.3, Y), (11.2, 5.3, Y), (19.2, 5.3, Y), (
     empty(f"Stand_{k:02d}", (x, y, .307 if x < -25 and -3 < y < 5 else 0), d)
 empty("Ship_Origin", -SHIP_AT, (0, -1, 0))
 kit.tidy(root)
-solid_room.close(root, also=[(x, y, z) for x in (-29, -24, -19, -14, -9, 0, 9, 13, 20, 27, 29) for y in (-6.9, -4.2, 0, 3.9, 6.4) for z in (1.0, 1.8)])
+solid_room.close(root, also=[(x, y, z) for x in (-29, -24, -19, -14, -9, 0, 9, 13, 20, 27, 29) for y in (-6.9, -4.2, 0, 3.9, 6.4) for z in (1.0, 1.8)], skip=("Window_Port_Frames", "Window_Starboard_Frames"))
 kit.seats()
 kit.ceiling(lamps, "Room_Walls", "Ceiling", S, 2.3)
 kit.strips(lamps, "Room_Walls", "Ceiling", "Cabin light", 150, 11, shell=S, color=(1, .95, .88), alert="dim")

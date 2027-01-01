@@ -353,8 +353,8 @@ def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="e
                 c = c * (1 - iris) * torch.tensor([.90, .86, .82], device=D)[None, :, None, None] + iris * (g * torch.tensor([1.45, .92, .55], device=D)[None, :, None, None] if eyes.startswith("brown") else (c * .62 + g * .38) * .74)
         col[:, :, py:py + h, px:px + w], height[:, :, py:py + h, px:px + w] = c, hgt
         rough[:, :, py:py + h, px:px + w], occ[:, :, py:py + h, px:px + w] = ro, oc
-    save(col, os.path.join(out, "color.jpg"), most=1.45)
-    save(normal_of(height, .50) * .5 + .5, os.path.join(out, "normal.jpg"), quality=76, most=1.6)
+    save(col, os.path.join(out, "color.jpg"), most=1.25)
+    save(normal_of(height, .50) * .5 + .5, os.path.join(out, "normal.jpg"), quality=76, most=1.35)
     rough = torch.where(rough > .3, rough + .06, rough)          # skin is not wet
     save(F.interpolate(torch.cat([occ, rough.clamp(.05, 1), torch.zeros_like(rough)], 1), (2048, 2048), mode="area"), os.path.join(out, "orm.jpg"))
     # ---- short curly hair as eight layers: each one holds the curls that reach that high

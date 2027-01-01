@@ -1,0 +1,19 @@
+{
+ "id": "human_nare",
+ "kind": "person",
+ "culture": "human",
+ "name": "Nare Sarkis",
+ "state": "ready",
+ "short": "Davit's daughter, eight years old.",
+ "long": "She isn't afraid. She is awake.",
+ "model": "common-resolve/civilians/human_nare_child.glb",
+ "picture": "common-resolve/renders/12_cast_nare.png",
+ "values": {
+  "species": "human",
+  "role": "Goes to school",
+  "place": "human_ship",
+  "age": "child",
+  "fights": false,
+  "carries": []
+ }
+}

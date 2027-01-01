@@ -1,0 +1,217 @@
+{
+ "id": "quill_door",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Through the door",
+ "short": "A voice behind a door.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "An airlock for one person at a time. She speaks through the inner door."
+ ],
+ "values": {
+  "place": "human_planet_6_moon_1_site",
+  "room": "Room_Shelter_Lock",
+  "with": [
+   "observer_aalto",
+   "crew_scientist",
+   "crew_captain"
+  ],
+  "by_voice": [
+   "observer_aalto"
+  ],
+  "again": false,
+  "first": "who_",
+  "begins": [
+   {
+    "when": {
+     "fact": "quill_with",
+     "is": "joon"
+    },
+    "next": "steps"
+   },
+   {
+    "when": {
+     "fact": "quill_with",
+     "is": "captain"
+    },
+    "next": "adeyemi"
+   }
+  ],
+  "nodes": {
+   "who_": {
+    "who": "observer_aalto",
+    "line": "Who's there? No. Don't tell me who. Say something that I wouldn't think of.",
+    "intent": "She has been visited by voices for months, and they always knew what she wanted to hear.",
+    "performance": [
+     {
+      "voice": "quiet"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I don't know what to say.”",
+      "next": "they_know"
+     },
+     {
+      "text": "“My boots are full of ice.”",
+      "next": "badly"
+     },
+     {
+      "text": "(Say nothing.)",
+      "next": "nobody_does"
+     }
+    ]
+   },
+   "they_know": {
+    "who": "observer_aalto",
+    "line": "No. They always know what to say. Wait. It sticks.",
+    "intent": "It is the best proof that she could get.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "Wait",
+      "mark": "wait",
+      "voice": "hurried"
+     }
+    ],
+    "next": "open_"
+   },
+   "badly": {
+    "who": "observer_aalto",
+    "line": "I'd have thought of that. But they'd have said it better. Wait. It sticks.",
+    "intent": "She is already pulling at the bolt.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "Wait",
+      "mark": "wait",
+      "voice": "hurried"
+     }
+    ],
+    "next": "open_"
+   },
+   "nobody_does": {
+    "who": "observer_aalto",
+    "line": "They've never done that. They can't wait, you see. Wait. It sticks.",
+    "intent": "She has stood with her ear at the door for a full minute.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "on": "It sticks",
+      "mark": "it_sticks",
+      "voice": "hurried"
+     }
+    ],
+    "next": "open_"
+   },
+   "steps": {
+    "who": "crew_scientist",
+    "line": "Seven hundred and twelve. From the shuttle. Ines? It's seven hundred and twelve steps.",
+    "intent": "He doesn't know what else one says.",
+    "performance": [
+     {
+      "voice": "hurried"
+     }
+    ],
+    "next": "its_joon"
+   },
+   "its_joon": {
+    "who": "observer_aalto",
+    "line": "Joon? That's Joon. You counted the steps. Oh, wait. Wait, it sticks.",
+    "intent": "Nobody could have made that up.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "Oh",
+      "mark": "oh",
+      "voice": "hurried"
+     }
+    ],
+    "next": "open_"
+   },
+   "adeyemi": {
+    "who": "crew_captain",
+    "line": "Ines, it's Adeyemi. I signed the order. I've come to see what I signed.",
+    "intent": "He takes off his glove before he knocks.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "next": "the_cup"
+   },
+   "the_cup": {
+    "who": "observer_aalto",
+    "line": "They'd know that, too. What was on your desk?",
+    "intent": "She wants it to be true, and doesn't trust that.",
+    "performance": [
+     {
+      "voice": "quiet"
+     }
+    ],
+    "next": "no_handle"
+   },
+   "no_handle": {
+    "who": "crew_captain",
+    "line": "A cup without a handle. You asked me why I kept it, and I talked about something else.",
+    "intent": "He remembers it exactly.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "next": "you_did"
+   },
+   "you_did": {
+    "who": "observer_aalto",
+    "line": "You did. You talked about the weather, on a ship. Wait. It sticks.",
+    "intent": "She laughs, and hasn't for a long time.",
+    "performance": [
+     {
+      "voice": "warm"
+     },
+     {
+      "on": "Wait",
+      "mark": "wait",
+      "voice": "hurried"
+     }
+    ],
+    "next": "open_"
+   },
+   "open_": {
+    "who": "observer_aalto",
+    "line": "You have to lift it. Lift, and then push. No, you push. I'm pulling.",
+    "intent": "Both of them lean on the same door.",
+    "performance": [
+     {
+      "voice": "strained"
+     },
+     {
+      "on": "No, you",
+      "mark": "no_you",
+      "voice": "hurried"
+     }
+    ],
+    "does": [
+     {
+      "start": "quill_ines"
+     }
+    ]
+   }
+  }
+ }
+}

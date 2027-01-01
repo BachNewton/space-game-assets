@@ -1,0 +1,19 @@
+{
+ "id": "human_koskinen",
+ "kind": "person",
+ "culture": "human",
+ "name": "Ilse Koskinen, night engineer",
+ "state": "ready",
+ "short": "The night engineer, in a cardigan over uniform trousers.",
+ "long": "Her glasses hang on a cord, because she takes them off to listen.",
+ "model": "common-resolve/crew/officer_koskinen.glb",
+ "picture": "common-resolve/renders/12_cast_koskinen.png",
+ "values": {
+  "species": "human",
+  "role": "Night engineer",
+  "place": "human_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": []
+ }
+}

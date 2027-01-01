@@ -1,0 +1,464 @@
+{
+ "id": "quill_decide",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The spoon",
+ "short": "Ines Aalto, after noon.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "No answer here is the kind one. Taken home she loses the one whom she waited for; left here she goes on alone with two million. Joon pays with a year, and if it is reported, the voice may fall silent."
+ ],
+ "tells": [
+  {
+   "lore": "human_planet_6_moon_1:history.20",
+   "at": "marit",
+   "how": "Ines recognizes the hand of the observer who went over, on the wall where the player slept."
+  }
+ ],
+ "values": {
+  "place": "human_planet_6_moon_1_site",
+  "room": "Room_Shelter",
+  "with": [
+   "observer_aalto",
+   "crew_scientist",
+   "crew_captain"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "observer_aalto"
+    },
+    {
+     "fact": "quill_noon_heard",
+     "is": true
+    },
+    {
+     "talked": "quill_noon"
+    },
+    {
+     "fact": "quill_outcome",
+     "is": "open"
+    }
+   ]
+  },
+  "again": true,
+  "first": "boots",
+  "nodes": {
+   "boots": {
+    "who": "observer_aalto",
+    "line": "You've got your boots on. So you're going to say it now.",
+    "intent": "She holds her cup in both hands.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "away"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Do you want to come home?”",
+      "needs": {
+       "not": {
+        "fact": "quill_list_told",
+        "is": true
+       }
+      },
+      "next": "ask_me"
+     },
+     {
+      "text": "“Do you want to come home?”",
+      "needs": {
+       "fact": "quill_list_told",
+       "is": true
+      },
+      "next": "one_more"
+     },
+     {
+      "text": "“You're coming home. That's an order.”",
+      "means": "Take her along, whatever she wants",
+      "does": [
+       {
+        "set": "quill_outcome",
+        "to": "home_ordered"
+       }
+      ],
+      "next": "is_it_an_order",
+      "note": "Ordered Ines home."
+     },
+     {
+      "text": "“Stay. I'll tell them that you're well.”",
+      "means": "Leave her here, and answer for it",
+      "does": [
+       {
+        "set": "quill_outcome",
+        "to": "stays"
+       }
+      ],
+      "next": "if_on_time",
+      "note": "Left Ines at {human_planet_6_moon_1}, and said that she's well."
+     },
+     {
+      "text": "“This has to go to the service. All of it.”",
+      "means": "Others will come, and listen with instruments",
+      "does": [
+       {
+        "set": "quill_outcome",
+        "to": "reported"
+       }
+      ],
+      "next": "small_ones",
+      "note": "Reported what we heard at {human_planet_6_moon_1}."
+     },
+     {
+      "text": "“There's something written behind your bunk.”",
+      "needs": {
+       "all": [
+        {
+         "fact": "quill_list_seen",
+         "is": true
+        },
+        {
+         "not": {
+          "fact": "quill_list_told",
+          "is": true
+         }
+        }
+       ]
+      },
+      "does": [
+       {
+        "set": "quill_list_told",
+        "to": true
+       }
+      ],
+      "next": "marit"
+     },
+     {
+      "text": "(Look at Joon.)",
+      "needs": {
+       "fact": "quill_with",
+       "is": "joon"
+      },
+      "next": "i_can_count"
+     },
+     {
+      "text": "(Look at the captain.)",
+      "needs": {
+       "fact": "quill_with",
+       "is": "captain"
+      },
+      "next": "my_signature"
+     },
+     {
+      "text": "“Finish your soup.”"
+     }
+    ]
+   },
+   "ask_me": {
+    "who": "observer_aalto",
+    "line": "No. I want to know who it is. Is that bad? You'd tell me if it was bad.",
+    "intent": "She has nobody else to ask.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "Is that",
+      "mark": "is_that",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I don't know.”",
+      "next": "nobody_does_"
+     },
+     {
+      "text": "“You said we, earlier.”",
+      "next": "i_did_say"
+     }
+    ]
+   },
+   "marit": {
+    "who": "observer_aalto",
+    "line": "Blue coat, plums. That's Marit's writing. Marit Soler, she was the third one here. She asked to go over to them. That's what she wanted to pack.",
+    "intent": "She is on her knees on the bunk, with her nose to the wall.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "voice": "hurried"
+     }
+    ],
+    "next": "or_they"
+   },
+   "or_they": {
+    "who": "observer_aalto",
+    "line": "Then it's her. Or... no. What Marit knew, they all know. Anybody in there could say plums. I've never thought of that. How did I never think of that?",
+    "intent": "It was hers for four months, and now it is two things at once.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     },
+     {
+      "on": "How did",
+      "mark": "how_did",
+      "look": "player"
+     }
+    ],
+    "answers_of": "boots"
+   },
+   "one_more": {
+    "who": "observer_aalto",
+    "line": "Yes. Not today. I can't simply not be here at noon. If there's one, somebody has to tell her.",
+    "intent": "She has decided it while she was speaking.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Then we'll wait for one more noon.”",
+      "means": "Another night here",
+      "does": [
+       {
+        "pass_until": "day"
+       },
+       {
+        "pass_hours": 4,
+        "with": "observer_aalto"
+       },
+       {
+        "start": "quill_last_noon"
+       }
+      ],
+      "next": "thank_you_"
+     },
+     {
+      "text": "“We have to go today.”",
+      "means": "Take her along now",
+      "does": [
+       {
+        "set": "quill_outcome",
+        "to": "home_ordered"
+       }
+      ],
+      "next": "is_it_an_order",
+      "note": "Took Ines home without another noon."
+     },
+     {
+      "text": "“Let me think about it.”"
+     }
+    ]
+   },
+   "thank_you_": {
+    "who": "observer_aalto",
+    "line": "Good. Good. What does one say? You don't know, either.",
+    "intent": "She is already looking for paper.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "is_it_an_order": {
+    "who": "observer_aalto",
+    "line": "An order? All right. Then I don't have to decide it, do I? The machine can send the tone. Who tells it where the spoon is?",
+    "intent": "She begins to pack, and takes the wrong things.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     },
+     {
+      "on": "The machine",
+      "mark": "the_machine",
+      "look": "down"
+     }
+    ]
+   },
+   "if_on_time": {
+    "who": "observer_aalto",
+    "line": "Say that I'm eating. And if the tone is ever on time, come quickly. Will you remember that? On time is the bad one.",
+    "intent": "It is the only thing that she is afraid of.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "small_ones": {
+    "who": "observer_aalto",
+    "line": "Then they'll send twelve people with instruments, and I'd fight them for the key. So I'd better come with you. Tell them to ask small things. Will you write that in?",
+    "intent": "She gives it up before somebody takes it from her.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     },
+     {
+      "on": "Tell them",
+      "mark": "tell_them",
+      "look": "player"
+     }
+    ]
+   },
+   "i_can_count": {
+    "who": "crew_scientist",
+    "line": "I could stay. I can count. I don't have to sleep near it. It's one year, three hundred and sixty-five noons, and Ines could go home and sleep in a bed.",
+    "intent": "He has thought of it since the door, and is afraid of it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“One year, Joon.”",
+      "means": "Leave him here in her place",
+      "does": [
+       {
+        "set": "quill_outcome",
+        "to": "joon_stays"
+       }
+      ],
+      "next": "and_my_weight",
+      "note": "Left Joon at {human_planet_6_moon_1} in Ines's place."
+     },
+     {
+      "text": "“No. You're coming back with me.”",
+      "means": "Say no for him",
+      "does": [
+       {
+        "trust": "crew_scientist",
+        "by": -5
+       }
+      ],
+      "next": "yes_all_right"
+     }
+    ]
+   },
+   "and_my_weight": {
+    "who": "crew_scientist",
+    "line": "One. Yes. Could somebody look at my weight, in the lab? Not touch it. Only look. And tell the... no. Nobody. Go, or I'll count you to the shuttle.",
+    "intent": "He is shaking, and it is his own decision.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "observer_aalto"
+     },
+     {
+      "on": "Go",
+      "mark": "go",
+      "look": "player"
+     }
+    ]
+   },
+   "yes_all_right": {
+    "who": "crew_scientist",
+    "line": "Yes. All right. I'd have been good at it.",
+    "intent": "He is relieved, and a little insulted.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "answers_of": "boots"
+   },
+   "my_signature": {
+    "who": "crew_captain",
+    "line": "It was my signature, Ines. I'd like very much to take you home. You should also know that I would sign it again.",
+    "intent": "He doesn't spare either of them the second half.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "observer_aalto"
+     },
+     {
+      "on": "You should",
+      "mark": "you_should",
+      "look": "player"
+     }
+    ],
+    "next": "right_person"
+   },
+   "right_person": {
+    "who": "observer_aalto",
+    "line": "You said that I was the right person for it. Well, I was! That's what's the matter.",
+    "intent": "It isn't a reproach. She has found the mistake.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "crew_captain"
+     }
+    ],
+    "answers_of": "boots"
+   },
+   "nobody_does_": {
+    "who": "observer_aalto",
+    "line": "No. Nobody does. They always know, over there, and I think that's why I like you.",
+    "intent": "She means it as a large compliment.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "I like",
+      "mark": "i_like",
+      "look": "player"
+     }
+    ],
+    "answers_of": "boots"
+   },
+   "i_did_say": {
+    "who": "observer_aalto",
+    "line": "I did. I heard it. I've said it eleven times this month, I write it down. Last month it was four.",
+    "intent": "She has watched herself as carefully as the others.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "answers_of": "boots"
+   }
+  }
+ }
+}

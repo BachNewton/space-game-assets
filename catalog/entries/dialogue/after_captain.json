@@ -40,6 +40,13 @@
      ]
     },
     "next": "hurt"
+   },
+   {
+    "when": {
+     "fact": "third_clamp",
+     "is": "player_held"
+    },
+    "next": "your_hand"
    }
   ],
   "nodes": {
@@ -83,11 +90,16 @@
    },
    "onions": {
     "who": "crew_captain",
-    "line": "Two crates. I had them brought aboard before you were.",
-    "intent": "He had thought of it before anybody asked.",
+    "line": "Two crates, in the port hangar. I have been told that he counts them. I haven't told him that we've had soup.",
+    "intent": "He confesses to a soup.",
     "performance": [
      {
-      "face": "amused"
+      "look": "away"
+     },
+     {
+      "on": "I haven't",
+      "mark": "i_haven_t",
+      "look": "player"
      }
     ]
    },
@@ -98,6 +110,22 @@
     "performance": [
      {
       "look": "away"
+     }
+    ]
+   },
+   "your_hand": {
+    "who": "crew_captain",
+    "line": "I hear that you held it yourself. I'd have done the same, and then this ship would have been without a captain for a night. You do see what I'm asking you, First Officer.",
+    "intent": "He is courteous to the end, and the end is the point.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "You do",
+      "mark": "you_do",
+      "look": "player"
      }
     ]
    }

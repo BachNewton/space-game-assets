@@ -1,0 +1,145 @@
+{
+ "id": "quill_two_tones",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Two tones",
+ "short": "Joon Park has counted something new.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Ines said that on time is the bad one. It was on time, and late. Nobody knows what it means, and nobody is lying."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Science_Lab",
+  "with": [
+   "crew_scientist"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_scientist"
+    },
+    {
+     "did": "visited",
+     "to": "human_planet_6_moon_1",
+     "at_least": 1,
+     "days_since": 3
+    },
+    {
+     "fact": "quill_outcome",
+     "is": "stays"
+    }
+   ]
+  },
+  "because": "The player was at {human_planet_6_moon_1} some days ago, and decided who listens there from now on. Those who have to live with it speak of it.",
+  "again": false,
+  "first": "two_",
+  "begins": [
+   {
+    "when": {
+     "not": {
+      "fact": "late_tone",
+      "is": true
+     }
+    },
+    "next": "you_were"
+   }
+  ],
+  "nodes": {
+   "you_were": {
+    "who": "crew_scientist",
+    "line": "You were at {human_planet_6_moon_1}. She's three doors from me. Ines. I listen to her tone. She doesn't know that. Nobody knows that. Now you do.",
+    "intent": "He hadn't planned to say any of it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "two_"
+   },
+   "two_": {
+    "who": "crew_scientist",
+    "line": "It was on time yesterday! To the hundredth. I already had my coat on. And then it came again, eleven seconds later. Two tones. Who presses it twice?",
+    "intent": "He has been waiting for somebody to come in.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "voice": "hurried"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“She's testing you.”",
+      "next": "she_doesnt"
+     },
+     {
+      "text": "“Somebody is with her.”",
+      "next": "who_"
+     },
+     {
+      "text": "“Then we're going back.”",
+      "means": "She said to come if it's on time",
+      "next": "one_more_noon"
+     }
+    ]
+   },
+   "she_doesnt": {
+    "who": "crew_scientist",
+    "line": "She doesn't know that I listen! Does she? You were there. Did you tell her?",
+    "intent": "It had never occurred to him.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "who_": {
+    "who": "crew_scientist",
+    "line": "Who? It's one person. It's four meters by three. She had forty soups, for one. Nobody's with her. Nobody's with her, are they?",
+    "intent": "He has sat down again and looks at the clock.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "She had",
+      "mark": "she_had",
+      "look": "away"
+     },
+     {
+      "on": "are they",
+      "mark": "are_they",
+      "look": "player"
+     }
+    ]
+   },
+   "one_more_noon": {
+    "who": "crew_scientist",
+    "line": "Yes. I've packed. It's nine hours from here, so we'd arrive after the next noon in any case. So we listen to that one first. I'll sleep in the coat.",
+    "intent": "He has worked it out already, and it is the longest day of his life.",
+    "performance": [
+     {
+      "when": "before",
+      "stand": true
+     },
+     {
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

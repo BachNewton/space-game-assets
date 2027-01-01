@@ -45,7 +45,7 @@ class Cloth:
         s, c = np.load(os.path.join(folder, piece + "_shape.npz")), np.load(os.path.join(folder, piece + "_cut.npz"), allow_pickle=True)
         self.V, self.F, self.uv, self.W, self.kind = (s[k] for k in ("V", "F", "uv", "W", "kind"))
         self.names, self.moves, self.n = [str(x) for x in s["names"]], s["moves"], int(s["plain"])
-        self.cut, self.plain = c, len(c["F"])
+        self.cut, self.plain, self.folder = c, len(c["F"]), folder
         self.idle = s["M_idle"]
         self.N = self.normals()
         self.tree = cKDTree(self.V[:self.n])
@@ -88,6 +88,52 @@ class Cloth:
         n = unit((self.N[i] * w).sum(1))
         q = (self.V[i] * w).sum(1)
         return P - n * ((P - q) * n).sum(1, keepdims=True), n
+
+
+def wristlet(c, t, past=.052, back=-.004):
+    """A knitted cuff that leads from the end of a wide sleeve in to the skin, and lies close round the wrist. Returns (points, faces, UVs in meters) and its bones and folds."""
+    b = np.load(os.path.join(c.folder, "fit.npz"), allow_pickle=True)
+    names = [str(x) for x in b["bones"]]
+    J = {n: p for n, p in zip(names, b["joints"])}
+    w, ax = J["hand_" + t], unit(J["hand_" + t] - J["forearm_" + t])
+    mine = b["body_weights"][:, [names.index("hand_" + t), names.index("forearm_" + t)]].sum(1) > .6
+    B, BW = b["body"][mine], b["body_weights"][mine]
+    g = c.cut["id_sleeve_" + t]
+    a1 = unit(np.cross(ax, [0, 1., .2]))
+    a2 = np.cross(ax, a1)
+    th = np.linspace(0, 2 * np.pi, 72, endpoint=False)
+    flat = np.stack([np.cos(th), np.sin(th)], 1)
+
+    def radius(P, at, wide):
+        q = P - w
+        q = q[np.abs(q @ ax - at) < wide]
+        m = np.stack([q @ a1, q @ a2], 1)
+        far = np.linalg.norm(m, axis=1)
+        r = np.array([(far * ((m @ f) > .955 * far)).max(initial=0) for f in flat])
+        r = np.interp(np.arange(72), np.flatnonzero(r > 0), r[r > 0], period=72)
+        for _ in range(3):
+            r = (np.roll(r, 1) + 2 * r + np.roll(r, -1)) / 4
+        return r
+    u = np.linspace(0, 1, 22)
+    S = c.V[g[-30:]].reshape(-1, 3)
+    L = []
+    for x in u:
+        at = -back + (back + past) * x
+        wide = radius(S, min(at, ((S - w) @ ax).max() - .004), .009) - .0030
+        tight = radius(B, at, .008) + .0062
+        k = float(smooth(.0, .50, x))
+        r = np.maximum(wide * (1 - k) + np.minimum(tight, wide) * k, tight * .97) + .0012 * np.sin(np.pi * 9 * x) * k
+        L.append(w + ax * at + (flat[:, :1] * a1 + flat[:, 1:] * a2) * r[:, None])
+    last, mid = L[-1], w + ax * past
+    way = unit(last - mid)
+    L += [last + ax * .0012 - way * .0012, last - way * .0034 + ax * .0004, last - way * .0046 - ax * .006]          # its edge is turned in
+    V = np.stack(L).reshape(-1, 3)
+    s = np.repeat(np.r_[u, 1, 1, 1], 72)[:, None]
+    near = cKDTree(B).query(V, 6)[1]
+    WW, moves = c.like(V, soft=.008)
+    k = smooth(.05, .55, s)
+    F, uv = outward(V, grid_faces(len(L), 72, True), grid_uv(np.arange(len(L)) * (.02 + back + past) / 21, np.linspace(0, .19, 73)), V - np.repeat(np.stack([q.mean(0) for q in L]), 72, 0))
+    return V, F, uv[..., ::-1], WW * (1 - k) + BW[near].mean(1) * k, {n: m * (1 - k) for n, m in moves.items()}
 
 
 def grid_faces(n, m, close=False):
@@ -337,6 +383,9 @@ def watch_coat(c, w):
     V, F, uv = band(c, P, mid_, wide, prof, lift + over, .12)
     inner = np.repeat(np.arange(len(P)) < n_, len(prof))
     laid("Lining", V, F, uv, soft=.010, keep=lambda V: ~inner | seen(V))
+    for t in "LR":
+        V_, F_, uv_, W_, moves_ = wristlet(c, t)
+        laid("Rib", V_, F_, uv_ / .12, hung=(W_, moves_))
     # horn toggles on the closing edge, each with its loop of cord
     horn, cord = [], []
     for k in (0, 1, 2):
@@ -364,7 +413,305 @@ def watch_coat(c, w):
     return out
 
 
-MAKE = dict(watch_coat=watch_coat)
+class Bench:
+    """A garment on the table: its faces by piece, row and column, and a list of what the finished dress is made of."""
+
+    def __init__(self, c, lift):
+        from tailor import FRONT, UP, LOW, SLEEVE
+        d = c.cut
+        self.c, self.lift, self.out, self.K = c, lift, [], 1.44
+        closed = lambda g: np.c_[g, g[:, :1]]
+        self.low, self.back = closed(d["id_low"]), d["id_back"]
+        self.front = np.concatenate([self.low[::-1][:-1, :FRONT + 1], d["id_front"]])
+        self.sleeve = {t: closed(d["id_sleeve_" + t]) for t in "LR"}
+        self.top = len(self.front) - 1
+        self.belt = float(np.argmin(np.abs(c.V[self.front][:, FRONT // 2, 2] - float(d["waist"]) - .03)))
+        self.piece, self.r, self.q = np.full(len(c.F), "", object), np.full(len(c.F), -1.), np.full(len(c.F), -1.)
+        key = {tuple(k): i for i, k in enumerate(np.sort(c.F[:c.plain], 1).tolist())}
+        grids = {"front": (d["id_front"], LOW), "back": (self.back, LOW), "low": (self.low[::-1], 0), "sleeve_L": (self.sleeve["L"], 0), "sleeve_R": (self.sleeve["R"], 0)}
+        self.at = {}                                                          # row and column of every point, for quilting
+        for name, (g, r0) in grids.items():
+            quad = np.sort(np.stack([g[:-1, :-1], g[:-1, 1:], g[1:, 1:], g[1:, :-1]], -1), -1)
+            for i in range(quad.shape[0]):
+                for j in range(quad.shape[1]):
+                    f = key.get(tuple(quad[i, j].tolist()))
+                    if f is not None:
+                        self.piece[f], self.r[f], self.q[f] = name, i + r0 + .5, j + .5
+            ij = np.stack(np.meshgrid(np.arange(g.shape[0]) + r0, np.arange(g.shape[1]), indexing="ij"), -1)
+            self.at[name] = (g, ij[..., 0], ij[..., 1])
+        # columns of the front: 0 at his right armhole, 64 at his left; the back counts the same way
+        on = self.piece == "low"
+        self.side = np.where(on & (self.q > 84) & (self.q < 148), "back", np.where(on & (self.q < 64), "front", np.where(on, "under", self.piece)))
+        self.col = np.where(on & (self.side == "back"), 148 - self.q, self.q)
+        first, last = c.F.min(1), c.F.max(1)
+        self.collar0 = len(c.V) - 12 * (2 * (FRONT - 2 * int(d["sc"])) + 5)
+        hem0 = self.collar0 - 4 * d["id_low"].shape[1]
+        self.iscollar, self.iscuff = first >= self.collar0, (last >= c.n) & (last < hem0)
+        self.ishem = (last >= hem0) & (first < self.collar0) & (last >= c.n)
+        self.full = dict(zip(c.names, c.moves))
+
+    def row(self, s):
+        """Row of the front at s: 0 at the neck, 1 at the belt, 2 at the hem."""
+        s = np.asarray(s, float)
+        return np.where(s < 1, self.top - (self.top - self.belt) * s, self.belt * (2 - s))
+
+    def faces(self, name, on, V, N, uv=None, W=None):
+        f = np.flatnonzero(on)
+        if len(f):
+            self.out.append((name, dict(V=V, N=N, F=self.c.F[f], uv=self.c.uv[f] if uv is None else uv[f], W=self.c.W, moves=self.full)))
+
+    def lay(self, name, V, F, uv, soft=.008, keep=None):
+        W, moves = self.c.like(V, soft=soft)
+        NN = np.zeros_like(V)
+        q = np.cross(V[F[:, 2]] - V[F[:, 0]], V[F[:, 3]] - V[F[:, 1]])
+        for a in range(4):
+            np.add.at(NN, F[:, a], q)
+        if keep is not None:
+            k = keep(V)[F].all(1)
+            F, uv = F[k], uv[k]
+        self.out.append((name, dict(V=V, N=unit(NN), F=F, uv=uv, W=W, moves=moves)))
+
+    def line(self, pts, a=0., b=2., n=260):
+        """A path on the front through (s, column), from s = a to b."""
+        s = np.linspace(a, b, n)
+        P, _ = self.c.on(self.front, self.row(s), np.interp(s, *np.array(pts, float).T))
+        P = resampled(evened(P, 12), .006)[0]
+        return self.c.surface(P)[0]
+
+    def hem_band(self, name, P, inner, wide, high=.0030, more=0., ends=(0, 0), ripples=0):
+        """A flat band that goes down to the body at both edges, so that it also covers the edges of cloth that end under it."""
+        deep = self.lift + more + .002
+        prof = [(-.5, -deep), (-.5, high * .5), (-.44, high), *[(x, high + ripples * .0022 * np.sin(x * ripples * 2 * np.pi)) for x in np.linspace(-.36, .36, 3 if not ripples else 6 * ripples)], (.44, high), (.5, high * .5), (.5, -deep)]
+        V, F, uv = band(self.c, P, inner, np.broadcast_to(wide, len(P)).copy(), prof, np.full(len(P), self.lift + more), self.K, ends)
+        self.lay(name, V, F, uv, soft=.010)
+
+
+def cut_coat(c, w):
+    """A garment put together as the row "plan" says:
+    vest     the sleeves are the shirt's                          half      columns of the front and back in another cloth: (name, from, to)
+    yoke     (name, rows below the shoulder) in another cloth     sleeves   {"L": name} a sleeve from another garment
+    quilt    (rows or columns between seams, height, "rows" | "cols" | "slant")
+    open     [(s, left column, right column), ...] a front that crosses over a shirt; close: [(s, column), ...] the edge of a closed one
+    trim     (name, width) of the band along the edge            buttons   dict(name, at=[s...], off=columns, kind="disc" | "toggle" | "bar")
+    sash     dict(name, wide, knot=column or None, tails=rows)   scarf     dict(name, thick, turns, tail=column or None)
+    cuffs    name of the cuffs' cloth                            rings     (name, rows...) bands on the left sleeve
+    bound    (name, first row, last row) lower sleeves wound with cloth  piping  name of the cord along joined cloths"""
+    from tailor import FRONT, UP, LOW, SLEEVE
+    k = w["plan"]
+    vest, quilt = k.get("vest"), k.get("quilt")
+    L = .0045
+    b = Bench(c, L + (.5 * quilt[1] if quilt else 0))
+    sl = np.array([str(p).startswith("sleeve") for p in b.piece])
+    # the cloth itself, puffed up between the seams of its quilting
+    up = np.full(len(c.V), L)
+    if quilt:
+        every, high, way = quilt
+        for name, (g, r, q) in b.at.items():
+            if vest and name.startswith("sleeve"):
+                continue
+            x = {"rows": r, "cols": q if not name.startswith("sleeve") else q * 1.0, "slant": r + .8 * np.abs(q - 32 if name in ("front", "back") else (q % 84) - 32)}[way]
+            up[g] = L + high * np.abs(np.sin(np.pi * x / every)) ** .6
+    near = c.tree.query(c.V[c.n:])[1]
+    up[c.n:] = L
+    N0 = c.N
+    V = c.V + N0 * up[:, None]
+    V[c.n:] = c.V[c.n:] + N0[near] * L
+    N = np.zeros_like(V)
+    d = np.cross(V[c.F[:, 2]] - V[c.F[:, 0]], V[c.F[:, 3]] - V[c.F[:, 1]])
+    for a in range(4):
+        np.add.at(N, c.F[:, a], d)
+    N = unit(N)
+    plain = np.arange(len(c.F)) < c.plain
+    gone = np.zeros(len(c.F), bool)
+    infront = plain & (b.side == "front")
+    if "open" in k:
+        s, l, r = np.array(k["open"], float).T
+        order = np.argsort(b.row(s))
+        Lc, Rc = (np.interp(b.r, b.row(s)[order], x[order]) for x in (l, r))
+        gone = infront & (b.q < Lc - .5) & (b.q > Rc + .5)
+        b.faces("Shirt", infront & (b.q < Lc + 7) & (b.q > Rc - 7) & (b.r > b.belt - 2), c.V, N0)
+    shirt = sl & bool(vest)
+    b.faces("Shirt", shirt, c.V, N0)
+    names = np.full(len(c.F), "Coat", object)
+    for name, lo, hi in k.get("half", []):
+        names[(b.side == "front") & (b.col > lo) & (b.col < hi) | (b.side == "back") & (b.col > lo) & (b.col < hi) | (b.side == "under") & ((b.q < 84) & (hi > 63) | (b.q > 147) & (lo < 1))] = name
+    for name, lo, hi, s0, s1 in k.get("panel", []):
+        names[(b.side == "front") & (b.col > lo) & (b.col < hi) & (b.r < b.row(s0)) & (b.r > b.row(s1))] = name
+    for t, name in k.get("sleeves", {}).items():
+        names[b.piece == "sleeve_" + t] = name
+    if "yoke" in k:
+        name, deep, cap = k["yoke"]
+        names[np.isin(b.side, ("front", "back")) & (b.r > LOW + UP - deep)] = name
+        names[sl & (b.r < cap) & (b.q < 2 * UP)] = name
+    rest = plain & ~gone & ~shirt
+    for name in dict.fromkeys(names[rest]):
+        b.faces(name, rest & (names == name), V, N)
+    b.faces("Coat", b.ishem, V, N)
+    b.faces(k.get("cuffs", "Shirt" if vest else "Coat"), b.iscuff, c.V if vest else V, N0 if vest else N)
+    inner = vest or "open" in k
+    b.faces(k.get("collar", "Shirt" if inner else "Coat"), b.iscollar, c.V, N0)
+    # edges
+    trim, wide = k.get("trim", ("Coat", .022))
+    center = lambda P, s: np.c_[np.full(len(P), -s * .5), P[:, 1:]]
+    if "open" in k:
+        sc = int(c.cut["sc"])
+        arms = []
+        for sgn, x, far in ((1, l, FRONT - sc), (-1, r, sc)):
+            nape = np.linspace(FRONT / 2 + sgn * .5, far, 30)
+            p0, _ = c.on(b.back, UP - 1.6 + 1.5 * smooth(.4, 1, np.linspace(0, 1, 30)), nape)
+            ss = np.linspace(0, 2 if sgn > 0 else 1.04, 240)
+            p1, _ = c.on(b.front, b.row(ss), np.interp(ss, s, x))
+            arms.append(resampled(evened(np.concatenate([p0, p1[1:]]), 24), .006)[0])
+        a, z = arms
+        cross = np.interp(a[:, 2], z[::-1, 2], z[::-1, 0])
+        b.hem_band(trim, c.surface(z[6:])[0], z[6:] + [0, 0, 0] + np.c_[np.ones(len(z) - 6) * .5, np.zeros((len(z) - 6, 2))], wide)
+        both = evened(c.surface(np.concatenate([z[:7][::-1], a[1:]]))[0], 6)
+        b.hem_band(trim, both, both + np.array([-.5, 0, 0]), wide, more=.0036)
+        edge = [(si, li) for si, li in zip(s, l)]
+    elif "close" in k:
+        edge = k["close"]
+        P = b.line(edge)
+        b.hem_band(trim, P, center(P, 1), wide)
+    if vest:                                                                   # bound armholes
+        for t in "LR":
+            g = b.sleeve[t]
+            P, _ = c.on(g, np.full(200, .8), np.linspace(0, g.shape[1] - 1.01, 200))
+            P = resampled(np.concatenate([P, P[:6]]), .005)[0]
+            far = P + np.array([.5 if t == "L" else -.5, 0, 0])
+            b.hem_band(trim, P, far, .024, high=.0035)
+    if "piping" in k:
+        lines = []
+        if "yoke" in k:
+            for g, n_ in ((b.front, FRONT), (b.back, FRONT)):
+                r0 = np.full(150, (LOW + UP if g is b.front else UP) - k["yoke"][1])
+                lines.append(c.on(g, r0, np.linspace(.3, n_ - .3, 150)))
+        for name, lo, hi, *_ in k.get("half", []):
+            for x in (lo, hi):
+                if 1 < x < FRONT - 1:
+                    for s0, s1 in ((0, 2),):
+                        lines.append(c.on(b.front, b.row(np.linspace(s0, s1, 200)), np.full(200, x)))
+                        lw = b.low[::-1]
+                        lines.append(c.on(lw, np.linspace(.2, LOW - .2, 160), np.full(160, 148. - x)))
+                        lines.append(c.on(b.back, np.linspace(0, UP - .5, 50), np.full(50, float(x))))
+        for name, lo, hi, s0, s1 in k.get("panel", []):
+            lines += [c.on(b.front, b.row(np.linspace(s0, s1, 160)), np.full(160, x)) for x in (lo, hi) if 1 < x < FRONT - 1]
+            lines += [c.on(b.front, np.full(120, float(b.row(x))), np.linspace(max(lo, .2), min(hi, FRONT - .2), 120)) for x in (s0, s1) if x < 1.97]
+        for t in k.get("sleeves", {}):
+            g = b.sleeve[t]
+            lines.append(c.on(g, np.full(180, .6), np.linspace(0, g.shape[1] - 1.01, 180)))
+        thread = []
+        for P, n in lines:                                                    # big stitches across the join
+            go = unit(np.gradient(P, axis=0))
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+            rng = np.random.default_rng(4)
+            for x in np.arange(.004, run[-1] - .004, .0095):
+                i = int(np.searchsorted(run, x))
+                i = min(i, len(P) - 1)
+                a = np.cross(n[i], go[i]) * (.0042 + rng.normal(0, .0005)) + go[i] * rng.normal(.0012, .0006)
+                h = b.lift + np.array([-.001, .0012, .0012, -.001])
+                thread.append(tube(P[i] + a * np.array([-1, -.7, .7, 1])[:, None] + n[i] * h[:, None], .0008, k=4))
+        b.lay(k["piping"], *merged(thread), soft=.003)
+    if "buttons" in k:
+        q = k["buttons"]
+        out = []
+        for s_ in q["at"]:
+            col = np.interp(s_, *np.array(edge, float).T) + q.get("off", 0)
+            P, n = c.on(b.front, np.array([b.row(s_)] * 2, float), np.array([col - 1.2, col + 1.2]))
+            m, nn, go = P.mean(0), unit(n.mean(0)), unit(P[1] - P[0])
+            base = b.lift + (.0035 if not q.get("off") else 0)
+            if q["kind"] == "disc":
+                out.append(tube(m + nn * np.array([base - .002, base + .0005, base + .0022, base + .0030, base + .0024])[:, None], np.array([.0085, .0092, .0092, .0075, .0008]) * q.get("size", 1), k=20, ends=False))
+            else:
+                t = np.linspace(-1, 1, 11)
+                out.append(tube(m + go * (t * q.get("size", 1) * .019)[:, None] + nn * (base + .0035), .0040 * np.sqrt(np.clip(1.04 - t ** 6, .05, 1)), k=10))
+        b.lay(q["name"], *merged(out), soft=.02)
+    if "sash" in k:
+        q = k["sash"]
+        lw = b.low
+        row = LOW - b.belt + q.get("down", 0)
+        x0 = q.get("knot", 32) or 32
+        cols = (x0 + np.linspace(0, lw.shape[1] - 1, 320)) % (lw.shape[1] - 1)
+        P, _ = c.on(lw, np.full(320, row), cols)
+        P = evened(np.concatenate([P, P[1:5]]), 4)
+        b.hem_band(q["name"], P, P + np.array([0, 0, .5]), q["wide"], high=.0055, more=.0035, ripples=q.get("ripples", 3))
+        if q.get("knot"):
+            m, n = c.on(b.front, np.array([b.belt - q.get("down", 0)]), np.array([float(x0)]))
+            m, n = m[0], n[0]
+            go = unit(np.cross([0, 0, 1.], n))
+            t = np.linspace(-1, 1, 15)[:, None]
+            r = q["wide"] * .30
+            knot = [tube(m + n * (b.lift + .010) + np.array([0, 0, 1.]) * t * r * 1.5 + go * t * r * .25, r * .62 * np.sqrt(np.clip(1.05 - t[:, 0] ** 4, .04, 1)), b.K, 16)]
+            b.lay(q["name"], *merged(knot), soft=.03)
+            for e, long in zip((-1, 1), q.get("tails", (24, 30))):
+                u = np.linspace(0, 1, 60)
+                long = min(long, b.belt - 2)
+                P, _ = c.on(b.front, b.belt - q.get("down", 0) - long * u, x0 + e * (1.0 + 3.2 * u))
+                b.hem_band(q["name"], P, P + np.array([.5, 0, 0]), q["wide"] * (.42 + .22 * u), high=.0030, more=.0042 + (.0045 if e > 0 else 0), ends=(0, 1), ripples=1)
+    if "rings" in k:
+        name, *rows_ = k["rings"]
+        g = b.sleeve["L"]
+        for r_ in rows_:
+            P, _ = c.on(g, np.full(160, float(r_)), np.linspace(0, g.shape[1] - 1.01, 160))
+            P = np.concatenate([P, P[1:5]])
+            b.hem_band(name, P, P + (c.V[g[40]].mean(0) - c.V[g[80]].mean(0)) * 2, .010, high=.0022)
+    if "bound" in k:
+        name, r0, r1 = k["bound"]
+        for t in "LR":
+            g = b.sleeve[t]
+            m = g.shape[1] - 1
+            turns = 6
+            x = np.linspace(0, 1, turns * 110)
+            P, _ = c.on(g, r0 + (r1 - r0) * x, (x * turns * m) % (m - .01))
+            P = evened(P, 3)
+            far = np.linalg.norm(c.V[g[int(r1)]].mean(0) - c.V[g[int(r0)]].mean(0))
+            b.hem_band(name, P, P + (c.V[g[int(r0)]].mean(0) - c.V[g[int(r1)]].mean(0)) * 3, far / turns * 1.12, high=.0030, ripples=1)
+    if "scarf" in k:
+        q = k["scarf"]
+        ring = c.V[b.collar0:]
+        m = len(ring) // 12
+        ring = ring.reshape(12, m, 3)
+        base = ring[np.argmin(ring[:, :, 2].mean(1))]
+        mid = base.mean(0)
+        a = np.arctan2(base[:, 0] - mid[0], -(base[:, 1] - mid[1]))
+        o = np.argsort(a)
+        ang = np.linspace(-np.pi, np.pi, 180, endpoint=False)
+        ringp = np.stack([np.interp(ang, a[o], base[o, j], period=2 * np.pi) for j in range(3)], 1)
+        rng = np.random.default_rng(6)
+        thick = q["thick"]
+        for turn in range(q["turns"]):
+            x = np.linspace(0, 1, 400)
+            i = (x * 180 * 1.02 + 60 * turn) % 180
+            P = np.stack([np.interp(i, np.arange(181), np.r_[ringp[:, j], ringp[0, j]]) for j in range(3)], 1)
+            way = unit((P - mid) * [1, 1, 0])
+            P = P + way * (thick * (.95 + .55 * turn)) + np.array([0, 0, 1.]) * (thick * (.95 - .95 * turn) + .006 * np.sin(x * 2 * np.pi + 2 * turn))[:, None]
+            P = evened(P, 10)
+            go = unit(np.gradient(P, axis=0))
+            upw = unit(np.array([0, 0, 1.]) - go * go[:, 2:])
+            outw = np.cross(go, upw)
+            t = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+            fold = 1 + .13 * np.sin(5 * t[None] + 9 * np.sin(x[:, None] * 2 * np.pi * 1) + turn) + .06 * np.sin(11 * t[None] - 26 * x[:, None])
+            fat = thick * (1 + .10 * np.sin(x * 2 * np.pi * 3 + turn))[:, None] * fold
+            VV = (P[:, None] + upw[:, None] * (np.cos(t)[None] * fat * 1.18)[..., None] + outw[:, None] * (np.sin(t)[None] * fat * .85)[..., None])
+            F = grid_faces(400, 48, True)
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+            tile = q.get("tile", b.K)
+            uv = grid_uv(run / tile, np.linspace(0, 2 * np.pi * thick / tile, 49))[..., ::-1]
+            VV = VV.reshape(-1, 3)
+            b.lay(q["name"], VV, *outward(VV, F, uv, (upw[:, None] * np.cos(t)[None, :, None] + outw[:, None] * np.sin(t)[None, :, None]).reshape(-1, 3)), soft=.05)
+        if q.get("tail"):
+            u = np.linspace(0, 1, 90)
+            P, _ = c.on(b.front, b.top - 1 - (b.top - b.belt) * .78 * u, q["tail"] - 5 * u + 1.2 * np.sin(u * 5))
+            b.hem_band(q["name"], evened(P, 8), P + np.array([.5, 0, 0]), thick * (2.6 + .8 * u), high=.0060, more=.0045, ends=(0, 1), ripples=2)
+    for m, half, name in k.get("patches", []):
+        g = b.sleeve[m[0][-1]] if m[0].startswith("sleeve") else b.front
+        p_, st, hung = patch(c, g, m[1:], half, b.lift + (.25 * quilt[1] if quilt else 0), b.K)
+        V_, F_, uv_ = p_
+        b.lay(name, V_, F_, uv_, soft=.004)
+        b.lay(k.get("piping", "Thread"), *st, soft=.003)
+    return b.out
+
+
+MAKE = dict(watch_coat=watch_coat, cut_coat=cut_coat)
 
 
 def cord_grip(p, q, side="L", wood=(.20, .125, .065), cord=(.27, .22, .15)):

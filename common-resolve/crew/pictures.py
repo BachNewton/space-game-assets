@@ -1,6 +1,6 @@
 """Shared picture helpers for the human characters, and the pictures of crew and civilians.
 
-    python ..\\..\\tools\\run_blender.py pictures.py [--draft --out <folder>] [9 11 12 60 61]
+    python ..\\..\\tools\\run_blender.py pictures.py [--draft --out <folder>] [9 11 12 13 60 61]
 
 Imported by build_eva_suit.py.
 """
@@ -144,7 +144,7 @@ def shoot(name, loc, target, lens):
 
 
 if __name__ == "__main__":
-    every = ("9", "11", "12", "60", "61")
+    every = ("9", "11", "12", "13", "60", "61")
     jobs = [a for a in args if a in every] or every
     floor, along = -1.0, -96.0                                                    # a clear stretch of the main street, which runs along Y
 
@@ -163,17 +163,31 @@ if __name__ == "__main__":
         load(crew("slate"), (-.50, along + .05, floor), 52, "Greeting", .42, smile=.6)
         load(crew("moss"), (.50, along - .05, floor), -52, "Greeting", .45, smile=.7)
         shoot("11_crew_greeting", (0, along - 2.7, floor + 1.45), (0, along, floor + 1.20), 42)
-    if "12" in jobs:                                                              # the people of the first day: each from as near as one talks, then all of them
+    if "12" in jobs or "13" in jobs:                                              # the people of the first day: each from as near as one talks
         cast = (("lindqvist", crew("lindqvist"), 1.66), ("anton", person("anton"), 1.66), ("koskinen", crew("koskinen"), 1.45), ("nare", person("nare_child"), 1.10), ("sarkis", crew("sarkis"), 1.72), ("brandt", crew("brandt"), 1.53), ("ruiz", crew("ochre"), 1.55))
-        for name, path, high in cast:
+        for name, path, high in cast if "12" in jobs else ():
             street()
             load(path, (0, along, floor), 6, "Idle", .1)
             shoot("12_cast_" + name, (-.30, along - 1.15, floor + high + .03), (0, along - .05, floor + high - .07), 48)
-        street()
+    if "12" in jobs or "13" in jobs:                                              # all of them in the Commons, and each from head to foot
+        cx, cy = 27.0, 3.4                                                        # the widest clear floor there
+
+        def commons():
+            scene_for((.010, .014, .024))
+            traced()
+            room_lamps.as_area(load(os.path.join(SET, "common_resolve_commons.glb")))
+            light("AREA", (cx - .8, cy - 2.6, 2.6), 120, 1.6, (1, .95, .89), (cx, cy + 1, 1.2))
+        commons()
         for i, (name, path, high) in enumerate(cast):
-            x = (i - 3) * .62
-            load(path, (x, along + .12 * abs(i - 3), floor), -7 * x, "Idle", .1)
-        shoot("12_cast", (0, along - 4.3, floor + 1.35), (0, along, floor + .93), 31)
+            x = (i - 3) * .74
+            load(path, (cx + x, cy + 1.2 - .10 * abs(i - 3), 0), -7 * x, "Idle", .1)
+        shoot("12_cast", (cx, cy - 3.9, 1.40), (cx, cy + 1.2, .93), 32)
+        for name, path, high in cast if "13" in jobs else ():
+            commons()
+            load(path, (cx, cy, 0), 14, "Idle", .1)
+            s = bpy.context.scene
+            s.render.resolution_x, s.render.resolution_y = 900, 1200
+            shoot("13_whole_" + name, (cx, cy - 2.9, high * .80), (cx, cy, high * .53), 38)
     if "60" in jobs:
         studio()
         load(crew("slate"), (-1.42, .10, 0), 10, "Idle", .1, smile=.4)

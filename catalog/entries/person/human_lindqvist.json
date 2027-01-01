@@ -1,0 +1,19 @@
+{
+ "id": "human_lindqvist",
+ "kind": "person",
+ "culture": "human",
+ "name": "Teo Lindqvist, counselor",
+ "state": "ready",
+ "short": "The counselor, in a long soft sweater without rank.",
+ "long": "Attentive and serious. The face moves late.",
+ "model": "common-resolve/crew/officer_lindqvist.glb",
+ "picture": "common-resolve/renders/12_cast_lindqvist.png",
+ "values": {
+  "species": "human",
+  "role": "Counselor",
+  "place": "human_ship",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

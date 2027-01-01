@@ -18,12 +18,13 @@
      "speaks_to": "crew_counselor"
     },
     {
-     "talked": "after_counselor"
-    },
-    {
      "did": "nights_under_way",
      "to": "human_ship",
      "at_least": 2
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
     }
    ]
   },
@@ -75,7 +76,38 @@
       "gesture": "Idle"
      }
     ]
+   },
+   "up_here": {
+    "who": "crew_counselor",
+    "line": "How do you sleep, up here?",
+    "intent": "He asks everybody, and listens to each answer.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Better by now.”",
+      "next": "good_"
+     },
+     {
+      "text": "“Badly.”",
+      "next": "stay_"
+     }
+    ]
    }
-  }
+  },
+  "begins": [
+   {
+    "when": {
+     "not": {
+      "talked": "after_counselor"
+     }
+    },
+    "next": "up_here"
+   }
+  ]
  }
 }

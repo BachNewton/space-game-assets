@@ -1,0 +1,19 @@
+{
+ "id": "human_anton",
+ "kind": "person",
+ "culture": "human",
+ "name": "Anton Koskinen",
+ "state": "ready",
+ "short": "A large, careful man with a white mustache.",
+ "long": "He has the face of somebody who lets others finish.",
+ "model": "common-resolve/civilians/human_anton.glb",
+ "picture": "common-resolve/renders/12_cast_anton.png",
+ "values": {
+  "species": "human",
+  "role": "Night engineer's husband",
+  "place": "human_ship",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

@@ -357,6 +357,25 @@ class Plant:
                 if left[i] < 0:
                     s.remove(i, y, None)
 
+    def sag(s, t):
+        """Branches rise as they grew; only what is thin gives way under its own weight, more with each part of its length, until it hangs."""
+        old, n = t["pos"].copy(), len(t["pos"])
+        by, head = np.zeros(n), np.zeros((n, 3))
+        for i in range(1, n):
+            p = t["up"][i]
+            step = old[i] - old[p]
+            far = math.sqrt(step @ step)
+            if t["stem"][i] or far < 1e-9:
+                t["pos"][i] = t["pos"][p] + step
+                continue
+            d = step / far
+            level = d * (1, 1, 0)
+            head[i] = unit(.85 * head[p] + .15 * level if head[p].any() else level + 1e-6)
+            by[i] = min(by[p] + s.k["sag"] * far * min(1, .0024 / t["r"][i]) ** 1.5, max(0, math.radians(168) - math.acos(max(-1, min(1, d[2])))))
+            over = np.cross(UP, head[i])
+            t["pos"][i] = t["pos"][p] + turn(d, over, by[i]) * far
+            t["dir"][i], t["plane"][i] = turn(t["dir"][i], over, by[i]), turn(t["plane"][i], over, by[i])
+
     def finish(s):
         """Arrays of what is there at the end."""
         s.spurs()
@@ -374,6 +393,8 @@ class Plant:
         for j in range(len(keep) - 1, 0, -1):                          # a stem is never thinner than what it carries
             p = out["up"][j]
             r[p] = max(r[p], r[j] * 1.004)
+        if s.k.get("sag"):
+            s.sag(out)
         out["leaf"] = (out["born"] == s.years) & ~out["dead"]
         out["lit"] = np.array([math.exp(-s.S[s.at(s.pos[i])]) for i in keep])
         out["scars"] = [dict(q, node=new[q["node"]]) for q in s.scars if q["node"] in new]

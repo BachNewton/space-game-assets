@@ -3,7 +3,7 @@
 Built by `python tools/catalog.py`, so don't edit. Nobody flags these by hand: a piece leaves the list when an entry says under `tells` where the player meets it (`catalog/README.md`, "Lore and its way to the player").
 **Each line is a promise:** it gets its quest, conversation, place or object one day. Look here before inventing anything new. It gives secrets away.
 
-Lore: 1750 pieces, 0 reach the player, 4 are told in a draft, 1746 wait for a story.
+Lore: 1758 pieces, 0 reach the player, 5 are told in a draft, 1753 wait for a story.
 
 The list shows the beginning of each piece. `python tools/lore_told.py <people> [word]` prints them in full.
 
@@ -12,9 +12,9 @@ The list shows the beginning of each piece. `python tools/lore_told.py <people> 
 | [amarit](#amarit) | 117 | 117 |
 | [brannoc](#brannoc) | 137 | 137 |
 | [hallin](#hallin) | 111 | 109 |
-| [human](#human) | 160 | 158 |
+| [human](#human) | 166 | 163 |
 | [idrin](#idrin) | 11 | 11 |
-| [joined](#joined) | 103 | 103 |
+| [joined](#joined) | 105 | 105 |
 | [kesh](#kesh) | 137 | 137 |
 | [likewise](#likewise) | 27 | 27 |
 | [lorune](#lorune) | 120 | 120 |
@@ -326,6 +326,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `crew_technician_daughter:long` She isn't afraid. There is a sound at night, and grown people say that there is none.
 - `crew_young_engineer:long` Fixes things first and mentions them afterward.
 - `first_officer_before:long` She said yes to everybody, and meant it each time.
+- `observer_aalto:long` She went for a year. She asks two million people a question every noon, and waits for one of them.
 - `human_anton:long` He has the face of somebody who lets others finish.
 - `human_brandt:long` She rolled the sleeves up on her first day aboard, and nobody has seen them down.
 - `human_elder:long` She shook a hand that had killed her crew. She says that it was the hardest thing she ever did and that she would do it again …
@@ -363,7 +364,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `human_planet_5_moon_3` Farrow (geology, history.event_human_clan_treaty, history.event_human_clan_war, name_origin, people): It is rock with hardly any ice, though its neighbor Stillwater is full of it. It was probably born nearer the …
 - `human_planet_5_moon_3_site` Nine Days' Air (secret): Both logs survive. Each says that the other side opened the door first.
 - `human_planet_6` Hush (geology, history.230, name_origin, people): It formed where the gas was already running out, so it is mostly water, ammonia and methane around a small …
-- `human_planet_6_moon_1` Quill (geology, history.20, history.23, name_origin, people): It is ice around a core of rock, made from what was left over when Hush formed. It is too small to hold air …
+- `human_planet_6_moon_1` Quill (geology, history.23, name_origin, people): It is ice around a core of rock, made from what was left over when Hush formed. It is too small to hold air …
 - `human_station` Open Door (long): Its builders knew that a station they could close would be closed one day, so they left it no way to do it …
 
 **Ships, rooms and things** (each has one piece, `long`)
@@ -372,7 +373,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - shuttlecraft: `human_shuttle`
 - satellite: `human_satellite_a`, `human_satellite_b`
 - beacon: `human_beacon`
-- room: `human_bridge`, `human_briefing`, `human_crew_quarters`, `human_engine_room`, `human_medical_bay`, `human_officer_quarters`, `human_security`, `human_transporter`
+- room: `human_airlock_room`, `human_bridge`, `human_briefing`, `human_cargo`, `human_commons`, `human_crew_quarters`, `human_engine_room`, `human_medical_bay`, `human_officer_quarters`, `human_promenade`, `human_science_lab`, `human_security`, `human_transporter`
 - system: `human_system`
 - good: `good_air_scrubber`, `good_music`, `good_translator`, `good_water_filter`
 - currency: `human_money`
@@ -430,6 +431,8 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 **Persons**
 
+- `joined_at_noon:long` They speak to whoever is there, in that person's own words, and they mean it kindly.
+- `joined_who_comes_after:long` One word each noon, after all the others. Nobody can prove that it is anybody.
 - `joined_human:long` He remembers his daughter's name and says it without any trouble. If you ask him to say it again, slowly, something happens to …
 - `joined_marowen:long` She draws it without being asked and without looking. The others let her. They don't say why, and perhaps they don't know.
 - `joined_selvane:long` The Assembly would give a fleet to know what was learned from him. He will answer any question you ask. That is how they knew he …

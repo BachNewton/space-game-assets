@@ -59,7 +59,7 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Tell the player that something was noted, and never what follows.** After an answer with `noted: true`, or a deed from `noted_deeds` of the catalog, play the sound of a pen and add `note` to the player's notes.
 - **Every plant in a room is a part of its own**, `Plant_<kind>_<nn>` (`Counsel_Plant_<kind>_<nn>` in the counselor's room), with its origin where it leaves the soil. Its extras name what stands there: `plant`, such as `lily_small_thirsty`, one of the shapes in
   `plants/<kind>/<kind>.glb`. Show another state there, or take the plant away, as a story needs. `Plant_lily_01` in the crew quarters is the thirsty one.
-- **Glass you can draw on.** In the bridge, the briefing room, the security room and the two quarters of the Common Resolve, each pane is a node `Screen_<station>_<nn>` (`Screen_PlotTable`, `Screen_Desk_nn`, `Screen_Bed_nn` beside `Bed_nn`, `Screen_Place_nn` before `Seat_nn` in the briefing room, `Screen_Cell_nn` inside a cell, `Screen_Door_nn`, `Screen_Wall_nn`). `shows` in its extras is an id of
+- **Glass you can draw on.** In the bridge, the briefing room, the security room, the medical bay and the two quarters of the Common Resolve, each pane is a node `Screen_<station>_<nn>` (`Screen_PlotTable`, `Screen_Desk_nn`, `Screen_Bed_nn` beside `Bed_nn`, `Screen_Place_nn` before `Seat_nn` in the briefing room, `Screen_Cell_nn` inside a cell, `Screen_Medics_nn` on the medics' desk, `Screen_Door_nn`, `Screen_Wall_nn`). `shows` in its extras is an id of
   `ui/instruments/instruments.json`, and `TEXCOORD_1` runs from 0 to 1 over the whole pane, left to right and top to bottom. Until you draw there, it shows a picture of that instrument through `TEXCOORD_0`. `width_m` and `height_m` are its real size:
   a pane narrower than the drawing shows the middle of it, never a squeezed one.
 - **Hours and dates come from your story.** No default picture in the quarters, the briefing room or the security room shows one. Write the hour to get up into `wake` of the glass `rest` (a bell stands there until you do), what is still to be done into `duty_1` to `duty_4` of `duties`,
@@ -100,13 +100,15 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Triangles are counted for a modern dedicated graphics card.** Where `files` has `lod`, switch by the share of the screen's height: `_LOD1` below 30%, `_LOD2` below 8%,
   `_LOD3` below 2%. Only the full model has markers and collision. Parts that change the outline still move, under the same node and clip
   names; a clip whose parts are too small to see is left out.
+- **Plants in a room need their lighter versions.** The Commons has more triangles in its trees and ground cover than in everything else. Each `Plant_<kind>_<nn>` names its shape in the extra `plant`, and where `plants/<kind>/<kind>_LOD1.glb` exists it has
+  the same shapes: take ground cover from it beyond 4 m, and trees by the share of the screen's height. With the extra `lod`, a plant in the room is that lighter version already.
 - **Textures:** turn on GPU compression such as BC7. The largest worlds need about 800 MB of graphics memory without it.
 
 ## Walking through a ship or station
 
 - **Which model fills which room:** a room's entry names them in `layout_rooms`, and its `place` has the floor plan in `files.layout`. Put the model where its `Ship_Origin` lands on the ship's origin.
 - **A room, hallway, lift or ladder without a model** isn't made yet. Build plain walls, floor and ceiling from its `outline`, `height` and the plan's `doors`, so that the whole ship can be walked today. When its entry appears, that takes the place.
-- **The Common Resolve.** Load the ship, `common_resolve_hallways.glb` and the rooms with their `Ship_Origin` on one point: everything is then in its true place. Each `Hallway_nn`, `Lift_nn`, `Ladder_nn` and `Door_nn` is a node of its own with its
+- **The Common Resolve.** Put the ship and its `files.hallways` at one point, without turning either, and each room so that its `Ship_Origin` lands there too: everything is then in its true place. Each `Hallway_nn`, `Lift_nn`, `Ladder_nn` and `Door_nn` is a node of its own with its
   meshes, lamps and collision below it, so hide or load them one by one, and show what the open doors let one see. `hull_changes` in the floor plan names the part of the ship to hide for each room.
 - **One airlock stands for all four:** put `common_resolve_airlock.glb` where its `Ship_Origin_nn` lands on the ship's origin, `nn` being the airlock. The outer door belongs to the ship, and its inner face, `AirlockDoorFace_nn`, to the hallways. Play
   `Airlock_nn_Open` in both files at once.
@@ -116,6 +118,27 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Where the player appears in a room:** at `Entry_01`, looking along it; without one, just inside a door.
 - **The player:** eyes at 1.65 m, crouching at 1.1 m. They can use an `Interact_nn` or a thing within 1.5 m that they look at, and speak to somebody within 2.5 m. These numbers are starting values.
 - **Until there are recordings,** show a line for its number of letters divided by 14, in seconds, and never less than 1.5 s.
+
+## The station Open Door
+
+- **One file, `common-resolve/open_door.glb`, whole and cut into 28 sections.** Each `Section_<nn>_<what>` is a node that can be hidden or moved by itself. `Section_01_Heart` holds the walkable rooms, a way between them and one berth, and never breaks away. Load no second file when the station is hit.
+- **Nodes named `Near_…` hold bolts, signs, grips and rounded corners.** Their extras say `visible_within_m`. Hide them beyond that distance; most of the small draw calls are in them.
+- **`View_<Room>` is a stand-in that shows through the windows until the room itself is loaded.** When the room's own `.glb` is there, hide the node of the same name (`View_Promenade` for `Room_Promenade`). Rooms are placed by their `Ship_Origin`.
+- **`Plant_<kind>_<nnn>` are empty nodes at the height of the soil.** Put a plant of that kind from `plants/` under each, at the identity.
+- **A berth:** approach `PortMedium_<nn>`. `Berth_<nn>_Clamps_Close` holds the ship, `Berth_<nn>_Gangway_Extend` brings both gangways, `Berth_<nn>_Service_Extend` the lines. `Port_<nn>` rides on its gangway, so read its place after the clip. `Berth_<nn>_Light_Go_*` and `_Wait_*`: show one of the two.
+- **`PortHatch_<nn>` has no clip.** Move or hide it once a ship has docked. `Port_<nn>_Light_Safe` and `_Unsafe`: show one of the two.
+- **Airlocks work like a ship's:** `Airlock_<nn>_Open` is the outer door, `Airlock_<nn>_Inner_Open` the inner one. Never both at once. `Airlock_<nn>_Light_Safe` and `_Unsafe`: show one of the two. Two suits hang at `SuitRack_<nn>`.
+- **The cargo bay:** fly along `BayApproach_<nn>`, through the field `BayField_01`, to a free `Pad_<nn>`. `BayDoor_01_Open` opens the door; `Bay_01_Light_Go` and `_Wait`: show one.
+- **Attack and damage:** `Weapons_Deploy` raises the turrets, `Muzzle_<nn>` is where a beam starts, along -Y. `Shutters_Close` covers the Promenade's glass, `Bulkheads_Close` closes the passages, `BlastDoors_Close` the ways in from the berths. `Escape_<nnn>` are the lifeboats' hatches.
+
+**The Promenade** (`open_door_promenade.glb`, the floor plan's `Room_Promenade`) is the first room that can be walked. The others are plain walls from the plan until their entries appear.
+
+- **`Prop_<name>_<nn>` is an empty node where another of our things stands.** Its extras say which: `file`, from the folder that holds all assets, and `shape` where a file holds several things side by side. Load that file once, take that shape, set its own position to zero and put it under the node, at the identity. Several nodes share one file, so draw them as copies.
+- **`Plant_<kind>_<nn>` works the same way.** To its `shape` add the state: `_fresh`, `_thirsty` or `_dead`. Trees have no state. Cut flowers and their vase stand at the same place.
+- **`Notice_<nn>` (24 of them) are sheets that a game can fill** with a face and a name; their extras give the size. Empty, they show a gray picture and lines.
+- **`<Shop>_Close`** lowers the shutter of `Parts`, `Provisions`, `Letters` and `Clothing`. At rest the shops are open.
+- **Panes:** `Screen_Ships_01` and `_02` the board of ships (`station_board`), `Screen_Clinic_01` (`station_clinic`), `Screen_Security_01` (`station_security`) and `_02` (`station_calls`), one `Screen_<Shop>_01` each (`station_shop`), `Map_01_Screen` and `Map_02_Screen` (`ship_map`; `Map_nn_Here` is the mark for "you are here").
+- Glass, shutters over the glass, and bulkheads belong to `open_door.glb`. Hide `View_Promenade` there when this room is loaded.
 
 ## Landing on the rogue planet
 
@@ -210,7 +233,7 @@ A node whose `extras` hold `states` has them as its possible looks, and one with
 | `Find_Unlit` and what is named `Find_Unlit_…` (science lab) | The find of the first story, and its notes on the wall. To put another find in, hide all of them and place yours at `Find_Place_01` (held in the chamber), a slice of it at `_02` (on the sample table), and its picture at `_03` (above the table, where `Screen_Table` shows it with depth). The other questions on the wall are true of any voyage and stay |
 | `Cup_<person>`: `there`, `gone`, `turned` (Commons) | Everybody aboard has a cup on the wall. `gone`: hide it, its owner is drinking from it. `turned`: the owner has died. Set the rotation to `turned` and raise it by `turned_up_m`. Nobody explains it unless asked. `Cup_Place_First_Officer` is the empty place where the player's cup goes |
 | `Table_Two_Second`: `there`, `gone` (Commons) | The second place laid at the table for two |
-| `Load_Nobodys`, `Load_Broken_Seal` (cargo bay) | Two loads that raise questions, both hidden until a story uses them |
+| `Load_Nobodys`, `Load_Broken_Seal` (cargo bay) | Two loads that raise questions, both hidden until a story uses them. With `Load_Broken_Seal`, hide `Field_06_Straps`, which lie in its place |
 | `Mouth_Shut_nn`, `Mouth_Field_nn` (cargo bay) | The signs beside the mouth. Show `Shut` while the bay doors are closed, `Field` while they are open and the field holds the air |
 | `Field_nn` (cargo bay) | The six numbered places for loads, `size_m` large. 6 is kept free |
 | `Crane_Travel`, `Crane_Cross`, `Crane_Lower`, `Hoist_Raise` (cargo bay) | The crane's three movements, which may run at the same time, and the hoist up to the gallery. Hang a load on `Crane_Hook_Load` |
@@ -227,15 +250,21 @@ Every quest says in `story` which it is. The fields are in `catalog/README.md`, 
 - **mystery**: write nothing down before `noticed_when` is true, and give no hint that there is something.
 - **echo**: begin it when one of `echo_of` is true, and leave it to the player to recognize what it comes from.
 
-Two rules come from the first stories: nobody can set a course before the fact `course_handed_over` is true, and a quest that asks for a `watch` of the day needs a way to let time go by, such as a chair or a bed.
+What the first stories ask of a game:
+
+- Nobody can set a course before the fact `course_handed_over` is true. Afterward every world on the chart can be chosen, and arriving there is the deed `visited`. `the_listening_watch` begins with it.
+- A quest that asks for a `watch` of the day needs a way to let time go by, such as a chair or a bed.
+- People can be away from the ship: `appear` with `at` puts them beside the player there, and `appear` at their own `place` brings them home. Somebody in `with` of a dialogue who didn't come along isn't shown.
+- If the fact `third_clamp` is `player_held`, the player's right hand is in a bandage for three weeks.
 
 A `thing` is what the player looks at and handles without a conversation. Show what `looks` describes, with the words in `reads` really on it, and offer its `uses` only while the player is looking at it.
 
 ## Plants
 
 - `plants/<kind>/<kind>.glb` holds all shapes of a kind as nodes side by side. Take one and set its translation to zero.
-- All but trees and pots come as `<shape>_fresh`, `_thirsty` and `_dead`: show one. Who cares for a plant, and who has stopped, is a part of stories.
-- `COLOR_1` holds how far each part sways in moving air. Tell your importer to keep it, and keep the covered share of a leaf's cut-out the same in each mipmap. Light through leaves is `KHR_materials_diffuse_transmission`. Details: `plants/README.md`.
+- All but trees, pots and soil come as `<shape>_fresh`, `_thirsty` and `_dead`: show one. Who cares for a plant, and who has stopped, is a part of stories.
+- `COLOR_1` holds how far each part sways in moving air. Tell your importer to keep it, and keep the covered share of a leaf's cut-out the same in each mipmap. Light through leaves is `KHR_materials_diffuse_transmission`; where a leaf's picture holds stalks and fruit, its small picture lets none through.
+- Trees have `_LOD1` to `_LOD3`, ground cover and food plants `_LOD1`, with the same nodes. Lay a bed with `soil_bed` of `plants/soil/soil.glb`, a tile of 1 x 1 m, and put the plants on it. Details: `plants/README.md`.
 
 ## Making people speak and move
 

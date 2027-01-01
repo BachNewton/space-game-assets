@@ -240,15 +240,15 @@
    },
    "fault": {
     "who": "crew_night_engineer",
-    "line": "Write that it was nobody's fault. That's even true.",
-    "intent": "She is being fair, and it is exactly what is wrong.",
+    "line": "Write that it was nobody's fault. Who has it tomorrow?",
+    "intent": "She is being fair, and then the real question occurs to her.",
     "performance": [
      {
       "look": "Interact_01"
      },
      {
-      "on": "That's even",
-      "mark": "that_s_even",
+      "on": "Who has",
+      "mark": "who_has",
       "look": "player"
      }
     ]

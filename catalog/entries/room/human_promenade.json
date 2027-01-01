@@ -1,0 +1,11 @@
+{
+ "id": "human_promenade",
+ "kind": "room",
+ "culture": "human",
+ "name": "Promenade",
+ "state": "ready",
+ "short": "The ring of {human_station} that everyone passes through, with traders, meals, the clinic and the board of the missing.",
+ "long": "Traders of many peoples work under windows that look out at both berths. On the notice board hang the faces of those somebody is still looking for. When something is wrong, everyone gathers in the court behind, under the trees.",
+ "model": "common-resolve/open_door_promenade.glb",
+ "values": {"place": "human_station", "room": "promenade"}
+}

@@ -1,0 +1,97 @@
+{
+ "id": "quill_last_noon",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "One more noon",
+ "short": "Ines Aalto says that she is going.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "No answer comes, and nobody explains that. Whether she presses the key at last is seen, and not said."
+ ],
+ "values": {
+  "place": "human_planet_6_moon_1_site",
+  "room": "Room_Shelter",
+  "with": [
+   "observer_aalto",
+   "joined_at_noon"
+  ],
+  "by_voice": [
+   "joined_at_noon"
+  ],
+  "again": false,
+  "first": "this_is",
+  "nodes": {
+   "this_is": {
+    "who": "observer_aalto",
+    "line": "This is Ines. I'm going home today. Tomorrow there'll be nobody here. If you... I don't mean all of you. I mean the one who comes after. I'm going home.",
+    "intent": "She has a sheet of paper before her, and reads none of it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "next": "room_"
+   },
+   "room_": {
+    "who": "joined_at_noon",
+    "line": "There is room, Ines.",
+    "intent": "They would be glad.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "voice": "warm"
+     }
+    ],
+    "next": "sometimes"
+   },
+   "sometimes": {
+    "who": "observer_aalto",
+    "line": "Wait. Sometimes it's eleven.",
+    "intent": "Her hand lies on the key.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "next": "a_minute"
+   },
+   "a_minute": {
+    "who": "observer_aalto",
+    "line": "No, not yet. She's been as late as forty seconds once. Can I have one more minute? One?",
+    "intent": "The line hisses. Nobody says anything.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     },
+     {
+      "on": "Can I",
+      "mark": "can_i",
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "set": "quill_outcome",
+      "to": "home"
+     }
+    ]
+   }
+  }
+ }
+}

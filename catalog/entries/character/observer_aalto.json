@@ -1,0 +1,94 @@
+{
+ "id": "observer_aalto",
+ "kind": "character",
+ "culture": "human",
+ "name": "Ines Aalto",
+ "short": "The observer at the Listening Watch.",
+ "long": "She went for a year. She asks two million people a question every noon, and waits for one of them.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Her own model is missing: a woman in her late thirties, thin, hair cut by herself, two pullovers over the uniform. She isn't ill, and nothing about her is uncanny."
+ ],
+ "values": {
+  "species": "human",
+  "place": "human_ship",
+  "role": "Observer",
+  "room": "Room_Science_Lab",
+  "speaks": "Eager and out of practice. She starts in the middle, corrects herself, and says practical things about soup and socks beside the largest ones. She says we, and hears it.",
+  "habit": "When somebody has finished speaking she waits a moment longer, in case something else comes. Left-handed.",
+  "day": [
+   {
+    "when": {
+     "not": {
+      "any": [
+       {
+        "fact": "quill_outcome",
+        "is": "home_ordered"
+       },
+       {
+        "fact": "quill_outcome",
+        "is": "home"
+       },
+       {
+        "fact": "quill_outcome",
+        "is": "joon_stays"
+       },
+       {
+        "fact": "quill_outcome",
+        "is": "reported"
+       }
+      ]
+     }
+    },
+    "about": "She is at the Listening Watch."
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "when": {
+     "fact": "quill_outcome",
+     "is": "joon_stays"
+    },
+    "room": "Hallway_01",
+    "about": "She kneels at Joon's door, moves a cup from the left to the right, and looks at it.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "day"
+    ],
+    "about": "She sits in the lab and watches the clock. She has asked for one with a second hand.",
+    "room": "Room_Science_Lab",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "about": "She stands in her open cabin door and listens to people walking by.",
+    "room": "Hallway_01",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "about": "She is asleep, in a chair."
+   }
+  ],
+  "person": "human_officer_c",
+  "stand_in": true,
+  "trust": 50
+ }
+}

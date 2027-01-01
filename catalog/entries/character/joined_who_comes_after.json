@@ -1,0 +1,22 @@
+{
+ "id": "joined_who_comes_after",
+ "kind": "character",
+ "culture": "joined",
+ "name": "The one who comes after",
+ "short": "One voice, and it is late.",
+ "long": "One word each noon, after all the others. Nobody can prove that it is anybody.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Only heard. One voice, a grown woman's, close to the microphone. Nothing in the picture or the sound may say whether she is somebody."
+ ],
+ "values": {
+  "species": "joined",
+  "place": "joined_ship",
+  "role": "Unknown",
+  "speaks": "One word, quickly, like somebody who puts a foot in a closing door.",
+  "person": "joined_human",
+  "stand_in": true,
+  "trust": 0
+ }
+}

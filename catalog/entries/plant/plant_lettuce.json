@@ -1,0 +1,30 @@
+{
+ "id": "plant_lettuce",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Lettuce",
+ "state": "ready",
+ "short": "Fresh leaves from the greenhouse, at three ages.",
+ "long": "Ready to eat seven weeks after sowing. Whoever plans the rows decides how many people eat fresh leaves two months from now.",
+ "model": "plants/lettuce/lettuce.glb",
+ "values": {
+  "form": "food",
+  "species": "Lactuca sativa",
+  "shapes": {
+   "lettuce_a": {
+    "height_m": 0.16
+   },
+   "lettuce_b": {
+    "height_m": 0.12
+   },
+   "lettuce_young": {
+    "height_m": 0.08
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

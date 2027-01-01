@@ -1,0 +1,30 @@
+{
+ "id": "plant_moss",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Moss",
+ "state": "ready",
+ "short": "Cushions and patches for stones, bowls and damp ground.",
+ "long": "Moss has no roots. It drinks through its leaves, so it shows before any instrument when the air of a room has become too dry.",
+ "model": "plants/moss/moss.glb",
+ "values": {
+  "form": "moss",
+  "species": "Polytrichum commune",
+  "shapes": {
+   "moss_cushion": {
+    "height_m": 0.05
+   },
+   "moss_patch_a": {
+    "height_m": 0.02
+   },
+   "moss_patch_b": {
+    "height_m": 0.03
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

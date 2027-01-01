@@ -1,0 +1,30 @@
+{
+ "id": "plant_tomato",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Tomato",
+ "state": "ready",
+ "short": "Tied to a stick, with flowers above and ripe fruit below.",
+ "long": "Without wind and bees, somebody has to shake the flowers by hand, or there is no fruit.",
+ "model": "plants/tomato/tomato.glb",
+ "values": {
+  "form": "food",
+  "species": "Solanum lycopersicum",
+  "shapes": {
+   "tomato_a": {
+    "height_m": 1.72
+   },
+   "tomato_b": {
+    "height_m": 1.3
+   },
+   "tomato_young": {
+    "height_m": 0.32
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "id": "quill_ines_aboard",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Two minutes to twelve",
+ "short": "Ines Aalto, back aboard.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Science_Lab",
+  "with": [
+   "observer_aalto"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "observer_aalto"
+    },
+    {
+     "did": "visited",
+     "to": "human_planet_6_moon_1",
+     "at_least": 1,
+     "days_since": 3
+    }
+   ]
+  },
+  "because": "The player was at {human_planet_6_moon_1} some days ago, and decided who listens there from now on. Those who have to live with it speak of it.",
+  "again": false,
+  "first": "nine_minutes",
+  "begins": [
+   {
+    "when": {
+     "fact": "quill_outcome",
+     "is": "home_ordered"
+    },
+    "next": "ordered"
+   },
+   {
+    "when": {
+     "fact": "quill_outcome",
+     "is": "joon_stays"
+    },
+    "next": "on_time"
+   },
+   {
+    "when": {
+     "fact": "quill_outcome",
+     "is": "reported"
+    },
+    "next": "six_people"
+   }
+  ],
+  "nodes": {
+   "nine_minutes": {
+    "who": "observer_aalto",
+    "line": "I waited nine minutes, and she didn't say anything. Is that an answer? What would you say?",
+    "intent": "She has asked everybody aboard.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“It's an answer.”",
+      "next": "hm_"
+     },
+     {
+      "text": "“I don't know.”",
+      "next": "me_too"
+     }
+    ]
+   },
+   "hm_": {
+    "who": "observer_aalto",
+    "line": "Yes. That's what Halla said. But which one?",
+    "intent": "She has turned back to the clock.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "me_too": {
+    "who": "observer_aalto",
+    "line": "No. I sit here at two minutes to twelve, every day, and then it's noon and nobody says anything. What time is it now?",
+    "intent": "She knows what time it is.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "What",
+      "mark": "what",
+      "look": "player"
+     }
+    ]
+   },
+   "ordered": {
+    "who": "observer_aalto",
+    "line": "I sleep in a bed. People knock. It was an order, wasn't it? I've told everybody that it was an order.",
+    "intent": "She needs it to have been one.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“It was an order.”",
+      "next": "good_"
+     },
+     {
+      "text": "“Would you have come otherwise?”",
+      "next": "no_"
+     }
+    ]
+   },
+   "good_": {
+    "who": "observer_aalto",
+    "line": "Good. Then it's yours. What time is it?",
+    "intent": "She knows what time it is.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "What",
+      "mark": "what",
+      "look": "away"
+     }
+    ]
+   },
+   "no_": {
+    "who": "observer_aalto",
+    "line": "No! Never. And now I have three pairs of socks, and I like them, and isn't that awful? What time is it?",
+    "intent": "She is ashamed of how much she likes the socks.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised"
+     },
+     {
+      "on": "What time",
+      "mark": "what_time",
+      "look": "away"
+     }
+    ]
+   },
+   "on_time": {
+    "who": "observer_aalto",
+    "line": "His tone's on time. Every noon, to the instant. I told him, press it when you hear her. Does he not hear her? Or can't he be late? He can't, can he?",
+    "intent": "She has his numbers before her, and they are all zero.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "Does",
+      "mark": "does",
+      "look": "player"
+     }
+    ]
+   },
+   "six_people": {
+    "who": "observer_aalto",
+    "line": "There are six people there now, and two machines. Not a word from her. They've asked me what I did differently. I asked her if her feet were cold. I can't put that in a report.",
+    "intent": "She has written it and crossed it out.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "I can't",
+      "mark": "i_can_t",
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,7 +1,7 @@
 """Makes the models of trade/ and mining/ in separate steps, so that none holds a place in the queue while it waits for another:
 shapes in Blender (several runs, in the line of run_blender.py that doesn't wait for the graphics card), textures on the graphics card (one painter for everything, outside the queue), pictures in Blender (one run).
 
-    python make.py goods|money|containers|loads|market|tags [name ...]        in trade/
+    python make.py goods|keepsakes|money|containers|loads|market|tags [name ...]        in trade/
     python ../trade/make.py deposits|materials|tools [name ...]          in mining/
     options: --jobs <n> Blender runs at once (3); --paint only paints again; --shape only builds the shapes;
              --look "<folder>|<options of look.py>" also takes pictures
@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BLENDER = [sys.executable, os.path.join(ROOT, "tools", "run_blender.py")]
-WHERE = dict(goods="trade", money="trade", containers="trade", loads="trade", market="trade", tags="trade", deposits="mining", materials="mining", tools="mining")
+WHERE = dict(goods="trade", keepsakes="trade", money="trade", containers="trade", loads="trade", market="trade", tags="trade", deposits="mining", materials="mining", tools="mining")
 RAW = os.environ.get("TRADE_TMP") or os.path.join(tempfile.gettempdir(), "trade_raw")
 
 

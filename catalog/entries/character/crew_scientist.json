@@ -19,6 +19,38 @@
   "habit": "Counts seconds with one finger against his leg. It has become so much his own that he stops only when the number does.",
   "day": [
    {
+    "when": {
+     "all": [
+      {
+       "all": [
+        {
+         "quest": "the_listening_watch",
+         "is": "open"
+        },
+        {
+         "fact": "quill_with",
+         "is": "open"
+        },
+        {
+         "in_room": "Room_Cargo"
+        }
+       ]
+      },
+      {
+       "fact": "late_tone",
+       "is": true
+      }
+     ]
+    },
+    "room": "Room_Cargo",
+    "about": "He stands beside the shuttle in a coat that is too big for him.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
     "watch": [
      "evening"
     ],
@@ -31,6 +63,18 @@
       {
        "quest": "first_night",
        "is": "done"
+      },
+      {
+       "any": [
+        {
+         "fact": "quill_outcome",
+         "is": "open"
+        },
+        {
+         "fact": "quill_outcome",
+         "is": "stays"
+        }
+       ]
       }
      ]
     },

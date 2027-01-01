@@ -169,11 +169,13 @@
    },
    "low": {
     "who": "crew_coil_technician",
-    "line": "Thank you. I'll write it down, with your name. Sorry. With both our names.",
+    "line": "Thank you. Then I'll... There. It wants to go again. Keep your hand on the rail.",
     "intent": "He isn't used to having company in the log.",
     "performance": [
      {
-      "look": "Interact_01"
+      "on": "There",
+      "mark": "there",
+      "use": "Interact_04"
      }
     ]
    },

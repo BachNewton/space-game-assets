@@ -1,0 +1,13 @@
+{
+ "id": "joon_list_carried",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Joon's list",
+ "short": "The player carries Joon's list of seconds.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

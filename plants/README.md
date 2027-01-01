@@ -5,7 +5,7 @@ Trees and plants for ships, stations, city quarters and nature areas, grown by o
 | File | Shapes | What |
 |---|---|---|
 | `elm/elm.glb` | `elm_a`, `elm_b`, `elm_c`, `elm_young` | Field elms of 7 to 20 years from the garden beds of human stations, pruned to let people walk beneath them. 5.3, 4.8, 4.2 and 3.4 m high; `elm_c` is the oldest, broad and low, to sit under |
-| `birch/birch.glb` | `birch_a`, `birch_b` | Birches with three and two stems from one foot, white bark and thin branches that hang. 4.8 and 3.7 m high, crowns 3.5 and 2.6 m wide, no leaf below 2 m |
+| `birch/birch.glb` | `birch_a`, `birch_b` | Birches with three and two stems from one foot, white bark and thin branches that hang. 4.8 and 4.2 m high, crowns 3.5 and 2.7 m wide, no leaf below 2 m |
 | `aspidistra/aspidistra.glb` | `aspidistra_a`, `_b`, `_small` | Long upright leaves, 0.75, 0.6 and 0.45 m high. Lives in poor light |
 | `lily/lily.glb` | `lily_a`, `_b`, `_small` | Spathiphyllum: arching leaves and white flowers, 0.5, 0.35 and 0.25 m high. The first to hang when nobody waters |
 | `pothos/pothos.glb` | `pothos_a`, `_b`, `_hang` | Climber with heart-shaped, marbled leaves. Two on a wire, 1.2 and 1.1 m high; one that hangs 0.55 m down over an edge |
@@ -14,11 +14,11 @@ Trees and plants for ships, stations, city quarters and nature areas, grown by o
 | `daisy/daisy.glb` | `daisy_a`, `_b`, `_cut` | Oxeye daisies for a bed, 0.25 and 0.20 m high, and a single one for `glass_daisy` |
 | `periwinkle/periwinkle.glb` | `periwinkle_a`, `_b`, `_c` | Ground cover: patches about 0.6, 0.6 and 0.45 m across, 0.1 m high. Let them overlap by a third and turn each |
 | `fern/fern.glb` | `fern_a`, `_b`, `_small` | Wood ferns: a ring of fronds, and young ones still rolled up. 0.65, 0.4 and 0.2 m high, 1.1, 0.75 and 0.5 m across |
-| `moss/moss.glb` | `moss_cushion`, `moss_patch_a`, `_b` | A cushion 0.14 m across and 0.06 m high for a bowl or a stone; patches of 0.53 x 0.40 and 0.37 x 0.33 m for the ground |
+| `moss/moss.glb` | `moss_cushion`, `moss_patch_a`, `_b` | A cushion 0.14 m across and 0.06 m high for a bowl or a stone; patches of about 0.6 x 0.45 and 0.4 x 0.4 m for the ground, with loose tufts around them |
 | `lettuce/lettuce.glb` | `lettuce_a`, `_b`, `_young` | Grown, half grown and young: 0.32, 0.23 and 0.12 m across |
 | `chard/chard.glb` | `chard_a`, `_b`, `_young` | Chard with red stalks, 0.33, 0.25 and 0.13 m high |
 | `basil/basil.glb` | `basil_a`, `_b`, `_small`, `_seedling` | Basil, 0.31 and 0.23 m high, one for a pot, and a seedling of 9 cm |
-| `tomato/tomato.glb` | `tomato_a`, `_b`, `_young` | Tomatoes led up a string, 1.6, 0.95 and 0.32 m high, with flowers above and ripe fruit below |
+| `tomato/tomato.glb` | `tomato_a`, `_b`, `_young` | Tomatoes tied to a stick of 1.7 and 1.3 m, with flowers above and ripe fruit below, and a young one of 0.32 m |
 | `soil/soil.glb` | `soil_bed` | The dark soil of a bed, loose crumbs with a few stones, roots and drifts of dry leaves: a tile of 1 x 1 m that repeats in both directions |
 | `pots/pots.glb` | `pot_small`, `pot_violet`, `pot_large`, `vase_tulip`, `glass_daisy` | What they stand in, held for times without weight: feet that grip, a net over the soil, a rubber mouth round the stems, a closed glass |
 
@@ -33,7 +33,6 @@ Trees and plants for ships, stations, city quarters and nature areas, grown by o
 - **Ground cover** hides 97% of the soil when patches stand 0.4 m apart. `periwinkle_LOD1.glb` has the same nodes with 311 instead of 1,818 triangles for patches more than about 4 m away; it hides 90%. Lay it on `soil_bed`.
 - **Pots and vases** have their origin under their foot. Put the plant at the empty node `Soil_<pot>` in it. `pot_small` is for the `_small` shapes, `pot_large` for the larger ones. Cut flowers have the same origin as their vase, so both go to the same place. `glass_daisy` has a second part, `glass_daisy_Glass`, the only one that is see-through (BLEND): draw it after the flower. Its `extras` say how it reflects: opacity .05 straight on, rising by `edge` x (1 - cos)^`edge_power` toward its outline. Engines whose glass does that by itself can ignore them.
 - **Soil.** `_small` shapes fit a pot with 0.085 m of soil around the stem; what grows beyond hangs down. `violet` shapes fit 0.052 m. Both let their leaves hang over a rim that stands 0.0135 m above the soil and is 0.010 m wide. Ferns, daisies, moss and food plants stand free in a bed and hang over nothing. The other shapes expect soil to both sides and the front wall of a planter 0.19 m before them. Shapes other than trees look toward +Z and have their back (a wall, a window) at -Z.
-- A tomato climbs a string that stands on its origin, straight up. The string is not in the file.
 - **Food plants** have a `_LOD1` file with the same nodes and a third to a seventh of the triangles, for plants more than about 3 m away: a greenhouse shows hundreds.
 - `pothos_a` climbs a wire at x 0.07, z -0.136 and grows only toward +X. `pothos_b` has its wire at x 0.03, z -0.126. The wire (radius 1.6 mm) is not in the file.
 - **Leaves** use `alphaMode` MASK with a cutoff of 0.5 and are two-sided. Mipmaps of the cut-out thin leaves out with distance: keep the covered share the same in each mipmap ("preserve coverage"), or use alpha to coverage.
@@ -42,6 +41,7 @@ Trees and plants for ships, stations, city quarters and nature areas, grown by o
 | `extras` | Meaning |
 |---|---|
 | `through`, `through_color` | The share of light that comes out on the other side, and the color it is multiplied with, over the picture's own. May be above 1, which glTF does not allow, so prefer it to the extension |
+| `solid` | Parts of the picture that hold thick things, stalks and fruit, as left, top, right, bottom from 0 to 1. No light comes through them. The extension says the same with a small picture |
 | `back_color_factor`, `back_roughness` | The back of a leaf: multiply its color by this, and use this roughness |
 
 ### Vertex colors
@@ -78,6 +78,7 @@ Everything but the pictures of the last steps is plain Python (NumPy, SciPy, Pil
 
 - `kinds.py` holds what makes a kind: numbers only. `SHAPES` lists each plant with its seed, its age and where its light comes from. **A new kind is a new set of numbers.**
 - `grow.py` grows a tree bud by bud, year by year. Light decides which branches are fed and which die; a gardener raises the crown, thins it and cuts it back. `mesh.py` gives it a skin: leaves and twigs within reach have more triangles than those above.
-- A tree with `stems` above 1 parts near the ground, and `weep` lets its thin branches hang. `paper` gives it the bark of a birch.
+- A tree with `stems` above 1 parts near the ground, and `weep` bends its thin branches down as they grow; `sag` lets a grown crown give way under its own weight, so that branches rise and twigs hang. `paper` gives it the bark of a birch.
+- The models take smaller copies of the painted pictures: `SMALLER` in `paint.py` says how many times smaller for each kind. A screen shows about 1000 pixels for each meter of leaf seen from 1 m.
 - `herb.py` grows clumps and vines. Each leaf bends under its own weight, and less water makes it less stiff. `flower.py` adds the forms of kinds with flowers.
 - `bark.py`, `leaf.py`, `blade.py` and `petal.py` paint; `paint.py` holds the noise they share. `look.py` shows the materials in Blender as an engine should.

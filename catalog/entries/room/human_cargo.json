@@ -1,0 +1,11 @@
+{
+ "id": "human_cargo",
+ "kind": "room",
+ "culture": "human",
+ "name": "Human cargo bay",
+ "state": "ready",
+ "short": "Two decks high, with a crane, a field at its mouth, and a board that says whose everything is.",
+ "long": "Loads are written down by who waits for them, not by what they are worth. One of the six marked places is always kept free, for what nobody expected.",
+ "model": "common-resolve/common_resolve_cargo.glb",
+ "values": {"place": "human_ship", "room": "cargo", "stations": 1}
+}

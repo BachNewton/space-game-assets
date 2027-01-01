@@ -1464,7 +1464,7 @@ def dress(bm, K, R, face, spots, lift=0.0, squeeze=1.0):
     """spots: (angle, half its width in degrees, picture on the slope, pictures side by side on the flat part, which is a bare plate without any)."""
     for a, half, top, flat in spots:
         w, h, at = top_at(K, R, face, a - half, a + half, .352, .8013, .583, .9724, lift, squeeze)
-        framed(bm, at, w, h, top)
+        framed(bm, at, w, h, top, fill=SOFT)
         half *= .86
         w, h, at = top_at(K, R, face, a - half, a + half, .086, .7543, .282, .7641, lift, squeeze)
         if not flat:
@@ -1773,7 +1773,8 @@ for s in (1, -1):                                # carriages that ride on the tr
         g = facing(Vector((s * .715, face_ * .126, .86)), Y * face_)
         pull(b, g @ Matrix.Rotation(math.pi / 2, 4, "Z"), .20, .0085, .040)
 side = facing(Vector((.7905, 0, 1.03)), X)       # its own small screen on the outside, where whoever stands there can stop it
-middle(b, side, .1155, .22, "sliders", r=.012, rim=.006, high=.005)
+rounded(b, side @ T3(0, 0, .0035), (.150, .256, .014), PEARL, .006, 3)
+middle(b, side @ T3(0, 0, .0105), .1155, .22, "sliders", r=.012, rim=.006, high=.005)
 button(b, side @ T3(0, -.165, .0), .017, BRONZE)
 for d in np.linspace(cuts[1], cuts[4], 9):       # small lights along both edges show where the scan has got to
     c, o = arch(d)
@@ -2170,7 +2171,7 @@ finish(bm, "CareRoom_Fittings")
 MK, MR = Vector((0, .80, 0)), .72                # the medic stands inside the curve and sees door, ward and treatment bed
 bm = bmesh.new()
 desk(bm, MK, MR, 90, -78, 78, .10, n=61, sectors=5)
-dress(bm, MK, MR, 90, [(-60, 12.1, "find", ()), (-30, 12.1, "watches", ()), (0, 12.1, "ward", ("keys_medical", "sliders")), (30, 12.1, "heart", ()), (60, 12.1, "body", ())], .10)
+dress(bm, MK, MR, 90, [(-60, 12.1, None, ()), (-30, 12.1, "watches", ()), (0, 12.1, "ward", ("keys_medical", "sliders")), (30, 12.1, "heart", ()), (60, 12.1, None, ())], .10)
 duty_kit.armour(bm, MK, MR, 90, -78, 78, .10)
 finish(bm, "Console_Medics")
 empty("Stand_01", MK + Vector((0, .42, 0)), (0, 1, 0))
@@ -2480,6 +2481,13 @@ finish(bm, "WallFittings")
 # ================================================================ nodes and collision
 empty("Entry_01", (0, B - .8, 0), (0, -1, 0))
 empty("Entry_02", (CX + .9, (D0 + D1) / 2, 0), (-1, 0, 0))
+for n, (x, y) in enumerate(WARD, 2):             # at the foot of each bed, before the glass over its head
+    empty(f"Stand_{n:02d}", (x - math.copysign(1.55, x), y, 0), (math.copysign(1, x), 0, 0))
+empty("Stand_08", TB + Vector((-.80, .47, 0)), (-1, .1, 0))                        # between the treatment bed and its glass
+empty("Stand_09", (-6.60, -2.85, 0), (-1, 0, 0))                                   # at the counter of the care room
+empty("Stand_10", V2 + Vector((math.cos(math.radians(110)), math.sin(math.radians(110)), 0)) * .80, (.34, -.94, 0))
+empty("Stand_11", (2.40, B - 1.10, 0), (0, 1, 0))                                  # at the bench for samples
+empty("Stand_12", p0 + Vector((1.45, 0, 0)), (-1, 0, 0))        # beside the scanner, where its own glass is
 empty("Interact_01", TB + Vector((.95, .35, 0)), (-1, 0, 0))                      # treatment bed and scanner
 empty("Interact_02", (3.6, B - 1.1, 0), (0, 1, 0))                                # supplies
 empty("Interact_03", SB + Vector((.75, 0, 0)), (-1, 0, 0))                        # care room bed

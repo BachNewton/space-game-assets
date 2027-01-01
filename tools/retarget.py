@@ -928,7 +928,7 @@ class Body(mv.Mover):
         z = fill(h, ankle[:, 2])
         z = np.where(on, h, np.maximum(z, h + clear * self.r.size))
         half = -(self.offsets(t, slerp(D[:-1], D[1:], np.full(n - 1, .5)), slerp(Dt[:-1], Dt[1:], np.full(n - 1, .5)))[..., 2].min(1) + (z[1:] + z[:-1]) / 2)
-        half = np.maximum(half - .0050 * self.r.size, 0)                      # nor may it sink between two frames, more than a sole gives
+        half = np.maximum(half - .0045 * self.r.size, 0)                      # nor may it sink between two frames, more than a sole gives
         z = z + np.maximum(np.r_[half, 0], np.r_[0, half])
         ankle[:, 2] = z
         cut = slice(F - 1, 2 * F - 1) if loop else slice(None)

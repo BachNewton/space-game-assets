@@ -78,8 +78,8 @@
  "style": {
   "kind": "bun",
   "lift": 0.009,
-  "cards": 950,
-  "width": 0.0078,
+  "cards": 700,
+  "width": 0.0084,
   "knot": [
    0.098,
    0.052,
@@ -90,7 +90,8 @@
   "wisps": 40,
   "young": 0.5,
   "fall": 40,
-  "single": 1300
+  "single": 800,
+  "fine": 1150
  },
  "movement": {
   "hem_fix": 0,

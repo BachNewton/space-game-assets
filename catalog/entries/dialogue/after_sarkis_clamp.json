@@ -1,0 +1,192 @@
+{
+ "id": "after_sarkis_clamp",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "What he said",
+ "short": "Davit Sarkis, after the night with the clamp.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_coil_technician"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_coil_technician"
+    },
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "any": [
+      {
+       "fact": "third_clamp",
+       "is": "let_go"
+      },
+      {
+       "fact": "third_clamp",
+       "is": "player_held"
+      },
+      {
+       "fact": "third_clamp",
+       "is": "player_let_go"
+      }
+     ]
+    }
+   ]
+  },
+  "again": false,
+  "first": "from_the_start",
+  "begins": [
+   {
+    "when": {
+     "fact": "third_clamp",
+     "is": "player_held"
+    },
+    "next": "your_hand"
+   }
+  ],
+  "nodes": {
+   "from_the_start": {
+    "who": "crew_coil_technician",
+    "line": "It has to be run in from the beginning. The two weeks in dock, all of it. I know why. Wen told me why.",
+    "intent": "He isn't reproaching anyone, and has been up since four.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "Interact_04"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "whatever"
+   },
+   "whatever": {
+    "who": "crew_coil_technician",
+    "line": "I said hold it down, whatever happens. I said that to Wen. What did I think would happen?",
+    "intent": "He has asked himself that all morning.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“You were thinking of Nare.”",
+      "next": "of_nare"
+     },
+     {
+      "text": "“It would have burned them.”",
+      "next": "i_know"
+     }
+    ]
+   },
+   "of_nare": {
+    "who": "crew_coil_technician",
+    "line": "Yes. That's it, yes. I wasn't thinking of Wen at all.",
+    "intent": "He won't be comforted with it.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "voice": "quiet"
+     }
+    ]
+   },
+   "i_know": {
+    "who": "crew_coil_technician",
+    "line": "I know. I've put my own hand on it since, to see. Only for a second. Sorry. Did it just change? Did you hear that?",
+    "intent": "He breaks off, because the coil is more urgent.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "Did it just",
+      "mark": "did_it_just",
+      "turn_to": "Interact_04"
+     }
+    ]
+   },
+   "your_hand": {
+    "who": "crew_coil_technician",
+    "line": "Is that the hand? Can I see it? No. I'm sorry. You don't have to show me.",
+    "intent": "He has been afraid of this meeting.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "when": "after",
+      "look": "away"
+     }
+    ],
+    "next": "my_clamp"
+   },
+   "my_clamp": {
+    "who": "crew_coil_technician",
+    "line": "It was my clamp. I went, and you took my clamp, and now you can't button your own jacket.",
+    "intent": "He has seen the button, and can't stop seeing it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "and now",
+      "mark": "and_now",
+      "look": "down"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I told you to go.”",
+      "next": "you_did"
+     },
+     {
+      "text": "“It'll heal.”",
+      "next": "three_weeks"
+     }
+    ]
+   },
+   "you_did": {
+    "who": "crew_coil_technician",
+    "line": "You did. And I went. I'd go again. That's what I can't... I'd go again.",
+    "intent": "He is ashamed of the truest thing that he knows.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "I'd go again. That",
+      "mark": "i_d_go_again_tha",
+      "voice": "strained"
+     }
+    ]
+   },
+   "three_weeks": {
+    "who": "crew_coil_technician",
+    "line": "Three weeks, they said. I asked. Nare wants to know if she may paint the bandage.",
+    "intent": "He passes it on because he promised to.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

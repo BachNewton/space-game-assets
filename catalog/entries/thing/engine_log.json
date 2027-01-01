@@ -13,6 +13,51 @@
   "looks": [
    {
     "when": {
+     "all": [
+      {
+       "fact": "first_night_log",
+       "is": "whole"
+      },
+      {
+       "fact": "missed_trip",
+       "is": "told_by_ruiz"
+      }
+     ]
+    },
+    "shows": "The night of full power fills half a page, with every name in it. Further up, on a night in dock, somebody has squeezed in an entry between two lines."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "fact": "first_night_log",
+       "is": "short"
+      },
+      {
+       "fact": "missed_trip",
+       "is": "told_by_ruiz"
+      }
+     ]
+    },
+    "shows": "The night of full power, in one line. Further up, on a night in dock, somebody has squeezed in an entry between two lines."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "quest": "first_night",
+       "is": "done"
+      },
+      {
+       "fact": "missed_trip",
+       "is": "told_by_ruiz"
+      }
+     ]
+    },
+    "shows": "The night of full power has a date, and nothing under it. Further up, on a night in dock, somebody has squeezed in an entry between two lines."
+   },
+   {
+    "when": {
      "fact": "first_night_log",
      "is": "whole"
     },

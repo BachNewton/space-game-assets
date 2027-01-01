@@ -25,22 +25,22 @@
      "is": "told_by_player"
     },
     "next": "on_my_desk"
+   },
+   {
+    "when": {
+     "not": {
+      "fact": "sarkis_secret",
+      "is": "promised"
+     }
+    },
+    "next": "not_the_coil"
    }
   ],
   "nodes": {
    "a_minute": {
     "who": "crew_young_engineer",
-    "line": "Have you got a minute? Davit says one can tell you things.",
+    "line": "Have you got a minute? Davit says that you can keep things to yourself.",
     "intent": "They have come all the way from the engine room, and are out of breath.",
-    "performance": [
-     {
-      "when": "before",
-      "look": "player"
-     },
-     {
-      "look": "away"
-     }
-    ],
     "next": "a_letter"
    },
    "a_letter": {
@@ -88,13 +88,8 @@
    },
    "had_it_once": {
     "who": "crew_young_engineer",
-    "line": "I had the nights here. I liked it. Here she's always standing right behind me. Like, actually behind me.",
+    "line": "I have the nights, and I like them. And every night at two she comes down the stairs and stands behind me. Like, actually behind me.",
     "intent": "They say it without anger.",
-    "performance": [
-     {
-      "look": "down"
-     }
-    ],
     "next": "know_first"
    },
    "in_a_year": {
@@ -277,13 +272,35 @@
    },
    "go_and_ask": {
     "who": "crew_captain",
-    "line": "They won't make it easy for you.",
+    "line": "They won't make it easy for you. I'd be obliged if... Helm, what is that?",
     "intent": "He wishes them luck, in his way.",
     "performance": [
      {
       "look": "player"
+     },
+     {
+      "on": "Helm",
+      "mark": "helm",
+      "turn_to": "Seat_01"
      }
     ]
+   },
+   "not_the_coil": {
+    "who": "crew_young_engineer",
+    "line": "Have you got a minute? It isn't the coil. The coil's fine.",
+    "intent": "Wen has come all the way up to the bridge for this.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "The coil's",
+      "mark": "the_coil_s",
+      "look": "away"
+     }
+    ],
+    "next": "a_letter"
    }
   }
  }

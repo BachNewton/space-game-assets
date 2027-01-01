@@ -340,7 +340,8 @@ class Flower(Herb):
                     if dead:
                         cell = 2
                     elif old:
-                        cell = 2 if u[0] < .10 + .2 * (age > .8) else 5 if u[0] < .5 else 1 if u[0] < .8 else cell
+                        dry = g + .45 * luck[2] + .22 * age - .62 + .16 * (u[0] - .5) + .10 * h * (luck[1] - .5)      # from the tip inward, each frond in its own time, one side ahead of the other
+                        cell = 2 if dry > .40 else 5 if dry > .20 else 1 if dry > .06 else cell
                     elif age > .86:
                         cell = 5 if u[0] < .30 + .5 * (1 - g) else 1
                     elif u[0] < .008:
@@ -443,6 +444,18 @@ class Flower(Herb):
         n = len(P)
         sway = np.stack([0 * g, .25 * high * g ** 1.5, np.full(n, ph / 6.28), 0 * g], 1)
         s.tube(P, .0064 * min(1, .55 + high * .35), .0026, 2 if dead else 0, ONE, sway, 6)
+        if q.get("stake"):                                             # a stick in the soil behind it, and soft ties
+            at = np.array((-.024 * s.light[0] / max(.05, math.hypot(*s.light[:2])), -.024 * s.light[1] / max(.05, math.hypot(*s.light[:2])), 0))
+            s.tube(np.array([at + UP * z for z in (-.03, q["stake"])]), .0052, .0046, 3, ONE, np.zeros(4), 5 if s.far else 7)
+            s.tube(np.array([at + UP * q["stake"], at + UP * (q["stake"] + .0005)]), .0046, .0001, 3, ONE, np.zeros(4), 5 if s.far else 7)
+            for z in np.arange(.22, min(high, q["stake"]) - .05, .27):
+                c = np.array([np.interp(z, P[:, 2], P[:, a]) for a in (0, 1)] + [z])
+                d = c - at - UP * z
+                f = math.hypot(d[0], d[1])
+                d = d / f
+                w = np.linspace(0, 2 * math.pi, 5 if s.far else 13)
+                ring = at + UP * (z + .004 * np.sin(w))[:, None] + np.outer(f / 2 + (f / 2 + .0075) * np.cos(w), d) + np.outer(.0085 * np.sin(w), np.cross(UP, d))
+                s.tube(ring, .0016, .0016, 3, ONE * .55, np.array((0, .25 * high * (z / high) ** 1.5 * .5, ph / 6.28, 0)), 3 if s.far else 4)
         x, i, first = (.20 if high > 1.2 else .05 if not young else .03), 0, high > 1.2
         while x < high * .985:
             f = x / high

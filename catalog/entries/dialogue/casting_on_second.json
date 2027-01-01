@@ -201,10 +201,12 @@
    },
    "walk_": {
     "who": "crew_night_engineer",
-    "line": "I know. I've heard you go by.",
+    "line": "I know. I've heard you go by. Wait. Don't talk now. Nineteen. Twenty.",
     "intent": "It is a piece of her day that she gives away.",
     "performance": [
      {
+      "on": "Wait",
+      "mark": "wait",
       "look": "down"
      }
     ]

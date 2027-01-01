@@ -34,10 +34,6 @@
       {
        "fact": "missed_trip",
        "is": "known"
-      },
-      {
-       "fact": "missed_trip",
-       "is": "kept"
       }
      ]
     }
@@ -193,7 +189,110 @@
       "start": "first_day_ruiz_tells"
      }
     ]
+   },
+   "thought": {
+    "who": "crew_young_engineer",
+    "line": "Have you thought about it? The night that's missing?",
+    "intent": "Wen has waited to be asked.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Tell her about it. I'll come with you.”",
+      "means": "Go to Brandt together",
+      "needs": {
+       "not": {
+        "fact": "missed_trip",
+        "is": "unknown"
+       }
+      },
+      "does": [
+       {
+        "pass_hours": 1,
+        "with": "crew_young_engineer"
+       }
+      ],
+      "next": "together"
+     },
+     {
+      "text": "“I'll keep it to myself.”",
+      "does": [
+       {
+        "set": "missed_trip",
+        "to": "kept"
+       },
+       {
+        "trust": "crew_young_engineer",
+        "by": 5
+       }
+      ],
+      "next": "phew",
+      "note": "Told Ruiz that the missing night stays between us."
+     },
+     {
+      "text": "“Another time.”"
+     }
+    ]
+   },
+   "yes_": {
+    "who": "crew_young_engineer",
+    "line": "Yes? Is it the tape?",
+    "intent": "Wen has seen you coming.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“What happened that night?”",
+      "needs": {
+       "fact": "missed_trip",
+       "is": "unknown"
+      },
+      "next": "tape"
+     },
+     {
+      "text": "“Tell her about it. I'll come with you.”",
+      "means": "Go to Brandt together",
+      "needs": {
+       "not": {
+        "fact": "missed_trip",
+        "is": "unknown"
+       }
+      },
+      "does": [
+       {
+        "pass_hours": 1,
+        "with": "crew_young_engineer"
+       }
+      ],
+      "next": "together"
+     },
+     {
+      "text": "“Another time.”"
+     }
+    ]
    }
-  }
+  },
+  "begins": [
+   {
+    "when": {
+     "fact": "missed_trip",
+     "is": "known"
+    },
+    "next": "thought"
+   },
+   {
+    "when": {
+     "talked": "the_tape_later"
+    },
+    "next": "yes_"
+   }
+  ]
  }
 }

@@ -1,0 +1,358 @@
+{
+ "id": "quill_ines",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Forty soups",
+ "short": "Ines Aalto has a visitor.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Joon speaks only if he came along. The captain, if he came, sits beside the door and listens."
+ ],
+ "tells": [
+  {
+   "lore": "human_planet_6_moon_1_site:secret",
+   "at": "she_is_late",
+   "how": "The observer herself says why she is silent, and for whom she waits."
+  }
+ ],
+ "values": {
+  "place": "human_planet_6_moon_1_site",
+  "room": "Room_Shelter",
+  "with": [
+   "observer_aalto",
+   "crew_scientist"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "observer_aalto"
+    },
+    {
+     "quest": "the_listening_watch",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "quill_noon_heard",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": true,
+  "first": "sit_",
+  "nodes": {
+   "sit_": {
+    "who": "observer_aalto",
+    "line": "Sit. On the bunk. Not there, that's the questions. Sorry. I've forgotten how this goes. Do you want soup? I've got forty soups.",
+    "intent": "She is glad, and doesn't know where to put it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "Not",
+      "mark": "not",
+      "look": "down"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "quill_with",
+       "is": "joon"
+      },
+      "next": "every_evening"
+     }
+    ],
+    "next": "hub"
+   },
+   "every_evening": {
+    "who": "crew_scientist",
+    "line": "I put your supper at your door. Every evening. With the cup on the left.",
+    "intent": "He has to get it out at once.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "observer_aalto"
+     }
+    ],
+    "next": "who_eats"
+   },
+   "who_eats": {
+    "who": "observer_aalto",
+    "line": "Every evening? But who eats it?",
+    "intent": "It is so far from anything that she has thought about for months.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised"
+     },
+     {
+      "look": "crew_scientist"
+     }
+    ],
+    "next": "somebody_does",
+    "branches": [
+     {
+      "when": {
+       "any": [
+        {
+         "fact": "joon_knows_eater",
+         "is": true
+        }
+       ]
+      },
+      "next": "two_forks"
+     }
+    ]
+   },
+   "hub": {
+    "who": "observer_aalto",
+    "line": "You can ask. I ask all day.",
+    "intent": "She has sat down on the floor, so that her visitors have the bunk.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Why did you stop writing?”",
+      "next": "by_name"
+     },
+     {
+      "text": "“What do they say to you?”",
+      "next": "they_mean_it"
+     },
+     {
+      "text": "“Your tone comes late.”",
+      "needs": {
+       "fact": "late_tone",
+       "is": true
+      },
+      "next": "she_is_late"
+     },
+     {
+      "text": "“What is the key for?”",
+      "needs": {
+       "not": {
+        "fact": "late_tone",
+        "is": true
+       }
+      },
+      "next": "for_the_key"
+     },
+     {
+      "text": "“Are you all right?”",
+      "next": "otherwise"
+     },
+     {
+      "text": "“I'll stay until noon.”",
+      "next": "the_bunk"
+     }
+    ]
+   },
+   "by_name": {
+    "who": "observer_aalto",
+    "line": "Whoever's called by name has to report it, and is fetched the same day. They've called me by name since the spring. So I'd have to write that, or lie. I get as far as: all is well here.",
+    "intent": "She points at a stack of paper.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "So I'd",
+      "mark": "so_i_d",
+      "look": "player"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "they_mean_it": {
+    "who": "observer_aalto",
+    "line": "Ines, you sound tired. You may stop whenever you like. All of them, in the same instant. And they mean it! If they didn't mean it, I could sleep.",
+    "intent": "She says their sentence softly, and a little too well.",
+    "performance": [
+     {
+      "voice": "quiet"
+     },
+     {
+      "on": "And they",
+      "mark": "and_they",
+      "voice": "plain"
+     }
+    ],
+    "next": "plums"
+   },
+   "plums": {
+    "who": "observer_aalto",
+    "line": "And then somebody's late. After all the others. I asked what they're afraid of. Nothing, they said. And then, three seconds later, she said: plums.",
+    "intent": "She waits for the player to laugh, and would understand it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "plums",
+      "mark": "plums",
+      "look": "player"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "she_is_late": {
+    "who": "observer_aalto",
+    "line": "You've noticed? It isn't me who's late. At noon I ask them something, and they answer, all at once. And then somebody answers once more. When I hear her, I press the key.",
+    "intent": "She is overjoyed that somebody noticed.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "quill_with",
+       "is": "joon"
+      },
+      "next": "not_a_machine"
+     }
+    ],
+    "next": "nobody_else"
+   },
+   "not_a_machine": {
+    "who": "crew_scientist",
+    "line": "I said that it isn't a machine. I thought it was you. It's not even... who is it?",
+    "intent": "The ground moves under his numbers.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "observer_aalto"
+     }
+    ],
+    "next": "nobody_else"
+   },
+   "nobody_else": {
+    "who": "observer_aalto",
+    "line": "Nobody in there is ever late. They can't be. So who is that?",
+    "intent": "It is the only thing that she has wanted to know for months.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "otherwise": {
+    "who": "observer_aalto",
+    "line": "I sleep in a chair, I've got one good sock, and I talk to two million people. Otherwise, yes. Why, how do I look?",
+    "intent": "She really wants to know.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "Why",
+      "mark": "why",
+      "look": "player"
+     }
+    ],
+    "answers_of": "hub"
+   },
+   "the_bunk": {
+    "who": "observer_aalto",
+    "line": "Then take the bunk. I sleep in the chair. I don't hear it so well from over there.",
+    "intent": "She says it, and only then hears how it sounds.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "somebody_does": {
+    "who": "crew_scientist",
+    "line": "Somebody does. Every night. It's always empty. Aren't you hungry? You look... have you got anything except soup?",
+    "intent": "He has looked at her properly for the first time.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "on": "Aren't",
+      "mark": "aren_t",
+      "look": "observer_aalto"
+     }
+    ],
+    "next": "hub"
+   },
+   "two_forks": {
+    "who": "crew_scientist",
+    "line": "The captain does. Every night, on the floor. I put two forks now. Aren't you hungry? Have you got anything except soup?",
+    "intent": "He has never said it aloud before.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "on": "Aren't",
+      "mark": "aren_t",
+      "look": "observer_aalto"
+     }
+    ],
+    "next": "hub"
+   },
+   "for_the_key": {
+    "who": "observer_aalto",
+    "line": "One tone, every noon. It tells them at home that somebody's alive here. A machine could do it, and it would be on time. I'm never on time. I wait for her.",
+    "intent": "She says it as if the player knew who that is.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "I wait",
+      "mark": "i_wait",
+      "look": "player"
+     }
+    ],
+    "next": "she_is_late_2"
+   },
+   "she_is_late_2": {
+    "who": "observer_aalto",
+    "line": "I ask them something, and they answer, all at once. And then somebody answers once more. When I hear her, I press the key.",
+    "intent": "It is the first time that she tells anybody.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "next": "nobody_else"
+   }
+  },
+  "begins": [
+   {
+    "when": {
+     "talked": "quill_ines"
+    },
+    "next": "hub"
+   }
+  ]
+ }
+}

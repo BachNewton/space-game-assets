@@ -1,0 +1,579 @@
+{
+ "id": "quill_noon",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Noon",
+ "short": "Two million people, and one.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "No music, and no effect on the voices. The silence before the late word is as long as it says on the wall: three seconds, or eleven.",
+  "Those who came along speak only if they are there. The Joined speak to whoever is."
+ ],
+ "values": {
+  "place": "human_planet_6_moon_1_site",
+  "room": "Room_Shelter",
+  "with": [
+   "observer_aalto",
+   "joined_at_noon",
+   "joined_who_comes_after",
+   "crew_scientist",
+   "crew_captain"
+  ],
+  "by_voice": [
+   "joined_at_noon",
+   "joined_who_comes_after"
+  ],
+  "again": false,
+  "first": "will_you",
+  "nodes": {
+   "will_you": {
+    "who": "observer_aalto",
+    "line": "Six minutes. Will you ask today? If they only ever answer me like that, then it's me.",
+    "intent": "She has thought of that for months, and had nobody to try it with.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "away"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“What should I ask?”",
+      "next": "small"
+     },
+     {
+      "text": "“What do you miss?”",
+      "means": "Ask it yourself. Then they know your voice",
+      "does": [
+       {
+        "set": "quill_question",
+        "to": "miss"
+       }
+      ],
+      "next": "goes_out"
+     },
+     {
+      "text": "“Is anybody in there?”",
+      "means": "Ask it yourself. Then they know your voice",
+      "does": [
+       {
+        "set": "quill_question",
+        "to": "anybody"
+       }
+      ],
+      "next": "goes_out"
+     },
+     {
+      "text": "“No. You ask.”",
+      "means": "Leave it to her",
+      "next": "ines_asks"
+     }
+    ]
+   },
+   "small": {
+    "who": "observer_aalto",
+    "line": "Something small. They're very good at the large ones.",
+    "intent": "She has learned that in four months.",
+    "answers": [
+     {
+      "text": "“What did you have for breakfast?”",
+      "means": "Ask it yourself. Then they know your voice",
+      "does": [
+       {
+        "set": "quill_question",
+        "to": "small"
+       }
+      ],
+      "next": "goes_out"
+     },
+     {
+      "text": "“Then you ask.”",
+      "means": "Leave it to her",
+      "next": "ines_asks"
+     }
+    ]
+   },
+   "ines_asks": {
+    "who": "observer_aalto",
+    "line": "What stood on the shelf, over the bed?",
+    "intent": "She says it into the microphone, like somebody at a neighbor's door.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "next": "goes_out"
+   },
+   "goes_out": {
+    "who": "observer_aalto",
+    "line": "Now don't breathe.",
+    "intent": "She has her left hand on the key.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "quill_with",
+       "is": "joon"
+      },
+      "next": "greets_joon"
+     },
+     {
+      "when": {
+       "fact": "quill_with",
+       "is": "captain"
+      },
+      "next": "greets_captain"
+     }
+    ],
+    "next": "greets_you"
+   },
+   "greets_joon": {
+    "who": "joined_at_noon",
+    "line": "Ines. You have company. Joon, you may stop counting.",
+    "intent": "They mean well, and it is meant for him.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "voice": "warm"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "quill_question",
+       "is": "miss"
+      },
+      "next": "miss_"
+     },
+     {
+      "when": {
+       "fact": "quill_question",
+       "is": "anybody"
+      },
+      "next": "anybody_"
+     },
+     {
+      "when": {
+       "fact": "quill_question",
+       "is": "small"
+      },
+      "next": "breakfast"
+     }
+    ],
+    "next": "shelf_"
+   },
+   "greets_captain": {
+    "who": "joined_at_noon",
+    "line": "Ines. You have company. Captain, you may put it down.",
+    "intent": "They mean well, and it is meant for him.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "voice": "warm"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "quill_question",
+       "is": "miss"
+      },
+      "next": "miss_"
+     },
+     {
+      "when": {
+       "fact": "quill_question",
+       "is": "anybody"
+      },
+      "next": "anybody_"
+     },
+     {
+      "when": {
+       "fact": "quill_question",
+       "is": "small"
+      },
+      "next": "breakfast"
+     }
+    ],
+    "next": "shelf_"
+   },
+   "greets_you": {
+    "who": "joined_at_noon",
+    "line": "Ines. You have company. First Officer, you came alone. You needn't do that.",
+    "intent": "They mean well, and it is meant for the player.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "voice": "warm"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "quill_question",
+       "is": "miss"
+      },
+      "next": "miss_"
+     },
+     {
+      "when": {
+       "fact": "quill_question",
+       "is": "anybody"
+      },
+      "next": "anybody_"
+     },
+     {
+      "when": {
+       "fact": "quill_question",
+       "is": "small"
+      },
+      "next": "breakfast"
+     }
+    ],
+    "next": "shelf_"
+   },
+   "miss_": {
+    "who": "joined_at_noon",
+    "line": "Nothing. Whatever we had is here. What is it that you miss?",
+    "intent": "It is an honest question.",
+    "performance": [
+     {
+      "voice": "warm"
+     }
+    ],
+    "next": "blue"
+   },
+   "blue": {
+    "who": "joined_who_comes_after",
+    "line": "Blue.",
+    "intent": "One voice, after all of them.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "voice": "hurried"
+     }
+    ],
+    "next": "now_"
+   },
+   "anybody_": {
+    "who": "joined_at_noon",
+    "line": "Everybody is in here. There is room.",
+    "intent": "They don't see what the question could mean.",
+    "performance": [
+     {
+      "voice": "warm"
+     }
+    ],
+    "next": "who_late"
+   },
+   "who_late": {
+    "who": "joined_who_comes_after",
+    "line": "Who?",
+    "intent": "One voice, after all of them.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "voice": "hurried"
+     }
+    ],
+    "next": "never_asked"
+   },
+   "shelf_": {
+    "who": "joined_at_noon",
+    "line": "There were many beds, and many shelves. You have only the one, Ines.",
+    "intent": "They are sorry for her.",
+    "performance": [
+     {
+      "voice": "warm"
+     }
+    ],
+    "next": "plums_late"
+   },
+   "plums_late": {
+    "who": "joined_who_comes_after",
+    "line": "Plums.",
+    "intent": "One voice, after all of them.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "voice": "hurried"
+     }
+    ],
+    "next": "now_"
+   },
+   "now_": {
+    "who": "observer_aalto",
+    "line": "There. Now.",
+    "intent": "She has pressed the key before she says it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "Now",
+      "mark": "now",
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "quill_with",
+       "is": "joon"
+      },
+      "next": "three_four"
+     },
+     {
+      "when": {
+       "fact": "quill_with",
+       "is": "captain"
+      },
+      "next": "sit_down"
+     }
+    ],
+    "next": "you_heard"
+   },
+   "three_four": {
+    "who": "crew_scientist",
+    "line": "Three point four. Three point four one. It said my name, and I still... I counted. I can't not count.",
+    "intent": "He has held on to the only thing that he had.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "I can't",
+      "mark": "i_can_t",
+      "voice": "strained"
+     }
+    ],
+    "next": "you_heard"
+   },
+   "sit_down": {
+    "who": "crew_captain",
+    "line": "That was meant for me. It was very kindly said. I believe I should like to sit down.",
+    "intent": "He is pale, and polite.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "next": "you_heard"
+   },
+   "you_heard": {
+    "who": "observer_aalto",
+    "line": "You heard it. What did you hear?",
+    "intent": "She doesn't say what she would like to be told.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Somebody.”",
+      "next": "because_i"
+     },
+     {
+      "text": "“A word.”",
+      "next": "one_word"
+     },
+     {
+      "text": "“I don't know.”",
+      "next": "write_that"
+     }
+    ]
+   },
+   "because_i": {
+    "who": "observer_aalto",
+    "line": "Don't say that because I want it.",
+    "intent": "She has wanted to hear it for months, and can't use it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "next": "soup_"
+   },
+   "one_word": {
+    "who": "observer_aalto",
+    "line": "Yes. One. It's never more than one.",
+    "intent": "She writes it on a strip of paper.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "next": "soup_"
+   },
+   "write_that": {
+    "who": "observer_aalto",
+    "line": "Good. Would you write that down for me? With the date?",
+    "intent": "She is relieved that somebody else doesn't know, either.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "glad"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "soup_"
+   },
+   "soup_": {
+    "who": "observer_aalto",
+    "line": "We've never missed a noon. Do you want soup now?",
+    "intent": "The day is over for her. It is four minutes past twelve.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Who is we?”",
+      "next": "two_people"
+     },
+     {
+      "text": "“What kinds are there?”",
+      "next": "tomato"
+     }
+    ]
+   },
+   "two_people": {
+    "who": "observer_aalto",
+    "line": "She and I. Two people. I know who else says we. I know how it... she and I.",
+    "intent": "She has heard it herself.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "tomato": {
+    "who": "observer_aalto",
+    "line": "Tomato. Forty tomato. There was a leek one, in the winter. Where did I put the spoon?",
+    "intent": "She looks for it among the papers.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "breakfast": {
+    "who": "joined_at_noon",
+    "line": "Bread. Two million kinds of bread. You had nothing, First Officer. You were too early.",
+    "intent": "They would have liked the player to have eaten.",
+    "performance": [
+     {
+      "voice": "warm"
+     }
+    ],
+    "next": "burnt"
+   },
+   "burnt": {
+    "who": "joined_who_comes_after",
+    "line": "Burnt.",
+    "intent": "One voice, after all of them.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "voice": "hurried"
+     }
+    ],
+    "next": "now_"
+   },
+   "never_asked": {
+    "who": "observer_aalto",
+    "line": "She's never asked me anything.",
+    "intent": "She forgets the key, for as long as it takes to say it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "quill_with",
+       "is": "joon"
+      },
+      "next": "three_four"
+     },
+     {
+      "when": {
+       "fact": "quill_with",
+       "is": "captain"
+      },
+      "next": "sit_down"
+     }
+    ],
+    "next": "you_heard"
+   }
+  }
+ }
+}

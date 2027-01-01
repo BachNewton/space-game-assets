@@ -181,21 +181,19 @@
    },
    "come": {
     "who": "crew_scientist",
-    "line": "I have eleven. They're for the experiment. They were.",
+    "line": "I have eleven. Two are weak, so nine. Nine and a half. Mind the cable.",
     "intent": "He has found something that he can do about it.",
     "performance": [
      {
-      "when": "before",
-      "pause": "breath"
-     },
-     {
-      "look": "player"
+      "on": "Mind",
+      "mark": "mind",
+      "look": "down"
      }
     ]
    },
    "go": {
     "who": "crew_scientist",
-    "line": "Of course. I'll go back and switch it off.",
+    "line": "Of course. There's a good deal to switch off. Which does one switch off first?",
     "intent": "Nobody else has to do it, and nobody else will notice.",
     "performance": [
      {
