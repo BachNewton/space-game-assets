@@ -25,6 +25,8 @@ sys.path.insert(0, HERE)
 OFFICERS = os.path.join(HERE, "crew")
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import materials
+import room_lamps
+import solid_room
 from medical_pictures import DAYLIGHT, RECTS, SHEET
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 DRAFT = "draft" in ARGS
@@ -602,7 +604,7 @@ def export(top, path):
         ob.hide_set(False)
         ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True,
-                              export_animations=bool(CLIPS), export_animation_mode="NLA_TRACKS")
+                              export_animations=bool(CLIPS), export_animation_mode="NLA_TRACKS", export_lights=True, export_extras=True)
     for name in CLIPS:
         for ob, prop, keys in CLIPS[name]:
             for tr in ob.animation_data.nla_tracks:
@@ -2488,8 +2490,28 @@ for k, a in enumerate((-58, -20, 20, 58), 1):
 hidden(solid("Trigger_01", (0, B, 1.1), (1.8, 2.0, 2.2)))
 hidden(solid("Trigger_02", (CX, (D0 + D1) / 2, 1.1), (2.0, W2, 2.2)))
 tidy(root)
+solid_room.close(root, also=[(0, B + 1.7, 1.5), (CX - 2, CY - 2, 1.5)])
+lamps, LAMP = room_lamps.Lamps(root), "Cabin light"      # strengths: fitted to the light in the pictures
+glow = lambda name, least=.004, mat=LAMP: [p for p in room_lamps.glowing(name, mat) if p.area > least]     # noqa: E731
+band, ring = sorted(glow("Walls")[:2], key=lambda p: p.middle[2])
+lamps.add("Ceiling", room_lamps.round_(ring, 6), 370, color=(1, .90, .79), lift=.09)
+lamps.add("Cove", room_lamps.round_(band, 4), 90, alert="red")
+lamps.add("Spot", glow("CeilingFittings"), 150, color=(1, .90, .79), shape="disc")
+lamps.add("CarePanel", glow("CareRoom_Fittings", .3), 64, color=(1, .90, .79), shape="panel")
+lenses = glow("LampsAndReadings")
+for s in (1, -1):
+    lamps.add("Treatment", room_lamps.joined([p for p in lenses if (p.middle[0] > CX) == (s > 0)]), 8, shape="disc", sizes=(.55, .55))
+lamps.add("Bed", glow("BedsideWalls"), 6, shape="disc")
+lamps.add("Counter", [p.side(-Z) for p in glow("Supplies", .1)], 5)
+lamps.add("Daylight", glow("GardenLedge", .5, "Daylight panel") + glow("CareRoom_Fittings", .5, "Daylight panel"), 68, color=(.78, .88, 1), shape="panel")
+lamps.add("VisitorBed", glow("VisitorBed")[0], 2, toward=-Z, sizes=(1.4, 2.0), shape="panel")
+lamps.add("Scanner", glow("Scanner_Light", mat="Field light")[0], 2, color=(.12, .30, 1), toward=-Z, parent=scan, sizes=(.05, 1.3))
+lamps.add("Corridor", room_lamps.joined(glow("Corridor", .1)), 22)
+lamps.report()
 bpy.context.view_layer.update()
 export(root, os.path.join(HERE, "common_resolve_medical_bay.glb"))
+for ob, _ in lamps.made:                          # the pictures have lamps of their own, which shine on people and through windows too
+    ob.hide_render = True
 
 # ================================================================ pictures
 studio()

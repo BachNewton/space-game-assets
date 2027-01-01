@@ -26,6 +26,8 @@ sys.path.insert(0, HERE)
 OFFICERS = os.path.join(HERE, "crew")
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import materials
+import room_lamps
+import solid_room
 from engine_pictures import LABELS, RECTS, SIZE
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 DRAFT = "draft" in ARGS
@@ -599,7 +601,7 @@ def export(top, path):
         ob.hide_set(False)
         ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True,
-                              export_animations=bool(CLIPS), export_animation_mode="NLA_TRACKS")
+                              export_animations=bool(CLIPS), export_animation_mode="NLA_TRACKS", export_lights=True, export_extras=True)
     for name in CLIPS:
         for ob, prop, keys in CLIPS[name]:
             for tr in ob.animation_data.nla_tracks:
@@ -2086,8 +2088,8 @@ for k in range(STEPS):
     if k % 3 == 0:
         block(bm, (0, a0 - .034, z - .054), (STAIR_W - .30, .016, .012), SHADE, .002)
         block(bm, (0, a0 - .034, z - .0605), (STAIR_W - .33, .010, .006), LIT, .002)
-    for x in (-STAIR_W / 2 + .025, STAIR_W / 2 - .025):      # angles that hang each step between the stringers
-        block(bm, (x, y - .01, z - .068), (.045, .19, .036), SHADE, 0)
+    for x in (-STAIR_W / 2 + .025, STAIR_W / 2 - .025):      # angles that hang each step between the stringers, let into it by a millimeter
+        block(bm, (x, y - .01, z - .067), (.045, .19, .036), SHADE, 0)
 slope = Vector((0, DECK_Y - STAIR_Y0, DECK_Z)).normalized()
 for q in (-1, 1):
     x = q * (STAIR_W / 2 + .028)
@@ -2882,8 +2884,26 @@ solid("Collision_Cart", CART + Vector((0, -.06, .5)), (.80, 1.70, 1.0))
 hidden(solid("Trigger_01", (0, -HALF_L, 1.1), (2.2, 2.0, 2.2)))
 hidden(solid("Trigger_02", (0, -HALF_L, DECK_Z + 1.1), (1.7, 2.0, 2.2)))
 tidy(root)
+solid_room.close(root, also=[(0, -HALF_L - 1.7, 1.5), (0, -HALF_L - 1.7, DECK_Z + 1.5)])
+lamps, LAMP = room_lamps.Lamps(root), "Cabin light"      # strengths: fitted to the light in the pictures
+glow = lambda name, mat=LAMP: room_lamps.glowing(name, mat)     # noqa: E731
+over = {(i, s): glow("CeilingBay" if (i, s) == (1, "P") else f"WallBay_Ceiling_{i}{s}") for i in range(1, 9) for s in "PS"}
+lamps.add("Ceiling", [room_lamps.joined([p for i in (k, k + 1) for p in over[i, s][1:]]) for s in "PS" for k in (1, 3, 5, 7)], 4600, color=(1, .89, .76), shape="panel", sizes=(3.6, 4.5))
+deck_ = sorted(glow("GalleryCeiling"), key=lambda p: (round(p.middle[1]), p.middle[0]))
+lamps.add("Gallery", [room_lamps.joined(deck_[k:k + 2]) for k in (0, 2, 4, 6)], 800, color=(1, .89, .76), shape="panel", sizes=(1.7, 2.0))
+lamps.add("Core", room_lamps.cut(room_lamps.joined(glow("Core_Glow", "Core glow")), 6, lambda q: np.arctan2(q[:, 2] - AXIS, q[:, 0])), 2300, color=(.16, .36, 1))
+lamps.add("Stairs", [room_lamps.joined(glow(n)).side(-Z) for n in ("Stairs", "Stairs_S")], 10, toward=lambda p: (0, -abs(p.along[2]), -abs(p.along[1])))
+lamps.add("Channel", room_lamps.joined(glow("ServiceChannel")), 24, toward=Z)
+for z in (0, DECK_Z):
+    lamps.add("Corridor", room_lamps.joined([p for p in glow("Corridors") if z < p.middle[2] < z + 3]), 25)
+lamps.add("Bench", glow("Workbench")[0], 6)
+lamps.add("Rack", glow("CellRack")[0].side(-Z), 20)
+lamps.add("Alarm", [glow(f"Alarm_{k:02d}", "Alarm light")[0] for k in range(1, 13)], 12 * 70, color=(1, .07, .03), alert="flash", toward=lambda p: (-p.middle[0], 0, 0), sizes=(.06, 1.8))
+lamps.report()
 bpy.context.view_layer.update()
 export(root, os.path.join(HERE, "common_resolve_engine_room.glb"))
+for ob, _ in lamps.made:                          # the pictures have lamps of their own, which shine on people and through windows too
+    ob.hide_render = True
 
 # ================================================================ pictures
 scene.world = bpy.data.worlds.new("Studio")

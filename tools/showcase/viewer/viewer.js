@@ -194,7 +194,7 @@ function start(box, list) {
       if (model) { scene.remove(model); mixer.stopAllAction(); dispose(model); }
       model = gltf.scene; inside = m.kind === 'room'; looks = people; cards = [];
       model.traverse(o => {
-        if (HIDE.test(o.name) || (m.kind === 'city' && /^LOD[1-9]/.test(o.name))) o.visible = false;
+        if (HIDE.test(o.name) || o.isLight || (m.kind === 'city' && /^LOD[1-9]/.test(o.name))) o.visible = false;
         if (m.kind === 'nebula' && /^Card/.test(o.name)) cards.push(o);
         if (o.isMesh && m.kind === 'world') world(o);
         if (o.isMesh && PHONE) slim(o.material);

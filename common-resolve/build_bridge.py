@@ -27,6 +27,8 @@ sys.path.insert(0, HERE)
 OFFICERS = os.path.join(HERE, "crew")
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import materials
+import room_lamps
+import solid_room
 from console_pictures import RECTS, SIZE
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 DRAFT = "draft" in ARGS
@@ -601,7 +603,7 @@ def export(top, path):
         ob.hide_set(False)
         ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True,
-                              export_animations=bool(CLIPS), export_animation_mode="NLA_TRACKS")
+                              export_animations=bool(CLIPS), export_animation_mode="NLA_TRACKS", export_lights=True, export_extras=True)
     for name in CLIPS:
         for ob, prop, keys in CLIPS[name]:
             for tr in ob.animation_data.nla_tracks:
@@ -1730,10 +1732,22 @@ for s in (1, -1):
     solid(f"Collision_Planter_{'P' if s > 0 else 'S'}", (s * 2.65, 5.2, STEP + .4), (1.9, .5, .8))
 hidden(solid("Trigger_01", (0, REAR - .2, STEP + 1.1), (1.8, 2.0, 2.2)))
 tidy(root)
+solid_room.close(root, also=[(0, REAR + 1.6, STEP + 1.5)])
+lamps, LAMP = room_lamps.Lamps(root), "Cabin light"
+band, ring = sorted(room_lamps.glowing("Walls", LAMP)[:2], key=lambda p: p.middle[2])      # strengths: fitted to the light in the pictures
+lamps.add("Ceiling", room_lamps.round_(ring, 8, centre), 410, alert="dim", lift=.09)
+lamps.add("Cove", room_lamps.round_(band, 8, centre), 156, alert="red")
+lamps.add("Spot", [p for p in room_lamps.glowing("CeilingFittings", LAMP) if p.area > .005], 37, shape="disc", alert="dim")
+lamps.add("Dais", room_lamps.round_(room_lamps.glowing("CommandDais", LAMP)[0], 4, CMD), 3)
+lamps.add("Step", room_lamps.row(room_lamps.glowing("Floor", LAMP)[0], 2), 6)
+lamps.add("Corridor", room_lamps.joined(room_lamps.glowing("Corridor", LAMP)[:4]), 25)
+lamps.report()
 
 # ================================================================ checks
 bpy.context.view_layer.update()
 export(root, os.path.join(HERE, "common_resolve_bridge.glb"))
+for ob, _ in lamps.made:                          # the pictures have lamps of their own, which shine on people and through windows too
+    ob.hide_render = True
 
 CROWN = [(1.06, -2.0), (1.02, -.4), (1.0, .10), (.99, .28), (.86, 3.34), (.835, 3.62), (.76, 3.95), (.62, 4.13), (.30, 4.24), (.02, 4.25)]     # share of the outline, height
 CROWN_X, CROWN_BOW, CROWN_AFT = 7.95, 7.1, 20.0

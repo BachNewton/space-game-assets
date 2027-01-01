@@ -164,7 +164,7 @@ async function fetchShips(at) {
   busy = true;
   try {
     const { scene: root, animations } = await load(s.model, p => { s.el.style.setProperty('--come', p); });
-    root.traverse(o => { if (HIDE.test(o.name)) o.visible = false; if (o.isMesh) { o.castShadow = o.receiveShadow = !/^Soot|Glow|Field/.test(o.name); } });
+    root.traverse(o => { if (HIDE.test(o.name) || o.isLight) o.visible = false; if (o.isMesh) { o.castShadow = o.receiveShadow = !/^Soot|Glow|Field/.test(o.name); } });
     root.updateMatrixWorld(true);
     const box = new THREE.Box3(); root.traverseVisible(o => { if (o.isMesh) box.expandByObject(o); });
     const k = 1 / (box.getSize(new THREE.Vector3()).length() / 2), hold = new THREE.Group();

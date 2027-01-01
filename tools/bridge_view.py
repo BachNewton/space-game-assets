@@ -95,6 +95,8 @@ def rays(yaw, wide, tall, n):
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bridge_file = next(f for f in sorted(glob.glob(os.path.join(FOLDER, "*_bridge.glb"))))
 room = load(bridge_file)
+for o in room:                                   # this tool lights the room itself
+    o.hide_render |= o.type == "LIGHT"
 bpy.context.view_layer.update()
 blocks = solid(room)
 origin = next((o for o in room if o.name.startswith("Ship_Origin")), None) if "nohull" not in args else None
