@@ -18,7 +18,8 @@
    "button": "a",
    "key": "key_enter",
    "does": "Move or use",
-   "side": "left"
+   "side": "left",
+   "go": "container"
   },
   {
    "button": "x",
@@ -63,6 +64,20 @@
    "about": "Darkens the picture so that text can be read"
   },
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "title",
    "layer": "panels",
    "anchor": "center",
@@ -71,8 +86,8 @@
     -486
    ],
    "size": [
-    800,
-    70
+    1728,
+    84
    ],
    "about": "Where you are"
   },
@@ -81,33 +96,14 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    148,
-    -486
+    134,
+    -470
    ],
    "size": [
-    716,
-    70
+    730,
+    51
    ],
    "about": "LB and RB go to the next tab, from anywhere on the screen"
-  },
-  {
-   "name": "places",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
-    -864,
-    -382
-   ],
-   "size": [
-    1010,
-    50
-   ],
-   "data": {
-    "place": {
-     "source": "cargo.place",
-     "sample": "Ship"
-    }
-   }
   },
   {
    "name": "good_fever_medicine",
@@ -115,11 +111,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -316
+    -312
    ],
    "size": [
     1010,
-    78
+    76
    ],
    "data": {
     "name": {
@@ -151,11 +147,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -232
+    -230
    ],
    "size": [
     1010,
-    78
+    76
    ],
    "data": {
     "name": {
@@ -192,7 +188,7 @@
    ],
    "size": [
     1010,
-    78
+    76
    ],
    "data": {
     "name": {
@@ -225,11 +221,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -64
+    -66
    ],
    "size": [
     1010,
-    78
+    76
    ],
    "data": {
     "name": {
@@ -262,11 +258,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    20
+    16
    ],
    "size": [
     1010,
-    78
+    76
    ],
    "data": {
     "name": {
@@ -299,11 +295,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    104
+    98
    ],
    "size": [
     1010,
-    78
+    76
    ],
    "data": {
     "name": {
@@ -336,11 +332,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    188
+    180
    ],
    "size": [
     1010,
-    78
+    76
    ],
    "data": {
     "name": {
@@ -373,11 +369,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    272
+    262
    ],
    "size": [
     1010,
-    78
+    76
    ],
    "data": {
     "name": {
@@ -404,39 +400,16 @@
    }
   },
   {
-   "name": "details",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
-    196,
-    -382
-   ],
-   "size": [
-    668,
-    420
-   ],
-   "data": {
-    "name": {
-     "source": "good_fever_medicine.name",
-     "sample": "Fever medicine"
-    },
-    "look": {
-     "source": "good_fever_medicine.look",
-     "sample": "A flat white box with a gold House seal and a temperature strip, twelve glass vials inside."
-    }
-   }
-  },
-  {
    "name": "room",
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    196,
-    62
+    186,
+    76
    ],
    "size": [
-    668,
-    334
+    678,
+    322
    ],
    "data": {
     "mass": {
@@ -450,18 +423,27 @@
    }
   },
   {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
+   "name": "details",
+   "layer": "panels",
+   "anchor": "center",
    "offset": [
-    -960,
-    -108
+    186,
+    -376
    ],
    "size": [
-    1920,
-    108
+    678,
+    374
    ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+   "data": {
+    "name": {
+     "source": "good_fever_medicine.name",
+     "sample": "Fever medicine"
+    },
+    "look": {
+     "source": "good_fever_medicine.look",
+     "sample": "A flat white box with a gold House seal and a temperature strip, twelve glass vials inside."
+    }
+   }
   }
  ],
  "picture": "common-resolve/renders/7_hangar_inside.png"

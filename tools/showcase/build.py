@@ -79,8 +79,10 @@ def collect(n, folder, name, home):
     got = {}
     for f in src:
         b = os.path.basename(f)[:-4]
-        c = chapter(b) if folder not in ("civilian-ships", "shared") else name
+        c = chapter(b) if folder not in ("civilian-ships", "shared", "ui") else name
         t = title(b, home)
+        if folder == "ui":                                            # <number>_<chapter>--<title>, from ui/build/sheets.py
+            c, t = b.split("_", 1)[1].replace("_", " ").split("--")
         file = re.sub(r'[\\/:*?"<>|]', "", t if c == name or t.lower().startswith(c.split()[0].lower()[:5]) else f"{c} - {t}") + ".jpg"
         if any(file == x[0] for x in got.get(c, [])):
             file = file[:-4] + " " + b.split("_")[0] + ".jpg"
@@ -142,7 +144,7 @@ more = []
 for i, (folder, name, sub, color, story) in enumerate(OTHERS, len(SETS) + 1):
     there, got = collect(i, folder, name, "")
     allp = [x for c in got.values() for x in c]
-    lead = {"made-people": "Tenders, no two", "civilian-ships": "All six at true scale", "shared": "Nebula emission"}[folder]
+    lead = {"made-people": "Tenders, no two", "civilian-ships": "All six at true scale", "shared": "Nebula emission", "ui": "All together"}[folder]
     hero = next((f for f, t in allp if lead.lower() in t.lower()), allp[0][0])
     save(os.path.join(OUT, there, "index.html"), page(name, f'<header class="set"><img src="Pictures/{esc(hero)}" alt=""><div><a class="back" href="../index.html">All cultures</a><h1>{esc(name)}</h1><p>{esc(story)}</p></div></header><main>{contents(got)}{gallery(got)}</main>', color))
     content.append(dict(folder=folder, there=there, name=name, species=name, story=story, hero=hero, got=got))

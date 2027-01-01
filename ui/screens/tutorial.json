@@ -1,0 +1,223 @@
+{
+ "id": "tutorial",
+ "name": "Learning to fly",
+ "view": "third person",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "How the game teaches: one thing at a time, in the real place, and it goes on when the player has done it, not when they have read it.",
+ "layers": [
+  "world",
+  "panels"
+ ],
+ "first_focus": null,
+ "buttons": [
+  {
+   "button": "rs_move",
+   "key": "key_wasd",
+   "does": "Slide"
+  },
+  {
+   "button": "ls_move",
+   "key": "mouse_move",
+   "does": "Turn"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Skip this lesson",
+   "go": "flight"
+  },
+  {
+   "button": "view",
+   "key": "key_m",
+   "does": "All lessons"
+  }
+ ],
+ "elements": [
+  {
+   "name": "nose",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -40,
+    -70
+   ],
+   "size": [
+    80,
+    80
+   ],
+   "about": "Where the bow points"
+  },
+  {
+   "name": "drift",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    56,
+    -108
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "about": "Where the ship really goes, as a ring. The line to the nose shows how far it slides.",
+   "data": {
+    "direction": {
+     "source": "ship.velocity.direction",
+     "sample": [
+      4.3,
+      2.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "wanted",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    60,
+    -118
+   ],
+   "size": [
+    120,
+    120
+   ],
+   "about": "Where the drift ring should go"
+  },
+  {
+   "name": "own_ship",
+   "layer": "panels",
+   "anchor": "bottom left",
+   "offset": [
+    96,
+    -252
+   ],
+   "size": [
+    470,
+    198
+   ],
+   "about": "Our shield and hull. The mark on the hull is where the ship is disabled.",
+   "data": {
+    "shield": {
+     "source": "ship.shield.now",
+     "sample": 6550
+    },
+    "shield_full": {
+     "source": "human_ship.values.shield.strength",
+     "sample": 6550
+    },
+    "hull": {
+     "source": "ship.hull.now",
+     "sample": 5610
+    },
+    "hull_full": {
+     "source": "human_ship.values.hull.strength",
+     "sample": 5610
+    },
+    "disabled_below": {
+     "source": "human_ship.values.hull.disabled_below",
+     "sample": 1400
+    }
+   }
+  },
+  {
+   "name": "speed",
+   "layer": "panels",
+   "anchor": "bottom left",
+   "offset": [
+    596,
+    -250
+   ],
+   "size": [
+    330,
+    196
+   ],
+   "about": "Speed has no limit in space. What counts is the way needed to stop.",
+   "data": {
+    "now": {
+     "source": "ship.speed_ms",
+     "sample": 176
+    },
+    "wanted": {
+     "source": "ship.speed_wanted_ms",
+     "sample": 180
+    },
+    "turn_and_brake": {
+     "source": "speed² / 2 / human_ship.values.flight.acceleration_ms2.forward",
+     "sample": 1359
+    },
+    "brake": {
+     "source": "speed² / 2 / human_ship.values.flight.acceleration_ms2.back",
+     "sample": 5180
+    }
+   }
+  },
+  {
+   "name": "lesson",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -736,
+    -490
+   ],
+   "size": [
+    640,
+    437
+   ],
+   "about": "The lesson stands at the side and never stops the game. The bar at its left sets it apart from everything else.",
+   "data": {
+    "text": {
+     "source": "lesson.text",
+     "sample": "sample"
+    },
+    "done": {
+     "source": "lesson.done",
+     "sample": 1
+    },
+    "steps": {
+     "source": "lesson.steps",
+     "sample": 3
+    }
+   }
+  },
+  {
+   "name": "skip",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -736,
+    -41
+   ],
+   "size": [
+    640,
+    72
+   ]
+  },
+  {
+   "name": "scope",
+   "layer": "panels",
+   "anchor": "bottom",
+   "offset": [
+    -5,
+    -306
+   ],
+   "size": [
+    420,
+    220
+   ],
+   "about": "Everything that the sensors see, from above and behind. Stems show above and below. The shape says friend, undecided or enemy.",
+   "data": {
+    "contacts": {
+     "source": "ship.contacts[]",
+     "sample": [
+      "hallin_station"
+     ]
+    }
+   }
+  }
+ ],
+ "picture": "common-resolve/renders/4_rear.png"
+}

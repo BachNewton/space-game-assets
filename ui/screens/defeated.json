@@ -1,0 +1,168 @@
+{
+ "id": "defeated",
+ "name": "Losing the ship",
+ "view": "third person",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Says what happened, who lived, and what can be done now. Nobody is mocked and nothing is lost that the player can't see here.",
+ "layers": [
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "again",
+ "buttons": [
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Select",
+   "side": "left"
+  },
+  {
+   "button": "dpad_updown",
+   "key": "key_updown",
+   "does": "Move",
+   "side": "left"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "See the last minute again",
+   "side": "left"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Main menu",
+   "side": "right",
+   "go": "main_menu"
+  }
+ ],
+ "elements": [
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
+   "name": "what",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    60
+   ],
+   "size": [
+    1728,
+    132
+   ],
+   "data": {
+    "ship": {
+     "source": "human_ship.name",
+     "sample": "Common Resolve"
+    },
+    "cause": {
+     "source": "defeat.cause",
+     "sample": "sample"
+    }
+   }
+  },
+  {
+   "name": "people",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    24,
+    31
+   ],
+   "size": [
+    840,
+    367
+   ],
+   "about": "The people first",
+   "data": {
+    "saved": {
+     "source": "defeat.saved",
+     "sample": 301
+    },
+    "lost": {
+     "source": "defeat.lost",
+     "sample": 9
+    },
+    "aboard": {
+     "source": "ship.people",
+     "sample": 310
+    }
+   }
+  },
+  {
+   "name": "again",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    74
+   ],
+   "size": [
+    848,
+    104
+   ],
+   "focusable": true,
+   "press": "Load",
+   "go": "loading",
+   "directions": {
+    "down": "lifeboat"
+   }
+  },
+  {
+   "name": "lifeboat",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    184
+   ],
+   "size": [
+    848,
+    104
+   ],
+   "focusable": true,
+   "press": "Go on",
+   "go": "first_person",
+   "directions": {
+    "up": "again",
+    "down": "easier"
+   }
+  },
+  {
+   "name": "easier",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    294
+   ],
+   "size": [
+    848,
+    104
+   ],
+   "focusable": true,
+   "press": "Open",
+   "go": "settings",
+   "directions": {
+    "up": "lifeboat"
+   }
+  }
+ ],
+ "picture": "common-resolve/renders/32_wreck.png"
+}

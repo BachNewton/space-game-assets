@@ -82,6 +82,20 @@
    ]
   },
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "title",
    "layer": "panels",
    "anchor": "center",
@@ -90,8 +104,8 @@
     -486
    ],
    "size": [
-    800,
-    70
+    1728,
+    84
    ],
    "about": "Where you are"
   },
@@ -100,12 +114,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    150,
-    -486
+    136,
+    -470
    ],
    "size": [
-    714,
-    70
+    728,
+    51
    ],
    "about": "LB and RB go to the next tab, from anywhere on the screen"
   },
@@ -114,12 +128,12 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -840,
-    -360
+    -864,
+    -376
    ],
    "size": [
-    1060,
-    740
+    1134,
+    774
    ],
    "data": {
     "range_ly": {
@@ -133,8 +147,8 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -584,
-    31
+    -579,
+    33
    ],
    "size": [
     200,
@@ -151,90 +165,12 @@
    }
   },
   {
-   "name": "star_amarit",
-   "layer": "world",
-   "anchor": "center",
-   "offset": [
-    -695,
-    -219
-   ],
-   "size": [
-    60,
-    60
-   ],
-   "data": {
-    "name": {
-     "source": "amarit_system.name",
-     "sample": "Kindling"
-    },
-    "position": {
-     "source": "amarit_system.values.position_ly",
-     "sample": [
-      -39,
-      8,
-      5
-     ]
-    },
-    "stance": {
-     "source": "human.relations",
-     "sample": "friendly"
-    }
-   },
-   "focusable": true,
-   "press": "Set a course",
-   "directions": {
-    "up": "star_kesh",
-    "down": "star_oshene",
-    "left": "star_kesh",
-    "right": "star_stelk"
-   }
-  },
-  {
-   "name": "star_brannoc",
-   "layer": "world",
-   "anchor": "center",
-   "offset": [
-    11,
-    -194
-   ],
-   "size": [
-    60,
-    60
-   ],
-   "data": {
-    "name": {
-     "source": "brannoc_system.name",
-     "sample": "Orrhold"
-    },
-    "position": {
-     "source": "brannoc_system.values.position_ly",
-     "sample": [
-      22,
-      28,
-      4
-     ]
-    },
-    "stance": {
-     "source": "human.relations",
-     "sample": "wary"
-    }
-   },
-   "focusable": true,
-   "press": "Set a course",
-   "directions": {
-    "up": "star_stelk",
-    "down": "star_selvane",
-    "left": "star_ombrey",
-    "right": "star_joined"
-   }
-  },
-  {
    "name": "star_hallin",
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -614,
-    104
+    -609,
+    107
    ],
    "size": [
     60,
@@ -273,8 +209,8 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -438,
-    1
+    -432,
+    3
    ],
    "size": [
     60,
@@ -308,12 +244,90 @@
    }
   },
   {
+   "name": "star_amarit",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -690,
+    -220
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "amarit_system.name",
+     "sample": "Kindling"
+    },
+    "position": {
+     "source": "amarit_system.values.position_ly",
+     "sample": [
+      -39,
+      8,
+      5
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "friendly"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_kesh",
+    "down": "star_oshene",
+    "left": "star_kesh",
+    "right": "star_stelk"
+   }
+  },
+  {
+   "name": "star_brannoc",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    18,
+    -195
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "brannoc_system.name",
+     "sample": "Orrhold"
+    },
+    "position": {
+     "source": "brannoc_system.values.position_ly",
+     "sample": [
+      22,
+      28,
+      4
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "wary"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_stelk",
+    "down": "star_selvane",
+    "left": "star_ombrey",
+    "right": "star_joined"
+   }
+  },
+  {
    "name": "star_joined",
    "layer": "world",
    "anchor": "center",
    "offset": [
-    160,
-    320
+    192,
+    338
    ],
    "size": [
     60,
@@ -322,7 +336,7 @@
    "data": {
     "name": {
      "source": "joined_system.name",
-     "sample": "Concurrence, 79 ly"
+     "sample": "Concurrence"
     },
     "position": {
      "source": "joined_system.values.position_ly",
@@ -349,8 +363,8 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -839,
-    -330
+    -834,
+    -376
    ],
    "size": [
     60,
@@ -359,7 +373,7 @@
    "data": {
     "name": {
      "source": "kesh_system.name",
-     "sample": "Assent, 87 ly"
+     "sample": "Assent"
     },
     "position": {
      "source": "kesh_system.values.position_ly",
@@ -386,8 +400,8 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -195,
-    -66
+    -188,
+    -65
    ],
    "size": [
     60,
@@ -425,8 +439,8 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -331,
-    121
+    -325,
+    123
    ],
    "size": [
     60,
@@ -464,8 +478,8 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -382,
-    -222
+    -376,
+    -223
    ],
    "size": [
     60,
@@ -503,8 +517,8 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -629,
-    54
+    -624,
+    56
    ],
    "size": [
     60,
@@ -542,8 +556,8 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -232,
-    -17
+    -225,
+    -16
    ],
    "size": [
     60,
@@ -581,8 +595,8 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    32,
-    51
+    40,
+    52
    ],
    "size": [
     60,
@@ -620,8 +634,8 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -552,
-    -246
+    -547,
+    -248
    ],
    "size": [
     60,
@@ -660,11 +674,11 @@
    "anchor": "center",
    "offset": [
     310,
-    -374
+    -376
    ],
    "size": [
     554,
-    770
+    671
    ],
    "data": {
     "name": {
@@ -684,20 +698,6 @@
      "sample": 10
     }
    }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": null

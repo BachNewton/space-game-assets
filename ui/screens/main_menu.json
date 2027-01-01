@@ -32,6 +32,13 @@
    "does": "Controls",
    "side": "right",
    "go": "controls"
+  },
+  {
+   "button": "x",
+   "key": "key_x",
+   "does": "Credits",
+   "side": "right",
+   "go": "credits"
   }
  ],
  "elements": [
@@ -49,18 +56,32 @@
    ]
   },
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "game_name",
    "layer": "panels",
    "anchor": "top left",
    "offset": [
     96,
-    84
+    72
    ],
    "size": [
-    700,
-    130
+    1000,
+    148
    ],
-   "about": "The game has no name or logo yet"
+   "about": "The game has no name yet"
   },
   {
    "name": "continue",
@@ -68,7 +89,7 @@
    "anchor": "top left",
    "offset": [
     96,
-    322
+    270
    ],
    "size": [
     620,
@@ -76,7 +97,7 @@
    ],
    "focusable": true,
    "press": "Continue",
-   "go": "first_person",
+   "go": "loading",
    "directions": {
     "down": "new_game"
    }
@@ -87,7 +108,7 @@
    "anchor": "top left",
    "offset": [
     96,
-    414
+    362
    ],
    "size": [
     620,
@@ -95,7 +116,7 @@
    ],
    "focusable": true,
    "press": "New game",
-   "go": "crew",
+   "go": "loading",
    "directions": {
     "up": "continue",
     "down": "load"
@@ -107,7 +128,7 @@
    "anchor": "top left",
    "offset": [
     96,
-    506
+    454
    ],
    "size": [
     620,
@@ -127,7 +148,7 @@
    "anchor": "top left",
    "offset": [
     96,
-    598
+    546
    ],
    "size": [
     620,
@@ -135,7 +156,7 @@
    ],
    "focusable": true,
    "press": "Play together",
-   "go": "crew",
+   "go": "lobby",
    "directions": {
     "up": "load",
     "down": "settings"
@@ -147,7 +168,7 @@
    "anchor": "top left",
    "offset": [
     96,
-    690
+    638
    ],
    "size": [
     620,
@@ -167,7 +188,7 @@
    "anchor": "top left",
    "offset": [
     96,
-    782
+    730
    ],
    "size": [
     620,
@@ -184,12 +205,12 @@
    "layer": "panels",
    "anchor": "bottom right",
    "offset": [
-    -676,
-    -338
+    -656,
+    -326
    ],
    "size": [
-    580,
-    190
+    560,
+    184
    ],
    "data": {
     "place": {
@@ -209,20 +230,6 @@
      "sample": "31 h 20 min"
     }
    }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": "common-resolve/home-system/renders/orbit/orbit_verity.png"

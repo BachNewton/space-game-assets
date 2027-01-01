@@ -17,8 +17,8 @@ body.keyboard .pad{display:none!important} body.keyboard .keys{display:inline!im
 #list{position:fixed;inset:0;background:rgba(10,16,23,.95);display:none;padding:5vh 5vw;box-sizing:border-box;font-size:max(15px,2.8vh)}
 #list.open{display:block}
 #list h1{font-size:5.5vh;margin:0 0 1vh} #list p{margin:0 0 3vh;max-width:60em;color:#c3ced8;line-height:1.4}
-#list ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.6vh 2vw}
-#list button{all:unset;box-sizing:border-box;width:100%;padding:1.1vh 1vw;cursor:pointer}
+#list ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.3vh 2vw}
+#list button{all:unset;box-sizing:border-box;width:100%;padding:.7vh 1vw;cursor:pointer}
 #list button.on{background:#f5f2eb;color:#0a1017;font-weight:700}
 #hint{position:fixed;left:50%;top:0;transform:translateX(-50%);background:#f5f2eb;color:#0a1017;padding:.9vh 1.4vw;font-size:max(14px,2.5vh);white-space:nowrap;transition:transform .2s}
 #hint.gone{transform:translate(-50%,-110%)}
@@ -29,16 +29,29 @@ body.keyboard .pad{display:none!important} body.keyboard .keys{display:inline!im
 <nav id="list" aria-label="All screens"><h1>All screens</h1>
 <p>Controller: stick or cross to move, A to select, B to go back, click a stick for the screen before or after. Keyboard: arrows, Enter, Esc, Page Up and Page Down, Home for this list.</p><ol></ol></nav>
 <div id="hint">Menu button or Home key: all screens. Page Up, Page Down or a stick click: next one</div>
-<script src="screens.js"></script>
+<svg width="0" height="0" style="position:absolute"><defs id="icons"></defs></svg>
+<script src="made/base.js"></script>
 <script>
 // Steps through the screens as a game would: one thing has focus, directions come from each screen's JSON, buttons do what the foot line says.
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const KEYS = {key_enter: "Enter", key_esc: "Escape", key_space: " ", key_tab: "Tab", key_up: "ArrowUp", key_left: "ArrowLeft", key_right: "ArrowRight", key_1: "1"};
 const PAD = ["a", "b", "x", "y", "lb", "rb", "lt", "rt", "view", "menu", "ls_click", "rs_click", "up", "down", "left", "right"];
 const shown = new URLSearchParams(location.search);
-let at = 0, focus = null, svg, past = [], listAt = 0, collar = [34, -22];
+let SCREENS = [], at = 0, focus = null, svg, past = [], listAt = 0, collar = [34, -22];
+// What the Settings screen really changes here. Also in the address: ?text=150&lang=de&colors=1&ground=70
+const set = {text: shown.get("text") || "100", lang: shown.get("lang") || "en", colors: +(shown.get("colors") || 0), ground: +(shown.get("ground") || 90)};
+const LANGS = ["en", "de", "fi"];
 const screen_ = () => SCREENS[at], info = n => screen_().info.elements.find(e => e.name === n);
 
+// Each size and language is a file of its own, as the boxes are laid out anew for it.
+function load() {
+  const key = set.lang + "_" + (set.lang === "long" ? "100" : set.text);
+  return new Promise(done => {
+    if (MADE[key]) return done(SCREENS = MADE[key]);
+    const s = document.createElement("script"); s.src = `made/${key}.js`;
+    s.onload = () => done(SCREENS = MADE[key]); document.body.append(s);
+  });
+}
 function fit() {
   const s = Math.min(innerWidth / 1920, innerHeight / 1080), dx = (innerWidth / s - 1920) / 2, dy = (innerHeight / s - 1080) / 2;
   svg.setAttribute("viewBox", `${-dx} ${-dy} ${1920 + 2 * dx} ${1080 + 2 * dy}`);
@@ -47,48 +60,81 @@ function fit() {
     const x = a.includes("left") ? -dx : a.includes("right") ? dx : 0, y = inner ? 0 : a.includes("top") ? -dy : a.includes("bottom") ? dy : 0;
     g.setAttribute("transform", `translate(${x} ${y})`);
   }
-  for (const r of $$(".stretch", svg)) { r.setAttribute("x", -dx * 2); r.setAttribute("width", 1920 + 4 * dx); if (+r.getAttribute("height") >= 1080) { r.setAttribute("y", -dy); r.setAttribute("height", 1080 + 2 * dy); } }
-  for (const r of $$(".right-stretch", svg)) { r.setAttribute("y", -dy); r.setAttribute("height", 1080 + 2 * dy); }
+  for (const r of $$(".stretch", svg)) { r.setAttribute("x", -dx * 2); r.setAttribute("width", 1920 + 4 * dx); if (+r.getAttribute("height") >= 1080) { r.setAttribute("y", -dy); r.setAttribute("height", 1080 + 2 * dy); } else if (+r.getAttribute("y") + +r.getAttribute("height") >= 1079) r.setAttribute("height", 1080 - r.getAttribute("y") + 2 * dy); }
+  for (const r of $$(".right-stretch", svg)) { r.setAttribute("y", -dy); r.setAttribute("height", 1080 + 2 * dy); r.setAttribute("width", 1920 - r.getAttribute("x") + dx); }
 }
-function show(i, back) {
+function look(body) {
+  const c = COLORS[set.colors].colors, was = COLORS[0].colors;
+  for (const k in was) body = body.replaceAll(was[k], c[k]);
+  return body.replace(/(class="plate[^"]*"[^>]*?fill-opacity=")([\d.]+)/g, (m, a, o) => a + (+o && Math.min(1, +o * set.ground / 90)));
+}
+function show(i, back, keep) {
   if (typeof i === "string") i = SCREENS.findIndex(s => s.id === i);
   i = (i + SCREENS.length) % SCREENS.length;
   if (!back && svg && i !== at) past.push(at);
   at = i; collar = [34, -22];
   const s = screen_();
-  $("#stage").classList.add("in");
-  $("#stage").innerHTML = `<svg class="screen" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><style>${STYLE}</style>${s.body}</svg>`;
+  if (!keep) $("#stage").classList.add("in");
+  $("#stage").innerHTML = `<svg class="screen" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><style>${look(STYLE)}</style>${look(s.body)}</svg>`;
   svg = $("#stage svg");
   $("#picture").style.visibility = s.picture ? "" : "hidden";
-  if (s.picture) $("#picture").src = "../../" + s.picture;
-  focus = s.info.first_focus; fit(); requestAnimationFrame(() => $("#stage").classList.remove("in"));
+  if (s.picture) { const u = "../../" + s.picture; if ($("#picture").getAttribute("src") !== u) $("#picture").src = u; }
+  focus = s.info.first_focus;
+  for (const g of $$("[data-does]", svg)) {
+    const v = $(".value", g);
+    if (g.dataset.does === "colors") v.textContent = g.dataset.options.split("|")[set.colors];
+    if (g.dataset.does === "ground") { g._r = JSON.parse(g.dataset.range); g._r.value = set.ground; draw(g); }
+  }
+  if (keep) setFocus(keep);
+  fit(); requestAnimationFrame(() => $("#stage").classList.remove("in"));
   history.replaceState(null, "", "#" + s.id); document.title = s.name;
 }
 const item = n => svg.querySelector(`[id="${n}"]`);
-function setFocus(n) { if (!n || !item(n)) return; if (focus) item(focus).classList.remove("focus"); focus = n; item(n).classList.add("focus"); }
+function scrollTo_(box, y) {
+  const view = +box.dataset.view, full = +box.dataset.full, t = $(":scope > .track", box), th = $(":scope > .thumb", box);
+  box._y = Math.max(0, Math.min(full - view, y));
+  $(".moving", box).setAttribute("transform", `translate(0 ${-box._y})`);
+  th.setAttribute("y", +t.getAttribute("y") + view * box._y / full);
+}
+function intoView(g) {
+  const box = g.closest(".scroll"); if (!box) return;
+  const b = g.getBBox(), top = b.y - +$("clipPath rect", box).getAttribute("y"), view = +box.dataset.view, y = box._y || 0;
+  scrollTo_(box, top < y ? top : top + b.height > y + view ? top + b.height - view : y);
+}
+function readOn(by) { for (const box of $$(".scroll", svg)) if (!$(".item", box)) scrollTo_(box, (box._y || 0) + by); }
+function setFocus(n) { if (!n || !item(n)) return; if (focus) item(focus).classList.remove("focus"); focus = n; item(n).classList.add("focus"); intoView(item(n)); }
+function draw(g) {
+  const r = g._r, bar = $(".bar", g), full = +bar.previousSibling.getAttribute("width");
+  $(".value", g).textContent = r.value + r.unit; bar.setAttribute("width", full * (r.value - r.low) / (r.high - r.low));
+}
+async function does(g, i) {
+  const d = g.dataset.does;
+  if (d === "text") set.text = ["100", "125", "150"][i]; else if (d === "language") set.lang = LANGS[i]; else if (d === "colors") set.colors = i; else if (d === "ground") set.ground = g._r.value;
+  const f = focus; await load(); names(); show(at, true, f);
+}
 function change(by) {
   const g = focus && item(focus); if (!g) return false;
   const v = $(".value", g);
-  if (g.dataset.options) { const o = g.dataset.options.split("|"); v.textContent = o[(o.indexOf(v.textContent) + by + o.length) % o.length]; return true; }
+  if (g.dataset.options) { const o = g.dataset.options.split("|"), i = (o.indexOf(v.textContent) + by + o.length) % o.length; v.textContent = o[i]; if (g.dataset.does) does(g, i); return true; }
   if (!g.dataset.range) return false;
-  const r = g._r ||= JSON.parse(g.dataset.range), bar = $(".bar", g), full = +bar.previousSibling.getAttribute("width");
-  r.value = Math.max(r.low, Math.min(r.high, r.value + by * r.step));
-  v.textContent = r.value + r.unit; bar.setAttribute("width", full * (r.value - r.low) / (r.high - r.low)); return true;
+  const r = g._r ||= JSON.parse(g.dataset.range);
+  r.value = Math.max(r.low, Math.min(r.high, r.value + by * r.step)); draw(g);
+  if (g.dataset.does) does(g); return true;
 }
 function moveCollar(dx, dy) {
   collar = [collar[0] + dx, collar[1] + dy].map(v => Math.max(-90, Math.min(90, v)));
-  $('[data-live="collar"]', svg).setAttribute("transform", `translate(${collar[0] - 34} ${collar[1] + 22})`);
-  collar.forEach((v, i) => {
-    const ok = Math.abs(v) <= 10, h = $(".hint" + i, svg);
-    $(".value" + i, svg).textContent = (Math.abs(v) / 100).toFixed(2) + " m";
-    h.textContent = ok ? "Good" : i ? (v < 0 ? "Slide down" : "Slide up") : (v > 0 ? "Slide left" : "Slide right"); h.setAttribute("fill", ok ? "#84C5FF" : "#FFC24A");
-    $(".good" + i, svg).classList.toggle("off", !ok); $(".bad" + i, svg).classList.toggle("off", ok);
-  });
+  const k = set.text === "100" || set.text === "110" ? 1.24 : 1.1;
+  $('[data-live="collar"]', svg).setAttribute("transform", `translate(${(collar[0] - 34) * k} ${(collar[1] + 22) * k})`);
+  const m = collar.map(v => (Math.abs(v) / 100).toFixed(2)), ok = collar.map(v => Math.abs(v) <= 10);
+  collar.forEach((v, i) => { $(".value" + i, svg).textContent = m[i] + " m"; $(".good" + i, svg).classList.toggle("off", !ok[i]); $(".bad" + i, svg).classList.toggle("off", ok[i]); });
+  const say = (DOCK[set.lang] || DOCK.en)[ok[0] && ok[1] ? "good" : (collar[0] > 0 ? "left" : "right") + "_" + (collar[1] < 0 ? "down" : "up")].replace("{}", m[0]).replace("{}", m[1]).split(" ");
+  const lines = $$('[id="next"] text[font-weight="700"]', svg), n = Math.ceil(say.length / lines.length);
+  lines.forEach((t, i) => t.textContent = say.slice(i * n, i * n + n).join(" "));
 }
 function go(d) {
   if (screen_().id === "docking") return moveCollar({left: -4, right: 4}[d] || 0, {up: -4, down: 4}[d] || 0);
   if (d === "left" || d === "right") if (change(d === "left" ? -1 : 1)) return;
-  if (focus) setFocus(info(focus)?.directions?.[d]);
+  if (focus) setFocus(info(focus)?.directions?.[d]); else if (d === "up" || d === "down") readOn(d === "up" ? -120 : 120);
 }
 function flash(g) { g.classList.add("pressed"); setTimeout(() => g.classList.remove("pressed"), 90); }
 function press(b) {
@@ -106,7 +152,7 @@ function press(b) {
   if (b === "ls_click") show(at - 1); if (b === "rs_click") show(at + 1);
 }
 const L = $("#list"), open_ = () => L.classList.contains("open");
-$("ol").innerHTML = SCREENS.map((s, i) => `<li><button data-i="${i}">${i + 1}. ${s.name}</button></li>`).join("");
+function names() { $("ol").innerHTML = SCREENS.map((s, i) => `<li><button data-i="${i}">${i + 1}. ${s.name}</button></li>`).join(""); }
 function mark(i) { listAt = Math.max(0, Math.min(SCREENS.length - 1, i)); $$("button", L).forEach((b, k) => b.classList.toggle("on", k === listAt)); }
 function openList(o) { L.classList.toggle("open", o); mark(at); }
 L.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { openList(false); show(+b.dataset.i); } });
@@ -132,6 +178,7 @@ addEventListener("keydown", e => {
   if (k === "q" || k === "e") act(k === "q" ? "lb" : "rb");
 });
 $("#stage").addEventListener("mousemove", e => { if (!e.movementX && !e.movementY) return; device(true); const g = e.target.closest(".item"); if (g && g.id !== focus) setFocus(g.id); });
+$("#stage").addEventListener("wheel", e => { const b = e.target.closest(".scroll") || $(".scroll", svg); if (b) scrollTo_(b, (b._y || 0) + e.deltaY); });
 $("#stage").addEventListener("click", e => {
   const t = e.target.closest(".tab"), p = e.target.closest(".prompt"), g = e.target.closest(".item");
   if (t) show(t.dataset.go); else if (p) act(p.dataset.button); else if (g) { setFocus(g.id); act("a"); }
@@ -148,7 +195,7 @@ function pad(now) {
       if (on[n] && (!held[n] || (turn && now > wait[n]))) { wait[n] = now + (held[n] ? 90 : 380); device(false); act(n); }
       held[n] = on[n];
     }
-    const r = [p.axes[2] || 0, p.axes[3] || 0]; if (screen_().id === "docking" && Math.hypot(...r) > .2) { device(false); moveCollar(r[0] * 1.5, r[1] * 1.5); }
+    const r = [p.axes[2] || 0, p.axes[3] || 0]; if (Math.hypot(...r) > .2) { device(false); if (screen_().id === "docking") moveCollar(r[0] * 1.5, r[1] * 1.5); else readOn(r[1] * 14); }
   }
   const d = svg && $('[data-live="drift"]', svg);
   if (d && !shown.has("still")) { d.setAttribute("transform", `translate(${Math.sin(now / 1700) * 5} ${Math.cos(now / 2300) * 4})`); }
@@ -157,6 +204,6 @@ function pad(now) {
 addEventListener("resize", fit);
 if (shown.has("still")) $("#hint").remove(); else setTimeout(() => $("#hint").classList.add("gone"), 7000);
 if (shown.has("keys")) device(true);
-show(Math.max(0, SCREENS.findIndex(s => s.id === location.hash.slice(1))));
-requestAnimationFrame(pad);
+$("#icons").innerHTML = ICONS;
+load().then(() => { names(); show(Math.max(0, SCREENS.findIndex(s => s.id === location.hash.slice(1)))); requestAnimationFrame(pad); });
 </script>

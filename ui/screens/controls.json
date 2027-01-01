@@ -1,12 +1,12 @@
 {
  "id": "controls",
- "name": "Controls",
+ "name": "Controls: battle",
  "view": "menu",
  "size": [
   1920,
   1080
  ],
- "about": "Shows one set of buttons at a time. Everything can be changed, on a controller as on a keyboard.",
+ "about": "One set of buttons at a time. Everything can be changed, on a controller as on a keyboard.",
  "layers": [
   "ground",
   "panels",
@@ -40,6 +40,12 @@
    "side": "right"
   }
  ],
+ "tabs": [
+  "controls_foot",
+  "controls_flight",
+  "controls",
+  "controls_menus"
+ ],
  "elements": [
   {
    "name": "ground",
@@ -56,6 +62,20 @@
    "about": "Darkens the picture so that text can be read"
   },
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "title",
    "layer": "panels",
    "anchor": "center",
@@ -64,38 +84,10 @@
     -486
    ],
    "size": [
-    800,
-    70
+    1728,
+    84
    ],
    "about": "Where you are"
-  },
-  {
-   "name": "sets",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
-    -444,
-    -380
-   ],
-   "size": [
-    1100,
-    64
-   ],
-   "about": "LB and RB change the set"
-  },
-  {
-   "name": "controller",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
-    -340,
-    -210
-   ],
-   "size": [
-    680,
-    480
-   ],
-   "about": "A controller of no make in particular"
   },
   {
    "name": "button_lt",
@@ -103,11 +95,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -294
+    -312
    ],
    "size": [
     480,
-    92
+    95
    ],
    "data": {
     "action": {
@@ -132,11 +124,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -194
+    -216
    ],
    "size": [
     480,
-    92
+    88
    ],
    "data": {
     "action": {
@@ -162,11 +154,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -94
+    -126
    ],
    "size": [
     480,
-    92
+    95
    ],
    "data": {
     "action": {
@@ -192,11 +184,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    6
+    -29
    ],
    "size": [
     480,
-    92
+    88
    ],
    "data": {
     "action": {
@@ -222,11 +214,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    106
+    61
    ],
    "size": [
     480,
-    92
+    95
    ],
    "data": {
     "action": {
@@ -252,11 +244,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    206
+    158
    ],
    "size": [
     480,
-    92
+    88
    ],
    "data": {
     "action": {
@@ -282,11 +274,11 @@
    "anchor": "center",
    "offset": [
     384,
-    -294
+    -312
    ],
    "size": [
     480,
-    92
+    95
    ],
    "data": {
     "action": {
@@ -311,11 +303,11 @@
    "anchor": "center",
    "offset": [
     384,
-    -194
+    -216
    ],
    "size": [
     480,
-    92
+    88
    ],
    "data": {
     "action": {
@@ -341,11 +333,11 @@
    "anchor": "center",
    "offset": [
     384,
-    -94
+    -126
    ],
    "size": [
     480,
-    92
+    95
    ],
    "data": {
     "action": {
@@ -371,11 +363,11 @@
    "anchor": "center",
    "offset": [
     384,
-    6
+    -29
    ],
    "size": [
     480,
-    92
+    88
    ],
    "data": {
     "action": {
@@ -401,11 +393,11 @@
    "anchor": "center",
    "offset": [
     384,
-    106
+    61
    ],
    "size": [
     480,
-    92
+    95
    ],
    "data": {
     "action": {
@@ -431,11 +423,11 @@
    "anchor": "center",
    "offset": [
     384,
-    206
+    158
    ],
    "size": [
     480,
-    92
+    95
    ],
    "data": {
     "action": {
@@ -461,11 +453,11 @@
    "anchor": "center",
    "offset": [
     384,
-    306
+    254
    ],
    "size": [
     480,
-    92
+    95
    ],
    "data": {
     "action": {
@@ -485,31 +477,18 @@
    }
   },
   {
-   "name": "both_hands",
+   "name": "drawing",
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    -360,
-    310
+    -350,
+    -222
    ],
    "size": [
-    720,
-    90
-   ]
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
+    700,
+    480
    ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+   "about": "A controller of no make in particular, or the keyboard and mouse. The keys of this set are light."
   }
  ],
  "picture": "common-resolve/renders/12_bridge_wide.png"

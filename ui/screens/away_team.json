@@ -41,16 +41,29 @@
    "about": "Opens with every shot and closes again. Round is stun; four lines are lethal."
   },
   {
+   "name": "find_mark",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    137,
+    11
+   ],
+   "size": [
+    18,
+    18
+   ]
+  },
+  {
    "name": "find",
    "layer": "world",
    "anchor": "center",
    "offset": [
-    126,
-    -54
+    170,
+    -69
    ],
    "size": [
-    470,
-    134
+    460,
+    179
    ],
    "about": "Something that can be scanned",
    "data": {
@@ -69,21 +82,18 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    420,
-    150
+    382,
+    -140
    ],
    "size": [
-    300,
-    80
+    215,
+    90
    ],
+   "about": "Another player, seen through walls up to 50 m away",
    "data": {
     "name": {
      "source": "player.name",
-     "sample": "Tomas"
-    },
-    "distance": {
-     "source": "player.distance",
-     "sample": "14 m"
+     "sample": "Tomas, 14 m"
     }
    }
   },
@@ -93,11 +103,11 @@
    "anchor": "bottom left",
    "offset": [
     96,
-    -284
+    -289
    ],
    "size": [
-    470,
-    230
+    480,
+    235
    ],
    "about": "Air in hours. The mark is how long the way back takes.",
    "data": {
@@ -124,12 +134,12 @@
    "layer": "panels",
    "anchor": "bottom right",
    "offset": [
-    -526,
-    -200
+    -536,
+    -224
    ],
    "size": [
-    430,
-    146
+    440,
+    170
    ],
    "data": {
     "name": {
@@ -156,12 +166,13 @@
    "anchor": "top left",
    "offset": [
     96,
-    54
+    48
    ],
    "size": [
-    700,
-    110
+    620,
+    115
    ],
+   "about": "The quest that the player follows. Fades 8 s after it changes; hold View to see it again.",
    "data": {
     "quest": {
      "source": "quest.name",
@@ -169,7 +180,7 @@
     },
     "step": {
      "source": "quest.step",
-     "sample": "Find out who made the second call"
+     "sample": "Find out who the second caller was"
     }
    }
   },
@@ -178,22 +189,22 @@
    "layer": "panels",
    "anchor": "bottom",
    "offset": [
-    -360,
-    -184
+    -364,
+    -167
    ],
    "size": [
-    720,
-    130
+    768,
+    121
    ],
    "about": "Subtitles, with who speaks",
    "data": {
     "speaker": {
      "source": "line.speaker",
-     "sample": "Priya"
+     "sample": "Priya, on the ship"
     },
     "text": {
      "source": "line.text",
-     "sample": "Two distress calls in the same hour."
+     "sample": "Two calls in the same hour. She only reached one."
     }
    }
   }

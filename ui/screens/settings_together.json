@@ -1,0 +1,340 @@
+{
+ "id": "settings_together",
+ "name": "Settings: play together",
+ "view": "menu",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Who may join, and what happens to a station when its player leaves.",
+ "layers": [
+  "ground",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "who_joins",
+ "buttons": [
+  {
+   "button": "dpad_leftright",
+   "key": "key_leftright",
+   "does": "Change",
+   "side": "left"
+  },
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Select",
+   "side": "left"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Back",
+   "side": "left",
+   "go": "main_menu"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "Set back to normal",
+   "side": "right"
+  },
+  {
+   "button": "rb",
+   "key": "key_e",
+   "does": "Next group"
+  }
+ ],
+ "tabs": [
+  "settings",
+  "controls",
+  "settings_sound",
+  "settings_picture",
+  "settings_language",
+  "settings_together"
+ ],
+ "elements": [
+  {
+   "name": "ground",
+   "layer": "ground",
+   "anchor": "center",
+   "offset": [
+    -960,
+    -540
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "about": "Darkens the picture so that text can be read"
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
+   "name": "title",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -486
+   ],
+   "size": [
+    1728,
+    84
+   ],
+   "about": "Where you are"
+  },
+  {
+   "name": "groups",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -376
+   ],
+   "size": [
+    340,
+    504
+   ],
+   "about": "LB and RB go to the next group"
+  },
+  {
+   "name": "who_joins",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -376
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.who_joins",
+     "sample": "Friends"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Friends",
+    "Invited only",
+    "Anyone",
+    "Nobody"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "down": "leave"
+   }
+  },
+  {
+   "name": "leave",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -286
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.leave",
+     "sample": "The crew takes over"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "The crew takes over",
+    "The station stays empty"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "who_joins",
+    "down": "strength"
+   }
+  },
+  {
+   "name": "strength",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -196
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.strength",
+     "sample": "As strong as for all of you"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "As strong as for all of you",
+    "As strong as for one"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "leave",
+    "down": "friendly_fire"
+   }
+  },
+  {
+   "name": "friendly_fire",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -106
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.friendly_fire",
+     "sample": "Off"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "strength",
+    "down": "voice"
+   }
+  },
+  {
+   "name": "voice",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -16
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.voice",
+     "sample": "Hold a button"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Hold a button",
+    "Always on",
+    "Off"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "friendly_fire",
+    "down": "split"
+   }
+  },
+  {
+   "name": "split",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    74
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.split",
+     "sample": "Side by side"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Side by side",
+    "One above the other"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "voice",
+    "down": "voice_text"
+   }
+  },
+  {
+   "name": "voice_text",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    164
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.voice_text",
+     "sample": "Off"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "split"
+   }
+  },
+  {
+   "name": "sample",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    360,
+    -376
+   ],
+   "size": [
+    504,
+    251
+   ],
+   "about": "Shows what the settings do"
+  }
+ ],
+ "picture": "common-resolve/renders/12_bridge_wide.png"
+}

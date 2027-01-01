@@ -6,8 +6,9 @@
   1920,
   1080
  ],
- "about": "Two collars have to meet face to face. Everything else on the screen steps back.",
+ "about": "Two collars have to meet face to face. The picture steps back except where the collars are; one sentence says what to do next, and the numbers stand beside it.",
  "layers": [
+  "ground",
   "world",
   "panels",
   "prompts"
@@ -55,16 +56,30 @@
  ],
  "elements": [
   {
+   "name": "scrim",
+   "layer": "ground",
+   "anchor": "center",
+   "offset": [
+    -960,
+    -540
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "about": "Darkens the station, so that only the collars are bright"
+  },
+  {
    "name": "collar",
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -190,
-    -230
+    -248,
+    -352
    ],
    "size": [
-    380,
-    380
+    496,
+    496
    ],
    "about": "Their collar, with its 12 bolts, as the camera in our own port sees it",
    "data": {
@@ -83,12 +98,12 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -86,
-    -182
+    -107,
+    -280
    ],
    "size": [
-    240,
-    240
+    298,
+    298
    ],
    "about": "Our own collar. Lay it over theirs.",
    "data": {
@@ -107,16 +122,83 @@
    }
   },
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
+   "name": "steps",
+   "layer": "panels",
+   "anchor": "top",
+   "offset": [
+    -864,
+    50
+   ],
+   "size": [
+    1728,
+    84
+   ],
+   "data": {
+    "step": {
+     "source": "dock.step",
+     "sample": 2
+    },
+    "steps": {
+     "source": "dock.steps[]",
+     "sample": [
+      "Permission",
+      "Line up",
+      "Port out",
+      "Contact",
+      "Air is equal"
+     ]
+    }
+   }
+  },
+  {
+   "name": "next",
+   "layer": "panels",
+   "anchor": "bottom",
+   "offset": [
+    -520,
+    -292
+   ],
+   "size": [
+    1040,
+    150
+   ],
+   "about": "The one thing to do now, in words. It changes only when it has to.",
+   "data": {
+    "words": {
+     "source": "dock.next",
+     "sample": "Slide left 0.34 m and down 0.22 m"
+    },
+    "says": {
+     "source": "hallin.hail.friendly",
+     "sample": "We have your light. Come in out of the cold."
+    }
+   }
+  },
+  {
    "name": "offsets",
    "layer": "panels",
    "anchor": "left",
    "offset": [
     96,
-    -200
+    -241
    ],
    "size": [
     400,
-    330
+    274
    ],
    "data": {
     "sideways": {
@@ -149,12 +231,12 @@
    "layer": "panels",
    "anchor": "right",
    "offset": [
-    -516,
-    -210
+    -496,
+    -251
    ],
    "size": [
-    420,
-    330
+    400,
+    293
    ],
    "data": {
     "distance": {
@@ -170,72 +252,6 @@
      "sample": 1
     }
    }
-  },
-  {
-   "name": "steps",
-   "layer": "panels",
-   "anchor": "top",
-   "offset": [
-    -520,
-    50
-   ],
-   "size": [
-    1040,
-    96
-   ],
-   "data": {
-    "step": {
-     "source": "dock.step",
-     "sample": 2
-    },
-    "steps": {
-     "source": "dock.steps[]",
-     "sample": [
-      "Permission",
-      "Line up",
-      "Port out",
-      "Contact",
-      "Air is equal"
-     ]
-    }
-   }
-  },
-  {
-   "name": "station",
-   "layer": "panels",
-   "anchor": "bottom left",
-   "offset": [
-    96,
-    -304
-   ],
-   "size": [
-    700,
-    150
-   ],
-   "data": {
-    "name": {
-     "source": "hallin_station.name",
-     "sample": "Near Shelter"
-    },
-    "words": {
-     "source": "hallin.hail.friendly",
-     "sample": "We have your light. Come in out of the cold."
-    }
-   }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": "long-winter/renders/18_station_berth.png"

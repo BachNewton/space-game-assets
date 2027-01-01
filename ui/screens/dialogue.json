@@ -8,7 +8,6 @@
  ],
  "about": "Face to face. The face stays free: words stand below it and never cover it.",
  "layers": [
-  "ground",
   "panels",
   "prompts"
  ],
@@ -42,38 +41,40 @@
  ],
  "elements": [
   {
-   "name": "shade",
-   "layer": "ground",
+   "name": "button_bar",
+   "layer": "prompts",
    "anchor": "bottom",
    "offset": [
     -960,
-    -520
+    -116
    ],
    "size": [
     1920,
-    520
-   ]
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   },
   {
-   "name": "words",
+   "name": "trust",
    "layer": "panels",
-   "anchor": "center",
+   "anchor": "top right",
    "offset": [
-    -660,
-    -40
+    -516,
+    50
    ],
    "size": [
-    1320,
-    130
+    420,
+    124
    ],
+   "about": "The mark is where the captain tells you things that are not in the record",
    "data": {
-    "speaker": {
-     "source": "line.speaker",
+    "person": {
+     "source": "person.name",
      "sample": "The captain"
     },
-    "text": {
-     "source": "line.text",
-     "sample": "sample"
+    "trust": {
+     "source": "person.trust",
+     "sample": 72
     }
    }
   },
@@ -83,11 +84,11 @@
    "anchor": "center",
    "offset": [
     -600,
-    126
+    89
    ],
    "size": [
     1200,
-    92
+    99
    ],
    "data": {
     "text": {
@@ -112,11 +113,11 @@
    "anchor": "center",
    "offset": [
     -600,
-    224
+    194
    ],
    "size": [
     1200,
-    92
+    99
    ],
    "data": {
     "text": {
@@ -142,11 +143,11 @@
    "anchor": "center",
    "offset": [
     -600,
-    322
+    299
    ],
    "size": [
     1200,
-    92
+    99
    ],
    "data": {
     "text": {
@@ -166,41 +167,27 @@
    }
   },
   {
-   "name": "trust",
+   "name": "words",
    "layer": "panels",
-   "anchor": "top right",
+   "anchor": "center",
    "offset": [
-    -516,
-    50
+    -600,
+    -68
    ],
    "size": [
-    420,
-    110
+    1200,
+    143
    ],
    "data": {
-    "person": {
-     "source": "person.name",
+    "speaker": {
+     "source": "line.speaker",
      "sample": "The captain"
     },
-    "trust": {
-     "source": "person.trust",
-     "sample": 72
+    "text": {
+     "source": "line.text",
+     "sample": "Two people in our guest cabins wouldn't sign a page, and the Directorate wants them for it. What do I tell it?"
     }
    }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": "common-resolve/renders/10_crew_face.png"

@@ -52,7 +52,7 @@
    "anchor": "center",
    "offset": [
     -100,
-    -352
+    -346
    ],
    "size": [
     200,
@@ -78,8 +78,8 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    85,
-    -275
+    95,
+    -265
    ],
    "size": [
     200,
@@ -105,8 +105,8 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    162,
-    -90
+    176,
+    -70
    ],
    "size": [
     200,
@@ -132,8 +132,8 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    85,
-    95
+    95,
+    125
    ],
    "size": [
     200,
@@ -161,7 +161,7 @@
    "anchor": "center",
    "offset": [
     -100,
-    172
+    206
    ],
    "size": [
     200,
@@ -188,8 +188,8 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    -285,
-    95
+    -295,
+    125
    ],
    "size": [
     200,
@@ -215,8 +215,8 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    -362,
-    -90
+    -376,
+    -70
    ],
    "size": [
     200,
@@ -242,8 +242,8 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    -285,
-    -275
+    -295,
+    -265
    ],
    "size": [
     200,
@@ -270,7 +270,7 @@
    "anchor": "center",
    "offset": [
     -130,
-    -110
+    -90
    ],
    "size": [
     260,
@@ -292,12 +292,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    420,
-    -130
+    444,
+    -169
    ],
    "size": [
-    444,
-    220
+    420,
+    338
    ],
    "about": "What the order means, before it is given"
   },
@@ -307,11 +307,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -130
+    -111
    ],
    "size": [
     380,
-    220
+    222
    ]
   }
  ],

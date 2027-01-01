@@ -1,0 +1,495 @@
+{
+ "id": "controls_foot",
+ "name": "Controls: on foot",
+ "view": "menu",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "One set of buttons at a time. Everything can be changed, on a controller as on a keyboard.",
+ "layers": [
+  "ground",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "button_lt",
+ "buttons": [
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Change",
+   "side": "left"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Back",
+   "side": "left",
+   "go": "settings"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "Left-handed",
+   "side": "right"
+  },
+  {
+   "button": "x",
+   "key": "key_x",
+   "does": "Set back to normal",
+   "side": "right"
+  }
+ ],
+ "tabs": [
+  "controls_foot",
+  "controls_flight",
+  "controls",
+  "controls_menus"
+ ],
+ "elements": [
+  {
+   "name": "ground",
+   "layer": "ground",
+   "anchor": "center",
+   "offset": [
+    -960,
+    -540
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "about": "Darkens the picture so that text can be read"
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
+   "name": "title",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -486
+   ],
+   "size": [
+    1728,
+    84
+   ],
+   "about": "Where you are"
+  },
+  {
+   "name": "button_lt",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -312
+   ],
+   "size": [
+    480,
+    95
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.lt",
+     "sample": "Aim"
+    },
+    "key": {
+     "source": "controls.on foot.key.lt",
+     "sample": "mouse_right"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "down": "button_lb",
+    "right": "button_rt"
+   }
+  },
+  {
+   "name": "button_lb",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -216
+   ],
+   "size": [
+    480,
+    88
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.lb",
+     "sample": "Carry or drop"
+    },
+    "key": {
+     "source": "controls.on foot.key.lb",
+     "sample": "key_q"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_lt",
+    "down": "button_ls",
+    "right": "button_rb"
+   }
+  },
+  {
+   "name": "button_ls",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -126
+   ],
+   "size": [
+    480,
+    88
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.ls",
+     "sample": "Walk"
+    },
+    "key": {
+     "source": "controls.on foot.key.ls",
+     "sample": "key_wasd"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_lb",
+    "down": "button_ls_click",
+    "right": "button_y"
+   }
+  },
+  {
+   "name": "button_ls_click",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -36
+   ],
+   "size": [
+    480,
+    88
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.ls_click",
+     "sample": "Run"
+    },
+    "key": {
+     "source": "controls.on foot.key.ls_click",
+     "sample": "key_shift"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_ls",
+    "down": "button_dpad",
+    "right": "button_x"
+   }
+  },
+  {
+   "name": "button_dpad",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    54
+   ],
+   "size": [
+    480,
+    95
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.dpad",
+     "sample": "What you hold"
+    },
+    "key": {
+     "source": "controls.on foot.key.dpad",
+     "sample": "key_1"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_ls_click",
+    "down": "button_view",
+    "right": "button_b"
+   }
+  },
+  {
+   "name": "button_view",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    151
+   ],
+   "size": [
+    480,
+    88
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.view",
+     "sample": "Star map"
+    },
+    "key": {
+     "source": "controls.on foot.key.view",
+     "sample": "key_m"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_dpad",
+    "down": "button_rs",
+    "right": "button_a"
+   }
+  },
+  {
+   "name": "button_rt",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    -312
+   ],
+   "size": [
+    480,
+    96
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.rt",
+     "sample": "Fire, or use what you hold"
+    },
+    "key": {
+     "source": "controls.on foot.key.rt",
+     "sample": "mouse_left"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "down": "button_rb",
+    "left": "button_lt"
+   }
+  },
+  {
+   "name": "button_rb",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    -215
+   ],
+   "size": [
+    480,
+    95
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.rb",
+     "sample": "Order to your team"
+    },
+    "key": {
+     "source": "controls.on foot.key.rb",
+     "sample": "key_tab"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_rt",
+    "down": "button_y",
+    "left": "button_lb"
+   }
+  },
+  {
+   "name": "button_y",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    -118
+   ],
+   "size": [
+    480,
+    88
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.y",
+     "sample": "Change weapon"
+    },
+    "key": {
+     "source": "controls.on foot.key.y",
+     "sample": "key_r"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_rb",
+    "down": "button_x",
+    "left": "button_ls"
+   }
+  },
+  {
+   "name": "button_x",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    -28
+   ],
+   "size": [
+    480,
+    95
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.x",
+     "sample": "Scan"
+    },
+    "key": {
+     "source": "controls.on foot.key.x",
+     "sample": "key_v"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_y",
+    "down": "button_b",
+    "left": "button_ls_click"
+   }
+  },
+  {
+   "name": "button_b",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    69
+   ],
+   "size": [
+    480,
+    88
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.b",
+     "sample": "Take cover"
+    },
+    "key": {
+     "source": "controls.on foot.key.b",
+     "sample": "key_c"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_x",
+    "down": "button_a",
+    "left": "button_dpad"
+   }
+  },
+  {
+   "name": "button_a",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    159
+   ],
+   "size": [
+    480,
+    88
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.a",
+     "sample": "Use, talk, climb"
+    },
+    "key": {
+     "source": "controls.on foot.key.a",
+     "sample": "key_f"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_b",
+    "down": "button_rs",
+    "left": "button_view"
+   }
+  },
+  {
+   "name": "button_rs",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    249
+   ],
+   "size": [
+    480,
+    88
+   ],
+   "data": {
+    "action": {
+     "source": "controls.on foot.rs",
+     "sample": "Look"
+    },
+    "key": {
+     "source": "controls.on foot.key.rs",
+     "sample": "mouse_move"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_a",
+    "left": "button_view"
+   }
+  },
+  {
+   "name": "drawing",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -350,
+    -222
+   ],
+   "size": [
+    700,
+    480
+   ],
+   "about": "A controller of no make in particular, or the keyboard and mouse. The keys of this set are light."
+  }
+ ],
+ "picture": "common-resolve/renders/12_bridge_wide.png"
+}

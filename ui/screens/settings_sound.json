@@ -1,0 +1,351 @@
+{
+ "id": "settings_sound",
+ "name": "Settings: sound",
+ "view": "menu",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Speech has its own volume, and can be lifted above everything else.",
+ "layers": [
+  "ground",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "volume_all",
+ "buttons": [
+  {
+   "button": "dpad_leftright",
+   "key": "key_leftright",
+   "does": "Change",
+   "side": "left"
+  },
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Select",
+   "side": "left"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Back",
+   "side": "left",
+   "go": "main_menu"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "Set back to normal",
+   "side": "right"
+  },
+  {
+   "button": "rb",
+   "key": "key_e",
+   "does": "Next group"
+  }
+ ],
+ "tabs": [
+  "settings",
+  "controls",
+  "settings_sound",
+  "settings_picture",
+  "settings_language",
+  "settings_together"
+ ],
+ "elements": [
+  {
+   "name": "ground",
+   "layer": "ground",
+   "anchor": "center",
+   "offset": [
+    -960,
+    -540
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "about": "Darkens the picture so that text can be read"
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
+   "name": "title",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -486
+   ],
+   "size": [
+    1728,
+    84
+   ],
+   "about": "Where you are"
+  },
+  {
+   "name": "groups",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -376
+   ],
+   "size": [
+    340,
+    504
+   ],
+   "about": "LB and RB go to the next group"
+  },
+  {
+   "name": "volume_all",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -376
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.volume_all",
+     "sample": "85%"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 0,
+    "high": 100,
+    "step": 5,
+    "value": 85,
+    "unit": "%"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "down": "volume_speech"
+   }
+  },
+  {
+   "name": "volume_speech",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -286
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.volume_speech",
+     "sample": "80%"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 0,
+    "high": 100,
+    "step": 5,
+    "value": 80,
+    "unit": "%"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "up": "volume_all",
+    "down": "volume_music"
+   }
+  },
+  {
+   "name": "volume_music",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -196
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.volume_music",
+     "sample": "40%"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 0,
+    "high": 100,
+    "step": 5,
+    "value": 40,
+    "unit": "%"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "up": "volume_speech",
+    "down": "volume_ship"
+   }
+  },
+  {
+   "name": "volume_ship",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -106
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.volume_ship",
+     "sample": "60%"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 0,
+    "high": 100,
+    "step": 5,
+    "value": 60,
+    "unit": "%"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "up": "volume_music",
+    "down": "speech_first"
+   }
+  },
+  {
+   "name": "speech_first",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -16
+   ],
+   "size": [
+    800,
+    97
+   ],
+   "data": {
+    "value": {
+     "source": "settings.speech_first",
+     "sample": "On"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "volume_ship",
+    "down": "speakers"
+   }
+  },
+  {
+   "name": "speakers",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    86
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.speakers",
+     "sample": "Television"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Television",
+    "Headphones",
+    "Surround",
+    "Mono"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "speech_first",
+    "down": "sound_signs"
+   }
+  },
+  {
+   "name": "sound_signs",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    176
+   ],
+   "size": [
+    800,
+    133
+   ],
+   "data": {
+    "value": {
+     "source": "settings.sound_signs",
+     "sample": "Off"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "speakers"
+   }
+  },
+  {
+   "name": "sample",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    360,
+    -376
+   ],
+   "size": [
+    504,
+    401
+   ],
+   "about": "Shows what the settings do"
+  }
+ ],
+ "picture": "common-resolve/renders/12_bridge_wide.png"
+}

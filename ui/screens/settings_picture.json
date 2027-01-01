@@ -1,0 +1,348 @@
+{
+ "id": "settings_picture",
+ "name": "Settings: picture",
+ "view": "menu",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "What it costs in frames stands beside what it changes.",
+ "layers": [
+  "ground",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "quality",
+ "buttons": [
+  {
+   "button": "dpad_leftright",
+   "key": "key_leftright",
+   "does": "Change",
+   "side": "left"
+  },
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Select",
+   "side": "left"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Back",
+   "side": "left",
+   "go": "main_menu"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "Set back to normal",
+   "side": "right"
+  },
+  {
+   "button": "rb",
+   "key": "key_e",
+   "does": "Next group"
+  }
+ ],
+ "tabs": [
+  "settings",
+  "controls",
+  "settings_sound",
+  "settings_picture",
+  "settings_language",
+  "settings_together"
+ ],
+ "elements": [
+  {
+   "name": "ground",
+   "layer": "ground",
+   "anchor": "center",
+   "offset": [
+    -960,
+    -540
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "about": "Darkens the picture so that text can be read"
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
+   "name": "title",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -486
+   ],
+   "size": [
+    1728,
+    84
+   ],
+   "about": "Where you are"
+  },
+  {
+   "name": "groups",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -376
+   ],
+   "size": [
+    340,
+    504
+   ],
+   "about": "LB and RB go to the next group"
+  },
+  {
+   "name": "quality",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -376
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.quality",
+     "sample": "Smooth motion"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Smooth motion",
+    "Sharp picture"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "down": "screen_mode"
+   }
+  },
+  {
+   "name": "screen_mode",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -286
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.screen_mode",
+     "sample": "Whole screen"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Whole screen",
+    "Window"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "quality",
+    "down": "brightness"
+   }
+  },
+  {
+   "name": "brightness",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -196
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.brightness",
+     "sample": "50%"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 0,
+    "high": 100,
+    "step": 5,
+    "value": 50,
+    "unit": "%"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "up": "screen_mode",
+    "down": "safe_edge"
+   }
+  },
+  {
+   "name": "safe_edge",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -106
+   ],
+   "size": [
+    800,
+    97
+   ],
+   "data": {
+    "value": {
+     "source": "settings.safe_edge",
+     "sample": "0%"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 0,
+    "high": 10,
+    "step": 1,
+    "value": 0,
+    "unit": "%"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "up": "brightness",
+    "down": "view_width"
+   }
+  },
+  {
+   "name": "view_width",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    -4
+   ],
+   "size": [
+    800,
+    97
+   ],
+   "data": {
+    "value": {
+     "source": "settings.view_width",
+     "sample": "85°"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 60,
+    "high": 110,
+    "step": 5,
+    "value": 85,
+    "unit": "°"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "up": "safe_edge",
+    "down": "motion_blur"
+   }
+  },
+  {
+   "name": "motion_blur",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    99
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.motion_blur",
+     "sample": "Off"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "view_width",
+    "down": "frame_limit"
+   }
+  },
+  {
+   "name": "frame_limit",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -480,
+    189
+   ],
+   "size": [
+    800,
+    84
+   ],
+   "data": {
+    "value": {
+     "source": "settings.frame_limit",
+     "sample": "60"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "60",
+    "30",
+    "120",
+    "No limit"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "motion_blur"
+   }
+  },
+  {
+   "name": "sample",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    360,
+    -376
+   ],
+   "size": [
+    504,
+    411
+   ],
+   "about": "Shows what the settings do"
+  }
+ ],
+ "picture": "shared/renders/nebula_reflection.png"
+}

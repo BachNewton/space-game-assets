@@ -20,11 +20,6 @@
    "go": "flight"
   },
   {
-   "button": "dpad_right",
-   "key": "key_1",
-   "does": "Fieldglass"
-  },
-  {
    "button": "view",
    "key": "key_m",
    "does": "Map",
@@ -35,6 +30,11 @@
    "key": "key_esc",
    "does": "Ship's menus",
    "go": "ship_status"
+  },
+  {
+   "button": "dpad_right",
+   "key": "key_1",
+   "does": "Fieldglass"
   }
  ],
  "elements": [
@@ -58,11 +58,11 @@
    "anchor": "center",
    "offset": [
     50,
-    -40
+    -70
    ],
    "size": [
-    420,
-    120
+    292,
+    139
    ],
    "about": "What A does with the thing in the middle of the view",
    "data": {
@@ -82,11 +82,11 @@
    "anchor": "top left",
    "offset": [
     96,
-    54
+    48
    ],
    "size": [
     620,
-    110
+    115
    ],
    "about": "The quest that the player follows. Fades 8 s after it changes; hold View to see it again.",
    "data": {
@@ -105,41 +105,18 @@
    "layer": "world",
    "anchor": "center",
    "offset": [
-    -256,
-    -228
+    -183,
+    -240
    ],
    "size": [
-    220,
-    80
+    93,
+    90
    ],
    "about": "Another player, seen through walls up to 50 m away",
    "data": {
     "name": {
      "source": "player.name",
      "sample": "Ines"
-    },
-    "station": {
-     "source": "player.station",
-     "sample": "Command"
-    }
-   }
-  },
-  {
-   "name": "held",
-   "layer": "panels",
-   "anchor": "bottom right",
-   "offset": [
-    -456,
-    -140
-   ],
-   "size": [
-    360,
-    70
-   ],
-   "data": {
-    "item": {
-     "source": "player.held",
-     "sample": "Fieldglass"
     }
    }
   },
@@ -148,13 +125,32 @@
    "layer": "panels",
    "anchor": "bottom left",
    "offset": [
-    96,
+    80,
     -134
    ],
    "size": [
-    400,
-    52
+    444,
+    80
    ]
+  },
+  {
+   "name": "held",
+   "layer": "panels",
+   "anchor": "bottom right",
+   "offset": [
+    -383,
+    -134
+   ],
+   "size": [
+    303,
+    80
+   ],
+   "data": {
+    "item": {
+     "source": "player.held",
+     "sample": "Fieldglass"
+    }
+   }
   }
  ],
  "picture": "common-resolve/renders/12_bridge_wide.png"

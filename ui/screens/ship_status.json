@@ -68,6 +68,20 @@
    ]
   },
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "title",
    "layer": "panels",
    "anchor": "center",
@@ -76,8 +90,8 @@
     -486
    ],
    "size": [
-    800,
-    70
+    1728,
+    84
    ],
    "about": "Where you are"
   },
@@ -86,12 +100,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    148,
-    -486
+    134,
+    -470
    ],
    "size": [
-    716,
-    70
+    730,
+    51
    ],
    "about": "LB and RB go to the next tab, from anywhere on the screen"
   },
@@ -101,13 +115,13 @@
    "anchor": "center",
    "offset": [
     -864,
-    -370
+    -376
    ],
    "size": [
     940,
-    400
+    326
    ],
-   "about": "The hull, bow to the left. Dotted is damaged.",
+   "about": "The hull, bow to the left. Hatched is damaged.",
    "data": {
     "sections": {
      "source": "ship.hull.sections",
@@ -136,23 +150,36 @@
    }
   },
   {
+   "name": "hull_total",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -104,
+    -376
+   ],
+   "size": [
+    180,
+    274
+   ]
+  },
+  {
    "name": "system_drive",
    "layer": "panels",
    "anchor": "center",
    "offset": [
     -864,
-    26
+    -36
    ],
    "size": [
     940,
-    86
+    99
    ],
    "focusable": true,
    "press": "Send a repair team",
    "directions": {
     "up": "power_torpedoes",
     "down": "system_sensors",
-    "right": "power_reach"
+    "right": "power_drive"
    }
   },
   {
@@ -161,11 +188,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    118
+    69
    ],
    "size": [
     940,
-    86
+    99
    ],
    "focusable": true,
    "press": "Send a repair team",
@@ -181,11 +208,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    210
+    174
    ],
    "size": [
     940,
-    86
+    99
    ],
    "focusable": true,
    "press": "Send a repair team",
@@ -201,11 +228,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    302
+    279
    ],
    "size": [
     940,
-    86
+    99
    ],
    "focusable": true,
    "press": "Send a repair team",
@@ -215,16 +242,36 @@
    }
   },
   {
+   "name": "result",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    126,
+    259
+   ],
+   "size": [
+    738,
+    139
+   ],
+   "about": "What the split does, in numbers that a captain can use",
+   "data": {
+    "recharge": {
+     "source": "human_ship.values.shield.recharge_per_s",
+     "sample": 65.5
+    }
+   }
+  },
+  {
    "name": "power_title",
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    136,
-    -374
+    126,
+    -376
    ],
    "size": [
-    728,
-    60
+    738,
+    44
    ],
    "data": {
     "total": {
@@ -238,12 +285,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    136,
-    -304
+    126,
+    -320
    ],
    "size": [
-    728,
-    82
+    738,
+    80
    ],
    "data": {
     "share": {
@@ -273,12 +320,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    136,
-    -216
+    126,
+    -234
    ],
    "size": [
-    728,
-    82
+    738,
+    80
    ],
    "data": {
     "share": {
@@ -309,12 +356,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    136,
-    -128
+    126,
+    -148
    ],
    "size": [
-    728,
-    82
+    738,
+    80
    ],
    "data": {
     "share": {
@@ -345,12 +392,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    136,
-    -40
+    126,
+    -62
    ],
    "size": [
-    728,
-    82
+    738,
+    80
    ],
    "data": {
     "share": {
@@ -381,12 +428,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    136,
-    48
+    126,
+    24
    ],
    "size": [
-    728,
-    82
+    738,
+    80
    ],
    "data": {
     "share": {
@@ -417,12 +464,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    136,
-    136
+    126,
+    110
    ],
    "size": [
-    728,
-    82
+    738,
+    80
    ],
    "data": {
     "share": {
@@ -445,42 +492,8 @@
    "sideways": "changes the value",
    "directions": {
     "up": "power_reach",
-    "down": "system_transporter"
+    "down": "system_lifeboat"
    }
-  },
-  {
-   "name": "result",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
-    136,
-    236
-   ],
-   "size": [
-    728,
-    150
-   ],
-   "about": "What the split does, in numbers that a captain can use",
-   "data": {
-    "recharge": {
-     "source": "human_ship.values.shield.recharge_per_s",
-     "sample": 65.5
-    }
-   }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": null

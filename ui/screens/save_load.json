@@ -62,6 +62,20 @@
    "about": "Darkens the picture so that text can be read"
   },
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "title",
    "layer": "panels",
    "anchor": "center",
@@ -70,8 +84,8 @@
     -486
    ],
    "size": [
-    800,
-    70
+    1728,
+    84
    ],
    "about": "Where you are"
   },
@@ -80,12 +94,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    264,
-    -486
+    -864,
+    -470
    ],
    "size": [
-    600,
-    70
+    1728,
+    42
    ]
   },
   {
@@ -94,11 +108,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -364
+    -376
    ],
    "size": [
     1120,
-    180
+    184
    ],
    "data": {
     "place": {
@@ -139,11 +153,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -172
+    -186
    ],
    "size": [
     1120,
-    180
+    184
    ],
    "data": {
     "place": {
@@ -185,11 +199,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    20
+    4
    ],
    "size": [
     1120,
-    180
+    184
    ],
    "data": {
     "place": {
@@ -231,11 +245,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    212
+    194
    ],
    "size": [
     1120,
-    180
+    184
    ],
    "data": {
     "place": {
@@ -275,12 +289,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    328,
-    -364
+    316,
+    -376
    ],
    "size": [
-    536,
-    560
+    548,
+    410
    ],
    "data": {
     "quest": {
@@ -292,20 +306,6 @@
      "sample": 310
     }
    }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": "shared/renders/nebula_reflection.png"

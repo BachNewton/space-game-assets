@@ -1,9 +1,9 @@
-import math
 """python ui/build/font.py : draws the game's own typeface, Watchkeeper Sans, in two weights. Writes ui/fonts/*.ttf.
 
 Every letter is a few strokes described here and joined into one outline by outline.py. Nothing is taken from another font.
 It is drawn for a screen seen from a sofa: tall lowercase, open shapes, and letters that can't be confused (I l 1, O 0, B 8, S 5).
 """
+import math
 import os
 import re
 import sys
@@ -15,6 +15,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import alphabets
 import outline as ol
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts")
@@ -407,6 +408,7 @@ def letters(w, h):
     add("ordmasculine", W, 40, 40).s(f"M 35 565 V 170 {CAP - 30} H 305 565 V 170 440 H 35 565 Z", w=w * .7, h=h * .7)
     for name, base in (("onesuperior", "one"), ("twosuperior", "two"), ("threesuperior", "three"), ("foursuperior", "four")):
         G[name] = (base, .56, 312)
+    alphabets.more(locals(), CAP, XH, ASC, DESC, OS)
     return G
 
 
@@ -508,16 +510,17 @@ def build(style, w, h, number):
     for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz":
         cmap[ord(c)] = c
     cmap |= {ord(c): n for c, n in SIGN.items()} | {ord(c): n for c, n in MARK.items()} | {0xAD: "hyphen", 0x2010: "hyphen", 0x2011: "hyphen", 0x2022: "bullet", 0x2019: "quoteright", 0x25C6: "diamond"}
-    for c in ACCENTED:
+    cmap |= {ord(c): n for c, n in (alphabets.SAME | alphabets.NEW).items()}
+    for c in ACCENTED + alphabets.ACCENTED:
         base, mark = unicodedata.normalize("NFD", c)[:2]
-        m = MARK[mark]
+        m, base = MARK[mark], cmap[ord(base)]
         name = f"uni{ord(c):04X}"
         if mark in "\u0300\u0301\u0302\u0303\u0304\u0306\u0307\u0308\u030A\u030B\u030C" and base in "ij":
             base = {"i": "dotlessi", "j": "dotlessj"}[base]
         b = shape[base]
         P = np.array([p for q in b for s in q for p in s])
         x0, x1 = P[:, 0].min(), P[:, 0].max()
-        low = base[0].islower()
+        low = c.islower()
         cx, y = (x0 + x1) / 2, (XH if low else CAP) + 64
         wide = 0
         if base in "bdhkl" or (base == "t" and mark == "\u030C"):
@@ -541,6 +544,15 @@ def build(style, w, h, number):
                 y = DESC + 10 if base == "g" else 0
         if mark == "\u030A" and base in "Aa":
             y -= 24
+        if c in "ΆΈΉΊΌΎΏ":                                        # Greek capitals carry the accent in front
+            put(name, sub(shape[m], 1, 62 + w * .3, CAP - 150) + sub(b, 1, 62 + w * .7, 0), adv[base] + 62 + w * .7)
+            cmap[ord(c)] = name
+            continue
+        if c in "ΐΰ":
+            r = w * .46
+            put(name, sub(b, 1, 0, 0) + sub(Pen(w, h).dot(-196, r, r).dot(196, r, r).outline(), 1, cx, y) + sub(shape["acutecomb"], .86, cx, y + 30), adv[base])
+            cmap[ord(c)] = name
+            continue
         put(name, sub(b, 1, 0, 0) + sub(shape[m], 1, cx, y) if mark != "\u0328" else ol.union([b, sub(shape[m], 1, cx, y)]), adv[base] + wide)
         cmap[ord(c)] = name
     fb = FontBuilder(1000, isTTF=True)
@@ -553,18 +565,25 @@ def build(style, w, h, number):
     fb.setupNameTable(dict(copyright="Copyright (c) 2026 BachNewton", familyName=NAME, styleName=style, uniqueFontIdentifier=f"1.0;{full}", fullName=full,
                            psName=full.replace(" ", "").replace("SansR", "Sans-R").replace("SansB", "Sans-B"), version="Version 1.000", licenseDescription=LICENSE, licenseInfoURL=LICENSE_URL))
     fb.setupOS2(sTypoAscender=960, sTypoDescender=-260, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300, sxHeight=XH, sCapHeight=CAP, usWeightClass=number, achVendID="WTCH",
-                fsSelection=0x20 if style == "Bold" else 0x40, fsType=0, ulUnicodeRange1=0b111, ulCodePageRange1=0b10011011)
+                fsSelection=0x20 if style == "Bold" else 0x40, fsType=0, ulUnicodeRange1=0b1010000111, ulCodePageRange1=0b110011111)
     fb.setupPost(isFixedPitch=0, underlinePosition=-120, underlineThickness=int(h))
     fb.font["head"].macStyle = 1 if style == "Bold" else 0
     fam = {}                                                      # accented letters are kerned like their plain ones
-    for c in ACCENTED:
-        fam.setdefault(unicodedata.normalize("NFD", c)[0], []).append(f"uni{ord(c):04X}")
-    fea = ["languagesystem DFLT dflt; languagesystem latn dflt;", "feature kern {"]
+    for c in ACCENTED + alphabets.ACCENTED:
+        fam.setdefault(cmap[ord(unicodedata.normalize("NFD", c)[0])], []).append(f"uni{ord(c):04X}")
+    pairs = {a: rows.split() for a, rows in KERN.items()}
+    for a, rows in alphabets.KERN.items():
+        pairs.setdefault(a if len(a) > 1 else cmap[ord(a)], []).extend(rows.split())
+    fea = ["languagesystem DFLT dflt; languagesystem latn dflt; languagesystem grek dflt; languagesystem cyrl dflt;", "feature kern {"]
     cls = lambda n: "[" + " ".join([n] + fam.get(n, [])) + "]"
-    for a, rows in KERN.items():
-        for one in rows.split():
-            b, v = re.match(r"([A-Za-z]+)(-\d+)", one).groups()
-            fea.append(f"  pos {cls(a)} {cls(b)} {v};")
+    done = set()
+    for a, rows in pairs.items():
+        for one in rows:
+            b, v = re.match(r"(\w+?)(-\d+)", one).groups()
+            b = cmap[ord(b)] if len(b) == 1 else b
+            if (a, b) not in done:
+                fea.append(f"  pos {cls(a)} {cls(b)} {v};")
+            done.add((a, b))
     fea.append("} kern;")
     addOpenTypeFeaturesFromString(fb.font, "\n".join(fea))
     os.makedirs(OUT, exist_ok=True)

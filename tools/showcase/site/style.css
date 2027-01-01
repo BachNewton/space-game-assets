@@ -73,6 +73,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus
 .home.live3d:not(.ported) #sky{cursor:grab}.home.turning #sky{cursor:grabbing!important}
 .sides::before{content:"";position:absolute;inset:-3%;box-sizing:border-box;border:solid #0000;border-width:0 50vw;border-image:var(--back) 0 1%/0 50vw stretch;filter:blur(20px);mask:linear-gradient(90deg,#0003,#000 24%,#000 76%,#0003)}
 :is(.media,.view)>.slim{left:50%;right:auto;width:auto;aspect-ratio:var(--shape);translate:-50% 0;mask:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000)}
+/* pages full of words, such as the game's screens: shown whole, with nothing on top of them */
+.sheets .media{inset:72px 0 152px}.sheets .media>*{inset:0;width:100%;height:100%;aspect-ratio:auto;translate:none;object-fit:contain;mask:none}.sheets .media::before,.sheets .scene::after{display:none}.sheets .over{bottom:106px}.sheets .say{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.sheets .over h2{font-size:1.5rem;letter-spacing:0}.sheets .whole .media{inset:64px 0 0}
+@media(max-width:760px),(max-aspect-ratio:1/1){.sheets .media{inset:72px 0 236px}.sheets .over{bottom:166px}.sheets .say{display:block}}
+@media(max-aspect-ratio:1/1){.sheets .whole .media{inset:auto;left:50%;top:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}}
 /* home, where the browser has no 3D */
 .home.flat{position:static;overflow:visible;touch-action:auto;user-select:text}.flat :is(#sky,.helm,.dots,.key,#chart,#names){display:none}.flat .bridge{position:fixed}
 .flat :is(.launch,.stop,.port){position:relative;inset:auto;min-height:72vh;visibility:visible!important;transform:none!important;pointer-events:auto}.flat .launch{min-height:100vh}.flat .lack{max-width:60ch}.flat .stop{border-top:1.5px solid var(--line)}

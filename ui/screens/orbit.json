@@ -47,6 +47,20 @@
  ],
  "elements": [
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "world",
    "layer": "panels",
    "anchor": "top left",
@@ -55,8 +69,8 @@
     50
    ],
    "size": [
-    620,
-    420
+    640,
+    359
    ],
    "data": {
     "name": {
@@ -86,17 +100,37 @@
    }
   },
   {
+   "name": "note",
+   "layer": "panels",
+   "anchor": "bottom left",
+   "offset": [
+    96,
+    -316
+   ],
+   "size": [
+    900,
+    174
+   ],
+   "data": {
+    "text": {
+     "source": "hallin_planet_3_moon_2.scan.scan",
+     "sample": "Ice and dark sea, 28 below, air you can breathe through a scarf. Every window on the surface is lit, day and night."
+    }
+   }
+  },
+  {
    "name": "height",
    "layer": "panels",
    "anchor": "top right",
    "offset": [
-    -740,
+    -736,
     50
    ],
    "size": [
-    644,
-    166
+    640,
+    182
    ],
+   "about": "Height above the ground, with the mark at which the air begins",
    "data": {
     "height": {
      "source": "orbit.height_km",
@@ -106,10 +140,6 @@
      "source": "world.air_top_km",
      "sample": 160
     },
-    "shuttle": {
-     "source": "orbit.shuttle_best_km",
-     "sample": 300
-    },
     "period": {
      "source": "orbit.period_min",
      "sample": 128
@@ -117,104 +147,16 @@
    }
   },
   {
-   "name": "places_title",
-   "layer": "panels",
-   "anchor": "right",
-   "offset": [
-    -740,
-    -290
-   ],
-   "size": [
-    644,
-    50
-   ]
-  },
-  {
-   "name": "first_hearth",
-   "layer": "panels",
-   "anchor": "right",
-   "offset": [
-    -740,
-    -226
-   ],
-   "size": [
-    644,
-    98
-   ],
-   "focusable": true,
-   "press": "Send the shuttlecraft",
-   "go": "dialogue",
-   "directions": {
-    "down": "long_lamp"
-   }
-  },
-  {
-   "name": "long_lamp",
-   "layer": "panels",
-   "anchor": "right",
-   "offset": [
-    -740,
-    -122
-   ],
-   "size": [
-    644,
-    98
-   ],
-   "focusable": true,
-   "press": "Send the shuttlecraft",
-   "directions": {
-    "up": "first_hearth",
-    "down": "unlit_town"
-   }
-  },
-  {
-   "name": "unlit_town",
-   "layer": "panels",
-   "anchor": "right",
-   "offset": [
-    -740,
-    -18
-   ],
-   "size": [
-    644,
-    98
-   ],
-   "focusable": true,
-   "press": "Send the shuttlecraft",
-   "directions": {
-    "up": "long_lamp",
-    "down": "drive_field"
-   }
-  },
-  {
-   "name": "drive_field",
-   "layer": "panels",
-   "anchor": "right",
-   "offset": [
-    -740,
-    86
-   ],
-   "size": [
-    644,
-    98
-   ],
-   "focusable": true,
-   "press": "Send the shuttlecraft",
-   "directions": {
-    "up": "unlit_town"
-   }
-  },
-  {
    "name": "shuttle",
    "layer": "panels",
    "anchor": "bottom right",
    "offset": [
-    -740,
-    -336
+    -736,
+    -261
    ],
    "size": [
-    644,
-    140
+    640,
+    119
    ],
    "data": {
     "name": {
@@ -232,37 +174,92 @@
    }
   },
   {
-   "name": "note",
+   "name": "places_title",
    "layer": "panels",
-   "anchor": "bottom left",
+   "anchor": "right",
    "offset": [
-    96,
-    -290
+    -736,
+    -294
    ],
    "size": [
-    820,
-    120
+    640,
+    76
+   ]
+  },
+  {
+   "name": "first_hearth",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -736,
+    -214
    ],
-   "data": {
-    "text": {
-     "source": "hallin_planet_3_moon_2.scan.scan",
-     "sample": "Ice and dark sea, 28 below, air you can breathe through a scarf. Every window on the surface is lit, day and night."
-    }
+   "size": [
+    640,
+    99
+   ],
+   "focusable": true,
+   "press": "Send the shuttlecraft",
+   "go": "dialogue",
+   "directions": {
+    "down": "long_lamp"
    }
   },
   {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
+   "name": "long_lamp",
+   "layer": "panels",
+   "anchor": "right",
    "offset": [
-    -960,
-    -108
+    -736,
+    -109
    ],
    "size": [
-    1920,
-    108
+    640,
+    99
    ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+   "focusable": true,
+   "press": "Send the shuttlecraft",
+   "directions": {
+    "up": "first_hearth",
+    "down": "unlit_town"
+   }
+  },
+  {
+   "name": "unlit_town",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -736,
+    -4
+   ],
+   "size": [
+    640,
+    99
+   ],
+   "focusable": true,
+   "press": "Send the shuttlecraft",
+   "directions": {
+    "up": "long_lamp",
+    "down": "drive_field"
+   }
+  },
+  {
+   "name": "drive_field",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -736,
+    101
+   ],
+   "size": [
+    640,
+    99
+   ],
+   "focusable": true,
+   "press": "Send the shuttlecraft",
+   "directions": {
+    "up": "unlit_town"
+   }
   }
  ],
  "picture": "long-winter/home-system/renders/orbit/orbit_hallinhold.png"

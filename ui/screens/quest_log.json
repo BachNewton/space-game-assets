@@ -64,6 +64,20 @@
    "about": "Darkens the picture so that text can be read"
   },
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "title",
    "layer": "panels",
    "anchor": "center",
@@ -72,8 +86,8 @@
     -486
    ],
    "size": [
-    800,
-    70
+    1728,
+    84
    ],
    "about": "Where you are"
   },
@@ -82,12 +96,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    146,
-    -486
+    132,
+    -470
    ],
    "size": [
-    718,
-    70
+    732,
+    51
    ],
    "about": "LB and RB go to the next tab, from anywhere on the screen"
   },
@@ -97,11 +111,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -374
+    -376
    ],
    "size": [
     680,
-    100
+    104
    ],
    "focusable": true,
    "press": "Follow",
@@ -115,11 +129,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -266
+    -267
    ],
    "size": [
     680,
-    100
+    104
    ],
    "focusable": true,
    "press": "Follow",
@@ -134,11 +148,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -158
+    -157
    ],
    "size": [
     680,
-    100
+    104
    ],
    "focusable": true,
    "press": "Follow",
@@ -153,11 +167,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -50
+    -47
    ],
    "size": [
     680,
-    100
+    104
    ],
    "focusable": true,
    "press": "Follow",
@@ -172,11 +186,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    58
+    62
    ],
    "size": [
     680,
-    100
+    104
    ],
    "focusable": true,
    "press": "Follow",
@@ -191,11 +205,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    166
+    172
    ],
    "size": [
     680,
-    100
+    104
    ],
    "focusable": true,
    "press": "Follow",
@@ -208,12 +222,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    -130,
-    -374
+    -134,
+    -376
    ],
    "size": [
-    994,
-    770
+    998,
+    774
    ],
    "data": {
     "name": {
@@ -229,20 +243,6 @@
      "sample": 4
     }
    }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": "long-winter/renders/33_derelict.png"

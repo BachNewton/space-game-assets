@@ -8,7 +8,6 @@
  ],
  "about": "A call between ships. Their writing runs under their words until the translator has it. Weapons and shields can still be reached.",
  "layers": [
-  "ground",
   "panels",
   "prompts"
  ],
@@ -42,17 +41,18 @@
  ],
  "elements": [
   {
-   "name": "shade",
-   "layer": "ground",
+   "name": "button_bar",
+   "layer": "prompts",
    "anchor": "bottom",
    "offset": [
     -960,
-    -520
+    -116
    ],
    "size": [
     1920,
-    520
-   ]
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   },
   {
    "name": "caller",
@@ -64,7 +64,7 @@
    ],
    "size": [
     560,
-    330
+    286
    ],
    "data": {
     "ship": {
@@ -90,29 +90,25 @@
    }
   },
   {
-   "name": "words",
+   "name": "crew_word",
    "layer": "panels",
-   "anchor": "center",
+   "anchor": "right",
    "offset": [
-    -660,
-    -110
+    -656,
+    -490
    ],
    "size": [
-    1320,
-    190
+    560,
+    174
    ],
    "data": {
     "speaker": {
-     "source": "line.speaker",
-     "sample": "Presiding Registrar"
+     "source": "crew.advice.who",
+     "sample": "Ines"
     },
     "text": {
-     "source": "stelk.hail.wary",
-     "sample": "You are entering controlled space. Cut your engines and prepare your documents."
-    },
-    "script": {
-     "source": "line.text, in ui/fonts/scripts/stelk.ttf",
-     "sample": ""
+     "source": "crew.advice.text",
+     "sample": "Ten tractor emitters. Keep outside 1,500 m."
     }
    }
   },
@@ -122,11 +118,11 @@
    "anchor": "center",
    "offset": [
     -600,
-    124
+    89
    ],
    "size": [
     1200,
-    92
+    99
    ],
    "data": {
     "text": {
@@ -151,11 +147,11 @@
    "anchor": "center",
    "offset": [
     -600,
-    222
+    194
    ],
    "size": [
     1200,
-    92
+    99
    ],
    "data": {
     "text": {
@@ -181,11 +177,11 @@
    "anchor": "center",
    "offset": [
     -600,
-    320
+    299
    ],
    "size": [
     1200,
-    92
+    99
    ],
    "data": {
     "text": {
@@ -205,41 +201,27 @@
    }
   },
   {
-   "name": "crew_word",
+   "name": "words",
    "layer": "panels",
-   "anchor": "right",
+   "anchor": "center",
    "offset": [
-    -636,
-    -490
+    -600,
+    -127
    ],
    "size": [
-    540,
-    150
+    1200,
+    202
    ],
    "data": {
     "speaker": {
-     "source": "crew.advice.who",
-     "sample": "Ines"
+     "source": "line.speaker",
+     "sample": "Presiding Registrar"
     },
     "text": {
-     "source": "crew.advice.text",
-     "sample": "Ten tractor emitters. Keep outside 1,500 m."
+     "source": "line.text",
+     "sample": "You are entering controlled space. Cut your engines and prepare your documents."
     }
    }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": "standing-order/renders/1_hero.png"

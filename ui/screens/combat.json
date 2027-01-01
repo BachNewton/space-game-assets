@@ -84,9 +84,9 @@
    ],
    "size": [
     960,
-    186
+    175
    ],
-   "about": "Distance to the target. Above the line what we can do, below it what they can do.",
+   "about": "One line of distance. Above it what we can do, below it what they can do, or where the ship must begin to brake.",
    "data": {
     "distance": {
      "source": "target.distance_m",
@@ -103,10 +103,6 @@
     "their_tractor": {
      "source": "stelk_ship.values.tractor.range_m",
      "sample": 1500
-    },
-    "our_full": {
-     "source": "half of human_ship.values.beam.range_m",
-     "sample": 1500.0
     }
    }
   },
@@ -116,7 +112,7 @@
    "anchor": "top",
    "offset": [
     -520,
-    252
+    233
    ],
    "size": [
     960,
@@ -135,11 +131,11 @@
    "anchor": "bottom left",
    "offset": [
     96,
-    -250
+    -252
    ],
    "size": [
     470,
-    196
+    198
    ],
    "about": "Our shield and hull. The mark on the hull is where the ship is disabled.",
    "data": {
@@ -175,7 +171,7 @@
    ],
    "size": [
     400,
-    560
+    557
    ],
    "data": {
     "name": {
@@ -241,41 +237,16 @@
    }
   },
   {
-   "name": "scope",
-   "layer": "panels",
-   "anchor": "bottom",
-   "offset": [
-    -20,
-    -306
-   ],
-   "size": [
-    420,
-    220
-   ],
-   "about": "Everything that the sensors see, from above and behind. Stems show above and below. The shape says friend, undecided or enemy.",
-   "data": {
-    "contacts": {
-     "source": "ship.contacts[]",
-     "sample": [
-      "stelk_ship",
-      "stelk_shuttle",
-      "stelk_shuttle",
-      "rescue_ship"
-     ]
-    }
-   }
-  },
-  {
    "name": "weapons",
    "layer": "panels",
    "anchor": "bottom right",
    "offset": [
     -566,
-    -250
+    -267
    ],
    "size": [
     470,
-    196
+    213
    ],
    "data": {
     "beams": {
@@ -301,24 +272,99 @@
    }
   },
   {
-   "name": "crew_calls",
+   "name": "scope",
+   "layer": "panels",
+   "anchor": "bottom",
+   "offset": [
+    -24,
+    -302
+   ],
+   "size": [
+    408,
+    220
+   ],
+   "about": "Everything that the sensors see, from above and behind. Stems show above and below. The shape says friend, undecided or enemy.",
+   "data": {
+    "contacts": {
+     "source": "ship.contacts[]",
+     "sample": [
+      "stelk_ship",
+      "stelk_shuttle",
+      "stelk_shuttle",
+      "rescue_ship"
+     ]
+    }
+   }
+  },
+  {
+   "name": "call_1",
    "layer": "panels",
    "anchor": "left",
    "offset": [
-    96,
-    -240
+    84,
+    -229
    ],
    "size": [
-    420,
-    250
+    400,
+    118
    ],
    "about": "What the other players and the crew report. Newest at the top, gone after 6 s.",
    "data": {
-    "calls": {
-     "source": "crew.calls[]",
-     "sample": [
-      "Joon: stern shield is thin"
-     ]
+    "who": {
+     "source": "crew.calls[].who",
+     "sample": "Joon, sciences"
+    },
+    "what": {
+     "source": "crew.calls[].text",
+     "sample": "Her stern shield is thin. Aim there."
+    }
+   }
+  },
+  {
+   "name": "call_2",
+   "layer": "panels",
+   "anchor": "left",
+   "offset": [
+    84,
+    -103
+   ],
+   "size": [
+    400,
+    118
+   ],
+   "about": "What the other players and the crew report. Newest at the top, gone after 6 s.",
+   "data": {
+    "who": {
+     "source": "crew.calls[].who",
+     "sample": "Tomas, engineering"
+    },
+    "what": {
+     "source": "crew.calls[].text",
+     "sample": "Starboard hit. Two wounded, no breach."
+    }
+   }
+  },
+  {
+   "name": "call_3",
+   "layer": "panels",
+   "anchor": "left",
+   "offset": [
+    84,
+    22
+   ],
+   "size": [
+    345,
+    86
+   ],
+   "about": "What the other players and the crew report. Newest at the top, gone after 6 s.",
+   "data": {
+    "who": {
+     "source": "crew.calls[].who",
+     "sample": "Priya, signals"
+    },
+    "what": {
+     "source": "crew.calls[].text",
+     "sample": "She still answers hails."
     }
    }
   },
@@ -328,7 +374,7 @@
    "anchor": "left",
    "offset": [
     96,
-    100
+    127
    ],
    "size": [
     300,

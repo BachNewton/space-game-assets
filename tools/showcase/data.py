@@ -32,6 +32,7 @@ OTHERS = [
  ("made-people", "Tenders and Likewise", "Robots and androids", "#5fe39a", "Two peoples who were made rather than born, and had to prove in court that they are people. Tenders repair themselves with parts from every ship they have served on. The Likewise look nearly human by choice."),
  ("civilian-ships", "Civilian ships", "Six working ships anyone may own", "#9fb4c8", "A bulk freighter, a liner, a miner, a family trader, a rescue ship and a ferry. They keep worlds alive across borders and wars that aren't theirs, and most of them are unarmed."),
  ("shared", "Space itself", "Asteroids, nebulae, debris and explosions", "#8c7bff", "What the ships fly through, mine, hide in and leave behind."),
+ ("ui", "On screen", "Screens, icons, emblems and lettering", "#84c5ff", "Everything that the player reads: every screen from the main menu to a boarding fight, the icons, an emblem and a writing for each people, and lettering that can be read from a sofa. Each gauge shows its limit, so a player sees how much is left before it matters."),
 ]
 CIVIL = {"slow_and_certain": "Slow and Certain, bulk freighter", "the_scenic_route": "The Scenic Route, passenger liner", "stubborn_ounce": "Stubborn Ounce, mining and salvage",
          "kitchen_table": "Kitchen Table, family trader", "nearest_hand": "Nearest Hand, rescue and hospital", "every_half_hour": "Every Half Hour, shuttle-ferry"}
@@ -86,10 +87,14 @@ NOTES = [
   "<code>Shared/People kits.md</code> explains how to fill a ship from a kit. In a test of 150 random people, most species gave 130 to 148 different heads.",
   "Every face has 27 shapes for speech and expression, enough to follow recorded voices. <code>Mouth_Talk</code> is a stand-in until there is audio.",
   "Clips loop or play once. There are no blends between them, so let the engine cross-fade.",
-  "Use hand IK for two-handed items: in the Aim clip the left hand stops 12 to 29 cm short on several species.",
+  "People who have the clip <code>Melee_Guard</code> hold their own people's two-handed weapons with both hands. For other weapons, and for everyone without that clip, bring the left hand to <code>Grip_Off</code> with hand IK.",
   "Long coats, aprons and skirts are stiff in the lap. Give seated people short clothes, and take off their packs.",
   "Kit heads are not fitted to the spacesuit helmets. Use the head that comes with each suit."]),
  ("Effects", [
   "Nebulae are volumes to fly through, with a shader to draw them: <code>shared/sky/README.md</code> explains it, and the real stars and the galaxy's band too. Draw them without bloom.",
   "Explosions are animated meshes with up to 342 parts. They are good references, but a particle system will be cheaper when many go off at once."]),
+ ("On screen", [
+  "The folder <code>ui</code> holds the screens. Open <code>ui/preview/index.html</code> to walk through them with a controller or a keyboard, and change the text size, colors and language under Settings. Run <code>python ui/build/screens.py</code> once before that.",
+  "<code>ui/screens/&lt;id&gt;.json</code> says for each part of a screen where it stands, which value from the catalog it shows, and where the focus goes next. <code>ui/style.md</code> has the rules.",
+  "Nothing here has run in a game engine or been tried with a real controller yet. The German and Finnish words are drafts."]),
 ]

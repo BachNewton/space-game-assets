@@ -1,0 +1,2245 @@
+{
+ "about": "Samples in German and Finnish, to test that every box has room. Drafts for a translator to check. {} takes a value.",
+ "words": {
+  "1.4 liters": {
+   "de": "1,4 Liter",
+   "fi": "1,4 litraa"
+  },
+  "12 hours": {
+   "de": "12 Stunden",
+   "fi": "12 tuntia"
+  },
+  "24 hours": {
+   "de": "24 Stunden",
+   "fi": "24 tuntia"
+  },
+  "A full hold turns and brakes slower": {
+   "de": "Ein voller Laderaum dreht und bremst langsamer",
+   "fi": "Täysi ruuma kääntyy ja jarruttaa hitaammin"
+  },
+  "A held ship can't jump. Stay more than 1,500 m away from her until the drive is charged.": {
+   "de": "Ein festgehaltenes Schiff kann nicht springen. Bleib mehr als 1.500 m entfernt, bis der Antrieb geladen ist.",
+   "fi": "Kiinni pidetty alus ei voi hypätä. Pysy yli 1 500 metrin päässä, kunnes moottori on ladattu."
+  },
+  "A ship that is held by a tractor beam can't jump. Turn your stern away first: the main engines push harder than the thrusters.": {
+   "de": "Ein Schiff im Traktorstrahl kann nicht springen. Dreh zuerst das Heck weg: Die Haupttriebwerke schieben stärker als die Steuerdüsen.",
+   "fi": "Vetosäteessä oleva alus ei voi hypätä. Käännä ensin perä poispäin: päämoottorit työntävät voimakkaammin kuin ohjaussuuttimet."
+  },
+  "Aboard": {
+   "de": "An Bord",
+   "fi": "Aluksella"
+  },
+  "Aboard Lamplighter": {
+   "de": "An Bord der Lamplighter",
+   "fi": "Lamplighterin kyydissä"
+  },
+  "Act on target": {
+   "de": "Mit dem Ziel handeln",
+   "fi": "Toimi kohteen kanssa"
+  },
+  "Add to the quest log": {
+   "de": "Ins Auftragsbuch eintragen",
+   "fi": "Lisää tehtäväkirjaan"
+  },
+  "Aim": {
+   "de": "Zielen",
+   "fi": "Tähtää"
+  },
+  "Aim at": {
+   "de": "Ziel",
+   "fi": "Tähtäys"
+  },
+  "Air": {
+   "de": "Luft",
+   "fi": "Ilma"
+  },
+  "Air begins at {} km. Once round: {} min": {
+   "de": "Luft ab {} km. Eine Umrundung: {} min",
+   "fi": "Ilmakehä alkaa {} km:ssä. Kierros: {} min"
+  },
+  "Air is equal": {
+   "de": "Druck ist gleich",
+   "fi": "Paine on tasattu"
+  },
+  "All lessons": {
+   "de": "Alle Lektionen",
+   "fi": "Kaikki oppitunnit"
+  },
+  "Always on": {
+   "de": "Immer an",
+   "fi": "Aina päällä"
+  },
+  "Amount": {
+   "de": "Menge",
+   "fi": "Määrä"
+  },
+  "An unlit town": {
+   "de": "Eine dunkle Stadt",
+   "fi": "Pimeä kaupunki"
+  },
+  "Angle": {
+   "de": "Neigung",
+   "fi": "Kulma"
+  },
+  "Anyone": {
+   "de": "Alle",
+   "fi": "Kuka tahansa"
+  },
+  "As she was built": {
+   "de": "Wie sie gebaut wurde",
+   "fi": "Niin kuin se rakennettiin"
+  },
+  "As strong as for all of you": {
+   "de": "So stark wie für euch alle",
+   "fi": "Yhtä vahvat kuin teille kaikille"
+  },
+  "As strong as for one": {
+   "de": "So stark wie für eine Person",
+   "fi": "Yhtä vahvat kuin yhdelle"
+  },
+  "As strong as for {}": {
+   "de": "So stark wie für {}",
+   "fi": "Yhtä vahvat kuin {} pelaajalle"
+  },
+  "Ask about it": {
+   "de": "Danach fragen",
+   "fi": "Kysy siitä"
+  },
+  "Ask the crew": {
+   "de": "Die Crew fragen",
+   "fi": "Kysy miehistöltä"
+  },
+  "Ask the doctor": {
+   "de": "Die Ärztin fragen",
+   "fi": "Kysy lääkäriltä"
+  },
+  "Ask to dock": {
+   "de": "Um Andockerlaubnis bitten",
+   "fi": "Pyydä telakointilupaa"
+  },
+  "Asked by": {
+   "de": "Auftrag von",
+   "fi": "Pyytäjä"
+  },
+  "Autosave, 1 h ago": {
+   "de": "Automatisch gespeichert, vor 1 h",
+   "fi": "Automaattitallennus, 1 h sitten"
+  },
+  "Autosave, 4 min ago": {
+   "de": "Automatisch gespeichert, vor 4 min",
+   "fi": "Automaattitallennus, 4 min sitten"
+  },
+  "Back": {
+   "de": "Zurück",
+   "fi": "Takaisin"
+  },
+  "Banned by": {
+   "de": "Verboten bei",
+   "fi": "Kieltäjä"
+  },
+  "Battle": {
+   "de": "Kampf",
+   "fi": "Taistelu"
+  },
+  "Beam power": {
+   "de": "Strahlleistung",
+   "fi": "Säteen teho"
+  },
+  "Beams": {
+   "de": "Strahlen",
+   "fi": "Säteet"
+  },
+  "Beams deal": {
+   "de": "Strahlen treffen mit",
+   "fi": "Säteiden teho"
+  },
+  "Before the fight": {
+   "de": "Vor dem Gefecht",
+   "fi": "Ennen taistelua"
+  },
+  "Blood lost": {
+   "de": "Blutverlust",
+   "fi": "Verenhukka"
+  },
+  "Blue and orange": {
+   "de": "Blau und Orange",
+   "fi": "Sininen ja oranssi"
+  },
+  "Both thumbs stay on the sticks: turning, sliding, rolling and firing work at the same time.": {
+   "de": "Beide Daumen bleiben auf den Sticks: Drehen, Gleiten, Rollen und Feuern gehen gleichzeitig.",
+   "fi": "Peukalot pysyvät tateilla: kääntyminen, liukuminen, kierähdys ja tulitus toimivat yhtä aikaa."
+  },
+  "Bow": {
+   "de": "Bug",
+   "fi": "Keula"
+  },
+  "Brake": {
+   "de": "Bremsen",
+   "fi": "Jarruta"
+  },
+  "Brake with thrusters": {
+   "de": "Mit Düsen bremsen",
+   "fi": "Jarruta ohjaussuuttimilla"
+  },
+  "Break off": {
+   "de": "Abbrechen",
+   "fi": "Keskeytä"
+  },
+  "Breaks clean": {
+   "de": "Bricht sauber",
+   "fi": "Murtuu siististi"
+  },
+  "Bridge": {
+   "de": "Brücke",
+   "fi": "Komentosilta"
+  },
+  "Brightness": {
+   "de": "Helligkeit",
+   "fi": "Kirkkaus"
+  },
+  "Bring the medicine to Near Shelter": {
+   "de": "Bring die Medizin nach Near Shelter",
+   "fi": "Vie lääkkeet Near Shelteriin"
+  },
+  "Bring the team back": {
+   "de": "Team zurückholen",
+   "fi": "Tuo ryhmä takaisin"
+  },
+  "Burned eleven years": {
+   "de": "Brannte elf Jahre",
+   "fi": "Paloi yksitoista vuotta"
+  },
+  "Burned to the bone": {
+   "de": "Bis auf den Knochen verbrannt",
+   "fi": "Palanut luuhun asti"
+  },
+  "Buy": {
+   "de": "Kaufen",
+   "fi": "Osta"
+  },
+  "Buys time. The jump drive is charging: 11 s": {
+   "de": "Bringt Zeit. Der Sprungantrieb lädt: 11 s",
+   "fi": "Antaa aikaa. Hyppymoottori latautuu: 11 s"
+  },
+  "Call them to give up": {
+   "de": "Zum Aufgeben auffordern",
+   "fi": "Kehota antautumaan"
+  },
+  "Camera shake": {
+   "de": "Wackeln der Kamera",
+   "fi": "Kameran tärinä"
+  },
+  "Cancel": {
+   "de": "Abbrechen",
+   "fi": "Peruuta"
+  },
+  "Capital. 95,000 people. Landing field open": {
+   "de": "Hauptstadt. 95.000 Menschen. Landefeld offen",
+   "fi": "Pääkaupunki. 95 000 asukasta. Laskeutumiskenttä auki"
+  },
+  "Cargo": {
+   "de": "Fracht",
+   "fi": "Rahti"
+  },
+  "Carry or drop": {
+   "de": "Tragen oder ablegen",
+   "fi": "Kanna tai pudota"
+  },
+  "Change": {
+   "de": "Ändern",
+   "fi": "Muuta"
+  },
+  "Change cover": {
+   "de": "Deckung wechseln",
+   "fi": "Vaihda suojaa"
+  },
+  "Change how hard it is": {
+   "de": "Schwierigkeit ändern",
+   "fi": "Muuta vaikeustasoa"
+  },
+  "Change station": {
+   "de": "Station wechseln",
+   "fi": "Vaihda asemaa"
+  },
+  "Change weapon": {
+   "de": "Waffe wechseln",
+   "fi": "Vaihda asetta"
+  },
+  "Charge the jump": {
+   "de": "Sprung aufladen",
+   "fi": "Lataa hyppy"
+  },
+  "Chest": {
+   "de": "Brustkorb",
+   "fi": "Rintakehä"
+  },
+  "Choose": {
+   "de": "Wählen",
+   "fi": "Valitse"
+  },
+  "Clamp from the field kit": {
+   "de": "Klemme aus dem Feldbesteck",
+   "fi": "Puristin kenttäpakkauksesta"
+  },
+  "Clock": {
+   "de": "Uhr",
+   "fi": "Kello"
+  },
+  "Close": {
+   "de": "Schließen",
+   "fi": "Sulje"
+  },
+  "Close the arm": {
+   "de": "Den Arm verschließen",
+   "fi": "Sulje käsivarren haava"
+  },
+  "Closer": {
+   "de": "Näher",
+   "fi": "Lähemmäs"
+  },
+  "Closing": {
+   "de": "Annäherung",
+   "fi": "Lähestyminen"
+  },
+  "Closing the arm": {
+   "de": "Arm wird verschlossen",
+   "fi": "Haavaa suljetaan"
+  },
+  "Code for friends": {
+   "de": "Code für Freunde",
+   "fi": "Koodi ystäville"
+  },
+  "Cold chain": {
+   "de": "Kühlkette",
+   "fi": "Kylmäketju"
+  },
+  "Cold room": {
+   "de": "Kühlraum",
+   "fi": "Kylmähuone"
+  },
+  "Colors for friend and enemy": {
+   "de": "Farben für Freund und Feind",
+   "fi": "Ystävän ja vihollisen värit"
+  },
+  "Command": {
+   "de": "Kommando",
+   "fi": "Komento"
+  },
+  "Communications": {
+   "de": "Kommunikation",
+   "fi": "Viestintä"
+  },
+  "Contact": {
+   "de": "Kontakt",
+   "fi": "Kosketus"
+  },
+  "Contact in {} s": {
+   "de": "Kontakt in {} s",
+   "fi": "Kosketus {} s kuluttua"
+  },
+  "Continue": {
+   "de": "Fortsetzen",
+   "fi": "Jatka"
+  },
+  "Controller vibration": {
+   "de": "Vibration des Controllers",
+   "fi": "Ohjaimen värinä"
+  },
+  "Controls": {
+   "de": "Steuerung",
+   "fi": "Ohjaus"
+  },
+  "Core": {
+   "de": "Kern",
+   "fi": "Ydin"
+  },
+  "Could be brought home": {
+   "de": "Könnte nach Hause gebracht werden",
+   "fi": "Voitaisiin tuoda kotiin"
+  },
+  "Course": {
+   "de": "Kurs",
+   "fi": "Suunta"
+  },
+  "Credits": {
+   "de": "Mitwirkende",
+   "fi": "Tekijät"
+  },
+  "Crew": {
+   "de": "Crew",
+   "fi": "Miehistö"
+  },
+  "Crew, on watch": {
+   "de": "Crew auf Wache",
+   "fi": "Vahtimiehistö"
+  },
+  "Current charts": {
+   "de": "Aktuelle Karten",
+   "fi": "Ajantasaiset kartat"
+  },
+  "Day and night": {
+   "de": "Tag und Nacht",
+   "fi": "Päivä ja yö"
+  },
+  "Dead": {
+   "de": "Tot",
+   "fi": "Kuolleita"
+  },
+  "Decks and rooms": {
+   "de": "Decks und Räume",
+   "fi": "Kannet ja huoneet"
+  },
+  "Delete": {
+   "de": "Löschen",
+   "fi": "Poista"
+  },
+  "Design and direction": {
+   "de": "Gestaltung und Leitung",
+   "fi": "Suunnittelu ja ohjaus"
+  },
+  "Directorate": {
+   "de": "Direktorat",
+   "fi": "Direktoraatti"
+  },
+  "Disabled below": {
+   "de": "Manövrierunfähig unter",
+   "fi": "Toimintakyvytön alle"
+  },
+  "Distance": {
+   "de": "Entfernung",
+   "fi": "Etäisyys"
+  },
+  "Docked at Fair Exchange": {
+   "de": "Angedockt an Fair Exchange",
+   "fi": "Telakoituna Fair Exchangeen"
+  },
+  "Done": {
+   "de": "Fertig",
+   "fi": "Valmis"
+  },
+  "Down, 40 s": {
+   "de": "Am Boden, 40 s",
+   "fi": "Maassa, 40 s"
+  },
+  "Draw pieces in": {
+   "de": "Brocken einziehen",
+   "fi": "Vedä palat sisään"
+  },
+  "Dust": {
+   "de": "Staub",
+   "fi": "Pöly"
+  },
+  "Edge of the television": {
+   "de": "Rand des Fernsehers",
+   "fi": "Television reuna"
+  },
+  "Ember Reach, 4 days off the lane": {
+   "de": "Ember Reach, 4 Tage neben der Route",
+   "fi": "Ember Reach, 4 päivää sivussa reitiltä"
+  },
+  "End the call": {
+   "de": "Gespräch beenden",
+   "fi": "Lopeta puhelu"
+  },
+  "Enemies": {
+   "de": "Gegner",
+   "fi": "Viholliset"
+  },
+  "Engine and systems": {
+   "de": "Engine und Systeme",
+   "fi": "Pelimoottori ja järjestelmät"
+  },
+  "Engineering": {
+   "de": "Maschinenraum",
+   "fi": "Konehuone"
+  },
+  "Engines": {
+   "de": "Triebwerke",
+   "fi": "Moottorit"
+  },
+  "Evade": {
+   "de": "Ausweichen",
+   "fi": "Väistä"
+  },
+  "Evasive course": {
+   "de": "Ausweichkurs",
+   "fi": "Väistöliike"
+  },
+  "Every key can be changed, and one action can have two.": {
+   "de": "Jede Taste kann geändert werden, und eine Aktion kann zwei haben.",
+   "fi": "Jokaista näppäintä voi vaihtaa, ja yhdellä toiminnolla voi olla kaksi."
+  },
+  "Everything": {
+   "de": "Alles",
+   "fi": "Kaikki"
+  },
+  "Everything else gets quieter while somebody speaks": {
+   "de": "Alles andere wird leiser, solange jemand spricht",
+   "fi": "Muu äänentaso laskee, kun joku puhuu"
+  },
+  "Farther": {
+   "de": "Weiter weg",
+   "fi": "Kauemmas"
+  },
+  "Feet and °F": {
+   "de": "Fuß und °F",
+   "fi": "Jalat ja °F"
+  },
+  "Fever medicine": {
+   "de": "Fiebermedizin",
+   "fi": "Kuumelääke"
+  },
+  "Field coil": {
+   "de": "Feldspule",
+   "fi": "Kenttäkela"
+  },
+  "Field surgery kit": {
+   "de": "Chirurgisches Feldbesteck",
+   "fi": "Kenttäkirurgian pakkaus"
+  },
+  "Find out who the second caller was": {
+   "de": "Finde heraus, wer der zweite Rufer war",
+   "fi": "Selvitä, kuka toinen kutsuja oli"
+  },
+  "Find the next vein": {
+   "de": "Nächste Ader suchen",
+   "fi": "Etsi seuraava suoni"
+  },
+  "Fire beams": {
+   "de": "Strahlen abfeuern",
+   "fi": "Ammu säteillä"
+  },
+  "Fire, or use what you hold": {
+   "de": "Schießen oder Gehaltenes benutzen",
+   "fi": "Ammu tai käytä kädessä olevaa"
+  },
+  "Flight": {
+   "de": "Flug",
+   "fi": "Lento"
+  },
+  "Flying": {
+   "de": "Fliegen",
+   "fi": "Lentäminen"
+  },
+  "Follow": {
+   "de": "Verfolgen",
+   "fi": "Seuraa"
+  },
+  "For scanning, aiming, running and beams": {
+   "de": "Für Scannen, Zielen, Laufen und Strahlen",
+   "fi": "Skannaukseen, tähtäykseen, juoksuun ja säteisiin"
+  },
+  "For the wards at Near Shelter": {
+   "de": "Für die Stationen auf Near Shelter",
+   "fi": "Near Shelterin osastoille"
+  },
+  "Founders' antiques": {
+   "de": "Antiquitäten der Gründer",
+   "fi": "Perustajien antiikki"
+  },
+  "Four places": {
+   "de": "Vier Plätze",
+   "fi": "Neljä paikkaa"
+  },
+  "Frames a second": {
+   "de": "Bilder pro Sekunde",
+   "fi": "Kuvaa sekunnissa"
+  },
+  "Free": {
+   "de": "Frei",
+   "fi": "Vapaa"
+  },
+  "Free place": {
+   "de": "Freier Platz",
+   "fi": "Vapaa paikka"
+  },
+  "Friends": {
+   "de": "Freunde",
+   "fi": "Ystävät"
+  },
+  "Fuel": {
+   "de": "Treibstoff",
+   "fi": "Polttoaine"
+  },
+  "Full thrust": {
+   "de": "Voller Schub",
+   "fi": "Täysi työntö"
+  },
+  "Full thrust to one side": {
+   "de": "Voller Schub zu einer Seite",
+   "fi": "Täysi työntö sivulle"
+  },
+  "Get both of them out. Nobody has to die": {
+   "de": "Hol beide heraus. Niemand muss sterben",
+   "fi": "Auta molemmat ulos. Kenenkään ei tarvitse kuolla"
+  },
+  "Getting ready": {
+   "de": "Wird vorbereitet",
+   "fi": "Valmistellaan"
+  },
+  "Go aboard": {
+   "de": "An Bord gehen",
+   "fi": "Nouse alukseen"
+  },
+  "Go aboard Lamplighter": {
+   "de": "An Bord der Lamplighter gehen",
+   "fi": "Nouse Lamplighteriin"
+  },
+  "Go down": {
+   "de": "Landen",
+   "fi": "Laskeudu"
+  },
+  "Go on from the lifeboats": {
+   "de": "Von den Rettungsbooten aus weiter",
+   "fi": "Jatka pelastusveneistä"
+  },
+  "Gold": {
+   "de": "Gold",
+   "fi": "Kulta"
+  },
+  "Good connection, {} ms": {
+   "de": "Gute Verbindung, {} ms",
+   "fi": "Hyvä yhteys, {} ms"
+  },
+  "Gravity": {
+   "de": "Schwerkraft",
+   "fi": "Painovoima"
+  },
+  "Green and violet": {
+   "de": "Grün und Violett",
+   "fi": "Vihreä ja violetti"
+  },
+  "Ground behind text": {
+   "de": "Hintergrund der Texte",
+   "fi": "Tekstin tausta"
+  },
+  "Guests": {
+   "de": "Gäste",
+   "fi": "Vieraita"
+  },
+  "Hail them": {
+   "de": "Sie rufen",
+   "fi": "Kutsu heitä"
+  },
+  "Hail, tow, dock": {
+   "de": "Rufen, schleppen, andocken",
+   "fi": "Kutsu, hinaa, telakoidu"
+  },
+  "Hail: they may listen": {
+   "de": "Rufen: Vielleicht hören sie zu",
+   "fi": "Kutsu: he saattavat kuunnella"
+  },
+  "Hallin crate, large": {
+   "de": "Große Kiste der Hallin",
+   "fi": "Hallinien laatikko, suuri"
+  },
+  "Hallin rescue ship, empty for {} years": {
+   "de": "Rettungsschiff der Hallin, seit {} Jahren leer",
+   "fi": "Hallinien pelastusalus, tyhjänä {} vuotta"
+  },
+  "He can hear you. He asks about the other two.": {
+   "de": "Er kann dich hören. Er fragt nach den beiden anderen.",
+   "fi": "Hän kuulee sinut. Hän kysyy kahdesta muusta."
+  },
+  "He can't warn you any more": {
+   "de": "Er kann dich nicht mehr warnen",
+   "fi": "Hän ei voi enää varoittaa"
+  },
+  "Headphones": {
+   "de": "Kopfhörer",
+   "fi": "Kuulokkeet"
+  },
+  "Health": {
+   "de": "Gesundheit",
+   "fi": "Terveys"
+  },
+  "Hear it again": {
+   "de": "Noch einmal hören",
+   "fi": "Kuuntele uudelleen"
+  },
+  "Heat pack": {
+   "de": "Wärmepackung",
+   "fi": "Lämpöpakkaus"
+  },
+  "Height": {
+   "de": "Höhe",
+   "fi": "Korkeus"
+  },
+  "Helm": {
+   "de": "Steuer",
+   "fi": "Ruori"
+  },
+  "Helm, Common Resolve": {
+   "de": "Steuer, Common Resolve",
+   "fi": "Ruori, Common Resolve"
+  },
+  "Help Tomas": {
+   "de": "Tomas helfen",
+   "fi": "Auta Tomasta"
+  },
+  "Her stern shield is thin. Aim there.": {
+   "de": "Ihr Heckschild ist dünn. Zielt dorthin.",
+   "fi": "Sen peräkilpi on ohut. Tähdätkää sinne."
+  },
+  "Hold": {
+   "de": "Halten",
+   "fi": "Pidä"
+  },
+  "Hold a button": {
+   "de": "Taste halten",
+   "fi": "Pidä nappia"
+  },
+  "Hold for the wheel": {
+   "de": "Halten für das Rad",
+   "fi": "Pidä, niin pyörä avautuu"
+  },
+  "Hold it there": {
+   "de": "Dort halten",
+   "fi": "Pidä paikallaan"
+  },
+  "Hold or press": {
+   "de": "Halten oder drücken",
+   "fi": "Pidä tai paina"
+  },
+  "Hold the torpedoes": {
+   "de": "Torpedos zurückhalten",
+   "fi": "Pidätä torpedot"
+  },
+  "Hold to join": {
+   "de": "Halten zum Beitreten",
+   "fi": "Liity pitämällä"
+  },
+  "Hold to lock, let go to launch": {
+   "de": "Halten zum Erfassen, loslassen zum Abschuss",
+   "fi": "Pidä lukitaksesi, vapauta laukaistaksesi"
+  },
+  "Hold: do this step": {
+   "de": "Halten: diesen Schritt tun",
+   "fi": "Pidä: tee tämä vaihe"
+  },
+  "Hospital and refuge": {
+   "de": "Krankenhaus und Zuflucht",
+   "fi": "Sairaala ja turvapaikka"
+  },
+  "House surety": {
+   "de": "Bürgschaft eines Hauses",
+   "fi": "Talon takaus"
+  },
+  "How it will look": {
+   "de": "So sieht es aus",
+   "fi": "Tältä se näyttää"
+  },
+  "Hull": {
+   "de": "Hülle",
+   "fi": "Runko"
+  },
+  "Ice moon of {}": {
+   "de": "Eismond von {}",
+   "fi": "{}, jääkuu"
+  },
+  "If anyone is left to tell": {
+   "de": "Falls noch jemand da ist",
+   "fi": "Jos kertojia on enää jäljellä"
+  },
+  "If someone leaves": {
+   "de": "Wenn jemand geht",
+   "fi": "Jos joku lähtee"
+  },
+  "In a fight, with two players": {
+   "de": "Im Gefecht, mit zwei Mitspielern",
+   "fi": "Taistelussa, kaksi pelaajaa"
+  },
+  "In cover on the left": {
+   "de": "In Deckung nach links",
+   "fi": "Suojassa vasemmalla"
+  },
+  "In line. Hold it there": {
+   "de": "Ausgerichtet. So halten",
+   "fi": "Linjassa. Pidä siinä"
+  },
+  "In the crate": {
+   "de": "In der Kiste",
+   "fi": "Laatikossa"
+  },
+  "In the medical bay": {
+   "de": "Auf der Krankenstation",
+   "fi": "Sairaalaosastolla"
+  },
+  "In this save": {
+   "de": "In diesem Spielstand",
+   "fi": "Tässä tallennuksessa"
+  },
+  "Ines asks you aboard": {
+   "de": "Ines bittet dich an Bord",
+   "fi": "Ines kutsuu sinut alukseen"
+  },
+  "Ines, tactical": {
+   "de": "Ines, Taktik",
+   "fi": "Ines, taktiikka"
+  },
+  "Inspecting officer": {
+   "de": "Inspektionsoffizier",
+   "fi": "Tarkastava upseeri"
+  },
+  "Invite": {
+   "de": "Einladen",
+   "fi": "Kutsu"
+  },
+  "Invited only": {
+   "de": "Nur mit Einladung",
+   "fi": "Vain kutsutut"
+  },
+  "Ion storms": {
+   "de": "Ionenstürme",
+   "fi": "Ionimyrskyjä"
+  },
+  "Ion storms on every lane": {
+   "de": "Ionenstürme auf jeder Route",
+   "fi": "Ionimyrskyjä joka reitillä"
+  },
+  "Joon, sciences": {
+   "de": "Joon, Wissenschaft",
+   "fi": "Joon, tiede"
+  },
+  "Jump drive": {
+   "de": "Sprungantrieb",
+   "fi": "Hyppymoottori"
+  },
+  "Jump when ready": {
+   "de": "Springen, wenn bereit",
+   "fi": "Hyppää, kun valmis"
+  },
+  "Keep cold. Spoils in 6 h outside": {
+   "de": "Kühl halten. Verdirbt draußen in 6 h",
+   "fi": "Pidä kylmänä. Pilaantuu ulkona 6 tunnissa"
+  },
+  "Keep this distance": {
+   "de": "Diesen Abstand halten",
+   "fi": "Pidä tämä etäisyys"
+  },
+  "Kept": {
+   "de": "Bleibt",
+   "fi": "Säilyi"
+  },
+  "Lamp housing": {
+   "de": "Lampengehäuse",
+   "fi": "Lampun kotelo"
+  },
+  "Language": {
+   "de": "Sprache",
+   "fi": "Kieli"
+  },
+  "Launch torpedo": {
+   "de": "Torpedo abschießen",
+   "fi": "Laukaise torpedo"
+  },
+  "Leave": {
+   "de": "Verlassen",
+   "fi": "Poistu"
+  },
+  "Leave orbit": {
+   "de": "Umlaufbahn verlassen",
+   "fi": "Poistu kiertoradalta"
+  },
+  "Left arm": {
+   "de": "Linker Arm",
+   "fi": "Vasen käsivarsi"
+  },
+  "Left-handed": {
+   "de": "Für Linkshänder",
+   "fi": "Vasenkätisille"
+  },
+  "Let go to order": {
+   "de": "Loslassen zum Befehl",
+   "fi": "Käske vapauttamalla"
+  },
+  "Let the helm do it": {
+   "de": "Dem Steuer überlassen",
+   "fi": "Anna ruorin hoitaa"
+  },
+  "Lethal": {
+   "de": "Tödlich",
+   "fi": "Tappava"
+  },
+  "Lettering": {
+   "de": "Schrift",
+   "fi": "Kirjaintyyli"
+  },
+  "Lifeboats": {
+   "de": "Rettungsboote",
+   "fi": "Pelastusveneet"
+  },
+  "Line up": {
+   "de": "Ausrichten",
+   "fi": "Kohdista"
+  },
+  "List before": {
+   "de": "Vorige Liste",
+   "fi": "Edellinen luettelo"
+  },
+  "Lists scroll when they no longer fit": {
+   "de": "Listen rollen, wenn sie nicht mehr passen",
+   "fi": "Luettelot vierivät, kun ne eivät mahdu"
+  },
+  "Load": {
+   "de": "Laden",
+   "fi": "Lataa"
+  },
+  "Loading, 62%": {
+   "de": "Lädt, 62 %",
+   "fi": "Ladataan, 62 %"
+  },
+  "Long Winter is 2 h away. A new ship costs time": {
+   "de": "Die Long Winter ist 2 h entfernt. Ein neues Schiff kostet Zeit",
+   "fi": "Long Winter on 2 tunnin päässä. Uusi alus vie aikaa"
+  },
+  "Long Winter will ask who took it": {
+   "de": "Die Long Winter wird fragen, wer es nahm",
+   "fi": "Long Winter kysyy, kuka sen otti"
+  },
+  "Look": {
+   "de": "Umsehen",
+   "fi": "Katso"
+  },
+  "Look closer": {
+   "de": "Genauer ansehen",
+   "fi": "Katso tarkemmin"
+  },
+  "Loses 4 a minute until the bleeding stops": {
+   "de": "Verliert 4 pro Minute, bis die Blutung steht",
+   "fi": "Menettää 4 minuutissa, kunnes vuoto tyrehtyy"
+  },
+  "Lost": {
+   "de": "Verloren",
+   "fi": "Menetetty"
+  },
+  "Lost section": {
+   "de": "Fehlender Abschnitt",
+   "fi": "Kadonnut osa"
+  },
+  "Main menu": {
+   "de": "Hauptmenü",
+   "fi": "Päävalikko"
+  },
+  "Map": {
+   "de": "Karte",
+   "fi": "Kartta"
+  },
+  "Mass": {
+   "de": "Masse",
+   "fi": "Massa"
+  },
+  "Match speed with target": {
+   "de": "Geschwindigkeit dem Ziel angleichen",
+   "fi": "Sovita nopeus kohteeseen"
+  },
+  "Menus": {
+   "de": "Menüs",
+   "fi": "Valikot"
+  },
+  "Metal, {} m. How rich it is in": {
+   "de": "Metall, {} m. Wie reich er ist an",
+   "fi": "Metallia, {} m. Kuinka paljon siinä on"
+  },
+  "Meters and °C": {
+   "de": "Meter und °C",
+   "fi": "Metrit ja °C"
+  },
+  "More": {
+   "de": "Mehr",
+   "fi": "Lisää"
+  },
+  "Motion blur": {
+   "de": "Bewegungsunschärfe",
+   "fi": "Liike-epäterävyys"
+  },
+  "Move": {
+   "de": "Bewegen",
+   "fi": "Liiku"
+  },
+  "Move or use": {
+   "de": "Verlegen oder benutzen",
+   "fi": "Siirrä tai käytä"
+  },
+  "Move power": {
+   "de": "Energie verschieben",
+   "fi": "Siirrä tehoa"
+  },
+  "Move, change a value": {
+   "de": "Bewegen, Wert ändern",
+   "fi": "Liiku, muuta arvoa"
+  },
+  "Music": {
+   "de": "Musik",
+   "fi": "Musiikki"
+  },
+  "Music and sound": {
+   "de": "Musik und Ton",
+   "fi": "Musiikki ja äänet"
+  },
+  "Mute them": {
+   "de": "Stumm schalten",
+   "fi": "Mykistä heidät"
+  },
+  "Name to come": {
+   "de": "Name folgt",
+   "fi": "Nimi tulee myöhemmin"
+  },
+  "Named at the foot": {
+   "de": "Steht unten",
+   "fi": "Nimetty alareunassa"
+  },
+  "Needs the bed's arch": {
+   "de": "Braucht den Bogen des Betts",
+   "fi": "Vaatii vuoteen kaaren"
+  },
+  "Needs {}. Has room for {}": {
+   "de": "Braucht {}. Platz für {}",
+   "fi": "Tarvitsee {}. Tilaa {} hengelle"
+  },
+  "New game": {
+   "de": "Neues Spiel",
+   "fi": "Uusi peli"
+  },
+  "Next enemy": {
+   "de": "Nächster Gegner",
+   "fi": "Seuraava vihollinen"
+  },
+  "Next group": {
+   "de": "Nächste Gruppe",
+   "fi": "Seuraava ryhmä"
+  },
+  "Next list": {
+   "de": "Nächste Liste",
+   "fi": "Seuraava luettelo"
+  },
+  "Next player": {
+   "de": "Nächste Person",
+   "fi": "Seuraava pelaaja"
+  },
+  "Next tab": {
+   "de": "Nächster Reiter",
+   "fi": "Seuraava välilehti"
+  },
+  "Nickel-iron": {
+   "de": "Nickeleisen",
+   "fi": "Nikkelirauta"
+  },
+  "No answer. Nobody there will tell you why": {
+   "de": "Keine Antwort. Niemand dort wird dir sagen, warum",
+   "fi": "Ei vastausta. Kukaan siellä ei kerro syytä"
+  },
+  "No gravity. No air outside": {
+   "de": "Keine Schwerkraft. Draußen keine Luft",
+   "fi": "Ei painovoimaa. Ulkona ei ilmaa"
+  },
+  "No limit": {
+   "de": "Keine Grenze",
+   "fi": "Ei rajaa"
+  },
+  "Nobody": {
+   "de": "Niemand",
+   "fi": "Ei kukaan"
+  },
+  "Nose up, down, left, right": {
+   "de": "Bug hoch, runter, links, rechts",
+   "fi": "Keula ylös, alas, vasemmalle, oikealle"
+  },
+  "Not above {} m/s": {
+   "de": "Nicht über {} m/s",
+   "fi": "Ei yli {} m/s"
+  },
+  "Not now": {
+   "de": "Jetzt nicht",
+   "fi": "Ei nyt"
+  },
+  "Not ready yet": {
+   "de": "Noch nicht bereit",
+   "fi": "Ei vielä valmis"
+  },
+  "Nothing": {
+   "de": "Nichts",
+   "fi": "Ei mitään"
+  },
+  "Now": {
+   "de": "Jetzt",
+   "fi": "Nyt"
+  },
+  "Off": {
+   "de": "Aus",
+   "fi": "Pois"
+  },
+  "On": {
+   "de": "An",
+   "fi": "Päällä"
+  },
+  "On foot": {
+   "de": "Zu Fuß",
+   "fi": "Jalan"
+  },
+  "On foot and in the cockpit": {
+   "de": "Zu Fuß und im Cockpit",
+   "fi": "Jalan ja ohjaamossa"
+  },
+  "On the way": {
+   "de": "Unterwegs",
+   "fi": "Matkalla"
+  },
+  "On watch": {
+   "de": "Auf Wache",
+   "fi": "Vahdissa"
+  },
+  "One above the other": {
+   "de": "Übereinander",
+   "fi": "Päällekkäin"
+  },
+  "Only friends can find your ship.": {
+   "de": "Nur Freunde können dein Schiff finden.",
+   "fi": "Vain ystävät löytävät aluksesi."
+  },
+  "Only open ones": {
+   "de": "Nur offene",
+   "fi": "Vain avoimet"
+  },
+  "Only shapes": {
+   "de": "Nur Formen",
+   "fi": "Vain muodot"
+  },
+  "Only warms it": {
+   "de": "Wärmt ihn nur",
+   "fi": "Vain lämmittää"
+  },
+  "Operations": {
+   "de": "Betrieb",
+   "fi": "Toiminnot"
+  },
+  "Orbit of {}": {
+   "de": "Umlaufbahn von {}",
+   "fi": "{}, kiertorata"
+  },
+  "Order to your team": {
+   "de": "Befehl an dein Team",
+   "fi": "Käsky ryhmällesi"
+  },
+  "Orders": {
+   "de": "Befehle",
+   "fi": "Käskyt"
+  },
+  "Orders: hold": {
+   "de": "Befehle: halten",
+   "fi": "Käskyt: pidä"
+  },
+  "Other side": {
+   "de": "Andere Seite",
+   "fi": "Toinen puoli"
+  },
+  "Our beams at full": {
+   "de": "Unsere Strahlen voll",
+   "fi": "Säteemme täydellä teholla"
+  },
+  "Our reach": {
+   "de": "Unsere Reichweite",
+   "fi": "Kantamamme"
+  },
+  "Outside": {
+   "de": "Draußen",
+   "fi": "Ulkona"
+  },
+  "People aboard": {
+   "de": "Menschen an Bord",
+   "fi": "Ihmisiä aluksella"
+  },
+  "Permission": {
+   "de": "Erlaubnis",
+   "fi": "Lupa"
+  },
+  "Picture": {
+   "de": "Bild",
+   "fi": "Kuva"
+  },
+  "Platinum metals": {
+   "de": "Platinmetalle",
+   "fi": "Platinametallit"
+  },
+  "Play together": {
+   "de": "Zusammen spielen",
+   "fi": "Pelaa yhdessä"
+  },
+  "Played with": {
+   "de": "Gespielt mit",
+   "fi": "Pelikumppanit"
+  },
+  "Playing together": {
+   "de": "Zusammen gespielt",
+   "fi": "Pelaa yhdessä"
+  },
+  "Point": {
+   "de": "Zeigen",
+   "fi": "Osoita"
+  },
+  "Port": {
+   "de": "Backbord",
+   "fi": "Paapuuri"
+  },
+  "Port out": {
+   "de": "Kragen ausfahren",
+   "fi": "Portti ulos"
+  },
+  "Power to shields": {
+   "de": "Energie auf die Schilde",
+   "fi": "Teho kilpiin"
+  },
+  "Press once": {
+   "de": "Einmal drücken",
+   "fi": "Paina kerran"
+  },
+  "Priya, on the ship": {
+   "de": "Priya, auf dem Schiff",
+   "fi": "Priya, aluksella"
+  },
+  "Priya, signals": {
+   "de": "Priya, Funk",
+   "fi": "Priya, viestintä"
+  },
+  "Pull further for more": {
+   "de": "Weiter ziehen für mehr",
+   "fi": "Paina syvemmälle lisätäksesi"
+  },
+  "Pulls everything inward when words are cut off": {
+   "de": "Zieht alles nach innen, wenn Wörter abgeschnitten sind",
+   "fi": "Siirtää kaiken sisemmäs, jos sanat katkeavat"
+  },
+  "Put him to sleep": {
+   "de": "In Schlaf versetzen",
+   "fi": "Nukuta hänet"
+  },
+  "Quest": {
+   "de": "Auftrag",
+   "fi": "Tehtävä"
+  },
+  "Quests": {
+   "de": "Aufträge",
+   "fi": "Tehtävät"
+  },
+  "Quests, charts, money": {
+   "de": "Aufträge, Karten, Geld",
+   "fi": "Tehtävät, kartat, rahat"
+  },
+  "Quit": {
+   "de": "Beenden",
+   "fi": "Lopeta"
+  },
+  "Raise or lower the orbit": {
+   "de": "Umlaufbahn heben oder senken",
+   "fi": "Nosta tai laske kiertorataa"
+  },
+  "Read on": {
+   "de": "Weiterlesen",
+   "fi": "Lue lisää"
+  },
+  "Read the watch-keeper's note": {
+   "de": "Lies die Notiz der Wache",
+   "fi": "Lue vahdin viesti"
+  },
+  "Reading": {
+   "de": "Lesen",
+   "fi": "Lukeminen"
+  },
+  "Ready": {
+   "de": "Bereit",
+   "fi": "Valmis"
+  },
+  "Reference clock": {
+   "de": "Referenzuhr",
+   "fi": "Vertailukello"
+  },
+  "Rename": {
+   "de": "Umbenennen",
+   "fi": "Nimeä uudelleen"
+  },
+  "Repair": {
+   "de": "Reparatur",
+   "fi": "Korjaus"
+  },
+  "Repair the drive": {
+   "de": "Antrieb reparieren",
+   "fi": "Korjaa moottori"
+  },
+  "Rescue lock": {
+   "de": "Rettungsschleuse",
+   "fi": "Pelastuslukko"
+  },
+  "Rival. A cold peace": {
+   "de": "Rivale. Ein kalter Frieden",
+   "fi": "Kilpailija. Kylmä rauha"
+  },
+  "Roll left": {
+   "de": "Nach links rollen",
+   "fi": "Kierähdä vasemmalle"
+  },
+  "Roll right": {
+   "de": "Nach rechts rollen",
+   "fi": "Kierähdä oikealle"
+  },
+  "Room for {}. Fueled. {} min down": {
+   "de": "Platz für {}. Betankt. {} min bis unten",
+   "fi": "Tilaa {}. Tankattu. Alas {} min"
+  },
+  "Run": {
+   "de": "Laufen",
+   "fi": "Juokse"
+  },
+  "Running hot. Full thrust for 40 s more": {
+   "de": "Läuft heiß. Voller Schub noch 40 s",
+   "fi": "Käy kuumana. Täysi työntö vielä 40 s"
+  },
+  "Salvaged hull plate": {
+   "de": "Geborgene Hüllenplatte",
+   "fi": "Pelastettu runkolevy"
+  },
+  "Save instead": {
+   "de": "Stattdessen speichern",
+   "fi": "Tallenna sen sijaan"
+  },
+  "Saved": {
+   "de": "Gerettet",
+   "fi": "Pelastettu"
+  },
+  "Saved by you, 3 days ago": {
+   "de": "Von dir gespeichert, vor 3 Tagen",
+   "fi": "Itse tallennettu, 3 päivää sitten"
+  },
+  "Saved by you, yesterday": {
+   "de": "Von dir gespeichert, gestern",
+   "fi": "Itse tallennettu, eilen"
+  },
+  "Saved on this machine and online": {
+   "de": "Auf diesem Gerät und online gespeichert",
+   "fi": "Tallennettu tälle laitteelle ja verkkoon"
+  },
+  "Say it": {
+   "de": "Sagen",
+   "fi": "Sano se"
+  },
+  "Scan": {
+   "de": "Scannen",
+   "fi": "Skannaa"
+  },
+  "Scan again": {
+   "de": "Noch einmal scannen",
+   "fi": "Skannaa uudelleen"
+  },
+  "Scan the place": {
+   "de": "Ort scannen",
+   "fi": "Skannaa paikka"
+  },
+  "Scan, {} s": {
+   "de": "Scannen, {} s",
+   "fi": "Skannaa, {} s"
+  },
+  "Scanned": {
+   "de": "Gescannt",
+   "fi": "Skannattu"
+  },
+  "Sciences": {
+   "de": "Wissenschaft",
+   "fi": "Tiede"
+  },
+  "Screen": {
+   "de": "Bildschirm",
+   "fi": "Näyttö"
+  },
+  "Sealed by Long Winter. Opened": {
+   "de": "Von der Long Winter versiegelt. Geöffnet",
+   "fi": "Long Winterin sinetöimä. Avattu"
+  },
+  "Second-hand engine parts": {
+   "de": "Gebrauchte Triebwerksteile",
+   "fi": "Käytetyt moottorin osat"
+  },
+  "Secured": {
+   "de": "Gesichert",
+   "fi": "Kiinnitetty"
+  },
+  "See the last minute again": {
+   "de": "Die letzte Minute noch einmal sehen",
+   "fi": "Katso viimeinen minuutti uudelleen"
+  },
+  "Seen": {
+   "de": "Gesehen",
+   "fi": "Nähty"
+  },
+  "Seen by others as": {
+   "de": "Andere sehen dich als",
+   "fi": "Muut näkevät sinut"
+  },
+  "Select": {
+   "de": "Auswählen",
+   "fi": "Valitse"
+  },
+  "Sell": {
+   "de": "Verkaufen",
+   "fi": "Myy"
+  },
+  "Send a team": {
+   "de": "Team schicken",
+   "fi": "Lähetä ryhmä"
+  },
+  "Sensors": {
+   "de": "Sensoren",
+   "fi": "Sensorit"
+  },
+  "Sensors, tractor": {
+   "de": "Sensoren, Traktorstrahl",
+   "fi": "Sensorit, vetosäde"
+  },
+  "Set a course": {
+   "de": "Kurs setzen",
+   "fi": "Aseta kurssi"
+  },
+  "Set a course for Ember Reach": {
+   "de": "Setz Kurs auf Ember Reach",
+   "fi": "Aseta kurssi Ember Reachiin"
+  },
+  "Set back to normal": {
+   "de": "Auf normal zurücksetzen",
+   "fi": "Palauta oletukset"
+  },
+  "Set the ribs": {
+   "de": "Rippen richten",
+   "fi": "Aseta kylkiluut"
+  },
+  "Set to {}": {
+   "de": "Eingestellt auf {}",
+   "fi": "Asetettu {}"
+  },
+  "Settings": {
+   "de": "Einstellungen",
+   "fi": "Asetukset"
+  },
+  "Shapes stay the same: circle, square, diamond": {
+   "de": "Die Formen bleiben: Kreis, Quadrat, Raute",
+   "fi": "Muodot pysyvät: ympyrä, neliö, vinoneliö"
+  },
+  "Sharp picture": {
+   "de": "Scharfes Bild",
+   "fi": "Terävä kuva"
+  },
+  "She still answers hails.": {
+   "de": "Sie antwortet noch auf Rufe.",
+   "fi": "Se vastaa vielä kutsuihin."
+  },
+  "Shield": {
+   "de": "Schild",
+   "fi": "Kilpi"
+  },
+  "Shield is below half": {
+   "de": "Schild unter der Hälfte",
+   "fi": "Kilpi on alle puolet"
+  },
+  "Shields": {
+   "de": "Schilde",
+   "fi": "Kilvet"
+  },
+  "Shields come back": {
+   "de": "Schilde kommen zurück",
+   "fi": "Kilvet palautuvat"
+  },
+  "Shields hold at 60% meanwhile": {
+   "de": "Schilde halten solange 60 %",
+   "fi": "Kilvet pysyvät sen ajan 60 %:ssa"
+  },
+  "Shields hold at 60% while it charges": {
+   "de": "Schilde halten beim Laden 60 %",
+   "fi": "Kilvet pysyvät latauksen ajan 60 %:ssa"
+  },
+  "Ship": {
+   "de": "Schiff",
+   "fi": "Alus"
+  },
+  "Ship and machines": {
+   "de": "Schiff und Maschinen",
+   "fi": "Alus ja koneet"
+  },
+  "Ship's hold": {
+   "de": "Laderaum",
+   "fi": "Ruuma"
+  },
+  "Ship's lamp": {
+   "de": "Schiffslampe",
+   "fi": "Laivalamppu"
+  },
+  "Ship's menus": {
+   "de": "Schiffsmenüs",
+   "fi": "Aluksen valikot"
+  },
+  "Ships, people and worlds": {
+   "de": "Schiffe, Menschen und Welten",
+   "fi": "Alukset, ihmiset ja maailmat"
+  },
+  "Shots hurt friends": {
+   "de": "Schüsse verletzen Freunde",
+   "fi": "Laukaukset satuttavat ystäviä"
+  },
+  "Show on the map": {
+   "de": "Auf der Karte zeigen",
+   "fi": "Näytä kartalla"
+  },
+  "Show sounds as signs": {
+   "de": "Geräusche als Zeichen zeigen",
+   "fi": "Näytä äänet merkkeinä"
+  },
+  "Show the writing of other peoples": {
+   "de": "Schrift anderer Völker zeigen",
+   "fi": "Näytä muiden kansojen kirjoitus"
+  },
+  "Shuttlecraft": {
+   "de": "Beiboot",
+   "fi": "Sukkula"
+  },
+  "Side by side": {
+   "de": "Nebeneinander",
+   "fi": "Vierekkäin"
+  },
+  "Sideways": {
+   "de": "Seitlich",
+   "fi": "Sivusuunta"
+  },
+  "Sideways, up, down": {
+   "de": "Seitlich, hoch, runter",
+   "fi": "Sivulle, ylös, alas"
+  },
+  "Sit here": {
+   "de": "Hier hinsetzen",
+   "fi": "Istu tähän"
+  },
+  "Skin sheet. Stops the loss": {
+   "de": "Hautfolie. Stoppt den Verlust",
+   "fi": "Ihokalvo. Pysäyttää hukan"
+  },
+  "Skip this lesson": {
+   "de": "Lektion überspringen",
+   "fi": "Ohita oppitunti"
+  },
+  "Slide": {
+   "de": "Gleiten",
+   "fi": "Liu'u"
+  },
+  "Slide left {} m and down {} m": {
+   "de": "Gleite {} m nach links und {} m nach unten",
+   "fi": "Liu'u {} m vasemmalle ja {} m alas"
+  },
+  "Slide left {} m and up {} m": {
+   "de": "Gleite {} m nach links und {} m nach oben",
+   "fi": "Liu'u {} m vasemmalle ja {} m ylös"
+  },
+  "Slide right {} m and down {} m": {
+   "de": "Gleite {} m nach rechts und {} m nach unten",
+   "fi": "Liu'u {} m oikealle ja {} m alas"
+  },
+  "Slide right {} m and up {} m": {
+   "de": "Gleite {} m nach rechts und {} m nach oben",
+   "fi": "Liu'u {} m oikealle ja {} m ylös"
+  },
+  "Small, orange": {
+   "de": "Klein, orange",
+   "fi": "Pieni, oranssi"
+  },
+  "Smooth motion": {
+   "de": "Flüssige Bewegung",
+   "fi": "Sulava liike"
+  },
+  "Sort": {
+   "de": "Sortieren",
+   "fi": "Järjestä"
+  },
+  "Sound": {
+   "de": "Ton",
+   "fi": "Ääni"
+  },
+  "Space Game": {
+   "de": "Space Game",
+   "fi": "Space Game"
+  },
+  "Speakers": {
+   "de": "Lautsprecher",
+   "fi": "Kaiuttimet"
+  },
+  "Speech": {
+   "de": "Gesprochen",
+   "fi": "Puhe"
+  },
+  "Speech and sounds": {
+   "de": "Sprache und Geräusche",
+   "fi": "Puhe ja äänet"
+  },
+  "Speech first": {
+   "de": "Sprache zuerst",
+   "fi": "Puhe ensin"
+  },
+  "Speed and targets": {
+   "de": "Geschwindigkeit und Ziele",
+   "fi": "Nopeus ja kohteet"
+  },
+  "Star": {
+   "de": "Stern",
+   "fi": "Tähti"
+  },
+  "Star map": {
+   "de": "Sternenkarte",
+   "fi": "Tähtikartta"
+  },
+  "Starboard": {
+   "de": "Steuerbord",
+   "fi": "Tyyrpuuri"
+  },
+  "Starboard gun deck. Awake": {
+   "de": "Geschützdeck Steuerbord. Wach",
+   "fi": "Tyyrpuurin tykkikansi. Hereillä"
+  },
+  "Starboard hit. Two wounded, no breach.": {
+   "de": "Treffer Steuerbord. Zwei Verletzte, kein Leck.",
+   "fi": "Osuma tyyrpuuriin. Kaksi haavoittunutta, ei vuotoa."
+  },
+  "Starboard side blind": {
+   "de": "Steuerbordseite blind",
+   "fi": "Tyyrpuurin puoli sokeana"
+  },
+  "Station": {
+   "de": "Station",
+   "fi": "Asema"
+  },
+  "Step {} of {}": {
+   "de": "Schritt {} von {}",
+   "fi": "Vaihe {}/{}"
+  },
+  "Stern": {
+   "de": "Heck",
+   "fi": "Perä"
+  },
+  "Stern, {}%": {
+   "de": "Heck, {} %",
+   "fi": "Perä, {} %"
+  },
+  "Still on standby": {
+   "de": "Noch in Bereitschaft",
+   "fi": "Yhä valmiustilassa"
+  },
+  "Stop": {
+   "de": "Aufhören",
+   "fi": "Lopeta"
+  },
+  "Stop the bleeding": {
+   "de": "Blutung stillen",
+   "fi": "Tyrehdytä vuoto"
+  },
+  "Stop the ship": {
+   "de": "Schiff anhalten",
+   "fi": "Pysäytä alus"
+  },
+  "Stop, go on": {
+   "de": "Anhalten, weiter",
+   "fi": "Pysäytä, jatka"
+  },
+  "Stops in {} s": {
+   "de": "Steht in {} s",
+   "fi": "Pysähtyy {} s"
+  },
+  "Story and words": {
+   "de": "Geschichte und Texte",
+   "fi": "Tarina ja tekstit"
+  },
+  "Strongroom": {
+   "de": "Tresorraum",
+   "fi": "Holvi"
+  },
+  "Studied": {
+   "de": "Untersucht",
+   "fi": "Tutkittu"
+  },
+  "Stun": {
+   "de": "Betäubung",
+   "fi": "Tainnutus"
+  },
+  "Subtitles": {
+   "de": "Untertitel",
+   "fi": "Tekstitys"
+  },
+  "Surround": {
+   "de": "Raumklang",
+   "fi": "Tilaääni"
+  },
+  "Tab before": {
+   "de": "Voriger Reiter",
+   "fi": "Edellinen välilehti"
+  },
+  "Tactical": {
+   "de": "Taktik",
+   "fi": "Taktiikka"
+  },
+  "Tactical and Sciences are free": {
+   "de": "Taktik und Wissenschaft sind frei",
+   "fi": "Taktiikka ja Tiede ovat vapaina"
+  },
+  "Take": {
+   "de": "Nehmen",
+   "fi": "Ota"
+  },
+  "Take all": {
+   "de": "Alles nehmen",
+   "fi": "Ota kaikki"
+  },
+  "Take cover": {
+   "de": "In Deckung gehen",
+   "fi": "Suojaudu"
+  },
+  "Take the helm": {
+   "de": "Das Steuer übernehmen",
+   "fi": "Ota ruori"
+  },
+  "Takes 4 minutes": {
+   "de": "Dauert 4 Minuten",
+   "fi": "Kestää 4 minuuttia"
+  },
+  "Talk to everyone": {
+   "de": "Mit allen sprechen",
+   "fi": "Puhu kaikille"
+  },
+  "Talking": {
+   "de": "Sprechen",
+   "fi": "Puhuminen"
+  },
+  "Team {}, {} min": {
+   "de": "Team {}, {} min",
+   "fi": "Ryhmä {}, {} min"
+  },
+  "Television": {
+   "de": "Fernseher",
+   "fi": "Televisio"
+  },
+  "Tell them that somebody was coming": {
+   "de": "Sag ihnen, dass jemand unterwegs war",
+   "fi": "Kerro heille, että joku oli tulossa"
+  },
+  "Ten at a time": {
+   "de": "Zehn auf einmal",
+   "fi": "Kymmenen kerralla"
+  },
+  "Ten tractor emitters. Whatever you say, say it from more than 1,500 m.": {
+   "de": "Zehn Traktorstrahler. Was du auch sagst, sag es aus mehr als 1.500 m.",
+   "fi": "Kymmenen vetosädettä. Mitä sanotkin, sano se yli 1 500 metrin päästä."
+  },
+  "Text size": {
+   "de": "Textgröße",
+   "fi": "Tekstin koko"
+  },
+  "Thank you": {
+   "de": "Danke",
+   "fi": "Kiitos"
+  },
+  "The Directorate ship has our stern in its tractor beam.": {
+   "de": "Das Schiff des Direktorats hält unser Heck im Traktorstrahl.",
+   "fi": "Direktoraatin alus pitää peräämme vetosäteessään."
+  },
+  "The Houses guarantee this lot": {
+   "de": "Die Häuser bürgen für diesen Posten",
+   "fi": "Talot takaavat tämän erän"
+  },
+  "The captain": {
+   "de": "Der Kapitän",
+   "fi": "Kapteeni"
+  },
+  "The crew takes over": {
+   "de": "Die Crew übernimmt",
+   "fi": "Miehistö ottaa ohjat"
+  },
+  "The crew will remember it. So will the Directorate": {
+   "de": "Die Crew wird es sich merken. Das Direktorat auch",
+   "fi": "Miehistö muistaa sen. Niin myös Direktoraatti"
+  },
+  "The darkest star must just be visible.": {
+   "de": "Der dunkelste Stern muss gerade noch zu sehen sein.",
+   "fi": "Himmeimmän tähden pitää juuri ja juuri näkyä."
+  },
+  "The letters that are ready": {
+   "de": "Diese Buchstaben sind fertig",
+   "fi": "Nämä kirjaimet ovat valmiina"
+  },
+  "The nose and the way you go are two things": {
+   "de": "Bug und Flugrichtung sind zwei Dinge",
+   "fi": "Keula ja kulkusuunta ovat kaksi eri asiaa"
+  },
+  "The ring shows where the ship really goes. Slide until it is on the nose.": {
+   "de": "Der Ring zeigt, wohin das Schiff wirklich fliegt. Gleite, bis er auf dem Bug liegt.",
+   "fi": "Rengas näyttää, minne alus todella kulkee. Liu'u, kunnes se on keulan kohdalla."
+  },
+  "The second call": {
+   "de": "Der zweite Ruf",
+   "fi": "Toinen kutsu"
+  },
+  "The ship and her cargo": {
+   "de": "Das Schiff und seine Fracht",
+   "fi": "Alus ja sen rahti"
+  },
+  "The station stays empty": {
+   "de": "Die Station bleibt leer",
+   "fi": "Asema jää tyhjäksi"
+  },
+  "The stern broke away under the Lances of Standing Order. You held for 4 min 10 s, and the lifeboats had time.": {
+   "de": "Das Heck brach unter den Lanzen der Standing Order ab. Ihr habt 4 min 10 s durchgehalten, und die Rettungsboote hatten Zeit.",
+   "fi": "Perä murtui irti Standing Orderin Lansseista. Kestitte 4 min 10 s, ja pelastusveneet ehtivät matkaan."
+  },
+  "The treaty line": {
+   "de": "Die Vertragslinie",
+   "fi": "Sopimuslinja"
+  },
+  "The wall chart aboard has two positions on it": {
+   "de": "Auf der Wandkarte an Bord stehen zwei Positionen",
+   "fi": "Aluksen seinäkartassa on kaksi sijaintia"
+  },
+  "The watch-keeper of Lamplighter, 97 years ago": {
+   "de": "Die Wache der Lamplighter, vor 97 Jahren",
+   "fi": "Lamplighterin vahti, 97 vuotta sitten"
+  },
+  "Their beams": {
+   "de": "Ihre Strahlen",
+   "fi": "Heidän säteensä"
+  },
+  "Their names are read at every port that you call at next.": {
+   "de": "Ihre Namen werden in jedem Hafen verlesen, den du als Nächstes anläufst.",
+   "fi": "Heidän nimensä luetaan jokaisessa satamassa, johon seuraavaksi saavut."
+  },
+  "Their own writing runs below the words of each people until the translator has learned it.": {
+   "de": "Die eigene Schrift jedes Volkes läuft unter seinen Worten mit, bis der Übersetzer sie gelernt hat.",
+   "fi": "Kunkin kansan oma kirjoitus kulkee sanojen alla, kunnes kääntäjä on oppinut sen."
+  },
+  "Their shields are up": {
+   "de": "Ihre Schilde sind oben",
+   "fi": "Heidän kilpensä ovat ylhäällä"
+  },
+  "Their tractor": {
+   "de": "Ihr Traktorstrahl",
+   "fi": "Heidän vetosäteensä"
+  },
+  "Their tractor beam reaches us in {} s": {
+   "de": "Ihr Traktorstrahl erreicht uns in {} s",
+   "fi": "Heidän vetosäteensä tavoittaa meidät {} s kuluttua"
+  },
+  "Then roll left {}°": {
+   "de": "Dann {}° nach links rollen",
+   "fi": "Kierähdä sitten {}° vasemmalle"
+  },
+  "They may find the two people in our guest cabins": {
+   "de": "Sie könnten die beiden in unseren Gästekabinen finden",
+   "fi": "He voivat löytää kaksi ihmistä vierashyteistämme"
+  },
+  "Thin ice. Hold 2 m above it": {
+   "de": "Dünnes Eis. 2 m darüber schweben",
+   "fi": "Ohutta jäätä. Pysy 2 m sen yllä"
+  },
+  "This rock so far": {
+   "de": "Dieser Brocken bisher",
+   "fi": "Tästä kivestä tähän mennessä"
+  },
+  "Throw out": {
+   "de": "Abwerfen",
+   "fi": "Heitä pois"
+  },
+  "Tinned supper": {
+   "de": "Abendessen in der Dose",
+   "fi": "Säilykeillallinen"
+  },
+  "To everyone who answered a call": {
+   "de": "Allen, die einem Ruf gefolgt sind",
+   "fi": "Kaikille, jotka vastasivat kutsuun"
+  },
+  "Together": {
+   "de": "Zusammen",
+   "fi": "Yhteensä"
+  },
+  "Tomas, engineering": {
+   "de": "Tomas, Maschinenraum",
+   "fi": "Tomas, konehuone"
+  },
+  "Torn open from outside": {
+   "de": "Von außen aufgerissen",
+   "fi": "Revitty auki ulkoa"
+  },
+  "Torpedoes": {
+   "de": "Torpedos",
+   "fi": "Torpedot"
+  },
+  "True. They will call it a violation": {
+   "de": "Wahr. Sie werden es einen Verstoß nennen",
+   "fi": "Totta. He kutsuvat sitä rikkomukseksi"
+  },
+  "Trusts you": {
+   "de": "Vertraut dir",
+   "fi": "Luottaa sinuun"
+  },
+  "Turn": {
+   "de": "Drehen",
+   "fi": "Käännä"
+  },
+  "Turn and brake": {
+   "de": "Drehen und bremsen",
+   "fi": "Käänny ja jarruta"
+  },
+  "Turn the map": {
+   "de": "Karte drehen",
+   "fi": "Käännä karttaa"
+  },
+  "Turn to the course": {
+   "de": "Auf den Kurs drehen",
+   "fi": "Käänny kurssille"
+  },
+  "Turned by": {
+   "de": "Verdreht um",
+   "fi": "Kiertymä"
+  },
+  "Two calls in the same hour. She only reached one.": {
+   "de": "Zwei Rufe in derselben Stunde. Sie hat nur einen erreicht.",
+   "fi": "Kaksi kutsua samalla tunnilla. Se ehti vain toiseen."
+  },
+  "Two guests": {
+   "de": "Zwei Gäste",
+   "fi": "Kaksi vierasta"
+  },
+  "Two on one screen": {
+   "de": "Zwei an einem Bildschirm",
+   "fi": "Kaksi samalla näytöllä"
+  },
+  "Two people in our guest cabins wouldn't sign a page, and the Directorate wants them for it. What do I tell it?": {
+   "de": "Zwei Leute in unseren Gästekabinen wollten eine Seite nicht unterschreiben, und das Direktorat will sie dafür haben. Was sage ich ihm?",
+   "fi": "Kaksi ihmistä vierashyteissämme ei suostunut allekirjoittamaan yhtä sivua, ja Direktoraatti vaatii heitä. Mitä sanon sille?"
+  },
+  "Two positions, marked by hand": {
+   "de": "Zwei Positionen, von Hand markiert",
+   "fi": "Kaksi käsin merkittyä sijaintia"
+  },
+  "Two ribs broken": {
+   "de": "Zwei Rippen gebrochen",
+   "fi": "Kaksi kylkiluuta murtunut"
+  },
+  "Unarmed torpedo": {
+   "de": "Torpedo ohne Sprengkopf",
+   "fi": "Torpedo ilman taistelukärkeä"
+  },
+  "Under tow from Standing Order": {
+   "de": "Im Schlepp der Standing Order",
+   "fi": "Standing Orderin hinauksessa"
+  },
+  "Units": {
+   "de": "Einheiten",
+   "fi": "Yksiköt"
+  },
+  "Up and down": {
+   "de": "Hoch und runter",
+   "fi": "Ylös ja alas"
+  },
+  "Up and down, sideways": {
+   "de": "Hoch und runter, seitlich",
+   "fi": "Ylös ja alas, sivulle"
+  },
+  "Up, down": {
+   "de": "Hoch, runter",
+   "fi": "Ylös, alas"
+  },
+  "Use, talk, climb": {
+   "de": "Benutzen, sprechen, klettern",
+   "fi": "Käytä, puhu, kiipeä"
+  },
+  "Voices": {
+   "de": "Stimmen",
+   "fi": "Äänet"
+  },
+  "Volume": {
+   "de": "Volumen",
+   "fi": "Tilavuus"
+  },
+  "Walk": {
+   "de": "Gehen",
+   "fi": "Kävele"
+  },
+  "Wall chart": {
+   "de": "Wandkarte",
+   "fi": "Seinäkartta"
+  },
+  "Wanted by": {
+   "de": "Gesucht bei",
+   "fi": "Haluttu"
+  },
+  "Way back to the lock: 40 min": {
+   "de": "Rückweg zur Schleuse: 40 min",
+   "fi": "Paluumatka lukolle: 40 min"
+  },
+  "Week {}": {
+   "de": "Woche {}",
+   "fi": "Viikko {}"
+  },
+  "Weight": {
+   "de": "Gewicht",
+   "fi": "Paino"
+  },
+  "What comes first": {
+   "de": "Was zuerst kommt",
+   "fi": "Mikä on tärkeintä"
+  },
+  "What to show": {
+   "de": "Was gezeigt wird",
+   "fi": "Mitä näytetään"
+  },
+  "What was said": {
+   "de": "Was gesagt wurde",
+   "fi": "Mitä sanottiin"
+  },
+  "What you go on with": {
+   "de": "Womit ihr weitermacht",
+   "fi": "Mistä jatkatte"
+  },
+  "What you hear now": {
+   "de": "Was du jetzt hörst",
+   "fi": "Mitä kuulet nyt"
+  },
+  "What you hold": {
+   "de": "Was du hältst",
+   "fi": "Mitä pidät kädessä"
+  },
+  "Where": {
+   "de": "Wo",
+   "fi": "Missä"
+  },
+  "Where a shot or a voice comes from, at the edge of the view": {
+   "de": "Woher ein Schuss oder eine Stimme kommt, am Rand der Sicht",
+   "fi": "Mistä laukaus tai ääni tulee, näkymän reunalla"
+  },
+  "Where the power goes": {
+   "de": "Wohin die Energie geht",
+   "fi": "Minne teho menee"
+  },
+  "Where to go down": {
+   "de": "Wo gelandet wird",
+   "fi": "Minne laskeudutaan"
+  },
+  "Where tonight's calls are read out": {
+   "de": "Wo die Rufe dieser Nacht verlesen werden",
+   "fi": "Missä tämän yön kutsut luetaan"
+  },
+  "Who may join": {
+   "de": "Wer beitreten darf",
+   "fi": "Kuka saa liittyä"
+  },
+  "Whole screen": {
+   "de": "Ganzer Bildschirm",
+   "fi": "Koko näyttö"
+  },
+  "Width of the view": {
+   "de": "Breite der Sicht",
+   "fi": "Näkymän leveys"
+  },
+  "Window": {
+   "de": "Fenster",
+   "fi": "Ikkuna"
+  },
+  "With you": {
+   "de": "Bei dir",
+   "fi": "Mukanasi"
+  },
+  "Working title": {
+   "de": "Arbeitstitel",
+   "fi": "Työnimi"
+  },
+  "Works on every machine until you close the lobby": {
+   "de": "Gilt auf jedem Gerät, bis du die Lobby schließt",
+   "fi": "Toimii jokaisella laitteella, kunnes suljet aulan"
+  },
+  "Worlds": {
+   "de": "Welten",
+   "fi": "Maailmat"
+  },
+  "Worth": {
+   "de": "Wert",
+   "fi": "Arvo"
+  },
+  "Write down what others say": {
+   "de": "Gesprochenes mitschreiben",
+   "fi": "Kirjoita muiden puhe näkyviin"
+  },
+  "You": {
+   "de": "Du",
+   "fi": "Sinä"
+  },
+  "You are entering controlled space. Cut your engines and prepare your documents.": {
+   "de": "Sie erreichen kontrollierten Raum. Stellen Sie die Triebwerke ab und halten Sie Ihre Dokumente bereit.",
+   "fi": "Saavutte valvottuun avaruuteen. Sammuttakaa moottorit ja varatkaa asiakirjat esille."
+  },
+  "You are here": {
+   "de": "Du bist hier",
+   "fi": "Olet tässä"
+  },
+  "You can breathe it": {
+   "de": "Du kannst sie atmen",
+   "fi": "Hengitettävää"
+  },
+  "You know this because you studied Central Registry": {
+   "de": "Du weißt das, weil du das Zentralregister untersucht hast",
+   "fi": "Tiedät tämän, koska tutkit Keskusrekisteriä"
+  },
+  "Your account: {} marks": {
+   "de": "Dein Konto: {} Mark",
+   "fi": "Tilisi: {} markkaa"
+  },
+  "Your own ship stays in orbit, in the crew's hands.": {
+   "de": "Dein eigenes Schiff bleibt in der Umlaufbahn, in den Händen der Crew.",
+   "fi": "Oma aluksesi jää kiertoradalle miehistön käsiin."
+  },
+  "closing {} m/s": {
+   "de": "nähert sich mit {} m/s",
+   "fi": "lähestyy {} m/s"
+  },
+  "drive, {}%": {
+   "de": "Antrieb, {} %",
+   "fi": "moottori, {} %"
+  },
+  "in stock": {
+   "de": "vorrätig",
+   "fi": "varastossa"
+  },
+  "marks": {
+   "de": "Mark",
+   "fi": "markkaa"
+  },
+  "of {}": {
+   "de": "von {}",
+   "fi": "/ {}"
+  },
+  "to charge": {
+   "de": "zum Laden",
+   "fi": "lataukseen"
+  },
+  "{} a second": {
+   "de": "{} pro Sekunde",
+   "fi": "{} sekunnissa"
+  },
+  "{} days": {
+   "de": "{} Tage",
+   "fi": "{} päivää"
+  },
+  "{} frames a second": {
+   "de": "{} Bilder pro Sekunde",
+   "fi": "{} kuvaa sekunnissa"
+  },
+  "{} is lost": {
+   "de": "{} ist verloren",
+   "fi": "{} on menetetty"
+  },
+  "{} left": {
+   "de": "{} übrig",
+   "fi": "{} jäljellä"
+  },
+  "{} light-years": {
+   "de": "{} Lichtjahre",
+   "fi": "{} valovuotta"
+  },
+  "{} light-years, {} days": {
+   "de": "{} Lichtjahre, {} Tage",
+   "fi": "{} valovuotta, {} päivää"
+  },
+  "{} m. Their tractor reaches {}": {
+   "de": "{} m. Ihr Traktorstrahl reicht {}",
+   "fi": "{} m. Heidän vetosäteensä kantama {}"
+  },
+  "{} marks": {
+   "de": "{} Mark",
+   "fi": "{} markkaa"
+  },
+  "{} marks/kg": {
+   "de": "{} Mark/kg",
+   "fi": "{} markkaa/kg"
+  },
+  "{} min ago, {} m away": {
+   "de": "vor {} min, {} m entfernt",
+   "fi": "{} min sitten, {} m päässä"
+  },
+  "{} m³ still free": {
+   "de": "noch {} m³ frei",
+   "fi": "{} m³ vielä vapaana"
+  },
+  "{} of {}": {
+   "de": "{} von {}",
+   "fi": "{}/{}"
+  },
+  "{} of {} are ready": {
+   "de": "{} von {} sind bereit",
+   "fi": "{}/{} on valmiina"
+  },
+  "{} of {} ly left after": {
+   "de": "danach noch {} von {} Lj",
+   "fi": "jäljelle jää {}/{} vv"
+  },
+  "{} of {} players": {
+   "de": "{} von {} Spielern",
+   "fi": "{}/{} pelaajaa"
+  },
+  "{} of {} s": {
+   "de": "{} von {} s",
+   "fi": "{}/{} s"
+  },
+  "{} of {}, {} places": {
+   "de": "{} von {}, {} Plätze",
+   "fi": "{}/{}, {} paikkaa"
+  },
+  "{} others": {
+   "de": "{} anderen",
+   "fi": "{} muuta"
+  },
+  "{} s left": {
+   "de": "noch {} s",
+   "fi": "{} s jäljellä"
+  },
+  "{} system": {
+   "de": "System {}",
+   "fi": "{}, järjestelmä"
+  },
+  "{}: weak connection, {} ms": {
+   "de": "{}: schwache Verbindung, {} ms",
+   "fi": "{}: heikko yhteys, {} ms"
+  },
+  "{}° off. Turn left": {
+   "de": "{}° daneben. Nach links drehen",
+   "fi": "{}° sivussa. Käänny vasemmalle"
+  },
+  "“Let them decide. Ask the two of them first.”": {
+   "de": "„Lass sie entscheiden. Frag zuerst die beiden.“",
+   "fi": "”Anna heidän päättää. Kysy ensin heiltä kahdelta.”"
+  },
+  "“Send one inspector, unarmed. We'll hold here.”": {
+   "de": "„Schicken Sie eine Prüferin, unbewaffnet. Wir warten hier.“",
+   "fi": "”Lähettäkää yksi tarkastaja, aseeton. Odotamme tässä.”"
+  },
+  "“The truth. They asked for shelter and we gave it.”": {
+   "de": "„Die Wahrheit. Sie baten um Zuflucht, und wir gaben sie ihnen.“",
+   "fi": "”Totuus. He pyysivät turvaa, ja me annoimme sen.”"
+  },
+  "“Their own record needs two signatures. Ask for the second.”": {
+   "de": "„Ihre eigene Akte braucht zwei Unterschriften. Frag nach der zweiten.“",
+   "fi": "”Heidän oma asiakirjansa vaatii kaksi allekirjoitusta. Pyydä toista.”"
+  },
+  "“We carry medicine to a hospital. We won't stop.”": {
+   "de": "„Wir bringen Medizin in ein Krankenhaus. Wir halten nicht an.“",
+   "fi": "”Viemme lääkkeitä sairaalaan. Emme pysähdy.”"
+  },
+  "“Which documents, and for whom?”": {
+   "de": "„Welche Dokumente, und für wen?“",
+   "fi": "”Mitkä asiakirjat, ja kenelle?”"
+  },
+  "−182 °C. Suit limit: −{} °C": {
+   "de": "−182 °C. Grenze des Anzugs: −{} °C",
+   "fi": "−182 °C. Puvun raja: −{} °C"
+  },
+  "−{} °C. Dress for it": {
+   "de": "−{} °C. Warm anziehen",
+   "fi": "−{} °C. Pukeudu lämpimästi"
+  }
+ }
+}

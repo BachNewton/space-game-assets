@@ -12,7 +12,7 @@
   "panels",
   "prompts"
  ],
- "first_focus": "station_operations",
+ "first_focus": "station_command",
  "buttons": [
   {
    "button": "a",
@@ -24,7 +24,8 @@
    "button": "x",
    "key": "key_x",
    "does": "Invite",
-   "side": "left"
+   "side": "left",
+   "go": "lobby"
   },
   {
    "button": "y",
@@ -63,6 +64,20 @@
    "about": "Darkens the picture so that text can be read"
   },
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "title",
    "layer": "panels",
    "anchor": "center",
@@ -71,8 +86,8 @@
     -486
    ],
    "size": [
-    800,
-    70
+    1728,
+    84
    ],
    "about": "Where you are"
   },
@@ -81,12 +96,12 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    148,
-    -486
+    134,
+    -470
    ],
    "size": [
-    716,
-    70
+    730,
+    51
    ],
    "about": "LB and RB go to the next tab, from anywhere on the screen"
   },
@@ -96,11 +111,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -374
+    -376
    ],
    "size": [
     1010,
-    100
+    96
    ],
    "data": {
     "station": {
@@ -110,10 +125,6 @@
     "who": {
      "source": "station.player or crew",
      "sample": "Ines"
-    },
-    "state": {
-     "source": "player.state",
-     "sample": "Speaking"
     }
    },
    "focusable": true,
@@ -128,11 +139,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -266
+    -274
    ],
    "size": [
     1010,
-    100
+    96
    ],
    "data": {
     "station": {
@@ -142,10 +153,6 @@
     "who": {
      "source": "station.player or crew",
      "sample": "You"
-    },
-    "state": {
-     "source": "player.state",
-     "sample": ""
     }
    },
    "focusable": true,
@@ -161,11 +168,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -158
+    -172
    ],
    "size": [
     1010,
-    100
+    96
    ],
    "data": {
     "station": {
@@ -175,10 +182,6 @@
     "who": {
      "source": "station.player or crew",
      "sample": "Tomas"
-    },
-    "state": {
-     "source": "player.state",
-     "sample": ""
     }
    },
    "focusable": true,
@@ -194,11 +197,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -50
+    -70
    ],
    "size": [
     1010,
-    100
+    96
    ],
    "data": {
     "station": {
@@ -208,10 +211,6 @@
     "who": {
      "source": "station.player or crew",
      "sample": "Joon"
-    },
-    "state": {
-     "source": "player.state",
-     "sample": "Away, 14 km"
     }
    },
    "focusable": true,
@@ -227,11 +226,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    58
+    32
    ],
    "size": [
     1010,
-    100
+    96
    ],
    "data": {
     "station": {
@@ -241,10 +240,6 @@
     "who": {
      "source": "station.player or crew",
      "sample": "Crew, on watch"
-    },
-    "state": {
-     "source": "player.state",
-     "sample": ""
     }
    },
    "focusable": true,
@@ -260,11 +255,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    166
+    134
    ],
    "size": [
     1010,
-    100
+    96
    ],
    "data": {
     "station": {
@@ -274,10 +269,6 @@
     "who": {
      "source": "station.player or crew",
      "sample": "Crew, on watch"
-    },
-    "state": {
-     "source": "player.state",
-     "sample": ""
     }
    },
    "focusable": true,
@@ -293,11 +284,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    274
+    236
    ],
    "size": [
     1010,
-    100
+    96
    ],
    "data": {
     "station": {
@@ -307,10 +298,6 @@
     "who": {
      "source": "station.player or crew",
      "sample": "Free"
-    },
-    "state": {
-     "source": "player.state",
-     "sample": ""
     }
    },
    "focusable": true,
@@ -326,11 +313,11 @@
    "anchor": "center",
    "offset": [
     196,
-    -374
+    -376
    ],
    "size": [
     668,
-    360
+    552
    ],
    "data": {
     "aboard": {
@@ -346,47 +333,6 @@
      "sample": 24
     }
    }
-  },
-  {
-   "name": "party",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
-    196,
-    10
-   ],
-   "size": [
-    668,
-    376
-   ],
-   "data": {
-    "players": {
-     "source": "party.players",
-     "sample": 4
-    },
-    "most": {
-     "source": "party.most",
-     "sample": 7
-    },
-    "open_to": {
-     "source": "party.open_to",
-     "sample": "Friends"
-    }
-   }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": "common-resolve/renders/12_bridge_wide.png"

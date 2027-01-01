@@ -71,16 +71,44 @@
    }
   },
   {
+   "name": "range_line",
+   "layer": "panels",
+   "anchor": "top",
+   "offset": [
+    -460,
+    50
+   ],
+   "size": [
+    960,
+    168
+   ],
+   "about": "One line of distance. Above it what we can do, below it what they can do, or where the ship must begin to brake.",
+   "data": {
+    "distance": {
+     "source": "target.distance_m",
+     "sample": 6200
+    },
+    "turn_and_brake": {
+     "source": "turn_and_brake_m",
+     "sample": 1365
+    },
+    "brake": {
+     "source": "brake_m",
+     "sample": 5200
+    }
+   }
+  },
+  {
    "name": "destination",
    "layer": "world",
    "anchor": "center",
    "offset": [
-    276,
-    -302
+    280,
+    -306
    ],
    "size": [
-    420,
-    120
+    322,
+    125
    ],
    "about": "Sits on the thing itself; at the edge of the view it becomes an arrow",
    "data": {
@@ -99,44 +127,16 @@
    }
   },
   {
-   "name": "range_line",
-   "layer": "panels",
-   "anchor": "top",
-   "offset": [
-    -480,
-    60
-   ],
-   "size": [
-    960,
-    130
-   ],
-   "about": "Distance to the destination, with the two places where the ship must begin to brake",
-   "data": {
-    "distance": {
-     "source": "target.distance_m",
-     "sample": 6200
-    },
-    "turn_and_brake": {
-     "source": "turn_and_brake_m",
-     "sample": 1365
-    },
-    "brake": {
-     "source": "brake_m",
-     "sample": 5200
-    }
-   }
-  },
-  {
    "name": "own_ship",
    "layer": "panels",
    "anchor": "bottom left",
    "offset": [
     96,
-    -250
+    -252
    ],
    "size": [
     470,
-    196
+    198
    ],
    "about": "Our shield and hull. The mark on the hull is where the ship is disabled.",
    "data": {
@@ -195,31 +195,6 @@
    }
   },
   {
-   "name": "scope",
-   "layer": "panels",
-   "anchor": "bottom",
-   "offset": [
-    0,
-    -306
-   ],
-   "size": [
-    420,
-    220
-   ],
-   "about": "Everything that the sensors see, from above and behind. Stems show above and below. The shape says friend, undecided or enemy.",
-   "data": {
-    "contacts": {
-     "source": "ship.contacts[]",
-     "sample": [
-      "hallin_station",
-      "rescue_ship",
-      "trader",
-      "unknown"
-     ]
-    }
-   }
-  },
-  {
    "name": "target",
    "layer": "panels",
    "anchor": "bottom right",
@@ -252,16 +227,41 @@
    }
   },
   {
+   "name": "scope",
+   "layer": "panels",
+   "anchor": "bottom",
+   "offset": [
+    -10,
+    -306
+   ],
+   "size": [
+    420,
+    220
+   ],
+   "about": "Everything that the sensors see, from above and behind. Stems show above and below. The shape says friend, undecided or enemy.",
+   "data": {
+    "contacts": {
+     "source": "ship.contacts[]",
+     "sample": [
+      "hallin_station",
+      "rescue_ship",
+      "trader",
+      "unknown"
+     ]
+    }
+   }
+  },
+  {
    "name": "quest",
    "layer": "panels",
    "anchor": "top left",
    "offset": [
     96,
-    54
+    50
    ],
    "size": [
-    300,
-    120
+    380,
+    72
    ],
    "data": {
     "step": {
@@ -275,11 +275,11 @@
    "layer": "panels",
    "anchor": "top right",
    "offset": [
-    -380,
-    62
+    -332,
+    58
    ],
    "size": [
-    284,
+    236,
     50
    ]
   }

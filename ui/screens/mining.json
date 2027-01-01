@@ -16,7 +16,7 @@
   {
    "button": "rt",
    "key": "mouse_left",
-   "does": "Beam: pull further for more",
+   "does": "Pull further for more",
    "side": "left"
   },
   {
@@ -47,6 +47,20 @@
  ],
  "elements": [
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "rock",
    "layer": "panels",
    "anchor": "top left",
@@ -55,8 +69,8 @@
     50
    ],
    "size": [
-    520,
-    430
+    540,
+    369
    ],
    "data": {
     "name": {
@@ -78,12 +92,12 @@
    "layer": "panels",
    "anchor": "top right",
    "offset": [
-    -596,
+    -616,
     50
    ],
    "size": [
-    500,
-    200
+    520,
+    218
    ],
    "data": {
     "hold_t": {
@@ -105,12 +119,12 @@
    "layer": "panels",
    "anchor": "bottom",
    "offset": [
-    -400,
-    -310
+    -430,
+    -340
    ],
    "size": [
-    800,
-    176
+    860,
+    198
    ],
    "about": "Power of the mining beam. Between the two marks the rock breaks clean.",
    "data": {
@@ -127,20 +141,6 @@
      "sample": 0.4
     }
    }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": "civilian-ships/renders/14_miner_at_work.png"

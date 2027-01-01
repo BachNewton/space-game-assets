@@ -2,7 +2,8 @@
 
 One look for everything that belongs to the game itself. What a culture shows on its own consoles and signs has that culture's look, not this one.
 
-**To see it:** open `preview/index.html` in a browser. It needs no server. Arrows or a controller move, Enter or A selects, Page Up and Page Down go through all screens.
+**To see it:** run `python ui/build/screens.py` once, then open `preview/index.html` in a browser. It needs no server. Arrows or a controller move, Enter or A selects, Page Up and Page Down go through
+all screens. Text size, colors, ground and language under Settings change every screen.
 
 ## What it should feel like
 
@@ -24,16 +25,23 @@ side (`anchor` in each screen's JSON); they are never stretched. A menu stays to
 
 | | Size | For |
 |---|---|---|
-| Small | 26 | Second lines, units. **Nothing is smaller.** It is 17 px high on a 720p screen |
+| Small | 26 | Second lines, units. **The smallest.** It is 17 px high on a 720p screen. Only a word that has no room in a long language may shrink, by 14% at most |
 | Body | 30 | Values, sentences |
 | Strong | 36 | Names, the numbers that decide |
 | Heading | 44 | The thing that a panel is about |
 | Title | 60 | Name of the screen |
 
-- **At 3 m from a 55-inch television** the smallest text is about as large to the eye as a book's print at arm's length. Players can set text from 80% to 200%; above 130% a game should let lists scroll.
+- **At 3 m from a 55-inch television** the smallest text is about as large to the eye as a book's print at arm's length. Players can set 100%, 125% or 150%.
 - **Keep 96 px free at the sides and 54 px at top and bottom.** Some televisions cut off the edge. Pictures and plates go to the edge, words don't.
-- **Step: 8 px.** Rows in a list are 78 to 108 px high. Left edges line up with the margin.
+- **Step: 8 px.** Rows in a list are at least 76 px high. Left edges line up with the margin.
 - **Lettering:** Watchkeeper Sans, regular and bold. All numerals have one width, so a changing number doesn't shake. Sentence case everywhere, never all capitals. Numbers stand on the right, with their unit.
+
+## Larger text and longer languages
+
+- **A box is as large as its words.** Nothing has a fixed height. Words take a second line, a value that has no room beside its label goes below it, and a list that no longer fits scrolls with the focus.
+- **Leave room for 35% more.** `screens.py` writes every screen in German, Finnish and a made-up language whose words are all a third longer. `shots.py --test` finds any word that leaves its box or meets another.
+- **At 125% and 150% a screen says less at once.** The picture beside a list goes first, then second lines, then old reports. What is needed to act always stays.
+- **Each language puts its values where it wants.** Text has `{}` for a value and is never glued together from parts. A number and its unit stay on one line.
 
 ## Color
 
@@ -54,6 +62,8 @@ The values are in `tokens.json`. `python ui/build/check.py` measures them.
 - **Blue, amber and orange-red** stay apart for all three kinds of color blindness. Green and red are never a pair.
 - **Contrast** is at least 7 to 1 for text and labels on a plate, and 4.5 to 1 for a colored word, even over a white picture. Lighter plates in the first person view keep 4.5 to 1 for text.
 - **Text over a bright picture stands on a plate.** Over dark space a dark edge is enough.
+- **Over a busy picture, quiet the picture.** When docking, all but the collars is darkened to a fifth. One sentence says what to do next, and the numbers stand beside it.
+- **Players can change the three meaning colors** to green and violet, or do without them (`color_sets` in `tokens.json`). The shapes stay.
 - **Signature colors** of the cultures belong to their emblems, and never say friend or enemy.
 
 ## States
@@ -87,18 +97,30 @@ The controller is the plan; keyboard and mouse get the same screens with their o
 - **Foot line:** the buttons that do something now, main one first, at most seven. In flight the prompts stand beside what they act on instead.
 - **Holding can be changed to pressing**, for every button that is held.
 
+## Moments that need care
+
+- **Teaching:** one thing at a time, in the real place, at the side of the view, with a bar of 8 px in our color at its left. It names the goal and shows how far along it is. It goes on when the player has done it, never on a timer, and can be skipped.
+- **An invitation** says who, where, and what becomes of one's own ship. Joining takes a held button, so nobody joins by accident.
+- **Wounds:** what is wrong, what it does if left alone, and how long each step takes, before it is taken.
+- **Losing:** what happened, in one sentence; then the people, then what is kept and what is lost, then the ways on. No mockery and no red screen.
+- **Taking what belongs to somebody** says so first.
+
 ## Files
 
 | | |
 |---|---|
-| `fonts/WatchkeeperSans-*.ttf` | Lettering, with the accents of the main European languages that use Latin letters. |
+| `fonts/WatchkeeperSans-*.ttf` | Lettering for the European languages in Latin, Greek and Cyrillic letters |
 | `fonts/scripts/<culture>.ttf` | Each culture's own script. Write with ordinary Latin letters and it appears in theirs |
 | `icons/<group>/<id>.svg` | On a grid of 24 with lines of 2; emblems on 48. They take the color of the text. `icons.json` says which value in the catalog has which icon |
 | `icons/png/` | The same at 48 and 96 px, emblems also at 512, white on clear |
 | `screens/<id>.svg` | Each screen in layers, with a named group for each element |
 | `screens/<id>.json` | For each element its name, layer, anchor, offset from that anchor, size, data and sample; for what can have focus also where each direction goes; and the buttons |
+| `build/words.json` | German and Finnish samples, drafts for a translator to check |
+| `marks/` | Three drafts of a mark for the game and its app icon. None is chosen |
+| `renders/` | Pictures for the showcase site |
 | `tokens.json` | Colors, sizes and times |
 
 `source` in a screen's JSON is a path in `catalog/catalog.json` when it begins with an entry's id. Otherwise it names something that the game keeps, such as `ship.shield.now`.
 
-To make everything again, in this order: `python ui/build/font.py`, `scripts.py`, `icons.py`, `screens.py`, `shots.py`. The first two take a minute each.
+To make everything again, in this order: `python ui/build/font.py`, `scripts.py`, `icons.py`, `marks.py`, `screens.py`, `shots.py`, `shots.py --keys`, `sheets.py`. Most take a minute or two.
+After a change to a screen, run `shots.py --test` and `check.py`.

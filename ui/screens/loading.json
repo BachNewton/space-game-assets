@@ -1,0 +1,64 @@
+{
+ "id": "loading",
+ "name": "Loading",
+ "view": "menu",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Shows where the player is going and one thing worth knowing there. How far it is stands still or moves, but never lies.",
+ "layers": [
+  "panels"
+ ],
+ "first_focus": null,
+ "buttons": [],
+ "elements": [
+  {
+   "name": "progress",
+   "layer": "panels",
+   "anchor": "bottom",
+   "offset": [
+    -864,
+    -115
+   ],
+   "size": [
+    1728,
+    61
+   ],
+   "data": {
+    "done": {
+     "source": "loading.share",
+     "sample": 0.64
+    }
+   }
+  },
+  {
+   "name": "place",
+   "layer": "panels",
+   "anchor": "bottom left",
+   "offset": [
+    96,
+    -398
+   ],
+   "size": [
+    1728,
+    264
+   ],
+   "data": {
+    "name": {
+     "source": "human_planet_3.name",
+     "sample": "Verity"
+    },
+    "short": {
+     "source": "human_planet_3.short",
+     "sample": "The human home world: blue, mild, and governed in the open."
+    },
+    "hint": {
+     "source": "hint.text",
+     "sample": "sample"
+    }
+   }
+  }
+ ],
+ "picture": "common-resolve/home-system/renders/orbit/orbit_verity.png"
+}

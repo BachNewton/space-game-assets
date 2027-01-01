@@ -55,10 +55,10 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 
 | Asset | State |
 |---|---|
-| Flight and battle display, targeting, scanning, hailing, dialogue, map, inventory, menus: 22 designed screens with their data (`ui/`) | Ready; untested in a game engine |
+| Flight and battle display, targeting, scanning, hailing, dialogue, map, inventory, menus, settings, co-op: 38 designed screens with their data (`ui/`) | Ready; untested in a game engine |
 | Icons: 377, for every kind of thing, action, status and danger, and an emblem for each culture (`ui/icons/`) | Ready |
 | Controller, keyboard and mouse pictures, our own design, and menus laid out for a controller first (`ui/`) | Ready; untried with a real controller |
-| Lettering: a readable font, and each culture's own script as a font (`ui/fonts/`) | Ready; the scripts are not on consoles and signs yet |
+| Lettering: a readable font with Latin, Greek and Cyrillic letters, and each culture's own script as a font (`ui/fonts/`) | Ready; the scripts are not on consoles and signs yet |
 | Portraits and pictures of every item, ship and world | Missing; can be made from the models |
 
 ## Written
@@ -88,4 +88,4 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | Lamps in every room, with color, strength and size | Missing |
 | Walls and floors with real thickness | Missing in many rooms |
 | Proof that it works in a real game engine | Started: the `space-game` project runs release v2 in Godot; the realistic models are untested |
-| A logo and an app icon for the game | Missing |
+| A logo and an app icon for the game | Three drafts to choose from (`ui/`) |

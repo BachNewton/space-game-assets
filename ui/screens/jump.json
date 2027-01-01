@@ -44,16 +44,77 @@
  ],
  "elements": [
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
+   "name": "charge",
+   "layer": "panels",
+   "anchor": "bottom right",
+   "offset": [
+    -656,
+    -348
+   ],
+   "size": [
+    560,
+    206
+   ],
+   "data": {
+    "now": {
+     "source": "jump.charged_s",
+     "sample": 14
+    },
+    "full": {
+     "source": "human_ship.values.jump_charge_s",
+     "sample": 20
+    }
+   }
+  },
+  {
+   "name": "ready",
+   "layer": "panels",
+   "anchor": "bottom left",
+   "offset": [
+    96,
+    -348
+   ],
+   "size": [
+    1144,
+    206
+   ],
+   "data": {
+    "checks": {
+     "source": "jump.checks[]",
+     "sample": [
+      "aboard",
+      "cargo",
+      "course",
+      "held"
+     ]
+    }
+   }
+  },
+  {
    "name": "route",
    "layer": "panels",
    "anchor": "bottom",
    "offset": [
     -864,
-    -520
+    -522
    ],
    "size": [
     1728,
-    130
+    150
    ],
    "data": {
     "start": {
@@ -75,59 +136,12 @@
    }
   },
   {
-   "name": "ready",
-   "layer": "panels",
-   "anchor": "bottom left",
-   "offset": [
-    96,
-    -364
-   ],
-   "size": [
-    1060,
-    220
-   ],
-   "data": {
-    "checks": {
-     "source": "jump.checks[]",
-     "sample": [
-      "aboard",
-      "cargo",
-      "course",
-      "held"
-     ]
-    }
-   }
-  },
-  {
-   "name": "charge",
-   "layer": "panels",
-   "anchor": "bottom right",
-   "offset": [
-    -740,
-    -366
-   ],
-   "size": [
-    644,
-    222
-   ],
-   "data": {
-    "now": {
-     "source": "jump.charged_s",
-     "sample": 14
-    },
-    "full": {
-     "source": "human_ship.values.jump_charge_s",
-     "sample": 20
-    }
-   }
-  },
-  {
    "name": "nose",
    "layer": "world",
    "anchor": "center",
    "offset": [
     -40,
-    -250
+    -280
    ],
    "size": [
     80,
@@ -141,7 +155,7 @@
    "anchor": "center",
    "offset": [
     -100,
-    -246
+    -276
    ],
    "size": [
     60,
@@ -164,27 +178,13 @@
    "anchor": "center",
    "offset": [
     -460,
-    -260
+    -290
    ],
    "size": [
     280,
     90
    ],
    "about": "Turn until the nose is on this ring"
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": "common-resolve/renders/66_view_science.png"

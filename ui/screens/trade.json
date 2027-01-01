@@ -63,6 +63,20 @@
    "about": "Darkens the picture so that text can be read"
   },
   {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
    "name": "title",
    "layer": "panels",
    "anchor": "center",
@@ -71,8 +85,8 @@
     -486
    ],
    "size": [
-    800,
-    70
+    1728,
+    84
    ],
    "about": "Where you are"
   },
@@ -81,27 +95,13 @@
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    264,
-    -486
-   ],
-   "size": [
-    600,
-    70
-   ]
-  },
-  {
-   "name": "list_head",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
     -864,
-    -382
+    -470
    ],
    "size": [
-    900,
-    50
-   ],
-   "about": "LT and RT change between buying and selling"
+    1728,
+    42
+   ]
   },
   {
    "name": "good_fever_medicine",
@@ -109,11 +109,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -318
+    -312
    ],
    "size": [
-    900,
-    78
+    920,
+    76
    ],
    "data": {
     "name": {
@@ -145,11 +145,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -234
+    -230
    ],
    "size": [
-    900,
-    78
+    920,
+    76
    ],
    "data": {
     "name": {
@@ -182,11 +182,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    -150
+    -148
    ],
    "size": [
-    900,
-    78
+    920,
+    76
    ],
    "data": {
     "name": {
@@ -222,8 +222,8 @@
     -66
    ],
    "size": [
-    900,
-    78
+    920,
+    76
    ],
    "data": {
     "name": {
@@ -256,11 +256,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    18
+    16
    ],
    "size": [
-    900,
-    78
+    920,
+    76
    ],
    "data": {
     "name": {
@@ -293,11 +293,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    102
+    98
    ],
    "size": [
-    900,
-    78
+    920,
+    76
    ],
    "data": {
     "name": {
@@ -330,11 +330,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    186
+    180
    ],
    "size": [
-    900,
-    78
+    920,
+    76
    ],
    "data": {
     "name": {
@@ -367,11 +367,11 @@
    "anchor": "center",
    "offset": [
     -864,
-    270
+    262
    ],
    "size": [
-    900,
-    78
+    920,
+    76
    ],
    "data": {
     "name": {
@@ -398,16 +398,47 @@
    }
   },
   {
+   "name": "bill",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    96,
+    156
+   ],
+   "size": [
+    768,
+    242
+   ],
+   "data": {
+    "amount": {
+     "source": "order.amount",
+     "sample": 800
+    },
+    "cost": {
+     "source": "order.cost",
+     "sample": 38400.0
+    },
+    "room": {
+     "source": "order.volume_m3",
+     "sample": 0.8
+    },
+    "cold": {
+     "source": "ship.cold_room_m3",
+     "sample": 40
+    }
+   }
+  },
+  {
    "name": "details",
    "layer": "panels",
    "anchor": "center",
    "offset": [
-    90,
-    -382
+    96,
+    -376
    ],
    "size": [
-    774,
-    480
+    768,
+    452
    ],
    "data": {
     "name": {
@@ -438,51 +469,6 @@
      "sample": "Medicine may reach occupied worlds only by permit, and permits take longer than fevers."
     }
    }
-  },
-  {
-   "name": "bill",
-   "layer": "panels",
-   "anchor": "center",
-   "offset": [
-    90,
-    142
-   ],
-   "size": [
-    774,
-    254
-   ],
-   "data": {
-    "amount": {
-     "source": "order.amount",
-     "sample": 800
-    },
-    "cost": {
-     "source": "order.cost",
-     "sample": 38400.0
-    },
-    "room": {
-     "source": "order.volume_m3",
-     "sample": 0.8
-    },
-    "cold": {
-     "source": "ship.cold_room_m3",
-     "sample": 40
-    }
-   }
-  },
-  {
-   "name": "button_bar",
-   "layer": "prompts",
-   "anchor": "bottom",
-   "offset": [
-    -960,
-    -108
-   ],
-   "size": [
-    1920,
-    108
-   ],
-   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
   }
  ],
  "picture": "compound-interest/renders/22_bay.png"

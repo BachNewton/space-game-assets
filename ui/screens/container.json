@@ -1,0 +1,386 @@
+{
+ "id": "container",
+ "name": "Opening a crate",
+ "view": "first person",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "What is in it, whose it is, and what it weighs, side by side with what the player carries. Taking something that belongs to somebody says so first.",
+ "layers": [
+  "ground",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "crate_1",
+ "buttons": [
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Take",
+   "side": "left"
+  },
+  {
+   "button": "x",
+   "key": "key_x",
+   "does": "Take all",
+   "side": "left"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "Look closer",
+   "side": "left"
+  },
+  {
+   "button": "dpad_leftright",
+   "key": "key_leftright",
+   "does": "Other side",
+   "side": "right"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Close",
+   "side": "right",
+   "go": "first_person"
+  }
+ ],
+ "elements": [
+  {
+   "name": "ground",
+   "layer": "ground",
+   "anchor": "center",
+   "offset": [
+    -960,
+    -540
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "about": "Darkens the picture so that text can be read"
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -116
+   ],
+   "size": [
+    1920,
+    116
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  },
+  {
+   "name": "title",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    54
+   ],
+   "size": [
+    1728,
+    84
+   ],
+   "about": "Where you are"
+  },
+  {
+   "name": "aside",
+   "layer": "panels",
+   "anchor": "top right",
+   "offset": [
+    -1824,
+    70
+   ],
+   "size": [
+    1728,
+    42
+   ]
+  },
+  {
+   "name": "room_crate",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    235
+   ],
+   "size": [
+    844,
+    163
+   ],
+   "data": {
+    "used": {
+     "source": "crate.used",
+     "sample": 0.41
+    },
+    "most": {
+     "source": "crate.most",
+     "sample": 0.68
+    }
+   }
+  },
+  {
+   "name": "name_crate",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -376
+   ],
+   "size": [
+    844,
+    43
+   ]
+  },
+  {
+   "name": "crate_1",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -319
+   ],
+   "size": [
+    844,
+    82
+   ],
+   "data": {
+    "name": {
+     "source": "good_medical_kit.name",
+     "sample": "Field surgery kit"
+    },
+    "amount": {
+     "source": "crate[].amount",
+     "sample": 6
+    }
+   },
+   "focusable": true,
+   "press": "Take",
+   "directions": {
+    "down": "crate_2",
+    "right": "self_1"
+   }
+  },
+  {
+   "name": "crate_2",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -231
+   ],
+   "size": [
+    844,
+    82
+   ],
+   "data": {
+    "name": {
+     "source": "good_heat_pack.name",
+     "sample": "Heat pack"
+    },
+    "amount": {
+     "source": "crate[].amount",
+     "sample": 40
+    }
+   },
+   "focusable": true,
+   "press": "Take",
+   "directions": {
+    "up": "crate_1",
+    "down": "crate_3",
+    "right": "self_2"
+   }
+  },
+  {
+   "name": "crate_3",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -143
+   ],
+   "size": [
+    844,
+    82
+   ],
+   "data": {
+    "name": {
+     "source": "good_fever_medicine.name",
+     "sample": "Fever medicine"
+    },
+    "amount": {
+     "source": "crate[].amount",
+     "sample": 120
+    }
+   },
+   "focusable": true,
+   "press": "Take",
+   "directions": {
+    "up": "crate_2",
+    "down": "crate_4",
+    "right": "self_3"
+   }
+  },
+  {
+   "name": "crate_4",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -55
+   ],
+   "size": [
+    844,
+    82
+   ],
+   "data": {
+    "name": {
+     "source": "good_ship_lamp.name",
+     "sample": "Ship's lamp"
+    },
+    "amount": {
+     "source": "crate[].amount",
+     "sample": 1
+    }
+   },
+   "focusable": true,
+   "press": "Take",
+   "directions": {
+    "up": "crate_3",
+    "right": "self_3"
+   }
+  },
+  {
+   "name": "room_self",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    20,
+    235
+   ],
+   "size": [
+    844,
+    163
+   ],
+   "data": {
+    "used": {
+     "source": "self.used",
+     "sample": 9.4
+    },
+    "most": {
+     "source": "self.most",
+     "sample": 25
+    }
+   }
+  },
+  {
+   "name": "name_self",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    20,
+    -376
+   ],
+   "size": [
+    844,
+    43
+   ]
+  },
+  {
+   "name": "self_1",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    20,
+    -319
+   ],
+   "size": [
+    844,
+    82
+   ],
+   "data": {
+    "name": {
+     "source": "human_scanner.name",
+     "sample": "Fieldglass"
+    },
+    "amount": {
+     "source": "self[].amount",
+     "sample": 1
+    }
+   },
+   "focusable": true,
+   "press": "Put in",
+   "directions": {
+    "down": "self_2",
+    "left": "crate_1"
+   }
+  },
+  {
+   "name": "self_2",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    20,
+    -231
+   ],
+   "size": [
+    844,
+    82
+   ],
+   "data": {
+    "name": {
+     "source": "good_heat_pack.name",
+     "sample": "Heat pack"
+    },
+    "amount": {
+     "source": "self[].amount",
+     "sample": 4
+    }
+   },
+   "focusable": true,
+   "press": "Put in",
+   "directions": {
+    "up": "self_1",
+    "down": "self_3",
+    "left": "crate_2"
+   }
+  },
+  {
+   "name": "self_3",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    20,
+    -143
+   ],
+   "size": [
+    844,
+    82
+   ],
+   "data": {
+    "name": {
+     "source": "human_melee_weapon.name",
+     "sample": "Stay"
+    },
+    "amount": {
+     "source": "self[].amount",
+     "sample": 1
+    }
+   },
+   "focusable": true,
+   "press": "Put in",
+   "directions": {
+    "up": "self_2",
+    "down": "crate_4",
+    "left": "crate_3"
+   }
+  }
+ ],
+ "picture": "common-resolve/renders/7_hangar_inside.png"
+}
