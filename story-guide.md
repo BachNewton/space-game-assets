@@ -165,6 +165,22 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 - **The host's time counts.** An evening passes when the host spends it, and the visitor is asked first.
 - **In talks** each speaks for themself, and nobody votes. Whoever was asked answers. What the other says at that table is heard by everyone there.
 
+## An open world: the story can wait
+
+**The player goes where they like and takes up the story when they like.** They may leave it for a long time, do something else, and come back. Ignoring it is a way to play, and nobody makes them feel bad about it.
+
+- **How a first officer comes to be free:** the Common Resolve is out to explore, and planning her course is the first officer's work. The captain says what the ship is out here for, and which promises stand. Where she goes next, the player decides. Smaller trips go by shuttle or transporter.
+- **A story waits where it was left, and the wait makes sense.** It rests at a point where things can stay as they are: a letter that is not answered yet, talks that have been put off, a person who has found a bed for now. Nobody stands at the same rail for three weeks with the same sentence:
+  they get on with their life, and the story finds them there. A call for help is never left hanging as if it were a letter: see the next point.
+- **Some moments hold the player until they are resolved.** They are few and short, they follow from something the player chose, and one sees them coming: they go aboard, they answer the call, they open the door. From then on people are in the middle of it, and leaving is itself a decision with its price.
+  They end in a place where the player is free again.
+- **Before such a moment there is a threshold,** in the words of the world: "Once we're through, we're in it until it's done." Never a message from the game.
+- **Coming back is easy.** Somebody aboard says in one or two sentences where things stand, and the player's own notes hold the rest. No scene counts on the player remembering a name from long ago.
+- **Several stories lie open at once,** and may be mixed in any order. None takes for granted that another has been played. What they know of each other, they ask through facts.
+- **Staying away costs nothing that wasn't chosen.** Nothing fails, spoils or is lost because the player was elsewhere. If they said no, or sent somebody else, that is a deed, and it has its results.
+- **The world is worth going to without a story:** places to find, people with their own day, things to look at, small events that begin and end where they happen. There is always something nearby that no quest sent them to.
+- **The story never scolds or nags.** It may make itself known once, as a person would who waits for an answer. After that it is there to be found.
+
 ## The world never freezes, and never hurries
 
 **Time is always moving, and the story moves when the player decides something.** People work, eat, talk, change watches and go to bed. Ships come and go. The player can stand in the middle of it, explore as long as they like, and miss nothing that matters.
