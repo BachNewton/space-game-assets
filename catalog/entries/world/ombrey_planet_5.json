@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Dense hydrogen and helium, rich in deuterium, 3.4 g at the cloud tops. Bright rings.",
   "study": "Skimming here takes engines that only the large Houses can afford. That was not nature's idea, but it has been written into the lease."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 230, "what": "The first engine that could skim here was built by two Houses together, and they have each held half of the patent ever since."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives in the clouds; crews come for one shift at a time."},
+  "geology": "It gathered more gas than any other world of the system, and its own weight has pressed it dense. It sweeps up what comes near, and its bright rings are the newest of it.",
+  "name_origin": "It was named for a customer, and she asked that it should be the big one."
  }
 }

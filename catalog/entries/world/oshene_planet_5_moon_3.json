@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Water ice, flat to the horizon, cracked into a few kinds of tile. No air.",
   "study": "There is a rule. It decides each tile from its neighbors and never comes round to the same arrangement. Who or what needs such a floor is another question."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 104, "what": "The first map of the tiles was begun as the work of a single summer."}
+  ],
+  "people": {"living_there": 75, "who": ["oshene"], "how": "Mappers live here, some for the whole of their lives, and a few of them have raised children."},
+  "geology": "It is a cold, even moon with a shell of clean ice. The ice shrinks a little in every long night and cracks along the weakest line, and each new crack depends on the ones beside it.",
+  "name_origin": "Old proofs end with the word. It is short for: that which was to be shown."
  }
 }

@@ -360,6 +360,11 @@
      "type": "number",
      "minimum": 0,
      "maximum": 1
+    },
+    "sulfur": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
     }
    },
    "required": [],

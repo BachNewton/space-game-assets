@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Hydrogen and helium, low density, broad rings with sharp edges.",
   "study": "The edges of the rings are held by moons too small to see from here. The Order predicted four and found five."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 350, "what": "A ship with a dead clock found its way home by the crossings of the moons. Her navigator's table is still printed in every pilot's book."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; ships skim fuel by appointment."},
+  "geology": "It is a light giant, less dense than water, still swollen with the heat of its making. It turns quickly, and that draws its clouds into bands. The rings are ice, and small moons keep their edges sharp.",
+  "name_origin": "Pilots used it to measure time."
  }
 }

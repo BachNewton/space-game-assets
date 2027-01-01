@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Clean ice at 176 below. One cliff with writing in it, far too small to read from orbit.",
   "study": "The letters are two millimeters high and there are about nine million of them. The part that still costs the Pellin money is near the bottom."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_trade_treaty", "what": "Two engravers from each side cut the treaty into the cliff in fourteen months. They checked each other's letters every evening."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and neither side may leave a guard."},
+  "geology": "It is a cold moon of ice and rock that tides have never stirred. Its ice is clean and doesn't creep, and a cut that is made in it today will keep its edges for millions of years.",
+  "name_origin": "It had a saint's name until the treaty."
  }
 }

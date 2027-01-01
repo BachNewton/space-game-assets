@@ -15,7 +15,11 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Sky**: 48,505 stars, each with its own place in space, and nebulae to fly into (`shared/sky/README.md`), without bloom. The stars are invented and spread like those near the Sun.
 - **Story**: quests, conversations, scenes, characters and remembered facts have their format now, as kinds of the catalog with their schemas (`catalog/README.md`, section "Stories"). Every line of text has its own id
   in `catalog/text/en.json`. There are no stories in it yet, so build the reader against the schemas.
-- **History**: shared events are entries of the kind `event`, and a world can have `lore`. The human worlds have theirs; the others follow.
+- **History**: every world has `lore` (history, people, geology, name_origin), and events that several worlds share are entries of the kind `event`.
+- **Worlds**: `surface` can hold `sulfur`, and a gas giant's `made_of` follows from its density. Eleven worlds locked to their star have no axial tilt any more: Pretext, Caveat, Pounce, Cinder, Soot, Slag, Cairn, Granted,
+  Shoal, Farthing and Skint. The moon Interest circles backward (`inclination_deg` 178.1). In `effects/weather.json`, Crucible has no air and Stillhammer no lightning. Sweetheart Deal, Tarn, Quench, Second Hand, Sealing
+  and Brinewell have weather now.
+- **New culture** `idrin`, the administrators of the Mandate: planned, no model yet.
 - **Effects** (`effects/README.md`) and **screens, icons and fonts** (`ui/style.md`) are new. None has been tried in a game engine.
 - **Gone**: `unanimous_LOD1.glb` and `unanimous_LOD2.glb`.
 - **Renamed worlds**: now Touchstone, Anneal, Vigil, Quota, Contingency, Abstention, Acquiescence and Firstfire.

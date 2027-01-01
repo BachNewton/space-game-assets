@@ -31,7 +31,11 @@ def shares(d):
 def made_of(kind, density, mass):
     """Shares of the whole mass. Its density, without the squeeze of its own weight, says how much is iron, rock and ice."""
     if kind == "gas":
-        return dict(hydrogen=.72, helium=.2, rock=.04, ice=.04)
+        m = mass / EARTH_KG                                                          # gas alone would be this dense (fitted to Jupiter and Saturn), and whatever is denser holds rock and ice
+        gas, core = 1242 * (m / 318) ** .656, 6000
+        heavy = (1 / gas - 1 / density) / (1 / gas - 1 / core)
+        heavy = min(.8, max(.04, 1.2 / m ** .5, heavy))                              # young or warm ones are puffed up, and light ones most, so a low density doesn't mean that there is none
+        return dict(hydrogen=.783 * (1 - heavy), helium=.217 * (1 - heavy), rock=heavy / 2, ice=heavy / 2)
     if kind == "icegiant":
         return dict(ice=.63, rock=.22, hydrogen=.11, helium=.04)
     plain = density / (1 + .35 * min(mass / EARTH_KG, 2) ** .7)
@@ -112,5 +116,7 @@ def doubts(v):
         yield f"its air is called thin, but has {bar} bar"
     if s.get("water", 0) > .02 and (bar < .0061 or t > 100):
         yield "it has open water, which would boil away there"
+    if v["rotation"]["same_side_to"] == "star" and v["rotation"]["axial_tilt_deg"]:
+        yield "it always shows its star the same side, and such a world loses its tilt. Set it to 0 in the system's data"
     if bar and v["escape_velocity_km_s"] < .8:
         yield "it is too small to hold any air"

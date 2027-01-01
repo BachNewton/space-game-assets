@@ -12,5 +12,15 @@
  "scan": {
   "scan": "Breathable air and dense cities, all in one band around the planet. Strong winds from the cold side.",
   "study": "The band moves by a few hundred meters in a century. Whole districts have been surrendered to it, and the Assembly has always known which ones before it told them."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 1900, "what": "The cities of the dusk fought over every strip of ground that the moving light gave up. The Assembly was founded by messengers who were tired of carrying ultimatums."},
+   {"event": "event_border_war", "what": "The Assembly sent listeners into the holds of the clans, where a fleet was being built that nobody would explain. Three were caught, and the war followed."},
+   {"years_ago": 47, "what": "The Assembly heard half of a plan: raiders, a harbor city, no date. It put its warning into a weather bulletin, so that it could be denied. The city says that it asked twice what the figures meant. The Assembly says that no question reached it. Nine hundred people died."}
+  ],
+  "people": {"living_there": 210000000, "who": ["selvane"], "how": "All of them live in one ring of cities where the light hardly changes, and move house when the dusk does."},
+  "geology": "It circles close to a dim star, which has locked it with one face to the light. Winds carry warmth to the dark side and water back, and between the two there is a belt where neither wins.",
+  "name_origin": "In the oldest dialect it meant the strip between two things. Translators made it a half word."
  }
 }

@@ -7,7 +7,7 @@
   "capital": {"name": "Longquay", "lat": 14, "lon": -30},
   "settlement": {"where": "coast", "comfort_c": 21, "comfort_range": 16, "cities": 120, "towns": 1000, "brightness": 1.0, "light_color": [1.0, 0.62, 0.24]},
   "bodies": [
-    {"name": "Shoal", "kind": "rock", "mass_earth": 0.16, "au": 0.48, "ecc": 0.06, "day_hours": 1400, "tilt_deg": 1},
+    {"name": "Shoal", "kind": "rock", "mass_earth": 0.16, "au": 0.48, "ecc": 0.06, "day_hours": 1400, "tilt_deg": 0},
     {"name": "Kilnsand", "kind": "desert", "mass_earth": 0.7, "au": 0.98, "ecc": 0.03, "greenhouse_k": 25, "day_hours": 38, "tilt_deg": 12,
      "look": {"clouds": 0.12, "cloud_color": [0.86, 0.72, 0.52], "air": [0.95, 0.70, 0.42], "palette": [[0.20, 0.09, 0.04], [0.34, 0.16, 0.07], [0.52, 0.28, 0.12], [0.62, 0.38, 0.18], [0.70, 0.48, 0.26], [0.82, 0.68, 0.48]]}},
     {"name": "Islen", "kind": "living", "mass_earth": 0.88, "au": 1.62, "ecc": 0.015, "greenhouse_k": 40, "day_hours": 28, "tilt_deg": 11,

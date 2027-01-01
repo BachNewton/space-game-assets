@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Rock, no air. One standing mass of nickel-iron with crystals longer than an arm.",
   "study": "Metal like that forms only in the heart of a planet, cooling for ten million years. Somewhere that planet no longer exists."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": null, "what": "A piece of some other world's core struck the plain and stayed upright in it.", "before_ships": true},
+   {"years_ago": 590, "what": "The first smith to try the metal broke four chisels and carved his name beside them. It has been done that way since."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; smiths come to try the metal, once each."},
+  "geology": "The moon itself is ordinary old rock, cold all through. The splinter came later, from the heart of a planet that was broken up around some other star.",
+  "name_origin": "Ships going farther out used to pay for passage here."
  }
 }

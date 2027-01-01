@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice at 191 below. One lodge, one Idrin, one fire.",
   "study": "She knows a date. She won't say of what."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 230, "what": "The lodge was put up for an administrator who was to wait here for a signal. It didn't come in her lifetime."},
+   {"years_ago": 6, "what": "An Idrin gave up her post and moved into the lodge."}
+  ],
+  "people": {"living_there": 1, "who": ["idrin"], "how": "One Idrin lives here, who was an administrator of the Mandate."},
+  "geology": "It is ice around a third of its weight in rock, left over when {kesh_planet_6} formed. Nothing has ever warmed it.",
+  "name_origin": "In the plan it is the last of the added pages."
  }
 }

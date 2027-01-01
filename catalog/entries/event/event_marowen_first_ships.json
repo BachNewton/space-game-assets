@@ -1,0 +1,10 @@
+{
+ "id": "event_marowen_first_ships",
+ "kind": "event",
+ "culture": "marowen",
+ "name": "The first Marowen ships",
+ "state": "ready",
+ "short": "The harbors of the Marowen send three boats to their moon, and every harbor is told how they were built.",
+ "long": "Each of the three was paid for by other islands than the ones that flew it. The drawings went out by mail before the launch. One boat was lost, and the next six were better for what it had sent home.",
+ "values": {"years_ago": 520, "peoples": ["marowen"], "first_flight_of": "marowen"}
+}

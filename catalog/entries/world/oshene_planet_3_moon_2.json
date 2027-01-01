@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice and grit in a thirtieth of normal gravity. Nothing falls quickly.",
   "study": "Grains are still falling from a collapse that happened before the first observers came. It isn't finished."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_oshene_first_ships", "what": "The other ship of the first two landed here a month later. Its crew had not been told that there had been one before."}
+  ],
+  "people": {"living_there": 12, "who": ["oshene"], "how": "Twelve observers live here, and write home to families who know not to mention the other twelve."},
+  "geology": "Half of it is ice, so it must have come from the cold part of the system and been caught here. It has been losing that ice to sunlight ever since, and what is left is loose and full of holes.",
+  "name_origin": "It is named after the second office, whose holder must say aloud any reason not to."
  }
 }

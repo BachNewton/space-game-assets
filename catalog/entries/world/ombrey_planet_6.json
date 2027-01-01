@@ -11,6 +11,14 @@
  "values": {},
  "scan": {
   "scan": "Ice giant, calm, 203 below. Two sunrises, one of them faint.",
-  "study": "The second sun lights its night side for half of every year. On some of its moons things have adapted to that."
+  "study": "The second sun lights its night side for half of every year. On its moon that has made a difference."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 250, "what": "One House sold it to the others to avoid going under. The price was to be paid over ninety years, and it was."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here."},
+  "geology": "It is water, ammonia and methane under a calm sky of hydrogen, and it was knocked on its side when it was young. The far orange sun adds light to it, and no warmth that matters.",
+  "name_origin": "It is money that is sent home, and was the heading of the account."
  }
 }

@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice at 170 below, caves, no lights. In one cave the ice on the ceiling is not like the rest.",
   "study": "It is frozen breath, fourteen months of it. The cave has no marks of a fire or a lamp from that time."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 92, "what": "Nine hundred people went into a cave to wait for a ship. It was told to stay away as long as patrols passed, and patrols passed for fourteen months."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and guests are asked not to bring more light than they need."},
+  "geology": "It is ice and rock, cold all the way in. Long ago the pull of {amarit_planet_5} warmed it enough for water to run, and the caves are the channels that it left.",
+  "name_origin": "The people who came out of the cave gave it the name."
  }
 }

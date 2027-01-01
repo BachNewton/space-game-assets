@@ -1,0 +1,10 @@
+{
+ "id": "event_amarit_first_ships",
+ "kind": "event",
+ "culture": "amarit",
+ "name": "The first Amarit ships",
+ "state": "ready",
+ "short": "The Amarit reach space and find little there that they need.",
+ "long": "There were never many ships. They were built one at a time, by whole towns, and most of them carried seed and pottery to the moons and back. When a fleet was needed, there was none.",
+ "values": {"years_ago": 230, "peoples": ["amarit"], "first_flight_of": "amarit"}
+}

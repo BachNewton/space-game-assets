@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Frozen rock over flowing lava, no air. Steady vibration at the edge of what a hand can feel.",
   "study": "The pipes cross and meet, and the vibration tells you which. With practice you can map a country through your boots."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 290, "what": "The listening school was moved here after a class at home had been taught by an agent of somebody else."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; classes of the listening school come for twenty days and sleep in their ship."},
+  "geology": "The pull of {selvane_planet_5} keeps its inside molten while its skin lies at 193 below. Lava that runs under a frozen crust builds its own pipes, and when a flow moves on, the next one uses them.",
+  "name_origin": "A teacher used the word in her first lesson, and her pupils used it on a map."
  }
 }

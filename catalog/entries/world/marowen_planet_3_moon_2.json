@@ -8,9 +8,17 @@
  "long": "So small that a good jump takes minutes to end. Ice evaporates in the morning sun and nudges loose stones across the plain.",
  "system": "marowen_system",
  "orbit": [3, 2],
- "values": {},
+ "values": {"surface": {"ice": 0.65, "rock": 0.25, "frost": 0.1}},
  "scan": {
   "scan": "Dirty water ice in a twenty-fifth of normal gravity. Long straight tracks cross the ground.",
   "study": "Stones made the tracks, pushed by a few grams of vapor each dawn. Most of them go the same way."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 130, "what": "A surveyor marked forty stones with paint to see how far they moved. Her great-grandchildren still send in the figures."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, though instruments are left behind and collected a year later."},
+  "geology": "It is nearly half ice and was caught by {marowen_planet_3} long after the other moon had formed. It is too far out to have been stopped from turning. Each morning takes a little of its ice away.",
+  "name_origin": "It follows the other moon across the sky, as ripples do a boat."
  }
 }

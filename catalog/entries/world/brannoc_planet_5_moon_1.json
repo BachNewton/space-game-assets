@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Lava under a thin crust, deep round shafts, no air. Traces of weapon steel in the smoke.",
   "study": "Thousands of blades have gone into that lava, always two at a time."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 370, "what": "Two hearths ended a feud by dropping their blades into a shaft, so that neither could be first to pick one up again. Others asked to do the same."},
+   {"event": "event_border_truce", "what": "A chain was hung for the weapons of the Selvane war. The clans had sworn to wait and not to end it, so the hook was left empty."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and a feud's two sides leave as soon as the chains are up."},
+  "geology": "Tides from {brannoc_planet_5} crack the crust faster than it can heal. Where the cracks cross, gas has blown round shafts clean through to the lava.",
+  "name_origin": "A surveyor wrote it down as a description, one word for the cinders and one for the shafts."
  }
 }

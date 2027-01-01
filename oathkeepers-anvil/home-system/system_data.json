@@ -36,7 +36,7 @@
    },
    "tidally_locked": true,
    "day_hours": 787.381077669196,
-   "axial_tilt_deg": 1,
+   "axial_tilt_deg": 0,
    "rings": null,
    "moons": [],
    "model": "bodies/slag.glb"

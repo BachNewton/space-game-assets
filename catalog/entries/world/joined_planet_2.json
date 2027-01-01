@@ -8,9 +8,18 @@
  "long": "The Joined took the planet apart for metal, and kept what people had been carrying.",
  "system": "joined_system",
  "orbit": [2],
- "values": {},
+ "values": {"surface": {"rock": 0.9, "dust": 0.1}},
  "scan": {
   "scan": "Stripped rock, 61 degrees, no air. Objects in straight lines, millions of them.",
   "study": "They are sorted by size and material. Somebody has also turned all the photographs face up."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 48, "what": "The Joined began to take it apart for the first white ships."},
+   {"event": "event_nine_thousand", "what": "Nine thousand people came from one colony, and what they had carried was laid out here in order. The Joined remember it as the day on which nine thousand stopped being afraid."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody is settled here, and those who bring new things leave again at once."},
+  "geology": "It was an airless world of rock and iron, locked with one side to its star. Most of its crust has been carried off by machines, so what lies open today is rock that no sunlight had ever reached.",
+  "name_origin": "It is the answer to a request."
  }
 }

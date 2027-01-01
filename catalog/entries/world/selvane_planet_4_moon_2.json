@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Loose rock, no air, constant small quakes. One building, very strong, very plain.",
   "study": "No formula predicts the quakes. Whoever reads them first owns a list of numbers that nobody can guess."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 250, "what": "A seismograph was set up here for two mathematicians, and a garrison to guard it."},
+   {"years_ago": 205, "what": "Clan raiders read a Selvane code for eleven weeks, and the Assembly could not find out how. It gave up every code made by a mind and has used the moon's numbers ever since."}
+  ],
+  "people": {"living_there": 24, "who": ["selvane"], "how": "Clerks and guards live in one strong building and may not talk about their work to each other."},
+  "geology": "It is loosely packed rock with ice in the gaps, hardly more than a heap that holds together. The tides of {selvane_planet_4} make it settle a little all the time, in no order that anyone has found.",
+  "name_origin": "It was given its name by the office that uses it."
  }
 }

@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice and frost at 107 below, half of normal gravity. Cuttings in a grid that ends without a reason.",
   "study": "The grid would have crossed the hollow next. Nothing in there is rare, useful or dangerous. No other cutting in the system has an edge like that."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 45, "what": "Cutting machines came for the ice and worked inward from the pole."},
+   {"years_ago": 33, "what": "They stopped at the edge of one hollow. No order is known to have been given, and among the Joined that is strange, because there are no orders."}
+  ],
+  "people": {"living_there": 1, "who": ["joined"], "how": "One of the Joined stands at the edge of the hollow, and is relieved by another."},
+  "geology": "It is ice over rock, half as heavy for its size as the inner worlds. In still, sheltered hollows the frost grows into tall crystals, because there is no air to break them.",
+  "name_origin": "The settlers had a joke about who would have to weed it."
  }
 }

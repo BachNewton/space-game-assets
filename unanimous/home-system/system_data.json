@@ -62,7 +62,7 @@
    },
    "tidally_locked": true,
    "day_hours": 1513.6923210403847,
-   "axial_tilt_deg": 1,
+   "axial_tilt_deg": 0,
    "rings": null,
    "moons": [],
    "model": "bodies/granted.glb"

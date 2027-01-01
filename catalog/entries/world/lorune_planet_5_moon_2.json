@@ -8,9 +8,17 @@
  "long": "Warmth from below keeps a shallow sea open under the ice. What lives there owns nothing for long.",
  "system": "lorune_system",
  "orbit": [5, 2],
- "values": {},
+ "values": {"surface": {"ice": 0.6, "water": 0.35, "rock": 0.05}},
  "scan": {
   "scan": "Salt water at 19 below, ice, a little air. Many soft animals in hard shells that aren't theirs.",
   "study": "No animal here makes a shell of its own. Every one in use was made by something that has since died out."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 340, "what": "A diver brought up a shell with two different owners' growth in it, and the whole chain of borrowing was worked out from that one."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; divers work from a ship and take their waste away with them."},
+  "geology": "A fifth of it is water. Tides warm it from below and keep a shallow sea liquid, though salt does as much as heat: it freezes only at twenty below.",
+  "name_origin": "It follows from its neighbor's name, in the order in which the moons were mapped."
  }
 }

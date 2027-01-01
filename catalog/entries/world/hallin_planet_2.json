@@ -8,9 +8,17 @@
  "long": "Warm, quiet and nearly empty. Hallin who can't bear the cold any more come here, and miss it.",
  "system": "hallin_system",
  "orbit": [2],
- "values": {},
+ "values": {"surface": {"sand": 0.35, "rock": 0.3, "soil": 0.25, "dust": 0.1}},
  "scan": {
   "scan": "Sand and hard earth, 40 degrees, thin air. Water far below the ground.",
   "study": "Only the oldest trees reach the water. Everything else alive depends on what they spill."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 340, "what": "The first ships had been sent to find this: a world where nobody would freeze. Nine thousand people moved here, and most of their children moved back."}
+  ],
+  "people": {"living_there": 8000, "who": ["hallin"], "how": "Most are old or ill and live in sunken houses near the trees, and get letters from home."},
+  "geology": "It was wetter once. Its water sank into deep, porous rock when the air thinned, and it is still down there. The surface has been drying for a hundred million years.",
+  "name_origin": "The first settlers dug for three weeks, and gave the place its name one day before they struck water."
  }
 }

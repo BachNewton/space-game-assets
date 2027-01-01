@@ -74,7 +74,7 @@ def body_facts(b, parent, star, rng, parent_body=None):
             "orbit": {"semi_major_axis_km": a / 1e3, "eccentricity": b.get("ecc", .01), "inclination_deg": b.get("inclination_deg", round(rng.uniform(0, 2), 2)),
                       "ascending_node_deg": round(rng.uniform(0, 360), 1), "periapsis_deg": round(rng.uniform(0, 360), 1),
                       "mean_anomaly_deg": round(rng.uniform(0, 360), 1), "period_days": period / DAY},
-            "tidally_locked": lock, "day_hours": period / 3600 if lock else b.get("day_hours", 24), "axial_tilt_deg": b.get("tilt_deg", 0 if lock else 15),
+            "tidally_locked": lock, "day_hours": period / 3600 if lock else b.get("day_hours", 24), "axial_tilt_deg": 0 if lock and not parent_body else b.get("tilt_deg", 0 if lock else 15),
             "rings": b.get("rings"), "moons": [], "model": f"bodies/{slug(b['name'])}.glb"}
 
 

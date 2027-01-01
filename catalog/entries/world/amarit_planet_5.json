@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Hydrogen and helium, low density, good for hiding. Deuterium near the top.",
   "study": "Nine hulls are still drifting at the depth where the pressure holds them. Their lamps were put out from inside."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_amarit_exile", "what": "Ships of the exile lay in the clouds and waited for a chance to fetch people out. Nine of them waited until the air was gone, since a ship leaving would have shown where the others were."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and ships that take on fuel do it far from the nine hulls."},
+  "geology": "It is big and very light, still puffed up by its first heat. The clouds lie deep and even, and at one level a hull with air in it floats.",
+  "name_origin": "It was a number on the charts until the exile."
  }
 }

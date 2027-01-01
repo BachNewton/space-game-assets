@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Basalt in very regular columns, no air, a fourteenth of normal gravity.",
   "study": "The columns formed by themselves, as the lava cooled. There is a file about that, and it says otherwise."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 150, "what": "The Directorate built stores here for papers on which nothing had been decided yet."}
+  ],
+  "people": {"living_there": 1100, "who": ["stelk"], "how": "Young clerks live here for a year of training beside the stores."},
+  "geology": "Thick lava once filled its plains and cooled evenly from the top, and shrank into six-sided columns as it did. The moon is too far out for {stelk_planet_3} to have stopped it turning.",
+  "name_origin": "It is an old, slightly mocking word for a junior clerk."
  }
 }

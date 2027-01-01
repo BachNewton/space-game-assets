@@ -8,7 +8,7 @@
  "long": "The pull of {human_planet_5} kneads this moon until it melts. The ground is cold, the lava isn't, and the difference can be one step.",
  "system": "human_system",
  "orbit": [5, 1],
- "values": {"surface": {"rock": 0.5, "frost": 0.3, "lava": 0.12, "glass": 0.08}},
+ "values": {"surface": {"rock": 0.5, "sulfur": 0.3, "lava": 0.12, "glass": 0.08}},
  "scan": {
   "scan": "Sulfur frost over fresh lava. No air. The crust is moving in several places while you read this.",
   "study": "The crust floats. What looks like solid ground is often a raft, and rafts on {human_planet_5_moon_1} go under in the end."

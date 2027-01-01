@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Hydrogen, helium, deuterium, broad rings. Tankers at fixed hours.",
   "study": "Nobody knows what the plan says for the year after the last share. Nobody who knows that there is a last one likes to think about it."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 298, "what": "The founders measured its fuel and divided it into yearly shares. Tankers still follow that table."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives in the clouds, and tankers stay for exactly as long as their order says."},
+  "geology": "It is a plain giant of hydrogen and helium, no more remarkable than most. Its broad rings are ice from a moon that came too close.",
+  "name_origin": "Households of the founders kept their grain for the year in a building of that name. So say the Idrin."
  }
 }

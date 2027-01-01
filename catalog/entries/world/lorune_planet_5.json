@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Hydrogen, helium, an unusually large core. More than ten thousand narrow rings.",
   "study": "The divisions shift when ships pass. The count that you get depends partly on you, and the College thinks that every reader should do this once."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 650, "what": "The College began to set the counting of its rings as an exercise."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; ships of students stay for a week."},
+  "geology": "It gathered an unusually large core before it began to take in gas, and ended small and dense. Its rings are what is left of several icy moons, sorted into fine lanes by the pull of those that survived.",
+  "name_origin": "A folio is a sheet folded once, and the rings cut the disk in half in the same way."
  }
 }

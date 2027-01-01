@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Rock in a twentieth of normal gravity, covered in a dark living crust. One bright square.",
   "study": "The crust lives on sunlight, and nothing else here competes with it. The square has never been crossed. Its edges are exact."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 5200, "what": "An observer noted that the small moon had a spot on it.", "before_ships": true},
+   {"years_ago": 805, "what": "The first landing found that the spot was alive, and that it covered two fifths of the ground. It covers nearly all of it today."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and no one may set foot on the crust without a reason in writing."},
+  "geology": "It is a small, loose body of rock and ice, probably caught by {lorune_planet_3} in passing. Nothing has happened to it since but the black crust, which is life and not geology.",
+  "name_origin": "It is the first observer's word for the spot."
  }
 }

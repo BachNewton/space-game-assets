@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air, thousands of heated halls. Nobody in them.",
   "study": "The beds are made. The number of beds tells you how long the founders thought that this would take, and it is far longer than anyone has said."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_kesh_founders_gone", "what": "The halls were finished, heated and lit for soldiers who were to follow. The founders inspected them in their last week."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and machines change the sheets."},
+  "geology": "It is solid rock with very little ice or metal, as steady a place to build as there is. It formed near {kesh_planet_3}, and one side has faced it for most of its life.",
+  "name_origin": "It is the heading under which it stands in the plan."
  }
 }

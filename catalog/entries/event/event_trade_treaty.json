@@ -1,0 +1,10 @@
+{
+ "id": "event_trade_treaty",
+ "kind": "event",
+ "culture": "none",
+ "name": "The treaty of the cliff",
+ "state": "ready",
+ "short": "The Houses and the Pellin sign a peace, and cut it into ice so that nobody can alter it.",
+ "long": "The Pellin got the fuel and a debt. The Houses got the debt and the peace. Both sides were too short of ships to go on, and the wording is argued about still.",
+ "values": {"years_ago": 163, "peoples": ["pellin", "ombrey"], "after": ["event_trade_war"]}
+}

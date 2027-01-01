@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice ridges, 226 below. One weak signal, very old, from the only smooth ground there is.",
   "study": "The signal is a distress call that was sent ninety years ago. It is still being sent."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 340, "what": "It was found by a crew who had lost their way."},
+   {"years_ago": 90, "what": "An escape pod came down on the only flat ground. It has sent its call ever since."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here."},
+  "geology": "It is ice over rock, far out and tipped over on a stretched path. In its thin sunlight the ice slowly turns to vapor and freezes again on the ridges, which grow into blades.",
+  "name_origin": "It was a bet on whether the first lander would come back. It did."
  }
 }

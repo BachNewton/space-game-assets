@@ -12,5 +12,14 @@
  "scan": {
   "scan": "No air, 90 below, hundreds of hulls in rows. Cutting torches, and silence between cuts.",
   "study": "Every hull in the rows has its name freshly painted, except for one."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 410, "what": "The clans began to take old hulls apart here, away from home, because reactors had been opened carelessly in the holds and people had died."},
+   {"event": "event_human_clan_war", "what": "The human war filled the rows. Some of the hulls were human, and the breakers read those names as well."}
+  ],
+  "people": {"living_there": 6200, "who": ["brannoc"], "how": "Breakers and their hearths live in the pressurized middle of hulls that are waiting their turn."},
+  "geology": "It is half a planet by weight and was cold to the core before it was old. Without air or moving ground nothing wears away here, and metal left outside doesn't rust.",
+  "name_origin": "It is called after the trade. Older charts have only a number."
  }
 }

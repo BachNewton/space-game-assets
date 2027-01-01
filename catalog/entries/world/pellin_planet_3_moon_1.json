@@ -11,6 +11,14 @@
  "values": {},
  "scan": {
   "scan": "Lava and ash, 160 degrees, no air. The crust rises and sinks by 90 m on every turn.",
-  "study": "The crust can't take it for ever. In a few million years it will join the rings."
+  "study": "The crust can't take it for ever. It circles backward and sinks a little every year. In a few million years it will join the rings."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 300, "what": "A crew tried to live here, since nobody would charge rent. They stayed for five turns."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; the ground is not the same from one day to the next."},
+  "geology": "It circles so close that {pellin_planet_3} stretches it on every turn. That melts its inside. Its orbit is shrinking, and every year it is a little nearer.",
+  "name_origin": "It circles closest to {pellin_planet_3}, and the rest was easy."
  }
 }

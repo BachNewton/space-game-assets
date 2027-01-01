@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Thin air, 101 degrees, drifting sand over old hulls. One buried settlement with working lights.",
   "study": "The hulls were landed on purpose, as walls. Somebody here expected a siege, and then opened a shop."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_trade_war", "what": "Crews grounded their ships in a ring here and waited for the Houses' fleet. It went somewhere else, and there were ninety people in the desert with a great many spare parts."},
+   {"years_ago": 104, "what": "One of their grandchildren opened the shop. It has stayed in the family."}
+  ],
+  "people": {"living_there": 2300, "who": ["pellin"], "how": "They live in old hulls under the sand and work mostly in the cool hours."},
+  "geology": "It is almost as heavy as a living world but dried out long ago under a hot sun. Its thin air still moves enough sand to bury a ship in one season.",
+  "name_origin": "The shop came first."
  }
 }

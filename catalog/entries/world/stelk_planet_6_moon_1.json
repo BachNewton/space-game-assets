@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice at 206 below. One room, one person, one message a year, and always the same.",
   "study": "The message asks for a signature. It hasn't had one yet."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 133, "what": "The Directorate needed a post in every part of its space, and this completed the list."},
+   {"years_ago": 22, "what": "An official who had refused to sign an order was given the post. Nobody had held it for nine years, and it has no other duties."}
+  ],
+  "people": {"living_there": 1, "who": ["stelk"], "how": "One official lives in one room and is supplied once a year."},
+  "geology": "It is a small body of ice and rock that has circled {stelk_planet_6} since both were formed. No inner heat reaches the surface, and it is as cold as it has ever been.",
+  "name_origin": "When the files for the system were numbered, this was the last one."
  }
 }

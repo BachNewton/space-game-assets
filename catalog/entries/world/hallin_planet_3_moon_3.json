@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Old rock, no air, 67 below. Its make-up matches nothing else in the system.",
   "study": "It spent about two billion years alone between the stars. Layers on its surface kept a record of the trip."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 700000000, "what": "It was caught after two billion years between the stars.", "before_ships": true},
+   {"years_ago": 255, "what": "A geologist compared its rock with that of all the other worlds here and found that it matched none of them."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; rock climbers and geologists share one hut."},
+  "geology": "It was made around some other star and thrown out. Each cloud of dust that it crossed on the way left a layer. It came past slowly enough for {hallin_planet_3} to catch it, and nothing has melted it since.",
+  "name_origin": "It is an animal that has come in from outside and been let stay."
  }
 }

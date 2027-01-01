@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Hard ice at 200 below. A small station with power, air and a light.",
   "study": "The station's log has been open for two centuries. It holds eleven arrivals. Four of them were peoples whom nobody had met before."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 200, "what": "The jetty was built and the lamp was lit. There had been a proposal to build a fort, and it was defeated by three votes."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here all the time; a boat comes twice a year to see to the lamp and the stores."},
+  "geology": "It was made from what was thrown out when {marowen_planet_6} was struck. Ice came together over rock, froze through and has been still for most of its life.",
+  "name_origin": "Pilots put it in their logs when the last of the harbor lights drops behind them."
  }
 }

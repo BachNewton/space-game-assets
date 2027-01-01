@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Rock, no air, 165 degrees. Long grooves, one of them straight and polished.",
   "study": "The long groove isn't a fault. Something came in very flat and very fast, and it is still here."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 1400, "what": "An astronomer drew the long groove and labeled it a canal. Her pupil crossed out the word, and the page is used to teach how to be wrong usefully.", "before_ships": true},
+   {"years_ago": 790, "what": "A landing party walked forty kilometers of the groove and copied every scratch that was older than it."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; students map it from orbit and land for a day."},
+  "geology": "It is bare rock close to its star, and it has never had weather. Every stone that grazed it has left a line, and there was nothing to rub the older lines out.",
+  "name_origin": "Lorune scribes scraped old ink from a hide before they used it again, and that was called a scrape."
  }
 }

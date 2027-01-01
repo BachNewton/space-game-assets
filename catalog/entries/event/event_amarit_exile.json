@@ -1,0 +1,10 @@
+{
+ "id": "event_amarit_exile",
+ "kind": "event",
+ "culture": "amarit",
+ "name": "The occupation",
+ "state": "ready",
+ "short": "The Directorate takes the home world of the Amarit for its water and its farms, and holds it for two generations.",
+ "long": "The Directorate had a dry world, a growing population and a permit. The Amarit had rivers that nobody had ever written down. Those who could leave did, in whatever flew. Those who stayed worked. Both peoples have people alive who remember the end of it.",
+ "values": {"years_ago": 96, "lasted_years": 55, "peoples": ["amarit", "stelk"], "after": ["event_amarit_first_ships", "event_stelk_record"]}
+}

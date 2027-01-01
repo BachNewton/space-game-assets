@@ -4,13 +4,21 @@
  "culture": "marowen",
  "name": "Shoal",
  "state": "ready",
- "short": "A hot rock that turns so slowly that you can outwalk its sunset.",
- "long": "Day and night last months. Surveyors camp on the line between them and move with it, because on either side a suit gives up.",
+ "short": "A hot rock on which the line of sunset creeps out and comes back.",
+ "long": "One side always faces the star, and the planet rocks a little, so the line between light and dark wanders for months and returns. Surveyors camp on that line and move with it, because on either side a suit gives up.",
  "system": "marowen_system",
  "orbit": [1],
  "values": {},
  "scan": {
   "scan": "No air, 200 degrees on average and far more at noon. The dust along the day line carries a strong electric charge.",
   "study": "The charge lifts the dust clear of the ground, and what it covers isn't flat. Every Marowen chart of {marowen_planet_1} shows its pits, and who found each one."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 240, "what": "A survey of the pits was begun. It has been carried on by whoever had a season free, and it is two thirds done."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; survey camps are packed up and moved every few days."},
+  "geology": "Its star holds it with one side to the light, but its path isn't round, so it rocks. Sunlight drives a charge into the dust, and the pits are old lava tubes whose roofs have fallen in.",
+  "name_origin": "Sailors say it of water that is shallower than it looks. It was on the chart before anyone landed."
  }
 }

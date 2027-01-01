@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice over salt water, a fourteenth of normal gravity. Cracks that open and close with the month.",
   "study": "The level moves by 40 m. When it is down there is a floor to stand on. It isn't down for long."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 200, "what": "Divers timed the fall of the water to sell its bottom as a hiding place. Two customers missed the tide, and the offer was withdrawn."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; whoever goes down in a crack has somebody above with a clock."},
+  "geology": "A third of it is water, under a shell of ice. {pellin_planet_3} pulls the shell and the sea by different amounts as the moon swings nearer and farther, so the water climbs in the cracks and drops again.",
+  "name_origin": "The tide in its cracks was first seen going out."
  }
 }

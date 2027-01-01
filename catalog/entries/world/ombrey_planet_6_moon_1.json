@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice at 211 below. Deep canyons, and in one of them a dark red color that isn't mineral.",
   "study": "Its molecules belong in living cells. Nothing here is alive yet. Give it time, and don't let anybody buy it."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 160, "what": "It was written into a contract to make up a difference of less than one part in a hundred."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, though the owner sends an assessor now and then."},
+  "geology": "It is ice over a little rock. Strain split it into deep canyons as it froze, and the fainter sun shines into some that the brighter one never reaches.",
+  "name_origin": "Somebody in the office of the House that owns it wrote it on the folder."
  }
 }

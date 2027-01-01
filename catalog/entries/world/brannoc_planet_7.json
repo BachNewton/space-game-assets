@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice and rock at 228 below. Long rows of small lamps, all of them lit.",
   "study": "There are more lamps than there were on the last chart."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 520, "what": "The ship Elder Son was lost with everyone aboard. Her hearth had no grave to stand at, so it set a lamp on the ice along her last course."},
+   {"event": "event_human_clan_war", "what": "The war with the humans added more lamps in three years than the century before it."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and the hearths take turns to come and fill the lamps."},
+  "geology": "It gathered from ice and dust at the cold rim of the system, and a giant once pulled its path askew. It takes eighty years to go round, and comes nearer and goes farther in that time than any other world of the clans.",
+  "name_origin": "Going out first through a door is the clans' idea of honor, and this is the last one on the way."
  }
 }

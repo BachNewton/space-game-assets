@@ -8,9 +8,17 @@
  "long": "Hot glass blows out of the ground and comes down as soft as hair. Don't touch it with bare hands. Then again, don't touch anything here with bare hands.",
  "system": "amarit_system",
  "orbit": [5, 1],
- "values": {},
+ "values": {"surface": {"rock": 0.62, "glass": 0.25, "lava": 0.13}},
  "scan": {
-  "scan": "Lava fountains, frozen ground, no air. Long glass fibers over everything downwind.",
+  "scan": "Lava fountains, frozen ground, no air. Long glass fibers over everything around the vents.",
   "study": "The fibers were gathered, and there are the remains of looms. Cloth made of this doesn't burn, and the Kindled had reason to want that."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 84, "what": "Exiles built looms here, to make blankets that fire doesn't burn through."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, though weavers come for a month when the school needs thread."},
+  "geology": "Tides knead it until it melts. Gas in the lava throws it high, and without air to slow them the drops are drawn out into threads before they cool.",
+  "name_origin": "Glassmakers anneal a thing when they cool it slowly, so that it doesn't crack."
  }
 }

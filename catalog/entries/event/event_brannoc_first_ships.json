@@ -1,0 +1,10 @@
+{
+ "id": "event_brannoc_first_ships",
+ "kind": "event",
+ "culture": "brannoc",
+ "name": "The clans' first ships",
+ "state": "ready",
+ "short": "The clans leave their heavy world, in hulls cut from the iron of a desert.",
+ "long": "Nobody had built for {brannoc_planet_3}'s pull before, and the first hulls were mostly engine and armor. The clans kept the armor. Within a generation each of the twelve hearths had a ship, and each ship had sworn itself to the others.",
+ "values": {"years_ago": 640, "peoples": ["brannoc"], "first_flight_of": "brannoc"}
+}

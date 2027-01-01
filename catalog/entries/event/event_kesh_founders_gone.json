@@ -1,0 +1,10 @@
+{
+ "id": "event_kesh_founders_gone",
+ "kind": "event",
+ "culture": "kesh",
+ "name": "The last day of the founders",
+ "state": "ready",
+ "short": "The founders of the Mandate are seen for the last time. Their orders go on opening.",
+ "long": "There was no farewell and no notice. An Idrin went to an appointment and found the office empty and the next order on the desk, dated for the following week. It was opened on time. So was every one after it.",
+ "values": {"years_ago": 200, "peoples": ["kesh"], "after": ["event_kesh_landing"]}
+}

@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Rock, no air, a ninth of normal gravity. One room with two desks.",
   "study": "The pages that were written here are kept. In all of them the handwriting gets slower toward the end."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 560, "what": "Two enemies set down each other's case here for the first time. They had been sent to the moon because neither would enter a city that had received the other."},
+   {"event": "event_border_truce", "what": "The clans and the Assembly agreed here to stop shooting. Brannoc seldom write, so their envoy spoke the enemy's case aloud and a Selvane took it down."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here between talks, and two stewards come out with every party."},
+  "geology": "It is an ordinary moon of grey rock, with a small core and a thick crust. It turned its face to {lorune_planet_3} early on and has been quiet since.",
+  "name_origin": "The long straight crease that can be seen from the ground looks like a writing tool."
  }
 }

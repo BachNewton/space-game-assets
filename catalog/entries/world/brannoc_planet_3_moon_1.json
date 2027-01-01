@@ -8,9 +8,18 @@
  "long": "{brannoc_planet_3} kneads it until it burns. The clans learned to count by it before they learned to write.",
  "system": "brannoc_system",
  "orbit": [3, 1],
- "values": {},
+ "values": {"surface": {"rock": 0.6, "sulfur": 0.22, "lava": 0.1, "glass": 0.08}},
  "scan": {
   "scan": "Vents in a ring, sulfur, lava, no air. They flare one after another.",
   "study": "The order of the flares follows the pull of the planet. The calendar has been right for three thousand years. Lately it has been slightly off."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 3000, "what": "Somebody began to cut a mark in stone for each round of the twelve flares. The marks are the oldest thing that the clans have made and can still read.", "before_ships": true},
+   {"event": "event_brannoc_first_ships", "what": "The first ship to leave home landed here and not on the nearer plains of its sister moon."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, though timekeepers visit after every winter to check the vents."},
+  "geology": "{brannoc_planet_3} is so heavy that its pull flexes this small moon right through and keeps it molten. The vents stand along one old ring of cracks, and the strain runs around the ring, so they go off in order.",
+  "name_origin": "The clans number the twelve flares of a round, and named the moon after number one."
  }
 }

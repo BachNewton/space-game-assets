@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Grey rock, no air. A large ruin with most of its stone taken away, and one room still heated.",
   "study": "The stone was sold, not stolen. Receipts for each piece are still carved where it stood."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 190, "what": "A great House built its palace here, out of reach of its creditors, as people said later. At the time it was said to be for the view."},
+   {"years_ago": 45, "what": "The House failed. It could have let its guarantors pay, as the contract allowed, and sold its own walls instead. Other Houses have called that noble, and have not done it."}
+  ],
+  "people": {"living_there": 7, "who": ["ombrey"], "how": "One family lives in the last heated room of a palace that it has sold."},
+  "geology": "It is dry rock with almost no metal core, so it was probably made from the outer layers of {ombrey_planet_3}. It has been cold and still since its early lava set.",
+  "name_origin": "It balances the other moon in the tide tables, where it was first used."
  }
 }

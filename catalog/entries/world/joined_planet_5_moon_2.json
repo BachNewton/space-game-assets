@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice at 174 below. Old drill holes, natural caves. Nothing of value.",
   "study": "The listing is wrong in one small respect. Whoever finds out should say so very quietly, or better still not at all."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 53, "what": "When the last district of the city was surrounded, some had already gone. They took drills, seed and a book of rules for debates."},
+   {"years_ago": 44, "what": "The Joined surveyed this moon for ice, found the old drill holes and noted that it had been used before."}
+  ],
+  "people": {"living_there": 61, "who": ["human", "marowen", "pellin", "amarit", "ombrey"], "how": "Sixty-one people live in caves under the ice and keep their voices down."},
+  "geology": "Nearly a quarter of it is ice. Warmth from {joined_planet_5} once melted it in places, and dry caves were left when the water froze again.",
+  "name_origin": "It was a miner's word for a claim whose owner would not sell."
  }
 }

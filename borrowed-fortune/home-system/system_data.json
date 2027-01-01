@@ -36,7 +36,7 @@
    },
    "tidally_locked": true,
    "day_hours": 1111.3013876011767,
-   "axial_tilt_deg": 1,
+   "axial_tilt_deg": 0,
    "rings": null,
    "moons": [],
    "model": "bodies/skint.glb"
@@ -113,7 +113,7 @@
      "orbit": {
       "semi_major_axis_km": 165000.0,
       "eccentricity": 0.01,
-      "inclination_deg": 1.9,
+      "inclination_deg": 178.1,
       "ascending_node_deg": 346.0,
       "periapsis_deg": 198.0,
       "mean_anomaly_deg": 232.2,

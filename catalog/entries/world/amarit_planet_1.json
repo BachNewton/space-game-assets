@@ -8,9 +8,17 @@
  "long": "Too hot, too dark and too soft to build on. In the occupation, people looked at it and thought that it could be worse.",
  "system": "amarit_system",
  "orbit": [1],
- "values": {},
+ "values": {"surface": {"dust": 0.75, "rock": 0.25}},
  "scan": {
   "scan": "Carbon dust over rock, 177 degrees, no air. Scanner beams don't come back from some of the hollows.",
   "study": "The dust is so loose that a boot finds no bottom. Use a line, and somebody at the other end who won't let go."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 215, "what": "A town's ship landed to look for metal and lost its landing leg in the dust."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and nobody has tried."},
+  "geology": "It is hot and has no air. Carbon that once lay deep was thrown up in a great impact and fell back as soot, and without wind it has never been packed down.",
+  "name_origin": "Early charts list it after its dust."
  }
 }

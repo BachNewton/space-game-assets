@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Cold rock, no air. Thousands of ropes, some of them centuries old, made fast to rings in the stone.",
   "study": "Each rope has a name on it. About nine in ten have been untied. The rest have not."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 450, "what": "A family tied a rope to a rock for a boat that was late, as they would have done on a quay. She came in, and they went back to untie it."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; families come by mail boat and stay for an afternoon."},
+  "geology": "It is an old, cold moon of solid rock with hardly any metal. It has no fire in it and no air over it, and a rope left here lasts for centuries.",
+  "name_origin": "A moorstone is a stone to tie a boat to."
  }
 }

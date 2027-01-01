@@ -1,0 +1,10 @@
+{
+ "id": "event_lorune_first_ships",
+ "kind": "event",
+ "culture": "lorune",
+ "name": "The first Lorune ships",
+ "state": "ready",
+ "short": "The Lorune take to space to find out what other peoples have written down.",
+ "long": "The first ships carried copyists. Within ten years they had met two other peoples and asked each of them for a copy of its oldest page. One said yes. The other wanted to know what the copy would be used for, and the College still teaches that as the better answer.",
+ "values": {"years_ago": 820, "peoples": ["lorune"], "first_flight_of": "lorune"}
+}

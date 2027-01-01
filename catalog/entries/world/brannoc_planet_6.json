@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice giant, deep blue, nothing moving but the patrols.",
   "study": "Two fleets have met here four times. The wreckage has sunk below every depth that a scanner reaches, and neither side has asked for it back."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_border_war", "what": "The first of four battles was fought above its clouds. Both fleets had come to keep the other from building here first."},
+   {"event": "event_border_truce", "what": "It was made the line behind which both sides agreed to stay. The clans patrol as far as its clouds, and no farther."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; patrols circle it for thirty days at a time."},
+  "geology": "Something struck it hard while it was forming and left it lying almost on its side. It is mostly water, ammonia and methane, and so little heat comes up from inside that the clouds hardly stir.",
+  "name_origin": "Seen from the side, with its pale cap of cloud, it has the shape of a hammer's head."
  }
 }

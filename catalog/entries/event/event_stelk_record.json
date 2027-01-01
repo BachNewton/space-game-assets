@@ -1,0 +1,10 @@
+{
+ "id": "event_stelk_record",
+ "kind": "event",
+ "culture": "stelk",
+ "name": "The first page of the record",
+ "state": "ready",
+ "short": "The river wars end, because for the first time both sides sign the same measurement.",
+ "long": "A third of the Stelk had died. Two exhausted states let their engineers measure one river together and sign the figure. Others joined, and the office that kept the figures became the Directorate. It was a small office, and everybody was glad of it.",
+ "values": {"years_ago": 210, "peoples": ["stelk"], "after": ["event_stelk_first_ships"]}
+}

@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice giant with bright rings and five warm-sided storms. Strong tides on everything near it.",
   "study": "Without its pull the home moon would freeze within a few thousand years. The Pellin have run the sum. They always do."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_pellin_landing", "what": "The first families saw it fill the sky as they came down, and some took it for the world that they were landing on."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives in the clouds, and skimming so near to home is frowned on."},
+  "geology": "It is a giant of water, ammonia and methane that has come much nearer to its sun than where such worlds are made. On the way it caught or broke several moons. The ring is one of them.",
+  "name_origin": "Everybody on the moon lives by its leave. It was called that before there was a town."
  }
 }

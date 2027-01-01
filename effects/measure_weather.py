@@ -1,6 +1,6 @@
 """Writes the worlds into weather.json: which weather each body of each home system has, worked out from its kind, temperature, gravity and air.
 
-    python effects/measure_weather.py          run it again after changing a system (tools/star_system.py)
+    python effects/measure_weather.py          run it again after changing a system (tools/star_system.py) and then tools/catalog.py
 """
 import glob
 import json
@@ -9,6 +9,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+CALM = {"Stillhammer"}                                                 # worlds whose story says that they have no storms
 
 
 def weather(kind, celsius, gravity, air, clouds):
@@ -32,6 +33,8 @@ def weather(kind, celsius, gravity, air, clouds):
 def main():
     path = os.path.join(HERE, "weather.json")
     worlds = {}
+    told = json.load(open(os.path.join(ROOT, "catalog", "catalog.json"), encoding="utf8"))["entries"].values()
+    has_air = {e["name"]: e["values"]["air"] != "none" for e in told if e["kind"] == "world"}
     for f in sorted(glob.glob(os.path.join(ROOT, "*", "home-system", "system_data.json"))):
         data, folder = json.load(open(f, encoding="utf8")), os.path.dirname(f)
         source = next(json.load(open(x, encoding="utf8")) for x in glob.glob(os.path.join(folder, "*.json")) if not x.endswith("system_data.json"))
@@ -44,9 +47,10 @@ def main():
 
         def add(b):
             look = looks[b["name"]].get("look", {})
-            # air: what the model shows, and what the temperature was worked out with
-            air = bool(look.get("air") or looks[b["name"]].get("greenhouse_k")) or b["kind"] in ("living",)
+            air = has_air[b["name"]] and b["kind"] not in ("gas", "icegiant")
             w = weather(b["kind"], b["mean_temperature_c"], b["gravity_g"], air, look.get("clouds", .4 if b["kind"] == "living" else 0))
+            if b["name"] in CALM:
+                w["other"] = [x for x in w["other"] if x != "lightning"]
             if w:
                 worlds[os.path.splitext(os.path.basename(b["model"]))[0]] = dict(system=data["system"], name=b["name"], kind=b["kind"], air=air, celsius=round(b["mean_temperature_c"]), gravity_g=round(b["gravity_g"], 2), **w)
             for m in b.get("moons") or []:

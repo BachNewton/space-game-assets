@@ -8,9 +8,17 @@
  "long": "It turns once in each trip round its star, so the shade never moves. Gas freezes in it, piles up, and lets go.",
  "system": "selvane_system",
  "orbit": [3],
- "values": {},
+ "values": {"surface": {"sand": 0.5, "rock": 0.2, "frost": 0.18, "dust": 0.12}},
  "scan": {
   "scan": "Cold dunes, thin air, carbon dioxide ice in every shadow. Ground movement on the shaded slopes.",
   "study": "The moving slabs float on their own vapor and make almost no sound. Watch the crest and not the ground."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 270, "what": "The Assembly announced a colony here, spent a large sum on it and never sent anyone. The clans moved two forts to face it."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody is registered as living here, and questions about weather stations are answered politely."},
+  "geology": "Its thin air is mostly carbon dioxide, which freezes out on slopes that the red star never reaches. When enough has piled up it breaks loose and slides. There was never enough warmth here for rain.",
+  "name_origin": "The name is younger than the map. An earlier one was withdrawn after the colony."
  }
 }

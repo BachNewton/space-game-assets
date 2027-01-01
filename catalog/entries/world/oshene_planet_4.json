@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Solid to the core, no tremor on record. Instruments in sealed huts all over the plains.",
   "study": "It is the stillest place that anyone has found. Landing anywhere but on the marked pads ruins an average of three careers."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 400, "what": "An instrument was brought here because the ground at home was never still enough for it."},
+   {"years_ago": 170, "what": "Landing was limited to eleven pads after a freighter had ended six experiments by setting down beside them."}
+  ],
+  "people": {"living_there": 240, "who": ["oshene"], "how": "Observers live alone or in pairs in huts that hang on springs, and walk on paths of felt."},
+  "geology": "It is small, and it cooled through to the center early in its life. With no molten rock, no large moon and no air there is nothing left that could shake it.",
+  "name_origin": "Builders hang a weight on a string to see what is upright."
  }
 }

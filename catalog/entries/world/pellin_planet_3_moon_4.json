@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Loose rock, no air. Nothing to see.",
   "study": "One of the boulders is warmer than the rest, by half a degree. You could mention it to somebody. People here would rather you didn't."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 58, "what": "The Directorate searched it for the first time, wrote that there was nothing here, and has come back eight times to make sure."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody is registered as living here."},
+  "geology": "It is loose rock that never grew large enough to pack down. It lies so far out that {pellin_planet_3} has hardly warmed it at all.",
+  "name_origin": "A neap tide is the weakest one, and this moon raises the weakest."
  }
 }

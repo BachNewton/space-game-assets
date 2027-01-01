@@ -12,5 +12,14 @@
  "scan": {
   "scan": "A deep ocean at two degrees, snowbound islands, air you can breathe if you bring a coat.",
   "study": "The storms circle the planet without meeting land. Boats that survive them often report help, and the reports agree too well to be stories."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 330, "what": "The first settlement was lost in its second winter, with two hundred people. The report was read in every harbor, and the next settlers left with deeper keels."},
+   {"years_ago": 210, "what": "Fishing crews reported being sheltered by something in the surf. It took forty years of reports before the harbor office stopped filing them under weather."}
+  ],
+  "people": {"living_there": 1900000, "who": ["marowen"], "how": "They live on the snowy islands and on large boats, and plan everything around the storms."},
+  "geology": "An eighth of its mass is water, so there is no dry land but the peaks of volcanoes. Sea life makes its oxygen. With no continents in the way, a storm can go round the whole world and meet itself.",
+  "name_origin": "The harbor office lists worlds in the order in which they got a harbor."
  }
 }

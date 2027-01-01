@@ -8,9 +8,17 @@
  "long": "Dark sand, no wind, and pools of red that harden like wax. Prints made here last for ever.",
  "system": "stelk_system",
  "orbit": [5, 3],
- "values": {},
+ "values": {"atmosphere": {"pressure_bar": 0.2, "gases": {"nitrogen": 0.94, "methane": 0.05, "argon": 0.01}}},
  "scan": {
   "scan": "Sand and frozen hydrocarbons at 154 below. Warm tar that rises in slow pulses.",
   "study": "The tar has been taking prints for longer than there has been anyone to make them. The oldest pools have never been searched."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 160, "what": "A surveyor pressed his stamp into the tar to mark a claim. The stamp can still be read."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; officials bring documents that have to be sealed for good."},
+  "geology": "It is cold enough for its thin air to be nearly all nitrogen. Carbon compounds fall out of that air and gather below ground, where a little tidal heat turns them to tar and pushes them up.",
+  "name_origin": "The red pools look like the wax on a document."
  }
 }

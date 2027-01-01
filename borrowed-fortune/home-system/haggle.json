@@ -8,14 +8,14 @@
   "capital": {"name": "Tidefall", "lat": 12, "lon": -35},
   "settlement": {"where": "coast", "comfort_c": 22, "light_color": [1.0, 0.62, 0.28]},
   "bodies": [
-    {"name": "Skint", "kind": "rock", "mass_earth": 0.06, "au": 0.24, "ecc": 0.05, "day_hours": 700, "tilt_deg": 1},
+    {"name": "Skint", "kind": "rock", "mass_earth": 0.06, "au": 0.24, "ecc": 0.05, "day_hours": 700, "tilt_deg": 0},
     {"name": "Pawnshop", "kind": "desert", "mass_earth": 0.48, "au": 0.46, "greenhouse_k": 40, "day_hours": 44, "tilt_deg": 12,
      "look": {"clouds": 0.12, "cloud_color": [0.78, 0.55, 0.34], "air": [0.9, 0.55, 0.28]}},
     {"name": "The Landlord", "kind": "icegiant", "mass_earth": 22, "au": 0.84, "ecc": 0.01, "day_hours": 15, "tilt_deg": 7,
      "rings": {"inner": 1.5, "outer": 1.9, "opacity": 0.35, "color": [0.55, 0.62, 0.66]},
      "look": {"band_count": 9, "storms": 3},
      "moons": [
-       {"name": "Interest", "kind": "lava", "mass_earth": 0.0045, "orbit_km": 165000, "tidal_heat_k": 180},
+       {"name": "Interest", "kind": "lava", "mass_earth": 0.0045, "orbit_km": 165000, "inclination_deg": 178.1, "tidal_heat_k": 180},
        {"name": "Slackwater", "kind": "living", "mass_earth": 0.18, "orbit_km": 430000, "greenhouse_k": 48, "tidal_heat_k": 6, "tidally_locked": true, "tilt_deg": 3,
         "look": {"water": 0.50, "clouds": 0.36, "continent_scale": 2.3, "desert_color": [0.17, 0.21, 0.055],
           "palette": [[0.010, 0.060, 0.085], [0.030, 0.230, 0.200], [0.075, 0.200, 0.045], [0.110, 0.190, 0.050], [0.200, 0.180, 0.085], [0.70, 0.74, 0.70]]}},

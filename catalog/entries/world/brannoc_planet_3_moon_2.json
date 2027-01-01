@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air, one shelter, one telescope. One Brannoc, standing.",
   "study": "The post has been held for six centuries without a gap. Who would relieve them if the fires went out was settled before the post was built."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 600, "what": "After a hold burned because its neighbors saw the smoke too late, the twelve hearths agreed to keep one pair of eyes where all twelve fires could be seen."}
+  ],
+  "people": {"living_there": 1, "who": ["brannoc"], "how": "One sworn adult stands the post and is relieved after forty days."},
+  "geology": "It is plain rock with little iron in it, and it cooled through long ago. The planet's pull has locked its turning, which is why the same side looks down.",
+  "name_origin": "The name belongs to the post, and the moon had none that anyone used."
  }
 }

@@ -8,9 +8,18 @@
  "long": "Ore from {brannoc_planet_2} has gone into clan hulls since the first ship. Where it comes from, the clans learned late, and it troubles some of them.",
  "system": "brannoc_system",
  "orbit": [2],
- "values": {"materials": {"material_iron": 0.9}},
+ "values": {"materials": {"material_iron": 0.9}, "surface": {"sand": 0.35, "dust": 0.35, "rock": 0.25, "metal": 0.05}},
  "scan": {
   "scan": "Red dust, thin air, 92 degrees. Ridges of iron purer than any ore should be.",
   "study": "The ridges were laid down a hair at a time by something alive. It is slower than the cutting."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_brannoc_first_ships", "what": "The first hulls were cut from the iron ridges, by people who took them for ore."},
+   {"years_ago": 150, "what": "An assayer showed that the ridges had been laid down by something alive. The cutting slowed for eleven years and then went on, because the forts on the border were not finished."}
+  ],
+  "people": {"living_there": 3400, "who": ["brannoc"], "how": "Cutters and their families live in two holds dug under the rock, and work by night."},
+  "geology": "It is a dry, iron-rich world that lost its water early. Rust stains all of it red. The pure ridges are not geology at all: living things draw the metal out of the sand.",
+  "name_origin": "Each hearth had a share of the ore, and the place where the shares were counted gave the world its name."
  }
 }

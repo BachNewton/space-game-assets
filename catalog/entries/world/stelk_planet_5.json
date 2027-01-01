@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Hydrogen, helium, deuterium, bright rings. Tankers in a line with equal gaps.",
   "study": "The fuel goes to the front against the Mandate. If the line stopped, so would the gates, and everything behind them would learn what they were for."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 118, "what": "An official had every large piece of the rings counted. It took six years."},
+   {"event": "event_gate_war", "what": "The tankers began to run to the gates at the border. The line has not been interrupted since, and the schedule is known to everyone, including the Mandate."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives in the clouds; tanker crews sleep aboard, and change at the moons."},
+  "geology": "It is an ordinary giant of hydrogen and helium, heavier and denser than it looks beside its bright rings. Those are clean ice, and young, since old ice would have been darkened by dust.",
+  "name_origin": "The office that keeps the accounts had charge of it first."
  }
 }

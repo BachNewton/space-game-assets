@@ -16,6 +16,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Scorch, dent and hole decals, shared by everyone (`effects/marks.json`) | Ready as shaders; untested in a game engine |
 | Shields, beams and torpedoes on shuttlecraft and stations, as `universe-guide.md` section 3 divides them | Beams on 3 shuttlecraft and 4 stations; no shields, no torpedoes |
 | Crew, civilians, spacesuits, equipment | Being raised |
+| Idrin person, the Mandate's administrator: model | Missing |
 | First-person arms and hands for every species, bare, in uniform and in a spacesuit | Missing |
 | Movements for playing: hand to hand attacks, block, dodge and stagger, aim and shoot from cover, climb a ladder, press, pull, pick up, carry, use a tool, scan, mine | Missing or being made; `tools/clips.py` has the list |
 | Player characters: a choice of faces, bodies, hair and clothes, so that two players on one ship look different | Partly: the people's kits |

@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice at 174 below over a maze of chambers. Every chamber is shielded.",
   "study": "Some of the deposits are older than the Houses. The fees for them have never been late."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 340, "what": "The oldest vaults at home had been flooded twice. The Houses moved what nobody was ever to reach out here."}
+  ],
+  "people": {"living_there": 150, "who": ["ombrey"], "how": "Guards from several Houses live in the ice and watch each other as closely as the doors."},
+  "geology": "It is a fifth ice over a core of rock. It is too far from {ombrey_planet_5} to be warmed, so chambers that are cut in it keep their shape.",
+  "name_origin": "It is called what it is used for. Its number is still on the older deeds."
  }
 }

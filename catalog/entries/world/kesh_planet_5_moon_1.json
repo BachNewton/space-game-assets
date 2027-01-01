@@ -8,9 +8,17 @@
  "long": "770 degrees, and the Mandate has a factory on it, because the order said so.",
  "system": "kesh_system",
  "orbit": [5, 1],
- "values": {},
+ "values": {"surface": {"rock": 0.5, "lava": 0.35, "glass": 0.15}},
  "scan": {
   "scan": "Lava and bare rock, no air. One circle of cool ground, ringed by towers.",
   "study": "The shells in which Kesh are grown come from here. The towers were built by the first twelves. None of those lived to see them finished."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 279, "what": "The first towers were set up by twelves who had been grown for it. The plan gave a date for the last tower."}
+  ],
+  "people": {"living_there": 24, "who": ["kesh"], "how": "Kesh tend the kilns in shifts and sleep inside the ring of towers, where the ground can be stood on."},
+  "geology": "The pull of {kesh_planet_5} bends it so hard that the whole crust is near melting. No other moon in known space is worked at such a heat.",
+  "name_origin": "Every year a number of shells is asked of it, and nobody there speaks of it in any other way."
  }
 }

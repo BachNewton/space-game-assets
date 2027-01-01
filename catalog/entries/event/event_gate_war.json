@@ -1,0 +1,10 @@
+{
+ "id": "event_gate_war",
+ "kind": "event",
+ "culture": "none",
+ "name": "The war at the gates",
+ "state": "ready",
+ "short": "The Mandate's first assault reaches the Directorate's outer gates, on the day that it had announced.",
+ "long": "The Directorate received a date and took it for a mistake in the post. Since then eleven assaults have broken on the same walls. The Mandate's losses were allowed for. The Directorate's were entered.",
+ "values": {"years_ago": 64, "lasted_years": 64, "peoples": ["kesh", "stelk"], "after": ["event_kesh_founders_gone", "event_stelk_record"]}
+}

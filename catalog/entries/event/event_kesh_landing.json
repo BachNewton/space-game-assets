@@ -1,0 +1,10 @@
+{
+ "id": "event_kesh_landing",
+ "kind": "event",
+ "culture": "kesh",
+ "name": "The founders' landing",
+ "state": "ready",
+ "short": "The founders of the Mandate arrive in ships that are larger than any it has had since.",
+ "long": "They brought the plan with them, finished. Where they came from isn't in the files. They had brought no soldiers, and the first Kesh were raised seventeen years later.",
+ "values": {"years_ago": 302, "peoples": ["kesh"], "first_flight_of": "kesh"}
+}

@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Hydrogen and helium, good deuterium, broad ice rings with a great deal of traffic hidden in them.",
   "study": "Eleven transponders in the rings belong to ships that were reported lost. Three of them are moving."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 400, "what": "The first tankers began to skim its clouds, always in pairs."},
+   {"years_ago": 180, "what": "Raiders began to hide in the rings, and so did the patrols that looked for them."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives in the clouds or, as far as the harbor offices know, in the rings."},
+  "geology": "It was the first and largest world to form here. Its pull throws most stray comets back out or takes them in. The rings are ice, from a moon that one of those comets broke.",
+  "name_origin": "A breakwater is a wall that is built in front of a harbor, and that was its use."
  }
 }

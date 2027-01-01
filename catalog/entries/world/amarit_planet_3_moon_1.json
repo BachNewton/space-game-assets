@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air, a tenth of normal gravity. One large block that doesn't belong here, standing upright.",
   "study": "The block matches the ring. Somebody brushes the dust off it from time to time."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_amarit_first_ships", "what": "The first ship from home came here and not to anywhere better, to look at the standing stone that could be seen through every telescope."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and the Kindled see no reason to."},
+  "geology": "It is a cold moon of rock that formed far enough out to escape what happened to its sister. The one foreign block on it was thrown here when the other moon broke.",
+  "name_origin": "It means the thing that you keep when the rest is gone."
  }
 }

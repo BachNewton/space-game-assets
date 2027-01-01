@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Rock, no air, one enormous hall with sixty thousand people inside.",
   "study": "The average wait is thirty-one years. Few give up, because leaving means that the ruling stands."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 125, "what": "The hall was built so that anyone could appeal. It had six hundred seats and four judges."},
+   {"event": "event_amarit_exile", "what": "People who had lost their land on {amarit_planet_3} came here to appeal. Some of the cases are still open, in the hands of grandchildren."}
+  ],
+  "people": {"living_there": 60000, "who": ["stelk", "pellin", "amarit"], "how": "They live in the hall, in order of their numbers, with schools, kitchens and a watch of their own."},
+  "geology": "It is solid rock with no ice and hardly any iron, so it was probably made from the outer layers of {stelk_planet_3}. It has been cold for most of its life.",
+  "name_origin": "Every court has a list of cases that are waiting to be heard, and this one fills the moon."
  }
 }

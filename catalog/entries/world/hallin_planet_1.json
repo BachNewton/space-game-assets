@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air, 129 degrees, and bearable in the shade. Small piles of stones in a row.",
   "study": "People built the piles. They are one day's walk apart."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 77, "what": "A ship was wrecked here with a crew of nine. The Watch found their piles of stones a year later."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; those who train for the Watch walk one day of the trail."},
+  "geology": "It is small and airless and has been turned by its star to show it one side. Because its path isn't quite round it rocks, and along the edge a strip of ground is baked and cooled by turns.",
+  "name_origin": "Hallin mark a path across ice with piles of stones, and call them that. The planet had another name before the wreck."
  }
 }

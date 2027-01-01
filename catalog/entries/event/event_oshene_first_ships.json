@@ -1,0 +1,10 @@
+{
+ "id": "event_oshene_first_ships",
+ "kind": "event",
+ "culture": "oshene",
+ "name": "The first Oshene ships",
+ "state": "ready",
+ "short": "The Oshene begin to fly, in two ships that are not told of each other.",
+ "long": "Two ships were built by two yards to the same numbers. They flew the same course a month apart. The results agreed, and only then did the Order record that Oshene could leave their world.",
+ "values": {"years_ago": 480, "peoples": ["oshene"], "first_flight_of": "oshene"}
+}

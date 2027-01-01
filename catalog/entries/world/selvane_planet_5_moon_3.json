@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Dark rock, hardly any light, no air. No structures. The ground is unusually clean.",
   "study": "Dust settles everywhere at the same rate. In one place it is missing, so somebody comes here to sweep."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 440, "what": "The first burial took place here. The family was told that there had been no ship."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here."},
+  "geology": "It is a small, dark moon of rock with some ice deep inside, too far out for any tide to trouble it. Fine dust has settled over it evenly since it formed.",
+  "name_origin": "A clerk was asked for the moon's name and replied that he had been told to deny that there was one. It was entered in the list as he said it."
  }
 }

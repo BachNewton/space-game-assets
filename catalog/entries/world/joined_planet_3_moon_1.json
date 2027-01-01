@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air. Nothing unusual. Nothing at all, in fact, in one place where there should be rubble.",
   "study": "The gap is too clean to be natural. Somebody took great care that the Joined shouldn't notice it. It may be kinder to leave it out of your report."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 140, "what": "The city sent its dead here, when it still had a graveyard. The Joined have no use for one, and they have not been back.", "before_ships": true}
+  ],
+  "people": {"living_there": 6, "who": ["tender", "likewise"], "how": "A few who can't be joined work here, and would rather that it were not known."},
+  "geology": "It is a light little moon of rock with some ice inside. It formed out of what {joined_planet_3} left over, and has always shown it the same side.",
+  "name_origin": "It was the one vote that was withheld on the day the settlers named their sky."
  }
 }

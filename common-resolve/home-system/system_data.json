@@ -36,7 +36,7 @@
    },
    "tidally_locked": true,
    "day_hours": 1764.3986349075362,
-   "axial_tilt_deg": 2,
+   "axial_tilt_deg": 0,
    "rings": null,
    "moons": [],
    "model": "bodies/cinder.glb"

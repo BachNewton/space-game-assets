@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Solid rock, no air, a fifth of normal gravity. One anchor in the ground that could hold a fleet.",
   "study": "The anchor is still under load. Whatever it holds goes a very long way up."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 41, "what": "The cable was let down and the first car ran. It was meant to make fuel so cheap that nobody would need to rob a tanker."},
+   {"years_ago": 28, "what": "A car fell, and thirty people died. The inquiry found four small faults, each of which somebody had noticed. The skyway was closed, and the findings were sent to everyone."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here any more, and the huts of the builders stand open."},
+  "geology": "It is hard, dense rock that has shown {marowen_planet_5} the same side since early in its life. It is one of the few moons solid enough to hang a weight from.",
+  "name_origin": "A ropewalk is the long shed where ropes are made. Before the cable it was listed by its number."
  }
 }

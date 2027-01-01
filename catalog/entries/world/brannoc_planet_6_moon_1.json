@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice at 212 below. One fort with heavy beams. One more heat source, very faint, 300 m outside the wall.",
   "study": "The faint source has been there for years. It is odd that no report mentions it."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 310, "what": "The fort was built in two years by four hearths, after Selvane ships had passed this moon unseen."},
+   {"event": "event_border_truce", "what": "The truce allowed the fort to stand and forbade a second. Since then its garrison has been a third of what it was."}
+  ],
+  "people": {"living_there": 180, "who": ["brannoc"], "how": "Fifteen hearths hold the fort for a year and then go home together."},
+  "geology": "It is ice around a small core of rock, left over from the making of {brannoc_planet_6}. Nothing has warmed it since, and the fort stands on ice that is as hard as stone.",
+  "name_origin": "It is the farthest post from which home can be watched."
  }
 }

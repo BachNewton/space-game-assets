@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Grey plains, no air, a seventh of normal gravity. Thousands of footprints, most of them in lines.",
   "study": "The lines are deliberate. The Marowen laid something out here, and it is larger every year."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_marowen_first_ships", "what": "Two boats of three came down on the grey plains. Their crews laid out a few stones to show the third where to land."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; crews stop on the way out and on the way back."},
+  "geology": "It is dry rock with a very small core, and was probably thrown out of {marowen_planet_3} by an impact. Lava ran into the lowest ground and left the plains smooth.",
+  "name_origin": "Boats were steered by it long before anybody thought of going there."
  }
 }

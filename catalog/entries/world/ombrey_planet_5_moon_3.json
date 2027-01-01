@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air, 159 below. Crates in neat rows on open ground, from two different makers.",
   "study": "Half of the crates have Directorate seals. The Houses' own law forbids that trade. The Houses' own ledgers show it."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 140, "what": "A House and an office of the Directorate each needed what the other had, and neither could be seen to ask. Crates were left on open ground to find out what would happen."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and traders wait in their ships until the other side has gone."},
+  "geology": "It is dense, dry rock, unlike its icy neighbor, and was probably caught from nearer the star. Nothing has shaken it since.",
+  "name_origin": "Ships used to take on stones here when they had sold their cargo and were flying too light."
  }
 }

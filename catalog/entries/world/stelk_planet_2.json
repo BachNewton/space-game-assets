@@ -8,9 +8,19 @@
  "long": "They have dug here for three centuries. Half of the surface is what was left over.",
  "system": "stelk_system",
  "orbit": [2],
- "values": {"materials": {"material_iron": 0.1, "material_copper": 0.05, "material_titanium": 0.1}},
+ "values": {"materials": {"material_iron": 0.1, "material_copper": 0.05, "material_titanium": 0.1}, "surface": {"rock": 0.35, "glass": 0.35, "dust": 0.3}},
  "scan": {
   "scan": "Slag, pits, 123 degrees, no air. Tens of thousands at work under domes.",
   "study": "Production figures have been rising for ten years, and so have the shifts. The accident figures were discontinued."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 305, "what": "The first pits were dug by prisoners of the river wars, and the ore went home as guns."},
+   {"event": "event_stelk_record", "what": "The Directorate took over the pits and wrote down everyone who worked there. Many had not been on any list before, and their families came to ask for copies."},
+   {"event": "event_gate_war", "what": "The gates at the border needed plate. Shifts were lengthened for the duration of the emergency, and the emergency has not been declared over."}
+  ],
+  "people": {"living_there": 70000, "who": ["stelk"], "how": "Miners live under domes by shift, and most of them signed for five years and have signed again."},
+  "geology": "It is dense, hot and without air, with iron, nickel and rare metals near the surface where old lava brought them up. Half of the ground is no longer as nature left it: slag lies over it in glassy heaps.",
+  "name_origin": "It was the trade of the people who were sent here first. The list of planets was made from the payroll."
  }
 }

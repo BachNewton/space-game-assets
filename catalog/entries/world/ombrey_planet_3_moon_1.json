@@ -12,5 +12,14 @@
  "scan": {
   "scan": "A lump of rock in a twentieth of normal gravity. One sealed building, three sets of guards.",
   "study": "The guards are changed by lot and never told who the others work for. Whatever is in there, they trust no one with it, and themselves least."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 360, "what": "The Houses began to look for a place that none of them owned. Every proposal was found to have an owner, and sixty years went by."},
+   {"years_ago": 300, "what": "The standard weight was set down here, and contracts could be written in one measure at last."}
+  ],
+  "people": {"living_there": 60, "who": ["ombrey"], "how": "Three companies of guards live around one building, in separate quarters."},
+  "geology": "It is a small lump of rock with a little ice in it, close to {ombrey_planet_3} and never warmed enough to melt. Nothing about it has changed in a very long time, and for that it was chosen.",
+  "name_origin": "A fair merchant takes off the weight of the empty container, and that weight is the tare."
  }
 }

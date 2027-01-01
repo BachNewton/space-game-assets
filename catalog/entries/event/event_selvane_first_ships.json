@@ -1,0 +1,10 @@
+{
+ "id": "event_selvane_first_ships",
+ "kind": "event",
+ "culture": "selvane",
+ "name": "The first flights of the Selvane",
+ "state": "ready",
+ "short": "The Selvane leave the ring of dusk, at first only as far as their moon.",
+ "long": "The Assembly announced the flight three years after it had taken place. It gave no reason for the delay.",
+ "values": {"years_ago": 700, "peoples": ["selvane"], "first_flight_of": "selvane"}
+}

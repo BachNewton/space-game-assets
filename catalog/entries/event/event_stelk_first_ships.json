@@ -1,0 +1,10 @@
+{
+ "id": "event_stelk_first_ships",
+ "kind": "event",
+ "culture": "stelk",
+ "name": "The first Stelk ships",
+ "state": "ready",
+ "short": "The river states of the Stelk reach space, each of them alone.",
+ "long": "Seven states flew within nine years and each claimed to have been first. They wanted ore, because ore paid for the wars at home. None of the seven exists today, but their claims were kept on file.",
+ "values": {"years_ago": 320, "peoples": ["stelk"], "first_flight_of": "stelk"}
+}

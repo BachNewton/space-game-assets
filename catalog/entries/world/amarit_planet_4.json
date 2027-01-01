@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air, 79 below. Ship hulls standing on their ends, in a row, with doors cut into them.",
   "study": "There were children here. The marks on one door frame show how they grew, for eleven years."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 88, "what": "A ship full of exiles broke down here. Another ship was promised for the spring, and came eleven years later with an apology and room for everyone."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here now, and the street is swept by whoever stops on the way home."},
+  "geology": "It is a small world of rock and iron that lost its heat early and its air with it. Nothing has moved on its surface since, which is why every footprint can still be seen.",
+  "name_origin": "It is the pin that holds an oar, and an old word for enduring."
  }
 }

@@ -37,7 +37,7 @@
    "au": 0.21,
    "ecc": 0.05,
    "day_hours": 700,
-   "tilt_deg": 1
+   "tilt_deg": 0
   },
   {
    "name": "Drywell",

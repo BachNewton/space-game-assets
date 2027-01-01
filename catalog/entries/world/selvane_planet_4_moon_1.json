@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice over salt water. Complex sounds from below, in long phrases, by many voices.",
   "study": "Some of the phrases have grammar. It isn't the grammar of an animal. It is the grammar of a report."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 610, "what": "The Assembly hung its first listening post under the ice."},
+   {"years_ago": 230, "what": "A cable broke and the post was cut off for five months. Its crew of nine went on listening and taught each other songs."}
+  ],
+  "people": {"living_there": 60, "who": ["selvane"], "how": "The crew of one old listening post lives under the ice, and its families have been told another address."},
+  "geology": "A third of it is ice and water. The pull of {selvane_planet_4} bends it a little on every turn, and that is enough to keep a sea warm beneath a thick, still shell.",
+  "name_origin": "It is an old order given to new listeners: still your tongue."
  }
 }

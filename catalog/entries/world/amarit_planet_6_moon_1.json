@@ -8,9 +8,17 @@
  "long": "The gravity is so weak that a fall is more like a decision. The first ones home took it because they had no other way down.",
  "system": "amarit_system",
  "orbit": [6, 1],
- "values": {},
+ "values": {"surface": {"snow": 0.55, "ice": 0.4, "rock": 0.05}},
  "scan": {
   "scan": "Snow over ice at 206 below, a twentieth of normal gravity. One cliff with a worn edge.",
   "study": "The edge is worn by feet, all going the same way."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_amarit_return", "what": "The first ship home had no lander that worked, and its crew wanted to stand on something of theirs before they flew on."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; returning crews stop for an hour."},
+  "geology": "It is two fifths ice, and it sheds a fine snow of its own: gas escapes from cracks, freezes at once and comes down slowly.",
+  "name_origin": "Nobody remembers who said it first. The name is on the charts of the first ships home."
  }
 }

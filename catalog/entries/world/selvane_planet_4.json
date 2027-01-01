@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice giant with dark rings. Thick clouds that swallow sensor beams at every depth.",
   "study": "Objects are parked in the cloud layer, at the one height where the pressure holds them up. They don't answer."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 360, "what": "The first objects were sunk into its clouds to wait there for instructions."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives in the clouds."},
+  "geology": "It is made of water, ammonia and methane under a deep skin of hydrogen. It came together where ice was common, then moved inward, and broke up the small moons that are now its dark rings.",
+  "name_origin": "The Assembly chose the name by vote, after a surveyor's number had served for two hundred years."
  }
 }

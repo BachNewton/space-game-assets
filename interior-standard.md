@@ -204,6 +204,7 @@ people values. Where a culture has no such room, don't add one. Show what it has
 | Unanimous | Nothing | They don't see what it would be for |
 
 Where there is a room: two or three good seats at an angle and not face to face, nothing between them but perhaps a low table, a light that can be dimmed, a window or something else to look at, a thick door, and
-a sign outside that says only whether it is free. It looks like a place to sit and never like an examination room. It is part of the medical bay's model. Seats are `Seat_Counselor` and `Seat_Guest_01` to `_03`; the door is `Door_Counsel`.
+a sign outside that says only whether it is free. It looks like a place to sit and never like an examination room. It is part of the medical bay's model. Seats are `Seat_Counselor` and `Seat_Guest_01` to `_03`; the doors are numbered like all others. In the
+floor plan it is the room `Room_Counsel`, of the kind `counsel`.
 
 **What is said there stays there.** The first officer learns at most that somebody isn't fit for duty, and never why. Stories rely on that.

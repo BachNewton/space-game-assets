@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Hydrogen and helium, very cold, few storms. No rings, and that is unusual.",
   "study": "There are marks of old rings. Something cleared them away in the last few thousand years, and the Selvane have been flying for only part of that."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 480, "what": "The Assembly began to park ships in its shadow, where the star's light doesn't show them."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, although ships may lie in its shadow for months."},
+  "geology": "It is a dense giant that has lost most of its first heat, so its clouds are pale and slow. Faint bands around it show that it had rings until a short time ago, as planets count time.",
+  "name_origin": "The first probe to come here failed on arrival. Its makers waited a year for a signal, and that wait was called the long silence."
  }
 }

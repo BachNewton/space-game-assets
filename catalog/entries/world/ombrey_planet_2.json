@@ -8,9 +8,17 @@
  "long": "Lava in the lowlands and streams of metal on the slopes. High up there is ground where a suit will cope, and where the Houses have sunk a fortune.",
  "system": "ombrey_system",
  "orbit": [2],
- "values": {},
+ "values": {"surface": {"rock": 0.65, "lava": 0.17, "glass": 0.1, "metal": 0.08}, "atmosphere": {"pressure_bar": 0.0001, "gases": {"sodium": 0.7, "sulfur_dioxide": 0.3}}},
  "scan": {
   "scan": "236 degrees on average, lava, metal vapor that rains out at night. Cooler above 9,000 m.",
   "study": "Each metal condenses at its own height, so the mountains are sorted like a shelf. Mining it would be easy if anyone could stay."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 66, "what": "Two Houses built a road up the highest mountain to mine the metal at its top. The road took nine years, and lava took the lower half a year later."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; crews work on the heights for a few hours at a time."},
+  "geology": "It is nearly as heavy as {ombrey_planet_3}, but it lost its water and then its air. Lava fills the low ground and gives off metal vapor, which settles at night as far up as it can still flow.",
+  "name_origin": "Metalworkers melt their samples in a pot of that name."
  }
 }

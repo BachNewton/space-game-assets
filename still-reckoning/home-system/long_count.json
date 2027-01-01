@@ -8,7 +8,7 @@
   "settlement": {"where": "highlands", "cities": 11, "towns": 60, "sprawl": 0.35, "brightness": 0.7, "comfort_c": 12, "comfort_range": 14, "light_color": [1.0, 0.80, 0.50]},
   "bodies": [
     {"name": "Premise", "kind": "lava", "mass_earth": 0.35, "au": 0.13, "ecc": 0.01, "tidally_locked": true},
-    {"name": "Caveat", "kind": "desert", "mass_earth": 0.8, "au": 0.36, "ecc": 0.03, "greenhouse_k": 45, "day_hours": 210, "tilt_deg": 4,
+    {"name": "Caveat", "kind": "desert", "mass_earth": 0.8, "au": 0.36, "ecc": 0.03, "greenhouse_k": 45, "day_hours": 210, "tilt_deg": 0,
      "look": {"clouds": 0.55, "cloud_color": [0.72, 0.66, 0.58], "air": [0.75, 0.62, 0.45], "palette": [[0.10, 0.08, 0.08], [0.16, 0.12, 0.11], [0.24, 0.18, 0.15], [0.33, 0.25, 0.20], [0.42, 0.34, 0.28], [0.60, 0.54, 0.47]]}},
     {"name": "Stillmere", "kind": "living", "mass_earth": 0.28, "au": 0.60, "ecc": 0.01, "greenhouse_k": 36, "day_hours": 38, "tilt_deg": 7,
      "look": {"water": 0.17, "clouds": 0.09, "air": [0.62, 0.60, 0.78], "continent_scale": 1.7, "desert_color": [0.36, 0.31, 0.30],

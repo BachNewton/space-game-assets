@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice giant, hardly any weather. Its heat doesn't quite add up.",
   "study": "It gives off a little less warmth than it should. Two teams agree on that, which makes it a fact, and nobody has an explanation."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 210, "what": "Two teams found the same small fault in its heat. The finding was entered as a fact, and the question of its cause was not assigned to anyone."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and no ship has been sent for a long time."},
+  "geology": "It is water, ammonia and methane around a core of rock, and it lies on its side after some great blow. Perhaps that blow stirred its inside into layers that hold the heat down. That has been measured once.",
+  "name_origin": "The Order's list had a column for the question that each world was meant to answer. For this one it was left empty."
  }
 }

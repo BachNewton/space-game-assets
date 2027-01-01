@@ -1,0 +1,10 @@
+{
+ "id": "event_northern_lanes",
+ "kind": "event",
+ "culture": "none",
+ "name": "The agreement on the northern lanes",
+ "state": "ready",
+ "short": "The Marowen begin to supply the Rimewatch, and the Rimewatch keeps watch for all harbors.",
+ "long": "A Marowen convoy had been found by a Hallin ship that had burned its last fuel to get there. The Concord asked what was owed. The answer was fuel, and it has been delivered every autumn since.",
+ "values": {"years_ago": 160, "peoples": ["hallin", "marowen"], "after": ["event_hallin_first_ships", "event_marowen_first_ships"]}
+}

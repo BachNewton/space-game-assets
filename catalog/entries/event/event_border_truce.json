@@ -1,0 +1,10 @@
+{
+ "id": "event_border_truce",
+ "kind": "event",
+ "culture": "brannoc",
+ "name": "The truce at the border",
+ "state": "ready",
+ "short": "The clans and the Assembly agree to stop shooting. Neither calls it peace.",
+ "long": "The College lent the room and the paper. The clans could not swear to end a war that they had sworn to fight, so they swore to wait. The Assembly signed on the same day.",
+ "values": {"years_ago": 58, "peoples": ["brannoc", "selvane", "lorune"], "after": ["event_border_war"]}
+}

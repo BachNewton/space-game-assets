@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Hydrogen, helium, rich deuterium, violent storms. Skimming is possible and not wise.",
   "study": "Forty hulls have gone down in those clouds in the last century. The clans know the names. Nobody else would skim here."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 560, "what": "The first skimmer came back with full tanks and a cracked frame. The clans kept the flight as it was, and made it the test for a pilot's mark."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives in the clouds; skimmers are flown from stations and holds on the moons."},
+  "geology": "It took in gas for longer than most giants did, and its own weight has squeezed it until it is heavy for its size. The heat of that is still coming out, and drives the storms.",
+  "name_origin": "Skimmer crews heard its storms as a slow in and out on the radio."
  }
 }

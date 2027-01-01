@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice and bare black rock, 213 below, with a sharp border between them.",
   "study": "The Mandate has put up one marker here and nothing else. Everything beyond this point is somebody's own decision."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 299, "what": "The founders' survey turned round here and set up one marker."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and ships of the Mandate report when they pass the marker."},
+  "geology": "It came together from ice and rock at the rim of the system and was later pushed onto a long, tilted path. What little gas it has freezes out wherever the ground is white and cold already.",
+  "name_origin": "The founders wrote it on the marker."
  }
 }

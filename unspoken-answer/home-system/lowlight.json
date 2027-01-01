@@ -13,7 +13,7 @@
      "look": {"water": 0.42, "clouds": 0.40, "cloud_color": [0.88, 0.80, 0.84], "air": [0.72, 0.42, 0.66], "continent_scale": 1.9, "desert_color": [0.36, 0.17, 0.13],
               "palette": [[0.010, 0.014, 0.045], [0.040, 0.045, 0.100], [0.060, 0.022, 0.055], [0.130, 0.055, 0.095], [0.210, 0.150, 0.180], [0.72, 0.74, 0.84]]},
      "moons": [{"name": "Aside", "kind": "rock", "mass_earth": 0.0016, "orbit_km": 92000}]},
-    {"name": "Pretext", "kind": "desert", "mass_earth": 0.46, "au": 0.33, "ecc": 0.03, "day_hours": 73, "tilt_deg": 12, "greenhouse_k": 14, "look": {"clouds": 0.12, "cloud_color": [0.70, 0.56, 0.52], "air": [0.62, 0.40, 0.44], "desert_color": [0.30, 0.18, 0.17]}},
+    {"name": "Pretext", "kind": "desert", "mass_earth": 0.46, "au": 0.33, "ecc": 0.03, "day_hours": 73, "tilt_deg": 0, "greenhouse_k": 14, "look": {"clouds": 0.12, "cloud_color": [0.70, 0.56, 0.52], "air": [0.62, 0.40, 0.44], "desert_color": [0.30, 0.18, 0.17]}},
     {"name": "The Confidant", "kind": "icegiant", "mass_earth": 13, "au": 0.72, "ecc": 0.02, "day_hours": 15, "tilt_deg": 27, "rings": {"inner": 1.5, "outer": 2.3, "opacity": 0.45, "color": [0.20, 0.16, 0.22]},
      "look": {"bands": [[0.16, 0.10, 0.24], [0.24, 0.15, 0.32], [0.30, 0.20, 0.36], [0.19, 0.13, 0.29]], "storms": 3},
      "moons": [{"name": "Stilltongue", "kind": "ice", "mass_earth": 0.0030, "orbit_km": 330000, "tidal_heat_k": 25}, {"name": "Cipher", "kind": "rock", "mass_earth": 0.0009, "orbit_km": 640000}]},

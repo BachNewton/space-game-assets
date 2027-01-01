@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice giant, 179 below, charged rings that spoil every signal. Six wrecks in low orbit.",
   "study": "All six wrecks are on the sheltered side. They had nearly made it."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 235, "what": "The Watch lost its first ship behind it, with everyone aboard. She had sheltered there to wait for a storm to pass, and the storm was eleven days long."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and the Watch sends a ship round it after every storm."},
+  "geology": "It is a heavy giant of water and ammonia whose strong magnetic field takes the force of the ion storms. The charge runs down into its rings and makes them crackle on every radio.",
+  "name_origin": "Hallin towns stand behind fences of stakes that break the wind."
  }
 }

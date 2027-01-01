@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice at 181 below. One hut with shelves, unlocked.",
   "study": "There are two sets of tracks. They never cross, and they are never from the same week."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 130, "what": "A stolen book was found here with a correction in it. The librarian corrected the correction and put the book back."},
+   {"event": "event_border_truce", "what": "After the truce both governments were asked about the hut. Each wrote that it knew of no such place."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and those who pass through don't wait for each other."},
+  "geology": "A quarter of it is ice and the rest rock. It lies too far from {lorune_planet_5} to be warmed, and its surface has hardly changed since the last of the great impacts.",
+  "name_origin": "It was the third moon to be mapped."
  }
 }

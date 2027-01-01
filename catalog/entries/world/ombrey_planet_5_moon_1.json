@@ -8,9 +8,17 @@
  "long": "Lava, sulfur and real gold, at last, in places where nobody can stay for long.",
  "system": "ombrey_system",
  "orbit": [5, 1],
- "values": {"materials": {"material_gold": 0.9}},
+ "values": {"materials": {"material_gold": 0.9}, "surface": {"sulfur": 0.4, "rock": 0.4, "lava": 0.1, "glass": 0.07, "metal": 0.03}},
  "scan": {
   "scan": "Lava and frozen sulfur, no air. Heavy metals, gold among them, near the vents.",
   "study": "The gold comes up with the lava and falls as beads. By agreement nobody works the field. There is enough there to make gold worthless."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 210, "what": "All Houses swore to leave the gold where it lies. They gave up a fortune, and kept the worth of everything that they already had."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, by agreement of the Houses."},
+  "geology": "The pull of {ombrey_planet_5} keeps it melted inside. Gold and other heavy metals come up with the lava, and the sulfur that comes with them lies over everything as yellow frost.",
+  "name_origin": "Assayers rub gold on a dark stone to see whether it is real."
  }
 }

@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice giant, 207 below. No traffic. One slow signal that repeats.",
   "study": "The signal is a greeting in every known language. New ones are added as they are learned. Yours was added this morning."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 39, "what": "The Joined hung a transmitter here and gave it a greeting to repeat. There were eleven languages in it at first."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here."},
+  "geology": "It is a quiet giant of water, ammonia and methane that was knocked over on its side when it was young. Hardly any heat comes up, so there is hardly any weather.",
+  "name_origin": "The Joined gave it the name."
  }
 }

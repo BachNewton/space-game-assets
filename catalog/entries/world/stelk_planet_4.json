@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice and rock at 107 below. Empty buildings in rows, nine of them, with the heating off.",
   "study": "There is room for forty thousand. The records list every repair in detail, and say little about the people."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_amarit_exile", "what": "Nine blocks were put up in one season for people from {amarit_planet_3} who had refused to work."},
+   {"event": "event_amarit_return", "what": "The blocks were emptied in eleven days, and the heating was turned off."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and an inspector comes once a year to see that the buildings are still standing."},
+  "geology": "It formed where ice was plentiful and has a thick shell of it over a core of rock. At 107 below the ice doesn't flow or melt, and what is built on it stays level.",
+  "name_origin": "It means to be sent back and held until a decision. The name is older than the blocks."
  }
 }

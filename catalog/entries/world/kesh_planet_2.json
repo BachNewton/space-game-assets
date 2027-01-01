@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air, 162 degrees. Caves, and a landing field older than any other in the system.",
   "study": "The field was built for larger ships than the Mandate has ever had."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_kesh_landing", "what": "The founders came down here first, stayed for 91 days and moved on to the next world. Their field is still level."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and the field is kept clear because an instruction says so."},
+  "geology": "It is almost as heavy as a living world, but too hot to have kept water, and its air went with the star's wind. Gas once bubbled through its lava and left it full of caves.",
+  "name_origin": "The plan begins with a few pages on this world, before its first chapter."
  }
 }

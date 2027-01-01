@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice at 221 below, rock rich in uranium. One warm spot, where there is no station.",
   "study": "The rock itself makes the heat, on and off, like a reactor that nobody built. Keep your distance while it steams."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 150, "what": "The Watch left its first store of air and fuel here. It was empty the next year, and there was a note with four names."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and whoever needs the store may use it."},
+  "geology": "It is ice over dense rock at the rim of the system. That rock holds so much uranium that in one place water is enough to start it, and the heat then drives the water off.",
+  "name_origin": "The Rimewatch numbers its posts from home outward, and this one has the highest number."
  }
 }

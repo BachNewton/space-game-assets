@@ -10,7 +10,15 @@
  "orbit": [4, 1],
  "values": {},
  "scan": {
-  "scan": "Rubble in a thirtieth of normal gravity. One long arm of steel, freshly oiled.",
+  "scan": "Rubble in a fortieth of normal gravity. One long arm of steel, freshly oiled.",
   "study": "The arm throws crates, with no engine and no signal. What is in them depends on who is asking."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 64, "what": "The arm was built from the boom of a wrecked crane, to get medicine past a blockade."}
+  ],
+  "people": {"living_there": 6, "who": ["pellin"], "how": "Six people look after the arm and take turns at the telescope."},
+  "geology": "It is a heap of rubble that holds together by habit more than by weight. It probably broke off {pellin_planet_4} in an impact, and in time it will fall back.",
+  "name_origin": "Smugglers kept a lookout here before they built the arm."
  }
 }

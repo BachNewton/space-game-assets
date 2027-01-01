@@ -8,9 +8,17 @@
  "long": "A sea under thin air, a hundred below, ice as far as you can see. Then somebody finds the cove, and it looks like luck.",
  "system": "pellin_system",
  "orbit": [5, 1],
- "values": {},
+ "values": {"surface": {"ice": 0.95, "water": 0.03, "frost": 0.02}},
  "scan": {
   "scan": "Salt water under ice, thin air, one spot that is 120 degrees warmer than anything around it.",
   "study": "The warm spot is alive. It has no reason to be kind, and it isn't always in the same place."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 150, "what": "A crew reported a warm beach and asked others to join them. The report is still pinned up at the wharf, with a line through it."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and the wharf advises against landing."},
+  "geology": "A fifth of it is water under a shell of ice, with a little gas above it that seeps out through the cracks. Tides keep the sea from freezing through, but they can't explain one warm place.",
+  "name_origin": "Pellin say it of a bargain in which somebody is being fooled."
  }
 }

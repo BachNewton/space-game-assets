@@ -8,9 +8,18 @@
  "long": "Warm from below and cold from above. Two clans live by what swims here, and each remembers the line differently.",
  "system": "brannoc_system",
  "orbit": [5, 2],
- "values": {},
+ "values": {"surface": {"water": 0.5, "ice": 0.47, "rock": 0.03}},
  "scan": {
   "scan": "Salt water and broken ice at six below. Something very large is moving under the floes.",
   "study": "The line was drawn by the place where the fish gather. Nobody asked why they gather there, or whether it might move."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 330, "what": "The first fishing hold was founded by a hearth that had lost its highland in a flow of lava."},
+   {"years_ago": 190, "what": "A second clan came after two bad harvests at home. The line between them was drawn in one afternoon, across the water where both had been fishing."}
+  ],
+  "people": {"living_there": 14000, "who": ["brannoc"], "how": "Two clans live on rafts and ice, each with its own fleet, and marry across the line more often than either admits."},
+  "geology": "A fifth of it is water. The pull of {brannoc_planet_5} warms it from below enough to keep a salt sea open in places, and the sea gives off the thin air.",
+  "name_origin": "Smiths quench hot iron in salt water."
  }
 }

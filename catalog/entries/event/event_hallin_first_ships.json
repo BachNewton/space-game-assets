@@ -1,0 +1,10 @@
+{
+ "id": "event_hallin_first_ships",
+ "kind": "event",
+ "culture": "hallin",
+ "name": "The first Hallin ships",
+ "state": "ready",
+ "short": "The Hallin leave their ice moon, in ships that are mostly insulation.",
+ "long": "They went to look for warmer ground and found some. Few of them moved there. What stayed in use was the ship, because it could reach a town that the ice had cut off.",
+ "values": {"years_ago": 360, "peoples": ["hallin"], "first_flight_of": "hallin"}
+}

@@ -8,7 +8,7 @@
   "settlement": {"where": "anywhere", "cities": 150, "towns": 1500, "sprawl": 2.2, "brightness": 1.5, "comfort_c": 5, "comfort_range": 60, "roads": true, "light_color": [1.0, 0.36, 0.46]},
   "bodies": [
     {"name": "First Yes", "kind": "lava", "mass_earth": 0.12, "au": 0.16, "ecc": 0.02, "tidally_locked": true, "tidal_heat_k": 60},
-    {"name": "Granted", "kind": "rock", "mass_earth": 0.34, "au": 0.27, "ecc": 0.03, "day_hours": 610, "tilt_deg": 1,
+    {"name": "Granted", "kind": "rock", "mass_earth": 0.34, "au": 0.27, "ecc": 0.03, "day_hours": 610, "tilt_deg": 0,
      "look": {"craters": 1.0, "palette": [[0.03, 0.03, 0.035], [0.06, 0.055, 0.06], [0.16, 0.14, 0.14], [0.24, 0.21, 0.21], [0.34, 0.31, 0.30], [0.50, 0.47, 0.46]]}},
     {"name": "Entire", "kind": "living", "mass_earth": 0.72, "au": 0.45, "ecc": 0.01, "greenhouse_k": 34, "day_hours": 30, "tilt_deg": 4,
      "rings": {"inner": 1.55, "outer": 2.55, "opacity": 0.72, "color": [0.72, 0.66, 0.66]},

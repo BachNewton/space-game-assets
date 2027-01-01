@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice giant with narrow, dark rings. Its seasons last a human generation.",
   "study": "Something knocked it over long ago. Its moon was born from the same blow."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 560, "what": "Astronomers on {marowen_planet_3} drew its rings for the first time.", "before_ships": true},
+   {"years_ago": 55, "what": "{marowen_derelict} went past it and out of the charts. She sent back everything she measured until she stopped."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and ships that go by are bound for somewhere else."},
+  "geology": "Something the size of a planet struck it early on and left it lying on its side. Dark rings and one moon were made from the wreckage. Each of its poles has 26 years of light and 26 of night.",
+  "name_origin": "It means the side that is sheltered from the wind."
  }
 }

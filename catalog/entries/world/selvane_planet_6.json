@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice at 230 below over magnetic ore. Strong, odd fields near the valleys.",
   "study": "In this cold the ore carries current without any loss, for ever. A current that was started a billion years ago is still running."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 510, "what": "It was found in the error of another measurement, lost again when the observer was transferred, and found a second time."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; a supply of spare parts is kept on the day side and seldom used."},
+  "geology": "It swings far out on a long, tilted path, so it was probably thrown there by {selvane_planet_5}. Under the ice lies magnetic ore from an old impact. At 230 below, that ore carries electricity without loss.",
+  "name_origin": "It was added to the map in the margin."
  }
 }

@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air. Buildings in the styles of six different peoples, all of them empty.",
   "study": "They are exact, down to the scratches on the walls. None of the peoples concerned was asked."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 70, "what": "The first rooms were built for practice, in the style of a people who had been kind to an envoy of the Mandate and had let him draw."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; twelves come for an exercise and are gone within days."},
+  "geology": "It is a small, light moon, loosely packed rock with some ice inside. It has never been warm and has no features that would disturb an exercise.",
+  "name_origin": "It was used to test the plan's tools, and a test is what the word once meant."
  }
 }

@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice several kilometers thick, then salt water that is warmer than it should be. Large living things, attached and not.",
   "study": "They grow downward from the ice. The warmth comes from the tides of {marowen_planet_5}, and will last longer than the star."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 120, "what": "A drill that was looking for clean ice broke through into water. Its operator sent the readings to everyone before he told his employer."},
+   {"years_ago": 112, "what": "The harbor was built on the ice, next to the second shaft, by people who wanted to know and people who wanted to sell."}
+  ],
+  "people": {"living_there": 600, "who": ["marowen"], "how": "Divers, scientists and two rival companies live in one harbor on top of the ice."},
+  "geology": "A fifth of it is water. The pull of {marowen_planet_5} flexes it on every turn and warms the sea from below, while the top stays frozen hard for kilometers down.",
+  "name_origin": "It is where the drill crew's first report said that the water was."
  }
 }

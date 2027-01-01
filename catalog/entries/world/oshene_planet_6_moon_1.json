@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice at 211 below. One receiver, one person, and a second chair that is always empty.",
   "study": "The second chair is there by law. No finding made here counts until somebody sits in it."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 400, "what": "The Order sent one question to the nearer stars, and built a receiver for the answer on the quietest ground it had."}
+  ],
+  "people": {"living_there": 1, "who": ["oshene"], "how": "One keeper lives here for ten years and then hands over the book in silence."},
+  "geology": "It is ice over rock, made from what {oshene_planet_6} left behind. There is no heat in it, no air over it, and very little noise from the star.",
+  "name_origin": "The keeper writes by hand, in full words, and always has."
  }
 }

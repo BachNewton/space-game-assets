@@ -1,0 +1,10 @@
+{
+ "id": "event_pellin_landing",
+ "kind": "event",
+ "culture": "pellin",
+ "name": "The landing of First Aground",
+ "state": "ready",
+ "short": "A worn-out ship full of families comes down in a flooded bay and can't take off again.",
+ "long": "They had been refused at four harbors. The ship was named afterward. Who they had been before, and who had sent them on their way, is told differently in every family, and no log has been found to settle it.",
+ "values": {"years_ago": 390, "peoples": ["pellin"], "first_flight_of": "pellin"}
+}

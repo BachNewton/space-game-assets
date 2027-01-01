@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Hydrogen, helium, deuterium, drawn off in one steady column. Traces of ice where rings once were.",
   "study": "At this rate the giant would last for two million years. They have planned for that."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 50, "what": "The Joined took the rings for water and building ice, and finished in nineteen years."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives in the clouds."},
+  "geology": "It gathered a heavy core before the gas ran out, which made it small and dense. It had bright rings of ice until they were put to use.",
+  "name_origin": "The settlers named it for the time that it took to reach. The Joined added the second word."
  }
 }

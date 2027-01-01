@@ -5,12 +5,21 @@
  "name": "First Hand",
  "state": "ready",
  "short": "A moon that writes over itself.",
- "long": "Thin floods of lava cover the plains every few decades, sheet on sheet, and bury whatever was there.",
+ "long": "Thin floods of lava cover the plains every year or two, sheet on sheet, and bury whatever was there.",
  "system": "lorune_system",
  "orbit": [5, 1],
  "values": {},
  "scan": {
   "scan": "Lava in thin, even layers, no air, 163 below between floods. Something is cut into the layers at the cliff.",
   "study": "The marks are words, one line to a layer. Each was written by somebody who knew that it would be covered."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 780, "what": "The first line was cut by a pilot who was waiting for a part. She wrote the date and her name."},
+   {"years_ago": 420, "what": "The College began to send somebody before each flood, so that no sheet would go under without a line."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, because in time every level place is flooded."},
+  "geology": "The tides of {lorune_planet_5} keep the inside molten. Its lava is hot and very thin, so it spreads in wide sheets and sets before the next one comes.",
+  "name_origin": "It is the copyists' name for whoever wrote a page first, before others added to it."
  }
 }

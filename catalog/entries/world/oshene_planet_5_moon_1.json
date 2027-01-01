@@ -8,9 +8,17 @@
  "long": "The pull of {oshene_planet_5} keeps it molten. Two vents on one hill behave as if they had nothing to do with each other.",
  "system": "oshene_system",
  "orbit": [5, 1],
- "values": {},
+ "values": {"surface": {"rock": 0.62, "sulfur": 0.2, "lava": 0.1, "glass": 0.08}},
  "scan": {
   "scan": "Lava, sulfur, no air. Two separate eruptions with two separate rhythms, 300 m apart.",
   "study": "They must be fed from the same chamber. They must also, by every measurement, not be."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 80, "what": "A wall was built across the hill after the first two counts had disagreed. The teams were meant to be there for three seasons."}
+  ],
+  "people": {"living_there": 16, "who": ["oshene"], "how": "Two teams of eight live on either side of a wall, and supplies come in two ships."},
+  "geology": "The pull of {oshene_planet_5} melts it from within. Sulfur comes up with the lava and settles as yellow frost on ground that is at 154 below.",
+  "name_origin": "It is a small result that is proved on the way to a larger one."
  }
 }

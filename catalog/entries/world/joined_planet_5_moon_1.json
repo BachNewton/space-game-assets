@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air, 159 below. One enormous machine, and forty slow heartbeats in its walls.",
   "study": "The heartbeats are part of the machine. Each of them has a name, and somebody somewhere is still looking for it."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 31, "what": "The pump was begun as soon as the rings were used up. It was made to be thought for and not steered, so that no hand could ever be needed in a hurry."}
+  ],
+  "people": {"living_there": 40, "who": ["joined"], "how": "Forty of the Joined lie at rest in its walls, and have not been up since they came."},
+  "geology": "It is firm, dry rock. It lies close enough to {joined_planet_5} to have been molten once, but its orbit has become nearly round and it has gone cold.",
+  "name_origin": "The machine was there first, and the moon is listed under it."
  }
 }

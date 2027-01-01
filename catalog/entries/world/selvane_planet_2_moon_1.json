@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Metal-rich rock, no air. Signals fade near one crater and stop inside it.",
   "study": "The ore soaks up radio at every frequency. Nobody can listen in there, and so it is the one place where the Selvane don't lower their voices."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_selvane_first_ships", "what": "Selvane landed here first. The cities learned of it at different times."},
+   {"years_ago": 390, "what": "An engineer was sent to find out why a radio mast had never worked. Her report was read by six people, and the mast was taken down."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and visitors are not written down."},
+  "geology": "It is a light little moon with some ice still bound in its rock. Iron-bearing ore lies at the surface of one crater, where a later impact brought it up, and it swallows radio waves.",
+  "name_origin": "Actors use the word for a line that only the public is meant to hear."
  }
 }

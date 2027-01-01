@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice and rock at 205 below. One chamber, deep down, that returns no reading at all.",
   "study": "The door needs two people at once, and always has. It was built by those who knew exactly how far they could trust themselves."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 320, "what": "The Assembly had learned how to starve a clan hold without a shot, and found that it could neither use this nor forget it. It built a place for such things."},
+   {"event": "event_border_truce", "what": "The truce added a shelf. Each side named what it feared most from the other, and the Assembly put its own share behind the door."}
+  ],
+  "people": {"living_there": 2, "who": ["selvane"], "how": "Two keepers live beside the door and are chosen because they don't trust each other."},
+  "geology": "It is ice and rock in layers, heavy below and clean above. It lies just far enough from {selvane_planet_5} that tides no longer warm it, and nothing in it has moved for a very long time.",
+  "name_origin": "It is named after what was built here."
  }
 }

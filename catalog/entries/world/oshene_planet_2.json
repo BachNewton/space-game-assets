@@ -8,9 +8,17 @@
  "long": "{oshene_planet_2} keeps one face to the star. Hot air rises there, cold air comes in to replace it, and it has blown from the same side since before there were Oshene.",
  "system": "oshene_system",
  "orbit": [2],
- "values": {},
+ "values": {"surface": {"rock": 0.6, "sand": 0.3, "dust": 0.1}},
  "scan": {
   "scan": "Dust, thin air, a wind that is always from the night side. The day side can't be survived, and the edge can.",
   "study": "Everything loose has been carried to one place. Everything that is still here has been tested."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 450, "what": "A lander was blown over on its first day, and its crew walked out with the wind behind them. Landing tables have had a column for wind since then."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; teams stay near the line of night and never for longer than their anchors are rated."},
+  "geology": "One face is always lit, so hot air rises there and cold air comes in along the ground from the dark. The wind has never turned. In the twilight it has stripped the ground to rock and carried the sand to one sea of dunes.",
+  "name_origin": "It is the warning that the first report ended with, and the list of planets was made from the headings."
  }
 }

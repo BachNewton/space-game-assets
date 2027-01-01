@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice at 189 below. One ship, far down in it, with power and people aboard.",
   "study": "That ship isn't in distress. The screams are part of it. Please don't respond, unless you would like to take the course."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 66, "what": "The Watch sank one of its own old ships in the ice, so that rescuers could learn inside a real wreck."}
+  ],
+  "people": {"living_there": 25, "who": ["hallin"], "how": "A small staff lives beside the sunken ship, and a class of rescuers comes each season."},
+  "geology": "A quarter of it is ice, in a thick shell over a core of rock. It is as cold as the storm lanes, and charged dust from them has worn its surface smooth.",
+  "name_origin": "It means to stay awake beside somebody."
  }
 }

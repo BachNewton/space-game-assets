@@ -1,0 +1,10 @@
+{
+ "id": "event_amarit_return",
+ "kind": "event",
+ "culture": "amarit",
+ "name": "The return from exile",
+ "state": "ready",
+ "short": "The Directorate leaves the Amarit home world, and the exiles come back.",
+ "long": "The Directorate's records call it a withdrawal. The Amarit say that it was driven off. The garrison had been shrinking for years, because the gates needed every ship, and one spring the people in the fields stopped handing over the harvest.",
+ "values": {"years_ago": 41, "peoples": ["amarit", "stelk"], "after": ["event_amarit_exile"]}
+}

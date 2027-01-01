@@ -1,0 +1,10 @@
+{
+ "id": "event_nine_thousand",
+ "kind": "event",
+ "culture": "none",
+ "name": "The nine thousand",
+ "state": "ready",
+ "short": "A colony believes the College, stays where it is, and is taken by the Joined.",
+ "long": "The colony asked whether it should flee. The College had read every account of the Assent that there was, and in none of them had it used force. It answered that a refusal would be respected. There were not many accounts, and nobody had asked why.",
+ "values": {"years_ago": 27, "peoples": ["lorune", "joined"], "after": ["event_lorune_first_ships"]}
+}

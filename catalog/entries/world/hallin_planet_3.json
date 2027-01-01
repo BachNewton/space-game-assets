@@ -12,5 +12,13 @@
  "scan": {
   "scan": "A warm-toned gas giant with good deuterium. Three moons, one of them lit.",
   "study": "Its storms have been watched from the same windows for nine thousand years. The oldest one in the record is still there."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 9000, "what": "People began to draw its storms on the wall of a cave that had a hole toward the sky. The cave has been in use ever since.", "before_ships": true}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives in the clouds; fuel is taken from the far side, where no town has to watch."},
+  "geology": "It is a giant of hydrogen and helium on a close, nearly round path, and it has no rings. Old heat and the warmth of the star feed storms that can last for thousands of years.",
+  "name_origin": "In Hallin houses somebody sits up at night while the others sleep, and is called the warden."
  }
 }

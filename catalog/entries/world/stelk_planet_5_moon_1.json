@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Good hard stone, no air, 154 below. Square pits down to 900 m.",
   "study": "In one wall the stone shows the outline of something that lived. This moon has never had air. The quarry was not stopped."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 205, "what": "The first blocks were cut for the Hall of Record. The river states had each offered stone, and nobody would accept another's."},
+   {"event": "event_amarit_exile", "what": "Workers from {amarit_planet_3} were brought here to cut stone."}
+  ],
+  "people": {"living_there": 900, "who": ["stelk"], "how": "Quarry crews live in galleries that were cut for stone."},
+  "geology": "It is a dense ball of fine, even stone that set slowly under its own weight. Nobody can say how anything ever lived here, since a moon this light couldn't have held air for long.",
+  "name_origin": "It is what the contract called it."
  }
 }

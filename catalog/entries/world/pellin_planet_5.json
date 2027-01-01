@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Hydrogen and helium with deuterium in quantity. Rings of ice. Low gravity for a giant.",
   "study": "There are old mines drifting in the rings, from the trade war with the Houses. Neither side admits to the last of them."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_trade_war", "what": "The Houses sent a fleet to enforce a lease on its fuel. The Pellin sent everybody who had a ship."},
+   {"event": "event_trade_treaty", "what": "The fuel went to the Pellin, and the mines were to be cleared by both sides. Each has cleared the ones that it says are its own."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; skimmers come and go, and keep out of the thick parts of the rings."},
+  "geology": "It is big and very light, puffed up by heat that it has kept from its making. Its pull is weak at the cloud tops, so fuel can be taken from it with an ordinary engine.",
+  "name_origin": "It is an orchard word, for fruit that lies on the ground free for anyone."
  }
 }

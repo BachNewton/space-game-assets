@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice at 170 below. Large hollow spaces near the surface, dry, cold and full of paper.",
   "study": "Some of it has been misfiled on purpose. Whoever did that wanted it to be found, by somebody patient."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 88, "what": "The archive at home ran out of room in the same year in which a law forbade the destruction of any page."}
+  ],
+  "people": {"living_there": 140, "who": ["stelk"], "how": "Archivists serve three years in heated rooms under the ice."},
+  "geology": "A fifth of it is ice. Gas from its interior once pushed up into water that was just freezing, and left great bubbles in the ice near the surface.",
+  "name_origin": "Official buildings that are added later are all called that, and are told apart by number. This one has lost its number."
  }
 }

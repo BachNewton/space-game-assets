@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Lava by day, frozen by night, no air. A small ruin, kept exactly as it was.",
   "study": "The Joined maintain this ruin and nothing else from before. They would say that it has no meaning. They have repaired the same hinge forty times."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 66, "what": "A company of several peoples opened a mine on the night side. The air plants were the cheapest that could be bought.", "before_ships": true},
+   {"event": "event_joined_begin", "what": "Nine people joined their thoughts so that they could lie still and breathe less. The Joined say that it was the first time anyone had really been listened to."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and the Joined send someone when the ruin needs repair."},
+  "geology": "It circles so close that one side is half molten, and with no air to carry the heat the other is frozen hard. Metal has gathered along the cracks between the two, and that is what the miners came for.",
+  "name_origin": "It was given later, by the Joined, and the word is the answer to a question that somebody asked in the shelter."
  }
 }

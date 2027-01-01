@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice giant, 213 below, calm. One small moon.",
   "study": "Every ship's log names it. So the College has a complete list of who left, and could tell at once who never came back."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_lorune_first_ships", "what": "The first ship to leave for another star asked all aboard to sign, in case the log came home without them."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; ships pass it within a day."},
+  "geology": "It is mostly ice under a deep, calm layer of hydrogen, and a great collision early on laid its axis over on its side. Each pole has ten years of light and then ten of dark.",
+  "name_origin": "Scribes end a book with a note on who made it, where and when."
  }
 }

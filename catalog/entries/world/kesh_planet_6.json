@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice giant, 181 below. No traffic, no posts.",
   "study": "Long-range images show a thin line of beacons in its orbit, all dark. They are dated as well."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 297, "what": "The founders put a line of beacons in its orbit, set them to a date and left."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and no order has sent anyone."},
+  "geology": "It gathered from ice and gas at a distance where there was little of either. Methane makes it blue, and it leans by a third of a right angle.",
+  "name_origin": "Administrators began to say it as a joke."
  }
 }

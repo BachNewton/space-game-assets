@@ -8,7 +8,7 @@
   "settlement": {"where": "coast", "comfort_c": 9, "comfort_range": 13, "cities": 34, "towns": 420, "brightness": 0.75, "light_color": [0.80, 0.60, 0.92]},
   "bodies": [
     {"name": "Scrape", "kind": "rock", "mass_earth": 0.12, "au": 0.13, "ecc": 0.03, "tidally_locked": true},
-    {"name": "Pounce", "kind": "desert", "mass_earth": 0.5, "au": 0.25, "ecc": 0.02, "greenhouse_k": 20, "day_hours": 410, "tilt_deg": 3,
+    {"name": "Pounce", "kind": "desert", "mass_earth": 0.5, "au": 0.25, "ecc": 0.02, "greenhouse_k": 20, "day_hours": 410, "tilt_deg": 0,
      "look": {"clouds": 0.12, "cloud_color": [0.80, 0.72, 0.60], "air": [0.8, 0.6, 0.42]}},
     {"name": "Vellmere", "kind": "living", "mass_earth": 0.82, "au": 0.46, "ecc": 0.01, "greenhouse_k": 60, "day_hours": 38, "tilt_deg": 11,
      "look": {"water": 0.52, "continent_scale": 3.4, "clouds": 0.62, "cloud_color": [0.80, 0.79, 0.86], "air": [0.62, 0.60, 0.92], "temperature_swing": 17, "desert_color": [0.30, 0.29, 0.17],

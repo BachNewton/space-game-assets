@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice at 135 below. A depot, closed. Smoke from nineteen chimneys.",
   "study": "Kesh live there who are older than Kesh are supposed to get. Every roof is a different color."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 188, "what": "The depot was opened to store ice for the fleet."},
+   {"years_ago": 14, "what": "An order closed the depot and recalled the stores. It didn't mention the staff, and the administrator of the day reported that as a saving."}
+  ],
+  "people": {"living_there": 130, "who": ["kesh"], "how": "Old Kesh live in houses that they built themselves and keep gardens under glass."},
+  "geology": "A fifth of it is clean ice over rock. It lies too far from {kesh_planet_5} to be melted from within and has been quiet since it froze.",
+  "name_origin": "There had been a first one."
  }
 }

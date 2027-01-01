@@ -8,9 +8,17 @@
  "long": "Under a sky full of rings lies a shallow sea so salty that it hardly freezes. Small things live in it, and they build.",
  "system": "oshene_system",
  "orbit": [5, 2],
- "values": {},
+ "values": {"surface": {"water": 0.7, "ice": 0.22, "salt": 0.05, "rock": 0.03}},
  "scan": {
   "scan": "Salt water at ten below, ice floes, a little air that you can't breathe. Structures on the ice made of salt.",
   "study": "Animals made them, each no longer than your hand. No one of them knows the plan, as far as anyone can measure."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 260, "what": "A survey listed the salt towers as a mineral. A cook who had nothing to do that week watched one being built."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; visitors keep to a raft that is moored away from the towers."},
+  "geology": "Tides keep its water from freezing through, and the water has dissolved so much salt from the rock below that it stays liquid at ten below. Ice drifts on it, and some gas escapes and stays as thin air.",
+  "name_origin": "It was the name of the survey boat."
  }
 }

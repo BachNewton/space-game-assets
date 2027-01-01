@@ -1,0 +1,10 @@
+{
+ "id": "event_ombrey_first_ships",
+ "kind": "event",
+ "culture": "ombrey",
+ "name": "The first Ombrey ships",
+ "state": "ready",
+ "short": "Three trading families pool what they have and fly, each carrying a part of the others' goods.",
+ "long": "No family could afford to lose a ship, so each one carried goods for all three. It was the cheapest insurance that anyone had thought of. The Houses grew out of the contract.",
+ "values": {"years_ago": 450, "peoples": ["ombrey"], "first_flight_of": "ombrey"}
+}

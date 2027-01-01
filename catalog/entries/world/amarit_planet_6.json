@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Ice giant, faint blue, 198 below. Regular traffic of small ships, both ways.",
   "study": "The ships going out are full of beds, and they are empty. The ships coming in are not."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_amarit_exile", "what": "The ships of the exile passed it on the way out and were not followed beyond it."},
+   {"event": "event_amarit_return", "what": "The first ships home came by it in a line, each showing one lamp to the next."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; ships pass it on the way in and out."},
+  "geology": "It is a cold world of water, ammonia and methane, too far out to have gathered much gas. Haze over the methane clouds makes its blue paler than that of most giants like it.",
+  "name_origin": "On old charts it was the far door of the house, and the nearer giant was the hall. Only this half is still used."
  }
 }

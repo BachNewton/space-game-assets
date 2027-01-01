@@ -8,9 +8,18 @@
  "long": "The night side is cold and out of reach, which makes it useful. The Directorate leaves things here that it doesn't wish to discuss.",
  "system": "stelk_system",
  "orbit": [1],
- "values": {},
+ "values": {"surface": {"rock": 0.5, "lava": 0.35, "glass": 0.15}},
  "scan": {
   "scan": "Molten day side, no air. On the night side, long rows of ships without power.",
   "study": "Two hundred and six ships. By Directorate law each owner may appeal. The form has to be handed in on board."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 318, "what": "Ships of three river states landed here within one year."},
+   {"years_ago": 72, "what": "The Directorate began to keep seized ships on the night side. Selling them had looked like piracy, and scrapping them had looked like theft."}
+  ],
+  "people": {"living_there": 30, "who": ["stelk"], "how": "Thirty guards live in two linked huts and count the rows every second day."},
+  "geology": "It is locked with one side to the star, and that side is a sea of soft rock and lava. Without air no heat is carried round, so the other side is colder than most ice worlds.",
+  "name_origin": "It is a legal term, and it was chosen by the office that took the planet over."
  }
 }

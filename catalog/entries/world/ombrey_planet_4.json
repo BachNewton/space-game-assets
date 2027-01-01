@@ -8,9 +8,18 @@
  "long": "Every survey said that its rivers would come back. Settlers borrowed money on that and lost it.",
  "system": "ombrey_system",
  "orbit": [4],
- "values": {},
+ "values": {"surface": {"sand": 0.3, "rock": 0.3, "salt": 0.25, "dust": 0.15}},
  "scan": {
   "scan": "Dry channels, salt crust, thin air, 56 below. Water locked deep in the ground.",
   "study": "There is life in the salt, waiting. The flood is a matter of when. So was the loan."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 102, "what": "The last flood came down the channels. The surveyors who measured it had been told to expect another within a lifetime."},
+   {"years_ago": 30, "what": "A House lent money to eleven hundred settlers against the next flood. When it was late the loans were called in, as they had been signed."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "No settlement is registered here since the loans were called in."},
+  "geology": "It once had rivers the year round. As it cooled its water sank and froze, and the thin air let go of its heat. Now melting ice breaks a dam in the highlands from time to time, and floods run for a season.",
+  "name_origin": "It was a working name among the lenders. The settlers had another."
  }
 }

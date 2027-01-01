@@ -8,9 +8,17 @@
  "long": "Volcanoes throw sulfur a hundred kilometers up, and without air it falls where it likes. Prospectors come for the metal under the yellow.",
  "system": "marowen_system",
  "orbit": [5, 1],
- "values": {},
+ "values": {"surface": {"sulfur": 0.5, "rock": 0.35, "lava": 0.1, "glass": 0.05}},
  "scan": {
   "scan": "Sulfur, sulfur frost, lava. Heavy metals carried up from below. No air.",
   "study": "The plumes rise and land on a pattern that can be learned. People who didn't learn it are under the snow."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 290, "what": "Prospectors found heavy metals under the sulfur. A list of where the plumes come down was pinned up in the nearest harbor after four people had died."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; prospectors land between two eruptions and leave before the next."},
+  "geology": "The pull of {marowen_planet_5} keeps it molten. Its volcanoes bring up sulfur, which freezes as it falls and has covered nearly everything, and heavier metals, which stay near the vents.",
+  "name_origin": "From orbit the largest lava lake looked like a fire in the middle of a room."
  }
 }

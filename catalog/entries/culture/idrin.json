@@ -1,0 +1,25 @@
+{
+ "id": "idrin",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Idrin",
+ "state": "planned",
+ "short": "Administrators of the Mandate, who open its sealed orders on their dates and read them aloud.",
+ "long": "The Idrin are slighter than the Kesh. They carried the founders' orders while the founders still lived, and they have gone on since. They command nothing, and nobody contradicts them. They answer questions politely.",
+ "values": {
+  "species": "Idrin",
+  "species_plural": "Idrin",
+  "signature_color": "#c8f04a",
+  "wants": "To open each instruction on its date.",
+  "fears": "An order that is blank.",
+  "currency": "kesh_money",
+  "fights_to": "They don't fight. They read out what comes next.",
+  "opening_reputation": -60,
+  "trade_manners": "There is no trade, only allotment."
+ },
+ "hail": {
+  "friendly": "You may ask. I will answer what I can.",
+  "wary": "This contact is not on the schedule. It will be entered.",
+  "hostile": "The instruction has been read. It has not changed."
+ }
+}

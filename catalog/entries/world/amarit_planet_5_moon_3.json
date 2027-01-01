@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air, 153 below. One cave with forty bunks, clean water and stores.",
   "study": "The fittings are older than the exile, and older than the Kindled's first ship. Nobody has ever put a name to whoever installed them."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 95, "what": "The first ship of the exile to come this far was out of air. It followed a faint warmth to a cave that somebody had made ready."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "No Amarit lives here any longer, and the cave is left as it was found."},
+  "geology": "It is dry rock on a wide orbit, unlike its icy neighbor, and was probably caught from somewhere nearer the star. No tide warms it.",
+  "name_origin": "The exiles called it that in the first week, when they still meant to give it back in the second."
  }
 }

@@ -5,6 +5,6 @@
  "name": "The first human ships",
  "state": "ready",
  "short": "Humans leave their own world for the first time, and land on its nearer moon.",
- "long": "Three hundred years ago humans landed on {human_planet_3_moon_1}, and within ten years they had yards on {human_planet_4}. They took their quarrels with them, and it was a long time before they also took what they had learned from them.",
+ "long": "Three hundred years ago humans landed on {human_planet_3_moon_1}, and within ten years they had yards on {human_planet_4}. They took their quarrels with them.",
  "values": {"years_ago": 300, "peoples": ["human"], "first_flight_of": "human"}
 }

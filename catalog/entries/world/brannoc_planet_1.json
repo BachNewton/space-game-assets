@@ -8,9 +8,18 @@
  "long": "The first smiths of the clans looked up at it and took it for a forge. Nobody lives there, and it has a seat in every oath.",
  "system": "brannoc_system",
  "orbit": [1],
- "values": {},
+ "values": {"surface": {"rock": 0.45, "glass": 0.3, "lava": 0.25}},
  "scan": {
   "scan": "Lava on the day side, glass and black rock on the other. No air. Iron, and plenty of it.",
   "study": "The glass is old flows that cooled without a tremor. That takes centuries of quiet, on a world that looks as if it had none."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 2600, "what": "The first smiths of the clans took it for a forge in the morning sky, and swore on it. It has been named in every oath since.", "before_ships": true},
+   {"years_ago": 610, "what": "Two ships landed on the night side to see the forge. They brought back a piece of glass for each of the twelve hearths."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody can live here, and the young who come to the glass stay one night."},
+  "geology": "So near its star the day side never sets hard. Lava creeps around to the night side and spreads in wide, still pools, and with no air and no quakes it sets as glass.",
+  "name_origin": "Smiths use the word for what floats to the top when iron is melted."
  }
 }

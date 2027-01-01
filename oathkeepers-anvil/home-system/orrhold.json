@@ -7,7 +7,7 @@
   "capital": {"name": "Twelve Fires", "lat": 27, "lon": -35},
   "settlement": {"where": "highlands", "comfort_c": 14, "comfort_range": 16, "cities": 60, "sprawl": 0.8, "light_color": [1.0, 0.42, 0.12]},
   "bodies": [
-    {"name": "Slag", "kind": "lava", "mass_earth": 0.30, "au": 0.19, "ecc": 0.04, "tilt_deg": 1},
+    {"name": "Slag", "kind": "lava", "mass_earth": 0.30, "au": 0.19, "ecc": 0.04, "tilt_deg": 0},
     {"name": "Tally", "kind": "desert", "mass_earth": 0.80, "au": 0.45, "ecc": 0.03, "greenhouse_k": 40, "day_hours": 74, "tilt_deg": 12,
      "look": {"clouds": 0.12, "cloud_color": [0.62, 0.42, 0.28], "air": [0.8, 0.45, 0.25], "palette": [[0.10, 0.05, 0.04], [0.16, 0.08, 0.05], [0.26, 0.13, 0.08], [0.34, 0.18, 0.10], [0.42, 0.25, 0.15], [0.55, 0.40, 0.30]]}},
     {"name": "Deephold", "kind": "living", "mass_earth": 3.2, "au": 0.79, "ecc": 0.02, "greenhouse_k": 54, "day_hours": 20, "tilt_deg": 14,

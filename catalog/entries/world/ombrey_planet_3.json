@@ -12,5 +12,16 @@
  "scan": {
   "scan": "Breathable, 15 degrees, 1.05 g. Rich cities, shielded vaults, a great deal of encrypted traffic.",
   "study": "Much of the wealth is promises held in other people's names. If three Houses failed in the same month, eleven worlds would go hungry. The Houses have calculated that too."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 700, "what": "A widow in a port at war kept the silver of both sides in one cellar and lived above it with her children. Neither side burned the street."},
+   {"years_ago": 400, "what": "Twelve families put their names under one guarantee. If one of them failed to pay, the others would. There are eleven names on it today."},
+   {"event": "event_trade_war", "what": "The Houses fought for the fuel that they had paid for. They learned what a war does to prices, and have not started one since."},
+   {"event": "event_tender_ruling", "what": "The court found that Tenders were owed wages. The Houses have paid to the day since then. What came before it they hold to be a question of dates, and it is before another court."}
+  ],
+  "people": {"living_there": 640000000, "who": ["ombrey", "tender"], "how": "They live in bright canal cities and work for a House, or for somebody who owes one."},
+  "geology": "It is heavy, mild and wet, with a crust that still breaks and folds. Rivers cut down through the folds to rich veins of metal, and made canyons that the narrow seas have partly filled.",
+  "name_origin": "A mere is a lake, and the first vault stood beside one."
  }
 }

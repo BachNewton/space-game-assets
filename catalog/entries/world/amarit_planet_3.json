@@ -12,5 +12,15 @@
  "scan": {
   "scan": "Breathable, 13 degrees, farms and small towns under a bright ring. Mended walls everywhere.",
   "study": "Under many houses there is a second way out. The newest ones have it as well. Nobody here believes that it is over."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 740, "what": "The towns took power back from their last king and agreed to settle their disputes at one table, where everybody could hear."},
+   {"event": "event_amarit_exile", "what": "The Directorate came for the water. It brought order, schools and a list of crops, and everyone who objected was written down. Half a million got away. Most did not."},
+   {"event": "event_amarit_return", "what": "The garrison left in nine days. The people who came home on borrowed ships and the people who had stayed did not recognize each other's songs, and they rebuilt the towns together."}
+  ],
+  "people": {"living_there": 6500000, "who": ["amarit"], "how": "They live on farms and in small towns, several households to a yard, and many have taken in strangers from other wars."},
+  "geology": "It is a mild, wet world with a moving crust and good soil. Its nearer moon broke up in the past and became the ring, which sheds stones and throws a bright light on the nights.",
+  "name_origin": "It had another name before the exile. People voted to keep this one, and some of the old still use the other."
  }
 }

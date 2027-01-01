@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice giant, 199 below. Official traffic: none. Other traffic: some.",
   "study": "The case has been open for 140 years. Every agency knows about the smugglers. To act would be to claim authority."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 140, "what": "Two agencies claimed it in the same week, and the case has been open since."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody may live here until it is settled who could allow it."},
+  "geology": "It formed slowly at the edge of the system and caught little gas. It is mostly water, ammonia and methane, and some early collision left it tilted by more than half a right angle.",
+  "name_origin": "It is the legal word for something that nobody owns yet. It was entered as a status and read as a name."
  }
 }

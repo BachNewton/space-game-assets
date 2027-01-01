@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Cold sand, thin air, 45 below. One whirlwind that stays in the same place.",
   "study": "There are thousands of short cords in the wind. The administrators have been told that it is dust."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 241, "what": "A guard let go of the cord of a friend at the edge of the whirl, because there was no instruction about where to put it."}
+  ],
+  "people": {"living_there": 36, "who": ["kesh"], "how": "Three twelves of guards live in one barracks, and are never asked what they guard."},
+  "geology": "It is nearly as heavy as {kesh_planet_3} but too cold for rain, and its water lies frozen under the sand. Cliffs around one old crater turn the wind in on itself.",
+  "name_origin": "The plan has a section for what its authors hoped would not be needed."
  }
 }

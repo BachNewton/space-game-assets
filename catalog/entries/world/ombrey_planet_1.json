@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Iron-stained rock, no air, 190 degrees. Flakes of stone peel off in the heat.",
   "study": "There is no gold in it at all. The assay from the first rush is still displayed on {ombrey_station}, next to what the shares had cost."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 440, "what": "Somebody sold shares in a golden planet. Six thousand people came to dig, and the assay was published after the last share had been sold."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; apprentices are brought once, to see it."},
+  "geology": "It is small, hot and long out of air. Its rock is stained by iron that rusted while there was still water. The surface swells by day and shrinks at night, and comes off in flakes.",
+  "name_origin": "It is a small old coin, and the joke was made by those who had lost large ones."
  }
 }

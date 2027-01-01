@@ -12,5 +12,13 @@
  "scan": {
   "scan": "496 degrees, lava, no air. One peak that stands in sunlight above a dark valley.",
   "study": "The valley has been surveyed for a yard nine times. Each time the order that would open it has been for a later date."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 296, "what": "The founders had the valley measured for a yard. It has been measured eight times since, and the order to build is always dated later."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody is posted here, and machines fetch the metal."},
+  "geology": "The star is so near that the day side never hardens. The dark side is solid, and along the edge the crust has been squeezed up into ranges with peaks that reach back into the light.",
+  "name_origin": "It was the founders' entry on the first chart, and is taken to mean what it says."
  }
 }

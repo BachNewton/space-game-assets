@@ -8,9 +8,18 @@
  "long": "One side always faces the star. In the twilight lie flats of powder as fine as flour, and it isn't only dust.",
  "system": "lorune_system",
  "orbit": [2],
- "values": {},
+ "values": {"surface": {"dust": 0.62, "rock": 0.28, "sand": 0.1}},
  "scan": {
   "scan": "White mineral powder, thin air, 63 degrees. Movement in it that the wind doesn't explain.",
   "study": "The movement follows visitors. It has made you, twice, from behind. It doesn't seem to want anything."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 760, "what": "A reader stood still to take notes and looked up to see herself. Her report was sent back twice with a request to rest first."},
+   {"years_ago": 300, "what": "The College closed the flats to mining. The powder would have sold well as a polish."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and research parties may not stay longer than nine days."},
+  "geology": "Shallow water once lay in the lowlands and left beds of white mineral behind. One side has faced the star ever since, and a steady wind grinds the beds to flour and drops it in the twilight.",
+  "name_origin": "Scribes shook a white powder of that name on a page to make it take ink."
  }
 }

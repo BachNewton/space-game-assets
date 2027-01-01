@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Rock, no air, almost no gravity. One very old moving object in a crater wall.",
   "study": "It has been moving for 300 years without a motor. The Order reads the turning of the moon from it."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_oshene_first_ships", "what": "One ship of the first two landed here."},
+   {"years_ago": 300, "what": "The pendulum was let go by the oldest member of the Order, who had asked not to be told how long it would swing."}
+  ],
+  "people": {"living_there": 12, "who": ["oshene"], "how": "Twelve observers live in a dome beside the crater, and have no radio link to the other moon."},
+  "geology": "It is a lump of rock with some ice in it, too small to have ever melted. It circles so close to {oshene_planet_3} that it turned one face to it almost at once.",
+  "name_origin": "It is named after the first of the two offices of the Order."
  }
 }

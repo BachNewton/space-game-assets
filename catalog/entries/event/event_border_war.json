@@ -1,0 +1,10 @@
+{
+ "id": "event_border_war",
+ "kind": "event",
+ "culture": "brannoc",
+ "name": "The oath against the Selvane",
+ "state": "ready",
+ "short": "The twelve hearths swear to fight the Selvane, and an oath can't be taken back.",
+ "long": "The clans say that it began with listeners found under the walls of three holds. The Assembly says that it began with the fleet those listeners had been sent to watch. Both are in the College's archive, with sources. It was never one long battle: whole generations passed without a shot.",
+ "values": {"years_ago": 340, "lasted_years": 282, "peoples": ["brannoc", "selvane"], "after": ["event_brannoc_first_ships", "event_selvane_first_ships"]}
+}

@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Rock, no air, 190 degrees in the sun. Hundreds of hollow spaces close under the surface.",
   "study": "Some of the domes hold goods, and a few hold people who ran out of time. Knock before you cut."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 320, "what": "The first ship to come down here fell through the roof of a dome. Her crew were unhurt, and used it to store their cargo."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here for long; people who hide something come and go."},
+  "geology": "Its lava was full of gas. As the crust set, the gas gathered under it and pushed it up into domes, then leaked away. Without weather even very thin roofs have lasted.",
+  "name_origin": "It means to have no money left. The first prospectors went home that way."
  }
 }

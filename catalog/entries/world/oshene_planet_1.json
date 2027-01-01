@@ -8,9 +8,18 @@
  "long": "One side faces the star and runs like water. At the line of night it freezes, in the same place, so exactly that the Order calibrates with it.",
  "system": "oshene_system",
  "orbit": [1],
- "values": {},
+ "values": {"surface": {"rock": 0.5, "lava": 0.4, "glass": 0.1}},
  "scan": {
   "scan": "Molten day side, frozen night side, no air. The edge between them moves by less than a meter in a year.",
   "study": "The balance is so fine that the line records every change of the star. Reading it backwards gives forty thousand years of weather on a sun."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 620, "what": "Two observers who had never met drew the line of night from two cities. It was the first thing that the Order called known.", "before_ships": true},
+   {"years_ago": 440, "what": "Instruments were set down along the line, and the jump tables of six peoples are checked against them."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, and the instruments are changed by machines."},
+  "geology": "It is so close to its star that the day side is molten rock. The line where the rock freezes depends only on how bright the star is, and {oshene_system} hardly changes.",
+  "name_origin": "In a proof it is the statement that everything else rests on."
  }
 }

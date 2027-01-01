@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice at 219 below. One wall of dressed stone with nine thousand names on it.",
   "study": "The names are of people who were told that they would be safe. The letter is signed."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 25, "what": "The College voted to build the wall, and then voted on where. Some wanted it in the capital, and the vote was close."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; each student comes once, and the ship waits."},
+  "geology": "It is barely large enough to be round, nearly half of it ice, and was left over when {lorune_planet_6} formed. No wind, tide or fire has ever touched it, and a wall can stand here for as long as there is a moon.",
+  "name_origin": "Printers add a list of mistakes to a finished book. The moon had another name before the wall."
  }
 }

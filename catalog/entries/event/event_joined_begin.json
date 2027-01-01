@@ -1,0 +1,10 @@
+{
+ "id": "event_joined_begin",
+ "kind": "event",
+ "culture": "joined",
+ "name": "The first nine",
+ "state": "ready",
+ "short": "Nine people in a failing mining shelter link their minds to save air, and live.",
+ "long": "They were miners and a medic, of four peoples. The link was meant to last until the supply ship came. When it came, its crew found nine people who were well, calm and very glad to see them.",
+ "values": {"years_ago": 61, "peoples": ["joined"], "first_flight_of": "joined"}
+}

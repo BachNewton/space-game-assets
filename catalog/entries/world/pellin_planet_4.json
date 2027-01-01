@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Rock and quartz, 91 below, no air. One long fault, working all the time.",
   "study": "The crystals flash when they are squeezed. The flash travels along the fault with the moon, and honest people have built a clock on it."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 280, "what": "A miner noticed that the ground lit up twice a day and sold the knowledge to a clockmaker."},
+   {"event": "event_trade_war", "what": "Ships that were hunted by the Houses dropped their cargo here and came back for it later."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "There is no town here; prospectors and people who have lost a crate come for a few days."},
+  "geology": "It is a cold world of rock, but its close little moon bends it as it passes and keeps one old fault at work. Quartz in the fault gives off light when it is squeezed.",
+  "name_origin": "Thieves sell to a fence, and this is where they used to meet theirs."
  }
 }

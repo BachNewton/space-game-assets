@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Scorching ground, 359 degrees, lava, no air. A few spots are far too cold to be real.",
   "study": "The cold spots are real. Gas that bursts out from below chills as it spreads. You can freeze to death on {hallin_planet_3_moon_1} with lava in sight."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 310, "what": "Miners began to come for the metals that the ice moon lacks. In the first year more of them died of cold than of heat."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; work crews stay in orbit and come down for a few hours."},
+  "geology": "Three moons pull on each other here and keep this one's path from becoming round, and so {hallin_planet_3} goes on kneading it. Gas is trapped in the melted rock, and where it breaks out it expands and turns cold.",
+  "name_origin": "Children called it that, and the surveyors gave up correcting them."
  }
 }

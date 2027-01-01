@@ -64,14 +64,14 @@ Another entry is always named by its id. Ignore fields and kinds that you don't 
   year, which makes the seasons. `same_side_to` names what the world always shows one face.
 - **`seasons`** says it in words: how strong the tilt makes them, and how much more light falls at the nearest point of the orbit. A moon shares its planet's tilt.
 - **`light`**: how strong the star shines there and how wide it stands in the sky.
-- **`air`** is the short answer for the rules of the game. **`atmosphere`** has pressure and gases, **`surface`** what the ground is, **`made_of`** the whole world.
+- **`air`** is the short answer for the rules of the game. **`atmosphere`** has pressure and gases, **`surface`** what the ground is (rock, sand, ice, lava, sulfur and so on), **`made_of`** the whole world.
   Shares add up to 1.
 - **Order:** the planets of a system count outward from the star in `worlds`, each followed by its moons. `around` names what a world circles.
 
 Orbits, sizes and tilts come from `<culture>/home-system/system_data.json`. `tools/world_facts.py` works out the rest the same way every time, and an entry can overrule air,
 ground and the lean of the axis where its story needs it. The script refuses what can't be, such as an open sea without air.
 
-A world's `lore` stands beside its `values`. Worlds without it are still to be written.
+Every world has `lore`, which stands beside its `values`.
 
 - **`history`**: one to four lines, oldest first, each with `years_ago` and `what` happened there. Years count back from the game's present, and null means that
   nobody knows. A line with `event` is that world's part in something larger: the id of an entry of the kind `event`.

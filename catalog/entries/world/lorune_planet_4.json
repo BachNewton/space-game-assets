@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Ice at 130 below, half of normal gravity. Deep parallel cracks, moving.",
   "study": "The two walls of each crack match in every detail. Be out by evening."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 700, "what": "A survey team camped in a crack and was woken by the walls. All four got out."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, since there is no ground that can be trusted overnight."},
+  "geology": "It is half as heavy for its size as the worlds farther in, with a thick crust of ice over rock. In a day of 22 hours the ice warms and cools quickly, and old seams in it open and close each time.",
+  "name_origin": "Scribes call the right-hand page the recto."
  }
 }

@@ -1,0 +1,10 @@
+{
+ "id": "event_trade_war",
+ "kind": "event",
+ "culture": "none",
+ "name": "The fuel war",
+ "state": "ready",
+ "short": "The Houses and the Pellin fight for eight years over who may take fuel from one pale giant.",
+ "long": "The Houses had bought the fuel rights from a harbor master who had no right to sell them. The Pellin had never thought that anyone could own a cloud. Most of those who were killed had been carrying something else altogether.",
+ "values": {"years_ago": 171, "lasted_years": 8, "peoples": ["pellin", "ombrey"], "after": ["event_pellin_landing", "event_ombrey_first_ships"]}
+}

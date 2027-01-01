@@ -8,9 +8,17 @@
  "long": "Heat from below keeps the water free, and the weak gravity lets the waves grow tall and slow.",
  "system": "hallin_system",
  "orbit": [4, 2],
- "values": {},
+ "values": {"surface": {"water": 1}},
  "scan": {
   "scan": "Salt water at eleven degrees under thin air. Waves of 15 m at walking speed. Flying animals in large numbers.",
   "study": "None of the animals ever lands, because there isn't any land. They sleep in the air, a few seconds at a time."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 185, "what": "A ship on fire came down in the sea because there was nothing else to come down on. Everyone lived, and they brought home the first drawings of the birds."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; there is nowhere to stand."},
+  "geology": "A fifth of it is water, with no land above it. Strong tides heat the floor of the sea, enough to keep the whole of it at eleven degrees so far from any sun.",
+  "name_origin": "It is a small lake in the mountains. From the first orbit it looked like one."
  }
 }
