@@ -19,7 +19,7 @@ import msvcrt
 
 SLOTS, EXTRA, THREADS = 4, 3, 4
 GENTLE = 2
-BUSY, FREE_GB = 82, 8          # an extra copy needs the processor below this percentage and this much free memory
+BUSY, FREE_GB = 92, 6          # an extra copy needs the processor below this percentage and this much free memory
 GPU_MB, SETTLE = 3600, 8       # what a large run takes on the graphics card, and the seconds a new run gets to claim it
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slots")

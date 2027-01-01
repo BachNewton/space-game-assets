@@ -97,8 +97,20 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
 - Light follows life: lit where people are, dark in empty rooms, whole rooms at a time.
 - Keep the ship length in Part 2, within 10%.
 
+**Tone**
+- This is a serious space drama in the spirit of Star Trek: exploration, duty, diplomacy and war, with questions that have no easy answer. It is hopeful
+  because people do the right thing when it costs them something, not because life is pleasant.
+- Every culture wants something that another can't give up. Every place has something at stake: lives, land, knowledge, freedom, a debt. Space is dangerous, and
+  mistakes kill.
+- People are professionals, explorers, soldiers, officials, refugees. They are capable and under pressure, and they disagree for good reasons.
+- Warmth and humor exist as they do on a real crew: seldom, earned, between people who know each other. Never the mood of a whole room, ship or culture.
+- Nothing is cute, quaint or whimsical: no tea and slippers, no winks, no lovable quirks as a stand-in for character. Ship and place names sound like names that people
+  would serve, fight or die under.
+- It shows in what we make: light that is directed, with real darkness; rooms built for work and for emergencies; equipment that is used; faces and movement that are composed and
+  alert. Homes aboard are lived in, yet still part of a ship that can lose its air.
+
 **How they get along**
-- Technology is never the enemy, and the human future is a hopeful one: no want, no money worries, a crew that trusts each other.
+- Technology is never the enemy, and the human future is a hopeful one: no want, and a crew that trusts each other with its life. Humans still have to defend it, and not everyone in space wants it.
 - That is the human story, not everyone's. Between cultures there are alliances, trade, old grudges and open war.
   `star-map.json` says who stands where, and why. Every side has its own good reasons; nobody is evil for its own sake.
 - Let it show in the work: patched battle scars, guarded gates, escorts, refugees, two flags sharing a shipyard.
