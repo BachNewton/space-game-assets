@@ -21,6 +21,7 @@
   "range_ly": 50,
   "jump_charge_s": 45,
   "stance": {"distance_m": 3000, "leaves_at": 0.9},
+  "model_faults": ["Muzzle_01 points at the ship's own works 5 m away"],
   "price": 1900000
  },
  "scan": {

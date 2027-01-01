@@ -52,10 +52,10 @@ Between stars an ordinary ship makes 1 light-year a day, a freighter half, the f
 
 ## What the test fights show
 
-- **Each ship does what its people want in a fight.** 12 of 13 pass the test of their own job: the human ship holds fire for 30 s and still
+- **Each ship does what its people want in a fight.** All 13 pass the test of their own job: the human ship holds fire for 30 s and still
   gets away from any of 11 ships, the Pellin ship gets away from all 11, the Selvane ship takes a third of an enemy's strength in one strike and is gone.
-- **The Brannoc ship fails its test.** It is the last to fall under the fire of the strongest station, after 66 s, but needs 60 s to get there and stop. That
-  leaves 6 s at the gate, and the test asks for 20. Passing the gate without stopping takes 32 s.
+- **The Brannoc ship goes first.** It comes at the strongest station as fast as it can still stop, 281 m/s, and is under fire from 11 km out. It stands at the gate
+  after 57 s and lasts 80 s, longer than any other ordinary ship. The test asks for 20 s at the gate.
 - **No ordinary ship beats all others.** The Brannoc ship beats or drives off ten of twelve. The human ship accelerates harder, stays out of reach of its
   beams and wears it down in seven minutes, and the Joined's ship takes it in.
 - **The Joined's ship beats every ship that comes alone** and loses to three together, in about a minute and a half.

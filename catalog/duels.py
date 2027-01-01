@@ -219,6 +219,39 @@ def duels():
     return table
 
 
+class Assault(Side):
+    """Comes in from far away, as fast as it can and still stop at the gate. It turns round and brakes with its main engines, or brakes at once with
+    its thrusters, whichever lets it come in faster."""
+    def plan(self, way):
+        turn = math.pi / self.turn + self.turn / self.turn_more
+        main, back = self.push["forward"], self.push["back"]
+        fast = main * (math.sqrt(turn * turn + 2 * way / main) - turn)
+        slow = math.sqrt(2 * back * way)
+        self.fast, self.coast, self.brake = (fast, turn, main) if fast > slow else (slow, 0, back)
+        self.clock = 0
+        return self.fast
+
+    def steer(self, foe, leaving, pulled):
+        before = max(0, min(self.speed[0], self.fast - self.brake * max(0, self.clock - self.coast)))
+        self.clock += STEP
+        after = max(0, self.fast - self.brake * max(0, self.clock - self.coast))
+        self.next = [(after - before) / STEP, 0]
+
+
+def assault(i, station):
+    """How long a ship needs to the gate and how long it lasts, both from the moment when the station can first hit it, how far out that is, and its speed there."""
+    gate, a, b = 200, Assault(i), Side(station)
+    a.leaves, torpedo = 0, next(g for g in b.guns if g["k"] == "torpedo")
+    far, reach = 0, torpedo["range_m"]
+    for _ in range(50):                                               # a torpedo reaches a ship that comes closer from farther away than range_m
+        far = reach + a.plan(far - gate if far else reach - gate) * torpedo["burn_s"]
+    torpedo["range_m"] = far
+    f = Fight([a], [b], far)
+    a.speed = [a.fast, 0]
+    held = f.run(600)
+    return a.coast + a.fast / a.brake, held, far, a.fast
+
+
 def jobs():
     """One test for each ship: what its culture wants to do in a fight (universe-guide.md, section 3)."""
     others = lambda i: [x for x in SHIPS if x not in (i, "joined_ship")]
@@ -257,20 +290,11 @@ def jobs():
             f.run(60)
         n += [lost] if a.state in ("left", "fights") and a.hull > a.hull_full * .25 else []
     say("selvane_ship", "strikes once from hiding and is gone in under a minute", len(n) >= 9 and sum(n) / len(n) > .25, f"away from {len(n)} of 11, and took {sum(n) / max(1, len(n)):.0%} of their strength on average")
-    held = {}
-    for x in SHIPS[:-1]:
-        a = Side(x)
-        a.wants, a.leaves = 60, 0
-        t = fight([a], [Side("stelk_station")], distance=4000, seconds=300)
-        held[x] = t
-    rank = sorted(held, key=held.get, reverse=True)
-    a = Side("brannoc_ship", fires_from=10 ** 9)
-    a.wants, a.leaves = 60, 0
-    f = Fight([a], [Side("stelk_station", fires_from=10 ** 9)], 4000)
-    while math.dist(a.at, f.b[0].at) > 200:
-        f.run(STEP)
-    say("brannoc_ship", "goes through the gate of the strongest station first", rank[0] == "brannoc_ship" and held["brannoc_ship"] > f.t + 20,
-        f"needs {f.t:.0f} s to get there and stop, and lasts under its fire for " + ", ".join(f"{held[x]:.0f} s ({x.split('_')[0]})" for x in rank[:4]))
+    runs = {x: assault(x, "stelk_station") for x in SHIPS[:-1]}
+    rank = sorted(runs, key=lambda x: runs[x][1], reverse=True)
+    there, held, far, fast = runs["brannoc_ship"]
+    say("brannoc_ship", "goes through the gate of the strongest station first", rank[0] == "brannoc_ship" and held > there + 20,
+        f"comes in range {far / 1000:.1f} km out at {fast:.0f} m/s, stands at the gate after {there:.0f} s, and lasts under fire for " + ", ".join(f"{runs[x][1]:.0f} s ({x.split('_')[0]})" for x in rank[:4]))
     n = [x for x in others("pellin_ship") if last("pellin_ship", [x], 0)]
     say("pellin_ship", "runs", len(n) == 11, f"from {len(n)} of 11 ships")
     cost = []

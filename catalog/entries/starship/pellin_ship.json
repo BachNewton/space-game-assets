@@ -19,7 +19,8 @@
   "speed_ly_day": 2.5,
   "range_ly": 60,
   "jump_charge_s": 6,
-  "stance": {"distance_m": 5000, "leaves_at": 0.95}
+  "stance": {"distance_m": 5000, "leaves_at": 0.95},
+  "model_faults": ["Tractor_02 points at a container 0.9 m away"]
  },
  "scan": {
   "glance": "A Pellin trader, 65 m, patched from at least four other ships.",

@@ -10,7 +10,7 @@
  "values": {
   "role": "Breaching and assault",
   "build": "armored",
-  "split": {"shield": 22, "hull": 36, "beams": 14, "torpedoes": 16, "drive": 8, "reach": 4},
+  "split": {"shield": 22, "hull": 38, "beams": 14, "torpedoes": 14, "drive": 8, "reach": 4},
   "beam": {"name": "Forge beams", "range_m": 1600, "interval_s": 1.5},
   "torpedo": {"name": "Hammerfall torpedoes", "range_m": 5000, "interval_s": 14, "carried": 40},
   "crew": {"normal": 144, "fewest": 12, "most": 480},

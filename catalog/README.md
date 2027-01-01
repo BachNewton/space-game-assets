@@ -41,7 +41,7 @@ A field that is missing doesn't exist for that thing. Some kinds have more:
 - **Point of interest:** `secret` is what there is to find out. Nothing else in the catalog gives it away, so show it only when it is earned.
 - **Culture:** `hail` (first words over the radio: friendly, wary, hostile) and `relations` with every neighbor, from `star-map.json`.
 - **Ship, craft, station:** see "Flight" below. `shield`, `hull` with its `sections`, `beam`, `torpedo`, `tractor`, `flight`, `crew`, `rooms`. `damage` is for one
-  mount and one shot. `model_lacks` lists what its model still needs.
+  mount and one shot. `model_lacks` lists what its model still needs, and `model_faults` what is wrong in it.
 - **Good, material:** `made_by`, `wanted_by` and `banned_by` are cultures. Prices are in marks.
 - **Clothing:** `kit` is the people kit that holds it and `node` is the part to show.
 
@@ -63,7 +63,7 @@ Another entry is always named by its id. Ignore fields and kinds that you don't 
 - **Direction:** a marker's own +Z (-Y in Blender) points the way that `marker_directions` says for its kind, and its +Y is up. `Muzzle_03` is of the kind `Muzzle`,
   and `Dock_01_Rest` of the kind `Dock_Rest`. For a kind that isn't listed use only the position.
 - **They move:** these are the places at rest. Guns, launchers and docking ports move with their clips, so read the node in the model while it plays.
-  Some guns rest inside the hull until `Weapons_Deploy` has played.
+  Some guns and launchers rest inside the hull until `Weapons_Deploy` has played, and one tractor beam until `Tractor_Deploy` has. That is by design.
 
 ## Versions and saved games
 

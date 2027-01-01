@@ -80,6 +80,9 @@
     "stance": {
      "$ref": "common.json#/$defs/stance"
     },
+    "model_faults": {
+     "$ref": "common.json#/$defs/model_faults"
+    },
     "build": {
      "enum": [
       "light",
