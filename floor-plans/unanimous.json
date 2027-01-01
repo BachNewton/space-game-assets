@@ -1,0 +1,69 @@
+{
+ "ship": "unanimous",
+ "decks": [
+  {"id": "Deck_01", "name": "Loop", "floor": 596.42},
+  {"id": "Deck_02", "name": "Arrivals", "floor": 591.2},
+  {"id": "Deck_03", "name": "Skin", "floor": 571.0}
+ ],
+ "rooms": [
+  {"id": "Room_Bridge", "kind": "bridge", "deck": "Deck_01", "outline": [[189, -55.6], [206, -55.6], [212.5, -59.5], [214.4, -64], [212, -69], [205, -72.5], [197.6, -73.3], [190, -72.5], [183, -69], [180.8, -64], [182.6, -59.5]], "height": 8.5, "source": "model", "file": "unanimous_bridge.glb"},
+  {"id": "Room_Engine", "kind": "engine", "deck": "Deck_01", "outline": [[186.8, -48], [208.4, -48], [208.4, -18.4], [186.8, -18.4]], "height": 16.6, "source": "model", "floor": 594.8, "file": "unanimous_engine_room.glb", "note": "The Pulse hangs at the center of the Loop, as the Seam's current runs round the ship. Everyone awake walks around it."},
+  {"id": "Room_Briefing", "kind": "briefing", "deck": "Deck_01", "outline": [[178.85, -45.88], [184.92, -51.95], [180.28, -58.91], [171.89, -50.52]], "height": 3.2, "source": "new", "note": "A ring of nine places to stand, for the first moment of a thought. Nothing is decided here; it is only where it starts."},
+  {"id": "Room_Officer_Quarters", "kind": "officer_quarters", "deck": "Deck_01", "outline": [[175.38, -28.9], [175.38, -37.5], [165.21, -39.52], [165.21, -26.88]], "height": 3.2, "source": "new", "note": "Nine cradles for the nine who stand in the Quorum next. No name is on any of them."},
+  {"id": "Room_Science_Lab", "kind": "science_lab", "deck": "Deck_01", "outline": [[178.71, -20.72], [175.42, -28.66], [168.2, -27.23], [172.59, -16.63]], "height": 3.2, "source": "new", "note": "Things that haven't joined yet, and what they answered."},
+  {"id": "Room_Security", "kind": "security", "deck": "Deck_01", "outline": [[216.49, -45.68], [219.78, -37.74], [227.0, -39.17], [222.61, -49.77]], "height": 3.2, "source": "new", "note": "The escort's shields and lamps. There is no cell: nobody stays apart long enough to need one."},
+  {"id": "Room_Commons", "kind": "commons", "deck": "Deck_01", "outline": [[219.82, -37.5], [219.82, -28.9], [232.93, -26.3], [232.93, -40.1]], "height": 5, "source": "new", "note": "The Assent: a round floor where the joined stand together, awake, and say nothing."},
+  {"id": "Room_Crew_Quarters", "kind": "crew_quarters", "deck": "Deck_01", "outline": [[216.35, -20.52], [210.28, -14.45], [219.92, -0.01], [230.79, -10.88]], "height": 6, "source": "new", "note": "Forty cradles on three levels: as many minds as the ship needs to fly. The other forty-one thousand lie along the rest of the hull."},
+  {"id": "Room_Cargo", "kind": "cargo", "deck": "Deck_01", "outline": [[233.14, -8.74], [249.59, -1.92], [256.48, -18.55], [240.03, -25.37]], "height": 6, "source": "new", "note": "The Keeping: what people had with them, in order and unused. The Settling Hand and the envoy keep to the intakes and the envoy's bay, hundreds of metres along the arms, and are reached by transporter."},
+  {"id": "Room_Medical", "kind": "medical", "deck": "Deck_02", "outline": [[139.68, -74.14], [129.24, -84.64], [105.42, -60.94], [115.85, -50.45]], "height": 10, "source": "model", "file": "unanimous_medical_bay.glb", "note": "The Welcome, right inside the collar, so that new arrivals walk its length before anything else."},
+  {"id": "Room_Transporter", "kind": "transporter", "deck": "Deck_02", "outline": [[144.44, -82.4], [138.79, -88.08], [134.54, -83.84], [140.18, -78.17]], "height": 3, "source": "new", "note": "Eight pads in a ring, facing the Welcome's door."},
+  {"id": "Room_Airlock", "kind": "airlock", "deck": "Deck_03", "outline": [[260.0, -30.48], [257.85, -25.41], [261.44, -23.89], [263.59, -28.95]], "height": 2.6, "source": "model", "file": "unanimous_airlock.glb"}
+ ],
+ "connectors": [
+  {"id": "Hallway_01", "kind": "hallway", "deck": "Deck_01", "outline": [[193.22, -11.2], [185.14, -14.55], [178.95, -20.74], [175.6, -28.82], [175.6, -37.58], [178.95, -45.66], [185.14, -51.85], [193.22, -55.2], [201.98, -55.2], [201.42, -52.4], [193.78, -52.4], [186.72, -49.48], [181.32, -44.08], [178.4, -37.02], [178.4, -29.38], [181.32, -22.32], [186.72, -16.92], [193.78, -14.0]], "height": 3.2, "note": "Starboard half of the Loop. The joined walk it all in one direction."},
+  {"id": "Hallway_02", "kind": "hallway", "deck": "Deck_01", "outline": [[201.98, -55.2], [210.06, -51.85], [216.25, -45.66], [219.6, -37.58], [219.6, -28.82], [216.25, -20.74], [210.06, -14.55], [201.98, -11.2], [193.22, -11.2], [193.78, -14.0], [201.42, -14.0], [208.48, -16.92], [213.88, -22.32], [216.8, -29.38], [216.8, -37.02], [213.88, -44.08], [208.48, -49.48], [201.42, -52.4]], "height": 3.2, "note": "Port half of the Loop."},
+  {"id": "Hallway_03", "kind": "hallway", "deck": "Deck_01", "outline": [[196.1, -18.2], [199.1, -18.2], [199.1, -14.1], [196.1, -14.1]], "height": 2.8},
+  {"id": "Hallway_04", "kind": "hallway", "deck": "Deck_01", "outline": [[177.71, -42.95], [172.98, -44.91], [146.39, -71.65], [144.4, -69.68], [171.4, -42.53], [176.65, -40.37]], "height": 2.8, "slope": [[170.78, -45.14, 596.42], [146.1, -69.95, 591.2]], "note": "A long easy slope, one in seven, between arriving and belonging."},
+  {"id": "Hallway_05", "kind": "hallway", "deck": "Deck_02", "outline": [[146.32, -71.72], [126.75, -91.39], [129.17, -96.94], [126.61, -98.06], [123.43, -90.76], [144.33, -69.75]], "height": 2.8},
+  {"id": "Hallway_06", "kind": "hallway", "deck": "Deck_01", "outline": [[217.48, -23.45], [235.96, -15.8], [237.03, -18.38], [218.55, -26.04]], "height": 2.8},
+  {"id": "Hallway_07", "kind": "hallway", "deck": "Deck_03", "outline": [[222.05, -21.67], [230.66, -18.1], [259.45, -20.85], [260.8, -24.05], [258.41, -25.06], [257.66, -23.29], [231.06, -20.75], [223.04, -24.07]], "height": 2.6},
+  {"id": "Lift_01", "kind": "lift", "outline": [[225.91, -23.15], [227.94, -22.31], [228.76, -24.3], [226.73, -25.14]], "height": 2.4, "stops": ["Deck_01", "Deck_03"]},
+  {"id": "Ladder_01", "kind": "ladder", "outline": [[224.02, -18.58], [225.86, -17.81], [226.57, -19.52], [224.72, -20.29]], "height": 2.4, "stops": ["Deck_01", "Deck_03"]}
+ ],
+ "doors": [
+  {"id": "Door_01", "between": ["Room_Bridge", "Hallway_01"], "at": [197.6, -55.4], "deck": "Deck_01"},
+  {"id": "Door_02", "between": ["Hallway_01", "Room_Briefing"], "at": [184.3063925136929, -51.16051224213831], "deck": "Deck_01"},
+  {"id": "Door_03", "between": ["Hallway_01", "Hallway_02"], "at": [193.54, -12.8], "deck": "Deck_01", "width": 2},
+  {"id": "Door_04", "between": ["Hallway_01", "Hallway_02"], "at": [201.66, -53.6], "deck": "Deck_01", "width": 2},
+  {"id": "Door_05", "between": ["Hallway_03", "Room_Engine"], "at": [197.6, -18.3], "deck": "Deck_01"},
+  {"id": "Door_06", "between": ["Hallway_02", "Hallway_03"], "at": [197.6, -14.05], "deck": "Deck_01"},
+  {"id": "Door_07", "between": ["Hallway_01", "Room_Officer_Quarters"], "at": [175.5, -33.2], "deck": "Deck_01"},
+  {"id": "Door_08", "between": ["Hallway_01", "Room_Science_Lab"], "at": [177.18, -24.74], "deck": "Deck_01"},
+  {"id": "Door_09", "between": ["Hallway_01", "Hallway_04"], "at": [177.18, -41.66], "deck": "Deck_01", "width": 2},
+  {"id": "Door_10", "between": ["Hallway_02", "Room_Security"], "at": [218.02, -41.66], "deck": "Deck_01"},
+  {"id": "Door_11", "between": ["Hallway_02", "Room_Commons"], "at": [219.7, -33.2], "deck": "Deck_01", "width": 2},
+  {"id": "Door_12", "between": ["Hallway_02", "Room_Crew_Quarters"], "at": [213.23, -17.57], "deck": "Deck_01"},
+  {"id": "Door_13", "between": ["Hallway_02", "Hallway_06"], "at": [218.02, -24.74], "deck": "Deck_01", "width": 2},
+  {"id": "Door_14", "between": ["Hallway_06", "Room_Cargo"], "at": [236.54, -17.07], "deck": "Deck_01", "width": 2},
+  {"id": "Door_15", "between": ["Hallway_06", "Lift_01"], "at": [226.9, -22.66], "deck": "Deck_01"},
+  {"id": "Door_16", "between": ["Hallway_06", "Ladder_01"], "at": [225.68, -19.98], "deck": "Deck_01"},
+  {"id": "Door_17", "between": ["Hallway_04", "Hallway_05"], "at": [145.35789093742002, -70.69851781054352], "deck": "Deck_02", "width": 2},
+  {"id": "Door_18", "between": ["Hallway_05", "Room_Medical"], "at": [134.53, -79.46], "deck": "Deck_02", "width": 2},
+  {"id": "Door_19", "between": ["Hallway_05", "Room_Transporter"], "at": [137.29, -80.94], "deck": "Deck_02", "width": 1.6},
+  {"id": "Door_20", "between": ["Hallway_07", "Lift_01"], "at": [226.88, -22.61], "deck": "Deck_03"},
+  {"id": "Door_21", "between": ["Hallway_07", "Ladder_01"], "at": [225.7, -20.02], "deck": "Deck_03"},
+  {"id": "Door_22", "between": ["Hallway_07", "Room_Airlock"], "at": [259.6272806067172, -24.60385698808234], "deck": "Deck_03"}
+ ],
+ "ports": [
+  {"id": "Port_01", "opens_to": "Hallway_05", "at": [127.89, -97.5], "deck": "Deck_02"}
+ ],
+ "hull_changes": [
+  {"part": "AirlockPorch_01", "room": "Room_Airlock", "change": "The porch and the skin behind it are closed. Open them for the finished airlock, which stands level behind the tilted porch."},
+  {"part": "Hull", "room": "Room_Airlock", "change": "The porch and the skin behind it are closed. Open them for the finished airlock, which stands level behind the tilted porch."},
+  {"part": "Hull", "room": "Hallway_01", "change": "The hull's skin runs on behind the Quorum, between the finished bridge and the rest of the ship. Open it over the Loop's first 14 m on either side of the bridge door, inside the Quorum's own shell."},
+  {"part": "Quorum_Window", "room": "Hallway_01", "change": "The Quorum's outer shell reaches 5 m behind the finished bridge. End it at the bridge's rear wall, or open it for the Loop on both sides of the door."},
+  {"part": "Hull", "room": "Hallway_02", "change": "The hull's skin runs on behind the Quorum, between the finished bridge and the rest of the ship. Open it over the Loop's first 14 m on either side of the bridge door, inside the Quorum's own shell."},
+  {"part": "Quorum_Window", "room": "Hallway_02", "change": "The Quorum's outer shell reaches 5 m behind the finished bridge. End it at the bridge's rear wall, or open it for the Loop on both sides of the door."},
+  {"part": "Hull", "room": "Hallway_05", "change": "The recess behind the docking collar is closed. Open it 2.8 m wide for the arrivals' passage."}
+ ]
+}

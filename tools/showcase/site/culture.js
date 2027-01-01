@@ -1,16 +1,15 @@
-// A page of full-screen views, one at a time. A scene shows one film or picture at full size and keeps the rest in the strip below it.
+// A page of full-screen views, one at a time. A scene shows one picture at full size and keeps the rest in the strip below it.
 import { spread, steer } from './steer.js';
 const views = [...document.querySelectorAll('.view')], tabs = [...document.querySelectorAll('.tabs a')], back = document.querySelector('.helm .back'), on = document.querySelector('.helm .on');
 let now = -1;
 
-const play = (v, yes) => v.querySelectorAll('video').forEach(f => yes ? f.play().catch(() => {}) : f.pause());
 const wake = v => v?.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; delete i.dataset.src; });
 
 function go(i) {
   i = Math.max(0, Math.min(views.length - 1, i));
   if (i === now) return;
   now = i;
-  views.forEach((v, k) => { v.classList.toggle('before', k < i); v.classList.toggle('after', k > i); v.inert = k !== i; play(v, k === i); });
+  views.forEach((v, k) => { v.classList.toggle('before', k < i); v.classList.toggle('after', k > i); v.inert = k !== i; });
   wake(views[i]); wake(views[i + 1]);
   if (views[i].matches('.scene') && !views[i].querySelector('.media > *')) pick(views[i], 0);
   const act = views[i].dataset.tab;
@@ -23,16 +22,15 @@ function go(i) {
 function pick(view, k) {
   const all = [...view.querySelectorAll('.strip button')];
   if (k < 0 || k >= all.length) return;
-  const b = all[k], film = b.dataset.kind === 'film', el = document.createElement(film ? 'video' : 'img');
-  if (film) { Object.assign(el, { muted: true, loop: true, playsInline: true, poster: b.dataset.poster }); el.src = b.dataset.href; el.play().catch(() => {}); } else { el.src = b.dataset.href; el.alt = b.title; }
+  const b = all[k], el = Object.assign(new Image(), { src: b.dataset.href, alt: b.title });
   const box = view.querySelector('.media'), old = [...box.children];
-  box.append(el); spread(el, film ? b.dataset.poster : b.dataset.href);
+  box.append(el); spread(el, b.dataset.href);
   const show = () => { el.classList.add('in'); setTimeout(() => old.forEach(o => o.remove()), 500); };
-  film ? show() : (el.decode?.() ?? Promise.resolve()).then(show, show);
+  (el.decode?.() ?? Promise.resolve()).then(show, show);
   all.forEach((x, n) => x.setAttribute('aria-pressed', n === k));
   view.querySelector('.what').textContent = b.title;
   const s = b.parentElement; s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
-  const nextOne = all[k + 1]; if (nextOne && nextOne.dataset.kind !== 'film') new Image().src = nextOne.dataset.href;
+  const nextOne = all[k + 1]; if (nextOne) new Image().src = nextOne.dataset.href;
 }
 const at = v => [...v.querySelectorAll('.strip button')].findIndex(b => b.getAttribute('aria-pressed') === 'true');
 

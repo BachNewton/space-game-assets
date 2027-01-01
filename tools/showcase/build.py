@@ -1,4 +1,4 @@
-"""python build.py [test] : gathers every finished picture and film into the showcase folder in Downloads, with pages to browse them. Safe to run again."""
+"""python build.py [test] : gathers every finished picture into the showcase folder in Downloads, with pages to browse them. Safe to run again."""
 import glob, html, json, os, re, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
@@ -49,12 +49,6 @@ def convert(j):
     im.save(small, quality=82, optimize=True)
 
 
-def film(src, dst):
-    wanted.add(dst)
-    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
-        shutil.copyfile(src, dst)
-
-
 CSS = open(os.path.join(HERE, "style.css"), encoding="utf-8").read()
 JS = open(os.path.join(HERE, "view.js"), encoding="utf-8").read()
 
@@ -69,14 +63,14 @@ def save(path, text):
         f.write(text)
 
 
-count = [0, 0]
+count = [0]
 
 
-def collect(n, folder, name, home, films):
-    """Copies one set; returns its folder name, chapters and films."""
+def collect(n, folder, name, home):
+    """Copies one set; returns its folder name and chapters."""
     there = f"{n:02d} {name}"
     d = os.path.join(OUT, there)
-    for k in ("Pictures", "Thumbnails", "Films"):
+    for k in ("Pictures", "Thumbnails"):
         os.makedirs(os.path.join(d, k), exist_ok=True)
     src = sorted(glob.glob(os.path.join(root(folder), "renders", "*.png")), key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", os.path.basename(f))])
     src += sorted(glob.glob(os.path.join(root(folder), "home-system", "renders", "*.png"))) + sorted(glob.glob(os.path.join(root(folder), "home-system", "renders", "orbit", "*.png")))
@@ -91,35 +85,23 @@ def collect(n, folder, name, home, films):
         picture(f, os.path.join(d, "Pictures", file))
         got.setdefault(c, []).append((file, t))
         count[0] += 1
-    vids = []
-    for f, t in films:
-        s = os.path.join(root(folder), "video", f + ".mp4")
-        if os.path.exists(s):
-            film(s, os.path.join(d, "Films", t + ".mp4"))
-            vids.append((t + ".mp4", t))
-            count[1] += 1
-        else:
-            print("MISSING film", folder, f)
-    return there, got, vids
+    return there, got
 
 
-def gallery(got, vids):
+def gallery(got):
     s = ""
-    if vids:
-        s += '<section id="films"><h2>Films</h2><div class="films">' + "".join(f'<figure><video controls preload="metadata" src="Films/{esc(f)}#t=3"></video><figcaption>{esc(t)}</figcaption></figure>' for f, t in vids) + "</div></section>"
     for c in sorted(got, key=lambda c: ORDER.index(c) if c in ORDER else 99):
         s += f'<section id="{re.sub("[^a-z]", "", c.lower())}"><h2>{esc(c)}</h2><div class="shots">' + "".join(
             f'<a href="Pictures/{esc(f)}"><img loading="lazy" src="Thumbnails/{esc(f)}" alt="{esc(t)}"><span>{esc(t)}</span></a>' for f, t in got[c]) + "</div></section>"
     return s
 
 
-def contents(got, vids):
-    ch = (["Films"] if vids else []) + sorted(got, key=lambda c: ORDER.index(c) if c in ORDER else 99)
+def contents(got):
+    ch = sorted(got, key=lambda c: ORDER.index(c) if c in ORDER else 99)
     return '<nav class="jump">' + "".join(f'<a href="#{re.sub("[^a-z]", "", c.lower())}">{esc(c)}</a>' for c in ch) + "</nav>" if len(ch) > 2 else ""
 
 
 os.makedirs(OUT, exist_ok=True)
-MOVES = [("people_walk", "Away team walking"), ("people_talk", "The crew talking"), ("people_moves", "Every movement")]
 nice = lambda s: " ".join(w if w in SMALL and i else w.capitalize() for i, w in enumerate(s.split("_")))
 cards, content = [], []
 sky = json.load(open(os.path.join(P, "star-map.json"), encoding="utf-8"))
@@ -148,22 +130,20 @@ def relations(folder=None):
 
 
 for i, (folder, ship, species, culture, color, length, purpose, story, three, home) in enumerate(SETS, 1):
-    films = [(three[0], f"{ship}, the ship"), (three[1], f"{nice(three[1])}, the small craft"), (three[2], f"{nice(three[2])}, the station"), *MOVES, ("home_world", f"{home}, day into night"), ("low_orbit", f"{home} from low orbit")]
-    there, got, vids = collect(i, folder, f"{ship} ({species})", home, films)
+    there, got = collect(i, folder, f"{ship} ({species})", home)
     hero = next(f for f, t in got["Ship"] if t == "The ship")
     facts = "".join(f"<div><dt>{a}</dt><dd>{esc(b)}</dd></div>" for a, b in (("People", species), ("Culture", culture), ("Purpose", purpose), ("Length", length), ("Small craft", nice(three[1])), ("Station", nice(three[2])), ("Home world", home)) if b)
-    save(os.path.join(OUT, there, "index.html"), page(ship, f'<header class="set"><img src="Pictures/{esc(hero)}" alt="{esc(ship)}"><div><a class="back" href="../index.html">All cultures</a><h1>{esc(ship)}</h1><p>{esc(story)}</p></div></header><main><dl class="facts">{facts}</dl>{contents(got, vids)}{relations(folder)}{gallery(got, vids)}</main>', color))
+    save(os.path.join(OUT, there, "index.html"), page(ship, f'<header class="set"><img src="Pictures/{esc(hero)}" alt="{esc(ship)}"><div><a class="back" href="../index.html">All cultures</a><h1>{esc(ship)}</h1><p>{esc(story)}</p></div></header><main><dl class="facts">{facts}</dl>{contents(got)}{relations(folder)}{gallery(got)}</main>', color))
     cards.append(f'<a class="card" style="--light:{color}" href="{esc(there)}/index.html"><img loading="lazy" src="{esc(there)}/Thumbnails/{esc(hero)}" alt=""><b>{esc(ship)}</b><i>{esc(species)}. {esc(purpose)}.</i></a>')
-    content.append(dict(folder=folder, there=there, name=ship, species=species, story=story, hero=hero, got=got, films=vids))
+    content.append(dict(folder=folder, there=there, name=ship, species=species, story=story, hero=hero, got=got))
 more = []
 for i, (folder, name, sub, color, story) in enumerate(OTHERS, len(SETS) + 1):
-    films = {"made-people": MOVES, "civilian-ships": list(CIVIL.items()), "shared": [("explosion_hit_small", "Small hit"), ("explosion_shield_impact", "Shield impact"), ("explosion_system_blast", "System blast"), ("explosion_ship_destroyed", "Ship destroyed")]}[folder]
-    there, got, vids = collect(i, folder, name, "", films)
+    there, got = collect(i, folder, name, "")
     allp = [x for c in got.values() for x in c]
     lead = {"made-people": "Tenders, no two", "civilian-ships": "All six at true scale", "shared": "Nebula emission"}[folder]
     hero = next((f for f, t in allp if lead.lower() in t.lower()), allp[0][0])
-    save(os.path.join(OUT, there, "index.html"), page(name, f'<header class="set"><img src="Pictures/{esc(hero)}" alt=""><div><a class="back" href="../index.html">All cultures</a><h1>{esc(name)}</h1><p>{esc(story)}</p></div></header><main>{contents(got, vids)}{gallery(got, vids)}</main>', color))
-    content.append(dict(folder=folder, there=there, name=name, species=name, story=story, hero=hero, got=got, films=vids))
+    save(os.path.join(OUT, there, "index.html"), page(name, f'<header class="set"><img src="Pictures/{esc(hero)}" alt=""><div><a class="back" href="../index.html">All cultures</a><h1>{esc(name)}</h1><p>{esc(story)}</p></div></header><main>{contents(got)}{gallery(got)}</main>', color))
+    content.append(dict(folder=folder, there=there, name=name, species=name, story=story, hero=hero, got=got))
     more.append(f'<a class="card" style="--light:{color}" href="{esc(there)}/index.html"><img loading="lazy" src="{esc(there)}/Thumbnails/{esc(hero)}" alt=""><b>{esc(name)}</b><i>{esc(sub)}.</i></a>')
 
 os.makedirs(os.path.join(P, "downloads"), exist_ok=True)
@@ -175,15 +155,12 @@ for src, name in (("people-kits.md", "People kits.md"), ("shared/ground/README.m
     wanted.add(os.path.join(d, name))
 notes = "".join(f"<section><h2>{esc(t)}</h2><ul>" + "".join(f"<li>{n}</li>" for n in l) + "</ul></section>" for t, l in NOTES)
 save(os.path.join(OUT, "engineer-notes.html"), page("Notes for engineers", f'<header class="plain"><a class="back" href="index.html">All cultures</a><h1>Notes for engineers</h1><p>What to know before loading the models, including what is still rough.</p></header><main class="notes">{notes}</main>'))
-high = os.path.join(OUT, "Highlights.mp4")
-wanted.add(high)
 save(MARK, page("Starship Universe Showcase", f'''<header class="top"><h1>Space Game Assets</h1><p>Ships, people, worlds and the things they carry, made to share one game. Some of them are allies, some trade, and some are at war. Pick a culture to meet its people.</p></header>
 <main>
-{'<section><h2>Highlights</h2><video class="wide" controls preload="metadata" src="Highlights.mp4#t=2"></video></section>' if os.path.exists(high) else ''}
 <section><h2>The cultures</h2><div class="cards">{''.join(cards)}</div></section>
 {relations()}
 <section><h2>Shared by everyone</h2><div class="cards">{''.join(more)}</div></section>
-<section class="foot"><h2>Building the game</h2><p>{count[0]} pictures and {count[1]} films are here, sorted into one folder per culture. <a href="engineer-notes.html">Read the notes for engineers</a> before loading any models.</p></section></main>'''))
+<section class="foot"><h2>Building the game</h2><p>{count[0]} pictures are here, sorted into one folder per culture. <a href="engineer-notes.html">Read the notes for engineers</a> before loading any models.</p></section></main>'''))
 with ThreadPoolExecutor(6) as ex:
     list(ex.map(convert, jobs))
 LIST = os.path.join(HERE, "made.json")          # what earlier runs made: only those files are ever cleared away
@@ -194,4 +171,4 @@ for f in stale:
     os.remove(os.path.join(OUT, f))
 json.dump(sorted(mine), open(LIST, "w", encoding="utf-8"), indent=0)
 size = sum(os.path.getsize(os.path.join(a, f)) for a, _, fs in os.walk(OUT) for f in fs) / 1e6
-print(f"SHOWCASE OK {count[0]} pictures, {count[1]} films, {size:.0f} MB, removed {len(stale)} old files, {OUT}")
+print(f"SHOWCASE OK {count[0]} pictures, {size:.0f} MB, removed {len(stale)} old files, {OUT}")

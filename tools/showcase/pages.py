@@ -63,7 +63,7 @@ def shell(name, body, host, up="", look=None, scripts=(), kind="", day=False):
 
 class Site:
     def __init__(self, host):
-        self.host, self.films = host, []                             # films: (source, place on the host, poster)
+        self.host = host
         self.sets = json.load(open(os.path.join(ROOT, "downloads", "content.json"), encoding="utf-8"))
         self.by = {s["folder"]: s for s in self.sets}
         self.sky = json.load(open(os.path.join(ROOT, "star-map.json"), encoding="utf-8"))
@@ -73,18 +73,6 @@ class Site:
         for n, s in enumerate(self.sets):
             out[s["there"] + "/index.html"] = self.culture(n, s)
         return out
-
-    def film(self, s, file, up=""):
-        """(place on the host, poster) of a film; up is the way from the page to the site's root, None inside the set's own folder."""
-        n, k = s["there"][:2], slug(file[:-4])
-        f = (f'{s["there"]}/Films/{file}', f"films/{n}/{k}.mp4", f'{s["there"]}/Posters/{k}.jpg')
-        if f not in self.films:
-            self.films.append(f)
-        return self.host + f[1], f"Posters/{k}.jpg" if up is None else up + esc(f[2])
-
-    def video(self, s, file, up=""):
-        src, poster = self.film(s, file, up)
-        return f'<video muted loop playsinline preload="none" poster="{poster}" src="{src}"></video>'
 
     def ties(self, folder):
         for b in self.sky["borders"]:
@@ -105,10 +93,9 @@ class Site:
             stops += (f'<section class="stop" id="{folder}" data-set="{folder}" data-species="{esc(species)}" data-at="{",".join(map(str, p["xyz"]))}" data-reach="{p["reach_ly"]}" data-light="{color}" data-sky="{look[3]},{look[4]}" style="--light:{color}"><div>'
                       f'<p class="who">{esc(species)}, {esc(culture)}</p><h2>{esc(name)}</h2><p class="tale">{esc(story)}</p><p class="ties">{ties}.</p><a class="go" href="{esc(s["there"])}/index.html">Go aboard</a></div></section>')
         ports = ""
-        for folder, film in (("made-people", "The crew talking.mp4"), ("civilian-ships", None), ("shared", "System blast.mp4")):
+        for folder in ("made-people", "civilian-ships", "shared"):
             s = self.by[folder]
-            film = film if film in [f for f, _ in s["films"]] else s["films"][0][0]
-            ports += (f'<section class="port view after" id="{folder}">{self.video(s, film)}<div><h2>{esc(s["name"])}</h2><p class="tale">{esc(s["story"])}</p>'
+            ports += (f'<section class="port view after" id="{folder}"><img loading="lazy" src="{esc(s["there"])}/Pictures/{esc(s["hero"])}" alt=""><div><h2>{esc(s["name"])}</h2><p class="tale">{esc(s["story"])}</p>'
                       f'<a class="go" href="{esc(s["there"])}/index.html">Go and see</a></div></section>')
         ports += (f'<section class="port view plain after" id="download"><div><h2>Take it with you</h2><p class="tale">The models and the scripts that build them are on GitHub, in a format any engine can read. You may download them to try them out. To use them in a game or anything else, <a href="{REPO}/blob/main/LICENSE.md">ask for permission first</a>.</p>'
                   f'<p class="cue"><a class="go" href="{REPO}/releases/latest">Download the models</a><a class="go quiet" href="engineer-notes.html">Notes for engineers</a></p></div></section>')
@@ -121,16 +108,13 @@ class Site:
                 f'<div class="dots"></div>{HELM}<script type="application/json" id="ties">{ties}</script>')
         return shell("Space Game Assets", body, self.host, scripts=("site/home.js",), kind="home app")
 
-    def scene(self, s, tab, chapter, shots, films, names):
-        """One full-screen view: films first, then pictures, each a button in the strip."""
+    def scene(self, s, tab, chapter, shots, names):
+        """One full-screen view: pictures, each a button in the strip."""
         see = MODEL.get(chapter)
         if s["folder"] not in names["cultures"]:
             see = {"Crew": "tender_crew", "Civilians": "likewise_civilian", "Away team and people": "likewise_kit", "Spacesuit": "tender_eva"}.get(chapter)
         button = f'<button type="button" class="go" data-see="{esc(see.format(**names))}">See it in 3D</button>' if see else ""
         strip = ""
-        for f, t in films:
-            src, poster = self.film(s, f, None)
-            strip += f'<button type="button" data-kind="film" data-href="{src}" data-poster="{poster}" title="{esc(t)}"><img data-src="{poster}" alt=""></button>'
         for f, t in shots:
             strip += f'<button type="button" data-href="Pictures/{esc(f)}" title="{esc(t)}"><img data-src="Thumbnails/{esc(f)}" alt=""></button>'
         return (f'<section class="view scene" id="{slug(chapter)}" data-tab="{slug(tab)}"><div class="media"></div><div class="over"><div class="say"><h2>{esc(chapter)}</h2><p class="what"></p></div>{button}</div><div class="strip">{strip}</div></section>')
@@ -140,22 +124,15 @@ class Site:
         one = next((x for x in SETS if x[0] == folder), None)
         look, name = LOOK[folder], s["name"]
         names = {"cultures": {x[0] for x in SETS}}
-        films = {}
-        for f, t in s["films"]:
-            where = next((c for w, c in (("the small craft", "Small craft and hangar"), ("the station", "Station"), ("walking", "Away team and people"), ("talking", "Crew"), ("movement", "Movement"), ("night", "Home world and system"), ("low orbit", "Home world and system")) if w in t), "Ship")
-            near = next((cs for _, cs in ACTS if where in cs), [])       # no such pictures here: the film joins the nearest chapter there is
-            films.setdefault(where if where in got else next((c for c in near if c in got), where), []).append((f, t))
         if one:
             names |= {"ship": one[8][0], "craft": one[8][1], "station": one[8][2]}
-            acts = [(a, [(c, got[c], films.get(c, [])) for c in cs if c in got]) for a, cs in ACTS]
+            acts = [(a, [(c, got[c]) for c in cs if c in got]) for a, cs in ACTS]
         elif folder == "made-people":
-            acts = [("The people", [(c, got[c], films.get(c, [])) for c in ACTS[2][1] if c in got])]
-        else:                                                        # a set without chapters: its films, then its pictures
-            acts = [("In motion", [("In motion", [], s["films"])]), ("Pictures", [("Pictures", [x for c in got.values() for x in c], [])])]
-        used = [f for _, cs in acts for _, _, l in cs for f in l]
-        assert all(f in used or tuple(f) in used for f in s["films"]), f"{name}: a film has no view"
+            acts = [("The people", [(c, got[c]) for c in ACTS[2][1] if c in got])]
+        else:                                                        # a set without chapters
+            acts = [("Pictures", [("Pictures", [x for c in got.values() for x in c])])]
         acts = [(a, cs) for a, cs in acts if cs]
-        hero = self.video(s, (films.get("Ship") or s["films"])[0][0], None) if s["films"] else f'<img src="Pictures/{esc(s["hero"])}" alt="">'
+        hero = f'<img src="Pictures/{esc(s["hero"])}" alt="">'
         who = f'<p class="who">{esc(one[2])}, {esc(one[3])}</p>' if one else ""
         facts = ""
         if one:
@@ -167,7 +144,7 @@ class Site:
         body += (f'<section class="view live" id="live" data-tab="live" data-set="{folder}" style="--lamp:{lamp};--light:{one[4] if one else look[2]}"><div class="stage"><img data-src="Pictures/{esc(s["hero"])}" alt=""><button type="button" class="go open" disabled>Open the hangar</button></div>'
                  '<div class="title"><b></b><span class="say" role="status">Finding the models</span></div><button type="button" class="full">Full screen</button><div class="desk"><div class="clips" hidden></div><div class="pick"></div></div></section>')
         for a, cs in acts:
-            body += "".join(self.scene(s, a, c, shots, l, names) for c, shots, l in cs)
+            body += "".join(self.scene(s, a, c, shots, names) for c, shots in cs)
         if one:
             rows = ""
             for kind, other, state in sorted(self.ties(folder), key=lambda t: list(KINDS).index(t[0])):
@@ -185,7 +162,7 @@ class Site:
 
     def notes(self):
         lists = [(t, "".join(f"<li>{x}</li>" for x in l)) for t, l in NOTES]
-        lists = [(t, re.sub(r"<li>This folder holds pictures and films\..*?</li>", f'<li>The finished models are zip files, one per culture, on the <a href="{REPO}/releases/latest">release page</a>. The 3D views on this site use the same files.</li>', l)) for t, l in lists]
+        lists = [(t, re.sub(r"<li>This folder holds pictures\..*?</li>", f'<li>The finished models are zip files, one per culture, on the <a href="{REPO}/releases/latest">release page</a>. The 3D views on this site use the same files.</li>', l)) for t, l in lists]
         assert "release page" in "".join(l for _, l in lists)
         body = "".join(f'<section class="view notes long" id="{slug(t)}" data-tab="{slug(t)}"><h2>{esc(t)}</h2><ul>{l}</ul></section>' for t, l in lists)
         return shell("Notes for engineers", self.bar("index.html", "All cultures", [(t, slug(t)) for t, _ in lists]) + f"<main>{body}</main>{HELM}", self.host, scripts=("site/culture.js",), kind="app deck")

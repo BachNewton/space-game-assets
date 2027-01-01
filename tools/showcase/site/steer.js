@@ -1,16 +1,16 @@
-// a film or picture much slimmer than the screen is shown whole, and its outer edges are stretched to fill the sides
+// a picture much slimmer than the screen is shown whole, and its outer edges are stretched to fill the sides
 const fit = el => {
-  const box = el.parentElement, w = el.naturalWidth || el.videoWidth || 16, h = el.naturalHeight || el.videoHeight || 9;
+  const box = el.parentElement, w = el.naturalWidth || 16, h = el.naturalHeight || 9;
   if (!box) return;
   const slim = box.clientWidth / el.clientHeight > w / h * 1.15;
-  el.style.setProperty('--shape', w / h); el.classList.toggle('slim', slim); if (el === box.querySelector(':scope>:is(img,video):last-of-type')) box.classList.toggle('sides', slim);
+  el.style.setProperty('--shape', w / h); el.classList.toggle('slim', slim); if (el === box.querySelector(':scope>img:last-of-type')) box.classList.toggle('sides', slim);
 };
 export function spread(el, edge) {
   el.parentElement.style.setProperty('--back', `url("${new URL(edge, location.href).href}")`);
-  el.addEventListener(el.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', () => fit(el)); fit(el);
+  el.addEventListener('load', () => fit(el)); fit(el);
 }
-for (const m of document.querySelectorAll('.view>:is(video,img)')) spread(m, m.getAttribute('poster') || m.dataset.src || m.getAttribute('src'));
-addEventListener('resize', () => document.querySelectorAll('.view>:is(video,img),.media>*').forEach(fit));
+for (const m of document.querySelectorAll('.view>img')) spread(m, m.dataset.src || m.getAttribute('src'));
+addEventListener('resize', () => document.querySelectorAll('.view>img,.media>*').forEach(fit));
 
 // The site is steered, not scrolled: wheel, swipe, arrow keys and the two round buttons all come here.
 export function steer(step, side = step) {                                       // step(1 or -1) moves on or back, side(1 or -1) moves within a view

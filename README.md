@@ -57,12 +57,12 @@ their length and whether they loop. Clips marked `extra` belong to that model al
 
 ## Showcase website
 
-https://bachnewton.github.io/space-game-assets/ shows pictures, short looping films and every model live in 3D.
+https://bachnewton.github.io/space-game-assets/ shows pictures and every model live in 3D.
 
     python tools/showcase/publish.py --check     # what is new or changed since the site was last published
     python tools/showcase/publish.py             # rebuild and publish everything
 
-GitHub Pages holds the pages and pictures. Models and films are on a Cloudflare Worker that only holds files, which costs nothing
+GitHub Pages holds the pages and pictures. Models are on a Cloudflare Worker that only holds files, which costs nothing
 on the free plan (20,000 files of 25 MiB; larger models are cut into pieces). None of it enters Git.
 
 ## Building

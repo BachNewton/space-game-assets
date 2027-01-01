@@ -1,7 +1,7 @@
 """Puts everything on the showcase site.
 
     python tools/showcase/publish.py --check     lists models and pages that are new or changed since the site was last published
-    python tools/showcase/publish.py             rebuilds the pages, uploads models and films, and publishes the site
+    python tools/showcase/publish.py             rebuilds the pages, uploads the models, and publishes the site
 """
 import json
 import os
@@ -24,7 +24,6 @@ if "--check" in sys.argv:
         print(f"{title}: {len(files)}", *files[:40], sep="\n  ")
     sys.exit(1 if new or changed or gone else 0)
 run("build.py")
-run("web.py")                                                       # films first go beside the models, then everything is uploaded
 run("models.py", "--deploy")
 run("web.py", "--upload")
 run(os.path.join("..", "interface.py"), "--add")                     # what is public may be wired up, so from now on it has to stay

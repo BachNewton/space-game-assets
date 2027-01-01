@@ -139,8 +139,7 @@ first = lambda m: (0 if m["name"] in ("Ship", "Bridge", "Crew", "Capital city") 
 found.sort(key=lambda m: (m["set"], order.index(m["group"]) if m["group"] in order else 50, m["group"], first(m), m["name"]))
 json.dump(found, open(os.path.join(OUT, "models.json"), "w", encoding="utf-8"), separators=(",", ":"))
 open(os.path.join(OUT, "_headers"), "w", newline="\n").write("/*\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n")
-for a, ds, fs in os.walk(OUT):                                      # models that no longer exist; web.py looks after the films
-    ds[:] = [d for d in ds if d != "films"]
+for a, _, fs in os.walk(OUT):                                       # models that no longer exist
     for f in fs:
         if os.path.relpath(os.path.join(a, f), OUT).replace(os.sep, "/") not in wanted:
             os.remove(os.path.join(a, f))

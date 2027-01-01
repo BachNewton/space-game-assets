@@ -136,7 +136,7 @@ function fly(i, atOnce) {
   leg = { from: t, start: timer.getElapsed(), long: 1.1 + 1.3 * Math.min(1, Math.abs(goal - t)) };
   to = i;
   document.body.classList.toggle('ported', i > last);
-  views.forEach((v, k) => { const port = k > last; if (port) { v.classList.toggle('before', k < i); v.classList.toggle('after', k > i); v.querySelectorAll('video').forEach(f => k === i ? f.play().catch(() => {}) : f.pause()); } });
+  views.forEach((v, k) => { const port = k > last; if (port) { v.classList.toggle('before', k < i); v.classList.toggle('after', k > i); } });
   [...dots.children].forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   helm.querySelector('.back').disabled = i < 0; helm.querySelector('.on').disabled = i === views.length - 1;
   history.replaceState(null, '', i < 0 ? location.pathname : '#' + views[i].id);
@@ -217,7 +217,7 @@ renderer.setAnimationLoop(now => {
   map = THREE.MathUtils.damp(map, wantMap ? 1 : 0, 3.2, dt); if (map < .001) map = 0;
   const free = stops.find(s => s.rolling);
   if (free && !held) { turnShip(free, spin.x * dt, spin.y * dt); spin.multiplyScalar(Math.exp(-3.5 * dt)); if (spin.length() < .01) free.rolling = false; }
-  if (to >= stops.length && Math.abs(t - goal) < .01 && !wantMap && !map) { launch.classList.remove('here'); return; }     // a film covers the sky
+  if (to >= stops.length && Math.abs(t - goal) < .01 && !wantMap && !map) { launch.classList.remove('here'); return; }     // a picture covers the sky
   const i = Math.max(0, Math.min(stops.length - 1, Math.floor(t))), n = Math.min(stops.length - 1, i + 1), f = t < 0 ? 0 : t - i;
   stand(stops[i], time, eye, aim);
   if (f > 0) {

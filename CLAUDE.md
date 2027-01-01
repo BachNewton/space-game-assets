@@ -19,7 +19,6 @@ Models, art and animations for a non-commercial space game: assets only, no game
 New models and pictures in a culture's folder appear on the site by themselves. These need a hand:
 
 - A new culture: a line in `SETS` in `tools/showcase/data.py`, its page colors in `LOOK` in `tools/showcase/pages.py`, and its star and relations in `star-map.json`.
-- A new kind of film: its name in `tools/showcase/build.py`.
 - A new kind of folder: a line in `describe()` in `tools/showcase/models.py`, so it gets the right group and view.
 - Something engineers must know: `NOTES` in `tools/showcase/data.py`.
 
