@@ -18,6 +18,10 @@ Models, art and animations for a non-commercial space game: assets only, no game
 5. **At a milestone**, save the models themselves with `python tools/release.py v<next number>`. It is the only remote copy that
    holds everything needed to continue, so don't skip it for long.
 
+**Every change that an engine could notice also goes into `AGENTS.md` and `changes.md`, in the same commit**: a name, marker, clip, axis, file path, catalog field, format or
+rule. `AGENTS.md` is the guide for the AI agents that build the game, and it goes out with every release. `python tools/agent_guide.py` compares it with the files and
+names the guides that changed since it was last read against them. Publishing and releasing stop when it is wrong.
+
 New models and pictures in a culture's folder appear on the site by themselves. These need a hand:
 
 - A new culture: a line in `SETS` in `tools/showcase/data.py`, its page colors in `LOOK` in `tools/showcase/pages.py`, and its star and relations in `star-map.json`.

@@ -11,6 +11,8 @@ explosions. For any engine: glTF (`.glb`), in meters.
 
 Ask first: using any of this in a game or other project needs permission. `LICENSE.md` says how to ask and what is covered.
 
+**Building the game?** `AGENTS.md` is the way in, for AI agents and people alike: what to load, in which order, and how to check it.
+
 ## What is where
 
 | Folder | Holds |

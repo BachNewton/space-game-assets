@@ -22,8 +22,10 @@ if "--check" in sys.argv:
     changed = [f for f in ours if f in site and ours[f]["sum"] != site[f].get("sum")]
     for title, files in (("NOT ON THE SITE", new), ("CHANGED", changed), ("ON THE SITE, NOT HERE", gone)):
         print(f"{title}: {len(files)}", *files[:40], sep="\n  ")
+    run(os.path.join("..", "agent_guide.py"))
     sys.exit(1 if new or changed or gone else 0)
 run("build.py")
+run(os.path.join("..", "agent_guide.py"))                            # the guide for agents has to match what goes online
 run("models.py", "--deploy")
 run("web.py", "--upload")
 run(os.path.join("..", "interface.py"), "--add")                     # what is public may be wired up, so from now on it has to stay

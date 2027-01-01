@@ -119,6 +119,7 @@ ORDER = ["Ship", "Combat", "Bridge", "View from the bridge", "Engine room", "Med
          "Home world and system", "Capital city", "Damage and wreck", "Derelict", "Beacon and satellites"]
 NOTES = [
  ("Start with these", [
+  "<b>AI agents:</b> read <code>AGENTS.md</code> in the project folder first. It says what to load, in which order, and how to check the import.",
   "Everything is glTF (.glb), in meters, with standard metal-and-roughness materials. Nothing depends on one engine, and nothing has been loaded in a game engine yet: these pictures come from Blender.",
   "Assets of one kind share their animation names: wire up one ship and you have wired up all of them. <code>animations.json</code> lists every clip, its length and whether it loops. Anything marked <code>extra</code> belongs to that model alone.",
   "This folder holds pictures. The models are separate, several gigabytes in all, in the project folder <code>space-game-assets</code>, one folder per culture.",

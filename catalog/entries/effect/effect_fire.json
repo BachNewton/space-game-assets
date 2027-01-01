@@ -4,8 +4,8 @@
  "culture": "none",
  "name": "Fire",
  "state": "ready",
- "short": "Flames that follow what burns, and a blue ball in free fall.",
- "long": "Fire takes the shape of its fuel: a pool, a line along the floor, a wall, a crate, a console. Tongues of different height come and go, and below them lies char with embers. In free fall the flame is a dim blue ball that starves when the air stands still.",
+ "short": "Flames on a deck, and a blue ball in free fall.",
+ "long": "With gravity flames lick upward and smoke rises. In free fall the flame stands around its fuel as a dim blue ball, and starves when the air stands still.",
  "files": {
   "data": "effects/fire.json",
   "shaders": [
