@@ -27,6 +27,7 @@ These belong to others, and their own terms apply:
 
 - **MakeHuman**: the original downloads in `third-party-makehuman.zip`. The base mesh and asset packs are CC0, and the MPFB add-on is
   GPL-3.0-or-later. The human-shaped bodies here started from the CC0 base mesh.
+- **Universal Animation Library** by Quaternius: CC0 1.0. Much of the people's movement started from it.
 - **three.js**, in `tools/showcase/viewer/three`: MIT, see the `LICENSE` file there.
 
 Nothing here limits rights that the law or GitHub's terms of service already give you.

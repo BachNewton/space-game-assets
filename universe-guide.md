@@ -355,9 +355,36 @@ culture decides the rest. Render it as `28_airlock_inside.png`.
 Every kind of asset has a fixed list of clips that all cultures share: `MUST` in `tools/clips.py`. Use those names exactly, and let
 your culture show in how they move. Anything beyond the list is an extra.
 
-Characters need in-place clips: `Idle, Walk, Run, Turn_L, Turn_R, Sit, Seated, Stand_Up, Console, Talk, Greeting, Aim, Hit, Fall`.
-`tools/movement.py` (explained at the top of that file) makes them for a skeleton with the shared bone names. Tune its
-settings until the movement belongs to your species. Feet must not slide or sink.
+Characters need in-place clips: `Idle, Walk, Run, Turn_L, Turn_R, Sit, Seated, Stand_Up, Console, Talk, Greeting, Aim, Hit, Fall`, and for
+acting, fighting and moving without weight `Crouch, Pick_Up, Press, Climb, Lying, Guard, Strike_Light, Strike_Heavy, Block, Dodge, Stagger,
+Shoot, Crouch_Aim, Crouch_Shoot, Float, Push_Off, Catch_Grip, Land`. `tools/movement.py` makes the first ones for a skeleton with the shared bone names,
+and `tools/retarget.py` then makes all of them from a library of natural movement (both are explained at the top of their files). Feet must not slide or sink.
+
+- People move composed, alert and economical: trained, and often under pressure. No bounce, no waving, no fidgeting. `Greeting` is a hand on the chest and a bow of the head.
+- **Seats**: put the person on the `Seat_` marker, for `Sit`, `Seated` and `Stand_Up` alike. `<person>.movement.json` says how far in front of it `Sit` begins (`stand_in_front_m`).
+- **Beds**: put the person on the `Bed_` marker, which is on top of the mattress, for `Lying`.
+- **Without weight**: `Push_Off` ends in the pose of `Float`. `Catch_Grip` begins in it and ends holding on, and `Land` begins in it and ends standing. The engine moves the person.
+- **Fights**: strikes, `Block` and `Dodge` begin and end in `Guard`, `Shoot` in `Aim`, `Crouch_Shoot` in `Crouch_Aim`. The `.movement.json` has the moment of each hit and shot.
+- Fade from one clip to the next over about 0.2 s. The poses at the joins lie within 5 cm of each other, except for `Talk`, which keeps the hands raised throughout: fade in over 0.5 s.
+- **Ladders**: rungs 0.30 m apart. Move the person up at `climb_mps`, or play `Climb` backward to go down.
+
+The same clip looks different on every species. The full table is `CULTURE` in `tools/retarget.py`, and these are its main numbers, measured against a human:
+
+| Species | Pace | Stride | Arm swing | Sway | Up and down | Liveliness | Gestures | Stoop | How it reads |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Human | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0° | composed and alert, the measure for the others |
+| Marowen | 0.94 | 1.08 | 1.10 | 1.20 | 0.95 | 1.10 | 1.15 | 0° | long easy steps, open hands, the head up |
+| Oshene | 0.80 | 0.92 | 0.30 | 0.45 | 0.35 | 0.30 | 0.50 | -2° | slow and exact, hardly an unneeded movement |
+| Selvane | 1.04 | 0.95 | 0.40 | 0.60 | 0.45 | 0.50 | 0.45 | 1° | quick quiet steps, arms kept close |
+| Brannoc | 0.90 | 1.05 | 0.85 | 1.60 | 1.10 | 0.80 | 1.20 | 4° | wide stance, weight from side to side, broad gestures |
+| Pellin | 1.12 | 0.95 | 1.20 | 1.15 | 1.15 | 1.35 | 1.25 | 2° | quick and lively, never bouncing |
+| Ombrey | 0.86 | 1.02 | 0.55 | 0.80 | 0.65 | 0.60 | 0.85 | -4° | upright and unhurried, chin raised |
+| Hallin | 0.92 | 0.96 | 0.90 | 1.45 | 0.90 | 0.90 | 1.05 | 6° | heavy and steady, shoulders forward |
+| Stelk | 1.06 | 1.00 | 0.60 | 0.35 | 0.60 | 0.25 | 0.45 | -3° | brisk and level, straight back, still when standing |
+| Amarit | 0.95 | 0.97 | 0.95 | 1.10 | 0.90 | 1.05 | 1.10 | 1° | soft and attentive, open fingers |
+| Lorune | 0.88 | 1.00 | 0.60 | 0.85 | 0.70 | 0.70 | 0.90 | 3° | measured, the head a little bowed |
+| Kesh | 1.00 | 1.06 | 0.75 | 0.50 | 0.80 | 0.35 | 0.60 | 3° | purposeful and contained, hands half closed |
+| Joined | 0.90 | 0.95 | 0.35 | 0.30 | 0.35 | 0.20 | 0.35 | -1° | even and very still, all in the same way |
 
 ## 11. Damage, derelicts, beacons and satellites
 

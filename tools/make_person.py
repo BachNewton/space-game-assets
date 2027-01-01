@@ -5,7 +5,8 @@
 The description says how the body, face, hair and clothes look and how the person moves. common-resolve/crew/captain.json is the example;
 hair.py explains "style", cloth.py "cut", garments.py "wears" and movement.py "movement". The steps:
 skin.py paints skin and hair, person.py fits the body, uniform.py cuts and drapes the cloth, uniform_seams.py and uniform_bake.py lay it
-flat and keep its folds, cloth.py weaves and stitches it, person.py puts everything on one skeleton, movement.py moves it.
+flat and keep its folds, cloth.py weaves and stitches it, person.py puts everything on one skeleton, movement.py gives it its
+first clips and retarget.py every clip that a person has, in the way its species moves.
 Afterwards run finish.py on the model, and look at it with look_person.py.
 """
 import json
@@ -44,3 +45,5 @@ with open(WHO, encoding="utf-8") as f, open(moves, "w", encoding="utf-8") as g:
 body = os.path.join(WORK, "body.glb")
 run("person.py", WHO, WORK, "build", body)
 run("movement.py", body, OUT, moves)
+with open(WHO, encoding="utf-8") as f:
+    run("retarget.py", OUT, "species=" + json.load(f).get("species", "human"), blender=False)

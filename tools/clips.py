@@ -23,23 +23,26 @@ from zfight import save  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BODY = "Idle Walk Run Turn_L Turn_R Sit Seated Stand_Up Console Talk Greeting Aim Hit Fall Blink Mouth_Talk".split()
+# What a person can also do once retarget.py has been run on them. Whoever has one of these must have them all.
+MOVES = "Crouch Pick_Up Press Climb Lying Guard Strike_Light Strike_Heavy Block Dodge Stagger Shoot Crouch_Aim Crouch_Shoot Float Push_Off Catch_Grip Land".split()
 SHIP = "Idle Drive_Ignite FTL_Charge Weapons_Deploy BayDoor_01_Open Airlock_01_Open Airlock_02_Open".split()
 # kind: clips that every asset of the kind has. Where there are more doors, berths or airlocks, they count on: _02, _03 ...
 MUST = {
-    "ship": SHIP, "damaged ship": SHIP, "wreck": [], "ship LOD": [],
+    "ship": SHIP, "damaged ship": SHIP, "wreck": [],
     "small craft": "Drive_Ignite Gear_Deploy Hatch_Open".split(),
     "civilian ship": "Idle Drive_Ignite FTL_Charge Airlock_01_Open Airlock_01_Inner_Open".split(),
     "station": "Idle Berth_01_Clamps_Close Berth_02_Clamps_Close Berth_01_Gangway_Extend Berth_02_Gangway_Extend Berth_01_Service_Extend Berth_02_Service_Extend".split(),
     "bridge": "Door_01_Open Shutters_Close".split(),
     "engine room": "Door_01_Open Core_Idle Core_Charge Core_Shutdown Core_Breach_Warning".split(),
     "medical bay": "Door_01_Open Scanner_Sweep".split(),
+    "hallways": "Door_02_Open Lift_01_Door_Open".split(), "transporter room": ["Transporter_Energize"],
     "airlock room": [],                                                # each has the inner doors of the airlocks it holds
     "person": BODY, "spacesuit": BODY + "EVA_Float EVA_Walk EVA_Reach Visor_Close".split(),
     "helper": "Idle Walk Turn_L Turn_R Greeting Work".split(),
     "ranged weapon": ["Reload"], "melee weapon": ["Deploy"], "scanner": ["Scan"],
     "satellite": ["Idle"], "beacon": ["Idle"], "derelict": ["Idle"], "explosion": ["Explode"],
 }
-LOOPS = re.compile(r"^(Idle|Walk|Run|Console|Talk|Seated|EVA_Float|EVA_Walk|EVA_Work|Work|Rest|Docked|Blink|Mouth_Talk|Core_Idle|Core_Breach_Warning|Scanner_Sweep)$")
+LOOPS = re.compile(r"^(Idle|Walk|Run|Console|Talk|Seated|Crouch|Crouch_Aim|Lying|Guard|Climb|Float|EVA_Float|EVA_Walk|EVA_Work|Work|Rest|Docked|Blink|Mouth_Talk|Core_Idle|Core_Breach_Warning|Scanner_Sweep)$")
 HELD = {
     "ranged weapon": "bolt_thrower longreach long_guarantor last_clause crank_thrower flare_rifle long_answer line_launcher long_line lance_carbine plumbline distant_courtesy quiet_word",
     "melee weapon": "shock_baton stay surety_cane kept_edge furrow_staff icebreaker_spade threshold hook_staff reed_guard compliance_rod two_halves settling_hand last_word",
@@ -72,9 +75,16 @@ BACKWARD = {"bridge": {"Shutters_Open": "Shutters_Close", "WindowShutter_Open": 
 GONE = {"person": ["Idle_Original"]}
 
 
+def must(kind, names):
+    """The clips that an asset of this kind needs, given the names of those it has."""
+    return MUST[kind] + (MOVES if kind == "person" and any(c in names for c in MOVES) else [])
+
+
 def kind_of(path):
     d, f = os.path.split(os.path.relpath(path, ROOT).replace("\\", "/")[:-4])
     top, _, place = d.partition("/")
+    if re.search(r"_LOD\d$", f):                                       # a lighter version: lod.py sees to those
+        return None
     if place.startswith("people-kit"):
         return "person" if f.endswith("_kit") else None
     if place in ("crew", "civilians"):
@@ -89,15 +99,13 @@ def kind_of(path):
         return HELD[f]
     if place:
         return None
-    for end, k in (("_bridge", "bridge"), ("_engine_room", "engine room"), ("_medical_bay", "medical bay"), ("_ward", "medical bay"), ("_eva", "spacesuit"), ("_small", "helper"),
+    for end, k in (("_bridge", "bridge"), ("_engine_room", "engine room"), ("_medical_bay", "medical bay"), ("_hallways", "hallways"), ("_transporter", "transporter room"), ("_ward", "medical bay"), ("_eva", "spacesuit"), ("_small", "helper"),
                    ("_crew", "person"), ("_civilian", "person")):
         if f.endswith(end):
             return k
     if "airlock" in f:
         return "airlock room"
     from showcase.data import SETS
-    if "LOD" in f:
-        return "ship LOD"
     for s in SETS:
         if s[0] == top and f in s[8]:
             return ("ship", "small craft", "station")[list(s[8]).index(f)]
@@ -298,7 +306,7 @@ def fix(path):
         return
     m = Model(path)
     rename(m, kind)
-    lack = lambda: [c for c in MUST[kind] if c not in m.names()]
+    lack = lambda: [c for c in must(kind, m.names()) if c not in m.names()]
     if kind in ("person", "spacesuit") and "Seated" in lack() and "Sit" in m.names():
         seated(m)
     if kind in ("person", "spacesuit", "damaged ship") and (kind == "damaged ship" or lack()):
@@ -333,24 +341,27 @@ def main():
         order = ["ship", "person"]                                     # those that others borrow from come first
         for p in sorted(files, key=lambda p: (order.index(kind_of(p)) if kind_of(p) in order else 9, "/civilians/" in p, p)):
             fix(p)
-    bad, index = 0, {}
+    bad, index, still = 0, {}, 0
     for p in files:
         kind = kind_of(p)
         if kind is None:
             continue
         j, blob = load(p)
-        clips = {}
+        clips, need = {}, must(kind, [c["name"] for c in j.get("animations", [])])
+        still += kind == "person" and need == BODY
         for c in j.get("animations", []):
             long = max(float(j["accessors"][s["input"]]["max"][0]) for s in c["samplers"])
-            clips[c["name"]] = dict(seconds=round(long, 2), loops=bool(LOOPS.match(c["name"])), extra=c["name"] not in MUST[kind] and not re.sub(r"\d\d", "01", c["name"]) in MUST[kind])
-        miss = [c for c in MUST[kind] if c not in clips]
+            clips[c["name"]] = dict(seconds=round(long, 2), loops=bool(LOOPS.match(c["name"])), extra=c["name"] not in need and not re.sub(r"\d\d", "01", c["name"]) in need)
+        miss = [c for c in need if c not in clips]
         if miss:
             bad += 1
             print(f"MISSING {os.path.relpath(p, ROOT)} ({kind}): {', '.join(miss)}")
         index[os.path.relpath(p, ROOT).replace("\\", "/")] = dict(kind=kind, clips=clips)
     if not a and "--fix" in sys.argv:
         with open(os.path.join(ROOT, "animations.json"), "w", encoding="utf-8", newline="\n") as f:
-            json.dump(dict(every_asset_of_a_kind_has=MUST, assets=index), f, indent=1)
+            json.dump(dict(every_asset_of_a_kind_has=MUST, remade_people_also_have=MOVES, assets=index), f, indent=1)
+    if still:
+        print(f"{still} people lack the MOVES: run retarget.py on them")
     print(f"CLIPS {bad} of {len(index)} assets lack a clip")
     sys.exit(bad > 0)
 
