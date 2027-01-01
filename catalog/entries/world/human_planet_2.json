@@ -8,9 +8,18 @@
  "long": "A dry world with thin, dusty air and a day of 61 hours. It was to be settled and made mild. It wasn't, and the reason is still argued over at home.",
  "system": "human_system",
  "orbit": [2],
- "values": {},
+ "values": {"surface": {"sand": 0.45, "rock": 0.2, "dust": 0.2, "salt": 0.15}},
  "scan": {
   "scan": "Dust, salt flats and old shorelines. The air is thin and mostly carbon dioxide. Faint organic traces in the rock.",
   "study": "The traces are alive. {human_planet_2} is the reason that human law now asks who lives somewhere before it asks who would like to."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 55, "what": "The assembly voted to settle it and make its air mild. Four thousand air plants were to do it within a lifetime."},
+   {"event": "event_human_second_home_ended", "what": "The day before the first air plant was to start, a survey found living crust inside the rocks. Work stopped, and the world was given up."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody may settle here; survey teams come for a season under strict rules and take everything away with them again."},
+  "geology": "It once had shallow seas. With more than twice the sunlight of {human_planet_3} they dried up, and the water was lost to space. What remains is salt, old shorelines and thin air that still holds in heat.",
+  "name_origin": "Observers on {human_planet_3} named it for the color of its dust, which shows even in a small telescope."
  }
 }

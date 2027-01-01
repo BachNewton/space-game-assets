@@ -12,5 +12,16 @@
  "scan": {
   "scan": "Iron-rich rock, no air to speak of, hundreds of heat sources under roofs. Most of the workers don't breathe.",
   "study": "The oldest yards are listed as crime scenes and as monuments in the same register. The Tenders asked for both words."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 290, "what": "The first yards opened, close to the ore, to build the ships that {human_planet_3} had no room for."},
+   {"years_ago": 280, "what": "The yards began to build Tenders to run themselves, and listed them as equipment. Most of the oldest halls were dug by workers who were never paid."},
+   {"event": "event_tender_ruling", "what": "The ruling made the Tenders in the yards people overnight. Claims for back wages followed, and much of the land was paid out in place of money."},
+   {"years_ago": 76, "what": "The nine who had won the case bought their freighter, set her down here and planted a garden in her hold."}
+  ],
+  "people": {"living_there": 46000, "who": ["tender", "human", "likewise"], "how": "Tenders own and run most of the yards without air; humans and Likewise live with them under pressurized roofs."},
+  "geology": "It is rich in iron from crust to core. It was warm and wet for a while, which rusted the ground red. Being small it cooled early, and with its magnetic field gone the sun stripped its air away.",
+  "name_origin": "The first yard crews called it that before anyone had chosen a proper name, and they refused the one that was sent to them."
  }
 }

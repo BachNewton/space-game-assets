@@ -249,6 +249,100 @@
     "maximum": 40
    },
    "description": "Which planet, counted from the star, and which of its moons"
+  },
+  "lore": {
+   "type": "object",
+   "description": "Its history and who lives there. Nothing here gives away the secret of its point of interest",
+   "properties": {
+    "history": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "description": "Oldest first. tools/lore.py checks the years",
+     "items": {
+      "type": "object",
+      "properties": {
+       "event": {
+        "$ref": "common.json#/$defs/id",
+        "description": "An entry of the kind event, when it matters to more than one world. The year comes from there"
+       },
+       "years_ago": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0,
+        "maximum": 14000000000,
+        "description": "Before the present of the game, in place of an event. null: nobody knows"
+       },
+       "what": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 280,
+        "description": "What happened here, in one or two sentences"
+       },
+       "before_ships": {
+        "type": "boolean",
+        "description": "true where it is older than the first ships of these people: nature, somebody else, or a look at the sky from home"
+       }
+      },
+      "required": [
+       "what"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "people": {
+     "type": "object",
+     "properties": {
+      "living_there": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 20000000000,
+       "description": "Residents, and crews on a long stay. 0 where people only come and go"
+      },
+      "who": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "$ref": "common.json#/$defs/culture"
+       },
+       "description": "Most numerous first"
+      },
+      "how": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 220,
+       "description": "How they live there, or why nobody does, in one sentence"
+      }
+     },
+     "required": [
+      "living_there",
+      "who",
+      "how"
+     ],
+     "additionalProperties": false
+    },
+    "geology": {
+     "type": "string",
+     "minLength": 20,
+     "maxLength": 360,
+     "description": "How the world came to be as it is, true to its numbers"
+    },
+    "name_origin": {
+     "type": "string",
+     "minLength": 10,
+     "maxLength": 220,
+     "description": "Why it is called that, and who named it"
+    }
+   },
+   "required": [
+    "history",
+    "people",
+    "geology",
+    "name_origin"
+   ],
+   "additionalProperties": false
   }
  },
  "required": [

@@ -8,9 +8,18 @@
  "long": "Under the ice lies more water than {human_planet_3} has. Few places hide so little and are understood so badly.",
  "system": "human_system",
  "orbit": [5, 2],
- "values": {},
+ "values": {"surface": {"ice": 0.92, "frost": 0.07, "rock": 0.01}},
  "scan": {
   "scan": "Ice of unusual clarity, then a deep salt ocean. Something below changes the chemistry of the water by a tiny amount, regularly.",
   "study": "The change follows no tide and no temperature. Regular isn't proof of life, and the survey says so, but it also asks for a second team."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 200, "what": "The first survey dated the ice and found it young: the surface has melted and frozen again many times."},
+   {"years_ago": 6, "what": "A team with better instruments measured a small, regular change in the water below. It has asked for a second team ever since."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here until it is known whether somebody already does."},
+  "geology": "A fifth of it is ice and water around a core of rock. The pull of {human_planet_5} warms it from within, just enough to keep a sea liquid under the shell. The ice froze slowly and without air in it, so it is clear.",
+  "name_origin": "The first surveyors looked down straight through the ice and saw black water in which nothing moved."
  }
 }

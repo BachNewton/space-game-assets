@@ -1,0 +1,124 @@
+# Story guide
+
+How stories for this game are designed, written and checked. Read it before writing a quest, a conversation or a scene. The data they are kept in is explained in
+`catalog/README.md`; the people and places are in `universe-guide.md` and the catalog.
+
+Most of these rules come from Kyle's own standards for fiction. Kyle owns the ideas, themes, values and tone. Whoever writes drafts freely inside them.
+
+## What the stories are about
+
+Morality, and conflict between people who each have a reason. The future is hopeful: people are flawed and can do terrible things, and together they find a way. That hope is
+only worth something if the trouble is real. A story has an opinion (dignity without earning it, curiosity first, freedom for everyone, principles that count most when they cost
+something) and shows it through what it looks at, never by telling the player who was right.
+
+The player is the first officer of a starship: an officer with a job, a captain above them and people who rely on them. Not a chosen one.
+
+## The first officer's burden
+
+The first decisions of the game are about the balance between **one person's needs and the crew's**. The first officer's duty is to the ship, and sometimes that means a terrible sacrifice. But lives can't be weighed as
+numbers alone, and a good first officer uses careful judgment of their own.
+
+- **Both halves are true at once.** A story that proves that the many always come first has become arithmetic. One that always finds a way to save everybody has become a comfort. Neither leaves room for judgment.
+- **The one is a person before they are a problem.** The player has met them, knows what they want, and may not like them.
+- **The crew is made of people too.** "The ship" never asks for anything. Somebody does, with a name and a reason, and other people aboard would answer differently.
+- **Numbers are somebody's argument,** said aloud by a person who needs them to be right. They are often wrong, too early, or count the wrong thing. They are never on the screen as a score.
+- **Duty isn't obedience.** An order can be followed, questioned, carried out badly on purpose, or refused, and each of these is an act that the player answers for.
+- **Start light.** The opening is about getting to know the crew and learning what a first officer does: the watch list, who goes ashore, a quarrel between two departments, carrying word between the captain and the crew, knowing
+  something that isn't theirs to tell. The player decides small things about people who will still be there tomorrow. The terrible cases come when the player knows the crew, and they are rare, so that they stay terrible.
+- **They live with it.** The person, or the empty place, is still aboard afterward. Nobody absolves the player, and nobody needs to accuse them.
+
+## A dilemma is a mess, not a menu
+
+**If it comes down to A or B, it is a trolley problem, and it isn't interesting.** Nobody learns anything about themself from picking a track. Real decisions are hard because nobody can see
+all of it. Build the mess from at least three of these:
+
+- The player doesn't know enough, and finding out takes time that something else needs.
+- The options have to be discovered. Nobody lists them, and some appear only to a player who asked the right person.
+- The player doesn't decide. Somebody else does, and the player can persuade, delay, warn or keep quiet.
+- The situation moves while they think.
+- Doing nothing is one of the choices, and has its own price.
+- Two things that the player believes in pull against each other. It is never a good value against a villain.
+- There should be a choice, and there is none left.
+
+Then close the holes:
+
+- **Every sensible way out is in the story.** List what a clever player will try. Each one is possible, and costs something, or a person shows why it is closed. "You can't do that" is a hole.
+- **Nobody is stupid, and nobody is only cruel.** Each person could defend what they want to somebody they respect.
+- **The kind act has a price, and so does the right one.** The price has a face: someone the player has met.
+- **Stakes fit.** What a person risks is in proportion to what they stand to gain. The fate of a world is rarely as strong as one family that the player knows.
+- **No famous thought experiment,** in any costume. A player who can say "I know this one" has stopped thinking about the people.
+- **Afterward nobody can say for certain that it was right,** and somebody in the story disagrees with what the player did, for a good reason.
+
+## What changes because it is a game
+
+A novel decides what its people do. A game hands that to the player, and much that works on a page stops working.
+
+| In a novel | In a game |
+|---|---|
+| The reader watches someone choose | The player chooses, and must be able to **mean** it. Before choosing, they know roughly what they are trying to do. What comes of it may surprise them; what their own words meant may not |
+| One road is taken, and the others are felt | Players compare roads, reload, and read about the rest. A choice that is only hard because its result is hidden is spent after one try. It must stay hard when everything is known |
+| The cost lands in the next chapter | The best consequences come **late**, after the saved game to go back to is long gone, and are recognized when they come: somebody says, or something shows, what they follow from |
+| A feeling is told or shown | A feeling comes from what the player did with their own hands. They walked past the room, they carried the box, they signed |
+| Facts arrive through people | Facts arrive through people **and rooms**. What can be seen in a place is never also explained. A player who looks around is rewarded; one who doesn't can still follow |
+| The reader goes at the writer's pace | The player may come in any order, leave in the middle, come back in three days, or skip. Every part says enough to stand alone, and nothing breaks when it comes early |
+| A character has a fixed self | The player brings their own. The story never tells them what they feel, and never puts words in their mouth that they didn't choose |
+| Long talk can hold | Talk competes with a ship worth exploring. A conversation is as short as its purpose allows, and the player answers often |
+
+**What to avoid**
+
+- **No points for goodness,** no good and bad colors, no meter. As soon as morality is counted, players play the count. In *Mass Effect*, which counted it, about nine in ten played the good side, by a former
+  developer's account. The screens show trust between **people** instead: what one person thinks of the player, for reasons of their own, and two people can judge the same act in opposite ways.
+- **No right answer that gives more.** If one road has the better reward, it is a puzzle with a solution. Roads give different things.
+- **No marking of answers** as kind, hard or clever, and no icon for "important choice".
+- **Three ways of being agreeable are no choice.** Answers differ in what the player *does*: what they give away, ask, promise, refuse, or leave unsaid. If all lead to the same next line with nothing remembered, there is one answer.
+- **No punishment for honesty about not knowing.** "I don't know" and saying nothing are real answers.
+- **Don't promise reactions that aren't there.** A line such as "she will remember that" is a debt. Either the story pays it, or the line goes.
+- **The gun doesn't solve it.** Force can end a scene, and what it ends stays ended.
+
+**How to afford it.** Branches that split and stay split double the work each time. Instead, a story opens, lets the player do things in any order, and comes together again, while **facts** and **trust** remember what
+was done. Later stories ask for those facts. Small pieces that wait for the right facts are worth more than one big branch.
+
+## The player's first hours
+
+- Teach through the story's own reasons: a new officer is shown the ship because they are new.
+- People have their own work going on when the player comes in, and go back to it.
+- No lecture on the galaxy. The player needs what it takes to follow this scene; the rest can wait until somebody cares about it.
+- Something small is already tangled, and the people aboard disagree about it. Sorting it out is how the player gets to know them.
+
+## Writing the lines
+
+- **A spoken line is what that person would say,** to this listener, now, for a reason of their own. A fact that the plot needs is never handed to whoever stands nearby.
+- **People aren't quotable.** If each speech ends on a neat sentence, everybody is the writer. Most people trail off, answer something else, go back to their work, or say the plain thing. One line in a
+  whole conversation may shine, if it costs the speaker something.
+- **Characters are how they think, not a habit of speech.** And they are as smart as the player: told something, they understand it, and ask a better question.
+- **The player takes the last step.** Set up what is needed, and stop. No line explains what just happened or names the theme.
+- **A danger is seen before it is relied on.**
+- **Changes of mind happen in front of the player,** and the player can see what caused them.
+- **What people feel is clear,** mostly from what they do. Name it plainly when that isn't enough.
+- **Humor comes from people under strain** and from systems followed faithfully to an absurd end. Never a quip at the player, never at somebody's expense.
+- **Illness, faith, grief and other cultures are written from the inside.** Nobody is wise because they suffer, and no custom exists to seem strange.
+- **Lines are heard once,** often while the player is looking elsewhere: one thought to a sentence, and nothing vital that is said only once.
+- Numbers appear only where someone feels them.
+
+## How a story is made
+
+1. **The choice first, with Kyle.** Before a line is written, lay out: the situation and why it is hard; what each person wants and why; what the player can do, including nothing, and what each thing gets and costs, and whom;
+   the ways out a clever player will try; what stays unknown. Kyle decides.
+2. **The plan.** Each quest, step and conversation holds **one change**. Say what would be lost without it. One without a change is cut; one with two is split. Check: who knows what, and from where; what each person
+   wants; what a player has seen by then in the worst order.
+3. **A reader who doesn't know the plan** reads it, and says where it doesn't hold.
+4. **Draft,** whole conversations at a time, each with `notes`: what it is meant to do, and where the writer doubts it. Notes stay in the entry and never reach the game.
+5. **The machine checks logic:** `python tools/catalog.py` finds dead ends, steps that can't be finished, facts that nobody asks for. It can't judge writing, and nobody should add a rule that tries.
+6. **Somebody fresh plays it on paper,** from `catalog/text/en.json` and the entries without notes, two or three times with different answers: where were you lost, which answers felt the same, what did you want to do and couldn't, whom
+   did you believe?
+7. **Redraft what a scene does, reword what a sentence does.** Never fix a scene by adding a line to it. Argue for cuts.
+8. `draft` stays `true` until Kyle has accepted the words.
+
+## Sources
+
+Kyle's standards for fiction, and for the part about games:
+[the quest design of *Cyberpunk 2077* and *The Witcher 3*](https://www.gamedeveloper.com/marketing/10-key-takeaways-from-the-quest-design-of-cyberpunk-2077-and-the-witcher-3) (late consequences, and only what players can notice),
+[*The Witcher 3*'s story director on quests](https://www.pcgamer.com/games/the-witcher/the-witcher-3s-story-director-says-an-ideal-quest-is-constructed-in-such-a-way-that-the-player-puts-the-controller-away-stands-up-and-starts-walking/),
+[how *Mass Effect* was played](https://kotaku.com/almost-nobody-played-a-bad-guy-in-mass-effect-1841876414),
+[Miguel Sicart on problems without a solution](https://research.tilburguniversity.edu/en/publications/there-is-no-solution-wicked-problems-in-digital-games/) and
+[Emily Short on stories made of small pieces](https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/).

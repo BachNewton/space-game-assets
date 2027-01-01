@@ -1,0 +1,207 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "quest",
+ "description": "Something to do, in steps",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "quest"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "draft": {
+   "$ref": "story.json#/$defs/draft"
+  },
+  "notes": {
+   "$ref": "story.json#/$defs/notes"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "place": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "giver": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "starts_when": {
+     "$ref": "story.json#/$defs/condition"
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+       },
+       "goal": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 90,
+        "description": "What the player reads as the task"
+       },
+       "hint": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 160,
+        "description": "Shown if the player is lost"
+       },
+       "where": {
+        "$ref": "story.json#/$defs/spot"
+       },
+       "on_start": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+         "$ref": "story.json#/$defs/effect"
+        }
+       },
+       "done_when": {
+        "$ref": "story.json#/$defs/condition"
+       },
+       "on_done": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+         "$ref": "story.json#/$defs/effect"
+        }
+       },
+       "optional": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+         "type": "object",
+         "properties": {
+          "goal": {
+           "type": "string",
+           "minLength": 5,
+           "maxLength": 90,
+           "description": "A task that may be left out"
+          },
+          "where": {
+           "$ref": "story.json#/$defs/spot"
+          },
+          "done_when": {
+           "$ref": "story.json#/$defs/condition"
+          }
+         },
+         "required": [
+          "goal",
+          "done_when"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "next": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$",
+        "description": "The step that follows"
+       },
+       "branches": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "properties": {
+          "when": {
+           "$ref": "story.json#/$defs/condition"
+          },
+          "next": {
+           "type": "string",
+           "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          }
+         },
+         "required": [
+          "when",
+          "next"
+         ],
+         "additionalProperties": false
+        },
+        "description": "The first that is true decides. next is for when none is"
+       },
+       "ends": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$",
+        "description": "The ending that this step leads to"
+       }
+      },
+      "required": [
+       "id",
+       "goal",
+       "done_when"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "endings": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 240,
+        "description": "What the log says afterward"
+       },
+       "does": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+         "$ref": "story.json#/$defs/effect"
+        }
+       }
+      },
+      "required": [
+       "id",
+       "text"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "steps",
+    "endings"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "state",
+  "values"
+ ],
+ "additionalProperties": false
+}

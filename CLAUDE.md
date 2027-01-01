@@ -6,7 +6,8 @@
 of their own. `asset-list.md` lists what is ready and what is missing. Keep it up to date.
 
 Models, art and animations for a non-commercial space game: assets only, no game code, for any engine. Read `README.md` first, then
-`universe-guide.md` before making anything. It holds the style, the scale and how the cultures get along.
+`universe-guide.md` before making anything. It holds the style, the scale and how the cultures get along. Before writing any quest, conversation or scene, read
+`story-guide.md`.
 
 ## After adding or changing an asset
 

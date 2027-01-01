@@ -10,7 +10,16 @@
  "orbit": [1],
  "values": {"materials": {"material_iron": 0.9}},
  "scan": {
-  "scan": "Iron core far larger than the planet should have. No air. The same face nearly always points to the sun.",
-  "study": "The outer layers were torn away by one great impact, early. What is left is mostly core, which makes it the cheapest metal in the system and the hardest to stand on."
+  "scan": "Little crust, and iron close to the surface. No air. The same face nearly always points to the sun.",
+  "study": "Most of the crust was torn away by one great impact, early. Metal that lies deep on other worlds is in reach here, which makes it the cheapest metal in the system and the hardest to stand on."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": null, "what": "A great impact tore away most of its crust, soon after it formed.", "before_ships": true},
+   {"years_ago": 210, "what": "The first mining crews landed in the twilight band and learned to follow the shade. Hulls built at {human_planet_4} still begin with metal from here."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody stays: mining crews work one rise of the sun in the twilight band and leave before the next."},
+  "geology": "It formed close to the sun and lost most of its crust in one impact, so its metal lies near the surface. The sun's pull slowed its turning until one side faced the light for good, and any air it had is long gone.",
+  "name_origin": "Early astronomers took it for the burnt remainder of something larger, and they were close to the truth."
  }
 }

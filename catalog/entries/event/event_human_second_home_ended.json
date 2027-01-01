@@ -1,0 +1,10 @@
+{
+ "id": "event_human_second_home_ended",
+ "kind": "event",
+ "culture": "human",
+ "name": "The end of the second home",
+ "state": "ready",
+ "short": "Humans find life on the world they meant to settle, and give it up.",
+ "long": "The first air plant on {human_planet_2} was to start the next day when a survey found living crust inside the rocks. The assembly stopped the work and made a law of it: first ask who lives somewhere, then ask who would like to.",
+ "values": {"years_ago": 40, "peoples": ["human"], "after": ["event_human_first_ships"]}
+}

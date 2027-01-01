@@ -12,7 +12,10 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Weapons, scanners and tools**: `Grip_Main` and `Grip_Off` follow one rule (`universe-guide.md`, section 10). Put an item under `Hand_R` so that its `Grip_Main` lies exactly on it.
   15 items changed. The Brannoc crew's hand markers still point the old way.
 - **Catalog**: format version 3. Every planet and moon has its whole orbit, tilt, seasons, light, air, ground and composition, described in `catalog/schema/built/world.json`. `values.model_faults` names known faults of a model, such as a blocked marker.
-- **Sky**: real stars and nebulae to fly into (`shared/sky/README.md`), without bloom.
+- **Sky**: 48,505 stars, each with its own place in space, and nebulae to fly into (`shared/sky/README.md`), without bloom. The stars are invented and spread like those near the Sun.
+- **Story**: quests, conversations, scenes, characters and remembered facts have their format now, as kinds of the catalog with their schemas (`catalog/README.md`, section "Stories"). Every line of text has its own id
+  in `catalog/text/en.json`. There are no stories in it yet, so build the reader against the schemas.
+- **History**: shared events are entries of the kind `event`, and a world can have `lore`. The human worlds have theirs; the others follow.
 - **Effects** (`effects/README.md`) and **screens, icons and fonts** (`ui/style.md`) are new. None has been tried in a game engine.
 - **Gone**: `unanimous_LOD1.glb` and `unanimous_LOD2.glb`.
 - **Renamed worlds**: now Touchstone, Anneal, Vigil, Quota, Contingency, Abstention, Acquiescence and Firstfire.

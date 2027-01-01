@@ -1,0 +1,146 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Parts that quests, dialogues and scenes share",
+ "$defs": {
+  "condition": {
+   "type": "object",
+   "properties": {
+    "all": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "story.json#/$defs/condition"
+     },
+     "description": "Every one of these"
+    },
+    "any": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "story.json#/$defs/condition"
+     },
+     "description": "At least one of these"
+    },
+    "not": {
+     "$ref": "story.json#/$defs/condition"
+    },
+    "fact": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "is": {
+     "type": [
+      "boolean",
+      "number",
+      "string"
+     ]
+    },
+    "at_least": {
+     "type": "number"
+    },
+    "trust": {
+     "$ref": "common.json#/$defs/id",
+     "description": "A character. Goes with at_least"
+    },
+    "in_room": {
+     "type": "string",
+     "pattern": "^(Room|Hallway|Lift|Ladder)_[A-Za-z0-9_]+$",
+     "description": "Id of a room in the floor plan of the place"
+    },
+    "at": {
+     "$ref": "story.json#/$defs/spot",
+     "description": "The player stands there"
+    },
+    "used": {
+     "$ref": "story.json#/$defs/spot",
+     "description": "The player used what is there"
+    },
+    "has": {
+     "$ref": "common.json#/$defs/id",
+     "description": "The player carries this good or item"
+    },
+    "quest": {
+     "$ref": "common.json#/$defs/id",
+     "description": "Goes with is: open, done, or the id of one of its endings"
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "description": "Something that is true or not. Exactly one question: all, any, not, fact (with is or at_least), trust (with at_least), in_room, at, used, has, quest (with is)"
+  },
+  "effect": {
+   "type": "object",
+   "properties": {
+    "set": {
+     "$ref": "common.json#/$defs/id",
+     "description": "A fact. Goes with to"
+    },
+    "to": {
+     "type": [
+      "boolean",
+      "number",
+      "string"
+     ]
+    },
+    "add": {
+     "$ref": "common.json#/$defs/id",
+     "description": "A fact that is a number. Goes with by"
+    },
+    "by": {
+     "type": "number"
+    },
+    "trust": {
+     "$ref": "common.json#/$defs/id",
+     "description": "A character. Goes with by, and trust stays between 0 and 100"
+    },
+    "give": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "take": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "start": {
+     "$ref": "common.json#/$defs/id",
+     "description": "A dialogue, scene or quest"
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "description": "Something that changes. Exactly one: set, add, trust, give, take, start"
+  },
+  "spot": {
+   "type": "object",
+   "properties": {
+    "room": {
+     "type": "string",
+     "pattern": "^(Room|Hallway|Lift|Ladder)_[A-Za-z0-9_]+$",
+     "description": "Id of a room in the floor plan of the place"
+    },
+    "marker": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 60,
+     "description": "A named point in the model of that room. Left out: anywhere in the room"
+    }
+   },
+   "required": [
+    "room"
+   ],
+   "additionalProperties": false
+  },
+  "notes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "minLength": 5,
+    "maxLength": 600,
+    "description": "What a passage is meant to do, what would be lost without it, or where the writer doubts it"
+   },
+   "description": "For writers and reviewers. Never in catalog.json, because it gives the story away"
+  },
+  "draft": {
+   "type": "boolean",
+   "description": "true while the words are a first version that the author of the story has not approved"
+  }
+ }
+}

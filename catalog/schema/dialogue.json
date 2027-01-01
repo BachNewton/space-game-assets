@@ -1,0 +1,180 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "dialogue",
+ "description": "A conversation: nodes that lead to each other",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "dialogue"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "draft": {
+   "$ref": "story.json#/$defs/draft"
+  },
+  "notes": {
+   "$ref": "story.json#/$defs/notes"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "place": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "room": {
+     "type": "string",
+     "pattern": "^(Room|Hallway|Lift|Ladder)_[A-Za-z0-9_]+$",
+     "description": "Id of a room in the floor plan of the place"
+    },
+    "with": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "common.json#/$defs/id"
+     },
+     "description": "Characters who must be there"
+    },
+    "starts_when": {
+     "$ref": "story.json#/$defs/condition"
+    },
+    "again": {
+     "type": "boolean",
+     "description": "Whether it can be held more than once"
+    },
+    "first": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]{0,39}$"
+    },
+    "nodes": {
+     "type": "object",
+     "properties": {},
+     "required": [],
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "who": {
+        "$ref": "common.json#/$defs/id",
+        "description": "A character"
+       },
+       "line": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 320,
+        "description": "What is said. Two subtitle lines at most"
+       },
+       "clip": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40,
+        "description": "Animation while speaking"
+       },
+       "face": {
+        "enum": [
+         "neutral",
+         "glad",
+         "stern",
+         "worried",
+         "sad",
+         "surprised"
+        ]
+       },
+       "does": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+         "$ref": "story.json#/$defs/effect"
+        }
+       },
+       "next": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$",
+        "description": "The node that follows. Neither next nor answers: the dialogue ends"
+       },
+       "answers": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string",
+           "minLength": 2,
+           "maxLength": 140,
+           "description": "What the player says"
+          },
+          "means": {
+           "type": "string",
+           "minLength": 2,
+           "maxLength": 90,
+           "description": "What it will lead to, as far as their character can foresee it"
+          },
+          "needs": {
+           "$ref": "story.json#/$defs/condition"
+          },
+          "does": {
+           "type": "array",
+           "minItems": 0,
+           "items": {
+            "$ref": "story.json#/$defs/effect"
+           }
+          },
+          "next": {
+           "type": "string",
+           "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          }
+         },
+         "required": [
+          "text"
+         ],
+         "additionalProperties": false
+        },
+        "description": "The player chooses. An answer without next ends the dialogue"
+       }
+      },
+      "required": [
+       "who",
+       "line"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "with",
+    "again",
+    "first",
+    "nodes"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "state",
+  "values"
+ ],
+ "additionalProperties": false
+}

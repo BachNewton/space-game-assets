@@ -1,0 +1,81 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "fact",
+ "description": "One thing that the story remembers, and that a saved game stores",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "fact"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "draft": {
+   "$ref": "story.json#/$defs/draft"
+  },
+  "notes": {
+   "$ref": "story.json#/$defs/notes"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "enum": [
+      "yes_no",
+      "number",
+      "choice"
+     ]
+    },
+    "start": {
+     "type": [
+      "boolean",
+      "number",
+      "string"
+     ]
+    },
+    "choices": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     },
+     "description": "Only for a choice: every value it can have"
+    }
+   },
+   "required": [
+    "type",
+    "start"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "state",
+  "values"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,209 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "scene",
+ "description": "Something that plays by itself on a timeline",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "scene"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "draft": {
+   "$ref": "story.json#/$defs/draft"
+  },
+  "notes": {
+   "$ref": "story.json#/$defs/notes"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "place": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "room": {
+     "type": "string",
+     "pattern": "^(Room|Hallway|Lift|Ladder)_[A-Za-z0-9_]+$",
+     "description": "Id of a room in the floor plan of the place"
+    },
+    "view": {
+     "enum": [
+      "player",
+      "cameras"
+     ],
+     "description": "player: seen through the player's own eyes"
+    },
+    "player_can_look": {
+     "type": "boolean"
+    },
+    "can_be_skipped": {
+     "type": "boolean"
+    },
+    "cast": {
+     "type": "array",
+     "minItems": 0,
+     "items": {
+      "$ref": "common.json#/$defs/id"
+     }
+    },
+    "length_s": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 600
+    },
+    "acts": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "properties": {
+       "at_s": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 600
+       },
+       "for_s": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 120
+       },
+       "who": {
+        "$ref": "common.json#/$defs/id",
+        "description": "A character, or player"
+       },
+       "do": {
+        "enum": [
+         "stand_at",
+         "walk_to",
+         "play",
+         "look_at",
+         "say",
+         "effect",
+         "camera",
+         "fade_in",
+         "fade_out",
+         "open",
+         "change"
+        ]
+       },
+       "spot": {
+        "$ref": "story.json#/$defs/spot"
+       },
+       "clip": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40,
+        "description": "play: a clip of the person. open: a clip of the room"
+       },
+       "at": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 60,
+        "description": "look_at: a character, player, or a marker"
+       },
+       "line": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 320,
+        "description": "say: the words"
+       },
+       "effect": {
+        "$ref": "common.json#/$defs/id",
+        "description": "effect: an entry of the kind effect"
+       },
+       "variant": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40,
+        "description": "effect: which form of it"
+       },
+       "camera": {
+        "type": "object",
+        "properties": {
+         "from": {
+          "$ref": "story.json#/$defs/spot"
+         },
+         "to": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Whom or what it looks at"
+         },
+         "moves": {
+          "enum": [
+           "still",
+           "slowly_in",
+           "slowly_out",
+           "follows"
+          ]
+         }
+        },
+        "required": [
+         "from",
+         "to",
+         "moves"
+        ],
+        "additionalProperties": false
+       },
+       "does": {
+        "$ref": "story.json#/$defs/effect"
+       }
+      },
+      "required": [
+       "at_s",
+       "do"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "at_end": {
+     "type": "array",
+     "minItems": 0,
+     "items": {
+      "$ref": "story.json#/$defs/effect"
+     }
+    }
+   },
+   "required": [
+    "place",
+    "room",
+    "view",
+    "player_can_look",
+    "can_be_skipped",
+    "cast",
+    "length_s",
+    "acts"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "state",
+  "values"
+ ],
+ "additionalProperties": false
+}

@@ -8,9 +8,18 @@
  "long": "The farthest moon of the system, and the quietest spot in human space. Tours of duty here last one year and can't be extended.",
  "system": "human_system",
  "orbit": [6, 1],
- "values": {},
+ "values": {"surface": {"ice": 0.84, "frost": 0.14, "rock": 0.02}},
  "scan": {
-  "scan": "Ice and frozen nitrogen, 208 below zero. One dish, one shelter, one heartbeat.",
+  "scan": "Water ice, 208 below zero, with frozen nitrogen where the sun never reaches. One dish, one shelter, one heartbeat.",
   "study": "The dish points toward the Joined. The rule about the year was made after the third observer asked for a transfer to them."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 23, "what": "Humans built a dish here to listen to the Assent, in the one place where the sun and their own traffic don't drown it out."},
+   {"years_ago": 20, "what": "The third observer asked for a transfer to the Joined. Since then nobody serves longer than a year, and nobody serves twice."}
+  ],
+  "people": {"living_there": 1, "who": ["human"], "how": "One observer lives in a small shelter beside the dish and is relieved after a year."},
+  "geology": "It is ice around a core of rock, made from what was left over when {human_planet_6} formed. It is too small to hold air and too cold to lose its ice. Nitrogen stays frozen only where the faint sun never reaches.",
+  "name_origin": "It was the last world that the first survey wrote down before it turned for home, so they named it for the pen."
  }
 }

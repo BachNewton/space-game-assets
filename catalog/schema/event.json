@@ -1,0 +1,83 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "event",
+ "description": "Something that happened and matters to more than one world. It has no model",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "event"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "years_ago": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 14000000000,
+     "description": "When it began, before the present of the game. The only place where this number is written"
+    },
+    "lasted_years": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100000,
+     "description": "Leave it out if it was over within a year"
+    },
+    "peoples": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 15,
+     "items": {
+      "$ref": "common.json#/$defs/culture"
+     },
+     "description": "The cultures it happened to, or who did it"
+    },
+    "after": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "$ref": "common.json#/$defs/id"
+     },
+     "description": "Events that must be older, or as old. The script checks it"
+    },
+    "first_flight_of": {
+     "$ref": "common.json#/$defs/culture",
+     "description": "Only on the event that gave this culture its first ships"
+    }
+   },
+   "required": [
+    "years_ago",
+    "peoples"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "values"
+ ],
+ "additionalProperties": false
+}

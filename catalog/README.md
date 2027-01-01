@@ -39,11 +39,17 @@ A field that is missing doesn't exist for that thing. Some kinds have more:
 
 - **World:** `system`, `orbit` and facts from the system's data. Its model has a radius of 1; use `radius_km`. `materials` says how rich the
   ground is, from 0 to 1. `hazards` and `can_land` are ready to use.
+- **Event:** something that matters to more than one world. `years_ago` is when it began, `lasted_years` how long it took, `peoples` whom it happened to. It has no model.
 - **Point of interest:** `secret` is what there is to find out. Nothing else in the catalog gives it away, so show it only when it is earned.
 - **Culture:** `hail` (first words over the radio: friendly, wary, hostile) and `relations` with every neighbor, from `star-map.json`.
 - **Ship, craft, station:** see "Flight" below. `shield`, `hull` with its `sections`, `beam`, `torpedo`, `tractor`, `flight`, `crew`, `rooms`. `damage` is for one
   mount and one shot. `model_lacks` lists what its model still needs, and `model_faults` what is wrong in it.
 - **Good, material:** `made_by`, `wanted_by` and `banned_by` are cultures. Prices are in marks.
+- **Good:** `files.load` is a tray full of it, and `values.load` the size of crate that it fills and how many pieces it holds. A good without them travels on its own.
+- **Material:** `files.deposit_ground` and `files.deposit_asteroid` are where it is mined, each as whole, half mined and used up, in that order. `files.pieces` are the loose
+  lumps, each a node `Piece_nn`.
+- **Container:** `size` is its place on the shared grid; `suits` names the values of a good's `danger` that it is made for. Set a good's load on its marker `Load_01`.
+- **Market:** the counter and the price board. `screens` says what a game draws on each blank screen material.
 - **Clothing:** `kit` is the people kit that holds it and `node` is the part to show.
 
 Another entry is always named by its id. Ignore fields and kinds that you don't know: more will come.
@@ -64,6 +70,34 @@ Another entry is always named by its id. Ignore fields and kinds that you don't 
 
 Orbits, sizes and tilts come from `<culture>/home-system/system_data.json`. `tools/world_facts.py` works out the rest the same way every time, and an entry can overrule air,
 ground and the lean of the axis where its story needs it. The script refuses what can't be, such as an open sea without air.
+
+A world's `lore` stands beside its `values`. Worlds without it are still to be written.
+
+- **`history`**: one to four lines, oldest first, each with `years_ago` and `what` happened there. Years count back from the game's present, and null means that
+  nobody knows. A line with `event` is that world's part in something larger: the id of an entry of the kind `event`.
+- **`people`**: how many are `living_there`, `who` (ids of cultures, most numerous first) and `how`. 0 where people only come and go.
+- **`geology`**: how the world came to be as it is. **`name_origin`**: why it is called that.
+
+### Stories
+
+Quests, conversations and scenes are data, like everything else. They hold no code: an engine needs one reader for each kind, and that reader runs every story. How they are written is in `story-guide.md`.
+
+| Kind | What it is |
+|---|---|
+| `fact` | One thing that the story remembers: yes or no, a number, or one of several words. A saved game stores its value, under its id |
+| `character` | Somebody with a name: their role, where they usually are, whose model they use (`stand_in` says that it is only borrowed), and how much they trust the player at the start, 0 to 100 |
+| `dialogue` | Nodes that lead to each other, starting with `first`. A node has a speaker and a line, and then `next`, or `answers` for the player, or neither: then it ends |
+| `scene` | Acts on a timeline, in seconds. `view: "player"` plays through the player's eyes, `"cameras"` through those it names |
+| `quest` | Steps. A step is done when its `done_when` is true. Then comes `next`, the first of its `branches` that is true, or an ending (`ends`) |
+
+**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `has` or `quest` (with `is`).
+**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take` or `start`. Both are the same everywhere, in `catalog/schema/story.json`.
+
+- A dialogue or scene with `starts_when` begins as soon as that is true. Without it, something has to `start` it. It runs once, unless `again` is true.
+- Rooms are ids from the floor plan of `place`, and markers are points in the model of that room.
+- An answer whose `needs` isn't met isn't shown. `means` tells the player roughly what they would be doing.
+- **Text:** every line has an id of its own in `catalog/text/en.json`, such as `<dialogue>.<node>.answer_2`, with its speaker and whether it is spoken. A translation is a copy with the same ids. Recordings get the same ids as names.
+- `draft: true` means that the words aren't accepted yet. Build with them, but don't record or translate them.
 
 ## Flight
 
@@ -102,12 +136,21 @@ ground and the lean of the axis where its story needs it. The script refuses wha
 - **The model** is written once, as `model`. Lighter versions, sections, shields and pictures are found beside it by name. Use `files` only for what
   that misses.
 - **Values that follow from others** aren't written. For a ship give the build, the crew and how it splits its power. `set` overrules one value.
+- **The year of an event** is written once, in `entries/event/<id>.json`. In a world's history write `{"event": "<id>", "what": "..."}` and say what it meant there; the
+  script fills in `years_ago`. What concerns one world alone gets its own `years_ago` and no event. `after` names events that must be older. Add `"before_ships": true` to a
+  line that is older than the first ships of its people, such as an impact.
 - **A new kind** is a folder in `entries/` and a schema with the same name.
 
 ## What the script checks
 
 Missing or overlong text, dead paths, ids used twice, links to nothing, values out of range, power that doesn't add up, hand weapons too strong or too
-weak, names written into other texts, world names that differ from the system's data, and models that have no entry yet.
+weak, names written into other texts, world names that differ from the system's data, and models that have no entry yet. For lore (`tools/lore.py`): years out of order,
+events before their causes, people on a world before they had ships, fewer people on a world than in its capital, and words that give a secret away. That last test finds
+only repeated words, so read the secret yourself too.
+
+For stories (`tools/story_check.py`): conversations that nobody can leave, parts that nobody can reach, a choice where every answer may be closed, steps and optional tasks that can't be finished with what the player can do by then, endings
+nobody reaches, two things starting at once, rooms, markers, clips and people that don't exist, and facts that nothing ever asks for.
+It checks logic and never the writing.
 
 It remembers what it measured in `.cache.json`, so only changed models are read again. A model that is missing or half written keeps its last
 measurements. `--check` writes nothing. `--show <id>` prints one finished entry.

@@ -1,0 +1,10 @@
+{
+ "id": "event_human_clan_treaty",
+ "kind": "event",
+ "culture": "human",
+ "name": "The treaty with the clans",
+ "state": "ready",
+ "short": "Humans and the {brannoc} end their war on the open ground of a moon, with both fleets overhead.",
+ "long": "The treaty was sworn on {human_planet_3_moon_1}, where the last dead of both sides lay. Eleven of the twelve founding hearths swore it. The twelfth never has.",
+ "values": {"years_ago": 31, "peoples": ["human", "brannoc"], "after": ["event_human_clan_war"]}
+}

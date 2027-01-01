@@ -149,7 +149,7 @@ NOTES = [
   "Kit heads are not fitted to the spacesuit helmets. Use the head that comes with each suit."]),
  ("Effects", [
   "The page Effects plays what lies in the folder <code>effects</code>: GLSL functions without an engine of their own, and JSON with sizes, colors and times. <code>effects/README.md</code> says what starts each one and what it costs.",
-  "Nebulae are volumes to fly through, with a shader to draw them: <code>shared/sky/README.md</code> explains it, and the real stars and the galaxy's band too. Draw them without bloom.",
+  "Nebulae are volumes to fly through, with a shader to draw them: <code>shared/sky/README.md</code> explains it, and the 48,505 stars and the galaxy's band too. Draw them without bloom.",
   "Explosions are animated meshes with up to 342 parts. They are good references, but a particle system will be cheaper when many go off at once."]),
  ("On screen", [
   "The folder <code>ui</code> holds the screens. Open <code>ui/preview/index.html</code> to walk through them with a controller or a keyboard, and change the text size, colors and language under Settings. Run <code>python ui/build/screens.py</code> once before that.",

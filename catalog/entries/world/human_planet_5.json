@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Hydrogen and helium, with deuterium worth skimming. Winds of 400 km an hour at the cloud tops. Rings of clean ice.",
   "study": "The rings are young, perhaps a hundred million years. They used to be a moon."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 100000000, "what": "An icy moon came too close and was pulled apart. Its pieces became the rings.", "before_ships": true},
+   {"years_ago": 230, "what": "The first tankers dipped into its clouds and came back full. Nearly every ship that leaves for another star has filled its tanks here since."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives in its clouds; tanker crews skim fuel for a few days and go home."},
+  "geology": "It was the first planet to form here and took most of the gas that the young sun had left over. It still gives off heat from that time, and its weight shaped the orbits of everything farther in.",
+  "name_origin": "It takes ten years to go once around the sun, and the first people to follow it all the way named it for what that had asked of them."
  }
 }

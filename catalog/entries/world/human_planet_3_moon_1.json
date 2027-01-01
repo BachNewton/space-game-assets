@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Dust over old lava, no air, a seventh of normal gravity. Two kinds of hull metal lie in the soil along one line.",
   "study": "The metal is human and Brannoc, in equal shares. Nobody has cleared it away, and nobody is allowed to."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_human_first_ships", "what": "The first humans to leave their world landed on these plains."},
+   {"event": "event_human_clan_treaty", "what": "Humans and the {brannoc} ended their war here, on open ground. No weapon may be landed here since, and the last dead lie where they fell."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, by agreement of both sides; visitors come unarmed, and most come to walk the line."},
+  "geology": "It holds almost no iron, so it was probably made from the outer layers of young {human_planet_3}, thrown up by a great impact. Lava filled the low plains early, and since then only dust has settled there.",
+  "name_origin": "It is an old name from before there were maps, given by people who walked home by its light."
  }
 }

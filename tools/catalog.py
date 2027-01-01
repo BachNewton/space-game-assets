@@ -19,6 +19,8 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lore  # noqa: E402
+import story_check  # noqa: E402
 import world_facts  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -574,7 +576,7 @@ def build(entries, B, models, before):
             except (OSError, ValueError, KeyError):
                 problem(i, f"{e.get('data')} can't be read")
     for i, e in entries.items():
-        kind, b = e["kind"], {k: v for k, v in e.items() if k not in ("files", "data", "orbit", "picture")}
+        kind, b = e["kind"], {k: v for k, v in e.items() if k not in ("files", "data", "orbit", "picture", "notes")}
         v = dict(e.get("values", {}))
         world, files = None, {}
         if kind == "world":
@@ -594,6 +596,8 @@ def build(entries, B, models, before):
                 files["ground"] = os.path.relpath(sky, ROOT).replace(os.sep, "/")
             if "glance" not in e.get("scan", {}):
                 b["scan"] = {"glance": glance(e, v), **e.get("scan", {})}
+            if e.get("lore"):
+                b["lore"] = lore.finish(e["lore"], entries)
         files = {**related(e, entries, models.here), **files}
         if not models.here:                                            # a copy without models: what belonged together last time still does
             files = {**before.get(i, {}).get("files", {}), **files}
@@ -731,7 +735,7 @@ def check(entries, B, models):
                 problem(i, f"{at} holds a local path or an address, and everything here is public")
             if last in ("id", "name", "model", "data", "picture", "kind") or at.startswith("files"):
                 continue
-            if at.startswith(("short", "long", "scan", "secret", "look", "hail", "values.found", "values.way")) and " " in t:
+            if at.startswith(("short", "long", "scan", "secret", "look", "lore", "hail", "values.found", "values.way")) and " " in t:
                 if t[-1] not in ".?!\u201d\"" and not at.startswith("look"):
                     problem(i, f"{at} doesn't end like a sentence")
                 for m in find.finditer(t) if find else []:
@@ -767,9 +771,11 @@ def check(entries, B, models):
             for m in v.get("materials", {}):
                 if entries.get(m, {}).get("kind") != "material":
                     problem(i, f"materials names {m!r}, which is no material")
+    for i, t in lore.check(entries):
+        problem(i, t)
     used = {e.get("model") for e in entries.values()}
     for i, e in entries.items():
-        used |= {p for p in e.get("files", {}).values() if isinstance(p, str)}
+        used |= {p for x in e.get("files", {}).values() for p in ([x] if isinstance(x, str) else x)}
     for p in sorted(models.here - used):
         if not NOT_ALONE.search("/" + p) and "/home-system/bodies/" not in p:
             notes.append(f"{p} has no entry yet")
@@ -844,6 +850,8 @@ def main(args):
             raise
         built = None
         problem("build", f"stopped ({type(err).__name__}: {err}). Fix what is listed above first")
+    if built is not None:
+        story_check.check(entries, built, problem, notes.append)
     counts = {}
     for e in entries.values():
         counts[e.get("kind")] = counts.get(e.get("kind"), 0) + 1
@@ -859,6 +867,7 @@ def main(args):
         head = {"about": "Built by tools/catalog.py from catalog/entries. Don't edit. README.md explains it. Meters, seconds, kilograms, degrees Celsius; positions in the model's glTF axes (Y up).", "version": past["version"],
                 "counts": dict(sorted(counts.items())), "retired": past["retired"], "marker_directions": MARKERS}
         text = json.dumps(head, ensure_ascii=False)[:-1] + ', "entries": {\n' + ",\n".join(f"{json.dumps(i)}: {json.dumps(built[i], ensure_ascii=False, separators=(',', ':'))}" for i in sorted(built)) + "\n}}\n"
+        write_json(os.path.join(HOME, "text", "en.json"), json.dumps({"about": "Every line of the story. Built by tools/catalog.py, so don't edit. A translation is a copy with the same ids: text/de.json", "lines": story_check.lines(built)}, indent=1, ensure_ascii=False) + "\n")
         wrote = "catalog.json written. " if write_json(OUT, text) else "catalog.json was up to date. "
     print(f"{len(entries)} entries of {len(counts)} kinds, {models.read} models measured, {len(problems)} problems, {len(notes)} notes. {wrote}{time.time() - start:.1f} s")
     sys.exit(1 if problems else 0)

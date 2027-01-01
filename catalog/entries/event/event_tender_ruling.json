@@ -1,0 +1,10 @@
+{
+ "id": "event_tender_ruling",
+ "kind": "event",
+ "culture": "none",
+ "name": "The Patient Margin ruling",
+ "state": "ready",
+ "short": "A court of the trading cultures rules that a machine which can refuse a task and give a reason is a person.",
+ "long": "Nine Tenders brought an abandoned freighter home and were claimed as salvage. They answered with a claim for back pay, and won. The ruling ended two hundred years in which Tenders were equipment, wherever there is a court to enforce it.",
+ "values": {"years_ago": 80, "peoples": ["tender", "human", "ombrey"], "after": ["event_human_first_ships"]}
+}

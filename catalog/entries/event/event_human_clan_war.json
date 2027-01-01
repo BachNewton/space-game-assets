@@ -1,0 +1,10 @@
+{
+ "id": "event_human_clan_war",
+ "kind": "event",
+ "culture": "human",
+ "name": "The clan war",
+ "state": "ready",
+ "short": "Humans and the {brannoc} fight once, hard, for three years.",
+ "long": "The assembly in {human_capital} declared the war in the open, and both fleets fought it as far as the human home world. Neither side won. What is left of it is respect, two lists of names, and very little trust.",
+ "values": {"years_ago": 34, "lasted_years": 3, "peoples": ["human", "brannoc"], "after": ["event_human_first_ships"]}
+}

@@ -5,7 +5,7 @@ with `python -m http.server 8123 --bind 127.0.0.1` and open `http://127.0.0.1:81
 
 | File | What it is |
 |---|---|
-| `stars.bin`, `stars.json` | 48,505 stars with real positions, and what each byte means |
+| `stars.bin`, `stars.json` | 48,505 invented stars, spread like those near the Sun and each with its own place in space, and what each byte means |
 | `galaxy_band.exr` | the galaxy's band without stars, 8192 x 4096, high range (half float, ZIP) |
 | `galaxy_band.hdr` | the same, 4096 x 2048, Radiance format, for engines without EXR |
 | `galaxy_band.png` | the same, 8192 x 4096, plain sRGB, already as dark as it should look |

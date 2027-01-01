@@ -181,3 +181,29 @@ from places that have no pad, within range, but never through raised shields.
 
 It draws `floor-plans/<ship folder>.png` and stops with an error if a room is missing or can't be reached, if rooms overlap or stick out of the hull,
 if no docking port leads to the transporter room, if a door touches only one side, if a hallway is too narrow, or if a hull part cuts into a room and isn't listed in `hull_changes`.
+
+## Where somebody can talk
+
+On the Common Resolve the medical bay has a private room where the ship's counselor sees people. Not every culture has one: whether care for the mind has a room, who gives it and who hears of it follow from what a
+people values. Where a culture has no such room, don't add one. Show what it has instead, or what is missing.
+
+| Ship | What there is | Why |
+|---|---|---|
+| Common Resolve | A counselor, and a room of their own beside the medical bay, with its own door to the corridor so that nobody has to pass the beds | Years away from home, and a history of wars that nobody talked about in time |
+| Open Horizon | No room and no title: two seats in the shared garden that everybody leaves free when somebody sits there | Troubles are carried together, and a closed door would seem unkind |
+| Still Reckoning | A small, exact room without instruments or records | They measure everything twice. Here they agree not to |
+| Unspoken Answer | A room with a screen between two seats. Neither side knows who the other is | What is told can be used, so it is told to nobody in particular |
+| Oathkeeper's Anvil | None. It is said aloud at the hearth, before the names of the dead | Grief belongs to the clan. Whoever can't say it there has nowhere else to go |
+| Borrowed Fortune | None. The one who has the night watch listens | Five partners, one galley, and nobody who would call it care |
+| Compound Interest | A paneled room in the House of Care | Care is never entered in a ledger, and this least of all |
+| Long Winter | A warm room for a whole rescue team at once, used after every rescue, whether they want to or not | They lost good people to what came afterward |
+| Standing Order | An office for the "fitness interview", with a desk, a file and a second chair that is lower | It looks like help, and the file goes to the commander |
+| Lamp Unbroken | The best room aboard, with a light that whoever comes in may turn down themself | Everybody aboard was once held somewhere where they couldn't |
+| Second Memory | A quiet room where what is said can be kept, or given back and forgotten | Memory is their life's work, so they know what it costs |
+| Foregone Conclusion | A booth where one reads the founders' answers aloud. Nobody listens | The question must have been foreseen |
+| Unanimous | Nothing | They don't see what it would be for |
+
+Where there is a room: two or three good seats at an angle and not face to face, nothing between them but perhaps a low table, a light that can be dimmed, a window or something else to look at, a thick door, and
+a sign outside that says only whether it is free. It looks like a place to sit and never like an examination room. It is part of the medical bay's model. Seats are `Seat_Counselor` and `Seat_Guest_01` to `_03`; the door is `Door_Counsel`.
+
+**What is said there stays there.** The first officer learns at most that somebody isn't fit for duty, and never why. Stories rely on that.

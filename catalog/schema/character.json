@@ -1,0 +1,101 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "character",
+ "description": "Somebody in the story with a name and a will of their own",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "character"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "draft": {
+   "$ref": "story.json#/$defs/draft"
+  },
+  "notes": {
+   "$ref": "story.json#/$defs/notes"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "species": {
+     "type": "string",
+     "pattern": "^[a-z_]+$"
+    },
+    "role": {
+     "type": "string",
+     "minLength": 3,
+     "maxLength": 60,
+     "description": "What they do"
+    },
+    "place": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "room": {
+     "type": "string",
+     "pattern": "^(Room|Hallway|Lift|Ladder)_[A-Za-z0-9_]+$",
+     "description": "Id of a room in the floor plan of the place"
+    },
+    "person": {
+     "$ref": "common.json#/$defs/id",
+     "description": "The entry of the person whose model they use"
+    },
+    "stand_in": {
+     "type": "boolean",
+     "description": "true while that model is only a stand-in for one of their own"
+    },
+    "trust": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100,
+     "description": "Toward the player, at the start"
+    },
+    "speaks": {
+     "type": "string",
+     "minLength": 20,
+     "maxLength": 240,
+     "description": "How they talk, for writers, actors and translators"
+    }
+   },
+   "required": [
+    "species",
+    "role",
+    "place",
+    "person",
+    "stand_in",
+    "trust",
+    "speaks"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "state",
+  "values"
+ ],
+ "additionalProperties": false
+}

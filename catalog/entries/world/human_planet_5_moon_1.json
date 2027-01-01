@@ -8,9 +8,18 @@
  "long": "The pull of {human_planet_5} kneads this moon until it melts. The ground is cold, the lava isn't, and the difference can be one step.",
  "system": "human_system",
  "orbit": [5, 1],
- "values": {},
+ "values": {"surface": {"rock": 0.5, "frost": 0.3, "lava": 0.12, "glass": 0.08}},
  "scan": {
   "scan": "Sulfur frost over fresh lava. No air. The crust is moving in several places while you read this.",
   "study": "The crust floats. What looks like solid ground is often a raft, and rafts on {human_planet_5_moon_1} go under in the end."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 220, "what": "The first probes to land sank within a day. It took three losses before anyone understood that the ground itself was moving."},
+   {"years_ago": 2, "what": "Three scientists set up a station on a broad plain of rock, to study the lava lakes from close by. The plain has turned out to be afloat."}
+  ],
+  "people": {"living_there": 3, "who": ["human"], "how": "Three scientists live in one pressurized station that was built for a short stay."},
+  "geology": "Its orbit isn't quite round, so the pull of {human_planet_5} grows and weakens every two days and kneads the inside until it melts. The lava cools to a crust within hours, and sulfur settles on it as frost.",
+  "name_origin": "The crew that charted it saw a dark, cold shell with fire in its cracks and thought of a kiln with the door shut."
  }
 }

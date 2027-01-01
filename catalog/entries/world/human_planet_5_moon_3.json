@@ -12,5 +12,14 @@
  "scan": {
   "scan": "Old craters, no air. Two hulls lie so close together that they read as one. Their reactors are cold.",
   "study": "The air tanks of both were emptied at the same rate. Whoever lived here at the end was sharing."
+ },
+ "lore": {
+  "history": [
+   {"event": "event_human_clan_war", "what": "Both fleets hid behind its far side and buried their dead there. A human frigate and a clan breacher came down locked together and never left."},
+   {"event": "event_human_clan_treaty", "what": "The treaty left the graves and the two hulls untouched, and gave the families of both sides the right to visit."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here; families of the dead come in small groups, human and Brannoc, and not always apart."},
+  "geology": "It is rock with hardly any ice, though its neighbor {human_planet_5_moon_2} is full of it. It was probably born nearer the sun and caught by {human_planet_5}. Nothing has reshaped it since, so every old crater is still there.",
+  "name_origin": "It is a farmer's word for an animal that bears nothing, and the surveyors chose it for the bare ground."
  }
 }

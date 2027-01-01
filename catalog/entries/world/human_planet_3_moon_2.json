@@ -4,7 +4,7 @@
  "culture": "human",
  "name": "Tarry",
  "state": "ready",
- "short": "A slow, icy moon with a day of 47 days.",
+ "short": "A slow, icy moon that turns once in 47 days.",
  "long": "{human_planet_3_moon_2} takes its time. Sunlight creeps over the ice so slowly that it carves it, and a visitor could stay ahead of noon on foot.",
  "system": "human_system",
  "orbit": [3, 2],
@@ -12,5 +12,13 @@
  "scan": {
   "scan": "Water ice, very pure, in a twentieth of normal gravity. Tall thin structures stand in the sunlit half.",
   "study": "The structures are natural and weaker than they look. Vibration can bring them down, and that includes yours."
+ },
+ "lore": {
+  "history": [
+   {"years_ago": 240, "what": "A survey ship set down in the sunlit half, and its engines brought down the ice around it. Nobody was killed, and craft have landed only in the dark half since then."}
+  ],
+  "people": {"living_there": 0, "who": [], "how": "Nobody lives here, because the ice doesn't bear the shaking that people bring with them."},
+  "geology": "Two fifths of it is ice, far more than could gather this near the sun. It must have formed farther out and been caught by {human_planet_3} later. In sunlight its ice turns straight to vapor, a little with every slow day.",
+  "name_origin": "It crosses the sky so much more slowly than {human_planet_3_moon_1} that people who watched both said this one tarried."
  }
 }
