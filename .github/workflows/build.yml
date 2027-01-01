@@ -13,7 +13,6 @@ on:
         description: The numbers of its parts, as a list such as [0, 1, 2]
         required: true
 permissions: {}
-concurrency: build                                                     # one batch at a time
 env:
   BLENDER: blender-4.5.10-linux-x64
   BLENDER_SHA256: 198a4248b38899af661aa9241cebd746394eaddbfafbeb53152440de80b118f7
