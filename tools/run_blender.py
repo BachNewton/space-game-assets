@@ -20,7 +20,8 @@ import time
 import msvcrt
 
 SLOTS, EXTRA, THREADS = 4, 5, 5
-SHAPES = 4                     # runs at once that don't use the graphics card; all but the first two need the processor below BUSY
+SHAPES = 9                     # runs at once that don't use the graphics card, about one thread each; all but the first two need the processor below BUSY.
+                               # A number in the file slots/shapes replaces it at once, for waiting runs too
 GENTLE = 2
 BUSY, FREE_GB = 92, 6          # an extra copy needs the processor below this percentage and this much free memory
 GPU_MB, SETTLE = 3600, 8       # what a large run takes on the graphics card, and the seconds a new run gets to claim it
@@ -31,6 +32,14 @@ os.makedirs(HERE, exist_ok=True)
 
 def gentle():
     return os.path.exists(os.path.join(HERE, "gentle"))
+
+
+def shapes():
+    try:
+        with open(os.path.join(HERE, "shapes")) as f:
+            return max(1, int(f.read()))
+    except (OSError, ValueError):
+        return SHAPES
 
 
 def has_room(seconds=8):
@@ -101,7 +110,7 @@ def take_slot():
                 except OSError:
                     ahead += 1
             paused = os.path.exists(os.path.join(HERE, "pause"))
-            most, extra = (GENTLE, 0) if gentle() else (2, SHAPES - 2) if shape else (SLOTS, EXTRA)
+            most, extra = (GENTLE, 0) if gentle() else (min(2, shapes()), max(0, shapes() - 2)) if shape else (SLOTS, EXTRA)
             if ahead == 0 and not paused and (shape or alone() or settled() and gpu_has_room()):
                 for i in range(most + extra):
                     if i == most and not has_room():     # only the first in line may take an extra slot
