@@ -1,0 +1,84 @@
+# Does processor work for tools/farm.py on GitHub's free standard runners: building, converting, measuring.
+# What goes in and out are files of a draft release, which only people with write access can see. Logs and artifacts of a public repository
+# can be read by everyone, so the steps here print numbers only, and nothing is ever stored as an artifact.
+name: Build
+run-name: Build ${{ inputs.batch }}
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Name of the batch that tools/farm.py uploaded
+        required: true
+      parts:
+        description: The numbers of its parts, as a list such as [0, 1, 2]
+        required: true
+permissions: {}
+concurrency: build                                                     # one batch at a time
+env:
+  BLENDER: blender-4.5.10-linux-x64
+  BLENDER_SHA256: 198a4248b38899af661aa9241cebd746394eaddbfafbeb53152440de80b118f7
+jobs:
+  blender:                                                             # downloads Blender once, and only when the cache has lost it
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: blender
+          key: ${{ env.BLENDER }}
+          lookup-only: true
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 -o blender.tar.xz "https://download.blender.org/release/Blender4.5/$BLENDER.tar.xz"
+          echo "$BLENDER_SHA256  blender.tar.xz" | sha256sum --check --quiet
+          mkdir blender
+          tar -xf blender.tar.xz -C blender --strip-components 1
+  part:
+    needs: blender
+    runs-on: ubuntu-latest                                             # a standard runner: free for public repositories
+    timeout-minutes: 180
+    permissions:
+      contents: write                                                  # to read and add files of the draft release
+    strategy:
+      fail-fast: false
+      max-parallel: 10                                                 # half of the 20 jobs that may run at once, so that the website never waits
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    name: Part ${{ matrix.part }}
+    env:
+      BATCH: ${{ inputs.batch }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/cache/restore@v6
+        with:
+          path: blender
+          key: ${{ env.BLENDER }}
+          fail-on-cache-miss: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Fetch the work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download farm --repo "$GITHUB_REPOSITORY" --pattern "$BATCH.in.$PART.zip" --output in.zip
+          unzip -q in.zip -d work
+          rm in.zip
+      - name: Prepare
+        run: |
+          sudo apt-get update -qq > /dev/null
+          sudo apt-get install -qq -y --no-install-recommends libx11-6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libegl-mesa0 libgl1-mesa-dri > /dev/null
+          pip install --quiet --disable-pip-version-check -r work/requirements.txt
+      - name: Work
+        env:
+          PYTHONUTF8: "1"
+          BLENDER_EXE: ${{ github.workspace }}/blender/blender
+        run: python work/tools/farm_run.py work out.zip                 # has no access to the repository; what the scripts say goes into out.zip
+      - name: Return the results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv out.zip "$BATCH.out.$PART.zip"
+          gh release upload farm "$BATCH.out.$PART.zip" --repo "$GITHUB_REPOSITORY" --clobber > /dev/null
