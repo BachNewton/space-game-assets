@@ -597,6 +597,8 @@ no ground, so they have none. Home worlds have their city quarter and their wild
 
 - **Where people can stand**: a suit copes with vacuum, cold and up to about 200 C. On a hotter world the place is somewhere cooler, such as the
   night side, a pole or a cave, and that is part of what makes it interesting.
+- **Lore stays easy to change.** Kyle will refine the story of this galaxy later, so what we write is a starting place. A secret or a large idea lives only in the notes
+  of its own place: no model, culture profile or other place depends on it, and it hints without settling anything.
 - **One idea each**, in a sentence that no other place in the game could have: a ruin, a wreck, a mine, an outpost, a strange natural
   thing, a living thing, a signal. Mix them within a system, with about half of them natural. It fits the world's own facts and the
   people of that system.
@@ -613,7 +615,7 @@ no ground, so they have none. Home worlds have their city quarter and their wild
 Who walks past, and who is missing, tells players about a culture before anyone speaks. Each species needs people of different ages, and
 each ship and city has its own mix.
 
-- **Ages**: child (like a human of 8 to 10), youth (14 to 16), young adult, middle-aged and old. Leave out an age only where the table says so.
+- **Ages**: child (like a human of 8 to 10), teenager (14 to 16), young adult, adult and elder. Leave out an age only where the table says so.
 - **A child is not a small adult**: a larger head for the body, softer features, and a walk, run and way of sitting of their own. The
   species' main sign (section 17) is there but not finished. Show how it grows.
 - **Age shows in the whole body**: posture, pace, hands, skin and hair, not only the face.

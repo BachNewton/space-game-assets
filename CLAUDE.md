@@ -27,8 +27,8 @@ New models and pictures in a culture's folder appear on the site by themselves. 
 - **Nothing is final.** Until Kyle says otherwise, change, replace or drop anything in this repo, whenever that makes the game better:
   models, designs, guides and standards alike.
 - **Wiring is free to change until a game uses these assets.** The wiring is what engineers connect to: file paths, node names, markers
-  and what they mean (such as which way one points), bones, clips, face shapes, units and axes. No game uses it yet, and Kyle has given
-  full permission to change any of it, so make it as simple and consistent as possible now. Once Kyle says that a game uses the assets,
+  and what they mean (such as which way one points), bones, clips, face shapes, units and axes. Kyle has given full permission to change any of it, so
+  make it as simple and consistent as possible now. A demo (the session "Space game project setup") loads an older release: tell it what changed. Once Kyle says that a game uses the assets,
   ask before each change that would break existing wiring. `tools/interface.py` catches lost names by comparing with `interface.json`,
   so none disappears by accident; record an intended change with its `--approved`.
 - **Hosting must stay free.** Never use Cloudflare R2, a paid plan or anything that can bill. If a free limit is reached, stop and ask.

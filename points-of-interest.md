@@ -1,7 +1,7 @@
 # Points of interest: one idea for each world
 
 Every planet and moon that someone can stand on, apart from the 13 home worlds, gets one place for an away mission: 115 in all. Nothing is built yet.
-Strike or change any of them by number. Temperatures are the world's average. On hot worlds, "place:" says where a suit can cope.
+Strike or change any of them by number: each is a starting place for the story, and nothing else is built on it. Temperatures are the world's average. On hot worlds, "place:" says where a suit can cope.
 
 ## Meridian: Humans, the Common Resolve
 
