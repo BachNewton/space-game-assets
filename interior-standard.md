@@ -35,6 +35,27 @@ cabins on a large ship. Extra rooms of a culture's own are welcome, with `other`
 - Hallways are at least 1.2 m wide everywhere and 2.2 m high. Doors are 1.2 m wide and 2.2 m high unless the layout file says otherwise.
 - Lifts are closed cars, so a ride may cover any distance.
 
+## Which way is down
+
+Cultures make gravity in different ways (`universe-guide.md`, section 1), and a player feels it in how they get around. The layout file says
+which way is down in each part of a ship, so the same code runs them all.
+
+| Gravity | How the inside is laid out | How a player gets around |
+|---|---|---|
+| Made | Flat decks. Two parts of a ship may have different downs; they meet at a marked doorway, where a player turns from one to the other | Walk |
+| Spin, by turning | Floors curve up ahead and behind, and following one all the way leads back to the start. Ladders and lifts run inward to the middle | Walk in the outer part. Weight fades on the way in, and the middle is for floating |
+| Spin, on a tether | Two halves, each with its own flat decks, and down points away from the other half | Walk in each half. A lift car runs along the tether. Reeled in, the halves dock and a door joins them |
+| Thrust | Decks stacked like a tower, with the engine at the bottom | Walk under way, mostly by ladder and lift. Float when the engine is off |
+
+- **Any ship can become weightless**: a spin stops, an engine shuts down, a gravity plate loses power. So every hallway and room, on every ship,
+  can be crossed by floating: rails or grips within reach all along, nothing heavy left loose, and doors that open either way.
+- Ladders and lifts work with and without weight. A lift says which way it is about to push.
+- Changing gravity takes time and gives warning: lights, and something that visibly starts to drift or swing.
+- Where weight is light or changes, show it: hanging lamps, plants, water, hair and cloth follow the real down.
+- People have clips for floating, pushing off, catching a grip and landing on their feet, besides walking.
+- A map draws a turning part unrolled into a strip, marks where its ends join, and shows which way is down.
+- Guests from a ship with another kind of gravity arrive where there is some weight, or are met by someone who helps them.
+
 ## Coming aboard
 
 - At least one docking port has a walkable route into the ship, and that route leads to the transporter room. It may use hallways,
@@ -65,6 +86,7 @@ from places that have no pad, within range, but never through raised shields.
 | `ship` | the ship's folder |
 | `axes` | optional, for ships whose decks lie across the hull: `x`, `y` and `z` of the plan as unit vectors in the ship's Blender axes. Normally x is port, y is aft, z is up |
 | `decks` | `id` (`Deck_01` ...), `name`, `floor` (height of the floor) |
+| `gravity` | one entry for each part with its own down: `id`, `kind` (`made`, `spin`, `tether`, `thrust` or `none`), `strength` in g, `holds` (ids of its rooms and connectors), and `down` as a unit vector or, for a spin, `axis` (two points) and `floor_radius`. Without this field, the whole ship has made gravity of 1 g, down toward the decks |
 | `rooms` | `id`, `kind`, `deck`, `outline` (corner points `[x, y]`, in order), `height`, and `source`: `model` (a finished room file, named in `file`), `rebuilt` (that file, once it is changed to match), `ship` (already part of the ship's model) or `new`. Optional `floor`, if it isn't the deck's; `craft` for the cargo bay; `note` |
 | `connectors` | `id`, `kind` (`hallway`, `lift`, `ladder`), `outline`, `height`; `deck` for a hallway, `stops` (deck ids) for the others. Optional `floor`, and `source` as for rooms. A hallway that slopes or steps has a `slope`: two points `[x, y, floor]`, its two ends. Its `height` is then the headroom |
 | `doors` | `id`, `between` (two ids), `at` (`[x, y]`), `deck`. Optional `width`, `height`, and `floor` if it isn't the deck's |
