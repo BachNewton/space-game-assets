@@ -26,8 +26,8 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Airlocks and handholds on the outside of stations | On *Quiet Address* (airlocks only) and *Returning Place*; missing on the other 11 |
 | Wall maps in each culture's style | Planned |
 | Star systems and capitals from orbit | Ready; worlds need sharper detail in low orbit |
-| City quarters, wild places, systems that are nobody's home, points of interest (`universe-guide.md` 20 to 23) | Planned |
-| People of all ages, and crowds (`universe-guide.md` 24) | Planned |
+| City quarters, wild places, systems that are nobody's home, points of interest (`universe-guide.md` 20 to 24), each with a landing spot and flight path for a shuttlecraft | Planned |
+| People of all ages, and crowds (`universe-guide.md` 25) | Planned |
 | Star backdrop: a list of stars with real positions, and a picture of the galaxy's band | Planned |
 | Nebulae to fly into, as 3D clouds | Planned; today's are flat cards |
 | Mining: ores and crystals in the ground and in asteroids, whole and broken, a hand drill, a ship's mining beam and its collector, the raw materials | Missing; there are 14 kinds of asteroid, one of them mined out |
@@ -36,6 +36,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Day and night on the ground: sky, sun, clouds and stars for each world, and lit windows, lamps and signs in cities | Planned with the cities and wild places |
 | Explosions, and the starships' shields, beams, torpedoes and tractor beams | Ready |
 | Engine glow and trails, faster-than-light jump, transporter, hand weapon fire, sparks, smoke, fire, dust, weather | Missing as effects ready to use |
+| Landing effects: dust, snow, spray, engine glow on the ground | Missing |
 | Scanning and mining effects: scan beam, outline of a scanned thing, drill dust, rock breaking, tractor pull | Missing |
 
 ## Heard

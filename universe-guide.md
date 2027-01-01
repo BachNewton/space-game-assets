@@ -558,7 +558,7 @@ exploring, dialogue, diplomacy, and fights of up to 5 against 5. No vehicles to 
   them stands the skyline, simplified from the capital seen from orbit, so that both show the same city.
 - **Built as a kit**: about 40 to 60 pieces (walls, doors, roofs, paving, stalls, lamps, plants) and a layout file that places them.
 - **People**: civilians from the species' people kit fill it, varied in build, face, hair, clothes and work, so that it feels lived in.
-  Ages and genders follow section 24.
+  Ages and genders follow section 25.
   The layout marks where they stand, sit, work and walk. People share textures and have lighter versions for a distance, so that a crowd can run.
 
 ## 21. The wild
@@ -612,7 +612,19 @@ no ground, so they have none. Home worlds have their city quarter and their wild
 - **On the record**: the world's entry in `system_data.json` gets a `points_of_interest` list with the name, latitude and longitude, kind, one
   sentence and the model file.
 
-## 24. Who is there: ages and genders
+## 24. Landing on a world
+
+A shuttlecraft can land at every place on a world that players visit: each city quarter, wild and point of interest. Nobody flies down through the atmosphere: the game
+cuts from orbit to the last stretch of the approach and plays it as a short scene. Beaming down always works too.
+
+- **Landing spot**: level, firm and clear, 18 x 14 m, so that any culture's shuttlecraft fits, with open sky above. It suits the place: a marked pad in a city, trodden ground
+  in the wild, bare rock or ice elsewhere. On foot it is a short walk to what people came for, which is in view from the hatch.
+- **Markers**: `Pad_01` as in a cargo bay (`interior-standard.md`). `LandingPath_01` to `_05`, from about 300 m out to just above the pad, -Y the way the nose points: the game flies the
+  craft along them, and backward to take off. Nothing stands in the way, and the path shows the place at its best.
+- **The craft**: lands upright on its own legs, with `Gear_Deploy` before the last point. Its legs stand firm on ground that is up to 0.2 m uneven.
+- **Shared effects**, tinted by the game: dust, snow, spray, and glow on the ground under the engines.
+
+## 25. Who is there: ages and genders
 
 Who walks past, and who is missing, tells players about a culture before anyone speaks. Each species needs people of different ages, and
 each ship and city has its own mix.
