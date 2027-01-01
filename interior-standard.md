@@ -103,7 +103,7 @@ Crew and players find their way with maps of the ship, drawn from its layout fil
 **Three ways in, on every station**: by transporter, by docking a starship, and by landing a shuttlecraft in the cargo bay. Each works for
 visitors of every culture.
 
-The rooms below are a proposal: Kyle has decided on the three ways in, and the rest of the list may still change.
+The rooms below are a proposal: Kyle has decided on the three ways in and the airlock, and the rest of the list may still change.
 
 | Name | What it is |
 |---|---|
@@ -113,11 +113,14 @@ The rooms below are a proposal: Kyle has decided on the three ways in, and the r
 | `Room_Promenade` | The heart of the station: shops, a place to eat, people from everywhere, and a view |
 | `Room_Control` | The control room, which runs traffic and defense |
 | `Room_Medical` | Medical bay |
+| `Room_Airlock` | Airlock for spacewalks, with spacesuits and tools |
 | `Room_Security` | Brig and weapons storage |
 | `Room_Guest_Quarters` | Where visitors stay |
 | a name of its own, kind `other` | One room that only this culture would build |
 
-- All three ways in lead to the promenade by hallway, lift or ladder, without crossing another room. Everything else is reached from there.
+- The airlock works like a ship's, with the same clips. Outside it, handholds lead to the places that need repair, and a person in a suit can come in
+  from space through it.
+- All three ways in, and the airlock, lead to the promenade by hallway, lift or ladder, without crossing another room. Everything else is reached from there.
 - The rest of the station is seen, not walked: through windows, over railings, behind closed doors. What a player sees from inside matches
   the outside.
 - Everything else in this file holds for stations too: getting around, gravity, maps, transporters and damage. A station has a layout file of its own, `floor-plans/<station>.json`.
