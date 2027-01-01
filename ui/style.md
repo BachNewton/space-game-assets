@@ -123,4 +123,4 @@ The controller is the plan; keyboard and mouse get the same screens with their o
 `source` in a screen's JSON is a path in `catalog/catalog.json` when it begins with an entry's id. Otherwise it names something that the game keeps, such as `ship.shield.now`.
 
 To make everything again, in this order: `python ui/build/font.py`, `scripts.py`, `icons.py`, `marks.py`, `screens.py`, `shots.py`, `shots.py --keys`, `sheets.py`. Most take a minute or two.
-After a change to a screen, run `shots.py --test` and `check.py`.
+After a change to a screen, run `shots.py --test` and `check.py`. After a change to a script, run `alike.py`: no sign may look like a Latin letter or its mirror image, or like another sign of its script.
