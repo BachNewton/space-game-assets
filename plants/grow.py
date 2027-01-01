@@ -328,7 +328,7 @@ class Plant:
             if s.state[i] == 1:
                 p = s.up[i]
                 d = math.dist(s.pos[i], s.pos[p])
-                left[i] = (left[p] if s.state[p] == 1 else s.rng.uniform(.05, .17)) - d
+                left[i] = (left[p] if s.state[p] == 1 else s.rng.uniform(.015, .08)) - d
                 if left[i] < 0:
                     s.remove(i, y, None)
 

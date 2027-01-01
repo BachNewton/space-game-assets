@@ -1,4 +1,4 @@
-"""What a plant costs to draw, counted and not timed.  python count.py <model.glb>
+"""What a plant costs to draw, counted and not timed.  python count.py <model.glb> <shape>
 
 Overdraw: how many times each pixel that the plant touches is shaded at 1920x1080, in the worst case, when nothing in front is drawn first. `cut` is the share of
 those that the leaf picture throws away again.
@@ -58,7 +58,7 @@ if __name__ == "__main__":
     j, blob = load(sys.argv[1])
     parts, total = [], 0
     for n in j["nodes"]:
-        if "mesh" not in n or n["name"].startswith("Collision"):
+        if "mesh" not in n or n["name"] not in (sys.argv[2] + "_Wood", sys.argv[2] + "_Leaves"):
             continue
         for p in j["meshes"][n["mesh"]]["primitives"]:
             g = lambda k: values(j, blob, p["attributes"][k]).astype(float)     # noqa: E731, B023
@@ -80,10 +80,13 @@ if __name__ == "__main__":
         memory += w * h * 4 / 3
         print(f"picture {im['name']}: {w} x {h}, {v['byteLength'] / 1e6:.1f} MB in the file")
     print(f"{total} triangles, {len(parts)} draw calls; pictures take {memory / 2 ** 20:.0f} MB on the card with BC7 and mipmaps, {memory * 4 / 2 ** 20:.0f} MB without compression")
+    high = max(float(p[1][:, 2].max()) for p in parts)
+    if high < 2:                                                       # a plant on a table or ledge
+        VIEWS = {"3 m": ((0, -3, .5), (0, 0, high / 2), 60), "arm's length": ((.1, -.55, high * .8), (0, 0, high * .6), 60)}
     for name, view in VIEWS.items():
         got = {p[0]: draw(*p[1:], np.array(view[0]), *view[1:]) for p in parts}
         every = sum(a for a, _ in got.values())
         on = every > 0
-        leaf = got["Leaves"]
+        leaf = got[sys.argv[2] + "_Leaves"]
         print(f"{name}: touches {on.sum()} pixels ({100 * on.mean():.0f}% of the screen), shades {every.sum()} = {every.sum() / on.sum():.1f} for each (99 of 100 pixels at most {np.percentile(every[on], 99):.0f}, highest {every.max()}); "
               f"leaves alone {leaf[0].sum() / max(1, (leaf[0] > 0).sum()):.1f}, cut {100 * (1 - leaf[1].sum() / leaf[0].sum()):.0f}% of them")

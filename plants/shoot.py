@@ -4,17 +4,18 @@
 
 Leaves are shown as README.md asks an engine to show them: their back has a color of its own, and light comes through.
 """
-import json
 import math
 import os
 import random
-import struct
 import sys
 
 import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import look  # noqa: E402
 
 A = sys.argv[sys.argv.index("--") + 1:]
 
@@ -82,79 +83,7 @@ def box(x0, x1, y0, y1, z0, z1, m, bevel=.02):
     return o
 
 
-def leaf_material(old, extras):
-    """The back of a leaf and the light through it, which the file states and Blender's importer drops."""
-    t = old.node_tree
-    pic = {n.image.name.split(".")[0].rsplit("_", 1)[1]: n.image for n in t.nodes if n.type == "TEX_IMAGE"}
-    t.nodes.clear()
-    N, L = t.nodes.new, t.links.new
-    tex = {}
-    for k, im in pic.items():
-        tex[k] = N("ShaderNodeTexImage")
-        tex[k].image = im
-        im.colorspace_settings.name = "sRGB" if k == "color" else "Non-Color"
-    va = N("ShaderNodeVertexColor")
-    va.layer_name = COLOR[0]
-
-    def mul(a, b):
-        x = N("ShaderNodeMix")
-        x.data_type, x.blend_type, x.inputs[0].default_value = "RGBA", "MULTIPLY", 1
-        for s, v in ((6, a), (7, b)):
-            if isinstance(v, tuple):
-                x.inputs[s].default_value = v
-            else:
-                L(v, x.inputs[s])
-        x.clamp_result = False
-        return x.outputs[2]
-    base = mul(tex["color"].outputs[0], va.outputs[0])
-    geo = N("ShaderNodeNewGeometry")
-    two = N("ShaderNodeMix")
-    two.data_type = "RGBA"
-    L(geo.outputs["Backfacing"], two.inputs[0])
-    L(base, two.inputs[6])
-    L(mul(base, (*extras["back_color_factor"], 1)), two.inputs[7])
-    nm = N("ShaderNodeNormalMap")
-    L(tex["normal"].outputs[0], nm.inputs["Color"])
-    sep = N("ShaderNodeSeparateColor")
-    L(tex["orm"].outputs[0], sep.inputs[0])
-    b = N("ShaderNodeBsdfPrincipled")
-    b.inputs["Specular IOR Level"].default_value = .3
-    L(two.outputs[2], b.inputs["Base Color"])
-    L(sep.outputs[1], b.inputs["Roughness"])
-    L(nm.outputs[0], b.inputs["Normal"])
-    tr = N("ShaderNodeBsdfTranslucent")
-    L(mul(base, (*extras["through_color"], 1)), tr.inputs[0])
-    L(nm.outputs[0], tr.inputs["Normal"])
-    mix = N("ShaderNodeMixShader")
-    mix.inputs[0].default_value = extras["through"]
-    L(b.outputs[0], mix.inputs[1]), L(tr.outputs[0], mix.inputs[2])
-    cut, clear = N("ShaderNodeMixShader"), N("ShaderNodeBsdfTransparent")
-    g = N("ShaderNodeMath")
-    g.operation, g.inputs[1].default_value = "GREATER_THAN", .5
-    L(tex["color"].outputs[1], g.inputs[0]), L(g.outputs[0], cut.inputs[0]), L(clear.outputs[0], cut.inputs[1]), L(mix.outputs[0], cut.inputs[2])
-    out = N("ShaderNodeOutputMaterial")
-    L(cut.outputs[0], out.inputs[0])
-    old.surface_render_method = "DITHERED"
-    old.use_transparent_shadow = True
-    old.use_backface_culling = False
-
-
-def bark_material(m):
-    t = m.node_tree
-    b = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
-    src = b.inputs["Base Color"].links[0].from_socket
-    if src.node.type != "TEX_IMAGE":
-        return
-    va, x = t.nodes.new("ShaderNodeVertexColor"), t.nodes.new("ShaderNodeMix")
-    va.layer_name = COLOR[0]
-    x.data_type, x.blend_type, x.inputs[0].default_value = "RGBA", "MULTIPLY", 1
-    t.links.new(src, x.inputs[6]), t.links.new(va.outputs[0], x.inputs[7]), t.links.new(x.outputs[2], b.inputs["Base Color"])
-
-
 bpy.ops.import_scene.gltf(filepath=PATH)
-raw = open(PATH, "rb").read()
-head = json.loads(raw[20:20 + struct.unpack("<I", raw[12:16])[0]])
-extras = next(m["extras"] for m in head["materials"] if m.get("alphaMode") == "MASK")
 for o in list(bpy.data.objects):
     if o.name.startswith(("Collision", "Icosphere")):
         bpy.data.objects.remove(o)
@@ -163,7 +92,7 @@ for o in list(bpy.data.objects):
     if o.type == "MESH" and o not in (wood, leaves):
         bpy.data.objects.remove(o)
 COLOR = [a.name for a in leaves.data.color_attributes]
-leaf_material(leaves.data.materials[0], extras), bark_material(wood.data.materials[0])
+look.leaf_material(leaves.data.materials[0], look.extras(PATH), COLOR), look.bark_material(wood.data.materials[0], COLOR)
 wood.parent.location = 0, 0, BED
 
 # the hall
@@ -314,15 +243,3 @@ if "leaf" in VIEWS:
     shoot("leaf_arm", p + out * .46 + Vector((0, 0, .20)), p, 42, .3)
 if "foot" in VIEWS:
     shoot("foot", (-.55, -.85, 1.25), (0, 0, BED + .12), 50, .4)
-if "cut" in VIEWS:
-    u = np.zeros(len(wood.data.loops) * 2)
-    wood.data.uv_layers[0].data.foreach_get("uv", u)
-    lv = np.zeros(len(wood.data.loops), int)
-    wood.data.loops.foreach_get("vertex_index", lv)
-    at = np.unique(lv[u[::2] > .876])
-    V = np.array([wood.data.vertices[i].co for i in at])
-    N = np.array([wood.data.vertices[i].normal for i in at])
-    k = np.argmin(np.abs(V[:, 2] - 1.35))
-    near = np.linalg.norm(V - V[k], axis=1) < .05
-    p, d = Vector(V[near].mean(0)) + Vector((0, 0, BED)), Vector(N[near].mean(0)).normalized()
-    shoot("cut", p + d * .42 + Vector((0, 0, .08)), p, 50, .4)

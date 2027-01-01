@@ -23,7 +23,7 @@ def outline(k, c):
     a, b = k["outline"]
     top = (a / (a + b)) ** a * (b / (a + b)) ** b
     w = np.clip(c, 0, 1) ** a * np.clip(1 - c, 0, 1) ** b / top
-    return w * (1 - k["point"] * step(.70, .96, c)) + .03 * k["point"] * step(.9, .95, c) * (1 - step(.985, 1, c))
+    return w * (1 - k["point"] * step(.50, .97, c)) + .03 * k["point"] * step(.9, .95, c) * (1 - step(.985, 1, c))
 
 
 def blade(k, q, seed):
@@ -38,7 +38,7 @@ def blade(k, q, seed):
     notch = kk.get("notch", 0)                                         # a heart: two lobes reach back beside the stalk
     edge = (wide - np.abs(u)) * (kk["wide"] / 2)                       # in blade lengths, as everything below
     if notch:
-        gap = np.hypot(u * kk["wide"] / 2, np.minimum(0, notch - t)) if False else np.abs(u) * kk["wide"] / 2
+        gap = np.abs(u) * kk["wide"] / 2
         edge = np.where(t < notch, np.minimum(edge, gap - .30 * (notch - t) ** .75 * np.clip((notch - t) / .02, 0, 1)), edge)
     e = np.clip(np.abs(u) / np.maximum(wide, 1e-3), 0, 1.2)
     side = np.where(u < 0, 1., 0.)
@@ -93,8 +93,8 @@ def blade(k, q, seed):
         height = height + dry * deep * (2.5 * small + .5 * grain + .6 * groove)
     if q.get("torn"):
         a, _, g = cells(un, vn, 3, 9, seed + 31)
-        nick = (.05 * q["torn"] * np.sqrt(np.maximum(0, g - .72)) * 2 - (a + .25 * small) * .05)     # bites at the edge
-        bite = np.where(np.abs(u) > wide * .72, -nick, 1)
+        nick = (.16 + .9 * q["torn"] * np.maximum(0, g - .72) - a - .22 * small - .10 * grain) * .05 * (g > .72)     # bites at the edge
+        bite = np.where(np.abs(u) > wide * .60, -nick, 1)
         edge = np.minimum(edge, np.where(g > .72, bite, 1))
         C = mix(C, (.12, .075, .03), .9 * step(.008, .001, np.abs(edge)) * (g > .72) * (e < .97))
     C = C * (1 - .25 * step(.006, .0, edge))[..., None]                # the rim is a little darker and turns down

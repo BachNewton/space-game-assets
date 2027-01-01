@@ -1,6 +1,6 @@
 """Turns the grown shapes of a kind into one model file.  python mesh.py <kind> [out.glb]
 
-Two draw calls: `Wood` (stem, limbs, twigs, roots, healed cuts) and `Leaves`. README.md says what the vertex colors hold.
+Two draw calls: `Wood` (stem, limbs, twigs, roots) and `Leaves`. README.md says what the vertex colors hold.
 Stems are tubes whose points slide out onto one smooth skin around both stems where a branch leaves, so that a fork has a crotch and a collar and no seam.
 """
 import json
@@ -13,7 +13,7 @@ import numpy as np
 
 import grow
 import kinds
-from bark import COLUMNS, CUTS, GUTTER
+from bark import COLUMNS, GUTTER
 from paint import HERE
 
 SIDES = ((.034, 32), (.016, 14), (.0075, 8), (.0036, 5), (.0026, 4), (0, 3))      # radius from which on a tube has this many sides
@@ -71,13 +71,13 @@ def smooth(P, R, times):
     return P, R
 
 
-def ease(P, most=.17):
-    """Takes out elbows: no bend is tighter than about a circle of `most` meters. Wood that was cut back to a side branch straightens as it thickens."""
+def ease(P, most):
+    """Takes out elbows: no bend is tighter than about a circle of `most` meters (one number for each point). Wood that was cut back to a side branch straightens as it thickens."""
     P = P.copy()
-    for _ in range(500):
+    for _ in range(3000):
         d = norm(np.diff(P, axis=0))
         step_ = np.linalg.norm(np.diff(P, axis=0), axis=1)
-        sharp = np.r_[0, np.arccos(np.clip((d[1:] * d[:-1]).sum(1), -1, 1)) > (step_[1:] + step_[:-1]) / 2 / most, 0]
+        sharp = np.r_[0, np.arccos(np.clip((d[1:] * d[:-1]).sum(1), -1, 1)) > (step_[1:] + step_[:-1]) / 2 / most[1:-1], 0]
         if not sharp.any():
             break
         near = np.clip(np.convolve(sharp, (.5, 1, 1, 1, .5), "same"), 0, 1)[:len(P)] if len(P) >= 5 else sharp.astype(float)
@@ -149,7 +149,7 @@ def foot_radius(an, z, r, foot):
     """How far the skin of the stem's foot lies from its middle, by direction and height: one skin for stem and roots."""
     out = 0
     for a, reach, high, wide, bend in foot:
-        e = reach * np.log((high + .022) / (np.clip(z, -.018, high) + .022))         # the lower, the farther out
+        e = reach * np.log((high + .022) / (np.clip(z, .012, high) + .022))         # the lower, the farther out
         d = (an - a - bend * e / (r + e) + math.pi) % (2 * math.pi) - math.pi
         w = wide * (1 + .9 * np.clip(1 - z / high, 0, 1) ** 2)
         out = out + (e * np.exp(-np.abs(d * (r + .75 * e) / w) ** 2.2)) ** 3
@@ -181,7 +181,7 @@ def build(shape):
             P, R = np.array([P[0], (P[0] + P[1]) / 2, P[1]]), np.array([R[0], R[:2].mean(), R[1]])
         P = P + moved[run[0]] if c else P                               # what a limb is bent by, it takes along
         P, R = smooth(P, R, np.clip((R - .002) / .008, .45, 1))
-        P = ease(P)
+        P = ease(P, np.clip(.30 + 14 * R, .32, .60))
         new = P if len(run) == len(P) else P[[0, 2]]
         moved[run[1 if c else 0:]] = (new - t["pos"][run])[1 if c else 0:]
         if not c:
@@ -198,7 +198,7 @@ def build(shape):
             kids.setdefault(l[2], []).append(c)
     height = lambda u, v: bark[np.clip(((1 - v % 1) * bark.shape[0]).astype(int), 0, bark.shape[0] - 1), np.clip((u * bark.shape[1]).astype(int), 0, bark.shape[1] - 1)]     # noqa: E731
     count = {}
-    drawn, skin = [], {}
+    drawn = []
     scars = find_cuts(t, lines, runs)
     for c, (P, R, up, tip, start) in enumerate(lines):
         base = R[1] if c else R[2]
@@ -351,9 +351,9 @@ def build(shape):
                 old = np.arange(len(ring[0])) / (len(ring[0]) - 1)
                 for A_, R_ in ((X, ring[0]), (Nq, ring[1])):
                     A_[:n + 1] = np.stack([np.interp(x, old, R_[:, i]) for i in range(3)], 1)
-            if b < len(D) - 1 and n == 2 * want[b]:                     # half as many sides follow: each second point lies between its neighbors
-                for A_ in (X, Nq):
-                    A_[-n:-1:2] = (A_[-n - 1:-2:2] + A_[-n + 1::2]) / 2
+                sew = ring if len(old) != n + 1 else None
+            else:
+                sew = None
             ring = X[-n - 1:].copy(), norm(Nq[-n - 1:])
             lim = limb_of[c]
             z = np.clip(X[:, 2] / top, 0, 1)
@@ -374,15 +374,31 @@ def build(shape):
                 e_ = (len(J) - 1) * (n + 1)
                 X[e_:] = D[b]
                 F = F[~((F[:, 1] >= e_) & (F[:, 2] >= e_) & (F[:, 0] >= 0) & ((F[:, 0] >= e_) | (F[:, 1] - F[:, 2] != 0) & (F[:, 1] >= e_)))]
-            skin.setdefault(c, []).append(X)
+            if sew:                                                    # with another number of sides, every point of the old ring is joined to the next ring, or the skin would stand open
+                on = lambda A_: np.stack([np.interp(old, x, A_[:n + 1, i]) for i in range(A_.shape[1])], 1)     # noqa: E731
+                F, at, p, q_ = F[F[:, 0] >= n + 1] if len(J) > 2 else F[:0], len(X), 0, 0
+                F = F[(F >= n + 1).all(1)]
+                new = []
+                while p < len(old) - 1 or q_ < n:
+                    if q_ == n or p < len(old) - 1 and old[p + 1] <= x[q_ + 1]:
+                        new.append((at + p, at + p + 1, n + 1 + q_))
+                        p += 1
+                    else:
+                        new.append((at + p, n + 2 + q_, n + 1 + q_))
+                        q_ += 1
+                F = np.concatenate([F, new]).astype(int)
+                U0 = on(U)
+                if col == "twig":
+                    U0[:, 0] = lo + g + (1 - np.abs(2 * old - 1)) * (hi - lo - 2 * g)
+                shade, W, U, X, Nq = np.r_[shade, on(shade)], np.r_[W, on(W)], np.r_[U, U0], np.r_[X, sew[0]], np.r_[Nq, sew[1]]
             w.add(X, Nq, U, np.c_[shade, np.ones(len(X))], W, F)
             name = "stem" if c == 0 else "limbs" if base > .0075 else "twigs"
             count[name] = count.get(name, 0) + len(F)
             a = b
     count["moss"] = bank(w, rng, foot, lines[0][1][0])
-    count["cuts"] = cuts(t, w, scars, skin, rng, top)
     L = leaves(t, k, q, rng, top, far, runs, limb_of, phase, drawn)
     count["leaves"] = len(L[5])
+    t["drawn"], t["foot"], t["sway"] = drawn, foot, [(l[4], l[3], phase[limb_of[c]]) for c, l in enumerate(lines)]      # for lighter.py
     return t, w.all(), L, count, lines[0]
 
 
@@ -418,7 +434,7 @@ def bank(w, rng, foot, r):
 
 
 def find_cuts(t, lines, runs):
-    """The healed cuts that can still be seen, by the stem they are on."""
+    """Where branches were cut off, by the stem they were on. Bark has closed over them and left a swelling."""
     where = {int(i): (c, j) for c, (run, _) in reversed(list(enumerate(runs))) for j, i in enumerate(run) if j or not c}
     out = {}
     for s in t["scars"]:
@@ -439,50 +455,6 @@ def find_cuts(t, lines, runs):
         if all(np.linalg.norm(q["at"] - o["at"]) > 1.6 * (q["big"] + o["big"]) for o in out.get(c, [])):
             out.setdefault(c, []).append(q)
     return out
-
-
-def cuts(t, w, scars, skin, rng, top):
-    """Healed cuts: a low cap of its own on the swelling in the stem, whose rim lies under the bark around it."""
-    total = 0
-    for c, s in ((c, s) for c, l in scars.items() for s in l if c):
-        T, d, center, r0, big, closed = (s[n] for n in ("T", "d", "center", "r0", "big", "closed"))
-        near = np.concatenate(skin[c])
-        near = near[np.linalg.norm(near - s["at"], axis=1) < 4 * big + .03]
-        side = np.cross(T, d)
-        rings, n = (.0, .20, .38, .50, .66, .86, 1.06, 1.25), 16
-        rise = np.array((-.14, -.14, -.10, .03, .08, .05, -.02, -.25)) * big + .0008
-        rise[:3] -= .16 * big * (1 - closed)
-        V, U = [], []
-        slot = min(CUTS - 1, int(closed * CUTS))
-        lo, hi = COLUMNS["cut"]
-        for i, (q, h) in enumerate(zip(rings, rise)):
-            for m in range(n if i else 1):
-                an = m / n * 2 * math.pi
-                lump = 1 + (.13 * math.sin(2 * an + s["seed"]) + .09 * math.sin(3 * an + 2 * s["seed"])) * min(1, q * 1.5)
-                x, y = math.cos(an) * q * big * .88 * lump, math.sin(an) * q * big * 1.18 * lump
-                x = min(max(x, -r0 * .96), r0 * .96)
-                X = center + T * y + side * r0 * math.sin(x / r0) + d * r0 * math.cos(x / r0)
-                out = norm(side * math.sin(x / r0) + d * math.cos(x / r0))
-                g_ = np.exp(-((near - X) ** 2).sum(1) / .013 ** 2) + 1e-9         # how far the bark stands out here
-                h0 = (g_ * ((near - X) @ out)).sum() / g_.sum()
-                V.append(X + out * (h0 + h + .0007 * math.sin(3 * an + s["seed"])))
-                f = min(q, 1.06) * .47
-                U.append((lo + (hi - lo) * (.5 + f * math.cos(an)), 1 - (slot + .5 + f * math.sin(an)) / (2 * CUTS)))
-        F = [(0, 1 + m, 1 + (m + 1) % n) for m in range(n)]
-        for i in range(len(rings) - 2):
-            p, q = 1 + i * n, 1 + (i + 1) * n
-            F += [f for m in range(n) for f in ((p + m, q + m, q + (m + 1) % n), (p + m, q + (m + 1) % n, p + (m + 1) % n))]
-        V, F = np.array(V), np.array(F)
-        N = np.zeros_like(V)
-        fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
-        if fn.sum(0) @ d < 0:
-            F, fn = F[:, ::-1], -fn
-        for i in range(3):
-            np.add.at(N, F[:, i], fn)
-        z = np.full(len(V), (center[2] / top) ** 2)
-        w.add(V, norm(N), U, np.ones((len(V), 4)), np.stack([z, 0 * z, 0 * z, 0 * z], 1), F)
-        total += len(F)
-    return total
 
 
 def onto(p, P, R):
@@ -674,12 +646,13 @@ def materials(g, kind):
 def leaf_material(g, kind):
     k = kinds.KINDS[kind]
     tex = lambda n: dict(index=g.image(os.path.join(HERE, "textures", f"{kind}_{n}")))     # noqa: E731
+    share = k.get("share", THROUGH)
     sheet = dict(name=f"{k['name'].title()} leaves", doubleSided=True, alphaMode="MASK", alphaCutoff=.5, pbrMetallicRoughness=dict(baseColorTexture=tex("leaf_color.png"), metallicFactor=0), normalTexture=tex("leaf_normal.jpg"))
     o = tex("leaf_orm.jpg")
     sheet["pbrMetallicRoughness"]["metallicRoughnessTexture"], sheet["occlusionTexture"] = o, o
-    sheet["extensions"] = dict(KHR_materials_specular=dict(specularFactor=.6), KHR_materials_diffuse_transmission=dict(diffuseTransmissionFactor=THROUGH, diffuseTransmissionColorFactor=(np.array(k["leaf_color"]) * k["through"]).round(3).tolist()))
-    back = (np.array(k["back_color"]) / np.array(k["leaf_color"])).round(3).tolist()
-    sheet["extras"] = dict(through=THROUGH, through_color=list(k["through"]), back_color_factor=back, back_roughness=.78)
+    sheet["extensions"] = dict(KHR_materials_specular=dict(specularFactor=.6), KHR_materials_diffuse_transmission=dict(diffuseTransmissionFactor=share, diffuseTransmissionColorFactor=(np.array(k["leaf_color"]) * k["through"]).round(3).tolist()))
+    back = list(k["back"]) if "back" in k else (np.array(k["back_color"]) / np.array(k["leaf_color"])).round(3).tolist()
+    sheet["extras"] = dict(through=share, through_color=list(k["through"]), back_color_factor=back, back_roughness=.78)
     return sheet
 
 
