@@ -394,7 +394,7 @@ def choices(s, rows, words, who, script=None, top=0, size=42):
     return low - th - 14
 
 
-@screen("dialogue", "Talking", "first person", CR + "10_crew_face.png", about="Face to face, also when the other one is on the main screen of the bridge. What they say is heard; the words below are subtitles and can be turned off. What the player can answer appears when it is their turn, and looking away or walking off is an answer too.")
+@screen("dialogue", "Talking", "first person", CR + "9_crew_moss_head.png", about="Face to face, also when the other one is on the main screen of the bridge. What they say is heard; the words below are subtitles and can be turned off. What the player can answer appears when it is their turn, and looking away or walking off is an answer too.")
 def _(s):
     s.fade(420, 640, .9)
     choices(s, (("say", "Tell them the truth.", None, None), ("consult", "Ask the two of them first.", None, None), ("science", "Ask for the second signature.", None, None)), "The Directorate wants them for it. What do I tell it?", "The captain", None, 420, 36)
