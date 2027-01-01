@@ -234,6 +234,16 @@ For both:
 - **Lines are heard once,** often while the player is looking elsewhere: one thought to a sentence, and nothing vital that is said only once.
 - Numbers appear only where someone feels them.
 
+## No lore without a way to the player
+
+**Whatever we write about this galaxy reaches the player at some point.** Nothing is filler, a textbook or flavor for its own sake. Lore is every history, custom, belief, biography and name origin, wherever it is written.
+
+- **Purpose first.** Before a piece of lore is written down, say what it does for a story: it makes a choice harder, explains what somebody wants, hides something, or shows two people the same thing differently.
+- **Then its way to the player:** a quest, a conversation, something a person does, a place, an object, a sign, a name that somebody explains. Not an entry to look up: the game has no encyclopedia.
+- **Lore that has no way yet stays, flagged as not yet serving the story.** The flag is a promise: it gets its quest, conversation, place or object one day. Whoever plans a story looks through the flagged pieces first, before inventing anything new.
+- **Told means felt.** A player who was there could say what it changed. A line that a character only recites is still a textbook.
+- Measures of bodies and machines (mass, gravity, air, speeds) are data for the engine, not lore.
+
 ## When something was noted
 
 **The player is told that a choice or a deed will matter later, and never how.** So they can tell a fork in the story from a matter of taste, and may enjoy both.
@@ -242,7 +252,7 @@ For both:
 - **After the choice, never before.** Nothing in an answer shows that it is an important one.
 - **It is never a lie.** `python tools/catalog.py` marks an answer as `noted` only if another story really asks about it, and lists the deeds for which that is so (`noted_deeds`). If nothing asks anymore, the sign is gone as well.
 - **It is the same for all forks,** small or large, and doesn't say good or bad. Two roads that are both remembered both have it.
-- **Flavor stays flavor:** how somebody says hello, what they drink, what hangs in their quarters. People may react to it, warmly and at once. It has no sign.
+- **Small talk has no sign:** how the player says hello, what they drink, what they hang in their quarters. People may react to it, warmly and at once.
 - **No tally.** The notes are a few lines by hand in the order in which things happened. They aren't counted, sorted or rated.
 
 ## How a story is made

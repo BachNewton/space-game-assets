@@ -14,7 +14,7 @@ const REST = /^(Idle|Core_Idle|EVA_Float|Blink)$/;                      // runs 
 const LOOP = /^(Idle|Walk|Run|Console|Talk|Seated|EVA_Float|EVA_Walk|EVA_Work|Work|Rest|Docked|Blink|Mouth_Talk|Core_.*|.*Sweep)$/;
 const FACE = /^(Blink|Mouth_|Voice_|Face_|Visor_|Grip_)/;                        // may run on top of a body movement
 const PHONE = matchMedia('(pointer: coarse)').matches;
-const SPACE = /^(Outside|Inside|Worlds|Damage and wreck|In space|Asteroids|Debris|Effects|Explosions|Nebulae|Ships)$/;      // groups that have the stars behind them
+const SPACE = /^(Outside|Inside|Worlds|Damage and wreck|In space|Asteroids|Debris|Effects|Explosions|Nebulae|Ships|Rogue planet)$/;      // groups that have the stars behind them
 const GROUND = /hospital ward/i;                                                 // rooms that stand on a planet
 const mb = n => n < 1e6 ? '<1 MB' : Math.round(n / 1e6) + ' MB';
 const words = s => s.replace(/_/g, ' ').replace(/\b0(\d)\b/g, '$1');
@@ -32,9 +32,9 @@ function start(box, list) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .01, 100), black = new THREE.Color('#080b12'), controls = new OrbitControls(camera, renderer.domElement);
   scene.background = black;
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
-  const sun = new THREE.DirectionalLight('#fff4e6', 3), rim = new THREE.DirectionalLight(getComputedStyle(box).getPropertyValue('--light').trim() || '#9fb4c8', 1.6), lamp = new THREE.PointLight('#fff1dd', 0, 0, 1);
+  const sun = new THREE.DirectionalLight('#fff4e6', 3), rim = new THREE.DirectionalLight(getComputedStyle(box).getPropertyValue('--light').trim() || '#9fb4c8', 1.6), lamp = new THREE.PointLight('#fff1dd', 0, 0, 1), torch = new THREE.SpotLight('#f4f7ff', 0, 0, .5, .7, 2);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  scene.add(sun, sun.target, rim, rim.target, lamp);
+  scene.add(sun, sun.target, rim, rim.target, lamp, torch, torch.target);
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .022, .2, 1);
   const pass = bloom.materialHighPassFilter;                                     // a glint of sunlight glows no more than a lamp does
   pass.fragmentShader = pass.fragmentShader.replace('mix( outputColor, texel, alpha )', 'mix( outputColor, min( texel, vec4( 2.5 ) ), alpha )');
@@ -87,16 +87,28 @@ function start(box, list) {
     camera.position.copy(at); controls.target.copy(at).addScaledVector(look, .05);
   }
 
+  // open ground, by lamplight: on the first place to stand, looking the way it points
+  const open = () => list[now].kind === 'ground', fall = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0);
+  function ground(p, from = p.y) {
+    const hit = []; model.traverseVisible(o => { if (o.isMesh) hit.push(o); });
+    fall.set(new THREE.Vector3(p.x, from, p.z), DOWN); return fall.intersectObjects(hit, false)[0]?.point.y;
+  }
+  function standOutside() {
+    const spot = model.getObjectByName('Stand_01'), at = spot.getWorldPosition(new THREE.Vector3()), way = new THREE.Vector3(0, -.14, 1).normalize().applyQuaternion(spot.getWorldQuaternion(new THREE.Quaternion()));
+    at.y = (ground(at, at.y + 2) ?? at.y) + 1.7; camera.position.copy(at); controls.target.copy(at).addScaledVector(way, .05);
+  }
+
   function frame() {
     const b = bounds(model), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2;
     size = r; middle.copy(c);
     const deep = list[now].kind === 'world';
-    camera.near = inside ? .03 : r / 200; camera.far = r * 40; camera.fov = inside ? 65 : 34;
+    camera.near = open() ? .1 : inside ? .03 : r / 200; camera.far = r * 40; camera.fov = inside ? 65 : 34;
     controls.rotateSpeed = inside ? -.4 : 1; controls.enableZoom = controls.enablePan = !inside;
     controls.minDistance = inside ? 0 : r * .08; controls.maxDistance = r * 8;
     bloom.strength = deep || who() ? .01 : .022;
     const start = START[Object.keys(START).find(k => JSON.stringify(list[now]).includes(k))];
     if (start) { camera.position.set(...start[0]); controls.target.copy(camera.position).addScaledVector(new THREE.Vector3(...start[1]).sub(camera.position).normalize(), .05); }
+    else if (open()) standOutside();
     else if (inside) standInside(b);
     else {
       const k = list[now].kind, tall = b.max.y - b.min.y, d = who() ? tall * .56 / Math.tan(THREE.MathUtils.degToRad(17)) + r * .3 : r / Math.sin(THREE.MathUtils.degToRad(17)) * ({ effect: 1.1, city: .5, world: .72 }[k] ?? .66) * Math.max(1, 1.15 / camera.aspect);
@@ -107,8 +119,8 @@ function start(box, list) {
     Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: r * .1, far: r * 6 }); sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias = r * .003; sun.shadow.bias = -.0003;                  // in step with the model's size, or big things shadow themselves in stripes
     rim.position.copy(c).add(new THREE.Vector3(-1, .4, -1.2).multiplyScalar(r * 2)); rim.target.position.copy(c);
-    sun.intensity = inside ? 0 : deep ? 4 : who() ? 1.5 : 2.6; rim.intensity = inside || deep || list[now].kind === 'city' ? 0 : who() ? .9 : 1.6; lamp.intensity = inside ? 3 : 0;
-    scene.environmentIntensity = deep ? .015 : inside ? .55 : who() ? .5 : .45;
+    sun.intensity = inside ? 0 : deep ? 4 : who() ? 1.5 : 2.6; rim.intensity = inside || deep || list[now].kind === 'city' ? 0 : who() ? .9 : 1.6; lamp.intensity = inside && !open() ? 3 : 0; torch.intensity = open() ? 260 : 0;
+    scene.environmentIntensity = open() ? .02 : deep ? .015 : inside ? .55 : who() ? .5 : .45;
     camera.updateProjectionMatrix(); controls.update();
   }
 
@@ -206,7 +218,7 @@ function start(box, list) {
     const aim = gas.show(data);
     gas.pass.enabled = true; solids.enabled = false;
     model = new THREE.Group(); model.add(gas.lights); scene.add(model); clips.hidden = true;
-    sun.intensity = rim.intensity = lamp.intensity = 0; scene.environmentIntensity = .05;
+    sun.intensity = rim.intensity = lamp.intensity = torch.intensity = 0; scene.environmentIntensity = .05;
     controls.rotateSpeed = -.4; controls.enableZoom = controls.enablePan = false; controls.minDistance = 0; controls.maxDistance = Infinity; turn = 0;
     controls.target.copy(aim).sub(camera.position).normalize().multiplyScalar(.05).add(camera.position); pushed.set(0, 0, 0); camera.updateProjectionMatrix(); controls.update();
     say.textContent = PHONE ? 'Drag to look around, pinch to fly.' : 'Drag to look around. Scroll or use the arrow keys to fly.';
@@ -250,7 +262,7 @@ function start(box, list) {
       const people = m.people && await (await fetch(HOST + encodeURI(m.people))).json();
       if (mine !== ticket) return;
       clear();
-      model = gltf.scene; inside = m.kind === 'room'; looks = people; space(m);
+      model = gltf.scene; inside = /room|ground/.test(m.kind); looks = people; space(m);
       model.traverse(o => {
         if (HIDE.test(o.name) || o.isLight || (m.kind === 'city' && /^LOD[1-9]/.test(o.name))) o.visible = false;
         if (o.isMesh && m.kind === 'world') world(o);
@@ -265,7 +277,9 @@ function start(box, list) {
   function walk(d) {
     const f = new THREE.Vector3().subVectors(controls.target, camera.position).setY(0).normalize().multiplyScalar(d);
     const b = bounds(model), p = camera.position.clone().add(f);
-    if (b.containsPoint(p)) { camera.position.add(f); controls.target.add(f); }
+    if (!d || !b.containsPoint(p)) return;
+    if (open()) { const y = ground(p); if (y === undefined || Math.abs(y + 1.7 - p.y) > Math.abs(d) * 1.2 + .05) return; f.y = y + 1.7 - p.y; }      // no stepping off a cliff
+    camera.position.add(f); controls.target.add(f);
   }
   renderer.domElement.addEventListener('wheel', e => { if (flying) { e.preventDefault(); push(-THREE.MathUtils.clamp(e.deltaY * (e.deltaMode ? 33 : 1), -120, 120) * 8); } else if (inside) { e.preventDefault(); walk(-Math.sign(e.deltaY) * .3); } }, { passive: false });
   renderer.domElement.addEventListener('keydown', e => { if (/^Arrow/.test(e.key)) { e.preventDefault(); keys.add(e.key); } });
@@ -276,7 +290,7 @@ function start(box, list) {
     if (!seen || !model || box.inert) return;
     mixer?.update(dt);
     if (flying) { gas.watch(performance.now() - drawn); drawn = performance.now(); soar(dt); }
-    else if (inside) { walk(((keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0)) * dt * 2.2 || 0); lamp.position.copy(camera.position); }
+    else if (inside) { walk(((keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0)) * dt * 2.2 || 0); lamp.position.copy(camera.position); torch.position.copy(camera.position); torch.target.position.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3())); }
     controls.autoRotate = !!turn; controls.autoRotateSpeed = .7;
     controls.update(); if (flying) gas.fly(step, dt);
     if (model && !inside) {                                                      // near and far hug the model, so close surfaces stay apart

@@ -41,6 +41,7 @@ New models and pictures in a culture's folder appear on the site by themselves. 
   ask before each change that would break existing wiring. `tools/interface.py` catches lost names by comparing with `interface.json`,
   so none disappears by accident; record an intended change with its `--approved`.
 - **Trade and mining are states of the world** that stories change, never amounts to gather, craft, sell or add up. **No choice in a story has a right answer,** and none is textbook good or evil. Both in `story-guide.md`.
+- **No lore without a way to the player:** no filler, no textbook. What has none yet stays, but is flagged, and we owe it a story ("No lore without a way to the player" in `story-guide.md`).
 - **Hosting must stay free.** Never use Cloudflare R2, a paid plan or anything that can bill. If a free limit is reached, stop and ask.
 - Everything released or published is public. Keep personal details, local paths and secrets out of files, names and pictures.
 - **No flickering surfaces.** Two surfaces of different materials never lie at the same depth: a stripe, panel, window or sign stands
