@@ -7,20 +7,50 @@
  "short": "The Marowen home world: a thousand islands and no wall.",
  "long": "Islanders learned early that a neighbor's news could save them. Two harbors starved because that news came too late, and their names are still on the charts, with nothing beside them.",
  "system": "marowen_system",
- "orbit": [3],
- "values": {"owner": "Marowen"},
+ "orbit": [
+  3
+ ],
+ "values": {
+  "owner": "Marowen",
+  "names": {
+   "own_name": {
+    "name": "Ishlawen",
+    "say": "ish-LAH-wen",
+    "means": "Many, and all in sight of another",
+    "common_name": "Human pilots shortened what they heard on the radio. The Marowen printed the short form on the next chart, so that everybody would say the same."
+   }
+  }
+ },
  "scan": {
   "scan": "Warm seas, breathable air, ten thousand islands. Every settlement shows a light and answers a call.",
   "study": "Some islands are marked as harbors and hold nobody. They are kept lit all the same. Ask before you tie up there."
  },
  "lore": {
   "history": [
-   {"years_ago": 900, "what": "Three islands began to signal the weather to each other by lamp. Others asked to be added, and that was the Concord."},
-   {"years_ago": 610, "what": "Two harbors starved in one winter. A neighbor had grain, heard of it in spring, and said that nobody had asked. Since then it has been the one who knows who has to speak."},
-   {"event": "event_northern_lanes", "what": "Fuel for the Rimewatch was voted in one evening. How much it should be has been argued over every year since."},
-   {"years_ago": 9, "what": "Raiders followed the Concord's own charts to three settlements. It voted to keep publishing them, and then voted again, and the second vote was closer."}
+   {
+    "years_ago": 900,
+    "what": "Three islands began to signal the weather to each other by lamp. Others asked to be added, and that was the Concord."
+   },
+   {
+    "years_ago": 610,
+    "what": "Two harbors starved in one winter. A neighbor had grain, heard of it in spring, and said that nobody had asked. Since then it has been the one who knows who has to speak."
+   },
+   {
+    "event": "event_northern_lanes",
+    "what": "Fuel for the Rimewatch was voted in one evening. How much it should be has been argued over every year since."
+   },
+   {
+    "years_ago": 9,
+    "what": "Raiders followed the Concord's own charts to three settlements. It voted to keep publishing them, and then voted again, and the second vote was closer."
+   }
   ],
-  "people": {"living_there": 140000000, "who": ["marowen"], "how": "They live in harbor towns on ten thousand islands, and a child may eat at any table in any of them."},
+  "people": {
+   "living_there": 140000000,
+   "who": [
+    "marowen"
+   ],
+   "how": "They live in harbor towns on ten thousand islands, and a child may eat at any table in any of them."
+  },
   "geology": "It is a warm world with seas that are shallow nearly everywhere. Chains of volcanoes built the islands as the crust drifted over hot places below, and reefs and silt have joined some of them up.",
   "name_origin": "An island is an isle in the oldest harbor speech, and nobody there had seen a world of any other kind."
  }

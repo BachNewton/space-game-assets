@@ -267,17 +267,17 @@ def _(g):
 def _(g):
     with g.part("beat", "the patient's heart", "runs to the left with each beat; slows, and stops"):
         g.path("M90 420H420l46 -44l44 44h60l40 60l66 -330l72 420l52 -190l40 40h110l46 -44l44 44h420", "ink", 14)
-    with g.part("blood", "how much blood is left", "shrinks; the mark is where they die"):
+    with g.part("blood", "how much blood is left", "changes with what the player does, and stands still while they think; the mark is where the patient dies"):
         g.line(90, 690, 1590, 690, "deep", 34)
         g.line(90, 690, 1010, 690, "look", 34)
     g.line(440, 645, 440, 735, "act", 14)
 
 
-@glass("air", "Air", "How long can I stay?", "the wrist of a spacesuit")
+@glass("air", "Air", "How far can I go?", "the wrist of a spacesuit")
 def _(g):
     x, y = 840, 400
     g.arc(x, y, 290, -135, 135, "deep", 60)
-    with g.part("air", "the air that is left", "the ring shortens toward the left"):
+    with g.part("air", "the air that is left", "the ring shortens toward the left with each stretch of the way and each piece of work, never with the clock"):
         g.arc(x, y, 290, -135, 62, "ink", 60)
     with g.part("way_back", "the air needed for the way back", "stands where it is time to turn round"):
         g.line(x - 330, y - 128, x - 212, y - 82, "look", 20)

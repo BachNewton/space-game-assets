@@ -125,6 +125,40 @@
       "lacks"
      ],
      "additionalProperties": false
+    },
+    "language": {
+     "type": "object",
+     "properties": {
+      "sound": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 300,
+       "description": "How their own speech sounds, for voices, songs and signs read aloud"
+      },
+      "own_name": {
+       "$ref": "common.json#/$defs/own_name"
+      },
+      "called_by_others": {
+       "type": "array",
+       "items": {
+        "$ref": "common.json#/$defs/other_name"
+       }
+      },
+      "words": {
+       "type": "array",
+       "items": {
+        "$ref": "common.json#/$defs/word"
+       },
+       "minItems": 1
+      }
+     },
+     "required": [
+      "sound",
+      "own_name",
+      "called_by_others",
+      "words"
+     ],
+     "additionalProperties": false
     }
    },
    "required": [
@@ -137,7 +171,8 @@
     "fights_to",
     "opening_reputation",
     "trade_manners",
-    "economy"
+    "economy",
+    "language"
    ],
    "additionalProperties": false
   },

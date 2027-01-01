@@ -439,6 +439,8 @@ def world_values(e, w, materials, around, planet, star):
     out.update(world_facts.facts(e["id"], w, planet, star, air, e.get("values", {}), r3))
     if "owner" in e.get("values", {}):
         out["owner"] = e["values"]["owner"]
+    if "names" in e.get("values", {}):
+        out["names"] = e["values"]["names"]
     held = []
     for m, x in materials.items():
         f = x["values"]["found"]

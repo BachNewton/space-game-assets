@@ -754,3 +754,14 @@ So scarcity in this game always has a reason that a player can find, and often s
 - **No way of living is the finished one.** Humans have ended want, and not loneliness, boredom or the wish to be needed, and they can be tactless toward people who still count. Every other way does something better than theirs, and hurts somebody.
 - **Show it in things:** what is worn out and what is spare, who carries their own bags, what stands in a window, what is locked, what is offered to a guest.
 - **It isn't a system to play.** Trade and mining work through states of the world and through people: `story-guide.md`, "Trade and mining".
+
+## 27. Names and languages
+
+**The names on a chart were given by somebody.** Most of those that all peoples share come from human and Marowen charts, because these two gave theirs away for free. So a name on the chart is often a mishearing, a translation or a joke. Vellmere,
+Stillmere and Vaultmere sound alike because one human crew named all three.
+
+- **Each people and each home world has its own name,** and names that others use: `language` in `catalog/entries/culture/`, `names` in `catalog/entries/world/`. They are a starting place, like all lore here.
+- **On a people's own ships, stations and worlds its own name comes first,** in its own script: at the gate, on the chart table, on the maps. The name that everybody uses stands below it, smaller.
+- **A chart belongs to whoever drew it.** The same world has another name on the chart of a neighbor, and a few are missing there.
+- **Every people keeps its own script and its own voice.** `sound` says how it should be heard. Signs are never in the human alphabet alone, except on human ships.
+- **A new name** comes with who gave it, when and why, sounds like the language that it comes from, and is easy to say at first sight.

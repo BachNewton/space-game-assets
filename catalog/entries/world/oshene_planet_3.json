@@ -7,19 +7,46 @@
  "short": "The Oshene home world: a light hand, long evenings, and doors that come in pairs.",
  "long": "Gravity is low and the seas are still. Ninety years ago the Order waited here for a second reading while a colony died of what the first had shown. There is no monument. There is a footnote, and everybody knows its number.",
  "system": "oshene_system",
- "orbit": [3],
- "values": {"owner": "Oshene"},
+ "orbit": [
+  3
+ ],
+ "values": {
+  "owner": "Oshene",
+  "names": {
+   "own_name": {
+    "name": "Ishaor and Oraish",
+    "say": "ISH-ah-or, OR-ah-eesh",
+    "means": "The half where it is evening, and the other half",
+    "common_name": "From the same human survey as Vellmere, on an evening without wind. The Oshene answered that they had two names for it and would like both to be used."
+   }
+  }
+ },
  "scan": {
   "scan": "Cool air, still seas, three fifths of normal gravity. Cities of thin towers with a surprising amount of space between them.",
   "study": "Each city has two archives that may not speak to each other. They disagree about what should have been done, and a growing number of the young would like to ask them both."
  },
  "lore": {
   "history": [
-   {"years_ago": 1150, "what": "Two schools published opposite results about the same water, and a city trusted the wrong one. Afterward both agreed to a rule: measure twice, apart, and then speak."},
-   {"years_ago": 600, "what": "The rule was made law, and the Order was founded to keep it. The daily count of the star's light began in the same year."},
-   {"years_ago": 90, "what": "One observatory saw signs of a flare. False warnings had emptied colonies before, and people had died on the way out. The Order waited for its second reading, and the colony burned."}
+   {
+    "years_ago": 1150,
+    "what": "Two schools published opposite results about the same water, and a city trusted the wrong one. Afterward both agreed to a rule: measure twice, apart, and then speak."
+   },
+   {
+    "years_ago": 600,
+    "what": "The rule was made law, and the Order was founded to keep it. The daily count of the star's light began in the same year."
+   },
+   {
+    "years_ago": 90,
+    "what": "One observatory saw signs of a flare. False warnings had emptied colonies before, and people had died on the way out. The Order waited for its second reading, and the colony burned."
+   }
   ],
-  "people": {"living_there": 24000000, "who": ["oshene"], "how": "They live in a few cities far apart, with fields between them that nobody builds on."},
+  "people": {
+   "living_there": 24000000,
+   "who": [
+    "oshene"
+   ],
+   "how": "They live in a few cities far apart, with fields between them that nobody builds on."
+  },
   "geology": "It is small, and its light pull lets the land stand high, but there is little heat left to move it. The seas are shallow, salt and almost without tides, since both moons are tiny.",
   "name_origin": "It means quiet water, in the speech of the first coast to have an observatory."
  }

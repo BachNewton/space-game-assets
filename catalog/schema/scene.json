@@ -45,13 +45,6 @@
      "pattern": "^(Room|Hallway|Lift|Ladder)_[A-Za-z0-9_]+$",
      "description": "Id of a room in the floor plan of the place"
     },
-    "view": {
-     "enum": [
-      "player",
-      "cameras"
-     ],
-     "description": "player: seen through the player's own eyes"
-    },
     "player_can_look": {
      "type": "boolean"
     },
@@ -98,7 +91,6 @@
          "look_at",
          "say",
          "effect",
-         "camera",
          "fade_in",
          "fade_out",
          "open",
@@ -136,34 +128,6 @@
         "maxLength": 40,
         "description": "effect: which form of it"
        },
-       "camera": {
-        "type": "object",
-        "properties": {
-         "from": {
-          "$ref": "story.json#/$defs/spot"
-         },
-         "to": {
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 60,
-          "description": "Whom or what it looks at"
-         },
-         "moves": {
-          "enum": [
-           "still",
-           "slowly_in",
-           "slowly_out",
-           "follows"
-          ]
-         }
-        },
-        "required": [
-         "from",
-         "to",
-         "moves"
-        ],
-        "additionalProperties": false
-       },
        "does": {
         "$ref": "story.json#/$defs/effect"
        }
@@ -192,7 +156,6 @@
    "required": [
     "place",
     "room",
-    "view",
     "player_can_look",
     "can_be_skipped",
     "cast",

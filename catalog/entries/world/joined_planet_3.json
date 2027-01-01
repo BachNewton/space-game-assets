@@ -7,20 +7,58 @@
  "short": "The home of the Joined: mild, clean and perfectly quiet.",
  "long": "Rings overhead, good air, no fences. People were at home here once, several peoples together, and had reasons to argue. {joined_capital} is taking their streets apart, one at a time, to build another ship.",
  "system": "joined_system",
- "orbit": [3],
- "values": {"owner": "the Joined"},
+ "orbit": [
+  3
+ ],
+ "values": {
+  "owner": "the Joined",
+  "names": {
+   "own_name": {
+    "common_name": "The Joined answer with it when they are asked. They don't say what the world was called before. They say that it doesn't matter to anybody there now."
+   },
+   "called_by_others": [
+    {
+     "by": "marowen",
+     "name": "Where They Are",
+     "say": "as it is written",
+     "means": "The place where our people are",
+     "tone": "neutral",
+     "why": "Families say it when they don't want to use the word that the Joined have chosen."
+    }
+   ]
+  }
+ },
  "scan": {
   "scan": "Breathable, 11 degrees. Two million people on the surface, moving in step. No weapons pointed at you.",
   "study": "The birds are still here. Nobody planned that. In one old street the houses are left standing for no reason that the Joined will give."
  },
  "lore": {
   "history": [
-   {"years_ago": 150, "what": "Settlers of five peoples founded a city here because none of their homes would have them together. They argued over nearly everything, and they stayed.", "before_ships": true},
-   {"years_ago": 59, "what": "The nine came down from the mine, and friends asked to share what they had. It went from house to house for six years. From outside it looked like people making up their minds."},
-   {"years_ago": 53, "what": "The last district closed its doors and was taken in. The Joined recall that it was frightened, and that it no longer is."},
-   {"years_ago": 36, "what": "The first street was taken down to build the ring. The Joined say that its people gave it gladly."}
+   {
+    "years_ago": 150,
+    "what": "Settlers of five peoples founded a city here because none of their homes would have them together. They argued over nearly everything, and they stayed.",
+    "before_ships": true
+   },
+   {
+    "years_ago": 59,
+    "what": "The nine came down from the mine, and friends asked to share what they had. It went from house to house for six years. From outside it looked like people making up their minds."
+   },
+   {
+    "years_ago": 53,
+    "what": "The last district closed its doors and was taken in. The Joined recall that it was frightened, and that it no longer is."
+   },
+   {
+    "years_ago": 36,
+    "what": "The first street was taken down to build the ring. The Joined say that its people gave it gladly."
+   }
   ],
-  "people": {"living_there": 2000000, "who": ["joined"], "how": "They live without houses or hours, and lie at rest in halls until the whole has a use for their hands."},
+  "people": {
+   "living_there": 2000000,
+   "who": [
+    "joined"
+   ],
+   "how": "They live without houses or hours, and lie at rest in halls until the whole has a use for their hands."
+  },
   "geology": "It is a mild world with quiet seas and a crust that still moves slowly. A small moon that strayed too near became its rings.",
   "name_origin": "The settlers called it something else in five languages. The Joined use this word because nothing is missing."
  }

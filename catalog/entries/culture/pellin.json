@@ -22,6 +22,47 @@
    "way": "A ship belongs to those who work her, in equal parts. At home the land feeds too few. On a good run everyone is rich for a week.",
    "standing": "The runs you have made, and whether people will share a berth with you again.",
    "lacks": "Land, spare parts, and somewhere they may land without a permit."
+  },
+  "language": {
+   "sound": "Quick and swallowed, with double sounds and words picked up in every port. Half of it is said while walking.",
+   "own_name": {
+    "name": "Pella",
+    "say": "PELL-a",
+    "means": "Whoever is aboard",
+    "common_name": "Port clerks wrote down the word for a crew as if it were a people. So it became one."
+   },
+   "called_by_others": [
+    {
+     "by": "ombrey",
+     "name": "Umbaudi",
+     "say": "um-BOW-dee",
+     "means": "Those without security",
+     "tone": "official",
+     "why": "No House will vouch for a ship that belongs to everybody on her."
+    },
+    {
+     "by": "marowen",
+     "name": "Cousins",
+     "say": "as it is written",
+     "means": "Cousins",
+     "tone": "fond",
+     "why": "Not one of them is related. The Marowen feed them when a wharf throws them out."
+    }
+   ],
+   "words": [
+    {
+     "word": "tokka",
+     "say": "TOCK-a",
+     "means": "The share of somebody who didn't live to be paid. It is paid out all the same, before all others",
+     "heard": "When the money is counted. Then it is quiet for a moment"
+    },
+    {
+     "word": "rappeno",
+     "say": "rap-PEN-oh",
+     "means": "To leave without saying goodbye, because somebody would have come along",
+     "heard": "As an excuse, and it counts as one"
+    }
+   ]
   }
  },
  "hail": {

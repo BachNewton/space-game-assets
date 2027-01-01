@@ -22,6 +22,44 @@
    "way": "Whatever one of them needs is simply there. Nobody owns anything, and there is nobody who could.",
    "standing": "There is none. That is what they offer.",
    "lacks": "Nothing, they say. They still go on looking for people."
+  },
+  "language": {
+   "sound": "They use the words of whoever they are talking to. Two of them together say nothing aloud.",
+   "own_name": {
+    "common_name": "The families of the taken say the Joined. The Assent is their own word in every language they use. They see no reason for having a name among themselves."
+   },
+   "called_by_others": [
+    {
+     "by": "marowen",
+     "name": "The Missing",
+     "say": "as it is written",
+     "means": "Our people, who are still in there",
+     "tone": "fond",
+     "why": "The harbors keep a list. Nobody on it is counted as dead."
+    },
+    {
+     "by": "kesh",
+     "name": "A competing order",
+     "say": "as it is written",
+     "means": "A plan that is not ours",
+     "tone": "official",
+     "why": "The Mandate has met only one other power that expects everybody to agree."
+    }
+   ],
+   "words": [
+    {
+     "word": "we",
+     "say": "WEE",
+     "means": "All of them. They have no second word for only some of them, and they don't understand the question",
+     "heard": "In every sentence"
+    },
+    {
+     "word": "alone",
+     "say": "a-LONE",
+     "means": "They know the word, and use it for an illness",
+     "heard": "When they ask whether somebody would like to come"
+    }
+   ]
   }
  },
  "hail": {

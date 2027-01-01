@@ -22,6 +22,47 @@
    "way": "Everything is owned, recorded and allotted by rule, and the rule is the same for everyone who has papers. What their own world no longer gives comes from worlds that were never asked.",
    "standing": "Your file. An entry without a mistake is worth more than money.",
    "lacks": "Water, ore and hands. Their world is used up."
+  },
+  "language": {
+   "sound": "Short and closed: k, t, r, v. Every sentence has the same weight, like a line on a form.",
+   "own_name": {
+    "name": "Stelk",
+    "say": "STELK",
+    "means": "Those who are entered",
+    "common_name": "Their own word, and younger than most think. It came with the first page of the record. Before that there were river peoples, each with a name of its own."
+   },
+   "called_by_others": [
+    {
+     "by": "amarit",
+     "name": "Skarim",
+     "say": "ska-RIM",
+     "means": "Those who slept in our beds",
+     "tone": "insult",
+     "why": "From the two generations of the occupation. Whoever says it to a Stelk means this one, too."
+    },
+    {
+     "by": "pellin",
+     "name": "Stampers",
+     "say": "as it is written",
+     "means": "Those with the stamps",
+     "tone": "neutral",
+     "why": "It isn't friendly, and it isn't meant badly either. A Pellin says it about anyone who wants a signature."
+    }
+   ],
+   "words": [
+    {
+     "word": "dortek",
+     "say": "DOR-tek",
+     "means": "What is true because it was signed, while somebody in the room knows better",
+     "heard": "Dryly, with a look at the door. Officials don't say it in front of strangers"
+    },
+    {
+     "word": "ekkar",
+     "say": "EK-kar",
+     "means": "The river that one's family lived on before the record. No file asks for it",
+     "heard": "Only a friend may ask for somebody's ekkar. Giving it unasked is a great deal"
+    }
+   ]
   }
  },
  "hail": {

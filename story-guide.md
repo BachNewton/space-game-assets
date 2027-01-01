@@ -128,7 +128,7 @@ A novel decides what its people do. A game hands that to the player, and much th
 **What to avoid**
 
 - **No points for goodness,** no good and bad colors, no meter. As soon as morality is counted, players play the count. In *Mass Effect*, which counted it, about nine in ten played the good side, by a former
-  developer's account. The screens show trust between **people** instead: what one person thinks of the player, for reasons of their own, and two people can judge the same act in opposite ways.
+  developer's account. What is there instead is trust between **people**: what one person thinks of the player, for reasons of their own. It is heard and seen, and never shown as a number, and two people can judge the same act in opposite ways.
 - **No right answer that gives more.** If one road has the better reward, it is a puzzle with a solution. Roads give different things.
 - **No marking of answers** as kind, hard or clever, and no icon for "important choice".
 - **Three ways of being agreeable are no choice.** Answers differ in what the player *does*: what they give away, ask, promise, refuse, or leave unsaid. If all lead to the same next line with nothing remembered, there is one answer.
@@ -152,6 +152,15 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 - **Story comes through what that person can see and hear.** No scene that the player isn't in. What happens elsewhere arrives by a voice, a face or a trace.
 - **Co-op is part of the game,** but a second player never fills a crew station. Who they are is open.
 
+## Time is spent, and never runs out
+
+**No clock runs while the player plays.** Time moves when they choose to do something that takes time: an evening with somebody, a watch in the engine room, a night's sleep, a journey. Within a scene it stands still, however long they look around, think, or say nothing.
+
+- **The choice is what to spend it on.** A day has room for a few such things, and not for all. Before spending, the player knows roughly what it takes: "That will be the whole evening."
+- **Nothing counts down.** No timer, no answer that vanishes, no "hurry". Silence is an answer only if the player chooses it.
+- **Urgency is a matter of order.** Two calls, and one ship: whoever is second waits longer. The player decides who that is, and may think as long as they like.
+- **Somebody may leave because the player went elsewhere first,** never because they took long to get there.
+
 ## Heard, not read
 
 **Every line is spoken aloud,** later by a text-to-speech model. Players listen and look; they don't read.
@@ -161,6 +170,20 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 - What a player finds in writing is a few words: a name that returns fourteen times, a crossed-out line, a drawing. If more has to be said, the one who wrote it speaks it, or somebody aboard reads it out.
 - What happens in flight and in a fight is called out by the crew. Each call is under eight words, and there are several ways of saying it, so that it doesn't wear out.
 - Names can be said at first sight, and no two people who talk together have names that sound alike.
+
+## Own names, others' names, and words that stay
+
+**Everybody is understood, and nobody's language is gone.** The translator carries what is said into the listener's ear. Beneath it the speaker's own voice can be heard, and what has no match comes through as it is.
+
+- **A people has a name of its own, and others have names for it.** Each of them was given by somebody, for a reason: a mishearing, a war, a debt, a form that was never closed. All are in the entry of each people and home world, under `language` and `names`.
+- **Which name somebody uses says where they stand.** An officer who says Reserve Four and one who says Irrimat have said something before the sentence is over. Nobody explains it. The player hears both, and begins to wonder.
+- **The player can choose, too,** and no name is simply the polite one. The own name can honor, presume, or give away who told it to you. The Selvane would rather that you didn't know there is one.
+- **Humans are named as well.** What others call us should sting a little, or please, and always make sense from where they stand.
+- **A word stays untranslated when its people would need a whole sentence for it.** The player learns it from use: first heard in passing, then seen in a deed, and one day it is the right word for something of their own. Nobody defines it in
+  a line written for the player. At most one new word in a scene, and a word that came once comes again.
+- **The word is never decoration, and never proof that a people is strange.** It names something that the player knows too, and has never had a word for.
+- **People speak their own language where they are at home:** songs, prayers, curses, numbers, names of children, a word to a friend. The translator stays silent when somebody asks it to, and that is a moment.
+- **Real languages are written by their own rules,** and checked with somebody who speaks them before the words are final.
 
 ## Writing the lines
 

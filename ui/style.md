@@ -17,12 +17,13 @@ all screens. Text size, colors, ground and language under Settings change every 
 | What is in a crate, a hold, a shop | Look inside. Ask whose it is |
 | What is wrong with somebody | Look at them. The glass over the bed shows heart and blood |
 | The player's own health | Breath, heartbeat, unsteady hands, a narrowing view. No number |
-| Air in a spacesuit | A ring on the wrist, and the sound of breathing |
+| Air in a spacesuit | A ring on the wrist. It shrinks with the way that was gone and what was done, and never while the player stands and looks |
 | How many shots are left | A strip of light on the weapon itself |
 | The stars | The chart table, with everybody standing round it |
 | An order | Look at the person and say it |
 
 - **Only four things lie over the view,** and each goes as soon as it can: a line of a few words at something that can be used, subtitles, what the player can answer, and a friend's invitation to play. Subtitles and the line can be turned off.
+- **Nothing rushes the player.** No clock, no countdown, no answer that vanishes: `story-guide.md`, "Time is spent, and never runs out".
 - **Nothing to manage.** No lists to sort, no amounts to move, no points to hand out. An order is something one says to a person: "Everything to the shields." They do the rest.
 - **The view belongs to the player.** No cut to a camera elsewhere, not for a landing, a battle or a beautiful ship either. Whoever wants to see the ship from outside looks out of a shuttlecraft, a station's window or a helmet.
 - **The body is there.** Looking down shows one's own body, clothes and hands, and the hands do what the player does: they close round the stick, lift the crate, take the other one's hand.
@@ -113,10 +114,14 @@ The values are in `tokens.json`. `python ui/build/check.py` measures them.
 The controller is the plan; keyboard and mouse get the same screens with their own pictures. Whichever was touched last decides what is shown.
 
 - **A** does the main thing, **B** goes back, everywhere. **LB and RB** change the tab, **LT and RT** the list. **View** takes out the player's notes, **Menu** leaves the game for its menus.
-- **No free pointer.** Every direction goes to the nearest thing that way; `directions` in each JSON lists it.
+- **Nobody ever steers a cursor.** A player with a controller never pushes a dot or an arrow across a picture, in no menu, on no glass and in no fight:
+  - **In the world** one looks at a thing and presses A. The look needn't be exact: the nearest usable thing in front of the player is meant, and it says so with its one line.
+  - **In menus** each push of the stick goes to the nearest thing that way; `directions` in each JSON lists it.
+  - **On consoles** the hands work real controls: a stick, a lever, a dial, a row of keys. Each has its own button or stick while one sits there. Glass shows, and isn't pointed at.
+  - **On a chart** each push jumps to the next star or world that way. **At tactical** each push goes to the next part of their ship, and the guns follow it by themselves.
 - **Left and right change a value** in place. No row needs a window of its own.
 - **Both thumbs stay on the sticks at the helm.** The left one turns, the right one slides the ship sideways, up and down. LB and RB roll. Holding X lets the player look around the bridge.
-- **Speaking to the crew:** look at somebody, hold Y, and what one could say to them appears. Without looking at anybody, it goes to the one in charge. Time goes on meanwhile.
+- **Speaking to the crew:** look at somebody, hold Y, and what one could say to them appears. Without looking at anybody, it goes to the one in charge. Everything waits while the player chooses, in a fight too.
 - **Foot line:** the buttons that do something now, main one first, at most seven.
 - **Holding can be changed to pressing**, for every button that is held.
 

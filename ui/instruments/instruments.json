@@ -336,13 +336,13 @@
     },
     "blood": {
      "shows": "how much blood is left",
-     "moves": "shrinks; the mark is where they die"
+     "moves": "changes with what the player does, and stands still while they think; the mark is where the patient dies"
     }
    }
   },
   "air": {
    "name": "Air",
-   "asks": "How long can I stay?",
+   "asks": "How far can I go?",
    "where": "the wrist of a spacesuit",
    "size": [
     1680,
@@ -351,7 +351,7 @@
    "parts": {
     "air": {
      "shows": "the air that is left",
-     "moves": "the ring shortens toward the left"
+     "moves": "the ring shortens toward the left with each stretch of the way and each piece of work, never with the clock"
     },
     "way_back": {
      "shows": "the air needed for the way back",

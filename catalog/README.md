@@ -90,11 +90,11 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | `fact` | One thing that the story remembers: yes or no, a number, or one of several words. A saved game stores its value, under its id |
 | `character` | Somebody with a name: their role, where they usually are, whose model they use (`stand_in` says that it is only borrowed), and how much they trust the player at the start, 0 to 100 |
 | `dialogue` | Nodes that lead to each other, starting with `first`. A node has a speaker and a line, and then `next`, or `answers` for the player, or neither: then it ends |
-| `scene` | Acts on a timeline, in seconds. `view: "player"` plays through the player's eyes, `"cameras"` through those it names |
+| `scene` | Acts on a timeline, in seconds, seen through the player's own eyes. It never waits for the player to be quick, and never decides anything while it runs |
 | `quest` | Steps. A step is done when its `done_when` is true. Then comes `next`, the first of its `branches` that is true, or an ending (`ends`) |
 
 **Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `has`, `quest` (with `is`), `did` (with `to`, and `at_least` or `at_most`), `supply` (with `in` and `is`) or `trade_with` (with `is`).
-**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave`, `supply` (with `in` and `to`) or `trade_with` (with `to`). Both are the same everywhere, in `catalog/schema/story.json`.
+**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave`, `supply` (with `in` and `to`) or `trade_with` (with `to`) or `pass_hours` (with `with` and `at`). Both are the same everywhere, in `catalog/schema/story.json`.
 
 **Deeds** (`did`) are what the player does in the world, without a word. The engine keeps a diary of them in the saved game: what, to which id, where, and when (in days of the game). It writes down
 **every** deed from the first minute, also those that no story asks for yet, because a later story may. Nothing on the screen says that a deed was noted.
@@ -104,15 +104,17 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | `attacked`, `destroyed`, `killed`, `stunned` | times | The player or a weapon of the player's ship did it |
 | `spared` | times | The player could have finished someone who was beaten or fleeing, and the fight ended without it |
 | `rescued` | times | They were in danger, and left it with the player's help |
-| `left_behind` | times | The player knew that they needed help, and left or came too late |
+| `left_behind` | times | The player knew that they needed help, and chose to leave or to do something else first |
 | `visited`, `landed_on`, `searched`, `scanned` | times | `searched` means that the player has looked at what there was to find |
-| `hours_with`, `hours_at` | hours of the game | The player was near that person, or in that place, and not in a menu |
+| `hours_with`, `hours_at` | hours of the game | Added by `pass_hours` and by nothing else. Standing around counts for nothing |
 | `traded_with` | deals | `terms` says how it felt to the other side: `gift`, `generous`, `fair` or `hard` |
 | `mined_at` | times | Something was dug or cut out there. Whose ground it was follows from the place |
 | `brought_to` | times | A load that they needed has arrived |
 | `stole_from` | times | Whether or not somebody saw |
 | `sent` | times | The player ordered this person to do something dangerous or unwelcome |
 
+- **The clock of the game stands still until the player does something that takes time.** Only `pass_hours` moves it: an evening with somebody, a watch, a night's sleep, a journey. The answer that leads to it says so (`means`).
+  A game measures no time within a scene, and no condition can ask for it. `days_since` counts days that passed this way.
 - `to` is an id. A culture's id stands for everyone and everything of that culture. `during` limits it to one quest, and `days_since` waits until the last time is that long ago.
 - `at_most: 0` asks for what the player did **not** do.
 **The economy is a few states, and no amounts** (why: `story-guide.md`, "Trade and mining"). The engine keeps no stock, purse, profit or yield.

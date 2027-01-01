@@ -22,6 +22,47 @@
    "way": "Heat, food and a roof belong to everyone, because the cold allows no other way. In return everyone stands a watch. Hours can be given to others.",
    "standing": "Hours on watch, above all those that nobody else wanted.",
    "lacks": "Heat, ships, and people who aren't tired."
+  },
+  "language": {
+   "sound": "Breath and light sounds: h, l, n, ae. One speaks toward the other's ear, as in wind.",
+   "own_name": {
+    "name": "Hallin",
+    "say": "HAL-lin",
+    "means": "Those who are awake",
+    "common_name": "Their own word. Ships in need heard it on the radio before they ever saw one of them."
+   },
+   "called_by_others": [
+    {
+     "by": "pellin",
+     "name": "Lampers",
+     "say": "as it is written",
+     "means": "Those with the lamps",
+     "tone": "fond",
+     "why": "There is hardly a Pellin crew without somebody who was fetched by them."
+    },
+    {
+     "by": "joined",
+     "name": "The ones who will not rest",
+     "say": "as it is written",
+     "means": "Those who will not rest",
+     "tone": "neutral",
+     "why": "The Joined say it with pity. The Hallin take it as praise."
+    }
+   ],
+   "words": [
+    {
+     "word": "ilhae",
+     "say": "IL-high",
+     "means": "A window that is kept lit for somebody who will not come anymore",
+     "heard": "Nobody asks who it is for. One may put out one's own lamp for the evening, and share that one"
+    },
+    {
+     "word": "hennul",
+     "say": "HEN-nool",
+     "means": "Those for whom there was no ship left. A watch-keeper knows their number, and their names if there were any",
+     "heard": "Only watch-keepers say it, and only to each other. Whoever else hears it has been trusted"
+    }
+   ]
   }
  },
  "hail": {

@@ -7,20 +7,51 @@
  "short": "The home of the Mandate: warm, green, and not theirs.",
  "long": "The Kesh were raised here, and the founders who designed them came from somewhere else. Short days, storms, rows of shells in the fields. In {kesh_capital} thirty floors of children are learning to march, and lately to ask.",
  "system": "kesh_system",
- "orbit": [3],
- "values": {"owner": "Kesh"},
+ "orbit": [
+  3
+ ],
+ "values": {
+  "owner": "Kesh",
+  "names": {
+   "own_name": {
+    "name": "Kessani",
+    "say": "kess-AH-nee",
+    "means": "Where we woke. Soldiers say it among themselves, and the orders don't know the word",
+    "common_name": "It stands in the first sealed order, as a title over the plan and not as a name for a world. Nobody else has ever been asked."
+   }
+  }
+ },
  "scan": {
   "scan": "Breathable, 27 degrees, a day of 18 hours. Nurseries in rows, barracks in rows, one office that never opens.",
   "study": "No house here is older than three hundred years and no grave is older than that either. The Mandate came from somewhere. It isn't in the files, and asking has been forbidden in writing."
  },
  "lore": {
   "history": [
-   {"event": "event_kesh_landing", "what": "The founders reached this world after a stay on its neighbor. They began to build in the first week."},
-   {"years_ago": 285, "what": "The first twelve was grown. Its minders had been told to expect workers, and the next page of the plan said soldiers."},
-   {"event": "event_kesh_founders_gone", "what": "The founders were not at their desks one morning. The Idrin discussed it for a day and then opened the order that was due."},
-   {"event": "event_gate_war", "what": "An order named the gates of a people of whom nobody here had heard. The first twelves were sent that spring."}
+   {
+    "event": "event_kesh_landing",
+    "what": "The founders reached this world after a stay on its neighbor. They began to build in the first week."
+   },
+   {
+    "years_ago": 285,
+    "what": "The first twelve was grown. Its minders had been told to expect workers, and the next page of the plan said soldiers."
+   },
+   {
+    "event": "event_kesh_founders_gone",
+    "what": "The founders were not at their desks one morning. The Idrin discussed it for a day and then opened the order that was due."
+   },
+   {
+    "event": "event_gate_war",
+    "what": "An order named the gates of a people of whom nobody here had heard. The first twelves were sent that spring."
+   }
   ],
-  "people": {"living_there": 5200000, "who": ["kesh", "idrin"], "how": "Kesh grow up in nursery-cities, twelve to a room, looked after by minders and a few thousand Idrin who carry the orders."},
+  "people": {
+   "living_there": 5200000,
+   "who": [
+    "kesh",
+    "idrin"
+   ],
+   "how": "Kesh grow up in nursery-cities, twelve to a room, looked after by minders and a few thousand Idrin who carry the orders."
+  },
   "geology": "It is warm, heavy and wet under a bright star, and it turns fast, so storms form every day at the same hours. Soft rock and heavy rain have kept its mountains low.",
   "name_origin": "A tenet is something that is held to be true. It was printed on the cover of the plan."
  }

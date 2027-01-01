@@ -22,6 +22,47 @@
    "way": "Each is given what the order foresees, at the hour it foresees. Nobody has ever been asked whether it was enough.",
    "standing": "Rank in the plan. Among themselves it is who came back, and who shared.",
    "lacks": "Time. They live for about fifteen years after they are grown."
+  },
+  "language": {
+   "sound": "Clipped and even, every word at the same pitch. Among their own twelve it gets faster and softer.",
+   "own_name": {
+    "name": "Sahki",
+    "say": "SAH-kee",
+    "means": "We twelve. Each twelve says it about itself, and there is no word for all of them together",
+    "common_name": "The word stands in the first order of the founders. Nobody has found out whether it was ever a name."
+   },
+   "called_by_others": [
+    {
+     "by": "stelk",
+     "name": "Wall pressure",
+     "say": "as it is written",
+     "means": "What the gates have to hold",
+     "tone": "official",
+     "why": "The Directorate's reports count assaults, and not people. Some officers at the gates have stopped writing it."
+    },
+    {
+     "by": "idrin",
+     "name": "Kesh",
+     "say": "KESH",
+     "means": "Made ready",
+     "tone": "neutral",
+     "why": "The Idrin can read the founders' language. Nobody had ever asked them what the word means."
+    }
+   ],
+   "words": [
+    {
+     "word": "dikhar",
+     "say": "dee-KAR",
+     "means": "The gap in a row where somebody stood. It stays open until the order says that it may close",
+     "heard": "At roll call. The others leave the space and look straight ahead"
+    },
+    {
+     "word": "ashk",
+     "say": "ASHK",
+     "means": "To ask why. The orders know it only as the name of a fault",
+     "heard": "Whispered. Some have begun to use it as a greeting"
+    }
+   ]
   }
  },
  "hail": {

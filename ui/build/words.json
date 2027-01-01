@@ -2464,6 +2464,18 @@
   "Your notes": {
    "de": "Deine Notizen",
    "fi": "Muistiinpanosi"
+  },
+  "Choose the part to hit": {
+   "de": "Ziel am Schiff wählen",
+   "fi": "Valitse osumakohta"
+  },
+  "One push, one part": {
+   "de": "Ein Druck, ein Teil",
+   "fi": "Yksi painallus, yksi osa"
+  },
+  "Ask what it would do": {
+   "de": "Fragen, was es bewirkt",
+   "fi": "Kysy, mitä se tekisi"
   }
  }
 }

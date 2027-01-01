@@ -158,12 +158,12 @@
    ],
    "size": [
     480,
-    88
+    95
    ],
    "data": {
     "action": {
      "source": "controls.at tactical.ls",
-     "sample": "Move the aim"
+     "sample": "Choose the part to hit"
     },
     "key": {
      "source": "controls.at tactical.key.ls",
@@ -184,7 +184,7 @@
    "anchor": "center",
    "offset": [
     -864,
-    -36
+    -29
    ],
    "size": [
     480,
@@ -214,7 +214,7 @@
    "anchor": "center",
    "offset": [
     -864,
-    54
+    61
    ],
    "size": [
     480,
@@ -402,7 +402,7 @@
    "data": {
     "action": {
      "source": "controls.at tactical.a",
-     "sample": "Choose what to hit"
+     "sample": "Ask what it would do"
     },
     "key": {
      "source": "controls.at tactical.key.a",

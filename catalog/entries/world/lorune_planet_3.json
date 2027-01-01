@@ -7,19 +7,46 @@
  "short": "The Lorune home world: lakes, reed beds and nine thousand years of handwriting.",
  "long": "The Lorune began to write things down because their lakes moved and nobody could agree on the old shore. They still argue, quietly and with sources. Students have lately begun to read the margins aloud.",
  "system": "lorune_system",
- "orbit": [3],
- "values": {"owner": "Lorune"},
+ "orbit": [
+  3
+ ],
+ "values": {
+  "owner": "Lorune",
+  "names": {
+   "own_name": {
+    "name": "Ourelay",
+    "say": "OO-reh-lay",
+    "means": "Where the line goes on",
+    "common_name": "From the first human survey. The crew had seen lakes and heard of vellum, and nobody asked. Three worlds on the charts end like this because of that one crew."
+   }
+  }
+ },
  "scan": {
   "scan": "Breathable, 12 degrees, a day of 38 hours. Shallow lakes, and a library the size of a mountain.",
   "study": "One wing of the library isn't on its own plan. The plan says so, in pencil."
  },
  "lore": {
   "history": [
-   {"years_ago": 9000, "what": "The lakes moved after a run of wet years, and two villages went to war over a shore. One of them had marked it with knots in a cord, and the marks were believed."},
-   {"event": "event_lorune_first_ships", "what": "The first ships left, and the College asked each of them to bring home whatever anybody had written down."},
-   {"event": "event_nine_thousand", "what": "The College told a colony that it was in no danger from the Joined. It had the accounts of others and no experience of its own, and it did not say so."}
+   {
+    "years_ago": 9000,
+    "what": "The lakes moved after a run of wet years, and two villages went to war over a shore. One of them had marked it with knots in a cord, and the marks were believed."
+   },
+   {
+    "event": "event_lorune_first_ships",
+    "what": "The first ships left, and the College asked each of them to bring home whatever anybody had written down."
+   },
+   {
+    "event": "event_nine_thousand",
+    "what": "The College told a colony that it was in no danger from the Joined. It had the accounts of others and no experience of its own, and it did not say so."
+   }
   ],
-  "people": {"living_there": 38000000, "who": ["lorune"], "how": "They live in towns around the lakes, and nearly every household copies something for the archive."},
+  "people": {
+   "living_there": 38000000,
+   "who": [
+    "lorune"
+   ],
+   "how": "They live in towns around the lakes, and nearly every household copies something for the archive."
+  },
   "geology": "It is old, cool and worn nearly flat, so its water lies in countless lakes and shallow seas that shift with the silt. Volcanoes are rare by now, and mist keeps in the little heat that the dim star gives.",
   "name_origin": "It joins two old words, for fine skin to write on and for a lake."
  }

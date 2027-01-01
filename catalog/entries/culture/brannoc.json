@@ -22,6 +22,47 @@
    "way": "A hearth feeds everyone who belongs to it. Between hearths iron, work and help move because they were sworn. To leave a debt open is worse than to be poor.",
    "standing": "Oaths that were kept, and walls that were held. Wealth counts only once it has been given away.",
    "lacks": "Medicine, and hearths that are free of old oaths."
+  },
+  "language": {
+   "sound": "Deep and slow, from the chest: b, r, gh and hard ends. Names are said in full, each time.",
+   "own_name": {
+    "name": "Brannoghar",
+    "say": "bran-nokh-AR",
+    "means": "Those who swore at one fire",
+    "common_name": "Short for a longer word that outsiders couldn't get out. The clans allow it in trade, and not at an oath."
+   },
+   "called_by_others": [
+    {
+     "by": "selvane",
+     "name": "Ossereth",
+     "say": "OSS-eh-reth",
+     "means": "The dead who still give orders",
+     "tone": "insult",
+     "why": "The oath against the Selvane was sworn by people who have been gone for centuries. Some young Brannoc have begun to say the word themselves."
+    },
+    {
+     "by": "human",
+     "name": "Hearthfolk",
+     "say": "as it is written",
+     "means": "People of the hearths",
+     "tone": "fond",
+     "why": "Soldiers on both sides used it during the talks. It stayed."
+    }
+   ],
+   "words": [
+    {
+     "word": "dragh",
+     "say": "DRAKH",
+     "means": "An oath that was sworn by somebody who is dead, and that one carries all the same",
+     "heard": "Said with a hand on the chest, and more and more often with a question after it"
+    },
+    {
+     "word": "hirrod",
+     "say": "HIR-rod",
+     "means": "A hearth that didn't swear with the others, and is kin all the same. One sits with them, and doesn't speak of it",
+     "heard": "About the twelfth hearth, when there is a feast"
+    }
+   ]
   }
  },
  "hail": {

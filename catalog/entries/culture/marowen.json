@@ -22,6 +22,47 @@
    "way": "Every harbor writes down what you bring, news included, and every other harbor lets you draw on it. Plenty in one harbor is everyone's business.",
    "standing": "What others were able to do because of something you told them.",
    "lacks": "Yards, and protection from those who read their charts with other plans."
+  },
+  "language": {
+   "sound": "Open and rolling: m, w, l and wide vowels, made to carry over water. Ends of sentences go up.",
+   "own_name": {
+    "name": "Marowen",
+    "say": "MAR-oh-wen",
+    "means": "Boats that have met",
+    "common_name": "Their own word, and they gave it to every people they met, together with a chart."
+   },
+   "called_by_others": [
+    {
+     "by": "selvane",
+     "name": "Shavisse",
+     "say": "sha-VISS",
+     "means": "The leaking ones",
+     "tone": "insult",
+     "why": "Whatever a Marowen learns, every harbor knows a week later. To the Selvane there is hardly a worse thing to say of anybody."
+    },
+    {
+     "by": "hallin",
+     "name": "Maralae",
+     "say": "mar-a-LYE",
+     "means": "Those who sent oil",
+     "tone": "fond",
+     "why": "The Marowen began to supply the watch when it had nothing left to burn."
+    }
+   ],
+   "words": [
+    {
+     "word": "wemara",
+     "say": "weh-MAH-ra",
+     "means": "The debt of knowing something that another harbor needed. It can't be paid in money",
+     "heard": "When a discovery is late. It is a heavy word"
+    },
+    {
+     "word": "tolowei",
+     "say": "toll-oh-WAY",
+     "means": "The berth at every quay that stays empty, for two harbors that starved while nobody knew",
+     "heard": "A harbor master says it when a captain asks why that berth is free"
+    }
+   ]
   }
  },
  "hail": {

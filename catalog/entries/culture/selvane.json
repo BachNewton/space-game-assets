@@ -22,6 +22,44 @@
    "way": "The Assembly looks after its people and doesn't explain how. Everything else moves by what one knows and the other doesn't. Nobody writes down what is owed.",
    "standing": "What you are trusted with. Nobody may say what it is, so others judge by who stops talking when you come in.",
    "lacks": "Light, warm ground, and friends who would say so openly."
+  },
+  "language": {
+   "sound": "Hardly above a breath: s, v, th. The last sound of a word is often left out, and the listener is meant to notice.",
+   "own_name": {
+    "common_name": "A Marowen word for people who live past the light. The Selvane were asked what they call themselves. They answered that Selvane would do. That there is another name is all that they have ever said about it."
+   },
+   "called_by_others": [
+    {
+     "by": "brannoc",
+     "name": "Skeld",
+     "say": "SKELD",
+     "means": "The knife behind the door",
+     "tone": "insult",
+     "why": "From three centuries of a war in which most of the dead never saw who had killed them."
+    },
+    {
+     "by": "ombrey",
+     "name": "The Silent Party",
+     "say": "as it is written",
+     "means": "The one who did not sign",
+     "tone": "official",
+     "why": "It stands like that in contracts when everybody knows who has paid and nobody says so."
+    }
+   ],
+   "words": [
+    {
+     "word": "sethe",
+     "say": "SETH",
+     "means": "A silence that is an answer. One has to know which",
+     "heard": "Nobody explains it. A friend may say: that was sethe"
+    },
+    {
+     "word": "vaisel",
+     "say": "vy-SELL",
+     "means": "Something that one was told so that one owes for having heard it",
+     "heard": "As a warning: don't let them finish, it is vaisel"
+    }
+   ]
   }
  },
  "hail": {

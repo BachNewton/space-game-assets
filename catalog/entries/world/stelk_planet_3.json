@@ -7,20 +7,60 @@
  "short": "The Stelk home world: quiet rivers, full files and nothing left to dig.",
  "long": "A third of the Stelk died here in the years before the record, over water that nobody could prove was theirs. Order ended that. In {stelk_capital} they will show you the line of graves, and then the line for permits.",
  "system": "stelk_system",
- "orbit": [3],
- "values": {"owner": "Stelk"},
+ "orbit": [
+  3
+ ],
+ "values": {
+  "owner": "Stelk",
+  "names": {
+   "own_name": {
+    "name": "Tharrok",
+    "say": "THAR-rok",
+    "means": "What is measured and closed",
+    "common_name": "How the Marowen wrote down what the Directorate said. The Directorate accepted it in exchange for a correction somewhere else."
+   },
+   "called_by_others": [
+    {
+     "by": "amarit",
+     "name": "The Dry House",
+     "say": "as it is written",
+     "means": "The house that ran dry and came to ours",
+     "tone": "insult",
+     "why": "They took another people's water because their own was used up."
+    }
+   ]
+  }
+ },
  "scan": {
   "scan": "Breathable, 18 degrees, orderly cities on regulated rivers. Every door reads a number.",
   "study": "The rivers are measured at 4,000 points, and the count is public and true. It is the one thing that no official here has ever dared to falsify."
  },
  "lore": {
   "history": [
-   {"years_ago": 258, "what": "Seven states fought over the rivers for forty-eight years. Much of it was about markers on the banks that one side or the other had moved."},
-   {"event": "event_stelk_record", "what": "Two of the states signed one measurement of one river. People who are still proud of the Directorate mean this day."},
-   {"event": "event_amarit_exile", "what": "The rivers were failing. The Directorate issued permits for the water of another people and sent a garrison to collect it. At home it was announced that the owners had agreed."},
-   {"event": "event_amarit_return", "what": "The garrison came home. It was called a withdrawal, water was rationed that summer, and the questions that were asked about it are on file."}
+   {
+    "years_ago": 258,
+    "what": "Seven states fought over the rivers for forty-eight years. Much of it was about markers on the banks that one side or the other had moved."
+   },
+   {
+    "event": "event_stelk_record",
+    "what": "Two of the states signed one measurement of one river. People who are still proud of the Directorate mean this day."
+   },
+   {
+    "event": "event_amarit_exile",
+    "what": "The rivers were failing. The Directorate issued permits for the water of another people and sent a garrison to collect it. At home it was announced that the owners had agreed."
+   },
+   {
+    "event": "event_amarit_return",
+    "what": "The garrison came home. It was called a withdrawal, water was rationed that summer, and the questions that were asked about it are on file."
+   }
   ],
-  "people": {"living_there": 2100000000, "who": ["stelk"], "how": "They live in dense river cities where every household has a number, clean water and a place in the school."},
+  "people": {
+   "living_there": 2100000000,
+   "who": [
+    "stelk"
+   ],
+   "how": "They live in dense river cities where every household has a number, clean water and a place in the school."
+  },
   "geology": "It is an old living world whose rain now falls mostly on the sea. The star has slowly brightened, and ten thousand years of farming and mining took the rest. The rivers that are left run where they are told.",
   "name_origin": "It was the name of the longest river, and the first treaty used it for the whole world to avoid naming a state."
  }

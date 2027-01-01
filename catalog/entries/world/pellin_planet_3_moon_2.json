@@ -7,20 +7,51 @@
  "short": "The Pellin home: green, mild, and too small for its children.",
  "long": "Half the gravity, twice the tide, and hills that can't feed everyone born under them. The children leave as soon as somebody shares a berth. What they send back pays for those who stayed.",
  "system": "pellin_system",
- "orbit": [3, 2],
- "values": {"owner": "Pellin"},
+ "orbit": [
+  3,
+  2
+ ],
+ "values": {
+  "owner": "Pellin",
+  "names": {
+   "own_name": {
+    "name": "Sippalo",
+    "say": "SIP-pa-lo",
+    "means": "The water between two tides, when one could still turn back",
+    "common_name": "The Pellin translate it for strangers, because it is good advice for a landing."
+   }
+  }
+ },
  "scan": {
   "scan": "Breathable, 20 degrees, half of normal gravity. Green hills, flooded streets, one enormous planet overhead.",
   "study": "More people call this moon home than it has ever held. In the capital a list of seized ships is read at every high tide, and everyone stops to listen."
  },
  "lore": {
   "history": [
-   {"event": "event_pellin_landing", "what": "The first ship came down in the bay, and there was no second. Half of those aboard had been promised land by somebody who had never seen it."},
-   {"years_ago": 260, "what": "The hills were full. The council asked for volunteers to leave, and then drew lots, and then stopped, because enough of the young were going without being asked."},
-   {"event": "event_trade_war", "what": "The Houses' ships closed the bay for a winter. Smugglers fed the town, and it has found it hard to call them criminals since."},
-   {"years_ago": 70, "what": "The Directorate began to seize Pellin ships for breaking its blockades. The first list of names was read out at high tide."}
+   {
+    "event": "event_pellin_landing",
+    "what": "The first ship came down in the bay, and there was no second. Half of those aboard had been promised land by somebody who had never seen it."
+   },
+   {
+    "years_ago": 260,
+    "what": "The hills were full. The council asked for volunteers to leave, and then drew lots, and then stopped, because enough of the young were going without being asked."
+   },
+   {
+    "event": "event_trade_war",
+    "what": "The Houses' ships closed the bay for a winter. Smugglers fed the town, and it has found it hard to call them criminals since."
+   },
+   {
+    "years_ago": 70,
+    "what": "The Directorate began to seize Pellin ships for breaking its blockades. The first list of names was read out at high tide."
+   }
   ],
-  "people": {"living_there": 4000000, "who": ["pellin"], "how": "They live in crowded harbor towns below terraced hills, and nearly every family has someone away who sends money home."},
+  "people": {
+   "living_there": 4000000,
+   "who": [
+    "pellin"
+   ],
+   "how": "They live in crowded harbor towns below terraced hills, and nearly every family has someone away who sends money home."
+  },
   "geology": "It is a dense little world, large enough to hold air. Heat from the tides of {pellin_planet_3} keeps its crust moving and its soil fresh. The sea is shallow and rises far with each pass.",
   "name_origin": "It is the time between two tides when a boat lies still. It is when the first ship landed."
  }

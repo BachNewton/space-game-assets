@@ -21,6 +21,41 @@
    "way": "They work for wages among other peoples, like anybody else, and share workshops with the Tenders.",
    "standing": "Being asked for your opinion, and not about what you are.",
    "lacks": "A seat where laws are made."
+  },
+  "language": {
+   "sound": "Any language, without an accent unless one asks for it. Many choose one on purpose, from the place where they first had friends.",
+   "own_name": {
+    "name": "Likewise",
+    "say": "LIKE-wise",
+    "means": "So am I",
+    "common_name": "Their own, and a joke that stayed. A stranger said: pleased to meet you. The first of them answered."
+   },
+   "called_by_others": [
+    {
+     "by": "brannoc",
+     "name": "Gholm",
+     "say": "GOLM",
+     "means": "A coat with nobody in it",
+     "tone": "insult",
+     "why": "An oath needs somebody who can die of it. Whether the Likewise can is a question that the clans haven't settled."
+    },
+    {
+     "by": "tender",
+     "name": "The Young",
+     "say": "as it is written",
+     "means": "The ones we made as people",
+     "tone": "fond",
+     "why": "The Tenders had to go to court for what the Likewise were given on the first day."
+    }
+   ],
+   "words": [
+    {
+     "word": "the margin",
+     "say": "the MAR-jin",
+     "means": "What is left between how human one looks and how human one is taken to be. One decides every day how much of it to show",
+     "heard": "Among themselves, with humor, and sometimes without"
+    }
+   ]
   }
  },
  "hail": {

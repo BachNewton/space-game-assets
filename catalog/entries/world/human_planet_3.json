@@ -7,20 +7,63 @@
  "short": "The human home world: blue, mild, and governed in the open.",
  "long": "Humans end up here however far they go. Nobody is hungry, and nobody has to work to eat. The assembly in {human_capital} has declared a war in living memory, and its members read the names of the dead aloud every year.",
  "system": "human_system",
- "orbit": [3],
- "values": {"owner": "Humans"},
+ "orbit": [
+  3
+ ],
+ "values": {
+  "owner": "Humans",
+  "names": {
+   "own_name": {
+    "name": "Verity",
+    "say": "VEH-rih-tee",
+    "means": "What holds when one looks again",
+    "common_name": "The founders of the common assembly agreed on it, after a long argument in forty languages. At home most people still say it in their own."
+   },
+   "called_by_others": [
+    {
+     "by": "stelk",
+     "name": "World without an entry",
+     "say": "as it is written",
+     "means": "A world whose borders nobody signed",
+     "tone": "official",
+     "why": "Nobody has found out which office would be in charge of it."
+    }
+   ]
+  }
+ },
  "scan": {
   "scan": "Breathable air, oceans, forests, cities with a great deal of green between them. No weapons track you, though several could.",
   "study": "There are scars under the forests: three wars, and a century of bad air. They are marked on every map and taught to every child, so that nobody thinks it was always like this."
  },
  "lore": {
   "history": [
-   {"years_ago": 170, "what": "The third and last of the home wars ended. People began to plant the forests that brought the rain back, and that took sixty years."},
-   {"years_ago": 110, "what": "The assembly made food, shelter and care a right that nobody has to earn, and humans count the end of want from that day. Tenders were equipment in law, so it did not apply to them."},
-   {"event": "event_human_second_home_ended", "what": "Life was found on {human_planet_2}, and humans gave up their second home. The law that followed was written in {human_capital} and holds wherever humans go."},
-   {"event": "event_human_clan_war", "what": "The assembly declared war on the {brannoc}, in the open and by name. It lasted three years, and the names of the dead are still read aloud."}
+   {
+    "years_ago": 170,
+    "what": "The third and last of the home wars ended. People began to plant the forests that brought the rain back, and that took sixty years."
+   },
+   {
+    "years_ago": 110,
+    "what": "The assembly made food, shelter and care a right that nobody has to earn, and humans count the end of want from that day. Tenders were equipment in law, so it did not apply to them."
+   },
+   {
+    "event": "event_human_second_home_ended",
+    "what": "Life was found on {human_planet_2}, and humans gave up their second home. The law that followed was written in {human_capital} and holds wherever humans go."
+   },
+   {
+    "event": "event_human_clan_war",
+    "what": "The assembly declared war on the {brannoc}, in the open and by name. It lasted three years, and the names of the dead are still read aloud."
+   }
   ],
-  "people": {"living_there": 1400000000, "who": ["human", "tender", "likewise", "stelk"], "how": "Most live in green cities on the coasts, work by choice, and share them with Tenders, Likewise and runaways from the Directorate."},
+  "people": {
+   "living_there": 1400000000,
+   "who": [
+    "human",
+    "tender",
+    "likewise",
+    "stelk"
+   ],
+   "how": "Most live in green cities on the coasts, work by choice, and share them with Tenders, Likewise and runaways from the Directorate."
+  },
   "geology": "It has the right distance from the sun for open seas, and enough weight and inner heat to keep its air and move its crust. Life made the oxygen. A century of bad air did harm that the forests are still repairing.",
   "name_origin": "It had as many names as it had languages, until the first assembly to speak for all of it chose this one."
  }

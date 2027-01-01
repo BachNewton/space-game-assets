@@ -1,15 +1,15 @@
 {
- "catalog/README.md": "f1a1ef467c5eda7c",
+ "catalog/README.md": "6d7522ab98c1f891",
  "catalog/versions.json": "9bc98ca699b5bd01",
  "interior-standard.md": "c833234a9ffbd820",
  "docking-standard.md": "27585410f5fdc494",
  "people-kits.md": "2cf696d7faffc280",
  "effects/README.md": "3bd7dc54f8289fcf",
- "ui/style.md": "4a3ab6944f4b5f65",
+ "ui/style.md": "c548b8a5830141bf",
  "shared/README.md": "130eb50660d26d54",
  "shared/ground/README.md": "e461a3b2c86b6854",
  "shared/sky/README.md": "2c103f7101fa7d0c",
- "changes.md": "eadfa9a97ded0705",
+ "changes.md": "38681a0a0d3b8416",
  "LICENSE.md": "514df3fdb95cf3d1",
  "tools/release.py": "a3aaaae19119687e"
 }

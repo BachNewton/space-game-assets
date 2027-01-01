@@ -250,6 +250,25 @@
      "minimum": 0,
      "maximum": 360,
      "description": "Only where the time of a season matters to the story"
+    },
+    "names": {
+     "type": "object",
+     "properties": {
+      "own_name": {
+       "$ref": "common.json#/$defs/own_name"
+      },
+      "called_by_others": {
+       "type": "array",
+       "items": {
+        "$ref": "common.json#/$defs/other_name"
+       }
+      }
+     },
+     "required": [
+      "own_name"
+     ],
+     "additionalProperties": false,
+     "description": "What those who live there call it, and what others do"
     }
    },
    "required": [],

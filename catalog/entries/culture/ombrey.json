@@ -22,6 +22,47 @@
    "way": "Everything can be had, at a price, and a price can be written for nearly anything. Houses lend, insure and guarantee. Most Ombrey live well. Those without a House live on its terms.",
    "standing": "The worth of your House, and never having failed to pay. Giving is admired if it is done by contract.",
    "lacks": "Trust that they haven't paid for."
+  },
+  "language": {
+   "sound": "Round and polite: m, b, au, and long titles. The important word comes last.",
+   "own_name": {
+    "name": "Ombarai",
+    "say": "om-ba-RYE",
+    "means": "Those who keep what belongs to others",
+    "common_name": "Traders shortened it. The Houses use the short form in every contract, because both sides can spell it."
+   },
+   "called_by_others": [
+    {
+     "by": "pellin",
+     "name": "Scales",
+     "say": "as it is written",
+     "means": "Those who weigh everything",
+     "tone": "insult",
+     "why": "From the fuel war. Said to one's face it ends the business, though a few old partners can say it and laugh."
+    },
+    {
+     "by": "hallin",
+     "name": "Oumba",
+     "say": "OOM-ba",
+     "means": "Those who ask first what it costs",
+     "tone": "neutral",
+     "why": "A House once asked who would pay while the lifeboat was still out. The Hallin didn't answer, and remembered it."
+    }
+   ],
+   "words": [
+    {
+     "word": "oberrai",
+     "say": "oh-beh-RYE",
+     "means": "The shame of having vouched for somebody who failed. It passes to the children",
+     "heard": "In a low voice. It explains why a House pays a debt that no court would ask for"
+    },
+    {
+     "word": "lommeray",
+     "say": "LOM-meh-ray",
+     "means": "A gift so large that one can't accept it without belonging to the giver",
+     "heard": "Kindly, as a refusal"
+    }
+   ]
   }
  },
  "hail": {

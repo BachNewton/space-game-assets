@@ -170,7 +170,7 @@
     },
     "at": {
      "$ref": "common.json#/$defs/id",
-     "description": "appear: a ship, station, world or system"
+     "description": "appear: a ship, station, world or system. pass_hours: where they are spent"
     },
     "leave": {
      "$ref": "common.json#/$defs/id",
@@ -187,11 +187,21 @@
     "trade_with": {
      "$ref": "common.json#/$defs/culture",
      "description": "Goes with to: open, strained or closed"
+    },
+    "pass_hours": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 24,
+     "description": "Hours that go by because the player chose to spend them. May go with with and at"
+    },
+    "with": {
+     "$ref": "common.json#/$defs/id",
+     "description": "pass_hours: the character whom they are spent with"
     }
    },
    "required": [],
    "additionalProperties": false,
-   "description": "Something that changes. Exactly one: set, add, trust, give, take, start, appear (with at), leave, supply (with in and to), trade_with (with to)"
+   "description": "Something that changes. Exactly one: set, add, trust, give, take, start, appear (with at), leave, supply (with in and to), trade_with (with to), pass_hours"
   },
   "spot": {
    "type": "object",

@@ -22,6 +22,47 @@
    "way": "The Order gives its members what they need and its results to everyone. What gets time, instruments and hands is decided by how good the question is, and arguments about that can last for years.",
    "standing": "Measurements that stood when others repeated them. Having admitted a mistake counts almost as much.",
    "lacks": "Silence. Traffic, engines and weapons disturb their instruments."
+  },
+  "language": {
+   "sound": "Soft and in pairs: sh, h and vowels. The second speaker often ends what the first one began.",
+   "own_name": {
+    "name": "Osh, Oshe",
+    "say": "OSH, OH-sheh",
+    "means": "The one, and the other one",
+    "common_name": "Others ran two words into one. The Oshene have pointed it out in writing, twice."
+   },
+   "called_by_others": [
+    {
+     "by": "pellin",
+     "name": "Twicers",
+     "say": "as it is written",
+     "means": "Those who ask twice",
+     "tone": "fond",
+     "why": "A Pellin crew lives because two Oshene counted its air apart from each other, and did not agree."
+    },
+    {
+     "by": "kesh",
+     "name": "Ushet",
+     "say": "oo-SHET",
+     "means": "Those who hesitate",
+     "tone": "official",
+     "why": "The plan has no line for an answer that is still being checked."
+    }
+   ],
+   "words": [
+    {
+     "word": "mishae",
+     "say": "mee-SHY",
+     "means": "What one is sure of and has nobody yet to confirm. It may be said, but nobody may act on it",
+     "heard": "A scientist, in the middle of a danger. Then everybody looks for a second person"
+    },
+    {
+     "word": "henuhen",
+     "say": "HEN-oo-hen",
+     "means": "The quiet between two people who have both measured, and have not yet compared",
+     "heard": "Nobody speaks. Afterward somebody says what it was"
+    }
+   ]
   }
  },
  "hail": {

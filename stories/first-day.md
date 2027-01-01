@@ -53,7 +53,8 @@ Everything below can be done, and most of it without opening a conversation. Non
 | Give Sarkis another cabin, or their own | Ask the science lab to look for the tone |
 | Leave the list unsigned. Sleep | Ask the captain for a day's delay |
 
-**Time:** it is 16:00. A test takes an hour, an evening with somebody takes the evening. Clocks hang on the walls, and nobody can do all of it. The player may sleep through to the morning at any moment.
+**Time:** it is 16:00, and it stays 16:00 until the player spends some of it. A test takes an hour, an evening with somebody takes the evening, and there is room for about six such things before the morning. Looking around, reading and thinking cost nothing. The ship leaves
+after the player has gone to sleep, and not before.
 
 ## Where each road leads
 

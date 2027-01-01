@@ -275,6 +275,126 @@
    "type": "number",
    "minimum": 0,
    "maximum": 1
+  },
+  "own_name": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 40,
+     "description": "As it is written in Latin letters"
+    },
+    "say": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 50,
+     "description": "How it sounds, with the stressed part in capitals"
+    },
+    "means": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 240,
+     "description": "What it means to them"
+    },
+    "common_name": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 400,
+     "description": "Where the name comes from that everybody else uses"
+    }
+   },
+   "required": [
+    "common_name"
+   ],
+   "additionalProperties": false
+  },
+  "other_name": {
+   "type": "object",
+   "properties": {
+    "by": {
+     "$ref": "common.json#/$defs/culture",
+     "description": "Who says it"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 40,
+     "description": "As it is written in Latin letters"
+    },
+    "say": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 50,
+     "description": "How it sounds, with the stressed part in capitals"
+    },
+    "means": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 160,
+     "description": "What it means to those who say it"
+    },
+    "tone": {
+     "enum": [
+      "neutral",
+      "fond",
+      "official",
+      "insult"
+     ],
+     "description": "How it is meant"
+    },
+    "why": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 320,
+     "description": "How they came to say it"
+    }
+   },
+   "required": [
+    "by",
+    "name",
+    "say",
+    "means",
+    "tone",
+    "why"
+   ],
+   "additionalProperties": false
+  },
+  "word": {
+   "type": "object",
+   "properties": {
+    "word": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 30,
+     "description": "The word, which the translator leaves as it is"
+    },
+    "say": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 50,
+     "description": "How it sounds, with the stressed part in capitals"
+    },
+    "means": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 320,
+     "description": "What it means, for writers. A player finds out from the people who say it"
+    },
+    "heard": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 240,
+     "description": "When somebody says it"
+    }
+   },
+   "required": [
+    "word",
+    "say",
+    "means",
+    "heard"
+   ],
+   "additionalProperties": false
   }
  }
 }

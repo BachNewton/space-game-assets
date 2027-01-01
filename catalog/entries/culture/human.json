@@ -22,6 +22,58 @@
    "way": "Fabricators make food, clothes, tools and homes, and nobody at home pays for them. People work because they want to be good at something, or because somebody asked. Nobody is hungry, and some don't know what to do with themselves.",
    "standing": "What you have learned, whom you have helped, and whether people ask for you again.",
    "lacks": "Places aboard ships, time with the few who are very good at something, and the medicine whose recipe the Houses own."
+  },
+  "language": {
+   "sound": "Hundreds of languages, and nobody gave theirs up. Two people from one town fall into their own when they are tired.",
+   "own_name": {
+    "common_name": "It is their own word. Others took it over, because humans told everybody who they were before anyone had asked."
+   },
+   "called_by_others": [
+    {
+     "by": "stelk",
+     "name": "Orvekt",
+     "say": "OR-vekt",
+     "means": "Those who came without a file",
+     "tone": "official",
+     "why": "At the first meeting humans had no papers to show for their borders. The word still stands at the head of every form about them."
+    },
+    {
+     "by": "brannoc",
+     "name": "Dunnagh",
+     "say": "DUN-nakh",
+     "means": "Those who kept their word when it cost them",
+     "tone": "fond",
+     "why": "Said since the treaty on the moon. In the war before it, the clans had called them something shorter."
+    },
+    {
+     "by": "selvane",
+     "name": "Issavel",
+     "say": "iss-a-VEL",
+     "means": "Those who say it aloud",
+     "tone": "neutral",
+     "why": "Humans announce what they want. The Selvane still can't decide whether that is a trick."
+    }
+   ],
+   "words": [
+    {
+     "word": "sisu",
+     "say": "SEE-soo",
+     "means": "From Finnish. What is left when strength is used up, and one goes on",
+     "heard": "Said by a Finnish engineer about an old pump, and about a person"
+    },
+    {
+     "word": "saudade",
+     "say": "sow-DAH-jee",
+     "means": "From Portuguese. To miss somebody or something, and to be glad that there is something to miss",
+     "heard": "Far from home, in the evening, mostly in a song"
+    },
+    {
+     "word": "ubuntu",
+     "say": "oo-BOON-too",
+     "means": "From the Nguni languages. That a person is a person through other people",
+     "heard": "When somebody asks why the ship turned back for one"
+    }
+   ]
   }
  },
  "hail": {

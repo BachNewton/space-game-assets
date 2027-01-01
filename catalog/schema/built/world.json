@@ -474,6 +474,24 @@
   },
   "owner": {
    "type": "string"
+  },
+  "names": {
+   "type": "object",
+   "properties": {
+    "own_name": {
+     "$ref": "common.json#/$defs/own_name"
+    },
+    "called_by_others": {
+     "type": "array",
+     "items": {
+      "$ref": "common.json#/$defs/other_name"
+     }
+    }
+   },
+   "required": [
+    "own_name"
+   ],
+   "additionalProperties": false
   }
  },
  "required": [

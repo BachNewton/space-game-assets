@@ -9,7 +9,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("quest", "dialogue", "scene", "character", "fact")
 ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "has", "quest", "did", "supply", "trade_with")
-CHANGES = ("set", "add", "trust", "give", "take", "start", "appear", "leave", "supply", "trade_with")
+CHANGES = ("set", "add", "trust", "give", "take", "start", "appear", "leave", "supply", "trade_with", "pass_hours")
 SUPPLY, TRADE = ("none", "short", "enough", "plenty"), ("open", "strained", "closed")
 SHIPS = ("starship", "shuttlecraft", "station", "civilian_ship")
 PLACES = ("world", "system", "station", "capital", "point_of_interest", "derelict", "anomaly", "nebula", "starship", "shuttlecraft", "civilian_ship")
@@ -18,7 +18,7 @@ DEEDS = {"attacked": SHIPS + ("character", "satellite"), "destroyed": SHIPS + ("
          "searched": PLACES, "scanned": PLACES + ("character", "satellite", "debris", "asteroid"), "hours_with": ("character",), "hours_at": PLACES + ("room",),
          "traded_with": ("character", "station", "civilian_ship"), "mined_at": PLACES + ("asteroid",),
          "brought_to": PLACES + ("character",), "stole_from": ("character",) + SHIPS, "sent": ("character",)}   # what each can be done to, besides a culture
-NEEDS = {"walk_to": "spot", "stand_at": "spot", "play": "clip", "open": "clip", "look_at": "at", "say": "line", "effect": "effect", "camera": "camera", "change": "does"}
+NEEDS = {"walk_to": "spot", "stand_at": "spot", "play": "clip", "open": "clip", "look_at": "at", "say": "line", "effect": "effect", "change": "does"}
 
 
 def conditions(c):
@@ -163,6 +163,8 @@ def check(entries, built, problem, note):
                     problem(i, f"{o[w]} can't {w} like that")
                 elif w in ("supply", "trade_with"):
                     state(i, w, o, o.get("to"))
+                elif w == "pass_hours" and (("with" in o and kind(o["with"]) != "character") or ("at" in o and kind(o["at"]) not in DEEDS["hours_at"])):
+                    problem(i, "pass_hours goes with a character, and at a place or room")
                 elif w == "start":
                     started.add(o["start"])
                     if kind(o["start"]) not in ("dialogue", "scene", "quest"):
@@ -197,10 +199,6 @@ def check(entries, built, problem, note):
                     problem(i, f"{a['do']} at {a['at_s']} s doesn't say who")
                 if "spot" in a:
                     spot(i, e, a["spot"])
-                if "camera" in a:
-                    spot(i, e, a["camera"]["from"])
-                    if v["view"] == "player":
-                        problem(i, "it is seen through the player's eyes, so it can't have a camera")
                 if a["do"] == "play" and who != "player" and "clip" in a:
                     clip(i, who, a["clip"])
                 if "effect" in a and kind(a["effect"]) != "effect":

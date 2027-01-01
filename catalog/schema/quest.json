@@ -63,13 +63,13 @@
         "type": "string",
         "minLength": 5,
         "maxLength": 90,
-        "description": "What the player reads as the task"
+        "description": "What the player's own notes say, in a few words"
        },
        "hint": {
         "type": "string",
         "minLength": 5,
         "maxLength": 160,
-        "description": "Shown if the player is lost"
+        "description": "What somebody aboard says if the player asks what to do"
        },
        "where": {
         "$ref": "story.json#/$defs/spot"

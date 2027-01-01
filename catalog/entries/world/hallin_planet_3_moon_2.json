@@ -7,20 +7,58 @@
  "short": "The Hallin home: an ice moon where a lit window is a promise.",
  "long": "It was broken once. One town shut its doors on another, and four thousand people froze in sight of its lamps. Those who had shut them founded the Rimewatch. Since then no public door on the moon has a lock.",
  "system": "hallin_system",
- "orbit": [3, 2],
- "values": {"owner": "Hallin", "air": "breathable", "surface": {"ice": 0.8, "water": 0.08, "rock": 0.07, "frost": 0.05}},
+ "orbit": [
+  3,
+  2
+ ],
+ "values": {
+  "owner": "Hallin",
+  "air": "breathable",
+  "surface": {
+   "ice": 0.8,
+   "water": 0.08,
+   "rock": 0.07,
+   "frost": 0.05
+  },
+  "names": {
+   "own_name": {
+    "name": "Haelum",
+    "say": "HIGH-loom",
+    "means": "The lamp in the ice",
+    "common_name": "A Marowen supply captain wrote it on a crate so that it would arrive. It did, and the crate is still there."
+   }
+  }
+ },
  "scan": {
   "scan": "Ice and dark sea, 28 below, air you can breathe through a scarf. Every window on the surface is lit, day and night.",
   "study": "One old town isn't lit at all. All routes lead past it. Nobody will tell you to look, and everybody will wait while you do."
  },
  "lore": {
   "history": [
-   {"years_ago": 1900, "what": "The first winter that was counted. Families from eleven cracks in the ice came together at one fire, and the lamp above it has been kept lit since."},
-   {"years_ago": 241, "what": "In the worst winter one town had food for itself and shut its doors on another. It had counted right, and four thousand people froze. The ones who had counted could not live with it."},
-   {"years_ago": 240, "what": "They founded the Rimewatch. Its first ship was crewed by people from that town, and they asked for no other post."},
-   {"event": "event_northern_lanes", "what": "Fuel came from the Marowen, and the Watch could go beyond its own ice. It also had to start choosing between calls that it would never have heard before."}
+   {
+    "years_ago": 1900,
+    "what": "The first winter that was counted. Families from eleven cracks in the ice came together at one fire, and the lamp above it has been kept lit since."
+   },
+   {
+    "years_ago": 241,
+    "what": "In the worst winter one town had food for itself and shut its doors on another. It had counted right, and four thousand people froze. The ones who had counted could not live with it."
+   },
+   {
+    "years_ago": 240,
+    "what": "They founded the Rimewatch. Its first ship was crewed by people from that town, and they asked for no other post."
+   },
+   {
+    "event": "event_northern_lanes",
+    "what": "Fuel came from the Marowen, and the Watch could go beyond its own ice. It also had to start choosing between calls that it would never have heard before."
+   }
   ],
-  "people": {"living_there": 1200000, "who": ["hallin"], "how": "They live along warm cracks in the ice, in towns where several families share each hearth and no public door has a lock."},
+  "people": {
+   "living_there": 1200000,
+   "who": [
+    "hallin"
+   ],
+   "how": "They live along warm cracks in the ice, in towns where several families share each hearth and no public door has a lock."
+  },
   "geology": "It is large for a moon, with a thick shell of ice over sea and rock. The pull of {hallin_planet_3} warms it from below, and where the shell cracks, open water keeps the air fit to breathe.",
   "name_origin": "It means no more than the hold of the Hallin."
  }

@@ -7,20 +7,50 @@
  "short": "The Brannoc home world: nearly twice the weight on every step.",
  "long": "Everything here is short, strong and held up by something else. That goes for buildings, and for families. Twelve hearths founded the clans. Eleven swore the human treaty, and the twelfth still sits at its own fire and isn't spoken of lightly.",
  "system": "brannoc_system",
- "orbit": [3],
- "values": {"owner": "Brannoc"},
+ "orbit": [
+  3
+ ],
+ "values": {
+  "owner": "Brannoc",
+  "names": {
+   "own_name": {
+    "name": "Khordun",
+    "say": "KOR-dun",
+    "means": "What holds us down, and holds us",
+    "common_name": "The human translator at the treaty asked what the word meant, and wrote down the answer."
+   }
+  }
+ },
  "scan": {
   "scan": "Breathable, warm, 1.7 g. Lift with your legs. Twelve great heat sources stand in a ring in the capital.",
   "study": "The twelve fires are on every chart, older than the oldest oath, and have never gone out. One of them is guarded from the others."
  },
  "lore": {
   "history": [
-   {"years_ago": 3400, "what": "Twelve hearths that had fought over the warm highlands lit twelve fires in one ring. They kept them for a generation before anyone trusted it enough to swear an oath there."},
-   {"event": "event_border_war", "what": "The twelve swore to fight the Selvane. Listeners had been found under the walls of three holds."},
-   {"event": "event_human_clan_war", "what": "The clans fought the humans for three years and lost more of their strongest than in any war before."},
-   {"event": "event_human_clan_treaty", "what": "Eleven hearths swore the treaty. The twelfth would not, since its dead had been promised otherwise, and nobody has been able to call that wrong."}
+   {
+    "years_ago": 3400,
+    "what": "Twelve hearths that had fought over the warm highlands lit twelve fires in one ring. They kept them for a generation before anyone trusted it enough to swear an oath there."
+   },
+   {
+    "event": "event_border_war",
+    "what": "The twelve swore to fight the Selvane. Listeners had been found under the walls of three holds."
+   },
+   {
+    "event": "event_human_clan_war",
+    "what": "The clans fought the humans for three years and lost more of their strongest than in any war before."
+   },
+   {
+    "event": "event_human_clan_treaty",
+    "what": "Eleven hearths swore the treaty. The twelfth would not, since its dead had been promised otherwise, and nobody has been able to call that wrong."
+   }
   ],
-  "people": {"living_there": 90000000, "who": ["brannoc"], "how": "They live in holds cut into the warm highlands, a few hundred hearths to a hold, and seldom alone."},
+  "people": {
+   "living_there": 90000000,
+   "who": [
+    "brannoc"
+   ],
+   "how": "They live in holds cut into the warm highlands, a few hundred hearths to a hold, and seldom alone."
+  },
   "geology": "It is large and very dense, with an iron core that makes up more than two fifths of it. So much weight holds its heat in, and volcanoes along the highlands let some of it out. They also warm the ground where the holds are.",
   "name_origin": "Brannoc dig their homes down and in, and the largest hold of all gave its name to the world."
  }

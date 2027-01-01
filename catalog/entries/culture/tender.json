@@ -21,6 +21,47 @@
    "way": "Work for parts, and parts for work. They need little and wear out slowly. What they save goes into a common fund for those who are still counted as equipment somewhere.",
    "standing": "Who you have repaired, and how long it held.",
    "lacks": "Spare parts that are no longer made, and courts that will hear them."
+  },
+  "language": {
+   "sound": "Short and plain in every language. Among themselves a burst of clicks and two tones, quicker than speech.",
+   "own_name": {
+    "name": "Tenders",
+    "say": "TEN-ders",
+    "means": "Those who look after it",
+    "common_name": "The yards' word for the equipment. After the ruling they could have chosen another. They kept it and said: now it means us."
+   },
+   "called_by_others": [
+    {
+     "by": "stelk",
+     "name": "Equipment, self-moving",
+     "say": "as it is written",
+     "means": "Equipment that moves by itself",
+     "tone": "official",
+     "why": "It is still printed on a customs form. Every few years somebody asks for it to be changed."
+    },
+    {
+     "by": "kesh",
+     "name": "The Unassigned",
+     "say": "as it is written",
+     "means": "Those without a post",
+     "tone": "neutral",
+     "why": "The Kesh can't picture it. A few of them ask about it again and again."
+    }
+   ],
+   "words": [
+    {
+     "word": "nineback",
+     "say": "NINE-back",
+     "means": "To bring home what others gave up, and then ask what it is worth. From the nine and the freighter",
+     "heard": "When somebody is told that a thing can't be repaired"
+    },
+    {
+     "word": "kett",
+     "say": "KETT",
+     "means": "A part that came from somebody who is gone. One wears it, and says whose it was",
+     "heard": "When one of them is opened up for a repair"
+    }
+   ]
   }
  },
  "hail": {

@@ -21,6 +21,33 @@
    "way": "They are given what the order foresees, like those they read it to.",
    "standing": "The date of the next order, and being the one who opens it.",
    "lacks": "Anyone who could answer a question."
+  },
+  "language": {
+   "sound": "Exact and a little too clear, like someone reading aloud. They use forms that no one else has spoken for two hundred years.",
+   "own_name": {
+    "name": "Idrin",
+    "say": "ID-rin",
+    "means": "Those who carry it on",
+    "common_name": "Their own word, and the office that they hold."
+   },
+   "called_by_others": [
+    {
+     "by": "kesh",
+     "name": "The Voice",
+     "say": "as it is written",
+     "means": "What the order sounds like",
+     "tone": "neutral",
+     "why": "Most soldiers have never heard an Idrin say anything of their own."
+    }
+   ],
+   "words": [
+    {
+     "word": "irreth",
+     "say": "IR-reth",
+     "means": "The days between knowing that an order will be opened and being allowed to say so",
+     "heard": "Politely, in place of an answer"
+    }
+   ]
   }
  },
  "hail": {

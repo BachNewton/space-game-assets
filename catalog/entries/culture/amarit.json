@@ -22,6 +22,39 @@
    "way": "Whoever can mend something mends it, for whoever brings it. Nobody keeps count, and everybody knows who never gives.",
    "standing": "What you have mended, and whom you have carried out. To need help lowers nobody.",
    "lacks": "Ships. There are never enough places aboard."
+  },
+  "language": {
+   "sound": "Warm and broken: m, r, and a short stop inside the word, where the old name ends and the new part begins.",
+   "own_name": {
+    "name": "Amari-t",
+    "say": "a-MAR-it",
+    "means": "The Amari, again",
+    "common_name": "Their own word, and only forty years old in this form. Older charts have Amari, without the last sound. Saying the old form is no insult, but it means those who never lost anything."
+   },
+   "called_by_others": [
+    {
+     "by": "stelk",
+     "name": "Tenants of Reserve Four",
+     "say": "as it is written",
+     "means": "Those who live on supply world four",
+     "tone": "official",
+     "why": "The file from the occupation was never closed. Correcting it would mean saying what it had been."
+    }
+   ],
+   "words": [
+    {
+     "word": "marrit",
+     "say": "mar-REET",
+     "means": "A mend that is meant to be seen",
+     "heard": "About a bowl, a wall, a scar. It is praise"
+    },
+    {
+     "word": "tessim",
+     "say": "TESS-im",
+     "means": "Somebody who was left behind because the ship was full. The place at the table stays laid",
+     "heard": "Before a flight, when somebody asks how many they can carry"
+    }
+   ]
   }
  },
  "hail": {

@@ -22,6 +22,47 @@
    "way": "The College feeds its people and owns everything they write. Work is copying, comparing and looking after what is old. A page nobody else has opens every door.",
    "standing": "What you have found, and whether it held when others checked it.",
    "lacks": "Room, quiet, and people who will guard the doors."
+  },
+  "language": {
+   "sound": "Slow and level, with long vowels, and l, r, n and v. A sentence may run on for a whole breath.",
+   "own_name": {
+    "name": "Lourune",
+    "say": "LOO-roo-nay",
+    "means": "Those who are still reading",
+    "common_name": "Human ears made Lorune of it, at the first meeting. The College wrote the mistake into its margins and has let it stand."
+   },
+   "called_by_others": [
+    {
+     "by": "kesh",
+     "name": "Rekh",
+     "say": "REKH",
+     "means": "The record that contradicts",
+     "tone": "official",
+     "why": "The College holds pages that do not agree with the Mandate's plan. An order from the founders says what such pages are to be called."
+    },
+    {
+     "by": "tender",
+     "name": "The Long Memory",
+     "say": "as it is written",
+     "means": "Those who wrote our names down",
+     "tone": "fond",
+     "why": "The College was the first place to list the nine Tenders by name, and not by number."
+    }
+   ],
+   "words": [
+    {
+     "word": "orrene",
+     "say": "or-RAY-nay",
+     "means": "A page that was scraped clean and written over, with the old text still showing. Also a person who has changed, and doesn't deny who they were",
+     "heard": "Said with respect, about people more than about pages"
+    },
+    {
+     "word": "velloun",
+     "say": "vel-LOON",
+     "means": "To know a thing that somebody else would need to hear, and not to have said so yet. It counts from the day one learned it",
+     "heard": "An archivist who asks a colleague how long their velloun is asks for a confession"
+    }
+   ]
   }
  },
  "hail": {
