@@ -2,7 +2,9 @@
 
     python run_blender.py my_script.py [arguments for the script]
     python run_blender.py --python my_script.py [arguments]     the same turn-taking for a Python script that uses the graphics card
+    python run_blender.py --shape my_script.py [arguments]      for a run that renders and bakes nothing: building, converting, measuring
 
+Runs that only build shapes have a line of their own, with up to SHAPES at once, so they never wait for the graphics card.
 SLOTS copies always may run at once. Up to EXTRA more start only while the processor and memory have room, because
 rendering waits on the graphics chip and leaves the processor partly idle. Next to other runs, one starts only while the graphics
 card has GPU_MB free: once its memory overflows, every run crawls. Each is held to THREADS threads and
@@ -18,6 +20,7 @@ import time
 import msvcrt
 
 SLOTS, EXTRA, THREADS = 4, 5, 5
+SHAPES = 4                     # runs at once that don't use the graphics card; all but the first need the processor below BUSY
 GENTLE = 2
 BUSY, FREE_GB = 92, 6          # an extra copy needs the processor below this percentage and this much free memory
 GPU_MB, SETTLE = 3600, 8       # what a large run takes on the graphics card, and the seconds a new run gets to claim it
@@ -82,14 +85,15 @@ def settled():
 
 def take_slot():
     """Oldest request goes first: each waiter holds a locked ticket, and dead waiters' tickets are skipped."""
-    ticket = os.path.join(HERE, f"wait_{time.time_ns()}_{os.getpid()}")
+    line, slots = ("shape_", "build_") if shape else ("wait_", "slot_")
+    ticket = os.path.join(HERE, f"{line}{time.time_ns()}_{os.getpid()}")
     held = open(ticket, "w")
     msvcrt.locking(held.fileno(), msvcrt.LK_NBLCK, 1)
     start = said = time.time()
     try:
         while True:
             ahead = 0
-            for name in sorted(n for n in os.listdir(HERE) if n.startswith("wait_")):
+            for name in sorted(n for n in os.listdir(HERE) if n.startswith(line)):
                 if name == os.path.basename(ticket):
                     break
                 try:
@@ -97,17 +101,17 @@ def take_slot():
                 except OSError:
                     ahead += 1
             paused = os.path.exists(os.path.join(HERE, "pause"))
-            most, extra = (GENTLE, 0) if gentle() else (SLOTS, EXTRA)
-            if ahead == 0 and not paused and (alone() or settled() and gpu_has_room()):
+            most, extra = (GENTLE, 0) if gentle() else (1, SHAPES - 1) if shape else (SLOTS, EXTRA)
+            if ahead == 0 and not paused and (shape or alone() or settled() and gpu_has_room()):
                 for i in range(most + extra):
                     if i == most and not has_room():     # only the first in line may take an extra slot
                         break
-                    f = open(os.path.join(HERE, f"slot_{i}"), "a+")
+                    f = open(os.path.join(HERE, f"{slots}{i}"), "a+")
                     try:
                         f.seek(0)
                         msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
-                        with open(os.path.join(HERE, "last_start"), "w"):
-                            pass
+                        if not shape:
+                            open(os.path.join(HERE, "last_start"), "w").close()
                         return f, time.time() - start
                     except OSError:
                         f.close()
@@ -123,6 +127,9 @@ def take_slot():
             pass
 
 
+shape = "--shape" in sys.argv[1:2]
+if shape:
+    del sys.argv[1]
 slot, waited = take_slot()
 begun = time.time()
 plain = sys.argv[1] == "--python"
