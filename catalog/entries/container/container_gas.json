@@ -1,0 +1,23 @@
+{
+ "id": "container_gas",
+ "kind": "container",
+ "culture": "none",
+ "name": "Gas bottles",
+ "state": "ready",
+ "short": "Six bottles on one valve, racked in a frame that stacks like any crate.",
+ "long": "One rack keeps eight people breathing for a week. Nobody sells the last one aboard, whatever is offered.",
+ "model": "trade/containers/tank_gas.glb",
+ "values": {
+  "size": "l",
+  "holds": "gas",
+  "liters": 300,
+  "mass_kg": 390,
+  "load_kg": 75,
+  "price": 720,
+  "suits": [
+   "none",
+   "toxic"
+  ],
+  "carried_by": "trolley"
+ }
+}

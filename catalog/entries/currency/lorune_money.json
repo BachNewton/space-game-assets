@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "lorune",
  "name": "Copied page",
- "state": "planned",
+ "state": "ready",
  "short": "A day's copying, or a page that nobody here has read.",
  "long": "A single sheet once bought a ship. It was the page of a treaty that everybody thought had been burned.",
  "look": "A stiff narrow sheet with a lilac edge, one line of fine script and a stamp.",
+ "model": "trade/money/lorune_money.glb",
  "values": {
   "form": "contract",
   "marks_each": 2,

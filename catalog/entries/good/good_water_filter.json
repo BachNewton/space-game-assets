@@ -3,10 +3,11 @@
  "kind": "good",
  "culture": "human",
  "name": "Water plant",
- "state": "planned",
+ "state": "ready",
  "short": "Clean water for two hundred people a day.",
  "long": "Humans sell it at cost and give away the drawings. Three firms on other worlds have sued them for that.",
  "look": "A pearl-grey cylinder with two hoses, a hand crank and a clear window.",
+ "model": "trade/goods/water_filter.glb",
  "values": {
   "group": "tools",
   "price": 240,

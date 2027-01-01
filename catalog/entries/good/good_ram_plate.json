@@ -3,10 +3,11 @@
  "kind": "good",
  "culture": "brannoc",
  "name": "Ram plate",
- "state": "planned",
+ "state": "ready",
  "short": "Forged armor from the clans' own yards.",
  "long": "Each is struck by hand, and rings. A smith listens to that ring and then signs or melts it down.",
  "look": "A thick black wedge-edged plate with hammer marks and a brass name.",
+ "model": "trade/goods/ram_plate.glb",
  "values": {
   "group": "arms",
   "price": 5200,

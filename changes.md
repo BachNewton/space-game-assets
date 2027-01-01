@@ -25,6 +25,13 @@ For engineers who already load these assets. The notes of release v3 come from t
   and Brinewell have weather now.
 - **New culture** `idrin`, the administrators of the Mandate: planned, no model yet.
 - **Effects** (`effects/README.md`) and **screens, icons and fonts** (`ui/style.md`) are new. None has been tried in a game engine.
+- **Trade** (`trade/README.md`) is new: 39 goods, 14 kinds of money, 33 crate loads, a shop counter, a price board, and 58 containers. Each of 13 peoples builds its crates in four sizes that all stack on each other.
+  Every container has the clip `Open`, its place for cargo is the marker `Load_01`, and the next crate stands at `Stack_01`.
+- **Mining** (`mining/README.md`) is new: 75 deposits, each material whole, half mined and used up, in the ground and in asteroids (sulfur only in the ground), 13 packed materials, loose pieces of each, and five tools.
+  The drill aims at the markers `Ore_nn`.
+- **Catalog, trade and mining**: every good, currency and material has its model now. New kinds: `container` (size, room, load in kilograms, and in `suits` the dangers it is made for) and `market` (the counter and the price board).
+  A good's `files.load` is a tray full of it, and `values.load` says the crate size and the number of pieces. A material's `files` hold `deposit_ground`, `deposit_asteroid` (each whole, half, empty, in that order)
+  and `pieces`. No id was renamed or retired.
 - **Gone**: `unanimous_LOD1.glb` and `unanimous_LOD2.glb`.
 - **Renamed worlds**: now Touchstone, Anneal, Vigil, Quota, Contingency, Abstention, Acquiescence and Firstfire.
 

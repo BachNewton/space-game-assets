@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "none",
  "name": "Mark",
- "state": "planned",
+ "state": "ready",
  "short": "The money of the exchanges. One mark is a day of plain food.",
  "long": "It began as a receipt for one day's meals at a neutral dock, in a war in which nobody trusted anyone's coin. It is still worth precisely that, and the Houses see to it.",
  "look": "A thin eight-sided brass token with a bowl on one side and a number on the other.",
+ "model": "trade/money/exchange_money.glb",
  "values": {
   "form": "account",
   "marks_each": 1,

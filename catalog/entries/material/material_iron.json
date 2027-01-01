@@ -3,10 +3,16 @@
  "kind": "material",
  "culture": "none",
  "name": "Nickel-iron",
- "state": "planned",
+ "state": "ready",
  "short": "The metal that every hull starts as.",
  "long": "Yards pay little for it and take as much as they can get. Most crews begin with it.",
  "look": "Dull grey blocks with cut faces that show long straight crystals, stacked on a pallet.",
+ "model": "mining/materials/iron.glb",
+ "files": {
+  "deposit_ground": ["mining/deposits/iron_ground_whole.glb", "mining/deposits/iron_ground_half.glb", "mining/deposits/iron_ground_empty.glb"],
+  "deposit_asteroid": ["mining/deposits/iron_asteroid_whole.glb", "mining/deposits/iron_asteroid_half.glb", "mining/deposits/iron_asteroid_empty.glb"],
+  "pieces": "mining/materials/iron_pieces.glb"
+ },
  "values": {
   "price": 0.12,
   "unit": "kilogram",
@@ -16,12 +22,7 @@
   "wanted_by": ["stelk", "ombrey", "kesh", "hallin"],
   "banned_by": [],
   "danger": "none",
-  "found": {
-   "worlds": {"rock": 0.5, "lava": 0.5, "desert": 0.3},
-   "asteroids": {"stony": 0.3, "metal": 0.9},
-   "where": "Dense rock worlds, and above all metal asteroids.",
-   "denser_than": 4000
-  },
+  "found": {"worlds": { "rock": 0.5, "lava": 0.5, "desert": 0.3 }, "asteroids": { "stony": 0.3, "metal": 0.9 }, "where": "Dense rock worlds, and above all metal asteroids.", "denser_than": 4000},
   "mining": {"hardness": 0.6, "kg_per_m3": 900, "how": "Cut it in blocks with a heavy beam."}
  }
 }

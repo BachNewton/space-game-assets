@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "human",
  "name": "Ship's account",
- "state": "planned",
+ "state": "ready",
  "short": "Humans have no money at home and an account for everywhere else.",
  "long": "Young officers often have to be told that other people do have to pay for a doctor. Most of them remember the day.",
  "look": "A plain blue card without a name or a number on the front, a small bronze line along the edge.",
+ "model": "trade/money/human_money.glb",
  "values": {
   "form": "account",
   "marks_each": 1,

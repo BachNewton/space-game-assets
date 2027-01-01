@@ -113,6 +113,32 @@
       "documents",
       "living"
      ]
+    },
+    "load": {
+     "type": "object",
+     "properties": {
+      "crate": {
+       "enum": [
+        "s",
+        "m",
+        "l",
+        "xl"
+       ],
+       "description": "Size of the crate that files.load fills"
+      },
+      "pieces": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 500,
+       "description": "How many it holds: the nodes Item_nn in it"
+      }
+     },
+     "required": [
+      "crate",
+      "pieces"
+     ],
+     "additionalProperties": false,
+     "description": "How it travels in a crate. Goods without it travel on their own"
     }
    },
    "required": [

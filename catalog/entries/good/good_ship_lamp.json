@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "hallin",
  "name": "Ship's lamp",
- "state": "planned",
+ "state": "ready",
  "short": "A lamp that burns for a year without power.",
  "long": "By Hallin custom you don't buy your first one. Somebody gives it to you, and you buy the next one for somebody else.",
  "look": "A caged lantern with a coral flame behind thick six-sided glass.",
+ "model": "trade/goods/ship_lamp.glb",
+ "files": {
+  "load": "trade/loads/load_ship_lamp.glb"
+ },
  "values": {
   "group": "tools",
   "price": 28,
@@ -16,6 +20,7 @@
   "made_by": ["hallin", "amarit"],
   "wanted_by": ["marowen", "brannoc", "lorune"],
   "banned_by": [],
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "m", "pieces": 12}
  }
 }

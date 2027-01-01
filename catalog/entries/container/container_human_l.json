@@ -1,0 +1,26 @@
+{
+ "id": "container_human_l",
+ "kind": "container",
+ "culture": "human",
+ "name": "Service crate, large",
+ "state": "ready",
+ "short": "A plain gray box with copper latches, built to one drawing everywhere.",
+ "long": "The first ones were made for relief flights. Whoever had to open one in the dark, in gloves, got a say in the latches, and it shows.",
+ "model": "trade/containers/human_crate_l.glb",
+ "values": {
+  "size": "l",
+  "holds": "pieces",
+  "room_m": {
+   "width": 1.14,
+   "height": 0.8,
+   "length": 0.74
+  },
+  "mass_kg": 42,
+  "load_kg": 600,
+  "price": 85,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "trolley"
+ }
+}

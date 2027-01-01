@@ -3,10 +3,16 @@
  "kind": "material",
  "culture": "none",
  "name": "Rare earths",
- "state": "planned",
+ "state": "ready",
  "short": "Every screen, magnet and scanner has some.",
  "long": "It isn't really rare. Places where somebody will let you dig for it are.",
  "look": "Pale pink and green powders in sealed jars, packed in a tray.",
+ "model": "mining/materials/rare_earths.glb",
+ "files": {
+  "deposit_ground": ["mining/deposits/rare_earths_ground_whole.glb", "mining/deposits/rare_earths_ground_half.glb", "mining/deposits/rare_earths_ground_empty.glb"],
+  "deposit_asteroid": ["mining/deposits/rare_earths_asteroid_whole.glb", "mining/deposits/rare_earths_asteroid_half.glb", "mining/deposits/rare_earths_asteroid_empty.glb"],
+  "pieces": "mining/materials/rare_earths_pieces.glb"
+ },
  "values": {
   "price": 14,
   "unit": "kilogram",
@@ -16,12 +22,7 @@
   "wanted_by": ["human", "selvane", "marowen"],
   "banned_by": [],
   "danger": "toxic",
-  "found": {
-   "worlds": {"desert": 0.15, "rock": 0.15},
-   "asteroids": {"carbon": 0.15, "stony": 0.08},
-   "where": "Dry sea beds, and cracks in old asteroids.",
-   "denser_than": 4400
-  },
+  "found": {"worlds": { "desert": 0.15, "rock": 0.15 }, "asteroids": { "carbon": 0.15, "stony": 0.08 }, "where": "Dry sea beds, and cracks in old asteroids.", "denser_than": 4400},
   "mining": {"hardness": 0.55, "kg_per_m3": 1.5, "how": "Leach it out with acid. What is left poisons the ground."}
  }
 }

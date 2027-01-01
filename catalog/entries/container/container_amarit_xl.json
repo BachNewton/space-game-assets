@@ -1,0 +1,26 @@
+{
+ "id": "container_amarit_xl",
+ "kind": "container",
+ "culture": "amarit",
+ "name": "Lashed crate, walk-in",
+ "state": "ready",
+ "short": "Red walls with visible mends, held shut by rope and a knot.",
+ "long": "The knot says whose promise this is. Anyone may cut it, so nobody does without thinking first.",
+ "model": "trade/containers/amarit_crate_xl.glb",
+ "values": {
+  "size": "xl",
+  "holds": "pieces",
+  "room_m": {
+   "width": 2.28,
+   "height": 1.58,
+   "length": 1.48
+  },
+  "mass_kg": 480,
+  "load_kg": 6000,
+  "price": 900,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "lift"
+ }
+}

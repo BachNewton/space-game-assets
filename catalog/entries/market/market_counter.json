@@ -1,0 +1,19 @@
+{
+ "id": "market_counter",
+ "kind": "market",
+ "culture": "none",
+ "name": "Trader's counter",
+ "state": "ready",
+ "short": "A counter with a scale, two screens and room to lay things out.",
+ "long": "Both sides can see the scale, and each has a screen that shows the same sum. That rule is older than any treaty still in force.",
+ "model": "trade/market/counter.glb",
+ "values": {
+  "use": "Where a deal is made. Lay goods on the Goods_nn markers; the clip Weigh moves the scale.",
+  "price": 1900,
+  "mass_kg": 240,
+  "screens": {
+   "Screen_01": "The customer's side: what is asked and offered.",
+   "Screen_02": "The trader's side: stock and prices."
+  }
+ }
+}

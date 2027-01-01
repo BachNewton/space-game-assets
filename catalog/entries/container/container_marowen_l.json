@@ -1,0 +1,26 @@
+{
+ "id": "container_marowen_l",
+ "kind": "container",
+ "culture": "marowen",
+ "name": "Pegged crate, large",
+ "state": "ready",
+ "short": "Lapped planks held by wooden pegs, with a brown brand on the side.",
+ "long": "It comes apart without a tool. In a harbor that is short of something, an empty crate becomes a bench, a bunk or a repair before the next ship calls.",
+ "model": "trade/containers/marowen_crate_l.glb",
+ "values": {
+  "size": "l",
+  "holds": "pieces",
+  "room_m": {
+   "width": 1.14,
+   "height": 0.8,
+   "length": 0.74
+  },
+  "mass_kg": 44,
+  "load_kg": 600,
+  "price": 94,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "trolley"
+ }
+}

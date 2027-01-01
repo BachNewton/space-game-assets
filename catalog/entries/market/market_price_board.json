@@ -1,0 +1,18 @@
+{
+ "id": "market_price_board",
+ "kind": "market",
+ "culture": "none",
+ "name": "Price board",
+ "state": "ready",
+ "short": "What everything costs here today, where all can read it.",
+ "long": "Ports that hid their prices found that ships stopped coming. It is hung where the line to the counter begins.",
+ "model": "trade/market/price_board.glb",
+ "values": {
+  "use": "Shows a place's prices. A game draws them on its blank screen.",
+  "price": 650,
+  "mass_kg": 48,
+  "screens": {
+   "Screen_01": "Goods, prices, and whether each has risen or fallen."
+  }
+ }
+}

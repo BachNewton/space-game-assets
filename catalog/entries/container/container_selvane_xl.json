@@ -1,0 +1,26 @@
+{
+ "id": "container_selvane_xl",
+ "kind": "container",
+ "culture": "selvane",
+ "name": "Faceted crate, walk-in",
+ "state": "ready",
+ "short": "Dark slanted walls and no lock that anyone can find.",
+ "long": "A customs officer once asked where the lock was. He was told that the question had been noted, and by whom.",
+ "model": "trade/containers/selvane_crate_xl.glb",
+ "values": {
+  "size": "xl",
+  "holds": "pieces",
+  "room_m": {
+   "width": 2.28,
+   "height": 1.58,
+   "length": 1.48
+  },
+  "mass_kg": 410,
+  "load_kg": 6000,
+  "price": 2200,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "lift"
+ }
+}

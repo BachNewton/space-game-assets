@@ -1,0 +1,23 @@
+{
+ "id": "container_dangerous",
+ "kind": "container",
+ "culture": "none",
+ "name": "Caged drum",
+ "state": "ready",
+ "short": "A bolted drum in a steel cage, for what must never get out.",
+ "long": "Every port asks what is in it, and every port is right to. The bolts take four minutes, which is long enough to think.",
+ "model": "trade/containers/crate_dangerous.glb",
+ "values": {
+  "size": "m",
+  "holds": "pieces",
+  "mass_kg": 88,
+  "load_kg": 90,
+  "price": 640,
+  "suits": [
+   "toxic",
+   "radioactive",
+   "explosive"
+  ],
+  "carried_by": "trolley"
+ }
+}

@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "joined",
  "name": "Nothing owed",
- "state": "planned",
+ "state": "ready",
  "short": "The Joined don't trade. They give.",
  "long": "Gifts from them are good and work well. Nobody has ever found anything hidden in one. That isn't what is wrong with them.",
  "look": "An open white hand, or nothing at all.",
+ "model": "trade/money/joined_money.glb",
  "values": {
   "form": "none",
   "marks_each": null,

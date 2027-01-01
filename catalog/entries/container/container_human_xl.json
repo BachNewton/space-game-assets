@@ -1,0 +1,26 @@
+{
+ "id": "container_human_xl",
+ "kind": "container",
+ "culture": "human",
+ "name": "Service crate, walk-in",
+ "state": "ready",
+ "short": "A plain gray box with copper latches, built to one drawing everywhere.",
+ "long": "The first ones were made for relief flights. Whoever had to open one in the dark, in gloves, got a say in the latches, and it shows.",
+ "model": "trade/containers/human_crate_xl.glb",
+ "values": {
+  "size": "xl",
+  "holds": "pieces",
+  "room_m": {
+   "width": 2.28,
+   "height": 1.58,
+   "length": 1.48
+  },
+  "mass_kg": 480,
+  "load_kg": 6000,
+  "price": 900,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "lift"
+ }
+}

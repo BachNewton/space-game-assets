@@ -1,0 +1,26 @@
+{
+ "id": "container_lorune_m",
+ "kind": "container",
+ "culture": "lorune",
+ "name": "Flowing crate, medium",
+ "state": "ready",
+ "short": "Green walls shaped like slow water, with a lilac stamp on the lid.",
+ "long": "It was drawn by a scholar who had never packed one, then corrected by a porter. Both names are on the plans.",
+ "model": "trade/containers/lorune_crate_m.glb",
+ "values": {
+  "size": "m",
+  "holds": "pieces",
+  "room_m": {
+   "width": 0.76,
+   "height": 0.49,
+   "length": 0.56
+  },
+  "mass_kg": 15,
+  "load_kg": 120,
+  "price": 45,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "two_people"
+ }
+}

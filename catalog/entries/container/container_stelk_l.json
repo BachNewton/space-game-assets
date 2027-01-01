@@ -1,0 +1,26 @@
+{
+ "id": "container_stelk_l",
+ "kind": "container",
+ "culture": "stelk",
+ "name": "Permit crate, large",
+ "state": "ready",
+ "short": "Ribbed gray walls, closed by a bar with two lead seals.",
+ "long": "Each seal is pressed by a different office. They must agree before it may be opened, and the cargo inside has had time to prove it was needed.",
+ "model": "trade/containers/stelk_crate_l.glb",
+ "values": {
+  "size": "l",
+  "holds": "pieces",
+  "room_m": {
+   "width": 1.14,
+   "height": 0.8,
+   "length": 0.74
+  },
+  "mass_kg": 52,
+  "load_kg": 600,
+  "price": 85,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "trolley"
+ }
+}

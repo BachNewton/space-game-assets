@@ -1,0 +1,26 @@
+{
+ "id": "container_brannoc_xl",
+ "kind": "container",
+ "culture": "brannoc",
+ "name": "Ironbound crate, walk-in",
+ "state": "ready",
+ "short": "Riveted iron with straps and an open padlock that says who answers for it.",
+ "long": "The smith's mark stands where every handler must see it. If the crate fails, its maker owes the cargo.",
+ "model": "trade/containers/brannoc_crate_xl.glb",
+ "values": {
+  "size": "xl",
+  "holds": "pieces",
+  "room_m": {
+   "width": 2.28,
+   "height": 1.58,
+   "length": 1.48
+  },
+  "mass_kg": 820,
+  "load_kg": 6000,
+  "price": 1100,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "lift"
+ }
+}

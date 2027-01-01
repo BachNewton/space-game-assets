@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "stelk",
  "name": "Blank permits",
- "state": "planned",
+ "state": "ready",
  "short": "Fifty permits, stamped and not filled in.",
  "long": "One clerk loses a booklet each year. The office knows. It has written him up for it, and has never replaced him.",
  "look": "A grey booklet with numbered pages and a yellow-green stamp on each.",
+ "model": "trade/goods/permit_stamp.glb",
+ "files": {
+  "load": "trade/loads/load_permit_stamp.glb"
+ },
  "values": {
   "group": "documents",
   "price": 500,
@@ -17,6 +21,7 @@
   "wanted_by": ["pellin", "ombrey", "amarit"],
   "banned_by": [],
   "danger": "none",
-  "legal_care": "Only offices of the Directorate may hold them. Anyone else who is found with one is arrested."
+  "legal_care": "Only offices of the Directorate may hold them. Anyone else who is found with one is arrested.",
+  "load": {"crate": "s", "pieces": 3}
  }
 }

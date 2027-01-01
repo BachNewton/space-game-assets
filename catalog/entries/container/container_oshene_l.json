@@ -1,0 +1,26 @@
+{
+ "id": "container_oshene_l",
+ "kind": "container",
+ "culture": "oshene",
+ "name": "Inlaid crate, large",
+ "state": "ready",
+ "short": "Black walls with thin lines of pale gold let into them.",
+ "long": "The lines on the lid show the tide at the hour when it was closed. A buyer who can read them knows how long the cargo has waited.",
+ "model": "trade/containers/oshene_crate_l.glb",
+ "values": {
+  "size": "l",
+  "holds": "pieces",
+  "room_m": {
+   "width": 1.14,
+   "height": 0.8,
+   "length": 0.74
+  },
+  "mass_kg": 46,
+  "load_kg": 600,
+  "price": 190,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "trolley"
+ }
+}

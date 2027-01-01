@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "pellin",
  "name": "Carved toy",
- "state": "planned",
+ "state": "ready",
  "short": "A small carved ship with one wheel too many.",
  "long": "Crews make them on long flights for children who they see twice a year. The ones that are for sale weren't good enough.",
  "look": "A palm-sized wooden ship, painted turquoise and coral, worn at the edges.",
+ "model": "trade/goods/toy.glb",
+ "files": {
+  "load": "trade/loads/load_toy.glb"
+ },
  "values": {
   "group": "culture",
   "price": 4,
@@ -16,6 +20,7 @@
   "made_by": ["pellin", "amarit"],
   "wanted_by": ["marowen", "human", "stelk"],
   "banned_by": [],
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "m", "pieces": 27}
  }
 }

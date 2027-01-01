@@ -3,10 +3,16 @@
  "kind": "material",
  "culture": "none",
  "name": "Copper",
- "state": "planned",
+ "state": "ready",
  "short": "Carries power through every ship there is.",
  "long": "Wreck crews pull it out of walls and miners out of rock, and the buyers don't ask which.",
  "look": "Rough red slabs with a green edge, tied with wire.",
+ "model": "mining/materials/copper.glb",
+ "files": {
+  "deposit_ground": ["mining/deposits/copper_ground_whole.glb", "mining/deposits/copper_ground_half.glb", "mining/deposits/copper_ground_empty.glb"],
+  "deposit_asteroid": ["mining/deposits/copper_asteroid_whole.glb", "mining/deposits/copper_asteroid_half.glb", "mining/deposits/copper_asteroid_empty.glb"],
+  "pieces": "mining/materials/copper_pieces.glb"
+ },
  "values": {
   "price": 0.9,
   "unit": "kilogram",
@@ -16,12 +22,7 @@
   "wanted_by": ["human", "hallin", "amarit", "stelk"],
   "banned_by": [],
   "danger": "none",
-  "found": {
-   "worlds": {"rock": 0.3, "lava": 0.4, "desert": 0.35},
-   "asteroids": {"metal": 0.15},
-   "where": "Hot, dense worlds, where water or lava once sorted the metals.",
-   "denser_than": 4400
-  },
+  "found": {"worlds": { "rock": 0.3, "lava": 0.4, "desert": 0.35 }, "asteroids": { "metal": 0.15 }, "where": "Hot, dense worlds, where water or lava once sorted the metals.", "denser_than": 4400},
   "mining": {"hardness": 0.35, "kg_per_m3": 25, "how": "Follow the green stains and dig."}
  }
 }

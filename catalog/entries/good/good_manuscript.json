@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "lorune",
  "name": "Old manuscript",
- "state": "planned",
+ "state": "ready",
  "short": "A page on which someone once agreed to stop.",
  "long": "Copies cost little. This is an original, with the margins, and the margins are what the buyers pay for.",
  "look": "A thick book in moss-green boards, its pages edged in small handwriting, in a dry case.",
+ "model": "trade/goods/manuscript.glb",
+ "files": {
+  "load": "trade/loads/load_manuscript.glb"
+ },
  "values": {
   "group": "culture",
   "price": 900,
@@ -17,6 +21,7 @@
   "wanted_by": ["human", "ombrey", "selvane", "oshene"],
   "banned_by": ["stelk"],
   "why_banned": "Accounts of events that differ from the record are to be surrendered.",
-  "danger": "fragile"
+  "danger": "fragile",
+  "load": {"crate": "m", "pieces": 2}
  }
 }

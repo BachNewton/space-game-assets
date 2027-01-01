@@ -1,0 +1,26 @@
+{
+ "id": "container_ombrey_xl",
+ "kind": "container",
+ "culture": "ombrey",
+ "name": "Framed crate, walk-in",
+ "state": "ready",
+ "short": "Deep red panels in a gilded frame, with a seal stamped across the lid.",
+ "long": "A broken seal costs more than most cargo. Houses have paid it gladly to learn what a rival was shipping.",
+ "model": "trade/containers/ombrey_crate_xl.glb",
+ "values": {
+  "size": "xl",
+  "holds": "pieces",
+  "room_m": {
+   "width": 2.28,
+   "height": 1.58,
+   "length": 1.48
+  },
+  "mass_kg": 550,
+  "load_kg": 6000,
+  "price": 2300,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "lift"
+ }
+}

@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "pellin",
  "name": "Bottled fuel",
- "state": "planned",
+ "state": "ready",
  "short": "Enough fuel to get home from nearly anywhere.",
  "long": "Most stranded ships are one bottle short. Pellin crews charge double out there and don't charge at all if there are children aboard.",
  "look": "A dented turquoise pressure bottle with a handle and a rope net.",
+ "model": "trade/goods/bottled_fuel.glb",
+ "files": {
+  "load": "trade/loads/load_bottled_fuel.glb"
+ },
  "values": {
   "group": "fuel",
   "price": 55,
@@ -17,6 +21,7 @@
   "wanted_by": ["hallin", "amarit", "brannoc"],
   "banned_by": ["stelk"],
   "why_banned": "Fuel may be sold only at state pumps.",
-  "danger": "explosive"
+  "danger": "explosive",
+  "load": {"crate": "l", "pieces": 6}
  }
 }

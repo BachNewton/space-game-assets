@@ -1,0 +1,26 @@
+{
+ "id": "container_brannoc_l",
+ "kind": "container",
+ "culture": "brannoc",
+ "name": "Ironbound crate, large",
+ "state": "ready",
+ "short": "Riveted iron with straps and an open padlock that says who answers for it.",
+ "long": "The smith's mark stands where every handler must see it. If the crate fails, its maker owes the cargo.",
+ "model": "trade/containers/brannoc_crate_l.glb",
+ "values": {
+  "size": "l",
+  "holds": "pieces",
+  "room_m": {
+   "width": 1.14,
+   "height": 0.8,
+   "length": 0.74
+  },
+  "mass_kg": 71,
+  "load_kg": 600,
+  "price": 100,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "trolley"
+ }
+}

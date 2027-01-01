@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "kesh",
  "name": "Allotted share",
- "state": "planned",
+ "state": "ready",
  "short": "The Mandate has no money, and no word for price.",
  "long": "A soldier who was offered a coin by a prisoner kept it. It had a hole drilled in it, and he wore it on his cord until the end.",
  "look": "A numbered yellow-green slip, torn off at the hour that is printed on it.",
+ "model": "trade/money/kesh_money.glb",
  "values": {
   "form": "none",
   "marks_each": null,

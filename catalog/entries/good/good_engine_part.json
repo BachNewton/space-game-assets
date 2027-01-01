@@ -3,10 +3,11 @@
  "kind": "good",
  "culture": "pellin",
  "name": "Second-hand engine parts",
- "state": "planned",
+ "state": "ready",
  "short": "Parts for an engine that might be yours.",
  "long": "They were taken from ships that were wrecked, sold or not watched closely. They come with no papers, or with too many.",
  "look": "An open crate with coils, valves and a pump, each tied with a colored rag.",
+ "model": "trade/goods/engine_part.glb",
  "values": {
   "group": "ship_parts",
   "price": 420,

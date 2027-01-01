@@ -1,0 +1,26 @@
+{
+ "id": "container_joined_xl",
+ "kind": "container",
+ "culture": "joined",
+ "name": "Seamless crate, walk-in",
+ "state": "ready",
+ "short": "White, smooth and rounded, with a lid that hardly shows where it begins.",
+ "long": "No label says what is in it. Among those who made it nobody has to ask, and it seems not to have occurred to them that others might.",
+ "model": "trade/containers/joined_crate_xl.glb",
+ "values": {
+  "size": "xl",
+  "holds": "pieces",
+  "room_m": {
+   "width": 2.28,
+   "height": 1.58,
+   "length": 1.48
+  },
+  "mass_kg": 460,
+  "load_kg": 6000,
+  "price": 1600,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "lift"
+ }
+}

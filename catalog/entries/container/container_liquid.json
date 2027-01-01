@@ -1,0 +1,23 @@
+{
+ "id": "container_liquid",
+ "kind": "container",
+ "culture": "none",
+ "name": "Liquid tank",
+ "state": "ready",
+ "short": "Six hundred liters with a tap, in a frame that stacks like any crate.",
+ "long": "On most worlds that is water for a street for a day. Crews learn early to close the tap twice.",
+ "model": "trade/containers/tank_liquid.glb",
+ "values": {
+  "size": "l",
+  "holds": "liquid",
+  "liters": 600,
+  "mass_kg": 110,
+  "load_kg": 900,
+  "price": 480,
+  "suits": [
+   "none",
+   "toxic"
+  ],
+  "carried_by": "trolley"
+ }
+}

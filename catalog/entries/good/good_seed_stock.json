@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "amarit",
  "name": "Seed stock",
- "state": "planned",
+ "state": "ready",
  "short": "Seeds of forty food plants that grow in bad soil.",
  "long": "The exiles carried them for generations and never ate them, not even in the worst year. They are sold with the story.",
  "look": "A cloth roll with forty small pockets, each stitched with a picture of the plant.",
+ "model": "trade/goods/seed_stock.glb",
+ "files": {
+  "load": "trade/loads/load_seed_stock.glb"
+ },
  "values": {
   "group": "living",
   "price": 30,
@@ -17,6 +21,7 @@
   "wanted_by": ["human", "hallin", "marowen", "pellin"],
   "banned_by": ["kesh"],
   "why_banned": "Nothing may be planted that isn't in the order.",
-  "danger": "alive"
+  "danger": "alive",
+  "load": {"crate": "m", "pieces": 2}
  }
 }

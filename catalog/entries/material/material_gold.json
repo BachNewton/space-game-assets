@@ -3,10 +3,16 @@
  "kind": "material",
  "culture": "none",
  "name": "Gold",
- "state": "planned",
+ "state": "ready",
  "short": "Useful in a circuit and powerful on a table.",
  "long": "Engineers need a little of it. Everybody else needs a story about why it is worth so much, and the Houses are glad to tell it.",
  "look": "Round beads and small bars, in a lined steel box.",
+ "model": "mining/materials/gold.glb",
+ "files": {
+  "deposit_ground": ["mining/deposits/gold_ground_whole.glb", "mining/deposits/gold_ground_half.glb", "mining/deposits/gold_ground_empty.glb"],
+  "deposit_asteroid": ["mining/deposits/gold_asteroid_whole.glb", "mining/deposits/gold_asteroid_half.glb", "mining/deposits/gold_asteroid_empty.glb"],
+  "pieces": "mining/materials/gold_pieces.glb"
+ },
  "values": {
   "price": 48,
   "unit": "kilogram",
@@ -16,12 +22,7 @@
   "wanted_by": ["pellin", "selvane", "stelk"],
   "banned_by": [],
   "danger": "none",
-  "found": {
-   "worlds": {"lava": 0.2, "rock": 0.05},
-   "asteroids": {"metal": 0.15},
-   "where": "Close to volcanic vents, where it rises with the lava.",
-   "denser_than": 3500
-  },
+  "found": {"worlds": { "lava": 0.2, "rock": 0.05 }, "asteroids": { "metal": 0.15 }, "where": "Close to volcanic vents, where it rises with the lava.", "denser_than": 3500},
   "mining": {"hardness": 0.3, "kg_per_m3": 0.01, "how": "Collect it near vents, or wash it out of crushed rock."}
  }
 }

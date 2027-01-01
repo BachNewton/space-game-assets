@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "selvane",
  "name": "One-time cipher",
- "state": "planned",
+ "state": "ready",
  "short": "Two identical strips of random numbers.",
  "long": "They come from the shivering of a moon, and can't be guessed. Use each only once, and then eat it. It is made to be eaten.",
  "look": "Two black spools of paper strip in a hinged case with one empty slot.",
+ "model": "trade/goods/cipher_key.glb",
+ "files": {
+  "load": "trade/loads/load_cipher_key.glb"
+ },
  "values": {
   "group": "documents",
   "price": 650,
@@ -17,6 +21,7 @@
   "wanted_by": ["ombrey", "oshene", "brannoc"],
   "banned_by": ["stelk"],
   "why_banned": "No message may be sent that the state can't read.",
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "s", "pieces": 30}
  }
 }

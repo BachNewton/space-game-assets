@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "brannoc",
  "name": "Sworn weight",
- "state": "planned",
+ "state": "ready",
  "short": "A debt among clans, paid in iron or in deeds.",
  "long": "One hearth still owes another a wall that is to be held for a day. It was sworn three hundred years ago, and both of them check every year whether today is the day.",
  "look": "A short iron bar, notched at one end, with a brass pin for each part that has been paid.",
+ "model": "trade/money/brannoc_money.glb",
  "values": {
   "form": "contract",
   "marks_each": 2.5,

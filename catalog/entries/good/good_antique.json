@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "ombrey",
  "name": "Founders' antiques",
- "state": "planned",
+ "state": "ready",
  "short": "Beautiful things from houses that were emptied.",
  "long": "The papers are in order. The papers were written by those who emptied the houses. Some Kindled families have begun to go round the auctions with photographs.",
  "look": "A tall lidded jar with worn gilding and a paler patch where a name was removed.",
+ "model": "trade/goods/antique.glb",
+ "files": {
+  "load": "trade/loads/load_antique.glb"
+ },
  "values": {
   "group": "luxury",
   "price": 3200,
@@ -17,6 +21,7 @@
   "wanted_by": ["selvane", "pellin", "human"],
   "banned_by": ["amarit"],
   "why_banned": "Most of them were taken from occupied houses.",
-  "danger": "fragile"
+  "danger": "fragile",
+  "load": {"crate": "l", "pieces": 8}
  }
 }

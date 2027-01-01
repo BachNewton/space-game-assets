@@ -3,10 +3,16 @@
  "kind": "material",
  "culture": "none",
  "name": "Water ice",
- "state": "planned",
+ "state": "ready",
  "short": "Water, air and fuel, all in one block.",
  "long": "It is nearly free where it lies and priceless where it doesn't. A ship that is out of air doesn't haggle.",
  "look": "Clear blue-white blocks in an insulated frame, with frost at the edges.",
+ "model": "mining/materials/ice.glb",
+ "files": {
+  "deposit_ground": ["mining/deposits/ice_ground_whole.glb", "mining/deposits/ice_ground_half.glb", "mining/deposits/ice_ground_empty.glb"],
+  "deposit_asteroid": ["mining/deposits/ice_asteroid_whole.glb", "mining/deposits/ice_asteroid_half.glb", "mining/deposits/ice_asteroid_empty.glb"],
+  "pieces": "mining/materials/ice_pieces.glb"
+ },
  "values": {
   "price": 0.02,
   "unit": "kilogram",
@@ -16,12 +22,7 @@
   "wanted_by": ["stelk", "brannoc", "ombrey"],
   "banned_by": [],
   "danger": "none",
-  "found": {
-   "worlds": {"ice": 1, "ocean": 0.6},
-   "asteroids": {"ice": 0.9, "carbon": 0.2},
-   "where": "Any cold moon of the outer planets, and most comets.",
-   "colder_than_c": 0
-  },
+  "found": {"worlds": { "ice": 1, "ocean": 0.6 }, "asteroids": { "ice": 0.9, "carbon": 0.2 }, "where": "Any cold moon of the outer planets, and most comets.", "colder_than_c": 0},
   "mining": {"hardness": 0.2, "kg_per_m3": 920, "how": "Cut it, or melt it in place and pump it."}
  }
 }

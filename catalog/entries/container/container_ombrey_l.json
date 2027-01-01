@@ -1,0 +1,26 @@
+{
+ "id": "container_ombrey_l",
+ "kind": "container",
+ "culture": "ombrey",
+ "name": "Framed crate, large",
+ "state": "ready",
+ "short": "Deep red panels in a gilded frame, with a seal stamped across the lid.",
+ "long": "A broken seal costs more than most cargo. Houses have paid it gladly to learn what a rival was shipping.",
+ "model": "trade/containers/ombrey_crate_l.glb",
+ "values": {
+  "size": "l",
+  "holds": "pieces",
+  "room_m": {
+   "width": 1.14,
+   "height": 0.8,
+   "length": 0.74
+  },
+  "mass_kg": 48,
+  "load_kg": 600,
+  "price": 220,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "trolley"
+ }
+}

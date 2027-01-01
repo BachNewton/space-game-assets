@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "hallin",
  "name": "Field surgery kit",
- "state": "planned",
+ "state": "ready",
  "short": "Everything that is needed to keep someone alive for a day.",
  "long": "The Rimewatch packs them and prints the instructions in pictures, because the person who opens it may never have done this before.",
  "look": "A hard coral-red case with a handle and a large white cross of light, unfolding into three trays.",
+ "model": "trade/goods/medical_kit.glb",
+ "files": {
+  "load": "trade/loads/load_medical_kit.glb"
+ },
  "values": {
   "group": "medicine",
   "price": 85,
@@ -16,6 +20,7 @@
   "made_by": ["hallin", "human"],
   "wanted_by": ["brannoc", "amarit", "pellin", "marowen"],
   "banned_by": [],
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "m", "pieces": 2}
  }
 }

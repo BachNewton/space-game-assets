@@ -1,0 +1,26 @@
+{
+ "id": "container_oshene_xl",
+ "kind": "container",
+ "culture": "oshene",
+ "name": "Inlaid crate, walk-in",
+ "state": "ready",
+ "short": "Black walls with thin lines of pale gold let into them.",
+ "long": "The lines on the lid show the tide at the hour when it was closed. A buyer who can read them knows how long the cargo has waited.",
+ "model": "trade/containers/oshene_crate_xl.glb",
+ "values": {
+  "size": "xl",
+  "holds": "pieces",
+  "room_m": {
+   "width": 2.28,
+   "height": 1.58,
+   "length": 1.48
+  },
+  "mass_kg": 530,
+  "load_kg": 6000,
+  "price": 2000,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "lift"
+ }
+}

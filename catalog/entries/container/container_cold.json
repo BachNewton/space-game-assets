@@ -1,0 +1,21 @@
+{
+ "id": "container_cold",
+ "kind": "container",
+ "culture": "none",
+ "name": "Cold crate",
+ "state": "ready",
+ "short": "Keeps medicine and food at one temperature for nine days.",
+ "long": "The display shows the warmest it has been, not what it is now. A healer needs to know the worst that happened on the way.",
+ "model": "trade/containers/crate_cold.glb",
+ "values": {
+  "size": "m",
+  "holds": "pieces",
+  "mass_kg": 46,
+  "load_kg": 60,
+  "price": 420,
+  "suits": [
+   "cold_chain"
+  ],
+  "carried_by": "two_people"
+ }
+}

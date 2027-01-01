@@ -1,0 +1,21 @@
+{
+ "id": "container_live",
+ "kind": "container",
+ "culture": "none",
+ "name": "Living crate",
+ "state": "ready",
+ "short": "Air, water and a day lamp for something that has to arrive alive.",
+ "long": "The lamp keeps the hours of the place it came from. Seedlings that lose their night forget when to flower.",
+ "model": "trade/containers/crate_live.glb",
+ "values": {
+  "size": "l",
+  "holds": "pieces",
+  "mass_kg": 95,
+  "load_kg": 180,
+  "price": 1100,
+  "suits": [
+   "alive"
+  ],
+  "carried_by": "trolley"
+ }
+}

@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "brannoc",
  "name": "Oath iron",
- "state": "planned",
+ "state": "ready",
  "short": "A bar of iron on which something was sworn.",
  "long": "Nobody should own one that isn't theirs. When a hearth dies out, they are sold, and the clans try to buy them back.",
  "look": "A short dark bar with two thumbprints pressed into it.",
+ "model": "trade/goods/oath_iron.glb",
+ "files": {
+  "load": "trade/loads/load_oath_iron.glb"
+ },
  "values": {
   "group": "culture",
   "price": 75,
@@ -16,6 +20,7 @@
   "made_by": ["brannoc"],
   "wanted_by": ["lorune", "ombrey"],
   "banned_by": [],
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "s", "pieces": 32}
  }
 }

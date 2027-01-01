@@ -1,0 +1,26 @@
+{
+ "id": "container_pellin_xl",
+ "kind": "container",
+ "culture": "pellin",
+ "name": "Patched crate, walk-in",
+ "state": "ready",
+ "short": "Three crates' worth of plates made into one good box.",
+ "long": "None of its panels began as part of it. The registry numbers of older ships still show, and nobody paints over them.",
+ "model": "trade/containers/pellin_crate_xl.glb",
+ "values": {
+  "size": "xl",
+  "holds": "pieces",
+  "room_m": {
+   "width": 2.28,
+   "height": 1.58,
+   "length": 1.48
+  },
+  "mass_kg": 530,
+  "load_kg": 6000,
+  "price": 630,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "lift"
+ }
+}

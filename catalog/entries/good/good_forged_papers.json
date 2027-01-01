@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "selvane",
  "name": "Another name",
- "state": "planned",
+ "state": "ready",
  "short": "Papers for a person who doesn't exist yet.",
  "long": "For some it is a way to steal, and for others the only way out of a country. The printer doesn't ask which.",
  "look": "A slim wallet with cards, stamps and a worn photograph.",
+ "model": "trade/goods/forged_papers.glb",
+ "files": {
+  "load": "trade/loads/load_forged_papers.glb"
+ },
  "values": {
   "group": "documents",
   "price": 300,
@@ -17,6 +21,7 @@
   "wanted_by": ["amarit"],
   "banned_by": ["stelk", "ombrey"],
   "why_banned": "A false name makes every signature worthless.",
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "s", "pieces": 4}
  }
 }

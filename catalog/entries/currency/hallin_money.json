@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "hallin",
  "name": "Watch hour",
- "state": "planned",
+ "state": "ready",
  "short": "An hour of somebody's watch, owed to you.",
  "long": "Most people die with far more than they ever asked for. The hours pass to whoever has the fewest.",
  "look": "A smooth white counter of bone or ice-glass, with a coral dot.",
+ "model": "trade/money/hallin_money.glb",
  "values": {
   "form": "favor",
   "marks_each": 3,

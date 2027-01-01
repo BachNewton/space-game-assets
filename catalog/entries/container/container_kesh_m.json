@@ -1,0 +1,26 @@
+{
+ "id": "container_kesh_m",
+ "kind": "container",
+ "culture": "kesh",
+ "name": "Twelve-rib crate, medium",
+ "state": "ready",
+ "short": "Pale green walls with twelve ribs and a yellow-green catch.",
+ "long": "It can be counted by touch. A row of them tells a Kesh crew how much is left without a light or a word.",
+ "model": "trade/containers/kesh_crate_m.glb",
+ "values": {
+  "size": "m",
+  "holds": "pieces",
+  "room_m": {
+   "width": 0.76,
+   "height": 0.49,
+   "length": 0.56
+  },
+  "mass_kg": 13,
+  "load_kg": 120,
+  "price": 36,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "two_people"
+ }
+}

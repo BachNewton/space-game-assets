@@ -3,10 +3,16 @@
  "kind": "material",
  "culture": "none",
  "name": "Platinum metals",
- "state": "planned",
+ "state": "ready",
  "short": "Cleans fuel, air and blood.",
  "long": "A few grams keep a life-support plant going for a year. That is the reason for the price, and for the fights.",
  "look": "Small grey-white bars with a stamp, in a padded case.",
+ "model": "mining/materials/platinum.glb",
+ "files": {
+  "deposit_ground": ["mining/deposits/platinum_ground_whole.glb", "mining/deposits/platinum_ground_half.glb", "mining/deposits/platinum_ground_empty.glb"],
+  "deposit_asteroid": ["mining/deposits/platinum_asteroid_whole.glb", "mining/deposits/platinum_asteroid_half.glb", "mining/deposits/platinum_asteroid_empty.glb"],
+  "pieces": "mining/materials/platinum_pieces.glb"
+ },
  "values": {
   "price": 32,
   "unit": "kilogram",
@@ -16,12 +22,7 @@
   "wanted_by": ["human", "oshene", "selvane"],
   "banned_by": [],
   "danger": "none",
-  "found": {
-   "worlds": {"lava": 0.15},
-   "asteroids": {"metal": 0.35},
-   "where": "Metal asteroids, and the hottest dense worlds.",
-   "denser_than": 4700
-  },
+  "found": {"worlds": { "lava": 0.15 }, "asteroids": { "metal": 0.35 }, "where": "Metal asteroids, and the hottest dense worlds.", "denser_than": 4700},
   "mining": {"hardness": 0.75, "kg_per_m3": 0.02, "how": "Dissolve it out of metal ore. Slow and poisonous work."}
  }
 }

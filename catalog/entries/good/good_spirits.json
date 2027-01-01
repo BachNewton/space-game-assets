@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "brannoc",
  "name": "Hearth spirit",
- "state": "planned",
+ "state": "ready",
  "short": "A strong black drink for the evening after.",
  "long": "The clans drink it for the dead, standing up. Everywhere else people drink it sitting down, and soon lower than that.",
  "look": "A squat iron-banded bottle, nearly black, with a stopper on a chain.",
+ "model": "trade/goods/spirits.glb",
+ "files": {
+  "load": "trade/loads/load_spirits.glb"
+ },
  "values": {
   "group": "luxury",
   "price": 18,
@@ -17,6 +21,7 @@
   "wanted_by": ["pellin", "human", "ombrey"],
   "banned_by": ["stelk"],
   "why_banned": "Duty is higher than the price, and nobody can show that it was paid.",
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "m", "pieces": 12}
  }
 }

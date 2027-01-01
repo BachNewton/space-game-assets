@@ -1,0 +1,21 @@
+{
+ "id": "container_fragile",
+ "kind": "container",
+ "culture": "none",
+ "name": "Spring crate",
+ "state": "ready",
+ "short": "A cradle hung on springs inside a crate.",
+ "long": "Drop it and the crate takes the blow. Lenses ground for a year have crossed a war in one of these.",
+ "model": "trade/containers/crate_fragile.glb",
+ "values": {
+  "size": "m",
+  "holds": "pieces",
+  "mass_kg": 31,
+  "load_kg": 40,
+  "price": 260,
+  "suits": [
+   "fragile"
+  ],
+  "carried_by": "two_people"
+ }
+}

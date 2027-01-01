@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "amarit",
  "name": "Mended thing",
- "state": "planned",
+ "state": "ready",
  "short": "The Kindled mostly do without money.",
  "long": "In exile money was always the first thing to be taken from them. What you could do with your hands was not.",
  "look": "A small worn object with a gold seam in it: a spoon, a button, a hinge.",
+ "model": "trade/money/amarit_money.glb",
  "values": {
   "form": "favor",
   "marks_each": null,

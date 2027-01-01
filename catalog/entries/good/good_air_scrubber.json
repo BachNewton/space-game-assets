@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "human",
  "name": "Air scrubber",
- "state": "planned",
+ "state": "ready",
  "short": "Keeps six people breathing for a year.",
  "long": "It fits any hull, including those that it was never meant for. Nobody has found a better present for a poor ship.",
  "look": "A blue-grey drum with bronze clips and a slow fan behind a grille.",
+ "model": "trade/goods/air_scrubber.glb",
+ "files": {
+  "load": "trade/loads/load_air_scrubber.glb"
+ },
  "values": {
   "group": "ship_parts",
   "price": 310,
@@ -16,6 +20,7 @@
   "made_by": ["human"],
   "wanted_by": ["pellin", "marowen", "amarit", "kesh"],
   "banned_by": [],
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "l", "pieces": 2}
  }
 }

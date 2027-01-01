@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "hallin",
  "name": "Heat pack",
- "state": "planned",
+ "state": "ready",
  "short": "Ten hours of warmth. Bend it to start.",
  "long": "Nobody in Hallin space pays for these in winter. Abroad they sell them, and the money pays for the ones at home.",
  "look": "A soft palm-sized pouch with a coral zigzag that glows when it is warm.",
+ "model": "trade/goods/heat_pack.glb",
+ "files": {
+  "load": "trade/loads/load_heat_pack.glb"
+ },
  "values": {
   "group": "tools",
   "price": 2,
@@ -16,6 +20,7 @@
   "made_by": ["hallin"],
   "wanted_by": ["marowen", "amarit", "brannoc"],
   "banned_by": [],
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "s", "pieces": 8}
  }
 }

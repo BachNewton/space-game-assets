@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "joined",
  "name": "Calm band",
- "state": "planned",
+ "state": "ready",
  "short": "Takes away pain, fear and, slowly, the rest.",
  "long": "It works at once, and it really does help. After a month most people say that they no longer feel alone. After two they set out for the nearest white ship.",
  "look": "A seamless white band for the wrist that is never cold to the touch.",
+ "model": "trade/goods/still_band.glb",
+ "files": {
+  "load": "trade/loads/load_still_band.glb"
+ },
  "values": {
   "group": "medicine",
   "price": 90,
@@ -17,6 +21,7 @@
   "wanted_by": ["ombrey", "stelk"],
   "banned_by": ["human", "marowen", "oshene", "brannoc", "amarit", "lorune", "hallin", "pellin", "selvane"],
   "why_banned": "Those who wear it start to hear them.",
-  "danger": "toxic"
+  "danger": "toxic",
+  "load": {"crate": "s", "pieces": 28}
  }
 }

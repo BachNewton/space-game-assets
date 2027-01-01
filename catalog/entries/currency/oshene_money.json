@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "oshene",
  "name": "Measure",
- "state": "planned",
+ "state": "ready",
  "short": "A coin that weighs exactly what it says.",
  "long": "Other peoples use it to test their scales. The Order thinks that this is a better use for it than buying things.",
  "look": "A small plain disc of pale gold with one hairline across it.",
+ "model": "trade/money/oshene_money.glb",
  "values": {
   "form": "coin",
   "marks_each": 4,

@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "kesh",
  "name": "Allotment bar",
- "state": "planned",
+ "state": "ready",
  "short": "A day's food in one bar, the same since the founders.",
  "long": "It has everything that a body needs and tastes of nothing. Some Kesh who have tried other food couldn't say anything for a while.",
  "look": "A dull yellow-green bar scored in twelve, in paper with a printed number.",
+ "model": "trade/goods/ration.glb",
+ "files": {
+  "load": "trade/loads/load_ration.glb"
+ },
  "values": {
   "group": "food",
   "price": 0.8,
@@ -16,6 +20,7 @@
   "made_by": ["kesh"],
   "wanted_by": ["brannoc", "pellin"],
   "banned_by": [],
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "m", "pieces": 18}
  }
 }

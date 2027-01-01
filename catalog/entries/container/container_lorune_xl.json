@@ -1,0 +1,26 @@
+{
+ "id": "container_lorune_xl",
+ "kind": "container",
+ "culture": "lorune",
+ "name": "Flowing crate, walk-in",
+ "state": "ready",
+ "short": "Green walls shaped like slow water, with a lilac stamp on the lid.",
+ "long": "It was drawn by a scholar who had never packed one, then corrected by a porter. Both names are on the plans.",
+ "model": "trade/containers/lorune_crate_xl.glb",
+ "values": {
+  "size": "xl",
+  "holds": "pieces",
+  "room_m": {
+   "width": 2.28,
+   "height": 1.58,
+   "length": 1.48
+  },
+  "mass_kg": 500,
+  "load_kg": 6000,
+  "price": 1400,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "lift"
+ }
+}

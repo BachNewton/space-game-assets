@@ -1,0 +1,26 @@
+{
+ "id": "container_joined_s",
+ "kind": "container",
+ "culture": "joined",
+ "name": "Seamless crate, small",
+ "state": "ready",
+ "short": "White, smooth and rounded, with a lid that hardly shows where it begins.",
+ "long": "No label says what is in it. Among those who made it nobody has to ask, and it seems not to have occurred to them that others might.",
+ "model": "trade/containers/joined_crate_s.glb",
+ "values": {
+  "size": "s",
+  "holds": "pieces",
+  "room_m": {
+   "width": 0.57,
+   "height": 0.22,
+   "length": 0.37
+  },
+  "mass_kg": 4.8,
+  "load_kg": 30,
+  "price": 22,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "one_person"
+ }
+}

@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "none",
  "name": "Ship's log",
- "state": "planned",
+ "state": "ready",
  "short": "The log of a lost ship.",
  "long": "The College pays to read it, the Assembly pays to read it first, and the family would like to have it back. You can sell it only once.",
  "look": "A scorched palm-sized memory block in a steel frame, with a name plate.",
+ "model": "trade/goods/ship_log.glb",
+ "files": {
+  "load": "trade/loads/load_ship_log.glb"
+ },
  "values": {
   "group": "documents",
   "price": 150,
@@ -16,6 +20,7 @@
   "made_by": ["pellin"],
   "wanted_by": ["lorune", "selvane", "stelk"],
   "banned_by": [],
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "m", "pieces": 25}
  }
 }

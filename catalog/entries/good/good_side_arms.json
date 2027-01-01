@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "none",
  "name": "Crated side arms",
- "state": "planned",
+ "state": "ready",
  "short": "Weapons without a history.",
  "long": "Somebody always says that they are for defense. Sometimes it is true, and the seller is never there to see.",
  "look": "A long grey crate with its stencil painted over, foam cut for six.",
+ "model": "trade/goods/side_arms.glb",
+ "files": {
+  "load": "trade/loads/load_side_arms.glb"
+ },
  "values": {
   "group": "arms",
   "price": 180,
@@ -17,6 +21,7 @@
   "wanted_by": ["pellin", "amarit", "stelk"],
   "banned_by": ["human", "marowen", "lorune", "oshene"],
   "why_banned": "No private trade in weapons.",
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "l", "pieces": 1}
  }
 }

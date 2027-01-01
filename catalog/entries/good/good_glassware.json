@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "marowen",
  "name": "Storm glass",
- "state": "planned",
+ "state": "ready",
  "short": "Glass from lightning, no two alike.",
  "long": "It is dug out of desert ridges where lightning has struck, and polished. Surveyors have died for the large ones, so nobody collects those any more.",
  "look": "A branching tube of cloudy amber glass on a wooden foot.",
+ "model": "trade/goods/glassware.glb",
+ "files": {
+  "load": "trade/loads/load_glassware.glb"
+ },
  "values": {
   "group": "luxury",
   "price": 45,
@@ -16,6 +20,7 @@
   "made_by": ["marowen"],
   "wanted_by": ["ombrey", "lorune", "selvane"],
   "banned_by": [],
-  "danger": "fragile"
+  "danger": "fragile",
+  "load": {"crate": "m", "pieces": 6}
  }
 }

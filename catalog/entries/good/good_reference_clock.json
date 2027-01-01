@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "oshene",
  "name": "Reference clock",
- "state": "planned",
+ "state": "ready",
  "short": "Keeps time to a second in a billion years.",
  "long": "Ships jump by clocks like this. A cheap one gets you there as well, nine times out of ten.",
  "look": "An ivory upright case without a face, one thin line of light down the middle.",
+ "model": "trade/goods/reference_clock.glb",
+ "files": {
+  "load": "trade/loads/load_reference_clock.glb"
+ },
  "values": {
   "group": "ship_parts",
   "price": 2600,
@@ -16,6 +20,7 @@
   "made_by": ["oshene"],
   "wanted_by": ["marowen", "human", "brannoc", "hallin"],
   "banned_by": [],
-  "danger": "fragile"
+  "danger": "fragile",
+  "load": {"crate": "l", "pieces": 28}
  }
 }

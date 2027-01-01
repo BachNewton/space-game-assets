@@ -3,10 +3,16 @@
  "kind": "material",
  "culture": "none",
  "name": "Field crystal",
- "state": "planned",
+ "state": "ready",
  "short": "The crystal in every shield and star drive.",
  "long": "It forms only under the weight of a planet and in the heat of its core. Nobody has made one that lasts. Three wars began with somebody finding some.",
  "look": "A dark splinter no longer than a finger, with a light inside that leans toward metal, held in a clamp in a small case.",
+ "model": "mining/materials/field_crystal.glb",
+ "files": {
+  "deposit_ground": ["mining/deposits/field_crystal_ground_whole.glb", "mining/deposits/field_crystal_ground_half.glb", "mining/deposits/field_crystal_ground_empty.glb"],
+  "deposit_asteroid": ["mining/deposits/field_crystal_asteroid_whole.glb", "mining/deposits/field_crystal_asteroid_half.glb", "mining/deposits/field_crystal_asteroid_empty.glb"],
+  "pieces": "mining/materials/field_crystal_pieces.glb"
+ },
  "values": {
   "price": 420,
   "unit": "gram",
@@ -17,12 +23,7 @@
   "banned_by": ["stelk"],
   "why_banned": "Every gram has to be surrendered, because without it no ship can leave.",
   "danger": "fragile",
-  "found": {
-   "worlds": {"lava": 0.03},
-   "asteroids": {"metal": 0.05},
-   "where": "The densest lava worlds and the cores of broken planets.",
-   "denser_than": 4800
-  },
+  "found": {"worlds": { "lava": 0.03 }, "asteroids": { "metal": 0.05 }, "where": "The densest lava worlds and the cores of broken planets.", "denser_than": 4800},
   "mining": {"hardness": 0.95, "kg_per_m3": 0.0005, "how": "Find it by the way it bends a compass. Lift it out by hand."}
  }
 }

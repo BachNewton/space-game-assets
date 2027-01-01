@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "ombrey",
  "name": "House bond",
- "state": "planned",
+ "state": "ready",
  "short": "Worth whatever the House behind it is worth.",
  "long": "The bonds of eleven Houses are accepted everywhere. There used to be twelve, and whole towns had their savings in the twelfth.",
  "look": "A stiff cream note edged in burgundy, with a raised gold seal and two signatures.",
+ "model": "trade/money/ombrey_money.glb",
  "values": {
   "form": "contract",
   "marks_each": 10,

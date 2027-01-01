@@ -1,0 +1,26 @@
+{
+ "id": "container_stelk_xl",
+ "kind": "container",
+ "culture": "stelk",
+ "name": "Permit crate, walk-in",
+ "state": "ready",
+ "short": "Ribbed gray walls, closed by a bar with two lead seals.",
+ "long": "Each seal is pressed by a different office. They must agree before it may be opened, and the cargo inside has had time to prove it was needed.",
+ "model": "trade/containers/stelk_crate_xl.glb",
+ "values": {
+  "size": "xl",
+  "holds": "pieces",
+  "room_m": {
+   "width": 2.28,
+   "height": 1.58,
+   "length": 1.48
+  },
+  "mass_kg": 600,
+  "load_kg": 6000,
+  "price": 900,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "lift"
+ }
+}

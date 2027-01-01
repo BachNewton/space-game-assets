@@ -3,10 +3,11 @@
  "kind": "good",
  "culture": "none",
  "name": "Salvaged hull plate",
- "state": "planned",
+ "state": "ready",
  "short": "A plate from a ship that no longer needs it.",
  "long": "It is good metal, already tested. Clan buyers want to know the ship's name first, and will pay for that alone.",
  "look": "A curved scorched plate with a row of cut bolts and half a letter.",
+ "model": "trade/goods/hull_plate.glb",
  "values": {
   "group": "ship_parts",
   "price": 160,

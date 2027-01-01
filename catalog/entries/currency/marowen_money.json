@@ -3,10 +3,11 @@
  "kind": "currency",
  "culture": "marowen",
  "name": "Harbor tally",
- "state": "planned",
+ "state": "ready",
  "short": "Credit with every harbor, for goods and for news.",
  "long": "A ship that warns of a storm is credited for the ships that didn't sail into it. The sum is always argued about, and always generous.",
  "look": "A palm-sized amber wood board with rows of notches, and a cord through the corner.",
+ "model": "trade/money/marowen_money.glb",
  "values": {
   "form": "favor",
   "marks_each": 1.1,

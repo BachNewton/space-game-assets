@@ -1,0 +1,26 @@
+{
+ "id": "container_selvane_s",
+ "kind": "container",
+ "culture": "selvane",
+ "name": "Faceted crate, small",
+ "state": "ready",
+ "short": "Dark slanted walls and no lock that anyone can find.",
+ "long": "A customs officer once asked where the lock was. He was told that the question had been noted, and by whom.",
+ "model": "trade/containers/selvane_crate_s.glb",
+ "values": {
+  "size": "s",
+  "holds": "pieces",
+  "room_m": {
+   "width": 0.57,
+   "height": 0.22,
+   "length": 0.37
+  },
+  "mass_kg": 4.2,
+  "load_kg": 30,
+  "price": 29,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "one_person"
+ }
+}

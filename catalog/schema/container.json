@@ -1,0 +1,160 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "container",
+ "description": "Something that holds cargo. Empty: a good's files.load is what fills it",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "container"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "model": {
+   "$ref": "common.json#/$defs/model"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "size": {
+     "enum": [
+      "s",
+      "m",
+      "l",
+      "xl"
+     ],
+     "description": "Outer size on the shared grid. Equal sizes stack and lock, whoever built them"
+    },
+    "holds": {
+     "enum": [
+      "pieces",
+      "liquid",
+      "gas"
+     ]
+    },
+    "room_m": {
+     "type": "object",
+     "properties": {
+      "width": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 3,
+       "description": "Meters"
+      },
+      "height": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 3,
+       "description": "Meters"
+      },
+      "length": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 3,
+       "description": "Meters"
+      }
+     },
+     "required": [
+      "width",
+      "height",
+      "length"
+     ],
+     "additionalProperties": false,
+     "description": "The free space inside. Only for pieces"
+    },
+    "liters": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10000,
+     "description": "What it takes. For a gas: inside volume of all its bottles"
+    },
+    "mass_kg": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 2000,
+     "description": "Empty"
+    },
+    "load_kg": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 20000,
+     "description": "The most it may hold"
+    },
+    "price": {
+     "$ref": "common.json#/$defs/marks"
+    },
+    "suits": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "enum": [
+       "none",
+       "fragile",
+       "cold_chain",
+       "toxic",
+       "radioactive",
+       "explosive",
+       "alive"
+      ]
+     },
+     "description": "Values of a good's danger that it is made for"
+    },
+    "carried_by": {
+     "enum": [
+      "one_person",
+      "two_people",
+      "trolley",
+      "lift"
+     ],
+     "description": "What moves it when full"
+    }
+   },
+   "required": [
+    "size",
+    "holds",
+    "mass_kg",
+    "load_kg",
+    "price",
+    "suits",
+    "carried_by"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "model",
+  "values"
+ ],
+ "additionalProperties": false
+}

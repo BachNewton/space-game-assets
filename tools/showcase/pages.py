@@ -32,6 +32,8 @@ LOOK = {
     "unanimous": ("#eef0f4", "#15181f", "#3a4664", "#aeb9d2", "#161a24"),
     "made-people": ("#0a2b22", "#ebfff5", "#5fe39a", "#2f9a6a", "#0a2b33"),
     "civilian-ships": ("#1a2430", "#f1f5fa", "#ffc05e", "#5b7690", "#1a2430"),
+    "trade": ("#2a1b0c", "#fff3e0", "#f0b964", "#a8702c", "#1d1a24"),
+    "mining": ("#241710", "#fbeee4", "#e39a6c", "#8a5636", "#171a22"),
     "shared": ("#160c30", "#f3efff", "#ff8fc7", "#8c4fe0", "#140c33"),
     "effects": ("#170d08", "#fff3e8", "#ffb36b", "#c8641e", "#170d08"),
     "ui": ("#0a1017", "#f5f2eb", "#84c5ff", "#2d5e8c", "#0a1017"),
@@ -95,7 +97,7 @@ class Site:
             stops += (f'<section class="stop" id="{folder}" data-set="{folder}" data-species="{esc(species)}" data-at="{",".join(map(str, p["xyz"]))}" data-reach="{p["reach_ly"]}" data-light="{color}" data-sky="{look[3]},{look[4]}" style="--light:{color}"><div>'
                       f'<p class="who">{esc(species)}, {esc(culture)}</p><h2>{esc(name)}</h2><p class="tale">{esc(story)}</p><p class="ties">{ties}.</p><a class="go" href="{esc(s["there"])}/index.html">Go aboard</a></div></section>')
         ports = ""
-        for folder in ("made-people", "civilian-ships", "shared", "effects", "ui"):
+        for folder in ("made-people", "civilian-ships", "trade", "mining", "shared", "effects", "ui"):
             s = self.by[folder]
             ports += (f'<section class="port view after" id="{folder}"><img loading="lazy" src="{esc(s["there"])}/Pictures/{esc(s["hero"])}" alt=""><div><h2>{esc(s["name"])}</h2><p class="tale">{esc(s["story"])}</p>'
                       f'<a class="go" href="{esc(s["there"])}/index.html">Go and see</a></div></section>')

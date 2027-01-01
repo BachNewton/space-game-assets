@@ -1,0 +1,26 @@
+{
+ "id": "container_hallin_s",
+ "kind": "container",
+ "culture": "hallin",
+ "name": "Cold-weather crate, small",
+ "state": "ready",
+ "short": "Pale walls of hexagons and one long handle that fits a mitten.",
+ "long": "Every edge is rounded, because skin that sticks to frozen metal tears. The red handle can be found in a whiteout.",
+ "model": "trade/containers/hallin_crate_s.glb",
+ "values": {
+  "size": "s",
+  "holds": "pieces",
+  "room_m": {
+   "width": 0.57,
+   "height": 0.22,
+   "length": 0.37
+  },
+  "mass_kg": 5,
+  "load_kg": 30,
+  "price": 13,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "one_person"
+ }
+}

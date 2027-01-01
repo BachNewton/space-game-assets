@@ -37,6 +37,8 @@ A release's zips hold only models and textures. The data, shaders, screens, font
 | Stars, nebulae | `shared/sky/README.md` |
 | Black hole, pulsar and the other four anomalies: drawn by shaders, without models | `shared/sky/anomalies/README.md`, kind `anomaly` in the catalog |
 | Asteroids, debris | `shared/README.md` |
+| Goods, crates and how to fill them, shop counter | `trade/README.md` |
+| Mining: deposits, loose pieces, tools | `mining/README.md` |
 | Fire, beams, engines, transporter, weather | `effects/README.md` |
 | Menus, HUD, icons, fonts | `ui/style.md`, `ui/screens/*.json`, `ui/tokens.json` |
 

@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "oshene",
  "name": "Measured lens",
- "state": "planned",
+ "state": "ready",
  "short": "A lens that has been measured twice.",
  "long": "It comes with two certificates by two people who never met. They agree to eleven places, or else it would have been broken.",
  "look": "A heavy clear disc in a pale gold ring, in a felt-lined charcoal box.",
+ "model": "trade/goods/precision_lens.glb",
+ "files": {
+  "load": "trade/loads/load_precision_lens.glb"
+ },
  "values": {
   "group": "tools",
   "price": 380,
@@ -16,6 +20,7 @@
   "made_by": ["oshene"],
   "wanted_by": ["human", "marowen", "lorune", "ombrey"],
   "banned_by": [],
-  "danger": "fragile"
+  "danger": "fragile",
+  "load": {"crate": "m", "pieces": 8}
  }
 }

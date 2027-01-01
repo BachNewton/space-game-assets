@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "stelk",
  "name": "Stun cells",
- "state": "planned",
+ "state": "ready",
  "short": "Cells that make a weapon safer.",
  "long": "Human and Directorate patrols use the same ones. They were agreed on in one afternoon, and it is the only treaty between them that has never been broken.",
  "look": "A yellow-green block of six short cells with a folding strap.",
+ "model": "trade/goods/stun_cells.glb",
+ "files": {
+  "load": "trade/loads/load_stun_cells.glb"
+ },
  "values": {
   "group": "arms",
   "price": 14,
@@ -16,6 +20,7 @@
   "made_by": ["stelk", "human"],
   "wanted_by": ["brannoc", "ombrey", "marowen"],
   "banned_by": [],
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "m", "pieces": 21}
  }
 }

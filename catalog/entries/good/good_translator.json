@@ -3,10 +3,14 @@
  "kind": "good",
  "culture": "human",
  "name": "Translator",
- "state": "planned",
+ "state": "ready",
  "short": "Speaks eleven languages, and admits when it isn't sure.",
  "long": "It was built for first meetings. It knows forty ways to say that you mean no harm, and the best of them is to wait.",
  "look": "A palm-sized bronze-edged disc on a cord, with a ring of sapphire light.",
+ "model": "trade/goods/translator.glb",
+ "files": {
+  "load": "trade/loads/load_translator.glb"
+ },
  "values": {
   "group": "tools",
   "price": 140,
@@ -17,6 +21,7 @@
   "wanted_by": ["marowen", "hallin", "amarit", "brannoc"],
   "banned_by": ["kesh"],
   "why_banned": "A soldier has no one to talk to.",
-  "danger": "none"
+  "danger": "none",
+  "load": {"crate": "s", "pieces": 4}
  }
 }

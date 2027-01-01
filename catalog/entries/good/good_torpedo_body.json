@@ -3,10 +3,11 @@
  "kind": "good",
  "culture": "ombrey",
  "name": "Unarmed torpedo",
- "state": "planned",
+ "state": "ready",
  "short": "A torpedo, delivered without its warhead.",
  "long": "The Houses sell the two parts on different days to different names. That makes it legal, and they have a contract that says so.",
  "look": "A long burgundy tube in a cradle, with an empty nose and a gold tag.",
+ "model": "trade/goods/torpedo_body.glb",
  "values": {
   "group": "arms",
   "price": 2400,

@@ -81,7 +81,7 @@ def collect(n, folder, name, home):
     got = {}
     for f in src:
         b = os.path.basename(f)[:-4]
-        c = chapter(b) if folder not in ("civilian-ships", "shared", "effects", "ui") else name
+        c = chapter(b) if folder not in ("civilian-ships", "trade", "mining", "shared", "effects", "ui") else name
         t = title(b, home)
         if folder in ("ui", "effects"):                               # <number>_<chapter>--<title>, from ui/build/sheets.py and tools/effect_view/shoot.py
             c, t = b.split("_", 1)[1].replace("_", " ").split("--")
@@ -146,7 +146,7 @@ more = []
 for i, (folder, name, sub, color, story) in enumerate(OTHERS, len(SETS) + 1):
     there, got = collect(i, folder, name, "")
     allp = [x for c in got.values() for x in c]
-    lead = {"made-people": "Tenders, no two", "civilian-ships": "All six at true scale", "shared": "Nebula emission", "effects": "Hit on the hull", "ui": "All together"}[folder]
+    lead = {"made-people": "Tenders, no two", "civilian-ships": "All six at true scale", "trade": "Crates of six peoples", "mining": "Field crystals in the ground", "shared": "Nebula emission", "effects": "Hit on the hull", "ui": "All together"}[folder]
     hero = next((f for f, t in allp if lead.lower() in t.lower()), allp[0][0])
     save(os.path.join(OUT, there, "index.html"), page(name, f'<header class="set"><img src="Pictures/{esc(hero)}" alt=""><div><a class="back" href="../index.html">All cultures</a><h1>{esc(name)}</h1><p>{esc(story)}</p></div></header><main>{contents(got)}{gallery(got)}</main>', color))
     content.append(dict(folder=folder, there=there, name=name, species=name, story=story, hero=hero, got=got))

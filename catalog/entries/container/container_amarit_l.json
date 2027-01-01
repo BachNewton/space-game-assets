@@ -1,0 +1,26 @@
+{
+ "id": "container_amarit_l",
+ "kind": "container",
+ "culture": "amarit",
+ "name": "Lashed crate, large",
+ "state": "ready",
+ "short": "Red walls with visible mends, held shut by rope and a knot.",
+ "long": "The knot says whose promise this is. Anyone may cut it, so nobody does without thinking first.",
+ "model": "trade/containers/amarit_crate_l.glb",
+ "values": {
+  "size": "l",
+  "holds": "pieces",
+  "room_m": {
+   "width": 1.14,
+   "height": 0.8,
+   "length": 0.74
+  },
+  "mass_kg": 42,
+  "load_kg": 600,
+  "price": 85,
+  "suits": [
+   "none"
+  ],
+  "carried_by": "trolley"
+ }
+}

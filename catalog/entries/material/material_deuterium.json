@@ -3,10 +3,16 @@
  "kind": "material",
  "culture": "none",
  "name": "Deuterium",
- "state": "planned",
+ "state": "ready",
  "short": "The fuel that every reactor burns.",
  "long": "It is skimmed from giants by pilots who are paid well and for a reason. Without it nothing leaves port.",
  "look": "Frosted round pressure tanks in a cage, with a warning band.",
+ "model": "mining/materials/deuterium.glb",
+ "files": {
+  "deposit_ground": ["mining/deposits/deuterium_ground_whole.glb", "mining/deposits/deuterium_ground_half.glb", "mining/deposits/deuterium_ground_empty.glb"],
+  "deposit_asteroid": ["mining/deposits/deuterium_asteroid_whole.glb", "mining/deposits/deuterium_asteroid_half.glb", "mining/deposits/deuterium_asteroid_empty.glb"],
+  "pieces": "mining/materials/deuterium_pieces.glb"
+ },
  "values": {
   "price": 6,
   "unit": "kilogram",
@@ -16,11 +22,7 @@
   "wanted_by": ["human", "brannoc", "hallin", "kesh"],
   "banned_by": [],
   "danger": "explosive",
-  "found": {
-   "worlds": {"gas": 0.8, "icegiant": 0.5, "ice": 0.1},
-   "asteroids": {"ice": 0.1},
-   "where": "The cloud tops of gas giants. Small amounts in any ice."
-  },
+  "found": {"worlds": { "gas": 0.8, "icegiant": 0.5, "ice": 0.1 }, "asteroids": { "ice": 0.1 }, "where": "The cloud tops of gas giants. Small amounts in any ice."},
   "mining": {"hardness": 0.1, "kg_per_m3": 0.03, "how": "Skim it from the clouds of a giant, or split it out of ice."}
  }
 }
