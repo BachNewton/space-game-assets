@@ -840,3 +840,31 @@ what guests meet with, who sees it differently, and how it shows.
 - **Nobody is a warning sign.** A person with an implant isn't less of a person, or sinister, or broken. Somebody who refuses one isn't backward. The Joined are feared because they ask nobody, and not because of the metal.
 - **A limb is never a prize or an upgrade with numbers.** What it changes is how people deal with each other.
 - **It has to be visible in the models:** `seen` says how. A people that welcomes implants has crew members who wear them.
+
+## 30. What lives and grows aboard
+
+**Each people decides how much nature it takes into space, from a garden at the heart of the ship to nothing at all.** A visitor should feel the answer on stepping aboard. Nature is more than plants: flowers, moss, water, wood, stone, bone, shells, soil, scent and the light of home.
+
+| People | How much | What | Why, and what a visitor notices |
+|---|---|---|---|
+| Marowen | A lot | The ship is built round its garden: trees, food beds, running water, climbers on the ribs | Whoever moors there eats from it. A bed with a stranger's seeds from every harbor they have visited |
+| Amarit | A lot | The Growing Hall; seedlings in mended pots in every room | Mendhome was burned, and is green again by hand. Each of them has one plant to keep alive. An empty pot is never put away |
+| Human | Some | A garden in the commons, one or two plants in the rooms where people wait, cut flowers on a table that somebody sits at | Habit, and comfort. People argue about who waters them, and somebody always has one that is dying |
+| Lorune | Some | Moss, ferns and old wood, in cases and along the spine | A living archive: each is the line of a plant whose world has changed since. Touching is allowed for those who ask its name first |
+| Hallin | Some, and all of it useful | Growing shelves under lamps, herbs over the galley, lichen on stone by the hearth; furniture of worn wood | Green means that the winter will be survived. Nobody picks a flower. It would have been fruit |
+| Pellin | By chance | What the last cargo left: one huge, neglected climber that nobody admits to watering; a bough tied to a pipe | Slackwater's hills are green, and they left them. Ask whose plant it is, and you hear who is homesick |
+| Ombrey | Little, and costly | One perfect flowering tree in the trading hall, cut stone, still water | It shows that a House can afford to waste water. It is replaced before a leaf falls, and nobody says so |
+| Oshene | Little | A row of one kind, each at a different age; raked sand, and a water clock | They are readings. A plant is a clock that nobody can set wrong. Its label has two signatures |
+| Brannoc | Nothing green | Stone from each hearth-block's home, worn timber, iron, hides, fire behind glass | A living thing may not be made to go where it could burn. What they bring has already lasted |
+| Selvane | One thing in each room | A single bare branch, or one bloom in a dark bowl, changed without a word | It says something to those who know how to read it. Guests are never told that it does |
+| Stelk | Nothing, by rule | Gray rooms. In one drawer, or behind one pipe: a sprout in a ration tin | Soil has no number on the list. Who finds the tin has to decide whether they saw it |
+| Kesh | Nothing | Bare rooms. The newly grown stop in front of any flower on another ship | Nobody provided for it, and nobody has asked. Most have never touched a leaf |
+| The Joined | Nothing | Fixings in the wall for planters that were removed | They need no reminder of anything. Somebody aboard once did |
+
+Likewise and Tender grow nothing of their own, and many keep a plant for somebody. Idrin quarters hold sealed seeds, with a date on each.
+
+- **It is never decoration only.** Somebody brought it, somebody looks after it, and it can be given, stolen, asked about or found dead. It is one of the ways in which a place tells its story without a word (`story-guide.md`, "No lore without a way to the player").
+- **It stands where life would put it**: by a lamp, near water, where people wait or eat, out of the way of feet and hatches. Where weight can fail, it is held: a collar round the pot, a net over the soil, a lid on the water.
+- **Not where it would be in the way or a danger**: no pots on a bridge console, no soil in a treatment bay or a clean laboratory, nothing that burns beside an engine. A flower by a sickbed stands in a closed glass.
+- **Plants come from the kit in `plants/`**, as parts of their own named `Plant_<kind>_<nn>`, so a game can change, move or remove them. They look fresh, thirsty or dead where a story may ask for it.
+- **Nothing that lives is perfect**: a browned tip, a bent stalk, a fallen petal, water marks on the shelf.
