@@ -1,0 +1,13 @@
+{"id": "drill",
+ "about": "Dust and chips from a drill in rock: a hand drill, or a mining drone at work.",
+ "shaders": ["shaders/common.glsl", "shaders/jet.glsl", "shaders/sparks.glsl", "shaders/crack.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw"},
+ "starts_with": {"marker": "Muzzle of mining/tools/hand_drill.glb or Muzzle_01 of mining_drone.glb, when it touches rock", "clip": "Work"},
+ "duration_s": "As long as it drills", "loop": true,
+ "air": {"about": "With air the dust slows, rolls and sinks", "radius_m": 0.03, "spread": 0.55, "speed_m_s": 2.6, "reach_m": 0.75, "life_s": 2.4, "hides": 0.85, "ragged": 1, "lift_m_s2": -0.10, "color": [0.42, 0.33, 0.25]},
+ "vacuum": {"about": "Without air every grain flies on alone, in straight rays", "radius_m": 0.03, "spread": 0.6, "speed_m_s": 4.5, "reach_m": 0, "life_s": 1.0, "hides": 0.7, "ragged": 0.8, "lift_m_s2": 0, "color": [0.42, 0.38, 0.34]},
+ "chips": {"count": 90, "speed_m_s": 3.2, "spread": 0.8, "drag": 0.4, "life_s": 0.9, "again_s": 0.9, "size_m": 0.006, "color": [0.36, 0.31, 0.26]},
+ "sparks": {"about": "Only on metal ore: iron, titanium, platinum", "count": 40, "speed_m_s": 4, "spread": 0.6, "drag": 1, "life_s": 0.35, "again_s": 0.35, "grain_m": 0.0015},
+ "shakes_m": 0.004,
+ "far": {"about": "Beyond 40 m: JET_FAR, no chips. Beyond 200 m nothing"},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560x1440, filling much of the picture", "near": 0.75, "far": 0.45}}

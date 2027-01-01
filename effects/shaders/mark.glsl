@@ -21,6 +21,22 @@ const int MARK_TRAIL = 8;    // cut by a beam that moved along x. size: half its
 
 Mark markNone() { return Mark(vec3(0.0), 0.0, vec3(0.0), 0.0, 0.0); }
 
+// Sheet metal that was pressed in. p: place in radii. Returns x = height in radii, y = where paint cracks (the ridges of the creases and the rim), z = where something scraped
+vec3 markPressed(vec2 p, float seed) {
+  // sines, not noise: pressed metal is smooth, and the steps of a texture would show in its shine
+  float s = seed * 40.0; vec2 low = 0.14 * vec2(sin(p.x * 2.3 + p.y * 1.1 + s) + sin(p.y * 2.9 - p.x * 0.7 + s * 1.7), sin(p.y * 2.0 - p.x * 1.6 + s * 2.3) + sin(p.x * 3.1 + s * 0.6)); float r = length(p * vec2(1.0, 1.0 + 0.5 * low.x)) * (1.0 + low.y * 1.1);
+  float bowl = smoothstep(1.05, 0.0, r); bowl = pow(bowl, 1.35);
+  vec2 g = abs(fract((p + seed * 3.0) * vec2(1.25, 0.62)) - 0.5) * 2.0; float frame = max(smoothstep(0.30, 1.0, g.x), 0.7 * smoothstep(0.45, 1.0, g.y));                 // frames behind the plate keep it up: pillows between them
+  float fold = 0.0, ridge = 0.0;
+  for (int i = 0; i < 5; i++) {                                                      // a few sharp creases that run from the deepest place outward
+    vec3 a = fxRandom(float(i) * 3.0 + seed * 53.0); float turn = (float(i) + a.x * 0.8) * 1.2566; vec2 way = vec2(cos(turn), sin(turn));
+    float along = dot(p, way), off = dot(p, vec2(-way.y, way.x)) + (along - 0.3) * (along - 0.3) * (a.y - 0.5) * 0.7, l = 0.5 + 0.55 * a.z, on = smoothstep(0.02, 0.16, along) * smoothstep(l, l * 0.45, along);
+    float side = a.y > 0.5 ? 1.0 : -1.0, sharp = exp(-max(off * side, 0.0) * 30.0) * exp(-max(-off * side, 0.0) * 5.0);                   // steep on one side, slow on the other, as folded metal lies
+    fold += sharp * on * (0.55 + 0.45 * a.y); ridge = max(ridge, exp(-off * off * 500.0) * on);
+  }
+  return vec3(-bowl * 0.50 * (1.0 - 0.20 * frame) + fold * 0.075, clamp(ridge + 0.42 * exp(-pow((r - 0.80) / 0.12, 2.0)) * smoothstep(-0.05, 0.14, low.x) + 0.30 * smoothstep(0.7, 1.0, frame) * bowl, 0.0, 1.0), bowl * smoothstep(0.55, 0.1, r));
+}
+
 // age: seconds since the hit. size: radius (m). core: the weapon's own color, for the first moment
 Mark mark(int kind, vec2 at, float size, float age, float seed, vec3 core) {
   vec2 n = fxNoise(vec3(at / size * 0.16, seed)), f = fxNoise(vec3(at / size * 0.75, seed + 0.4));
@@ -58,18 +74,18 @@ Mark mark(int kind, vec2 at, float size, float age, float seed, vec3 core) {
     m.cover = clamp(body * (0.55 + 0.45 * n.x) + 0.35 * exp(-r0 * r0 * 5.0), 0.0, 0.96) * smoothstep(0.0, 0.12, body);
     m.color = mix(vec3(0.045, 0.038, 0.032), vec3(0.010), smoothstep(0.2, 0.9, body)); m.height = blister * 0.004 * size;
     m.glow = fxHeat(0.55 * exp(-t * 1.6) * smoothstep(0.55, 0.75, f.x) * exp(-r0 * r0 * 9.0));
-  } else if (kind == MARK_DENT) {                                                    // a bowl, a crease across it, paint gone at the edge of both
-    float q = r0 * (1.0 + (n.x - 0.5) * 0.7), bowl = (1.0 - smoothstep(0.20, 0.82, q)) * (0.85 + 0.3 * n.y), fold = at.y / size + (n.y - 0.5) * 0.5, crease = exp(-fold * fold * 260.0) * (1.0 - smoothstep(0.35, 0.85, r0));
-    float rub = smoothstep(0.52, 0.70, fxNoise(vec3(at.x / size * 0.10, at.y / size * 2.6, seed + 0.2)).y) * (1.0 - smoothstep(0.15, 0.6, r0));
-    float chip = smoothstep(0.60, 0.63, fxNoise(vec3(at / size * 1.6, seed + 0.9)).y * 0.6 + f.y * 0.4) * exp(-pow((q - 0.62) / 0.16, 2.0)), folds = (f.y - 0.5) * exp(-pow((q - 0.5) / 0.28, 2.0));
-    m.height = -(bowl * 0.30 + crease * 0.03 + folds * 0.07) * size; m.cover = clamp(rub * 0.28 + max(crease * 0.7, chip) * 0.85 + bowl * 0.10, 0.0, 1.0);
-    m.color = mix(vec3(0.24, 0.23, 0.22), vec3(0.05, 0.045, 0.04), step(0.5, f.x) * 0.6 + rub * 0.3);
+  } else if (kind == MARK_DENT) {                                                    // sheet metal pressed in between its frames, which held: see markPressed
+    vec3 p = markPressed(at / size, seed); vec2 k = fxNoise(vec3(at / size * 0.9, seed + 0.9)), k2 = fxNoise(vec3(at / size * 2.7, seed + 0.1)); float hair = smoothstep(0.030, 0.012, abs(k.x - 0.5 + (k2.x - 0.5) * 0.10)), flake = smoothstep(0.60, 0.63, k.y * 0.55 + k2.y * 0.45 + 0.13 * p.y - 0.05), worn = max(flake, 0.25);
+    float crack = smoothstep(0.25, 0.7, p.y) * max(flake, hair), rub = p.z * smoothstep(0.45, 0.8, fxNoise(vec3(at.x / size * 0.16, at.y / size * 2.2, seed + 0.2)).y) * 0.5;
+    m.height = p.x * size - hair * crack * 0.004 * size; m.cover = clamp(max(crack, rub), 0.0, 1.0); m.color = mix(vec3(0.06, 0.057, 0.053), vec3(0.27, 0.265, 0.26), worn);
   } else if (kind == MARK_HOLE) {                                                    // torn petals bent outward, slag at the rim, soot and blued steel around it
     float a = rays * 0.34 + (n.x - 0.5) * 0.34 + (f.y - 0.5) * 0.10, edge = 0.46 + a * 0.55, q = r0 - edge;
     float hole = 1.0 - smoothstep(-0.008, 0.008, q), rim = exp(-pow((q - 0.035) / 0.045, 2.0)) * step(0.0, q + 0.01);
     float tear = exp(-pow((fract(rays * 7.0 + seed) - 0.5) / 0.05, 2.0)) * exp(-max(q, 0.0) * 9.0);
     float soot = 1.0 - smoothstep(0.05, 0.25 + rays * 0.85, q), blue = exp(-pow((q - 0.24) / 0.09, 2.0));
-    m.deep = hole; m.cover = clamp(max(hole, max(soot * 0.85, rim)), 0.0, 1.0); m.height = (exp(-max(q, 0.0) * 9.0) * 0.16 - tear * 0.08 + rim * 0.04 * (f.x - 0.3)) * size;
+    m.deep = hole; m.cover = clamp(max(hole, max(soot * 0.85, rim)), 0.0, 1.0); 
+    float qs = max(r0 - 0.46 - (rays - 0.5) * 0.18, 0.0), petal = floor(rays * 7.0 + seed), lean = 0.6 + 0.8 * fxRandom(petal + seed * 31.0).x;      // each petal bends its own way, and is smooth
+    m.height = (exp(-qs * 7.0) * 0.20 * lean - tear * 0.07 + markPressed(at / size * 0.8, seed).x * 0.35 * smoothstep(0.0, 0.5, qs)) * size;
     m.color = mix(vec3(0.014, 0.013, 0.012), vec3(0.13, 0.12, 0.115), rim * (0.4 + 0.6 * f.x)) + vec3(0.02, 0.025, 0.07) * blue * (1.0 - soot * 0.5);
     float keep = 0.55 + 0.9 * f.x;                                                   // thick slag stays hot for longer
     m.glow = fxHeat(1.12 * exp(-max(q, 0.0) * 8.5) * exp(-t * 0.16 / keep)) * (1.0 - hole) * (0.35 + 0.9 * f.x);

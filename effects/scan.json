@@ -1,0 +1,12 @@
+{"id": "scan",
+ "about": "A scanner sweeps over a ship, a rock or a thing. When it is done, a thin outline marks what is known.",
+ "shaders": ["shaders/common.glsl", "shaders/scan.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw", "cultures": "cultures.json"},
+ "starts_with": {"marker": "Sensor of a hand scanner, or the ship itself", "event": "The player scans"},
+ "loop": false,
+ "way": "The front crosses the target along its longest side, whichever end is nearer the scanner first",
+ "sizes": {"hand": {"front_m": 0.02, "lines_m": 0.05, "last_m": 1.1, "seconds": 2.2}, "ship": {"front_m": 1.1, "lines_m": 4, "last_m": 70, "seconds": 4.5}},
+ "outline": {"about": "Draw the target in white into a picture of the screen's size, after what stands in front of it in black, then scanEdge. Also as the sign of whatever the player aims at", "pixels_at_1080": 2, "fades_in_s": 0.3, "stays_s": 4, "strength": 1.6},
+ "finds": {"about": "A rock with ore: a second, slower pass lights the places of its Ore_nn markers through the stone", "spot_m": 0.28, "strength": 1.2},
+ "far": {"about": "The same. A target smaller than 30 pixels gets only the outline"},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560x1440, filling much of the picture. The outline draws the scanned thing once more: use one of its lighter versions", "near": 0.2, "far": 0.2}}

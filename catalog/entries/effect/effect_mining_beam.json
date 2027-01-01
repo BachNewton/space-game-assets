@@ -1,0 +1,23 @@
+{
+ "id": "effect_mining_beam",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Mining beam",
+ "state": "ready",
+ "short": "A cutting beam that melts a groove into an asteroid.",
+ "long": "The beam stands still in the vacuum, unseen from the side except for its core. Where it meets rock a hot groove follows it, vapor and dust fly off in straight lines, and chips tumble away.",
+ "files": {
+  "data": "effects/mining_beam.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/beam.glsl",
+   "effects/shaders/mark.glsl",
+   "effects/shaders/jet.glsl",
+   "effects/shaders/sparks.glsl"
+  ]
+ },
+ "picture": "effects/renders/mining_beam.png",
+ "values": {
+  "use": "Ships that mine asteroids."
+ }
+}

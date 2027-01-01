@@ -13,7 +13,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Starships, small craft, stations, civilian ships | Ready |
 | Derelicts, satellites, beacons, debris, asteroids | Ready |
 | Breakaway sections: starships, shuttlecraft and stations that come apart where they are hit | Being made for the Common Resolve first. Each starship has one fixed damaged model and one wreck until then |
-| Scorch, dent and hole decals, shared by everyone | Missing |
+| Scorch, dent and hole decals, shared by everyone (`effects/marks.json`) | Ready as shaders; untested in a game engine |
 | Shields, beams and torpedoes on shuttlecraft and stations, as `universe-guide.md` section 3 divides them | Beams on 3 shuttlecraft and 4 stations; no shields, no torpedoes |
 | Crew, civilians, spacesuits, equipment | Being raised |
 | First-person arms and hands for every species, bare, in uniform and in a spacesuit | Missing |
@@ -37,9 +37,8 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Explosions, and the starships' shields, beams, torpedoes and tractor beams | Ready |
 | Engine exhaust, faster-than-light jump, shield hits, transporter, hand weapon fire with impacts (`effects/`) | Ready as shaders; untested in a game engine |
 | Torpedo and beam hits on a hull, venting air, burning torn sections, damage marks (dent, scorch, molten hole), sparks, electrical arcs, stun, room smoke, fire with and without gravity, steam, extinguisher, breath, dust motes (`effects/`) | Ready as shaders; untested in a game engine |
-| Mining and scanning beams, weather, glass, holograms, force fields, the surface of a sun, thruster puffs | Being made |
+| Mining beam, drill, breaking rock, tractor beam, scan, rain, snow, sandstorm, ash, fog, lightning (with the weather of 69 worlds), glass, holograms, bay field, a star's surface and corona, thruster puffs (`effects/`) | Ready as shaders; untested in a game engine |
 | Landing effects: dust, snow, spray, and dust without air (`effects/`) | Ready as shaders; untested in a game engine |
-| Scanning and mining effects: scan beam, outline of a scanned thing, drill dust, rock breaking, tractor pull | Missing |
 
 ## Heard
 

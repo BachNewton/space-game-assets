@@ -1,0 +1,21 @@
+{
+ "id": "effect_thruster",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Thruster puffs",
+ "state": "ready",
+ "short": "Short puffs of gas that turn a ship.",
+ "long": "A turn starts with one or two puffs and ends with as many the other way. In between the ship drifts.",
+ "files": {
+  "data": "effects/thruster.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/jet.glsl",
+   "effects/shaders/exhaust.glsl"
+  ]
+ },
+ "picture": "effects/renders/thruster.png",
+ "values": {
+  "use": "Ships and shuttlecraft that turn, dock and land."
+ }
+}

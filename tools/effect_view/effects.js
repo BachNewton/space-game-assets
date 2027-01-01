@@ -15,9 +15,9 @@ const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canva
 const gl = renderer.getContext(), clock = gl.getExtension('EXT_disjoint_timer_query_webgl2');
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.autoClear = false; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-const names = ['common', 'exhaust', 'jump', 'shield', 'transporter', 'shot', 'sparks', 'mark', 'dust', 'puff', 'jet', 'blast', 'beam', 'arc', 'ember', 'fire', 'smoke', 'stun', 'fall'];
+const names = ['common', 'exhaust', 'jump', 'shield', 'transporter', 'shot', 'sparks', 'mark', 'dust', 'puff', 'jet', 'blast', 'beam', 'arc', 'ember', 'fire', 'char', 'smoke', 'stun', 'fall', 'tractor', 'scan', 'crack', 'weather', 'haze', 'glass', 'hologram', 'bay_field', 'sun'];
 const G = Object.fromEntries(await Promise.all(names.map(async n => [n, await text(F + `shaders/${n}.glsl`)])));
-const D = Object.fromEntries(await Promise.all(['exhaust', 'jump', 'shield_hit', 'transporter', 'shot', 'landing', 'cultures', 'engines', 'hull_hit', 'breach', 'marks', 'fire', 'smoke', 'arc', 'stun', 'gas', 'air'].map(async n => [n, await json(F + n + '.json')])));
+const D = Object.fromEntries(await Promise.all(['exhaust', 'jump', 'shield_hit', 'transporter', 'shot', 'landing', 'cultures', 'engines', 'hull_hit', 'breach', 'marks', 'fire', 'smoke', 'arc', 'stun', 'gas', 'air', 'mining_beam', 'rock_break', 'drill', 'tractor', 'scan', 'weather', 'glass', 'hologram', 'bay_field', 'sun', 'thruster'].map(async n => [n, await json(F + n + '.json')])));
 const cat = (await json(R + 'catalog/catalog.json')).entries, people = D.cultures.cultures;
 const [map, starData] = await Promise.all([json(R + 'shared/sky/stars.json'), bytes(R + 'shared/sky/stars.bin')]);
 const noise = new THREE.Data3DTexture(await bytes(R + 'shared/nebulae/volumes/detail.raw'), 128, 128, 128);
@@ -93,7 +93,7 @@ function exhaust(mouth, look, colors, lighter) {
 }
 const AT = (o, m) => { m.matrixAutoUpdate = false; o.updateWorldMatrix(true, false); const p = V(), q = new THREE.Quaternion(); o.matrixWorld.decompose(p, q, V()); m.matrix.compose(p, q, V(1, 1, 1)); m.matrixWorldNeedsUpdate = true; return m; };
 const loader = new GLTFLoader(), shelf = {};
-async function model(f) { const g = await (shelf[f] ??= loader.loadAsync(R + f)); const s = g.scene; s.clips = g.animations; s.traverse(o => { if (/^(Collision|Trigger)/.test(o.name)) o.visible = false; if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } }); s.position.set(0, 0, 0); s.rotation.set(0, 0, 0); s.scale.setScalar(1); return s; }
+async function model(f) { const g = await (shelf[f] ??= loader.loadAsync(R + f)); const s = g.scene; s.clips = g.animations; s.visible = true; s.traverse(o => { if (/^(Collision|Trigger)/.test(o.name)) o.visible = false; if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } }); s.position.set(0, 0, 0); s.rotation.set(0, 0, 0); s.scale.setScalar(1); return s; }
 function play(m, name) { const c = m.clips.find(x => x.name === name); if (!c) return () => {}; const x = new THREE.AnimationMixer(m), a = x.clipAction(c); a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; a.play(); return t => x.setTime(clamp(t, 0, c.duration - 1e-3)); }
 const named = (m, re) => { const l = []; m.traverse(o => { if (re.test(o.name)) l.push(o); }); return l; };
 function exhausts(m, craft, look) {
@@ -104,14 +104,14 @@ function light(color, cd, range = 0) { const l = new THREE.PointLight(C(color), 
 function sparks(count, grain, fly, cold) {
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = count;
   const u = { uNoise, uFrom: { value: V() }, uNormal: { value: V(0, 0, 1) }, uAlong: { value: V(0, 0, -1) }, uDown: { value: V(0, -9.8, 0) }, uFly: { value: new THREE.Vector4(...fly, 0) }, uGrain: { value: new THREE.Vector4(...grain) }, uFloor: { value: 0 }, again: { value: V(0, 1e9, 0) }, move: { value: V() }, view: { value: new THREE.Vector2() }, tint: { value: C(cold ?? [1, 1, 1]) } };
-  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: u, transparent: !cold, blending: cold ? THREE.NoBlending : THREE.AdditiveBlending, depthWrite: !!cold, side: THREE.DoubleSide, vertexShader: `${glsl('sparks')} uniform vec2 view; uniform float uFloor; uniform vec3 again, move; out vec3 c; out vec2 q; uniform vec3 tint;
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: u, transparent: !cold, blending: cold ? THREE.NoBlending : THREE.AdditiveBlending, depthWrite: !!cold, side: THREE.DoubleSide, vertexShader: `${glsl('sparks')} uniform vec2 view; uniform float uFloor; uniform vec3 again, move; out vec3 c; out vec2 q; flat out float own; uniform vec3 tint;
     void main() { float id = float(gl_InstanceID) + 1., t = uFly.w; vec3 shift = vec3(0.);
       if (again.x > 0.) { vec3 g = sparkAgain(id, t, again.x); t = g.z < 0. || g.z > again.y || fxRandom(floor(g.z * 5.) + 3.).x < again.z ? -1. : g.x; id = g.y; shift = move * g.z; } vec3 a = shift + sparkAt(id, max(t - .022, 0.)), b = shift + sparkAt(id, t);
-      a.y = a.y < uFloor ? uFloor + (uFloor - a.y) * .22 : a.y; b.y = b.y < uFloor ? uFloor + (uFloor - b.y) * .22 : b.y; c = uGrain.z > .5 ? sparkGlow(id, t) : tint * (.5 + .7 * fxRandom(id).x); q = position.xy;
+      a.y = a.y < uFloor ? uFloor + (uFloor - a.y) * .22 : a.y; b.y = b.y < uFloor ? uFloor + (uFloor - b.y) * .22 : b.y; own = fxRandom(id + 77.).x; c = uGrain.z > .5 ? sparkGlow(id, t) : tint * (.5 + .7 * fxRandom(id).x); q = position.xy;
       float size = uGrain.x * (.5 + fxRandom(id + 3.).x); if (uGrain.z < .5) { vec3 r = fxRandom(id + 9.) - .5; b = a + normalize(r) * size * 2.4; }
       vec4 A = projectionMatrix * viewMatrix * vec4(a, 1.), B = projectionMatrix * viewMatrix * vec4(b, 1.); vec2 d = (B.xy / B.w - A.xy / A.w) * view; float l = length(d); d = l > 1e-4 ? d / l : vec2(1., 0.);
       vec4 P = mix(A, B, position.x); float w = size * projectionMatrix[1][1] * view.y * .5 / P.w, W = max(w, .9); c *= uGrain.z > .5 ? min(w / W * 1.6, 1.) : 1.; P.xy += vec2(-d.y, d.x) * position.y * W * 2. / view * P.w + d * (position.x * 2. - 1.) * W / view * P.w;
-      gl_Position = t < 0. || (uGrain.z > .5 && t > sparkLife(id)) ? vec4(2., 2., 2., 1.) : P; }`, fragmentShader: cold ? 'in vec3 c; in vec2 q; void main() { float y = abs(q.y); if (y > 1.1 - q.x || q.x + y * .5 < .18) discard; gl_FragColor = vec4(c * (q.y > 0. ? 1. : .55), 1.); }' : 'in vec3 c; in vec2 q; void main() { gl_FragColor = vec4(c * q.x * sqrt(max(1. - q.y * q.y, 0.)) * 1.7, 1.); }' }));
+      gl_Position = t < 0. || (uGrain.z > .5 && t > sparkLife(id)) ? vec4(2., 2., 2., 1.) : P; }`, fragmentShader: cold ? 'in vec3 c; in vec2 q; flat in float own; void main() { vec2 p = vec2(q.x * 2. - 1., q.y); float a = atan(p.y, p.x), s = own * 6.2831853, k = floor((a + s) / 1.2566) * 1.2566 + .6283 - s, r = .62 + .34 * fract(sin(own * 91.7) * 437.5); if (dot(p, vec2(cos(k), sin(k))) > r * .8 || abs(dot(p, vec2(sin(s), cos(s)))) > .62 * r + .1) discard; gl_FragColor = vec4(c * (.35 + .75 * fract(sin(own * 37.7 + floor((a + s) / 1.2566)) * 91.3)), 1.); }' : 'in vec3 c; in vec2 q; void main() { gl_FragColor = vec4(c * q.x * sqrt(max(1. - q.y * q.y, 0.)) * 1.7, 1.); }' }));
   m.frustumCulled = false; m.u = u; m.onBeforeRender = () => u.view.value.copy(U.full.value); scene.add(m); return m;
 }
 function mark(kind, size, core, seed = .37) {
@@ -152,7 +152,7 @@ function marked(root, list, core, filter = () => true) {
 }
 // gas that streams out of an opening at a place, along a way
 function jet(o) {
-  const long = o.reach ?? o.speed * o.life, wide = (o.radius + long * o.spread) * 1.7, lift = V(...(o.lift ?? [0, 0, 0])), q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), o.way.clone().normalize()), back = q.clone().invert(), L = lift.clone().applyQuaternion(back), sun = (o.sun ?? V(.4, .8, .45)).clone().normalize().applyQuaternion(back), drift = L.clone().multiplyScalar(.5 * (o.reach ? Math.min(o.life, 4) : o.life) ** 2);
+  const long = o.reach || o.speed * o.life, wide = (o.radius + long * o.spread) * 1.7, lift = V(...(o.lift ?? [0, 0, 0])), q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), o.way.clone().normalize()), back = q.clone().invert(), L = lift.clone().applyQuaternion(back), sun = (o.sun ?? V(.4, .8, .45)).clone().normalize().applyQuaternion(back), drift = L.clone().multiplyScalar(.5 * (o.reach ? Math.min(o.life, 4) : o.life) ** 2);
   const lo = V(-wide, -wide, 0).min(V(-wide, -wide, 0).add(drift)), hi = V(wide, wide, long).max(V(wide, wide, long).add(drift)), m = volume(['jet'], 'jet(from, dir, uLo, uHi, solid, jitter)', { uJetShape: { value: new THREE.Vector4(o.radius, o.spread, o.speed, o.reach ?? 0) }, uJetTime: { value: new THREE.Vector4(0, -1, o.life, o.ragged ?? 1) }, uJetLift: { value: new THREE.Vector4(L.x, L.y, L.z, o.hides) }, uGrainColor: { value: C(o.color) }, uSunDir: { value: sun }, uSun: { value: C(o.light ?? [2, 1.95, 1.85]) }, uSky: { value: C(o.sky ?? [.05, .055, .065]) }, uGlow: { value: C(o.glow ?? [0, 0, 0]) }, uLo: { value: lo }, uHi: { value: hi } }, flag ? { JET_FAR: 1 } : {}, 'uniform vec3 uLo, uHi;');
   m.box(lo.toArray(), hi.toArray()); m.position.copy(o.at); m.quaternion.copy(q); m.show = (since, stopped = -1) => { m.visible = since > 0 && (stopped < 0 || stopped < o.life); m.u.uJetTime.value.x = since; m.u.uJetTime.value.y = stopped; }; return m;
 }
@@ -284,8 +284,8 @@ const START = {
       lamp.position.set(0, Math.max(y - .5, .8), 0); lamp.intensity = 55 * on; for (const d of drops) { const k = (t - 2) % .9; d.u.uFrom.value.set(0, .1, -.5); d.u.uNormal.value.set(0, 1, 0); d.u.uFly.value.w = t > 2 && on > .5 ? k + .15 : 9; d.u.uFloor.value = -50; } } };
   } };
 const KINDS = { exhaust: ['ship', 'shuttle'], jump: ['leaving', 'travelling', 'arriving'], shield: ['hit', 'failing'], transporter: ['person_out', 'person_in', 'crate_out', 'crate_in'], shot: ['metal', 'rock', 'cloth', 'shield'], landing: Object.keys(D.landing.grounds) };
-const kit = { THREE, V, C, D, R, G, U, S, J, scene, room, people, cat, clamp, ramp, flag, model, play, named, sunny, light, sparks, mark, marked, into, puff, jet, strip, arcs, lamps, volume, glsl, uNoise, exhaust, shieldOn, camera, join, renderer, AT };
-for (const f of ['damage', 'onfoot']) { const x = (await import(`./${f}.js`)).default(kit); Object.assign(START, x.start); Object.assign(KINDS, x.kinds); }
+const kit = { THREE, V, C, D, R, G, U, S, J, scene, room, people, cat, clamp, ramp, flag, model, play, named, sunny, light, sparks, mark, marked, into, puff, jet, strip, arcs, lamps, volume, glsl, uNoise, exhaust, shieldOn, camera, join, renderer, AT, R };
+for (const f of ['damage', 'onfoot', 'mining', 'weather', 'surfaces']) { const x = (await import(`./${f}.js`)).default(kit); Object.assign(START, x.start); Object.assign(KINDS, x.kinds); }
 
 // ---------------------------------------------------------------- drawing
 const state = { effect: 'exhaust', culture: 'human', kind: 'ship', view: '' }, waiting = [], took = {}; let now = null, busy = Promise.resolve();
@@ -304,7 +304,7 @@ addEventListener('resize', fit);
 function clear(s) { for (const o of [...s.children]) { s.remove(o); if (o.isLight) { o.shadow?.map?.dispose(); } } }
 function go(o = {}) { return busy = busy.then(async () => {
   const fresh = ['effect', 'culture', 'kind'].some(k => o[k] && o[k] !== state[k]) || !now; Object.assign(state, o); if (!KINDS[state.effect].includes(state.kind)) state.kind = KINDS[state.effect][0];
-  if (fresh) { now?.tidy?.(); clear(scene); clear(fog); now = null; say.textContent = 'Loading'; camera.near = ['transporter', 'shot'].includes(state.effect) ? .05 : .5; camera.far = state.effect === 'transporter' || state.effect === 'shot' ? 200 : 60000; now = await START[state.effect](state.culture, state.kind); say.textContent = ''; }
+  if (fresh) { now?.tidy?.(); clear(scene); clear(fog); now = null; say.textContent = 'Loading'; camera.near = ['transporter', 'shot', 'drill', 'weather', 'glass', 'hologram'].includes(state.effect) ? .05 : .5; camera.far = state.effect === 'transporter' || state.effect === 'shot' ? 200 : 60000; now = await START[state.effect](state.culture, state.kind); say.textContent = ''; }
   if (!now.views[state.view]) state.view = Object.keys(now.views)[0]; const v = now.views[state.view]; camera.position.copy(v[0]); orbit.target.copy(v[1]); camera.lookAt(v[1]); orbit.update(); fit(); options(); }); }
 function options() { const fill = (k, l) => { const s = form[k]; s.replaceChildren(...l.map(x => new Option(x))); s.value = state[k]; }; fill('effect', Object.keys(KINDS)); fill('culture', Object.keys(people)); fill('kind', KINDS[state.effect]); fill('view', Object.keys(now.views)); }
 for (const k of ['effect', 'culture', 'kind', 'view']) form[k].onchange = () => go({ [k]: form[k].value });

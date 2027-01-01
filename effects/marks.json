@@ -20,4 +20,4 @@
  "stays": "Keep the age, and save it with the game: a mark is its kind, place, size, age and seed, nothing else",
  "at_once": {"own_material": 8, "decals": 200},
  "far": {"about": "When a mark is smaller than 40 pixels, leave out markInside and the normal. Below 4 pixels leave it out"},
- "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560 x 1440. Six marks in the material of a wall that fills the picture: 0.25. Seen close, with a hole: 0.4", "near": 0.4, "far": null}}
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560x1440, filling much of the picture: eight marks in the hull's material", "near": 0.45, "far": 0.45}}

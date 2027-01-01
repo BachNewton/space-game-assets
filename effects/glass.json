@@ -1,0 +1,12 @@
+{"id": "glass",
+ "about": "Windows and panes: clean, worn, cracked by a hit, broken out.",
+ "shaders": ["shaders/common.glsl", "shaders/glass.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw"},
+ "starts_with": {"material": "Every material named glass or window, except a ship's own hull windows seen from afar", "event": "A shot or a blow that hits it"},
+ "loop": true,
+ "material": {"index": 1.5, "roughness": 0.03, "metalness": 0, "tint": [0.90, 0.95, 0.94], "tint_hides": 0.05, "about": "Cracks, scratches and edges catch light from everywhere: add hide * the light of the room. Clear glass reflects 4% straight on and nearly all at a grazing angle. Anything that looks white or blue head-on is not glass"},
+ "kinds": {"clean": {"grime": 0.25, "scratches": 0.1}, "worn": {"grime": 1, "scratches": 1}, "cracked": {"grime": 0.35, "scratches": 0.2, "reach_m": 0.95, "gone": 0}, "broken": {"grime": 0.35, "scratches": 0.2, "reach_m": 1.5, "gone": 0.36}},
+ "shards": {"about": "sparks.glsl as cold chips, when it breaks", "count": 260, "speed_m_s": 2.4, "spread": 0.8, "size_m": 0.018, "life_s": 3},
+ "strength": "A ship's windows crack at a quarter of their strength and never fall out while there is a vacuum behind them: the game closes the shutter first",
+ "far": {"about": "Beyond 25 m leave glass.glsl out and keep the material"},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560x1440, filling much of the picture", "near": 0.2, "far": 0}}

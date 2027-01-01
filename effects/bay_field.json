@@ -1,0 +1,11 @@
+{"id": "bay_field",
+ "about": "The field that holds the air in an open shuttle bay, and how it parts around what flies through.",
+ "shaders": ["shaders/common.glsl", "shaders/bay_field.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw", "cultures": "cultures.json"},
+ "starts_with": {"node": "BayField_nn, in place of its own material", "clip": "BayDoor_nn_Open: the field is on before the door moves"},
+ "duration_s": "As long as the door is open", "loop": true,
+ "rises_s": 1.2, "falls_s": 0.5, "strength": 0.8,
+ "passing": {"about": "While something is in the field: its middle on the field, 0.6 of its size as the radius, and 0 seconds. When it is through, count up: the ring runs outward"},
+ "sound": "A bump of air, not a hum",
+ "far": {"about": "Beyond 300 m only the frame's glow"},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560x1440, filling much of the picture", "near": 0.1, "far": 0.05}}

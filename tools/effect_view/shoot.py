@@ -56,7 +56,7 @@ def main():
                             t = now["seconds"] * float(at[:-1]) / 100 if at.endswith("%") else float(at) + (now["hit"] if "--hit" in job else 0)
                             if time:
                                 print("TIME", effect, c, k2, v2, at, page.evaluate("t => fx.measure(t)", t), flush=True)
-                                print("SURFACE", page.evaluate("([t, r]) => fx.surface(t, r)", [t, {"transporter": 0, "stun": 0, "marks": -1}.get(effect)]), flush=True)
+                                print("SURFACE", page.evaluate("([t, r]) => fx.surface(t, r)", [t, {"transporter": 0, "stun": 0, "marks": -1, "thruster": 2.5, "scan": 0, "tractor": 0, "glass": 0}.get(effect)]), flush=True)
                                 continue
                             page.evaluate("t => new Promise(r => requestAnimationFrame(() => { fx.frame(t); fx.frame(t); r(); }))", t)
                             page.screenshot(path=os.path.join(folder, f"{effect}_{c}_{k2}_{v2}_{at}.png".replace(" ", "-").replace("%", "")))

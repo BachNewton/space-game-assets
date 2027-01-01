@@ -1,0 +1,20 @@
+{
+ "id": "effect_bay_field",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Bay force field",
+ "state": "ready",
+ "short": "The field that holds the air in an open shuttle bay.",
+ "long": "Nearly invisible at rest, brighter along its frame. A seam of light runs around the hull of a shuttlecraft that passes through, and a ring spreads behind it.",
+ "files": {
+  "data": "effects/bay_field.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/bay_field.glsl"
+  ]
+ },
+ "picture": "effects/renders/bay_field.png",
+ "values": {
+  "use": "Shuttle bays of ships and stations while their doors are open."
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "effect_drill",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Drill dust",
+ "state": "ready",
+ "short": "Dust, chips and cracks where a hand drill bites.",
+ "long": "With air the dust billows back at the miner. Without air it leaves in thin straight fans, with a few sparks.",
+ "files": {
+  "data": "effects/drill.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/jet.glsl",
+   "effects/shaders/sparks.glsl",
+   "effects/shaders/crack.glsl"
+  ]
+ },
+ "picture": "effects/renders/drill.png",
+ "values": {
+  "use": "The hand drill, on worlds and on asteroids."
+ }
+}

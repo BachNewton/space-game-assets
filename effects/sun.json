@@ -1,0 +1,13 @@
+{"id": "sun",
+ "about": "A star seen from close by: surface, spots, loops of gas at its rim, and the corona when something covers the disk.",
+ "shaders": ["shaders/common.glsl", "shaders/sun.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw"},
+ "starts_with": {"distance": "Closer than 30 radii. Farther away the star's own model in home-system/bodies/ and the sky do"},
+ "loop": true,
+ "color": {"about": "Linear light by temperature. In between, mix", "3000": [1.0, 0.50, 0.18], "3800": [1.0, 0.63, 0.34], "4800": [1.0, 0.76, 0.53], "5700": [1.0, 0.86, 0.68], "6500": [1.0, 0.94, 0.84], "8000": [0.84, 0.91, 1.0]},
+ "view": {"about": "uSunView.x and .y", "through_the_window": [1.9, 0.010], "covered": [1.15, 0.50], "window": "A ship's windows darken by themselves near a star: fade x from 14 (only white) to 1.9 within 2 s of turning toward it"},
+ "active": {"about": "Spots and loops. Small red stars are the most active", "default": 0.6, "3000": 1.0},
+ "granules": 150,
+ "light_on_ships": "At 3 radii from its middle a star fills a third of the sky: use a directional light with very soft shadows, and light from below the ship",
+ "far": {"about": "Beyond 8 radii SUN_FAR, and granules fade by themselves"},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560x1440, filling much of the picture", "near": 2.5, "far": 2.0}}

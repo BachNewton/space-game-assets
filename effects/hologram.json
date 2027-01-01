@@ -1,0 +1,12 @@
+{"id": "hologram",
+ "about": "A model made of light over a table or a console: a ship, a world, a person who calls.",
+ "shaders": ["shaders/common.glsl", "shaders/hologram.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw", "cultures": "cultures.json"},
+ "starts_with": {"event": "The game shows something. Any model of this repo can be shown, scaled to fit"},
+ "loop": true,
+ "slices_m": {"table": 0.0055, "person": 0.008}, "gain": {"table": 0.9, "person": 0.75},
+ "builds_s": 0.9, "goes_s": 0.35,
+ "turns_deg_s": 9,
+ "light": {"about": "A point light in the middle of the picture, in the culture's color", "cd": 0.35},
+ "far": {"about": "The same. Use a lighter version of the model"},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560x1440, filling much of the picture, besides drawing the model twice: use one of its lighter versions", "near": 0.1, "far": 0.1}}

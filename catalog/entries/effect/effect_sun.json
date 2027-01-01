@@ -1,0 +1,20 @@
+{
+ "id": "effect_sun",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Star from close by",
+ "state": "ready",
+ "short": "The surface, spots, loops of gas and corona of a star.",
+ "long": "Seen through darkened windows the surface boils in fine grains, with dark spots and a red rim of hot gas. When a planet covers the disk, the corona appears with its long pale streamers.",
+ "files": {
+  "data": "effects/sun.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/sun.glsl"
+  ]
+ },
+ "picture": "effects/renders/sun.png",
+ "values": {
+  "use": "Flights close to a star, and eclipses."
+ }
+}

@@ -1,32 +1,39 @@
-// Fire, as a volume. 1 unit = radius of what burns, +Y is up, 0 is the burning surface. Needs common.glsl. Define FIRE_FAR before this file for the lighter version.
-// With gravity hot gas rises, flames flicker and lick upward. Without it nothing rises: the flame stands around the fuel as a quiet, dim blue ball, and it starves
-// unless air blows on it.
+// Fire, as a volume around the thing that burns. 1 unit = uWind.w meters, about the width of one tongue of flame. +Y is up, 0 is the floor, the fuel stands on it.
+// The fuel is a box: nearly flat for spilled fuel, long and thin for a cable or the foot of a wall, tall for a crate, a console or a wall that burns upward.
+// With gravity hot gas rises in tongues of different heights that join, tear off and lick around the fuel. Without it nothing rises: the flame stands around
+// the fuel as a quiet, dim blue ball, and it starves unless air blows on it. Needs common.glsl. Define FIRE_FAR before this file for the lighter version.
 
-uniform vec4 uFire;        // height of the flames in radii (2 to 5), strength (0 to 1), gravity (1 = on a deck, 0 = free fall), seed
-uniform vec4 uWind;        // air that blows on it, radii per second, in the fire's space; w = the radius in meters
+uniform vec4 uFuel;        // half width, whole height, half depth of what burns (units); how much of it has caught (0 to 1)
+uniform vec4 uFire;        // height of the tallest tongues above the fuel (2 to 5), strength (0 to 1), gravity (1 = on a deck, 0 = free fall), seed
+uniform vec4 uWind;        // air that blows on it, units per second, in the fire's space; w = one unit in meters
 uniform float uTime;
 
 #ifdef FIRE_FAR
-const int FIRE_STEPS = 12;
+const int FIRE_STEPS = 14;
 #else
-const int FIRE_STEPS = 32;
+const int FIRE_STEPS = 40;
 #endif
 
-vec3 fireLow() { return mix(vec3(-3.2), vec3(-2.2, -0.1, -2.2), uFire.z); }
-vec3 fireHigh() { return mix(vec3(3.2), vec3(2.2, uFire.x * 1.25, 2.2), uFire.z); }
+vec3 fireLow() { return mix(vec3(-3.2), vec3(-uFuel.x - 1.4, -0.05, -uFuel.z - 1.4), uFire.z); }
+vec3 fireHigh() { return mix(vec3(3.2), vec3(uFuel.x + 1.4, uFuel.y + uFire.x * 1.15, uFuel.z + 1.4), uFire.z); }
 
 // x = flame, y = heat (0 to 1), z = blue light of clean burning
 vec3 fireRise(vec3 p) {
-  float h = p.y / (uFire.x * (0.55 + 0.45 * uFire.y)); if (h > 1.25 || h < 0.0) return vec3(0.0);
-  p.xz -= uWind.xz * (p.y / 2.6) * (0.4 + h);
-  float pace = sqrt(3.0 / uWind.w), t = uTime * pace;                                            // large fires move slowly for their size
-  vec2 a = fxNoise(vec3(p.x * 0.105, p.y * 0.052 - t * 0.105, p.z * 0.105) + uFire.w), b = fxNoise(vec3(p.x * 0.31, p.y * 0.14 - t * 0.33, p.z * 0.31) + uFire.w * 2.0);
-  p.xz += (vec2(a.x, b.x) - 0.5) * 1.5 * smoothstep(0.0, 0.5, h);
-  float r = length(p.xz), puff = 0.5 + 0.5 * sin(6.2831853 * (t * 0.55 - p.y * 0.30) + uFire.w * 20.0);
-  float wide = mix(1.05, 0.72, smoothstep(0.0, 0.30, h)) * pow(max(1.0 - h * 0.8, 0.0), 0.8) * (0.72 + 0.35 * puff * smoothstep(0.05, 0.4, h));
-  float tongues = (a.y - 0.5) * 1.5 + (b.y - 0.5) * 0.9, d = wide - r + tongues * (0.25 + h * 0.85);
-  float flame = smoothstep(0.0, 0.34, d) * (1.0 - smoothstep(0.65, 1.15, h + (0.5 - a.x) * 0.8)), hollow = mix(0.35, 1.0, smoothstep(0.0, 0.3, h));
-  return vec3(flame * hollow * uFire.y, clamp(0.56 + d * 0.42 - h * 0.14, 0.35, 0.86), exp(-p.y * 9.0) * smoothstep(0.35, 0.0, abs(wide - r)) * 0.22 * uFire.y);
+  float high = uFire.x * (0.35 + 0.65 * uFire.y), up = max(p.y - uFuel.y, 0.0), h = up / high; if (h > 1.15 || p.y < 0.0) return vec3(0.0);
+  float t = uTime * sqrt(3.0 / uWind.w);                                                         // large fires move slowly for their size
+  p.xz -= uWind.xz * (up / 2.6) * (0.4 + h);
+  vec2 q = abs(p.xz) - uFuel.xz; float side = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);     // how far beside the fuel. Below 0: above it
+  if (side > 1.3) return vec3(0.0);
+  vec2 slow = fxNoise(vec3(p.x * 0.050, uTime * 0.021, p.z * 0.050) + uFire.w);                  // where it burns high and where low: this wanders
+  float caught = smoothstep(1.02 - uFuel.w, 1.25 - uFuel.w, 0.25 + slow.x + 0.35 * fxNoise(vec3(p.xz * 0.13, uFire.w * 3.0)).x);
+  vec2 a = fxNoise(vec3(p.x * 0.120, p.y * 0.045 - t * 0.110, p.z * 0.120) + uFire.w); p.xz += (a - 0.5) * 1.1 * smoothstep(0.0, 0.6, h);
+  vec2 b = fxNoise(vec3(p.x * 0.270, p.y * 0.095 - t * 0.260, p.z * 0.270) + uFire.w * 2.0), c = fxNoise(vec3(p.x * 0.52, p.y * 0.20 - t * 0.55, p.z * 0.52));
+  float n = (a.x - 0.5) * 1.3 + (b.y - 0.5) * 1.15 + (c.y - 0.5) * 0.40 + 0.5;
+  float tall = mix(0.40, 1.25, smoothstep(0.34, 0.66, slow.y)), need = pow(h / tall, 0.75) * 0.95 + 0.16;    // a tongue reaches as high as its noise carries it
+  float wrap = mix(0.42, 0.30, step(uFuel.y, p.y)) * (0.4 + 1.2 * b.x), out_ = smoothstep(-0.25, wrap, side + h * 0.35);
+  float d = n * mix(0.72, 1.0, caught) - need - out_ * 0.85 - (1.0 - caught) * 0.55, flame = smoothstep(0.0, 0.26, d) * (p.y < uFuel.y ? smoothstep(-0.40, -0.05, side) : 1.0);              // what burns is solid: no flame inside it
+  float hollow = mix(0.45, 1.0, smoothstep(0.0, 0.4, up + (p.y < uFuel.y ? 0.25 : 0.0)));
+  return vec3(flame * hollow * smoothstep(0.02, 0.2, uFire.y), clamp(0.46 + d * 0.50 - h * 0.08, 0.34, 0.80), exp(-up * 7.0) * smoothstep(0.25, 0.0, abs(d)) * 0.10 * uFire.y * caught * step(uFuel.y, p.y + 0.05));
 }
 vec3 fireFloat(vec3 p) {
   float blow = length(uWind.xyz), r0 = length(p); p -= uWind.xyz * smoothstep(0.6, 3.0, r0) * 0.9;
@@ -44,10 +51,10 @@ vec4 fire(vec3 from, vec3 dir, float solid, float jitter) {
   vec3 light = vec3(0.0);
   for (int i = 0; i < FIRE_STEPS; i++) {
     vec3 p = from + dir * (span.x + (float(i) + jitter) * stride), f = uFire.z > 0.5 ? fireRise(p) : fireFloat(p);
-    float pass = exp(-f.x * stride * 2.1);
+    float pass = exp(-f.x * stride * 1.7);
     light += through * ((1.0 - pass) * fxHeat(f.y) * 1.15 + vec3(0.04, 0.13, 0.62) * f.z * stride * mix(0.42, 0.8, uFire.z)); through *= mix(1.0, pass, 0.7);
   }
   return vec4(light, through);
 }
-// its light flickers with gravity, and hardly without: multiply the point light by this
-float firePower() { return uFire.y * mix(1.0 + 0.04 * sin(uTime * 2.0), 0.72 + 0.56 * fxNoise(vec3(uTime * 0.31 * sqrt(3.0 / uWind.w), uFire.w, 0.5)).x, uFire.z); }
+// Its light flickers with gravity, and hardly without: multiply the point light by this, and move the light about by a third of a unit with the same noise, so that shadows shake
+float firePower() { return uFire.y * mix(1.0 + 0.04 * sin(uTime * 2.0), 0.45 + 1.1 * fxNoise(vec3(uTime * 0.31 * sqrt(3.0 / uWind.w), uFire.w, 0.5)).x, uFire.z); }

@@ -1,0 +1,20 @@
+{
+ "id": "effect_tractor",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Tractor beam",
+ "state": "ready",
+ "short": "A cone of light that holds and pulls.",
+ "long": "Waves run along the cone toward the ship. The thing it holds takes on a sheen on the side that faces the beam, and its tumbling dies down before it starts to move.",
+ "files": {
+  "data": "effects/tractor.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/tractor.glsl"
+  ]
+ },
+ "picture": "effects/renders/tractor.png",
+ "values": {
+  "use": "Ships that tow cargo, rocks and wrecks."
+ }
+}

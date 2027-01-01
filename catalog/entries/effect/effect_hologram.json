@@ -1,0 +1,20 @@
+{
+ "id": "effect_hologram",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Hologram",
+ "state": "ready",
+ "short": "Any model as light above a projector.",
+ "long": "The picture builds up from below in thin slices. Its edges are brighter than its middle, and it lights the faces around it a little.",
+ "files": {
+  "data": "effects/hologram.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/hologram.glsl"
+  ]
+ },
+ "picture": "effects/renders/hologram.png",
+ "values": {
+  "use": "Tactical tables, calls and maps."
+ }
+}

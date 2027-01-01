@@ -10,6 +10,6 @@ vec3 stun(vec3 p, vec3 n, vec3 eye) {
   float d = distance(p, uStun.xyz), beat = floor(t * 22.0), front = t * 5.5 - d;                  // the current reaches the feet after a quarter of a second
   vec2 a = fxNoise(p * 0.95 + vec3(beat * 0.131, beat * 0.073, 0.0)), b = fxNoise(p * 2.9 + vec3(0.0, beat * 0.17, beat * 0.09));
   float x = (a.x - 0.5) + (b.x - 0.5) * 0.35, line = exp(-x * x * 9000.0), fine = exp(-pow((b.y - 0.55) / 0.018, 2.0)) * 0.35;
-  float here = smoothstep(0.0, 0.25, front) * exp(-t * 2.6) * (0.35 + 0.65 * smoothstep(0.35, 0.65, a.y)), hit = exp(-d * d * 70.0) * exp(-t * 11.0);
-  return mix(uLight, uCore, line) * (line * 3.5 + fine) * here + uCore * hit * 6.0 + uLight * 0.10 * here * pow(1.0 - abs(dot(n, eye)), 2.0);
+  float here = smoothstep(0.0, 0.25, front) * exp(-t * 2.6) * (0.35 + 0.65 * smoothstep(0.35, 0.65, a.y)), hit = exp(-d * d * 260.0) * exp(-t * 11.0);
+  return mix(uLight, uCore, line) * (line * 3.5 + fine) * here + uCore * hit * 3.0 + uLight * 0.10 * here * pow(1.0 - abs(dot(n, eye)), 2.0);
 }

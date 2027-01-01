@@ -1,0 +1,22 @@
+{
+ "id": "effect_rock_break",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Breaking rock",
+ "state": "ready",
+ "short": "A deposit or an asteroid that cracks and comes apart.",
+ "long": "Cracks run from the worked place first. Then the rock gives way: large pieces move slowly, small ones fast, and the ore lies among them. On the ground dust hangs and drifts; in a vacuum it flies on.",
+ "files": {
+  "data": "effects/rock_break.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/crack.glsl",
+   "effects/shaders/puff.glsl",
+   "effects/shaders/sparks.glsl"
+  ]
+ },
+ "picture": "effects/renders/rock_break.png",
+ "values": {
+  "use": "Deposits that are used up, and small asteroids."
+ }
+}

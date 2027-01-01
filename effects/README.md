@@ -14,15 +14,26 @@ and nothing paints a halo: light comes from volumes, surfaces and sparks that ar
 | Hit on a hull: torpedo, beam | `hull_hit.json` | `blast.glsl`, `beam.glsl`, `jet.glsl`, `sparks.glsl`, `mark.glsl` | the shot that meets the hull |
 | Torn section: air, fire, hot edges, sparks, arcs | `breach.json` | `jet.glsl`, `ember.glsl`, `sparks.glsl`, `arc.glsl` | a section that breaks off |
 | Damage marks: dent, scorch, hole, cut, bullet and more | `marks.json` | `mark.glsl` | any hit |
-| Fire, on a deck and in free fall | `fire.json` | `fire.glsl`, `jet.glsl`, `sparks.glsl` | the game |
+| Fire on a floor, along a line, up a wall, on things, in free fall | `fire.json` | `fire.glsl`, `char.glsl`, `jet.glsl`, `sparks.glsl` | the game |
 | Smoke that fills a room | `smoke.json` | `smoke.glsl` | a fire in a room |
 | Electrical arcs | `arc.json` | `arc.glsl`, `sparks.glsl` | a torn cable or console |
 | Stun | `stun.json` | `stun.glsl` | clips `Hit`, then `Fall` |
 | Steam, extinguisher, breath | `gas.json` | `jet.glsl` | a burst pipe, a marker, each breath |
 | Dust in the air | `air.json` | `fall.glsl` | the room |
+| Mining beam | `mining_beam.json` | `beam.glsl`, `jet.glsl`, `sparks.glsl`, `mark.glsl` | marker `Muzzle_01` of the beam head |
+| Rock that cracks and breaks | `rock_break.json` | `crack.glsl`, `puff.glsl`, `sparks.glsl` | a deposit or an asteroid that gives way |
+| Drill dust | `drill.json` | `crack.glsl`, `jet.glsl`, `sparks.glsl` | marker `Muzzle` of the drill, clip `Work` |
+| Tractor beam | `tractor.json` | `tractor.glsl` | marker `Tractor_nn` |
+| Scan and outline | `scan.json` | `scan.glsl` | the game |
+| Weather: rain, snow, sandstorm, ash, fog, lightning | `weather.json` | `weather.glsl`, `haze.glsl`, `fall.glsl`, `arc.glsl` | the world: `worlds` |
+| Glass: clean, worn, cracked, broken | `glass.json` | `glass.glsl`, `sparks.glsl` | materials of windows |
+| Hologram | `hologram.json` | `hologram.glsl` | the game |
+| Field of an open bay | `bay_field.json` | `bay_field.glsl` | node `BayField_nn`, clip `BayDoor_nn_Open` |
+| A star seen from close by | `sun.json` | `sun.glsl` | closer than 30 of its radii |
+| Thruster puffs | `thruster.json` | `jet.glsl`, `exhaust.glsl` | marker `RCS_nn` |
 
 To see them, serve the root of this repo (`python -m http.server 8123 --bind 127.0.0.1`) and open `/tools/effect_view/`. That page is also a complete example in
-three.js: `tools/effect_view/effects.js`. `tools/effect_view/shoot.py` takes pictures of it and measures it.
+three.js: `tools/effect_view/effects.js` and the files beside it. `tools/effect_view/shoot.py` takes pictures of it and measures it.
 
 ## The same for all
 
@@ -37,7 +48,7 @@ three.js: `tools/effect_view/effects.js`. `tools/effect_view/shoot.py` takes pic
 
 ### Volumes
 
-`exhaust`, `dust`, `puff`, `jet`, `blast`, `fire` and `smoke` march along the line of sight. Draw them like this:
+`exhaust`, `dust`, `puff`, `jet`, `blast`, `fire`, `smoke`, `haze` and `sunAir` march along the line of sight. Draw them like this:
 
 1. Draw everything solid, and keep its depth.
 2. Draw each volume's box, back faces only and without depth test, into a picture of half the width and height. The shader needs the distance to the nearest
@@ -62,10 +73,20 @@ Milliseconds on an RTX 4070 at 2560 x 1440, when the effect fills much of the pi
 | Torpedo or beam on a hull | 0.6, 0.45 | 0.2 |
 | Torn section with four streams and four fires | 0.9 | 0.3 |
 | Damage marks | 0.25 to 0.4 | falls with their size on the screen |
-| Fire, in free fall | 0.85, 0.4 | 0.35, 0.2 |
+| Fire on a wall, on a crate, in free fall | 1.9, 0.9, 0.4 | 0.55, 0.5, 0.2 |
 | Smoke in a room | 0.5 | 0.2 |
 | Steam, extinguisher, breath | 0.3, 0.7, 0.1 | 0.15, 0.25, 0.05 |
 | Arcs, stun, dust in the air | 0.1 or less | the same |
+| Mining beam, drill dust | 0.8, 0.75 | 0.4, 0.45 |
+| Breaking rock, at the thickest dust | 1.5 | 0.6 |
+| Tractor beam, scan, glass, hologram, bay field | 0.2 or less | the same |
+| Rain, snow, ash, fog, sandstorm | 1.2, 1.0, 1.1, 1.4, 0.7 | 1.0, 0.8, 0.8, 1.1, 0.5 |
+| The wall of a sandstorm | 3.7 | 2.9 |
+| A star that fills the picture, its corona | 2.5, 2.1 | 2.0, 1.8 |
+| Thruster puff | 0.35 | 0.1 |
+
+Shadows are not counted. A fire's light in a furnished hallway can cost far more than its flames, as it draws the whole place again for its shadows: give one light shadows, and let only what stands close cast them.
+A hologram and a scan's outline draw their model once or twice more, so use a lighter version of it.
 
 ## Engine exhaust
 
@@ -132,7 +153,7 @@ In a vacuum an explosion doesn't roll or rise. `blast` is a flash, then a shell 
 +Z points away from the hull. The marks it leaves are a dent, scorch and a hole, in this order.
 
 `beam` is drawn on a flat strip that faces the viewer and is as wide as the beam itself. Where it touches the hull, `jet` carries metal vapor away from it, sparks fly, and a mark of the kind
-`trail` grows along its path.
+`trail` grows along its path. The mining beam works in the same way, slower and with much more dust.
 
 A torn section needs no model of its own. Put these along the torn edge, at rooms, pipes and cables:
 
@@ -150,6 +171,8 @@ a beam. Two ways to use them:
 - **In the surface's own material**, which is best. `markNormal` turns three heights into a normal, so that dents bend the light. Keep the eight newest marks of each ship in its material.
 - **As a decal** a few millimeters clear of the surface, or projected onto it. Use this for everything older, and bake it where the engine can.
 
+A dent is pressed sheet metal: a smooth hollow with a few sharp creases, paint that cracked along them, and the grid of frames that holds the plate showing through.
+
 Where `deep` is above 0 there is a hole: show `markInside`, which draws frames and pipes in the dark behind the plates. No part of the model has to be cut. A mark is its kind, place, size, age and
 seed, so a saved game keeps all damage in a few bytes each.
 
@@ -160,7 +183,13 @@ it stands at `reach`, and then it drifts with `lift`. `uJetTime.y` lets a stream
 
 ## Fire and smoke
 
-`fire` counts in radii of what burns, +Y up. `uFire.z` goes from 1 on a deck to 0 in free fall. Without gravity nothing rises: the flame is a dim blue ball that lives only on moving air.
+A fire has a fuel, and the fuel gives it its shape. `uFuel` is the box of what burns: flat for spilled fuel, long and thin for a cable or the foot of a wall, upright for a wall, or the size of a crate
+or console, which the flames wrap. Its last number is the share that has caught, so the fire spreads. Tongues of different height stand along it and come and go. `fuels` in `fire.json` has one set of numbers for each.
+
+`char_` goes into the material of what burns and of what stands beside it: soot above, cracked black scales where it burned, embers in the cracks. The fire's light casts shadows, and it is two
+lights that flicker on their own, so that shadows move on the walls.
+
+`fire` counts in units of `uWind.w` meters, +Y up. `uFire.z` goes from 1 on a deck to 0 in free fall. Without gravity nothing rises: the flame is a dim blue ball that lives only on moving air.
 Multiply the point light by `firePower()`, or by any slow flicker that suits: larger fires flicker more slowly, by 1 / square root of the radius.
 
 `smoke` fills the box of a room, so give each room its own. It is lit by up to four lamps, which matters more than its density: give it the fire, the emergency lights and the players' hand lamps.

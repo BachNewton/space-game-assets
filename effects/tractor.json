@@ -1,0 +1,13 @@
+{"id": "tractor",
+ "about": "A tractor beam takes hold of a thing and draws it in.",
+ "shaders": ["shaders/common.glsl", "shaders/tractor.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw", "cultures": "cultures.json"},
+ "starts_with": {"marker": "Tractor_nn, +Z along the beam. Use it in place of the ship's effects/tractor_beam.glb"},
+ "duration_s": "As long as it holds", "loop": true,
+ "takes_s": 1.2, "lets_go_s": 0.5,
+ "cone": {"about": "From the head to just past the middle of the target, as wide there as the target. A second cone at 0.55 of the radius gives depth", "radius_at_ship_m": 1.6, "inner": 0.55},
+ "waves": {"apart_m": 9, "speed_m_s": 14, "sharp": 7},
+ "pull": "The waves run toward the ship when it pulls, away from it when it pushes (negative speed), and stand still when it holds. The target stops turning within 4 s",
+ "strain": "While the target fights it: strength = 0.75 + 0.25 * noise at 9 per s",
+ "far": {"about": "Beyond 2 km: one cone, nothing on the target"},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560x1440, filling much of the picture", "near": 0.1, "far": 0.1}}

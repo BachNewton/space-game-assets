@@ -1,0 +1,12 @@
+{"id": "thruster",
+ "about": "Small thrusters that turn and nudge a ship: short, straight puffs of cold gas with a spark of light at the nozzle.",
+ "shaders": ["shaders/common.glsl", "shaders/jet.glsl", "shaders/exhaust.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw", "cultures": "cultures.json"},
+ "starts_with": {"marker": "RCS_nn, +Z along the puff", "event": "The ship turns or moves sideways"},
+ "which": "Force of a nozzle on the ship: f = -(its +Z). To turn around an axis w fire those with dot(cross(place - middle, f), w) above 0.35 of the largest such value. To move along d fire those with dot(f, d) above 0.7. To stop, the same for the opposite",
+ "puff": {"seconds": 0.16, "every_s": 0.38, "about": "A turn starts with one or two puffs and ends with as many the other way. In between nothing burns: that is what makes it look like space"},
+ "sizes": {"shuttle": {"radius_m": 0.05, "spread": 0.26, "speed_m_s": 30, "life_s": 0.28, "hides": 0.65}, "ship": {"radius_m": 0.35, "spread": 0.24, "speed_m_s": 70, "life_s": 0.5, "hides": 0.55}},
+ "color": [0.80, 0.84, 0.90], "ragged": 0.8, "mouth": {"about": "exhaust.glsl, kind bell, for the same time", "length": 5},
+ "the_joined": "No gas: show the exhaust's field rings at the nozzle only",
+ "far": {"about": "Beyond 600 m (ship) or 120 m (shuttle) leave it out"},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560x1440, filling much of the picture, close to one nozzle", "near": 0.35, "far": 0.1}}

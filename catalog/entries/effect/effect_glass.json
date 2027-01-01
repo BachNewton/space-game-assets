@@ -1,0 +1,20 @@
+{
+ "id": "effect_glass",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Glass",
+ "state": "ready",
+ "short": "Windows that are clean, worn, cracked or broken.",
+ "long": "Clean glass shows only by its reflections. Hands and years leave a film and scratches. A hit leaves a web of cracks, and a hard one knocks the middle out.",
+ "files": {
+  "data": "effects/glass.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/glass.glsl"
+  ]
+ },
+ "picture": "effects/renders/glass.png",
+ "values": {
+  "use": "Windows, visors, cases and screens."
+ }
+}

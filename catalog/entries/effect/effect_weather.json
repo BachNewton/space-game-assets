@@ -1,0 +1,23 @@
+{
+ "id": "effect_weather",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Weather",
+ "state": "ready",
+ "short": "Rain, snow, sandstorms, ash, fog and lightning.",
+ "long": "Each world has the weather that its air, water, heat and wind allow. Ground, ships and people get wet or covered. A sandstorm shows as a wall on the horizon minutes before it arrives.",
+ "files": {
+  "data": "effects/weather.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/fall.glsl",
+   "effects/shaders/haze.glsl",
+   "effects/shaders/weather.glsl",
+   "effects/shaders/arc.glsl"
+  ]
+ },
+ "picture": "effects/renders/weather.png",
+ "values": {
+  "use": "Every world with air that players land on."
+ }
+}

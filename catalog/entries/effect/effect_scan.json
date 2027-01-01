@@ -1,0 +1,20 @@
+{
+ "id": "effect_scan",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Scan",
+ "state": "ready",
+ "short": "A thin line that passes over a thing, and its outline.",
+ "long": "A plane of light sweeps once across the thing and leaves a faint grid that fades. Afterward an outline in the culture's color marks it, hidden by whatever stands in front.",
+ "files": {
+  "data": "effects/scan.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/scan.glsl"
+  ]
+ },
+ "picture": "effects/renders/scan.png",
+ "values": {
+  "use": "Scanning ships, rocks, places and things."
+ }
+}
