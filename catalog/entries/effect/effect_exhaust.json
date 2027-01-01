@@ -1,0 +1,20 @@
+{
+ "id": "effect_exhaust",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Engine exhaust",
+ "state": "ready",
+ "short": "The stream behind a main engine.",
+ "long": "The stream behind a main engine. It spreads, cools and goes dark within a few lengths of the nozzle. Its color and its shape tell whose ship it is.",
+ "files": {
+  "data": "effects/exhaust.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/exhaust.glsl"
+  ]
+ },
+ "picture": "effects/renders/exhaust.png",
+ "values": {
+  "use": "Every main engine and thruster while it burns."
+ }
+}

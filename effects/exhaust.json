@@ -1,0 +1,12 @@
+{"id": "exhaust",
+ "about": "The stream behind a main engine, for every starship and shuttlecraft. It runs as long as the engine does.",
+ "shaders": ["shaders/common.glsl", "shaders/exhaust.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw", "mouths": "engines.json", "cultures": "cultures.json"},
+ "starts_with": {"marker": "Main_nn", "clip": "Drive_Ignite", "at_s": 0.35},
+ "duration_s": null, "loop": true,
+ "power": {"about": "uJet.w. The stream grows from 0.3 of its length at power 0 to all of it at power 1.", "idle": 0.15, "cruise": 0.6, "full": 1.0, "rise_s": 0.7, "fall_s": 1.1},
+ "kinds": {"bell": 0, "furnace": 1, "grid": 2, "cooled": 3, "field": 4},
+ "size": "mouths give the width; cultures.json gives the length and the flow in mouth sizes",
+ "light": {"about": "One point light for a ship's engines together, half a mouth behind them, in the culture's light color. Candela for each square meter of open mouth, at full power.", "cd_per_m2": 6, "share": {"cooled": 0.15, "field": 0.1}, "range_mouths": 30},
+ "far": {"define": "EXHAUST_FAR", "from_mouths": 120, "then": "Beyond 1200 mouth sizes leave it out. The engine's own glowing surface is enough."},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560 x 1440. The volumes behind the ship. Most costly: the Ombrey starship, seen from behind. The Common Resolve takes 0.1", "near": 0.8, "far": 0.16}}

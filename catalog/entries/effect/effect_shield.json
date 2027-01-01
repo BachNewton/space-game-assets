@@ -1,0 +1,20 @@
+{
+ "id": "effect_shield",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Shield under fire",
+ "state": "ready",
+ "short": "Waves run over a shield from where it was struck.",
+ "long": "Waves run over a shield from where it was struck. A weak shield drops out in patches. One that gives way opens from the last hit, and the hull lies bare.",
+ "files": {
+  "data": "effects/shield_hit.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/shield.glsl"
+  ]
+ },
+ "picture": "effects/renders/shield.png",
+ "values": {
+  "use": "Every hit on a shield, and its end."
+ }
+}

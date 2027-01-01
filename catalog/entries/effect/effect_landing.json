@@ -1,0 +1,23 @@
+{
+ "id": "effect_landing",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Landing",
+ "state": "ready",
+ "short": "What a landing craft stirs up.",
+ "long": "What a landing craft stirs up: dust that rolls outward, straight rays of it where there is no air, snow, or spray. Rock and sand glow for a while under the jets.",
+ "files": {
+  "data": "effects/landing.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/dust.glsl",
+   "effects/shaders/mark.glsl",
+   "effects/shaders/sparks.glsl",
+   "effects/shaders/exhaust.glsl"
+  ]
+ },
+ "picture": "effects/renders/landing.png",
+ "values": {
+  "use": "A shuttlecraft that lands or starts."
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "effect_hand_shot",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Hand weapon shot",
+ "state": "ready",
+ "short": "The flash, the flight and the mark that it leaves.",
+ "long": "The flash at the muzzle, the flight, and what it does where it lands: sparks from metal, chips from rock, a smoldering hole in cloth, waves on a shield.",
+ "files": {
+  "data": "effects/shot.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/shot.glsl",
+   "effects/shaders/sparks.glsl",
+   "effects/shaders/mark.glsl",
+   "effects/shaders/puff.glsl",
+   "effects/shaders/exhaust.glsl",
+   "effects/shaders/shield.glsl"
+  ]
+ },
+ "picture": "effects/renders/shot.png",
+ "values": {
+  "use": "Every ranged hand weapon."
+ }
+}

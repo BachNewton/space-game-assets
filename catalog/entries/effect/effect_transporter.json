@@ -1,0 +1,21 @@
+{
+ "id": "effect_transporter",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Transporter",
+ "state": "ready",
+ "short": "A person goes slice by slice, and stands whole somewhere else.",
+ "long": "A front passes through the body, and behind it the body fades slice by slice. Every people uses the same physics, each with its own pace and color.",
+ "files": {
+  "data": "effects/transporter.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/transporter.glsl",
+   "effects/shaders/puff.glsl"
+  ]
+ },
+ "picture": "effects/renders/transporter.png",
+ "values": {
+  "use": "People and cargo on their way through a transporter."
+ }
+}

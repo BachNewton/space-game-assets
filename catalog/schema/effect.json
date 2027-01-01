@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "effect",
- "description": "An explosion or another effect that everybody shares",
+ "description": "An explosion or another effect that everybody shares. It has a model, or files.data: the JSON file in effects/ that says how to draw it with its shaders",
  "type": "object",
  "properties": {
   "id": {
@@ -60,7 +60,6 @@
   "short",
   "long",
   "state",
-  "model",
   "values"
  ],
  "additionalProperties": false

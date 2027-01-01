@@ -1,0 +1,117 @@
+{"about": "Built by effects/measure_engines.py. One entry for each exhaust: the markers it covers, and half the width and height of its mouth in meters. 'at' only where one exhaust covers several markers. 'cells' is a grid of small jets, 'fill' the open share of each cell.",
+ "craft": {
+  "amarit_ship": {"model": "lamp-unbroken/lamp_unbroken.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_02"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_03"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_04"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_05"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_06"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_07"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_08"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_09"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_10"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_11"], "shape": "round", "half": [1.5, 1.5]},
+    {"markers": ["Main_12"], "shape": "round", "half": [1.5, 1.5]}]},
+  "amarit_shuttle": {"model": "lamp-unbroken/carried_ember.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "round", "half": [0.56, 0.56]},
+    {"markers": ["Main_02"], "shape": "round", "half": [0.56, 0.56]},
+    {"markers": ["Main_03"], "shape": "round", "half": [0.56, 0.56]},
+    {"markers": ["Main_04"], "shape": "round", "half": [0.56, 0.56]},
+    {"markers": ["Main_05"], "shape": "round", "half": [0.56, 0.56]},
+    {"markers": ["Main_06"], "shape": "round", "half": [0.56, 0.56]}]},
+  "brannoc_ship": {"model": "oathkeepers-anvil/oathkeepers_anvil.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [4.0, 6.5]},
+    {"markers": ["Main_02"], "shape": "box", "half": [5.5, 8.4]},
+    {"markers": ["Main_03"], "shape": "box", "half": [4.0, 6.5]}]},
+  "brannoc_shuttle": {"model": "oathkeepers-anvil/first_spark.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "round", "half": [1.35, 1.35]}]},
+  "hallin_ship": {"model": "long-winter/long_winter.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "round", "half": [2.27, 2.25]},
+    {"markers": ["Main_02"], "shape": "round", "half": [2.27, 2.25]},
+    {"markers": ["Main_03"], "shape": "round", "half": [2.27, 2.25]},
+    {"markers": ["Main_04"], "shape": "round", "half": [2.27, 2.25]},
+    {"markers": ["Main_05"], "shape": "round", "half": [2.27, 2.25]},
+    {"markers": ["Main_06"], "shape": "round", "half": [2.27, 2.25]}]},
+  "hallin_shuttle": {"model": "long-winter/short_thaw.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "round", "half": [0.51, 0.51]},
+    {"markers": ["Main_02"], "shape": "round", "half": [0.51, 0.51]}]},
+  "human_ship": {"model": "common-resolve/common_resolve.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "round", "half": [2.75, 2.75]},
+    {"markers": ["Main_02"], "shape": "round", "half": [2.75, 2.75]},
+    {"markers": ["Main_03"], "shape": "round", "half": [2.75, 2.75]},
+    {"markers": ["Main_04"], "shape": "round", "half": [2.75, 2.75]}]},
+  "human_shuttle": {"model": "common-resolve/good_errand.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "round", "half": [0.42, 0.42]},
+    {"markers": ["Main_02"], "shape": "round", "half": [0.42, 0.42]}]},
+  "joined_ship": {"model": "unanimous/unanimous.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "round", "half": [27.9, 27.9]},
+    {"markers": ["Main_02"], "shape": "round", "half": [27.9, 27.9]},
+    {"markers": ["Main_03"], "shape": "round", "half": [27.9, 27.9]},
+    {"markers": ["Main_04"], "shape": "round", "half": [27.9, 27.9]},
+    {"markers": ["Main_05"], "shape": "round", "half": [27.9, 27.9]},
+    {"markers": ["Main_06"], "shape": "round", "half": [27.9, 27.9]}]},
+  "joined_shuttle": {"model": "unanimous/every_courtesy.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [1.05, 0.86]}]},
+  "kesh_ship": {"model": "foregone-conclusion/foregone_conclusion.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [2.75, 2.75]},
+    {"markers": ["Main_02"], "shape": "box", "half": [2.75, 2.75]}]},
+  "kesh_shuttle": {"model": "foregone-conclusion/settled_matter.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [0.56, 0.82]},
+    {"markers": ["Main_02"], "shape": "box", "half": [0.56, 0.82]}]},
+  "lorune_ship": {"model": "second-memory/second_memory.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "round", "half": [2.24, 2.21]},
+    {"markers": ["Main_02"], "shape": "round", "half": [2.24, 2.21]},
+    {"markers": ["Main_03"], "shape": "round", "half": [2.24, 2.21]}]},
+  "lorune_shuttle": {"model": "second-memory/margin_note.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [0.88, 1.72]}]},
+  "marowen_ship": {"model": "open-horizon/open_horizon.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [5.25, 6.04], "cells": [10, 11], "fill": 0.6},
+    {"markers": ["Main_02"], "shape": "box", "half": [3.31, 3.83], "cells": [6, 7], "fill": 0.6},
+    {"markers": ["Main_03"], "shape": "box", "half": [3.31, 3.83], "cells": [6, 7], "fill": 0.6}]},
+  "marowen_shuttle": {"model": "open-horizon/day_trip.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [1.0, 0.9], "cells": [4, 4], "fill": 0.6}]},
+  "ombrey_ship": {"model": "compound-interest/compound_interest.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [3.68, 3.68], "cells": [5, 5], "fill": 0.6},
+    {"markers": ["Main_02"], "shape": "box", "half": [3.68, 3.68], "cells": [5, 5], "fill": 0.6},
+    {"markers": ["Main_03"], "shape": "box", "half": [3.68, 3.68], "cells": [5, 5], "fill": 0.6},
+    {"markers": ["Main_04"], "shape": "box", "half": [3.68, 3.68], "cells": [5, 5], "fill": 0.6},
+    {"markers": ["Main_05"], "shape": "box", "half": [3.68, 3.68], "cells": [5, 5], "fill": 0.6},
+    {"markers": ["Main_06"], "shape": "box", "half": [3.68, 3.68], "cells": [5, 5], "fill": 0.6},
+    {"markers": ["Main_07"], "shape": "box", "half": [3.68, 3.68], "cells": [5, 5], "fill": 0.6},
+    {"markers": ["Main_08"], "shape": "box", "half": [3.68, 3.68], "cells": [5, 5], "fill": 0.6}]},
+  "ombrey_shuttle": {"model": "compound-interest/petty_cash.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [0.62, 0.62], "cells": [4, 4], "fill": 0.6},
+    {"markers": ["Main_02"], "shape": "box", "half": [0.62, 0.62], "cells": [4, 4], "fill": 0.6},
+    {"markers": ["Main_03"], "shape": "box", "half": [0.62, 0.62], "cells": [4, 4], "fill": 0.6},
+    {"markers": ["Main_04"], "shape": "box", "half": [0.62, 0.62], "cells": [4, 4], "fill": 0.6}]},
+  "oshene_ship": {"model": "still-reckoning/still_reckoning.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [2.95, 9.4]},
+    {"markers": ["Main_02"], "shape": "box", "half": [3.7, 9.45]}]},
+  "oshene_shuttle": {"model": "still-reckoning/small_proof.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [0.87, 1.05]}]},
+  "pellin_ship": {"model": "borrowed-fortune/borrowed_fortune.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [1.32, 1.27]},
+    {"markers": ["Main_02"], "shape": "box", "half": [1.32, 1.27]},
+    {"markers": ["Main_03"], "shape": "box", "half": [1.32, 1.27]},
+    {"markers": ["Main_04"], "shape": "box", "half": [1.32, 1.27]},
+    {"markers": ["Main_05"], "shape": "box", "half": [0.55, 0.4]},
+    {"markers": ["Main_06"], "shape": "box", "half": [0.55, 0.4]},
+    {"markers": ["Main_07"], "shape": "box", "half": [0.55, 0.4]},
+    {"markers": ["Main_08"], "shape": "box", "half": [0.35, 0.85]},
+    {"markers": ["Main_09"], "shape": "box", "half": [0.35, 0.85]},
+    {"markers": ["Main_10"], "shape": "box", "half": [0.35, 0.85]},
+    {"markers": ["Main_11"], "shape": "box", "half": [0.35, 0.85]}]},
+  "pellin_shuttle": {"model": "borrowed-fortune/loose_change.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [1.38, 1.23]}]},
+  "selvane_ship": {"model": "unspoken-answer/unspoken_answer.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [2.55, 2.04]},
+    {"markers": ["Main_02"], "shape": "box", "half": [2.17, 2.04]},
+    {"markers": ["Main_03"], "shape": "box", "half": [2.16, 2.04]}]},
+  "selvane_shuttle": {"model": "unspoken-answer/sealed_note.glb", "exhausts": [
+    {"markers": ["Main_01"], "shape": "box", "half": [0.66, 0.48]},
+    {"markers": ["Main_02"], "shape": "box", "half": [0.66, 0.48]}]},
+  "stelk_ship": {"model": "standing-order/standing_order.glb", "exhausts": [
+    {"markers": ["Main_01", "Main_02", "Main_03", "Main_04", "Main_05", "Main_06", "Main_07", "Main_08", "Main_09", "Main_10", "Main_11", "Main_12", "Main_13", "Main_14", "Main_15", "Main_16", "Main_17", "Main_18", "Main_19", "Main_20", "Main_21", "Main_22", "Main_23", "Main_24", "Main_25", "Main_26", "Main_27", "Main_28", "Main_29", "Main_30", "Main_31", "Main_32", "Main_33", "Main_34", "Main_35"], "shape": "box", "at": [0.0, 0.0, -73.6], "half": [21.0, 15.0], "cells": [7, 5], "fill": 0.71}]},
+  "stelk_shuttle": {"model": "standing-order/second_notice.glb", "exhausts": [
+    {"markers": ["Main_01", "Main_02", "Main_03", "Main_04", "Main_05", "Main_06", "Main_07", "Main_08", "Main_09", "Main_10", "Main_11", "Main_12", "Main_13", "Main_14", "Main_15"], "shape": "box", "at": [0.0, -1.01, -4.61], "half": [2.5, 1.35], "cells": [5, 3], "fill": 0.77}]}}}

@@ -1,0 +1,22 @@
+{"id": "shot",
+ "about": "A shot from a hand weapon: muzzle, flight and impact. The kind belongs to the weapon, the impact to the surface.",
+ "shaders": ["shaders/common.glsl", "shaders/shot.glsl", "shaders/sparks.glsl", "shaders/mark.glsl", "shaders/puff.glsl", "shaders/exhaust.glsl", "shaders/shield.glsl"],
+ "data": {"noise": "../shared/nebulae/volumes/detail.raw", "cultures": "cultures.json"},
+ "starts_with": {"marker": "Muzzle", "clip": "Shoot", "at_s": 0.0},
+ "loop": false,
+ "flight": {
+   "pulse": {"kind": 0, "speed_m_s": 160, "length_m": 1.5, "width_m": 0.045, "light_cd": 5},
+   "slug": {"kind": 1, "speed_m_s": 340, "length_m": 2.6, "width_m": 0.014, "light_cd": 0.6},
+   "flare": {"kind": 2, "speed_m_s": 70, "length_m": 0.5, "width_m": 0.045, "light_cd": 15},
+   "ring": {"kind": 3, "speed_m_s": 45, "length_m": 0.5, "width_m": 0.5, "light_cd": 1.5},
+   "line": {"kind": 4, "speed_m_s": 60, "length_m": 1.2, "width_m": 0.012, "light_cd": 0.5}},
+ "weapons": {"human": "pulse", "kesh": "pulse", "lorune": "pulse", "ombrey": "pulse", "selvane": "pulse", "stelk": "pulse", "amarit": "slug", "brannoc": "slug", "oshene": "slug", "pellin": "slug", "hallin": "flare", "joined": "ring", "marowen": "line"},
+ "muzzle": {"about": "exhaust.glsl from the Muzzle marker. Slugs and flares: kind bell in the color of hot gas, and a puff of smoke. Others: kind cooled in the culture's color", "mouth_m": 0.014, "length": 16, "spread": 0.35, "seconds": 0.07, "light_cd": 5, "light_s": 0.06},
+ "impact": {
+   "metal": {"sparks": 170, "speed_m_s": 12, "spread": 0.6, "drag": 2.6, "life_s": 0.8, "grain_m": 0.0011, "ricochet": 0.45, "chips": 0, "mark": 0, "mark_m": 0.085, "glow_s": 4, "puff": {"radius_m": 0.24, "seconds": 1.4, "hides": 0.14, "color": [0.42, 0.42, 0.44]}},
+   "rock": {"sparks": 16, "speed_m_s": 7, "spread": 0.7, "drag": 2.0, "life_s": 0.30, "grain_m": 0.0012, "ricochet": 0.2, "chips": 90, "chip_m": 0.005, "mark": 1, "mark_m": 0.12, "glow_s": 1.5, "puff": {"radius_m": 0.48, "seconds": 2.2, "hides": 0.45, "color": [0.40, 0.33, 0.25]}},
+   "cloth": {"sparks": 12, "speed_m_s": 2.2, "spread": 0.9, "drag": 4.0, "life_s": 0.5, "grain_m": 0.0009, "ricochet": 0.0, "chips": 0, "mark": 2, "mark_m": 0.075, "glow_s": 7, "puff": {"radius_m": 0.20, "seconds": 2.6, "hides": 0.16, "color": [0.50, 0.49, 0.47]}},
+   "shield": {"about": "shield.glsl with uScale 0.03 on the shield that the person carries. No sparks and no mark", "power": 1.0, "seconds": 1.2}},
+ "light": {"about": "A point light 0.35 m in front of the impact", "cd": 2.2, "seconds": 0.10},
+ "far": {"about": "Beyond 25 m: a third of the sparks and no puff. Beyond 80 m: only the shot, its light and the mark"},
+ "cost_ms": {"about": "Milliseconds on an RTX 4070 at 2560 x 1440. Impact seen from two meters: sparks, chips and mark 0.05, puff 0.11. A shield that is hit: 0.15", "near": 0.16, "far": 0.03}}

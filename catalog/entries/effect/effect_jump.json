@@ -1,0 +1,21 @@
+{
+ "id": "effect_jump",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Faster-than-light jump",
+ "state": "ready",
+ "short": "A ship folds space around itself, and is gone.",
+ "long": "A ship folds space around itself into a pocket. The stars behind it bend, its light turns red, and the place is empty. Where it arrives, the pocket opens again.",
+ "files": {
+  "data": "effects/jump.json",
+  "shaders": [
+   "effects/shaders/common.glsl",
+   "effects/shaders/jump.glsl",
+   "effects/shaders/exhaust.glsl"
+  ]
+ },
+ "picture": "effects/renders/jump.png",
+ "values": {
+  "use": "Leaving, travelling and arriving faster than light."
+ }
+}

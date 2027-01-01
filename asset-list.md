@@ -35,8 +35,9 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Ground vehicles and cargo handlers | Missing; a few machines stand in bays |
 | Day and night on the ground: sky, sun, clouds and stars for each world, and lit windows, lamps and signs in cities | Planned with the cities and wild places |
 | Explosions, and the starships' shields, beams, torpedoes and tractor beams | Ready |
-| Engine glow and trails, faster-than-light jump, transporter, hand weapon fire, sparks, smoke, fire, dust, weather | Missing as effects ready to use |
-| Landing effects: dust, snow, spray, engine glow on the ground | Missing |
+| Engine exhaust, faster-than-light jump, shield hits, transporter, hand weapon fire with impacts (`effects/`) | Ready as shaders; untested in a game engine |
+| Sparks, smoke, fire, hull breaches, weather | Being made |
+| Landing effects: dust, snow, spray, and dust without air (`effects/`) | Ready as shaders; untested in a game engine |
 | Scanning and mining effects: scan beam, outline of a scanned thing, drill dust, rock breaking, tractor pull | Missing |
 
 ## Heard
@@ -80,8 +81,8 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | Templates and a check, so that somebody new can add a ship, item, person, place or mission | Partly: the guides and tools |
 | Lanes and holding places for ship traffic, and walking routes for people | Missing |
 | Collision shapes | On 276 of 737 files; check which of the rest need one |
-| Lighter versions for a distance (`universe-guide.md`, section 1) | Only asteroids, capitals and *Unanimous* have them, in three older arrangements. Missing on all other ships, stations, people, satellites, debris and worlds |
-| A tool that makes lighter versions and compares them with the full model | Missing; to be made with the new Common Resolve |
+| Lighter versions for a distance (`universe-guide.md`, section 1) | Partly: asteroids, debris, torpedoes, satellites, beacons, derelicts and civilian ships have them. Missing on starships, stations, shuttlecraft, people, capitals, animals, plants, buildings and worlds: `python tools/lod.py --missing` lists them |
+| A tool that makes lighter versions and compares them with the full model (`tools/lod.py`) | Ready. It doesn't make the smaller pictures that worlds need, nor whole cities |
 | Where people can walk, sit, take cover and appear | Partly: markers exist in rooms |
 | Shaders: worlds, stars, nebulae, shields, holograms, glass | Partly: worlds, stars and nebulae |
 | Lamps in every room, with color, strength and size | Missing |
