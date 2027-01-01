@@ -62,4 +62,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | Lighter versions for a distance | Capitals and a few others; missing on ships, people and rooms |
 | Where people can walk, sit, take cover and appear | Partly: markers exist in rooms |
 | Shaders: worlds, stars, nebulae, shields, holograms, glass | Partly: a recipe for worlds |
-| Proof that it works: every kind of asset loaded, lit and moving in a real game engine | Missing |
+| Lamps in every room, with color, strength and size | Missing |
+| Walls and floors with real thickness | Missing in many rooms |
+| Proof that it works in a real game engine | Started: the `space-game` project runs release v2 in Godot; the realistic models are untested |
+| A logo and an app icon for the game | Missing |
