@@ -61,8 +61,11 @@ their length and whether they loop. Clips marked `extra` belong to that model al
 
 https://bachnewton.github.io/space-game-assets/ shows pictures and every model live in 3D.
 
-    python tools/showcase/publish.py --check     # what is new or changed since the site was last published
-    python tools/showcase/publish.py             # rebuild and publish everything
+The site shows the newest release: `tools/release.py` updates it. To see what has changed since then:
+
+    python tools/showcase/publish.py --check
+
+To look at the pages on this computer, run `models.py`, `web.py --local` and `serve.py` in `tools/showcase`.
 
 GitHub Pages holds the pages and pictures. Models are on a Cloudflare Worker that only holds files, which costs nothing
 on the free plan (20,000 files of 25 MiB; larger models are cut into pieces). None of it enters Git.

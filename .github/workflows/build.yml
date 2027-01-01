@@ -42,7 +42,7 @@ jobs:
       contents: write                                                  # to read and add files of the draft release
     strategy:
       fail-fast: false
-      max-parallel: 10                                                 # half of the 20 jobs that may run at once, so that the website never waits
+      max-parallel: 20                                                 # as many as a free account may run at once
       matrix:
         part: ${{ fromJSON(inputs.parts) }}
     name: Part ${{ matrix.part }}

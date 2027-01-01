@@ -1,5 +1,6 @@
 """Saves the finished models and textures as a GitHub release: one zip per folder, checked after the upload.
-building-a-game.md goes with them, and the notes start with it and hold changes.md.
+building-a-game.md goes with them, and the notes start with it and hold changes.md. The showcase site is updated in the same step, and only here:
+the release stays a draft until the site has everything too.
 
     python tools/release.py v2 [--keep]     --keep leaves the zips in downloads/release-v2 afterwards
 
@@ -84,10 +85,12 @@ Using these in a game or other project needs permission first: [LICENSE.md]({hom
 
 def main():
     tag, keep = sys.argv[1], "--keep" in sys.argv
+    hold = os.path.join(ROOT, "tools", "slots", "hold")
+    if os.path.exists(hold) and open(hold, encoding="utf-8").read().strip():
+        sys.exit("NOT RELEASED: unfinished files are listed in tools/slots/hold. Finish them, or move them out of the repo, then remove their lines")
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "showcase", "models.py")], check=True, env=dict(os.environ, PYTHONUTF8="1"))
-    if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["game_guide.py", "--release"], ["clips.py"], ["interface.py"], ["ports.py"], ["grips.py"], ["zfight.py", "--published"])]):
+    if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["game_guide.py", "--release"], ["clips.py"], ["interface.py"], ["ports.py"], ["grips.py"], ["zfight.py", "--published"], ["lod.py", "--missing"])]):
         sys.exit("NOT RELEASED: put right what is named above (models: tools/finish.py, building-a-game.md: tools/game_guide.py), then try again")
-    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "lod.py"), "--missing"])           # only says what lacks lighter versions
     env = dict(os.environ, GH_TOKEN=subprocess.run(["gh", "auth", "token", "--user", REPO.split("/")[0]], capture_output=True, text=True, check=True).stdout.strip())
     gh = lambda *a: subprocess.run(["gh", *a, "--repo", REPO], capture_output=True, text=True, encoding="utf-8", env=env)
     out = os.path.join(ROOT, "downloads", "release-" + tag)
@@ -119,6 +122,7 @@ def main():
     bad = [n for n in want if up.get(n) != want[n]]
     if bad:
         sys.exit("NOT CONFIRMED, still a draft: " + ", ".join(bad))
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "showcase", "publish.py")], check=True)          # the site shows what the release holds
     r = gh("release", "edit", tag, "--draft=false")
     assert r.returncode == 0, r.stderr
     print("RELEASED", tag, len(want), "files, every checksum confirmed", flush=True)

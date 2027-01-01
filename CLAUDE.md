@@ -13,13 +13,17 @@ Models, art and animations for a non-commercial space game: assets only, no game
 
 1. **Finish the models**: `python tools/finish.py <file or folder>`. It gives each one the clips that its kind must have and parts
    surfaces that would flicker. It also checks that old wiring still works. Publishing and releasing stop if a model fails any check.
-2. **Put it on the showcase site.** Run `python tools/showcase/publish.py --check`. If it lists anything, run
-   `python tools/showcase/publish.py`, then open the live page and look at what you added.
+2. **Make its lighter versions**, for models that come in numbers or show from afar: `python tools/lod.py <file or folder>`. It compares
+   them with the full model; look at the pictures it makes. For ships and stations, `--view` shows both as a player sees them, 2 and 20 km away. Do it after `finish.py`: any later
+   change to the shape, paint or movement makes them out of date. Only markers, collision and lamps don't. It also looks for holes in them,
+   and publishing and releasing stop when a version has one that can be seen.
+3. **Look at it on the site's pages, on this computer**: `python tools/showcase/models.py`, `python tools/showcase/web.py --local`, then `python tools/showcase/serve.py`.
 4. **Put it in the catalog**: `python tools/catalog.py --new <kind> <id>` for a new thing, then `python tools/catalog.py`. It is what a game reads
    (`catalog/README.md`). Names of things are written only there and on the site.
 5. **Commit and push** the scripts, notes and `interface.json`. Models, pictures and films are ignored by Git.
-6. **At a milestone**, save the models themselves with `python tools/release.py v<next number>`. It is the only remote copy that
-   holds everything needed to continue, so don't skip it for long.
+6. **At a milestone**, release: `python tools/release.py v<next number>`. It saves the models themselves and updates the showcase site, which always
+   shows the newest release and never changes in between. It is the only remote copy that holds everything needed to continue, so don't skip it for long.
+   Then open the live page and look at what is new.
 
 **Every change that an engine could notice also goes into `building-a-game.md` and `changes.md`, in the same commit**: a name, marker, clip, axis, file path, catalog
 field, format or rule. `building-a-game.md` is the guide for the AI agents that build the game, and it goes out with every release. `python tools/game_guide.py` compares
@@ -52,6 +56,8 @@ New models and pictures in a culture's folder appear on the site by themselves. 
 - **Run Blender only through `tools/run_blender.py`.** By default it uses as much of the computer as it can without saturating it and
   slowing everything else down. When Kyle needs the computer at the same time, throttle it: create an empty file `tools/slots/gentle`,
   and delete it when he is done. A file named `tools/slots/pause` keeps new runs from starting.
+  Runs that render and bake nothing (building, converting, measuring) go with `--shape`: they have a line of their own and never wait
+  for the graphics card. Hold a turn only while Blender works: plain Python steps run outside it. Long batches that nobody waits for go last: `LATER` in that file.
 - **Use the eGPU (an RTX 4070) when it is connected.** It is much faster, and Blender picks it by itself. Before a big batch, check
   that `Get-CimInstance Win32_VideoController` in PowerShell lists it; if not, ask Kyle to turn it on. Tell him when the renders are
   done and it can be unplugged.

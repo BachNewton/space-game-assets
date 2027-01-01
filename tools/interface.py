@@ -7,6 +7,7 @@
 interface.json lists, for every published model: its path, its markers (every empty node), its bones, its clips, its face shapes, and the
 named parts a game switches or senses. They may move, and new ones may come. None may disappear or be renamed. What a name means
 has to stay the same too, such as which way a marker points; that can't be measured here, so it is up to whoever makes the change.
+Lighter versions (_LOD1 and so on) aren't listed: everything to wire up is in the full model.
 """
 import json
 import os
@@ -16,7 +17,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOK = os.path.join(ROOT, "interface.json")
-PARTS = re.compile(r"^(Trigger_|BayField_|AirlockPlug_|Helper_|Shield|Airlock_.*_Light_(Safe|Unsafe)|Map_)|_Screen$")
+PARTS = re.compile(r"^(Trigger_|BayField_|AirlockPlug_|Helper_|Shield|Airlock_.*_Light_(Safe|Unsafe)|Map_|Screen_)|_Screen$")
 WORDS = dict(markers="marker", bones="bone", clips="clip", shapes="face shape", parts="part")
 
 
@@ -35,7 +36,7 @@ def read(path):
 
 def load_book():
     book = json.load(open(BOOK, encoding="utf-8"))
-    return {f: {k: book["lists"][i] for k, i in m.items()} for f, m in book["models"].items()}, book.get("approved_breaks", [])
+    return {f: {k: book["lists"][i] for k, i in m.items()} for f, m in book["models"].items() if not re.search(r"_LOD\d\.glb$", f)}, book.get("approved_breaks", [])
 
 
 def save(models, breaks):
