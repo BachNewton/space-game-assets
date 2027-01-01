@@ -19,6 +19,11 @@ is in `../catalog/` (kind `material`; its `files` lead to the deposits and the p
 - Each way of digging leaves its own marks: drilled and broken benches, sawn steps in ice, cut blocks in iron, shovel bites in loose matter, and a hand-cleared pocket for crystals.
 - **Crystals** are solid, not see-through: what shows inside them (a cloudy root, a clean tip, healed cracks) is painted on. So they need no blending or sorting.
 - **Pictures:** color 4096, normal and roughness 2048, all JPEG. A deposit is 5 to 8 MB.
+- **Lighter versions:** `_LOD1`, `_LOD2` and `_LOD3` beside each deposit, `_LOD1` and `_LOD2` beside the loose pieces. They have no markers and no collision.
+
+- **Nature puts up no signs.** A deposit that is dangerous (uranium, sulfur) or easily taken for another (deuterium and water ice, iron and platinum in an asteroid, carbon, titanium and rare earths
+  in the ground) has no mark on it and gets none. Somebody aboard says what it is, or the hand scanner does. What people have found is another matter: they drive in a `survey_stake` and hang a
+  tag on it, with their mark, the material and its danger.
 
 ## Tools
 
