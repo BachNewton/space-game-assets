@@ -1,4 +1,4 @@
-"""Grows kinds without wood and writes them as one model file.  python herb.py <kind> [out.glb]
+"""Grows kinds without wood and writes them as one model file.  python herb.py <kind>
 
 A clump sends up its leaves one after another from the soil: the newest stand upright in the middle, older ones are longer and lean out. A vine makes a leaf at each node of its stems, on one side and then the
 other, each turned to the light. Every stalk and blade is a curve that bends under its own weight. Less water means less stiffness, so a thirsty plant is the same plant with the same leaves, hanging.
@@ -302,10 +302,11 @@ class Herb:
             s.leaf(*args, age * .95 if grow > .6 else .05, 62 + 14 * rng.normal(), (k["bend"][0], k["bend"][1] * .5))
 
 
-def write(kind, path):
+def write(kind, path, far=False):
     g, k, form = Glb(), kinds.KINDS[kind], Herb
     if "cells" in k:
         from flower import Flower as form
+        form.far = far
     g.j["materials"] = [leaf_material(g, kind)]
     g.j["extensionsUsed"] = ["KHR_materials_specular", "KHR_materials_diffuse_transmission"]
     nodes = g.j["nodes"]
@@ -324,4 +325,7 @@ def write(kind, path):
 
 
 if __name__ == "__main__":
-    write(sys.argv[1], os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(HERE, sys.argv[1], sys.argv[1] + ".glb"))
+    out = os.path.join(HERE, sys.argv[1], sys.argv[1])
+    write(sys.argv[1], out + ".glb")
+    if kinds.KINDS[sys.argv[1]]["form"] == "cover":
+        write(sys.argv[1], out + "_LOD1.glb", True)

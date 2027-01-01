@@ -50,7 +50,8 @@ POTHOS = dict(
     stalk=.085, stalk_r=.0017, stem_r=.0030, internode=.052, bend=(.3, 1.3), cup=.30, ripple=.012, rows=12, slack=2.2,
 )
 # Kinds with flowers (flower.py grows them, petal.py paints their petals). cells: what the sheet of pictures holds: 0 leaf, 1 old leaf, 2 dead leaf, 3 another leaf, 4 to 6 petals: fresh, old, dead
-# petal: size and wide as of a blade; color, edge_color (how much: edge), flame along the middle (how much: flames), foot up to foot_to; faded and dry_color: as it ages. flower: a whole small flower in one picture;
+# florets: how many tiny flowers in the middle of a daisy, disc: its radius
+# petal: size and wide as of a blade; strips: so many narrow ones in one cell, notches: how deep at their end; color, edge_color (how much: edge), flame along the middle (how much: flames), foot up to foot_to; faded and dry_color: as it ages. flower: a whole small flower in one picture;
 # lobe: half the width of its five lobes, upper: size of the upper two, heart: its middle, out to heart_to
 BLOOM = [dict(age=.45), dict(age=.85, tip=1, yellow=1, spots=.1), dict(dead=1, torn=2), dict(age=.10)]
 TULIP = dict(
@@ -64,22 +65,22 @@ TULIP = dict(
 VIOLET = dict(
     name="violet", form="violet", px=(256, 512), cells=BLOOM + [dict(paint="corolla"), dict(paint="corolla"), dict(paint="corolla", dead=1)], paint_seed=800,
     size=.050, wide=.80, outline=(.50, .55), point=.05, run="across", veins=7, rise=.26, sweep=.10, relief=.00030, pale=.35, rough=.74,
-    leaf_color=(.050, .105, .036), young_color=(.100, .180, .055), stalk_color=(.130, .120, .060), back=(1.35, 1.15, 1.40), through=(1.6, 1.4, 1.5), share=.46,
+    leaf_color=(.050, .105, .036), young_color=(.100, .180, .055), stalk_color=(.130, .120, .060), back=(1.35, 1.15, 1.40), through=(2.2, 1.7, 2.0), share=.58,
     stalk=.050, stalk_r=.0017, hold=(18, 80), bend=(.06, .30), hinge=10, cup=.30, ripple=.022, crown=(.014, .014), heart=.022, spread="round", rows=7, slack=2.6, own_stalk=(.62, .42, .04),
     flower=dict(across=.030, lobe=.46, upper=.84, blunt=2.6, color=(.120, .045, .330), edge_color=(.190, .090, .430), edge=.6, heart=(.085, .020, .200), heart_to=.24, throat=(.30, .26, .12), faded=(.25, .16, .30),
                 dry_color=(.150, .095, .060), relief=.00012, rough=.58),
 )
 DAISY = dict(
-    name="daisy", form="daisy", px=(256, 512), cells=BLOOM + [dict(paint="petal"), dict(paint="petal", old=1), dict(paint="petal", dead=1)], paint_seed=900,
+    name="daisy", form="daisy", px=(256, 512), cells=BLOOM[:3] + [dict(paint="florets"), dict(paint="petal"), dict(paint="petal", old=1), dict(paint="petal", dead=1)], paint_seed=900,
     size=.085, wide=.27, outline=(1.25, .50), point=.05, run="across", veins=6, rise=.34, sweep=.05, relief=.00028, pale=.28, rough=.55,
-    leaf_color=(.045, .105, .026), young_color=(.085, .170, .040), stalk_color=(.075, .135, .040), back=(1.15, 1.08, 1.12), through=(1.3, 1.3, 1.1), share=.46,
-    stalk=.030, stalk_r=.0012, hold=(20, 72), bend=(.3, .8), hinge=8, cup=.30, ripple=.012, crown=(.030, .030), heart=.020, spread="round", rows=7, slack=2.2, own_stalk=(.58, .34, .018), own_bumps=True,
-    petal=dict(size=.021, wide=1.24, strips=4, teeth=.035, outline=(.42, .16), point=.0, veins=3, color=(.66, .65, .60), edge_color=(.70, .69, .65), edge=.3, flame=(.62, .61, .55), flames=.2, foot=(.52, .54, .30), foot_to=.14,
-               faded=(.56, .48, .33), dry_color=(.30, .20, .10), relief=.00007, rough=.55),
+    leaf_color=(.045, .105, .026), young_color=(.085, .170, .040), stalk_color=(.075, .135, .040), back=(1.15, 1.08, 1.12), through=(1.9, 1.9, 1.7), share=.60,
+    stalk=.030, stalk_r=.0012, hold=(20, 72), bend=(.3, .8), hinge=8, cup=.30, ripple=.012, crown=(.018, .018), heart=.022, spread="round", rows=7, slack=2.2, florets=230, disc=.0064, disc_color=(.60, .33, .012), disc_green=(.36, .33, .030),
+    petal=dict(size=.0215, wide=.53, strips=2, notches=.015, veins=4, color=(.66, .65, .60), edge_color=(.70, .69, .65), edge=.3, flame=(.62, .61, .55), flames=.0, foot=(.52, .54, .30), foot_to=.14,
+               faded=(.56, .48, .33), dry_color=(.30, .20, .10), relief=.00006, rough=.60),
 )
 PERIWINKLE = dict(
-    name="periwinkle", form="cover", px=(256, 512), cells=[dict(age=.5), dict(age=.85, tip=1, spots=.3), dict(paint="sprig", dead=1, pairs=6), dict(paint="sprig", pairs=6), dict(paint="corolla"), dict(age=.05), dict(paint="sprig", pairs=5)], paint_seed=1000,
-    size=.038, wide=.48, outline=(.60, .70), point=.15, run="across", veins=7, rise=.22, sweep=.12, relief=.00022, pale=.38, rough=.36,
+    name="periwinkle", form="cover", px=(256, 512), cells=[dict(age=.5), dict(age=.85, tip=1, spots=.3), dict(paint="sprig", dead=1, pairs=6), dict(paint="sprig", pairs=7), dict(paint="corolla"), dict(age=.05), dict(paint="sprig", pairs=6)], paint_seed=1000,
+    size=.040, wide=.56, outline=(.58, .66), point=.15, run="across", veins=7, rise=.22, sweep=.12, relief=.00011, pale=.38, rough=.50,
     leaf_color=(.026, .078, .024), young_color=(.085, .175, .040), stalk_color=(.070, .110, .035), back=(1.45, 1.30, 1.35), through=(1.20, 1.30, .85), share=.26, sprig=.15, dry_color=(.150, .100, .050),
     stalk_r=.0011, cup=.35, ripple=.010, rows=3, slack=2., own_stalk=(.40, .38, .25),
     flower=dict(across=.032, lobe=.40, upper=1., blunt=7., skew=.22, color=(.145, .125, .470), edge_color=(.20, .18, .54), edge=.4, heart=(.50, .50, .62), heart_to=.30, star=.10, throat=(.10, .09, .14), faded=(.26, .24, .40),
@@ -110,13 +111,13 @@ SHAPES = {
     "tulip_b": dict(kind="tulip", seed=11, light=(-.3, -.6, 1.0), stems=5, neck=.200, mouth=.030, long=.215, buds=(0, 2, 3), fallen=5),
     "violet_a": dict(kind="violet", seed=6, light=(.15, -.6, 1.0), leaves=26, flowers=13, scale=.90, pot=.052),
     "violet_b": dict(kind="violet", seed=13, light=(-.2, -.5, 1.0), leaves=19, flowers=6, scale=.78, pot=.052),
-    "daisy_a": dict(kind="daisy", seed=4, light=(.1, -.3, 1.0), leaves=26, flowers=9, scale=1.0, high=.33),
-    "daisy_b": dict(kind="daisy", seed=15, light=(-.1, -.3, 1.0), leaves=18, flowers=4, scale=.85, high=.25),
-    "daisy_cut": dict(kind="daisy", seed=8, light=(.1, -.5, 1.0), flowers=1, high=.125, cut=.035),     # one in a closed glass
-    # reach: how far it has crept from its middle
-    "periwinkle_a": dict(kind="periwinkle", seed=2, light=(0, 0, 1.0), sprigs=30, shoots=8, flowers=3, reach=.27),
-    "periwinkle_b": dict(kind="periwinkle", seed=5, light=(0, 0, 1.0), sprigs=31, shoots=9, flowers=1, reach=.28),
-    "periwinkle_c": dict(kind="periwinkle", seed=9, light=(0, 0, 1.0), sprigs=16, shoots=5, flowers=2, reach=.19),
+    "daisy_a": dict(kind="daisy", seed=4, light=(.1, -.3, 1.0), leaves=34, flowers=9, scale=1.0, high=.26),
+    "daisy_b": dict(kind="daisy", seed=15, light=(-.1, -.3, 1.0), leaves=22, flowers=4, scale=.85, high=.20),
+    "daisy_cut": dict(kind="daisy", seed=8, light=(.1, -.5, 1.0), flowers=1, high=.118, cut=.030),     # one in a closed glass
+    # reach: how far it has crept from its middle; litter: dry leaves of trees under it
+    "periwinkle_a": dict(kind="periwinkle", seed=2, light=(0, 0, 1.0), sprigs=50, shoots=12, flowers=3, litter=7, reach=.27),
+    "periwinkle_b": dict(kind="periwinkle", seed=5, light=(0, 0, 1.0), sprigs=52, shoots=13, flowers=1, litter=5, reach=.28),
+    "periwinkle_c": dict(kind="periwinkle", seed=9, light=(0, 0, 1.0), sprigs=26, shoots=7, flowers=2, litter=4, reach=.19),
 }
 STATES = ("fresh", "thirsty", "dead")
 

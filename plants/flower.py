@@ -7,19 +7,21 @@ import math
 
 import numpy as np
 
-from blade import outline
 from herb import SOIL, UP, Herb, turn, unit
 from mesh import norm
+from petal import ray
 
 ONE = np.ones(3)
 
 
 class Flower(Herb):
+    far = False                                                        # the lighter version of a ground cover: only its sprigs and flowers
+
     def look(s, age):
         r, z = s.luck, s.luck.random(4)
         tone = 1 - .18 * z[0] + .05 * r.normal(size=3) * (1, .4, 1)
         if s.state == "fresh":
-            return 3 if age < .12 else 1 if age > .88 and z[1] < .35 else 0, tone, 0.
+            return 3 * ("paint" not in s.k["cells"][3]) if age < .12 else 1 if age > .88 and z[1] < .35 else 0, tone, 0.
         if s.state == "thirsty":
             return 2 if age > .8 and z[1] < .3 else 1 if age > .5 and z[1] < .6 else 0, tone * (.98, .88, .82), .45 + .75 * z[2] * (.5 + age)
         return 2, tone * (.72 + .5 * z[3]), 1.3 + .9 * z[2]
@@ -40,6 +42,8 @@ class Flower(Herb):
         r = b * math.cos(az) + c * math.sin(az)
         q = np.cross(axis, r)
         t = np.linspace(0, 1, rows + 1)
+        if strip is not None:                                          # most points where its end turns round
+            t = np.array({5: (0, .30, .62, .86, .96, 1), 8: (0, .14, .32, .52, .72, .85, .92, .97, 1)}[rows])
         fine = np.linspace(0, 1, 65)
         th = np.radians(np.interp(fine, np.linspace(0, 1, 5), theta))
         th = np.convolve(np.pad(th, 6, mode="edge"), np.ones(13) / 13, "valid")
@@ -53,7 +57,7 @@ class Flower(Herb):
             u = np.where(x < 0, -x * wide[:, :1], x * wide[:, 1:])
             uu = (cell % 4 + .5 + u / 2) / 4
         else:
-            u = np.clip(outline(dict(k, point=0), t) + .06, .12, .96)[:, None] * x
+            u = np.minimum(ray(k, np.minimum(t, .985)) + .04, 1)[:, None] * x
             uu = (cell % 4 + (strip + .5 + u / 2) / k["strips"]) / 4
         far = (P - at) @ r                                             # how far from the axis: a petal near it is curved more
         rho = np.maximum(far * tight + .15 * half, half * .62)
@@ -215,18 +219,29 @@ class Flower(Herb):
                         s.tube(np.array([o, o + ax * .0011, o + ax * .0022]), .0011, .0006, 3, ONE, W0, 4)
 
     # ------------------------------------------------------------ daisies
-    def head(s, at, axis, W0, size=1., open_=1.):
-        rng, dead, old = s.rng, s.state == "dead", s.state == "thirsty"
-        n = 21
+    def head(s, at, axis, W0, size=1., open_=1., fine=False):
+        k, rng, dead, old = s.k, s.rng, s.state == "dead", s.state == "thirsty"
+        n, r = 23, k["disc"] * size
+        shape = (7, 8) if fine else (4, 5)
         for i in range(n):
-            z = rng.normal(size=4)
-            if dead and z[0] > .1 or old and z[0] > 1.3:
+            z = rng.normal(size=5)
+            if dead and z[0] > .1 or old and z[0] > 1.5:
                 continue
-            out = 84 + 7 * z[1] - 62 * (1 - open_) + (26 + 14 * z[2] if old else 50 + 30 * abs(z[2]) if dead else 0)
-            s.petal(at + axis * (.0006 + .0005 * (i % 2)), axis, i * 2 * math.pi / n + .05 * z[3], 6 if dead else 5 if old or z[0] > 2.1 else 4, (out - 14, out, out + 6, out + 10, out + 15), W0, size=size * (1 + .06 * z[2]),
-                    r0=.0042 * size, roll=.16 + .08 * z[0], strip=i * 7 % 4, shape=(3, 4), tight=9., tint=np.clip(ONE * (1 - .06 * abs(z[3])), 0, 1))
-        s.knob(at + axis * .0002, axis, .0062 * size, .0036 * size, 2 if dead else 3, W0, 12, 4, ONE if not old else np.array((.8, .66, .5)))
-        s.knob(at + axis * .0004, -axis, .0058 * size, .0042 * size, 2 if dead else 0, W0, 9, 2)
+            out = 80 + 3.5 * z[1] - 58 * (1 - open_) + (24 + 12 * z[2] if old else 50 + 30 * abs(z[2]) if dead else 0)
+            fall = 13 + 5 * abs(z[4])                                  # they rise a little from the middle and bend down toward the end
+            s.petal(at + axis * .0004, axis, i * 2 * math.pi / n + .035 * z[3], 6 if dead else 5 if old or z[0] > 2.3 else 4, (out - 12, out - 3, out + .4 * fall, out + fall, out + 1.7 * fall), W0, size=size * (1 + .035 * z[2]),
+                    r0=r * .55, roll=.20 + .02 * z[0], ripple=.006 * z[3] if fine else 0, strip=int(z[1] > 0), shape=shape, tight=9., tint=np.clip(ONE * (1 - .05 * abs(z[3])), 0, 1), phase=abs(z[4]) % 1)
+        a, b = (28, 7) if fine else (14, 4)                            # the middle: a low dome that is flat, and a little sunk, in the center
+        t = np.linspace(0, 1, b + 1)
+        q = unit(np.cross(axis, (.31, .95, .05)))
+        c = np.cross(axis, q)
+        th = np.arange(a + 1) / a * 2 * math.pi
+        R, Z = t ** .85, np.sqrt(np.clip(1 - t ** 3.2, 0, 1)) - .22 * np.exp(-(t / .34) ** 2)
+        x, y = R[:, None] * np.cos(th), R[:, None] * np.sin(th)
+        V = at + r * (x[..., None] * q + y[..., None] * c) + axis * (Z[:, None, None] * .0030 * size + .0004)
+        U = np.stack([(3.5 + x / 2 / 1.06) / 4, (1 - (.5 * (old or dead) + .25 + y / 4 / 1.06)) / 2], -1)
+        s.grid(V, U, ONE if not dead else ONE * .7, W0 + (0, 0, 0, .1))
+        s.knob(at + axis * .0004, -axis, r * .96, .0044 * size, 2 if dead else 0, W0, 16 if fine else 9, 4 if fine else 2)      # the green cup that holds it from below
 
     def daisy(s):
         k, rng, q = s.k, s.rng, s.q
@@ -236,28 +251,39 @@ class Flower(Herb):
         else:
             s.clump()
         for i in range(q["flowers"]):
-            z = rng.normal(size=6)
-            a = i * 2.39996 + .6 * z[0]
+            z = rng.normal(size=8)
+            a = i * 2.39996 + .5 * z[0]
             e = np.array((math.cos(a), math.sin(a), 0))
             f = math.sqrt((i + .5) / q["flowers"])
-            L = q["high"] * (1.05 - .18 * f + .08 * z[1])
-            p = e * .02 * f * (not cut) + UP * (cut or -.004)
-            d = unit(UP + e * (.30 * f + .05) * (1 if not cut else .25) + .10 * s.light * (1, 1, 0))
-            lie = dict(fresh=.35, thirsty=1.3, dead=2.1)[s.state] * (.5 if cut else 1) * (1 + .25 * z[2])
-            P, D = s.bend(p, d, L, 10, max(.1, lie), 2.2)
+            L = q["high"] * (1.06 - .30 * f + .10 * z[1])
+            if cut:
+                p, top = UP * cut, UP * (cut + L) + .010 * s.light * (1, 1, 0)
+                way, side = unit(UP + .22 * e), .007 * np.cross(UP, e)
+            else:                                                      # each rises from a rosette of its own, leans out and turns up again
+                p = e * (.010 + .034 * f) * s.size + .006 * np.array((z[2], z[3], 0)) - UP * .004
+                top = p + UP * L + e * L * (.10 + .30 * f) + .05 * L * np.array((z[4], z[5], 0)) + .10 * L * s.light * (1, 1, 0)
+                way, side = unit(UP * .9 + e * (.35 + .35 * f) + .16 * np.array((z[5], z[6], 0))), .09 * L * z[7] * np.cross(UP, e)
+            g = np.linspace(0, 1, 11)[:, None]
+            P = (1 - g) ** 3 * p + 3 * (1 - g) ** 2 * g * (p + way * L * .38) + 3 * (1 - g) * g ** 2 * (top - UP * L * .30 + side) + g ** 3 * top
+            D = norm(np.gradient(P, axis=0))
+            if s.state != "fresh":                                     # the neck gives way first
+                h = dict(thirsty=.30, dead=.12)[s.state]
+                m = int(h * 10)
+                Q, E = s.bend(P[m], D[m], L * (1 - h), 10 - m, dict(thirsty=1.7, dead=2.6)[s.state] * (.6 if cut else 1) * (1 + .25 * z[2]), 1.6)
+                P[m:], D[m:] = Q, E
             ph = rng.random()
             W0 = np.array((0, .03, ph, 0))
             sway = np.stack([np.zeros(11), .14 * np.linspace(0, 1, 11) ** 1.5, np.full(11, ph), np.zeros(11)], 1)
-            s.tube(P, .0014, .0010, 2 if s.state == "dead" else 0, ONE, sway, 5)
-            ax = unit(D[-1] + (.55 * s.light * (1, 1, .6) if s.state == "fresh" else 0))
-            s.head(P[-1], ax, W0 + (0, .14, 0, .05), 1 + .08 * z[3], 1 if i % 7 != 6 else .35)
-            for j in range(3 if cut else 4):                           # the leaves on a stalk are smaller and clasp it
-                g = (.10 + .20 * j + .03 * rng.normal()) if not cut else .30 + .17 * j
+            s.tube(P, .0015, .0010, 2 if s.state == "dead" else 0, ONE, sway, 9 if cut else 5)
+            ax = unit(D[-1] + ((1.1 if cut else .55) * s.light * (1, 1, .6) if s.state == "fresh" else 0))
+            s.head(P[-1], ax, W0 + (0, .14, 0, .05), 1 + .06 * z[3], 1 if i % 7 != 6 else .35, bool(cut))
+            for j in range(3):                                         # the leaves on a stalk are smaller and clasp it
+                g = (.14 + .22 * j + .03 * rng.normal()) if not cut else .22 + .20 * j
                 at = np.array([np.interp(g * 10, np.arange(11), P[:, c]) for c in range(3)])
                 b = a + j * 2.4
                 o = np.array((math.cos(b), math.sin(b), 0))
                 cell, tint, slack = s.look(.8 - .6 * g)
-                s.blade(at, unit(UP * .8 + o), .2 * rng.normal(), k["size"] * (.62 - .42 * g) * (.8 if cut else 1), cell, .6 * (1 + k["slack"] * slack), .5, .3 * rng.normal(), k["ripple"], tint, W0, rng.random(), 1.4, 1.)
+                s.blade(at, unit(UP * .8 + o), .2 * rng.normal(), k["size"] * (.58 - .46 * g) * (.8 if cut else 1), cell, .6 * (1 + k["slack"] * slack), .5, .3 * rng.normal(), k["ripple"], tint, W0, rng.random(), 1.4, 1.)
 
     # ------------------------------------------------------------ a cover for the ground
     def cover(s):
@@ -265,21 +291,29 @@ class Flower(Herb):
         k, rng, q = s.k, s.rng, s.q
         s.tall, R, dead = .12, q["reach"], s.state == "dead"
         cols = np.array((-1, 0, 1.))
-        for i in range(q["sprigs"]):
+        more = q["shoots"] * 2 if s.far else 0                         # flat sprigs in the place of upright shoots
+        for i in range(q["sprigs"] + more):
             z = rng.normal(size=4)
-            a, far = i * 2.39996, R * .92 * math.sqrt((i + .3) / q["sprigs"]) * (1 + .08 * z[0])
+            j, n = (i, q["sprigs"]) if i < q["sprigs"] else (i - q["sprigs"] + .4, more)
+            a, far = j * 2.39996, R * .92 * math.sqrt((j + .3) / n) * (1 + .08 * z[0])
             b = a + 1.2 * z[1]
             o = np.array((math.cos(b), math.sin(b), 0))
             p = np.array((math.cos(a) * far, math.sin(a) * far, .006 + .020 * rng.random())) - o * .07
             L = k["sprig"] * (1 + .10 * z[2])
+            rows = 2 if s.far else 4
             P, D = s.bend(p, unit(o + UP * (.25 + .15 * z[3])), L, 3, .35 * (1 if s.state == "fresh" else 2), 0)
             side = unit(np.cross(UP, o) + .22 * rng.normal(size=3))
             cell = 2 if dead or s.state == "thirsty" and rng.random() < .22 else (3, 6)[i % 2]
+            P = P[[0, 3]] if s.far else P
             V = P[:, None] + side * cols[:, None] * L / 4 * .98 + UP * (.10 * L * np.abs(cols))[None, :, None]
-            t = np.linspace(.01, .99, 4)
-            U = np.stack([np.broadcast_to((cell % 4 + .5 + .49 * cols) / 4, (4, 3)), np.broadcast_to(((cell // 4 + 1 - t) / 2)[:, None], (4, 3))], -1)
+            t = np.linspace(.01, .99, rows)
+            U = np.stack([np.broadcast_to((cell % 4 + .5 + .49 * cols) / 4, (rows, 3)), np.broadcast_to(((cell // 4 + 1 - t) / 2)[:, None], (rows, 3))], -1)
             s.grid(V, U, ONE * rng.uniform(.52, .75), np.array((0, .03, rng.random(), .1)))
-        for i in range(q["shoots"]):                                   # short shoots stand up between them, with three pairs of leaves each
+        for i in range(0 if s.far else q["litter"]):                                   # dry leaves that fell from above and lie on the soil
+            a, far = rng.uniform(0, 6.28), R * .9 * math.sqrt(rng.random())
+            o = np.array((math.cos(a * 7), math.sin(a * 7), 0))
+            s.blade(np.array((math.cos(a) * far, math.sin(a) * far, .009 + .002 * i)), unit(o + .05 * UP), .3 * rng.normal(), .058 * rng.uniform(.8, 1.15), 1, .1, .5 + .4 * rng.random(), .8 * rng.normal(), 0., np.array((.62, .34, .24)) * rng.uniform(.6, 1.), 0 * np.ones(4), 0, 1., 1.)
+        for i in range(0 if s.far else q["shoots"]):                                   # short shoots stand up between them, with three pairs of leaves each
             z = rng.normal(size=5)
             a, far = i * 2.39996 + 1, R * .88 * math.sqrt((i + .4) / q["shoots"]) * (1 + .08 * z[0])
             e = np.array((math.cos(a), math.sin(a), 0))
@@ -297,15 +331,17 @@ class Flower(Herb):
                     if dead:
                         cell, tint = 1, np.array((.55, .36, .30))
                     elif c == 2:
-                        cell = 5 if i % 3 == 0 else 0
+                        cell, tint = (5, tint * .62) if i % 3 == 0 else (0, tint)
                     elif rng.random() < (.05 if s.state == "fresh" else .5):
                         cell = 1
                     s.blade(at, unit(o + UP * (.25 + .30 * c + .15 * rng.normal() - (0 if s.state == "fresh" else .8))), .3 * rng.normal(), k["size"] * (1.05, 1., .70)[c] * rng.uniform(.88, 1.1), cell, .7, k["cup"], .2 * rng.normal(), .0, tint, W0, 0, 1., 1.)
+        rng = np.random.default_rng(q["seed"] + 77)
         for i in range(q["flowers"] if not dead else 0):
             a, far = i * 2.39996 * 1.7 + .9, R * .75 * math.sqrt((i + .6) / q["flowers"])
             p = np.array((math.cos(a) * far, math.sin(a) * far, .03))
             ax = unit(UP * .8 + .6 * rng.normal(size=3) * (1, 1, .2) + .3 * s.light)
             P = np.array([p, p + UP * .025, p + UP * .046 + ax * .006])
             W0 = np.array((0, .04, rng.random(), 0))
-            s.tube(P, .0009, .0008, 0, ONE, W0, 3)
-            s.disc(P[-1], ax, rng.uniform(0, 6.28), 4, int(s.state != "fresh"), k["flower"]["across"] * rng.uniform(.9, 1.1), .10, .08, W0, ONE, 10, (0., .5, 1.))
+            if not s.far:
+                s.tube(P, .0009, .0008, 0, ONE, W0, 3)
+            s.disc(P[-1], ax, rng.uniform(0, 6.28), 4, int(s.state != "fresh"), k["flower"]["across"] * rng.uniform(.9, 1.1), .10, .08, W0, ONE, *((5, (0., 1.)) if s.far else (10, (0., .5, 1.))))

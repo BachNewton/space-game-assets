@@ -137,17 +137,17 @@ def write():
     tex = lambda n: dict(index=g.image(os.path.join(HERE, "textures", n)))     # noqa: E731
     o = tex("pots_orm.jpg")
     g.j["materials"] = [dict(name="Pots", alphaMode="MASK", alphaCutoff=.5, pbrMetallicRoughness=dict(baseColorTexture=tex("pots_color.png"), metallicRoughnessTexture=o), normalTexture=tex("pots_normal.jpg"), occlusionTexture=o),
-                        dict(name="Clear glass", alphaMode="BLEND", doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[.70, .80, .84, .10], metallicFactor=0, roughnessFactor=.04))]
+                        dict(name="Clear glass", alphaMode="BLEND", pbrMetallicRoughness=dict(baseColorFactor=[.02, .026, .026, .05], metallicFactor=0, roughnessFactor=.03), extras=dict(edge=.75, edge_power=4))]
     nodes.append(dict(name="Pots", children=[]))
     for i, (name, prof) in enumerate(PROFILES.items()):
-        w, n = Wood(), 48 if name == "pot_large" else 40
+        w, n = Wood(), 72 if name == "glass_daisy" else 48 if name == "pot_large" else 40
         turned(w, prof, n)
         if name in SOIL:
             r, z = SOIL[name]
             sheet(w, r, z - .004, "soil", 32, 6, .007)
             sheet(w, r - .0005, z + .0045, "net", 32, 3, 0., hole=r * .30, scale=.15 if r > .1 else .11)
         if name == "glass_daisy":
-            sheet(w, .0342, .0296, "gel", 24, 2, 0.)
+            sheet(w, .0342, .0296, "gel", 72, 2, 0.)
         a = clean(*w.all())
         nodes[0]["children"].append(len(nodes))
         nodes.append(dict(name=name, translation=[round(i * .5, 2), 0, 0], children=[]))
@@ -155,8 +155,8 @@ def write():
         kids.append(len(nodes)), nodes.append(dict(name=name + "_Body", mesh=g.mesh(name + "_Body", *a, 0)))
         count = len(a[5])
         if name == "glass_daisy":                                      # thin glass, drawn once: a dome that is closed from below by its foot
-            w = Wood()
-            turned(w, [(.0372, .0238, "glaze"), (.0372, .180, "glaze"), (.0362, .190, "glaze"), (.0330, .199, "glaze"), (.0270, .206, "glaze"), (.0180, .2105, "glaze"), (.0080, .2125, "glaze"), (0, .213, "glaze")], 40)
+            w, r = Wood(), .0372
+            turned(w, [(r, .0238, "glaze"), (r, .100, "glaze")] + [(max(0, r * math.cos(x)), .1758 + r * math.sin(x), "glaze") for x in np.linspace(0, math.pi / 2, 17)], 72)
             b = clean(*w.all())
             kids.append(len(nodes)), nodes.append(dict(name=name + "_Glass", mesh=g.mesh(name + "_Glass", *b, 1)))
             count += len(b[5])

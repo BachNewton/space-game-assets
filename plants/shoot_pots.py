@@ -128,7 +128,10 @@ if A[0] == "table":
         x, y, pot = float(x), float(y), turn[1] if len(turn) > 1 else ""
         if pot and pot != "bed":
             if "pots" not in MADE:
-                new, _ = load(os.path.join(HERE, "pots", "pots.glb"))
+                new, mats = load(os.path.join(HERE, "pots", "pots.glb"))
+                for m in mats:
+                    if m.name.startswith("Clear glass"):
+                        look.glass_material(m, dict(edge=.75, edge_power=4))
                 MADE["pots"] = {o.name: [(c.data, c.matrix_local.copy()) for c in o.children if c.type == "MESH"] for o in new if o.type == "EMPTY" and not o.name.startswith("Soil_")}
                 MADE["soil"] = {o.name[5:]: o.location.z for o in new if o.name.startswith("Soil_")}
                 for o in new:
@@ -141,7 +144,14 @@ if A[0] == "table":
             continue
         if pot == "bed":
             if "bed" not in MADE:
-                MADE["bed"] = box(-1.88, 1.88, -.40, .34, T, T + .02, soil)
+                MADE["bed"] = True
+                new, _ = load(os.path.join(HERE, "soil", "soil.glb"))
+                tile = next(o for o in new if o.name == "soil_bed").data
+                for i in range(-1, 2):
+                    for j in range(-1, 2):
+                        o = bpy.data.objects.new("soil", tile)
+                        bpy.context.collection.objects.link(o)
+                        o.location = i, j, T + .012
             put(node, Matrix.Translation((x, y, T + .016)) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))
             continue
         q = .5 if "small" in node or "hang" in node else 1.

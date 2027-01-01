@@ -19,6 +19,14 @@ def less(z):
     return z.reshape(b.H, b.S, b.W, b.S, *z.shape[2:]).mean((1, 3))
 
 
+def ray(k, t, u=None):
+    """Half the width of a daisy's petal, 0 to 1, at t along it: nearly straight sides and a round end. With u, the end has two small, soft notches."""
+    if u is not None:
+        t = t + k["notches"] * sum(np.exp(-((u - c) / .15) ** 2) for c in (-.32, .32)) * step(.7, .95, t)
+    w = .40 + .60 * step(-.10, .58, t) - .05 * step(.6, .9, t)
+    return w * np.clip(1 - np.clip((t - .84) / .16, 0, 1) ** 2.3, 0, 1) ** .5
+
+
 def petal(k, q, seed):
     """One petal, or `strips` narrow ones side by side. old: 0 to 1, from the first day to the last; dead: dry as paper."""
     kk = dict(k, **k["petal"])
@@ -31,12 +39,10 @@ def petal(k, q, seed):
     t = (vn - b.EDGE) / (1 - 2 * b.EDGE) / (1 - .10 * vary[0] * (m > 1))
     U = (un + .37) % 1
     old, dead = q.get("old", 0), bool(q.get("dead"))
-    wide = b.outline(kk, t) * (1 + .03 * perlin(vn, (which + .4) / 9 % 1, 7, 9, seed))
-    if kk.get("teeth"):                                                # the blunt end of a daisy's petal has two or three small teeth
-        t = t + kk["teeth"] * (.5 - .5 * np.cos(u * 3 * np.pi)) * step(.8, 1, t)
-        wide = np.where(t > 1, 0, wide)
+    wide = b.outline(kk, t) if m == 1 else ray(kk, t, u)
+    wide = wide * (1 + (.03 if m == 1 else .012) * perlin(vn, (which + .4) / 9 % 1, 7 if m == 1 else 3, 9, seed))
     e = np.clip(np.abs(u) / np.maximum(wide, 1e-3), 0, 1.2)
-    edge = np.minimum((wide - np.abs(u)) * kk["wide"] / 2, (1 - t) * (.5 if kk.get("teeth") else 1))
+    edge = np.minimum((wide - np.abs(u)) * kk["wide"] / 2, (1 - t) * (.5 if m > 1 else 1))
     n = kk["veins"]
     f = np.sign(u) * e * n * (1 - .25 * t) + .22 * perlin(U, vn, 3, 4, seed + 2)
     line = np.abs(np.sin(np.pi * f))                                   # veins that fan out from the foot
@@ -50,8 +56,10 @@ def petal(k, q, seed):
     C = mix(C, kk["foot"], step(kk["foot_to"], kk["foot_to"] * .35, t + .06 * silk + .03 * e))
     R = kk["rough"] + .05 * silk + .05 * small
     height = kk["relief"] * (.45 * silk - .55 * vein + 1.2 * small - 1.1 * mid * (m == 1))
-    if m > 1:                                                          # two shallow furrows along each
-        height = height - kk["relief"] * 2.2 * np.exp(-((np.abs(u) - .36) / .10) ** 2)
+    if m > 1:                                                          # shallow furrows along each: two deeper ones and one in the middle
+        furrow = (np.exp(-((np.abs(u) - .36) / .13) ** 2) + .5 * np.exp(-(u / .12) ** 2)) * step(.02, .15, t) * step(1., .86, t)
+        height = height - kk["relief"] * 5 * furrow
+        C = C * (1 - .10 * furrow - .10 * step(.72, 1, e) - .14 * step(.38, .05, t))[..., None]      # a little darker where others lie over it
     if old:                                                            # color drains, veins show, the rim dries
         C = mix(C, np.array(kk["color"]) * .55 + np.array(kk["faded"]) * .6, np.clip(old * (.45 + .6 * big + .35 * (t - .4)), 0, .85))
         C = C * (1 - .38 * old * vein)[..., None]
@@ -134,9 +142,9 @@ def sprig(k, q, seed):
     for i in range(n):
         v = .05 + .80 * i / (n - 1)
         for s in (-1, 1):
-            L = k["size"] / k["sprig"] * (1 - .45 * (i / (n - 1)) ** 2) * rng.uniform(.85, 1.1)
-            a = np.radians(s * (62 - 34 * i / (n - 1)) + 9 * rng.normal())
-            px, py = X - .25, Y - v - .01 * rng.normal()
+            L = k["size"] / k["sprig"] * (1.08 - .45 * (i / (n - 1)) ** 2) * rng.uniform(.88, 1.1)
+            a = np.radians(s * (64 - 34 * i / (n - 1)) + 9 * rng.normal())
+            px, py = (X - .25) / 1., Y - v - .01 * rng.normal()
             t, c = (px * np.sin(a) + py * np.cos(a)) / L - .03, (px * np.cos(a) - py * np.sin(a)) / L
             at = [(1 - t) * hh - .5, (c / k["wide"] + .5) * ww - .5]
             inside = (t > 0) & (t < 1) & (np.abs(c / k["wide"]) < .5)
@@ -146,7 +154,36 @@ def sprig(k, q, seed):
             tone = rng.uniform(.80, 1.12) * (1 + .5 * (i == n - 1))
             pick = lambda z: map_coordinates(z, at, order=1, mode="nearest")     # noqa: E731
             C = C * (1 - m[..., None]) + np.dstack([pick(c0[..., j]) for j in range(3)]) * tone * m[..., None]
-            Hh, R, O, A = Hh * (1 - m) + (pick(gaussian_filter(h0, 3)) * .6 + .0006 * i) * m, R * (1 - m) + pick(r0) * m, O * (1 - m) + pick(o0) * m, np.maximum(A, m)
+            Hh, R, O, A = Hh * (1 - m) + (pick(gaussian_filter(h0, 9)) * .7 + .0004 * i) * m, R * (1 - m) + pick(r0) * m, O * (1 - m) + pick(o0) * m, np.maximum(A, m)
     if q.get("dead"):
         C = np.float32(k["dry_color"]) * (C.sum(-1, keepdims=True) / max(1e-6, C[A > .5].sum(-1).mean())).clip(.4, 1.8)
     return C, A, Hh, R, O, dict(k, size=k["sprig"], wide=.5)
+
+
+def florets(k, q, seed):
+    """The middle of a daisy from above: hundreds of tiny flowers in spirals. Those at the rim are open, those in the center still closed and greener. Below a fresh one, above it an old one."""
+    w, h, un, vn = grid()
+    above = vn > .5
+    x, y = (un * 2 - 1) * 1.03, ((vn * 2) % 1 * 2 - 1) * 1.03
+    n = k["florets"]
+    i = np.arange(n) + .5
+    R, A = np.sqrt(i / n) * .965, i * np.radians(137.508)
+    from scipy.spatial import cKDTree
+    d, who = cKDTree(np.stack([R * np.cos(A), R * np.sin(A)], 1)).query(np.stack([x.ravel(), y.ravel()], 1), workers=2)
+    d, who = d.reshape(x.shape).astype(np.float32) * np.sqrt(n), who.reshape(x.shape)
+    r, rnd = R[who].astype(np.float32), np.random.default_rng(seed).random(n).astype(np.float32)[who]
+    big, grain = fbm(un, vn, 3, 6, 3, seed + 1), fbm(un, vn, 60, 120, 2, seed + 2)
+    open_ = step(.38, .62, r + .10 * (rnd - .5))
+    a = np.arctan2(y - (R * np.sin(A))[who], x - (R * np.cos(A))[who])
+    star = .5 + .5 * np.cos(5 * a + 6.28 * rnd)                        # an open one has five small lobes round a dark throat
+    bud = np.sqrt(np.clip(1 - (d / .88) ** 2, 0, 1))
+    cup = step(.95, .45, d + .16 * (1 - star)) * (1 - .75 * step(.40, .12, d))
+    H = (1 - open_) * bud + open_ * (.25 * bud + .95 * cup)
+    C = mix(np.broadcast_to(np.float32(k["disc_color"]), (h, w, 3)) * (1 + .22 * (rnd - .5) + .12 * big + .06 * grain)[..., None], k["disc_green"], (1 - open_) * step(.50, .05, r) * .75)
+    C = C * (.55 + .45 * step(.0, .50, H))[..., None]
+    C = mix(C, np.array(k["disc_color"]) * (1.15, 1.25, 1.6), .5 * open_ * step(.75, 1., cup))
+    old = above * (.55 + .45 * step(.3, .9, r)) if not q.get("dead") else np.ones_like(r)
+    C = mix(C, np.float32((.17, .088, .026)) * (1 + .5 * (rnd - .5))[..., None] * (.35 + .65 * step(0, .55, H))[..., None], np.clip(old, 0, 1))
+    far = np.hypot(x, y)
+    px = k["disc"] * 2 * .0031
+    return less(C), less(np.clip((1.0 - far) * w / 2 / 1.2 + .5, 0, 1)), less(H * .00030 + 0 * px), less(.62 + .10 * (1 - H)), less(.45 + .55 * step(.0, .6, H)), dict(k, wide=.5, size=.0128 * 2)
