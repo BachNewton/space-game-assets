@@ -12,6 +12,9 @@ on:
       parts:
         description: The numbers of its parts, as a list such as [0, 1, 2]
         required: true
+      at_once:
+        description: How many parts may run at once, of the 20 that GitHub allows
+        default: "6"
 permissions: {}
 env:
   BLENDER: blender-4.5.10-linux-x64
@@ -41,7 +44,7 @@ jobs:
       contents: write                                                  # to read and add files of the draft release
     strategy:
       fail-fast: false
-      max-parallel: 20                                                 # as many as a free account may run at once
+      max-parallel: ${{ fromJSON(inputs.at_once) }}
       matrix:
         part: ${{ fromJSON(inputs.parts) }}
     name: Part ${{ matrix.part }}

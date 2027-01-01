@@ -2,7 +2,9 @@
 
     import farm
     failed = farm.run("lighter-versions", jobs, check)       packs, uploads, starts, waits, fetches, checks. Returns {number of the job: what went wrong};
-                                                             a dictionary given as said gets {number of the job: what its script said}
+                                                             a dictionary given as said gets {number of the job: what its script said}.
+                                                             long=True for what nobody waits for: it leaves some computers free for short work
+    python tools/run_blender.py tools/<script> <arguments> --farm        any script of ours, there instead of here: command(), below, finds out which files it needs
     python tools/farm.py                                     lists the batches that are not finished
     python tools/farm.py --fetch <batch>                     waits for a batch and puts its results in place, when whoever started it is gone
 
@@ -12,6 +14,7 @@ A batch is a list of jobs, each a dictionary. Every path in it is as the scripts
     blender  True runs it inside Blender, through soft_glow.py as run_blender.py does. Scripts that start run_blender.py themselves work too
     files    {path there: file here, or the bytes of one}. What lies in the repo should keep its place, because many tools read a thing's kind from its path
     out      {path there: where it goes here}. A job is good only when it ends well and all of these exist
+    below    {folder there: folder here}. Every file that is new or changed in them afterwards comes back too
     fine     exit codes that are no mishap, such as [0, 1] for a check that answers with 1. Without it, [0]
     cost     how much work it is against the others, such as its triangles. Without it, the size of its files
 
@@ -34,9 +37,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 KEEP = os.path.join(ROOT, "downloads", "farm")
 REPO, OWNER, DRAFT, FLOW = "BachNewton/space-game-assets", "BachNewton", "farm", "build.yml"
-PARTS = 20                                                             # computers at once, as in build.yml: all that the free plan gives
+PARTS, LONG, SHORT = 20, 14, 6                                         # the most parts of a batch, and how many may run at once: 20 together are all that the free plan gives
 LARGEST = 1.9e9                                                        # bytes; GitHub takes files below 2 GiB
-LOOK = 60                                                              # seconds between two looks at a run
+LOOK = 30                                                              # seconds between two looks at a run
 NEED = "numpy", "scipy", "pillow"
 
 
@@ -103,7 +106,7 @@ def pack(batch, jobs, folder):
         k = load.index(min(load))
         parts[k].append(i)
         load[k] += cost[i]
-    scripts = {os.path.relpath(f, ROOT).replace("\\", "/"): f for p in ("*.py", "showcase/*.py") for f in glob.glob(os.path.join(HERE, p))}
+    scripts = {os.path.relpath(f, ROOT).replace("\\", "/"): f for p in ("*.py", "*.json", "*.npz", "showcase/*.py") for f in glob.glob(os.path.join(HERE, p))}
     for k, mine in enumerate(parts):
         files = dict(scripts)
         for i in mine:
@@ -111,7 +114,7 @@ def pack(batch, jobs, folder):
                 if name.startswith(("/", "..")) or ":" in name or "\\" in name:
                     raise SystemExit(f"FARM: {name} must be a path inside the bundle, with forward slashes")
                 files[name] = x
-        work = [dict(number=i, script=jobs[i]["script"], args=[str(a) for a in jobs[i].get("args", [])], blender=bool(jobs[i].get("blender")), out=list(jobs[i]["out"])) for i in mine]
+        work = [dict(number=i, script=jobs[i]["script"], args=[str(a) for a in jobs[i].get("args", [])], blender=bool(jobs[i].get("blender")), out=list(jobs[i]["out"]), below=list(jobs[i].get("below", {}))) for i in mine]
         files["batch.json"] = json.dumps(work).encode()
         files["requirements.txt"] = "".join(f"{p}=={version(p)}\n" for p in NEED).encode()
         to = os.path.join(folder, f"{batch}.in.{k}.zip")
@@ -127,10 +130,10 @@ def runs():
     return json.loads(gh("run", "list", "--repo", REPO, "--workflow", FLOW, "--limit", "100", "--json", "displayTitle,status"))
 
 
-def send(name, jobs):
+def send(name, jobs, long=False):
     """Packs, uploads and starts a batch. Returns its name."""
     while True:
-        batch = f"{name}-{time.strftime('%m%d-%H%M%S')}"
+        batch = f"{'long-' * long}{name}-{time.strftime('%m%d-%H%M%S')}"
         folder = os.path.join(KEEP, batch)
         try:
             os.makedirs(folder)
@@ -140,11 +143,15 @@ def send(name, jobs):
     ready()
     n = pack(batch, jobs, folder)
     ins = [os.path.join(folder, f"{batch}.in.{k}.zip") for k in range(n)]
-    note = dict(parts=n, out={str(i): {k: os.path.abspath(v) for k, v in j["out"].items()} for i, j in enumerate(jobs)}, fine={str(i): j.get("fine", [0]) for i, j in enumerate(jobs)},
+    note = dict(parts=n, below={str(i): {k: os.path.abspath(v) for k, v in j.get("below", {}).items()} for i, j in enumerate(jobs)}, out={str(i): {k: os.path.abspath(v) for k, v in j["out"].items()} for i, j in enumerate(jobs)}, fine={str(i): j.get("fine", [0]) for i, j in enumerate(jobs)},
                 was={os.path.abspath(v): digest(v) for j in jobs for k, v in j.get("files", {}).items() if k in j["out"] and not isinstance(v, bytes)}, sent=sum(map(os.path.getsize, ins)))
     json.dump(note, open(os.path.join(folder, "batch.json"), "w"), indent=1)
     gh("release", "upload", DRAFT, *ins, "--repo", REPO, "--clobber")
-    gh("workflow", "run", FLOW, "--repo", REPO, "--ref", "main", "-f", f"batch={batch}", "-f", f"parts={json.dumps(list(range(n)))}")
+    while long and any(r["status"] != "completed" and r["displayTitle"].startswith("Build long-") for r in runs()):
+        time.sleep(LOOK)
+    start = ["workflow", "run", FLOW, "--repo", REPO, "--ref", "main", "-f", f"batch={batch}", "-f", f"parts={json.dumps(list(range(n)))}"]
+    if gh(*start, "-f", f"at_once={LONG if long else SHORT}", ok=True) is None:
+        gh(*start)
     print(f"FARM {batch}: {len(jobs)} jobs in {n} parts, {note['sent'] / 1e6:.1f} MB sent", flush=True)
     return batch
 
@@ -175,7 +182,11 @@ def fetch(batch, check=None, said=None):
                 text = z.read(f"said/{i}.txt")
                 open(os.path.join(folder, f"{i}.txt"), "wb").write(text)
                 if said is not None:
-                    said[int(i)] = text.decode("utf-8", "replace")
+                    said[int(i)], said[int(i), "code"] = text.decode("utf-8", "replace"), r["code"]
+                for path in r["files"]:                                # what it wrote into a folder goes into the same folder here
+                    base = max((b for b in note.get("below", {}).get(i, {}) if path.startswith(b + "/")), key=len, default=None)
+                    if path not in note["out"][i] and base:
+                        note["out"][i][path] = os.path.join(note["below"][i][base], path[len(base) + 1:])
                 if r["code"] not in note["fine"][i] or set(r["files"]) != set(note["out"][i]):
                     bad[int(i)] = f"ended with {r['code']}, {len(r['files'])} of {len(note['out'][i])} files. See downloads/farm/{batch}/{i}.txt"
                     continue
@@ -214,8 +225,48 @@ def fetch(batch, check=None, said=None):
     return bad
 
 
-def run(name, jobs, check=None, said=None):
-    return fetch(send(name, jobs), check, said) if jobs else {}
+def run(name, jobs, check=None, said=None, long=False):
+    return fetch(send(name, jobs, long), check, said) if jobs else {}
+
+
+def command(script, args, blender=True, also=(), each=False):
+    """Runs one of our scripts there with the arguments that it would get here, says what it said and returns its exit code.
+    Arguments that are files go along; folders too, and what it writes into them comes back. Two lines in the script itself can say more:
+        # farm below: *.npz *.json        only these files of a folder are needed
+        # farm also: floor-plans/*.json   these files of the repo are needed too
+    also: more files. each: one job for each .glb among the arguments, when they are checked one by one."""
+    import re
+    text = open(os.path.join(ROOT, script), encoding="utf-8").read()
+    line = lambda what: next((x.split() for x in re.findall(rf"^# farm {what}: (.*)$", text, re.M)), None)          # noqa: E731
+    files, below, new = {place(f): os.path.abspath(f) for f in also}, {}, []
+    for pattern in line("also") or ():
+        files.update({place(f): f for f in glob.glob(os.path.join(ROOT, pattern))})
+    for a in map(str, args):
+        key, _, path = a.rpartition("=") if not os.path.exists(a) else ("", "", a)
+        if os.path.isfile(path):
+            files[place(path)] = os.path.abspath(path)
+        elif path and os.path.isdir(path):
+            below[place(path)] = os.path.abspath(path)
+            for pattern in line("below") or ["**/*"]:
+                files.update({place(f): f for f in glob.glob(os.path.join(path, pattern), recursive=True) if os.path.isfile(f) and not re.search(r"_LOD\d\.glb$", f)})
+        else:
+            new.append(a)
+            continue
+        new.append((key + "=" if key else "") + place(path))
+    script = script.replace("\\", "/")
+    job = dict(script=script, args=new, blender=blender, files=files, out={}, below=below, fine=list(range(256)))
+    jobs = [job]
+    models = [a for a in new if a.endswith(".glb") and a in files]
+    if each and len(models) > 1:
+        rest = [a for a in new if a not in models]
+        jobs = [dict(job, args=[*rest, m], files={k: v for k, v in files.items() if k not in models or k == m}) for m in models]
+    said = {}
+    bad = run(os.path.basename(script)[:-3].replace("_", "-"), jobs, said=said)
+    for i in range(len(jobs)):
+        print(said.get(i, "").rstrip(), flush=True)
+    for i, what in bad.items():
+        print("FARM FAILED", jobs[i]["args"], what)
+    return 1 if bad else max(said[i, "code"] for i in range(len(jobs)))
 
 
 if __name__ == "__main__":
