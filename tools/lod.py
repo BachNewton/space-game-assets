@@ -522,16 +522,17 @@ def judge(folder, level, glow):
         out["glow"] = b / a - 1 if a > 1e-4 * len(g) else 0.0
     if os.path.exists(os.path.join(folder, f"{level}_0_full_hair.png")):       # where the full model shows hair: how much of it looks otherwise now, and how far the whole is off
         full = lost = 0
-        off = []
+        off, sums = [], np.zeros((2, 3))
         for v in range(len(VIEWS)):
             f = read(f"{level}_{v}_full_hair.png")
             f = f[..., 0] * f[..., 3]
             if f.sum() > 4:
                 a, b = (x[..., :3] * x[..., 3:] + .22 * (1 - x[..., 3:]) for x in (read(f"{level}_{v}_{who}.png") for who in ("full", "light")))
                 full, lost = full + f.sum(), lost + (f * (np.abs(soft(a) - soft(b)).max(2) * 255 > PATCH)).sum()
+                sums += [(np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4) * f[..., None]).sum((0, 1)) for x in (a, b)]
                 off.append(np.abs(((a - b) * f[..., None]).sum((0, 1)) / f.sum()).max() * 255)
         if off:
-            out.update(hair=float(-lost / full), hair_color=float(np.mean(off)))
+            out.update(hair=float(-lost / full), hair_color=float(np.mean(off)), hair_tint=(sums[0] / sums[1]).round(3).tolist())
     return out
 
 
@@ -612,10 +613,10 @@ def blender(script, jobs, tmp, *how):
         print("\n".join(said), flush=True)
 
 
-def make(files, at, to, tmp, more, deep=(), extra={}, lamps=()):
+def make(files, at, to, tmp, more, deep=(), extra={}, lamps=(), tint={}):
     """Writes the lighter versions of one lot of models. Returns those that could not be made."""
     from zfight import fix as part                                     # here, because Blender's own Python can't load it
-    blender("lod_make.py", [dict(full=f, out=at[f], share=SHARE, least=(LEAST[0], ROCK) if kind_of(f) == "deposit" else LEAST, more=extra.get(f, (more, more)), rock=kind_of(f) == "deposit", deep=f in deep, lamps=f in lamps, far=kind_of(f) in CROWDS, upright=kind_of(f) in UPRIGHT) for f in files], tmp, "--shape")
+    blender("lod_make.py", [dict(full=f, out=at[f], share=SHARE, least=(LEAST[0], ROCK) if kind_of(f) == "deposit" else LEAST, more=extra.get(f, (more, more)), rock=kind_of(f) == "deposit", deep=f in deep, lamps=f in lamps, tint=tint.get(f), far=kind_of(f) in CROWDS, upright=kind_of(f) in UPRIGHT) for f in files], tmp, "--shape")
     for f in files:
         if os.path.exists(at[f] + ".json"):
             for k in levels(kind_of(f)):
@@ -665,9 +666,9 @@ def work_there(files, to, more, *how):
     return bad
 
 
-def work(files, to, compare_only, n, more=1, deep=(), extra={}, lamps=frozenset()):
+def work(files, to, compare_only, n, more=1, deep=(), extra={}, lamps=frozenset(), tint={}):
     """All models, from start to finish: made in short lots, n at once, then drawn in one run. Those that fail are made again, each time with more triangles in the version that fails, up to MORE times as many. deep: models that had holes; for these, what shows only far inside stays too.
-    lamps: models whose lights came out wrong; each light becomes a little pane by itself."""
+    lamps: models whose lights came out wrong; each light becomes a little pane by itself. tint: how much lighter or darker hair has to become, by model and version."""
     bad = {}
     with tempfile.TemporaryDirectory(prefix="lod_", delete="--keep" not in sys.argv) as tmp:
         at = {f: os.path.join(tmp, str(i)) for i, f in enumerate(files)}
@@ -675,7 +676,7 @@ def work(files, to, compare_only, n, more=1, deep=(), extra={}, lamps=frozenset(
             lots = max(1, math.ceil(len(files) / 12))
             with ThreadPoolExecutor(n) as ex:
                 done = 0
-                for i, b in enumerate(ex.map(lambda i: make(files[i::lots], at, to, tmp, more, deep, extra, lamps), range(lots))):
+                for i, b in enumerate(ex.map(lambda i: make(files[i::lots], at, to, tmp, more, deep, extra, lamps, tint), range(lots))):
                     bad.update(b)
                     done += len(files[i::lots])
                     print(f"MADE {done} of {len(files)} models", flush=True)
@@ -701,7 +702,7 @@ def work(files, to, compare_only, n, more=1, deep=(), extra={}, lamps=frozenset(
             by = os.path.join(at[f], "by.json")
             for k, x in json.load(open(by)).items() if os.path.exists(by) else ():
                 brighten(beside(f, int(k), to), x)
-        again, inside, extra, dim = [], set(deep), dict(extra), set(lamps)
+        again, inside, extra, dim, tint = [], set(deep), dict(extra), set(lamps), dict(tint)
         for f, job in zip(ready, jobs):
             lv, result, notes, wrong = job["levels"], {}, {}, []
             open_ = {k: read_note(beside(f, k, to), "holes") for k in lv if k in MOST}
@@ -728,10 +729,14 @@ def work(files, to, compare_only, n, more=1, deep=(), extra={}, lamps=frozenset(
                 os.makedirs(folder, exist_ok=True)
                 sheet(at[f], rel(f), list(notes), notes, os.path.join(folder, rel(f)[:-4].replace("../", "").replace("/", "__") + ".jpg"), counts)
             unlit = f not in lamps and costs[0]["triangles"] < 200_000 and any(re.match(r"LOD[23] glow ", x) for x in wrong)
-            if wrong and more < MORE and not compare_only and (unlit or any(x.startswith(("LOD1", "LOD2")) and not re.match(r"LOD\d (bright|glow|hair_color) ", x) for x in wrong)):        # more triangles don't mend a light or a color
+            dull = {k: r["hair_tint"] for k, r in result.items() if any(x.startswith(f"LOD{k} hair_color") for x in wrong)}
+            if wrong and more < MORE and not compare_only and (unlit or dull or any(x.startswith(("LOD1", "LOD2")) and not re.match(r"LOD\d (bright|glow|hair_color) ", x) for x in wrong)):        # more triangles don't mend a light or a color
                 again.append(f)
                 inside |= {f} if any("holes" in x for x in wrong) else set()
                 dim |= {f} if unlit else set()
+                if dull:
+                    before = tint.get(f, {})
+                    tint[f] = {**before, **{k: [min(max(a * b, .5), 2) for a, b in zip(before.get(k, (1, 1, 1)), by)] for k, by in dull.items()}}
                 extra[f] = [x * 1.6 if any(re.match(fr"LOD{k} (?!bright|glow|hair_color)", w) for w in wrong) else x for k, x in enumerate(extra.get(f, (more, more)), 1)]
                 print("AGAIN", rel(f), "; ".join(wrong), flush=True)
                 continue
@@ -741,7 +746,7 @@ def work(files, to, compare_only, n, more=1, deep=(), extra={}, lamps=frozenset(
             print(("FAIL " if wrong else "OK   ") + f"{1 + ready.index(f)} of {len(ready)}", rel(f), "triangles", " > ".join(f"{counts[k]:,}" for k in [0, *lv]),
                   "| draw calls", " > ".join(str(costs[k]["draws"]) for k in [0, *lv]), "| textures MB", " > ".join(f"{costs[k]['textures'] / 1e6:.2f}" for k in [0, *lv]), "| file MB", " > ".join(f"{os.path.getsize(p) / 1e6:.2f}" for p in [f] + [beside(f, k, to) for k in lv]),
                   "| outline", " ".join(f"{result[k]['outline']:.2f}" for k in result), "| color", " ".join(f"{result[k]['color']:.1f}" for k in result), "| " + "; ".join(wrong) if wrong else "", flush=True)
-    return {**bad, **work(again, to, compare_only, n, more * 1.6, inside, extra, dim)} if again else bad
+    return {**bad, **work(again, to, compare_only, n, more * 1.6, inside, extra, dim, tint)} if again else bad
 
 
 EYES = {"three quarters": (30, 20), "side": (90, 5), "behind and above": (150, 30)}

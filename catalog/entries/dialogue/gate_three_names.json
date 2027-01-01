@@ -76,6 +76,21 @@
       "pause": "breath"
      }
     ],
+    "next": "wasnt_asked"
+   },
+   "wasnt_asked": {
+    "who": "crew_captain",
+    "line": "I would have said no, First Officer. I gave you the ship, so I'll sign for it with you. But I'd have said no.",
+    "intent": "He doesn't take it back, and doesn't leave the player alone with it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     }
+    ],
     "does": [
      {
       "set": "gate_outcome",

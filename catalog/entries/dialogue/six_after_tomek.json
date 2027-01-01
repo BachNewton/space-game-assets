@@ -25,7 +25,7 @@
      "did": "hours_with",
      "to": "ice_station_head",
      "at_least": 3,
-     "days_since": 2
+     "days_since": 0.5
     }
    ]
   },
@@ -137,7 +137,7 @@
     ],
     "answers": [
      {
-      "text": "“Longer. I'm sorry.”",
+      "text": "“Three months. I'm sorry.”",
       "does": [
        {
         "set": "six_told",
@@ -145,7 +145,7 @@
        }
       ],
       "next": "you_knew",
-      "note": "Told Tomek in the end that it was longer than ten days."
+      "note": "Told Tomek in the end that it was three months."
      },
      {
       "text": "“Ten.”",
@@ -169,6 +169,16 @@
       "on": "Did",
       "mark": "did",
       "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes. All of them.”",
+      "next": "five_of_them"
+     },
+     {
+      "text": "“They were afraid you'd hate them.”",
+      "next": "cant_even"
      }
     ]
    },
@@ -198,6 +208,36 @@
      {
       "on": "She's",
       "mark": "she_s",
+      "look": "away"
+     }
+    ]
+   },
+   "five_of_them": {
+    "who": "ice_station_sleeper",
+    "line": "Okay. Then I'll start with Emeka. He can't look at me anyway. Is he on watch? I mean, does he sleep at all?",
+    "intent": "He is already working out how to do it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "cant_even": {
+    "who": "ice_station_sleeper",
+    "line": "I can't even do that! They shaved me. Who shaves somebody he wants to forget about? Oh, this is stupid. I'm going to eat something.",
+    "intent": "He is angry that he can't be angry.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "Oh",
+      "mark": "oh",
       "look": "away"
      }
     ]

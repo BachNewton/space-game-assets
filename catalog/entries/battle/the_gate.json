@@ -48,12 +48,26 @@
          {
           "fact": "gate_children",
           "is": true
+         },
+         {
+          "any": [
+           {
+            "ship": "human_ship",
+            "shield": true,
+            "is": "worn"
+           },
+           {
+            "ship": "human_ship",
+            "shield": true,
+            "is": "down"
+           }
+          ]
          }
         ]
        }
       ]
      },
-     "shows": "One beam after another goes out. The gate stays open, and empty."
+     "shows": "One after another her beams go out. Her bow stays open, and nothing is in it."
     }
    },
    {
@@ -80,7 +94,7 @@
     "of": "trader",
     "means": "Into the beams, in her place",
     "objects": {
-     "line": "Into ten beams, with three hundred aboard. Yes, First Officer. Hold on to your cups.",
+     "line": "Into ten beams, with three hundred aboard. Yes, First Officer. I'll tell them to sit down.",
      "intent": "He says aloud what he has been asked for, and then does it well."
     }
    },
@@ -228,6 +242,20 @@
     "start": "gate_talk"
    },
    {
+    "id": "in_the_beam",
+    "when": {
+     "ordered": "between"
+    },
+    "start": "gate_in_the_beam"
+   },
+   {
+    "id": "held_fire",
+    "when": {
+     "ordered": "quiet"
+    },
+    "start": "gate_entered"
+   },
+   {
     "id": "closer",
     "when": {
      "ship": "trader",
@@ -299,11 +327,22 @@
        "ordered": "between"
       },
       {
-       "ordered": "pull"
-      },
-      {
        "fact": "gate_children",
        "is": true
+      },
+      {
+       "any": [
+        {
+         "ship": "human_ship",
+         "shield": true,
+         "is": "worn"
+        },
+        {
+         "ship": "human_ship",
+         "shield": true,
+         "is": "down"
+        }
+       ]
       }
      ]
     },
@@ -316,6 +355,9 @@
      {
       "pass_hours": 1,
       "with": "gate_registrar"
+     },
+     {
+      "start": "gate_lets_go"
      }
     ]
    },

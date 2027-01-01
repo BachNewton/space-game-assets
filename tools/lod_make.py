@@ -1563,6 +1563,9 @@ def paint(m, s, T, N, Tn, sign, UV, G, C, E, R, over, px, steepest=None):
         e = np.array(x.get("emissiveFactor", [0, 0, 0]), float) * x.get("extensions", {}).get("KHR_materials_emissive_strength", {}).get("emissiveStrength", 1)
         if e.max() > 0:
             glow_ref[q] = np.maximum(e, 1e-4)
+    if m.tint is not None:                                             # hair that came out too dark or too light before
+        hair = np.array([x.get("alphaMode") == "MASK" for x in m.mats])[np.maximum(C, 0)] & (C >= 0)
+        look["rgb"] = np.where(hair[which][:, None], look["rgb"] * m.tint, look["rgb"])
     look["rgb"] = np.minimum(look["rgb"] / base_ref[slot[which]], 1)
     glow = np.minimum(look["glow"] / glow_ref[slot[which]], 1)
     count = np.bincount(texel, minlength=R * R).astype(float)
@@ -2002,13 +2005,14 @@ def make(job):
     m = Full(job["full"])
     say = lambda *a: print("LOD", os.path.basename(job["full"]), *a, flush=True)
     m.px1 = m.size / (SCREEN[1] * HEIGHT)
-    m.deep = bool(job.get("deep"))
+    m.deep, m.tint = bool(job.get("deep")), None
     cutter = Cutter()
     say(f"{m.drawn} triangles, {m.size:.3g} m")
     info = dict(size=m.size, drawn=m.drawn)
     made, shining = {}, lamps(m) if job.get("lamps") else []           # lights that are made by themselves in LOD2 and LOD3
     for level in (1, 2):
         px = m.size / (SCREEN[level] * HEIGHT)
+        m.tint = (job.get("tint") or {}).get(str(level))
         tris, movers = groups(m, px, (3, 8) if level == 1 else (5, 14), 60 if level == 1 else 8)
         where = {}
         for k, x in enumerate(shining) if level == 2 else ():
@@ -2148,6 +2152,7 @@ def make(job):
         say(f"LOD{level}: {len(V)} triangles of {int(goal)}, {plugs} close small holes, {mended} came back where a hole was, {R} px, map {filled:.0%} full")
     if job["far"]:
         step("LOD3 shapes")
+        m.tint = None
         found, across, vis, mask, px = far_shape(m, made.get(key), job["upright"], cutter, say, min(200 if job.get("rock") else 138 if shining else 150, int(.8 * info["2"]["triangles"])) if "2" in info else 150, job.get("rock"))
         if found:
             off, name, T, E = found

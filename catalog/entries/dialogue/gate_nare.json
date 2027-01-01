@@ -1,0 +1,80 @@
+{
+ "id": "gate_nare",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Nine boxes",
+ "short": "Nare Sarkis has a crayon in her hand.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "with": [
+   "crew_technician_daughter"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_technician_daughter"
+    },
+    {
+     "fact": "gate_sent",
+     "is": "sarkis"
+    },
+    {
+     "quest": "nine_days",
+     "is": "open"
+    }
+   ]
+  },
+  "again": false,
+  "first": "said_nine",
+  "nodes": {
+   "said_nine": {
+    "who": "crew_technician_daughter",
+    "line": "Papa says nine. I've drawn them on his tape, so that I can cross them out. He says he has it from you.",
+    "intent": "She holds the player to it, in all friendliness.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Nine. I said nine.”",
+      "next": "then_nine"
+     },
+     {
+      "text": "“It could be more, Nare.”",
+      "next": "leave_room"
+     }
+    ]
+   },
+   "then_nine": {
+    "who": "crew_technician_daughter",
+    "line": "Okay. On the ninth I'll go to the hangar before school. Anton says he'll come, he wakes up at five anyway.",
+    "intent": "It is settled for her.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "leave_room": {
+    "who": "crew_technician_daughter",
+    "line": "How many more? He didn't say that. Then I'll leave some room on the tape.",
+    "intent": "She is used to grown-ups who say a number.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

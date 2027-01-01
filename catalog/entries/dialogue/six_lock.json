@@ -35,7 +35,7 @@
    },
    "five_standing": {
     "who": "ice_station_head",
-    "line": "Signe Vasko. We're six. Five can stand. Excuse me. I'll sit.",
+    "line": "I'm Signe Vasko. There are six of us. Five can stand. Excuse me. I'll sit.",
     "intent": "She has stood up for the guest, and it was too much.",
     "performance": [
      {

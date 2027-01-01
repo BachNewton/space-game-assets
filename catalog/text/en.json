@@ -2182,9 +2182,9 @@
   },
   "first_day_ruiz_tells.at_the_pump": {
    "who": "crew_chief_engineer",
-   "text": "Write it in. Me as well, with the time. I'm going to look at the pump. No. Stay here, both of you.",
+   "text": "Write it in. Write that I was asleep. I'm going to look at the pump. No. Stay here, both of you.",
    "spoken": true,
-   "marked": "Write it in. Me as well, with the time. [i_m_going]I'm going to look at the pump. No. Stay here, both of you."
+   "marked": "Write it in. Write that I was asleep. [i_m_going]I'm going to look at the pump. No. Stay here, both of you."
   },
   "first_day_ruiz_tells.fifteen": {
    "who": "crew_chief_engineer",
@@ -2208,9 +2208,8 @@
   },
   "first_day_ruiz_tells.wrong": {
    "who": "crew_young_engineer",
-   "text": "Chief, the log's wrong. There's a night missing. I mean, I made it wrong.",
-   "spoken": true,
-   "marked": "Chief, the log's wrong. There's a night missing. [i_mean]I mean, I made it wrong."
+   "text": "Chief, the log's wrong. There's a night missing.",
+   "spoken": true
   },
   "first_day_ruiz_tells.yes_": {
    "who": "crew_young_engineer",
@@ -4359,9 +4358,9 @@
   },
   "gate_back.a_door": {
    "who": "crew_coil_technician",
-   "text": "Hm. It doesn't sing, that wall. Somebody leans on it from outside, and one hears that they're people. Like at a door. And I held it shut. Where is she?",
+   "text": "Hm. It doesn't sing like our coil, that wall. Somebody leans on it from outside, and one hears that they're people. Like at a door. And I held it shut. Where is she?",
    "spoken": true,
-   "marked": "Hm. It doesn't sing, that wall. Somebody leans on it from outside, and one hears that they're people. Like at a door. And I held it shut. [where]Where is she?"
+   "marked": "Hm. It doesn't sing like our coil, that wall. Somebody leans on it from outside, and one hears that they're people. Like at a door. And I held it shut. [where]Where is she?"
   },
   "gate_back.i_sleep": {
    "who": "crew_chief_engineer",
@@ -4381,7 +4380,7 @@
   },
   "gate_back.two_days": {
    "who": "crew_coil_technician",
-   "text": "Two days late. I know. There was no ship, there was a form. What did you tell Nare?",
+   "text": "Two days late. I know. There was no ship. I sat at a dock with my bag. What did you tell Nare?",
    "spoken": true
   },
   "gate_back.two_days.answer_1": {
@@ -4417,14 +4416,14 @@
   },
   "gate_call.this_is_kit": {
    "who": "trader_daughter",
-   "text": "This is the Kitchen Table, this is Kit. My mother's flying, so I'm doing the talking. We're going backward. Our ring is on full, and we're going backward! Over.",
+   "text": "This is the Kitchen Table, this is Kit. My mother's flying, so I'm doing the talking. We're going backward. The engine's on full, and we're going backward! Over.",
    "spoken": true
   },
   "gate_call.until_": {
    "who": "crew_captain",
-   "text": "That's the Standing Order. I'll talk to them, and you have the ship. If we stand in there, First Officer, then we stand there until one of us lets go. We can also fly on.",
+   "text": "That's the Standing Order. I'll do the talking, and you have the ship. Once we're in her beams, we stay until somebody lets go, they or we. Or we fly on, First Officer.",
    "spoken": true,
-   "marked": "That's the Standing Order. I'll talk to them, and you have the ship. If we stand in there, First Officer, then we stand there until one of us lets go. [we_can]We can also fly on."
+   "marked": "That's the Standing Order. I'll do the talking, and you have the ship. Once we're in her beams, we stay until somebody lets go, they or we. [or_we]Or we fly on, First Officer."
   },
   "gate_call.until_.answer_1": {
    "who": "player",
@@ -4456,19 +4455,120 @@
    "text": "Passed on the call of the Kitchen Table, and flew on.",
    "spoken": false
   },
+  "gate_entered.hands_off": {
+   "who": "crew_watch_officer",
+   "text": "Hands off. Gladly.",
+   "spoken": true
+  },
+  "gate_entered.same_here": {
+   "who": "gate_registrar",
+   "text": "I see it. With us it is the same. For a shot I need a second signature, and nobody here gives me one against a ship with children in it. Nor for a beam that would break it.",
+   "spoken": true
+  },
+  "gate_in_the_beam.entered_eleven": {
+   "who": "gate_registrar",
+   "text": "You are standing in a lawful beam, Common Resolve. That is entered. I have eight emitters on you, and I can go on until the morning.",
+   "spoken": true
+  },
+  "gate_in_the_beam.lamps_out": {
+   "who": "crew_chief_engineer",
+   "text": "What are you doing up there? Half my lamps are out, and the floor's leaning! Wen, sit down. Sit! How long is this going to go on?",
+   "spoken": true
+  },
+  "gate_in_the_beam.mug_fell": {
+   "who": "trader_daughter",
+   "text": "Something fell over! It's only the kettle. Are you those lights behind us? Over.",
+   "spoken": true
+  },
+  "gate_kit_calls.a_stop": {
+   "who": "crew_helm",
+   "text": "Tell him to lay his hand on it, Kitchen Table. Over.",
+   "spoken": true
+  },
+  "gate_kit_calls.her_coat": {
+   "who": "trader_daughter",
+   "text": "This is the Kitchen Table, it's Kit. We've got our ship back. They were polite. She's left me her coat, and it's too big. Do you know where one can send a coat? Over.",
+   "spoken": true
+  },
+  "gate_kit_calls.to_walls": {
+   "who": "trader_daughter",
+   "text": "This is the Kitchen Table, it's Kit. We're at our fourth stop. She's still here. She's teaching my brother to listen to walls, and he says ours has a stomach ache. Over.",
+   "spoken": true
+  },
+  "gate_kit_calls.walkway": {
+   "who": "crew_helm",
+   "text": "I don't know, Kitchen Table. I'll ask. Over.",
+   "spoken": true
+  },
   "gate_late.nare_stood": {
    "who": "crew_captain",
-   "text": "Nare was standing at the hangar at six. I told her that I can't count, either.",
+   "text": "Nare was standing at the hangar at six. I told her that it's the ninth. She said she knows.",
    "spoken": true
   },
   "gate_late.ninth_": {
    "who": "crew_captain",
-   "text": "It's the ninth day. The gate has held, we've heard that much. Nobody has come back yet. I've asked. They've sent me the form for asking.",
+   "text": "It's the ninth day. The gate has held, we've heard that much. Nobody has come back yet. I've asked. Nobody there could tell me a name.",
    "spoken": true
   },
   "gate_late.wen_hasnt": {
    "who": "crew_captain",
    "text": "Wen has written one line. All well, a bit longer. I've read that somewhere before.",
+   "spoken": true
+  },
+  "gate_lets_go.lets_go_": {
+   "who": "gate_registrar",
+   "text": "Two signatures are missing, and there is one ship too many. We are letting go. In nine days I'll be standing at the gate. Tell her that. No. Don't tell her.",
+   "spoken": true
+  },
+  "gate_mandate.has_written": {
+   "who": "crew_captain",
+   "text": "The Mandate has written to us. No threat. They want to know who held the wall, by name, so that it's right in their list. They've sent us theirs. Two hundred and four.",
+   "spoken": true,
+   "marked": "The Mandate has written to us. No threat. [they_want]They want to know who held the wall, by name, so that it's right in their list. They've sent us theirs. Two hundred and four."
+  },
+  "gate_mandate.has_written.answer_1": {
+   "who": "player",
+   "text": "“Send them the name.”",
+   "spoken": false
+  },
+  "gate_mandate.has_written.answer_2": {
+   "who": "player",
+   "text": "“No. Nobody gets a name.”",
+   "spoken": false
+  },
+  "gate_mandate.ill_sign": {
+   "who": "crew_captain",
+   "text": "I'll write it by hand. And that it was us who sent them there.",
+   "spoken": true
+  },
+  "gate_mandate.then_just": {
+   "who": "crew_captain",
+   "text": "Then I'll only thank them for theirs. I've begun to read them out, in the evening. Twelve a day.",
+   "spoken": true
+  },
+  "gate_nare.leave_room": {
+   "who": "crew_technician_daughter",
+   "text": "How many more? He didn't say that. Then I'll leave some room on the tape.",
+   "spoken": true
+  },
+  "gate_nare.said_nine": {
+   "who": "crew_technician_daughter",
+   "text": "Papa says nine. I've drawn them on his tape, so that I can cross them out. He says he has it from you.",
+   "spoken": true
+  },
+  "gate_nare.said_nine.answer_1": {
+   "who": "player",
+   "text": "“Nine. I said nine.”",
+   "spoken": false
+  },
+  "gate_nare.said_nine.answer_2": {
+   "who": "player",
+   "text": "“It could be more, Nare.”",
+   "spoken": false
+  },
+  "gate_nare.then_nine": {
+   "who": "crew_technician_daughter",
+   "text": "Okay. On the ninth I'll go to the hangar before school. Anton says he'll come, he wakes up at five anyway.",
    "spoken": true
   },
   "gate_news.by_heart": {
@@ -4478,12 +4578,12 @@
   },
   "gate_news.it_held_": {
    "who": "crew_captain",
-   "text": "It was today, at the gate. It held. Orrak stood there for five hours. Then she asked for her book.",
+   "text": "It came in the night, at the gate. It held. Orrak stood there for five hours. Then she asked for her book.",
    "spoken": true
   },
   "gate_news.let_go": {
    "who": "crew_captain",
-   "text": "It was today, at the gate. It held. They brought Orrak back to it in time. The Kitchen Table got out after nine forms. Kit has signed two of them.",
+   "text": "It came in the night, at the gate. It held. They had brought Orrak back to it in time.",
    "spoken": true
   },
   "gate_news.slept_": {
@@ -4493,13 +4593,13 @@
   },
   "gate_news.two_hours_": {
    "who": "crew_captain",
-   "text": "It was today, at the gate. It held for two hours. Most of them had left, the date was known. They're on the road with what they can carry. The Registrar was the last one out. He counted.",
+   "text": "It came in the night, at the gate. It held for two hours. The Registrar stood there himself, with her four hundred pages. Most of them had left. They're on the road with what they can carry. He was the last one out. He counted.",
    "spoken": true,
-   "marked": "It was today, at the gate. It held for two hours. Most of them had left, the date was known. [they_re_on]They're on the road with what they can carry. The Registrar was the last one out. He counted."
+   "marked": "It came in the night, at the gate. It held for two hours. The Registrar stood there himself, with her four hundred pages. Most of them had left. [they_re_on]They're on the road with what they can carry. He was the last one out. He counted."
   },
   "gate_news.up_again": {
    "who": "crew_captain",
-   "text": "Two of the three from the emitters are up again. He has added that. He needn't have.",
+   "text": "Two of the three from the emitters are up again. Vark isn't. He has added that. He needn't have.",
    "spoken": true
   },
   "gate_news.whose_": {
@@ -4734,7 +4834,7 @@
   },
   "gate_talk.one_vessel": {
    "who": "gate_registrar",
-   "text": "Common Resolve. One vessel, six persons, and one who isn't listed. We take in the vessel. We take out the person. We give back the vessel. That is nine forms, and no harm.",
+   "text": "Common Resolve. We take in the vessel, and take out one person who isn't listed. Then the family has its ship back. It takes nine forms. Nobody is harmed.",
    "spoken": true
   },
   "gate_talk.page_nine": {
@@ -4759,7 +4859,7 @@
   },
   "gate_talk.the_date": {
    "who": "crew_captain",
-   "text": "They always send the date beforehand, so that people can leave. They have never yet been late.",
+   "text": "The Mandate has a plan, and that gate stands in the middle of it. They always send the date beforehand, so that people can leave. They have never yet been late.",
    "spoken": true
   },
   "gate_talk.there_were_four": {
@@ -4769,7 +4869,7 @@
   },
   "gate_talk.true_number": {
    "who": "crew_coil_technician",
-   "text": "Nine days. Nare will count them. So I need a number that's true. Nine, you said?",
+   "text": "Nine days. Nare will count them, so I need a number that's true. Nine, you said? Then I'll go and tell her. Give me five minutes.",
    "spoken": true
   },
   "gate_talk.what_to_pack": {
@@ -4826,6 +4926,11 @@
    "who": "player",
    "text": "Three people of the Standing Order were hurt. I didn't ask for their names.",
    "spoken": false
+  },
+  "gate_three_names.wasnt_asked": {
+   "who": "crew_captain",
+   "text": "I would have said no, First Officer. I gave you the ship, so I'll sign for it with you. But I'd have said no.",
+   "spoken": true
   },
   "gate_we_bend.it_bends": {
    "who": "crew_watch_officer",
@@ -5019,7 +5124,7 @@
   },
   "nine_days.ending.freed": {
    "who": null,
-   "text": "The Kitchen Table is free, and Orrak is aboard her. The gate has nobody.",
+   "text": "The Kitchen Table is free, and Orrak is aboard her. At the gate there's nobody who can hear it.",
    "spoken": false
   },
   "nine_days.ending.handed": {
@@ -5370,15 +5475,25 @@
   },
   "place_at_the_coil.look_2.shows": {
    "who": null,
+   "text": "A strip of tape on the rail, where Davit's hand always lies. Somebody has drawn nine boxes on it, in crayon. All of them are crossed out. Beside the last one there is a tenth, and it's crooked.",
+   "spoken": false
+  },
+  "place_at_the_coil.look_3.shows": {
+   "who": null,
+   "text": "A strip of tape on the rail, where Davit's hand always lies. Somebody has drawn nine boxes on it, in crayon. Some of them are crossed out.",
+   "spoken": false
+  },
+  "place_at_the_coil.look_4.shows": {
+   "who": null,
    "text": "A strip of tape on the rail, where Davit's hand always lies. Somebody has drawn nine boxes on it, in crayon.",
    "spoken": false
   },
-  "place_at_the_coil.look_3.reads": {
+  "place_at_the_coil.look_5.reads": {
    "who": null,
    "text": "Don't touch",
    "spoken": false
   },
-  "place_at_the_coil.look_3.shows": {
+  "place_at_the_coil.look_5.shows": {
    "who": null,
    "text": "The simulator has stopped in the middle of a fault. A sheet hangs over it: don't touch, that's Wen's.",
    "spoken": false
@@ -5671,7 +5786,7 @@
   },
   "quill_decide.i_can_count": {
    "who": "crew_scientist",
-   "text": "I could stay. It is one year, and one noon a day. Ines could sleep in a bed. I have just offered that, and I find that I mean it.",
+   "text": "I could stay. It is one year, and one noon a day. Ines could sleep in a bed. I didn't know that I was going to say that.",
    "spoken": true
   },
   "quill_decide.i_can_count.answer_1": {
@@ -5793,6 +5908,12 @@
    "text": "Good. Good. What do I say to her? You don't know, either.",
    "spoken": true
   },
+  "quill_decide.who_asks_me": {
+   "who": "observer_aalto",
+   "text": "And who asks me? No, don't. I'd say no, and I'd say it in ten years, too. Can you be late, Joon? Show me. Press it when you think she's there.",
+   "spoken": true,
+   "marked": "And who asks me? No, don't. I'd say no, and I'd say it in ten years, too. [can_you]Can you be late, Joon? Show me. Press it when you think she's there."
+  },
   "quill_decide.yes_all_right": {
    "who": "crew_scientist",
    "text": "All right. I would have been good at it. I am a little offended.",
@@ -5833,7 +5954,7 @@
   },
   "quill_door.steps": {
    "who": "crew_scientist",
-   "text": "It is seven hundred and twelve steps from the shuttle. It is minus two hundred and eight degrees. Ines, this is Joon.",
+   "text": "It is seven hundred and twelve steps from the shuttle. Ines, this is Joon.",
    "spoken": true
   },
   "quill_door.the_cup": {
@@ -6487,9 +6608,9 @@
   },
   "quill_way_back.a_tray": {
    "who": "observer_aalto",
-   "text": "He waved. He counted us to the shuttle, I could see his lips. Where do I get a tray here?",
+   "text": "He waved. I could see his lips, he was counting. Where do I get a tray here?",
    "spoken": true,
-   "marked": "He waved. He counted us to the shuttle, I could see his lips. [where]Where do I get a tray here?"
+   "marked": "He waved. I could see his lips, he was counting. [where]Where do I get a tray here?"
   },
   "quill_way_back.eating": {
    "who": "crew_captain",
@@ -6879,7 +7000,7 @@
   },
   "six_after_signe.a_year_": {
    "who": "ice_station_head",
-   "text": "Livia has told them at home. A year. One of them packed again. The other five have stayed. Five is enough, if nobody gets ill.",
+   "text": "Livia has told them at home. A year. One of them cried, and then unpacked the stove. They're all staying. I asked twice.",
    "spoken": true
   },
   "six_after_signe.eight_too": {
@@ -6909,6 +7030,17 @@
    "spoken": true,
    "marked": "No. Okay. You're the first one who says no. They all say sorry. [what]What am I supposed to do with sorry? I've got five of them."
   },
+  "six_after_tomek.cant_even": {
+   "who": "ice_station_sleeper",
+   "text": "I can't even do that! They shaved me. Who shaves somebody he wants to forget about? Oh, this is stupid. I'm going to eat something.",
+   "spoken": true,
+   "marked": "I can't even do that! They shaved me. Who shaves somebody he wants to forget about? [oh]Oh, this is stupid. I'm going to eat something."
+  },
+  "six_after_tomek.five_of_them": {
+   "who": "ice_station_sleeper",
+   "text": "Okay. Then I'll start with Emeka. He can't look at me anyway. Is he on watch? I mean, does he sleep at all?",
+   "spoken": true
+  },
   "six_after_tomek.he_came": {
    "who": "ice_station_sleeper",
    "text": "Emeka's told me. He stood there for a quarter of an hour first. You'd said ten. Was that because of Pilar? She's crying into the soup, and it's a good soup, and I don't know who I'm supposed to be angry with.",
@@ -6923,12 +7055,12 @@
   },
   "six_after_tomek.my_nails.answer_1": {
    "who": "player",
-   "text": "“Longer. I'm sorry.”",
+   "text": "“Three months. I'm sorry.”",
    "spoken": false
   },
   "six_after_tomek.my_nails.answer_1.note": {
    "who": "player",
-   "text": "Told Tomek in the end that it was longer than ten days.",
+   "text": "Told Tomek in the end that it was three months.",
    "spoken": false
   },
   "six_after_tomek.my_nails.answer_2": {
@@ -6974,6 +7106,16 @@
    "spoken": true,
    "marked": "So you knew. Standing there. And I was so proud of it! How did you... no. Tell me one thing. [did]Did they all know?"
   },
+  "six_after_tomek.you_knew.answer_1": {
+   "who": "player",
+   "text": "“Yes. All of them.”",
+   "spoken": false
+  },
+  "six_after_tomek.you_knew.answer_2": {
+   "who": "player",
+   "text": "“They were afraid you'd hate them.”",
+   "spoken": false
+  },
   "six_after_tomek.you_too": {
    "who": "ice_station_sleeper",
    "text": "Okay. Ten. You, too.",
@@ -7002,9 +7144,9 @@
   },
   "six_cook.one_kind": {
    "who": "ice_station_cook",
-   "text": "Because he said ten. He was proud of it. And we took the rest out of his pocket while he was asleep. I voted, too. I put up my hand like the others.",
+   "text": "Because he said ten. He was proud of it. And the next time we voted, he was asleep. I put up my hand, like the others.",
    "spoken": true,
-   "marked": "Because he said ten. He was proud of it. And we took the rest out of his pocket while he was asleep. I voted, too. [i_put]I put up my hand like the others."
+   "marked": "Because he said ten. He was proud of it. And the next time we voted, he was asleep. [i_put]I put up my hand, like the others."
   },
   "six_cook.please_": {
    "who": "ice_station_cook",
@@ -7111,7 +7253,7 @@
   },
   "six_door.look_1.shows": {
    "who": null,
-   "text": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten. Beside the last two there are words: harbor, one day. Drive, one day.",
+   "text": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are ninety-four. Beside the last two there are words: harbor, one day. Drive, one day.",
    "spoken": false
   },
   "six_door.look_2.reads": {
@@ -7121,7 +7263,7 @@
   },
   "six_door.look_2.shows": {
    "who": null,
-   "text": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten. Beside the last one there are words: harbor, one day.",
+   "text": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are ninety-four. Beside the last one there are words: harbor, one day.",
    "spoken": false
   },
   "six_door.look_3.reads": {
@@ -7131,7 +7273,7 @@
   },
   "six_door.look_3.shows": {
    "who": null,
-   "text": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten. Beside the last one there are words: drive, one day.",
+   "text": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are ninety-four. Beside the last one there are words: drive, one day.",
    "spoken": false
   },
   "six_door.look_4.reads": {
@@ -7141,12 +7283,12 @@
   },
   "six_door.look_4.shows": {
    "who": null,
-   "text": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten.",
+   "text": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are ninety-four.",
    "spoken": false
   },
   "six_door.look_in.note": {
    "who": "player",
-   "text": "Tomek Reyes said yes to ten days of sleep. There are far more strokes on his door.",
+   "text": "Tomek Reyes said yes to ten days of sleep. There are ninety-four strokes on his door.",
    "spoken": false
   },
   "six_door.look_in.shows": {
@@ -7243,7 +7385,7 @@
   },
   "six_lever.look_out.shows": {
    "who": null,
-   "text": "Ice drifts by, each piece as large as a house. All of it is water, and water is air, for whoever has the power to take it apart.",
+   "text": "Ice drifts by, pieces as large as houses. On the frame somebody has worked it out in pencil: one of them, air for six, three years. And under it: takes all of the lamp.",
    "spoken": false
   },
   "six_lever.look_out.text": {
@@ -7258,9 +7400,9 @@
   },
   "six_lock.five_standing": {
    "who": "ice_station_head",
-   "text": "Signe Vasko. We're six. Five can stand. Excuse me. I'll sit.",
+   "text": "I'm Signe Vasko. There are six of us. Five can stand. Excuse me. I'll sit.",
    "spoken": true,
-   "marked": "[signe]Signe Vasko. We're six. Five can stand. [excuse]Excuse me. I'll sit."
+   "marked": "I'm [signe]Signe Vasko. There are six of us. Five can stand. [excuse]Excuse me. I'll sit."
   },
   "six_lock.five_standing.answer_1": {
    "who": "player",
@@ -7358,18 +7500,18 @@
   },
   "six_relief.smaller": {
    "who": "ice_station_relief",
-   "text": "So this is it. I've got three drums, two stoves and a guitar. Where do I put my name?",
+   "text": "Livia Marchetti. I'm the next one here, with five others. I've got three drums, two stoves and a guitar. Where do I put my name?",
    "spoken": true,
-   "marked": "So this is it. I've got three drums, two stoves and a guitar. [where]Where do I put my name?"
+   "marked": "Livia Marchetti. I'm the next one here, with five others. I've got three drums, two stoves and a guitar. [where]Where do I put my name?"
   },
   "six_relief.tell_things": {
    "who": "ice_station_relief",
-   "text": "You write it, First Officer. On the main street they say that you don't keep a thing to yourself. That suits me. Then somebody will hear of it when we're late.",
+   "text": "I've asked about you on the main street. You tell people things. Good. Then somebody'll hear of it when we're late. You write it, First Officer.",
    "spoken": true
   },
   "six_relief.they_say": {
    "who": "ice_station_relief",
-   "text": "You write it, First Officer. On the main street they say that you keep what you promise. I've asked around. I'm going to live in here.",
+   "text": "I've asked about you on the main street, First Officer. So you write it. I'm going to live in here.",
    "spoken": true
   },
   "six_relief.you_write": {
@@ -7444,12 +7586,12 @@
   },
   "six_ships.look_1.reads": {
    "who": null,
-   "text": "Went round it",
+   "text": "Saw the lamp",
    "spoken": false
   },
   "six_ships.look_1.shows": {
    "who": null,
-   "text": "Slow and Certain. Every Half Hour. Nearest Hand. Behind each name the same three words: went round it.",
+   "text": "Ships that came by, with the day on which each of them did: Slow and Certain, Every Half Hour, Nearest Hand. Behind each stands the same: saw the lamp, went round the ice.",
    "spoken": false
   },
   "six_signe.a_stroke": {
@@ -7464,40 +7606,45 @@
   },
   "six_signe.ask_.answer_1": {
    "who": "player",
-   "text": "“The ice is full of air. Why didn't you take it?”",
+   "text": "“What is the lamp for?”",
    "spoken": false
   },
   "six_signe.ask_.answer_2": {
    "who": "player",
-   "text": "“Who decided about him?”",
+   "text": "“The ice is full of air. Why didn't you take it?”",
    "spoken": false
   },
   "six_signe.ask_.answer_3": {
    "who": "player",
-   "text": "“Those strokes on the door are ours.”",
+   "text": "“Who decided about him?”",
    "spoken": false
   },
   "six_signe.ask_.answer_4": {
    "who": "player",
-   "text": "“We went to Quill first.”",
+   "text": "“Those strokes on the door are ours.”",
    "spoken": false
   },
   "six_signe.ask_.answer_5": {
    "who": "player",
+   "text": "“We went to Quill first.”",
+   "spoken": false
+  },
+  "six_signe.ask_.answer_6": {
+   "who": "player",
    "text": "“We're leaving now. Carry him.”",
    "spoken": false
   },
-  "six_signe.ask_.answer_5.means": {
+  "six_signe.ask_.answer_6.means": {
    "who": null,
    "text": "He sleeps until he's aboard",
    "spoken": false
   },
-  "six_signe.ask_.answer_5.note": {
+  "six_signe.ask_.answer_6.note": {
    "who": "player",
    "text": "Had Tomek carried aboard asleep.",
    "spoken": false
   },
-  "six_signe.ask_.answer_6": {
+  "six_signe.ask_.answer_7": {
    "who": "player",
    "text": "“Nothing more.”",
    "spoken": false
@@ -7512,11 +7659,16 @@
    "text": "Yes. Mind his head. The door is low.",
    "spoken": true
   },
+  "six_signe.so_they_see": {
+   "who": "ice_station_head",
+   "text": "The ice. It drifts across the lane. Whoever sees us goes round it. Whoever doesn't, hits it.",
+   "spoken": true
+  },
   "six_signe.the_lamp": {
    "who": "ice_station_head",
-   "text": "It needs the lamp's power. Three ships came by. They saw the lamp. They went round.",
+   "text": "It needs all the lamp's power. Three ships came by. They saw the lamp. They went round.",
    "spoken": true,
-   "marked": "It needs the lamp's power. Three ships came by. [they_saw]They saw the lamp. They went round."
+   "marked": "It needs all the lamp's power. Three ships came by. [they_saw]They saw the lamp. They went round."
   },
   "six_signe.was_she_well": {
    "who": "ice_station_head",
@@ -7529,6 +7681,27 @@
    "text": "All of us. He did, too. For ten days. Then we voted again. He couldn't.",
    "spoken": true,
    "marked": "All of us. He did, too. For ten days. Then we voted again. [he_couldn_t]He couldn't."
+  },
+  "six_soup.bad_at": {
+   "who": "ice_station_sleeper",
+   "text": "You missed a bit. Here. What was it, the count? The highest?",
+   "spoken": true,
+   "marked": "You missed a bit. Here. [what]What was it, the count? The highest?"
+  },
+  "six_soup.every_day": {
+   "who": "ice_station_sleeper",
+   "text": "Did you shave me every day?",
+   "spoken": true
+  },
+  "six_soup.forty_one": {
+   "who": "ice_station_doctor",
+   "text": "Forty-one in one day. You'd have liked it.",
+   "spoken": true
+  },
+  "six_soup.third_": {
+   "who": "ice_station_doctor",
+   "text": "Every third. I talked while I did it. About the ice, mostly. I told you the count.",
+   "spoken": true
   },
   "six_table.onions_": {
    "who": "ice_station_cook",
@@ -7836,7 +8009,7 @@
   },
   "the_gate.between.objects": {
    "who": "crew_helm",
-   "text": "Into ten beams, with three hundred aboard. Yes, First Officer. Hold on to your cups.",
+   "text": "Into ten beams, with three hundred aboard. Yes, First Officer. I'll tell them to sit down.",
    "spoken": true
   },
   "the_gate.call_1_1": {

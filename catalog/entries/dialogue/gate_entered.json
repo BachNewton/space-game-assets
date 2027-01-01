@@ -1,0 +1,53 @@
+{
+ "id": "gate_entered",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Nobody fires",
+ "short": "The Registrar answers an order that wasn't for him.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "gate_registrar",
+   "crew_watch_officer",
+   "crew_captain"
+  ],
+  "by_voice": [
+   "gate_registrar"
+  ],
+  "again": false,
+  "first": "hands_off",
+  "nodes": {
+   "hands_off": {
+    "who": "crew_watch_officer",
+    "line": "Hands off. Gladly.",
+    "intent": "She holds them up, so that one can see it.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "same_here"
+   },
+   "same_here": {
+    "who": "gate_registrar",
+    "line": "I see it. With us it is the same. For a shot I need a second signature, and nobody here gives me one against a ship with children in it. Nor for a beam that would break it.",
+    "intent": "He says more than he has to.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "does": [
+     {
+      "set": "gate_children",
+      "to": true
+     }
+    ]
+   }
+  }
+ }
+}

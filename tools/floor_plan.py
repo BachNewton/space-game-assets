@@ -316,6 +316,28 @@ def bay(plan, pads, V):
     return wrong
 
 
+def need_stairs(plan):
+    """Rooms cut off from the rest for a stretcher or a wheelchair: only stairs, a ladder, a crawlway or a hatch lead there. A slope of at most 1:12 is a ramp.
+    The rest is the largest group of rooms that are joined without one of these."""
+    R = {r["id"]: r for r in plan["rooms"] + plan["connectors"]}
+
+    def steep(r):
+        q = r.get("slope")
+        return bool(q) and abs(q[1][2] - q[0][2]) * 12 > math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) + .01
+
+    def group(i):
+        seen, todo = set(), [i]
+        while todo:
+            i = todo.pop()
+            if i in R and i not in seen and R[i]["kind"] not in ("ladder", "crawlway") and not steep(R[i]):
+                seen.add(i)
+                todo += [o for d in plan["doors"] if i in d["between"] and not d.get("hatch") for o in d["between"]] + R[i].get("rides_to", [])
+        return seen
+    rooms = [r["id"] for r in plan["rooms"]]
+    most = max((group(i) for i in rooms), key=lambda g: sum(i in g for i in rooms))
+    return [i for i in rooms if i not in most]
+
+
 def check(plan, hull):
     from scipy import ndimage
     wrong, V = [], {r["id"]: (r, p, a, b) for r, p, a, b in volumes(plan)}
@@ -400,11 +422,11 @@ def check(plan, hull):
     if len(used) > 1 and not any("rides_to" in r for r in plan["connectors"]):
         wrong.append("the ship has more than one ground and no threshold between them")
 
-    def reached(without=(), stairs=True):
+    def reached(without=()):
         seen, todo = set(), [plan["rooms"][0]["id"]]
         while todo:
             i = todo.pop()
-            if i not in seen and V[i][0].get("kind") not in without and (stairs or "slope" not in V[i][0]):
+            if i not in seen and V[i][0].get("kind") not in without:
                 seen.add(i)
                 todo += links[i]
         return seen
@@ -415,8 +437,8 @@ def check(plan, hull):
             wrong.append(f"{r['id']} can't be reached without a lift")
         elif r["id"] not in reached(("crawlway",)):
             wrong.append(f"{r['id']} can't be reached without a crawlway, which is for emergencies")
-        elif plan.get("step_free") and r["id"] not in reached(("crawlway", "ladder"), False):
-            wrong.append(f"{r['id']} can't be reached on a stretcher or in a wheelchair: the plan promises step_free")
+    if plan.get("step_free"):
+        wrong += [f"{i} can't be reached on a stretcher or in a wheelchair, and the plan promises step_free" for i in need_stairs(plan)]
     bridge, briefing = "Room_Bridge", "Room_Briefing"
     if bridge in V and briefing in V and briefing not in links[bridge]:
         walk = [np.linalg.norm(np.subtract(links[bridge][h]["at"], links[briefing][h]["at"])) for h in links[bridge] if h in links[briefing] and V[h][0]["kind"] == "hallway"]
@@ -614,5 +636,7 @@ if __name__ == "__main__":
     measured = in_blender(ship, "check", model)
     draw(plan, measured, plan_of(ship)[:-5] + ".png")
     problems = check(plan, measured)
+    if need_stairs(plan) and not plan.get("step_free"):
+        print(f"note: only by stairs or a ladder, so not on a stretcher or in a wheelchair: {', '.join(need_stairs(plan))}")
     print("\n".join(problems) or f"{ship}: every room fits, connects and is named to the standard")
     sys.exit(bool(problems))

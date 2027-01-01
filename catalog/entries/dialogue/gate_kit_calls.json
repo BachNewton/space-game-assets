@@ -1,0 +1,143 @@
+{
+ "id": "gate_kit_calls",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Our fourth stop",
+ "short": "Kit is on the radio again.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "trader_daughter",
+   "crew_helm",
+   "crew_watch_officer"
+  ],
+  "by_voice": [
+   "trader_daughter"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Room_Bridge"
+    },
+    {
+     "watch": [
+      "day",
+      "evening"
+     ]
+    },
+    {
+     "any": [
+      {
+       "fact": "gate_outcome",
+       "is": "sent"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "freed"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "handed"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "left"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "taken"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "lost"
+      },
+      {
+       "fact": "gate_outcome",
+       "is": "passed"
+      }
+     ]
+    },
+    {
+     "did": "hours_with",
+     "to": "gate_registrar",
+     "at_least": 1,
+     "days_since": 3.5
+    }
+   ]
+  },
+  "because": "The player met the {trader} in the beams of the {stelk_ship}, or passed on her call. Those who were there call again, or talk of it.",
+  "again": false,
+  "first": "to_walls",
+  "begins": [
+   {
+    "when": {
+     "not": {
+      "any": [
+       {
+        "fact": "gate_outcome",
+        "is": "sent"
+       },
+       {
+        "fact": "gate_outcome",
+        "is": "freed"
+       }
+      ]
+     }
+    },
+    "next": "her_coat"
+   }
+  ],
+  "nodes": {
+   "to_walls": {
+    "who": "trader_daughter",
+    "line": "This is the {trader}, it's Kit. We're at our fourth stop. She's still here. She's teaching my brother to listen to walls, and he says ours has a stomach ache. Over.",
+    "intent": "She has asked her mother whether she may call.",
+    "performance": [
+     {
+      "voice": "warm"
+     }
+    ],
+    "next": "a_stop"
+   },
+   "a_stop": {
+    "who": "crew_helm",
+    "line": "Tell him to lay his hand on it, {trader}. Over.",
+    "intent": "He has been thinking of the girl since then.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "her_coat": {
+    "who": "trader_daughter",
+    "line": "This is the {trader}, it's Kit. We've got our ship back. They were polite. She's left me her coat, and it's too big. Do you know where one can send a coat? Over.",
+    "intent": "She has signed for her ship, and for the lady.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "next": "walkway"
+   },
+   "walkway": {
+    "who": "crew_helm",
+    "line": "I don't know, {trader}. I'll ask. Over.",
+    "intent": "He will really ask, and he doesn't know whom.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

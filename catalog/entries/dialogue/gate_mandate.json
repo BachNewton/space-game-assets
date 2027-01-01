@@ -1,0 +1,95 @@
+{
+ "id": "gate_mandate",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Two hundred and four",
+ "short": "The other side has written.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Room_Bridge"
+    },
+    {
+     "watch": [
+      "day",
+      "evening"
+     ]
+    },
+    {
+     "quest": "nine_days",
+     "is": "sent"
+    },
+    {
+     "did": "hours_with",
+     "to": "gate_registrar",
+     "at_least": 1,
+     "days_since": 15
+    }
+   ]
+  },
+  "because": "Somebody from the {human_ship} held the shield of the gate against the Mandate, and the Mandate enters everybody.",
+  "again": false,
+  "first": "has_written",
+  "nodes": {
+   "has_written": {
+    "who": "crew_captain",
+    "line": "The Mandate has written to us. No threat. They want to know who held the wall, by name, so that it's right in their list. They've sent us theirs. Two hundred and four.",
+    "intent": "He has read it from top to bottom.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "They want",
+      "mark": "they_want",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Send them the name.”",
+      "next": "ill_sign"
+     },
+     {
+      "text": "“No. Nobody gets a name.”",
+      "next": "then_just"
+     }
+    ]
+   },
+   "ill_sign": {
+    "who": "crew_captain",
+    "line": "I'll write it by hand. And that it was us who sent them there.",
+    "intent": "He won't let one person stand on that list alone.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ]
+   },
+   "then_just": {
+    "who": "crew_captain",
+    "line": "Then I'll only thank them for theirs. I've begun to read them out, in the evening. Twelve a day.",
+    "intent": "Nobody has asked him to.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

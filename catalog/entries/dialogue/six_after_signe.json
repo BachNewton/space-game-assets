@@ -25,7 +25,7 @@
      "did": "hours_with",
      "to": "ice_station_head",
      "at_least": 3,
-     "days_since": 2
+     "days_since": 2.5
     }
    ]
   },
@@ -114,8 +114,8 @@
    },
    "a_year_": {
     "who": "ice_station_head",
-    "line": "Livia has told them at home. A year. One of them packed again. The other five have stayed. Five is enough, if nobody gets ill.",
-    "intent": "She has already worked out the air for five.",
+    "line": "Livia has told them at home. A year. One of them cried, and then unpacked the stove. They're all staying. I asked twice.",
+    "intent": "She wouldn't have believed it after asking once.",
     "performance": [
      {
       "when": "before",

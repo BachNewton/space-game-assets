@@ -47,7 +47,7 @@
   "nodes": {
    "ninth_": {
     "who": "crew_captain",
-    "line": "It's the ninth day. The gate has held, we've heard that much. Nobody has come back yet. I've asked. They've sent me the form for asking.",
+    "line": "It's the ninth day. The gate has held, we've heard that much. Nobody has come back yet. I've asked. Nobody there could tell me a name.",
     "intent": "He doesn't want the player to hear it from somebody else.",
     "performance": [
      {
@@ -68,7 +68,7 @@
    },
    "nare_stood": {
     "who": "crew_captain",
-    "line": "Nare was standing at the hangar at six. I told her that I can't count, either.",
+    "line": "Nare was standing at the hangar at six. I told her that it's the ninth. She said she knows.",
     "intent": "He sat down on the floor for it.",
     "performance": [
      {

@@ -88,6 +88,10 @@
       },
       "does": [
        {
+        "appear": "ice_station_sleeper",
+        "at": "human_ice_station"
+       },
+       {
         "set": "six_wake",
         "to": "here"
        },

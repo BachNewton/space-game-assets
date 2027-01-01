@@ -33,6 +33,40 @@
    },
    {
     "when": {
+     "all": [
+      {
+       "fact": "gate_sent",
+       "is": "sarkis"
+      },
+      {
+       "did": "hours_with",
+       "to": "gate_registrar",
+       "at_least": 1,
+       "days_since": 8.9
+      }
+     ]
+    },
+    "shows": "A strip of tape on the rail, where Davit's hand always lies. Somebody has drawn nine boxes on it, in crayon. All of them are crossed out. Beside the last one there is a tenth, and it's crooked."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "fact": "gate_sent",
+       "is": "sarkis"
+      },
+      {
+       "did": "hours_with",
+       "to": "gate_registrar",
+       "at_least": 1,
+       "days_since": 1.9
+      }
+     ]
+    },
+    "shows": "A strip of tape on the rail, where Davit's hand always lies. Somebody has drawn nine boxes on it, in crayon. Some of them are crossed out."
+   },
+   {
+    "when": {
      "fact": "gate_sent",
      "is": "sarkis"
     },

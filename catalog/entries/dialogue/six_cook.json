@@ -94,7 +94,7 @@
    },
    "one_kind": {
     "who": "ice_station_cook",
-    "line": "Because he said ten. He was proud of it. And we took the rest out of his pocket while he was asleep. I voted, too. I put up my hand like the others.",
+    "line": "Because he said ten. He was proud of it. And the next time we voted, he was asleep. I put up my hand, like the others.",
     "intent": "She looks at the hand.",
     "performance": [
      {

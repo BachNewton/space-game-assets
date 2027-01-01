@@ -72,7 +72,7 @@
    },
    "a_tray": {
     "who": "observer_aalto",
-    "line": "He waved. He counted us to the shuttle, I could see his lips. Where do I get a tray here?",
+    "line": "He waved. I could see his lips, he was counting. Where do I get a tray here?",
     "intent": "She has to do something for him at once.",
     "performance": [
      {

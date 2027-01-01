@@ -15,21 +15,29 @@
   "starts_when": {
    "all": [
     {
-     "speaks_to": "crew_coil_technician"
+     "all": [
+      {
+       "speaks_to": "crew_coil_technician"
+      },
+      {
+       "quest": "first_night",
+       "is": "done"
+      },
+      {
+       "not": {
+        "fact": "ruiz_hand_burned",
+        "is": true
+       }
+      },
+      {
+       "fact": "third_clamp",
+       "is": "none"
+      }
+     ]
     },
     {
-     "quest": "first_night",
-     "is": "done"
-    },
-    {
-     "not": {
-      "fact": "ruiz_hand_burned",
-      "is": true
-     }
-    },
-    {
-     "fact": "third_clamp",
-     "is": "none"
+     "fact": "gate_sent",
+     "is": "nobody"
     }
    ]
   },

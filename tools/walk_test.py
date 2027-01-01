@@ -34,12 +34,35 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SHIP = [a for a in sys.argv if os.path.exists(os.path.join(ROOT, "floor-plans", a + ".json"))][-1]
 STATION = not os.path.isdir(os.path.join(ROOT, SHIP))
 FOLDER = next((a.split("=")[1] for a in sys.argv if a.startswith("from=")), os.path.join(ROOT, SHIP))                   # from=<folder>: try models that lie elsewhere first
-PLAN = json.load(open(os.path.join(ROOT, "floor-plans", SHIP + ".json"), encoding="utf8"))
+NEW = next((a.split("=")[1] for a in sys.argv if a.startswith("plan=")), None)                                        # plan=<new.json>: a layout that isn't in floor-plans/ yet; then only models in from=<folder> count
+PLAN = json.load(open(NEW or os.path.join(ROOT, "floor-plans", SHIP + ".json"), encoding="utf8"))
 FLOOR = {d["id"]: d["floor"] for d in PLAN["decks"]}
 HALL = {c["id"]: c for c in PLAN["connectors"]}
 ROOM = {r["id"]: r for r in PLAN["rooms"]}
+
+
+def level(c, x, y):
+    """How high a passage's floor lies at a place; stairs count as the ramp over their steps."""
+    if "slope" not in c:
+        return c.get("floor", FLOOR[c["deck"]])
+    (ax, ay, az), (bx, by, bz) = c["slope"]
+    t = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)
+    return az + min(max(t, 0), 1) * (bz - az)
+
+
+def climbing(x, y):
+    """Whether a passage climbs at this place."""
+    for c in HALL.values():
+        if "slope" in c:
+            (ax, ay, _), (bx, by, _) = c["slope"]
+            t, o = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2), list(zip(*c["outline"]))
+            if -.25 < t < 1.25 and min(o[0]) - .35 <= x <= max(o[0]) + .35 and min(o[1]) - .05 <= y <= max(o[1]) + .05:
+                return True
+    return False
+
+
 FILES = dict(bridge="Bridge", briefing="Briefing", medical_bay="Medical", engine_room="Engine", science_lab="Science_Lab", transporter="Transporter", security="Security", commons="Commons",
-             crew_quarters="Crew_Quarters", officer_quarters="Officer_Quarters", cargo="Cargo", airlock="Airlock")
+             crew_quarters="Crew_Quarters", officer_quarters="Officer_Quarters", cargo="Cargo", airlock="Airlock", warm_room="Warm")
 WIDE, TALL, CELL = .60, 1.90, .10
 problems, notes = [], []
 
@@ -114,7 +137,7 @@ def touches(x, y, z):
 
 def fits(x, y, z):
     on = touches(x, y, z)
-    return not on or STATION and climbs(x, y, z, {body.of[i] for i, _ in on})
+    return not on or (STATION or climbing(x, y)) and climbs(x, y, z, {body.of[i] for i, _ in on})
 
 
 def climbs(x, y, z, on):
@@ -257,7 +280,7 @@ if STATION:
 # ================================================================ load and place
 bpy.ops.wm.read_factory_settings(use_empty=True)
 stem = SHIP.replace("-", "_")
-find = lambda n: next((p for p in (os.path.join(FOLDER, n), os.path.join(ROOT, SHIP, n)) if os.path.exists(p)), None)     # noqa: E731
+find = lambda n: next((p for p in (os.path.join(FOLDER, n), *([] if NEW else [os.path.join(ROOT, SHIP, n)])) if os.path.exists(p)), None)     # noqa: E731
 halls = load(find(stem + "_hallways.glb"))
 bpy.context.view_layer.update()
 node = {plain(o): o for o in halls}
@@ -373,6 +396,11 @@ for c in HALL.values():
         ps = [node[f"{c['id']}_Stop_{d}"].matrix_world.translation for d in c["stops"]]
         for p in ps:
             links[cell(*p)] += [tuple(q) for q in ps if q is not p]
+for r in PLAN["rooms"]:                          # a room that isn't built yet is crossed from door to door
+    if r["id"] not in rooms:
+        ps = [(*d["at"], d.get("floor", FLOOR[d["deck"]])) for d in PLAN["doors"] if r["id"] in d["between"]]
+        for p in ps:
+            links[cell(*p)] += [q for q in ps if q is not p]
 where_ = PLAN["connectors"][0]
 start = (0.0, sum(p[1] for p in where_["outline"]) / len(where_["outline"]), FLOOR[where_["deck"]])
 
@@ -384,20 +412,25 @@ for c in HALL.values():                          # where a hallway is shut
     if c["kind"] == "hallway":
         for x0, x1, y0, y1 in tiles(c["outline"]):
             n = [(x, y) for x in np.arange(x0 + .5, x1 - .4, .5) for y in np.arange(y0 + .5, y1 - .4, .5)]
-            ok = [(round(x / CELL), round(y / CELL), round(FLOOR[c["deck"]] / .5)) in been for x, y in n]
+            ok = [(round(x / CELL), round(y / CELL), round(level(c, x, y) / .5)) in been for x, y in n]
             if n and sum(ok) < .6 * len(n):
                 part = [q for q, k in zip(n, ok) if k]
                 what = defaultdict(int)
                 for x, y in n:
-                    for i, _ in touches(x, y, FLOOR[c["deck"]]):
+                    for i, _ in touches(x, y, level(c, x, y)):
                         what[body.of[i]] += 1
                 wrong(f"{c['id']}: only {sum(ok)} of {len(n)} places between y {y0:.1f} and {y1:.1f} can be walked" + (f", as far as y {min(q[1] for q in part):.1f} to {max(q[1] for q in part):.1f}" if part else "") + f"; there: {', '.join(what)}")
 
 
 goals, Z_ = {}, Vector((0, 0, 1))
 for d in PLAN["doors"]:
-    z = FLOOR[d["deck"]]
-    hall = next(HALL[b] for b in d["between"] if b in HALL and HALL[b]["kind"] == "hallway")
+    z = d.get("floor", FLOOR[d["deck"]])
+    hall = next((HALL[b] for b in d["between"] if b in HALL and HALL[b]["kind"] == "hallway"), None)
+    if hall is None:                             # from one room into the next, such as an airlock
+        hall = next((ROOM[b] for b in d["between"] if b in rooms), None)
+        if hall is None:
+            notes.append(f"{d['id']}: between two rooms without a model, {' and '.join(d['between'])}")
+            continue
     P = [Vector(p) for p in hall["outline"]]
     at = Vector(d["at"])
     best = None
@@ -416,6 +449,8 @@ for d in PLAN["doors"]:
         wrong(f"{d['id']}: nobody gets through between {' and '.join(d['between'])}: " + (f"{', '.join(sorted(what))} in the way" if what else "the way there is shut"))
     # the clear opening, as the eye sees it, in front of and through the wall
     clear = [s for s in np.arange(-w / 2 - .6, w / 2 + .6, .01) if not look.hit(mid + A * s - N * .6 + Z_ * 1.0, N, .95)]
+    gaps = [i for i, (a, b) in enumerate(zip(clear, clear[1:])) if b - a > .015]                                  # only the opening round the middle, not what lies past the walls
+    clear = next((c for i, j in zip([-1, *gaps], [*gaps, len(clear) - 1]) if (c := clear[i + 1:j + 1]) and c[0] <= .02 and c[-1] >= -.02), clear)
     if clear:
         width, middle = clear[-1] - clear[0] + .01, (clear[0] + clear[-1]) / 2
         if .05 < w - width <= .12 and abs(middle) <= .03:
@@ -434,13 +469,17 @@ for d in PLAN["doors"]:
         far = .8                                 # after that comes the well
     if HALL.get(other, {}).get("kind") == "lift" and abs(node[other].matrix_world.translation.z - z) > .01:
         far = .0
+    gate = z
     for s in (-w * .3, 0, w * .3):
         last = None
         for t in np.arange(-.9, far, .02):
             p = mid + A * s + N * float(t)
+            side = HALL.get(hall["id"] if t < 0 else other, {})
+            z = level(side, p.x, p.y) if "slope" in side else gate
+            p.z = z
             h = look.hit(p + Z_ * .5, -Z_, .8)
             if not h or h[0].z < z - .05:
-                until = next((u for u in np.arange(t, far, .01) if (q := look.hit(mid + A * s + N * float(u) + Z_ * .5, -Z_, .8)) and q[0].z > z - .05), None)
+                until = next((u for u in np.arange(t, far, .01) if (q := look.hit(Vector((*(mid + A * s + N * float(u)).xy, z + .5)), -Z_, .8)) and q[0].z > z - .05), None)
                 if until and until - t < .025:
                     continue                     # the slit that a lift needs
                 wrong(f"{d['id']}: a hole in the floor {t:+.2f}{f' to {until:+.2f}' if until else ''} m from its middle, {s:+.1f} m to the side")
@@ -455,6 +494,8 @@ for r, ways in goals.items():
         if not any(reached(p.x, p.y, p.z, .3) for _, p in ways):
             wrong(f"{r} can't be reached")
 for x, y, g, s in list(steps.values()):
+    if climbing(x, y) and abs(s) < .2:
+        continue
     h = [c["id"] for c in HALL.values() if c["kind"] == "hallway" and abs(FLOOR[c["deck"]] - g) < .5 and any(a <= x <= b and q <= y <= w for a, b, q, w in tiles(c["outline"]))]
     if h:
         wrong(f"{h[0]}: a step of {s * 100:+.0f} cm at ({x:.1f}, {y:.1f})")

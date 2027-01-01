@@ -2,7 +2,7 @@
  "id": "six_lever",
  "kind": "thing",
  "culture": "human",
- "name": "A lever",
+ "name": "A lever below a window",
  "short": "It is set into the wall, under a small window.",
  "state": "ready",
  "draft": true,
@@ -20,7 +20,7 @@
     "id": "look_out",
     "text": "Look through the window.",
     "once": true,
-    "shows": "Ice drifts by, each piece as large as a house. All of it is water, and water is air, for whoever has the power to take it apart.",
+    "shows": "Ice drifts by, pieces as large as houses. On the frame somebody has worked it out in pencil: one of them, air for six, three years. And under it: takes all of the lamp.",
     "does": [
      {
       "set": "six_lamp_seen",

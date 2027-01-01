@@ -1,0 +1,34 @@
+{
+ "id": "gate_lets_go",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "One ship too many",
+ "short": "The Registrar gives way.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "gate_registrar"
+  ],
+  "by_voice": [
+   "gate_registrar"
+  ],
+  "again": false,
+  "first": "lets_go_",
+  "nodes": {
+   "lets_go_": {
+    "who": "gate_registrar",
+    "line": "Two signatures are missing, and there is one ship too many. We are letting go. In nine days I'll be standing at the gate. Tell her that. No. Don't tell her.",
+    "intent": "He corrects himself, and has never done that before.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     }
+    ]
+   }
+  }
+ }
+}

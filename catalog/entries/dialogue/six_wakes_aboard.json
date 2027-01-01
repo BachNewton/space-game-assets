@@ -179,6 +179,10 @@
       "on": "Did",
       "mark": "did",
       "look": "player"
+     },
+     {
+      "who": "ice_station_doctor",
+      "look": "down"
      }
     ]
    }

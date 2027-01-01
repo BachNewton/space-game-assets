@@ -99,14 +99,6 @@
       "at": "human_ice_station"
      },
      {
-      "appear": "ice_station_sleeper",
-      "at": "human_ice_station"
-     },
-     {
-      "appear": "ice_station_relief",
-      "at": "human_ice_station"
-     },
-     {
       "start": "six_lock"
      }
     ],
@@ -125,6 +117,9 @@
      ]
     },
     "on_done": [
+     {
+      "pass_until": "evening"
+     },
      {
       "appear": "ice_station_head",
       "at": "human_ship"

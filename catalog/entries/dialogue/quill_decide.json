@@ -331,7 +331,7 @@
    },
    "i_can_count": {
     "who": "crew_scientist",
-    "line": "I could stay. It is one year, and one noon a day. Ines could sleep in a bed. I have just offered that, and I find that I mean it.",
+    "line": "I could stay. It is one year, and one noon a day. Ines could sleep in a bed. I didn't know that I was going to say that.",
     "intent": "He has thought of it since the door, and is afraid of it.",
     "performance": [
      {
@@ -349,7 +349,7 @@
         "to": "joon_stays"
        }
       ],
-      "next": "and_my_weight",
+      "next": "who_asks_me",
       "note": "Left Joon at {human_planet_6_moon_1} in Ines's place."
      },
      {
@@ -449,6 +449,26 @@
      }
     ],
     "answers_of": "boots"
+   },
+   "who_asks_me": {
+    "who": "observer_aalto",
+    "line": "And who asks me? No, don't. I'd say no, and I'd say it in ten years, too. Can you be late, Joon? Show me. Press it when you think she's there.",
+    "intent": "She gives away the only thing that she has here.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "on": "Can you",
+      "mark": "can_you",
+      "look": "crew_scientist"
+     }
+    ],
+    "next": "and_my_weight"
    }
   }
  }

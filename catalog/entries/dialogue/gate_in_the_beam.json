@@ -1,0 +1,61 @@
+{
+ "id": "gate_in_the_beam",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Two ships in one beam",
+ "short": "Everybody speaks at once.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_chief_engineer",
+   "gate_registrar",
+   "trader_daughter",
+   "crew_captain"
+  ],
+  "by_voice": [
+   "crew_chief_engineer",
+   "gate_registrar",
+   "trader_daughter"
+  ],
+  "again": false,
+  "first": "lamps_out",
+  "nodes": {
+   "lamps_out": {
+    "who": "crew_chief_engineer",
+    "line": "What are you doing up there? Half my lamps are out, and the floor's leaning! Wen, sit down. Sit! How long is this going to go on?",
+    "intent": "She has one hand on the coil, and the other on Wen.",
+    "performance": [
+     {
+      "voice": "firm"
+     }
+    ],
+    "next": "entered_eleven"
+   },
+   "entered_eleven": {
+    "who": "gate_registrar",
+    "line": "You are standing in a lawful beam, {human_ship}. That is entered. I have eight emitters on you, and I can go on until the morning.",
+    "intent": "He can, and he doesn't like it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "next": "mug_fell"
+   },
+   "mug_fell": {
+    "who": "trader_daughter",
+    "line": "Something fell over! It's only the kettle. Are you those lights behind us? Over.",
+    "intent": "She can see them from her seat, and it is a great deal.",
+    "performance": [
+     {
+      "voice": "firm"
+     }
+    ]
+   }
+  }
+ }
+}

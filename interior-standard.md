@@ -31,6 +31,8 @@ cabins on a large ship. Extra rooms of a culture's own are welcome, with `other`
 - A player can walk from any room to every other room.
 - The connecting pieces are `Hallway_nn`, `Lift_nn`, `Ladder_nn` and `Door_nn`. Use the ones the ship needs: a ship with one deck
   needs no lift. Each kind of piece behaves the same on every ship.
+- **Everybody gets everywhere.** Every room can be reached without stairs, ladder or crawlway, so that a stretcher or wheelchair never has to turn back: by a lift at least
+  2.05 m long inside, or a slope of at most 1:12. `step_free` in the layout file promises it, and every new or redrawn layout makes that promise.
 - If a ship has a lift, a ladder or stairs also reach every deck, for when the power is out.
 - Hallways are at least 1.2 m wide everywhere and 2.2 m high. Doors are 1.2 m wide and 2.2 m high unless the layout file says otherwise.
 - Lifts are closed cars, so a ride may cover any distance.
@@ -207,6 +209,7 @@ from places that have no pad, within range, but never through raised shields.
 | `connectors` | `id`, `kind` (`hallway`, `lift`, `ladder`), `outline`, `height`; `deck` for a hallway, `stops` (deck ids) for the others. Optional `floor`, and `source` as for rooms. A hallway that slopes or steps has a `slope`: two points `[x, y, floor]`, its two ends. Its `height` is then the headroom |
 | `doors` | `id`, `between` (two ids), `at` (`[x, y]`), `deck`. Optional `width`, `height`, and `floor` if it isn't the deck's |
 | `ports` | the docking ports that open into the ship: `id` (the marker's name in the ship's model, such as `Port_01`), `opens_to` (a hallway or room), `at` (`[x, y]` on that wall), `deck`, and `floor` if it isn't the deck's. A medium or large port that is still to be built names the small port in its middle: `around`. A port whose collar lies more than 4 m from the wall has a `gangway`: `part` (the gangway's name in the ship's model), `length` in meters, and `reason`, why it is that long. `tools/floor_plan.py` then checks that a crouching person gets through and can stand upright inside |
+| `step_free` | `true`: every room can be reached without stairs, ladder or crawlway. The check fails if one can't |
 | `hull_changes` | `part`, `room`, `change`: hull parts that cut into a room and what to do about each |
 
 `kind` of a room is its name in small letters without `Room_`: `bridge`, `crew_quarters`.

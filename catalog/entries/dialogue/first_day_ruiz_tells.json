@@ -28,16 +28,11 @@
   "nodes": {
    "wrong": {
     "who": "crew_young_engineer",
-    "line": "Chief, the log's wrong. There's a night missing. I mean, I made it wrong.",
+    "line": "Chief, the log's wrong. There's a night missing.",
     "intent": "They decided on the way to begin with the log, because it is easiest.",
     "performance": [
      {
       "look": "crew_chief_engineer"
-     },
-     {
-      "on": "I mean",
-      "mark": "i_mean",
-      "look": "down"
      }
     ],
     "next": "on"
@@ -124,7 +119,7 @@
    },
    "at_the_pump": {
     "who": "crew_chief_engineer",
-    "line": "Write it in. Me as well, with the time. I'm going to look at the pump. No. Stay here, both of you.",
+    "line": "Write it in. Write that I was asleep. I'm going to look at the pump. No. Stay here, both of you.",
     "intent": "She needs a minute, and nothing is wrong with the pump.",
     "performance": [
      {

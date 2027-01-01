@@ -21,7 +21,7 @@
   "nodes": {
    "smaller": {
     "who": "ice_station_relief",
-    "line": "So this is it. I've got three drums, two stoves and a guitar. Where do I put my name?",
+    "line": "Livia Marchetti. I'm the next one here, with five others. I've got three drums, two stoves and a guitar. Where do I put my name?",
     "intent": "She has looked round, and her voice has become quieter by itself.",
     "performance": [
      {
@@ -34,7 +34,13 @@
       "look": "player"
      }
     ],
-    "next": "not_the_name"
+    "next": "not_the_name",
+    "does": [
+     {
+      "appear": "ice_station_relief",
+      "at": "human_ice_station"
+     }
+    ]
    },
    "not_the_name": {
     "who": "ice_station_head",
@@ -77,7 +83,7 @@
    },
    "they_say": {
     "who": "ice_station_relief",
-    "line": "You write it, First Officer. On the main street they say that you keep what you promise. I've asked around. I'm going to live in here.",
+    "line": "I've asked about you on the main street, First Officer. So you write it. I'm going to live in here.",
     "intent": "She says it in the same tone as the thing about the stoves.",
     "performance": [
      {
@@ -89,7 +95,7 @@
    },
    "tell_things": {
     "who": "ice_station_relief",
-    "line": "You write it, First Officer. On the main street they say that you don't keep a thing to yourself. That suits me. Then somebody will hear of it when we're late.",
+    "line": "I've asked about you on the main street. You tell people things. Good. Then somebody'll hear of it when we're late. You write it, First Officer.",
     "intent": "She isn't joking.",
     "performance": [
      {

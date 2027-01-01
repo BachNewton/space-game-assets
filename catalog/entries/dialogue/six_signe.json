@@ -48,6 +48,10 @@
     ],
     "answers": [
      {
+      "text": "“What is the lamp for?”",
+      "next": "so_they_see"
+     },
+     {
       "text": "“The ice is full of air. Why didn't you take it?”",
       "needs": {
        "fact": "six_lamp_seen",
@@ -122,7 +126,7 @@
    },
    "the_lamp": {
     "who": "ice_station_head",
-    "line": "It needs the lamp's power. Three ships came by. They saw the lamp. They went round.",
+    "line": "It needs all the lamp's power. Three ships came by. They saw the lamp. They went round.",
     "intent": "To her that is the whole answer.",
     "performance": [
      {
@@ -208,6 +212,18 @@
       "look": "away"
      }
     ]
+   },
+   "so_they_see": {
+    "who": "ice_station_head",
+    "line": "The ice. It drifts across the lane. Whoever sees us goes round it. Whoever doesn't, hits it.",
+    "intent": "It is why she is here, and she has never doubted it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "answers_of": "ask_"
    }
   }
  }

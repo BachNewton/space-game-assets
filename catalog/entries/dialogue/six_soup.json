@@ -1,0 +1,120 @@
+{
+ "id": "six_soup",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Every third day",
+ "short": "Two people at one table.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Crew_Quarters",
+  "with": [
+   "ice_station_sleeper",
+   "ice_station_doctor"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Room_Crew_Quarters"
+    },
+    {
+     "watch": [
+      "day",
+      "evening"
+     ]
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "any": [
+      {
+       "fact": "six_told",
+       "is": "truth"
+      },
+      {
+       "fact": "six_told",
+       "is": "later"
+      }
+     ]
+    },
+    {
+     "talked": "six_after_tomek"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 3.5
+    }
+   ]
+  },
+  "because": "The player went to fetch the six, and Tomek knows how long he slept. He and Dr. Obi live aboard the same ship until the next harbor.",
+  "again": false,
+  "first": "every_day",
+  "nodes": {
+   "every_day": {
+    "who": "ice_station_sleeper",
+    "line": "Did you shave me every day?",
+    "intent": "He has sat down across from him, with two bowls.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "ice_station_doctor"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "next": "third_"
+   },
+   "third_": {
+    "who": "ice_station_doctor",
+    "line": "Every third. I talked while I did it. About the ice, mostly. I told you the count.",
+    "intent": "He has told nobody.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "bad_at"
+   },
+   "bad_at": {
+    "who": "ice_station_sleeper",
+    "line": "You missed a bit. Here. What was it, the count? The highest?",
+    "intent": "It isn't forgiven. It is a beginning.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "on": "What",
+      "mark": "what",
+      "look": "ice_station_doctor"
+     }
+    ],
+    "next": "forty_one"
+   },
+   "forty_one": {
+    "who": "ice_station_doctor",
+    "line": "Forty-one in one day. You'd have liked it.",
+    "intent": "He picks up the spoon.",
+    "performance": [
+     {
+      "look": "ice_station_sleeper"
+     }
+    ]
+   }
+  }
+ }
+}

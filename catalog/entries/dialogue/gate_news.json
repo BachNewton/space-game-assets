@@ -79,7 +79,7 @@
   "nodes": {
    "let_go": {
     "who": "crew_captain",
-    "line": "It was today, at the gate. It held. They brought Orrak back to it in time. The {trader} got out after nine forms. Kit has signed two of them.",
+    "line": "It came in the night, at the gate. It held. They had brought Orrak back to it in time.",
     "intent": "He has asked for each of them by name.",
     "performance": [
      {
@@ -114,7 +114,7 @@
    },
    "it_held_": {
     "who": "crew_captain",
-    "line": "It was today, at the gate. It held. Orrak stood there for five hours. Then she asked for her book.",
+    "line": "It came in the night, at the gate. It held. Orrak stood there for five hours. Then she asked for her book.",
     "intent": "He has the book from Kit's mother, and has already sent it.",
     "performance": [
      {
@@ -126,7 +126,7 @@
    },
    "two_hours_": {
     "who": "crew_captain",
-    "line": "It was today, at the gate. It held for two hours. Most of them had left, the date was known. They're on the road with what they can carry. The Registrar was the last one out. He counted.",
+    "line": "It came in the night, at the gate. It held for two hours. The Registrar stood there himself, with her four hundred pages. Most of them had left. They're on the road with what they can carry. He was the last one out. He counted.",
     "intent": "He gives it as he got it.",
     "performance": [
      {
@@ -152,7 +152,7 @@
    },
    "up_again": {
     "who": "crew_captain",
-    "line": "Two of the three from the emitters are up again. He has added that. He needn't have.",
+    "line": "Two of the three from the emitters are up again. Vark isn't. He has added that. He needn't have.",
     "intent": "It is in the same report, near the bottom.",
     "performance": [
      {

@@ -26,7 +26,7 @@
       }
      ]
     },
-    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten. Beside the last two there are words: harbor, one day. Drive, one day.",
+    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are ninety-four. Beside the last two there are words: harbor, one day. Drive, one day.",
     "reads": "Harbor, one day. Drive, one day"
    },
    {
@@ -34,7 +34,7 @@
      "fact": "departure_delayed",
      "is": true
     },
-    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten. Beside the last one there are words: harbor, one day.",
+    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are ninety-four. Beside the last one there are words: harbor, one day.",
     "reads": "Harbor, one day"
    },
    {
@@ -42,11 +42,11 @@
      "fact": "first_night_drive",
      "is": "day"
     },
-    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten. Beside the last one there are words: drive, one day.",
+    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are ninety-four. Beside the last one there are words: drive, one day.",
     "reads": "Drive, one day"
    },
    {
-    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are far more than ten.",
+    "shows": "At the top of the door stands, in pencil: ten days. Below it are strokes, in fives. There are ninety-four.",
     "reads": "Ten days"
    }
   ],
@@ -66,7 +66,7 @@
       "to": true
      }
     ],
-    "note": "Tomek Reyes said yes to ten days of sleep. There are far more strokes on his door."
+    "note": "Tomek Reyes said yes to ten days of sleep. There are ninety-four strokes on his door."
    }
   ]
  }

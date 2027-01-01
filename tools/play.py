@@ -222,14 +222,10 @@ class Game:
         ours, theirs, prey = by["ours"]["ship"], by["theirs"], by["between"]["ship"]
         if order:
             b["ordered"].append(order["id"])
-            b["now"] = order["verb"]
+            b["now"], b["last"] = order["verb"], order["id"]
         far, steps = ["inside", "close", "away"], lambda x, rows: rows[min(rows.index(x) + 1, len(rows) - 1)]
         key = f"{prey} {theirs['ship']}"
-        if self.true(theirs["gives_way"]["when"]):
-            self.call("gives_way", theirs["ship"])
-            self.say("see", theirs["gives_way"]["shows"])
-            b["near"][key] = "away"
-        elif b["now"] in ("stand_between", "tow"):
+        if b["now"] in ("stand_between", "tow"):
             b["beats"] += 1
             old = b["shield"].get(ours, "whole")
             if old == "down":
@@ -251,6 +247,10 @@ class Game:
                 self.call("pulled_closer", prey)
             else:
                 self.call("quiet")
+        if self.true(theirs["gives_way"]["when"]):
+            self.call("gives_way", theirs["ship"])
+            self.say("see", theirs["gives_way"]["shows"])
+            b["near"][key] = "away"
 
     def quests(self):
         s = self.s
@@ -407,7 +407,7 @@ class Game:
                     out.append(("Speak to " + self.es[p]["name"], None, "speak", can[0][1]))
         if s["battle"]:
             for o in self.of["battle"][s["battle"]["id"]]["orders"]:
-                if "needs" not in o or self.true(o["needs"]):
+                if s["battle"].get("last") != o["id"] and ("needs" not in o or self.true(o["needs"])):        # not the one that is being carried out
                     out.append((f"Say to {self.es[o['to']]['name']}: “{o['text']}”", o.get("means"), "order", o["id"]))
             out.append(("Say nothing. They go on", None, "beat", None))
         for i, v in self.of["thing"].items():
@@ -460,9 +460,8 @@ class Game:
             if o and "note" in o and o["id"] not in b["ordered"]:
                 s["notes"].append(o["note"])
                 self.say("note", o["note"])
+            self.change(o.get("does", []) if o else [])
             self.beat(o)
-            if o:
-                self.change(o.get("does", []))
         elif what == "look":
             k, look = next((k, a) for k, a in enumerate(self.of["thing"][x]["looks"], 1) if "when" not in a or self.true(a["when"]))
             self.log.add(("look", f"{x}.{k}"))

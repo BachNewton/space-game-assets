@@ -116,7 +116,7 @@
    },
    "steps": {
     "who": "crew_scientist",
-    "line": "It is seven hundred and twelve steps from the shuttle. It is minus two hundred and eight degrees. Ines, this is Joon.",
+    "line": "It is seven hundred and twelve steps from the shuttle. Ines, this is Joon.",
     "intent": "He doesn't know what else one says.",
     "performance": [
      {

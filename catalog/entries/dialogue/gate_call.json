@@ -21,7 +21,7 @@
   "nodes": {
    "this_is_kit": {
     "who": "trader_daughter",
-    "line": "This is the {trader}, this is Kit. My mother's flying, so I'm doing the talking. We're going backward. Our ring is on full, and we're going backward! Over.",
+    "line": "This is the {trader}, this is Kit. My mother's flying, so I'm doing the talking. We're going backward. The engine's on full, and we're going backward! Over.",
     "intent": "She has been told to stay calm, and is very nearly calm.",
     "performance": [
      {
@@ -44,7 +44,7 @@
    },
    "until_": {
     "who": "crew_captain",
-    "line": "That's the {stelk_ship}. I'll talk to them, and you have the ship. If we stand in there, First Officer, then we stand there until one of us lets go. We can also fly on.",
+    "line": "That's the {stelk_ship}. I'll do the talking, and you have the ship. Once we're in her beams, we stay until somebody lets go, they or we. Or we fly on, First Officer.",
     "intent": "He gives both the same weight, and looks at the girl's light.",
     "performance": [
      {
@@ -52,8 +52,8 @@
       "look": "player"
      },
      {
-      "on": "We can",
-      "mark": "we_can",
+      "on": "Or we",
+      "mark": "or_we",
       "look": "away"
      }
     ],

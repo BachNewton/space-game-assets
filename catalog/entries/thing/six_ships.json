@@ -2,7 +2,7 @@
  "id": "six_ships",
  "kind": "thing",
  "culture": "human",
- "name": "Three names on the wall",
+ "name": "Three ships on a list",
  "short": "They stand beside the window, with dates.",
  "state": "ready",
  "draft": true,
@@ -14,8 +14,8 @@
   "room": "Room_Ice_Common",
   "looks": [
    {
-    "shows": "{freighter}. {ferry}. {rescue_ship}. Behind each name the same three words: went round it.",
-    "reads": "Went round it"
+    "shows": "Ships that came by, with the day on which each of them did: {freighter}, {ferry}, {rescue_ship}. Behind each stands the same: saw the lamp, went round the ice.",
+    "reads": "Saw the lamp"
    }
   ]
  }

@@ -51,7 +51,7 @@
   "nodes": {
    "one_vessel": {
     "who": "gate_registrar",
-    "line": "{human_ship}. One vessel, six persons, and one who isn't listed. We take in the vessel. We take out the person. We give back the vessel. That is nine forms, and no harm.",
+    "line": "{human_ship}. We take in the vessel, and take out one person who isn't listed. Then the family has its ship back. It takes nine forms. Nobody is harmed.",
     "intent": "It is true, and he says it to everyone.",
     "next": "who_is"
    },
@@ -74,7 +74,7 @@
    },
    "the_date": {
     "who": "crew_captain",
-    "line": "They always send the date beforehand, so that people can leave. They have never yet been late.",
+    "line": "The Mandate has a plan, and that gate stands in the middle of it. They always send the date beforehand, so that people can leave. They have never yet been late.",
     "intent": "To the player, half aloud. He has respect for it, and it chills him.",
     "performance": [
      {
@@ -420,8 +420,8 @@
    },
    "true_number": {
     "who": "crew_coil_technician",
-    "line": "Nine days. Nare will count them. So I need a number that's true. Nine, you said?",
-    "intent": "He asks the player, and not the Registrar.",
+    "line": "Nine days. Nare will count them, so I need a number that's true. Nine, you said? Then I'll go and tell her. Give me five minutes.",
+    "intent": "He asks the player, and not the Registrar. He would like to be asked by somebody whether he wants to.",
     "performance": [
      {
       "when": "before",

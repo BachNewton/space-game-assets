@@ -1221,8 +1221,13 @@ class Body(mv.Mover):
         under = "R" if over == "L" else "L"
         su, so = SIDE[under], SIDE[over]
         rub = np.broadcast_to(rub, (p.F,))
-        self.reach(q, under, np.stack([mid + su * .070 * k, y - .012 * k, z + .020 * k], 1), vec(-su * .86, -.20, -.46), vec(0, 1, -.12), vec(su * .8, .55, -.6))
-        self.reach(q, over, np.stack([mid + so * (.062 * k + rub), y - .047 * k, z + .030 * k], 1), vec(-so * .86, -.10, -.50), vec(0, 1, -.16), vec(so * .8, .50, -.6))
+        on = np.broadcast_to(w, (p.F,)) > .5
+        for k_ in range(9):                                                   # the hands go up and the elbows out until no sleeve is inside the clothes
+            far, up, pole = .004 * k_ * k, .022 * k_ * k, lambda sd: vec(sd * (.8 + .3 * k_), .55 - .16 * k_, -.6 + .05 * k_)
+            self.reach(q, under, np.stack([mid + su * .070 * k, y - .012 * k - far, z + .020 * k + up], 1), vec(-su * .86, -.20, -.46), vec(0, 1, -.12), pole(su))
+            self.reach(q, over, np.stack([mid + so * (.062 * k + rub), y - .047 * k - far, z + .030 * k + up], 1), vec(-so * .86, -.10, -.50), vec(0, 1, -.16), pole(so))
+            if not on.any() or self.r.inside(q, self.r.armpart, 0.0)[on].max() < .004:
+                break
         self.rest_hand(q, under, 4)
         self.rest_hand(q, over, 9)
         for t in "LR":

@@ -168,6 +168,10 @@
       "on": "Bram",
       "mark": "bram",
       "look": "away"
+     },
+     {
+      "who": "ice_station_doctor",
+      "look": "down"
      }
     ],
     "next": "since_when"
