@@ -1,0 +1,14 @@
+{
+ "id": "anton_offered",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Anton would sit with her",
+ "short": "Anton has offered to sit with Nare at night.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

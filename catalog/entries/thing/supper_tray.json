@@ -1,0 +1,62 @@
+{
+ "id": "supper_tray",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A table for two",
+ "short": "One man, two plates.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Crew_Quarters",
+  "there_when": {
+   "not": {
+    "fact": "first_day_departed",
+    "is": true
+   }
+  },
+  "looks": [
+   {
+    "shows": "Two plates, two glasses. One of them has never been used."
+   }
+  ],
+  "uses": [
+   {
+    "id": "sit_down",
+    "text": "Carry his tray over, and sit down at the second place.",
+    "means": "That will be most of the evening",
+    "needs": {
+     "all": [
+      {
+       "not": {
+        "fact": "first_day_departed",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "fact": "first_day_hours",
+        "at_least": 7
+       }
+      }
+     ]
+    },
+    "once": true,
+    "shows": "The chair has been pushed in so carefully that one has to lift it.",
+    "does": [
+     {
+      "pass_hours": 2,
+      "with": "crew_night_engineer_husband"
+     },
+     {
+      "add": "first_day_hours",
+      "by": 2
+     },
+     {
+      "start": "first_day_supper"
+     }
+    ]
+   }
+  ]
+ }
+}

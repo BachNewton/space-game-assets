@@ -1,0 +1,196 @@
+{
+ "id": "first_day_nare_at_the_coil",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The bottom of the scale",
+ "short": "Nare stands beside her father at the coil.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Only in dock, while the drive doesn't run."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_technician_daughter",
+   "crew_coil_technician"
+  ],
+  "setting": [
+   {
+    "who": "crew_coil_technician",
+    "use": "Interact_04"
+   }
+  ],
+  "again": false,
+  "if_left": [
+   {
+    "who": "crew_coil_technician",
+    "turn_to": "crew_technician_daughter"
+   }
+  ],
+  "first": "big",
+  "nodes": {
+   "big": {
+    "who": "crew_technician_daughter",
+    "line": "It's smaller than it sounds.",
+    "intent": "She has imagined it for nine nights.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "Interact_04"
+     }
+    ],
+    "next": "off"
+   },
+   "off": {
+    "who": "crew_coil_technician",
+    "line": "She's nearly off now. She's only... Nare, there isn't",
+    "intent": "He turns a setting a hair further, out of habit, and sees her face.",
+    "performance": [
+     {
+      "use": "Interact_04"
+     },
+     {
+      "when": "after",
+      "look": "crew_technician_daughter"
+     }
+    ],
+    "next": "that"
+   },
+   "that": {
+    "who": "crew_technician_daughter",
+    "line": "There. That's it. Now it's going up. Now down. Now you stopped.",
+    "intent": "She says what is.",
+    "performance": [
+     {
+      "look": "Interact_04"
+     },
+     {
+      "on": "Now you",
+      "mark": "now_you",
+      "look": "crew_coil_technician"
+     }
+    ],
+    "next": "bottom"
+   },
+   "bottom": {
+    "who": "crew_coil_technician",
+    "line": "That's the very end of the scale. I can't hear that. Nobody can hear that.",
+    "intent": "He has the instrument before his eyes, and his own hand on it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "Nobody",
+      "mark": "nobody",
+      "look": "crew_technician_daughter"
+     }
+    ],
+    "next": "told"
+   },
+   "told": {
+    "who": "crew_technician_daughter",
+    "line": "I told you.",
+    "intent": "No more than that.",
+    "next": "i_know"
+   },
+   "i_know": {
+    "who": "crew_coil_technician",
+    "line": "You did. You told me every night.",
+    "intent": "The only thing that he can give her for nine days.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "voice": "quiet"
+     }
+    ],
+    "does": [
+     {
+      "set": "kettle_found",
+      "to": true
+     }
+    ],
+    "answers": [
+     {
+      "text": "“If it sounds different one night, come and tell me.”",
+      "means": "Ask her to listen for the ship",
+      "does": [
+       {
+        "set": "kettle_arrangement",
+        "to": "listens"
+       },
+       {
+        "trust": "crew_technician_daughter",
+        "by": 10
+       },
+       {
+        "trust": "crew_coil_technician",
+        "by": -5
+       }
+      ],
+      "next": "even",
+      "note": "Asked Nare to tell me when the kettle sounds wrong."
+     },
+     {
+      "text": "“You can sleep now, Nare. It's our kettle.”",
+      "means": "Take it off her hands",
+      "does": [
+       {
+        "set": "kettle_arrangement",
+        "to": "let_sleep"
+       },
+       {
+        "trust": "crew_coil_technician",
+        "by": 5
+       }
+      ],
+      "next": "who_hears",
+      "note": "Told Nare that she needn't listen any more."
+     },
+     {
+      "text": "(Leave it to the two of them.)"
+     }
+    ]
+   },
+   "even": {
+    "who": "crew_technician_daughter",
+    "line": "Even at three?",
+    "intent": "She wants it exactly.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "who": "crew_coil_technician",
+      "on": "three",
+      "mark": "three",
+      "look": "player"
+     }
+    ]
+   },
+   "who_hears": {
+    "who": "crew_technician_daughter",
+    "line": "But none of you can hear it.",
+    "intent": "It isn't a reproach. It is the flaw in the plan.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "hear it",
+      "mark": "hear_it",
+      "look": "crew_coil_technician"
+     }
+    ]
+   }
+  }
+ }
+}

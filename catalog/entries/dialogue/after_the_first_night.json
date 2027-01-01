@@ -1,0 +1,332 @@
+{
+ "id": "after_the_first_night",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The page is open",
+ "short": "Halla Brandt, some time after that night.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Comes whenever the player is next in the engine room, and may wait for weeks. Nobody says what was right. What follows for whom shows in people's days."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_chief_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_chief_engineer",
+    "walk_to": "Interact_01"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "done"
+    },
+    {
+     "in_room": "Room_Engine"
+    }
+   ]
+  },
+  "again": false,
+  "first": "empty",
+  "begins": [
+   {
+    "when": {
+     "fact": "night_watch_leader",
+     "is": "by_day"
+    },
+    "next": "cold"
+   },
+   {
+    "when": {
+     "fact": "first_night_log",
+     "is": "whole"
+    },
+    "next": "whole"
+   },
+   {
+    "when": {
+     "fact": "first_night_log",
+     "is": "short"
+    },
+    "next": "short"
+   },
+   {
+    "when": {
+     "fact": "night_watch_leader",
+     "is": "brandt"
+    },
+    "next": "slept"
+   },
+   {
+    "when": {
+     "fact": "first_night_drive",
+     "is": "running"
+    },
+    "next": "quiet_night"
+   }
+  ],
+  "nodes": {
+   "quiet_night": {
+    "who": "crew_chief_engineer",
+    "line": "Quiet night, Davit says. He was whistling. I've known him six years, and I didn't know that he whistles.",
+    "intent": "She is glad, and a little jealous of whatever did it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "I've known",
+      "mark": "i_ve_known",
+      "face": "amused"
+     }
+    ],
+    "next": "tea"
+   },
+   "slept": {
+    "who": "crew_chief_engineer",
+    "line": "I slept until noon, in a bed. While I did, Davit promised the harbor two pumps and my good wrench.",
+    "intent": "It went as she had said it would.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "tired"
+     },
+     {
+      "on": "my good",
+      "mark": "my_good",
+      "face": "amused"
+     }
+    ],
+    "next": "read_it"
+   },
+   "cold": {
+    "who": "crew_chief_engineer",
+    "line": "Three hundred people with cold hair, and every one of them said good morning to me. I prefer being shouted at.",
+    "intent": "She slept, and everybody else paid for it.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ],
+    "next": "tea"
+   },
+   "whole": {
+    "who": "crew_chief_engineer",
+    "line": "You wrote all of it in. With the names.",
+    "intent": "She isn't sure yet what she thinks of it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "nobody_does"
+   },
+   "nobody_does": {
+    "who": "crew_chief_engineer",
+    "line": "Nobody does that here.",
+    "intent": "She has just heard herself say it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "gesture": "Idle"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“They're afraid that you'll be disappointed.”",
+      "means": "Tell her what her people won't",
+      "needs": {
+       "not": {
+        "fact": "silence_told_to_brandt",
+        "is": true
+       }
+      },
+      "does": [
+       {
+        "set": "silence_told_to_brandt",
+        "to": true
+       }
+      ],
+      "next": "me",
+      "note": "Told Brandt that her people spare her."
+     },
+     {
+      "text": "“Somebody has to start.”",
+      "next": "tea"
+     }
+    ]
+   },
+   "short": {
+    "who": "crew_chief_engineer",
+    "line": "Tripped, running again. That's what I always write, too.",
+    "intent": "She has seen that it was longer than that.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "read_it"
+   },
+   "empty": {
+    "who": "crew_chief_engineer",
+    "line": "We stopped that night. Everybody aboard noticed. It isn't in here.",
+    "intent": "She has turned the page back and forth.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "It isn't",
+      "mark": "it_isn_t",
+      "look": "player"
+     }
+    ],
+    "next": "read_it"
+   },
+   "read_it": {
+    "who": "crew_chief_engineer",
+    "line": "Was it bad?",
+    "intent": "She asks the only one who might tell her.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes.”",
+      "next": "thanks"
+     },
+     {
+      "text": "“Ask them. Then wait until they've finished.”",
+      "means": "Send her to her own people",
+      "next": "wait"
+     },
+     {
+      "text": "“They don't want you to worry.”",
+      "means": "Tell her what her people won't",
+      "needs": {
+       "not": {
+        "fact": "silence_told_to_brandt",
+        "is": true
+       }
+      },
+      "does": [
+       {
+        "set": "silence_told_to_brandt",
+        "to": true
+       }
+      ],
+      "next": "me",
+      "note": "Told Brandt that her people spare her."
+     },
+     {
+      "text": "“No need to worry about it.”",
+      "means": "Spare her as well",
+      "next": "hm"
+     }
+    ]
+   },
+   "thanks": {
+    "who": "crew_chief_engineer",
+    "line": "All right. Then I know that much.",
+    "intent": "She is relieved that somebody says so.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "next": "tea"
+   },
+   "wait": {
+    "who": "crew_chief_engineer",
+    "line": "Until they've finished. I can do that. I can try to do that.",
+    "intent": "She knows herself.",
+    "performance": [
+     {
+      "on": "I can try",
+      "mark": "i_can_try",
+      "face": "amused"
+     }
+    ],
+    "next": "tea"
+   },
+   "me": {
+    "who": "crew_chief_engineer",
+    "line": "Me? I'm the",
+    "intent": "Her hands have stopped.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "gesture": "Idle"
+     },
+     {
+      "when": "after",
+      "face": "sad"
+     },
+     {
+      "when": "after",
+      "look": "down"
+     }
+    ],
+    "next": "tea"
+   },
+   "hm": {
+    "who": "crew_chief_engineer",
+    "line": "Hm. You, too.",
+    "intent": "She isn't angry. She closes the book.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "next": "tea"
+   },
+   "tea": {
+    "who": "crew_chief_engineer",
+    "line": "Come by some time when nothing's wrong. I have tea. I have a cup, at any rate.",
+    "intent": "She means it, and looks at once for something to do.",
+    "performance": [
+     {
+      "face": "glad"
+     },
+     {
+      "when": "after",
+      "use": "Interact_02"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "ruiz_calls_early",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Ruiz calls early",
+ "short": "Ruiz has seen the player call for help at the first flicker.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

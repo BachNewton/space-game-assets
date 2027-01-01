@@ -1,0 +1,13 @@
+{
+ "id": "night_watch_call_rule",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The rule under the line",
+ "short": "Under the list stands: wake the chief at the first trip.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

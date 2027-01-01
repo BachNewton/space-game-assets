@@ -1,0 +1,68 @@
+{
+ "id": "the_kettle",
+ "kind": "quest",
+ "culture": "human",
+ "name": "The kettle",
+ "short": "A girl hears something at night.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Nobody gives this to the player, and nothing lists it before they have sat down beside her."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "mystery",
+  "starts_when": {
+   "fact": "heard_nothing_with_nare",
+   "is": true
+  },
+  "noticed_when": {
+   "fact": "heard_nothing_with_nare",
+   "is": true
+  },
+  "steps": [
+   {
+    "id": "what_is_it",
+    "goal": "Nare hears a kettle at night. I heard nothing.",
+    "hint": "If she draws when it comes, somebody could look what else happened at that hour.",
+    "done_when": {
+     "fact": "kettle_found",
+     "is": true
+    },
+    "away": "She goes on drawing. Each evening there is one more mark.",
+    "next": "what_now"
+   },
+   {
+    "id": "what_now",
+    "goal": "The kettle is the coil. Somebody should tell Nare.",
+    "done_when": {
+     "not": {
+      "fact": "kettle_arrangement",
+      "is": "open"
+     }
+    },
+    "away": "She sits in the hallway in the evening, as before, and isn't any worse off for it.",
+    "branches": [
+     {
+      "when": {
+       "fact": "kettle_arrangement",
+       "is": "listens"
+      },
+      "ends": "listens"
+     }
+    ],
+    "ends": "let_sleep"
+   }
+  ],
+  "endings": [
+   {
+    "id": "listens",
+    "text": "Nare will say when the kettle sounds wrong. She asked me how to spell my name."
+   },
+   {
+    "id": "let_sleep",
+    "text": "Told Nare that she may sleep, and that it's our kettle now."
+   }
+  ]
+ }
+}

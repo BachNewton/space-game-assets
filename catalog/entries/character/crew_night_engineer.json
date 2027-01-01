@@ -1,0 +1,123 @@
+{
+ "id": "crew_night_engineer",
+ "kind": "character",
+ "culture": "human",
+ "name": "Ilse Koskinen",
+ "short": "Engineer, fifty-eight, on nights for fourteen weeks.",
+ "long": "She was promised the mornings in writing. She doesn't bring it up.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Cues for her knitting are missing because the catalog has no needles yet."
+ ],
+ "values": {
+  "species": "human",
+  "role": "Engineer",
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "person": "human_officer_a",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "As few words as possible, all dry. Understates everything. If she says that something is bad, people run.",
+  "habit": "Knits without looking. The needles go on through everything that leaves her cold, and stop when something doesn't.",
+  "day": [
+   {
+    "watch": [
+     "day"
+    ],
+    "room": "Room_Crew_Quarters",
+    "about": "She is asleep. Her curtain is drawn, and somebody has hung a handwritten sign on it: a bear."
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "when": {
+     "any": [
+      {
+       "not": {
+        "fact": "first_day_departed",
+        "is": true
+       }
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "koskinen"
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "none"
+      }
+     ]
+    },
+    "room": "Hallway_02",
+    "about": "She sits at a window of the long walk, an hour early for her watch, and knits with her eyes on the stars.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "when": {
+     "fact": "anton_sits_with_nare",
+     "is": true
+    },
+    "room": "Room_Crew_Quarters",
+    "about": "She sits at a table that is laid for one, and reads a note that leans against the glass."
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "room": "Room_Crew_Quarters",
+    "about": "She and Anton eat together. He talks. She has taken his bread without asking.",
+    "with": [
+     "crew_night_engineer_husband"
+    ],
+    "cues": [
+     {
+      "look": "crew_night_engineer_husband"
+     }
+    ]
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "not": {
+        "fact": "first_day_departed",
+        "is": true
+       }
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "koskinen"
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "none"
+      }
+     ]
+    },
+    "room": "Room_Engine",
+    "about": "She sits at the upper station and knits. Every quarter of an hour she gets up, walks around the coil, and sits down again.",
+    "cues": [
+     {
+      "walk_to": "Stand_01"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "room": "Room_Crew_Quarters",
+    "about": "She is asleep at night, for the first time in fourteen weeks."
+   }
+  ]
+ }
+}

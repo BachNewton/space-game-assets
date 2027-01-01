@@ -1,0 +1,14 @@
+{
+ "id": "course_handed_over",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The course is the player's",
+ "short": "The captain has handed over the planning of the course.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

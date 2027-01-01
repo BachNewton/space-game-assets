@@ -1,0 +1,135 @@
+{
+ "id": "first_day_ruiz_tells",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The log is wrong",
+ "short": "Wen Ruiz tells Brandt about the missing day.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_young_engineer",
+   "crew_chief_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_chief_engineer",
+    "use": "Interact_01"
+   },
+   {
+    "who": "crew_young_engineer",
+    "walk_to": "Interact_02"
+   }
+  ],
+  "again": false,
+  "first": "wrong",
+  "nodes": {
+   "wrong": {
+    "who": "crew_young_engineer",
+    "line": "Chief, the log's wrong. Twelve days ago. I mean, I made it wrong.",
+    "intent": "They decided on the way to begin with the log, because it is easiest.",
+    "performance": [
+     {
+      "look": "crew_chief_engineer"
+     },
+     {
+      "on": "I mean",
+      "mark": "i_mean",
+      "look": "down"
+     }
+    ],
+    "next": "on"
+   },
+   "on": {
+    "who": "crew_chief_engineer",
+    "line": "Go on.",
+    "intent": "She has put down what she was holding.",
+    "performance": [
+     {
+      "when": "before",
+      "turn_to": "crew_young_engineer"
+     },
+     {
+      "gesture": "Idle"
+     }
+    ],
+    "next": "asleep"
+   },
+   "asleep": {
+    "who": "crew_young_engineer",
+    "line": "She tripped, and you were both asleep, and I fixed it. I didn't want you to, um.",
+    "intent": "The end of the sentence is that she would have been ashamed, and it can't be said.",
+    "performance": [
+     {
+      "on": "I didn't",
+      "mark": "i_didn_t",
+      "gesture": "Idle"
+     }
+    ],
+    "next": "how_long"
+   },
+   "how_long": {
+    "who": "crew_chief_engineer",
+    "line": "How long did it take you?",
+    "intent": "She needs a moment, and a number gives her one.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "look": "crew_young_engineer"
+     }
+    ],
+    "next": "ten"
+   },
+   "ten": {
+    "who": "crew_young_engineer",
+    "line": "Ten minutes.",
+    "intent": "They expect trouble for the ten.",
+    "next": "fifteen"
+   },
+   "fifteen": {
+    "who": "crew_chief_engineer",
+    "line": "I'd have needed fifteen. Write it in. All of it. Me as well.",
+    "intent": "It is the best thing that she can give them, and costs her something.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "tired"
+     },
+     {
+      "on": "I'd have",
+      "mark": "i_d_have",
+      "face": "glad"
+     },
+     {
+      "on": "Me as",
+      "mark": "me_as",
+      "voice": "firm"
+     }
+    ],
+    "does": [
+     {
+      "set": "missed_trip",
+      "to": "told_by_ruiz"
+     },
+     {
+      "trust": "crew_young_engineer",
+      "by": 10
+     },
+     {
+      "trust": "crew_chief_engineer",
+      "by": 5
+     }
+    ]
+   }
+  }
+ }
+}

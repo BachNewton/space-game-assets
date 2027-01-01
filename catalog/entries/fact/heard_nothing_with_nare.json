@@ -1,0 +1,13 @@
+{
+ "id": "heard_nothing_with_nare",
+ "kind": "fact",
+ "culture": "human",
+ "name": "An evening at the wall",
+ "short": "The player sat down with Nare and listened.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "id": "oduya_answers",
+ "kind": "scene",
+ "culture": "human",
+ "name": "A voice from another ship",
+ "short": "Commander Oduya answers.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Comes too late to help, on purpose."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "player_can_look": true,
+  "can_be_skipped": true,
+  "cast": [
+   "first_officer_before"
+  ],
+  "by_voice": [
+   "first_officer_before"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "fact": "oduya_called",
+     "is": true
+    },
+    {
+     "fact": "first_day_departed",
+     "is": true
+    },
+    {
+     "in_room": "Room_Officer_Quarters"
+    }
+   ]
+  },
+  "acts": [
+   {
+    "id": "everything",
+    "do": "say",
+    "who": "first_officer_before",
+    "wait_s": 2,
+    "line": "You asked what I promised them. Everything, I think. Ilse the mornings. Halla that she'd sleep. They asked so nicely.",
+    "intent": "She laughs at herself, and hopes that the other one laughs as well.",
+    "performance": [
+     {
+      "voice": "warm"
+     },
+     {
+      "on": "They asked",
+      "mark": "they_asked",
+      "pause": "beat"
+     }
+    ]
+   },
+   {
+    "id": "meant_it",
+    "do": "say",
+    "who": "first_officer_before",
+    "line": "I meant it, you know. Every time. Is it still the one on the left that squeaks? The chair. Don't oil it.",
+    "intent": "She misses the room, and can't ask the other thing.",
+    "performance": [
+     {
+      "voice": "quiet"
+     },
+     {
+      "on": "Is it",
+      "mark": "is_it",
+      "voice": "plain"
+     }
+    ]
+   }
+  ],
+  "at_end": [
+   {
+    "set": "koskinen_promise_known",
+    "to": true
+   }
+  ]
+ }
+}

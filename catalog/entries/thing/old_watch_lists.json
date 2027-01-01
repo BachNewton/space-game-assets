@@ -1,0 +1,42 @@
+{
+ "id": "old_watch_lists",
+ "kind": "thing",
+ "culture": "human",
+ "name": "The lists of the past months",
+ "short": "Fourteen weeks, pinned together.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The slip reads: From the next voyage, mornings. Promised."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "there_when": {
+   "not": {
+    "fact": "first_day_departed",
+    "is": true
+   }
+  },
+  "looks": [
+   {
+    "shows": "Fourteen sheets. Names come and go in every line but one.",
+    "reads": "Night, lead: Koskinen"
+   }
+  ],
+  "uses": [
+   {
+    "id": "leaf",
+    "text": "Leaf through to the first sheet.",
+    "once": true,
+    "shows": "At the back hangs a slip in Oduya's hand, dated and signed.",
+    "does": [
+     {
+      "set": "koskinen_promise_known",
+      "to": true
+     }
+    ]
+   }
+  ]
+ }
+}

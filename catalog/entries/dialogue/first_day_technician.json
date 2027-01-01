@@ -1,0 +1,189 @@
+{
+ "id": "first_day_technician",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "In the hallway",
+ "short": "Davit Sarkis asks for the day watch.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_03",
+  "with": [
+   "crew_coil_technician"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Hallway_03"
+    },
+    {
+     "fact": "first_day_met_chief",
+     "is": true
+    },
+    {
+     "not": {
+      "fact": "first_day_departed",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": false,
+  "first": "ask",
+  "nodes": {
+   "ask": {
+    "who": "crew_coil_technician",
+    "line": "First Officer? Sarkis. Davit. I look after the coil. I wanted to ask whether the day watch... If it can be done.",
+    "intent": "He has practiced it on the way, and it comes out smaller than it was.",
+    "performance": [
+     {
+      "when": "before",
+      "turn_to": "player"
+     },
+     {
+      "on": "If it can",
+      "mark": "if_it_can",
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Brandt wants you on nights.”",
+      "next": "right"
+     },
+     {
+      "text": "“Why the day?”",
+      "next": "daughter"
+     }
+    ]
+   },
+   "right": {
+    "who": "crew_coil_technician",
+    "line": "I know. She's right, too. I'd want me on nights.",
+    "intent": "He is good at it and doesn't pretend otherwise.",
+    "performance": [
+     {
+      "on": "I'd want",
+      "mark": "i_d_want",
+      "face": "amused"
+     }
+    ],
+    "next": "daughter"
+   },
+   "daughter": {
+    "who": "crew_coil_technician",
+    "line": "My daughter came aboard nine days ago. Nare. She's eight. By day there's school. At night there's me. And she doesn't sleep.",
+    "intent": "He tells it in the order in which he goes through it at night.",
+    "performance": [
+     {
+      "on": "Nare",
+      "mark": "nare",
+      "look": "player"
+     },
+     {
+      "on": "And she",
+      "mark": "and_she",
+      "look": "down"
+     }
+    ],
+    "next": "chief"
+   },
+   "chief": {
+    "who": "crew_coil_technician",
+    "line": "No need to tell the chief. She'd want to fix it.",
+    "intent": "He likes Brandt, and that is why it is hard.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "gesture": "Idle"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "player"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I won't tell her.”",
+      "means": "Promise it",
+      "does": [
+       {
+        "set": "sarkis_secret",
+        "to": "promised"
+       },
+       {
+        "trust": "crew_coil_technician",
+        "by": 10
+       }
+      ],
+      "next": "thanks",
+      "note": "Promised Sarkis not to tell Brandt."
+     },
+     {
+      "text": "“I'll ask you first.”",
+      "means": "Keep it for now",
+      "does": [
+       {
+        "set": "sarkis_secret",
+        "to": "told"
+       }
+      ],
+      "next": "first",
+      "note": "Told Sarkis I'd ask him before I tell Brandt."
+     },
+     {
+      "text": "“I can't promise you that.”",
+      "means": "Say so now",
+      "does": [
+       {
+        "set": "sarkis_secret",
+        "to": "told"
+       },
+       {
+        "trust": "crew_coil_technician",
+        "by": -5
+       }
+      ],
+      "next": "no",
+      "note": "Didn't promise Sarkis to keep quiet about his daughter."
+     }
+    ]
+   },
+   "thanks": {
+    "who": "crew_coil_technician",
+    "line": "Thank you. She's usually outside our door now. Nare. In case you come by.",
+    "intent": "It is the first thing in nine days that has gone well, and he gives something back.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "glad"
+     }
+    ]
+   },
+   "first": {
+    "who": "crew_coil_technician",
+    "line": "That's fair. That's... yes. We're on the main street, by the third door. She listens to the wall.",
+    "intent": "He had hoped for more, and can live with it."
+   },
+   "no": {
+    "who": "crew_coil_technician",
+    "line": "No. Of course not. The day, then. If it works out.",
+    "intent": "He takes back as much of it as he can, and is already on his way.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

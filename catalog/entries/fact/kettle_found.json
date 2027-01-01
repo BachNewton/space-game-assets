@@ -1,0 +1,13 @@
+{
+ "id": "kettle_found",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Four nights of six",
+ "short": "The player has laid the drawing beside the log, or seen her hear the coil.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

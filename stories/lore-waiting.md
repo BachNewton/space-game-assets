@@ -3,7 +3,7 @@
 Built by `python tools/catalog.py`, so don't edit. Nobody flags these by hand: a piece leaves the list when an entry says under `tells` where the player meets it (`catalog/README.md`, "Lore and its way to the player").
 **Each line is a promise:** it gets its quest, conversation, place or object one day. Look here before inventing anything new. It gives secrets away.
 
-Lore: 1729 pieces, 0 reach the player, 0 are told in a draft, 1729 wait for a story.
+Lore: 1739 pieces, 0 reach the player, 1 are told in a draft, 1738 wait for a story.
 
 The list shows the beginning of each piece. `python tools/lore_told.py <people> [word]` prints them in full.
 
@@ -12,7 +12,7 @@ The list shows the beginning of each piece. `python tools/lore_told.py <people> 
 | [amarit](#amarit) | 117 | 117 |
 | [brannoc](#brannoc) | 137 | 137 |
 | [hallin](#hallin) | 109 | 109 |
-| [human](#human) | 143 | 143 |
+| [human](#human) | 153 | 152 |
 | [idrin](#idrin) | 11 | 11 |
 | [joined](#joined) | 102 | 102 |
 | [kesh](#kesh) | 136 | 136 |
@@ -57,7 +57,6 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 | `ombrey:transporter` | Fits "The perfect copy": a beamed vase is no original, and a daughter is |
 | `human:transporter` | Somebody aboard who always takes the shuttlecraft. Seen on the first landing, and asked about much later |
 | `human_officer_b:long` | The drill in the dark, as something that the player takes part in |
-| `human:word.sisu` | Koskinen could say it about the coil, or about herself |
 
 ## amarit
 
@@ -303,7 +302,6 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `human:name.by_stelk` Orvekt: Those who came without a file. At the first meeting humans had no papers to show for their borders. The word still stands …
 - `human:name.by_brannoc` Dunnagh: Those who kept their word when it cost them. Said since the treaty on the moon. In the war before it, the clans had …
 - `human:name.by_selvane` Issavel: Those who say it aloud. Humans announce what they want. The Selvane still can't decide whether that is a trick.
-- `human:word.sisu` sisu: From Finnish. What is left when strength is used up, and one goes on. Said by a Finnish engineer about an old pump, and …
 - `human:word.saudade` saudade: From Portuguese. To miss somebody or something, and to be glad that there is something to miss. Far from home, in the …
 - `human:word.ubuntu` ubuntu: From the Nguni languages. That a person is a person through other people. When somebody asks why the ship turned back for …
 - `human:long` Humans ended want at home. It took them three wars and a failed colony to learn how, and they remember both. They believe that …
@@ -321,6 +319,16 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 **Persons**
 
+- `crew_captain:long` He knows more about the promises aboard than he says, and waits to be asked.
+- `crew_chief_engineer:long` Whoever brings her a problem goes away without it. She believes that this is help.
+- `crew_coil_technician:long` His daughter came to him when her mother took a year's post where no child can live. He said yes before he knew how.
+- `crew_counselor:long` They know a good deal, and may say nearly none of it.
+- `crew_night_engineer:long` She was promised the mornings in writing. She doesn't bring it up.
+- `crew_night_engineer_husband:long` He lays the table for two every evening, and eats alone on six of seven.
+- `crew_scientist:long` The number is the pull of empty space on a small weight. It has never changed. He finds that wonderful.
+- `crew_technician_daughter:long` She isn't afraid. There is a sound at night, and grown people say that there is none.
+- `crew_young_engineer:long` Fixes things first and mentions them afterward.
+- `first_officer_before:long` She said yes to everybody, and meant it each time.
 - `human_elder:long` She shook a hand that had killed her crew. She says that it was the hardest thing she ever did and that she would do it again …
 - `human_officer_a:long` Trained to talk first, and to get everyone home. She has signed for a weapon twice and brought it back unused both times.
 - `human_officer_b:long` He keeps the list of everyone aboard, children included, and could recite it in the dark. In one drill he had to.

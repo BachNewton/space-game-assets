@@ -52,7 +52,7 @@ def marked(line, cues):
 
 def spoken(values):
     """Every object of an entry that has a line with cues: nodes, and acts of a scene."""
-    return [n for n in values.get("nodes", {}).values()] + [a for a in values.get("acts", []) if "line" in a]
+    return [n for n in values.get("nodes", {}).values()] + [a for a in values.get("acts", []) if "line" in a] + [s["back"] for s in values.get("steps", []) if "back" in s]
 
 
 def ready(e):
@@ -122,13 +122,22 @@ def check(i, v, kind, clip, spot, problem):
                 problem(i, f"{at} hands something to {c['to']}, who is not there")
         return marks
 
-    def line(where, o):
+    def line(where, o, there=None):
         if re.search(r"[\[\]]", o["line"]):
             problem(i, f"{where}: a line can't hold [ or ], because marks are written that way")
         if "performance" in o and "intent" not in o:
             problem(i, f"{where}: a performance needs the intent that it was read from")
-        cues(where, o.get("performance", []), o.get("who"), o["line"])
+        cues(where, o.get("performance", []), o.get("who"), o["line"], there=there)
 
+    for s in v.get("steps", []):
+        if "back" in s:
+            if kind(s["back"]["who"]) != "character":
+                problem(i, f"{s['id']}: {s['back']['who']} speaks in back, who is no character")
+            line(f"{s['id']}, back", s["back"], [s["back"]["who"]])
+    for p in v.get("by_voice", []):
+        rows = v.get("setting", []) + [{"who": x["who"], **c} for x in spoken(v) for c in x.get("performance", []) + x.get("waiting", [])]
+        if any(c.get("who") == p and "voice" not in c and "pause" not in c for c in rows):
+            problem(i, f"{p} is only heard here, so only voice and pause can direct them")
     for n, x in v.get("nodes", {}).items():
         if x["who"] not in here:
             problem(i, f"{n}: {x['who']} speaks, but isn't in with")

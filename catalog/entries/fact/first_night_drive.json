@@ -1,0 +1,19 @@
+{
+ "id": "first_night_drive",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The drive that night",
+ "short": "Whether the ship kept moving.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "running",
+  "choices": [
+   "running",
+   "hours",
+   "day"
+  ],
+  "silent": true
+ }
+}

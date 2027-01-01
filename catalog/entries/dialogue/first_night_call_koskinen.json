@@ -1,0 +1,334 @@
+{
+ "id": "first_night_call_koskinen",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Ilse Koskinen calls",
+ "short": "A voice from the engine room.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "with": [
+   "crew_night_engineer"
+  ],
+  "by_voice": [
+   "crew_night_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "any": [
+      {
+       "all": [
+        {
+         "fact": "night_watch_leader",
+         "is": "koskinen"
+        },
+        {
+         "fact": "koskinen_was_asked",
+         "is": true
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "any": [
+          {
+           "fact": "night_watch_leader",
+           "is": "koskinen"
+          },
+          {
+           "fact": "night_watch_leader",
+           "is": "none"
+          }
+         ]
+        },
+        {
+         "any": [
+          {
+           "fact": "night_watch_call_rule",
+           "is": true
+          },
+          {
+           "fact": "first_night_warned",
+           "is": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "any": [
+      {
+       "fact": "first_night_stage",
+       "is": "at_the_door"
+      },
+      {
+       "all": [
+        {
+         "fact": "first_night_stage",
+         "is": "asleep"
+        },
+        {
+         "not": {
+          "any": [
+           {
+            "fact": "kettle_arrangement",
+            "is": "listens"
+           },
+           {
+            "all": [
+             {
+              "fact": "heard_nothing_with_nare",
+              "is": true
+             },
+             {
+              "fact": "kettle_arrangement",
+              "is": "open"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "again": false,
+  "first": "tripped",
+  "begins": [
+   {
+    "when": {
+     "fact": "first_night_warned",
+     "is": true
+    },
+    "next": "well_heard"
+   },
+   {
+    "when": {
+     "fact": "night_watch_call_rule",
+     "is": true
+    },
+    "next": "list_says"
+   }
+  ],
+  "nodes": {
+   "well_heard": {
+    "who": "crew_night_engineer",
+    "line": "Koskinen. You were right. She thought about it for ten minutes, and let it be. Who heard that?",
+    "intent": "She is impressed, and it makes her almost talkative.",
+    "performance": [
+     {
+      "voice": "plain"
+     },
+     {
+      "on": "Who",
+      "mark": "who",
+      "pause": "breath"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "called"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Nare. Davit's daughter.”",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "girl"
+     },
+     {
+      "text": "“Somebody with good ears.”",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "morning"
+     }
+    ]
+   },
+   "girl": {
+    "who": "crew_night_engineer",
+    "line": "Then tell her, well heard.",
+    "intent": "It is the highest praise that she has.",
+    "performance": [
+     {
+      "voice": "warm"
+     }
+    ]
+   },
+   "list_says": {
+    "who": "crew_night_engineer",
+    "line": "Koskinen. She tripped. It says on the list to wake the chief, so I woke the chief. Now there are three of us awake.",
+    "intent": "She follows the order to the letter, and lets one hear what she thinks of it.",
+    "performance": [
+     {
+      "voice": "dry"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "called"
+     },
+     {
+      "set": "first_night_drive",
+      "to": "hours"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I'm coming down.”",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       }
+      ],
+      "next": "chairs"
+     },
+     {
+      "text": "“Good. I'll hear the rest in the morning.”",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "morning"
+     }
+    ]
+   },
+   "tripped": {
+    "who": "crew_night_engineer",
+    "line": "Koskinen. She tripped. I have her. Forty minutes. You asked me properly, so I'm telling you properly.",
+    "intent": "She keeps her side of it.",
+    "performance": [
+     {
+      "voice": "plain"
+     },
+     {
+      "on": "You asked",
+      "mark": "you_asked",
+      "pause": "breath"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "called"
+     },
+     {
+      "set": "first_night_drive",
+      "to": "hours"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I'm coming down.”",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       }
+      ],
+      "next": "chairs"
+     },
+     {
+      "text": "“Thank you, Ilse. Does Brandt know?”",
+      "next": "chief"
+     },
+     {
+      "text": "“Good. I'll hear the rest in the morning.”",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "morning"
+     }
+    ]
+   },
+   "chairs": {
+    "who": "crew_night_engineer",
+    "line": "Bring something warm.",
+    "intent": "She is pleased, and would never say so.",
+    "performance": [
+     {
+      "voice": "dry"
+     }
+    ]
+   },
+   "chief": {
+    "who": "crew_night_engineer",
+    "line": "No need to tell the chief.",
+    "intent": "It is what they all say.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I'm coming down.”",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       }
+      ],
+      "next": "chairs"
+     },
+     {
+      "text": "“All right. Good night.”",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "morning"
+     }
+    ]
+   },
+   "morning": {
+    "who": "crew_night_engineer",
+    "line": "Mm.",
+    "intent": "That is a long speech for her.",
+    "performance": [
+     {
+      "voice": "dry"
+     }
+    ]
+   }
+  }
+ }
+}

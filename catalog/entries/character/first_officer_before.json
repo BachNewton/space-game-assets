@@ -1,0 +1,23 @@
+{
+ "id": "first_officer_before",
+ "kind": "character",
+ "culture": "human",
+ "name": "Commander Oduya",
+ "short": "First officer before the player. She has a ship of her own now.",
+ "long": "She said yes to everybody, and meant it each time.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "She is heard once, in a recording."
+ ],
+ "values": {
+  "species": "human",
+  "role": "Commander of another ship",
+  "place": "human_station",
+  "person": "human_officer_c",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Warm, fast, generous. Halfway through she hears herself, and the last sentence comes slower.",
+  "habit": "She is only heard. One can hear when she stops walking up and down."
+ }
+}

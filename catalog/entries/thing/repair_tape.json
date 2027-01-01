@@ -1,0 +1,34 @@
+{
+ "id": "repair_tape",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A strip of tape",
+ "short": "A neat repair behind the coil.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "marker": "Interact_04",
+  "looks": [
+   {
+    "shows": "A strip of tape around a coupling, with a date in careful writing. The seven has a hat.",
+    "reads": "Twelve days old. OK. W."
+   }
+  ],
+  "uses": [
+   {
+    "id": "remember",
+    "text": "Compare it with the log.",
+    "once": true,
+    "shows": "The log has no entry on that day.",
+    "does": [
+     {
+      "set": "repair_tape_seen",
+      "to": true
+     }
+    ]
+   }
+  ]
+ }
+}

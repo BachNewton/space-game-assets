@@ -54,7 +54,8 @@ Then close the holes:
 
 - **Every sensible way out is in the story.** List what a clever player will try. Each one is possible, and costs something, or a person shows why it is closed. "You can't do that" is a hole.
 - **Nobody is stupid, and nobody is only cruel.** Each person could defend what they want to somebody they respect.
-- **The kind act has a price, and so does the right one.** The price has a face: someone the player has met.
+- **Every price has a face.** The player has met whoever pays, or has seen with their own eyes what it costs them: a hand that shakes, a table laid for one. A price that is only described weighs nothing beside one that can be seen, and the road with the described one becomes the
+  right answer. The kind act has a price too, and so does the right one.
 - **Stakes fit.** What a person risks is in proportion to what they stand to gain. The fate of a world is rarely as strong as one family that the player knows.
 - **No famous thought experiment,** in any costume. A player who can say "I know this one" has stopped thinking about the people.
 - **Afterward nobody can say for certain that it was right,** and somebody in the story disagrees with what the player did, for a good reason.

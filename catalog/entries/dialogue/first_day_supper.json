@@ -1,0 +1,174 @@
+{
+ "id": "first_day_supper",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The second place",
+ "short": "Supper with Anton Koskinen.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Begins when the player has sat down at the tray. Two hours. The table behind the lockers stands for a place in the commons, which isn't built yet."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Crew_Quarters",
+  "with": [
+   "crew_night_engineer_husband"
+  ],
+  "again": false,
+  "first": "sit",
+  "nodes": {
+   "sit": {
+    "who": "crew_night_engineer_husband",
+    "line": "That's my wife's place. No, no, sit. She's asleep or on her way to work. It's always one of the two.",
+    "intent": "He is delighted, and has to move the fork twice before he knows where to put it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "No, no",
+      "mark": "no_no",
+      "face": "glad"
+     }
+    ],
+    "next": "shirt"
+   },
+   "shirt": {
+    "who": "crew_night_engineer_husband",
+    "line": "Once a week she's awake when I eat. I put on a clean shirt for it. Forty years, and I put on a clean shirt.",
+    "intent": "He means to be funny, and it gets away from him.",
+    "performance": [
+     {
+      "on": "Forty years",
+      "mark": "forty_years",
+      "look": "down"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“She was promised the mornings.”",
+      "next": "wall"
+     },
+     {
+      "text": "“What do you do with the other evenings?”",
+      "next": "evenings"
+     }
+    ]
+   },
+   "wall": {
+    "who": "crew_night_engineer_husband",
+    "line": "In writing! I've hung it on the wall. It looks very well there.",
+    "intent": "He isn't bitter. He is a teacher, and can wait.",
+    "performance": [
+     {
+      "face": "amused"
+     },
+     {
+      "on": "It looks",
+      "mark": "it_looks",
+      "look": "away"
+     }
+    ],
+    "does": [
+     {
+      "set": "koskinen_promise_known",
+      "to": true
+     }
+    ],
+    "next": "girl"
+   },
+   "evenings": {
+    "who": "crew_night_engineer_husband",
+    "line": "I talk to whoever sits in that chair. You're doing very well.",
+    "intent": "True, and kindly meant.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ],
+    "next": "girl"
+   },
+   "girl": {
+    "who": "crew_night_engineer_husband",
+    "line": "There's a little one who listens to walls. She listened to mine yesterday. I knocked. She knocked back.",
+    "intent": "He noticed her before anybody told him anything.",
+    "performance": [
+     {
+      "look": "away"
+     },
+     {
+      "on": "She knocked",
+      "mark": "she_knocked",
+      "face": "glad"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“She doesn't sleep. Her father has the coil.”",
+      "means": "Tell him what you know of it",
+      "needs": {
+       "not": {
+        "fact": "sarkis_secret",
+        "is": "untold"
+       }
+      },
+      "next": "offer"
+     },
+     {
+      "text": "“What did you knock?”",
+      "next": "knock"
+     }
+    ]
+   },
+   "offer": {
+    "who": "crew_night_engineer_husband",
+    "line": "Thirty years of small children. I could sit with her. I'm alone at night anyway. Unless you give me my wife back.",
+    "intent": "He offers it lightly, and both halves are true.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "on": "Unless",
+      "mark": "unless",
+      "look": "down"
+     }
+    ],
+    "does": [
+     {
+      "set": "anton_offered",
+      "to": true
+     }
+    ],
+    "next": "eat"
+   },
+   "knock": {
+    "who": "crew_night_engineer_husband",
+    "line": "Shave and a haircut. She didn't know the end. Somebody should teach her the end.",
+    "intent": "He would like it to be him.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ],
+    "next": "eat"
+   },
+   "eat": {
+    "who": "crew_night_engineer_husband",
+    "line": "Now eat. It's better than it looks. It would have to be.",
+    "intent": "He has said enough about himself.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

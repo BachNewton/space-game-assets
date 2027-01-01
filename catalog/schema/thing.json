@@ -1,0 +1,169 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "thing",
+ "description": "Something that the player looks at closely and does something with, without a conversation: a list, a log, a wall, a tray",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "thing"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "draft": {
+   "$ref": "story.json#/$defs/draft"
+  },
+  "notes": {
+   "$ref": "story.json#/$defs/notes"
+  },
+  "tells": {
+   "$ref": "common.json#/$defs/tells"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "place": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "room": {
+     "type": "string",
+     "pattern": "^(Room|Hallway|Lift|Ladder)_[A-Za-z0-9_]+$",
+     "description": "Id of a room in the floor plan of the place"
+    },
+    "marker": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 60,
+     "description": "A named point in the model of that room. Left out: not placed yet"
+    },
+    "carried": {
+     "type": "boolean",
+     "description": "true: the player has it with them and can look at it anywhere"
+    },
+    "there_when": {
+     "$ref": "story.json#/$defs/condition",
+     "description": "Left out: always there"
+    },
+    "looks": {
+     "type": "array",
+     "minItems": 1,
+     "description": "What the player sees, up close. The first that fits counts, and the last has no when",
+     "items": {
+      "type": "object",
+      "properties": {
+       "when": {
+        "$ref": "story.json#/$defs/condition"
+       },
+       "shows": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 240,
+        "description": "What there is to see or hear. The game shows it; it is also read out for players who can't see it"
+       },
+       "reads": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160,
+        "description": "The few words that are written on it"
+       }
+      },
+      "required": [
+       "shows"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "uses": {
+     "type": "array",
+     "minItems": 1,
+     "description": "What the player can do with it. What can't be done now isn't offered",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 90,
+        "description": "What the player does, in a few words"
+       },
+       "means": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 90,
+        "description": "What it will take or lead to, as far as their character can foresee it"
+       },
+       "needs": {
+        "$ref": "story.json#/$defs/condition"
+       },
+       "once": {
+        "type": "boolean",
+        "description": "Only the first time"
+       },
+       "shows": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 240,
+        "description": "What happens then, seen and heard"
+       },
+       "does": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+         "$ref": "story.json#/$defs/effect"
+        }
+       },
+       "note": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 90,
+        "description": "What the player's character writes down after it, as in a dialogue"
+       }
+      },
+      "required": [
+       "id",
+       "text"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "place",
+    "looks"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "state",
+  "values"
+ ],
+ "additionalProperties": false
+}

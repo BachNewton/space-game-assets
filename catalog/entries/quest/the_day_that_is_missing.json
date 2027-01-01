@@ -1,0 +1,92 @@
+{
+ "id": "the_day_that_is_missing",
+ "kind": "quest",
+ "culture": "human",
+ "name": "The day that is missing",
+ "short": "A repair that isn't in the log.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Seen in passing: a strip of tape with a date."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "detour",
+  "starts_when": {
+   "fact": "repair_tape_seen",
+   "is": true
+  },
+  "steps": [
+   {
+    "id": "whose_writing",
+    "goal": "Somebody mended the coil twelve days ago, and the log doesn't know.",
+    "hint": "That's Wen's handwriting. Nobody else makes a seven like that.",
+    "done_when": {
+     "not": {
+      "fact": "missed_trip",
+      "is": "unknown"
+     }
+    },
+    "away": "The tape stays where it is. People step around it with their eyes.",
+    "back": {
+     "who": "crew_young_engineer",
+     "line": "You were looking at my tape. The other day. I saw you looking.",
+     "intent": "They would rather be asked than go on waiting for it.",
+     "performance": [
+      {
+       "gesture": "Idle"
+      }
+     ]
+    },
+    "next": "whose_business"
+   },
+   {
+    "id": "whose_business",
+    "goal": "Wen asked me not to tell the chief about it.",
+    "done_when": {
+     "not": {
+      "fact": "missed_trip",
+      "is": "known"
+     }
+    },
+    "away": "Ruiz is friendly, and a little too quick to be helpful.",
+    "back": {
+     "who": "crew_young_engineer",
+     "line": "About the missing day. I still haven't told her. I've practiced it, though.",
+     "intent": "They want company for it, and can't quite say so."
+    },
+    "branches": [
+     {
+      "when": {
+       "fact": "missed_trip",
+       "is": "told_by_ruiz"
+      },
+      "ends": "ruiz_told"
+     },
+     {
+      "when": {
+       "fact": "missed_trip",
+       "is": "told_by_player"
+      },
+      "ends": "i_told"
+     }
+    ],
+    "ends": "kept"
+   }
+  ],
+  "endings": [
+   {
+    "id": "ruiz_told",
+    "text": "Wen told her. The missing day is in the log now, in two handwritings."
+   },
+   {
+    "id": "i_told",
+    "text": "Told Brandt about the missing day."
+   },
+   {
+    "id": "kept",
+    "text": "The missing day stays missing."
+   }
+  ]
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "id": "first_night_ruiz",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Ten more minutes",
+ "short": "Wen Ruiz at the coil.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Without the rule and without the lesson they haven't called anybody. Brandt stands on the stairs in every version, and only comes when somebody calls."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_young_engineer",
+   "crew_chief_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_young_engineer",
+    "use": "Interact_02"
+   },
+   {
+    "who": "crew_chief_engineer",
+    "walk_to": "Stand_01"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "fact": "first_night_stage",
+     "is": "there"
+    },
+    {
+     "in_room": "Room_Engine"
+    },
+    {
+     "fact": "night_watch_leader",
+     "is": "ruiz"
+    }
+   ]
+  },
+  "again": false,
+  "first": "fix",
+  "begins": [
+   {
+    "when": {
+     "any": [
+      {
+       "fact": "night_watch_call_rule",
+       "is": true
+      },
+      {
+       "fact": "ruiz_calls_early",
+       "is": true
+      }
+     ]
+    },
+    "next": "called"
+   }
+  ],
+  "nodes": {
+   "fix": {
+    "who": "crew_young_engineer",
+    "line": "I can fix it. Ten more minutes.",
+    "intent": "They said the same thing to themself ten minutes ago, and before that.",
+    "performance": [
+     {
+      "when": "before",
+      "use": "Interact_02"
+     },
+     {
+      "voice": "hurried"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "player"
+     },
+     {
+      "look": "Interact_02"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“How long has it been?”",
+      "next": "hour"
+     },
+     {
+      "text": "“Take the ten minutes. I'll hold the lamp.”",
+      "means": "Trust them with it",
+      "next": "second"
+     },
+     {
+      "text": "“Call her. Now.”",
+      "means": "Have them wake Brandt",
+      "does": [
+       {
+        "set": "first_night_drive",
+        "to": "hours"
+       }
+      ],
+      "next": "stairs"
+     },
+     {
+      "text": "“The dock left a card. Where is it?”",
+      "needs": {
+       "fact": "departure_delayed",
+       "is": true
+      },
+      "does": [
+       {
+        "set": "first_night_drive",
+        "to": "hours"
+       }
+      ],
+      "next": "card"
+     }
+    ]
+   },
+   "called": {
+    "who": "crew_young_engineer",
+    "line": "She dipped, and I called, and the chief was there before I'd put it down. We had her in half an hour!",
+    "intent": "They are as proud as if they had done it alone.",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "clear"
+     },
+     {
+      "on": "We had",
+      "mark": "we_had",
+      "look": "crew_chief_engineer"
+     }
+    ],
+    "next": "better"
+   },
+   "better": {
+    "who": "crew_chief_engineer",
+    "line": "Thirty-five minutes. Wen did the field. I made the tea.",
+    "intent": "It was hard for her to make only the tea.",
+    "performance": [
+     {
+      "look": "crew_young_engineer"
+     },
+     {
+      "on": "I made",
+      "mark": "i_made",
+      "face": "amused"
+     }
+    ],
+    "next": "write_it"
+   },
+   "write_it": {
+    "who": "crew_young_engineer",
+    "line": "Who writes it down? I've never had one that anybody wrote down.",
+    "intent": "They would like to have their name there.",
+    "performance": [
+     {
+      "look": "Interact_01"
+     },
+     {
+      "on": "I've never",
+      "mark": "i_ve_never",
+      "look": "player"
+     }
+    ]
+   },
+   "hour": {
+    "who": "crew_young_engineer",
+    "line": "An hour. And a bit.",
+    "intent": "They hear it themself.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Call her.”",
+      "means": "Have them wake Brandt",
+      "does": [
+       {
+        "set": "first_night_drive",
+        "to": "hours"
+       }
+      ],
+      "next": "stairs"
+     },
+     {
+      "text": "“Then ten more won't matter.”",
+      "means": "Trust them with it",
+      "next": "second"
+     }
+    ]
+   },
+   "second": {
+    "who": "crew_young_engineer",
+    "line": "Right, and now the... no. No, no. That was the spare.",
+    "intent": "They know at once how long a day is.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "face": "worried",
+      "strength": "clear"
+     },
+     {
+      "on": "That was",
+      "mark": "that_was",
+      "gesture": "Idle"
+     }
+    ],
+    "next": "sorry"
+   },
+   "sorry": {
+    "who": "crew_young_engineer",
+    "line": "I wanted to have it fixed when I called.",
+    "intent": "It is the same sentence as in the simulator.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "no_need"
+   },
+   "stairs": {
+    "who": "crew_chief_engineer",
+    "line": "I've been on the stairs for ten minutes. It got quiet. I thought, if they want me, they'll call.",
+    "intent": "It cost her something to stay there.",
+    "performance": [
+     {
+      "when": "before",
+      "walk_to": "Interact_01"
+     },
+     {
+      "look": "crew_young_engineer"
+     }
+    ],
+    "next": "move"
+   },
+   "move": {
+    "who": "crew_young_engineer",
+    "line": "I want you.",
+    "intent": "They don't even notice what they are saying.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "crew_chief_engineer"
+     }
+    ],
+    "next": "over_there"
+   },
+   "over_there": {
+    "who": "crew_chief_engineer",
+    "line": "Then move over a bit. Not all the way.",
+    "intent": "She has learned something as well.",
+    "performance": [
+     {
+      "use": "Interact_02"
+     },
+     {
+      "on": "Not",
+      "mark": "not",
+      "face": "glad"
+     }
+    ],
+    "next": "write_it"
+   },
+   "card": {
+    "who": "crew_young_engineer",
+    "line": "The card! If she sulks, start here. With an arrow. I've been leaning on it.",
+    "intent": "They would like to sink into the floor, and laugh instead.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "face": "amused",
+      "strength": "clear"
+     }
+    ],
+    "next": "no_need"
+   },
+   "no_need": {
+    "who": "crew_young_engineer",
+    "line": "Does the chief have to know? That it was an hour?",
+    "intent": "They hope for a no, and would be ashamed of it.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

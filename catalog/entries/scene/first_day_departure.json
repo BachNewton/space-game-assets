@@ -1,0 +1,48 @@
+{
+ "id": "first_day_departure",
+ "kind": "scene",
+ "culture": "human",
+ "name": "Out of the harbor",
+ "short": "The ship leaves while the player wakes.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The harbor slides past the window while he speaks."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "player_can_look": true,
+  "can_be_skipped": true,
+  "cast": [
+   "crew_captain"
+  ],
+  "by_voice": [
+   "crew_captain"
+  ],
+  "acts": [
+   {
+    "do": "fade_in",
+    "for_s": 3
+   },
+   {
+    "id": "let_go",
+    "do": "say",
+    "who": "crew_captain",
+    "wait_s": 2,
+    "line": "Good morning. This is the captain. There are people on the quay, waving. Whoever has a hand free, wave back. And... let go.",
+    "intent": "He says it on every departure, and looks for something new to say each time.",
+    "performance": [
+     {
+      "voice": "warm"
+     },
+     {
+      "on": "let go",
+      "mark": "let_go",
+      "voice": "plain"
+     }
+    ]
+   }
+  ]
+ }
+}

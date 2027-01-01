@@ -1,0 +1,445 @@
+{
+ "id": "first_day_young_engineer",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "In the simulator",
+ "short": "Wen Ruiz would like the nights.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "What the player does at the station decides whether Ruiz calls early one night. Talking about it alone doesn't."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_young_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_young_engineer",
+    "use": "Interact_03"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_young_engineer"
+    },
+    {
+     "not": {
+      "fact": "first_day_departed",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": true,
+  "first": "hello",
+  "begins": [
+   {
+    "when": {
+     "talked": "first_day_young_engineer"
+    },
+    "next": "see_it"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "who": "crew_young_engineer",
+    "line": "You're the first officer! Ruiz. Wen. I'd like the nights. I've practiced.",
+    "intent": "They have waited all day for somebody to ask, and can't wait any longer.",
+    "performance": [
+     {
+      "when": "before",
+      "turn_to": "player"
+     },
+     {
+      "face": "glad",
+      "strength": "clear"
+     }
+    ],
+    "next": "see_it"
+   },
+   "see_it": {
+    "who": "crew_young_engineer",
+    "line": "Do you want to see?",
+    "intent": "They have left the simulator running.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Show me.”",
+      "means": "An hour in the simulator",
+      "needs": {
+       "not": {
+        "fact": "first_day_hours",
+        "at_least": 8
+       }
+      },
+      "does": [
+       {
+        "pass_hours": 1,
+        "with": "crew_young_engineer"
+       },
+       {
+        "add": "first_day_hours",
+        "by": 1
+       }
+      ],
+      "next": "trip"
+     },
+     {
+      "text": "“Brandt says in a year.”",
+      "next": "year"
+     },
+     {
+      "text": "“There's a tape down there, with your sevens on it.”",
+      "means": "Ask about the repair that isn't in the log",
+      "needs": {
+       "all": [
+        {
+         "fact": "repair_tape_seen",
+         "is": true
+        },
+        {
+         "fact": "missed_trip",
+         "is": "unknown"
+        }
+       ]
+      },
+      "next": "tape"
+     },
+     {
+      "text": "“Tell her about the missing day. I'll come with you.”",
+      "means": "Go to Brandt together",
+      "needs": {
+       "all": [
+        {
+         "any": [
+          {
+           "fact": "missed_trip",
+           "is": "known"
+          },
+          {
+           "fact": "missed_trip",
+           "is": "kept"
+          }
+         ]
+        },
+        {
+         "not": {
+          "fact": "first_day_hours",
+          "at_least": 8
+         }
+        }
+       ]
+      },
+      "does": [
+       {
+        "pass_hours": 1,
+        "with": "crew_young_engineer"
+       },
+       {
+        "add": "first_day_hours",
+        "by": 1
+       }
+      ],
+      "next": "together"
+     },
+     {
+      "text": "“Another time.”"
+     }
+    ]
+   },
+   "year": {
+    "who": "crew_young_engineer",
+    "line": "She said that last year.",
+    "intent": "It stings, and they have decided to find it funny.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ]
+   },
+   "trip": {
+    "who": "crew_young_engineer",
+    "line": "Okay. So that's the trip, there. Now everything wants to be first. I do the field, then the pumps, then... there. Nine minutes.",
+    "intent": "They are really good, and want it to be seen.",
+    "performance": [
+     {
+      "when": "before",
+      "use": "Interact_03"
+     },
+     {
+      "on": "Nine minutes",
+      "mark": "nine_minutes",
+      "look": "player"
+     },
+     {
+      "on": "Nine minutes",
+      "mark": "nine_minutes",
+      "face": "glad"
+     }
+    ],
+    "next": "now_call"
+   },
+   "now_call": {
+    "who": "crew_young_engineer",
+    "line": "And now I call the chief.",
+    "intent": "They mean it as the proof that they follow the rules.",
+    "waiting": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Why only now?”",
+      "next": "fixed"
+     },
+     {
+      "text": "“Once more. I'll lead, and you watch.”",
+      "means": "Take the station yourself, and call for help at once",
+      "next": "flicker"
+     }
+    ]
+   },
+   "fixed": {
+    "who": "crew_young_engineer",
+    "line": "I wanted to have it fixed when I called.",
+    "intent": "It has never sounded odd to them before.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "on": "when I",
+      "mark": "when_i",
+      "look": "away"
+     }
+    ],
+    "next": "see"
+   },
+   "see": {
+    "who": "crew_young_engineer",
+    "line": "You'd have called sooner. You would, wouldn't you?",
+    "intent": "They want to get it right more than they want to be right.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Let me show you.”",
+      "next": "flicker"
+     },
+     {
+      "text": "“I don't know. I wasn't there.”",
+      "next": "okay"
+     }
+    ]
+   },
+   "okay": {
+    "who": "crew_young_engineer",
+    "line": "Okay. Okay, good. I'll think about it.",
+    "intent": "They will. It won't be enough."
+   },
+   "flicker": {
+    "who": "crew_young_engineer",
+    "line": "But it only flickered! You hadn't even tried anything yet.",
+    "intent": "They are honestly puzzled. To them it looks like giving up.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“That's when she can still help me.”",
+      "does": [
+       {
+        "set": "ruiz_calls_early",
+        "to": true
+       },
+       {
+        "trust": "crew_young_engineer",
+        "by": 5
+       }
+      ],
+      "next": "huh",
+      "note": "Showed Ruiz when I call for help."
+     },
+     {
+      "text": "“I don't know this coil. She does.”",
+      "does": [
+       {
+        "set": "ruiz_calls_early",
+        "to": true
+       },
+       {
+        "trust": "crew_young_engineer",
+        "by": 5
+       }
+      ],
+      "next": "in_here",
+      "note": "Showed Ruiz when I call for help."
+     }
+    ]
+   },
+   "in_here": {
+    "who": "crew_young_engineer",
+    "line": "I know this coil. I know this coil in here.",
+    "intent": "They hear the last two words after they have said them.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "in here",
+      "mark": "in_here",
+      "look": "Interact_04"
+     }
+    ]
+   },
+   "huh": {
+    "who": "crew_young_engineer",
+    "line": "Huh.",
+    "intent": "Something has moved, and they go back to look at it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "when": "after",
+      "use": "Interact_03"
+     }
+    ]
+   },
+   "tape": {
+    "who": "crew_young_engineer",
+    "line": "Oh. That. She tripped, and Ilse didn't hear it. And the chief was down here as well, asleep behind the station. They were both so tired.",
+    "intent": "They are glad to be rid of it, and afraid for the other two.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "on": "asleep",
+      "mark": "asleep",
+      "look": "up"
+     }
+    ],
+    "next": "ten"
+   },
+   "ten": {
+    "who": "crew_young_engineer",
+    "line": "It was ten minutes. I put it right. No need to tell the chief.",
+    "intent": "To them it was a kindness.",
+    "performance": [
+     {
+      "on": "No need",
+      "mark": "no_need",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“She should hear it from you. I'll come with you.”",
+      "means": "Go to Brandt together, now",
+      "needs": {
+       "not": {
+        "fact": "first_day_hours",
+        "at_least": 8
+       }
+      },
+      "does": [
+       {
+        "pass_hours": 1,
+        "with": "crew_young_engineer"
+       },
+       {
+        "add": "first_day_hours",
+        "by": 1
+       }
+      ],
+      "next": "together"
+     },
+     {
+      "text": "“I'll keep it to myself.”",
+      "means": "Leave the day missing",
+      "does": [
+       {
+        "set": "missed_trip",
+        "to": "kept"
+       },
+       {
+        "trust": "crew_young_engineer",
+        "by": 5
+       }
+      ],
+      "next": "phew",
+      "note": "Told Ruiz that the missing day stays between us."
+     },
+     {
+      "text": "“Let me think about it.”",
+      "does": [
+       {
+        "set": "missed_trip",
+        "to": "known"
+       }
+      ],
+      "next": "okay_think",
+      "note": "Wen told me what happened on the missing day."
+     }
+    ]
+   },
+   "phew": {
+    "who": "crew_young_engineer",
+    "line": "Thank you. They'd only feel bad. Both of them.",
+    "intent": "They believe it, and it isn't wrong.",
+    "performance": [
+     {
+      "face": "glad"
+     }
+    ]
+   },
+   "okay_think": {
+    "who": "crew_young_engineer",
+    "line": "Okay. Sure. Think. I'll be here. I'm always here.",
+    "intent": "They regret having said it.",
+    "performance": [
+     {
+      "on": "I'm always",
+      "mark": "i_m_always",
+      "look": "away"
+     }
+    ]
+   },
+   "together": {
+    "who": "crew_young_engineer",
+    "line": "Now? Okay. Do I say it was me first, or do I say what it was first?",
+    "intent": "Their hands are practicing the sentence.",
+    "performance": [
+     {
+      "stand": true
+     }
+    ],
+    "does": [
+     {
+      "start": "first_day_ruiz_tells"
+     }
+    ]
+   }
+  }
+ }
+}

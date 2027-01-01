@@ -1,0 +1,14 @@
+{
+ "id": "koskinen_promise_known",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The mornings were promised",
+ "short": "The player knows that Koskinen was promised the mornings in writing.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

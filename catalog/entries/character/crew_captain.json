@@ -1,0 +1,54 @@
+{
+ "id": "crew_captain",
+ "kind": "character",
+ "culture": "human",
+ "name": "Captain Adeyemi",
+ "short": "Captain of the {human_ship}.",
+ "long": "He knows more about the promises aboard than he says, and waits to be asked.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "species": "human",
+  "role": "Captain",
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "person": "human_officer_b",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Whole sentences, never hurried, each about something that one could touch. Jokes with a straight face and doesn't wait for the laugh.",
+  "habit": "Folds his hands behind his back as soon as he knows something that he isn't saying. He lets them go when he has decided to say it.",
+  "day": [
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Bridge",
+    "about": "He stands behind the middle seat and reads over people's shoulders, with their permission.",
+    "cues": [
+     {
+      "walk_to": "Stand_04"
+     },
+     {
+      "look": "Seat_02"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "room": "Room_Bridge",
+    "about": "He stands at the front window with a cup, and has the night to himself.",
+    "cues": [
+     {
+      "walk_to": "Stand_04"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   }
+  ]
+ }
+}

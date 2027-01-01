@@ -1,0 +1,153 @@
+{
+ "id": "kettle_answer",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "What Nare is told",
+ "short": "The player comes back to the girl at the wall.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Can be held on the first day and at any time after it."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "with": [
+   "crew_technician_daughter"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_technician_daughter"
+    },
+    {
+     "fact": "heard_nothing_with_nare",
+     "is": true
+    },
+    {
+     "fact": "kettle_arrangement",
+     "is": "open"
+    }
+   ]
+  },
+  "again": true,
+  "first": "back",
+  "nodes": {
+   "back": {
+    "who": "crew_technician_daughter",
+    "line": "Did you write it down?",
+    "intent": "She has waited for this, and pretends that she hasn't.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“It's the coil. You can hear when something is wrong with it.”",
+      "needs": {
+       "fact": "kettle_found",
+       "is": true
+      },
+      "next": "knew"
+     },
+     {
+      "text": "“Not yet.”",
+      "next": "okay"
+     }
+    ]
+   },
+   "okay": {
+    "who": "crew_technician_daughter",
+    "line": "Okay. It was there yesterday. Medium.",
+    "intent": "She reports, as agreed.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "knew": {
+    "who": "crew_technician_daughter",
+    "line": "So it is there.",
+    "intent": "For nine days nobody has believed her. She isn't triumphant. She is relieved.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "gesture": "Idle"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“If it sounds different one night, come and tell me.”",
+      "means": "Ask her to listen for the ship",
+      "does": [
+       {
+        "set": "kettle_arrangement",
+        "to": "listens"
+       },
+       {
+        "trust": "crew_technician_daughter",
+        "by": 10
+       }
+      ],
+      "next": "even_at_three",
+      "note": "Asked Nare to tell me when the kettle sounds wrong."
+     },
+     {
+      "text": "“You can sleep now. It's our kettle.”",
+      "means": "Take it off her hands",
+      "does": [
+       {
+        "set": "kettle_arrangement",
+        "to": "let_sleep"
+       }
+      ],
+      "next": "who_then",
+      "note": "Told Nare that she needn't listen any more."
+     }
+    ]
+   },
+   "even_at_three": {
+    "who": "crew_technician_daughter",
+    "line": "Even at three?",
+    "intent": "She wants it exactly, because then it counts.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "door"
+   },
+   "door": {
+    "who": "crew_technician_daughter",
+    "line": "Which door is yours?",
+    "intent": "She has a post now.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ]
+   },
+   "who_then": {
+    "who": "crew_technician_daughter",
+    "line": "But you can't hear it.",
+    "intent": "It isn't a reproach. It is the flaw in the plan.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,324 @@
+{
+ "id": "watch_list",
+ "kind": "thing",
+ "culture": "human",
+ "name": "Watch list, engine room",
+ "short": "The list with the empty line.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The real answer of the day is given here, without a word. Nobody reacts at once."
+ ],
+ "values": {
+  "place": "human_ship",
+  "carried": true,
+  "looks": [
+   {
+    "when": {
+     "fact": "night_watch_leader",
+     "is": "koskinen"
+    },
+    "shows": "The same hand from top to bottom. One line has a name now.",
+    "reads": "Night: Koskinen"
+   },
+   {
+    "when": {
+     "fact": "night_watch_leader",
+     "is": "sarkis"
+    },
+    "shows": "The same hand from top to bottom. One line has a name now.",
+    "reads": "Night: Sarkis"
+   },
+   {
+    "when": {
+     "fact": "night_watch_leader",
+     "is": "brandt"
+    },
+    "shows": "The same hand from top to bottom. One line has a name now.",
+    "reads": "Night: Brandt"
+   },
+   {
+    "when": {
+     "fact": "night_watch_leader",
+     "is": "ruiz"
+    },
+    "shows": "The same hand from top to bottom. One line has a name now.",
+    "reads": "Night: Ruiz"
+   },
+   {
+    "when": {
+     "fact": "night_watch_leader",
+     "is": "shared"
+    },
+    "shows": "The line has four names in it, and had room for one.",
+    "reads": "Night: in turns"
+   },
+   {
+    "when": {
+     "fact": "night_watch_leader",
+     "is": "by_day"
+    },
+    "shows": "The night is crossed out, and the coil stands under the day.",
+    "reads": "Coil: by day"
+   },
+   {
+    "shows": "Every line is filled in but one.",
+    "reads": "Night, lead: "
+   }
+  ],
+  "uses": [
+   {
+    "id": "write_koskinen",
+    "text": "Write Koskinen on the line.",
+    "needs": {
+     "all": [
+      {
+       "not": {
+        "fact": "course_handed_over",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "koskinen"
+       }
+      }
+     ]
+    },
+    "shows": "It stands there as if it had always stood there.",
+    "does": [
+     {
+      "set": "night_watch_leader",
+      "to": "koskinen"
+     }
+    ],
+    "note": "Put Koskinen on the nights."
+   },
+   {
+    "id": "write_sarkis",
+    "text": "Write Sarkis on the line.",
+    "needs": {
+     "all": [
+      {
+       "not": {
+        "fact": "course_handed_over",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "sarkis"
+       }
+      }
+     ]
+    },
+    "shows": "It stands there as if it had always stood there.",
+    "does": [
+     {
+      "set": "night_watch_leader",
+      "to": "sarkis"
+     }
+    ],
+    "note": "Put Sarkis on the nights."
+   },
+   {
+    "id": "write_brandt",
+    "text": "Write Brandt on the line.",
+    "needs": {
+     "all": [
+      {
+       "not": {
+        "fact": "course_handed_over",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "brandt"
+       }
+      }
+     ]
+    },
+    "shows": "It stands there as if it had always stood there.",
+    "does": [
+     {
+      "set": "night_watch_leader",
+      "to": "brandt"
+     }
+    ],
+    "note": "Put Brandt on the nights."
+   },
+   {
+    "id": "write_ruiz",
+    "text": "Write Ruiz on the line.",
+    "needs": {
+     "all": [
+      {
+       "not": {
+        "fact": "course_handed_over",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "ruiz"
+       }
+      }
+     ]
+    },
+    "shows": "It stands there as if it had always stood there.",
+    "does": [
+     {
+      "set": "night_watch_leader",
+      "to": "ruiz"
+     }
+    ],
+    "note": "Put Ruiz on the nights."
+   },
+   {
+    "id": "write_shared",
+    "text": "Write all four, in turns.",
+    "means": "Nobody has more than a week of it",
+    "needs": {
+     "all": [
+      {
+       "not": {
+        "fact": "course_handed_over",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "shared"
+       }
+      }
+     ]
+    },
+    "shows": "Four names are more than the line has room for.",
+    "does": [
+     {
+      "set": "night_watch_leader",
+      "to": "shared"
+     }
+    ],
+    "note": "Shared the nights out among four."
+   },
+   {
+    "id": "write_by_day",
+    "text": "Cross out the night. Run the coil by day.",
+    "means": "Cold water, dim hallways, and everybody sleeps",
+    "needs": {
+     "all": [
+      {
+       "not": {
+        "fact": "course_handed_over",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "by_day"
+       }
+      }
+     ]
+    },
+    "shows": "A long line through a short word.",
+    "does": [
+     {
+      "set": "night_watch_leader",
+      "to": "by_day"
+     }
+    ],
+    "note": "Had the coil run in by day."
+   },
+   {
+    "id": "write_rule",
+    "text": "Write underneath: wake the chief at the first trip.",
+    "needs": {
+     "all": [
+      {
+       "not": {
+        "fact": "course_handed_over",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "fact": "night_watch_call_rule",
+        "is": true
+       }
+      }
+     ]
+    },
+    "shows": "Under the list it looks like an order. It is one.",
+    "does": [
+     {
+      "set": "night_watch_call_rule",
+      "to": true
+     }
+    ],
+    "note": "Wrote that the chief is to be woken at the first trip."
+   },
+   {
+    "id": "cross_rule",
+    "text": "Cross out the sentence underneath.",
+    "needs": {
+     "all": [
+      {
+       "not": {
+        "fact": "course_handed_over",
+        "is": true
+       }
+      },
+      {
+       "fact": "night_watch_call_rule",
+       "is": true
+      }
+     ]
+    },
+    "shows": "One can still read it.",
+    "does": [
+     {
+      "set": "night_watch_call_rule",
+      "to": false
+     }
+    ],
+    "note": "Crossed out the sentence about waking the chief."
+   },
+   {
+    "id": "cross_out",
+    "text": "Cross it out again.",
+    "needs": {
+     "all": [
+      {
+       "not": {
+        "fact": "course_handed_over",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "none"
+       }
+      }
+     ]
+    },
+    "shows": "The line looks worse than before, and is empty.",
+    "does": [
+     {
+      "set": "night_watch_leader",
+      "to": "none"
+     }
+    ],
+    "note": "Crossed it out again."
+   }
+  ]
+ }
+}

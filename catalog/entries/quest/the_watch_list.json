@@ -1,0 +1,88 @@
+{
+ "id": "the_watch_list",
+ "kind": "quest",
+ "culture": "human",
+ "name": "The watch list",
+ "short": "One line of the watch list is empty.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The frame of the first day. It can be left alone: then the old list counts, and nobody says anything about it.",
+  "The ship in dock is the one place that holds the player, and for as long as they like: sleeping ends it."
+ ],
+ "values": {
+  "place": "human_ship",
+  "giver": "crew_captain",
+  "story": "voyage",
+  "starts_when": {
+   "in_room": "Room_Transporter"
+  },
+  "steps": [
+   {
+    "id": "in_dock",
+    "goal": "The engine room's night watch has no name yet.",
+    "hint": "Ask the people it's about. They're all aboard, and we don't leave before you've slept.",
+    "on_start": [
+     {
+      "start": "first_day_welcome"
+     }
+    ],
+    "done_when": {
+     "fact": "first_day_departed",
+     "is": true
+    },
+    "holds": {
+     "threshold": "first_day_welcome.hatches",
+     "way_out": {
+      "fact": "first_day_departed",
+      "is": true
+     }
+    },
+    "next": "under_way"
+   },
+   {
+    "id": "under_way",
+    "goal": "The captain wants to see me on the bridge.",
+    "hint": "He's on the bridge, behind the middle seat.",
+    "where": {
+     "room": "Room_Bridge"
+    },
+    "done_when": {
+     "fact": "course_handed_over",
+     "is": true
+    },
+    "away": "The ship lies a little way outside the harbor with her engines warm. People unpack and settle into their watches. Nothing waits for anybody.",
+    "back": {
+     "who": "crew_captain",
+     "line": "Whenever it suits you, First Officer. We're lying outside the harbor, and somebody has to say where to.",
+     "intent": "He lets them know that there is no hurry, and that it is their turn.",
+     "performance": [
+      {
+       "voice": "dry"
+      }
+     ]
+    },
+    "branches": [
+     {
+      "when": {
+       "fact": "night_watch_leader",
+       "is": "none"
+      },
+      "ends": "left_open"
+     }
+    ],
+    "ends": "written"
+   }
+  ],
+  "endings": [
+   {
+    "id": "written",
+    "text": "Left the harbor. Six at the far station still wait for their relief. The night watch in the engine room is as I wrote it."
+   },
+   {
+    "id": "left_open",
+    "text": "Left the harbor. The line was still empty, so last month's list counts: Koskinen, nights."
+   }
+  ]
+ }
+}

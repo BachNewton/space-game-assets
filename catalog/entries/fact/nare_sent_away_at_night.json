@@ -1,0 +1,13 @@
+{
+ "id": "nare_sent_away_at_night",
+ "kind": "fact",
+ "culture": "human",
+ "name": "There's nothing there",
+ "short": "The player told Nare at the door that there is nothing.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

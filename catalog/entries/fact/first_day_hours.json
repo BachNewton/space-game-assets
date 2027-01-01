@@ -1,0 +1,14 @@
+{
+ "id": "first_day_hours",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Hours spent on the first day",
+ "short": "Hours that the player has given to somebody or something since 16:00.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "number",
+  "start": 0,
+  "silent": true
+ }
+}

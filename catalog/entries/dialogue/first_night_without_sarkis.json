@@ -1,0 +1,97 @@
+{
+ "id": "first_night_without_sarkis",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The third one",
+ "short": "Ruiz and the player at the coil.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Afterward the log lies open. What the player does with it is the last choice of the night."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_young_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_young_engineer",
+    "use": "Interact_04"
+   }
+  ],
+  "again": false,
+  "first": "happening",
+  "nodes": {
+   "happening": {
+    "who": "crew_young_engineer",
+    "line": "He said to hold the third one down, whatever happens. I think it's happening.",
+    "intent": "They are afraid, and it makes them funny.",
+    "performance": [
+     {
+      "when": "before",
+      "use": "Interact_04"
+     },
+     {
+      "on": "I think",
+      "mark": "i_think",
+      "voice": "hurried"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Then we hold it. Move over.”",
+      "next": "both"
+     },
+     {
+      "text": "“Call Brandt.”",
+      "next": "socks"
+     }
+    ]
+   },
+   "both": {
+    "who": "crew_young_engineer",
+    "line": "It's warm. Is it supposed to be warm? There. There! Forty minutes, and she's back. He'd have had her in ten.",
+    "intent": "They look at the clock at every second word.",
+    "performance": [
+     {
+      "look": "Interact_04"
+     },
+     {
+      "on": "There!",
+      "mark": "there",
+      "face": "glad"
+     }
+    ],
+    "next": "tell"
+   },
+   "socks": {
+    "who": "crew_young_engineer",
+    "line": "She's on the stairs already. I think she sleeps on the stairs.",
+    "intent": "They are glad of it.",
+    "performance": [
+     {
+      "look": "up"
+     }
+    ],
+    "next": "tell"
+   },
+   "tell": {
+    "who": "crew_young_engineer",
+    "line": "Do we write down that he went? No need to, is there?",
+    "intent": "They don't want him to get into trouble.",
+    "performance": [
+     {
+      "look": "Interact_01"
+     },
+     {
+      "on": "No need",
+      "mark": "no_need",
+      "look": "player"
+     }
+    ]
+   }
+  }
+ }
+}

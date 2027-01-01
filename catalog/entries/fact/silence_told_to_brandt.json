@@ -1,0 +1,13 @@
+{
+ "id": "silence_told_to_brandt",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The hardest sentence",
+ "short": "The player has told Brandt that her people spare her.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

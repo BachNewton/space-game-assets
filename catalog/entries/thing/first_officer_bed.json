@@ -1,0 +1,45 @@
+{
+ "id": "first_officer_bed",
+ "kind": "thing",
+ "culture": "human",
+ "name": "A bed",
+ "short": "Made by somebody who didn't have to.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "there_when": {
+   "not": {
+    "fact": "first_day_departed",
+    "is": true
+   }
+  },
+  "looks": [
+   {
+    "shows": "A made bed, and on the pillow a card from the night watch: Sleep well. We're awake.",
+    "reads": "Sleep well. We're awake."
+   }
+  ],
+  "uses": [
+   {
+    "id": "sleep",
+    "text": "Lie down and sleep.",
+    "means": "When you wake, the ship leaves, whatever stands on the list",
+    "shows": "The ceiling has a crack in the shape of a river. Then it is morning.",
+    "does": [
+     {
+      "set": "first_day_departed",
+      "to": true
+     },
+     {
+      "pass_until": "day"
+     },
+     {
+      "start": "first_day_departure"
+     }
+    ]
+   }
+  ]
+ }
+}

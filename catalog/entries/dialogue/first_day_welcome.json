@@ -1,0 +1,141 @@
+{
+ "id": "first_day_welcome",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Welcome aboard",
+ "short": "The captain meets the new first officer.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Gives the task, the only limit and the tone. Without it the player wouldn't know that the day ends when they sleep."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Transporter",
+  "with": [
+   "crew_captain"
+  ],
+  "setting": [
+   {
+    "who": "crew_captain",
+    "walk_to": "Stand_02"
+   }
+  ],
+  "again": false,
+  "first": "early",
+  "nodes": {
+   "early": {
+    "who": "crew_captain",
+    "line": "You're early. Good. Adeyemi. You travel light, I see. Commander Oduya came aboard with eleven crates.",
+    "intent": "He takes the measure of somebody who will be standing beside him for years, and uses the bag to do it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "Stand_04"
+     },
+     {
+      "on": "eleven crates",
+      "mark": "eleven_crates",
+      "face": "amused"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“What was in them?”",
+      "next": "shoes"
+     },
+     {
+      "text": "“I can go back for more.”",
+      "next": "please_dont"
+     },
+     {
+      "text": "“Where do I start?”",
+      "next": "task"
+     }
+    ]
+   },
+   "shoes": {
+    "who": "crew_captain",
+    "line": "Shoes, she said. One of them barked.",
+    "intent": "He misses her, and this is how he says it.",
+    "performance": [
+     {
+      "on": "One of them",
+      "mark": "one_of_them",
+      "look": "away"
+     }
+    ],
+    "next": "task"
+   },
+   "please_dont": {
+    "who": "crew_captain",
+    "line": "Please don't. We've only just found the floor again.",
+    "intent": "He likes the answer and gives one back.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ],
+    "next": "task"
+   },
+   "task": {
+    "who": "crew_captain",
+    "line": "She was given a ship of her own, on two days' notice. One thing she left unfinished, and it's yours now. The watch list for the engine room. A line without a name.",
+    "intent": "He hands over something heavier than it sounds, and watches whether they notice.",
+    "performance": [
+     {
+      "on": "A line",
+      "mark": "a_line",
+      "gesture": "Idle"
+     }
+    ],
+    "next": "hatches"
+   },
+   "hatches": {
+    "who": "crew_captain",
+    "line": "Nobody goes ashore any more. Once you've slept, we leave. Until then, walk about. She's a good ship to get lost in.",
+    "intent": "He sets the one limit there is, and makes a present of everything else.",
+    "performance": [
+     {
+      "on": "She's a good",
+      "mark": "she_s_a_good",
+      "face": "glad"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“And if the line stays empty?”",
+      "means": "Ask him",
+      "next": "empty"
+     },
+     {
+      "text": "“I'll find a name.”",
+      "next": "meet"
+     }
+    ]
+   },
+   "empty": {
+    "who": "crew_captain",
+    "line": "Then last month's list counts. It usually does.",
+    "intent": "He knows whose name stands there, and doesn't say that he knows.",
+    "performance": [
+     {
+      "on": "It usually",
+      "mark": "it_usually",
+      "look": "away"
+     }
+    ]
+   },
+   "meet": {
+    "who": "crew_captain",
+    "line": "You'll find four, if you ask around. Engine room is all the way aft. Mind the step.",
+    "intent": "He knows more than that, and puts it into the number."
+   }
+  }
+ }
+}

@@ -59,6 +59,10 @@
       "pattern": "^[a-z][a-z0-9_]{0,39}$"
      },
      "description": "Only for a choice: every value it can have"
+    },
+    "silent": {
+     "type": "boolean",
+     "description": "true: it only keeps the order of things or what the player has seen. The player's character writes nothing down when it changes"
     }
    },
    "required": [

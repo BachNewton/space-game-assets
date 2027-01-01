@@ -168,6 +168,9 @@
     },
     "because": {
      "$ref": "story.json#/$defs/because"
+    },
+    "by_voice": {
+     "$ref": "story.json#/$defs/by_voice"
     }
    },
    "required": [

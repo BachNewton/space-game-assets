@@ -1,0 +1,68 @@
+{
+ "id": "blanket_behind_the_station",
+ "kind": "thing",
+ "culture": "human",
+ "name": "Behind the upper station",
+ "short": "Somebody lives here a little.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "marker": "Stand_02",
+  "looks": [
+   {
+    "shows": "A blanket, folded very small. A pair of boots. A cup that has been filled more often than washed."
+   }
+  ],
+  "uses": [
+   {
+    "id": "wait_until_two",
+    "text": "Sit down here, and stay until two.",
+    "means": "Half the night",
+    "needs": {
+     "all": [
+      {
+       "fact": "first_day_met_chief",
+       "is": true
+      },
+      {
+       "not": {
+        "fact": "first_day_departed",
+        "is": true
+       }
+      },
+      {
+       "fact": "first_day_hours",
+       "at_least": 3
+      },
+      {
+       "not": {
+        "fact": "first_day_hours",
+        "at_least": 8
+       }
+      }
+     ]
+    },
+    "once": true,
+    "shows": "The lamps go down one after another. The coil hums, and then it hums a little higher.",
+    "does": [
+     {
+      "pass_until": "night"
+     },
+     {
+      "pass_hours": 2,
+      "at": "human_engine_room"
+     },
+     {
+      "set": "first_day_hours",
+      "to": 10
+     },
+     {
+      "start": "first_day_two_at_night"
+     }
+    ]
+   }
+  ]
+ }
+}

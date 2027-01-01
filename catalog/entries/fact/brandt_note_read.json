@@ -1,0 +1,14 @@
+{
+ "id": "brandt_note_read",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Brandt's request",
+ "short": "The player has read that Brandt wants to be kept off the nights.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

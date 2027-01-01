@@ -1,0 +1,20 @@
+{
+ "id": "missed_trip",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The trip that nobody reported",
+ "short": "Who knows of it, and from whom.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "unknown",
+  "choices": [
+   "unknown",
+   "known",
+   "kept",
+   "told_by_player",
+   "told_by_ruiz"
+  ]
+ }
+}

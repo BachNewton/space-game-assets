@@ -1,0 +1,132 @@
+{
+ "id": "first_night_long_walk",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The second window",
+ "short": "Nare sits on the long walk.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "A child alone in the middle of the long walk, at the second pair of windows. She isn't in danger, and isn't crying."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_02",
+  "with": [
+   "crew_technician_daughter"
+  ],
+  "setting": [
+   {
+    "who": "crew_technician_daughter",
+    "look": "away"
+   }
+  ],
+  "again": false,
+  "first": "were_you",
+  "nodes": {
+   "were_you": {
+    "who": "crew_technician_daughter",
+    "line": "I was going to Papa. Then I thought, he's working. So I stopped here.",
+    "intent": "She has worked it out by herself, and doesn't know whether it was right.",
+    "performance": [
+     {
+      "on": "So I",
+      "mark": "so_i",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "(Sit down beside her until his watch is over.)",
+      "means": "The rest of the night",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       },
+       {
+        "trust": "crew_technician_daughter",
+        "by": 15
+       },
+       {
+        "trust": "crew_coil_technician",
+        "by": 10
+       },
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "tooth"
+     },
+     {
+      "text": "“Come. I'll take you back to the night room.”",
+      "means": "Take her back to bed",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "is_he"
+     }
+    ]
+   },
+   "tooth": {
+    "who": "crew_technician_daughter",
+    "line": "That one's called the Lamp. I named it. You can have the one beside it.",
+    "intent": "She shares something, since somebody is staying.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "is_he": {
+    "who": "crew_technician_daughter",
+    "line": "Is he good at it? Papa? At his work?",
+    "intent": "She has never seen him do it, or only once.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“He's the best I've seen.”",
+      "next": "so"
+     },
+     {
+      "text": "“I don't know. I've never watched him.”",
+      "next": "both_look"
+     }
+    ]
+   },
+   "both_look": {
+    "who": "crew_technician_daughter",
+    "line": "Me neither. We could both go and look. When the drive is off.",
+    "intent": "She makes an appointment.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "so": {
+    "who": "crew_technician_daughter",
+    "line": "Then he can have tonight.",
+    "intent": "She has decided it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "id": "first_night_call_sarkis",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Davit Sarkis calls",
+ "short": "A voice from the engine room.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "With Anton beside her, or if she was told that she may sleep, she sleeps. Otherwise the night room lost her, as it did the first time."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "with": [
+   "crew_coil_technician"
+  ],
+  "by_voice": [
+   "crew_coil_technician"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "fact": "night_watch_leader",
+     "is": "sarkis"
+    },
+    {
+     "any": [
+      {
+       "fact": "first_night_stage",
+       "is": "at_the_door"
+      },
+      {
+       "all": [
+        {
+         "fact": "first_night_stage",
+         "is": "asleep"
+        },
+        {
+         "not": {
+          "any": [
+           {
+            "fact": "kettle_arrangement",
+            "is": "listens"
+           },
+           {
+            "all": [
+             {
+              "fact": "heard_nothing_with_nare",
+              "is": true
+             },
+             {
+              "fact": "kettle_arrangement",
+              "is": "open"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "again": false,
+  "first": "gone",
+  "begins": [
+   {
+    "when": {
+     "any": [
+      {
+       "fact": "anton_sits_with_nare",
+       "is": true
+      },
+      {
+       "fact": "kettle_arrangement",
+       "is": "let_sleep"
+      }
+     ]
+    },
+    "next": "fine"
+   }
+  ],
+  "nodes": {
+   "fine": {
+    "who": "crew_coil_technician",
+    "line": "Engine room, Sarkis. I've turned her down a little. She was thinking about it. That's all. It's very quiet up here.",
+    "intent": "He calls because he is happy, and has no other reason to give.",
+    "performance": [
+     {
+      "voice": "warm"
+     },
+     {
+      "on": "That's all",
+      "mark": "that_s_all",
+      "pause": "breath"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "called"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Write it down, and good night.”",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "good_night"
+     },
+     {
+      "text": "“How's Nare?”",
+      "needs": {
+       "fact": "anton_sits_with_nare",
+       "is": true
+      },
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "page_three"
+     }
+    ]
+   },
+   "good_night": {
+    "who": "crew_coil_technician",
+    "line": "Good night, First Officer.",
+    "intent": "He sounds like somebody who will sleep tomorrow.",
+    "performance": [
+     {
+      "voice": "warm"
+     }
+    ]
+   },
+   "page_three": {
+    "who": "crew_coil_technician",
+    "line": "Anton says she let him start at page three.",
+    "intent": "He has called there first.",
+    "performance": [
+     {
+      "voice": "warm"
+     }
+    ]
+   },
+   "gone": {
+    "who": "crew_coil_technician",
+    "line": "Engine room. The coil wants to trip, and I can hold her if I stay. But the night room has called. Nare's gone again.",
+    "intent": "He has one pair of hands, and has to say it aloud to find out where they belong.",
+    "performance": [
+     {
+      "voice": "strained"
+     },
+     {
+      "on": "But the",
+      "mark": "but_the",
+      "pause": "breath"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "called"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“She's here with me.”",
+      "means": "Keep her with you until morning",
+      "needs": {
+       "fact": "first_night_warned",
+       "is": true
+      },
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "cold"
+     },
+     {
+      "text": "“Stay with the coil. I'll find her.”",
+      "means": "Go and look for her yourself",
+      "does": [
+       {
+        "start": "first_night_long_walk"
+       }
+      ],
+      "next": "find"
+     },
+     {
+      "text": "“Go and find her. I'll sit at the coil.”",
+      "means": "Let him go, and take his place",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       },
+       {
+        "set": "first_night_drive",
+        "to": "hours"
+       },
+       {
+        "start": "first_night_without_sarkis"
+       }
+      ],
+      "next": "third"
+     },
+     {
+      "text": "“Stay there. I'll send somebody to look for her.”",
+      "means": "Lie down again, and hear about it in the morning",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       },
+       {
+        "trust": "crew_coil_technician",
+        "by": -5
+       }
+      ],
+      "next": "somebody"
+     }
+    ]
+   },
+   "cold": {
+    "who": "crew_coil_technician",
+    "line": "Is she cold? She forgets her blanket. No. Thank you. I'll... Thank you.",
+    "intent": "He can't hold two things any more.",
+    "performance": [
+     {
+      "voice": "quiet"
+     },
+     {
+      "on": "No. Thank",
+      "mark": "no_thank",
+      "pause": "beat"
+     }
+    ]
+   },
+   "find": {
+    "who": "crew_coil_technician",
+    "line": "She'll be on the long walk. She'll be at the second window.",
+    "intent": "He knows, and can't go.",
+    "performance": [
+     {
+      "voice": "hurried"
+     }
+    ]
+   },
+   "third": {
+    "who": "crew_coil_technician",
+    "line": "Hold the third one down. Whatever happens, the third one. I'm gone.",
+    "intent": "He is already running.",
+    "performance": [
+     {
+      "voice": "hurried"
+     }
+    ]
+   },
+   "somebody": {
+    "who": "crew_coil_technician",
+    "line": "Somebody. Yes. All right.",
+    "intent": "He does what he is told.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "voice": "plain"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "id": "first_night_call_captain",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "It is very quiet",
+ "short": "The captain calls.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Nobody in the engine room calls. That is the habit, and here it is heard for the first time as a silence. At night the same sentence as always: mind the step."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "with": [
+   "crew_captain"
+  ],
+  "by_voice": [
+   "crew_captain"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "any": [
+      {
+       "fact": "night_watch_leader",
+       "is": "brandt"
+      },
+      {
+       "all": [
+        {
+         "not": {
+          "fact": "night_watch_call_rule",
+          "is": true
+         }
+        },
+        {
+         "any": [
+          {
+           "fact": "night_watch_leader",
+           "is": "shared"
+          },
+          {
+           "all": [
+            {
+             "not": {
+              "fact": "first_night_warned",
+              "is": true
+             }
+            },
+            {
+             "any": [
+              {
+               "fact": "night_watch_leader",
+               "is": "none"
+              },
+              {
+               "all": [
+                {
+                 "fact": "night_watch_leader",
+                 "is": "koskinen"
+                },
+                {
+                 "not": {
+                  "fact": "koskinen_was_asked",
+                  "is": true
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "fact": "night_watch_leader",
+         "is": "ruiz"
+        },
+        {
+         "not": {
+          "fact": "first_night_warned",
+          "is": true
+         }
+        },
+        {
+         "not": {
+          "any": [
+           {
+            "fact": "night_watch_call_rule",
+            "is": true
+           },
+           {
+            "fact": "ruiz_calls_early",
+            "is": true
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "any": [
+      {
+       "fact": "first_night_stage",
+       "is": "at_the_door"
+      },
+      {
+       "all": [
+        {
+         "fact": "first_night_stage",
+         "is": "asleep"
+        },
+        {
+         "not": {
+          "any": [
+           {
+            "fact": "kettle_arrangement",
+            "is": "listens"
+           },
+           {
+            "all": [
+             {
+              "fact": "heard_nothing_with_nare",
+              "is": true
+             },
+             {
+              "fact": "kettle_arrangement",
+              "is": "open"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "again": false,
+  "first": "quiet",
+  "nodes": {
+   "quiet": {
+    "who": "crew_captain",
+    "line": "First Officer. We've stopped. It's very quiet, and nobody has told me why. Has anybody told you?",
+    "intent": "He isn't accusing anyone. He is lying awake in a ship that doesn't hum.",
+    "performance": [
+     {
+      "voice": "quiet"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "called"
+     },
+     {
+      "set": "first_night_drive",
+      "to": "day"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“No. I'll go down and see.”",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       }
+      ],
+      "next": "thank_you"
+     },
+     {
+      "text": "“They'll call when they know something.”",
+      "means": "Lie down again",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "listen"
+     },
+     {
+      "text": "“Somebody heard it coming. I'll go down.”",
+      "means": "Go down and see what they've done with it",
+      "needs": {
+       "fact": "first_night_warned",
+       "is": true
+      },
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       }
+      ],
+      "next": "somebody"
+     }
+    ]
+   },
+   "thank_you": {
+    "who": "crew_captain",
+    "line": "Thank you. Mind the step."
+   },
+   "listen": {
+    "who": "crew_captain",
+    "line": "Then we'll both lie here and listen.",
+    "intent": "He has done that often.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "voice": "dry"
+     }
+    ]
+   },
+   "somebody": {
+    "who": "crew_captain",
+    "line": "Heard it? Good heavens. Who hears that?",
+    "intent": "He would truly like to know.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ]
+   }
+  }
+ }
+}

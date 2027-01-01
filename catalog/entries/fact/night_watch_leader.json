@@ -1,0 +1,22 @@
+{
+ "id": "night_watch_leader",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Who leads the night watch",
+ "short": "The name that stands on the line.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "none",
+  "choices": [
+   "none",
+   "brandt",
+   "koskinen",
+   "sarkis",
+   "ruiz",
+   "shared",
+   "by_day"
+  ]
+ }
+}

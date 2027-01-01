@@ -1,0 +1,18 @@
+{
+ "id": "kettle_arrangement",
+ "kind": "fact",
+ "culture": "human",
+ "name": "What Nare was told",
+ "short": "Whether she listens for the ship, or may sleep.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "open",
+  "choices": [
+   "open",
+   "listens",
+   "let_sleep"
+  ]
+ }
+}

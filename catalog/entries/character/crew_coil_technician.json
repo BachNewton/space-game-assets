@@ -1,0 +1,81 @@
+{
+ "id": "crew_coil_technician",
+ "kind": "character",
+ "culture": "human",
+ "name": "Davit Sarkis",
+ "short": "Technician, with the best ear aboard.",
+ "long": "His daughter came to him when her mother took a year's post where no child can live. He said yes before he knew how.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "species": "human",
+  "role": "Drive technician",
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "person": "human_officer_b",
+  "stand_in": true,
+  "trust": 45,
+  "speaks": "Soft. Speaks of things when he means himself, and leaves the sentence open when it gets close. Never raises his voice; the pauses do it.",
+  "habit": "Turns his head a little to the side and stops, as if he heard something. It covers that he has lost the thread. At the coil he does it too, and there he has found it.",
+  "day": [
+   {
+    "watch": [
+     "day"
+    ],
+    "room": "Room_Engine",
+    "about": "He stands at the coil with his eyes shut and one hand on the rail. Nobody speaks to him, and he looks rested.",
+    "cues": [
+     {
+      "use": "Interact_04"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "room": "Hallway_01",
+    "about": "He sits against the hallway wall, across from his daughter, and his chin sinks to his chest and comes up again.",
+    "with": [
+     "crew_technician_daughter"
+    ],
+    "cues": [
+     {
+      "look": "crew_technician_daughter"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "fact": "first_day_departed",
+       "is": true
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "sarkis"
+      }
+     ]
+    },
+    "room": "Room_Engine",
+    "about": "He leads the night watch. He has turned the lamps down and listens.",
+    "cues": [
+     {
+      "use": "Interact_04"
+     }
+    ]
+   },
+   {
+    "room": "Hallway_01",
+    "about": "The door of his cabin stands open a hand's breadth, and light falls out."
+   }
+  ]
+ }
+}

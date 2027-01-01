@@ -1,0 +1,55 @@
+{
+ "id": "engine_log",
+ "kind": "thing",
+ "culture": "human",
+ "name": "The log of the engine room",
+ "short": "A book with a pen on a string.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "marker": "Interact_01",
+  "looks": [
+   {
+    "when": {
+     "fact": "first_day_departed",
+     "is": true
+    },
+    "shows": "The last page, in three handwritings. Somebody presses very hard.",
+    "reads": "02:10 tripped. Running again."
+   },
+   {
+    "shows": "Small trips, night after night, in three handwritings. Twelve days ago there is nothing at all."
+   }
+  ],
+  "uses": [
+   {
+    "id": "compare",
+    "text": "Lay Nare's drawing beside it.",
+    "needs": {
+     "all": [
+      {
+       "fact": "nare_drawing_lent",
+       "is": true
+      },
+      {
+       "not": {
+        "fact": "kettle_found",
+        "is": true
+       }
+      }
+     ]
+    },
+    "shows": "Six nights. On four of them the log has a trip, within the hour after her mark. On two it has nothing.",
+    "does": [
+     {
+      "set": "kettle_found",
+      "to": true
+     }
+    ],
+    "note": "Nare's kettle and the coil: four nights of six."
+   }
+  ]
+ }
+}

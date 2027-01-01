@@ -18,7 +18,7 @@ LONG = ("event", "culture", "person", "character", "capital", "station", "dereli
         "good", "material", "currency", "market", "clothing", "spacesuit", "container", "scanner", "tool", "ranged_weapon", "melee_weapon")
 THINGS = LONG[LONG.index("starship"):]                                  # one line for all of a kind in the list
 NOT_LORE = {"species", "species_plural", "signature_color", "currency", "home", "opening_reputation", "language"}      # of a culture's values; language has pieces of its own
-STORIES = ("quest", "dialogue", "scene")
+STORIES = ("quest", "dialogue", "scene", "thing")
 CREW = {"open-horizon": "marowen", "still-reckoning": "oshene", "unspoken-answer": "selvane", "oathkeepers-anvil": "brannoc", "borrowed-fortune": "pellin", "compound-interest": "ombrey",
         "long-winter": "hallin", "standing-order": "stelk", "lamp-unbroken": "amarit", "second-memory": "lorune", "foregone-conclusion": "kesh", "unanimous": "joined", "common-resolve": "human"}
 # headings of a crew profile that hold measures, or what anybody sees
@@ -98,6 +98,9 @@ def heard(e, at):
     if k == "quest":
         s = next((s for s in v["steps"] if s["id"] == at), None)
         return s and flat([s["goal"], s.get("hint", "")])
+    if k == "thing":
+        u = next((u for u in v.get("uses", []) if u["id"] == at), v["looks"][0] if at == "look" else None)
+        return u and flat([u.get("text", ""), u.get("shows", ""), u.get("reads", "")])
     if k == "character":
         return "" if re.fullmatch(r"day_\d+", at) and 0 < int(at[4:]) <= len(v.get("day", [])) else None
 

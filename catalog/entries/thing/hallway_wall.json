@@ -1,0 +1,25 @@
+{
+ "id": "hallway_wall",
+ "kind": "thing",
+ "culture": "human",
+ "name": "The wall by the third door",
+ "short": "Painted metal, warm.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "looks": [
+   {
+    "shows": "One's own pulse. Somewhere far away a pump. Nothing else."
+   }
+  ],
+  "uses": [
+   {
+    "id": "listen",
+    "text": "Put your ear to it.",
+    "shows": "One's own pulse. Somewhere far away a pump. Nothing else."
+   }
+  ]
+ }
+}

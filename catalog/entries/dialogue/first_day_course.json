@@ -1,0 +1,141 @@
+{
+ "id": "first_day_course",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Where to",
+ "short": "The captain hands over the course.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain"
+  ],
+  "setting": [
+   {
+    "who": "crew_captain",
+    "walk_to": "Stand_04"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "fact": "first_day_departed",
+     "is": true
+    },
+    {
+     "in_room": "Room_Bridge"
+    }
+   ]
+  },
+  "again": false,
+  "first": "harbor",
+  "nodes": {
+   "harbor": {
+    "who": "crew_captain",
+    "line": "There. By noon it'll fit under your thumb. And now the other half of your work.",
+    "intent": "He gives them a moment with the view before the work.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "Seat_01"
+     },
+     {
+      "on": "And now",
+      "mark": "and_now",
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "departure_delayed",
+       "is": true
+      },
+      "next": "polite"
+     }
+    ],
+    "next": "where_to"
+   },
+   "polite": {
+    "who": "crew_captain",
+    "line": "The six have asked what the weather is like here. They didn't ask when we're coming.",
+    "intent": "He called them, and passes on exactly what they said.",
+    "performance": [
+     {
+      "on": "They didn't",
+      "mark": "they_didn_t",
+      "look": "away"
+     }
+    ],
+    "next": "where_to"
+   },
+   "where_to": {
+    "who": "crew_captain",
+    "line": "Where she goes is yours to plan. Six people are waiting for their relief. Beyond that, we're out here to look around. I'd like to see something that nobody has a word for.",
+    "intent": "It is the part of his work that he likes best, and he gives it away.",
+    "performance": [
+     {
+      "on": "I'd like",
+      "mark": "i_d_like",
+      "face": "glad"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“In what order?”",
+      "next": "yours"
+     },
+     {
+      "text": "“And where would you go?”",
+      "next": "ice"
+     }
+    ]
+   },
+   "yours": {
+    "who": "crew_captain",
+    "line": "That's what planning is.",
+    "intent": "He won't be drawn into it.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ],
+    "next": "full_power"
+   },
+   "ice": {
+    "who": "crew_captain",
+    "line": "There's a dark one without a sun, called {anomaly_rogue_planet}. But don't go there because of me.",
+    "intent": "He has wanted to for years.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "next": "full_power"
+   },
+   "full_power": {
+    "who": "crew_captain",
+    "line": "One thing. On our first long night the coil gets full power. Once she runs, we don't stop before morning, and you may be woken. So choose your night.",
+    "intent": "He tells them what they let themselves in for. Then he leaves it to them.",
+    "performance": [
+     {
+      "voice": "plain"
+     },
+     {
+      "on": "Once she runs",
+      "mark": "once_she_runs",
+      "gesture": "Idle"
+     }
+    ],
+    "does": [
+     {
+      "set": "course_handed_over",
+      "to": true
+     }
+    ]
+   }
+  }
+ }
+}

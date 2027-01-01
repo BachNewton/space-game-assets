@@ -1,0 +1,27 @@
+{
+ "id": "crew_scientist",
+ "kind": "character",
+ "culture": "human",
+ "name": "Joon Park",
+ "short": "Scientist. He has measured one number every second for two years.",
+ "long": "The number is the pull of empty space on a small weight. It has never changed. He finds that wonderful.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "species": "human",
+  "role": "Scientist",
+  "place": "human_ship",
+  "room": "Room_Science_Lab",
+  "person": "human_officer_b",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Literal. Explains too much, notices it, and stops. Loves one thing and is embarrassed by how much.",
+  "habit": "Counts seconds with one finger against his leg. It has become so much his own that he stops only when the number does.",
+  "day": [
+   {
+    "room": "Room_Science_Lab",
+    "about": "He sits before a small brass weight under glass, and doesn't touch it."
+   }
+  ]
+ }
+}

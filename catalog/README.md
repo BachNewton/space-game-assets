@@ -94,12 +94,13 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 |---|---|
 | `fact` | One thing that the story remembers: yes or no, a number, or one of several words. A saved game stores its value, under its id |
 | `character` | Somebody with a name: their role, where they usually are, whose model they use (`stand_in` says that it is only borrowed), how much they trust the player at the start, 0 to 100, and how they spend their `day` |
-| `dialogue` | Nodes that lead to each other, starting with `first`. A node has a speaker and a line, and then `next`, or `answers` for the player, or neither: then it ends |
+| `dialogue` | Nodes that lead to each other, starting with `first`, or with the first of `begins` that is true. A node has a speaker and a line, and then `next` (or the first of its `branches` that is true), or `answers` for the player, or neither: then it ends |
+| `thing` | Something that the player looks at closely: `looks` says what they see (the first that fits), `uses` what they can do with it, without a word said. A list to write on, a wall to listen at, a tray to carry |
 | `scene` | Acts in order, seen through the player's own eyes. It never asks the player to be quick, and never decides anything for them |
-| `quest` | Steps. A step is done when its `done_when` is true. Then comes `next`, the first of its `branches` that is true, or an ending (`ends`) |
+| `quest` | Steps. A step is done when its `done_when` is true. Then comes the first of its `branches` that is true, or else `next`, or an ending (`ends`). `story` says how it holds the player (below) |
 
-**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `has`, `quest` (with `is`), `did` (with `to`, and `at_least` or `at_most`), `supply` (with `in` and `is`) or `trade_with` (with `is`).
-**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave`, `supply` (with `in` and `to`) or `trade_with` (with `to`) or `pass_hours` (with `with` and `at`). Both are the same everywhere, in `catalog/schema/story.json`.
+**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `speaks_to`, `talked`, `has`, `quest` (with `is`), `did` (with `to`, and `at_least` or `at_most`), `supply` (with `in` and `is`) or `trade_with` (with `is`).
+**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave`, `supply` (with `in` and `to`) or `trade_with` (with `to`), `pass_hours` (with `with` and `at`) or `pass_until` (the next `day`, `evening` or `night` watch). Both are the same everywhere, in `catalog/schema/story.json`.
 
 **Deeds** (`did`) are what the player does in the world, without a word. The engine keeps a diary of them in the saved game: what, to which id, where, and when (in days of the game). It writes down
 **every** deed from the first minute, also those that no story asks for yet, because a later story may. A deed that stands in `noted_deeds` is asked about by some story: then the player's character makes a note of it, seen and heard.
@@ -118,6 +119,7 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 | `brought_to` | times | A load that they needed has arrived |
 | `stole_from` | times | Whether or not somebody saw |
 | `sent` | times | The player ordered this person to do something dangerous or unwelcome |
+| `nights_under_way` | nights | The ship, or another of the player's, flew on at full power while the player slept |
 
 - **The world is always moving; the story's time moves by decisions.** People, ships and light go on without end. What stories count in hours and days moves only through `pass_hours`: an evening with somebody, a watch, a night's sleep, a journey. The answer that leads to it says so (`means`).
   A game measures no time within a scene, and no condition can ask for it. `days_since` counts days that passed this way.
@@ -133,11 +135,31 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 
 - What begins because of a deed says in `because` how one led to the other, and how whoever acts on it came to know. It is for building and testing, and never shown.
 
-- A dialogue or scene with `starts_when` begins as soon as that is true. Without it, something has to `start` it. It runs once, unless `again` is true.
+- A dialogue or scene with `starts_when` begins as soon as that is true and the player is in its `room`. Without it, something has to `start` it, and then the player is brought to its room. It runs once, unless `again` is true.
+- `speaks_to` in `starts_when` means that it begins when the player goes up to that person, whose `day` has to place them there. If several fit, the one that can be held only once comes first. `talked` asks whether a dialogue was held before, so that nobody introduces themself twice.
+- `by_voice`: of those who speak, who is only heard, over the intercom or from a recording.
+- A goal is written into the player's notes when its step begins, unless the step is done at that moment already. A fact with `silent` only keeps the order of things: nothing is noted when it changes.
+- A new game begins at 16:00 in `Room_Transporter` of `human_ship`. The quest `the_watch_list` starts there by itself.
 - Rooms are ids from the floor plan of `place`, and markers are points in the model of that room.
 - **`meanwhile`** in a node with answers is what goes on around the player until they decide: calls, movements, effects such as hits and sparks. Play them in changing order with uneven pauses, for as long as it takes. What is marked `once` comes only once.
   Nothing in it changes the story.
 - An answer whose `needs` isn't met isn't shown. `means` tells the player roughly what they would be doing.
+**How a quest holds the player** (`story`; the seven kinds are explained in `story-guide.md`). It carries only what an engine does differently:
+
+| `story` | Needs | What the engine does |
+|---|---|---|
+| `crossing` | `holds` with `threshold`, `way_out`, `minutes` | From its first step to its ending the player can't leave the place or begin another quest. They can always save and stop |
+| `voyage` | | Each step can be left for as long as the player likes, but for single steps with `holds` |
+| `detour` | | Nothing announces it. Its goal is written down once it has begun |
+| `encounter` | `meets`, `if_passed` | Begins with the dialogue or scene `meets`. If the player goes on their way instead, it ends with the ending `if_passed`, and nobody mentions it |
+| `bond` | `bond` | Moves only through hours spent with that person |
+| `mystery` | `noticed_when` | Nothing stands in the player's notes before this is true. Nobody gives it, and nothing points at it |
+| `echo` | `echo_of`, `because` | Follows from one of these deeds or facts |
+
+- **`holds`**: the player has heard the line `threshold` (`<entry>.<node>`) before they are held, and `way_out` is something that they can always bring about. Whoever wants out early gets out by a deed, never by a menu.
+- **A step that holds nobody** says in `away` how things stand while the player is elsewhere, for however long. If they come back after a day or more, the person in `back` says its one or two sentences when they first meet. Nothing changes meanwhile: the hours of a story move only through what the player does.
+- **Try it:** `python tools/play.py` plays all of it in the terminal, by these rules alone. `--all` walks through it by itself and finds dead ends, lines that nobody can hear, answers that do the same, and steps that can't be left and taken up again. It is short enough to be read as an example of a reader.
+
 - **Text:** every line has an id of its own in `catalog/text/en.json`, such as `<dialogue>.<node>.answer_2`, with its speaker and whether it is spoken. A translation is a copy with the same ids. Recordings get the same ids as names.
 - `draft: true` means that the words aren't accepted yet. Build with them, but don't record or translate them.
 

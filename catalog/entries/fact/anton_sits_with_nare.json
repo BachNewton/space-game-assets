@@ -1,0 +1,13 @@
+{
+ "id": "anton_sits_with_nare",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Anton sits with Nare",
+ "short": "He sits with her at night.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

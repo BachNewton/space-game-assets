@@ -1,0 +1,167 @@
+{
+ "id": "first_day_counselor",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The biscuit tin",
+ "short": "Teo Lindqvist says what they may.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The remark that made no sense an hour ago, or makes sense an hour later."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "with": [
+   "crew_counselor"
+  ],
+  "setting": [
+   {
+    "who": "crew_counselor",
+    "walk_to": "Stand_01"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_counselor"
+    },
+    {
+     "not": {
+      "fact": "first_day_departed",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": true,
+  "first": "biscuits",
+  "begins": [
+   {
+    "when": {
+     "talked": "first_day_counselor"
+    },
+    "next": "back"
+   }
+  ],
+  "nodes": {
+   "biscuits": {
+    "who": "crew_counselor",
+    "line": "You're new. Come in. Most people pretend that they've come for the biscuits.",
+    "intent": "They make it easy to come in, and to go again.",
+    "performance": [
+     {
+      "on": "Most people",
+      "mark": "most_people",
+      "face": "glad"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I've come for the biscuits.”",
+      "next": "have_one"
+     },
+     {
+      "text": "“I'm writing the watch list. Engine room, nights.”",
+      "next": "list"
+     },
+     {
+      "text": "“I'm only looking around.”",
+      "next": "nobody"
+     }
+    ]
+   },
+   "back": {
+    "who": "crew_counselor",
+    "line": "Back already. It can't be the biscuits.",
+    "intent": "They are glad that somebody comes twice.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Engine room, nights. Whom would you take?”",
+      "next": "list"
+     },
+     {
+      "text": "“No. I only wanted to sit down.”",
+      "next": "nobody"
+     }
+    ]
+   },
+   "have_one": {
+    "who": "crew_counselor",
+    "line": "Then you're the first honest one this week. They're dreadful. Take two.",
+    "intent": "They like this one.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ],
+    "next": "list"
+   },
+   "nobody": {
+    "who": "crew_counselor",
+    "line": "Good. Do that. Nobody else here does."
+   },
+   "list": {
+    "who": "crew_counselor",
+    "line": "If it's going to be Sarkis, ask him what he does when she wakes.",
+    "intent": "They have weighed every word of it, and it is as far as they go.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "gesture": "Idle"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Is that for the nights, or against them?”",
+      "next": "question"
+     },
+     {
+      "text": "“When who wakes?”",
+      "next": "ask_him"
+     }
+    ]
+   },
+   "question": {
+    "who": "crew_counselor",
+    "line": "It's a question. Questions are all I'm allowed.",
+    "intent": "They would like to say more, and are a little tired of not doing so.",
+    "performance": [
+     {
+      "on": "Questions",
+      "mark": "questions",
+      "look": "away"
+     }
+    ]
+   },
+   "ask_him": {
+    "who": "crew_counselor",
+    "line": "Ask him.",
+    "intent": "They have said too much already.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "face": "glad"
+     }
+    ]
+   }
+  }
+ }
+}

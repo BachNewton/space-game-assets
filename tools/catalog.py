@@ -694,7 +694,7 @@ def build(entries, B, models, before):
         built[i] = b
     for i, b in built.items():                                         # names last, when all are known
         built[i] = {k: everywhere(x, lambda t, i=i: fill(t, entries, i)) if k not in ("files", "markers", "clips") else x for k, x in b.items()}
-        if b["kind"] in ("dialogue", "scene", "character"):
+        if b["kind"] in ("dialogue", "scene", "character", "quest"):
             performance.ready(built[i])
     return built
 
@@ -880,7 +880,7 @@ def main(args):
         found, told, ideas = lore_told.check(entries, built, problem, notes.append)
         noted_deeds = story_check.remembered(built)
         for i, e in built.items():
-            for n, x in e["values"].get("nodes", {}).items() if e["kind"] == "dialogue" else ():
+            for n, x in [*e["values"].get("nodes", {}).items(), ("uses", {"answers": e["values"].get("uses", [])})] if e["kind"] in ("dialogue", "thing") else ():
                 for k, answer in enumerate(x.get("answers", []), 1):
                     if answer["noted"] and "note" not in answer:
                         (notes.append if e.get("draft") else lambda w, i=i: problem(i, w))(f"{i}: answer {k} of {n} is asked about later, so it needs a note for the player's own notes")

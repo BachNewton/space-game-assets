@@ -46,6 +46,47 @@
     "giver": {
      "$ref": "common.json#/$defs/id"
     },
+    "story": {
+     "enum": [
+      "crossing",
+      "voyage",
+      "detour",
+      "encounter",
+      "bond",
+      "mystery",
+      "echo"
+     ],
+     "description": "How it holds the player (story-guide.md, \"Seven kinds of stories\"). Never shown"
+    },
+    "holds": {
+     "$ref": "story.json#/$defs/holds",
+     "description": "crossing: from the first step to the ending"
+    },
+    "meets": {
+     "$ref": "common.json#/$defs/id",
+     "description": "encounter: the dialogue or scene with which it comes to the player"
+    },
+    "if_passed": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]{0,39}$",
+     "description": "encounter: the ending that comes if the player goes on their way instead"
+    },
+    "bond": {
+     "$ref": "common.json#/$defs/id",
+     "description": "bond: the character whose story it is. It moves only through hours spent with them"
+    },
+    "noticed_when": {
+     "$ref": "story.json#/$defs/condition",
+     "description": "mystery: nothing about it stands in the player's notes before this is true"
+    },
+    "echo_of": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "story.json#/$defs/condition"
+     },
+     "description": "echo: the deeds or facts that it can follow from. At least one is true when it begins"
+    },
     "starts_when": {
      "$ref": "story.json#/$defs/condition"
     },
@@ -137,20 +178,60 @@
           "next": {
            "type": "string",
            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          },
+          "ends": {
+           "type": "string",
+           "pattern": "^[a-z][a-z0-9_]{0,39}$",
+           "description": "Instead of next: an ending"
           }
          },
          "required": [
-          "when",
-          "next"
+          "when"
          ],
          "additionalProperties": false
         },
-        "description": "The first that is true decides. next is for when none is"
+        "description": "The first that is true decides. next, or ends, is for when none is"
        },
        "ends": {
         "type": "string",
         "pattern": "^[a-z][a-z0-9_]{0,39}$",
         "description": "The ending that this step leads to"
+       },
+       "holds": {
+        "$ref": "story.json#/$defs/holds",
+        "description": "Only for a step that keeps the player in one place for a while"
+       },
+       "away": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 240,
+        "description": "How things stand while the player is elsewhere, for however long: who does what, and why it can wait. For whoever builds it. A step that holds nobody has it"
+       },
+       "back": {
+        "type": "object",
+        "properties": {
+         "who": {
+          "$ref": "common.json#/$defs/id",
+          "description": "A character"
+         },
+         "line": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 320
+         },
+         "intent": {
+          "$ref": "story.json#/$defs/intent"
+         },
+         "performance": {
+          "$ref": "story.json#/$defs/performance"
+         }
+        },
+        "required": [
+         "who",
+         "line"
+        ],
+        "additionalProperties": false,
+        "description": "With which one or two sentences somebody brings a player up to date who comes back after a day or more elsewhere"
        }
       },
       "required": [
@@ -194,6 +275,7 @@
     }
    },
    "required": [
+    "story",
     "steps",
     "endings"
    ],

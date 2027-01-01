@@ -1,0 +1,141 @@
+{
+ "id": "night_log_page",
+ "kind": "thing",
+ "culture": "human",
+ "name": "The page of tonight",
+ "short": "The pen hangs on its string.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The player is asked for the thing that everybody in the engine room does, and nobody explains it."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "marker": "Interact_01",
+  "there_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "fact": "first_night_stage",
+     "is": "there"
+    }
+   ]
+  },
+  "looks": [
+   {
+    "shows": "Tonight's date, in careful writing. Under it nothing yet."
+   }
+  ],
+  "uses": [
+   {
+    "id": "write_whole",
+    "text": "Write down all of it, with every name.",
+    "means": "Who was there, who wasn't, and how long it took",
+    "needs": {
+     "all": [
+      {
+       "quest": "first_night",
+       "is": "open"
+      },
+      {
+       "not": {
+        "fact": "first_night_over",
+        "is": true
+       }
+      },
+      {
+       "fact": "first_night_stage",
+       "is": "there"
+      }
+     ]
+    },
+    "shows": "It fills half the page. Somebody will read it at eight.",
+    "does": [
+     {
+      "set": "first_night_log",
+      "to": "whole"
+     },
+     {
+      "set": "first_night_over",
+      "to": true
+     }
+    ],
+    "note": "Wrote the whole night into the log."
+   },
+   {
+    "id": "write_short",
+    "text": "Write: tripped, running again.",
+    "needs": {
+     "all": [
+      {
+       "quest": "first_night",
+       "is": "open"
+      },
+      {
+       "not": {
+        "fact": "first_night_over",
+        "is": true
+       }
+      },
+      {
+       "fact": "first_night_stage",
+       "is": "there"
+      }
+     ]
+    },
+    "shows": "Three words. The page looks like all the others.",
+    "does": [
+     {
+      "set": "first_night_log",
+      "to": "short"
+     },
+     {
+      "set": "first_night_over",
+      "to": true
+     }
+    ],
+    "note": "Wrote three words into the log."
+   },
+   {
+    "id": "leave_empty",
+    "text": "Hang the pen back, and go to bed.",
+    "means": "Leave the page empty",
+    "needs": {
+     "all": [
+      {
+       "quest": "first_night",
+       "is": "open"
+      },
+      {
+       "not": {
+        "fact": "first_night_over",
+        "is": true
+       }
+      },
+      {
+       "fact": "first_night_stage",
+       "is": "there"
+      }
+     ]
+    },
+    "shows": "The pen swings a little on its string.",
+    "does": [
+     {
+      "set": "first_night_over",
+      "to": true
+     }
+    ]
+   }
+  ]
+ }
+}

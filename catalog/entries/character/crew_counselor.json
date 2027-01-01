@@ -1,0 +1,38 @@
+{
+ "id": "crew_counselor",
+ "kind": "character",
+ "culture": "human",
+ "name": "Teo Lindqvist",
+ "short": "The ship's counselor.",
+ "long": "They know a good deal, and may say nearly none of it.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "They have a room of their own beside the medical bay, which has no seats to wire yet. So they stand in the bay."
+ ],
+ "values": {
+  "species": "human",
+  "role": "Counselor",
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "person": "human_officer_c",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Calm, friendly, exact about what they may say. Answers with a question when they mean something and with a joke about biscuits when they don't.",
+  "habit": "Turns the biscuit tin a quarter of the way round before saying something that they have weighed. Never offers anybody a biscuit at a sad moment.",
+  "day": [
+   {
+    "room": "Room_Medical",
+    "about": "They sit at a desk with two cups on it and read, and look up at every step in the hallway.",
+    "cues": [
+     {
+      "walk_to": "Stand_01"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   }
+  ]
+ }
+}

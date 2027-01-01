@@ -1,0 +1,69 @@
+{
+ "id": "crew_young_engineer",
+ "kind": "character",
+ "culture": "human",
+ "name": "Wen Ruiz",
+ "short": "Engineer, twenty-three. They know the new coil from the simulator.",
+ "long": "Fixes things first and mentions them afterward.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "species": "human",
+  "role": "Engineer",
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "person": "human_officer_c",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Quick, bright, starts a second sentence before the first is done. Says okay when it isn't. Honest to the point of trouble, if one asks.",
+  "habit": "Their fingers go through the steps of a repair in the air while they talk about something else. The fingers stop when they are lying, which they do badly.",
+  "day": [
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Engine",
+    "about": "They run the same fault in the simulator again and again, and count under their breath.",
+    "cues": [
+     {
+      "use": "Interact_03"
+     }
+    ]
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "fact": "first_day_departed",
+       "is": true
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "ruiz"
+      }
+     ]
+    },
+    "room": "Room_Engine",
+    "about": "They lead the night watch standing up, though there is a chair.",
+    "cues": [
+     {
+      "use": "Interact_02"
+     },
+     {
+      "look": "up"
+     }
+    ]
+   },
+   {
+    "room": "Room_Engine",
+    "about": "They are on the floor of the engine room as the second on watch, and hum.",
+    "cues": [
+     {
+      "use": "Interact_03"
+     }
+    ]
+   }
+  ]
+ }
+}

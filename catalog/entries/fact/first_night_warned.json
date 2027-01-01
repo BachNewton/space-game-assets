@@ -1,0 +1,13 @@
+{
+ "id": "first_night_warned",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Warned",
+ "short": "The engine room heard of the kettle before the trip.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

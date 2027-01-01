@@ -1,0 +1,190 @@
+{
+ "id": "first_day_captain_more",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The captain on the bridge",
+ "short": "What one can ask the captain before the departure.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain"
+  ],
+  "setting": [
+   {
+    "who": "crew_captain",
+    "walk_to": "Stand_04"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_captain"
+    },
+    {
+     "not": {
+      "fact": "first_day_departed",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": true,
+  "first": "light",
+  "begins": [
+   {
+    "when": {
+     "talked": "first_day_captain_more"
+    },
+    "next": "ship"
+   }
+  ],
+  "nodes": {
+   "light": {
+    "who": "crew_captain",
+    "line": "Come and look at this. That light out there is the bakery. They start at four.",
+    "intent": "He likes the harbor best when it is small and busy.",
+    "performance": [
+     {
+      "look": "Seat_01"
+     },
+     {
+      "on": "the bakery",
+      "mark": "the_bakery",
+      "face": "glad"
+     }
+    ],
+    "next": "ship"
+   },
+   "ship": {
+    "who": "crew_captain",
+    "line": "What can I do for you?",
+    "intent": "He has time, and means it.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Could we leave a day later?”",
+      "means": "A specialist from the dock could look at the coil",
+      "needs": {
+       "not": {
+        "fact": "departure_delayed",
+        "is": true
+       }
+      },
+      "next": "later"
+     },
+     {
+      "text": "“Did you know what Koskinen was promised?”",
+      "needs": {
+       "fact": "koskinen_promise_known",
+       "is": true
+      },
+      "next": "knew"
+     },
+     {
+      "text": "“Nothing. Is the bakery any good?”",
+      "next": "minute"
+     }
+    ]
+   },
+   "later": {
+    "who": "crew_captain",
+    "line": "We could. Six people at a far station have waited four months to be relieved. I'd have to call them.",
+    "intent": "He isn't against it. He wants the six in the room while it's decided.",
+    "performance": [
+     {
+      "on": "Six people",
+      "mark": "six_people",
+      "gesture": "Idle"
+     },
+     {
+      "on": "I'd have",
+      "mark": "i_d_have",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Call them. I want the dock to look at that coil.”",
+      "means": "A day later, and the six wait a day more",
+      "does": [
+       {
+        "set": "departure_delayed",
+        "to": true
+       }
+      ],
+      "next": "call",
+      "note": "Had the departure put off by a day, for the coil."
+     },
+     {
+      "text": "“No. We leave when I've slept.”",
+      "next": "fine"
+     }
+    ]
+   },
+   "call": {
+    "who": "crew_captain",
+    "line": "Then I'll call them. They'll be very polite about it. That's the worst of it.",
+    "intent": "He does what the first officer asks, and doesn't make it lighter.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "They'll",
+      "mark": "they_ll",
+      "look": "away"
+     }
+    ]
+   },
+   "fine": {
+    "who": "crew_captain",
+    "line": "Good. Then they'll have soup on.",
+    "intent": "He is relieved, and shows it by talking of soup."
+   },
+   "knew": {
+    "who": "crew_captain",
+    "line": "Yes. I wondered whether you'd ask me.",
+    "intent": "He is pleased with them, and not with himself.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "on": "I wondered",
+      "mark": "i_wondered",
+      "look": "away"
+     }
+    ]
+   },
+   "minute": {
+    "who": "crew_captain",
+    "line": "Terrible. But warm.",
+    "intent": "He is happy that somebody asks.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "face": "amused"
+     },
+     {
+      "look": "Seat_01"
+     }
+    ]
+   }
+  }
+ }
+}

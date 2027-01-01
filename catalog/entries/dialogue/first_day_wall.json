@@ -1,0 +1,237 @@
+{
+ "id": "first_day_wall",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The kettle",
+ "short": "Nare listens to the wall.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Silence for a whole evening. An engine shows it in a few moments: the light in the hallway goes down to its night color, people step over four legs, and the two go on listening."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "with": [
+   "crew_technician_daughter",
+   "crew_coil_technician"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_technician_daughter"
+    },
+    {
+     "not": {
+      "fact": "heard_nothing_with_nare",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": true,
+  "first": "shh",
+  "nodes": {
+   "shh": {
+    "who": "crew_technician_daughter",
+    "line": "Shh.",
+    "intent": "She is working.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "(Sit down beside her and put your ear to the wall.)",
+      "means": "That will be the whole evening",
+      "needs": {
+       "all": [
+        {
+         "not": {
+          "fact": "heard_nothing_with_nare",
+          "is": true
+         }
+        },
+        {
+         "not": {
+          "fact": "first_day_hours",
+          "at_least": 6
+         }
+        }
+       ]
+      },
+      "does": [
+       {
+        "pass_hours": 3,
+        "with": "crew_technician_daughter"
+       },
+       {
+        "add": "first_day_hours",
+        "by": 3
+       },
+       {
+        "set": "heard_nothing_with_nare",
+        "to": true
+       },
+       {
+        "trust": "crew_technician_daughter",
+        "by": 15
+       }
+      ],
+      "next": "cant",
+      "note": "Sat with Nare and listened to the wall."
+     },
+     {
+      "text": "“What are you listening for?”",
+      "next": "kettle"
+     },
+     {
+      "text": "“Shouldn't you be in bed?”",
+      "next": "yes"
+     },
+     {
+      "text": "(Leave her to it.)"
+     }
+    ]
+   },
+   "kettle": {
+    "who": "crew_technician_daughter",
+    "line": "The kettle. It isn't there yet.",
+    "intent": "It is a plain question, and she gives a plain answer."
+   },
+   "yes": {
+    "who": "crew_technician_daughter",
+    "line": "Yes.",
+    "intent": "It is true, and it isn't what this is about.",
+    "performance": [
+     {
+      "look": "player"
+     },
+     {
+      "when": "after",
+      "look": "away"
+     }
+    ]
+   },
+   "cant": {
+    "who": "crew_technician_daughter",
+    "line": "You can't hear it. That's all right. Papa can't either. It's like a kettle just before it's ready. It doesn't get ready.",
+    "intent": "She has decided that this one is worth explaining it to.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "on": "It doesn't",
+      "mark": "it_doesn_t",
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I didn't hear anything.”",
+      "next": "ceiling"
+     },
+     {
+      "text": "“Are you scared of it?”",
+      "next": "scared"
+     }
+    ]
+   },
+   "ceiling": {
+    "who": "crew_technician_daughter",
+    "line": "I know. You looked at the ceiling the whole time.",
+    "intent": "She noticed everything, and doesn't mind.",
+    "next": "draw"
+   },
+   "scared": {
+    "who": "crew_technician_daughter",
+    "line": "No. Everybody thinks I'm scared. I'm awake.",
+    "intent": "She has had to say that too often.",
+    "performance": [
+     {
+      "on": "I'm awake",
+      "mark": "i_m_awake",
+      "voice": "firm"
+     }
+    ],
+    "next": "draw"
+   },
+   "draw": {
+    "who": "crew_technician_daughter",
+    "line": "I draw it. Every night. Big is loud. This one was so loud that I had to use the back.",
+    "intent": "The paper is her proof, and nobody has wanted it so far.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“May I borrow it?”",
+      "means": "Take the drawing with you",
+      "does": [
+       {
+        "set": "nare_drawing_lent",
+        "to": true
+       }
+      ],
+      "next": "tuesday",
+      "note": "Borrowed Nare's drawing of the kettle."
+     },
+     {
+      "text": "“What would you like us to do?”",
+      "next": "pen",
+      "note": "Borrowed Nare's drawing of the kettle."
+     }
+    ]
+   },
+   "tuesday": {
+    "who": "crew_technician_daughter",
+    "line": "Bring it back. I need Tuesday.",
+    "intent": "She lends something that she has never lent before.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "pen": {
+    "who": "crew_technician_daughter",
+    "line": "I'd like somebody to write it down. Somebody with a real pen.",
+    "intent": "She doesn't want to be comforted. She wants to be in the book.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "take"
+   },
+   "take": {
+    "who": "crew_technician_daughter",
+    "line": "You can borrow it. But I need Tuesday back.",
+    "intent": "That was the real pen, as far as she is concerned.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "does": [
+     {
+      "set": "nare_drawing_lent",
+      "to": true
+     }
+    ]
+   }
+  }
+ }
+}

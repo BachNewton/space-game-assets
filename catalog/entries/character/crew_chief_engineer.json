@@ -1,0 +1,100 @@
+{
+ "id": "crew_chief_engineer",
+ "kind": "character",
+ "culture": "human",
+ "name": "Halla Brandt",
+ "short": "Chief engineer of the {human_ship}.",
+ "long": "Whoever brings her a problem goes away without it. She believes that this is help.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "species": "human",
+  "role": "Chief engineer",
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "person": "human_officer_a",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Starts in the middle and ends before the end. Practical words, quick, warm. Gives people things to hold while she talks.",
+  "habit": "Her hands take over what somebody else was about to do. When she is too tired, they miss by a hand's breadth, and she looks at them as if they were somebody else's.",
+  "day": [
+   {
+    "watch": [
+     "day"
+    ],
+    "when": {
+     "all": [
+      {
+       "fact": "first_day_departed",
+       "is": true
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "brandt"
+      }
+     ]
+    },
+    "room": "Room_Engine",
+    "about": "She sleeps behind the upper station, in her boots. Three people wait below with questions and talk quietly."
+   },
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Engine",
+    "about": "She walks from one station to the next, and at each one somebody gets up to make room for her.",
+    "cues": [
+     {
+      "use": "Interact_01"
+     },
+     {
+      "use": "Interact_02"
+     },
+     {
+      "look": "up"
+     }
+    ]
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "not": {
+        "fact": "first_day_departed",
+        "is": true
+       }
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "brandt"
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "shared"
+      }
+     ]
+    },
+    "room": "Room_Engine",
+    "about": "She only wanted to look at something. Her blanket lies ready behind the station.",
+    "cues": [
+     {
+      "use": "Interact_02"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "room": "Hallway_03",
+    "about": "She sits on the stairs in front of the engine room, listens, and doesn't go in.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   }
+  ]
+ }
+}

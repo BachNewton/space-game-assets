@@ -1,0 +1,13 @@
+{
+ "id": "koskinen_was_asked",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Koskinen was asked",
+ "short": "The player asked her, and didn't just put her down.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

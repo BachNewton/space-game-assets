@@ -9,9 +9,9 @@ import os
 import performance
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KINDS = ("quest", "dialogue", "scene", "character", "fact")
-ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "has", "quest", "did", "supply", "trade_with")
-CHANGES = ("set", "add", "trust", "give", "take", "start", "appear", "leave", "supply", "trade_with", "pass_hours")
+KINDS = ("quest", "dialogue", "scene", "character", "fact", "thing")
+ASKS = ("all", "any", "not", "fact", "trust", "in_room", "at", "used", "speaks_to", "talked", "has", "quest", "did", "supply", "trade_with")
+CHANGES = ("set", "add", "trust", "give", "take", "start", "appear", "leave", "supply", "trade_with", "pass_hours", "pass_until")
 SUPPLY, TRADE = ("none", "short", "enough", "plenty"), ("open", "strained", "closed")
 SHIPS = ("starship", "shuttlecraft", "station", "civilian_ship")
 PLACES = ("world", "system", "station", "capital", "point_of_interest", "derelict", "anomaly", "nebula", "starship", "shuttlecraft", "civilian_ship")
@@ -19,7 +19,8 @@ DEEDS = {"attacked": SHIPS + ("character", "satellite"), "destroyed": SHIPS + ("
          "rescued": SHIPS + ("character",), "left_behind": SHIPS + ("character",), "visited": PLACES, "landed_on": ("world", "capital", "point_of_interest"),
          "searched": PLACES, "scanned": PLACES + ("character", "satellite", "debris", "asteroid"), "hours_with": ("character",), "hours_at": PLACES + ("room",),
          "traded_with": ("character", "station", "civilian_ship"), "mined_at": PLACES + ("asteroid",),
-         "brought_to": PLACES + ("character",), "stole_from": ("character",) + SHIPS, "sent": ("character",)}   # what each can be done to, besides a culture
+         "brought_to": PLACES + ("character",), "stole_from": ("character",) + SHIPS, "sent": ("character",), "nights_under_way": ("starship",)}   # what each can be done to, besides a culture
+QUESTIONS = ("done_when", "starts_when", "needs", "when", "not", "all", "any", "way_out", "there_when", "noticed_when", "echo_of")
 NEEDS = {"stand_at": "spot", "cue": "cue", "play": "clip", "open": "clip", "say": "line", "effect": "effect", "change": "does"}
 
 
@@ -108,10 +109,10 @@ def check(entries, built, problem, note, only=None):
                 spot(i, e, {"room": v["room"]})
         elif "room" in v:
             spot(i, e, {"room": v["room"]})
-        if e["kind"] in ("dialogue", "scene", "character"):
+        if e["kind"] in ("dialogue", "scene", "character", "quest"):
             performance.check(i, v, kind, clip, lambda m, room, i=i, e=e: spot(i, e, {"room": room or e["values"].get("room"), **({"marker": m} if m else {})}) if room or "room" in e["values"] else None, problem)
         for k, o in walk(v):
-            if k in ("done_when", "starts_when", "needs", "when", "not", "all", "any"):
+            if k in QUESTIONS:
                 asks = [a for a in ASKS if a in o]
                 if len(asks) != 1:
                     problem(i, f"{k} must ask exactly one thing, and asks {asks or 'nothing'}")
@@ -145,6 +146,11 @@ def check(entries, built, problem, note, only=None):
                     problem(i, f"asks for {o['has']}, which doesn't exist")
                 elif a in ("at", "used"):
                     spot(i, e, o[a])
+                elif a == "speaks_to":
+                    if e["kind"] != "dialogue" or o[a] not in v["with"]:
+                        problem(i, f"speaks_to {o[a]} belongs to starts_when of a dialogue that they are in")
+                elif a == "talked" and kind(o[a]) != "dialogue":
+                    problem(i, f"asks whether {o[a]} was held, which is no dialogue")
                 elif a == "in_room":
                     spot(i, e, {"room": o[a]})
             elif k in ("does", "on_start", "on_done", "at_end"):
@@ -184,6 +190,17 @@ def check(entries, built, problem, note, only=None):
         for p in v.get("with", []) + v.get("cast", []) + [n["who"] for n in v.get("nodes", {}).values()] + ([v["giver"]] if "giver" in v else []):
             if kind(p) != "character":
                 problem(i, f"names {p}, who is no character")
+        for p in v.get("by_voice", []):
+            if p not in v.get("with", v.get("cast", [])):
+                problem(i, f"by_voice names {p}, who doesn't speak here")
+        if e["kind"] == "thing":
+            uses = [u["id"] for u in v.get("uses", [])]
+            if len(set(uses)) < len(uses) or "when" in v["looks"][-1] or any("when" not in x for x in v["looks"][:-1]):
+                problem(i, "each use has an id of its own, and the last look, and only that, has no when")
+            if "room" not in v and not v.get("carried"):
+                problem(i, "has neither a room nor is it carried")
+            if "marker" in v:
+                spot(i, e, {"room": v["room"], "marker": v["marker"]})
         if e["kind"] == "dialogue":
             talk(i, v, problem, clip, kind)
         elif e["kind"] == "scene":
@@ -205,7 +222,55 @@ def check(entries, built, problem, note, only=None):
         if e["kind"] in ("dialogue", "scene", "quest") and i not in started and "starts_when" not in e["values"]:
             problem(i, "nothing starts it")
         if e["kind"] == "quest":
+            held(i, e, entries, mine, kind, problem)
             finish(i, e, entries, mine, problem)
+
+
+PACE = {"crossing": ["holds"], "voyage": [], "detour": [], "encounter": ["meets", "if_passed"], "bond": ["bond"], "mystery": ["noticed_when"], "echo": ["echo_of", "because"]}
+
+
+def held(i, e, entries, mine, kind, problem):
+    """What a quest owes the player because of its kind: a threshold before it holds them, a way out, and a place to rest at every step that doesn't."""
+    v = e["values"]
+    for k in PACE[v["story"]]:
+        if k not in v:
+            problem(i, f"a story of the kind {v['story']} needs {k}")
+    for k in ("holds", "meets", "if_passed", "bond", "noticed_when", "echo_of"):
+        if k in v and k not in PACE[v["story"]]:
+            problem(i, f"{k} doesn't belong to the kind {v['story']}")
+    deeds = [d for x in mine.values() for n in list(x["values"].get("nodes", {}).values()) + [{"answers": x["values"].get("uses", [])}] for a in n.get("answers", []) if "needs" not in a for d in a.get("does", [])]
+    steps = [] if "holds" not in v else [("the quest", v, v["steps"][-1]["done_when"])]
+    if v["story"] == "crossing" and "minutes" not in v.get("holds", {"minutes": 1}):
+        problem(i, "a crossing says in minutes roughly how long it holds the player")
+    for s in v["steps"]:
+        if "holds" in s:
+            steps.append((f"the step {s['id']}", s, s["done_when"]))
+        elif "holds" not in v:
+            if "away" not in s or v["story"] in ("voyage", "detour") and "back" not in s:
+                problem(i, f"the step {s['id']} holds nobody, so it needs away" + (", and back" if v["story"] in ("voyage", "detour") else ""))
+            for c in conditions(s["done_when"]):                       # what could be gone when the player returns
+                for o, x in mine.items():
+                    for k, d in walk(x["values"]):
+                        if k in ("does", "on_start", "on_done", "at_end") and o != i and ("has" in c and d.get("take") == c["has"] or "did" in c and d.get("leave") == c["to"]):
+                            problem(i, f"the step {s['id']} asks for {c.get('has', c.get('to'))}, which {o} can take away while the player is elsewhere")
+    for name, s, done in steps:
+        o, _, n = s["holds"]["threshold"].partition(".")
+        x = mine.get(o, {}).get("values", {})
+        if n not in x.get("nodes", {}) and n not in [a["id"] for a in x.get("acts", []) if "line" in a]:
+            problem(i, f"{name}: its threshold {s['holds']['threshold']} is no spoken line")
+        out = s["holds"]["way_out"]
+        if not any(c == out for c in conditions(done)):
+            problem(i, f"{name}: its way_out must be one of the things that finish it")
+        elif "fact" in out and not any(d.get("set") == out["fact"] and d.get("to") == out.get("is") for d in deeds):
+            problem(i, f"{name}: nothing that can always be done brings about its way_out")
+    if "meets" in v and kind(v["meets"]) not in ("dialogue", "scene"):
+        problem(i, f"meets the player with {v['meets']}, which is no dialogue or scene")
+    if "if_passed" in v and v["if_passed"] not in [x["id"] for x in v["endings"]]:
+        problem(i, f"if_passed names {v['if_passed']}, which is no ending of it")
+    if "bond" in v and not any(d.get("with") == v["bond"] for x in mine.values() for k, d in walk(x["values"]) if "pass_hours" in d):
+        problem(i, f"no hours are ever spent with {v['bond']}, so this bond can't move")
+    if v["story"] == "mystery" and "giver" in v:
+        problem(i, "a mystery has no giver: it exists because the player looked")
 
 
 ROOM_KIND = {"engine": "engine_room", "medical": "medical_bay"}         # the floor plan's word: the catalog's word
@@ -214,9 +279,9 @@ ROOM_KIND = {"engine": "engine_room", "medical": "medical_bay"}         # the fl
 def talk(i, v, problem, clip, kind):
     nodes, out = v["nodes"], {}
     for n, x in nodes.items():
-        out[n] = [a.get("next") for a in x["answers"]] if "answers" in x else [x.get("next")]
-        if "answers" in x and "next" in x:
-            problem(i, f"{n} has both answers and next")
+        out[n] = [a.get("next") for a in x["answers"]] if "answers" in x else [x.get("next")] + [b["next"] for b in x.get("branches", [])]
+        if "answers" in x and ("next" in x or "branches" in x) or "branches" in x and "next" not in x:
+            problem(i, f"{n} has both answers and next, or branches without a next")
         if "answers" in x and all("needs" in a for a in x["answers"]):
             problem(i, f"{n}: every answer needs something, so a player may have none")
         around = x.get("meanwhile", [])
@@ -242,7 +307,7 @@ def talk(i, v, problem, clip, kind):
     if v["first"] not in nodes:
         problem(i, f"begins with {v['first']}, which doesn't exist")
         return
-    seen, todo = set(), [v["first"]]
+    seen, todo = set(), [v["first"]] + [b["next"] for b in v.get("begins", [])]
     while todo:
         n = todo.pop()
         if n in nodes and n not in seen:
@@ -286,6 +351,15 @@ def finish(i, e, entries, mine, problem):
             if "start" in x:
                 begin(x["start"])
 
+    def handle():
+        for x in mine.values():
+            for u in x["values"].get("uses", []) if x["kind"] == "thing" and can(x["values"].get("there_when", {"all": []})) else ():
+                if can(u.get("needs", {"all": []})):
+                    do(u.get("does", []))
+
+    def size():
+        return len(open_), len(grows), len(has), sum(map(len, facts.values()))
+
     def begin(k):
         if k in open_ or k not in mine:
             return
@@ -301,13 +375,15 @@ def finish(i, e, entries, mine, problem):
 
     def settle():
         while True:
-            before = len(open_)
+            before = size()
+            handle()
             for k, x in mine.items():
                 if x["kind"] in ("dialogue", "scene") and "starts_when" in x["values"] and can(x["values"]["starts_when"]):
                     begin(k)
-            if len(open_) == before:
+            if size() == before:
                 return
-    todo, seen, reached = [e["values"]["steps"][0]["id"]], set(), set()
+    todo, seen, reached = [e["values"]["steps"][0]["id"]], set(), {e["values"].get("if_passed")} - {None}
+    settle()
     while todo:
         n = todo.pop(0)
         if n in seen:
@@ -326,12 +402,12 @@ def finish(i, e, entries, mine, problem):
             if not can(o["done_when"]):
                 problem(i, f"an optional task in the step {n} can't be finished: {o['goal']}")
         do(s.get("on_done", []))
-        on = [b["next"] for b in s.get("branches", [])] + ([s["next"]] if "next" in s else [])
-        if "ends" in s:
-            reached.add(s["ends"])
-            if s["ends"] not in ends:
-                problem(i, f"the step {n} leads to the ending {s['ends']}, which doesn't exist")
-        if bool(on) == ("ends" in s) or ("branches" in s and "next" not in s):
+        for x in ([s["ends"]] if "ends" in s else []) + [b["ends"] for b in s.get("branches", []) if "ends" in b]:
+            reached.add(x)
+            if x not in ends:
+                problem(i, f"the step {n} leads to the ending {x}, which doesn't exist")
+        on = [b["next"] for b in s.get("branches", []) if "next" in b] + ([s["next"]] if "next" in s else [])
+        if ("next" in s) == ("ends" in s) or any(("next" in b) == ("ends" in b) for b in s.get("branches", [])):
             problem(i, f"the step {n} needs either a next (also beside branches) or an ending")
         todo += on
     for n in steps.keys() - seen:
@@ -346,8 +422,8 @@ def remembered(built):
     Writes `noted` into each answer of a dialogue, and returns the deeds that count."""
     asked, deeds = {}, {}                                                              # what is asked for: by which entries
     for i, e in built.items():
-        for k, o in walk(e["values"]) if e["kind"] in ("dialogue", "scene", "quest", "character") else ():
-            if k in ("done_when", "starts_when", "needs", "when", "not", "all", "any"):
+        for k, o in walk(e["values"]) if e["kind"] in KINDS else ():
+            if k in QUESTIONS:
                 for a in ("fact", "trust", "has", "quest", "supply", "trade_with"):
                     if a in o:
                         asked.setdefault((a, o[a]), set()).add(i)
@@ -355,16 +431,20 @@ def remembered(built):
                     deeds.setdefault((o["did"], o["to"]), set()).add(i)
     same = {"set": "fact", "add": "fact", "give": "has", "take": "has", "start": "quest"}
     for i, e in built.items():
-        if e["kind"] != "dialogue":
+        if e["kind"] not in ("dialogue", "thing"):
             continue
-        nodes = e["values"]["nodes"]
-        for x in nodes.values():
+        nodes = e["values"].get("nodes", {})
+        for x in [*nodes.values(), {"answers": e["values"].get("uses", [])}]:
             for a in x.get("answers", []):
                 does, n, seen = list(a.get("does", [])), a.get("next"), set()
-                while n in nodes and n not in seen:                                    # what follows by itself, up to the next answer
-                    seen.add(n)
-                    does += nodes[n].get("does", [])
-                    n = None if "answers" in nodes[n] else nodes[n].get("next")
+                todo = [n]
+                while todo:                                                            # what follows by itself, up to the next answer
+                    n = todo.pop()
+                    if n in nodes and n not in seen:
+                        seen.add(n)
+                        does += nodes[n].get("does", [])
+                        todo += [] if "answers" in nodes[n] else [nodes[n].get("next")] + [b["next"] for b in nodes[n].get("branches", [])]
+                does = [d for d in does if not built.get(d.get("set", d.get("add")), {"values": {}})["values"].get("silent")]
                 a["noted"] = any(k in ("appear", "leave") or k == "pass_hours" and ("hours_with", d.get("with")) in deeds or asked.get((same.get(k, k), d[k]), set()) - {i}
                                  for d in does for k in d if k in CHANGES)
     return [{"did": d, "to": t} for d, t in sorted(deeds)]
@@ -391,11 +471,23 @@ def lines(built):
             for a in v["acts"]:
                 if a["do"] == "say":
                     out[f"{i}.{a['id']}"] = {"who": a["who"], "text": a["line"], "spoken": True, **({"marked": a["marked"]} if "marked" in a else {})}
+        elif k == "thing":
+            for m, x in enumerate(v["looks"], 1):
+                for key in ("shows", "reads"):
+                    if key in x:
+                        out[f"{i}.look_{m}.{key}"] = {"who": None, "text": x[key], "spoken": False}
+            for u in v.get("uses", []):
+                for key in ("text", "means", "shows", "note"):
+                    if key in u:
+                        out[f"{i}.{u['id']}.{key}"] = {"who": "player" if key in ("text", "note") else None, "text": u[key], "spoken": False}
         elif k == "quest":
             for s in v["steps"]:
                 for key in ("goal", "hint"):
                     if key in s:
                         out[f"{i}.{s['id']}.{key}"] = {"who": None, "text": s[key], "spoken": False}
+                if "back" in s:
+                    b = s["back"]
+                    out[f"{i}.{s['id']}.back"] = {"who": b["who"], "text": b["line"], "spoken": True, **({"marked": b["marked"]} if "marked" in b else {})}
                 for m, o in enumerate(s.get("optional", []), 1):
                     out[f"{i}.{s['id']}.optional_{m}"] = {"who": None, "text": o["goal"], "spoken": False}
             for x in v["endings"]:

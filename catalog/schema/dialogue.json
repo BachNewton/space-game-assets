@@ -86,6 +86,31 @@
      "type": "string",
      "pattern": "^[a-z][a-z0-9_]{0,39}$"
     },
+    "by_voice": {
+     "$ref": "story.json#/$defs/by_voice"
+    },
+    "begins": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "properties": {
+       "when": {
+        "$ref": "story.json#/$defs/condition"
+       },
+       "next": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+       }
+      },
+      "required": [
+       "when",
+       "next"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Where it begins instead of first. The first that is true decides"
+    },
     "nodes": {
      "type": "object",
      "properties": {},
@@ -225,6 +250,28 @@
          ],
          "additionalProperties": false
         }
+       },
+       "branches": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "properties": {
+          "when": {
+           "$ref": "story.json#/$defs/condition"
+          },
+          "next": {
+           "type": "string",
+           "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          }
+         },
+         "required": [
+          "when",
+          "next"
+         ],
+         "additionalProperties": false
+        },
+        "description": "Where it goes on instead of next. The first that is true decides, and next is for when none is"
        }
       },
       "required": [

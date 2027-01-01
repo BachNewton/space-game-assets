@@ -1,0 +1,76 @@
+{
+ "id": "crew_technician_daughter",
+ "kind": "character",
+ "culture": "human",
+ "name": "Nare Sarkis",
+ "short": "Davit's daughter, eight years old.",
+ "long": "She isn't afraid. There is a sound at night, and grown people say that there is none.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "No child's model yet: the stand-in is a grown woman, and can only be used for hearing the lines."
+ ],
+ "values": {
+  "species": "human",
+  "role": "Goes to school",
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "person": "human_resident",
+  "stand_in": true,
+  "trust": 40,
+  "speaks": "Exact, and a little offended, like somebody who has explained it before. Short sentences. Says what is, and not what she feels about it.",
+  "habit": "Puts her ear to whatever she stands beside: a wall, a door, a table. She keeps still when something matters, and talks faster when it doesn't.",
+  "day": [
+   {
+    "watch": [
+     "day"
+    ],
+    "room": "Hallway_01",
+    "about": "She comes from school alone, one hand along the wall the whole way."
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "when": {
+     "fact": "nare_sent_away_at_night",
+     "is": true
+    },
+    "room": "Hallway_01",
+    "about": "She sits with her back to the wall, and doesn't look up when the player comes by. She has stopped drawing.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "room": "Hallway_01",
+    "about": "She sits on the floor of the hallway in pajamas and socks, with her ear to the wall and a drawing on her knees.",
+    "cues": [
+     {
+      "look": "away"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "when": {
+     "fact": "kettle_arrangement",
+     "is": "let_sleep"
+    },
+    "room": "Hallway_01",
+    "about": "The door of the cabin is shut. No light."
+   },
+   {
+    "room": "Hallway_01",
+    "about": "She sits behind the open cabin door, awake."
+   }
+  ]
+ }
+}

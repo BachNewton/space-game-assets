@@ -1,0 +1,149 @@
+{
+ "id": "first_day_chief",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The chief engineer",
+ "short": "Halla Brandt has her hands full, and fills the player's.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The tool that she hands over is the handheld scanner, because the catalog has no engineer's tool yet."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_chief_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_chief_engineer",
+    "use": "Interact_01"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "in_room": "Room_Engine"
+    },
+    {
+     "not": {
+      "fact": "first_day_departed",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": false,
+  "first": "hold",
+  "nodes": {
+   "hold": {
+    "who": "crew_chief_engineer",
+    "line": "Hold this. No, the other way up. Thank you. You're the new one. Halla Brandt.",
+    "intent": "She needs a hand more than an introduction, and likes people who lend one.",
+    "performance": [
+     {
+      "when": "before",
+      "hand_over": "human_scanner",
+      "to": "player"
+     },
+     {
+      "on": "You're",
+      "mark": "you_re",
+      "look": "player"
+     }
+    ],
+    "next": "coil"
+   },
+   "coil": {
+    "who": "crew_chief_engineer",
+    "line": "That's the new coil. Every night we give her a little more, and every night she sulks. The lights dip, the hum stops, and everybody looks at me. Nobody gets hurt.",
+    "intent": "She is proud of the thing, and worn down by it.",
+    "performance": [
+     {
+      "look": "Interact_04"
+     },
+     {
+      "on": "everybody",
+      "mark": "everybody",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Why at night?”",
+      "next": "night"
+     },
+     {
+      "text": "“What's the worst she can do?”",
+      "next": "worst"
+     }
+    ]
+   },
+   "night": {
+    "who": "crew_chief_engineer",
+    "line": "Because you like warm water. She needs the power, and by day the ship wants it.",
+    "intent": "A plain answer to a fair question.",
+    "next": "who"
+   },
+   "worst": {
+    "who": "crew_chief_engineer",
+    "line": "An hour without the drive. Or a day, if somebody's slow.",
+    "intent": "She has thought about that day more often than she says.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "on": "Or a day",
+      "mark": "or_a_day",
+      "gesture": "Idle"
+     }
+    ],
+    "next": "who"
+   },
+   "who": {
+    "who": "crew_chief_engineer",
+    "line": "So I need somebody up there at night who knows her. Davit Sarkis. He hears an engine before the instruments do. Ilse can, too. So can I. That's all there is.",
+    "intent": "She wants Sarkis, and counts herself in without noticing what she offers.",
+    "performance": [
+     {
+      "on": "Davit Sarkis",
+      "mark": "davit_sarkis",
+      "look": "up"
+     }
+    ],
+    "next": "name"
+   },
+   "name": {
+    "who": "crew_chief_engineer",
+    "line": "And what was your name? No. You told me. Sorry. You told me.",
+    "intent": "She catches herself at it, and is more frightened than the slip is worth.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "Sorry",
+      "mark": "sorry",
+      "face": "tired",
+      "strength": "clear"
+     },
+     {
+      "on": "You told me. Sorry",
+      "mark": "you_told_me_sorr",
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_day_met_chief",
+      "to": true
+     }
+    ]
+   }
+  }
+ }
+}

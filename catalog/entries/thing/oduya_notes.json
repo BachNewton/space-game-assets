@@ -1,0 +1,57 @@
+{
+ "id": "oduya_notes",
+ "kind": "thing",
+ "culture": "human",
+ "name": "Oduya's notes",
+ "short": "Crossed out, most of it.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "there_when": {
+   "not": {
+    "fact": "first_day_departed",
+    "is": true
+   }
+  },
+  "looks": [
+   {
+    "shows": "Three names, each crossed out and written again. Beside each of them the same word.",
+    "reads": "promised"
+   }
+  ],
+  "uses": [
+   {
+    "id": "turn_over",
+    "text": "Turn the last one over.",
+    "once": true,
+    "shows": "Another hand, all in capitals, pressed hard: KEEP ME OFF THE NIGHTS. I'LL SAY YES. DON'T LET ME. H. BRANDT.",
+    "does": [
+     {
+      "set": "brandt_note_read",
+      "to": true
+     }
+    ]
+   },
+   {
+    "id": "call_oduya",
+    "text": "Call Oduya.",
+    "means": "The answer may take until morning",
+    "needs": {
+     "not": {
+      "fact": "oduya_called",
+      "is": true
+     }
+    },
+    "shows": "She is between two stars. A light blinks: the message will reach her tonight.",
+    "does": [
+     {
+      "set": "oduya_called",
+      "to": true
+     }
+    ]
+   }
+  ]
+ }
+}

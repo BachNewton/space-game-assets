@@ -1,0 +1,122 @@
+{
+ "id": "first_day_two_at_night",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Two in the morning",
+ "short": "The engine room at night.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "The lamps go to power_loss for a moment at now, and back at sat. Shows without a word about it how Brandt takes things out of people's hands."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_chief_engineer",
+   "crew_night_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_night_engineer",
+    "walk_to": "Stand_02"
+   },
+   {
+    "who": "crew_chief_engineer",
+    "walk_to": "Interact_02"
+   }
+  ],
+  "again": false,
+  "first": "only",
+  "nodes": {
+   "only": {
+    "who": "crew_chief_engineer",
+    "line": "I only wanted to look at something.",
+    "intent": "She has come down in her socks, and it isn't the first time.",
+    "performance": [
+     {
+      "when": "before",
+      "turn_to": "player"
+     },
+     {
+      "on": "look at",
+      "mark": "look_at",
+      "look": "Interact_04"
+     }
+    ],
+    "next": "since"
+   },
+   "since": {
+    "who": "crew_night_engineer",
+    "line": "She's been looking at it since midnight.",
+    "intent": "She says it for the player, and for Brandt.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ],
+    "next": "has_it"
+   },
+   "has_it": {
+    "who": "crew_chief_engineer",
+    "line": "Has it been",
+    "intent": "She looks for a clock.",
+    "performance": [
+     {
+      "look": "up"
+     }
+    ],
+    "next": "now"
+   },
+   "now": {
+    "who": "crew_night_engineer",
+    "line": "Now.",
+    "intent": "She has heard it before the lights know.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "stand": true
+     },
+     {
+      "when": "after",
+      "walk_to": "Stand_01"
+     }
+    ],
+    "next": "got_it"
+   },
+   "got_it": {
+    "who": "crew_chief_engineer",
+    "line": "I've got it. Sit down, Ilse, I've got it.",
+    "intent": "Her hands are there before she has decided anything.",
+    "performance": [
+     {
+      "when": "before",
+      "use": "Interact_02"
+     },
+     {
+      "voice": "hurried"
+     }
+    ],
+    "next": "sat"
+   },
+   "sat": {
+    "who": "crew_night_engineer",
+    "line": "I was up.",
+    "intent": "She sits down again. It was her watch.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "when": "after",
+      "walk_to": "Stand_02"
+     }
+    ]
+   }
+  }
+ }
+}

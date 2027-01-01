@@ -1,0 +1,90 @@
+{
+ "id": "crew_night_engineer_husband",
+ "kind": "character",
+ "culture": "human",
+ "name": "Anton Koskinen",
+ "short": "Ilse's husband. He taught small children for thirty years.",
+ "long": "He lays the table for two every evening, and eats alone on six of seven.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "species": "human",
+  "role": "Retired teacher",
+  "place": "human_ship",
+  "room": "Room_Crew_Quarters",
+  "person": "human_townsperson",
+  "stand_in": true,
+  "trust": 55,
+  "speaks": "Talks gladly and long for this ship, which is three sentences. Food comes into everything. Teases people he likes, and asks real questions by accident.",
+  "habit": "Straightens the knife and fork at the empty place while he talks. He doesn't notice, and stops if somebody sits there.",
+  "day": [
+   {
+    "watch": [
+     "evening",
+     "night"
+    ],
+    "when": {
+     "fact": "anton_sits_with_nare",
+     "is": true
+    },
+    "room": "Hallway_01",
+    "about": "He sits on a small chair beside an open cabin door and reads aloud, doing all the voices.",
+    "with": [
+     "crew_technician_daughter"
+    ],
+    "cues": [
+     {
+      "look": "crew_technician_daughter"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "when": {
+     "any": [
+      {
+       "not": {
+        "fact": "first_day_departed",
+        "is": true
+       }
+      },
+      {
+       "not": {
+        "fact": "night_watch_leader",
+        "is": "koskinen"
+       }
+      }
+     ]
+    },
+    "room": "Room_Crew_Quarters",
+    "about": "He sits at a table for two, behind the lockers.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "room": "Room_Crew_Quarters",
+    "about": "He sits at a table behind the lockers. It is laid for one now.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "room": "Room_Crew_Quarters",
+    "about": "He waters a tomato plant that isn't his, and tells it so."
+   }
+  ]
+ }
+}

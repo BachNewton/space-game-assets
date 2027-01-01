@@ -1,0 +1,20 @@
+{
+ "id": "first_night_stage",
+ "kind": "fact",
+ "culture": "human",
+ "name": "How far the night has come",
+ "short": "Who has reached the player so far.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "asleep",
+  "choices": [
+   "asleep",
+   "at_the_door",
+   "called",
+   "there"
+  ],
+  "silent": true
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "id": "first_night_by_day",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Noon",
+ "short": "The coil trips while everybody is awake.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "By day nobody has to be woken. Everybody notices, and everybody pays a little: dim hallways, cold water, and one man a great deal."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "with": [
+   "crew_scientist",
+   "crew_chief_engineer"
+  ],
+  "by_voice": [
+   "crew_chief_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "fact": "night_watch_leader",
+     "is": "by_day"
+    },
+    {
+     "fact": "first_night_stage",
+     "is": "asleep"
+    }
+   ]
+  },
+  "again": false,
+  "first": "noon",
+  "nodes": {
+   "noon": {
+    "who": "crew_chief_engineer",
+    "line": "That was us! Nobody's hurt. Has anybody got a lamp?",
+    "intent": "She has to shout for the first time in weeks, and rather likes it.",
+    "performance": [
+     {
+      "voice": "firm"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "there"
+     },
+     {
+      "set": "first_night_drive",
+      "to": "hours"
+     }
+    ],
+    "next": "two_years"
+   },
+   "two_years": {
+    "who": "crew_scientist",
+    "line": "Two years. One number, every second. It has never changed. And now it has a hole in it as big as this morning.",
+    "intent": "He has come to look at whoever did it, and doesn't know how one does that.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "And now",
+      "mark": "and_now",
+      "gesture": "Idle"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I decided that. I'm sorry.”",
+      "means": "Tell him that it was you",
+      "does": [
+       {
+        "trust": "crew_scientist",
+        "by": 5
+       }
+      ],
+      "next": "say_it"
+     },
+     {
+      "text": "“Can you begin again?”",
+      "next": "yes_again"
+     },
+     {
+      "text": "“What was the number?”",
+      "does": [
+       {
+        "trust": "crew_scientist",
+        "by": 10
+       }
+      ],
+      "next": "number"
+     }
+    ]
+   },
+   "say_it": {
+    "who": "crew_scientist",
+    "line": "Yes. It says so on the list. I wanted to see what you look like.",
+    "intent": "It isn't meant unkindly.",
+    "performance": [
+     {
+      "look": "player"
+     },
+     {
+      "when": "after",
+      "look": "away"
+     }
+    ],
+    "next": "again"
+   },
+   "yes_again": {
+    "who": "crew_scientist",
+    "line": "Yes. Then I'll have two years in two years.",
+    "intent": "He has worked it out already.",
+    "next": "again"
+   },
+   "number": {
+    "who": "crew_scientist",
+    "line": "Nobody's ever asked me that.",
+    "intent": "He would tell them, if he could trust his voice.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "next": "again"
+   },
+   "again": {
+    "who": "crew_scientist",
+    "line": "The children cheered when the lights went out. Did you hear? I've never had that in the lab.",
+    "intent": "It pleases him, against his will.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "face": "amused"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Get a lamp. Let's see what they're doing.”",
+      "means": "Spend the dark hour with everybody else",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "come"
+     },
+     {
+      "text": "“I have to go to the engine room.”",
+      "means": "See to the coil",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "go"
+     }
+    ]
+   },
+   "come": {
+    "who": "crew_scientist",
+    "line": "I have eleven lamps. They're for the experiment. They were.",
+    "intent": "He has found something that he can do about it.",
+    "performance": [
+     {
+      "face": "glad"
+     }
+    ]
+   },
+   "go": {
+    "who": "crew_scientist",
+    "line": "Of course. Would you tell them one second later next time? No. That makes no sense.",
+    "intent": "He tries to be helpful.",
+    "performance": [
+     {
+      "on": "No. That",
+      "mark": "no_that",
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

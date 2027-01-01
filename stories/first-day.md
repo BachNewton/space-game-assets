@@ -9,19 +9,22 @@ The plan of the game's opening. It gives the whole story away. Rules: `story-gui
 The ship leaves at 08:00. The first officer before the player left on two days' notice for a ship of her own. One line of the watch list is empty: who **leads the night watch in the engine room** for the first three weeks. It needs the first officer's signature.
 
 - Two engineers are on every watch, one at the upper station, one on the floor. The one above leads. So a second person beside somebody is normal, and solves nothing.
-- A **new field coil** is being run in. That takes three weeks, and happens at night, because it needs the power that the ship uses by day. It will trip now and then. Nobody gets hurt; the ship loses drive for an hour, or for a day if it is handled badly.
+- A **new field coil** came aboard sixteen days ago and has been warmed up in dock, at night. Under way it is run in at full power. That takes three weeks, also at night, because it needs the power that the ship uses by day. It will trip now and then.
+  Nobody gets hurt; the ship loses drive for an hour, or for a day if it is handled badly.
+- **Its tone wanders from night to night,** and only somebody who heard it yesterday notices. Brandt says so to anybody who wants to share the nights out: "Two people means that nobody knows it."
 - **Three people can lead:** the chief, Sarkis and Koskinen. There are three watches. A fourth person wants to.
+- **Ninety family members live aboard, and there is a night room** beside the school for the children of those on watch. Nare was there once. At three in the morning she stood in front of the engine room, alone, at the end of the long walk.
 
 ## The people
 
 | Who | Wants | Doesn't say |
 |---|---|---|
-| **Halla Brandt**, chief engineer | Sarkis on nights. He hears an engine before the instruments do | That she hasn't slept a whole night since the coil came aboard. When somebody brings her a problem, she takes it out of their hands and solves it. She believes that this is help |
-| **Davit Sarkis**, technician | The day watch, and that Brandt isn't told why | Brandt once chose him for this post because "nothing calls you away". Nine days ago his daughter came aboard: her mother took a year's post at a station where no child can live. He said yes before he knew how. By day there is school. At night there is only him |
+| **Halla Brandt**, chief engineer | Sarkis on nights. He hears an engine before the instruments do | That she hasn't slept a whole night since the coil came aboard. And that she asked Oduya in writing to keep her off the nights: "I'll say yes. Don't let me." If she takes the nights herself, the day belongs to somebody who has never said no to the harbor. When somebody brings her a problem, she takes it out of their hands and solves it. She believes that this is help |
+| **Davit Sarkis**, technician | The day watch, and that Brandt isn't told why | Brandt once chose him for this post because "nothing calls you away". Nine days ago his daughter came aboard: her mother took a year's post at a station where no child can live. He said yes before he knew how. He asks for the day because he thinks that a father must. He sleeps as badly as she does, and the engine room is the only place where he is calm |
 | **Nare**, his daughter, 8 | To go back to sleep, and to be asked | She isn't afraid. There is a sound. She calls it the kettle. Grown people say that there is none |
-| **Ilse Koskinen**, engineer, 58 | Says: "Put me down. I'm used to it." | She has led the night watch for fourteen weeks and was promised the mornings, in writing. She and her husband eat together once a week |
-| **Wen Ruiz**, engineer, 23 | The night watch | In the simulator they solve the fault, and call for help only afterward. "I wanted to have it fixed when I called" |
-| **Teo Lindqvist**, counselor | Nothing that they may say. "Ask him what he does when she wakes," on seeing Sarkis's name | Why. The player never finds out from them. They can write a formal note; by rule it goes to the head of the department |
+| **Ilse Koskinen**, engineer, 58 | Says: "Put me down. I'm used to it." | She has led the night watch for fourteen weeks and was promised the mornings, in writing. She and her husband eat together once a week. Twelve days ago she didn't notice a trip, and neither did Brandt, who was asleep behind the station. Since then she gets up every quarter of an hour. If somebody asks her, and doesn't just put her down: "Three weeks. Then never again." |
+| **Wen Ruiz**, engineer, 23 | The night watch | Twelve days ago they heard the trip that two older people slept through, put it right, and wrote nothing down, out of kindness. In the simulator too they call for help only afterward. "I wanted to have it fixed when I called" |
+| **Teo Lindqvist**, counselor | Nothing that they may say. On seeing Sarkis's name: "Ask him what he does when she wakes." | Whether that speaks for the nights or against them. The player never finds out from them. They can write a formal note; by rule it goes to the head of the department |
 | **Captain Adeyemi** | To see how the new first officer works | That they know about the promise to Koskinen, and will say so only if asked |
 | **Commander Oduya**, the one before | Gone | She said yes to everybody. The crossed-out notes hold three names, and beside each of them "promised" |
 
@@ -31,10 +34,11 @@ Nobody here is careless or unkind. Brandt isn't a tyrant: people like her, and t
 
 Nothing of this is announced. Each has a trace that anybody can notice.
 
-- **The promise to Koskinen:** the old lists (fourteen weeks, always the same name at night), Oduya's notes, the captain if asked, Koskinen's husband in the commons, eating alone at a table laid for two.
+- **The promise to Koskinen:** the old lists (fourteen weeks, always the same name at night), Oduya's notes, the captain if asked, her husband Anton in the commons, eating alone at a table laid for two.
 - **The kettle:** the player can't hear it. The coil gives off a tone so high that only children hear it. Nare can draw when it came. The engine log shows small trips, mostly within an hour after. It fits on four nights of six: enough to wonder, not enough to know.
 - **The simulator:** run any fault with Ruiz, with Koskinen, or alone.
-- **The habit in the engine room:** the same sentence, said by three people at different moments: "No need to tell the chief." A repair that isn't in the log, with Ruiz's handwriting on the tape. Brandt's cup, blanket and boots behind the upper station.
+- **The habit in the engine room:** the same sentence, said by three people at different moments: "No need to tell the chief." A repair that isn't in the log, with Ruiz's handwriting on the tape and the date of Koskinen's watch. Brandt's cup, blanket and boots behind the
+  upper station.
 - **The engine room at two in the morning:** quiet, Koskinen above with her knitting, and Brandt, who "only wanted to look at something".
 - **Nare in the hallway at night,** her ear to the wall, if the player is there to see it.
 
@@ -50,7 +54,7 @@ Everything below can be done, and most of it without opening a conversation. Non
 | Run the simulator, and let it go wrong | Tell Brandt everything, a part, or that there is a reason she won't hear |
 | Listen at the cabin with Nare. Lay her drawing beside the log | Go with Sarkis when he tells her |
 | Carry Koskinen's husband's tray over, and sit down | Call Oduya. The answer comes in the morning, after the ship has left |
-| Give Sarkis another cabin, or their own | Ask the science lab to look for the tone |
+| Give Sarkis another cabin. Ask Koskinen's husband to sit with Nare: he would, and then he isn't home at night either, just when his wife is | Ask the science lab to look for the tone |
 | Leave the list unsigned. Sleep | Ask the captain for a day's delay |
 
 **Time:** the ship is in the middle of its afternoon watch, and lives on around the player: people load, eat, argue, go off duty. The story goes on when the player decides something. A test takes an hour, an evening with somebody takes the evening, and there
@@ -62,11 +66,11 @@ No road is the right one. Each is what a decent person could do, and none is fre
 
 | The player | It gives | It costs | Who would do the same | Who finds it hard to forgive |
 |---|---|---|---|---|
-| Puts **Sarkis** on nights | The best ear at the coil. Brandt sleeps | Nare alone at night. Nobody in the engine room asks for anything for a while | Duty; those who count what it does for 310 people | Care; a Hallin |
-| Puts **Koskinen** on nights again | A calm engine room, and no quarrel at all | A promise that the office of first officer gave. She says nothing, and it is the kind thing that looks free | Consequences | A Brannoc: what was sworn? |
-| Puts **Ruiz** on nights | Somebody grows. Brandt learns that she was wrong, or that she was right | The first real fault comes, and what Ruiz does depends on what the player told them about calling for help | Freedom; those who believe that trust makes people | An Oshene: how do you know? |
-| Lets **Brandt** do it herself | She agrees at once, and is good at it | By day she isn't there. Her people learn once more that she takes over | Character: who leads, goes first | Whoever sees how tired she is |
-| **Shares it out** among all of them | It is fair | Nobody gets to know the coil. The run-in takes five weeks and not three, and everybody is tired | Agreement; a Stelk | Brandt, and the harbor that is waiting for the ship |
+| Puts **Sarkis** on nights | The best ear at the coil, and a man who is calm again. Brandt sleeps | Nare is in the night room, or alone. Nobody in the engine room asks for anything for a while | Duty; those who count what it does for 310 people; whoever saw him at work | Care; a Hallin |
+| Puts **Koskinen** on nights again | A calm engine room, and no quarrel at all. If she was asked, it is hers and not done to her | A promise that the office of first officer gave. Somebody who is more tired than she says, which two people know and neither reports | Consequences | A Brannoc: what was sworn? |
+| Puts **Ruiz** on nights | The one who did hear the trip. Brandt learns that she was wrong, or that she was right | The first real fault comes, and what Ruiz does depends on what the player told them about calling for help | Freedom; those who believe that trust makes people | An Oshene: how do you know? |
+| Lets **Brandt** do it herself | She agrees at once, and is good at it. Everybody else sleeps | She is the most tired of them all, and had asked not to be allowed. By day somebody leads who says yes to everybody, and the work piles up behind him. Her people learn once more that she takes over | Character: who leads, goes first | Whoever sees how tired she is |
+| **Shares it out** among two or more | It is fair, and it looks careful | Nobody gets to know the coil. What one of them heard doesn't reach the next. The run-in takes five weeks and not three | Agreement; a Stelk | Brandt, and the harbor that is waiting for the ship |
 | Runs the coil **by day** | Everybody sleeps | Cold water and dim hallways for 310 people, and the science lab loses a measurement that has been running for two years | Care | Joon, in the lab. An Oshene |
 | Asks for a **delay** | A specialist from the dock | Six people at a far station wait another day to be relieved, after four months | Those who count risk | A Hallin: who called? |
 | **Breaks the confidence** | Brandt solves it in two minutes: another cabin, other hours, all of it arranged. Sarkis is relieved, and ashamed | He learned of it from her. For weeks people stop talking when the player comes in | Marowen: who needs to know this? | Selvane; anyone who ever told a secret |
@@ -113,11 +117,20 @@ Four readers played four kinds of people in the first version (1 January 2027). 
 
 ## The second round
 
-Four new readers played this version up to the unsigned list (1 January 2027). **It still has a favorite.** All four kept Sarkis off the nights, and all four put Ruiz beside somebody else as the second person. Two of them split the nights between Koskinen and Brandt, one wanted the same with Brandt first, and one had Koskinen lead with Brandt taking a night or two a week. Two said that the split is too cheap. The search itself worked: all four wanted the old lists, the notes, a night in the engine room, and a word with Oduya.
+Four new readers played it up to the unsigned list (1 January 2027). All four kept Sarkis off the nights and put Ruiz beside somebody as the second person. Two split the nights between Koskinen and Brandt, one wanted the same with Brandt first, and one let Koskinen
+lead and Brandt take a night or two a week. Two said that the split is too cheap. The search itself worked: all four wanted the old lists, the notes, a night in the engine room, and a word with Oduya.
 
-What changes before the third round:
+## The third round
 
-- **The split costs something that can be seen beforehand.** The coil's tone wanders from night to night, and only somebody who heard it yesterday notices. Brandt says so: "Two people means that nobody knows it."
-- **Sarkis on nights isn't simply wrong.** He sleeps badly too, and in the engine room he is calm for the first time. He asks for the day because he thinks that a father must. The counselor no longer says "not nights", but: "Ask him what he does when she wakes."
-- **Koskinen isn't simply convenient.** Two weeks ago she missed a trip. Ruiz put it right and wrote nothing down, out of kindness.
-- **Brandt at night** leaves the day to somebody who has never said no to the harbor.
+Eight readers in two groups (1 January 2027), each of whom was told everything that can be found in one afternoon. The first four all put Brandt on nights, with Ruiz beside her and themselves between the engineers and everybody who wants something by day: "Her cost is only described, while
+the others' prices have faces." So Brandt slept through the same trip as Koskinen, and has asked in writing to be kept away from the nights; Ruiz is the one who heard it; and Koskinen, if she is asked, says yes in her own words.
+
+The second four chose four different people: Koskinen, Brandt, Sarkis with Anton beside Nare, and Ruiz. Their second choices lay between 40 and 45 percent. None of them saw an answer that is plainly good, and each called a different one wrong. What they wanted to do and couldn't:
+
+| They wanted | Now |
+|---|---|
+| Nare to hear the coil beside her father, before the drive runs | Possible on the first day. In dock children may go aft |
+| To ask Nare what she wants | Yes, and she has an answer |
+| To see whether she settles with Anton | One evening. It goes well, and that is no proof |
+| Brandt to hear of the missed trip from Ruiz and not from them | Yes, with the player beside them |
+| To share the nights out with a proper handover | Possible. Brandt says what is lost |

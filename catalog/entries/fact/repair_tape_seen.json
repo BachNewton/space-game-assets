@@ -1,0 +1,14 @@
+{
+ "id": "repair_tape_seen",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The tape",
+ "short": "The player has seen the date on the repair.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

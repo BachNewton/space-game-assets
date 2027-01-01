@@ -1,0 +1,139 @@
+{
+ "id": "first_day_technician_tells",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "He tells her himself",
+ "short": "Davit Sarkis tells Brandt about his daughter.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Done when the player went with him. It is the same news as in the other version, and not the same evening."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_coil_technician",
+   "crew_chief_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_chief_engineer",
+    "use": "Interact_02"
+   }
+  ],
+  "again": false,
+  "first": "nights",
+  "nodes": {
+   "nights": {
+    "who": "crew_coil_technician",
+    "line": "Halla. It's about the nights. It isn't about the nights.",
+    "intent": "He would still turn around, if the player weren't standing there.",
+    "performance": [
+     {
+      "on": "It isn't",
+      "mark": "it_isn_t",
+      "look": "down"
+     }
+    ],
+    "next": "sit"
+   },
+   "sit": {
+    "who": "crew_chief_engineer",
+    "line": "Sit down. No, stand, you're making me nervous. What is it?",
+    "intent": "She has never seen him like this, and expects a broken pump or a death.",
+    "performance": [
+     {
+      "when": "before",
+      "turn_to": "crew_coil_technician"
+     },
+     {
+      "on": "What is it",
+      "mark": "what_is_it",
+      "face": "worried"
+     }
+    ],
+    "next": "here"
+   },
+   "here": {
+    "who": "crew_coil_technician",
+    "line": "Nare's here. Since nine days ago.",
+    "intent": "Out. It took five words.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "crew_chief_engineer"
+     }
+    ],
+    "next": "nine"
+   },
+   "nine": {
+    "who": "crew_chief_engineer",
+    "line": "Nine days. I picked you for this because nothing called you away. I said that to your face.",
+    "intent": "She understands why he lied, and that she built the reason.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "I said",
+      "mark": "i_said",
+      "look": "away"
+     },
+     {
+      "on": "I said",
+      "mark": "i_said",
+      "face": "sad"
+     }
+    ],
+    "next": "eat"
+   },
+   "eat": {
+    "who": "crew_chief_engineer",
+    "line": "What does she eat?",
+    "intent": "It is an apology.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     },
+     {
+      "look": "crew_coil_technician"
+     },
+     {
+      "voice": "warm"
+     }
+    ],
+    "next": "everything"
+   },
+   "everything": {
+    "who": "crew_coil_technician",
+    "line": "Everything. Except what I cook.",
+    "intent": "He breathes out.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ],
+    "does": [
+     {
+      "set": "sarkis_secret",
+      "to": "told_by_himself"
+     },
+     {
+      "trust": "crew_coil_technician",
+      "by": 10
+     },
+     {
+      "trust": "crew_chief_engineer",
+      "by": 5
+     }
+    ]
+   }
+  }
+ }
+}

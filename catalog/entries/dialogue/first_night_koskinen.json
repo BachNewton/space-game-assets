@@ -1,0 +1,352 @@
+{
+ "id": "first_night_koskinen",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Forty minutes",
+ "short": "Ilse Koskinen waits for the coil.",
+ "state": "ready",
+ "draft": true,
+ "tells": [
+  {
+   "lore": "human:word.sisu",
+   "at": "sisu",
+   "how": "She tells of her grandmother's pump and says the word about that, at the end of a night in which she herself has nothing left. The player sees of whom it is true."
+  }
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_night_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_night_engineer",
+    "walk_to": "Stand_02"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "fact": "first_night_stage",
+     "is": "there"
+    },
+    {
+     "in_room": "Room_Engine"
+    },
+    {
+     "any": [
+      {
+       "fact": "night_watch_leader",
+       "is": "koskinen"
+      },
+      {
+       "fact": "night_watch_leader",
+       "is": "none"
+      }
+     ]
+    }
+   ]
+  },
+  "again": false,
+  "first": "sit",
+  "begins": [
+   {
+    "when": {
+     "fact": "night_watch_call_rule",
+     "is": true
+    },
+    "next": "halla_was"
+   },
+   {
+    "when": {
+     "not": {
+      "fact": "koskinen_was_asked",
+      "is": true
+     }
+    },
+    "next": "sit_unasked"
+   }
+  ],
+  "nodes": {
+   "sit": {
+    "who": "crew_night_engineer",
+    "line": "Sit. It takes forty minutes. It doesn't take less if we stand.",
+    "intent": "She has done what can be done, and is tired to the bone.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "next": "sisu"
+   },
+   "sit_unasked": {
+    "who": "crew_night_engineer",
+    "line": "Forty minutes more. I didn't call anybody. There was nothing to call about.",
+    "intent": "She was put there, and did it. She doesn't add anything.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "I didn't",
+      "mark": "i_didn_t",
+      "look": "away"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_drive",
+      "to": "hours"
+     }
+    ],
+    "next": "sisu"
+   },
+   "halla_was": {
+    "who": "crew_night_engineer",
+    "line": "Halla's been. She had it in two minutes, and I held the lamp. Then she said sit, so I'm sitting.",
+    "intent": "It was her watch until somebody came who was quicker.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "Then she",
+      "mark": "then_she",
+      "look": "away"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_drive",
+      "to": "hours"
+     }
+    ],
+    "next": "sisu"
+   },
+   "sisu": {
+    "who": "crew_night_engineer",
+    "line": "My grandmother had a pump that she called names. And when it ran all the same, she said sisu, and patted it. I've never patted this one.",
+    "intent": "She says it about the coil, and it isn't about the coil.",
+    "performance": [
+     {
+      "on": "I've never",
+      "mark": "i_ve_never",
+      "look": "Interact_04"
+     },
+     {
+      "on": "sisu",
+      "mark": "sisu",
+      "gesture": "Idle"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Go to bed, Ilse. Wen and I will sit here.”",
+      "means": "Stay until morning",
+      "does": [
+       {
+        "trust": "crew_night_engineer",
+        "by": 10
+       }
+      ],
+      "next": "green"
+     },
+     {
+      "text": "“Is it still three weeks?”",
+      "needs": {
+       "fact": "koskinen_was_asked",
+       "is": true
+      },
+      "next": "birds"
+     },
+     {
+      "text": "“You could have called me.”",
+      "needs": {
+       "not": {
+        "fact": "koskinen_was_asked",
+        "is": true
+       }
+      },
+      "next": "asked_me"
+     },
+     {
+      "text": "(Sit down on the floor beside her.)",
+      "next": "floor"
+     }
+    ]
+   },
+   "green": {
+    "who": "crew_night_engineer",
+    "line": "Do you know which light?",
+    "intent": "She wants to go, and can't leave it to just anybody.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“That one.”",
+      "next": "liar"
+     },
+     {
+      "text": "“No.”",
+      "next": "that_one"
+     }
+    ]
+   },
+   "liar": {
+    "who": "crew_night_engineer",
+    "line": "No. But you looked as if you knew. Wen! Show the First Officer which light.",
+    "intent": "She laughs for the first time since anybody has known her.",
+    "performance": [
+     {
+      "face": "amused",
+      "strength": "clear"
+     },
+     {
+      "on": "Wen",
+      "mark": "wen",
+      "stand": true
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "night_watch_call_rule",
+       "is": true
+      },
+      "next": "page"
+     }
+    ],
+    "next": "no_need"
+   },
+   "that_one": {
+    "who": "crew_night_engineer",
+    "line": "The one that's green. If it isn't, wake me.",
+    "intent": "It is an honor, and she makes it a technical matter.",
+    "performance": [
+     {
+      "stand": true
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "night_watch_call_rule",
+       "is": true
+      },
+      "next": "page"
+     }
+    ],
+    "next": "no_need"
+   },
+   "birds": {
+    "who": "crew_night_engineer",
+    "line": "Two weeks and six days. I heard a bird this morning. It was the pump.",
+    "intent": "She counts after all.",
+    "performance": [
+     {
+      "face": "amused"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "night_watch_call_rule",
+       "is": true
+      },
+      "next": "page"
+     }
+    ],
+    "next": "no_need"
+   },
+   "asked_me": {
+    "who": "crew_night_engineer",
+    "line": "You could have asked me.",
+    "intent": "No louder than the rest.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "night_watch_call_rule",
+       "is": true
+      },
+      "next": "page"
+     }
+    ],
+    "next": "no_need"
+   },
+   "floor": {
+    "who": "crew_night_engineer",
+    "line": "Mm.",
+    "intent": "It is good not to be alone with it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "night_watch_call_rule",
+       "is": true
+      },
+      "next": "page"
+     }
+    ],
+    "next": "no_need"
+   },
+   "page": {
+    "who": "crew_night_engineer",
+    "line": "Halla said she'd write it down. Then she went to look at a pump.",
+    "intent": "She isn't going to do it for her.",
+    "performance": [
+     {
+      "look": "Interact_01"
+     }
+    ]
+   },
+   "no_need": {
+    "who": "crew_night_engineer",
+    "line": "No need to tell the chief about tonight. She'd only come down.",
+    "intent": "She means it kindly, as they all do.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

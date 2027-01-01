@@ -1,0 +1,322 @@
+{
+ "id": "first_night_brandt",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "I have it",
+ "short": "Halla Brandt does it alone.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_chief_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_chief_engineer",
+    "use": "Interact_02"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "fact": "first_night_stage",
+     "is": "there"
+    },
+    {
+     "in_room": "Room_Engine"
+    },
+    {
+     "fact": "night_watch_leader",
+     "is": "brandt"
+    }
+   ]
+  },
+  "again": false,
+  "first": "bed",
+  "begins": [
+   {
+    "when": {
+     "fact": "first_night_warned",
+     "is": true
+    },
+    "next": "how"
+   }
+  ],
+  "nodes": {
+   "bed": {
+    "who": "crew_chief_engineer",
+    "line": "Go back to bed. I have it. I sent Wen up, there's no sense in two of us.",
+    "intent": "She wants nobody to see her hands.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "I have it",
+      "mark": "i_have_it",
+      "look": "Interact_02"
+     }
+    ],
+    "next": "miss"
+   },
+   "how": {
+    "who": "crew_chief_engineer",
+    "line": "You called before she'd even dipped. How?",
+    "intent": "She has been thinking of nothing else for an hour.",
+    "performance": [
+     {
+      "when": "before",
+      "turn_to": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Sarkis's daughter heard it.”",
+      "means": "Say who it was, and that she's aboard",
+      "needs": {
+       "any": [
+        {
+         "fact": "sarkis_secret",
+         "is": "told"
+        },
+        {
+         "fact": "sarkis_secret",
+         "is": "promised"
+        },
+        {
+         "fact": "sarkis_secret",
+         "is": "untold"
+        }
+       ]
+      },
+      "does": [
+       {
+        "set": "sarkis_secret",
+        "to": "told_by_player"
+       },
+       {
+        "trust": "crew_coil_technician",
+        "by": -10
+       }
+      ],
+      "next": "daughter",
+      "note": "Told Brandt that Sarkis's daughter heard the coil."
+     },
+     {
+      "text": "“Nare heard it.”",
+      "needs": {
+       "any": [
+        {
+         "fact": "sarkis_secret",
+         "is": "told_by_himself"
+        },
+        {
+         "fact": "sarkis_secret",
+         "is": "told_by_player"
+        }
+       ]
+      },
+      "next": "nare"
+     },
+     {
+      "text": "“I had a feeling.”",
+      "next": "feeling"
+     }
+    ]
+   },
+   "daughter": {
+    "who": "crew_chief_engineer",
+    "line": "Davit has his daughter here? And she hears my coil?",
+    "intent": "Two things at once, and she doesn't know which to take hold of.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised",
+      "strength": "clear"
+     },
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "next": "miss"
+   },
+   "nare": {
+    "who": "crew_chief_engineer",
+    "line": "Davit's Nare. From up there. Well, I'll be.",
+    "intent": "She is delighted, and it does her good.",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "clear"
+     }
+    ],
+    "next": "miss"
+   },
+   "feeling": {
+    "who": "crew_chief_engineer",
+    "line": "Hm. I'd like to have your feelings.",
+    "intent": "She doesn't believe it, and has no time.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "next": "miss"
+   },
+   "miss": {
+    "who": "crew_chief_engineer",
+    "line": "If I could just... It's that one. It's always that one.",
+    "intent": "She reaches for it, and misses it. Twice.",
+    "performance": [
+     {
+      "use": "Interact_02"
+     },
+     {
+      "face": "tired",
+      "strength": "clear"
+     },
+     {
+      "when": "after",
+      "gesture": "Idle"
+     },
+     {
+      "when": "after",
+      "look": "down"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“You asked Oduya not to let you.”",
+      "means": "Remind her of her own note",
+      "needs": {
+       "fact": "brandt_note_read",
+       "is": true
+      },
+      "next": "oduya"
+     },
+     {
+      "text": "“Sit down, and tell me what to turn.”",
+      "means": "Lend her your hands",
+      "does": [
+       {
+        "set": "first_night_drive",
+        "to": "hours"
+       },
+       {
+        "trust": "crew_chief_engineer",
+        "by": 10
+       }
+      ],
+      "next": "left"
+     },
+     {
+      "text": "“All right. Call me when she runs.”",
+      "means": "Leave it to her",
+      "does": [
+       {
+        "trust": "crew_chief_engineer",
+        "by": -5
+       }
+      ],
+      "next": "mm"
+     }
+    ]
+   },
+   "oduya": {
+    "who": "crew_chief_engineer",
+    "line": "That was Oduya.",
+    "intent": "It is no answer, and she knows it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "hold"
+   },
+   "hold": {
+    "who": "crew_chief_engineer",
+    "line": "Here. Hold this, then.",
+    "intent": "It is a yes, and the only kind she has.",
+    "performance": [
+     {
+      "hand_over": "human_scanner",
+      "to": "player"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_drive",
+      "to": "hours"
+     },
+     {
+      "trust": "crew_chief_engineer",
+      "by": 10
+     }
+    ],
+    "next": "left"
+   },
+   "left": {
+    "who": "crew_chief_engineer",
+    "line": "Left. Your other left. There. Hear that? That's her saying sorry.",
+    "intent": "It works, and not by her hands. She is too tired to mind.",
+    "performance": [
+     {
+      "on": "Hear",
+      "mark": "hear",
+      "look": "Interact_04"
+     },
+     {
+      "on": "That's her",
+      "mark": "that_s_her",
+      "face": "glad"
+     }
+    ],
+    "next": "wen"
+   },
+   "mm": {
+    "who": "crew_chief_engineer",
+    "line": "Mm.",
+    "intent": "She has already forgotten that somebody is there.",
+    "performance": [
+     {
+      "use": "Interact_02"
+     }
+    ],
+    "next": "wen"
+   },
+   "wen": {
+    "who": "crew_chief_engineer",
+    "line": "You needn't write that I was alone. They'd only worry.",
+    "intent": "She asks for the same thing that they all ask for.",
+    "performance": [
+     {
+      "look": "Interact_01"
+     },
+     {
+      "on": "They'd",
+      "mark": "they_d",
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,491 @@
+{
+ "id": "first_day_chief_more",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "A word with the chief",
+ "short": "What one can ask Halla Brandt on the first day.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Everything that one may want from her on that day. Each answer is short, because she has work."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Engine",
+  "with": [
+   "crew_chief_engineer"
+  ],
+  "setting": [
+   {
+    "who": "crew_chief_engineer",
+    "use": "Interact_02"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_chief_engineer"
+    },
+    {
+     "fact": "first_day_met_chief",
+     "is": true
+    },
+    {
+     "not": {
+      "fact": "first_day_departed",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": true,
+  "first": "what",
+  "nodes": {
+   "what": {
+    "who": "crew_chief_engineer",
+    "line": "Mind the cable. What do you need?",
+    "intent": "She has time for it, if it is short.",
+    "answers": [
+     {
+      "text": "“Could two people share the nights?”",
+      "next": "share"
+     },
+     {
+      "text": "“Would you take them yourself?”",
+      "next": "herself"
+     },
+     {
+      "text": "“Why not Wen Ruiz?”",
+      "next": "wen"
+     },
+     {
+      "text": "“Could she be run in by day?”",
+      "next": "by_day"
+     },
+     {
+      "text": "“Not Sarkis. He has a reason, and I can't tell you.”",
+      "means": "Keep his secret, and say that there is one",
+      "needs": {
+       "any": [
+        {
+         "fact": "sarkis_secret",
+         "is": "told"
+        },
+        {
+         "fact": "sarkis_secret",
+         "is": "promised"
+        }
+       ]
+      },
+      "next": "reason"
+     },
+     {
+      "text": "“Sarkis's daughter is aboard. She doesn't sleep.”",
+      "means": "Tell her what he asked you not to",
+      "needs": {
+       "any": [
+        {
+         "fact": "sarkis_secret",
+         "is": "told"
+        },
+        {
+         "fact": "sarkis_secret",
+         "is": "promised"
+        }
+       ]
+      },
+      "does": [
+       {
+        "set": "sarkis_secret",
+        "to": "told_by_player"
+       },
+       {
+        "trust": "crew_coil_technician",
+        "by": -20
+       }
+      ],
+      "next": "daughter",
+      "note": "Told Brandt about Sarkis's daughter."
+     },
+     {
+      "text": "“There's a day missing in your log.”",
+      "means": "Tell her about the trip that Ruiz put right",
+      "needs": {
+       "any": [
+        {
+         "fact": "missed_trip",
+         "is": "known"
+        },
+        {
+         "fact": "missed_trip",
+         "is": "kept"
+        }
+       ]
+      },
+      "does": [
+       {
+        "set": "missed_trip",
+        "to": "told_by_player"
+       },
+       {
+        "trust": "crew_young_engineer",
+        "by": -15
+       }
+      ],
+      "next": "missing",
+      "note": "Told Brandt about the missing day."
+     },
+     {
+      "text": "“When something goes wrong, they don't tell you.”",
+      "means": "Tell her what her people won't",
+      "needs": {
+       "all": [
+        {
+         "not": {
+          "fact": "missed_trip",
+          "is": "unknown"
+         }
+        },
+        {
+         "not": {
+          "fact": "silence_told_to_brandt",
+          "is": true
+         }
+        }
+       ]
+      },
+      "next": "silence"
+     },
+     {
+      "text": "“Nothing. I wanted to see how you are.”",
+      "next": "fine"
+     }
+    ]
+   },
+   "share": {
+    "who": "crew_chief_engineer",
+    "line": "You can. But she changes her tone from night to night, and whoever heard it yesterday hears it today. Two people means that nobody knows it.",
+    "intent": "She isn't defending a habit. She has tried it with the last coil.",
+    "performance": [
+     {
+      "on": "she changes",
+      "mark": "she_changes",
+      "look": "Interact_04"
+     },
+     {
+      "on": "Two people",
+      "mark": "two_people",
+      "look": "player"
+     }
+    ]
+   },
+   "herself": {
+    "who": "crew_chief_engineer",
+    "line": "Yes. My boots are here anyway.",
+    "intent": "The yes comes before the question is over. She is glad to be asked, and that is the trouble.",
+    "performance": [
+     {
+      "face": "glad"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“You wrote to Oduya that she shouldn't let you.”",
+      "means": "Show her that you have read it",
+      "needs": {
+       "fact": "brandt_note_read",
+       "is": true
+      },
+      "next": "note"
+     },
+     {
+      "text": "“Who'd have the day, then?”",
+      "next": "day"
+     },
+     {
+      "text": "“I'll think about it.”"
+     }
+    ]
+   },
+   "note": {
+    "who": "crew_chief_engineer",
+    "line": "She kept that? I meant it, too. Ask me again in the morning and I'll say yes.",
+    "intent": "Caught, and a little relieved.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "Ask me",
+      "mark": "ask_me",
+      "face": "amused"
+     }
+    ]
+   },
+   "day": {
+    "who": "crew_chief_engineer",
+    "line": "Ilse, or Davit. And neither of them has ever said no to the harbor. By Friday they'd have given my spare parts away, and apologized for the wrapping.",
+    "intent": "She sees it quite clearly, and would say yes all the same.",
+    "performance": [
+     {
+      "on": "apologized",
+      "mark": "apologized",
+      "face": "amused"
+     }
+    ]
+   },
+   "wen": {
+    "who": "crew_chief_engineer",
+    "line": "In a year. Wen's quicker than I am. I want somebody up there who has been wrong a few times.",
+    "intent": "She means it as praise. She has no idea how it would sound to Ruiz.",
+    "performance": [
+     {
+      "on": "Wen's",
+      "mark": "wen_s",
+      "look": "Interact_03"
+     }
+    ]
+   },
+   "by_day": {
+    "who": "crew_chief_engineer",
+    "line": "We could. Three weeks of cold showers, for three hundred people. And Joon's measurement is gone, two years of it. You'd have to tell Joon.",
+    "intent": "She would sleep at night, and doesn't mention it.",
+    "performance": [
+     {
+      "on": "You'd",
+      "mark": "you_d",
+      "look": "player"
+     }
+    ]
+   },
+   "reason": {
+    "who": "crew_chief_engineer",
+    "line": "Is he ill? No, don't tell me. I'll stop asking. I won't stop wondering, mind.",
+    "intent": "She wants to help, and is hurt that somebody thinks she couldn't be told.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "face": "worried"
+     },
+     {
+      "on": "I won't",
+      "mark": "i_won_t",
+      "look": "down"
+     }
+    ],
+    "does": [
+     {
+      "trust": "crew_chief_engineer",
+      "by": -5
+     }
+    ]
+   },
+   "daughter": {
+    "who": "crew_chief_engineer",
+    "line": "Nare's here? He told me next year.",
+    "intent": "It takes her a moment to see that he lied to her, and why.",
+    "performance": [
+     {
+      "when": "before",
+      "face": "surprised",
+      "strength": "clear"
+     },
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ],
+    "next": "solve"
+   },
+   "solve": {
+    "who": "crew_chief_engineer",
+    "line": "There's a cabin beside the school. Other hours, that's two minutes' work. I'll go and see him now. Why didn't he just",
+    "intent": "Her hands have begun to solve it. Then the question reaches her.",
+    "performance": [
+     {
+      "on": "There's",
+      "mark": "there_s",
+      "gesture": "Talk_Firm"
+     },
+     {
+      "on": "Why didn't",
+      "mark": "why_didn_t",
+      "gesture": "Idle"
+     },
+     {
+      "when": "after",
+      "look": "away"
+     }
+    ]
+   },
+   "missing": {
+    "who": "crew_chief_engineer",
+    "line": "Twelve days ago. That was Ilse's night.",
+    "intent": "She counts back.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     }
+    ],
+    "next": "asleep"
+   },
+   "asleep": {
+    "who": "crew_chief_engineer",
+    "line": "I was here. I was behind the station. I was asleep, wasn't I?",
+    "intent": "She works it out in front of the player, and would like to be told that she is wrong.",
+    "performance": [
+     {
+      "look": "up"
+     },
+     {
+      "on": "wasn't I",
+      "mark": "wasn_t_i",
+      "look": "player"
+     },
+     {
+      "on": "wasn't I",
+      "mark": "wasn_t_i",
+      "face": "sad"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Yes.”",
+      "next": "thanks"
+     },
+     {
+      "text": "(Say nothing.)",
+      "next": "a_yes"
+     }
+    ]
+   },
+   "a_yes": {
+    "who": "crew_chief_engineer",
+    "line": "That's a yes. All right. I've got a pump to see to.",
+    "intent": "She is grateful that nobody made her hear it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     },
+     {
+      "when": "after",
+      "use": "Interact_02"
+     }
+    ]
+   },
+   "thanks": {
+    "who": "crew_chief_engineer",
+    "line": "Hm. Thank you. Well. Don't look at me like that, I've got a pump to see to.",
+    "intent": "She wants to be alone with it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "when": "after",
+      "use": "Interact_02"
+     }
+    ]
+   },
+   "silence": {
+    "who": "crew_chief_engineer",
+    "line": "Who doesn't?",
+    "intent": "She thinks of one person, and of helping them.",
+    "performance": [
+     {
+      "face": "attentive"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“All of them. They want to spare you.”",
+      "does": [
+       {
+        "set": "silence_told_to_brandt",
+        "to": true
+       },
+       {
+        "trust": "crew_chief_engineer",
+        "by": 5
+       }
+      ],
+      "next": "me",
+      "note": "Told Brandt that her people spare her."
+     },
+     {
+      "text": "“I'd rather not say names.”",
+      "does": [
+       {
+        "set": "silence_told_to_brandt",
+        "to": true
+       }
+      ],
+      "next": "easy",
+      "note": "Told Brandt that her people keep things from her."
+     }
+    ]
+   },
+   "me": {
+    "who": "crew_chief_engineer",
+    "line": "Spare me. I'm the one who",
+    "intent": "She hears it while she says it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "on": "I'm the",
+      "mark": "i_m_the",
+      "look": "Interact_03"
+     },
+     {
+      "when": "after",
+      "face": "sad"
+     },
+     {
+      "when": "after",
+      "look": "down"
+     }
+    ]
+   },
+   "easy": {
+    "who": "crew_chief_engineer",
+    "line": "But I'm easy to talk to. Everybody says so. They all say so.",
+    "intent": "She is, and it has never been the point.",
+    "performance": [
+     {
+      "look": "player"
+     },
+     {
+      "on": "They all",
+      "mark": "they_all",
+      "gesture": "Idle"
+     }
+    ]
+   },
+   "fine": {
+    "who": "crew_chief_engineer",
+    "line": "Busy. That was nice of you. Don't tell anyone.",
+    "intent": "She is touched, and has no time for it.",
+    "performance": [
+     {
+      "on": "That was",
+      "mark": "that_was",
+      "face": "glad"
+     }
+    ]
+   }
+  }
+ }
+}

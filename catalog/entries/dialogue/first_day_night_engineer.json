@@ -1,0 +1,218 @@
+{
+ "id": "first_day_night_engineer",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Put me down",
+ "short": "Ilse Koskinen, an hour early for her watch.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "She sits at a window of the long walk. Her needles should go on under every line without Idle."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_02",
+  "with": [
+   "crew_night_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_night_engineer"
+    },
+    {
+     "not": {
+      "fact": "first_day_departed",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": true,
+  "first": "line",
+  "begins": [
+   {
+    "when": {
+     "talked": "first_day_night_engineer"
+    },
+    "next": "sit"
+   }
+  ],
+  "nodes": {
+   "line": {
+    "who": "crew_night_engineer",
+    "line": "Koskinen. I hear there's an empty line. Put me down. I'm used to it.",
+    "intent": "She offers it so that nobody has to ask, and so that nobody does.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     },
+     {
+      "on": "I'm used",
+      "mark": "i_m_used",
+      "look": "away"
+     }
+    ],
+    "next": "sit"
+   },
+   "sit": {
+    "who": "crew_night_engineer",
+    "line": "You can sit, if you like. It's cold by the glass.",
+    "intent": "She likes company as long as it doesn't need entertaining.",
+    "answers": [
+     {
+      "text": "“How long have you had the nights?”",
+      "next": "while_"
+     },
+     {
+      "text": "“You were promised the mornings.”",
+      "means": "Let her know that you've read it",
+      "needs": {
+       "fact": "koskinen_promise_known",
+       "is": true
+      },
+      "next": "birds"
+     },
+     {
+      "text": "“I don't want to put you down. I want to ask you.”",
+      "means": "Ask, and wait for the answer",
+      "needs": {
+       "not": {
+        "fact": "koskinen_was_asked",
+        "is": true
+       }
+      },
+      "does": [
+       {
+        "set": "koskinen_was_asked",
+        "to": true
+       },
+       {
+        "trust": "crew_night_engineer",
+        "by": 10
+       }
+      ],
+      "next": "asked",
+      "note": "Asked Koskinen whether she would do the nights."
+     },
+     {
+      "text": "“Twelve days ago the coil tripped.”",
+      "needs": {
+       "not": {
+        "fact": "missed_trip",
+        "is": "unknown"
+       }
+      },
+      "next": "knees"
+     },
+     {
+      "text": "“What are you knitting?”",
+      "next": "knitting"
+     }
+    ]
+   },
+   "while_": {
+    "who": "crew_night_engineer",
+    "line": "A while. I've seen more of the stars than the people who study them.",
+    "intent": "She doesn't count. Somebody else does.",
+    "performance": [
+     {
+      "on": "I've seen",
+      "mark": "i_ve_seen",
+      "look": "away"
+     }
+    ]
+   },
+   "birds": {
+    "who": "crew_night_engineer",
+    "line": "Mornings are for people who like birds.",
+    "intent": "She closes the door on it, politely.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "when": "after",
+      "pause": "beat"
+     }
+    ],
+    "next": "was"
+   },
+   "was": {
+    "who": "crew_night_engineer",
+    "line": "Yes. I was.",
+    "intent": "The joke wasn't fair to somebody who had read the page.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "asked": {
+    "who": "crew_night_engineer",
+    "line": "Nobody's asked. They put me down, and I go.",
+    "intent": "She has to look at it herself before she can answer.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "three"
+   },
+   "three": {
+    "who": "crew_night_engineer",
+    "line": "Three weeks. Then never again. And you tell Anton yourself.",
+    "intent": "She has found out what she wants, and what it costs, and names both.",
+    "performance": [
+     {
+      "on": "Then never",
+      "mark": "then_never",
+      "voice": "firm"
+     }
+    ]
+   },
+   "knees": {
+    "who": "crew_night_engineer",
+    "line": "I didn't hear it. Now I get up every quarter of an hour. You can set a clock by my knees.",
+    "intent": "It is the worst thing that has happened to her in thirty years, and she makes a joke of it.",
+    "performance": [
+     {
+      "when": "before",
+      "gesture": "Idle"
+     },
+     {
+      "look": "player"
+     },
+     {
+      "on": "You can",
+      "mark": "you_can",
+      "look": "away"
+     }
+    ]
+   },
+   "knitting": {
+    "who": "crew_night_engineer",
+    "line": "A sock. It was going to be a sock. I've stopped asking it.",
+    "intent": "She likes being asked that better than the rest.",
+    "performance": [
+     {
+      "look": "down"
+     },
+     {
+      "face": "amused"
+     }
+    ]
+   }
+  }
+ }
+}

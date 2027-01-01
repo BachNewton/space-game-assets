@@ -1,0 +1,14 @@
+{
+ "id": "first_night_over",
+ "kind": "fact",
+ "culture": "human",
+ "name": "The night is over",
+ "short": "The player has gone back to bed, or closed the log.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

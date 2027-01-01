@@ -1,0 +1,349 @@
+{
+ "id": "first_day_technician_more",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Across from the door",
+ "short": "Davit Sarkis sits in the hallway and watches his daughter.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "What one can find out from him, and the three things that one can do with him."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_01",
+  "with": [
+   "crew_coil_technician",
+   "crew_technician_daughter"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_coil_technician"
+    },
+    {
+     "not": {
+      "fact": "sarkis_secret",
+      "is": "untold"
+     }
+    },
+    {
+     "not": {
+      "fact": "first_day_departed",
+      "is": true
+     }
+    }
+   ]
+  },
+  "again": true,
+  "first": "minutes",
+  "nodes": {
+   "minutes": {
+    "who": "crew_coil_technician",
+    "line": "I've got a few minutes. She's listening. She won't hear us.",
+    "intent": "He is glad of company, and keeps his voice down.",
+    "performance": [
+     {
+      "on": "She's",
+      "mark": "she_s",
+      "look": "crew_technician_daughter"
+     },
+     {
+      "on": "She won't",
+      "mark": "she_won_t",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“What do you do when she wakes?”",
+      "next": "wakes"
+     },
+     {
+      "text": "“There's a night room by the school.”",
+      "next": "room"
+     },
+     {
+      "text": "“Would you take the nights, if somebody sat with her?”",
+      "next": "nights"
+     },
+     {
+      "text": "“Anton Koskinen says he'd sit with her.”",
+      "means": "Pass on the offer",
+      "needs": {
+       "all": [
+        {
+         "fact": "anton_offered",
+         "is": true
+        },
+        {
+         "not": {
+          "fact": "anton_sits_with_nare",
+          "is": true
+         }
+        }
+       ]
+      },
+      "next": "anton"
+     },
+     {
+      "text": "“Tell Brandt yourself. I'll come with you.”",
+      "means": "It will take an hour, and some of it he'll spend at the door",
+      "needs": {
+       "all": [
+        {
+         "any": [
+          {
+           "fact": "sarkis_secret",
+           "is": "told"
+          },
+          {
+           "fact": "sarkis_secret",
+           "is": "promised"
+          }
+         ]
+        },
+        {
+         "not": {
+          "fact": "first_day_hours",
+          "at_least": 7
+         }
+        }
+       ]
+      },
+      "does": [
+       {
+        "pass_hours": 1,
+        "with": "crew_coil_technician"
+       },
+       {
+        "add": "first_day_hours",
+        "by": 1
+       }
+      ],
+      "next": "come"
+     },
+     {
+      "text": "“Four nights out of six, she heard the coil.”",
+      "needs": {
+       "all": [
+        {
+         "fact": "kettle_found",
+         "is": true
+        },
+        {
+         "not": {
+          "fact": "sarkis_secret",
+          "is": "untold"
+         }
+        }
+       ]
+      },
+      "next": "four"
+     },
+     {
+      "text": "“Take her down to the coil, while we're in dock.”",
+      "means": "An hour, before the drive runs and no child may go aft",
+      "needs": {
+       "all": [
+        {
+         "fact": "heard_nothing_with_nare",
+         "is": true
+        },
+        {
+         "not": {
+          "fact": "kettle_arrangement",
+          "is": "listens"
+         }
+        },
+        {
+         "not": {
+          "fact": "kettle_arrangement",
+          "is": "let_sleep"
+         }
+        },
+        {
+         "not": {
+          "fact": "first_day_hours",
+          "at_least": 7
+         }
+        }
+       ]
+      },
+      "does": [
+       {
+        "pass_hours": 1,
+        "with": "crew_technician_daughter"
+       },
+       {
+        "add": "first_day_hours",
+        "by": 1
+       }
+      ],
+      "next": "down"
+     },
+     {
+      "text": "“I'll let you rest.”"
+     }
+    ]
+   },
+   "wakes": {
+    "who": "crew_coil_technician",
+    "line": "I tell her there's nothing there. Then she lies down. Then I lie there and check.",
+    "intent": "He knows how it sounds.",
+    "performance": [
+     {
+      "on": "Then I lie",
+      "mark": "then_i_lie",
+      "face": "tired"
+     }
+    ]
+   },
+   "room": {
+    "who": "crew_coil_technician",
+    "line": "I tried it. At three she stood at the engine room door, in her socks. She'd walked the whole ship. I told her mother that I'd be there.",
+    "intent": "The door is what he sees at night.",
+    "performance": [
+     {
+      "on": "in her socks",
+      "mark": "in_her_socks",
+      "look": "crew_technician_daughter"
+     },
+     {
+      "on": "I told",
+      "mark": "i_told",
+      "look": "down"
+     }
+    ]
+   },
+   "nights": {
+    "who": "crew_coil_technician",
+    "line": "Down there it's quiet. In my head, I mean. I'd sleep better standing at that coil than... But I'm her father. That's not a job for whoever's free.",
+    "intent": "He wants it, and is ashamed of wanting it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "on": "But I'm",
+      "mark": "but_i_m",
+      "look": "crew_technician_daughter"
+     },
+     {
+      "on": "That's not",
+      "mark": "that_s_not",
+      "voice": "firm"
+     }
+    ]
+   },
+   "anton": {
+    "who": "crew_coil_technician",
+    "line": "He taught half this ship to read. She'd like him.",
+    "intent": "That is what worries him.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "crew_technician_daughter"
+     },
+     {
+      "when": "after",
+      "pause": "beat"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Let her meet him tonight.”",
+      "means": "From now on Anton sits with her at night",
+      "does": [
+       {
+        "set": "anton_sits_with_nare",
+        "to": true
+       },
+       {
+        "trust": "crew_coil_technician",
+        "by": 5
+       }
+      ],
+      "next": "meet",
+      "note": "Anton Koskinen sits with Nare at night."
+     },
+     {
+      "text": "“It's your decision.”",
+      "next": "mine"
+     }
+    ]
+   },
+   "meet": {
+    "who": "crew_coil_technician",
+    "line": "Tonight. All right. He should know that she doesn't like being read to. She likes it from the third page.",
+    "intent": "He gives her away in small pieces.",
+    "performance": [
+     {
+      "on": "She likes it",
+      "mark": "she_likes_it",
+      "face": "amused"
+     }
+    ]
+   },
+   "mine": {
+    "who": "crew_coil_technician",
+    "line": "Yes. It is. Thank you.",
+    "intent": "He had hoped that somebody would take it from him.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "come": {
+    "who": "crew_coil_technician",
+    "line": "Now? Now. All right. Before I think about it.",
+    "intent": "He stands up faster than he wanted to.",
+    "performance": [
+     {
+      "stand": true
+     }
+    ],
+    "does": [
+     {
+      "start": "first_day_technician_tells"
+     }
+    ]
+   },
+   "four": {
+    "who": "crew_coil_technician",
+    "line": "Nine days I've told her there's nothing there.",
+    "intent": "He doesn't doubt it for a moment. He knows his own ear, and where it ends.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "crew_technician_daughter"
+     },
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "gesture": "Idle"
+     }
+    ]
+   },
+   "down": {
+    "who": "crew_coil_technician",
+    "line": "Nare. Shoes. We're going to see the coil.",
+    "intent": "He has thought of it himself, and not dared.",
+    "performance": [
+     {
+      "turn_to": "crew_technician_daughter"
+     }
+    ],
+    "does": [
+     {
+      "start": "first_day_nare_at_the_coil"
+     }
+    ]
+   }
+  }
+ }
+}

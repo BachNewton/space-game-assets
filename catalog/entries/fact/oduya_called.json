@@ -1,0 +1,14 @@
+{
+ "id": "oduya_called",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Called Oduya",
+ "short": "The player has left a message for Oduya.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

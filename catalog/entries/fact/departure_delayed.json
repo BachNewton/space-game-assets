@@ -1,0 +1,13 @@
+{
+ "id": "departure_delayed",
+ "kind": "fact",
+ "culture": "human",
+ "name": "A day later",
+ "short": "The ship left a day late, with a card from the dock's specialist.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false
+ }
+}

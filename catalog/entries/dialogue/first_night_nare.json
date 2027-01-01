@@ -1,0 +1,205 @@
+{
+ "id": "first_night_nare",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Different tonight",
+ "short": "Nare stands at the door.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "She comes if the player sat with her and never told her that she needn't listen. She is right this time. On the first day it was four nights of six."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "with": [
+   "crew_technician_daughter"
+  ],
+  "setting": [
+   {
+    "who": "crew_technician_daughter",
+    "look": "player"
+   }
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "fact": "first_night_stage",
+     "is": "asleep"
+    },
+    {
+     "any": [
+      {
+       "fact": "kettle_arrangement",
+       "is": "listens"
+      },
+      {
+       "all": [
+        {
+         "fact": "heard_nothing_with_nare",
+         "is": true
+        },
+        {
+         "fact": "kettle_arrangement",
+         "is": "open"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "night_watch_leader",
+      "is": "by_day"
+     }
+    }
+   ]
+  },
+  "again": false,
+  "first": "different",
+  "nodes": {
+   "different": {
+    "who": "crew_technician_daughter",
+    "line": "It's different tonight. It's higher, and it doesn't stop.",
+    "intent": "She has thought about it for a whole hallway whether this counts.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "waiting": [
+     {
+      "look": "away"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "at_the_door"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Come in. We'll call the engine room.”",
+      "means": "Wake the watch because of a girl who hears something",
+      "does": [
+       {
+        "set": "first_night_warned",
+        "to": true
+       },
+       {
+        "trust": "crew_technician_daughter",
+        "by": 10
+       }
+      ],
+      "next": "tell_them",
+      "note": "Called the engine room because Nare heard something."
+     },
+     {
+      "text": "“There's nothing there, Nare. Go back to sleep.”",
+      "means": "Send her back to bed",
+      "does": [
+       {
+        "set": "nare_sent_away_at_night",
+        "to": true
+       },
+       {
+        "trust": "crew_technician_daughter",
+        "by": -25
+       }
+      ],
+      "next": "papa",
+      "note": "Told Nare at the door that there was nothing."
+     },
+     {
+      "text": "“What does it sound like?”",
+      "next": "forgot"
+     }
+    ]
+   },
+   "forgot": {
+    "who": "crew_technician_daughter",
+    "line": "Like a kettle that somebody forgot.",
+    "intent": "It is the best word for it that she has.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Come in. We'll call the engine room.”",
+      "means": "Wake the watch because of a girl who hears something",
+      "does": [
+       {
+        "set": "first_night_warned",
+        "to": true
+       },
+       {
+        "trust": "crew_technician_daughter",
+        "by": 10
+       }
+      ],
+      "next": "tell_them",
+      "note": "Called the engine room because Nare heard something."
+     },
+     {
+      "text": "“Go back to bed. I'll take care of it.”",
+      "means": "Say so, and see what comes",
+      "next": "socks"
+     }
+    ]
+   },
+   "tell_them": {
+    "who": "crew_technician_daughter",
+    "line": "Tell them it's higher than Tuesday.",
+    "intent": "She gives a report to an officer.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "breath"
+     }
+    ]
+   },
+   "papa": {
+    "who": "crew_technician_daughter",
+    "line": "That's what Papa says.",
+    "intent": "She doesn't argue. She has heard it before, and goes.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "when": "after",
+      "look": "away"
+     }
+    ]
+   },
+   "socks": {
+    "who": "crew_technician_daughter",
+    "line": "You haven't got any shoes on, either.",
+    "intent": "She sees that it isn't quite true, and lets it go.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

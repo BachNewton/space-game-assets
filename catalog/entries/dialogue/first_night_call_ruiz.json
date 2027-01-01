@@ -1,0 +1,344 @@
+{
+ "id": "first_night_call_ruiz",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Wen Ruiz calls",
+ "short": "A voice from the engine room.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Only if the player wrote the rule under the list, or showed Ruiz in the simulator when they themselves call."
+ ],
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Officer_Quarters",
+  "with": [
+   "crew_young_engineer"
+  ],
+  "by_voice": [
+   "crew_young_engineer"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "quest": "first_night",
+     "is": "open"
+    },
+    {
+     "not": {
+      "fact": "first_night_over",
+      "is": true
+     }
+    },
+    {
+     "any": [
+      {
+       "all": [
+        {
+         "fact": "night_watch_leader",
+         "is": "ruiz"
+        },
+        {
+         "any": [
+          {
+           "fact": "night_watch_call_rule",
+           "is": true
+          },
+          {
+           "fact": "ruiz_calls_early",
+           "is": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "fact": "night_watch_leader",
+         "is": "shared"
+        },
+        {
+         "fact": "night_watch_call_rule",
+         "is": true
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "fact": "night_watch_leader",
+         "is": "ruiz"
+        },
+        {
+         "fact": "first_night_warned",
+         "is": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "any": [
+      {
+       "fact": "first_night_stage",
+       "is": "at_the_door"
+      },
+      {
+       "all": [
+        {
+         "fact": "first_night_stage",
+         "is": "asleep"
+        },
+        {
+         "not": {
+          "any": [
+           {
+            "fact": "kettle_arrangement",
+            "is": "listens"
+           },
+           {
+            "all": [
+             {
+              "fact": "heard_nothing_with_nare",
+              "is": true
+             },
+             {
+              "fact": "kettle_arrangement",
+              "is": "open"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "again": false,
+  "first": "flicker",
+  "begins": [
+   {
+    "when": {
+     "fact": "night_watch_leader",
+     "is": "shared"
+    },
+    "next": "three_of_us"
+   },
+   {
+    "when": {
+     "fact": "first_night_warned",
+     "is": true
+    },
+    "next": "as_you_said"
+   }
+  ],
+  "nodes": {
+   "flicker": {
+    "who": "crew_young_engineer",
+    "line": "It's Wen. Ruiz. Engine room. She's flickering, and I haven't touched anything yet!",
+    "intent": "They are proud of the thing that they didn't do.",
+    "performance": [
+     {
+      "voice": "hurried"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "called"
+     },
+     {
+      "set": "first_night_drive",
+      "to": "hours"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Have you called the chief?”",
+      "next": "socks"
+     },
+     {
+      "text": "“I'm coming.”",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       }
+      ],
+      "next": "good"
+     },
+     {
+      "text": "“Good. Then carry on, the two of you.”",
+      "means": "Leave it to them",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "we_will"
+     }
+    ]
+   },
+   "as_you_said": {
+    "who": "crew_young_engineer",
+    "line": "She's flickering, just like you said! I'm holding her. I'm holding her! Who told you that?",
+    "intent": "They are delighted, and have both hands full.",
+    "performance": [
+     {
+      "voice": "hurried"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "called"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Nare Sarkis. She's eight.”",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "eight"
+     },
+     {
+      "text": "“Is the chief there?”",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "on_stairs"
+     }
+    ]
+   },
+   "eight": {
+    "who": "crew_young_engineer",
+    "line": "Eight! Okay. I want to meet her. I have to hold this. Good night!",
+    "intent": "They mean it, and have no hand free for it.",
+    "performance": [
+     {
+      "voice": "hurried"
+     }
+    ]
+   },
+   "on_stairs": {
+    "who": "crew_young_engineer",
+    "line": "On the stairs. She says she isn't here.",
+    "intent": "They find it very funny.",
+    "performance": [
+     {
+      "voice": "quiet"
+     }
+    ]
+   },
+   "three_of_us": {
+    "who": "crew_young_engineer",
+    "line": "It's Wen. She tripped. We've woken the chief, it says so on the list. Now there are three of us, and not one of us heard her yesterday.",
+    "intent": "They would laugh about it, if the lamps weren't out.",
+    "performance": [
+     {
+      "voice": "hurried"
+     },
+     {
+      "on": "not one",
+      "mark": "not_one",
+      "voice": "plain"
+     }
+    ],
+    "does": [
+     {
+      "set": "first_night_stage",
+      "to": "called"
+     },
+     {
+      "set": "first_night_drive",
+      "to": "hours"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I'm coming.”",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       }
+      ],
+      "next": "good"
+     },
+     {
+      "text": "“You'll find it. Good night.”",
+      "means": "Leave it to them",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "we_will"
+     }
+    ]
+   },
+   "socks": {
+    "who": "crew_young_engineer",
+    "line": "She's here. She's in her socks. She says hello. She didn't say hello, she said something else.",
+    "intent": "They would rather have the first officer there as well.",
+    "performance": [
+     {
+      "voice": "hurried"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“I'm coming.”",
+      "does": [
+       {
+        "set": "first_night_stage",
+        "to": "there"
+       }
+      ],
+      "next": "good"
+     },
+     {
+      "text": "“Then carry on, the two of you.”",
+      "means": "Leave it to them",
+      "does": [
+       {
+        "set": "first_night_over",
+        "to": true
+       }
+      ],
+      "next": "we_will"
+     }
+    ]
+   },
+   "good": {
+    "who": "crew_young_engineer",
+    "line": "Okay. Good. Good!"
+   },
+   "we_will": {
+    "who": "crew_young_engineer",
+    "line": "We will! Oh. She dipped. I have to go.",
+    "intent": "They have forgotten that they were nervous.",
+    "performance": [
+     {
+      "on": "Oh",
+      "mark": "oh",
+      "voice": "hurried"
+     }
+    ]
+   }
+  }
+ }
+}

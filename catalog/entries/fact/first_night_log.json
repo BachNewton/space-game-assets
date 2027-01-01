@@ -1,0 +1,18 @@
+{
+ "id": "first_night_log",
+ "kind": "fact",
+ "culture": "human",
+ "name": "What stands in the log",
+ "short": "What the player wrote that night.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "empty",
+  "choices": [
+   "empty",
+   "whole",
+   "short"
+  ]
+ }
+}

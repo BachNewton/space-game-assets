@@ -1,0 +1,86 @@
+{
+ "id": "first_night",
+ "kind": "quest",
+ "culture": "human",
+ "name": "The first long night",
+ "short": "The coil runs at full power for the first time.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Everything in it follows from the first day: who leads, who was asked, who has learned to call, whether a girl was told to listen or that there is nothing.",
+  "It comes after the first night that the ship travels at full power, whether that is at once or after weeks. Nobody presses for it."
+ ],
+ "values": {
+  "place": "human_ship",
+  "story": "crossing",
+  "holds": {
+   "threshold": "first_day_course.full_power",
+   "way_out": {
+    "fact": "first_night_over",
+    "is": true
+   },
+   "minutes": 12
+  },
+  "starts_when": {
+   "all": [
+    {
+     "fact": "course_handed_over",
+     "is": true
+    },
+    {
+     "did": "nights_under_way",
+     "to": "human_ship",
+     "at_least": 1
+    }
+   ]
+  },
+  "because": "The player sent the ship on a flight that lasts a night. Only then does the coil get full power, as the captain said. Everybody aboard who has to do with it knows that it's tonight.",
+  "steps": [
+   {
+    "id": "night",
+    "goal": "The first long night.",
+    "hint": "You can lie down again. They know what they're doing.",
+    "done_when": {
+     "fact": "first_night_over",
+     "is": true
+    },
+    "on_done": [
+     {
+      "pass_until": "day"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "first_night_drive",
+       "is": "day"
+      },
+      "ends": "lost_a_day"
+     },
+     {
+      "when": {
+       "fact": "first_night_drive",
+       "is": "hours"
+      },
+      "ends": "lost_hours"
+     }
+    ],
+    "ends": "kept_moving"
+   }
+  ],
+  "endings": [
+   {
+    "id": "kept_moving",
+    "text": "The ship kept moving all night."
+   },
+   {
+    "id": "lost_hours",
+    "text": "The drive was out for part of the night. Under way again before breakfast."
+   },
+   {
+    "id": "lost_a_day",
+    "text": "The drive was out until the next evening. We drifted, and had a very good view."
+   }
+  ]
+ }
+}

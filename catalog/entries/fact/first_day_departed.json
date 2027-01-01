@@ -1,0 +1,14 @@
+{
+ "id": "first_day_departed",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Left the harbor",
+ "short": "The ship has left the dock.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "id": "first_day_met_chief",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Met the chief engineer",
+ "short": "The player has spoken with Halla Brandt.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "yes_no",
+  "start": false,
+  "silent": true
+ }
+}
