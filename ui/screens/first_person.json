@@ -1,0 +1,161 @@
+{
+ "id": "first_person",
+ "name": "On foot, aboard",
+ "view": "first person",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Aboard a safe ship nearly nothing shows. What can be used says so when the player looks at it.",
+ "layers": [
+  "world",
+  "panels"
+ ],
+ "first_focus": null,
+ "buttons": [
+  {
+   "button": "a",
+   "key": "key_f",
+   "does": "Take the helm",
+   "go": "flight"
+  },
+  {
+   "button": "dpad_right",
+   "key": "key_1",
+   "does": "Fieldglass"
+  },
+  {
+   "button": "view",
+   "key": "key_m",
+   "does": "Map",
+   "go": "star_map"
+  },
+  {
+   "button": "menu",
+   "key": "key_esc",
+   "does": "Ship's menus",
+   "go": "ship_status"
+  }
+ ],
+ "elements": [
+  {
+   "name": "looking_at",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -4,
+    -4
+   ],
+   "size": [
+    8,
+    8
+   ],
+   "about": "The middle of the view"
+  },
+  {
+   "name": "use",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    50,
+    -40
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "about": "What A does with the thing in the middle of the view",
+   "data": {
+    "name": {
+     "source": "target.name",
+     "sample": "Helm"
+    },
+    "action": {
+     "source": "target.action",
+     "sample": "Take the helm"
+    }
+   }
+  },
+  {
+   "name": "quest",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    54
+   ],
+   "size": [
+    620,
+    110
+   ],
+   "about": "The quest that the player follows. Fades 8 s after it changes; hold View to see it again.",
+   "data": {
+    "quest": {
+     "source": "quest.name",
+     "sample": "The second call"
+    },
+    "step": {
+     "source": "quest.step",
+     "sample": "Set a course for Ember Reach"
+    }
+   }
+  },
+  {
+   "name": "player_name",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -256,
+    -228
+   ],
+   "size": [
+    220,
+    80
+   ],
+   "about": "Another player, seen through walls up to 50 m away",
+   "data": {
+    "name": {
+     "source": "player.name",
+     "sample": "Ines"
+    },
+    "station": {
+     "source": "player.station",
+     "sample": "Command"
+    }
+   }
+  },
+  {
+   "name": "held",
+   "layer": "panels",
+   "anchor": "bottom right",
+   "offset": [
+    -456,
+    -140
+   ],
+   "size": [
+    360,
+    70
+   ],
+   "data": {
+    "item": {
+     "source": "player.held",
+     "sample": "Fieldglass"
+    }
+   }
+  },
+  {
+   "name": "menus",
+   "layer": "panels",
+   "anchor": "bottom left",
+   "offset": [
+    96,
+    -134
+   ],
+   "size": [
+    400,
+    52
+   ]
+  }
+ ],
+ "picture": "common-resolve/renders/12_bridge_wide.png"
+}

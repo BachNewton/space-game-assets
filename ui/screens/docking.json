@@ -1,0 +1,242 @@
+{
+ "id": "docking",
+ "name": "Docking",
+ "view": "third person",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Two collars have to meet face to face. Everything else on the screen steps back.",
+ "layers": [
+  "world",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": null,
+ "buttons": [
+  {
+   "button": "ls_move",
+   "key": "mouse_move",
+   "does": "Turn",
+   "side": "left"
+  },
+  {
+   "button": "rs_move",
+   "key": "key_wasd",
+   "does": "Slide",
+   "side": "left"
+  },
+  {
+   "button": "lb",
+   "key": "key_q",
+   "does": "Roll left",
+   "side": "left"
+  },
+  {
+   "button": "rb",
+   "key": "key_e",
+   "does": "Roll right",
+   "side": "left"
+  },
+  {
+   "button": "a",
+   "key": "key_g",
+   "does": "Let the helm do it",
+   "side": "right",
+   "go": "trade"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Break off",
+   "side": "right",
+   "go": "flight"
+  }
+ ],
+ "elements": [
+  {
+   "name": "collar",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -190,
+    -230
+   ],
+   "size": [
+    380,
+    380
+   ],
+   "about": "Their collar, with its 12 bolts, as the camera in our own port sees it",
+   "data": {
+    "port": {
+     "source": "station.port",
+     "sample": "Port_01"
+    },
+    "size": {
+     "source": "port.size",
+     "sample": "Small, 2.4 m"
+    }
+   }
+  },
+  {
+   "name": "our_collar",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -86,
+    -182
+   ],
+   "size": [
+    240,
+    240
+   ],
+   "about": "Our own collar. Lay it over theirs.",
+   "data": {
+    "sideways": {
+     "source": "dock.offset_m[0]",
+     "sample": 0.34
+    },
+    "up": {
+     "source": "dock.offset_m[1]",
+     "sample": 0.22
+    },
+    "turned": {
+     "source": "dock.turned_deg",
+     "sample": 4
+    }
+   }
+  },
+  {
+   "name": "offsets",
+   "layer": "panels",
+   "anchor": "left",
+   "offset": [
+    96,
+    -200
+   ],
+   "size": [
+    400,
+    330
+   ],
+   "data": {
+    "sideways": {
+     "source": "dock.offset_m[0]",
+     "sample": 0.34
+    },
+    "up": {
+     "source": "dock.offset_m[1]",
+     "sample": 0.22
+    },
+    "angle": {
+     "source": "dock.angle_deg",
+     "sample": 1.2
+    },
+    "turned": {
+     "source": "dock.turned_deg",
+     "sample": 4
+    },
+    "allowed": {
+     "source": "dock.allowed",
+     "sample": {
+      "m": 0.1,
+      "deg": 2
+     }
+    }
+   }
+  },
+  {
+   "name": "closing",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -516,
+    -210
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "data": {
+    "distance": {
+     "source": "dock.distance_m",
+     "sample": 18.4
+    },
+    "speed": {
+     "source": "dock.closing_ms",
+     "sample": 0.6
+    },
+    "limit": {
+     "source": "dock.limit_ms",
+     "sample": 1
+    }
+   }
+  },
+  {
+   "name": "steps",
+   "layer": "panels",
+   "anchor": "top",
+   "offset": [
+    -520,
+    50
+   ],
+   "size": [
+    1040,
+    96
+   ],
+   "data": {
+    "step": {
+     "source": "dock.step",
+     "sample": 2
+    },
+    "steps": {
+     "source": "dock.steps[]",
+     "sample": [
+      "Permission",
+      "Line up",
+      "Port out",
+      "Contact",
+      "Air is equal"
+     ]
+    }
+   }
+  },
+  {
+   "name": "station",
+   "layer": "panels",
+   "anchor": "bottom left",
+   "offset": [
+    96,
+    -304
+   ],
+   "size": [
+    700,
+    150
+   ],
+   "data": {
+    "name": {
+     "source": "hallin_station.name",
+     "sample": "Near Shelter"
+    },
+    "words": {
+     "source": "hallin.hail.friendly",
+     "sample": "We have your light. Come in out of the cold."
+    }
+   }
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -108
+   ],
+   "size": [
+    1920,
+    108
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  }
+ ],
+ "picture": "long-winter/renders/18_station_berth.png"
+}

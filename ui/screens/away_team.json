@@ -1,0 +1,202 @@
+{
+ "id": "away_team",
+ "name": "On foot, in a spacesuit",
+ "view": "first person",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "In danger the suit speaks up: air is always there, the rest only when it matters.",
+ "layers": [
+  "world",
+  "panels"
+ ],
+ "first_focus": null,
+ "buttons": [
+  {
+   "button": "x",
+   "key": "key_v",
+   "does": "Scan, 4 s",
+   "go": "scan_result"
+  },
+  {
+   "button": "dpad_up",
+   "key": "key_b",
+   "does": "Lethal"
+  }
+ ],
+ "elements": [
+  {
+   "name": "aim",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -30,
+    -30
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "about": "Opens with every shot and closes again. Round is stun; four lines are lethal."
+  },
+  {
+   "name": "find",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    126,
+    -54
+   ],
+   "size": [
+    470,
+    134
+   ],
+   "about": "Something that can be scanned",
+   "data": {
+    "name": {
+     "source": "target.name",
+     "sample": "Wall chart"
+    },
+    "glance": {
+     "source": "target.scan.glance",
+     "sample": "Two positions marked by hand"
+    }
+   }
+  },
+  {
+   "name": "teammate",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    420,
+    150
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "data": {
+    "name": {
+     "source": "player.name",
+     "sample": "Tomas"
+    },
+    "distance": {
+     "source": "player.distance",
+     "sample": "14 m"
+    }
+   }
+  },
+  {
+   "name": "suit",
+   "layer": "panels",
+   "anchor": "bottom left",
+   "offset": [
+    96,
+    -284
+   ],
+   "size": [
+    470,
+    230
+   ],
+   "about": "Air in hours. The mark is how long the way back takes.",
+   "data": {
+    "air": {
+     "source": "suit.air_hours",
+     "sample": 2.4
+    },
+    "air_full": {
+     "source": "human_suit.values.air_hours",
+     "sample": 10
+    },
+    "cold": {
+     "source": "place.temperature_c",
+     "sample": -182
+    },
+    "coldest": {
+     "source": "human_suit.values.coldest_c",
+     "sample": -190
+    }
+   }
+  },
+  {
+   "name": "weapon",
+   "layer": "panels",
+   "anchor": "bottom right",
+   "offset": [
+    -526,
+    -200
+   ],
+   "size": [
+    430,
+    146
+   ],
+   "data": {
+    "name": {
+     "source": "human_ranged_weapon.name",
+     "sample": "Longreach"
+    },
+    "shots": {
+     "source": "weapon.shots",
+     "sample": 40
+    },
+    "shots_full": {
+     "source": "human_ranged_weapon.values.shots",
+     "sample": 40
+    },
+    "setting": {
+     "source": "weapon.setting",
+     "sample": "Stun"
+    }
+   }
+  },
+  {
+   "name": "quest",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    54
+   ],
+   "size": [
+    700,
+    110
+   ],
+   "data": {
+    "quest": {
+     "source": "quest.name",
+     "sample": "The second call"
+    },
+    "step": {
+     "source": "quest.step",
+     "sample": "Find out who made the second call"
+    }
+   }
+  },
+  {
+   "name": "words",
+   "layer": "panels",
+   "anchor": "bottom",
+   "offset": [
+    -360,
+    -184
+   ],
+   "size": [
+    720,
+    130
+   ],
+   "about": "Subtitles, with who speaks",
+   "data": {
+    "speaker": {
+     "source": "line.speaker",
+     "sample": "Priya"
+    },
+    "text": {
+     "source": "line.text",
+     "sample": "Two distress calls in the same hour."
+    }
+   }
+  }
+ ],
+ "picture": "common-resolve/renders/33_derelict_inside.png"
+}

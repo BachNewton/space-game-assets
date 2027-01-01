@@ -1,0 +1,704 @@
+{
+ "id": "star_map",
+ "name": "Star map",
+ "view": "menu",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Real positions in light-years. Turn and tilt it with the right stick; stems show height above or below the plane. The left stick snaps to the nearest star.",
+ "layers": [
+  "ground",
+  "world",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "star_hallin",
+ "buttons": [
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Set a course",
+   "side": "left"
+  },
+  {
+   "button": "x",
+   "key": "key_x",
+   "does": "Worlds",
+   "side": "left",
+   "go": "orbit"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "What to show",
+   "side": "left"
+  },
+  {
+   "button": "rs_move",
+   "key": "mouse_move",
+   "does": "Turn the map",
+   "side": "right"
+  },
+  {
+   "button": "lt",
+   "key": "key_z",
+   "does": "Farther",
+   "side": "right"
+  },
+  {
+   "button": "rt",
+   "key": "key_c",
+   "does": "Closer",
+   "side": "right"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Close",
+   "side": "right",
+   "go": "first_person"
+  }
+ ],
+ "tabs": [
+  "star_map",
+  "quest_log",
+  "cargo",
+  "ship_status",
+  "crew"
+ ],
+ "elements": [
+  {
+   "name": "space",
+   "layer": "ground",
+   "anchor": "center",
+   "offset": [
+    -960,
+    -540
+   ],
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "name": "title",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -486
+   ],
+   "size": [
+    800,
+    70
+   ],
+   "about": "Where you are"
+  },
+  {
+   "name": "tabs",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    150,
+    -486
+   ],
+   "size": [
+    714,
+    70
+   ],
+   "about": "LB and RB go to the next tab, from anywhere on the screen"
+  },
+  {
+   "name": "grid",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -840,
+    -360
+   ],
+   "size": [
+    1060,
+    740
+   ],
+   "data": {
+    "range_ly": {
+     "source": "human_ship.values.range_ly",
+     "sample": 200
+    }
+   }
+  },
+  {
+   "name": "course",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -584,
+    31
+   ],
+   "size": [
+    200,
+    200
+   ],
+   "data": {
+    "course": {
+     "source": "course[]",
+     "sample": [
+      "human_system",
+      "hallin_system"
+     ]
+    }
+   }
+  },
+  {
+   "name": "star_amarit",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -695,
+    -219
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "amarit_system.name",
+     "sample": "Kindling"
+    },
+    "position": {
+     "source": "amarit_system.values.position_ly",
+     "sample": [
+      -39,
+      8,
+      5
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "friendly"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_kesh",
+    "down": "star_oshene",
+    "left": "star_kesh",
+    "right": "star_stelk"
+   }
+  },
+  {
+   "name": "star_brannoc",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    11,
+    -194
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "brannoc_system.name",
+     "sample": "Orrhold"
+    },
+    "position": {
+     "source": "brannoc_system.values.position_ly",
+     "sample": [
+      22,
+      28,
+      4
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "wary"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_stelk",
+    "down": "star_selvane",
+    "left": "star_ombrey",
+    "right": "star_joined"
+   }
+  },
+  {
+   "name": "star_hallin",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -614,
+    104
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "hallin_system.name",
+     "sample": "Ember Reach"
+    },
+    "position": {
+     "source": "hallin_system.values.position_ly",
+     "sample": [
+      -17,
+      -31,
+      8
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "friendly"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "go": "jump",
+   "directions": {
+    "up": "star_stelk",
+    "down": "star_joined",
+    "left": "star_amarit",
+    "right": "star_marowen"
+   }
+  },
+  {
+   "name": "star_human",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -438,
+    1
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "human_system.name",
+     "sample": "Meridian"
+    },
+    "position": {
+     "source": "human_system.values.position_ly",
+     "sample": [
+      -9,
+      -6,
+      1
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "friendly"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_ombrey",
+    "down": "star_marowen",
+    "left": "star_oshene",
+    "right": "star_pellin"
+   }
+  },
+  {
+   "name": "star_joined",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    160,
+    320
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "joined_system.name",
+     "sample": "Concurrence, 79 ly"
+    },
+    "position": {
+     "source": "joined_system.values.position_ly",
+     "sample": [
+      62,
+      -36,
+      -14
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "hostile"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_selvane",
+    "left": "star_selvane"
+   }
+  },
+  {
+   "name": "star_kesh",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -839,
+    -330
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "kesh_system.name",
+     "sample": "Assent, 87 ly"
+    },
+    "position": {
+     "source": "kesh_system.values.position_ly",
+     "sample": [
+      -70,
+      55,
+      11
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "wary"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "down": "star_amarit",
+    "right": "star_amarit"
+   }
+  },
+  {
+   "name": "star_lorune",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -195,
+    -66
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "lorune_system.name",
+     "sample": "Emberwick"
+    },
+    "position": {
+     "source": "lorune_system.values.position_ly",
+     "sample": [
+      13,
+      -2,
+      12
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "friendly"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_ombrey",
+    "down": "star_marowen",
+    "left": "star_human",
+    "right": "star_selvane"
+   }
+  },
+  {
+   "name": "star_marowen",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -331,
+    121
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "marowen_system.name",
+     "sample": "Fairhaven"
+    },
+    "position": {
+     "source": "marowen_system.values.position_ly",
+     "sample": [
+      6,
+      -19,
+      3
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "friendly"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_pellin",
+    "down": "star_joined",
+    "left": "star_hallin",
+    "right": "star_pellin"
+   }
+  },
+  {
+   "name": "star_ombrey",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -382,
+    -222
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "ombrey_system.name",
+     "sample": "Surety"
+    },
+    "position": {
+     "source": "ombrey_system.values.position_ly",
+     "sample": [
+      -12,
+      17,
+      6
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "friendly"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_kesh",
+    "down": "star_lorune",
+    "left": "star_stelk",
+    "right": "star_brannoc"
+   }
+  },
+  {
+   "name": "star_oshene",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -629,
+    54
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "oshene_system.name",
+     "sample": "Long Count"
+    },
+    "position": {
+     "source": "oshene_system.values.position_ly",
+     "sample": [
+      -25,
+      -13,
+      -4
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "friendly"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_amarit",
+    "down": "star_marowen",
+    "left": "star_amarit",
+    "right": "star_human"
+   }
+  },
+  {
+   "name": "star_pellin",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -232,
+    -17
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "pellin_system.name",
+     "sample": "Haggle"
+    },
+    "position": {
+     "source": "pellin_system.values.position_ly",
+     "sample": [
+      4,
+      13,
+      -9
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "wary"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_ombrey",
+    "down": "star_marowen",
+    "left": "star_human",
+    "right": "star_selvane"
+   }
+  },
+  {
+   "name": "star_selvane",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    32,
+    51
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "selvane_system.name",
+     "sample": "Lowlight"
+    },
+    "position": {
+     "source": "selvane_system.values.position_ly",
+     "sample": [
+      31,
+      9,
+      -5
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "wary"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_brannoc",
+    "down": "star_joined",
+    "left": "star_pellin",
+    "right": "star_joined"
+   }
+  },
+  {
+   "name": "star_stelk",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -552,
+    -246
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "data": {
+    "name": {
+     "source": "stelk_system.name",
+     "sample": "Assize"
+    },
+    "position": {
+     "source": "stelk_system.values.position_ly",
+     "sample": [
+      -31,
+      24,
+      -3
+     ]
+    },
+    "stance": {
+     "source": "human.relations",
+     "sample": "wary"
+    }
+   },
+   "focusable": true,
+   "press": "Set a course",
+   "directions": {
+    "up": "star_kesh",
+    "down": "star_oshene",
+    "left": "star_amarit",
+    "right": "star_ombrey"
+   }
+  },
+  {
+   "name": "details",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    310,
+    -374
+   ],
+   "size": [
+    554,
+    770
+   ],
+   "data": {
+    "name": {
+     "source": "hallin_system.name",
+     "sample": "Ember Reach"
+    },
+    "long": {
+     "source": "hallin_system.long",
+     "sample": "Ion storms and drifting ice cross every lane out here, and the lanes are still used, because there is no other way round. The Rimewatch keeps them open with too few ships."
+    },
+    "star": {
+     "source": "hallin_system.values.star.class",
+     "sample": "K"
+    },
+    "worlds": {
+     "source": "hallin_system.values.worlds",
+     "sample": 10
+    }
+   }
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -108
+   ],
+   "size": [
+    1920,
+    108
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  }
+ ],
+ "picture": null
+}

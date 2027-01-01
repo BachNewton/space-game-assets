@@ -1,0 +1,2057 @@
+{
+ "about": "Built by ui/build/icons.py. `use` says which icon belongs to a value in catalog/catalog.json.",
+ "use": {
+  "kind": {
+   "asteroid": "kinds/asteroid",
+   "beacon": "kinds/beacon",
+   "capital": "kinds/capital",
+   "civilian_ship": "kinds/civilian_ship",
+   "clothing": "kinds/clothing",
+   "culture": "kinds/culture",
+   "currency": "kinds/currency",
+   "debris": "kinds/debris",
+   "derelict": "kinds/derelict",
+   "effect": "kinds/effect",
+   "good": "kinds/good",
+   "material": "kinds/material",
+   "melee_weapon": "kinds/melee_weapon",
+   "nebula": "kinds/nebula",
+   "people_kit": "kinds/people_kit",
+   "person": "kinds/person",
+   "point_of_interest": "kinds/point_of_interest",
+   "ranged_weapon": "kinds/ranged_weapon",
+   "room": "kinds/room",
+   "satellite": "kinds/satellite",
+   "scanner": "kinds/scanner",
+   "shuttlecraft": "kinds/shuttlecraft",
+   "spacesuit": "kinds/spacesuit",
+   "starship": "kinds/starship",
+   "station": "kinds/station",
+   "system": "kinds/system",
+   "tool": "kinds/tool",
+   "world": "kinds/world"
+  },
+  "culture": {
+   "human": "emblems/human",
+   "marowen": "emblems/marowen",
+   "oshene": "emblems/oshene",
+   "selvane": "emblems/selvane",
+   "brannoc": "emblems/brannoc",
+   "pellin": "emblems/pellin",
+   "ombrey": "emblems/ombrey",
+   "hallin": "emblems/hallin",
+   "stelk": "emblems/stelk",
+   "amarit": "emblems/amarit",
+   "lorune": "emblems/lorune",
+   "kesh": "emblems/kesh",
+   "joined": "emblems/joined",
+   "likewise": "emblems/likewise",
+   "tender": "emblems/tender"
+  },
+  "good_group": {
+   "medicine": "goods/medicine",
+   "ship_parts": "goods/ship_parts",
+   "luxury": "goods/luxury",
+   "food": "goods/food",
+   "culture": "goods/culture_goods",
+   "fuel": "goods/fuel",
+   "arms": "goods/arms",
+   "living": "goods/living",
+   "tools": "goods/tools_goods",
+   "documents": "goods/documents"
+  },
+  "material": {
+   "material_carbon": "materials/material_carbon",
+   "material_copper": "materials/material_copper",
+   "material_deuterium": "materials/material_deuterium",
+   "material_field_crystal": "materials/material_field_crystal",
+   "material_gold": "materials/material_gold",
+   "material_ice": "materials/material_ice",
+   "material_iron": "materials/material_iron",
+   "material_platinum": "materials/material_platinum",
+   "material_quartz": "materials/material_quartz",
+   "material_rare_earths": "materials/material_rare_earths",
+   "material_sulfur": "materials/material_sulfur",
+   "material_titanium": "materials/material_titanium",
+   "material_uranium": "materials/material_uranium"
+  },
+  "hazard": {
+   "no_air": "dangers/no_air",
+   "no_ground": "dangers/no_ground",
+   "thin_air": "dangers/thin_air",
+   "deep_cold": "dangers/deep_cold",
+   "beyond_a_suit": "dangers/beyond_a_suit",
+   "heavy_gravity": "dangers/heavy_gravity",
+   "heat": "dangers/heat",
+   "lava": "dangers/lava",
+   "weak_gravity": "dangers/weak_gravity"
+  },
+  "danger": {
+   "fragile": "dangers/fragile",
+   "cold_chain": "dangers/cold_chain",
+   "explosive": "dangers/explosive",
+   "toxic": "dangers/toxic",
+   "alive": "dangers/alive",
+   "radioactive": "dangers/radioactive"
+  },
+  "service": {
+   "archive": "goods/culture_goods",
+   "fuel": "goods/fuel",
+   "contracts": "goods/documents",
+   "medical": "systems/medical",
+   "talks": "actions/talk",
+   "repair": "actions/repair",
+   "trade": "actions/trade",
+   "shipyard": "kinds/starship",
+   "mining_sales": "kinds/material",
+   "refuge": "systems/lifeboat"
+  },
+  "world_kind": {
+   "rock": "map/world_rock",
+   "desert": "map/world_desert",
+   "living": "map/world_living",
+   "ocean": "map/world_ocean",
+   "ice": "map/world_ice",
+   "icegiant": "map/world_icegiant",
+   "gas": "map/world_gas",
+   "lava": "map/world_lava"
+  },
+  "place_type": {
+   "natural_wonder": "map/natural_wonder",
+   "fossil": "map/fossil",
+   "wreck": "map/wreck",
+   "signal": "map/signal",
+   "ruin": "map/ruin",
+   "hideout": "map/hideout",
+   "outpost": "map/outpost",
+   "vault": "map/vault",
+   "machine": "map/machine",
+   "living_thing": "map/living_thing",
+   "settlement": "map/settlement",
+   "monument": "map/monument"
+  },
+  "stance": {
+   "ally": "status/friendly",
+   "trade": "status/friendly",
+   "rival": "status/wary",
+   "conflict": "status/hostile"
+  }
+ },
+ "icons": {
+  "kinds/asteroid": {
+   "name": "Asteroid",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/beacon": {
+   "name": "Beacon",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/capital": {
+   "name": "Capital city",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/civilian_ship": {
+   "name": "Civilian ship",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/clothing": {
+   "name": "Clothing",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/culture": {
+   "name": "Culture",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/currency": {
+   "name": "Money",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/debris": {
+   "name": "Debris",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/derelict": {
+   "name": "Derelict",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/effect": {
+   "name": "Blast",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/good": {
+   "name": "Goods",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/material": {
+   "name": "Raw material",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/melee_weapon": {
+   "name": "Hand to hand weapon",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/nebula": {
+   "name": "Nebula",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/people_kit": {
+   "name": "People kit",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/person": {
+   "name": "Person",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/point_of_interest": {
+   "name": "Point of interest",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/ranged_weapon": {
+   "name": "Rifle",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/room": {
+   "name": "Room",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/satellite": {
+   "name": "Satellite",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/scanner": {
+   "name": "Hand scanner",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/shuttlecraft": {
+   "name": "Shuttlecraft",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/spacesuit": {
+   "name": "Spacesuit",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/starship": {
+   "name": "Starship",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/station": {
+   "name": "Station",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/system": {
+   "name": "Star system",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/tool": {
+   "name": "Tool",
+   "w": 24,
+   "h": 24
+  },
+  "kinds/world": {
+   "name": "World",
+   "w": 24,
+   "h": 24
+  },
+  "systems/shield": {
+   "name": "Shield",
+   "w": 24,
+   "h": 24
+  },
+  "systems/hull": {
+   "name": "Hull",
+   "w": 24,
+   "h": 24
+  },
+  "systems/beam": {
+   "name": "Beams",
+   "w": 24,
+   "h": 24
+  },
+  "systems/torpedo": {
+   "name": "Torpedoes",
+   "w": 24,
+   "h": 24
+  },
+  "systems/tractor": {
+   "name": "Tractor beam",
+   "w": 24,
+   "h": 24
+  },
+  "systems/drive": {
+   "name": "Engines",
+   "w": 24,
+   "h": 24
+  },
+  "systems/jump_drive": {
+   "name": "Jump drive",
+   "w": 24,
+   "h": 24
+  },
+  "systems/thrusters": {
+   "name": "Thrusters",
+   "w": 24,
+   "h": 24
+  },
+  "systems/sensors": {
+   "name": "Sensors",
+   "w": 24,
+   "h": 24
+  },
+  "systems/life_support": {
+   "name": "Life support",
+   "w": 24,
+   "h": 24
+  },
+  "systems/reactor": {
+   "name": "Reactor",
+   "w": 24,
+   "h": 24
+  },
+  "systems/transporter": {
+   "name": "Transporter",
+   "w": 24,
+   "h": 24
+  },
+  "systems/cargo_hold": {
+   "name": "Cargo hold",
+   "w": 24,
+   "h": 24
+  },
+  "systems/comms": {
+   "name": "Communications",
+   "w": 24,
+   "h": 24
+  },
+  "systems/docking_collar": {
+   "name": "Docking collar",
+   "w": 24,
+   "h": 24
+  },
+  "systems/lifeboat": {
+   "name": "Lifeboats",
+   "w": 24,
+   "h": 24
+  },
+  "systems/medical": {
+   "name": "Medical",
+   "w": 24,
+   "h": 24
+  },
+  "systems/helm": {
+   "name": "Helm",
+   "w": 24,
+   "h": 24
+  },
+  "systems/gravity": {
+   "name": "Gravity",
+   "w": 24,
+   "h": 24
+  },
+  "systems/heat": {
+   "name": "Heat",
+   "w": 24,
+   "h": 24
+  },
+  "actions/scan": {
+   "name": "Scan",
+   "w": 24,
+   "h": 24
+  },
+  "actions/study": {
+   "name": "Study",
+   "w": 24,
+   "h": 24
+  },
+  "actions/hail": {
+   "name": "Hail",
+   "w": 24,
+   "h": 24
+  },
+  "actions/dock": {
+   "name": "Dock",
+   "w": 24,
+   "h": 24
+  },
+  "actions/undock": {
+   "name": "Undock",
+   "w": 24,
+   "h": 24
+  },
+  "actions/land": {
+   "name": "Land",
+   "w": 24,
+   "h": 24
+  },
+  "actions/take_off": {
+   "name": "Take off",
+   "w": 24,
+   "h": 24
+  },
+  "actions/mine": {
+   "name": "Mine",
+   "w": 24,
+   "h": 24
+  },
+  "actions/drill": {
+   "name": "Drill",
+   "w": 24,
+   "h": 24
+  },
+  "actions/trade": {
+   "name": "Trade",
+   "w": 24,
+   "h": 24
+  },
+  "actions/buy": {
+   "name": "Buy",
+   "w": 24,
+   "h": 24
+  },
+  "actions/sell": {
+   "name": "Sell",
+   "w": 24,
+   "h": 24
+  },
+  "actions/pick_up": {
+   "name": "Pick up",
+   "w": 24,
+   "h": 24
+  },
+  "actions/drop": {
+   "name": "Drop",
+   "w": 24,
+   "h": 24
+  },
+  "actions/carry": {
+   "name": "Carry",
+   "w": 24,
+   "h": 24
+  },
+  "actions/use": {
+   "name": "Use",
+   "w": 24,
+   "h": 24
+  },
+  "actions/open": {
+   "name": "Open",
+   "w": 24,
+   "h": 24
+  },
+  "actions/close": {
+   "name": "Close",
+   "w": 24,
+   "h": 24
+  },
+  "actions/talk": {
+   "name": "Talk",
+   "w": 24,
+   "h": 24
+  },
+  "actions/attack": {
+   "name": "Attack",
+   "w": 24,
+   "h": 24
+  },
+  "actions/block": {
+   "name": "Block",
+   "w": 24,
+   "h": 24
+  },
+  "actions/dodge": {
+   "name": "Dodge",
+   "w": 24,
+   "h": 24
+  },
+  "actions/cover": {
+   "name": "Take cover",
+   "w": 24,
+   "h": 24
+  },
+  "actions/aim": {
+   "name": "Aim",
+   "w": 24,
+   "h": 24
+  },
+  "actions/reload": {
+   "name": "Reload",
+   "w": 24,
+   "h": 24
+  },
+  "actions/climb": {
+   "name": "Climb",
+   "w": 24,
+   "h": 24
+  },
+  "actions/sit": {
+   "name": "Sit",
+   "w": 24,
+   "h": 24
+  },
+  "actions/beam_over": {
+   "name": "Transport",
+   "w": 24,
+   "h": 24
+  },
+  "actions/tow": {
+   "name": "Tow",
+   "w": 24,
+   "h": 24
+  },
+  "actions/repair": {
+   "name": "Repair",
+   "w": 24,
+   "h": 24
+  },
+  "actions/heal": {
+   "name": "Heal",
+   "w": 24,
+   "h": 24
+  },
+  "actions/orbit": {
+   "name": "Orbit",
+   "w": 24,
+   "h": 24
+  },
+  "actions/jump": {
+   "name": "Jump",
+   "w": 24,
+   "h": 24
+  },
+  "actions/match_speed": {
+   "name": "Match speed",
+   "w": 24,
+   "h": 24
+  },
+  "actions/lock_target": {
+   "name": "Lock on",
+   "w": 24,
+   "h": 24
+  },
+  "actions/next_target": {
+   "name": "Next target",
+   "w": 24,
+   "h": 24
+  },
+  "actions/evade": {
+   "name": "Evade",
+   "w": 24,
+   "h": 24
+  },
+  "actions/hold_fire": {
+   "name": "Hold fire",
+   "w": 24,
+   "h": 24
+  },
+  "actions/leave": {
+   "name": "Leave",
+   "w": 24,
+   "h": 24
+  },
+  "actions/follow": {
+   "name": "Follow",
+   "w": 24,
+   "h": 24
+  },
+  "actions/group_up": {
+   "name": "Form up",
+   "w": 24,
+   "h": 24
+  },
+  "actions/mark": {
+   "name": "Mark for the crew",
+   "w": 24,
+   "h": 24
+  },
+  "actions/wait": {
+   "name": "Wait",
+   "w": 24,
+   "h": 24
+  },
+  "actions/power": {
+   "name": "Move power",
+   "w": 24,
+   "h": 24
+  },
+  "actions/give_order": {
+   "name": "Give an order",
+   "w": 24,
+   "h": 24
+  },
+  "status/friendly": {
+   "name": "Friend: a circle",
+   "w": 24,
+   "h": 24
+  },
+  "status/wary": {
+   "name": "Not decided: a square",
+   "w": 24,
+   "h": 24
+  },
+  "status/hostile": {
+   "name": "Hostile: a diamond",
+   "w": 24,
+   "h": 24
+  },
+  "status/unknown": {
+   "name": "Unknown contact",
+   "w": 24,
+   "h": 24
+  },
+  "status/wounded": {
+   "name": "Wounded",
+   "w": 24,
+   "h": 24
+  },
+  "status/stunned": {
+   "name": "Stunned",
+   "w": 24,
+   "h": 24
+  },
+  "status/low_air": {
+   "name": "Air is low",
+   "w": 24,
+   "h": 24
+  },
+  "status/burning": {
+   "name": "On fire",
+   "w": 24,
+   "h": 24
+  },
+  "status/frozen": {
+   "name": "Freezing",
+   "w": 24,
+   "h": 24
+  },
+  "status/shield_down": {
+   "name": "Shield down",
+   "w": 24,
+   "h": 24
+  },
+  "status/breach": {
+   "name": "Hull breach",
+   "w": 24,
+   "h": 24
+  },
+  "status/disabled": {
+   "name": "Disabled",
+   "w": 24,
+   "h": 24
+  },
+  "status/low_fuel": {
+   "name": "Fuel is low",
+   "w": 24,
+   "h": 24
+  },
+  "status/overheated": {
+   "name": "Too hot",
+   "w": 24,
+   "h": 24
+  },
+  "status/charging": {
+   "name": "Charging",
+   "w": 24,
+   "h": 24
+  },
+  "status/targeted": {
+   "name": "Somebody has locked on to you",
+   "w": 24,
+   "h": 24
+  },
+  "status/signal_lost": {
+   "name": "No signal",
+   "w": 24,
+   "h": 24
+  },
+  "status/docked": {
+   "name": "Docked",
+   "w": 24,
+   "h": 24
+  },
+  "status/hidden": {
+   "name": "Not seen",
+   "w": 24,
+   "h": 24
+  },
+  "status/seen": {
+   "name": "Seen",
+   "w": 24,
+   "h": 24
+  },
+  "status/banned": {
+   "name": "Banned here",
+   "w": 24,
+   "h": 24
+  },
+  "status/wanted": {
+   "name": "Wanted here",
+   "w": 24,
+   "h": 24
+  },
+  "status/connected": {
+   "name": "In the game",
+   "w": 24,
+   "h": 24
+  },
+  "status/speaking": {
+   "name": "Speaking",
+   "w": 24,
+   "h": 24
+  },
+  "status/asleep": {
+   "name": "Off watch",
+   "w": 24,
+   "h": 24
+  },
+  "status/on_watch": {
+   "name": "On watch",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/no_air": {
+   "name": "No air",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/thin_air": {
+   "name": "Thin air",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/no_ground": {
+   "name": "No ground to land on",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/deep_cold": {
+   "name": "Deep cold",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/heat": {
+   "name": "Heat",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/beyond_a_suit": {
+   "name": "No suit survives this",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/heavy_gravity": {
+   "name": "Heavy gravity",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/weak_gravity": {
+   "name": "Weak gravity",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/lava": {
+   "name": "Lava",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/fragile": {
+   "name": "Fragile",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/cold_chain": {
+   "name": "Keep cold",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/explosive": {
+   "name": "Explosive",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/toxic": {
+   "name": "Poison",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/alive": {
+   "name": "Alive: needs care",
+   "w": 24,
+   "h": 24
+  },
+  "dangers/radioactive": {
+   "name": "Radioactive",
+   "w": 24,
+   "h": 24
+  },
+  "goods/medicine": {
+   "name": "Medicine",
+   "w": 24,
+   "h": 24
+  },
+  "goods/ship_parts": {
+   "name": "Ship parts",
+   "w": 24,
+   "h": 24
+  },
+  "goods/luxury": {
+   "name": "Luxuries",
+   "w": 24,
+   "h": 24
+  },
+  "goods/food": {
+   "name": "Food",
+   "w": 24,
+   "h": 24
+  },
+  "goods/culture_goods": {
+   "name": "Art and books",
+   "w": 24,
+   "h": 24
+  },
+  "goods/fuel": {
+   "name": "Fuel",
+   "w": 24,
+   "h": 24
+  },
+  "goods/arms": {
+   "name": "Arms",
+   "w": 24,
+   "h": 24
+  },
+  "goods/living": {
+   "name": "Living things",
+   "w": 24,
+   "h": 24
+  },
+  "goods/tools_goods": {
+   "name": "Tools",
+   "w": 24,
+   "h": 24
+  },
+  "goods/documents": {
+   "name": "Documents",
+   "w": 24,
+   "h": 24
+  },
+  "quests/quest": {
+   "name": "Quest",
+   "w": 24,
+   "h": 24
+  },
+  "quests/quest_ready": {
+   "name": "Quest: go back and report",
+   "w": 24,
+   "h": 24
+  },
+  "quests/quest_done": {
+   "name": "Quest done",
+   "w": 24,
+   "h": 24
+  },
+  "quests/quest_failed": {
+   "name": "Quest failed",
+   "w": 24,
+   "h": 24
+  },
+  "quests/objective": {
+   "name": "To do",
+   "w": 24,
+   "h": 24
+  },
+  "quests/objective_done": {
+   "name": "Done",
+   "w": 24,
+   "h": 24
+  },
+  "quests/objective_optional": {
+   "name": "To do, if you choose",
+   "w": 24,
+   "h": 24
+  },
+  "quests/clue": {
+   "name": "Clue",
+   "w": 24,
+   "h": 24
+  },
+  "quests/time_limit": {
+   "name": "Time is running out",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/say": {
+   "name": "Say",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/ask": {
+   "name": "Ask",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/offer": {
+   "name": "Offer",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/promise": {
+   "name": "Give your word",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/threaten": {
+   "name": "Threaten",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/refuse": {
+   "name": "Refuse",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/agree": {
+   "name": "Agree",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/persuade": {
+   "name": "Persuade",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/science": {
+   "name": "Use what you know",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/listen": {
+   "name": "Listen",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/end_call": {
+   "name": "End the call",
+   "w": 24,
+   "h": 24
+  },
+  "dialogue/consult": {
+   "name": "Ask your crew",
+   "w": 24,
+   "h": 24
+  },
+  "map/you": {
+   "name": "You",
+   "w": 24,
+   "h": 24
+  },
+  "map/star": {
+   "name": "Star",
+   "w": 24,
+   "h": 24
+  },
+  "map/destination": {
+   "name": "Destination",
+   "w": 24,
+   "h": 24
+  },
+  "map/course": {
+   "name": "Course",
+   "w": 24,
+   "h": 24
+  },
+  "map/waypoint": {
+   "name": "Waypoint",
+   "w": 24,
+   "h": 24
+  },
+  "map/range": {
+   "name": "Jump range",
+   "w": 24,
+   "h": 24
+  },
+  "map/border": {
+   "name": "Border",
+   "w": 24,
+   "h": 24
+  },
+  "map/lane": {
+   "name": "Lane",
+   "w": 24,
+   "h": 24
+  },
+  "map/distress": {
+   "name": "Distress call",
+   "w": 24,
+   "h": 24
+  },
+  "map/player": {
+   "name": "Another player",
+   "w": 24,
+   "h": 24
+  },
+  "map/world_rock": {
+   "name": "Rock world",
+   "w": 24,
+   "h": 24
+  },
+  "map/world_desert": {
+   "name": "Desert world",
+   "w": 24,
+   "h": 24
+  },
+  "map/world_living": {
+   "name": "Living world",
+   "w": 24,
+   "h": 24
+  },
+  "map/world_ocean": {
+   "name": "Ocean world",
+   "w": 24,
+   "h": 24
+  },
+  "map/world_ice": {
+   "name": "Ice world",
+   "w": 24,
+   "h": 24
+  },
+  "map/world_icegiant": {
+   "name": "Ice giant",
+   "w": 24,
+   "h": 24
+  },
+  "map/world_gas": {
+   "name": "Gas giant",
+   "w": 24,
+   "h": 24
+  },
+  "map/world_lava": {
+   "name": "Lava world",
+   "w": 24,
+   "h": 24
+  },
+  "map/natural_wonder": {
+   "name": "Natural wonder",
+   "w": 24,
+   "h": 24
+  },
+  "map/fossil": {
+   "name": "Fossil",
+   "w": 24,
+   "h": 24
+  },
+  "map/wreck": {
+   "name": "Wreck",
+   "w": 24,
+   "h": 24
+  },
+  "map/signal": {
+   "name": "Signal",
+   "w": 24,
+   "h": 24
+  },
+  "map/ruin": {
+   "name": "Ruin",
+   "w": 24,
+   "h": 24
+  },
+  "map/hideout": {
+   "name": "Hideout",
+   "w": 24,
+   "h": 24
+  },
+  "map/outpost": {
+   "name": "Outpost",
+   "w": 24,
+   "h": 24
+  },
+  "map/vault": {
+   "name": "Vault",
+   "w": 24,
+   "h": 24
+  },
+  "map/machine": {
+   "name": "Machine",
+   "w": 24,
+   "h": 24
+  },
+  "map/living_thing": {
+   "name": "Living thing",
+   "w": 24,
+   "h": 24
+  },
+  "map/settlement": {
+   "name": "Settlement",
+   "w": 24,
+   "h": 24
+  },
+  "map/monument": {
+   "name": "Monument",
+   "w": 24,
+   "h": 24
+  },
+  "menu/continue": {
+   "name": "Continue",
+   "w": 24,
+   "h": 24
+  },
+  "menu/new_game": {
+   "name": "New game",
+   "w": 24,
+   "h": 24
+  },
+  "menu/load": {
+   "name": "Load",
+   "w": 24,
+   "h": 24
+  },
+  "menu/save": {
+   "name": "Save",
+   "w": 24,
+   "h": 24
+  },
+  "menu/settings": {
+   "name": "Settings",
+   "w": 24,
+   "h": 24
+  },
+  "menu/controls": {
+   "name": "Controls",
+   "w": 24,
+   "h": 24
+  },
+  "menu/sound": {
+   "name": "Sound",
+   "w": 24,
+   "h": 24
+  },
+  "menu/display": {
+   "name": "Display",
+   "w": 24,
+   "h": 24
+  },
+  "menu/language": {
+   "name": "Language",
+   "w": 24,
+   "h": 24
+  },
+  "menu/accessibility": {
+   "name": "Reading and comfort",
+   "w": 24,
+   "h": 24
+  },
+  "menu/co_op": {
+   "name": "Play together",
+   "w": 24,
+   "h": 24
+  },
+  "menu/cargo": {
+   "name": "Cargo",
+   "w": 24,
+   "h": 24
+  },
+  "menu/map": {
+   "name": "Star map",
+   "w": 24,
+   "h": 24
+  },
+  "menu/log": {
+   "name": "Quest log",
+   "w": 24,
+   "h": 24
+  },
+  "menu/ship": {
+   "name": "Ship",
+   "w": 24,
+   "h": 24
+  },
+  "menu/crew": {
+   "name": "Crew",
+   "w": 24,
+   "h": 24
+  },
+  "menu/quit": {
+   "name": "Quit",
+   "w": 24,
+   "h": 24
+  },
+  "menu/search": {
+   "name": "Search",
+   "w": 24,
+   "h": 24
+  },
+  "menu/filter": {
+   "name": "Filter",
+   "w": 24,
+   "h": 24
+  },
+  "menu/sort": {
+   "name": "Sort",
+   "w": 24,
+   "h": 24
+  },
+  "menu/back": {
+   "name": "Back",
+   "w": 24,
+   "h": 24
+  },
+  "menu/check": {
+   "name": "Yes",
+   "w": 24,
+   "h": 24
+  },
+  "menu/cross": {
+   "name": "No",
+   "w": 24,
+   "h": 24
+  },
+  "menu/plus": {
+   "name": "More",
+   "w": 24,
+   "h": 24
+  },
+  "menu/minus": {
+   "name": "Less",
+   "w": 24,
+   "h": 24
+  },
+  "menu/up": {
+   "name": "Up",
+   "w": 24,
+   "h": 24
+  },
+  "menu/down": {
+   "name": "Down",
+   "w": 24,
+   "h": 24
+  },
+  "menu/left": {
+   "name": "Left",
+   "w": 24,
+   "h": 24
+  },
+  "menu/right": {
+   "name": "Right",
+   "w": 24,
+   "h": 24
+  },
+  "menu/info": {
+   "name": "Information",
+   "w": 24,
+   "h": 24
+  },
+  "menu/warning": {
+   "name": "Warning: a triangle",
+   "w": 24,
+   "h": 24
+  },
+  "menu/alert": {
+   "name": "Alert: a solid diamond",
+   "w": 24,
+   "h": 24
+  },
+  "menu/lock": {
+   "name": "Locked",
+   "w": 24,
+   "h": 24
+  },
+  "menu/unlock": {
+   "name": "Not locked",
+   "w": 24,
+   "h": 24
+  },
+  "menu/pin": {
+   "name": "Follow this",
+   "w": 24,
+   "h": 24
+  },
+  "menu/delete": {
+   "name": "Delete",
+   "w": 24,
+   "h": 24
+  },
+  "menu/time": {
+   "name": "Time",
+   "w": 24,
+   "h": 24
+  },
+  "menu/mass": {
+   "name": "Mass",
+   "w": 24,
+   "h": 24
+  },
+  "menu/volume": {
+   "name": "Room it takes",
+   "w": 24,
+   "h": 24
+  },
+  "menu/price": {
+   "name": "Price",
+   "w": 24,
+   "h": 24
+  },
+  "menu/distance": {
+   "name": "Distance",
+   "w": 24,
+   "h": 24
+  },
+  "menu/speed": {
+   "name": "Speed",
+   "w": 24,
+   "h": 24
+  },
+  "menu/damage": {
+   "name": "Damage",
+   "w": 24,
+   "h": 24
+  },
+  "menu/photo": {
+   "name": "Picture",
+   "w": 24,
+   "h": 24
+  },
+  "menu/help": {
+   "name": "Help",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_carbon": {
+   "name": "Carbon stock",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_copper": {
+   "name": "Copper",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_deuterium": {
+   "name": "Deuterium",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_field_crystal": {
+   "name": "Field crystal",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_gold": {
+   "name": "Gold",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_ice": {
+   "name": "Water ice",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_iron": {
+   "name": "Nickel-iron",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_platinum": {
+   "name": "Platinum metals",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_quartz": {
+   "name": "Clear quartz",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_rare_earths": {
+   "name": "Rare earths",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_sulfur": {
+   "name": "Sulfur",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_titanium": {
+   "name": "Titanium ore",
+   "w": 24,
+   "h": 24
+  },
+  "materials/material_uranium": {
+   "name": "Uranium ore",
+   "w": 24,
+   "h": 24
+  },
+  "emblems/human": {
+   "name": "The united human future",
+   "about": "An arc over a line: a sky over a horizon",
+   "color": "#5b9dff",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/marowen": {
+   "name": "Concord of Harbors",
+   "about": "Three hulls moored on one horizon",
+   "color": "#ffb347",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/oshene": {
+   "name": "Quiet Order",
+   "about": "Two readings of one light",
+   "color": "#efe6c8",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/selvane": {
+   "name": "Veiled Assembly",
+   "about": "A seed of plates with every seam closed",
+   "color": "#ff6fae",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/brannoc": {
+   "name": "Hearth-Oath Clans",
+   "about": "An open hearth with one flame",
+   "color": "#ff6a35",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/pellin": {
+   "name": "Loose Tide",
+   "about": "Two halves of different ships, made to fit",
+   "color": "#45e0e6",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/ombrey": {
+   "name": "Ledger Houses",
+   "about": "An eight-sided hall with a sealed account inside",
+   "color": "#f2c14e",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/hallin": {
+   "name": "Rimewatch",
+   "about": "A hexagon that is never closed",
+   "color": "#ff8f84",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/stelk": {
+   "name": "Directorate",
+   "about": "A gate inside a gate inside a gate",
+   "color": "#d3e05a",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/amarit": {
+   "name": "The Kindled",
+   "about": "A ring, broken and mended",
+   "color": "#ffa14a",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/lorune": {
+   "name": "Palimpsest College",
+   "about": "Two strands read together",
+   "color": "#c0a2ff",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/kesh": {
+   "name": "The Provident Mandate",
+   "about": "A closed order, and the line nobody has read",
+   "color": "#c8f04a",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/joined": {
+   "name": "The Assent",
+   "about": "One ring, without a beginning",
+   "color": "#f4f6ff",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/likewise": {
+   "name": "Likewise",
+   "about": "Nearly equal",
+   "color": "#5fe39a",
+   "w": 48,
+   "h": 48
+  },
+  "emblems/tender": {
+   "name": "Tenders",
+   "about": "A plate with one bolt replaced",
+   "color": "#5fe39a",
+   "w": 48,
+   "h": 48
+  },
+  "controller/a": {
+   "name": "A",
+   "w": 24,
+   "h": 24
+  },
+  "controller/b": {
+   "name": "B",
+   "w": 24,
+   "h": 24
+  },
+  "controller/x": {
+   "name": "X",
+   "w": 24,
+   "h": 24
+  },
+  "controller/y": {
+   "name": "Y",
+   "w": 24,
+   "h": 24
+  },
+  "controller/lb": {
+   "name": "LB",
+   "w": 32,
+   "h": 24
+  },
+  "controller/rb": {
+   "name": "RB",
+   "w": 32,
+   "h": 24
+  },
+  "controller/lt": {
+   "name": "LT",
+   "w": 32,
+   "h": 24
+  },
+  "controller/rt": {
+   "name": "RT",
+   "w": 32,
+   "h": 24
+  },
+  "controller/view": {
+   "name": "View",
+   "w": 24,
+   "h": 24
+  },
+  "controller/menu": {
+   "name": "Menu",
+   "w": 24,
+   "h": 24
+  },
+  "controller/dpad": {
+   "name": "Direction pad",
+   "w": 24,
+   "h": 24
+  },
+  "controller/dpad_up": {
+   "name": "Direction pad, up",
+   "w": 24,
+   "h": 24
+  },
+  "controller/dpad_down": {
+   "name": "Direction pad, down",
+   "w": 24,
+   "h": 24
+  },
+  "controller/dpad_left": {
+   "name": "Direction pad, left",
+   "w": 24,
+   "h": 24
+  },
+  "controller/dpad_right": {
+   "name": "Direction pad, right",
+   "w": 24,
+   "h": 24
+  },
+  "controller/dpad_updown": {
+   "name": "Direction pad, up and down",
+   "w": 24,
+   "h": 24
+  },
+  "controller/dpad_leftright": {
+   "name": "Direction pad, left and right",
+   "w": 24,
+   "h": 24
+  },
+  "controller/ls": {
+   "name": "Left stick",
+   "w": 24,
+   "h": 24
+  },
+  "controller/ls_move": {
+   "name": "Left stick, any way",
+   "w": 24,
+   "h": 24
+  },
+  "controller/ls_updown": {
+   "name": "Left stick, up and down",
+   "w": 24,
+   "h": 24
+  },
+  "controller/ls_leftright": {
+   "name": "Left stick, left and right",
+   "w": 24,
+   "h": 24
+  },
+  "controller/ls_click": {
+   "name": "Press the left stick",
+   "w": 24,
+   "h": 24
+  },
+  "controller/rs": {
+   "name": "Right stick",
+   "w": 24,
+   "h": 24
+  },
+  "controller/rs_move": {
+   "name": "Right stick, any way",
+   "w": 24,
+   "h": 24
+  },
+  "controller/rs_updown": {
+   "name": "Right stick, up and down",
+   "w": 24,
+   "h": 24
+  },
+  "controller/rs_leftright": {
+   "name": "Right stick, left and right",
+   "w": 24,
+   "h": 24
+  },
+  "controller/rs_click": {
+   "name": "Press the right stick",
+   "w": 24,
+   "h": 24
+  },
+  "controller/pos_south": {
+   "name": "The lowest of the four buttons, for a controller with other letters",
+   "w": 24,
+   "h": 24
+  },
+  "controller/pos_east": {
+   "name": "The right of the four buttons, for a controller with other letters",
+   "w": 24,
+   "h": 24
+  },
+  "controller/pos_west": {
+   "name": "The left of the four buttons, for a controller with other letters",
+   "w": 24,
+   "h": 24
+  },
+  "controller/pos_north": {
+   "name": "The highest of the four buttons, for a controller with other letters",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_a": {
+   "name": "A",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_b": {
+   "name": "B",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_c": {
+   "name": "C",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_d": {
+   "name": "D",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_e": {
+   "name": "E",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_f": {
+   "name": "F",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_g": {
+   "name": "G",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_h": {
+   "name": "H",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_i": {
+   "name": "I",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_j": {
+   "name": "J",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_k": {
+   "name": "K",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_l": {
+   "name": "L",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_m": {
+   "name": "M",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_n": {
+   "name": "N",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_o": {
+   "name": "O",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_p": {
+   "name": "P",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_q": {
+   "name": "Q",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_r": {
+   "name": "R",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_s": {
+   "name": "S",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_t": {
+   "name": "T",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_u": {
+   "name": "U",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_v": {
+   "name": "V",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_w": {
+   "name": "W",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_x": {
+   "name": "X",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_y": {
+   "name": "Y",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_z": {
+   "name": "Z",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_0": {
+   "name": "0",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_1": {
+   "name": "1",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_2": {
+   "name": "2",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_3": {
+   "name": "3",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_4": {
+   "name": "4",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_5": {
+   "name": "5",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_6": {
+   "name": "6",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_7": {
+   "name": "7",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_8": {
+   "name": "8",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_9": {
+   "name": "9",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_esc": {
+   "name": "Esc",
+   "w": 32,
+   "h": 24
+  },
+  "keyboard/key_tab": {
+   "name": "Tab",
+   "w": 35,
+   "h": 24
+  },
+  "keyboard/key_shift": {
+   "name": "Shift",
+   "w": 40,
+   "h": 24
+  },
+  "keyboard/key_ctrl": {
+   "name": "Ctrl",
+   "w": 34,
+   "h": 24
+  },
+  "keyboard/key_alt": {
+   "name": "Alt",
+   "w": 29,
+   "h": 24
+  },
+  "keyboard/key_space": {
+   "name": "Space",
+   "w": 49,
+   "h": 24
+  },
+  "keyboard/key_enter": {
+   "name": "Enter",
+   "w": 44,
+   "h": 24
+  },
+  "keyboard/key_back": {
+   "name": "Back",
+   "w": 41,
+   "h": 24
+  },
+  "keyboard/key_del": {
+   "name": "Del",
+   "w": 32,
+   "h": 24
+  },
+  "keyboard/key_home": {
+   "name": "Home",
+   "w": 48,
+   "h": 24
+  },
+  "keyboard/key_end": {
+   "name": "End",
+   "w": 35,
+   "h": 24
+  },
+  "keyboard/key_pgup": {
+   "name": "PgUp",
+   "w": 45,
+   "h": 24
+  },
+  "keyboard/key_pgdn": {
+   "name": "PgDn",
+   "w": 44,
+   "h": 24
+  },
+  "keyboard/key_comma": {
+   "name": ",",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_period": {
+   "name": ".",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_minus": {
+   "name": "-",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_equals": {
+   "name": "=",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_slash": {
+   "name": "/",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_f1": {
+   "name": "F1",
+   "w": 26,
+   "h": 24
+  },
+  "keyboard/key_f2": {
+   "name": "F2",
+   "w": 26,
+   "h": 24
+  },
+  "keyboard/key_f3": {
+   "name": "F3",
+   "w": 26,
+   "h": 24
+  },
+  "keyboard/key_f4": {
+   "name": "F4",
+   "w": 26,
+   "h": 24
+  },
+  "keyboard/key_f5": {
+   "name": "F5",
+   "w": 26,
+   "h": 24
+  },
+  "keyboard/key_f6": {
+   "name": "F6",
+   "w": 26,
+   "h": 24
+  },
+  "keyboard/key_f7": {
+   "name": "F7",
+   "w": 26,
+   "h": 24
+  },
+  "keyboard/key_f8": {
+   "name": "F8",
+   "w": 26,
+   "h": 24
+  },
+  "keyboard/key_f9": {
+   "name": "F9",
+   "w": 26,
+   "h": 24
+  },
+  "keyboard/key_f10": {
+   "name": "F10",
+   "w": 34,
+   "h": 24
+  },
+  "keyboard/key_f11": {
+   "name": "F11",
+   "w": 34,
+   "h": 24
+  },
+  "keyboard/key_f12": {
+   "name": "F12",
+   "w": 34,
+   "h": 24
+  },
+  "keyboard/key_up": {
+   "name": "Up arrow",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_down": {
+   "name": "Down arrow",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_left": {
+   "name": "Left arrow",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_right": {
+   "name": "Right arrow",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/key_wasd": {
+   "name": "W, A, S and D",
+   "w": 49,
+   "h": 24
+  },
+  "keyboard/key_leftright": {
+   "name": "Left and right arrows",
+   "w": 38,
+   "h": 24
+  },
+  "keyboard/key_updown": {
+   "name": "Up and down arrows",
+   "w": 38,
+   "h": 24
+  },
+  "keyboard/mouse_left": {
+   "name": "Left mouse button",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/mouse_right": {
+   "name": "Right mouse button",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/mouse_middle": {
+   "name": "Press the wheel",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/mouse_wheel": {
+   "name": "Mouse wheel",
+   "w": 24,
+   "h": 24
+  },
+  "keyboard/mouse_move": {
+   "name": "Move the mouse",
+   "w": 24,
+   "h": 24
+  }
+ }
+}

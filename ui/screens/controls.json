@@ -1,0 +1,516 @@
+{
+ "id": "controls",
+ "name": "Controls",
+ "view": "menu",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Shows one set of buttons at a time. Everything can be changed, on a controller as on a keyboard.",
+ "layers": [
+  "ground",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "button_lt",
+ "buttons": [
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Change",
+   "side": "left"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Back",
+   "side": "left",
+   "go": "settings"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "Left-handed",
+   "side": "right"
+  },
+  {
+   "button": "x",
+   "key": "key_x",
+   "does": "Set back to normal",
+   "side": "right"
+  }
+ ],
+ "elements": [
+  {
+   "name": "ground",
+   "layer": "ground",
+   "anchor": "center",
+   "offset": [
+    -960,
+    -540
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "about": "Darkens the picture so that text can be read"
+  },
+  {
+   "name": "title",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -486
+   ],
+   "size": [
+    800,
+    70
+   ],
+   "about": "Where you are"
+  },
+  {
+   "name": "sets",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -444,
+    -380
+   ],
+   "size": [
+    1100,
+    64
+   ],
+   "about": "LB and RB change the set"
+  },
+  {
+   "name": "controller",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -340,
+    -210
+   ],
+   "size": [
+    680,
+    480
+   ],
+   "about": "A controller of no make in particular"
+  },
+  {
+   "name": "button_lt",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -294
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.lt",
+     "sample": "Launch torpedo"
+    },
+    "key": {
+     "source": "controls.battle.key.lt",
+     "sample": "mouse_right"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "down": "button_lb",
+    "right": "button_rt"
+   }
+  },
+  {
+   "name": "button_lb",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -194
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.lb",
+     "sample": "Roll left"
+    },
+    "key": {
+     "source": "controls.battle.key.lb",
+     "sample": "key_q"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_lt",
+    "down": "button_ls",
+    "right": "button_rb"
+   }
+  },
+  {
+   "name": "button_ls",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -94
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.ls",
+     "sample": "Turn"
+    },
+    "key": {
+     "source": "controls.battle.key.ls",
+     "sample": "mouse_move"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_lb",
+    "down": "button_ls_click",
+    "right": "button_y"
+   }
+  },
+  {
+   "name": "button_ls_click",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    6
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.ls_click",
+     "sample": "Match speed with target"
+    },
+    "key": {
+     "source": "controls.battle.key.ls_click",
+     "sample": "key_f"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_ls",
+    "down": "button_dpad",
+    "right": "button_x"
+   }
+  },
+  {
+   "name": "button_dpad",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    106
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.dpad",
+     "sample": "Speed and targets"
+    },
+    "key": {
+     "source": "controls.battle.key.dpad",
+     "sample": "mouse_wheel"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_ls_click",
+    "down": "button_view",
+    "right": "button_b"
+   }
+  },
+  {
+   "name": "button_view",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    206
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.view",
+     "sample": "Star map"
+    },
+    "key": {
+     "source": "controls.battle.key.view",
+     "sample": "key_m"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_dpad",
+    "down": "button_rs",
+    "right": "button_a"
+   }
+  },
+  {
+   "name": "button_rt",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    -294
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.rt",
+     "sample": "Fire beams"
+    },
+    "key": {
+     "source": "controls.battle.key.rt",
+     "sample": "mouse_left"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "down": "button_rb",
+    "left": "button_lt"
+   }
+  },
+  {
+   "name": "button_rb",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    -194
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.rb",
+     "sample": "Roll right"
+    },
+    "key": {
+     "source": "controls.battle.key.rb",
+     "sample": "key_e"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_rt",
+    "down": "button_y",
+    "left": "button_lb"
+   }
+  },
+  {
+   "name": "button_y",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    -94
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.y",
+     "sample": "Orders"
+    },
+    "key": {
+     "source": "controls.battle.key.y",
+     "sample": "key_tab"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_rb",
+    "down": "button_x",
+    "left": "button_ls"
+   }
+  },
+  {
+   "name": "button_x",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    6
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.x",
+     "sample": "Next enemy"
+    },
+    "key": {
+     "source": "controls.battle.key.x",
+     "sample": "key_r"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_y",
+    "down": "button_b",
+    "left": "button_ls_click"
+   }
+  },
+  {
+   "name": "button_b",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    106
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.b",
+     "sample": "Evade"
+    },
+    "key": {
+     "source": "controls.battle.key.b",
+     "sample": "key_space"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_x",
+    "down": "button_a",
+    "left": "button_dpad"
+   }
+  },
+  {
+   "name": "button_a",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    206
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.a",
+     "sample": "Act on target"
+    },
+    "key": {
+     "source": "controls.battle.key.a",
+     "sample": "key_g"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_b",
+    "down": "button_rs",
+    "left": "button_view"
+   }
+  },
+  {
+   "name": "button_rs",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    306
+   ],
+   "size": [
+    480,
+    92
+   ],
+   "data": {
+    "action": {
+     "source": "controls.battle.rs",
+     "sample": "Slide"
+    },
+    "key": {
+     "source": "controls.battle.key.rs",
+     "sample": "key_wasd"
+    }
+   },
+   "focusable": true,
+   "press": "Change this button",
+   "directions": {
+    "up": "button_a",
+    "left": "button_view"
+   }
+  },
+  {
+   "name": "both_hands",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -360,
+    310
+   ],
+   "size": [
+    720,
+    90
+   ]
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -108
+   ],
+   "size": [
+    1920,
+    108
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  }
+ ],
+ "picture": "common-resolve/renders/12_bridge_wide.png"
+}

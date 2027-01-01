@@ -1,0 +1,185 @@
+{
+ "id": "scan_result",
+ "name": "Scan result",
+ "view": "any",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Three steps, each one earned: what anybody sees, what a scan finds, what study understands.",
+ "layers": [
+  "world",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": null,
+ "buttons": [
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Go aboard",
+   "side": "left",
+   "go": "away_team"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "Add to the quest log",
+   "side": "left",
+   "go": "quest_log"
+  },
+  {
+   "button": "x",
+   "key": "key_v",
+   "does": "Scan again",
+   "side": "right"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Close",
+   "side": "right",
+   "go": "flight"
+  }
+ ],
+ "elements": [
+  {
+   "name": "found",
+   "layer": "world",
+   "anchor": "left",
+   "offset": [
+    250,
+    -290
+   ],
+   "size": [
+    560,
+    420
+   ],
+   "about": "Lines point to parts of the thing itself, at its markers",
+   "data": {
+    "size": {
+     "source": "hallin_derelict.size_m.length",
+     "sample": 62.437
+    }
+   }
+  },
+  {
+   "name": "name",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -660,
+    -490
+   ],
+   "size": [
+    564,
+    130
+   ],
+   "data": {
+    "name": {
+     "source": "hallin_derelict.name",
+     "sample": "Lamplighter"
+    },
+    "years": {
+     "source": "values.abandoned_years",
+     "sample": 97
+    }
+   }
+  },
+  {
+   "name": "step_glance",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -660,
+    -370
+   ],
+   "size": [
+    564,
+    136
+   ],
+   "data": {
+    "text": {
+     "source": "hallin_derelict.scan.glance",
+     "sample": "A frosted hull of 60 m. One lamp housing still faces outward."
+    }
+   }
+  },
+  {
+   "name": "step_scan",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -660,
+    -224
+   ],
+   "size": [
+    564,
+    174
+   ],
+   "data": {
+    "text": {
+     "source": "hallin_derelict.scan.scan",
+     "sample": "Batteries drained to nothing by the lamps. Life support had been turned off first."
+    }
+   }
+  },
+  {
+   "name": "step_study",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -660,
+    -40
+   ],
+   "size": [
+    564,
+    212
+   ],
+   "data": {
+    "text": {
+     "source": "hallin_derelict.scan.study",
+     "sample": "The watch-keeper's note names both ships that had called, and asks somebody to tell the second that they were coming."
+    }
+   }
+  },
+  {
+   "name": "salvage",
+   "layer": "panels",
+   "anchor": "right",
+   "offset": [
+    -660,
+    182
+   ],
+   "size": [
+    564,
+    170
+   ],
+   "data": {
+    "salvage": {
+     "source": "hallin_derelict.values.salvage",
+     "sample": [
+      "good_medical_kit",
+      "good_heat_pack",
+      "good_ship_lamp"
+     ]
+    }
+   }
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -108
+   ],
+   "size": [
+    1920,
+    108
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  }
+ ],
+ "picture": "long-winter/renders/33_derelict.png"
+}

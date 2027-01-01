@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The game's screens</title>
+<style>
+@font-face{font-family:'Watchkeeper Sans';font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}
+@font-face{font-family:'Watchkeeper Sans';font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}
+html,body{margin:0;height:100%;overflow:hidden;background:#05090e;color:#f5f2eb;font-family:'Watchkeeper Sans',sans-serif}
+#picture,#stage,#stage svg.screen{position:fixed;inset:0;width:100%;height:100%}
+#picture{object-fit:cover}
+#stage{transition:opacity 180ms cubic-bezier(.2,0,0,1)}
+#stage.in{opacity:0;transition:none}
+.item,.prompt[data-go],.tab{cursor:pointer}
+.pressed>.plate{fill:#c3ced8!important}
+body.keyboard .pad{display:none!important} body.keyboard .keys{display:inline!important}
+#list{position:fixed;inset:0;background:rgba(10,16,23,.95);display:none;padding:5vh 5vw;box-sizing:border-box;font-size:max(15px,2.8vh)}
+#list.open{display:block}
+#list h1{font-size:5.5vh;margin:0 0 1vh} #list p{margin:0 0 3vh;max-width:60em;color:#c3ced8;line-height:1.4}
+#list ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.6vh 2vw}
+#list button{all:unset;box-sizing:border-box;width:100%;padding:1.1vh 1vw;cursor:pointer}
+#list button.on{background:#f5f2eb;color:#0a1017;font-weight:700}
+#hint{position:fixed;left:50%;top:0;transform:translateX(-50%);background:#f5f2eb;color:#0a1017;padding:.9vh 1.4vw;font-size:max(14px,2.5vh);white-space:nowrap;transition:transform .2s}
+#hint.gone{transform:translate(-50%,-110%)}
+</style>
+<body>
+<img id="picture" alt="">
+<div id="stage"></div>
+<nav id="list" aria-label="All screens"><h1>All screens</h1>
+<p>Controller: stick or cross to move, A to select, B to go back, click a stick for the screen before or after. Keyboard: arrows, Enter, Esc, Page Up and Page Down, Home for this list.</p><ol></ol></nav>
+<div id="hint">Menu button or Home key: all screens. Page Up, Page Down or a stick click: next one</div>
+<script src="screens.js"></script>
+<script>
+// Steps through the screens as a game would: one thing has focus, directions come from each screen's JSON, buttons do what the foot line says.
+const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+const KEYS = {key_enter: "Enter", key_esc: "Escape", key_space: " ", key_tab: "Tab", key_up: "ArrowUp", key_left: "ArrowLeft", key_right: "ArrowRight", key_1: "1"};
+const PAD = ["a", "b", "x", "y", "lb", "rb", "lt", "rt", "view", "menu", "ls_click", "rs_click", "up", "down", "left", "right"];
+const shown = new URLSearchParams(location.search);
+let at = 0, focus = null, svg, past = [], listAt = 0, collar = [34, -22];
+const screen_ = () => SCREENS[at], info = n => screen_().info.elements.find(e => e.name === n);
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080), dx = (innerWidth / s - 1920) / 2, dy = (innerHeight / s - 1080) / 2;
+  svg.setAttribute("viewBox", `${-dx} ${-dy} ${1920 + 2 * dx} ${1080 + 2 * dy}`);
+  for (const g of $$("[data-anchor]", svg)) {
+    const a = g.dataset.anchor, inner = g.parentNode.closest("[data-anchor]");
+    const x = a.includes("left") ? -dx : a.includes("right") ? dx : 0, y = inner ? 0 : a.includes("top") ? -dy : a.includes("bottom") ? dy : 0;
+    g.setAttribute("transform", `translate(${x} ${y})`);
+  }
+  for (const r of $$(".stretch", svg)) { r.setAttribute("x", -dx * 2); r.setAttribute("width", 1920 + 4 * dx); if (+r.getAttribute("height") >= 1080) { r.setAttribute("y", -dy); r.setAttribute("height", 1080 + 2 * dy); } }
+  for (const r of $$(".right-stretch", svg)) { r.setAttribute("y", -dy); r.setAttribute("height", 1080 + 2 * dy); }
+}
+function show(i, back) {
+  if (typeof i === "string") i = SCREENS.findIndex(s => s.id === i);
+  i = (i + SCREENS.length) % SCREENS.length;
+  if (!back && svg && i !== at) past.push(at);
+  at = i; collar = [34, -22];
+  const s = screen_();
+  $("#stage").classList.add("in");
+  $("#stage").innerHTML = `<svg class="screen" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><style>${STYLE}</style>${s.body}</svg>`;
+  svg = $("#stage svg");
+  $("#picture").style.visibility = s.picture ? "" : "hidden";
+  if (s.picture) $("#picture").src = "../../" + s.picture;
+  focus = s.info.first_focus; fit(); requestAnimationFrame(() => $("#stage").classList.remove("in"));
+  history.replaceState(null, "", "#" + s.id); document.title = s.name;
+}
+const item = n => svg.querySelector(`[id="${n}"]`);
+function setFocus(n) { if (!n || !item(n)) return; if (focus) item(focus).classList.remove("focus"); focus = n; item(n).classList.add("focus"); }
+function change(by) {
+  const g = focus && item(focus); if (!g) return false;
+  const v = $(".value", g);
+  if (g.dataset.options) { const o = g.dataset.options.split("|"); v.textContent = o[(o.indexOf(v.textContent) + by + o.length) % o.length]; return true; }
+  if (!g.dataset.range) return false;
+  const r = g._r ||= JSON.parse(g.dataset.range), bar = $(".bar", g), full = +bar.previousSibling.getAttribute("width");
+  r.value = Math.max(r.low, Math.min(r.high, r.value + by * r.step));
+  v.textContent = r.value + r.unit; bar.setAttribute("width", full * (r.value - r.low) / (r.high - r.low)); return true;
+}
+function moveCollar(dx, dy) {
+  collar = [collar[0] + dx, collar[1] + dy].map(v => Math.max(-90, Math.min(90, v)));
+  $('[data-live="collar"]', svg).setAttribute("transform", `translate(${collar[0] - 34} ${collar[1] + 22})`);
+  collar.forEach((v, i) => {
+    const ok = Math.abs(v) <= 10, h = $(".hint" + i, svg);
+    $(".value" + i, svg).textContent = (Math.abs(v) / 100).toFixed(2) + " m";
+    h.textContent = ok ? "Good" : i ? (v < 0 ? "Slide down" : "Slide up") : (v > 0 ? "Slide left" : "Slide right"); h.setAttribute("fill", ok ? "#84C5FF" : "#FFC24A");
+    $(".good" + i, svg).classList.toggle("off", !ok); $(".bad" + i, svg).classList.toggle("off", ok);
+  });
+}
+function go(d) {
+  if (screen_().id === "docking") return moveCollar({left: -4, right: 4}[d] || 0, {up: -4, down: 4}[d] || 0);
+  if (d === "left" || d === "right") if (change(d === "left" ? -1 : 1)) return;
+  if (focus) setFocus(info(focus)?.directions?.[d]);
+}
+function flash(g) { g.classList.add("pressed"); setTimeout(() => g.classList.remove("pressed"), 90); }
+function press(b) {
+  if (b === "a" && focus) {
+    const g = item(focus); flash(g);
+    if (g.dataset.go) return setTimeout(show, 90, g.dataset.go);
+    if (g.dataset.options) return change(1);
+  }
+  const t = screen_().info.tabs;
+  if (t && (b === "lb" || b === "rb")) return show(t[(t.indexOf(screen_().id) + (b === "lb" ? -1 : 1) + t.length) % t.length]);
+  const p = $$(`.prompt[data-button="${b}"][data-go]`, svg)[0];
+  if (p) return show(p.dataset.go);
+  if (b === "b" && past.length) return show(past.pop(), true);
+  if (b === "menu") openList(true);
+  if (b === "ls_click") show(at - 1); if (b === "rs_click") show(at + 1);
+}
+const L = $("#list"), open_ = () => L.classList.contains("open");
+$("ol").innerHTML = SCREENS.map((s, i) => `<li><button data-i="${i}">${i + 1}. ${s.name}</button></li>`).join("");
+function mark(i) { listAt = Math.max(0, Math.min(SCREENS.length - 1, i)); $$("button", L).forEach((b, k) => b.classList.toggle("on", k === listAt)); }
+function openList(o) { L.classList.toggle("open", o); mark(at); }
+L.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { openList(false); show(+b.dataset.i); } });
+L.addEventListener("mousemove", e => { const b = e.target.closest("button"); if (b) mark(+b.dataset.i); });
+function act(b) {
+  $("#hint").classList.add("gone");
+  const d = ["up", "down", "left", "right"].includes(b);
+  if (open_()) { if (d) mark(listAt + {up: -3, down: 3, left: -1, right: 1}[b]); else if (b === "a") { openList(false); show(listAt); } else if (b === "b" || b === "menu") openList(false); return; }
+  d ? go(b) : press(b);
+}
+const device = k => document.body.classList.toggle("keyboard", k);
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  device(true);
+  const k = e.key;
+  if (k.startsWith("Arrow")) { e.preventDefault(); return act(k.slice(5).toLowerCase()); }
+  if (k === "Enter") return act("a");
+  if (k === "Escape") return act("b");
+  if (k === "Home" || k === "F1") { e.preventDefault(); $("#hint").classList.add("gone"); return openList(!open_()); }
+  if (k === "PageUp" || k === "PageDown") { e.preventDefault(); $("#hint").classList.add("gone"); openList(false); return show(at + (k === "PageUp" ? -1 : 1)); }
+  const b = screen_().info.buttons.find(b => (KEYS[b.key] || b.key.replace("key_", "")) === (k.length === 1 ? k.toLowerCase() : k));
+  if (b) { e.preventDefault(); return act(b.button); }
+  if (k === "q" || k === "e") act(k === "q" ? "lb" : "rb");
+});
+$("#stage").addEventListener("mousemove", e => { if (!e.movementX && !e.movementY) return; device(true); const g = e.target.closest(".item"); if (g && g.id !== focus) setFocus(g.id); });
+$("#stage").addEventListener("click", e => {
+  const t = e.target.closest(".tab"), p = e.target.closest(".prompt"), g = e.target.closest(".item");
+  if (t) show(t.dataset.go); else if (p) act(p.dataset.button); else if (g) { setFocus(g.id); act("a"); }
+});
+let held = {}, wait = {};
+function pad(now) {
+  const p = [...navigator.getGamepads()].find(Boolean);
+  if (p) {
+    const on = {}; PAD.forEach((n, i) => on[n] = p.buttons[i]?.pressed);
+    const [x, y] = [p.axes[0] || 0, p.axes[1] || 0];
+    if (Math.hypot(x, y) > .6) on[Math.abs(x) > Math.abs(y) ? (x < 0 ? "left" : "right") : (y < 0 ? "up" : "down")] = true;
+    for (const n of PAD) {
+      const turn = ["up", "down", "left", "right"].includes(n);
+      if (on[n] && (!held[n] || (turn && now > wait[n]))) { wait[n] = now + (held[n] ? 90 : 380); device(false); act(n); }
+      held[n] = on[n];
+    }
+    const r = [p.axes[2] || 0, p.axes[3] || 0]; if (screen_().id === "docking" && Math.hypot(...r) > .2) { device(false); moveCollar(r[0] * 1.5, r[1] * 1.5); }
+  }
+  const d = svg && $('[data-live="drift"]', svg);
+  if (d && !shown.has("still")) { d.setAttribute("transform", `translate(${Math.sin(now / 1700) * 5} ${Math.cos(now / 2300) * 4})`); }
+  requestAnimationFrame(pad);
+}
+addEventListener("resize", fit);
+if (shown.has("still")) $("#hint").remove(); else setTimeout(() => $("#hint").classList.add("gone"), 7000);
+if (shown.has("keys")) device(true);
+show(Math.max(0, SCREENS.findIndex(s => s.id === location.hash.slice(1))));
+requestAnimationFrame(pad);
+</script>

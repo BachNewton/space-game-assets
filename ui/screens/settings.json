@@ -1,0 +1,347 @@
+{
+ "id": "settings",
+ "name": "Settings",
+ "view": "menu",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Every change shows at once. The sample on the right uses the settings as they are now.",
+ "layers": [
+  "ground",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "text_size",
+ "buttons": [
+  {
+   "button": "rb",
+   "key": "key_e",
+   "does": "Next group"
+  },
+  {
+   "button": "dpad_leftright",
+   "key": "key_leftright",
+   "does": "Change",
+   "side": "left"
+  },
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Select",
+   "side": "left"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Back",
+   "side": "left",
+   "go": "main_menu"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "Set back to normal",
+   "side": "right"
+  }
+ ],
+ "tabs": [
+  "settings",
+  "controls"
+ ],
+ "elements": [
+  {
+   "name": "ground",
+   "layer": "ground",
+   "anchor": "center",
+   "offset": [
+    -960,
+    -540
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "about": "Darkens the picture so that text can be read"
+  },
+  {
+   "name": "title",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -486
+   ],
+   "size": [
+    800,
+    70
+   ],
+   "about": "Where you are"
+  },
+  {
+   "name": "groups",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -354
+   ],
+   "size": [
+    380,
+    590
+   ],
+   "about": "LB and RB go to the next group"
+  },
+  {
+   "name": "text_size",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -436,
+    -354
+   ],
+   "size": [
+    760,
+    88
+   ],
+   "data": {
+    "value": {
+     "source": "settings.text_size",
+     "sample": "115%"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 80,
+    "high": 200,
+    "step": 5,
+    "value": 115,
+    "unit": "%"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "down": "colors"
+   }
+  },
+  {
+   "name": "colors",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -436,
+    -260
+   ],
+   "size": [
+    760,
+    104
+   ],
+   "data": {
+    "value": {
+     "source": "settings.colors",
+     "sample": "Blue and orange"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Blue and orange",
+    "Green and pink",
+    "White and yellow"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "text_size",
+    "down": "contrast"
+   }
+  },
+  {
+   "name": "contrast",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -436,
+    -150
+   ],
+   "size": [
+    760,
+    88
+   ],
+   "data": {
+    "value": {
+     "source": "settings.contrast",
+     "sample": "90%"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 60,
+    "high": 100,
+    "step": 5,
+    "value": 90,
+    "unit": "%"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "up": "colors",
+    "down": "subtitles"
+   }
+  },
+  {
+   "name": "subtitles",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -436,
+    -56
+   ],
+   "size": [
+    760,
+    88
+   ],
+   "data": {
+    "value": {
+     "source": "settings.subtitles",
+     "sample": "Speech and sounds"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Speech and sounds",
+    "Speech",
+    "Off"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "contrast",
+    "down": "hold"
+   }
+  },
+  {
+   "name": "hold",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -436,
+    38
+   ],
+   "size": [
+    760,
+    104
+   ],
+   "data": {
+    "value": {
+     "source": "settings.hold",
+     "sample": "Press once"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "options": [
+    "Press once",
+    "Hold"
+   ],
+   "sideways": "changes the value",
+   "directions": {
+    "up": "subtitles",
+    "down": "shake"
+   }
+  },
+  {
+   "name": "shake",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -436,
+    148
+   ],
+   "size": [
+    760,
+    88
+   ],
+   "data": {
+    "value": {
+     "source": "settings.shake",
+     "sample": "30%"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 0,
+    "high": 100,
+    "step": 10,
+    "value": 30,
+    "unit": "%"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "up": "hold",
+    "down": "vibration"
+   }
+  },
+  {
+   "name": "vibration",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -436,
+    242
+   ],
+   "size": [
+    760,
+    88
+   ],
+   "data": {
+    "value": {
+     "source": "settings.vibration",
+     "sample": "60%"
+    }
+   },
+   "focusable": true,
+   "press": "Change",
+   "range": {
+    "low": 0,
+    "high": 100,
+    "step": 10,
+    "value": 60,
+    "unit": "%"
+   },
+   "sideways": "changes the value",
+   "directions": {
+    "up": "shake"
+   }
+  },
+  {
+   "name": "sample",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    384,
+    -354
+   ],
+   "size": [
+    480,
+    560
+   ],
+   "about": "Shows what the settings do"
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -108
+   ],
+   "size": [
+    1920,
+    108
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  }
+ ],
+ "picture": "common-resolve/renders/12_bridge_wide.png"
+}

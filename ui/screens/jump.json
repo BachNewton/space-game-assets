@@ -1,0 +1,191 @@
+{
+ "id": "jump",
+ "name": "Travel between stars",
+ "view": "third person",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Where to, how long, what it costs, and what still stands in the way. Then one button.",
+ "layers": [
+  "world",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": null,
+ "buttons": [
+  {
+   "button": "ls_move",
+   "key": "mouse_move",
+   "does": "Turn to the course",
+   "side": "left"
+  },
+  {
+   "button": "a",
+   "key": "key_j",
+   "does": "Jump when ready",
+   "side": "left",
+   "go": "docking"
+  },
+  {
+   "button": "view",
+   "key": "key_m",
+   "does": "Star map",
+   "side": "right",
+   "go": "star_map"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Cancel",
+   "side": "right",
+   "go": "flight"
+  }
+ ],
+ "elements": [
+  {
+   "name": "route",
+   "layer": "panels",
+   "anchor": "bottom",
+   "offset": [
+    -864,
+    -520
+   ],
+   "size": [
+    1728,
+    130
+   ],
+   "data": {
+    "start": {
+     "source": "human_system.name",
+     "sample": "Meridian"
+    },
+    "end": {
+     "source": "hallin_system.name",
+     "sample": "Ember Reach"
+    },
+    "distance": {
+     "source": "distance_ly",
+     "sample": 27.2
+    },
+    "days": {
+     "source": "distance / human_ship.values.speed_ly_day",
+     "sample": 23
+    }
+   }
+  },
+  {
+   "name": "ready",
+   "layer": "panels",
+   "anchor": "bottom left",
+   "offset": [
+    96,
+    -364
+   ],
+   "size": [
+    1060,
+    220
+   ],
+   "data": {
+    "checks": {
+     "source": "jump.checks[]",
+     "sample": [
+      "aboard",
+      "cargo",
+      "course",
+      "held"
+     ]
+    }
+   }
+  },
+  {
+   "name": "charge",
+   "layer": "panels",
+   "anchor": "bottom right",
+   "offset": [
+    -740,
+    -366
+   ],
+   "size": [
+    644,
+    222
+   ],
+   "data": {
+    "now": {
+     "source": "jump.charged_s",
+     "sample": 14
+    },
+    "full": {
+     "source": "human_ship.values.jump_charge_s",
+     "sample": 20
+    }
+   }
+  },
+  {
+   "name": "nose",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -40,
+    -250
+   ],
+   "size": [
+    80,
+    80
+   ],
+   "about": "Where the bow points"
+  },
+  {
+   "name": "drift",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -100,
+    -246
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "about": "Where the ship really goes, as a ring. The line to the nose shows how far it slides.",
+   "data": {
+    "direction": {
+     "source": "ship.velocity.direction",
+     "sample": [
+      -3.5,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "course",
+   "layer": "world",
+   "anchor": "center",
+   "offset": [
+    -460,
+    -260
+   ],
+   "size": [
+    280,
+    90
+   ],
+   "about": "Turn until the nose is on this ring"
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -108
+   ],
+   "size": [
+    1920,
+    108
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  }
+ ],
+ "picture": "common-resolve/renders/66_view_science.png"
+}

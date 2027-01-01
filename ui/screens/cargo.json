@@ -1,0 +1,468 @@
+{
+ "id": "cargo",
+ "name": "Cargo and inventory",
+ "view": "menu",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "One list for the hold, one for what a person carries. Each place shows how full it is.",
+ "layers": [
+  "ground",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "good_fever_medicine",
+ "buttons": [
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Move or use",
+   "side": "left"
+  },
+  {
+   "button": "x",
+   "key": "key_x",
+   "does": "Throw out",
+   "side": "left"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "Sort",
+   "side": "left"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Close",
+   "side": "right",
+   "go": "first_person"
+  }
+ ],
+ "tabs": [
+  "star_map",
+  "quest_log",
+  "cargo",
+  "ship_status",
+  "crew"
+ ],
+ "elements": [
+  {
+   "name": "ground",
+   "layer": "ground",
+   "anchor": "center",
+   "offset": [
+    -960,
+    -540
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "about": "Darkens the picture so that text can be read"
+  },
+  {
+   "name": "title",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -486
+   ],
+   "size": [
+    800,
+    70
+   ],
+   "about": "Where you are"
+  },
+  {
+   "name": "tabs",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    148,
+    -486
+   ],
+   "size": [
+    716,
+    70
+   ],
+   "about": "LB and RB go to the next tab, from anywhere on the screen"
+  },
+  {
+   "name": "places",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -382
+   ],
+   "size": [
+    1010,
+    50
+   ],
+   "data": {
+    "place": {
+     "source": "cargo.place",
+     "sample": "Ship"
+    }
+   }
+  },
+  {
+   "name": "good_fever_medicine",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -316
+   ],
+   "size": [
+    1010,
+    78
+   ],
+   "data": {
+    "name": {
+     "source": "good_fever_medicine.name",
+     "sample": "Fever medicine"
+    },
+    "amount": {
+     "source": "cargo[].amount",
+     "sample": 800
+    },
+    "place": {
+     "source": "cargo[].place",
+     "sample": "Cold room"
+    }
+   },
+   "focusable": true,
+   "press": "Move or use",
+   "also": {
+    "x": "Throw out",
+    "y": "Sort"
+   },
+   "directions": {
+    "down": "good_medical_kit"
+   }
+  },
+  {
+   "name": "good_medical_kit",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -232
+   ],
+   "size": [
+    1010,
+    78
+   ],
+   "data": {
+    "name": {
+     "source": "good_medical_kit.name",
+     "sample": "Field surgery kit"
+    },
+    "amount": {
+     "source": "cargo[].amount",
+     "sample": 60
+    },
+    "place": {
+     "source": "cargo[].place",
+     "sample": "Hold 2"
+    }
+   },
+   "focusable": true,
+   "press": "Move or use",
+   "also": {
+    "x": "Throw out",
+    "y": "Sort"
+   },
+   "directions": {
+    "up": "good_fever_medicine",
+    "down": "material_iron"
+   }
+  },
+  {
+   "name": "material_iron",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -148
+   ],
+   "size": [
+    1010,
+    78
+   ],
+   "data": {
+    "name": {
+     "source": "material_iron.name",
+     "sample": "Nickel-iron"
+    },
+    "amount": {
+     "source": "cargo[].amount",
+     "sample": 84000
+    },
+    "place": {
+     "source": "cargo[].place",
+     "sample": "Hold 1"
+    }
+   },
+   "focusable": true,
+   "press": "Move or use",
+   "also": {
+    "x": "Throw out",
+    "y": "Sort"
+   },
+   "directions": {
+    "up": "good_medical_kit",
+    "down": "material_platinum"
+   }
+  },
+  {
+   "name": "material_platinum",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    -64
+   ],
+   "size": [
+    1010,
+    78
+   ],
+   "data": {
+    "name": {
+     "source": "material_platinum.name",
+     "sample": "Platinum metals"
+    },
+    "amount": {
+     "source": "cargo[].amount",
+     "sample": 310
+    },
+    "place": {
+     "source": "cargo[].place",
+     "sample": "Strongroom"
+    }
+   },
+   "focusable": true,
+   "press": "Move or use",
+   "also": {
+    "x": "Throw out",
+    "y": "Sort"
+   },
+   "directions": {
+    "up": "material_iron",
+    "down": "good_heat_pack"
+   }
+  },
+  {
+   "name": "good_heat_pack",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    20
+   ],
+   "size": [
+    1010,
+    78
+   ],
+   "data": {
+    "name": {
+     "source": "good_heat_pack.name",
+     "sample": "Heat pack"
+    },
+    "amount": {
+     "source": "cargo[].amount",
+     "sample": 2000
+    },
+    "place": {
+     "source": "cargo[].place",
+     "sample": "Hold 2"
+    }
+   },
+   "focusable": true,
+   "press": "Move or use",
+   "also": {
+    "x": "Throw out",
+    "y": "Sort"
+   },
+   "directions": {
+    "up": "material_platinum",
+    "down": "good_star_chart"
+   }
+  },
+  {
+   "name": "good_star_chart",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    104
+   ],
+   "size": [
+    1010,
+    78
+   ],
+   "data": {
+    "name": {
+     "source": "good_star_chart.name",
+     "sample": "Current charts"
+    },
+    "amount": {
+     "source": "cargo[].amount",
+     "sample": 14
+    },
+    "place": {
+     "source": "cargo[].place",
+     "sample": "Bridge"
+    }
+   },
+   "focusable": true,
+   "press": "Move or use",
+   "also": {
+    "x": "Throw out",
+    "y": "Sort"
+   },
+   "directions": {
+    "up": "good_heat_pack",
+    "down": "good_tinned_food"
+   }
+  },
+  {
+   "name": "good_tinned_food",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    188
+   ],
+   "size": [
+    1010,
+    78
+   ],
+   "data": {
+    "name": {
+     "source": "good_tinned_food.name",
+     "sample": "Tinned supper"
+    },
+    "amount": {
+     "source": "cargo[].amount",
+     "sample": 9300
+    },
+    "place": {
+     "source": "cargo[].place",
+     "sample": "Hold 2"
+    }
+   },
+   "focusable": true,
+   "press": "Move or use",
+   "also": {
+    "x": "Throw out",
+    "y": "Sort"
+   },
+   "directions": {
+    "up": "good_star_chart",
+    "down": "good_hull_plate"
+   }
+  },
+  {
+   "name": "good_hull_plate",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    -864,
+    272
+   ],
+   "size": [
+    1010,
+    78
+   ],
+   "data": {
+    "name": {
+     "source": "good_hull_plate.name",
+     "sample": "Salvaged hull plate"
+    },
+    "amount": {
+     "source": "cargo[].amount",
+     "sample": 22
+    },
+    "place": {
+     "source": "cargo[].place",
+     "sample": "Hold 1"
+    }
+   },
+   "focusable": true,
+   "press": "Move or use",
+   "also": {
+    "x": "Throw out",
+    "y": "Sort"
+   },
+   "directions": {
+    "up": "good_tinned_food"
+   }
+  },
+  {
+   "name": "details",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    196,
+    -382
+   ],
+   "size": [
+    668,
+    420
+   ],
+   "data": {
+    "name": {
+     "source": "good_fever_medicine.name",
+     "sample": "Fever medicine"
+    },
+    "look": {
+     "source": "good_fever_medicine.look",
+     "sample": "A flat white box with a gold House seal and a temperature strip, twelve glass vials inside."
+    }
+   }
+  },
+  {
+   "name": "room",
+   "layer": "panels",
+   "anchor": "center",
+   "offset": [
+    196,
+    62
+   ],
+   "size": [
+    668,
+    334
+   ],
+   "data": {
+    "mass": {
+     "source": "ship.cargo_t",
+     "sample": 1344
+    },
+    "most": {
+     "source": "human_ship.values.cargo_t",
+     "sample": 2000
+    }
+   }
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -108
+   ],
+   "size": [
+    1920,
+    108
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  }
+ ],
+ "picture": "common-resolve/renders/7_hangar_inside.png"
+}

@@ -1,0 +1,229 @@
+{
+ "id": "main_menu",
+ "name": "Main menu",
+ "view": "menu",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "Opens on the place where the player stopped. Continue has focus, so one press goes back into the game.",
+ "layers": [
+  "ground",
+  "panels",
+  "prompts"
+ ],
+ "first_focus": "continue",
+ "buttons": [
+  {
+   "button": "a",
+   "key": "key_enter",
+   "does": "Select",
+   "side": "left"
+  },
+  {
+   "button": "dpad_updown",
+   "key": "key_updown",
+   "does": "Move",
+   "side": "left"
+  },
+  {
+   "button": "y",
+   "key": "key_y",
+   "does": "Controls",
+   "side": "right",
+   "go": "controls"
+  }
+ ],
+ "elements": [
+  {
+   "name": "shade",
+   "layer": "ground",
+   "anchor": "left",
+   "offset": [
+    0,
+    -540
+   ],
+   "size": [
+    1000,
+    1080
+   ]
+  },
+  {
+   "name": "game_name",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    84
+   ],
+   "size": [
+    700,
+    130
+   ],
+   "about": "The game has no name or logo yet"
+  },
+  {
+   "name": "continue",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    322
+   ],
+   "size": [
+    620,
+    84
+   ],
+   "focusable": true,
+   "press": "Continue",
+   "go": "first_person",
+   "directions": {
+    "down": "new_game"
+   }
+  },
+  {
+   "name": "new_game",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    414
+   ],
+   "size": [
+    620,
+    84
+   ],
+   "focusable": true,
+   "press": "New game",
+   "go": "crew",
+   "directions": {
+    "up": "continue",
+    "down": "load"
+   }
+  },
+  {
+   "name": "load",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    506
+   ],
+   "size": [
+    620,
+    84
+   ],
+   "focusable": true,
+   "press": "Load",
+   "go": "save_load",
+   "directions": {
+    "up": "new_game",
+    "down": "co_op"
+   }
+  },
+  {
+   "name": "co_op",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    598
+   ],
+   "size": [
+    620,
+    84
+   ],
+   "focusable": true,
+   "press": "Play together",
+   "go": "crew",
+   "directions": {
+    "up": "load",
+    "down": "settings"
+   }
+  },
+  {
+   "name": "settings",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    690
+   ],
+   "size": [
+    620,
+    84
+   ],
+   "focusable": true,
+   "press": "Settings",
+   "go": "settings",
+   "directions": {
+    "up": "co_op",
+    "down": "quit"
+   }
+  },
+  {
+   "name": "quit",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    782
+   ],
+   "size": [
+    620,
+    84
+   ],
+   "focusable": true,
+   "press": "Quit",
+   "directions": {
+    "up": "settings"
+   }
+  },
+  {
+   "name": "last_save",
+   "layer": "panels",
+   "anchor": "bottom right",
+   "offset": [
+    -676,
+    -338
+   ],
+   "size": [
+    580,
+    190
+   ],
+   "data": {
+    "place": {
+     "source": "save.place",
+     "sample": "Orbit of Verity"
+    },
+    "system": {
+     "source": "human_system.name",
+     "sample": "Meridian"
+    },
+    "ship": {
+     "source": "save.ship",
+     "sample": "Common Resolve"
+    },
+    "played": {
+     "source": "save.played",
+     "sample": "31 h 20 min"
+    }
+   }
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -108
+   ],
+   "size": [
+    1920,
+    108
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  }
+ ],
+ "picture": "common-resolve/home-system/renders/orbit/orbit_verity.png"
+}

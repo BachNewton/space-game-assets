@@ -1,0 +1,147 @@
+{
+ "id": "mining",
+ "name": "Mining",
+ "view": "third person",
+ "size": [
+  1920,
+  1080
+ ],
+ "about": "A beam too strong for the rock throws it away as dust. The mark on the gauge is where it breaks clean.",
+ "layers": [
+  "panels",
+  "prompts"
+ ],
+ "first_focus": null,
+ "buttons": [
+  {
+   "button": "rt",
+   "key": "mouse_left",
+   "does": "Beam: pull further for more",
+   "side": "left"
+  },
+  {
+   "button": "lt",
+   "key": "mouse_right",
+   "does": "Draw pieces in",
+   "side": "left"
+  },
+  {
+   "button": "rs_move",
+   "key": "mouse_move",
+   "does": "Aim",
+   "side": "left"
+  },
+  {
+   "button": "x",
+   "key": "key_v",
+   "does": "Find the next vein",
+   "side": "right"
+  },
+  {
+   "button": "b",
+   "key": "key_esc",
+   "does": "Stop",
+   "side": "right",
+   "go": "flight"
+  }
+ ],
+ "elements": [
+  {
+   "name": "rock",
+   "layer": "panels",
+   "anchor": "top left",
+   "offset": [
+    96,
+    50
+   ],
+   "size": [
+    520,
+    430
+   ],
+   "data": {
+    "name": {
+     "source": "asteroid_metal_2.name",
+     "sample": "Cleft iron"
+    },
+    "materials": {
+     "source": "values.materials",
+     "sample": {
+      "material_iron": 0.9,
+      "material_platinum": 0.3,
+      "material_gold": 0.1
+     }
+    }
+   }
+  },
+  {
+   "name": "hold",
+   "layer": "panels",
+   "anchor": "top right",
+   "offset": [
+    -596,
+    50
+   ],
+   "size": [
+    500,
+    200
+   ],
+   "data": {
+    "hold_t": {
+     "source": "ship.cargo_t",
+     "sample": 1260
+    },
+    "hold_full": {
+     "source": "human_ship.values.cargo_t",
+     "sample": 2000
+    },
+    "worth": {
+     "source": "haul.marks",
+     "sample": 10080
+    }
+   }
+  },
+  {
+   "name": "beam_power",
+   "layer": "panels",
+   "anchor": "bottom",
+   "offset": [
+    -400,
+    -310
+   ],
+   "size": [
+    800,
+    176
+   ],
+   "about": "Power of the mining beam. Between the two marks the rock breaks clean.",
+   "data": {
+    "power": {
+     "source": "beam.power",
+     "sample": 0.58
+    },
+    "clean": {
+     "source": "material.hardness",
+     "sample": 0.66
+    },
+    "heat": {
+     "source": "beam.heat",
+     "sample": 0.4
+    }
+   }
+  },
+  {
+   "name": "button_bar",
+   "layer": "prompts",
+   "anchor": "bottom",
+   "offset": [
+    -960,
+    -108
+   ],
+   "size": [
+    1920,
+    108
+   ],
+   "about": "What the buttons do here. Shows the controller or the keyboard, whichever was touched last."
+  }
+ ],
+ "picture": "civilian-ships/renders/14_miner_at_work.png"
+}

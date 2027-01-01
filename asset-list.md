@@ -54,10 +54,10 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 
 | Asset | State |
 |---|---|
-| Flight and battle display, targeting, scanning, hailing, dialogue, map, inventory, menus | Missing |
-| Icons for every ship, item, action, status and culture | Missing |
-| Controller button pictures, our own design, and menus laid out for a controller first | Missing |
-| Lettering: a readable font, and each culture's own script as a font | Missing; scripts exist only as pictures on consoles and signs |
+| Flight and battle display, targeting, scanning, hailing, dialogue, map, inventory, menus: 22 designed screens with their data (`ui/`) | Ready; untested in a game engine |
+| Icons: 377, for every kind of thing, action, status and danger, and an emblem for each culture (`ui/icons/`) | Ready |
+| Controller, keyboard and mouse pictures, our own design, and menus laid out for a controller first (`ui/`) | Ready; untried with a real controller |
+| Lettering: a readable font, and each culture's own script as a font (`ui/fonts/`) | Ready; the scripts are not on consoles and signs yet |
 | Portraits and pictures of every item, ship and world | Missing; can be made from the models |
 
 ## Written
