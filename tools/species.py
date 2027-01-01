@@ -2584,8 +2584,8 @@ def fans(p, hq, st, shapes):
             rows = []
             for s in v:
                 rise = st["open"] * np.sin(s * 1.9) * .62
-                thick = (.00035 + (.0013 * (1 - s) ** 2 + .0006) * np.exp(-(f / .24) ** 2) + .0016 * np.exp(-s / .07)) * (1 - .60 * s) * u           # skin between ribs, thick where it leaves the neck
-                sag = -.0016 * f ** 2 * np.sin(s * math.pi) * u
+                thick = (.00035 + (.0011 * (1 - s) ** 2 + .0005) * np.exp(-(f / .15) ** 2) + .0022 * np.exp(-s / .10)) * (1 - .60 * s) * u           # skin between ribs, thick where it leaves the neck
+                sag = -.0006 * f ** 2 * np.sin(s * math.pi) * u
                 rows.append(P - N * (.0022 * np.exp(-s / .05)) * u + lie * (L * s)[:, None] + N * (L * rise + sag + face * thick * (1 if s < 1 else .25))[:, None])
             layers_.append(np.stack(rows, 1))
         V = np.concatenate([q.reshape(-1, 3) for q in layers_])
@@ -2744,8 +2744,8 @@ PEOPLE = dict(
     brannoc=dict(
         height=1.56, head_size=1.15, collar=-.140, collar_high=.011, brawn=1.1, lean=.75, shoulders=dict(drop=.018, narrow=.034, slope=.020),
         body=dict(gender=.0, age=.66, muscle=.54, weight=.66, proportions=.30, height=.10), origin=(.10, .25, .65),
-        face={"head/head-square": .35, "chin/chin-width-incr": .35, "chin/chin-bones-incr": .25, "eyebrows/eyebrows-trans-up": .55, "eyes/eye-height2-incr_both": .30, "nose/nose-scale-vert-decr": .25, "nose/nose-scale-horiz-decr": .55, "nose/nose-volume-decr": .7, "nose/nose-scale-depth-decr": .40, "nose/nose-point-up": .10, "eyes/eye-corner2-up_both": .45, "nose/nose-flaring-decr": .9, "nose/nose-nostrils-width-decr": .9, "nose/nose-width3-decr": .5,
-              "nose/nose-point-width-decr": 1.0, "nose/nose-hump-decr": 1.0, "mouth/mouth-scale-horiz-incr": .30, "mouth/mouth-lowerlip-volume-decr": .45, "mouth/mouth-upperlip-volume-decr": .6, "mouth/mouth-cupidsbow-decr": .5, "mouth/mouth-laugh-lines-in": .15, "mouth/mouth-angles-up": .14,
+        face={"head/head-square": .35, "chin/chin-width-incr": .35, "chin/chin-bones-incr": .25, "eyebrows/eyebrows-trans-up": .55, "eyes/eye-height2-incr_both": .30, "nose/nose-scale-vert-decr": .10, "nose/nose-scale-horiz-decr": .30, "nose/nose-volume-decr": .25, "nose/nose-scale-depth-decr": .45, "nose/nose-point-down": .12, "eyes/eye-corner2-up_both": .45, "nose/nose-flaring-decr": .5, "nose/nose-nostrils-width-decr": .5, "nose/nose-width3-decr": .2,
+              "nose/nose-point-width-decr": .35, "nose/nose-hump-decr": 1.0, "mouth/mouth-scale-horiz-incr": .30, "mouth/mouth-lowerlip-volume-decr": .45, "mouth/mouth-upperlip-volume-decr": .6, "mouth/mouth-cupidsbow-decr": .5, "mouth/mouth-laugh-lines-in": .15, "mouth/mouth-angles-up": .14,
               "cheek/cheek-volume-incr_both": .60, "ears/ear-scale-decr_both": .3,
               "neck/neck-scale-horiz-incr": .7, "neck/neck-scale-depth-incr": .6, "neck/neck-scale-vert-decr": 1.0, "legs/upperlegs-height-decr": .7, "legs/lowerlegs-height-decr": .7,
               "hands/hand-fingers-diameter-incr_both": .8, "hands/hand-fingers-length-decr_both": .5, "hands/hand-scale-incr_both": .4, "torso/torso-scale-depth-incr": .4, "torso/measure-shoulder-dist-decr": 1.0, "arms/upperarm-shoulder-muscle-decr_both": .8, "arms/measure-upperarm-circ-decr": .25},
@@ -2756,7 +2756,7 @@ PEOPLE = dict(
                   flush=.06, folds=.95, rough=.64, oil=.03, brow_oil=.3, wetskin=(.36, .09, .06), mouth=(.13, .035, .03), grain=dict(size=.00125, pores=1.3, net=1.2, deep=1.3), scatter=(.0032, .0011, .0006), darkhue=(1.10, .40, -.30), under=(.60, .34, .26)),
         eyes=dict(iris=24, pupil=8.0, inner=(.20, .19, .13), outer=(.085, .088, .070), edge=(.020, .018, .016), white=(.40, .34, .28), vein=(.90, .45, .36), veined=.9),
         lashes="eyelashes02", lash_color=(.10, .075, .050), brows=dict(line=[(.011, .0235), (.024, .0270), (.040, .0265), (.054, .0195)], many=210, long=.0080, thick=.00016, high=.0046, color=(.25, .175, .105)), teeth=(.74, .64, .48), suit=(.030, .022, .021), trim=(.022, .020, .020),
-        hair=dict(kind="swept", color=(.50, .45, .37), length=.135, lift=.021, back=.36, wave=.0030, turns=1.2, single=600, brow=.046, cards=880, fine=100, width=.0060, part=.55, nape=-.046)),
+        hair=dict(kind="swept", color=(.50, .45, .37), length=.135, lift=.021, back=.36, wave=.0014, turns=.7, single=600, brow=.046, cards=880, fine=100, width=.0060, part=.55, nape=-.046)),
     kesh=dict(
         height=1.95, head_size=1.05, earless=1.0, collar=-.140, collar_high=.016, brawn=1.0, shoulders=dict(drop=.020, narrow=.014, slope=.020),
         body=dict(gender=.80, age=.55, muscle=.80, weight=.48, proportions=.80, height=.60), origin=(.15, .35, .50),
@@ -2780,9 +2780,9 @@ PEOPLE = dict(
               "ears/ear-wing-decr_both": .4, "neck/neck-scale-vert-incr": .5, "neck/neck-scale-horiz-decr": .45, "hands/hand-fingers-length-incr_both": .6, "hands/hand-fingers-diameter-decr_both": .4, "torso/torso-scale-horiz-decr": .2},
         warp=dict(hard_skull=dict(brow=.0036, bridge=.0010, cheek=.0, temple=.0, angle=.0040, hollow=.0, flat=.0, top=.0, chin=.0015, sunk=.0008), mold=dict(eyes=.12, apart=.03, wide=-.03, high=.006, back=.008, long=.003, jaw=-.06, cheek=.0015, hollow=.0040)),
         layers=dict(mantle=dict(dark=.10, low=.050, size=.020, throat=.20), roots=dict(dark=.75, line=.010), veins=dict(strength=.45), violet=dict(much=.95), fan_bed=dict(path=[(.0705, .096, -.030), (.0670, .102, -.046), (.0610, .107, -.063), (.0540, .112, -.080), (.0470, .117, -.094)])),
-        fans=dict(path=[(.0705, .096, -.030), (.0670, .102, -.046), (.0610, .107, -.063), (.0540, .112, -.080), (.0470, .117, -.094)], long=[.034, .054, .064, .058, .036], spread=1.15, ribs=9, open=.80, scallop=.10, edge=(.150, .115, .215), rib=(.47, .45, .50), lines=((1, .8), (2, .5), (3, .9), (4, .6), (4.2, .3), (6, .7))),
+        fans=dict(path=[(.0705, .096, -.030), (.0670, .102, -.046), (.0610, .107, -.063), (.0540, .112, -.080), (.0470, .117, -.094)], long=[.034, .054, .064, .058, .036], spread=1.15, ribs=9, open=.42, scallop=.06, edge=(.150, .115, .215), rib=(.47, .45, .50), lines=((1, .8), (2, .5), (3, .9), (4, .6), (4.2, .3), (6, .7))),
         hands=dict(cords=1.2, folds=1.2, blood=.7, nail=(.9, 1.1)),
-        skin=dict(photo=["old_caucasian_male", "middleage_caucasian_male", "middleage_asian_male"], base=(.215, .212, .238), blood=(.78, .58, .74), vein=(.130, .070, .200), pale=(.44, .43, .48), contrast=.72, mottle=.12, sun=.10, nail=(.33, .30, .36), spots=.08,
+        skin=dict(photo=["old_caucasian_male", "middleage_caucasian_male", "middleage_asian_male"], base=(.222, .222, .232), blood=(.78, .58, .74), vein=(.130, .070, .200), pale=(.44, .43, .48), contrast=.72, mottle=.12, sun=.10, nail=(.33, .30, .36), spots=.08,
                   flush=.10, folds=1.35, rough=.55, oil=.03, wetskin=(.34, .15, .27), mouth=(.12, .03, .065), grain=dict(size=.00085, pores=.55, net=1.4, deep=1.0), scatter=(.0036, .0021, .0030), under=(.62, .34, .62)),
         eyes=dict(iris=29, pupil=12, inner=(.36, .42, .50), outer=(.19, .25, .34), edge=(.018, .024, .040), white=(.46, .43, .38), vein=(.85, .50, .48), veined=.7),
         lashes="eyelashes01", lash_color=(.30, .29, .27), brows=dict(line=[(.010, .0200), (.024, .0240), (.040, .0225), (.053, .0150)], many=120, long=.0090, thick=.00014, high=.0036, color=(.42, .41, .38)),
