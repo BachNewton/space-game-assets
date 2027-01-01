@@ -357,7 +357,8 @@ your culture show in how they move. Anything beyond the list is an extra.
 
 Characters need in-place clips: `Idle, Walk, Run, Turn_L, Turn_R, Sit, Seated, Stand_Up, Console, Talk, Greeting, Aim, Hit, Fall`, and for
 acting, fighting and moving without weight `Crouch, Pick_Up, Press, Climb, Lying, Guard, Strike_Light, Strike_Heavy, Block, Dodge, Stagger,
-Shoot, Crouch_Aim, Crouch_Shoot, Float, Push_Off, Catch_Grip, Land`. `tools/movement.py` makes the first ones for a skeleton with the shared bone names,
+Shoot, Crouch_Aim, Crouch_Shoot, Float, Push_Off, Catch_Grip, Land, Talk_Firm, Listen, Draw, Put_Away, Melee_Guard, Melee_Light, Melee_Heavy,
+Melee_Guard_2H, Melee_Light_2H, Melee_Heavy_2H, Melee_Draw, Melee_Put_Away, Carry, Carry_Walk, Scan, Treat`. `tools/movement.py` makes the first ones for a skeleton with the shared bone names,
 and `tools/retarget.py` then makes all of them from a library of natural movement (both are explained at the top of their files). Feet must not slide or sink.
 
 - People move composed, alert and economical: trained, and often under pressure. No bounce, no waving, no fidgeting. `Greeting` is a hand on the chest and a bow of the head.
@@ -365,8 +366,17 @@ and `tools/retarget.py` then makes all of them from a library of natural movemen
 - **Beds**: put the person on the `Bed_` marker, which is on top of the mattress, for `Lying`.
 - **Without weight**: `Push_Off` ends in the pose of `Float`. `Catch_Grip` begins in it and ends holding on, and `Land` begins in it and ends standing. The engine moves the person.
 - **Fights**: strikes, `Block` and `Dodge` begin and end in `Guard`, `Shoot` in `Aim`, `Crouch_Shoot` in `Crouch_Aim`. The `.movement.json` has the moment of each hit and shot.
-- Fade from one clip to the next over about 0.2 s. The poses at the joins lie within 5 cm of each other, except for `Talk`, which keeps the hands raised throughout: fade in over 0.5 s.
-- **Ladders**: rungs 0.30 m apart. Move the person up at `climb_mps`, or play `Climb` backward to go down.
+- **Talking**: `Talk` is for explaining, `Talk_Firm` for bad news and orders, `Listen` for whoever isn't speaking. All three begin in the first pose of `Idle`, or close to it.
+- **Things in the hand**: put an item under `Hand_R` so that its `Grip_Main` lies exactly on it, with the same axes: +Y along the handle toward the thumb, +Z the way the fingers
+  point. `Hand_L` is then where `Grip_Off` is, on the weapons of the person's own species. Every clip is shaped for those weapons: how long the stock is, how far apart the hands are,
+  one hand or two. With another people's weapon, let hand IK bring the left hand to `Grip_Off`.
+- **Weapons**: `Draw` ends in `Aim`, `Melee_Draw` in the guard that fits the species' weapon, and `Put_Away` and `Melee_Put_Away` lead back. The `.movement.json` says when the hand
+  takes the weapon or lets it go: show it on the back or hip until then. Weapons with `hands` 2 in the catalog use the `_2H` clips. `tip_xyz_m` is where the weapon strikes.
+- **Crates**: for `Carry` and `Carry_Walk`, hang a crate of `crate_size_m` on the `chest` bone with its middle at `crate_center_xyz_m`.
+- **Panels**: `Press` touches a panel 0.6 m ahead, at the height in `press_xyz_m`. Stand the person on the `Interact_` marker. Panels belong between 1.15 and 1.45 m.
+- **Care**: for `Treat`, lay the patient with the wound at `hands_work_at_xyz_m`.
+- Fade from one clip to the next over about 0.2 s. The poses at the joins lie within 5 cm of each other.
+- **Ladders**: rungs 0.30 m apart, the first 0.30 m above the floor. Put the person on the `_Climb_Foot` marker, 0.36 m before the rungs, and move them up at `climb_mps`, or play `Climb` backward to go down.
 
 The same clip looks different on every species. The full table is `CULTURE` in `tools/retarget.py`, and these are its main numbers, measured against a human:
 
@@ -385,6 +395,20 @@ The same clip looks different on every species. The full table is `CULTURE` in `
 | Lorune | 0.88 | 1.00 | 0.60 | 0.85 | 0.70 | 0.70 | 0.90 | 3° | measured, the head a little bowed |
 | Kesh | 1.00 | 1.06 | 0.75 | 0.50 | 0.80 | 0.35 | 0.60 | 3° | purposeful and contained, hands half closed |
 | Joined | 0.90 | 0.95 | 0.35 | 0.30 | 0.35 | 0.20 | 0.35 | -1° | even and very still, all in the same way |
+
+### Clothes
+
+`tools/make_person.py` cuts, hangs and sews everyone's clothes from the description file, for all ages and builds. Real cloth looks worn, not sprayed on: a shoulder seam on the
+shoulder bone, room at the elbow, folds where a body bends, and no shine on wool. Never model clothes as an inflated body.
+
+- **One pattern for everybody.** Front, back, sleeves and legs are the same grids of squares for a child, an elder and an officer; only the size follows the body. So all who wear
+  the same cut and fabric share the same pictures, byte for byte. The pictures are gray, and `uniform.cloth`, `trousers` and `leather` color them in the material's base color factor.
+- **What a culture can choose** in `uniform.cut`: `hem`, `collar`, `ease`, `sleeve`, `leg`, `fabric` (`wool`, `twill`, `canvas`, `knit`, `linen`), `trouser_fabric`, and `kind` for
+  clothes without the uniform's button band, yoke and pocket. `tools/tailor.py` explains each. Things worn over them are in `tools/garments.py`.
+- **Folds.** The cloth is hung over the body standing, seated, reaching and with raised arms. Standing is the shape of the model. The other poses are ordinary blend shapes
+  (`Fold_Elbow_L`, `Fold_Sit_L`, `Fold_Knee_L`, `Fold_Reach_L`, `Fold_Raise_L`, and `_R`), and every body clip animates their weights, so any engine that plays glTF shows them.
+  When a game bends a joint itself, it can set the weights from the joint's angle: the numbers are in the mesh's `extras.folds`.
+- **Order.** `tools/retarget.py` rewrites the clips and drops those weights, so always run `tools/folds.py <person.glb>` after it.
 
 ## 11. Damage, derelicts, beacons and satellites
 

@@ -8,9 +8,9 @@ skeleton has our shared bone names and three bones in every finger (make_person.
 you like: it replaces the body clips, leaves the face alone, and writes <out>.movement.json. Then run finish.py and look at the person.
 
 WHERE EACH CLIP COMES FROM
-  library   Walk, Run, Sit, Stand_Up, Talk, Hit, Fall, Crouch, Pick_Up, Land, Guard, Strike_Light, Strike_Heavy, Press. The direction of every limb and finger is carried over, so other
+  library   Walk, Run, Sit, Stand_Up, Talk, Hit, Fall, Crouch, Pick_Up, Land, Guard, Strike_Light, Strike_Heavy, Press, Treat. The direction of every limb and finger is carried over, so other
             proportions keep the same gesture. The library's bent, head-forward fighting stance is taken out.
-  ours      Turn_L, Turn_R, Console, Aim (movement.py, on straighter legs) and Idle, Seated, Greeting, Lying, Float, Push_Off, Catch_Grip, Block, Dodge,
+  ours      Turn_L, Turn_R, Console (movement.py, on straighter legs) and Talk_Firm, Listen, Aim, everything done with something in the hands, Idle, Seated, Greeting, Lying, Float, Push_Off, Catch_Grip, Block, Dodge,
             Stagger, Shoot, Crouch_Aim, Crouch_Shoot, Climb: the library has none of these, or a worse one.
   Tone      Composed, alert and economical: trained people, some of them in danger. Nobody bounces, waves or fidgets.
 
@@ -20,9 +20,16 @@ WHAT HOLDS FOR EVERY CLIP
             seated. Someone walking up stops `stand_in_front_m` ahead of the marker, which is where Sit begins and Stand_Up ends.
   Beds      Put the person ON the Bed_ marker for Lying: the origin is on the mattress, feet toward where the marker points.
   Weight    Float, Push_Off, Catch_Grip and Land keep the hips at standing height over the origin; the game moves the person.
-  Joins     Sit, Stand_Up, Hit, Stagger, Fall, Greeting, Press, Pick_Up, Push_Off and Land start or end in the first pose of Idle.
+  Hands     Hand_L and Hand_R, the sockets for things, are set into the closed fists. Aim, Shoot, Draw and the melee clips are shaped for the species' own weapons, read from
+            the catalog: both fists lie on Grip_Main and Grip_Off to the millimeter. Change a weapon's grips and this has to run again.
+  Ladders   Put the person on the _Climb_Foot marker, 0.36 m before rungs that start 0.30 m above the floor and are 0.30 m apart.
+  Panels    Press touches what is 0.6 m ahead: a panel behind an Interact_ marker.
+  Joins     Talk, Talk_Firm, Draw, Melee_Draw, Sit, Stand_Up, Hit, Stagger, Fall, Greeting, Press, Pick_Up, Push_Off and Land start or end in the first pose of Idle.
             Push_Off ends, and Catch_Grip and Land start, in the first pose of Float. Seated starts where Sit ends, and Stand_Up where it starts.
             Strike_Light, Strike_Heavy, Block and Dodge start and end in the first pose of Guard, Shoot in that of Aim, and Crouch_Shoot in that of Crouch_Aim.
+            Draw ends in Aim, Melee_Draw in Melee_Guard or Melee_Guard_2H, and the Put_Away clips are the same backward. Melee hits start and end in their guard.
+
+            Run folds.py afterward: it lets the clothes' folds follow the new clips.
 
 SETTINGS  A person's own settings are those of movement.py (stride, cadence, bounce, sway, arm_swing, stoop, energy, seat_height ...), found in
           <person>.movement.json or given as a file. CULTURE, below, holds what a whole species shares; the two are multiplied or added.
@@ -42,8 +49,11 @@ from movement import ARM, C, DIGITS, FPS, SIDE, T, Glb, Pose, act, curve, euler,
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBRARY = os.path.join(HERE, "downloads", "universal-animation-library", "UAL1_Standard_RM.glb")
 CLIPS = ["Idle", "Walk", "Run", "Turn_L", "Turn_R", "Sit", "Seated", "Stand_Up", "Console", "Talk", "Greeting", "Aim", "Hit", "Fall", "Crouch", "Pick_Up", "Lying", "Float",
-         "Push_Off", "Catch_Grip", "Land", "Guard", "Strike_Light", "Strike_Heavy", "Block", "Dodge", "Stagger", "Shoot", "Crouch_Aim", "Crouch_Shoot", "Press", "Climb"]
-LOOPS = {"Idle", "Walk", "Run", "Turn_L", "Turn_R", "Seated", "Console", "Talk", "Aim", "Crouch", "Lying", "Float", "Guard", "Crouch_Aim", "Climb"}
+         "Push_Off", "Catch_Grip", "Land", "Guard", "Strike_Light", "Strike_Heavy", "Block", "Dodge", "Stagger", "Shoot", "Crouch_Aim", "Crouch_Shoot", "Press", "Climb",
+         "Talk_Firm", "Listen", "Draw", "Put_Away", "Melee_Guard", "Melee_Light", "Melee_Heavy", "Melee_Guard_2H", "Melee_Light_2H", "Melee_Heavy_2H", "Melee_Draw", "Melee_Put_Away",
+         "Carry", "Carry_Walk", "Scan", "Treat"]
+LOOPS = {"Idle", "Walk", "Run", "Turn_L", "Turn_R", "Seated", "Console", "Talk", "Aim", "Crouch", "Lying", "Float", "Guard", "Crouch_Aim", "Climb",
+         "Talk_Firm", "Listen", "Melee_Guard", "Melee_Guard_2H", "Carry", "Carry_Walk", "Scan", "Treat"}
 
 # How a people moves. Human is 1 or 0 throughout, and the others are measured against it.
 #   pace       steps a minute, and how quickly gestures, sitting and turning go     stride  length of a step
@@ -57,18 +67,77 @@ CULTURE = {
     "marowen": dict(pace=0.94, stride=1.08, arm_swing=1.10, sway=1.20, bounce=0.95, hip_turn=1.15, life=1.10, gesture=1.15, stoop=0, head=-2, stance=1.05, toe_out=9, arm_out=2, curl=-6),
     "oshene":  dict(pace=0.80, stride=0.92, arm_swing=0.30, sway=0.45, bounce=0.35, hip_turn=0.60, life=0.30, gesture=0.50, stoop=-2, head=3, stance=0.85, toe_out=3, arm_out=-2, curl=-4),
     "selvane": dict(pace=1.04, stride=0.95, arm_swing=0.40, sway=0.60, bounce=0.45, hip_turn=0.90, life=0.50, gesture=0.45, stoop=1, head=2, stance=0.80, toe_out=2, arm_out=-3, curl=4),
-    "brannoc": dict(pace=0.90, stride=1.05, arm_swing=0.85, sway=1.60, bounce=1.10, hip_turn=0.75, life=0.80, gesture=1.20, stoop=4, head=-3, stance=1.35, toe_out=14, arm_out=7, curl=18),
+    "brannoc": dict(pace=0.90, stride=1.05, arm_swing=0.85, sway=1.60, bounce=1.10, hip_turn=0.75, life=0.80, gesture=1.20, stoop=4, head=-3, stance=1.15, toe_out=14, arm_out=7, curl=18),
     "pellin":  dict(pace=1.12, stride=0.95, arm_swing=1.20, sway=1.15, bounce=1.15, hip_turn=1.15, life=1.35, gesture=1.25, stoop=2, head=-2, stance=1.05, toe_out=11, arm_out=4, curl=-3),
     "ombrey":  dict(pace=0.86, stride=1.02, arm_swing=0.55, sway=0.80, bounce=0.65, hip_turn=0.80, life=0.60, gesture=0.85, stoop=-4, head=-4, stance=0.95, toe_out=12, arm_out=1, curl=-2),
-    "hallin":  dict(pace=0.92, stride=0.96, arm_swing=0.90, sway=1.45, bounce=0.90, hip_turn=0.90, life=0.90, gesture=1.05, stoop=6, head=-4, stance=1.25, toe_out=10, arm_out=6, curl=8),
+    "hallin":  dict(pace=0.92, stride=0.96, arm_swing=0.90, sway=1.45, bounce=0.90, hip_turn=0.90, life=0.90, gesture=1.05, stoop=6, head=-4, stance=1.15, toe_out=10, arm_out=6, curl=8),
     "stelk":   dict(pace=1.06, stride=1.00, arm_swing=0.60, sway=0.35, bounce=0.60, hip_turn=0.40, life=0.25, gesture=0.45, stoop=-3, head=0, stance=0.95, toe_out=5, arm_out=-1, curl=14),
     "amarit":  dict(pace=0.95, stride=0.97, arm_swing=0.95, sway=1.10, bounce=0.90, hip_turn=1.10, life=1.05, gesture=1.10, stoop=1, head=1, stance=0.95, toe_out=7, arm_out=0, curl=-8),
     "lorune":  dict(pace=0.88, stride=1.00, arm_swing=0.60, sway=0.85, bounce=0.70, hip_turn=0.85, life=0.70, gesture=0.90, stoop=3, head=4, stance=0.90, toe_out=6, arm_out=0, curl=2),
     "kesh":    dict(pace=1.00, stride=1.06, arm_swing=0.75, sway=0.50, bounce=0.80, hip_turn=0.55, life=0.35, gesture=0.60, stoop=3, head=-2, stance=1.10, toe_out=4, arm_out=3, curl=20),
     "joined":  dict(pace=0.90, stride=0.95, arm_swing=0.35, sway=0.30, bounce=0.35, hip_turn=0.50, life=0.20, gesture=0.35, stoop=-1, head=0, stance=0.90, toe_out=4, arm_out=-1, curl=-6),
 }
+CROOK = ("ombrey",)                                                            # their melee weapon is a cane, held by the crook
+FOREGRIP = ("amarit", "brannoc", "hallin", "human", "marowen", "pellin")       # a second handle under the barrel, where others hold the barrel itself
 CUSHION = .437                                                                # height of a chair's cushion with somebody on it
 STYLE = dict(oshene="precise", selvane="restrained", stelk="precise", joined="restrained", kesh="restrained", brannoc="broad", pellin="broad")
+
+# Fighting with something in the hand. Each pose is the main hand in arm lengths from between the shoulders (x to the person's left, y minus is ahead, z up), the way
+# the weapon points, and then degrees the chest turns left and bends, and how far the hips go back and down. guard, then light and heavy: poses by time, when it hits, how long it takes.
+BATON = dict(guard=((-.34, -.56, -.42), (.22, -.52, .82), 0, 0, 0, 0),
+             light=([(.18, (-.52, -.28, -.02), (-.30, .20, .93), -13, -1, .012, 0), (.33, (-.10, -.92, -.12), (.12, -.72, .68), 13, 5, -.035, .010),
+                     (.46, (.10, -.74, -.30), (.52, -.50, .69), 20, 6, -.03, .014)], .33, .87),
+             heavy=([(.25, (-.46, -.34, .14), (-.22, -.05, .97), -14, -3, .030, 0), (.46, (-.38, -.20, .36), (-.14, .34, .93), -22, -6, .045, 0),
+                     (.68, (-.08, -.88, -.02), (.06, -.74, .67), 14, 12, -.065, .030), (.84, (.06, -.70, -.46), (.22, -.95, .10), 21, 19, -.065, .055)], .68, 1.43))
+STAFF = dict(guard=((-.34, -.34, -.60), (.34, -.72, .60), -6, 1, 0, 0),
+             light=([(.16, (-.42, -.18, -.52), (.26, -.84, .48), -15, 0, .020, 0), (.33, (-.18, -.58, -.36), (.14, -.95, .28), 2, 8, -.090, .030),
+                     (.46, (-.20, -.53, -.39), (.16, -.93, .31), 2, 7, -.075, .028)], .33, .97),
+             heavy=([(.26, (-.38, -.34, -.10), (.02, -.20, .98), -12, -2, .030, 0), (.48, (-.34, -.36, -.02), (.16, .22, .96), -16, -4, .040, 0),
+                     (.68, (-.14, -.56, -.16), (.06, -.84, .54), 10, 13, -.070, .035), (.84, (-.08, -.52, -.52), (.16, -.96, -.05), 15, 20, -.070, .060)], .68, 1.5))
+PANEL = (.595, 1.30)                                                          # how far ahead, and how high, Press touches: the face of a panel behind an Interact_ marker
+SEAT_FRONT = .30                                                              # from a Seat_ marker to the front edge of the deepest cushion
+CRATE = (.46, .34, .30)                                                       # wide, deep and high: what Carry is made for, in meters for a person of ordinary size
+
+
+def held(species):
+    """What matters to the hands about the species' own weapons and scanner, measured from their grip: from the catalog, or as a human's."""
+    with open(os.path.join(os.path.dirname(HERE), "catalog", "catalog.json"), encoding="utf-8") as f:
+        E = json.load(f)["entries"]
+
+    def find(what):
+        e = E.get(f"{species}_{what}")
+        return e if e and "markers" in e and "Grip_Main" in e["markers"] else E[f"human_{what}"]
+    at = lambda e, n: np.array(e["markers"][n]["position"], float)            # x to its left, y up, z ahead
+    g, m, s = find("ranged_weapon"), find("melee_weapon"), find("scanner")
+    main, mid, size = at(g, "Grip_Main"), np.array(g["center_m"]), g["size_m"]
+    off = at(g, "Grip_Off") - main
+    mark = mv.from_quat(np.array(g["markers"]["Grip_Main"]["rotation"])[[3, 0, 1, 2]])
+    if mark[2, 2] < -.7:                                                      # one that faces backward
+        mark = mark @ np.diag([-1., 1, -1])
+    if mark[1, 1] < .7 or mark[2, 2] < .7:                                    # a marker that doesn't follow its handle
+        mark = np.eye(3)
+    gun = dict(off=tuple(off), mark=mark, elbow=(-1, .05, -.45), butt=float(main[2] - mid[2] + size["length"] / 2), sight=float(mid[1] + size["height"] / 2 - main[1]), length=size["length"],
+               hands=g["values"].get("hands", 2), fore=species in FOREGRIP)
+    main = at(m, "Grip_Main")
+    tip = at(m, "Tip") - main
+    way = tip / np.linalg.norm(tip)
+    return dict(gun=gun, scanner=dict(shaft="level" if species == "lorune" else "up"),
+                melee=dict(tip=max(float(np.linalg.norm(tip)), float(m["values"]["reach_m"]) * .5), off=float((at(m, "Grip_Off") - main) @ way) if "Grip_Off" in m["markers"] else .24, hands=m["values"].get("hands", 1),
+                           length=max(m["size_m"].values()), shaft="fingers" if species in CROOK else "thumb"))
+
+
+def flow(keys, t):
+    """A curve that runs through (time, values) without stopping at any of them, except the first and the last."""
+    x, y = np.array([k[0] for k in keys], float), np.array([k[1] for k in keys], float)
+    m = np.zeros_like(y)
+    if len(x) > 2:
+        h, d = np.diff(x)[:, None], np.diff(y, axis=0) / np.diff(x)[:, None]
+        m[1:-1] = (d[:-1] * h[1:] + d[1:] * h[:-1]) / (h[1:] + h[:-1])
+    i = np.clip(np.searchsorted(x, t, side="right") - 1, 0, len(x) - 2)
+    h = (x[i + 1] - x[i])[:, None]
+    u = np.clip((t - x[i])[:, None] / h, 0, 1)
+    return (1 + 2 * u) * (1 - u) ** 2 * y[i] + u * (1 - u) ** 2 * h * m[i] + u * u * (3 - 2 * u) * y[i + 1] + u * u * (u - 1) * h * m[i + 1]
+
 
 NAMES = {"hips": "pelvis", "neck": "neck_01", "head": "Head"}
 PART = {"shoulder": "clavicle", "upper_arm": "upperarm", "forearm": "lowerarm", "hand": "hand", "thigh": "thigh", "shin": "calf", "foot": "foot", "toes": "ball"}
@@ -79,6 +148,11 @@ def lean(D):
     """Degrees an upright part tips forward."""
     z = D[..., :, 2]
     return np.degrees(np.arctan2(-z[..., 1], z[..., 2]))
+
+
+def toes_of(p, t):
+    """Turn and place of the toes; a shoe without them moves as one piece."""
+    return p.world(f"toes_{t}" if f"toes_{t}" in p.rig.at else f"foot_{t}")
 
 
 def heading(fwd):
@@ -203,7 +277,8 @@ class Clip:
 class Body(mv.Mover):
     """movement.py's clips on straighter legs and with feet that stand as a person's do, plus everything taken from the library."""
 
-    def __init__(self, rig, s, culture, lib):
+    def __init__(self, rig, s, culture, lib, species="human"):
+        self.held = held(species)
         self.c, self.lib, self.seated_y = culture, lib, 0
         self.r = rig
         self.more = 0
@@ -212,9 +287,11 @@ class Body(mv.Mover):
         self.k = r.hip_h / lib.hip_h
         self.sign_up()
         self.sole_points()
+        self.sockets()
         if not s["seat_height"]:
             self.seat = min(self.seat, .412 * r.size ** .6)
         self.sit_back = .055 * r.size                                         # a little behind the middle of the seat, close to the backrest
+        self.fits_seat = False
         self.still = self.stand(1)
         if not s["seat_height"]:                                              # grown people of ordinary size share the same chairs, others have their own
             want = CUSHION * (1 if .85 < r.size < 1.15 else r.size ** .6)
@@ -264,8 +341,9 @@ class Body(mv.Mover):
         """Underside of each shoe, and how much of it bends with the toes."""
         r, self.under_shoe = self.r, {}
         for t in "LR":
-            foot, toe = r.weight(f"foot_{t}"), r.weight(f"toes_{t}")
-            keep = np.where(~r.loose & (foot + toe > .97) & (r.V[:, 2] < r.p(f"foot_{t}")[2] * .75))[0]
+            foot, toe = (r.weight(f"{b}_{t}") + np.zeros(len(r.V)) for b in ("foot", "toes"))
+            shoe = (foot + toe > .6) & (r.V[:, 2] < r.p(f"foot_{t}")[2] * .75)
+            keep = np.where(shoe & ~r.loose if (shoe & ~r.loose).any() else shoe)[0]
             lowest = [keep[(np.abs(r.V[keep, 1] - y) < .006 * r.size)] for y in np.arange(r.V[keep, 1].min(), r.V[keep, 1].max() + .006, .008 * r.size)]
             keep = np.unique(np.concatenate([b[np.argsort(r.V[b, 2])[:10]] for b in lowest if len(b)]))
             self.under_shoe[t] = r.V[keep], toe[keep] / np.maximum(foot[keep] + toe[keep], 1e-9), keep
@@ -374,7 +452,11 @@ class Body(mv.Mover):
         low = shoe[..., 2].min(1)
         pace = np.linalg.norm(np.gradient(shoe, axis=0)[..., :2], axis=-1).min(1) * FPS      # the stillest point of the shoe, against the floor
         if planted is None:
-            planted = clean((low < np.percentile(low, 5) + hug) & (pace < slow))
+            floor = np.percentile(low, 5)
+            planted = clean((low < floor + hug) & (pace < slow))
+            while loop and planted.mean() < .2 and slow < 20:                  # in a quick step the frames lie far apart: the shoe seems faster, and a toe that dips weighs more
+                slow, hug = slow * 1.15, hug * 1.15
+                planted = clean((low < floor + hug) & (pace < slow))
         bend = np.degrees(np.arcsin(np.clip(-fwd[:, 2], -1, 1))) - np.degrees(np.arcsin(np.clip(-act(Dt, unit(toe0 * (1, 1, 0)))[:, 2], -1, 1)))
         return dict(yaw=heading(fwd), pitch=np.degrees(np.arcsin(np.clip(-fwd[:, 2], -1, 1))), bend=np.clip(bend, -5, 50), full=D,
                     ankle=a * self.k * (width, stride, 1) + vec(0, 0, r.p(f"foot_{t}")[2] - lib.P[f"foot_{k}"][2] * self.k), planted=planted, low=low, hinge=act(src.D[f"thigh_{k}"], np.array([1., 0, 0])))
@@ -606,41 +688,6 @@ class Body(mv.Mover):
         self.settle(p)
         return p, {}
 
-    def Talk(self):
-        """Two of the library's talking loops, one after the other, so that the hands don't repeat themselves at once."""
-        c, s = self.c, self.s
-        tempo, big = .88 * c["pace"], .80 * c["gesture"] * s["gesture_size"] * min(s["energy"], 1.2)
-        a, b = (self.lib.play(n, tempo=tempo) for n in ("Idle_Talking_Loop", "Sitting_Talking_Loop"))
-        over = 14
-        pa, pb = (self.borrow(x, square=q, arms="chest", chest=1.5, head=0) for x, q in ((a, True), (b, False)))
-        for p, x in ((pa, a), (pb, b)):
-            self.over_feet(p, a if p is pa else None, .6)
-        N = a.F + b.F - 2 * over
-        p, q = Pose(self.r, N), Pose(self.r, N)
-        i, j = np.minimum(np.arange(N) + 0, a.F - 1), np.clip(np.arange(N) - (a.F - over), 0, b.F - 1)
-        for o, src, k in ((p, pa, i), (q, pb, j)):
-            o.Q, o.root = {n: m[k] for n, m in src.Q.items()}, src.root[k]
-        self.join(p, q, smooth(np.arange(N), a.F - over, a.F))
-        first = Pose(self.r, over + 1)                                        # back into the beginning
-        last = np.arange(N - over - 1, N)
-        k = np.clip(np.arange(over + 1) - over, 0, 0)
-        first.Q, first.root = {n: m[k] for n, m in pa.Q.items()}, pa.root[k]
-        tail = Pose(self.r, over + 1)
-        tail.Q, tail.root = {n: m[last] for n, m in p.Q.items()}, p.root[last]
-        self.join(tail, first, smooth(np.arange(over + 1), 0, over))
-        for n in p.Q:
-            p.Q[n] = p.Q[n].copy()
-            p.Q[n][last] = tail.Q[n]
-        p.root[last] = tail.root
-        if big < .97 or big > 1.03:                                           # smaller or larger gestures, about their middle
-            for n in ARM("L") + ARM("R") + ["spine", "chest", "neck", "head"]:
-                p.Q[n] = self.around(p.q(n), big)
-        sway = np.sin(2 * math.pi * np.arange(N) / (N - 1))
-        p.root[:, 0] += .012 * self.r.size * (sway + .0) * c["sway"]
-        self.settle(p)
-        loopy(p)
-        return p, dict(hands="stay raised between gestures: blend in and out over a third of a second")
-
     def Hit(self):
         """Struck in the chest: thrown back in a tenth of a second, then a second to find the balance again."""
         src = self.lib.play("Hit_Chest", tempo=.45)
@@ -698,6 +745,14 @@ class Body(mv.Mover):
             pass
 
     def on_marker(self, p, b):
+        if not self.fits_seat:                                                # short legs don't reach past a deep cushion from the backrest: sit further forward
+            end, r = self.seated_pose()[0], self.r
+            calf = np.where(np.maximum(r.weight("shin_L"), r.weight("shin_R")) > .6)[0][::3]
+            v = end.skin(calf)[0] + vec(0, self.sit_back - b[1], 0)
+            v = v[(v[:, 2] > .2) & (v[:, 2] < self.seat - .01)]
+            if len(v):
+                self.sit_back = max(self.sit_back - max(float(v[:, 1].max()) + SEAT_FRONT + .01, 0), -.12)
+            self.fits_seat = True
         p.root = p.root + vec(0, self.sit_back - b[1], 0)
         self.seated_y = float(b[1] - self.sit_back)
 
@@ -738,7 +793,7 @@ class Body(mv.Mover):
     def hold(self, p, t, wrist, D, elbow):
         """An arm that keeps its hand where it is."""
         r = self.r
-        p.reach(t, wrist, act(D, r.along[t]), act(D, r.palm[t]), elbow)
+        self.reach(p, t, wrist, act(D, r.along[t]), act(D, r.palm[t]), elbow)
 
     # ---- falling, kneeling, crouching
     def rest_on_floor(self, p, loop=False, width=2, keep=None, floor=0.0):
@@ -802,7 +857,7 @@ class Body(mv.Mover):
             for _ in range(4):
                 far = np.sqrt(np.maximum((.965 * r.arm) ** 2 - (sh[:, 2] - z) ** 2, .01))
                 wrist = np.c_[(sh + way * far[:, None])[:, :2], np.full(F, z)]
-                q.reach(t, wrist, way, vec(0, 0, -1) if t == "L" else vec(.25 * sd, 0, 1), np.cross(way, [0, 0, sd]) * 1.0 + vec(0, 0, .15))
+                self.reach(q, t, wrist, way, vec(0, 0, -1) if t == "L" else vec(.25 * sd, 0, 1), np.cross(way, [0, 0, sd]) * 1.0 + vec(0, 0, .15))
                 q.curl(t, 24, self.s)
                 z -= q.skin(arm)[-1, :, 2].min() - .002
             p.mix(q, smooth(u, 1.25, 1.75), ARM(t, r.names))
@@ -872,7 +927,7 @@ class Body(mv.Mover):
         grip = curve([(0, 20), (down.F - 12, 12), (down.F + 1, 16), (down.F + 8, 48), (F - 20, 46), (F - 1, 20)], t_)
         wrist = spot + np.array([-.02, .06, .17]) * r.size
         for _ in range(4):
-            q.reach("R", np.repeat(wrist[None], F, 0), vec(.10, -.42, -1), vec(.75, .25, -.25), vec(-.8, .5, .3))
+            self.reach(q, "R", np.repeat(wrist[None], F, 0), vec(.10, -.42, -1), vec(.75, .25, -.25), vec(-.8, .5, .3))
             q.curl("R", grip, self.s)
             wrist[2] += spot[2] - q.skin(tips)[int(b), :, 2].min()
         p.mix(q, w, ARM("R", r.names))
@@ -916,11 +971,13 @@ class Body(mv.Mover):
                 heel[t] -= p.skin(shoe)[0, :, 2].min() + .004 * r.size
         legs()
         skull = np.where(r.weight("head") > .6)[0][::5]
-        for _ in range(30):                                                   # the head comes to rest on the pillow
-            if p.skin(skull)[0, :, 2].min() > .035 * r.size:
+        for _ in range(40):                                                   # the head comes to rest in the pillow, whatever hangs from it
+            deep = np.percentile(p.skin(skull)[0, :, 2], 2) - .075
+            if abs(deep) < .003:
                 break
-            p.Q["neck"] = p.q("neck") @ rx(1.2)
-            p.Q["head"] = p.q("head") @ rx(-.4)
+            turn = float(np.clip(deep * 120, -2, 2))
+            p.Q["neck"] = p.q("neck") @ rx(-turn)
+            p.Q["head"] = p.q("head") @ rx(.5 * turn)
         sh = {t: p.world(f"upper_arm_{t}")[1] for t in "LR"}
         rise = .010 * r.size * breath * e
         belly = np.where((r.weight("spine", "hips", "chest") > .9) & (np.abs(r.V[:, 2] - r.p("spine")[2] - .03 * r.size) < .05 * r.size) & (r.V[:, 1] < r.p("spine")[1]))[0]
@@ -929,15 +986,15 @@ class Body(mv.Mover):
         palm = np.where(r.weight("hand_R", "middle_01_R", "middle_02_R") > .7)[0][::3]
         lift = .05 * r.size
         for _ in range(5):
-            p.reach("R", vec(-.125 * r.size, y + .01 * r.size, top + lift), vec(1, -.25, -.12), vec(.1, 0, -1), vec(-1, -.15, -.25))
+            self.reach(p, "R", vec(-.125 * r.size, y + .01 * r.size, top + lift), vec(1, -.25, -.12), vec(.1, 0, -1), vec(-1, -.15, -.25))
             p.curl("R", 16, s)
             lift += float((top + .002 - p.skin(palm)[..., 2].min(1)).mean())
         flat = np.where(r.weight(*[n for n in r.names if n.endswith("_L") and n.startswith(("forearm", "hand", *DIGITS))]) > .8)[0][::3]
         z = .05 * r.size
         for _ in range(4):
-            p.reach("L", vec(sh["L"][:, 0] + .16 * r.size, sh["L"][:, 1] - .955 * r.arm, z), vec(.10, -1, -.02), vec(-.35, 0, -1), vec(1, .1, .05))
-            p.curl("L", 24, s)
-            z = z - p.skin(flat)[..., 2].min() + .002
+            self.reach(p, "L", vec(sh["L"][:, 0] + .17 * r.size, sh["L"][:, 1] - .90 * r.arm, z), vec(.10, -1, -.06), vec(-.20, 0, -1), vec(1, .1, .05))
+            p.curl("L", 9, s)
+            z = z - p.skin(flat)[..., 2].min() + .006
         return p, dict(place="put the person on the Bed_ marker: the origin is on the mattress, the head toward +Y in Blender (-Z in glTF)", length_m=round(float(r.height), 2))
 
     # ---- without weight
@@ -1051,7 +1108,7 @@ class Body(mv.Mover):
         need = np.linalg.norm(wrist - sh, axis=1)
         p.root[:, 1] += -np.maximum(need - .93 * r.arm, 0) * smooth(t, .2, grab) - give
         q.root = p.root.copy()
-        q.reach("R", np.repeat(wrist[None], F, 0), vec(.05, -1, .10), vec(.15, -.12, -1), vec(-.7, .2, -.8))
+        self.reach(q, "R", np.repeat(wrist[None], F, 0), vec(.05, -1, .10), vec(.15, -.12, -1), vec(-.7, .2, -.8))
         q.curl("R", curve([(0, 30), (.35, 4), (grab - .06, 6), (grab + .08, 74), (3, 74)], t), self.s)
         q.more = 0
         p.mix(q, smooth(t, .05, grab - .04), ARM("R", r.names))
@@ -1106,7 +1163,7 @@ class Body(mv.Mover):
         pad = np.where(r.weight(*[n for n in r.names if n.endswith(f"_{t}") and n.startswith(("hand", *DIGITS))]) > .7)[0][::3]
         full = int(np.argmax(w))
         for _ in range(6):
-            q.reach(t, wrist, point, palm, elbow)
+            self.reach(q, t, wrist, point, palm, elbow)
             q.curl(t, curl, self.s)
             wrist = wrist + act(p.world("chest")[0], np.array([0, -1., 0])) * (float(r.inside(q, pad)[full].max()) + .004)
         p.mix(q, w, ARM(t, r.names))
@@ -1166,7 +1223,7 @@ class Body(mv.Mover):
         p.Q, p.root = {n: np.repeat(m[:1], F, 0) for n, m in g.Q.items()}, np.repeat(g.root[:1], F, 0)
         feet = {}
         for t in "LR":
-            (D, at), (Dt, _) = g.world(f"foot_{t}"), g.world(f"toes_{t}")
+            (D, at), (Dt, _) = g.world(f"foot_{t}"), toes_of(g, t)
             feet[t] = dict(ankle=np.repeat(at[:1], F, 0), D=np.repeat(D[:1], F, 0), Dt=np.repeat(Dt[:1], F, 0), on=np.ones(F, bool), hinge=np.repeat(act(g.world(f"thigh_{t}")[0], np.array([1., 0, 0]))[:1], F, 0))
         return p, feet
 
@@ -1184,7 +1241,7 @@ class Body(mv.Mover):
         mid = head * (1, 0, 1) + (p.world("upper_arm_L")[1] + p.world("upper_arm_R")[1]) * (0, .5, 0)
         for s_, sd in SIDE.items():
             wrist = mid + vec(sd * .055 * r.size, (-.27 - (.03 if s_ == "L" else 0) + .05 * blow) * r.size, (.10 if s_ == "L" else .07) * r.size)
-            q.reach(s_, wrist, vec(-sd * .25, -.05, 1), vec(-sd * .55, .85, 0), vec(sd * .28, -.25, -1))
+            self.reach(q, s_, wrist, vec(-sd * .25, -.05, 1), vec(-sd * .55, .85, 0), vec(sd * .28, -.25, -1))
             q.curl(s_, 72, self.s)
         for s_ in "LR":
             p.mix(q, w, ARM(s_, r.names))
@@ -1241,22 +1298,6 @@ class Body(mv.Mover):
         self.walk_on(p, feet, False)
         return p, {}
 
-    def kick(self, p, t, at=.07):
-        """The jolt of a shot: the arms jump a little, the shoulders give, the aim comes back."""
-        k = np.where(t > at, np.exp(-(t - at) * 9) * np.minimum((t - at) * 30, 1), 0)
-        feet = {n: p.world(f"foot_{n}") for n in "LR"}
-        hinge = {n: act(p.world(f"thigh_{n}")[0], np.array([1., 0, 0])) for n in "LR"}
-        arms = {n: p.world(f"upper_arm_{n}")[0] for n in "LR"}
-        face = p.world("head")[0]
-        p.Q["chest"] = p.q("chest") @ rx(-2.2 * k)
-        for n in "LR":
-            p.aim(f"upper_arm_{n}", rx(-5.5 * k) @ arms[n])
-        p.aim("head", rx(-.8 * k) @ face)
-        p.root = p.root + vec(0, .008 * self.r.size * k, 0)
-        toes = {n: p.world(f"toes_{n}")[0] for n in "LR"}
-        for n in "LR":
-            self.knees(p, n, feet[n][1], feet[n][0], toes[n], hinge[n])
-
     def one_shot(self, loop):
         p, note = getattr(self, loop)()
         q, F = Pose(self.r, 19), 19
@@ -1270,7 +1311,7 @@ class Body(mv.Mover):
     def Crouch_Aim(self):
         """Steady on one knee behind cover, aiming as in Aim."""
         r, F = self.r, 91
-        a, note = mv.Mover.Aim(self)
+        a, note = self.Aim()
         src = self.lib.play("Fixing_Kneeling", 1.9, 1.95)
         for d in (src.D, src.P):
             for b in d:
@@ -1295,9 +1336,9 @@ class Body(mv.Mover):
         for k in p.Q:
             p.Q[k] = np.array(p.Q[k])
         self.walk_on(p, feet, False)
-        down = float(a.world("upper_arm_R")[1][0, 2] - p.world("upper_arm_R")[1][0, 2])
+        note = self.gun(p)
         loopy(p)
-        return p, dict(aim_height_m=round(note["aim_height_m"] - down, 3), two_hands=note["two_hands"])
+        return p, dict(aim_height_m=note["grip_main_xyz_m"][2], **note)
 
     def Crouch_Shoot(self):
         return self.one_shot("Crouch_Aim")
@@ -1311,35 +1352,46 @@ class Body(mv.Mover):
         t = np.arange(F)
         out = -(p.world("hand_R")[1])[:, 1]
         k = int(np.argmax(out))
+        for n in ARM("R", r.names):                                           # straight from hanging to the panel: nothing may pass through what is under it
+            p.Q[n] = np.repeat(self.still.q(n)[:1], F, 0)
+        w = np.minimum(smooth(t, 2, k - 1), 1 - smooth(t, k + 4, F - 4))
         q = p.copy()
         sh = p.world("upper_arm_R")[1]
-        spot = np.array([sh[k, 0] + .06 * r.size, sh[k, 1] - .80 * r.arm - .10 * r.size, sh[k, 2] - .12 * r.size])
+        want = np.array([sh[k, 0] + .05 * r.size, -PANEL[0], float(np.clip(PANEL[1], sh[k, 2] - .32 * r.size, sh[k, 2] + .08 * r.size))])
         push = .025 * r.size * np.exp(-((t - k) / 2.5) ** 2)
-        q.reach("R", spot + vec(0, .17 * r.size - push, -.005), vec(.02, -1, .12), vec(.25, .1, -1), vec(-.6, .3, -1))
+        spot, lean = want + [0, .17 * r.size, 0], max(0, sh[k, 1] + PANEL[0] - .17 * r.size - .93 * r.arm)
+        near = np.minimum(smooth(t, 0, k), 1 - smooth(t, k + 4, F - 4)) * lean
+        for o in (p, q):                                                      # short arms: the body goes along
+            o.root = o.root - vec(0, near, 0)
         q.curl("R", 42, self.s)
         for n in ("index_01_R", "index_02_R", "index_03_R"):
             q.turn(n, rot(np.cross(r.along["R"], r.palm["R"]), 4))
+        pad = np.where(r.weight("index_03_R") > .9)[0] if "index_03_R" in r.at else r.tips["R"]
+        for _ in range(3):
+            self.reach(q, "R", spot + vec(0, .025 * r.size - push + .14 * r.size * (1 - w), -.005), vec(.02, -1, .12), vec(.25, .1, -1), vec(-.6, .3, -1))
+            tip = q.skin(pad)[k]
+            spot = spot + want - tip[tip[:, 1].argmin()]
         w = np.minimum(smooth(t, 2, k - 1), 1 - smooth(t, k + 4, F - 4))
         p.mix(q, w, ARM("R", r.names))
         gaze = np.minimum(smooth(t, 0, 8), 1 - smooth(t, k + 2, F - 4))
         p.aim("head", p.world("head")[0] @ rx(9 * gaze) @ rz(-5 * gaze))
         self.join(p, self.still, np.maximum(1 - smooth(t, 0, 8), smooth(t, F - 14, F - 1)))
         self.settle(p)
-        tip = p.world("index_03_R")[1][k]
-        return p, dict(presses_at_s=round(k / FPS, 2), press_xyz_m=[round(float(v), 3) for v in tip + [0, -.022 * r.size, 0]], hand="R")
+        return p, dict(presses_at_s=round(k / FPS, 2), press_xyz_m=[round(float(v), 3) for v in want], hand="R", place="an Interact_ marker stands 0.6 m before its panel")
 
     def Climb(self):
         """Up a ladder, hand over hand, each hand with the opposite foot. The rungs are 0.30 m apart and one loop climbs two of them."""
         r, F, rung = self.r, 49, .30
         u = np.arange(F) / (F - 1)
-        step, wall = 2 * rung, -.45 * r.size
+        step, wall = 2 * rung, -.36
+        back = .45 * r.size + wall                                            # the ladder's marker stands 0.36 m before the rungs, whatever the climber's size
         speed = step / ((F - 1) / FPS)
         a = 2 * math.pi * u
         p = Pose(r, F)
         p.spine((5 * np.sin(a), 9, 3.0 * np.sin(a)), (-4 * np.sin(a), 11, -2.0 * np.sin(a)), (0, -13, 0))
-        p.root = vec(.022 * r.size * np.sin(a), 0, self.still.root[0, 2] + .010 * r.size * np.cos(2 * a))
-        hold, land_foot = .68, .40
-        reach_ = round((r.p("upper_arm_L")[2] + .32 * r.size - land_foot) / rung) * rung + land_foot
+        p.root = vec(.022 * r.size * np.sin(a), back, self.still.root[0, 2] - .10 + .010 * r.size * np.cos(2 * a))
+        hold, land_foot = .68, rung
+        reach_ = round((r.p("upper_arm_L")[2] - .10 + .32 * r.size - land_foot) / rung) * rung + land_foot
 
         def path(off, top):
             f = (u + off) % 1
@@ -1355,11 +1407,448 @@ class Body(mv.Mover):
             at = vec(sd * .125 * r.size, wall + .010 + .10 * r.size * out, z + .037 * r.size + .016) - ball
             self.knees(p, t, at, D, D, act(rz(sd * 16), np.array([1., 0, 0])))
             z, out, on = path(.5 if t == "L" else 0, reach_)
-            wrist = vec(sd * .17 * r.size, wall + (.088 + .09 * out) * r.size, z + .012)
-            p.reach(t, wrist, vec(-sd * .06, -.80, .60), vec(0, -.60, -.80), vec(sd * .50, .15, -1))
+            self.grasp(p, t, vec(sd * .17 * r.size, wall + .09 * out * r.size, z + .02 * out), vec(-sd, 0, 0), None, vec(sd * .50, .15, -1), 78 - 45 * out)
             p.curl(t, 76 - 50 * out, self.s)
         loopy(p)
         return p, dict(climb_mps=round(speed, 4), rung_gap_m=rung, rungs_y_blender=round(float(wall), 3), a_rung_at_z_m=round(land_foot, 3), place="rungs run sideways in front of the person; move the person up at climb_mps, or play it backward to go down")
+
+    # ---- things in the hands
+    def sockets(self):
+        """Where a closed fist holds something: the place against the wrist, and a frame of three columns. The second points out of the fist at the thumb,
+        along a handle; the third along the fingers, the way a pistol points; the first is square to both. Hand_L and Hand_R in the file are these."""
+        r, self.grip, self.slip = self.r, {}, {}
+        for t, s in SIDE.items():
+            F = unit(r.along[t])
+            thumb = r.p(f"index_01_{t}") - r.p(f"little_01_{t}") if f"index_01_{t}" in r.at and f"little_01_{t}" in r.at else s * np.cross(r.palm[t], F)
+            U = unit(thumb - F * (thumb @ F))
+            far = np.linalg.norm(r.p(f"middle_01_{t}") - r.p(f"hand_{t}")) if f"middle_01_{t}" in r.at else .095 * r.size
+            self.grip[t] = F * far * .96 + r.palm[t] * .36 * far, np.stack([np.cross(U, F), U, F], -1)
+
+    def reach(self, p, t, wrist, point, palm, elbow):
+        """movement.py's reach, for arms whose rest pose has a bent elbow: rolling the sleeve doesn't carry the hand away."""
+        p.reach(t, wrist, point, palm, elbow)
+        (fore, at), (hand, now) = p.world(f"forearm_{t}"), p.world(f"hand_{t}")
+        u, v = unit(now - at), unit(wrist - at)
+        k = np.cross(u, v)
+        K = np.stack([np.stack([0 * k[:, 0], -k[:, 2], k[:, 1]], -1), np.stack([k[:, 2], 0 * k[:, 0], -k[:, 0]], -1), np.stack([-k[:, 1], k[:, 0], 0 * k[:, 0]], -1)], -2)
+        p.aim(f"forearm_{t}", (np.eye(3) + K + K @ K / (1 + np.sum(u * v, -1))[:, None, None]) @ fore)
+        p.aim(f"hand_{t}", hand)
+
+    def grasp(self, p, t, at, U, F=None, elbow=(0, .3, -1), curl=74):
+        """The fist at a place, holding a handle that runs along U. F: where the fingers point; left out, the hand turns about the handle to where the wrist is straightest."""
+        r, (off, M) = self.r, self.grip[t]
+        at, U = np.broadcast_to(at, (p.F, 3)), np.broadcast_to(unit(np.asarray(U, float)), (p.F, 3))
+        elbow = np.broadcast_to(np.asarray(elbow, float), (p.F, 3))
+
+        def put(F):
+            F = unit(F - U * np.sum(F * U, -1, keepdims=True))
+            D = np.stack([np.cross(U, F), U, F], -1) @ M.T
+            self.reach(p, t, at - act(D, off), act(D, r.along[t]), act(D, r.palm[t]), elbow)
+            Dh, w = p.world(f"hand_{t}")
+            return w + act(Dh, off), unit(w - p.world(f"forearm_{t}")[1]), act(Dh, r.along[t])
+
+        if F is None:
+            side = unit(np.cross(U, np.array([0, 0, 1.]) + 1e-3))
+            front = np.cross(side, U)
+            turn = np.radians(np.arange(0, 360, 15))
+            way = lambda a: side * np.cos(a)[:, None] + front * np.sin(a)[:, None]
+            cost = []
+            for a in turn:
+                there, fore, hand = put(way(np.full(p.F, a)))
+                bent = np.degrees(np.arccos(np.clip(np.sum(fore * hand, -1), -1, 1)))
+                cost.append(bent + .03 * np.maximum(bent - 45, 0) ** 2 + 400 * np.linalg.norm(there - at, axis=-1))
+            cost, n = np.array(cost).T, len(turn)
+            far = np.abs((np.arange(n)[:, None] - np.arange(n) + n // 2) % n - n // 2)
+            total, back = cost[0], []                                         # the cheapest way through all frames that never spins
+            for c in cost[1:]:
+                step = total[None] + 12. * far ** 2
+                back.append(step.argmin(1))
+                total = step.min(1) + c
+            best = [int(total.argmin())]
+            for b in back[::-1]:
+                best.append(int(b[best[-1]]))
+            F = way(soft(np.unwrap(turn[best[::-1]]), 3, False) if p.F > 7 else turn[best[::-1]])
+        there = put(np.broadcast_to(np.asarray(F, float), (p.F, 3)))[0]
+        p.curl(t, curl, self.s)
+        self.slip[t] = max(self.slip.get(t, 0), float(np.linalg.norm(there - at, axis=-1).max()))
+
+    def shoulders(self, p):
+        return (p.world("upper_arm_L")[1] + p.world("upper_arm_R")[1]) / 2
+
+    def gun(self, p, up=0.0, back=0.0):
+        """Both arms on the species' own long-range weapon: its butt in the shoulder, the sights before the eye. up: degrees the muzzle rises. back: meters it kicks."""
+        r, g = self.r, self.held["gun"]
+        k, sh = r.size, p.world("upper_arm_R")[1]
+        D, head = p.world("head")
+        eye = head + act(D, vec(0, -.09 * k, r.eye - r.p("head")[2]))
+        W = np.stack([np.array([1., 0, 0]), np.array([0, 0, 1.]), np.array([0, -1., 0])], -1)
+        up, back = np.broadcast_to(np.asarray(up, float), (p.F,)), np.broadcast_to(np.asarray(back, float), (p.F,))
+        tilt = rx(-up) @ W                                                    # the weapon: its left, up and ahead
+        F, U = tilt[..., 2], tilt[..., 1]
+        fist = tilt @ g["mark"]                                               # the hand on its handle
+        z = np.clip(eye[:, 2] - g["sight"], sh[:, 2] - .10 * k, sh[:, 2] + .06 * k)
+        if g["hands"] == 2:
+            far = max(.080 * k + min(g["butt"], .36), .34 * k) if g["butt"] > .17 else .60 * r.arm
+            at = vec(-.085 * k, sh[:, 1] - far, z) - F * back[:, None]
+            self.grasp(p, "R", at, fist[..., 1], fist[..., 2], g["elbow"])
+            x, y, f = g["off"]
+            f = min(f, .30 * k + .02)
+            off = at + np.cross(U, F) * x + U * y + F * f
+            U = fist[..., 1] if g["fore"] else F                              # a handle below, or the barrel itself in the palm
+            self.grasp(p, "L", off - tilt[..., 1] * (0 if g["fore"] else .02), U, None, (.55, .1, -1), 74 if g["fore"] else 48)
+        else:
+            at = vec(-.045 * k, sh[:, 1] - .86 * r.arm, z) - F * back[:, None]
+            self.grasp(p, "R", at, fist[..., 1], fist[..., 2], (-.75, .1, -.7))
+        return dict(grip_main_xyz_m=[round(float(v), 3) for v in at[0]], two_hands=g["hands"] == 2, butt_to_grip_m=round(g["butt"], 3))
+
+    def Aim(self):
+        """The weapon in the shoulder, both eyes open, breathing."""
+        was, self.s = self.s, {**self.s, "aim_hands": 1}
+        p, _ = mv.Mover.Aim(self)
+        self.s = was
+        if self.held["gun"]["hands"] == 2:                                    # into the weapon: weight forward, cheek down
+            breath = .5 * np.sin(2 * math.pi * np.arange(p.F) / (p.F - 1))
+            for b, turn in dict(spine=(-27, 5 - .4 * breath, 0), chest=(-38, 9 - breath, 2), neck=(-18, 15, -4), head=(0, 9, -9)).items():
+                p.aim(b, euler(*np.broadcast_arrays(*(np.broadcast_to(np.asarray(v, float), (p.F,)) for v in turn))))
+        note = self.gun(p)
+        return p, dict(aim_height_m=note["grip_main_xyz_m"][2], **note)
+
+    def kick(self, p, t, at=.07):
+        """The jolt of a shot: the weapon comes back into the shoulder and its muzzle up, the chest gives, the aim returns."""
+        k = np.where(t > at, np.exp(-(t - at) * 9) * np.minimum((t - at) * 30, 1), 0) / .77
+        feet = {n: p.world(f"foot_{n}") for n in "LR"}
+        hinge = {n: act(p.world(f"thigh_{n}")[0], np.array([1., 0, 0])) for n in "LR"}
+        toes = {n: toes_of(p, n)[0] for n in "LR"}
+        face = p.world("head")[0]
+        p.Q["chest"] = p.q("chest") @ rx(-2.6 * k)
+        p.aim("head", rx(-.8 * k) @ face)
+        p.root = p.root + vec(0, .009 * self.r.size * k, 0)
+        self.gun(p, 2.6 * k, .012 * k)
+        for n in "LR":
+            self.knees(p, n, feet[n][1], feet[n][0], toes[n], hinge[n])
+
+    def swing_at(self, keys, F, two=False):
+        """A fighting move with a weapon in hand, from keys of (time, main hand, where the weapon points, turn of the chest, its bend, shift of the hips back, and down).
+        Hands are measured in arm lengths from between the shoulders, x to the person's left."""
+        r, t = self.r, np.arange(F) / FPS
+        p, feet = self.from_guard(F)
+        K = flow([(k[0], (*k[1], *unit(np.array(k[2], float)), *k[3:])) for k in keys], t)
+        face = p.world("head")[0]
+        yaw, bend, back, down = K[:, 6], K[:, 7], K[:, 8], K[:, 9]
+        p.root = p.root + vec(0, back, -down) * r.size
+        p.Q["hips"] = rz(.35 * yaw) @ p.q("hips")
+        p.Q["spine"], p.Q["chest"] = p.q("spine") @ rz(.25 * yaw) @ rx(.4 * bend), p.q("chest") @ rz(.4 * yaw) @ rx(.6 * bend)
+        p.aim("head", slerp(face, p.world("head")[0], np.full(F, .2)))
+        at, U, m = K[:, :3] * r.arm, unit(K[:, 3:6]), self.held["melee"]
+        if two and m["off"] < 0:                                              # the second hand holds the lower end: the left one, at the left hip
+            at, U = at * (-1, 1, 1), U * (-1, 1, 1)
+            at = at - U * m["off"]
+        at = self.shoulders(p) + at
+        apart = np.clip(m["off"], -.30, .26 * r.size) * min(1, r.size) if two else 0
+        for _ in range(4):                                                    # no further than both arms reach
+            for t_, d in (("R", 0), ("L", apart)) if two else (("R", 0),):
+                gap = at + U * d - p.world(f"upper_arm_{t_}")[1]
+                far = np.linalg.norm(gap, axis=-1, keepdims=True)
+                at = at - gap / far * np.maximum(far - (r.arm + .045 * r.size), 0)
+        hold = dict(elbow=(-.75, .45, -.7))
+        if m["shaft"] == "fingers" and not two:                               # a cane held by its crook: the shaft goes on where the fingers point
+            for _ in range(4):
+                self.grasp(p, "R", at, vec(0, .5, 1), U, **hold)
+                f = unit(p.world("hand_R")[1] - p.world("forearm_R")[1])
+                c = np.sum(f * U, -1, keepdims=True)
+                U = np.where(c < .5, f * .5 + unit(U - f * c) * .866, U)      # the cane no steeper than the wrist allows
+            self.grasp(p, "R", at, vec(0, .5, 1), U, **hold)
+        else:
+            for _ in range(4):                                                # no wrist can lay a shaft along its own forearm
+                self.grasp(p, "R", at, U, None, **hold)
+                f = unit(p.world("hand_R")[1] - p.world("forearm_R")[1])
+                c = np.sum(f * U, -1, keepdims=True)
+                most = math.cos(math.radians(30))
+                aside = unit(U - f * c)
+                U = np.where(np.abs(c) > most, f * most * np.sign(c) + aside * math.sin(math.radians(30)), U)
+            self.grasp(p, "R", at, U, None, **hold)
+        if not two:                                                           # the free hand covers the chest
+            left = self.shoulders(p) + vec(.20 + .0015 * yaw, -.50, -.10) * r.arm
+            self.reach(p, "L", left, vec(-.35, -.35, 1), vec(-.55, .75, .1), vec(.45, .2, -1))
+            p.curl("L", 38, self.s)
+        if two:
+            self.grasp(p, "L", at + U * apart, U, None, (.9, -.25, -.35))
+        self.walk_on(p, feet, False)
+        tip = at + U * m["tip"]
+        return p, tip
+
+    def Melee_Guard(self, two=False):
+        F = 91
+        a = 2 * math.pi * np.arange(F) / (F - 1)
+        g = (STAFF if two else BATON)["guard"]
+        p, _ = self.swing_at([(0, *g), (3, *g)], F, two)
+        e = self.c["life"] ** .5                                              # breath: the whole upper body, so that the hands keep their hold
+        p.Q["spine"] = p.q("spine") @ rx(.7 * np.sin(a) * e)
+        p.Q["neck"] = p.q("neck") @ rx(-.6 * np.sin(a) * e)
+        return p, {}
+
+    def melee(self, what, two):
+        keys, hit, secs = (STAFF if two else BATON)[what]
+        g = (STAFF if two else BATON)["guard"]
+        p, tip = self.swing_at([(0, *g), *keys, (secs, *g)], round(secs * FPS) + 1, two)
+        k = round(hit * FPS)
+        return p, dict(strikes_at_s=round(hit, 2), tip_xyz_m=[round(float(v), 3) for v in tip[k]], hand="both" if two else "R", weapon_length_m=round(self.held["melee"]["tip"], 3))
+
+    def Melee_Light(self):
+        return self.melee("light", False)
+
+    def Melee_Heavy(self):
+        return self.melee("heavy", False)
+
+    def Melee_Guard_2H(self):
+        return self.Melee_Guard(True)
+
+    def Melee_Light_2H(self):
+        return self.melee("light", True)
+
+    def Melee_Heavy_2H(self):
+        return self.melee("heavy", True)
+
+    def restance(self, a, b, t, windows):
+        """Feet that step from the stance of pose a to that of pose b, each in its own stretch of time."""
+        feet, r = {}, self.r
+        for n in "LR":
+            (D0, p0), (D1, p1), (T0, _), (T1, _) = a.world(f"foot_{n}"), b.world(f"foot_{n}"), toes_of(a, n), toes_of(b, n)
+            lo, hi = windows[n]
+            w, air = smooth(t, lo, hi), np.sin(math.pi * np.clip((t - lo) / (hi - lo), 0, 1))
+            D = slerp(np.repeat(D0[:1], len(t), 0), np.repeat(D1[:1], len(t), 0), w) @ rx(10 * air)
+            Dt = slerp(np.repeat(T0[:1], len(t), 0), np.repeat(T1[:1], len(t), 0), w) @ rx(10 * air)
+            at = p0[:1] + (p1[:1] - p0[:1]) * w[:, None]
+            low = -self.offsets(n, D, Dt)[..., 2].min(1)
+            at[:, 2] = np.where(air > 0, low + .030 * r.size * air, at[:, 2])
+            h0, h1 = (act(q.world(f"thigh_{n}")[0][0], np.array([1., 0, 0])) for q in (a, b))
+            feet[n] = dict(ankle=at, D=D, Dt=Dt, on=air == 0, hinge=unit(h0 + (h1 - h0) * w[:, None]))
+        return feet
+
+    def drawing(self, ready, long):
+        """From standing to ready, the right hand fetching the weapon on the way: from the back if it is long, from the left hip if it is short."""
+        r, k = self.r, self.r.size
+        F = 46
+        t = np.arange(F) / FPS
+        end, _ = getattr(self, ready)()
+        b = Pose(r, 1)
+        b.Q, b.root = {n: np.array(m[:1]) for n, m in end.Q.items()}, end.root[:1]
+        p = Pose(r, F)
+        p.Q, p.root = {n: np.repeat(m[:1], F, 0) for n, m in self.still.Q.items()}, np.repeat(self.still.root[:1], F, 0)
+        q = p.copy()                                                          # the moment the hand closes
+        q.Q["chest"] = q.q("chest") @ rz(-9 if long else 12) @ rx(3 if long else 4)
+        mid = q.copy()
+        if long:                                                              # the grip stands behind the shoulder, the barrel down the back
+            sh = q.world("upper_arm_R")[1]
+            self.grasp(q, "R", sh + vec(.045 * k, .125 * k, .09 * k), vec(-.9, -.25, 0), vec(.25, .30, -1), (-.35, -.35, 1), 66)
+            self.grasp(mid, "R", sh + vec(-.01 * k, -.24 * k, .02 * k), vec(.15, .85, .35), vec(-.10, -.40, 1), (-.8, .1, -.7), 74)
+        else:
+            hip = q.world("hips")[1]
+            self.grasp(q, "R", hip + vec(.145 * k, -.245 * k, .050 * k), vec(.15, .55, -.8), None, (-.8, -.7, -.3), 66)
+            self.grasp(mid, "R", q.world("upper_arm_R")[1] + vec(.10 * k, -.36 * k, -.24 * k), vec(.35, -.35, .8), None, (-.7, .2, -.8), 74)
+        take, done = .48, 1.25
+        self.join(p, q, smooth(t, 0, take))
+        later = smooth(t, take + .03, done)
+        arm = ARM("R", r.names)
+        c = p.copy()
+        if long or ready != "Aim":
+            c.mix(mid, smooth(t, take + .03, .88), arm)
+            later = smooth(t, .74, done)
+        self.join(c, b, later)
+        right = {n: c.Q[n] for n in arm}
+        left = smooth(t, .55, 1.15)
+        self.join(p, b, smooth(t, .30, done))
+        d = p.copy()
+        d.Q.update({n: np.repeat(self.still.q(n)[:1], F, 0) for n in ARM("L", r.names)})
+        for n in ARM("L", r.names):
+            p.Q[n] = slerp(d.q(n), np.broadcast_to(b.q(n), (F, 3, 3)), left)
+        p.Q.update(right)
+        self.walk_on(p, self.restance(self.still, b, t, dict(L=(.40, .72), R=(.74, 1.08))), False)
+        return p, dict(hand_takes_it_at_s=take, **{"from": "the back, over the right shoulder" if long else "the left hip"})
+
+    @staticmethod
+    def backward(p, note, when, name):
+        p.Q = {n: m[::-1].copy() for n, m in p.Q.items()}
+        p.root = p.root[::-1].copy()
+        t = note.pop(when)
+        return p, {name: round((p.F - 1) / FPS - t, 2), **{{"from": "to"}.get(a, a): v for a, v in note.items()}}
+
+    def Draw(self):
+        return self.drawing("Aim", self.held["gun"]["length"] > .5)
+
+    def Put_Away(self):
+        return self.backward(*self.Draw(), "hand_takes_it_at_s", "hand_lets_go_at_s")
+
+    def Melee_Draw(self):
+        two = self.held["melee"]["hands"] == 2
+        return self.drawing("Melee_Guard_2H" if two else "Melee_Guard", self.held["melee"]["length"] > .9)
+
+    def Melee_Put_Away(self):
+        return self.backward(*self.Melee_Draw(), "hand_takes_it_at_s", "hand_lets_go_at_s")
+
+    # ---- carrying, measuring, treating
+    def load(self, p):
+        """Both hands under the lower edges of a crate held against the body."""
+        r, k = self.r, self.r.size
+        wide, deep, high = (v * min(k, 1.1) for v in CRATE)
+        s = self.still
+        front = np.where(r.weight("spine", "chest", "hips") > .8)[0]
+        front = front[(r.V[front, 2] > r.p("hips")[2] + .13 * k) & (r.V[front, 2] < r.p("hips")[2] + .13 * k + high)]
+        mid = np.array([0, s.skin(front)[0, :, 1].min() - deep / 2 - .012, s.root[0, 2] + .130 * k + high / 2])
+        D0, at0 = s.world("chest")
+        loc = act(T(D0[0]), mid - at0[0])                                     # it goes where the chest goes
+        D, at = p.world("chest")
+        m = at + act(D, loc)
+        turn = D @ T(D0[0])
+        for t, sd in SIDE.items():
+            pt = m + act(turn, np.array([sd * (wide / 2 - .05 * k), .05 * k, -high / 2 - .030 * k]))
+            off = r.along[t] * .085 * k
+            pn, pl = act(turn, unit(np.array([-sd * .22, -1, .06]))), act(turn, unit(np.array([-sd * .18, .05, 1])))
+            self.reach(p, t, pt - pn * .085 * k, pn, pl, (sd * .55, .75, -.8))
+            p.curl(t, 16, self.s)
+        return dict(crate_center_xyz_m=[round(float(v), 3) for v in m[0]], crate_size_m=dict(wide=round(wide, 2), deep=round(deep, 2), high=round(high, 2)), place="hang the crate on the chest bone: the hands follow the chest")
+
+    def Carry(self):
+        """Standing with a crate held against the body."""
+        F = 121
+        a = 2 * math.pi * np.arange(F) / (F - 1)
+        p = self.stand(F)
+        p.root = np.repeat(self.still.root, F, 0) + vec(.007 * np.sin(a) * self.c["life"], .012, -.004) * self.r.size
+        self.trunk(p, (0, -1, 0), (0, -3.5 + .7 * np.sin(2 * a), 0), (0, 1, 0))
+        note = self.load(p)
+        self.settle(p)
+        return p, note
+
+    def Carry_Walk(self):
+        """Walking with the same crate: shorter steps, the back held still so that the load doesn't swing."""
+        c = self.c
+        self.c = {**c, "stride": c["stride"] * .84, "pace": c["pace"] * .96, "sway": c["sway"] * .9, "hip_turn": c["hip_turn"] * .6, "bounce": c["bounce"] * .6}
+        p, note = self.Walk()
+        self.c = c
+        for b in ("spine", "chest"):
+            p.aim(b, self.around(p.world(b)[0], .35) @ rx(-3))
+        p.aim("head", self.around(p.world("head")[0], .4))
+        note.update(self.load(p))
+        return p, note
+
+    def Scan(self):
+        """A scanner in the right hand, swept slowly over something ahead. The eyes go from its screen to the thing and back."""
+        r, F = self.r, 211
+        u = np.arange(F) / (F - 1)
+        sweep = curve([(0, 0), (.22, -12), (.34, -12), (.66, 13), (.80, 13)], u, True)
+        up = curve([(0, 0), (.13, 0), (.20, 1), (.36, 1), (.43, 0), (.64, 0), (.71, 1), (.86, 1), (.93, 0)], u, True)
+        p = self.stand(F)
+        p.root = np.repeat(self.still.root, F, 0) + vec(.006 * np.sin(2 * math.pi * u), 0, -.002) * r.size
+        self.trunk(p, (.2 * sweep, 0, 0), (.75 * sweep, 3, 0), (.8 * sweep, 21 - 18 * up, 0))
+        self.arms_down(p)
+        D = p.world("chest")[0]
+        out = rz(sweep * .9)
+        g = self.held["scanner"]
+        at = self.shoulders(p) + act(out, np.array([-.16, -.66, -.44])) * r.arm
+        up = np.array([-1., 0, 0]) if g["shaft"] == "level" else unit(np.array([0, .12, 1.]))       # a slate lies on the upturned palm
+        self.grasp(p, "R", at, act(out, up), act(out, np.array([0, -1, .12])), (-.6, .35, -1))
+        self.settle(p)
+        loopy(p)
+        return p, dict(grip_main_xyz_m=[round(float(v), 3) for v in at[0]])
+
+    def Treat(self):
+        """Kneeling beside someone on the floor, both hands at work on them."""
+        src = self.lib.play("Fixing_Kneeling", 1.35, 3.75, tempo=.8)
+        p, feet = self.low(src, False, straight=.8)
+        for t in "LR":
+            f = feet[t]
+            f["ankle"], f["D"], f["Dt"] = (np.repeat(f[k][:1], p.F, 0) for k in ("ankle", "D", "Dt"))
+            f["hinge"], f["on"][:] = np.repeat(f["hinge"][:1], p.F, 0), True
+        self.walk_on(p, feet, False)
+        self.rest_on_floor(p)
+        self.walk_on(p, feet, False)
+        loopy(p)
+        at = (p.world("middle_01_L")[1] + p.world("middle_01_R")[1]).mean(0) / 2 if "middle_01_L" in self.r.at else p.world("hand_R")[1].mean(0)
+        return p, dict(hands_work_at_xyz_m=[round(float(v), 3) for v in at])
+
+    # ---- talking and listening
+    def idle_start(self, F):
+        """Standing as in the first moment of Idle, for F frames."""
+        i, _ = self.Idle()
+        p = Pose(self.r, F)
+        p.Q, p.root = {n: np.repeat(m[:1], F, 0) for n, m in i.Q.items()}, np.repeat(i.root[:1], F, 0)
+        return p
+
+    def Talk(self):
+        """Explaining: the right hand speaks, rests, the left adds something, and the right again with a little of the left. Between them the hands hang."""
+        c, s, F = self.c, self.s, 223
+        t, big = np.arange(F) / FPS, np.clip(.84 * c["gesture"] ** .5 * s["gesture_size"], .3, 1)
+        a = self.lib.play("Idle_Talking_Loop", tempo=.9 * c["pace"])
+        q = self.borrow(a, square=True, arms="chest", chest=1.5)
+        k = np.arange(F) % (a.F - 1)
+        q.Q, q.root, q.F = {n: m[k] for n, m in q.Q.items()}, np.repeat(self.still.root, F, 0), F
+        p = self.idle_start(F)
+        said = smooth(t, .1, .8) * (1 - smooth(t, F / FPS - 1.0, F / FPS - .05))
+        here = {b: p.world(b)[0] for b in BACK}
+        for b, w in (("spine", .35), ("chest", .5), ("neck", .5), ("head", .6)):
+            p.aim(b, slerp(here[b], q.world(b)[0], w * said))
+        for arm, parts in (("R", ((.35, .95, 1.65, 2.35, 1.0), (4.75, 5.30, 6.15, 6.90, .9))), ("L", ((2.55, 3.15, 3.65, 4.35, .72), (5.05, 5.60, 5.95, 6.65, .38)))):
+            w = sum(amp * smooth(t, i, j) * (1 - smooth(t, m, n)) for i, j, m, n, amp in parts) * big
+            p.mix(q, w, ARM(arm))
+            p.mix(q, np.minimum(w * 1.3, 1), [n for n in ARM(arm, self.r.names) if n.startswith(DIGITS)])
+        p.root += vec(.008 * np.sin(2 * math.pi * np.arange(F) / (F - 1)) * c["sway"], 0, 0) * self.r.size
+        self.settle(p)
+        loopy(p)
+        return p, {}
+
+    def Talk_Firm(self):
+        """Bad news or an order: level eyes, nearly still, one short gesture of the right hand that closes the matter."""
+        r, F = self.r, 181
+        t = np.arange(F) / FPS
+        p = self.idle_start(F)
+        up = smooth(t, 1.5, 2.15) * (1 - smooth(t, 3.2, 4.0))
+        beat = curve([(0, 0), (2.15, 0), (2.38, 1), (2.75, .8), (3.2, .6), (3.6, 0), (7, 0)], t)
+        nod = curve([(0, 0), (.5, 0), (.85, 2.2), (1.3, 0), (2.15, -.8), (2.4, 3.2), (3.0, 1), (4.3, 0), (4.65, 1.8), (5.2, 0), (7, 0)], t)
+        p.Q["chest"] = p.q("chest") @ rx(-1.2 * smooth(t, 0, 1) * (1 - smooth(t, 5, 6)) + .5 * nod)
+        p.Q["head"] = p.q("head") @ rx(.9 * nod)
+        q = p.copy()
+        sh = p.world("upper_arm_R")[1]
+        at = sh + vec(.02, -.62, -.60 - .07 * beat) * r.arm * vec(1, 1, 1)
+        self.reach(q, "R", at, vec(.28, -1, -.02), vec(-.06, -.10, -1), vec(-.5, .5, -1))
+        q.curl("R", 9, self.s)
+        p.mix(q, up * np.clip(self.c["gesture"] ** .4, .6, 1), ARM("R", r.names))
+        self.settle(p)
+        loopy(p)
+        return p, {}
+
+    def Listen(self):
+        """Weight on the right leg, the head a little to one side, two small nods."""
+        r, F = self.r, 241
+        t, u = np.arange(F) / FPS, np.arange(F) / (F - 1)
+        e = self.c["life"] ** .5
+        p = self.idle_start(F)
+        a = 2 * math.pi * u
+        nod = curve([(0, 0), (2.2, 0), (2.5, 5.5), (2.85, 1), (3.1, 3), (3.5, 0), (5.9, 0), (6.25, 4), (6.8, 0), (9, 0)], t)
+        here = {b: p.world(b)[0] for b in BACK}
+        p.Q["hips"] = ry(-2.6) @ p.q("hips")
+        p.aim("spine", here["spine"])
+        p.aim("chest", here["chest"] @ ry(1.2)[0] @ rx(.9 * np.sin(2 * a) * e))
+        p.aim("neck", here["neck"] @ rx(.35 * nod) @ rz(2.0)[0])
+        p.aim("head", here["head"] @ rz(4 + .8 * np.sin(a) * e) @ ry(3.5)[0] @ rx(nod + 1))
+        p.root += vec(-.048, .004, -.012) * r.size + vec(.003 * np.sin(a) * e, 0, 0) * r.size
+        self.settle(p)
+        loopy(p)
+        return p, {}
+
+    def easy_wrists(self, p, most=66):
+        """No hand bends further back than `most` degrees: what is too much goes back toward the line of the forearm."""
+        r = self.r
+        for t in "LR":
+            Df, Dh = p.world(f"forearm_{t}")[0], p.world(f"hand_{t}")[0]
+            line = unit(p.world(f"hand_{t}")[1] - p.world(f"forearm_{t}")[1])
+            a = act(Dh, r.along[t])
+            deg = np.degrees(np.arccos(np.clip(np.sum(a * line, -1), -1, 1)))
+            over = np.maximum(soft(np.maximum(deg - most, 0), 2, False), np.maximum(deg - most, 0))
+            axis = unit(np.cross(a, line))
+            K = np.zeros((p.F, 3, 3))
+            K[:, 0, 1], K[:, 0, 2], K[:, 1, 0], K[:, 1, 2], K[:, 2, 0], K[:, 2, 1] = -axis[:, 2], axis[:, 1], axis[:, 2], -axis[:, 0], -axis[:, 1], axis[:, 0]
+            w = np.radians(over)[:, None, None]
+            p.aim(f"hand_{t}", (np.eye(3) + np.sin(w) * K + (1 - np.cos(w)) * (K @ K)) @ Dh)
 
     # ---- our own clips, kept: toes that stay flat while the heel lifts
     def toes_flat(self, p):
@@ -1386,7 +1875,7 @@ class Body(mv.Mover):
         loopy(p)
 
     def make(self, name):
-        if name in ("Turn_L", "Turn_R", "Console", "Aim"):
+        if name in ("Turn_L", "Turn_R", "Console"):
             p, note = super().make(name)
             if "turn_deg_per_s" in note:
                 self.replant(p, note)
@@ -1396,7 +1885,8 @@ class Body(mv.Mover):
         self.more = 0
         for _ in range(8):                                                    # open the arms until they clear the body
             p, note = getattr(self, name)()
-            if name in ("Sit", "Stand_Up", "Seated", "Idle", "Lying", "Greeting", "Aim", "Shoot", "Crouch_Aim", "Crouch_Shoot", "Climb", "Guard", "Strike_Light", "Strike_Heavy", "Block", "Dodge"):
+            if name in ("Sit", "Stand_Up", "Seated", "Idle", "Lying", "Greeting", "Aim", "Shoot", "Crouch_Aim", "Crouch_Shoot", "Climb", "Guard", "Strike_Light", "Strike_Heavy", "Block", "Dodge",
+                        "Talk", "Talk_Firm", "Listen", "Draw", "Put_Away", "Carry", "Carry_Walk", "Scan", "Treat") or name.startswith("Melee"):
                 break
             deep = max(0, self.r.inside(p, self.r.armpart).max() - .004)
             if best is None or deep < best[0] - .002:
@@ -1406,6 +1896,8 @@ class Body(mv.Mover):
             self.more += 2
         if best:
             _, p, note = best
+        if name in ("Sit", "Stand_Up", "Fall", "Hit", "Stagger"):
+            self.easy_wrists(p)
         if self.s["extra"]:
             self.chains(p, name in LOOPS, note.get("speed_mps", 0))
         return p, note
@@ -1581,9 +2073,22 @@ def build(source, target=None, species="human", settings=None, only=None):
     rig.soles()
     rig.torso()
     lib = Library()
-    body = Body(rig, s, c, lib)
+    body = Body(rig, s, c, lib, species)
     neutral = {**c, "stoop": 0, "head": 0}                                    # already in the settings
     body.c = neutral
+    nodes = j["nodes"]
+    for t, (off, M) in body.grip.items():                                     # the sockets sit in the closed fist
+        k = rig.at[f"hand_{t}"]
+        hand = rig.ids[k]
+        size = np.linalg.norm(rig.P[k] - rig.P[rig.parent[k]]) / max(np.linalg.norm(nodes[hand].get("translation", [0, 0, 0])), 1e-9)
+        q = to_quat((T(rig.R[k]) @ M)[None])[0]
+        spot = dict(translation=[float(v) for v in rig.R[k].T @ off / size], rotation=[float(v) for v in q[[1, 2, 3, 0]]], scale=[float(1 / size)] * 3)
+        here = next((i for i in nodes[hand].get("children", []) if nodes[i].get("name") == f"Hand_{t}"), None)
+        if here is None:
+            here = len(nodes)
+            nodes.append(dict(name=f"Hand_{t}"))
+            nodes[hand].setdefault("children", []).append(here)
+        nodes[here].update(spot)
     names = [n for n in CLIPS if not only or n in only]
     anims = j.setdefault("animations", [])
     anims[:] = [a for a in anims if a["name"] not in names and not a["name"].endswith("_Original")]

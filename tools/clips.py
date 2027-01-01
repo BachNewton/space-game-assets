@@ -24,7 +24,8 @@ from zfight import save  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BODY = "Idle Walk Run Turn_L Turn_R Sit Seated Stand_Up Console Talk Greeting Aim Hit Fall Blink Mouth_Talk".split()
 # What a person can also do once retarget.py has been run on them. Whoever has one of these must have them all.
-MOVES = "Crouch Pick_Up Press Climb Lying Guard Strike_Light Strike_Heavy Block Dodge Stagger Shoot Crouch_Aim Crouch_Shoot Float Push_Off Catch_Grip Land".split()
+MOVES = "Crouch Pick_Up Press Climb Lying Guard Strike_Light Strike_Heavy Block Dodge Stagger Shoot Crouch_Aim Crouch_Shoot Float Push_Off Catch_Grip Land " \
+        "Talk_Firm Listen Draw Put_Away Melee_Guard Melee_Light Melee_Heavy Melee_Guard_2H Melee_Light_2H Melee_Heavy_2H Melee_Draw Melee_Put_Away Carry Carry_Walk Scan Treat".split()
 SHIP = "Idle Drive_Ignite FTL_Charge Weapons_Deploy BayDoor_01_Open Airlock_01_Open Airlock_02_Open".split()
 # kind: clips that every asset of the kind has. Where there are more doors, berths or airlocks, they count on: _02, _03 ...
 MUST = {
@@ -40,13 +41,15 @@ MUST = {
     "person": BODY, "spacesuit": BODY + "EVA_Float EVA_Walk EVA_Reach Visor_Close".split(),
     "helper": "Idle Walk Turn_L Turn_R Greeting Work".split(),
     "ranged weapon": ["Reload"], "melee weapon": ["Deploy"], "scanner": ["Scan"],
+    "mining tool": ["Work"], "container": ["Open"],
     "satellite": ["Idle"], "beacon": ["Idle"], "derelict": ["Idle"], "explosion": ["Explode"],
 }
-LOOPS = re.compile(r"^(Idle|Walk|Run|Console|Talk|Seated|Crouch|Crouch_Aim|Lying|Guard|Climb|Float|EVA_Float|EVA_Walk|EVA_Work|Work|Rest|Docked|Blink|Mouth_Talk|Core_Idle|Core_Breach_Warning|Scanner_Sweep)$")
+LOOPS = re.compile(r"^(Idle|Walk|Run|Console|Talk|Seated|Crouch|Crouch_Aim|Lying|Guard|Climb|Talk_Firm|Listen|Melee_Guard|Melee_Guard_2H|Carry|Carry_Walk|Treat|Float|EVA_Float|EVA_Walk|EVA_Work|Work|Rest|Docked|Blink|Mouth_Talk|Core_Idle|Core_Breach_Warning|Scanner_Sweep)$")
 HELD = {
     "ranged weapon": "bolt_thrower longreach long_guarantor last_clause crank_thrower flare_rifle long_answer line_launcher long_line lance_carbine plumbline distant_courtesy quiet_word",
     "melee weapon": "shock_baton stay surety_cane kept_edge furrow_staff icebreaker_spade threshold hook_staff reed_guard compliance_rod two_halves settling_hand last_word",
     "scanner": "salvage_reader fieldglass assay_glass fair_reading threefold_tester breathfinder plain_hearing survey_frame open_leaf inspection_set proving_slate discerner patient_ear",
+    "mining tool": "hand_drill mining_beam ore_collector mining_drone survey_stake",
 }
 HELD = {f: k for k, v in HELD.items() for f in v.split()}
 SPACE = r"(Idle_\w+|Derelict_Idle|Beacon_Pulse|Dish_Turn|Dish_Sweep|Horn_Sweep|Sweep|Listen|Drum_Index|Scanner_Turn|Relay|Relay_Track|Welcome_Glow)"
@@ -95,6 +98,8 @@ def kind_of(path):
         return "satellite" if f.startswith("satellite") else f if f in ("beacon", "derelict") else None
     if place == "explosions":
         return "explosion"
+    if place == "containers":
+        return "container"
     if f in HELD:
         return HELD[f]
     if place:
