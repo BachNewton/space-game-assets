@@ -71,6 +71,19 @@
    "travels": "By ship, with lights on, so that one is seen coming. Nobody beams home after a watch.",
    "with_guests": "Whoever was fetched like that is told so, with the hour. Then somebody stays with them, as long as they want.",
    "doubt": "A few of the rescued have said that they would rather have been asked. The watch keeps a list of those who don't want it, and has held to it once."
+  },
+  "body": {
+   "genes": {
+    "use": "healing",
+    "view": "Long ago, somebody made their forebears able to bear the cold, and left no word of who it was or whether anyone had been asked. They are alive because of it. They won't do it to others without asking."
+   },
+   "implants": {
+    "use": "welcomed",
+    "view": "Frost takes fingers, and the workshop gives back something to hold a rope with. Whoever goes out again wears it, and whoever stays home doesn't have to explain."
+   },
+   "with_guests": "They warm metal limbs before they help somebody out of the cold. It burns otherwise.",
+   "doubt": "Some on the Rimewatch have let sound fingers go, because built ones don't freeze. The watch-keepers have forbidden it twice.",
+   "seen": "Plain hooks and hands with cord grips, often made for work and not for show."
   }
  },
  "hail": {

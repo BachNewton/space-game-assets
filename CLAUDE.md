@@ -40,9 +40,9 @@ New models and pictures in a culture's folder appear on the site by themselves. 
   make it as simple and consistent as possible now. A demo (the session "Space game project setup") loads an older release: tell it what changed. Once Kyle says that a game uses the assets,
   ask before each change that would break existing wiring. `tools/interface.py` catches lost names by comparing with `interface.json`,
   so none disappears by accident; record an intended change with its `--approved`.
+- **Trade and mining are states of the world** that stories change, never amounts to gather, craft, sell or add up. **No choice in a story has a right answer,** and none is textbook good or evil. Both in `story-guide.md`.
 - **Hosting must stay free.** Never use Cloudflare R2, a paid plan or anything that can bill. If a free limit is reached, stop and ask.
 - Everything released or published is public. Keep personal details, local paths and secrets out of files, names and pictures.
-- **Trade and mining are states of the world** that stories change, never amounts to gather, craft, sell or add up. **No choice in a story has a right answer,** and none is textbook good or evil. Both in `story-guide.md`.
 - **No flickering surfaces.** Two surfaces of different materials never lie at the same depth: a stripe, panel, window or sign stands
   clear of what is behind it, or replaces it. `tools/zfight.py` measures this.
 - **Everything docks.** Every starship can connect to every other starship and dock at every space station: `docking-standard.md`.
@@ -54,4 +54,6 @@ New models and pictures in a culture's folder appear on the site by themselves. 
 - **Use the eGPU (an RTX 4070) when it is connected.** It is much faster, and Blender picks it by itself. Before a big batch, check
   that `Get-CimInstance Win32_VideoController` in PowerShell lists it; if not, ask Kyle to turn it on. Tell him when the renders are
   done and it can be unplugged.
+- **Count the work, never time it.** The speed of this laptop varies, so seconds and milliseconds mislead. Judge cost, progress and lighter versions by what can be
+  counted: triangles, draw calls, shaded pixels, texture samples and memory, models done of models planned.
 - The site plays its motion for everyone, on purpose. Don't add reduced-motion checks.

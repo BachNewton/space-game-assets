@@ -71,6 +71,19 @@
    "travels": "By ship. Whoever has to beam decides it alone, writes it down beforehand, and reads the page again afterward.",
    "with_guests": "They ask whether you know what you are agreeing to, listen to the answer, and then work the machine with great care.",
    "doubt": "Their engineers, who have measured every atom twice and find the question empty."
+  },
+  "body": {
+   "genes": {
+    "use": "healing",
+    "view": "A change that is handed on can only be judged after three generations. Who did the first reading won't live to see the second. So they heal the person, and leave the children alone."
+   },
+   "implants": {
+    "use": "disputed",
+    "view": "Whoever measures with a built eye has a good instrument, and is no longer a second observer if the other one wears the same. For readings that count, two different eyes are required."
+   },
+   "with_guests": "They ask exactly how it works, in such detail that guests find it rude. It is meant as a compliment.",
+   "doubt": "Since the colony died, some say that waiting three generations is the same mistake, made slowly.",
+   "seen": "Built eyes are always of different makes. Nobody wears the same as their partner."
   }
  },
  "hail": {

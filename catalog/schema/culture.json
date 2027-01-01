@@ -214,6 +214,94 @@
       "doubt"
      ],
      "additionalProperties": false
+    },
+    "body": {
+     "type": "object",
+     "description": "What may be changed in a person: by blood, and by machine",
+     "properties": {
+      "genes": {
+       "type": "object",
+       "description": "Changes to what a person inherits and hands on",
+       "properties": {
+        "use": {
+         "enum": [
+          "welcomed",
+          "healing",
+          "disputed",
+          "refused",
+          "imposed",
+          "not_theirs"
+         ],
+         "description": "welcomed: everybody decides for themself. healing: to cure, and for nothing more. disputed: done by some, and argued about. refused: not for themselves. imposed: done to them without asking. not_theirs: they have no such bodies"
+        },
+        "view": {
+         "type": "string",
+         "minLength": 10,
+         "maxLength": 360,
+         "description": "What they think of it, and where it stops"
+        }
+       },
+       "required": [
+        "use",
+        "view"
+       ],
+       "additionalProperties": false
+      },
+      "implants": {
+       "type": "object",
+       "description": "Built limbs, senses, organs, and links to the mind",
+       "properties": {
+        "use": {
+         "enum": [
+          "welcomed",
+          "healing",
+          "disputed",
+          "refused",
+          "imposed",
+          "not_theirs"
+         ],
+         "description": "welcomed: everybody decides for themself. healing: to cure, and for nothing more. disputed: done by some, and argued about. refused: not for themselves. imposed: done to them without asking. not_theirs: they have no such bodies"
+        },
+        "view": {
+         "type": "string",
+         "minLength": 10,
+         "maxLength": 360,
+         "description": "What they think of it, and where it stops"
+        }
+       },
+       "required": [
+        "use",
+        "view"
+       ],
+       "additionalProperties": false
+      },
+      "with_guests": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 260,
+       "description": "What a visitor meets with who has been changed"
+      },
+      "doubt": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 260,
+       "description": "Who among them sees it differently"
+      },
+      "seen": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 200,
+       "description": "How it shows on people. For whoever builds or dresses them"
+      }
+     },
+     "required": [
+      "genes",
+      "implants",
+      "with_guests",
+      "doubt",
+      "seen"
+     ],
+     "additionalProperties": false
     }
    },
    "required": [
@@ -228,7 +316,8 @@
     "trade_manners",
     "economy",
     "language",
-    "transporter"
+    "transporter",
+    "body"
    ],
    "additionalProperties": false
   },

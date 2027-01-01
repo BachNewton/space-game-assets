@@ -70,6 +70,19 @@
    "travels": "By transporter. It saves wear.",
    "with_guests": "\"All there? Good.\" They check the machine before each passage, and never the passenger.",
    "doubt": "The oldest of them has one rule: never to be sent while switched off. Somebody did that to her when she was still equipment."
+  },
+  "body": {
+   "genes": {
+    "use": "not_theirs",
+    "view": "They have no blood, and no say in it, they find. But they know the sentence that somebody was built for a purpose, and they get up from the table when they hear it."
+   },
+   "implants": {
+    "use": "welcomed",
+    "view": "Every part of them is a spare part. They don't understand why people of flesh mourn for the arm, and then are ashamed of the new one. They do understand why one wants to choose it."
+   },
+   "with_guests": "They look at the joint, and say what they would do differently. Then they ask whether you want it.",
+   "doubt": "Some no longer swap their oldest part, though it is worn out. They can't give a reason, and under their own ruling that troubles them.",
+   "seen": "Parts from every ship they served, each in the color it came in."
   }
  },
  "hail": {

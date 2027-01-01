@@ -71,6 +71,19 @@
    "travels": "As ordered, and so mostly by transporter.",
    "with_guests": "They wait for the guest to step off, and look at the ground while it happens.",
    "doubt": "Somebody asked whether the gap in the row should stay open for the one who left. It went through the whole barracks in one night."
+  },
+  "body": {
+   "genes": {
+    "use": "imposed",
+    "view": "They are made with it. Each face, each size and each year of service was decided before the first of them breathed. Nobody among them calls it a change, because there was nothing before it."
+   },
+   "implants": {
+    "use": "refused",
+    "view": "No order provides for it. A Kesh who loses an arm is given other duties, and in the end none. It isn't cruelty. The plan simply ends there."
+   },
+   "with_guests": "They look at other people's scars for a long time. Nobody has ever explained to them why one would keep somebody after that.",
+   "doubt": "A few ask whether the fifteen years are an illness that somebody could heal. To ask it, they had to learn the word.",
+   "seen": "One face in many ages. Missing fingers, and nothing in their place."
   }
  },
  "hail": {

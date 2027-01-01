@@ -486,10 +486,6 @@ Run `python tools/check_set.py <folder>` last. It must list no FIX or MISSING li
 **Movement:** run `tools/movement.py` last, after any character export. Fix every CHECK flag it prints, or explain it in your
 report. Then look closely at the hands in Aim, Console, Sit and Talk, and at the weapon in `Aim`: it must sit upright in the hand.
 
-## 14. Civilians
-
-Most people in this universe don't serve on a ship. Each species has three civilians in `civilians/`, all adults. Children and the full range of ages are in section 24.
-- `<species>_resident.glb`: someone who lives aboard the ship, or at the station if the crew profile allows no families
 **Three distances, for everything that flies** (starships, shuttlecraft, stations, civilian ships, derelicts). A player sees them only with their own eyes, and so from all three. Render each, at 1920 x 1080 with a view of 85 degrees, and look at it at full size:
 
 | | From where | It is right when |
@@ -500,6 +496,10 @@ Most people in this universe don't serve on a ship. Each species has three civil
 
 A hull is too large for one texture that is sharp at arm's length. Lay the tiling sets of `tools/materials.py` over it as a second, fine layer, and give the places that people touch shapes of their own.
 
+## 14. Civilians
+
+Most people in this universe don't serve on a ship. Each species has three civilians in `civilians/`, all adults. Children and the full range of ages are in section 24.
+- `<species>_resident.glb`: someone who lives aboard the ship, or at the station if the crew profile allows no families
 - `<species>_townsperson.glb`: someone who lives and works in the capital
 - `<species>_elder.glb`
 
@@ -662,6 +662,19 @@ plants, the animals, the weather and the sky. It serves the same uses as the cit
 - **Traces of the people**: a path, a marker, a shelter or a small ruin that says how this culture treats its land. Few or no people.
 - **Built as a kit**: ground pieces, rocks and plants, and a layout file that places them, like the city quarter.
 
+### Plants and trees, wherever they grow
+
+These rules hold for gardens on ships and stations, city quarters and nature areas alike. A player stands beneath them.
+
+- **Grown, not assembled.** A trunk has a root flare, tapers, leans, and divides into limbs, branches and twigs. A ball on a post is never a tree, at no distance.
+- **Leaves are leaves:** real shapes with veins, a stem and a thickness that lets light through, in several ages, some damaged. They sit on twigs, so that sky shows between them.
+- **Bark, moss, soil and roots** have the same fine relief as any other surface at arm's length.
+- **No two alike at a glance:** each kind comes in at least four shapes and three ages.
+- **The place shapes them.** Aboard a ship they grow toward the lamps and along the pull of weight, in a bed deep enough for their roots, and somebody prunes them. With little weight they grow tall and thin.
+- **They belong to a people:** each grows what it brought from home, and for its own reason: food, air, medicine, mourning, a reminder of home.
+- **They move:** leaves and thin branches carry their stiffness in the vertex colors, so that an engine can sway them with the wind or a fan.
+- **Lighter versions** keep the outline of the crown and the gaps in it. The farthest is a flat picture from several sides.
+
 ## 22. Systems that are nobody's home
 
 Besides the 13 home systems, the map has about five that belong to no single species. They use the same tools and files as a home system
@@ -798,3 +811,21 @@ entry, under `transporter`.
 - **It has consequences.** Without pads a rescue takes longer. Among the Brannoc, how one came aboard decides how one is received.
 - **How somebody travels is part of their character,** also against the custom of their own people.
 
+## 29. What may be changed in a person? Genes and implants
+
+**These are two questions, and most peoples answer them differently.** A built arm belongs to the one who wears it. A changed gene also belongs to children who were never asked. The answers are in each people's entry, under `body`: `genes`, `implants`,
+what guests meet with, who sees it differently, and how it shows.
+
+| | Genes | Implants |
+|---|---|---|
+| Everybody decides for themself | Marowen, Ombrey | Humans, Stelk, Brannoc, Hallin, Lorune, Amarit, Marowen, Ombrey, Pellin, Tenders |
+| To heal, and for nothing more | Humans, Hallin, Oshene, Amarit | |
+| Done by some, and argued about | Stelk, Idrin, Brannoc, Selvane, Lorune, Pellin | Oshene, Likewise |
+| Not for themselves | | Kesh, Idrin, Selvane |
+| Done to them, and nobody asked | Kesh, the Joined | The Joined |
+| They have no such bodies | Tenders, Likewise | |
+
+- **Every answer comes from what happened to that people,** and each costs somebody something. Nobody is shown to be right.
+- **Nobody is a warning sign.** A person with an implant isn't less of a person, or sinister, or broken. Somebody who refuses one isn't backward. The Joined are feared because they ask nobody, and not because of the metal.
+- **A limb is never a prize or an upgrade with numbers.** What it changes is how people deal with each other.
+- **It has to be visible in the models:** `seen` says how. A people that welcomes implants has crew members who wear them.

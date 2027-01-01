@@ -10,7 +10,7 @@ rendering waits on the graphics chip and leaves the processor partly idle. Next 
 card has GPU_MB free: once its memory overflows, every run crawls. Each is held to THREADS threads and
 below-normal priority, so the computer stays usable. While a file named slots/pause exists, nothing new starts.
 While slots/gentle exists, for when someone is working at the computer, only GENTLE copies run, on GENTLE threads each and at
-the lowest priority. A slot frees itself when its run ends, even after a crash. Prints how long it waited and ran.
+the lowest priority. Long batches (LATER) stand behind everything else in the line. A slot frees itself when its run ends, even after a crash. Prints how long it waited and ran.
 """
 import ctypes
 import os
@@ -23,6 +23,7 @@ SLOTS, EXTRA, THREADS = 4, 5, 5
 SHAPES = 9                     # runs at once that don't use the graphics card, about one thread each; all but the first two need the processor below BUSY.
                                # A number in the file slots/shapes replaces it at once, for waiting runs too
 GENTLE = 2
+LATER = "lod_make.py", "lod_compare.py"      # long batches that nobody waits for: every other run goes first
 BUSY, FREE_GB = 92, 6          # an extra copy needs the processor below this percentage and this much free memory
 GPU_MB, SETTLE = 3600, 8       # what a large run takes on the graphics card, and the seconds a new run gets to claim it
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
@@ -95,7 +96,8 @@ def settled():
 def take_slot():
     """Oldest request goes first: each waiter holds a locked ticket, and dead waiters' tickets are skipped."""
     line, slots = ("shape_", "build_") if shape else ("wait_", "slot_")
-    ticket = os.path.join(HERE, f"{line}{time.time_ns()}_{os.getpid()}")
+    later = "z" if any(os.path.basename(a) in LATER for a in sys.argv[1:3]) else ""          # sorts behind every number
+    ticket = os.path.join(HERE, f"{line}{later}{time.time_ns()}_{os.getpid()}")
     held = open(ticket, "w")
     msvcrt.locking(held.fileno(), msvcrt.LK_NBLCK, 1)
     start = said = time.time()

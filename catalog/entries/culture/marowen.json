@@ -71,6 +71,19 @@
    "travels": "By boat, always. An arrival is something that a harbor sees coming, and somebody stands on the quay.",
    "with_guests": "The pads are kept in order for peoples who like them. Then the guest is walked to the quay all the same, and greeted there.",
    "doubt": "The young in the large harbors use it to get to work, and don't tell their grandparents."
+  },
+  "body": {
+   "genes": {
+    "use": "welcomed",
+    "view": "What one harbor finds out, all of them get, and a cure belongs to nobody. Long ago, some families had their eyes and hands changed for work under water, and the recipe hangs in every harbor hall."
+   },
+   "implants": {
+    "use": "welcomed",
+    "view": "Built limbs, ears and lungs are boat gear: kept up, lent out, and repaired by whoever is nearest."
+   },
+   "with_guests": "They offer the recipe before you have asked, and expect yours in return.",
+   "doubt": "After an open recipe was used to breed soldiers, one harbor asked whether everything has to hang in the hall. It is the quarrel of this generation.",
+   "seen": "Work limbs in signal colors, with the repairs of three harbors on them."
   }
  },
  "hail": {

@@ -68,6 +68,19 @@
    "travels": "In small dark ships, by ways that nobody is told.",
    "with_guests": "The pads are spotless, and a polite person offers them to every guest. No Selvane has ever been seen on one. Wise guests ask for a boat.",
    "doubt": "A few say that whoever has nothing to hide could use it. The others find that the saddest sentence they know."
+  },
+  "body": {
+   "genes": {
+    "use": "disputed",
+    "view": "It is done, quietly, and it isn't spoken about. To say that somebody's eyes were helped along is to say what they were meant to see."
+   },
+   "implants": {
+    "use": "refused",
+    "view": "Whatever is in your head can be heard by somebody. They want nothing there that listens, and nothing that could be made to. A leg is another matter, and a private one."
+   },
+   "with_guests": "A guest with an implant is received kindly, in a room where nothing important is said.",
+   "doubt": "Agents who came home without their memory of it have asked for an aid to remember. They were told how many others have asked.",
+   "seen": "Nothing shows. If you notice a built limb, you were meant to."
   }
  },
  "hail": {

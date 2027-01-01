@@ -71,6 +71,19 @@
    "travels": "On whatever is flying. Most don't refuse the idea, but that particular machine: it came out of a wreck.",
    "with_guests": "\"It works. Mostly for crates.\" Then they show you the rope.",
    "doubt": "When one of them didn't arrive, they paid out the share of a dead man, and quarreled for a year about whether a pattern in the machine was still a partner."
+  },
+  "body": {
+   "genes": {
+    "use": "disputed",
+    "view": "Everybody settles that for themself, and the crew lives with it. They carry such medicine through any blockade. What they don't carry is somebody who is being brought somewhere to be made into something. Most of them don't."
+   },
+   "implants": {
+    "use": "welcomed",
+    "view": "If it works, it's good. Half of it was something else before, and somebody aboard knows how to get it going again."
+   },
+   "with_guests": "Nobody asks. Somebody will offer to fix the squeak.",
+   "doubt": "Some ships vote on it after all, since the night when a used implant turned out to still have an owner.",
+   "seen": "Mixed parts, mended with what was there, and painted by friends."
   }
  },
  "hail": {

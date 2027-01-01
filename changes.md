@@ -19,9 +19,9 @@ For engineers who already load these assets. The notes of release v3 come from t
   new kind `anomaly`, with its dangers and what a player can find out. `star-map.json` has their places under `anomalies`. The Still Field's `values.field` is a rule of motion to program.
 - **Story**: quests, conversations, scenes, characters and remembered facts have their format now, as kinds of the catalog with their schemas (`catalog/README.md`, section "Stories"). Every line of text has its own id
   in `catalog/text/en.json`. There are no stories in it yet, so build the reader against the schemas.
+  Keep a diary of what the player does from the first minute (`did`, the table of deeds in `catalog/README.md`): stories ask for it much later.
 - **History**: every world has `lore` (history, people, geology, name_origin), and events that several worlds share are entries of the kind `event`.
 - **Worlds**: `surface` can hold `sulfur`, and a gas giant's `made_of` follows from its density. Eleven worlds locked to their star have no axial tilt any more: Pretext, Caveat, Pounce, Cinder, Soot, Slag, Cairn, Granted,
-  Keep a diary of what the player does from the first minute (`did`, the table of deeds in `catalog/README.md`): stories ask for it much later.
   Shoal, Farthing and Skint. The moon Interest circles backward (`inclination_deg` 178.1). In `effects/weather.json`, Crucible has no air and Stillhammer no lightning. Sweetheart Deal, Tarn, Quench, Second Hand, Sealing
   and Brinewell have weather now.
 - **New culture** `idrin`, the administrators of the Mandate: planned, no model yet.
@@ -29,6 +29,7 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Instruments have a `format`,** 2D or 3D, and the reason for it.
 - **`noted`, `note` and `noted_deeds`:** what a later story asks about. The player gets a quiet sign for it.
 - **Transporters:** each `culture` says in `transporter` whether it uses them and who the pads are for. With `pads: none` the room `Room_Transporter` has no `Pad_nn`.
+- **Genes and implants:** each `culture` says in `body` what may be changed in a person, and how it shows.
 - **Names and languages.** Each `culture` has `language` (sound, own name, names that others use, words that stay untranslated), and each home world has `names`.
 - **`meanwhile`** in a dialogue says what goes on around a decision, for as long as the player thinks.
 - **The world never freezes, and nothing rushes the player.** The story's hours pass only through the new effect `pass_hours`. No timers. Scenes have lost `view` and `camera`: everything is seen through the player's eyes.
@@ -42,13 +43,13 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Catalog, trade and mining**: every good, currency and material has its model now. New kinds: `container` (size, room, load in kilograms, and in `suits` the dangers it is made for) and `market` (the counter and the price board).
   A good's `files.load` is a tray full of it, and `values.load` says the crate size and the number of pieces. A material's `files` hold `deposit_ground`, `deposit_asteroid` (each whole, half, empty, in that order)
   and `pieces`. No id was renamed or retired.
+- **The economy is a few states, and no amounts** (`supply`, `trade_with`, `terms` of a deal, in `catalog/README.md`). Gone from the catalog: how rich a world or asteroid is in a material (`materials` is a list of ids now),
+  `mining.hardness` and `mining.kg_per_m3`, `cost_marks_per_day` of ships, and the price factors in `balance.json`. `price` stays, as what people usually pay.
+- **How each people lives with plenty and want** is in its entry: `values.economy` (`runs_on`, `way`, `standing`, `lacks`). Background: `universe-guide.md`, section 26.
 - **Gone**: `unanimous_LOD1.glb` and `unanimous_LOD2.glb`.
 - **Renamed worlds**: now Touchstone, Anneal, Vigil, Quota, Contingency, Abstention, Acquiescence and Firstfire.
 
 ## Coming next, not in the repo yet
-- **The economy is a few states, and no amounts** (`supply`, `trade_with`, `terms` of a deal, in `catalog/README.md`). Gone from the catalog: how rich a world or asteroid is in a material (`materials` is a list of ids now),
-  `mining.hardness` and `mining.kg_per_m3`, `cost_marks_per_day` of ships, and the price factors in `balance.json`. `price` stays, as what people usually pay.
-- **How each people lives with plenty and want** is in its entry: `values.economy` (`runs_on`, `way`, `standing`, `lacks`). Background: `universe-guide.md`, section 26.
 
 - **Common Resolve**: a new hull with petals of armor that open and close, a shield to match, and sections that break away. Node names and places change.
 - **More rooms for it**: officer quarters, crew quarters, transporter room, hallways and lifts. The places in `Ship_Origin` belong to the new hull.

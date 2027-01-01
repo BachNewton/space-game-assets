@@ -63,6 +63,19 @@
    "travels": "Together, in one ship, close enough to touch. In a retreat the pads are for strangers, and the crew walks.",
    "with_guests": "Somebody takes your hand as you step off and says your name. Later you may sew a stitch into the cloth on the wall.",
    "doubt": "Those who came off a field in this way, while the rest of their family came by ship. Nobody treats them differently, and they notice how carefully."
+  },
+  "body": {
+   "genes": {
+    "use": "healing",
+    "view": "The Directorate sorted them by what was in their blood. Nobody keeps such a list any more, not even to heal. A doctor asks, and destroys the page afterward."
+   },
+   "implants": {
+    "use": "welcomed",
+    "view": "What was broken is mended so that one sees it. A built arm in a skin that looks real would hide what happened, and who came to help."
+   },
+   "with_guests": "They show you their own mends first, and then they ask about yours.",
+   "doubt": "Some are tired of being a memorial, and would like an arm that looks like an arm. They get one, and a few looks along with it.",
+   "seen": "Mends in bright metal and thread, on limbs as on cups and walls."
   }
  },
  "hail": {

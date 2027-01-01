@@ -68,6 +68,19 @@
    "travels": "It makes no difference to them. They go whichever way others find less frightening.",
    "with_guests": "They offer it kindly. Nobody knows of anyone whom they have read and then forgotten.",
    "doubt": "None that anyone has heard. One who was freed said: I was afraid each time, and nobody was there to notice."
+  },
+  "body": {
+   "genes": {
+    "use": "imposed",
+    "view": "A body is improved if it helps everyone. Nobody has anything against it, since nobody is asked alone any more."
+   },
+   "implants": {
+    "use": "imposed",
+    "view": "The part that links them is small, and sits at the base of the skull. Everything else came later, out of kindness: no pain, no hunger, no lonely hour. Whoever is brought back hears the silence first."
+   },
+   "with_guests": "They would like to help you with that knee.",
+   "doubt": "Those who were brought back disagree with one another. Some would have the last piece cut out at any price. One asks every day to be let in again.",
+   "seen": "Small, clean, the same on everyone, and never hidden. On those who came back: a scar, or a piece that couldn't be taken out."
   }
  },
  "hail": {

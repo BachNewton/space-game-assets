@@ -71,6 +71,19 @@
    "travels": "By transporter, without a thought. By ship when they carry a manuscript: an original is never sent through, and they are aware of how that sounds.",
    "with_guests": "They ask politely whether everything has arrived, and mean memories.",
    "doubt": "The keepers of originals. If the first page matters so much, they say, then why not the first body?"
+  },
+  "body": {
+   "genes": {
+    "use": "disputed",
+    "view": "A body is a text that was written by nobody, and that many would like to improve. They correct what kills. And they keep the old reading, so that it can be put back."
+   },
+   "implants": {
+    "use": "welcomed",
+    "view": "Aids for memory and sight are old among them, like spectacles. Yet an archivist has to say aloud which of it she remembers, and which was put in."
+   },
+   "with_guests": "They ask whether they may write it down. No is an answer, and it gets written down too.",
+   "doubt": "The margin readers refuse every aid. Somebody has to be left, they say, who can forget, and notice it.",
+   "seen": "Fine metal at the temple or round one eye, engraved with the year."
   }
  },
  "hail": {

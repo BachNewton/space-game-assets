@@ -53,8 +53,9 @@ The rest is for the people who make the assets. To see any model, open https://b
   (`story-guide.md`, "A friend comes"). The host's world and story count. Write down for each deed (`did`) which player did it.
 - **Names depend on who speaks.** A people and its home world have a name of their own and names that others use (`language` of a `culture`, `names` of a `world`). Show the name that belongs to whoever drew the chart or made the sign. `say` is the pronunciation for voices.
 - **Not every people uses the transporter,** and some ships have no pads: `transporter` of a `culture` (`use`, `pads`). The room exists on every ship all the same.
+- **What a people thinks of changed genes and of implants:** `body` of a `culture` (`genes`, `implants`, each with `use` and `view`; `with_guests`, `doubt`, `seen`).
 - **Tell the player that something was noted, and never what follows.** After an answer with `noted: true`, or a deed from `noted_deeds` of the catalog, play the sound of a pen and add `note` to the player's notes.
-- **Some glass is 3D** (`format` in `instruments.json`): draw the real models there, in their lighter versions, in the colors of the glass.
+- **Some glass is 3D** (`format` in `ui/instruments/instruments.json`): draw the real models there, in their lighter versions, in the colors of the glass.
 - **No cursor.** Looking at a thing and pressing one button is the whole of it. On charts and targets each push of the stick jumps to the next thing (`ui/style.md`, "Controller first").
 - **The world never freezes, and nothing rushes the player.** People go about their day without end, also during a talk. The story moves only when the player decides something, never because time went by: its hours and days pass
   through the effect `pass_hours`. No timers. Battles run in real time: the player gives a few large orders or takes the controls, and
@@ -69,6 +70,7 @@ The rest is for the people who make the assets. To see any model, open https://b
 
 - **Format:** glTF 2.0 `.glb` with everything inside. Meters, Y up. A model's front is **+Z**, its own left (port) is +X. Many engines use another front, so turn
   models in one place, the importer, and not in each script.
+- **Depth:** use a reversed floating-point depth buffer. A ship is hundreds of meters long and its rails stand millimeters off the hull, so an ordinary one flickers from afar.
 - **Keep the node tree and the names.** Turn off any option that merges meshes, removes empty nodes or renames duplicates. Gameplay hangs on the empty nodes.
 - **Extensions used:** `KHR_materials_emissive_strength`, `KHR_materials_specular`, `KHR_materials_clearcoat`, and `KHR_lights_punctual`, which the files with real lamps require.
 - **Node extras** hold what each lamp in a room does in an alert and in a power loss. Many importers drop them. If yours does, read them from the `.glb` itself.

@@ -82,6 +82,19 @@
    "travels": "By transporter when it is practical, and by shuttlecraft when there is time to look out. A shuttlecraft is always ready for whoever prefers it.",
    "with_guests": "Nobody has to give a reason for saying no. Asking for one counts as rude.",
    "doubt": "Nearly every crew has somebody who takes the shuttlecraft each time, and somebody who stopped after one bad night."
+  },
+  "body": {
+   "genes": {
+    "use": "healing",
+    "view": "They heal with it, and stop there. One of their wars was fought over children who had been made for something. Since then nobody may be given a gift before birth that they will have to live up to."
+   },
+   "implants": {
+    "use": "welcomed",
+    "view": "Whoever loses an arm or their sight can have it back, grown or built, and many keep the built one. An implant that reads thoughts needs the consent of the person, every time, and no order can replace it."
+   },
+   "with_guests": "Nobody is asked about it in the first hour. The doctor asks once, for the file.",
+   "doubt": "Some parents ask why a child may be cured of an illness, but not of being afraid all the time. Nobody has given them a good answer.",
+   "seen": "Built hands and eyes that don't pretend to be grown, worn like a good watch."
   }
  },
  "hail": {

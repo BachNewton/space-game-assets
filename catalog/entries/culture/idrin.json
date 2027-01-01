@@ -56,6 +56,19 @@
    "travels": "By ship, with the orders on their lap.",
    "with_guests": "They thank you for the offer.",
    "doubt": "One of them has been seen standing before a pad for a long time."
+  },
+  "body": {
+   "genes": {
+    "use": "disputed",
+    "view": "They ask politely why one wants to know. Their own line is small, and the same illnesses come back in it. They know exactly who could help, and that no order is dated for it."
+   },
+   "implants": {
+    "use": "refused",
+    "view": "The hands that open a seal are the hands that one was born with. That is all they say."
+   },
+   "with_guests": "They note who carries what, and thank them for the information.",
+   "doubt": "One of them wears gloves in every season. The others don't mention it.",
+   "seen": "Long sleeves, gloves, and old age that nobody helps along."
   }
  },
  "hail": {

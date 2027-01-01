@@ -156,13 +156,6 @@ Every station has all eleven rooms:
 They work as in Star Trek. The room has a raised platform with marked pads and an operator's console. People and cargo beam to and
 from places that have no pad, within range, but never through raised shields.
 
-## The layout file
-
-`floor-plans/<ship folder>.json` says what is where. The game reads it, so no layout is written into code. Meters.
-
-| Field | Holds |
-|---|---|
-| `ship` | the ship's folder |
 **Not everybody steps onto one.** Each people has its own answer to who it is that arrives (`transporter` in `catalog/entries/culture/`, and `universe-guide.md` section 28), and the room shows it:
 
 - `pads` is `for_all`: the platform is the middle of the room.
@@ -171,6 +164,13 @@ from places that have no pad, within range, but never through raised shields.
   still fetch somebody out.
 - Every ship that has pads also has a way to come and go without them, close by, and nobody has to ask twice for it.
 
+## The layout file
+
+`floor-plans/<ship folder>.json` says what is where. The game reads it, so no layout is written into code. Meters.
+
+| Field | Holds |
+|---|---|
+| `ship` | the ship's folder |
 | `axes` | optional, for ships whose decks lie across the hull: `x`, `y` and `z` of the plan as unit vectors in the ship's Blender axes. Normally x is port, y is aft, z is up |
 | `decks` | `id` (`Deck_01` ...), `name`, `floor` (height of the floor) |
 | `gravity` | one entry for each part with its own down: `id`, `kind` (`made`, `spin`, `tether`, `thrust` or `none`), `strength` in g, `holds` (ids of its rooms and connectors), and `down` as a unit vector or, for a spin, `axis` (two points) and `floor_radius`. Without this field, the whole ship has made gravity of 1 g, down toward the decks |

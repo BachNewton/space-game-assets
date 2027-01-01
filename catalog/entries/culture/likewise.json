@@ -64,6 +64,19 @@
    "travels": "By transporter, and on foot when they want to think.",
    "with_guests": "They ask whether you would like to hold on to somebody. It helps, they say, and it is not clear why.",
    "doubt": "One always takes the shuttlecraft. When asked, they say: I only have the one life that I know of, just as you do."
+  },
+  "body": {
+   "genes": {
+    "use": "not_theirs",
+    "view": "It isn't their own question, and so they listen. Only when somebody says \"made, not born\", they ask to be allowed to answer."
+   },
+   "implants": {
+    "use": "disputed",
+    "view": "They are often asked for parts, because theirs fit people best. They build them gladly. But not one of them gives away a part of a Likewise who has died, even if it would save somebody."
+   },
+   "with_guests": "They don't ask what of you is built. They know how it feels to be asked that first.",
+   "doubt": "Some want to look less like people now. Others say that this is exactly what would get them killed.",
+   "seen": "They look nearly human. Fine seams at the neck and wrists are left open on purpose."
   }
  },
  "hail": {

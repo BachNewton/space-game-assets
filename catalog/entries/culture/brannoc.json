@@ -71,6 +71,19 @@
    "travels": "On their feet, by a docking port or a shuttlecraft, through the door and past the fire. The strongest goes first.",
    "with_guests": "Whoever comes by ship is a guest. Whoever beams aboard is met with weapons. A friend who was beamed somewhere on the way had better say so, and is asked to swear again.",
    "doubt": "Some who were fetched out of a burning ship by others, and are alive. At home they say that it was a shuttlecraft."
+  },
+  "body": {
+   "genes": {
+    "use": "disputed",
+    "view": "The blood belongs to the hearth, and no one alone may change it. Still, an illness that kills children has been taken out of four hearths, and the other eight have sworn never to ask which."
+   },
+   "implants": {
+    "use": "welcomed",
+    "view": "What was lost in keeping an oath may be replaced, and it is an honor to forge it. To take off a sound arm for a stronger one is to cheat all who trust your strength."
+   },
+   "with_guests": "They ask at the table how you came by it. A good story earns a seat, and \"I wanted it\" earns silence.",
+   "doubt": "A young smith fitted herself with a better hand than the one she was born with. Her hearth hasn't decided yet whether she has broken something.",
+   "seen": "Forged arms and legs with the giver's mark, polished where hands touch them."
   }
  },
  "hail": {

@@ -71,6 +71,19 @@
    "travels": "By transporter to a business meeting, by ship to a wedding. Valuables go by ship, because a thing that was beamed is no longer sold as an original.",
    "with_guests": "There is one line to sign. It says that you are you.",
    "doubt": "The old families have noticed that the rule for a vase is stricter than the one for a daughter."
+  },
+  "body": {
+   "genes": {
+    "use": "welcomed",
+    "view": "It is a service, with terms. The question isn't whether, but who owns the recipe, and what happens if a grandchild can't pay the license. The Houses say never. It says so in the contract."
+   },
+   "implants": {
+    "use": "welcomed",
+    "view": "The best there is, kept in order by the maker for as long as the account is good. If a House fails, nobody knows who may still service a heart."
+   },
+   "with_guests": "They notice at once what yours was worth. They will say so only if it was more than you think.",
+   "doubt": "An auditor once paid for a stranger's heart out of her own account, and was dismissed for it. People know her name.",
+   "seen": "Work so fine that it takes a second look, with a small seal where the warranty begins."
   }
  },
  "hail": {
