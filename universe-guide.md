@@ -359,6 +359,8 @@ Per culture, made by you:
     - `joins`, each listed once: `between` (two section names), `at`, `direction` (from the first to the second), `area_m2` (contact)
     - `sections`, by name: `mass_kg`, `strength` (relative to the others), `core` (true for the one that everything hangs on), `rooms` (walkable rooms
       inside it), `stops` (nodes, clips and markers that no longer work without it)
+    - `states`: ready-made looks for a game that doesn't want to work them out, each a list of sections that are `hurt`, `gone` or `loose` (with a position and turn). Every
+      asset has `damaged` and `heavily_damaged`; starships and shuttlecraft also have `destroyed`, a believable wreck with all sections hurt and apart
 - Cut where the thing was built: at frames, bulkheads, hinges and collars, never in an even grid. What can be lost first lies outside.
 - The bridge is always in the core, and the other walkable rooms too where the layout allows, so that nobody drifts away in a room.
 - Each section is closed, with its origin at its center of mass. Its inside is a node of its own, `Section_<nn>_Inside`: decks, frames, pipes and torn
