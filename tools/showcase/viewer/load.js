@@ -2,6 +2,7 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 export const HOST = document.querySelector('meta[name=models]').content;
 export const LIST = fetch(HOST + 'models.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
+export const NO3D = 'This browser could not start 3D graphics. Turn on hardware acceleration in its settings (in Firefox: Settings, General, Performance), restart it and try again. Updating the graphics driver or using another browser can also help.';
 export const HIDE = /^(Collision|Trigger)(_|$)|_Light_Unsafe/;                   // helper shapes for the game, not for the eye
 
 export async function load(m, tell = () => {}) {

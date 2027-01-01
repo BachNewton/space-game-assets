@@ -7,7 +7,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { HOST, LIST, HIDE, load, dispose } from './load.js';
+import { HOST, LIST, HIDE, NO3D, load, dispose } from './load.js';
 
 const REST = /^(Idle|Core_Idle|EVA_Float|Blink)$/;                      // runs from the start
 const LOOP = /^(Idle|Walk|Run|Console|Talk|Seated|EVA_Float|EVA_Walk|EVA_Work|Work|Rest|Docked|Blink|Mouth_Talk|Core_.*|.*Sweep)$/;
@@ -26,6 +26,7 @@ function start(box, list) {
   renderer.domElement.tabIndex = 0; renderer.domElement.className = 'own';
   renderer.domElement.setAttribute('aria-label', '3D view. Drag to turn, scroll to move closer.');
   stage.replaceChildren(renderer.domElement);
+  renderer.domElement.addEventListener('webglcontextlost', () => { say.textContent = 'The browser stopped the 3D view. Reload the page to start it again.'; });
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .01, 100), controls = new OrbitControls(camera, renderer.domElement);
   scene.background = new THREE.Color('#080b12');
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
@@ -234,16 +235,20 @@ function start(box, list) {
 
 for (const box of document.querySelectorAll('.live')) {
   const say = box.querySelector('.say'), pick = box.querySelector('.pick'), open = box.querySelector('.open');
+  const lost = text => { box.classList.add('lost'); open.hidden = true; say.textContent = text; };
   LIST.then(all => {
     const list = box.dataset.set === 'ships' ? all.filter(m => m.name === 'Ship').map(m => ({ ...m, name: words(m.file.split('/')[1].slice(0, -4)).replace(/\b(?!of\b)\w/g, c => c.toUpperCase()), group: 'Ships' })) : all.filter(m => m.set === box.dataset.set);
     if (box.dataset.first) list.sort((a, b) => (b.file.endsWith(box.dataset.first)) - (a.file.endsWith(box.dataset.first)));
     let show, group, row;
-    const go = k => { show ??= start(box, list); show(k); };
+    const go = k => {
+      try { show ??= start(box, list); } catch (e) { console.error(e); lost(`${NO3D} The pictures work without it.`); return; }
+      show(k);
+    };
     list.forEach((m, k) => {
       if (m.group !== group) { group = m.group; row = document.createElement('div'); const b = document.createElement('b'); b.textContent = group; row.append(b); pick.append(row); }
       const b = document.createElement('button'); b.type = 'button'; b.textContent = m.name; b.title = mb(m.size); b.onclick = () => go(k); row.append(b);
     });
     box.addEventListener('see', e => { const k = list.findIndex(m => new RegExp(e.detail, 'i').test(m.file)); if (k >= 0) go(k); });
     open.disabled = false; open.onclick = () => go(0); say.textContent = `${list.length} models`;
-  }).catch(e => { console.error(e); open.hidden = true; say.textContent = 'The 3D models are out of reach right now. Try again later.'; });
+  }).catch(e => { console.error(e); lost('The 3D models are out of reach right now. Try again later.'); });
 }

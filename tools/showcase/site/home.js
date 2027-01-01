@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { steer } from './steer.js';
-import { LIST, HIDE, load, dispose } from '../viewer/load.js';
+import { LIST, HIDE, NO3D, load, dispose } from '../viewer/load.js';
 
 const FAR = 5;                                                                   // units per light year
 const stops = [...document.querySelectorAll('.stop')].map((el, i) => {
@@ -14,7 +14,12 @@ const stops = [...document.querySelectorAll('.stop')].map((el, i) => {
 const views = [...document.querySelectorAll('.stop, .port')], launch = document.querySelector('.launch'), helm = document.querySelector('.helm');
 const canvas = document.querySelector('#sky'), chart = document.querySelector('#chart'), names = document.querySelector('#names');
 const phone = matchMedia('(pointer: coarse)').matches;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) {       // no 3D here: the same page, to scroll through
+  document.body.classList.add('flat'); document.documentElement.classList.add('flat');
+  const p = document.createElement('p'); p.className = 'lack'; p.textContent = NO3D; launch.querySelector('.cue').before(p);
+  throw e;
+}
 renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
