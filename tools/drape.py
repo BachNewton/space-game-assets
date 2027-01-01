@@ -18,6 +18,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
 FOLDER, PIECE, *REST = sys.argv[sys.argv.index("--") + 1:]
+FOLDER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), FOLDER)        # Blender on a runner of GitHub looks up short paths elsewhere
 OPT = dict(a.split("=", 1) for a in REST)
 cutd = np.load(os.path.join(FOLDER, PIECE + "_cut.npz"), allow_pickle=True)
 plan = np.load(os.path.join(FOLDER, PIECE + "_plan.npz"))      # tailor.py's: the way of every point of body and cloth, frame by frame

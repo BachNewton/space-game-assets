@@ -245,7 +245,7 @@ if __name__ == "__main__":
     asked = {"--ship": [], "--station": [], "--full": [], "--pairs": [], "--meet": []}
     key, given = None, set()
     for a in sys.argv[1:]:
-        if a in ("--farm", "--here"):
+        if a in ("--farm", "--there", "--here"):
             continue
         key = a if a in asked else key
         given.add(key)
@@ -267,10 +267,10 @@ if __name__ == "__main__":
         others = find(HOME, True) if "--meet" in given else []
         models = dict.fromkeys(ships + stations + others + [h for h in homes.values() if h])
         import farm
-        if not farm.there() and "--here" not in sys.argv and ("--farm" in sys.argv or len(models) > 4):
+        if not farm.there() and "--here" not in sys.argv and ({"--farm", "--there"} & set(sys.argv) or len(models) > 4):
             sys.exit(farm.command("tools/docking.py", [a for a in sys.argv[1:] if a != "--farm"], False, also=models))
         kept = {p: os.path.join(tmp, f"{i}.npz") for i, p in enumerate(dict.fromkeys(ships + stations + others + [h for h in homes.values() if h]))}
-        with ProcessPoolExecutor(4 if farm.there() else 3) as pool:
+        with ProcessPoolExecutor(int(os.environ["FARM_THREADS"]) if farm.there() else 3) as pool:
             list(pool.map(sample, kept.items()))
             if alone:
                 jobs = [(p, p in ships, homes.get(p), kept) for p in stations + ships]

@@ -20,6 +20,6 @@ files = [f for f in files if not lod.IS_LOD.search(f)]
 if not files:
     sys.exit(__doc__)
 run = lambda name, *a: subprocess.run([sys.executable, os.path.join(HERE, name), *a]).returncode
-bad = run("clips.py", "--fix", *files) + run("zfight.py", "--fix", *[a for a in sys.argv[1:] if a in ("--farm", "--here")], *files) + run("interface.py", *files) + run("ports.py", *files) + run("grips.py", *files)
+bad = run("clips.py", "--fix", *files) + run("zfight.py", "--fix", *[a for a in sys.argv[1:] if a in ("--farm", "--there", "--here")], *files) + run("interface.py", *files) + run("ports.py", *files) + run("grips.py", *files)
 lod.warn([os.path.abspath(f) for f in files])
 sys.exit(f"NOT FINISHED: {bad} of 5 checks failed" if bad else 0)

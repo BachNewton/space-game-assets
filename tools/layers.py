@@ -13,7 +13,7 @@
     layers.placed(ob, again=True)                             after an object was moved or changed on purpose
 
 on and lay push a part out along the surface below it, also a curved one, just far enough, and leave what stands clear already as it is. The whole part moves, so its own
-steps stay. The back of a box and the sides of a rim don't count: only what faces the same way as the surface below it can flicker.
+steps stay. The back of a box and the sides of a rim don't count: only what faces the same way as the surface below it can flicker. What lies inside something solid isn't reported.
 The distances are those of zfight.py, with room to spare, so what passes here passes there. zfight.py still has the last word on the finished file, because it alone sees
 what several scripts build separately.
 placed() names both parts, their materials, the place and the line of the script. begin(size, stop=False) only says it and goes on; summary() lists what was found.
@@ -245,6 +245,16 @@ class on:
         return False
 
 
+def buried(A, which, g, far=.5):
+    """Which of these triangles nobody can ever see, because they lie inside something solid: whoever looks out from them meets the back of a surface first."""
+    solid, out = tree(A), {}
+    for i in np.unique(which).tolist():
+        n = Vector(np.cross(A[i, 1] - A[i, 0], A[i, 2] - A[i, 0])).normalized()
+        hits = (solid.ray_cast(Vector(x) + n * g * 2, n, far) for x in GRID[::5] @ A[i])
+        out[i] = all(h[0] is not None and h[1].dot(n) > .1 for h in hits)
+    return np.array([out[i] for i in which.tolist()], bool)
+
+
 def clash(T, M, name, B, N, others, words=str):
     """Stops if the triangles T would flicker with each other or with B. M, N: their materials, others: the name of B or one for each triangle."""
     if not len(T):
@@ -258,6 +268,9 @@ def clash(T, M, name, B, N, others, words=str):
     p, q = R[:, 0].astype(int), R[:, 1].astype(int)
     ok = ((p < len(T)) | (q < len(T))) & (K[p] != K[q])
     R, p, q = R[ok], p[ok], q[ok]
+    if len(R):
+        ok = ~buried(A, p, g)
+        R, p, q = R[ok], p[ok], q[ok]
     if not len(R) or R[:, 2].sum() <= max((SIZE * 5e-4) ** 2, 2.5e-5):   # too small to be seen, as zfight.py counts
         return
     i = int(np.argmax(R[:, 2]))
@@ -266,7 +279,7 @@ def clash(T, M, name, B, N, others, words=str):
     line = next((f"{os.path.basename(f.filename)}, line {f.lineno}" for f in reversed(traceback.extract_stack()) if os.path.basename(f.filename) not in KITS and not f.filename.startswith("<")), "?")
     at = ", ".join(f"{x:.3f}" for x in A[a].mean(0))
     text = (f"FLICKER {line}: {call(a)} lies on {call(b)}, {abs(R[i, 3]) * 1000:.2f} mm apart where {g * 1000:.2f} mm is the least, at ({at}). {len(R)} pairs, {R[:, 2].sum():.3g} m2. "
-            "Say what it lies on: layers.on or layers.lay. If it hides the other completely, leave the other out there.")
+            "Say what it lies on: layers.on or layers.lay. If it hides the other completely, leave the other out there. If they pass through each other, move one.")
     FOUND.append(text)
     if STOP:
         raise SystemExit(text)
@@ -372,6 +385,11 @@ def _test():
     assert stops(lambda: placed(sign))
     lay(sign, wall)
     assert not stops(lambda: placed(sign, again=True))
+    bm = bmesh.new()                                                   # two undersides inside a block: nobody sees them
+    bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation((5, 0, 0)))
+    for z, mat in ((0, 1), (.0001, 2)):
+        plate(bm, Matrix.Translation((5, 0, z)) @ Matrix.Rotation(np.pi, 4, "X"), .5, .5, mat)
+    assert not stops(lambda: placed(thing(bm, "Inside")))
     bm = bmesh.new()                                                   # a coarse label round a fine pipe
     bmesh.ops.create_cone(bm, segments=48, radius1=.5, radius2=.5, depth=2, cap_ends=False)
     pipe = placed(thing(bm, "Pipe"))

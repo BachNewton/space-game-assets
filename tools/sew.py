@@ -105,7 +105,7 @@ def overlay(M, ids, uvof, lift, rise, edges, W, kind=0):
     return M.add(make, w, FF, UU, kind)
 
 
-def hem(M, base, N0, loop, inner, uvof, W, thick, deep, out=0.0, lining=()):
+def hem(M, base, N0, loop, inner, uvof, W, thick, deep, out=0.0, lining=(), kind=0):
     """A turned edge: the cloth rolls in, shows its thickness and runs back inside. lining: rows further in that it follows, for a sleeve one can look into."""
     m = len(loop)
     nx = np.r_[np.arange(1, m), 0]
@@ -131,7 +131,7 @@ def hem(M, base, N0, loop, inner, uvof, W, thick, deep, out=0.0, lining=()):
     q = p[F[:m]]                                 # the turn of the edge faces away from the garment
     if (np.cross(q[:, 2] - q[:, 0], q[:, 3] - q[:, 1]) * unit(base[loop] - base[inner])).sum() < 0:
         F, U = F[:, ::-1], U[:, ::-1]
-    return M.add(make, np.concatenate([W[loop]] * 4 + [W[q] for q in lining]), F, U)
+    return M.add(make, np.concatenate([W[loop]] * 4 + [W[q] for q in lining]), F, U, kind)
 
 
 def tube(path, r, k=6):
@@ -179,15 +179,16 @@ def ease_folds(body, d, x, torso, sleeve, left, k):
     up = x[:, 2] - d["waist"] - .024 * k
     g = np.arctan2(x[:, 1] - x[torso][:, 1].mean(), x[:, 0])
     near = ease(.0, .016 * k, up) * ease(.15 * k, .035 * k, up) * torso
-    out += .0045 * k * near * ease(.10 * k, .05 * k, up)
-    for n in range(17):
+    belted = body.cut.get("belt", True)
+    out += .0045 * k * near * ease(.10 * k, .05 * k, up) * belted
+    for n in range(17 if belted else 0):
         a = n / 17 * 2 * np.pi + rng.normal(0, .09)
         lean, tall, wide = rng.normal(0, 1.1), rng.uniform(.07, .19) * k, rng.uniform(.065, .110)
         e = (g - a - lean * up + np.pi) % (2 * np.pi) - np.pi
         quiet = .45 if abs(abs(a % (2 * np.pi) - 1.5 * np.pi)) < .30 else 1          # the button band is stiff
         out += rng.uniform(.0065, .0125) * k * quiet * (np.exp(-(e / wide) ** 2) - .45 * np.exp(-((e - 1.7 * wide) / wide) ** 2)) * ease(-.004, .018 * k, up) * ease(tall, tall * .25, up) * torso
     # the skirt swings out in a few wide waves toward its hem
-    fall = ease(0, -.14 * k, up) * torso
+    fall = (ease(0, -.14 * k, up) if belted else ease(.16 * k, -.10 * k, up)) * torso             # without a belt the waves begin under the chest
     for n in range(8):
         a = n / 8 * 2 * np.pi + rng.normal(0, .18)
         e = (g - a + np.pi) % (2 * np.pi) - np.pi
@@ -545,7 +546,8 @@ def main(folder, piece, pattern=False):
         anysleeve = (sleeve["L"] >= 0) | (sleeve["R"] >= 0)
         torso = ~anysleeve
         lowpart = ease(d["waist"] + .22 * k, d["waist"] + .02 * k, x[:, 2]) * torso
-        lowpart *= 1 - np.exp(-(np.maximum(0, np.abs(x[:, 2] - d["waist"]) - .022 * k) / (.022 * k)) ** 2)          # under the belt the cloth stays put
+        if body.cut.get("belt", True):
+            lowpart *= 1 - np.exp(-(np.maximum(0, np.abs(x[:, 2] - d["waist"]) - .022 * k) / (.022 * k)) ** 2)          # under the belt the cloth stays put
         for t, side in (("L", left), ("R", 1 - left)):
             s = sleeve[t]
             shapes["Fold_Elbow_" + t] = ("sit", ease(.14, .32, s) * (s >= 0))
@@ -621,13 +623,18 @@ def main(folder, piece, pattern=False):
         ids = fr[r0:r1 + 1, a:b + 1]
         if uniform:
             overlay(mesh, ids, uvof, .0026, 1 if turned(ids) else -1, {"left": True, "right": True, "top": True, "bottom": True}, W)
+        vest = body.cut.get("kind") == "vest"    # its sleeves are a shirt's: faces of kind 2
         for t in "LR":                           # turned-back cuffs
             sl = d["id_sleeve_" + t]
+            if vest:
+                mesh.kind[0][np.isin(mesh.F[0], sl[1:]).any(1)] = 2
+                ring = np.c_[sl[:4], sl[:4, :1]]
+                overlay(mesh, ring[::-1], uvof, np.array([.0042, .0046, .0036, .0010])[:, None], 1 if turned(ring[::-1]) else -1, {"bottom": True}, W)          # the ribbed edge of the armhole
             ids = np.c_[sl[-CUFF - 1:], sl[-CUFF - 1:, :1]]
             up = ids[::-1]
             w = 1 if turned(up) else -1
-            overlay(mesh, up, uvof, .0030, w, {"top": True}, W)
-            hem(mesh, base, Nb, sl[-1], sl[-2], uvof, W, .0046, .008, out=.0030, lining=(sl[-5], sl[-9]))
+            overlay(mesh, up, uvof, .0030, w, {"top": True}, W, 2 if vest else 0)
+            hem(mesh, base, Nb, sl[-1], sl[-2], uvof, W, .0046, .008, out=.0030, lining=(sl[-5], sl[-9]), kind=2 if vest else 0)
         hem(mesh, base, Nb, low[-1], low[-2], uvof, W, .0034, .010)
         collar(mesh, body, d, W, base, B, k)
         # cords: along the band's open edge and round the top of the cuffs
@@ -769,7 +776,7 @@ def collar(mesh, body, d, W, base, B, k):
 
 # farm below: *.npz *.json
 if __name__ == "__main__":
-    if "--farm" in sys.argv:
+    if {"--farm", "--there"} & set(sys.argv):
         import farm
         sys.exit(farm.command("tools/sew.py", [a for a in sys.argv[1:] if a != "--farm"], False))
     main(sys.argv[1], sys.argv[2], "pattern" in sys.argv[3:])

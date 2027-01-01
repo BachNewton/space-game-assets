@@ -4,7 +4,8 @@
     python run_blender.py --python my_script.py [arguments]     the same turn-taking for a Python script that uses the graphics card
     python run_blender.py --shape my_script.py [arguments]      for a run that renders and bakes nothing: building, converting, measuring
 
-Any run goes to GitHub's runners instead with --farm among the arguments; AWAY names those that do by themselves, and --here keeps them here.
+Work also goes to other computers (farm.py), and this picks by itself: the checks in AWAY always; pictures when the graphics card here is busy, the other computer of ours has one, and
+the script names nothing that only Windows has. --here among the arguments keeps a run here, --there sends it to the other computer and --farm to GitHub, which has no graphics card.
 
 Runs that only build shapes have a line of their own, with up to SHAPES at once, so they never wait for the graphics card.
 SLOTS copies always may run at once. Up to EXTRA more start only while the processor and memory have room, because
@@ -18,20 +19,58 @@ import ctypes
 import os
 import subprocess
 import sys
+import tempfile
 import time
+
+BROKE = 70                                                   # the exit code when a script can't be opened or throws, so that nobody takes it for the 1 of a check that found something
+
+
+def ran(command, script):
+    """Runs a script with Blender or plain Python. Its own exit code, or BROKE when it never came to its end."""
+    if not os.path.exists(script):
+        print(f"BROKE: there is no script {os.path.basename(script)}", flush=True)
+        return BROKE
+    with tempfile.TemporaryDirectory(prefix="run_") as tmp:
+        note = os.path.join(tmp, "threw")
+        code = subprocess.call(command, env=dict(os.environ, SCRIPT_THREW=note))
+        if os.path.exists(note) or code == BROKE:
+            print(f"BROKE: {os.path.basename(script)} threw an error before its end", flush=True)
+            return BROKE
+    return code
+
+
+def watched(args):
+    """Plain Python for a script, which leaves a note when it throws: Python itself ends with 1 then, like a check that found something."""
+    watch = ("import os, runpy, sys\nsys.argv = sys.argv[1:]\nsys.path[0] = os.path.dirname(os.path.abspath(sys.argv[0]))\n"
+             "def threw(*a):\n    sys.__excepthook__(*a)\n    open(os.environ['SCRIPT_THREW'], 'w').close()\nsys.excepthook = threw\n")
+    return [sys.executable, "-c", watch + "runpy.run_path(sys.argv[0], run_name='__main__')", *args]
+
 
 if os.environ.get("BLENDER_EXE"):                            # on a runner of GitHub (farm_run.py), which has no one to take turns with
     how = sys.argv.pop(1) if sys.argv[1:2] in (["--shape"], ["--python"]) else ""
-    sys.exit(subprocess.call([sys.executable, *sys.argv[1:]] if how == "--python" else [os.environ["BLENDER_EXE"], "--background", "--factory-startup", "-t", os.environ.get("FARM_THREADS", "4"), "--python-exit-code", "1",
-                             "--python", os.path.join(os.path.dirname(os.path.abspath(__file__)), "soft_glow.py"), "--python", os.path.abspath(sys.argv[1]), "--", *sys.argv[2:]]))
+    sys.exit(ran(watched(sys.argv[1:]) if how == "--python" else [os.environ["BLENDER_EXE"], "--background", "--factory-startup", "-t", os.environ.get("FARM_THREADS", "4"), "--python-exit-code", str(BROKE),
+                             "--python", os.path.join(os.path.dirname(os.path.abspath(__file__)), "soft_glow.py"), "--python", os.path.abspath(sys.argv[1]), "--", *sys.argv[2:]], sys.argv[1]))
 
-AWAY = "inside_out.py", "walk_test.py", "drape.py"           # goes to GitHub's runners by itself (farm.py): much processor work, and nothing that needs a graphics card
-if "--farm" in sys.argv or "--here" not in sys.argv and os.path.basename(next((a for a in sys.argv[1:] if a.endswith(".py")), "")) in AWAY:
+AWAY = "inside_out.py", "walk_test.py", "drape.py"           # goes to another computer by itself: much processor work, and nothing that needs a graphics card
+OWN = "lod.py", "zfight.py", "docking.py", "finish.py", "sew.py"       # these read --here, --there and --farm themselves
+SCRIPT = os.path.basename(next((a for a in sys.argv[1:] if a.endswith(".py")), ""))
+
+
+def elsewhere():
+    """Runs this script on another computer. Returns its exit code."""
     import farm
-    how = [a for a in sys.argv[1:] if a not in ("--farm", "--shape", "--python")]
-    sys.exit(farm.command(os.path.relpath(how[0], farm.ROOT), how[1:], "--python" not in sys.argv[1:3], each=how[0].endswith("inside_out.py")))
-if "--here" in sys.argv[2:] and os.path.basename(next((a for a in sys.argv[1:] if a.endswith(".py")), "")) in AWAY:
-    sys.argv.remove("--here")
+    how = [a for a in sys.argv[1:] if a not in ("--farm", "--there", "--shape", "--python")]
+    card = not {"--shape", "--python"} & set(sys.argv[1:2]) and SCRIPT not in AWAY and "--farm" not in sys.argv
+    return farm.command(os.path.abspath(how[0]), how[1:], sys.argv[1] != "--python", each=SCRIPT == "inside_out.py", card=card, tree=SCRIPT not in AWAY and "--farm" not in sys.argv)
+
+
+STAY = SCRIPT in OWN
+if SCRIPT not in OWN:
+    if "--here" in sys.argv:
+        sys.argv.remove("--here")
+        STAY = True
+    elif "--farm" in sys.argv or "--there" in sys.argv or SCRIPT in AWAY:
+        sys.exit(elsewhere())
 
 import msvcrt  # noqa: E402
 
@@ -101,6 +140,13 @@ def alone():
     return True
 
 
+def card_busy():
+    """True when a picture would have to wait for its turn."""
+    if any(n.startswith("wait_") for n in os.listdir(HERE)):
+        return True
+    return not alone() and not gpu_has_room()
+
+
 def settled():
     """True once the last run that started has had time to claim its graphics memory."""
     try:
@@ -157,13 +203,23 @@ def take_slot():
 shape = "--shape" in sys.argv[1:2]
 if shape:
     del sys.argv[1]
+if not os.path.exists(sys.argv[2] if sys.argv[1] == "--python" else sys.argv[1]):
+    sys.exit(ran([], sys.argv[2] if sys.argv[1] == "--python" else sys.argv[1]))
+if not shape and sys.argv[1] != "--python" and not STAY and not os.environ.get("BLENDER_TURN") and card_busy():
+    import farm
+    if farm.renders() and farm.needs(sys.argv[1])[2] and farm.look():
+        print("[queue] the graphics card here is busy, so this goes to the other computer", flush=True)
+        code = elsewhere()
+        if code != BROKE:
+            sys.exit(code)
+        print("[queue] it can't run there, so it runs here", flush=True)
 turn = "shape" if shape else "card"
 inside = os.environ.get("BLENDER_TURN")                     # the turn that this run was started in, if any
 slot, waited = (None, 0) if inside in ("card", turn) else take_slot()       # never waits for a second turn while holding one: that could block the line for good
 env = dict(os.environ, BLENDER_TURN=inside if slot is None else turn)
 begun = time.time()
 plain = sys.argv[1] == "--python"
-code = subprocess.call([sys.executable, *sys.argv[2:]] if plain else [BLENDER, "--background", "--factory-startup", "-t", str(GENTLE if gentle() else THREADS), "--python-exit-code", "1",
+code = subprocess.call([sys.executable, *sys.argv[2:]] if plain else [BLENDER, "--background", "--factory-startup", "-t", str(GENTLE if gentle() else THREADS), "--python-exit-code", str(BROKE),
                         "--python", os.path.join(os.path.dirname(HERE), "soft_glow.py"), "--python", os.path.abspath(sys.argv[1]), "--", *sys.argv[2:]], env=env, creationflags=subprocess.IDLE_PRIORITY_CLASS if gentle() else subprocess.BELOW_NORMAL_PRIORITY_CLASS)
 print(f"[queue] waited {waited:.0f} s, ran {time.time() - begun:.0f} s, exit {code}", flush=True)
 if slot:

@@ -34,7 +34,7 @@ FLOOR = {d["id"]: d["floor"] for d in PLAN["decks"]}
 HALL = {c["id"]: c for c in PLAN["connectors"]}
 ROOM = {r["id"]: r for r in PLAN["rooms"]}
 FILES = dict(bridge="Bridge", briefing="Briefing", medical_bay="Medical", engine_room="Engine", science_lab="Science_Lab", transporter="Transporter", security="Security", commons="Commons",
-             crew_quarters="Crew_Quarters", officer_quarters="Officer_Quarters", cargo_bay="Cargo")
+             crew_quarters="Crew_Quarters", officer_quarters="Officer_Quarters", cargo="Cargo", airlock="Airlock")
 WIDE, TALL, CELL = .60, 1.90, .10
 problems, notes = [], []
 
@@ -105,13 +105,13 @@ halls = load(find(stem + "_hallways.glb"))
 bpy.context.view_layer.update()
 node = {plain(o): o for o in halls}
 rooms = {}
-for end, name in FILES.items():
+for end, name, origin in [(end, name, "Ship_Origin") for end, name in FILES.items()] + [("airlock", f"Airlock_{k:02d}", f"Ship_Origin_{k:02d}") for k in range(2, 9)]:      # one airlock stands for all of them
     path = find(f"{stem}_{end}.glb")
     if not path or "Room_" + name not in ROOM:
         continue
     new = rooms["Room_" + name] = load(path)
     bpy.context.view_layer.update()
-    so = next((o for o in new if plain(o) == "Ship_Origin"), None)
+    so = next((o for o in new if plain(o) == origin), None) or next((o for o in new if plain(o) == "Ship_Origin_01"), None)
     M = so.matrix_world.inverted() if so else Matrix()
     for o in [o for o in new if o.parent is None]:
         o.matrix_world = M @ o.matrix_world

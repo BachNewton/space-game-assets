@@ -60,6 +60,9 @@ New models and pictures in a culture's folder appear on the site by themselves. 
   and delete it when he is done. A file named `tools/slots/pause` keeps new runs from starting.
   Runs that render and bake nothing (building, converting, measuring) go with `--shape`: they have a line of their own and never wait
   for the graphics card. Hold a turn only while Blender works: plain Python steps run outside it. Long batches that nobody waits for go last: `LATER` in that file.
+  It also hands work to other computers by itself: checks and long batches to GitHub's free runners, and checks and pictures to another computer of ours, when
+  `tools/slots/remote` names one and it answers. Among the arguments, `--here` keeps a run here, `--there` sends it to our other computer, and `--farm` to GitHub.
+  Everything on GitHub can be read by anyone; `tools/farm.py` says how to fetch results when whoever waited for them is gone.
 - **Use the eGPU (an RTX 4070) when it is connected.** It is much faster, and Blender picks it by itself. Before a big batch, check
   that `Get-CimInstance Win32_VideoController` in PowerShell lists it; if not, ask Kyle to turn it on. Tell him when the renders are
   done and it can be unplugged.

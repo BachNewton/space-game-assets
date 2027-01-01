@@ -1,4 +1,4 @@
-"""Hands processor work to GitHub's free runners, and puts the results in place here.
+"""Hands work to GitHub's free runners or to the other computer of ours, and puts the results in place here.
 
     import farm
     failed = farm.run("lighter-versions", jobs, check)       packs, uploads, starts, waits, fetches, checks. Returns {number of the job: what went wrong};
@@ -16,9 +16,16 @@ A batch is a list of jobs, each a dictionary. Every path in it is as the scripts
     out      {path there: where it goes here}. A job is good only when it ends well and all of these exist
     below    {folder there: folder here}. Every file that is new or changed in them afterwards comes back too
     fine     exit codes that are no mishap, such as [0, 1] for a check that answers with 1. Without it, [0]
+    card     True for what needs a graphics card. Only the other computer has one
+    threads  how many processors it can use at most. Without it, its share of them
+    env      {name: text} that the script finds in its environment
     cost     how much work it is against the others, such as its triangles. Without it, the size of its files
 
-The work is .github/workflows/build.yml, and farm_run.py does it there: 4 jobs at once on each of up to PARTS computers, with the same Blender as here and no graphics card.
+Where it goes: to the other computer when tools/slots/remote names one (the name that ssh knows it by; never in Git) and it has room, because work starts there at once. Otherwise to GitHub.
+Long batches go to GitHub, and the other computer takes a share when it is free. --farm among the arguments means GitHub, --there the other computer, --here neither.
+Files that it already has are not sent again: farm_there.py keeps them there by their checksums.
+
+On GitHub the work is .github/workflows/build.yml, and farm_run.py does it there: 4 jobs at once on each of up to PARTS computers, with the same Blender as here and no graphics card.
 All Python files of tools/ go along as they are now, so changes that are not committed count too. Nothing is taken from the repository.
 What goes there and back are files of the draft release "farm". What the scripts said is in downloads/farm/<batch>/. Everyone can read what goes up, so this stops when
 it holds a personal folder's name. Only free things are used: standard runners, in a public repository. This stops if that changes.
@@ -77,6 +84,8 @@ def clean(name, data):
     """Stops if something that goes up names the person at this computer, in any way that a path or a text would."""
     me = os.path.basename(os.path.expanduser("~")).lower().encode()
     low = data.lower()
+    if (name_ := host()) and name_.lower().encode() in low:
+        raise SystemExit(f"FARM: {name} names our other computer. Nothing was sent.")
     for a in (b"users/", b"users\\", b"users\\\\", b"home/", b"/c/users/"):
         if a + me in low:
             raise SystemExit(f"FARM: {name} holds the path of a personal folder. Nothing was sent.")
@@ -85,6 +94,7 @@ def clean(name, data):
 
 MINUTES = {"lighter": 120}                                            # after which a job is stopped because it must be hanging, by the name of its batch. No measure of anything
 OTHERS = 45                                                            # the same for every other kind
+BROKE = 70                                                             # see run_blender.py
 HUNG = 124                                                             # see farm_run.py
 
 
@@ -102,8 +112,22 @@ def read(x):
     return x if isinstance(x, bytes) else open(x, "rb").read()
 
 
+def bundle(jobs, mine, minutes, long=False):
+    """{path: file here, or bytes} of everything that these jobs need."""
+    files = {os.path.relpath(f, ROOT).replace("\\", "/"): f for p in ("*.py", "*.json", "*.npz", "showcase/*.py") for f in glob.glob(os.path.join(HERE, p))}
+    for i in mine:
+        for name, x in jobs[i].get("files", {}).items():
+            if name.startswith(("/", "..")) or ":" in name or "\\" in name:
+                raise SystemExit(f"FARM: {name} must be a path inside the bundle, with forward slashes")
+            files[name] = x
+    files["batch.json"] = json.dumps([dict(number=i, minutes=minutes, script=jobs[i]["script"], args=[str(a) for a in jobs[i].get("args", [])], blender=bool(jobs[i].get("blender")), out=list(jobs[i]["out"]),
+                                           below=list(jobs[i].get("below", {})), card=bool(jobs[i].get("card")), threads=jobs[i].get("threads"), env=jobs[i].get("env", {}), long=long) for i in mine]).encode()
+    files["requirements.txt"] = "".join(f"{p}=={version(p)}\n" for p in NEED).encode()
+    return files
+
+
 def pack(batch, jobs, folder, minutes):
-    """Writes the bundles, each with about the same work. Returns how many."""
+    """Writes the bundles for GitHub, each with about the same work. Returns how many, and the most jobs in one."""
     size = lambda x: len(x) if isinstance(x, bytes) else os.path.getsize(x)
     cost = [j.get("cost") or sum(map(size, j.get("files", {}).values())) + 1 for j in jobs]
     n = min(PARTS, len(jobs))
@@ -112,17 +136,8 @@ def pack(batch, jobs, folder, minutes):
         k = load.index(min(load))
         parts[k].append(i)
         load[k] += cost[i]
-    scripts = {os.path.relpath(f, ROOT).replace("\\", "/"): f for p in ("*.py", "*.json", "*.npz", "showcase/*.py") for f in glob.glob(os.path.join(HERE, p))}
     for k, mine in enumerate(parts):
-        files = dict(scripts)
-        for i in mine:
-            for name, x in jobs[i].get("files", {}).items():
-                if name.startswith(("/", "..")) or ":" in name or "\\" in name:
-                    raise SystemExit(f"FARM: {name} must be a path inside the bundle, with forward slashes")
-                files[name] = x
-        work = [dict(number=i, minutes=minutes, script=jobs[i]["script"], args=[str(a) for a in jobs[i].get("args", [])], blender=bool(jobs[i].get("blender")), out=list(jobs[i]["out"]), below=list(jobs[i].get("below", {}))) for i in mine]
-        files["batch.json"] = json.dumps(work).encode()
-        files["requirements.txt"] = "".join(f"{p}=={version(p)}\n" for p in NEED).encode()
+        files = bundle(jobs, mine, minutes)
         to = os.path.join(folder, f"{batch}.in.{k}.zip")
         with zipfile.ZipFile(to, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for name, x in files.items():
@@ -150,7 +165,126 @@ def line(all_, batch):
     return f"FARM {batch} waits. Running: {', '.join(busy) or 'nothing'}. Before it in the line: {', '.join(queue[:before]) or 'nothing'}"
 
 
-def send(name, jobs, long=False):
+def host():
+    """What ssh calls the other computer of ours, or None."""
+    try:
+        return open(os.path.join(HERE, "slots", "remote"), encoding="utf-8").read().split()[0]
+    except (OSError, IndexError):
+        return None
+
+
+def renders():
+    """True when pictures may go there by themselves: the second word in tools/slots/remote says so."""
+    try:
+        return "renders" in open(os.path.join(HERE, "slots", "remote"), encoding="utf-8").read().split()[1:]
+    except OSError:
+        return False
+
+
+def tell(what, *a, send=None, to=None):
+    """One call of farm_there.py on the other computer: what it answers, or None when it doesn't answer. send: bytes, or a function that writes them into an open pipe."""
+    global COPIED
+    script = open(os.path.join(HERE, "farm_there.py"), "rb").read().replace(b"\r\n", b"\n")
+    there_ = f"farm/farm_there_{hashlib.sha256(script).hexdigest()[:8]}.py"
+    base = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=8", host()]
+    if not COPIED:
+        r = subprocess.run([*base, f"test -e {there_} || {{ cat > {there_}.$$ && mv {there_}.$$ {there_}; }}"], input=script, capture_output=True)
+        if r.returncode:
+            return None
+        COPIED = True
+    p = subprocess.Popen([*base, " ".join(["farm/python/bin/python", there_, what, *a])], stdin=subprocess.PIPE, stdout=to or subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        if callable(send):
+            send(p.stdin)
+            send = None
+        out, err = p.communicate(send)
+    except OSError:                                                    # the line broke, or the script there ended early
+        p.kill()
+        if (why := p.stderr.read().decode("utf-8", "replace").strip()):
+            print(f"FARM: the other computer stopped at '{what}': {why[-200:]}", flush=True)
+        return None
+    if p.returncode == 255:
+        return None
+    if p.returncode:
+        raise SystemExit(f"FARM: the other computer could not do '{what}': {err.decode('utf-8', 'replace')[-400:]}")
+    return out if to is None else b"good"
+
+
+COPIED, LOOKED = False, None
+
+
+def look():
+    """How busy the other computer is, or None when there is none or it doesn't answer. Asked once in a run."""
+    global LOOKED
+    if LOOKED is None:
+        said = tell("look") if host() and not there() else None
+        if host() and not there() and said is None:
+            print("FARM: the other computer doesn't answer, so the work goes where it goes without it", flush=True)
+        LOOKED = json.loads(said) if said else False
+    return LOOKED or None
+
+
+def send_there(batch, jobs, long):
+    """Starts a batch on the other computer. {path here: checksum} of what was sent, and the bytes that had to travel, or None when it doesn't answer."""
+    import io
+    import tarfile
+    files = bundle(jobs, range(len(jobs)), MINUTES.get(batch.removeprefix("long-").rsplit("-", 2)[0], OTHERS), long)
+    sums = {n: hashlib.sha256(x).hexdigest() if isinstance(x, bytes) else digest(x) for n, x in files.items()}
+    of, sent = {s: files[n] for n, s in sums.items()}, 0
+    missing = tell("need", send=json.dumps(list(of)).encode())
+    if missing is None:
+        return None
+    missing = json.loads(missing)
+
+    moved = {}
+
+    def give(lot):
+        def into(pipe):
+            with tarfile.open(fileobj=pipe, mode="w|gz", compresslevel=1) as t:
+                for s in lot:
+                    data = read(of[s])
+                    x = tarfile.TarInfo(hashlib.sha256(data).hexdigest())
+                    moved[s] = x.name                                  # another one than before when somebody changed the file in between
+                    x.size = len(data)
+                    t.addfile(x, io.BytesIO(data))
+            pipe.close()
+        return into
+    if missing:
+        size = {s: len(of[s]) if isinstance(of[s], bytes) else os.path.getsize(of[s]) for s in missing}
+        sent, lots = sum(size.values()), [[]]
+        if sent > 5e7:
+            print(f"FARM {batch}: {len(missing)} of {len(of)} files have to go to the other computer first, {sent / 1e6:.0f} MB. They stay there for the next time", flush=True)
+        for s in missing:                                              # in pieces, so that a line that breaks costs little
+            if sum(size[x] for x in lots[-1]) > 6e7:
+                lots.append([])
+            lots[-1].append(s)
+        for lot in lots:
+            for wait in (5, 30, 90, None):
+                if tell("put", send=give(lot)) is not None:
+                    break
+                if wait is None:
+                    return None
+                time.sleep(wait)
+        sums = {n: moved.get(s, s) for n, s in sums.items()}
+    if tell("start", batch, send=json.dumps(sums).encode()) is None and tell("state", batch) is None:
+        return None
+    return {os.path.abspath(files[n]): s for n, s in sums.items() if not isinstance(files[n], bytes)}, sent
+
+
+def place_for(jobs, long):
+    """there, github, or both for a long batch while the other computer is free."""
+    if "--there" in sys.argv or any(j.get("card") for j in jobs):
+        if not look():
+            raise SystemExit("FARM: this work needs the other computer, and it doesn't answer")
+        return "there"
+    if "--farm" in sys.argv or not look():
+        return "github"
+    if long:
+        return "github" if look()["running"] or len(jobs) < 20 else "both"
+    return "github" if look()["line"] else "there"
+
+
+def send(name, jobs, long=False, place="github"):
     """Packs, uploads and starts a batch. Returns its name."""
     while True:
         batch = f"{'long-' * long}{name}-{time.strftime('%m%d-%H%M%S')}"
@@ -160,12 +294,25 @@ def send(name, jobs, long=False):
             break
         except FileExistsError:                                        # another batch began in this second
             time.sleep(1)
+    if place == "there":
+        done = send_there(batch, jobs, long)
+        if done is None and ("--there" in sys.argv or any(j.get("card") for j in jobs)):
+            raise SystemExit("FARM: the other computer stopped answering before the work began")
+        if done:
+            sums, sent = done
+            outs = {os.path.abspath(v) for j in jobs for v in j["out"].values()}
+            roots = tuple(os.path.abspath(v) + os.sep for j in jobs for v in j.get("below", {}).values())
+            note = note_of(jobs, 1, sent, {f: s for f, s in sums.items() if f in outs or roots and f.startswith(roots)}, "there")
+            json.dump(note, open(os.path.join(folder, "batch.json"), "w"), indent=1)
+            print(f"FARM {batch}: {len(jobs)} jobs to the other computer, {sent / 1e6:.1f} MB that it did not have", flush=True)
+            return batch
+        print("FARM: the other computer stopped answering, so this goes to GitHub", flush=True)
     ready()
     limit = MINUTES.get(name, OTHERS)
     n, most = pack(batch, jobs, folder, limit)
     ins = [os.path.join(folder, f"{batch}.in.{k}.zip") for k in range(n)]
-    note = dict(parts=n, below={str(i): {k: os.path.abspath(v) for k, v in j.get("below", {}).items()} for i, j in enumerate(jobs)}, out={str(i): {k: os.path.abspath(v) for k, v in j["out"].items()} for i, j in enumerate(jobs)}, fine={str(i): j.get("fine", [0]) for i, j in enumerate(jobs)},
-                was={os.path.abspath(v): digest(v) for j in jobs for k, v in j.get("files", {}).items() if k in j["out"] and not isinstance(v, bytes)}, sent=sum(map(os.path.getsize, ins)))
+    was = {os.path.abspath(v): digest(v) for j in jobs for k, v in j.get("files", {}).items() if not isinstance(v, bytes) and (k in j["out"] or any(k.startswith(b + "/") for b in j.get("below", {})))}
+    note = note_of(jobs, n, sum(map(os.path.getsize, ins)), was, "github")
     json.dump(note, open(os.path.join(folder, "batch.json"), "w"), indent=1)
     gh("release", "upload", DRAFT, *ins, "--repo", REPO, "--clobber")
     told = False
@@ -183,12 +330,45 @@ def send(name, jobs, long=False):
     return batch
 
 
+def note_of(jobs, parts, sent, was, where):
+    """What fetch() has to know about a batch. was: {file here: its checksum when it was sent}, for all that may be replaced."""
+    full = lambda d: {k: os.path.abspath(v) for k, v in d.items()}      # noqa: E731
+    return dict(place=where, parts=parts, sent=sent, was=was, below={str(i): full(j.get("below", {})) for i, j in enumerate(jobs)}, out={str(i): full(j["out"]) for i, j in enumerate(jobs)},
+                fine={str(i): j.get("fine", [0]) for i, j in enumerate(jobs)})
+
+
+def wait_there(batch, folder):
+    """Waits until the other computer is done with a batch and gets the results. The work goes on there when the line breaks, so this waits for the line too."""
+    silent = False
+    while True:
+        said = tell("state", batch)
+        if (said is None) != silent:
+            silent = said is None
+            print(f"FARM {batch}: " + ("the other computer doesn't answer. The work goes on there; waiting for it" if silent else "the other computer answers again"), flush=True)
+        now = json.loads(said)["state"] if said else None
+        if now == "done":
+            part = os.path.join(folder, "coming.zip")
+            with open(part, "wb") as f:
+                got = tell("get", batch, to=f)
+            if got and zipfile.is_zipfile(part):
+                os.replace(part, os.path.join(folder, f"{batch}.out.0.zip"))
+                return
+        elif now in ("lost", "unknown"):
+            if os.path.exists(os.path.join(folder, f"{batch}.out.0.zip")):
+                return
+            raise SystemExit(f"FARM: {batch} is {now} on the other computer. Start it again.")
+        time.sleep(3)
+
+
 def fetch(batch, check=None, said=None):
     """Waits for a batch, checks its results and puts them in place. {number of the job: what went wrong}. check(number, {path there: file}) may return what is wrong with a job's files."""
     folder = os.path.join(KEEP, batch)
     note = json.load(open(os.path.join(folder, "batch.json")))
+    here = note.get("place") == "there"
+    if here:
+        wait_there(batch, folder)
     missed, seen = 0, None
-    while True:                                                        # as long as it stands in the line, however long the line is
+    while not here:                                                    # as long as it stands in the line, however long the line is
         all_ = runs(ok=True)
         run = next((r for r in all_ if r["displayTitle"] == f"Build {batch}"), None)
         missed = 0 if run or not all_ else missed + 1
@@ -201,12 +381,13 @@ def fetch(batch, check=None, said=None):
             print(line(all_, batch), flush=True)
             seen = now
         time.sleep(LOOK)
-    have, bad, got = ready(), {}, {}
+    have, bad, got = {} if here else ready(), {}, {}
     for k in range(note["parts"]):
         name = f"{batch}.out.{k}.zip"
-        if name not in have:
+        if name in have:
+            gh("release", "download", DRAFT, "--repo", REPO, "--pattern", name, "--dir", folder, "--clobber")
+        elif not os.path.exists(os.path.join(folder, name)):           # fetched before, by a call that was ended
             continue
-        gh("release", "download", DRAFT, "--repo", REPO, "--pattern", name, "--dir", folder, "--clobber")
         with zipfile.ZipFile(os.path.join(folder, name)) as z:
             for r in json.loads(z.read("results.json")):
                 i = str(r["number"])
@@ -219,6 +400,9 @@ def fetch(batch, check=None, said=None):
                     base = max((b for b in note.get("below", {}).get(i, {}) if path.startswith(b + "/")), key=len, default=None)
                     if path not in note["out"][i] and base:
                         note["out"][i][path] = os.path.join(note["below"][i][base], path[len(base) + 1:])
+                if r["code"] == BROKE:
+                    bad[int(i)] = f"its script could not be opened, or threw an error. See downloads/farm/{batch}/{i}.txt"
+                    continue
                 if r["code"] == HUNG:
                     bad[int(i)] = f"stopped, because it took longer than a job of its kind ever should. See downloads/farm/{batch}/{i}.txt"
                     continue
@@ -235,7 +419,7 @@ def fetch(batch, check=None, said=None):
                     os.makedirs(os.path.dirname(to), exist_ok=True)
                     open(to, "wb").write(data)
                     new[path] = to
-                if any(digest(v) != note["was"][v] for v in map(note["out"][i].get, new) if v in note["was"]):
+                if any(not os.path.exists(v) or digest(v) != note["was"][v] for v in map(note["out"][i].get, new) if v in note["was"]):
                     bad[int(i)] = "the file changed here in the meantime, so it was not replaced"
                 wrong = bad.get(int(i)) or check and check(int(i), new)
                 if wrong:
@@ -246,13 +430,15 @@ def fetch(batch, check=None, said=None):
                     os.replace(f, note["out"][i][path])
     for i in set(note["out"]) - set(got):
         bad[int(i)] = "never came back"
-    back = sum(have.get(f"{batch}.out.{k}.zip", 0) for k in range(note["parts"]))
+    back = sum(os.path.getsize(z) for z in glob.glob(os.path.join(folder, "*.out.*.zip")))
+    if here and len(got) == len(note["out"]):
+        tell("drop", batch)
     print(f"FARM {batch}: {len(note['out']) - len(bad)} of {len(note['out'])} jobs good, {back / 1e6:.1f} MB came back", flush=True)
     for k in range(note["parts"]):                                     # only what this batch put there itself, and only parts that are safely here
         if f"{batch}.out.{k}.zip" in have:
             for name in (f"{batch}.in.{k}.zip", f"{batch}.out.{k}.zip"):
                 if name in have:
-                    gh("release", "delete-asset", DRAFT, name, "--repo", REPO, "--yes")
+                    gh("release", "delete-asset", DRAFT, name, "--repo", REPO, "--yes", ok=True)
                 if name.find(".in.") > 0 and os.path.exists(os.path.join(folder, name)):
                     os.remove(os.path.join(folder, name))
     note["done"] = len(got) == len(note["out"])
@@ -261,35 +447,106 @@ def fetch(batch, check=None, said=None):
 
 
 def run(name, jobs, check=None, said=None, long=False):
-    return fetch(send(name, jobs, long), check, said) if jobs else {}
+    """Everything in one call; see the top of this file."""
+    if not jobs:
+        return {}
+    where = place_for(jobs, long)
+    if where != "both":
+        return fetch(send(name, jobs, long, where), check, said)
+    from concurrent.futures import ThreadPoolExecutor
+    lots = {"there": list(range(0, len(jobs), 8)), "github": [i for i in range(len(jobs)) if i % 8]}                # it works at 7 at once in a long batch, GitHub at 56
+    bad = {}
+
+    def part(where):
+        mine, heard = lots[where], {}
+        b = fetch(send(name, [jobs[i] for i in mine], long, where), check and (lambda i, new: check(mine[i], new)), heard)
+        return {mine[i]: x for i, x in b.items()}, {(mine[k[0]], k[1]) if isinstance(k, tuple) else mine[k]: x for k, x in heard.items()}
+    with ThreadPoolExecutor(2) as ex:
+        for b, heard in ex.map(part, lots):
+            bad.update(b)
+            if said is not None:
+                said.update(heard)
+    return bad
 
 
-def command(script, args, blender=True, also=(), each=False):
+def needs(script):
+    """The files of the repo that a script of ours may open: its own folder, and every folder that it or a module it loads names. And whether it can run on another computer at all:
+    not when one of them names a drive or a font of Windows."""
+    import re
+    top = [d for d in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, d)) and d not in ("downloads", "tools") and not d.startswith(".")]
+    script = os.path.abspath(os.path.join(ROOT, script))
+    todo, seen, folders, free = [script], set(), {place(script).split("/")[0]} & set(top), True
+    while todo:
+        f = todo.pop()
+        if f in seen or not os.path.exists(f):
+            continue
+        seen.add(f)
+        text = open(f, encoding="utf-8", errors="replace").read()
+        if os.path.dirname(f) != HERE:
+            free = free and not re.search(r"""\b[A-Z]:[/\\]|truetype\(["'][\w-]+\.ttf|bahnschrift|segoe""", text)
+        folders |= {d for d in top if re.search(rf"""["'/]{re.escape(d)}["'/]""", text)}
+        for names in re.findall(r"^\s*(?:from|import) +([\w, ]+)", text, re.M):
+            todo += [os.path.join(d, n.split()[0] + ".py") for n in names.split(",") if n.split() for d in (os.path.dirname(f), HERE)]
+    out = {}
+    for d in folders:
+        for where, under, names in os.walk(os.path.join(ROOT, d)):
+            under[:] = [u for u in under if u not in ("renders", "test-renders", "video", "__pycache__")]
+            for n in names:
+                if not re.search(r"_LOD\d\.glb$|\.(blend1?|mp4)$", n):
+                    out[place(os.path.join(where, n))] = os.path.join(where, n)
+    return out, {d: os.path.join(ROOT, d) for d in folders}, free
+
+
+def settings(files):
+    """What our scripts read from the environment and somebody has set here: {name: text}."""
+    import re
+    names = set()
+    for n, f in files.items():
+        if n.endswith(".py"):
+            names |= set(re.findall(r"""environ(?:\.get\(|\[)["'](\w+)["']""", open(f, encoding="utf-8", errors="replace").read()))
+    return {n: os.environ[n] for n in names - {"TEMP", "TMP", "PATH", "HOME", "LOCALAPPDATA", "APPDATA", "USERPROFILE", "BLENDER_EXE", "BLENDER_TURN"} if n in os.environ}
+
+
+def command(script, args, blender=True, also=(), each=False, card=False, tree=False):
     """Runs one of our scripts there with the arguments that it would get here, says what it said and returns its exit code.
     Arguments that are files go along; folders too, and what it writes into them comes back. Two lines in the script itself can say more:
         # farm below: *.npz *.json        only these files of a folder are needed
         # farm also: floor-plans/*.json   these files of the repo are needed too
-    also: more files. each: one job for each .glb among the arguments, when they are checked one by one."""
+    also: more files. each: one job for each .glb among the arguments, when they are checked one by one.
+    card: it makes pictures, so it goes to the other computer. tree: all that needs() finds goes along, and everything that the script writes into those folders comes back.
+    The exit code is BROKE when the script could not run there at all."""
     import re
-    text = open(os.path.join(ROOT, script), encoding="utf-8").read()
+    real = os.path.abspath(os.path.join(ROOT, script))
+    args, script = [a for a in args if a not in ("--there", "--farm")], place(real)
+    text = open(real, encoding="utf-8").read()
     line = lambda what: next((x.split() for x in re.findall(rf"^# farm {what}: (.*)$", text, re.M)), None)          # noqa: E731
-    files, below, new = {place(f): os.path.abspath(f) for f in also}, {}, []
+    files, below, new, env = {place(f): os.path.abspath(f) for f in also}, {}, [], {}
+    if tree:
+        own, below, _ = needs(real)
+        files.update(own)
+        for n, x in settings(own).items():
+            if re.match(r"[A-Za-z]:[/\\]|/[a-z]/", x) or os.path.exists(x):       # a folder for results
+                below[place(x)] = os.path.abspath(x)
+                files.update({place(x) + "/" + os.path.relpath(f, x).replace("\\", "/"): f for f in glob.glob(os.path.join(x, "**", "*"), recursive=True) if os.path.isfile(f)})
+                x = place(x)
+            env[n] = x
     for pattern in line("also") or ():
         files.update({place(f): f for f in glob.glob(os.path.join(ROOT, pattern))})
     for a in map(str, args):
         key, _, path = a.rpartition("=") if not os.path.exists(a) else ("", "", a)
         if os.path.isfile(path):
             files[place(path)] = os.path.abspath(path)
-        elif path and os.path.isdir(path):
+        elif path and (os.path.isdir(path) or tree and re.match(r"[A-Za-z]:[/\\]", path) and not os.path.splitext(path)[1]):
             below[place(path)] = os.path.abspath(path)
             for pattern in line("below") or ["**/*"]:
-                files.update({place(f): f for f in glob.glob(os.path.join(path, pattern), recursive=True) if os.path.isfile(f) and not re.search(r"_LOD\d\.glb$", f)})
+                files.update({place(path) + "/" + os.path.relpath(f, path).replace("\\", "/"): f for f in glob.glob(os.path.join(path, pattern), recursive=True) if os.path.isfile(f) and not re.search(r"_LOD\d\.glb$", f)})
         else:
             new.append(a)
             continue
         new.append((key + "=" if key else "") + place(path))
-    script = script.replace("\\", "/")
-    job = dict(script=script, args=new, blender=blender, files=files, out={}, below=below, fine=list(range(256)))
+    if script not in files and not script.startswith("tools/"):
+        files[script] = real
+    job = dict(script=script, args=new, blender=blender, files=files, out={}, below=below, env=env, card=card, fine=[c for c in range(128) if c not in (2, BROKE, HUNG)])
     jobs = [job]
     models = [a for a in new if a.endswith(".glb") and a in files]
     if each and len(models) > 1:
@@ -301,6 +558,8 @@ def command(script, args, blender=True, also=(), each=False):
         print(said.get(i, "").rstrip(), flush=True)
     for i, what in bad.items():
         print("FARM FAILED", jobs[i]["args"], what)
+    if any((said.get((i, "code")) or BROKE) == BROKE for i in bad):
+        return BROKE
     return 1 if bad else max(said[i, "code"] for i in range(len(jobs)))
 
 
@@ -324,4 +583,4 @@ if __name__ == "__main__":
     for f in sorted(glob.glob(os.path.join(KEEP, "*", "batch.json"))):
         x = json.load(open(f))
         if not x.get("done"):
-            print(os.path.basename(os.path.dirname(f)), f"{len(x['out'])} jobs, {x['sent'] / 1e6:.1f} MB")
+            print(os.path.basename(os.path.dirname(f)), f"{len(x['out'])} jobs, {x['sent'] / 1e6:.1f} MB", "on the other computer" if x.get("place") == "there" else "on GitHub")

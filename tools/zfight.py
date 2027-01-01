@@ -3,12 +3,13 @@
     python tools/zfight.py <file.glb or folder> [...]     prints one line per model; exit code 1 if any model fails
     python tools/zfight.py --farm ...                     on GitHub's runners (farm.py), as happens by itself above MANY triangles in all; --here never does
     python tools/zfight.py --fix <file or folder> [...]   also lifts the detail off the surface under it, and checks again
+    python tools/zfight.py --full ...                     compares everything. Otherwise parts that lie as they did the last time are not compared with each other again
     python tools/zfight.py --published                    every model on the site; publishing and releasing stop if this fails
 
 Reads finished .glb files, without Blender. Two faces fight when they are nearly parallel, face the same way, cover each other and
 lie closer together than a graphics card can tell apart: GAP times the model's size, and never less than GAP_MIN meters.
 The fix moves flat patches out by three such gaps, a few millimeters to a few centimeters. Lights go on top, then whatever already sits
-higher, then the smaller object. Hallways and landing spots (INSIDE) count as 20 m at most, however large they are: inside a ship the distance is set by what somebody
+higher, then the smaller object. Hallways, large halls and landing spots (INSIDE) count as 20 m at most, however large they are: inside a ship the distance is set by what somebody
 can see there, like in its rooms, and a player must never find a step that wasn't designed. Their build script itself keeps 2.5 mm under
 whatever is large and seen from far along a hallway. Nothing else in the file changes: names, clips, materials and triangle counts stay as they are.
 """
@@ -30,7 +31,7 @@ from check_set import KIND, load, values
 GAP, GAP_MIN, LIMIT = 2e-5, .0003, 24                                  # LIMIT: no point ever moves further than this many gaps
 TURN, MIX = .125, np.array([73856093, 19349663, 83492791, 1000003 * 7919, 15485863 * 101, 32452843 * 911], np.int64) | 1       # MIX makes one number of six; a chance match is sorted out later
 FOLDED = 20                                                            # parts that a clip grows this many times over are left alone: a hair here is a long way there
-INSIDE, ROOM = re.compile(r"(_hallways|rogue_planet_(crack|dark))\.glb$"), 20        # the hallways of a whole ship and the landing spots, seen from up close, and the size they count as at most
+INSIDE, ROOM = re.compile(r"(_hallways|_commons|_promenade|rogue_planet_(crack|dark))\.glb$"), 20        # hallways, large halls and landing spots, seen from up close, and the size they count as at most
 HIDE = re.compile(r"^(Collision|Trigger|Icosphere)|_Light_Unsafe|LOD[1-9]")
 KIT = re.compile(r"_kit\.glb$")                                      # a wardrobe: parts share a place but are never worn together
 GRID = np.array([(a, b, 9 - a - b) for a in range(10) for b in range(10 - a)], float)
@@ -176,12 +177,64 @@ def size_of(T, path=""):
     return min(size, ROOM) if INSIDE.search(path) else size
 
 
-def look(path, gap=None):
+def memory_of(path):
+    """Where the last result for a file is kept."""
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "downloads", "flicker", hashlib.md5(os.path.abspath(path).lower().encode()).hexdigest()[:16] + ".npz")
+
+
+def parts_of(T, W):
+    """Where each part of the model begins in T (a part is one material of one object), and a number for its shape and place."""
+    begin = np.append(0, np.flatnonzero((np.diff(W[:, [0, 2]], axis=0) != 0).any(1)) + 1) if len(T) else np.zeros(0, int)
+    return begin, np.array([hashlib.md5(T[a:b].tobytes() + W[a:b, 4].tobytes()).hexdigest()[:16] for a, b in zip(begin, np.append(begin[1:], len(T)))], "U16")
+
+
+def news(T, W, gap, memory):
+    """Which triangles belong to parts that are new or changed since the last result, where each part begins, their numbers, and that result."""
+    begin, now = parts_of(T, W)
+    fresh, d = np.ones(len(now), bool), None
+    if memory and os.path.exists(memory):
+        with np.load(memory) as f:
+            d = dict(f)
+        if d["gap"] == gap:
+            count = lambda a: dict(zip(*(x.tolist() for x in np.unique(a, return_counts=True))))          # noqa: E731
+            old, new = count(d["parts"]), count(now)
+            fresh = np.array([new[k] != 1 or old.get(k) != 1 for k in now.tolist()], bool)                 # the same part twice in one place is compared again
+    return np.repeat(fresh, np.diff(np.append(begin, len(T)))) if len(T) else np.zeros(0, bool), begin, now, d
+
+
+def remembered(T, W, gap, memory):
+    """The same rows as overlaps(T, gap). Parts that lie as they did when the file was last looked at are not compared with each other again."""
+    fresh, begin, now, d = news(T, W, gap, memory)
+    if fresh.all():
+        R = overlaps(T, gap)
+    else:
+        near = fresh.copy()
+        lo, hi = T.min(1), T.max(1)
+        for a, b in zip(begin, np.append(begin[1:], len(T))):
+            if fresh[a]:
+                near |= (lo <= hi[a:b].max(0) + 2 * gap).all(1) & (hi >= lo[a:b].min(0) - 2 * gap).all(1)
+        k = np.flatnonzero(near)
+        R = overlaps(T[k], gap) if fresh.any() else np.zeros((0, 5))
+        R[:, :2] = k[R[:, :2].astype(int)]
+        R = R[fresh[R[:, 0].astype(int)] | fresh[R[:, 1].astype(int)]]
+        start = {n: b for n, b, f in zip(now.tolist(), begin.tolist(), fresh[begin]) if not f}             # what was found between parts that are still there
+        p, q = (np.array([start.get(d["parts"][i], -1) for i in range(len(d["parts"]))], int)[d["rows"][:, c].astype(int)] for c in (0, 2))
+        kept = (p >= 0) & (q >= 0)
+        R = np.unique(np.concatenate([R, np.column_stack([p + d["rows"][:, 1], q + d["rows"][:, 3], d["rows"][:, 4:]])[kept]]), axis=0)
+    if memory:
+        a, b = (np.searchsorted(begin, R[:, c].astype(int), "right") - 1 for c in (0, 1))
+        os.makedirs(os.path.dirname(memory) or ".", exist_ok=True)
+        np.savez_compressed(memory + ".new.npz", gap=gap, parts=now, rows=np.column_stack([a, R[:, 0] - begin[a], b, R[:, 1] - begin[b], R[:, 2:]]) if len(R) else np.zeros((0, 7)))
+        os.replace(memory + ".new.npz", memory)
+    return R
+
+
+def look(path, gap=None, memory=None):
     j, blob = load(path)
     T, W = triangles(j, blob)
     size = size_of(T, path)
     gap = gap or max(GAP * size, GAP_MIN)
-    R = overlaps(T, gap, W[:, 0] if KIT.search(path) else None)
+    R = overlaps(T, gap, W[:, 0]) if KIT.search(path) else remembered(T, W, gap, memory) if len(T) else overlaps(T, gap)
     p, q = R[:, 0].astype(int), R[:, 1].astype(int)
     seen = W[p, 4] != W[q, 4]
     return j, T, W, R[seen], R[~seen], size, gap
@@ -349,12 +402,12 @@ def fix(path, turns=12):
         save(path, j, blob)
 
 
-def report(path, mend=False):
+def report(path, mend=False, memory=None):
     start = time.time()
     try:
         if mend:
             fix(path)
-        j, T, W, R, same, size, gap = look(path)
+        j, T, W, R, same, size, gap = look(path, memory=memory)
     except Exception as e:
         return path, f"FAILED {type(e).__name__}: {e}", True, 0, time.time() - start
     names = {}
@@ -376,27 +429,33 @@ def published():
     return {os.path.join(root, m["file"]): m["sum"] for m in found if m["kind"] not in ("world", "nebula")}
 
 
-def report_there(files, mend):
+def report_there(files, mend, full):
     """The same as report() for all files, on GitHub's runners."""
     import farm
     said = {}
-    jobs = [dict(script="tools/zfight.py", args=["--fix"] * mend + ["--here", farm.place(f)], files={farm.place(f): f}, out={farm.place(f): f} if mend else {}, fine=[0, 1], cost=how_many(f)) for f in files]
+    jobs = [dict(script="tools/zfight.py", args=["--fix"] * mend + ["--here", "--memory", "last.npz" if len(files) == 1 else f"last/{i}.npz", farm.place(f)], files={farm.place(f): f},
+                 out={**({farm.place(f): f} if mend else {}), **({} if full else {"last.npz" if len(files) == 1 else f"last/{i}.npz": memory_of(f)})}, fine=[0, 1], threads=1, cost=how_many(f)) for i, f in enumerate(files)]
     bad = farm.run("flicker", jobs, said=said)
     for i, f in enumerate(files):
         line = next((x for x in said.get(i, "").splitlines() if x.startswith(("FIX ", "OK  "))), "")
         if i in bad or not line:
-            yield f, f"FAILED on GitHub: {bad.get(i, 'no answer')}", True, 0, 0
+            yield f, f"FAILED on the other computer: {bad.get(i, 'no answer')}", True, 0, 0
         else:
             yield f, line.split(".glb ", 1)[1].rsplit(" [", 1)[0], line.startswith("FIX"), 0, 0
 
 
-def how_many(path):
-    j, _ = load(path)
+def how_many(path, memory=None):
+    """The triangles of a model, or only those that have to be compared again."""
+    j, blob = load(path)
+    if memory and os.path.exists(memory) and not KIT.search(path):
+        T, W = triangles(j, blob)
+        return int(news(T, W, max(GAP * size_of(T, path), GAP_MIN), memory)[0].sum())
     return sum(j["accessors"][p["indices"] if "indices" in p else p["attributes"]["POSITION"]]["count"] // 3 for m in j.get("meshes", []) for p in m["primitives"])
 
 
 def main(args):
-    mend, sums, old = "--fix" in args, {}, {}
+    mend, full, sums, old = "--fix" in args, "--full" in args or "--published" in args, {}, {}
+    mine = args.pop(args.index("--memory") + 1) if "--memory" in args else None
     memory = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "downloads", "zfight.json")
     if "--published" in args:                                          # models that passed before and haven't changed are skipped
         sums = published()
@@ -407,9 +466,9 @@ def main(args):
         files = [f for a in args if not a.startswith("--") for f in ([f for f in sorted(glob.glob(os.path.join(a, "**", "*.glb"), recursive=True)) if not re.search(r"_LOD\d\.glb$", f)] if os.path.isdir(a) else [a])]
     failed = 0
     files.sort(key=os.path.getsize, reverse=True)                      # the slow ones first
-    away = "--here" not in args and ("--farm" in args or sum(map(how_many, files)) > MANY)
+    away = "--here" not in args and ({"--farm", "--there"} & set(args) or sum(how_many(f, None if full or mend else memory_of(f)) for f in files) > MANY)
     with ProcessPoolExecutor(min(6, len(files) or 1)) as ex:
-        for path, text, bad, count, took in report_there(files, mend) if away else (x.result() for x in as_completed([ex.submit(report, f, mend) for f in files])):
+        for path, text, bad, count, took in report_there(files, mend, full) if away else (x.result() for x in as_completed([ex.submit(report, f, mend, mine or (None if full else memory_of(f))) for f in files])):
             failed += bad
             if bad or not sums:
                 print("FIX " if bad else "OK  ", path.replace("\\", "/"), text, f"[{took:.0f} s]", flush=True)
