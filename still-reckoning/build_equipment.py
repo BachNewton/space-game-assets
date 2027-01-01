@@ -130,7 +130,7 @@ def plumbline():
     kit.solid("Collision_Plumbline", top, (-.020, -.665, .050), (.020, .335, .142))
     kit.solid("Collision_Plumbline_Grip", top, (-.020, -.018, -.062), (.012, .026, .050))
     marker("Grip_Main", top, (0, 0, 0))
-    marker("Grip_Off", top, (0, -.222, .040))
+    marker("Grip_Off", top, (0, -.222, .040), Matrix(((0, 1, 0), (0, 0, -1), (-1, 0, 0))).to_4x4())      # palm up under the fore-end, thumb forward
     marker("Muzzle", top, (0, -.670, .077))
     marker("Holster", top, (0, .10, .075))
     r = cell.location.copy()

@@ -103,8 +103,9 @@ bm = bmesh.new()
 rod(bm, (0, .060, .0), (0, .066, .044), .008, STEEL, 10)
 knots(bm, (.012, .088, -.018), (.012, .040, -.052), 3, .012)
 finish(bm, "KeptEdgePommel", top)
-for n, p in (("Grip_Main", (0, 0, 0)), ("Holster", (0, .16, .06)), ("Tip", (0, -.615, .012))):
+for n, p in (("Holster", (0, .16, .06)), ("Tip", (0, -.615, .012))):
     empty(n, .04, top, p)
+empty("Grip_Main", .04, top, rot=(math.radians(90), 0, 0))                     # thumb toward the blade, knuckles on the side of the edge
 
 # ---------------------------------------------------------------- Last Clause
 top = tops["last_clause"] = empty("LastClause", .2)
@@ -155,8 +156,9 @@ for y in (-.21, .115):
 for i in range(7):                                                             # one scratched mark for each friend who carried it before
     plate(bm, frame((.017, .291 + i * 0, .064 - i * .012), X, Z), 0, 0, .014, .0022, .0012, PALE, .0002, base=-.001)
 finish(bm, "LastClauseBody", top)
-for n, p in (("Grip_Main", (0, .012, -.022)), ("Grip_Off", (0, -.325, bz - .045)), ("Holster", (-.03, -.05, bz)), ("Muzzle", (0, -.605, bz))):
+for n, p in (("Grip_Main", (0, .012, -.022)), ("Holster", (-.03, -.05, bz)), ("Muzzle", (0, -.605, bz))):
     empty(n, .04, top, p)
+empty("Grip_Off", .04, top, (0, -.325, bz - .045), Matrix(((0, 1, 0), (0, 0, -1), (-1, 0, 0))).to_euler())      # palm up under the fore-end, thumb forward
 
 # ---------------------------------------------------------------- Fair Reading
 top = tops["fair_reading"] = empty("FairReading", .2)

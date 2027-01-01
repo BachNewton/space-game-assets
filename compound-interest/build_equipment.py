@@ -65,7 +65,7 @@ def cane():
         lathe(bm, [(.0026, -.0124), (.0026, .0124)], BRASS, 12, T(s * .004, -.6765, 0))
         tines.append((finish(bm, f"SuretyCane_Tine_{'L' if s > 0 else 'R'}", r, (s * .004, -.6765, 0)), s))
     empty("Grip_Main", r, .04)
-    empty("Grip_Off", r, .04, (0, -.16, 0))
+    empty("Grip_Off", r, .04, (0, -.16, 0)).rotation_euler = (math.radians(90), 0, 0)      # along the shaft
     empty("Holster", r, .04, (0, -.25, 0))
     empty("Tip", r, .04, (0, -.855, 0), forward=(0, -1, 0))
     hull("Collision_SuretyCane", r, corners(-.014, .014, -.855, .014, -.014, .014))
@@ -146,7 +146,7 @@ def rifle():
     box(bm, H, (.017, .200, .076), (.012, .110, .028), BURG)
     stock = finish(bm, "LongGuarantor_Stock", r, (.026, .098, .075 + LIFT))
     empty("Grip_Main", r, .04)
-    empty("Grip_Off", r, .04, (0, -.240, .066 + LIFT))
+    empty("Grip_Off", r, .04, (0, -.240, .066 + LIFT)).rotation_euler = Matrix(((0, 1, 0), (0, 0, -1), (-1, 0, 0))).to_euler()      # palm up under the fore-end, thumb forward
     empty("Butt", r, .04, (.006, .331, .072), forward=(0, 1, 0))                 # sits against the shoulder with the stock open
     empty("Holster", r, .04, (0, .02, .104 + LIFT))
     empty("Muzzle_01", r, .04, (0, -.662, .076 + LIFT), forward=(0, -1, 0))

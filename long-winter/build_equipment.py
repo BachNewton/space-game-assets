@@ -39,10 +39,14 @@ def grip(bm, a, b, r):
     lathe(bm, pointing(a, d), prof + [(d.length, r * .8)], DARK, (SLATE, SLATE), 14)
 
 
-def finish_tool(root, name, holster, box, extra):
-    empty("Grip_Main", root, size=.05)
+def finish_tool(root, name, holster, box, extra, shaft=False):
+    grips = [empty("Grip_Main", root, size=.05)]
     for label, at, d in extra:
-        nozzle_empty(label, root, at, d).empty_display_size = .05
+        grips.append(nozzle_empty(label, root, at, d))
+        grips[-1].empty_display_size = .05
+    for g in grips:
+        if shaft and g.name.startswith("Grip"):               # held along a shaft: thumbs toward the working end, knuckles down
+            g.rotation_euler = (math.radians(90), 0, 0)
     nozzle_empty("Holster", root, holster[0], holster[1])
     collider("Collision_" + name, root, box_points(*box))
     unwrap(root)
@@ -102,7 +106,7 @@ head.rotation_euler = (math.radians(180), 0, 0)
 head.location.z = 0
 animate(head, "Head_Unfold", "rotation_euler", [(1, (math.radians(172), 0, 0)), (16, (math.radians(60), 0, 0)), (24, (0, 0, 0)), (27, (math.radians(5), 0, 0)), (30, (0, 0, 0))])
 finish_tool(root, "IcebreakerSpade", ((0, .02, .03), (0, 0, 1)), ((0, -.17, 0), (.26, 1.30, .09)),
-            [("Grip_Off", (0, -.22, 0), (0, -1, 0)), ("Tip", (0, -.815, 0), (0, -1, 0))])
+            [("Grip_Off", (0, -.22, 0), (0, -1, 0)), ("Tip", (0, -.815, 0), (0, -1, 0))], shaft=True)
 tools.append((root, "icebreaker_spade.glb", "Head_Unfold", 30))
 
 # ---------------------------------------------------------------- flare rifle, 0.95 m

@@ -367,8 +367,15 @@ and `tools/retarget.py` then makes all of them from a library of natural movemen
 - **Without weight**: `Push_Off` ends in the pose of `Float`. `Catch_Grip` begins in it and ends holding on, and `Land` begins in it and ends standing. The engine moves the person.
 - **Fights**: strikes, `Block` and `Dodge` begin and end in `Guard`, `Shoot` in `Aim`, `Crouch_Shoot` in `Crouch_Aim`. The `.movement.json` has the moment of each hit and shot.
 - **Talking**: `Talk` is for explaining, `Talk_Firm` for bad news and orders, `Listen` for whoever isn't speaking. All three begin in the first pose of `Idle`, or close to it.
-- **Things in the hand**: put an item under `Hand_R` so that its `Grip_Main` lies exactly on it, with the same axes: +Y along the handle toward the thumb, +Z the way the fingers
-  point. `Hand_L` is then where `Grip_Off` is, on the weapons of the person's own species. Every clip is shaped for those weapons: how long the stock is, how far apart the hands are,
+- **Grips**: one frame for every hand and everything held. On `Hand_R`, `Hand_L`, `Grip_Main` and `Grip_Off`, +Y runs along the handle toward the thumb and +Z points out past the
+  knuckles (in Blender: +Z to the thumb, -Y past the knuckles). An item's front is +Z and its top +Y, so there are two ways to hold a weapon, scanner or tool:
+  - a handle that stands up (pistol, scanner, slate): thumb up, knuckles to the front;
+  - a handle that runs front to back (sword, staff, maul, torch): thumb to the front, toward the working end, knuckles down, or on the side that strikes if it has one.
+
+  The left hand does the same at `Grip_Off`. A hand that carries something from below, such as a fore-end without a handle, lies palm up: thumb to the front, knuckles toward the other hand. Items that fold are right once they
+  are unfolded. `tools/grips.py` measures all this.
+- **Things in the hand**: put an item under `Hand_R` so that its `Grip_Main` lies exactly on it, axes included. `Hand_L` is then where `Grip_Off` is, on the weapons of the person's
+  own species. Every clip is shaped for those weapons: how long the stock is, how far apart the hands are,
   one hand or two. With another people's weapon, let hand IK bring the left hand to `Grip_Off`.
 - **Weapons**: `Draw` ends in `Aim`, `Melee_Draw` in the guard that fits the species' weapon, and `Put_Away` and `Melee_Put_Away` lead back. The `.movement.json` says when the hand
   takes the weapon or lets it go: show it on the back or hip until then. Weapons with `hands` 2 in the catalog use the `_2H` clips. `tip_xyz_m` is where the weapon strikes.

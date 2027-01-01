@@ -137,7 +137,7 @@ for k, (x, yaw) in enumerate(((0, 0), (.021, 32), (-.021, -32))):          # leg
     down = Matrix.Rotation(math.radians(0 if k else 180), 4, "Z") @ Matrix.Rotation(math.radians(yaw * 1.6), 4, "Z") @ Matrix.Rotation(math.radians(62), 4, "X")
     animate(leg, "rotation_quaternion", [(0, Matrix().to_quaternion()), (30, down.to_quaternion())], "Legs_Deploy")
 node("Grip_Main", gun, (0, .049, -.022), (0, -1, 0), (0, .2, 1))
-node("Grip_Off", gun, (0, -.10, .010), (0, -1, 0))
+node("Grip_Off", gun, (0, -.10, .010), (-1, 0, 0), (0, -1, 0))      # palm up under the fore-end, thumb forward
 node("Holster", gun, (.034, .06, .065))
 node("Muzzle", gun, (0, -.446, .065))
 node("Cell", gun, (0, .19, .065), (0, 1, 0))

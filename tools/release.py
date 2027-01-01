@@ -61,7 +61,7 @@ def pack(name, files, out):
 def main():
     tag, keep = sys.argv[1], "--keep" in sys.argv
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "showcase", "models.py")], check=True, env=dict(os.environ, PYTHONUTF8="1"))
-    if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["clips.py"], ["interface.py"], ["ports.py"], ["zfight.py", "--published"])]):
+    if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["clips.py"], ["interface.py"], ["ports.py"], ["grips.py"], ["zfight.py", "--published"])]):
         sys.exit("NOT RELEASED: run tools/finish.py on the models above, then try again")
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "lod.py"), "--missing"])           # only says what lacks lighter versions
     env = dict(os.environ, GH_TOKEN=subprocess.run(["gh", "auth", "token", "--user", REPO.split("/")[0]], capture_output=True, text=True, check=True).stdout.strip())

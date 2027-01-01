@@ -35,8 +35,12 @@ def mark(top, name, loc, fwd=(0, -1, 0), up=(0, 0, 1)):
     return ob
 
 
-def grip_mark(top, name, loc, thumb, back):
-    return mark(top, name, loc, thumb, back)
+def grip_mark(top, name, loc, knuckles, thumb):
+    """The hand that holds here: -Y out past the knuckles, +Z toward the thumb."""
+    return mark(top, name, loc, knuckles, thumb)
+
+
+CREW_HAND = Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0))).to_4x4()                 # from there to the crew script's hands, whose -Y is the thumb and +Z the back of the hand
 
 
 def grip(bm, a, b, r=.0185):
@@ -89,8 +93,8 @@ weight = finish(bm, "ThresholdWeight", top)
 weight.location = (0, -.395, 0)
 key(weight, "location", ((1, (0, -.395, 0)), (5, (0, -.385, 0)), (11, (0, -.492, 0)), (14, (0, -.480, 0)), (19, (0, -.488, 0)), (31, (0, -.395, 0))))
 to_track(weight, "Weight_Slide")
-grip_mark(top, "Grip_Main", (0, 0, 0), F, UP)
-grip_mark(top, "Grip_Off", (0, -.272, 0), F, UP)
+grip_mark(top, "Grip_Main", (0, 0, 0), UP, F)                                # knuckles on the side of the striking face
+grip_mark(top, "Grip_Off", (0, -.272, 0), UP, F)
 mark(top, "Tip", (0, -.61, .166), (0, 0, 1), (0, 1, 0))
 mark(top, "Tip_Wedge", (0, -.61, -.212), (0, 0, -1), (0, 1, 0))
 mark(top, "Holster", (0, -.42, 0))
@@ -165,8 +169,8 @@ key(drum, "rotation_euler", ((1, (0, 0, 0)), (8, (0, 0, 0)), (17, (0, math.radia
 to_track(drum, "Drum_Cycle")
 key(bolt, "location", ((1, (-.050, -.030, .145)), (7, (-.050, .055, .145)), (17, (-.050, .055, .145)), (21, (-.050, -.030, .145)), (25, (-.050, -.030, .145))))
 to_track(bolt, "Drum_Cycle")
-grip_mark(top, "Grip_Main", (0, .012, -.004), (0, -.23, 1), (0, 1, .23))
-grip_mark(top, "Grip_Off", (0, -.245, -.004), (0, 0, 1), (0, 1, 0))
+grip_mark(top, "Grip_Main", (0, .012, -.004), (0, -1, -.23), (0, -.23, 1))
+grip_mark(top, "Grip_Off", (0, -.245, -.004), F, UP)
 mark(top, "Muzzle", (0, -.572, AX))
 mark(top, "Holster", (0, .06, .165))
 helper_box("Collision_LongAnswerBody", (-.06, .06), (-.31, .19), (-.02, .17), top)
@@ -217,7 +221,7 @@ to_track(striker, "Strike_Test")
 key(needle, "rotation_euler", ((1, turn_(118)), (19, turn_(118)), (25, turn_(-88)), (31, turn_(-34)), (37, turn_(-62)), (43, turn_(-50)), (61, turn_(-52))))
 to_track(needle, "Strike_Test")
 needle.rotation_euler = turn_(118)
-grip_mark(top, "Grip_Main", (0, .025, -.014), (0, -.14, 1), (0, 1, .14))
+grip_mark(top, "Grip_Main", (0, .025, -.014), (0, -1, -.14), (0, -.14, 1))
 mark(top, "Sensor", (0, -.218, BZ))
 mark(top, "Holster", (0, -.03, BZ + .05))
 helper_box("Collision_PlainHearing", (-.075, .075), (-.22, .10), (-.085, .19), top)
@@ -273,9 +277,9 @@ if not ONLY or "20_equipment_held" in ONLY:
         top.matrix_world = rig.matrix_world @ m
         bpy.context.view_layer.update()
         marks = {o.name.split(".")[0]: o for o in top.children}
-        grips = {"R": marks["Grip_Main"].matrix_world.copy()}
+        grips = {"R": marks["Grip_Main"].matrix_world @ CREW_HAND}
         if "Grip_Off" in marks:
-            grips["L"] = marks["Grip_Off"].matrix_world.copy()
+            grips["L"] = marks["Grip_Off"].matrix_world @ CREW_HAND
         inv = rig.matrix_world.inverted()
         for t in grips:                                                        # a round handle can be taken from any side: turn the fist toward its own elbow
             if t == "L" or name == "threshold":

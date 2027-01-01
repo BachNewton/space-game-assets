@@ -70,7 +70,7 @@ def settling_hand():
         piv = inst(f"Finger_{i + 1}", f, root, base)
         q0 = base.to_quaternion()
         animate(piv, "Hand_Close", "rotation_quaternion", [(1, q0), (24 + 2 * i, q0 @ Matrix.Rotation(math.radians(24), 3, "X").to_quaternion())])
-    facing("Grip_Main", root, (0, 0, 0), (0, -1, 0), size=.03)
+    facing("Grip_Main", root, (0, 0, 0), (0, 0, -1), (0, -1, 0), size=.03)               # thumb toward the working end, knuckles down
     facing("Tip", root, (0, -.40, .026), (0, -1, 0), size=.03)
     facing("Holster", root, (0, -.15, -.016), (0, 0, -1), (0, -1, 0), size=.03)
     finish("settling_hand", root, [(s * x, y, z) for s in (-1, 1) for x, y, zz in ((.02, .15, .02), (.02, -.2, .02), (.075, -.36, .07), (.05, -.49, .06)) for z in (-zz + .01, zz + .02)])

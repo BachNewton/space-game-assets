@@ -76,8 +76,9 @@ for s, n in ((1, "Upper"), (-1, "Lower")):
     j = part(b, f"ComplianceRod_Jaw{n}", stage2, (0, -.372, s * .026))
     j.location = (0, -.122, s * .026)
     jaws.append((j, s))
-empty("Grip_Main", rod, (0, 0, 0), .04)
-empty("Grip_Off", rod, (0, -.21, 0), .04)
+ALONG = (math.radians(90), 0, 0)                                 # a hand along the handle: thumb toward the working end, knuckles down
+empty("Grip_Main", rod, (0, 0, 0), .04).rotation_euler = ALONG
+empty("Grip_Off", rod, (0, -.21, 0), .04).rotation_euler = ALONG
 empty("Holster", rod, (.026, -.08, 0), .04)
 empty("Tip", stage2, (0, -.20, 0), .04)
 helper_box("Collision_ComplianceRod", (-.026, -.490, -.055), (.026, .164, .055), rod)
@@ -131,7 +132,7 @@ b.box((.0325, .036, .072), (.0345, .054, .090), LAMP)
 b.box((-.0375, .038, .078), (-.0355, .052, .084), OCHRE)
 cell = part(b, "LanceCarbine_Cell", gun, (0, .045, .081))
 empty("Grip_Main", gun, (0, 0, 0), .04)
-empty("Grip_Off", gun, (0, -.200, .016), .04)
+empty("Grip_Off", gun, (0, -.200, .016), .04).rotation_euler = Matrix(((0, 1, 0), (0, 0, -1), (-1, 0, 0))).to_euler()      # palm up under the fore-end, thumb forward
 empty("Holster", gun, (0, -.035, .190), .04)
 empty("Muzzle", gun, (0, -.424, .084), .06)
 helper_box("Collision_LanceCarbine_Body", (-.036, -.424, .002), (.036, .218, .200), gun)
@@ -197,7 +198,7 @@ rb(-.034, .0675, -.012, .034, .0690, .0300, PALE)
 rb(-.034, .0672, .022, .034, .0693, .0290, OCHRE)
 rb(-.006, .0670, .006, .006, .0695, .016, SHADOW)
 tag = part(b, "InspectionSet_Tag", kit, RP + Vector((0, .068, .009)))
-empty("Grip_Main", kit, (0, 0, 0), .04)
+empty("Grip_Main", kit, (0, 0, 0), .04).rotation_euler = Matrix(((0, -1, 0), (0, 0, -1), (1, 0, 0))).to_euler()      # the probe lies in the upturned palm: thumb forward, knuckles to the left
 empty("Grip_Off", kit, RP + Vector((.082, 0, 0)), .04)
 empty("Holster", kit, (0, .02, -.020), .04)
 empty("Sensor", kit, (0, -.330, 0), .06)

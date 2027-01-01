@@ -77,8 +77,6 @@ CULTURE = {
     "kesh":    dict(pace=1.00, stride=1.06, arm_swing=0.75, sway=0.50, bounce=0.80, hip_turn=0.55, life=0.35, gesture=0.60, stoop=3, head=-2, stance=1.10, toe_out=4, arm_out=3, curl=20),
     "joined":  dict(pace=0.90, stride=0.95, arm_swing=0.35, sway=0.30, bounce=0.35, hip_turn=0.50, life=0.20, gesture=0.35, stoop=-1, head=0, stance=0.90, toe_out=4, arm_out=-1, curl=-6),
 }
-CROOK = ("ombrey",)                                                            # their melee weapon is a cane, held by the crook
-FOREGRIP = ("amarit", "brannoc", "hallin", "human", "marowen", "pellin")       # a second handle under the barrel, where others hold the barrel itself
 CUSHION = .437                                                                # height of a chair's cushion with somebody on it
 STYLE = dict(oshene="precise", selvane="restrained", stelk="precise", joined="restrained", kesh="restrained", brannoc="broad", pellin="broad")
 
@@ -108,22 +106,21 @@ def held(species):
         e = E.get(f"{species}_{what}")
         return e if e and "markers" in e and "Grip_Main" in e["markers"] else E[f"human_{what}"]
     at = lambda e, n: np.array(e["markers"][n]["position"], float)            # x to its left, y up, z ahead
+    axes = lambda e, n: mv.from_quat(np.array(e["markers"][n]["rotation"])[[3, 0, 1, 2]])      # second column: toward the thumb, third: out past the knuckles
     g, m, s = find("ranged_weapon"), find("melee_weapon"), find("scanner")
     main, mid, size = at(g, "Grip_Main"), np.array(g["center_m"]), g["size_m"]
     off = at(g, "Grip_Off") - main
-    mark = mv.from_quat(np.array(g["markers"]["Grip_Main"]["rotation"])[[3, 0, 1, 2]])
-    if mark[2, 2] < -.7:                                                      # one that faces backward
-        mark = mark @ np.diag([-1., 1, -1])
-    if mark[1, 1] < .7 or mark[2, 2] < .7:                                    # a marker that doesn't follow its handle
+    mark = axes(g, "Grip_Main")
+    if mark[1, 1] < .7:                                                       # the catalog measures items at rest, and this grip folds: it stands up when unfolded
         mark = np.eye(3)
     gun = dict(off=tuple(off), mark=mark, elbow=(-1, .05, -.45), butt=float(main[2] - mid[2] + size["length"] / 2), sight=float(mid[1] + size["height"] / 2 - main[1]), length=size["length"],
-               hands=g["values"].get("hands", 2), fore=species in FOREGRIP)
-    main = at(m, "Grip_Main")
+               hands=g["values"].get("hands", 2), fore=axes(g, "Grip_Off")[1, 1] > .7)            # a second handle under the barrel, or the fore-end itself
+    main, hand, sheet = at(m, "Grip_Main"), axes(m, "Grip_Main"), axes(s, "Grip_Main")[:, 1]
     tip = at(m, "Tip") - main
     way = tip / np.linalg.norm(tip)
-    return dict(gun=gun, scanner=dict(shaft="level" if species == "lorune" else "up"),
-                melee=dict(tip=max(float(np.linalg.norm(tip)), float(m["values"]["reach_m"]) * .5), off=float((at(m, "Grip_Off") - main) @ way) if "Grip_Off" in m["markers"] else .24, hands=m["values"].get("hands", 1),
-                           length=max(m["size_m"].values()), shaft="fingers" if species in CROOK else "thumb"))
+    return dict(gun=gun, scanner=dict(shaft="level" if abs(sheet[0]) > .7 else "ahead" if sheet[2] > .7 else "up", off=at(s, "Grip_Off") - at(s, "Grip_Main") if "Grip_Off" in s["markers"] else None),
+                melee=dict(tip=max(float(np.linalg.norm(tip)), float(m["values"]["reach_m"]) * .5), off=float((at(m, "Grip_Off") - main) @ hand[:, 1]) if "Grip_Off" in m["markers"] else .24, hands=m["values"].get("hands", 1),
+                           length=max(m["size_m"].values()), shaft="fingers" if way @ hand[:, 2] > .7 > way @ hand[:, 1] else "thumb"))      # a cane goes on where the knuckles point
 
 
 def flow(keys, t):
@@ -1746,7 +1743,14 @@ class Body(mv.Mover):
         g = self.held["scanner"]
         at = self.shoulders(p) + act(out, np.array([-.16, -.66, -.44])) * r.arm
         up = np.array([-1., 0, 0]) if g["shaft"] == "level" else unit(np.array([0, .12, 1.]))       # a slate lies on the upturned palm
-        self.grasp(p, "R", at, act(out, up), act(out, np.array([0, -1, .12])), (-.6, .35, -1))
+        if g["shaft"] == "ahead":                                             # a probe held out like a torch
+            at = at + vec(0, .10 * r.arm, 0)
+            self.grasp(p, "R", at, act(out, np.array([0., -1, 0])), act(out, np.array([1., 0, 0])), (-1, .5, -.5))
+            if g["off"] is not None:                                          # its other half lies in the left hand
+                x, y, z = g["off"]
+                self.grasp(p, "L", at + act(out, np.array([x, -z, y])), act(out, np.array([0., 0, 1])), None, (.6, .35, -1))
+        else:
+            self.grasp(p, "R", at, act(out, up), act(out, np.array([0, -1, .12])), (-.6, .35, -1))
         self.settle(p)
         loopy(p)
         return p, dict(grip_main_xyz_m=[round(float(v), 3) for v in at[0]])

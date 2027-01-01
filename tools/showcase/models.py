@@ -194,7 +194,7 @@ big = max(os.path.getsize(os.path.join(OUT, f)) for f in wanted)
 print(f"MODELS {len(found)} in {len(wanted)} files, {sum(m['size'] for m in found) / 1e9:.2f} GB, {sum('pieces' in m for m in found)} in pieces, largest file {big / 2 ** 20:.1f} MiB", flush=True)
 assert len(wanted) < FILES and big <= 25 * 2 ** 20
 if "--deploy" in sys.argv:
-    if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["clips.py"], ["interface.py"], ["ports.py"], ["zfight.py", "--published"])]):
+    if any([subprocess.run([sys.executable, os.path.join(ROOT, "tools", n), *a]).returncode for n, *a in (["clips.py"], ["interface.py"], ["ports.py"], ["grips.py"], ["zfight.py", "--published"])]):
         sys.exit("NOT PUBLISHED: run tools/finish.py on the models above, then try again")
     npx = shutil.which("npx")
     sys.exit(subprocess.run([npx, "--yes", "wrangler@4.172.0", "deploy", "--config", os.path.join(HERE, "host", "wrangler.jsonc")], env=dict(os.environ, WRANGLER_SEND_METRICS="false")).returncode)
