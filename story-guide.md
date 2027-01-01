@@ -181,6 +181,37 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 - **The world is worth going to without a story:** places to find, people with their own day, things to look at, small events that begin and end where they happen. There is always something nearby that no quest sent them to.
 - **The story never scolds or nags.** It may make itself known once, as a person would who waits for an answer. After that it is there to be found.
 
+## Seven kinds of stories, by how they hold the player
+
+The names are for us and the engineers. Players never see them: they feel the difference from what people say and do.
+
+| Kind | How it holds the player | Example |
+|---|---|---|
+| **Crossing** | Once they set out, they see it through, in one sitting. They always see it coming | A rescue inside a failing ship, a trial, a last evening with somebody |
+| **Voyage** | At their own pace, over days or weeks. Some parts narrow the world for a while | Peace talks: while the envoys are aboard, the ship can't leave |
+| **Detour** | Whenever they like, or never. They turn off the road because something caught their eye | Who leaves food at a cabin door that nobody lives behind? |
+| **Encounter** | It comes to them, unplanned. They take it up or pass it by | A stranger at the airlock, a ship that answers in a dead language |
+| **Bond** | The long story of one person. It moves only when they spend time together | Somebody teaches them to knit, badly, and talks while the hands are busy |
+| **Mystery** | Nobody gives it to them, and nothing lists it. It exists because they looked | The same small repair, in a place where nothing broke |
+| **Echo** | Something they did long ago comes back. Short | A letter from somebody they let go |
+
+- **They nest.** A Voyage can hold a Crossing. A Detour can turn out to be the start of a Mystery. Small things that grow feel most alive.
+- **The rhythm changes.** After a Crossing comes quiet: people eat, sleep, and talk about what happened. Two Crossings never follow each other directly, unless the player goes looking for the second.
+- **Held in the world, never in the chair.** The player can save, stop, and go on at the same spot, also in the middle of a Crossing.
+- **A Crossing is as long as one sitting,** and its threshold says roughly how long: "You won't be back before morning."
+- **Each holds one change,** the small ones as well. Somebody or something is different afterward.
+
+## Nothing is mundane to the player
+
+**An officer's life has lists, inspections and rounds. In this game each simple thing holds something interesting.** The duty is the way in, and never the point.
+
+- **Ask of every duty: what is in it that nobody expected?** A person, a contradiction, a beautiful thing, a joke, a secret, a skill that is a pleasure to use. The watch list hides a sleepless child. If nothing is in it, it isn't in the game: somebody else aboard has done it already.
+- **It is interesting within the first minute.** The player doesn't work their way through the dull part to get to the good one.
+- **The work itself feels good:** things have weight, sound and a knack. Somebody who is good at it shows how, and takes pride in it.
+- **Never twice the same.** A round through the ship that has been walked once comes back only when something in it has changed.
+- **Interesting isn't loud.** A quiet talk over a broken lamp may be the best moment of a day. Nobody needs an explosion under every list.
+- **No fetching, counting or waiting to fill time,** and nobody sends a first officer for a thing that they could bring themselves, unless that is what the story is about.
+
 ## The world never freezes, and never hurries
 
 **Time is always moving, and the story moves when the player decides something.** People work, eat, talk, change watches and go to bed. Ships come and go. The player can stand in the middle of it, explore as long as they like, and miss nothing that matters.
