@@ -1,0 +1,11 @@
+{
+ "id": "human_gear_field_hat",
+ "kind": "clothing",
+ "culture": "human",
+ "name": "Field hat",
+ "state": "ready",
+ "short": "A wide hat against sun and ash.",
+ "long": "It folds flat and survives being sat on.",
+ "kit": "human_people_kit",
+ "values": {"worn": "gear", "part": "field_hat", "for": "away_team", "carries_kg": 0, "price": 4}
+}

@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_gear_assay_roll",
+ "kind": "clothing",
+ "culture": "ombrey",
+ "name": "Assay roll",
+ "state": "ready",
+ "short": "Touchstone, acids and a balance in a roll.",
+ "long": "Apprentices get one when they have been fooled for the first time.",
+ "kit": "ombrey_people_kit",
+ "values": {"worn": "gear", "part": "assay_roll", "for": "anyone", "carries_kg": 3, "price": 40}
+}

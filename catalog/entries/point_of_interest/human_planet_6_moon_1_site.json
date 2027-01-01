@@ -1,0 +1,12 @@
+{
+ "id": "human_planet_6_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "human",
+ "name": "The Listening Watch",
+ "state": "planned",
+ "short": "One dish and one small shelter, as far from the sun's noise as humans could build.",
+ "long": "One dish and one small shelter, as far from the sun's noise as humans could build. A single observer listens toward the Assent for a year and is never sent twice, because in time the Assent starts to answer by name.",
+ "look": "One dish and one small shelter, as far from the sun's noise as humans could build. A single observer listens toward the Assent for a year and is never sent twice, because in time the Assent starts to answer by name.",
+ "values": {"world": "human_planet_6_moon_1", "number": 9, "type": "outpost"},
+ "secret": "The present observer stopped reporting four months ago. She hasn't been joined, and she isn't in danger. She has been asking it questions, and she believes that someone in there is answering for herself."
+}

@@ -1,0 +1,16 @@
+{
+ "id": "hallin_planet_3",
+ "kind": "world",
+ "culture": "hallin",
+ "name": "Old Warden",
+ "state": "ready",
+ "short": "The giant that keeps the Hallin from freezing.",
+ "long": "Its tides heat the home moon from within, and its bulk shelters it from the storms. Hallin children draw it with a face.",
+ "system": "hallin_system",
+ "orbit": [3],
+ "values": {},
+ "scan": {
+  "scan": "A warm-toned gas giant with good deuterium. Three moons, one of them lit.",
+  "study": "Its storms have been watched from the same windows for nine thousand years. The oldest one in the record is still there."
+ }
+}

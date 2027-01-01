@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_5_moon_3",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Ropewalk",
+ "state": "ready",
+ "short": "The moon that always shows one face to {marowen_planet_5}.",
+ "long": "Because it never turns, a line could be let down from it, and the Concord tried. What they learned cost thirty lives, and is free to anyone who asks.",
+ "system": "marowen_system",
+ "orbit": [5, 3],
+ "values": {},
+ "scan": {
+  "scan": "Solid rock, no air, a fifth of normal gravity. One anchor in the ground that could hold a fleet.",
+  "study": "The anchor is still under load. Whatever it holds goes a very long way up."
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "hallin_clothes_townsperson",
+ "kind": "clothing",
+ "culture": "hallin",
+ "name": "Town coat",
+ "state": "ready",
+ "short": "A lined coat with the hood always up.",
+ "long": "The inside is brightly knitted, and differently in every family.",
+ "kit": "hallin_people_kit",
+ "values": {"worn": "outfits", "part": "townsperson", "for": "civilians", "carries_kg": 1, "price": 18}
+}

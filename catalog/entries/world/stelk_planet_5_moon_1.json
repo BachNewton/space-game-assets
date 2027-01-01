@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_5_moon_1",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Quarryhold",
+ "state": "ready",
+ "short": "A moon cut into blocks.",
+ "long": "The stone of the capital comes from here. So did the workers, for a time.",
+ "system": "stelk_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Good hard stone, no air, 154 below. Square pits down to 900 m.",
+  "study": "In one wall the stone shows the outline of something that lived. This moon has never had air. The quarry was not stopped."
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "marowen_medical_bay",
+ "kind": "room",
+ "culture": "marowen",
+ "name": "Marowen medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Marowen ship.",
+ "long": "A quiet room with a view of the garden. Whoever can walk helps with the plants.",
+ "model": "open-horizon/open_horizon_medical_bay.glb",
+ "values": {"place": "marowen_ship", "room": "medical_bay", "beds": 2}
+}

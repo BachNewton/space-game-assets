@@ -1,0 +1,21 @@
+{
+ "id": "good_water_filter",
+ "kind": "good",
+ "culture": "human",
+ "name": "Water plant",
+ "state": "planned",
+ "short": "Clean water for two hundred people a day.",
+ "long": "Humans sell it at cost and give away the drawings. Three firms on other worlds have sued them for that.",
+ "look": "A pearl-grey cylinder with two hoses, a hand crank and a clear window.",
+ "values": {
+  "group": "tools",
+  "price": 240,
+  "unit": "unit",
+  "mass_kg": 35,
+  "volume_m3": 0.12,
+  "made_by": ["human"],
+  "wanted_by": ["stelk", "amarit", "pellin", "hallin"],
+  "banned_by": [],
+  "danger": "none"
+ }
+}

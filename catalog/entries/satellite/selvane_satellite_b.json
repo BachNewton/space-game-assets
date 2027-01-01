@@ -1,0 +1,16 @@
+{
+ "id": "selvane_satellite_b",
+ "kind": "satellite",
+ "culture": "selvane",
+ "name": "Go-Between",
+ "state": "ready",
+ "short": "Takes one message, passes it on and wipes itself.",
+ "long": "Two parties who can't be seen to talk may both talk to this. Several wars ended through one, and the Assembly never said which.",
+ "model": "unspoken-answer/space/satellite_b.glb",
+ "values": {"job": "Passes one message and forgets it.", "hull": 70},
+ "scan": {
+  "glance": "Something small, dark and slightly warm.",
+  "scan": "One receiver, one transmitter, and a memory that holds a single message for a single hour.",
+  "study": "The memory is empty and has been overwritten a thousand times. Somebody trusted it a thousand times."
+ }
+}

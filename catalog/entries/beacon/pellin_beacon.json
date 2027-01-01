@@ -1,0 +1,16 @@
+{
+ "id": "pellin_beacon",
+ "kind": "beacon",
+ "culture": "pellin",
+ "name": "Fuel-tank buoy",
+ "state": "ready",
+ "short": "An old fuel tank with a light on it, and a joke that isn't one.",
+ "long": "It marks a shortcut. The message says that the route is closed, in five languages. Pellin crews know which of the five was translated wrongly on purpose.",
+ "model": "borrowed-fortune/space/beacon.glb",
+ "values": {"job": "Marks a Pellin route, more or less.", "hull": 120},
+ "scan": {
+  "glance": "A cyan lamp on an old tank.",
+  "scan": "A warning of danger ahead, in five languages that don't quite agree.",
+  "study": "The fifth version gives the real hours of the patrol. Somebody has updated it this morning."
+ }
+}

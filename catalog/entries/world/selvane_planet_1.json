@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_1",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "First Rumor",
+ "state": "ready",
+ "short": "A hot rock where things are left to be found.",
+ "long": "The Assembly has always made use of a place that looks worthless. What lies on {selvane_planet_1} is rarely what it seems to be.",
+ "system": "selvane_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "Rock and iron, no air, one side always lit. Scattered wreckage of a ship.",
+  "study": "The wreckage is real metal from a real yard. The story that it tells doesn't fit the way it is lying."
+ }
+}

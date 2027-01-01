@@ -1,0 +1,19 @@
+{
+ "id": "kesh_elder",
+ "kind": "person",
+ "culture": "kesh",
+ "name": "Old Kesh",
+ "state": "ready",
+ "short": "Older than a Kesh is supposed to get.",
+ "long": "No order covers them, so none has been broken. They have taken up gardening and are bad at it, and very happy to be.",
+ "model": "foregone-conclusion/civilians/kesh_elder.glb",
+ "picture": "foregone-conclusion/renders/60_civilians.png",
+ "values": {
+  "species": "kesh",
+  "role": "Survivor past service",
+  "place": "kesh_planet_5_moon_2",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

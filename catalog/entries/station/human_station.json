@@ -1,0 +1,26 @@
+{
+ "id": "human_station",
+ "kind": "station",
+ "culture": "human",
+ "name": "Open Door",
+ "state": "ready",
+ "short": "Human station with a door that its builders made impossible to shut.",
+ "long": "Its builders knew that a station they could close would be closed one day, so they left it no way to do it, and armed it to defend a door that stays open. Crews and families live behind the armor and watch every ship come in, enemies included.",
+ "model": "common-resolve/open_door.glb",
+ "values": {
+  "role": "Home port, refuge and talks",
+  "build": "standard",
+  "split": {"shield": 40, "hull": 38, "beams": 22},
+  "beam": {"name": "Threshold beams", "range_m": 5000, "interval_s": 2},
+  "people": {"live": 900, "guests": 620},
+  "berths": 2,
+  "bays": 2,
+  "services": ["repair", "fuel", "medical", "refuge", "talks"],
+  "open_to": "everyone"
+ },
+ "scan": {
+  "glance": "A human station, sapphire light, both berths open.",
+  "scan": "Strong shield, beams on every side, thousands of cubic meters of homes. There is no mechanism to close the main hall.",
+  "study": "The missing hinges are in the plans, with a note: on purpose. The guns face outward along every approach, and none can be turned on a docked ship."
+ }
+}

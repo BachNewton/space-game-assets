@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_3",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "Pretext",
+ "state": "ready",
+ "short": "A frozen desert with one long evening.",
+ "long": "It turns once in each trip round its star, so the shade never moves. Gas freezes in it, piles up, and lets go.",
+ "system": "selvane_system",
+ "orbit": [3],
+ "values": {},
+ "scan": {
+  "scan": "Cold dunes, thin air, carbon dioxide ice in every shadow. Ground movement on the shaded slopes.",
+  "study": "The moving slabs float on their own vapor and make almost no sound. Watch the crest and not the ground."
+ }
+}

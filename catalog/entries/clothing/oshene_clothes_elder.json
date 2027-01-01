@@ -1,0 +1,11 @@
+{
+ "id": "oshene_clothes_elder",
+ "kind": "clothing",
+ "culture": "oshene",
+ "name": "Elder's robe",
+ "state": "ready",
+ "short": "A heavy robe with many rings at its hem.",
+ "long": "People stand when it enters a room, and then contradict it politely.",
+ "kit": "oshene_people_kit",
+ "values": {"worn": "outfits", "part": "elder", "for": "civilians", "carries_kg": 0, "price": 20}
+}

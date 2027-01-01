@@ -1,0 +1,21 @@
+{
+ "id": "oshene_derelict",
+ "kind": "derelict",
+ "culture": "oshene",
+ "name": "Unfinished Sentence",
+ "state": "ready",
+ "short": "An Oshene ship whose crew wrote their last record on the wall.",
+ "long": "Two crews had measured the same thing, apart, and got the same answer. The line that would have said what it was isn't finished.",
+ "model": "still-reckoning/space/derelict.glb",
+ "values": {
+  "abandoned_years": 130,
+  "way_in": "The open airlock and a hatch in the deck.",
+  "salvage": ["good_precision_lens", "good_ship_log", "material_rare_earths"],
+  "hull": 2900
+ },
+ "scan": {
+  "glance": "A tall dark blade, 62 m, turning end over end.",
+  "scan": "Reactor shut down in the correct way. No damage and no crew. The walls of the reading room are covered in writing.",
+  "study": "They wrote on the wall so that both teams could read it at once. They broke the rule. They talked."
+ }
+}

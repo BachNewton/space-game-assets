@@ -1,0 +1,16 @@
+{
+ "id": "lorune_satellite_b",
+ "kind": "satellite",
+ "culture": "lorune",
+ "name": "Letter carrier",
+ "state": "ready",
+ "short": "Holds letters for ships that are still on their way.",
+ "long": "A letter waits here until its ship comes past. Some ships don't, and then the letters are read at the College, by students, with great care.",
+ "model": "second-memory/space/satellite_b.glb",
+ "values": {"job": "Carries letters to ships far from home.", "hull": 80},
+ "scan": {
+  "glance": "A small carrier shaped like a folded page.",
+  "scan": "Nine hundred sealed letters. Two hundred have waited for more than ten years.",
+  "study": "On the oldest the address has been corrected three times, each time in a different hand. Somebody doesn't give up."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_5_moon_3",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "The Unopened",
+ "state": "ready",
+ "short": "A moon with one door on it.",
+ "long": "Nobody has an order that mentions what is behind it.",
+ "system": "kesh_system",
+ "orbit": [5, 3],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, 135 below. One door of the founders' own make. Twelve guards, in a row, facing outward.",
+  "study": "The guards have been told to keep people out, and to report at once if they hear anything from inside."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_4_moon_1",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "Stilltongue",
+ "state": "ready",
+ "short": "An ice moon with a warm sea that sings.",
+ "long": "A sea under thick ice, and in it, living things with good hearing. No Selvane map marks anything else here.",
+ "system": "selvane_system",
+ "orbit": [4, 1],
+ "values": {},
+ "scan": {
+  "scan": "Ice over salt water. Complex sounds from below, in long phrases, by many voices.",
+  "study": "Some of the phrases have grammar. It isn't the grammar of an animal. It is the grammar of a report."
+ }
+}

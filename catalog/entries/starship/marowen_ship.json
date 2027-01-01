@@ -1,0 +1,29 @@
+{
+ "id": "marowen_ship",
+ "kind": "starship",
+ "culture": "marowen",
+ "name": "Open Horizon",
+ "state": "ready",
+ "short": "Three hulls moored round one garden, sharing every chart they make.",
+ "long": "Three equal hulls lie side by side like boats rafted at anchor. Each can cast off and fly alone. Forty-four people live around the shared garden, children among them, and every discovery is presented at the open hour, where anyone may challenge it. She carries weapons and has no wish to use them.",
+ "model": "open-horizon/open_horizon.glb",
+ "values": {
+  "role": "Exploration and sharing",
+  "build": "light",
+  "split": {"shield": 32, "hull": 20, "beams": 12, "torpedoes": 6, "drive": 26, "reach": 4},
+  "beam": {"name": "Harbor lights", "range_m": 3000, "interval_s": 2},
+  "torpedo": {"name": "Herald torpedoes", "range_m": 9000, "interval_s": 14, "carried": 16},
+  "crew": {"normal": 44, "fewest": 4, "most": 130},
+  "cargo_t": 350,
+  "escape_places": 60,
+  "speed_ly_day": 1,
+  "range_ly": 220,
+  "jump_charge_s": 12,
+  "stance": {"distance_m": 4000, "leaves_at": 0.6}
+ },
+ "scan": {
+  "glance": "A Marowen explorer: three blunt hulls side by side, amber light.",
+  "scan": "Light hulls, a good shield, a garden under glass and ribs. She is sending her survey to anyone who listens, including you.",
+  "study": "The couplings between the hulls are made to part in seconds. If one is lost the other two can still go home, and the crew drill for it with their children."
+ }
+}

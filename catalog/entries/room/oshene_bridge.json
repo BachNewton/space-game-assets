@@ -1,0 +1,11 @@
+{
+ "id": "oshene_bridge",
+ "kind": "room",
+ "culture": "oshene",
+ "name": "Oshene bridge",
+ "state": "ready",
+ "short": "The bridge of the Oshene ship.",
+ "long": "Two half-circles back to back, and a wall between them that carries no sound. Each side steers only when the other agrees.",
+ "model": "still-reckoning/still_reckoning_bridge.glb",
+ "values": {"place": "oshene_ship", "room": "bridge", "stations": 6}
+}

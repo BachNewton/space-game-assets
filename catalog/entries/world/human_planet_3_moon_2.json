@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_3_moon_2",
+ "kind": "world",
+ "culture": "human",
+ "name": "Tarry",
+ "state": "ready",
+ "short": "A slow, icy moon with a day of 47 days.",
+ "long": "{human_planet_3_moon_2} takes its time. Sunlight creeps over the ice so slowly that it carves it, and a visitor could stay ahead of noon on foot.",
+ "system": "human_system",
+ "orbit": [3, 2],
+ "values": {},
+ "scan": {
+  "scan": "Water ice, very pure, in a twentieth of normal gravity. Tall thin structures stand in the sunlit half.",
+  "study": "The structures are natural and weaker than they look. Vibration can bring them down, and that includes yours."
+ }
+}

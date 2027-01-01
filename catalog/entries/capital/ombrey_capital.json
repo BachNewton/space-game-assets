@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_capital",
+ "kind": "capital",
+ "culture": "ombrey",
+ "name": "Highbalance",
+ "state": "ready",
+ "short": "Where the Houses set the price of everything, medicine included.",
+ "long": "Gold light, deep water, quiet rooms. In front of the {ombrey_capital} hospital stands a line of people who came a long way to ask for more time. The Houses send out chairs.",
+ "model": "compound-interest/capital/capital.glb",
+ "values": {"world": "ombrey_planet_3", "people": 1100000}
+}

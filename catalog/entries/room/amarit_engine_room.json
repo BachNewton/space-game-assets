@@ -1,0 +1,11 @@
+{
+ "id": "amarit_engine_room",
+ "kind": "room",
+ "culture": "amarit",
+ "name": "Amarit engine room",
+ "state": "ready",
+ "short": "The engine room of the Amarit ship.",
+ "long": "Every repair shows, in gold. The oldest is older than the ship.",
+ "model": "lamp-unbroken/lamp_unbroken_engine_room.glb",
+ "values": {"place": "amarit_ship", "room": "engine_room", "stations": 2}
+}

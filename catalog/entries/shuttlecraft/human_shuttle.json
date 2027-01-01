@@ -1,0 +1,28 @@
+{
+ "id": "human_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "human",
+ "name": "Good Errand",
+ "state": "ready",
+ "short": "The {human_ship}'s shuttle: first down, last up.",
+ "long": "Two fly it and up to ten can be squeezed in. It is the first thing that a stranded colony sees of the human fleet, so it carries blankets, water and a medic's kit before it carries anything else. A shield and one beam make sure that it comes back.",
+ "model": "common-resolve/good_errand.glb",
+ "values": {
+  "role": "Landing and rescue",
+  "build": "standard",
+  "split": {"shield": 30, "hull": 30, "beams": 20, "drive": 20},
+  "beam": {"name": "Nose beam", "range_m": 1200, "interval_s": 1},
+  "crew": {"normal": 2, "fewest": 1, "most": 12},
+  "cargo_t": 3,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 20,
+  "stance": {"distance_m": 900, "leaves_at": 0.4}
+ },
+ "scan": {
+  "glance": "A human shuttle, 12 m.",
+  "scan": "Light shield, one beam, room for about ten. Landing legs rated for bad ground.",
+  "study": "The hold is packed for a rescue, not for a raid. The seats fold flat into stretchers."
+ }
+}

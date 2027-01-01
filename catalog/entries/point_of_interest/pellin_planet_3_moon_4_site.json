@@ -1,0 +1,12 @@
+{
+ "id": "pellin_planet_3_moon_4_site",
+ "kind": "point_of_interest",
+ "culture": "pellin",
+ "name": "The Fourteen Bunks",
+ "state": "planned",
+ "short": "Behind a false rock are fourteen bunks, air and food for people on the run.",
+ "long": "Behind a false rock are fourteen bunks, air and food for people on the run. Most of its guests are fleeing the Directorate, and no one has ever been turned away.",
+ "look": "Behind a false rock are fourteen bunks, air and food for people on the run. Most of its guests are fleeing the Directorate, and no one has ever been turned away.",
+ "values": {"world": "pellin_planet_3_moon_4", "number": 52, "type": "hideout"},
+ "secret": "One guest was an inspector. He says that he has run away too. If he is lying, everyone here will be taken. If he isn't, putting him out will kill him, and the rule along with him."
+}

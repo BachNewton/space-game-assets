@@ -1,0 +1,11 @@
+{
+ "id": "marowen_clothes_long_tunic",
+ "kind": "clothing",
+ "culture": "marowen",
+ "name": "Long tunic",
+ "state": "ready",
+ "short": "A long tunic for market days and arrivals.",
+ "long": "Islen dyers each have a shade of their own, and give away the recipe.",
+ "kit": "marowen_people_kit",
+ "values": {"worn": "outfits", "part": "long_tunic", "for": "civilians", "carries_kg": 0, "price": 10}
+}

@@ -1,0 +1,11 @@
+{
+ "id": "kesh_gear_ribbon",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Ribbon",
+ "state": "ready",
+ "short": "A piece of colored ribbon.",
+ "long": "The color comes from a world that they were sent to take. Somebody there gave it to them.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "gear", "part": "ribbon", "for": "anyone", "carries_kg": 0, "price": 0.5}
+}

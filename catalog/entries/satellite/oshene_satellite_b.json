@@ -1,0 +1,16 @@
+{
+ "id": "oshene_satellite_b",
+ "kind": "satellite",
+ "culture": "oshene",
+ "name": "Second Opinion",
+ "state": "ready",
+ "short": "A clock that exists to tell other clocks that they are wrong.",
+ "long": "Ships ask it for the time. It compares theirs with its own and says by how much they differ. It never says which of the two is right.",
+ "model": "still-reckoning/space/satellite_b.glb",
+ "values": {"job": "Checks everyone else's time.", "hull": 80},
+ "scan": {
+  "glance": "A small ivory box. It does nothing that you can see.",
+  "scan": "One atomic clock, heavily shielded, and a narrow relay. Your clock is off by eleven thousandths of a second.",
+  "study": "It differs from its own partner by four billionths of a second. In the Order that is known as an argument."
+ }
+}

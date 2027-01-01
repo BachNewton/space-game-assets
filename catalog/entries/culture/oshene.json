@@ -1,0 +1,26 @@
+{
+ "id": "oshene",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Quiet Order",
+ "state": "ready",
+ "short": "A people who hold a thing true only when it has been measured twice, apart.",
+ "long": "The Order believes that a thing is known only when two people have measured it who did not speak in between. Jump drives and flare warnings rest on its numbers, which it gives away. Ninety years ago it waited for a second reading, and a colony died. It has been divided ever since.",
+ "values": {
+  "species": "Oshene",
+  "species_plural": "Oshene",
+  "signature_color": "#efe6c8",
+  "wants": "To leave behind something that is true, and stays true for everyone.",
+  "fears": "Being wrong in public, and being right too late.",
+  "currency": "oshene_money",
+  "home": "oshene_planet_3",
+  "fights_to": "Not be there. Weapons disturb the measurements.",
+  "opening_reputation": 50,
+  "trade_manners": "They name one price, after weighing twice, and never move from it. Offering a second price ends the talk."
+ },
+ "hail": {
+  "friendly": "Your signal agrees with our records. Come closer, slowly.",
+  "wary": "You have been observed. A second observer is now observing you. Please wait.",
+  "hostile": "You have been measured twice. Leave."
+ }
+}

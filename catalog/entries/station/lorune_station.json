@@ -1,0 +1,26 @@
+{
+ "id": "lorune_station",
+ "kind": "station",
+ "culture": "lorune",
+ "name": "Open Stacks",
+ "state": "ready",
+ "short": "Three archive decks on twisted columns, where wars come to be settled.",
+ "long": "Anyone may read here, and a few come to make sure that others can't. Sixty-four guests sleep above the stacks. Delegations that won't share a table share a reading room, and that is usually how it starts.",
+ "model": "second-memory/open_stacks.glb",
+ "values": {
+  "role": "Archive and talks",
+  "build": "light",
+  "split": {"shield": 45, "hull": 35, "beams": 20},
+  "beam": {"name": "Ribbon lances", "range_m": 5000, "interval_s": 3},
+  "people": {"live": 180, "guests": 64},
+  "berths": 2,
+  "bays": 2,
+  "services": ["archive", "talks", "repair", "fuel"],
+  "open_to": "everyone"
+ },
+ "scan": {
+  "glance": "A Lorune archive: three decks in a slow spiral, lilac light.",
+  "scan": "Strong shield, precise beams, and a store of records larger than its crew could read in ten lifetimes.",
+  "study": "One shelf is shielded from the rest and isn't in the catalog. The catalog says so, in the margin."
+ }
+}

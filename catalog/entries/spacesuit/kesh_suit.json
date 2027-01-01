@@ -1,0 +1,19 @@
+{
+ "id": "kesh_suit",
+ "kind": "spacesuit",
+ "culture": "kesh",
+ "name": "Kesh suit",
+ "state": "ready",
+ "short": "A plain suit with air for five hours, because that is how long the plan allows.",
+ "long": "All the sizes are the same. Later twelves have sewn small things into the lining.",
+ "model": "foregone-conclusion/kesh_eva.glb",
+ "values": {
+  "species": "kesh",
+  "air_hours": 5,
+  "coldest_c": -170,
+  "hottest_c": 160,
+  "mass_kg": 49,
+  "thruster_ms": 20,
+  "price": 500
+ }
+}

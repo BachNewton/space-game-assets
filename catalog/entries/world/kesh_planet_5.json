@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_5",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "The Granary",
+ "state": "ready",
+ "short": "A giant that was measured out in advance.",
+ "long": "The founders divided its fuel into yearly shares, to the ton. There are 340 shares left.",
+ "system": "kesh_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen, helium, deuterium, broad rings. Tankers at fixed hours.",
+  "study": "Nobody knows what the plan says for the year after the last share. Nobody who knows that there is a last one likes to think about it."
+ }
+}

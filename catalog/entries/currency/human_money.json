@@ -1,0 +1,16 @@
+{
+ "id": "human_money",
+ "kind": "currency",
+ "culture": "human",
+ "name": "Ship's account",
+ "state": "planned",
+ "short": "Humans have no money at home and an account for everywhere else.",
+ "long": "Young officers often have to be told that other people do have to pay for a doctor. Most of them remember the day.",
+ "look": "A plain blue card without a name or a number on the front, a small bronze line along the edge.",
+ "values": {
+  "form": "account",
+  "marks_each": 1,
+  "way": "At home nothing is bought or sold, because there is enough. Abroad a ship sells its surplus and spends the marks on what it needs. The captain answers for it at home.",
+  "taken_by": ["human"]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "hallin_system",
+ "kind": "system",
+ "culture": "hallin",
+ "name": "Ember Reach",
+ "state": "ready",
+ "short": "A small orange star in the middle of the worst weather in known space.",
+ "long": "Ion storms and drifting ice cross every lane out here, and the lanes are still used, because there is no other way round. The Rimewatch keeps them open with too few ships.",
+ "data": "long-winter/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "A small orange star behind storm fronts.",
+  "scan": "A K-class star, five planets, five moons. Storm fronts in three directions. Distress channels always busy.",
+  "study": "Count the calls and then count the ships that could answer. The Hallin do that every evening, and then they decide."
+ }
+}

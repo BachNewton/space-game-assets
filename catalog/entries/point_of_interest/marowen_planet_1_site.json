@@ -1,0 +1,12 @@
+{
+ "id": "marowen_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "marowen",
+ "name": "The Dust Tide",
+ "state": "planned",
+ "short": "Along the line between day and night, sunlight charges the dust until it lifts off the ground in a shining sheet, knee deep.",
+ "long": "Along the line between day and night, sunlight charges the dust until it lifts off the ground in a shining sheet, knee deep. It hides deep pits, so Marowen surveyors send light floats ahead of them and watch how they drift.",
+ "look": "Along the line between day and night, sunlight charges the dust until it lifts off the ground in a shining sheet, knee deep. It hides deep pits, so Marowen surveyors send light floats ahead of them and watch how they drift.",
+ "values": {"world": "marowen_planet_1", "number": 10, "type": "natural_wonder"},
+ "secret": "Where the floats turn in circles there is a deep pit, and a surveyor's rope goes down into it. She was reported lost in an accident. The rope has been cut, at the top."
+}

@@ -1,0 +1,16 @@
+{
+ "id": "oshene_beacon",
+ "kind": "beacon",
+ "culture": "oshene",
+ "name": "Plain Statement",
+ "state": "ready",
+ "short": "Says where it is, to the centimeter, and nothing more.",
+ "long": "It has been measured twice by people who didn't talk. Navigators of every people set their instruments by it, in war and peace.",
+ "model": "still-reckoning/space/beacon.glb",
+ "values": {"job": "States a position, and nothing else.", "hull": 180},
+ "scan": {
+  "glance": "An ivory light that doesn't blink.",
+  "scan": "One number, repeated. The last digit is known, and that is rare.",
+  "study": "The Order once considered adding a greeting. It was decided that a true number was one."
+ }
+}

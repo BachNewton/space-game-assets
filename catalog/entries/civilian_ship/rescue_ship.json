@@ -1,0 +1,30 @@
+{
+ "id": "rescue_ship",
+ "kind": "civilian_ship",
+ "culture": "none",
+ "name": "Nearest Hand",
+ "state": "ready",
+ "short": "A hospital ship that goes to anyone who calls, whatever some governments say.",
+ "long": "Forty aboard: ten to sail her, eighteen medics, twelve rescuers. Every port on her route pays for her, or did. After a battle there are more wounded than beds, from both sides, and the medics choose the order by need and nothing else.",
+ "model": "civilian-ships/nearest_hand.glb",
+ "picture": "civilian-ships/renders/5_rescue.png",
+ "values": {
+  "role": "Rescue and hospital",
+  "build": "light",
+  "split": {"shield": 35, "hull": 30, "drive": 30, "reach": 5},
+  "tractor_range_m": 1000,
+  "crew": {"normal": 40, "fewest": 4, "most": 160},
+  "cargo_t": 400,
+  "escape_places": 120,
+  "speed_ly_day": 1.6,
+  "range_ly": 80,
+  "jump_charge_s": 20,
+  "stance": {"distance_m": 1500, "leaves_at": 0.5},
+  "price": 3100000
+ },
+ "scan": {
+  "glance": "A rescue ship: two slim hulls, a striped tower, a turning lamp.",
+  "scan": "Light shield that can cover a small ship alongside. No weapons. Sixty beds, fifty-one of them taken.",
+  "study": "Patients from three sides of two wars are in the same ward. The firearms are in a locker, and the key is on a hook beside it."
+ }
+}

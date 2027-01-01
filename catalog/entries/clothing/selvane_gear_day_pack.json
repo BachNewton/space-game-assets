@@ -1,0 +1,11 @@
+{
+ "id": "selvane_gear_day_pack",
+ "kind": "clothing",
+ "culture": "selvane",
+ "name": "Day pack",
+ "state": "ready",
+ "short": "A flat pack that vanishes under a coat.",
+ "long": "It has a second bottom. Everybody knows, and it is still polite not to ask.",
+ "kit": "selvane_people_kit",
+ "values": {"worn": "gear", "part": "day_pack", "for": "anyone", "carries_kg": 10, "price": 12}
+}

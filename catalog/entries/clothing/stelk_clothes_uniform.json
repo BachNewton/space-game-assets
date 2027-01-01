@@ -1,0 +1,11 @@
+{
+ "id": "stelk_clothes_uniform",
+ "kind": "clothing",
+ "culture": "stelk",
+ "name": "Directorate uniform",
+ "state": "ready",
+ "short": "Grey, square and numbered.",
+ "long": "It is made so that no officer can be told from another. The number is for that.",
+ "kit": "stelk_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 34}
+}

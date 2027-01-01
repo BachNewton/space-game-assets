@@ -1,0 +1,11 @@
+{
+ "id": "selvane_medical_bay",
+ "kind": "room",
+ "culture": "selvane",
+ "name": "Selvane medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Selvane ship.",
+ "long": "Two beds and no names on them. The medic knows what happened to you, and will put down something else.",
+ "model": "unspoken-answer/unspoken_answer_medical_bay.glb",
+ "values": {"place": "selvane_ship", "room": "medical_bay", "beds": 2}
+}

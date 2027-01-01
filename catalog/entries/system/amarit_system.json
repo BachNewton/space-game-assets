@@ -1,0 +1,16 @@
+{
+ "id": "amarit_system",
+ "kind": "system",
+ "culture": "amarit",
+ "name": "Kindling",
+ "state": "ready",
+ "short": "A yellow star that its own people had to win back.",
+ "long": "The Directorate held it for two generations. When it left, the Kindled came home in borrowed ships and began to mend. They leave the mends visible, and they keep watch on the road that the Directorate came by.",
+ "data": "lamp-unbroken/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "A yellow star, a broken moon, warm lamps.",
+  "scan": "A G-class star, six planets, five moons. Ruins and new roofs, side by side. Two Directorate watchers at the edge.",
+  "study": "The watchers have been there since the last day of the occupation. The Kindled know their schedule better than they do."
+ }
+}

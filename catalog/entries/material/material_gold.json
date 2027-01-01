@@ -1,0 +1,27 @@
+{
+ "id": "material_gold",
+ "kind": "material",
+ "culture": "none",
+ "name": "Gold",
+ "state": "planned",
+ "short": "Useful in a circuit and powerful on a table.",
+ "long": "Engineers need a little of it. Everybody else needs a story about why it is worth so much, and the Houses are glad to tell it.",
+ "look": "Round beads and small bars, in a lined steel box.",
+ "values": {
+  "price": 48,
+  "unit": "kilogram",
+  "mass_kg": 1,
+  "volume_m3": 5e-05,
+  "made_by": ["ombrey"],
+  "wanted_by": ["pellin", "selvane", "stelk"],
+  "banned_by": [],
+  "danger": "none",
+  "found": {
+   "worlds": {"lava": 0.2, "rock": 0.05},
+   "asteroids": {"metal": 0.15},
+   "where": "Close to volcanic vents, where it rises with the lava.",
+   "denser_than": 3500
+  },
+  "mining": {"hardness": 0.3, "kg_per_m3": 0.01, "how": "Collect it near vents, or wash it out of crushed rock."}
+ }
+}

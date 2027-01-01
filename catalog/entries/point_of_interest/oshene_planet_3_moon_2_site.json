@@ -1,0 +1,12 @@
+{
+ "id": "oshene_planet_3_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "oshene",
+ "name": "The Hourglass",
+ "state": "planned",
+ "short": "Loose ice grains trickle through a hole in a natural arch onto a cone 20 m below.",
+ "long": "Loose ice grains trickle through a hole in a natural arch onto a cone 20 m below. Each grain takes eleven seconds to fall.",
+ "look": "Loose ice grains trickle through a hole in a natural arch onto a cone 20 m below. Each grain takes eleven seconds to fall.",
+ "values": {"world": "oshene_planet_3_moon_2", "number": 23, "type": "natural_wonder"},
+ "secret": "The Order has worked out the day it runs empty, and that day is close. The ice above it is all that holds up the hillside, and the Order's oldest instrument stands at the foot."
+}

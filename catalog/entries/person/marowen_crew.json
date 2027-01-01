@@ -1,0 +1,19 @@
+{
+ "id": "marowen_crew",
+ "kind": "person",
+ "culture": "marowen",
+ "name": "Marowen crew member",
+ "state": "ready",
+ "short": "A surveyor who writes down everything and keeps nothing to himself.",
+ "long": "He found a safe route through a storm belt and published it. Raiders used it first. He still publishes.",
+ "model": "open-horizon/marowen_crew.glb",
+ "picture": "open-horizon/renders/8_crew_front.png",
+ "values": {
+  "species": "marowen",
+  "role": "Surveyor",
+  "place": "marowen_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["marowen_scanner", "marowen_ranged_weapon"]
+ }
+}

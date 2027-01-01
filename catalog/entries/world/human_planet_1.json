@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_1",
+ "kind": "world",
+ "culture": "human",
+ "name": "Cinder",
+ "state": "ready",
+ "short": "A scorched rock that rocks on its horizon.",
+ "long": "The closest world to the sun, metal-rich and airless. One side bakes, the other never warms, and between them runs a narrow band where a suit can work.",
+ "system": "human_system",
+ "orbit": [1],
+ "values": {"materials": {"material_iron": 0.9}},
+ "scan": {
+  "scan": "Iron core far larger than the planet should have. No air. The same face nearly always points to the sun.",
+  "study": "The outer layers were torn away by one great impact, early. What is left is mostly core, which makes it the cheapest metal in the system and the hardest to stand on."
+ }
+}

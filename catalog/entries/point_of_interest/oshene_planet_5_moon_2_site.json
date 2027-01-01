@@ -1,0 +1,12 @@
+{
+ "id": "oshene_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "oshene",
+ "name": "The Salt Chimneys",
+ "state": "planned",
+ "short": "A colony of small animals builds salt towers on the ice, up to 20 m high.",
+ "long": "A colony of small animals builds salt towers on the ice, up to 20 m high. The towers breathe out warm fog one after another, in a pattern that travels round the colony.",
+ "look": "A colony of small animals builds salt towers on the ice, up to 20 m high. The towers breathe out warm fog one after another, in a pattern that travels round the colony.",
+ "values": {"world": "oshene_planet_5_moon_2", "number": 26, "type": "living_thing"},
+ "secret": "They skip the tower you stand beside. Move, and the next one goes quiet: they know that you are there."
+}

@@ -1,0 +1,11 @@
+{
+ "id": "amarit_bridge",
+ "kind": "room",
+ "culture": "amarit",
+ "name": "Amarit bridge",
+ "state": "ready",
+ "short": "The bridge of the Amarit ship.",
+ "long": "Three families steer together. The smallest seat is for whoever is learning.",
+ "model": "lamp-unbroken/lamp_unbroken_bridge.glb",
+ "values": {"place": "amarit_ship", "room": "bridge", "stations": 4}
+}

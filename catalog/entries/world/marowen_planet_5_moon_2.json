@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_5_moon_2",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Under Ice",
+ "state": "ready",
+ "short": "An ice shell with a warm sea beneath.",
+ "long": "Drilled once by mistake, and then on purpose. The Concord published the sea's whole chemistry the same day, and two peoples have been fighting over the rights ever since.",
+ "system": "marowen_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Ice several kilometers thick, then salt water that is warmer than it should be. Large living things, attached and not.",
+  "study": "They grow downward from the ice. The warmth comes from the tides of {marowen_planet_5}, and will last longer than the star."
+ }
+}

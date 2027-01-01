@@ -1,0 +1,21 @@
+{
+ "id": "amarit_derelict",
+ "kind": "derelict",
+ "culture": "amarit",
+ "name": "Patient Hand",
+ "state": "ready",
+ "short": "One of the first ships of the exile, dark for sixty years.",
+ "long": "She carried families away when the Directorate came. Her engines stopped between two stars, and the others turned back for the people and couldn't bring the ship.",
+ "model": "lamp-unbroken/space/derelict.glb",
+ "values": {
+  "abandoned_years": 60,
+  "way_in": "The bow door, which hangs open.",
+  "salvage": ["good_mended_cloth", "good_seed_stock", "good_ship_lamp"],
+  "hull": 2200
+ },
+ "scan": {
+  "glance": "A patched hull in four bands, one lamp still faltering.",
+  "scan": "No bodies. A circle of seats, cups adrift, a school corner. Everything that could be carried has been carried.",
+  "study": "The names of everyone who was born aboard are cut into the table. The last is from the day of the rescue."
+ }
+}

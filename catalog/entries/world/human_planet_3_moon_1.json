@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_3_moon_1",
+ "kind": "world",
+ "culture": "human",
+ "name": "Lantern",
+ "state": "ready",
+ "short": "The moon that lights {human_planet_3}'s nights.",
+ "long": "A bare, bright moon, close enough to fill a window. A war ended on its plains, and since then no weapon may be landed here by anyone.",
+ "system": "human_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Dust over old lava, no air, a seventh of normal gravity. Two kinds of hull metal lie in the soil along one line.",
+  "study": "The metal is human and Brannoc, in equal shares. Nobody has cleared it away, and nobody is allowed to."
+ }
+}

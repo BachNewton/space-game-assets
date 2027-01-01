@@ -1,0 +1,146 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "starship",
+ "description": "A culture's great ship",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "starship"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "model": {
+   "$ref": "common.json#/$defs/model"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "scan": {
+   "$ref": "common.json#/$defs/scan"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "role": {
+     "type": "string",
+     "minLength": 5,
+     "maxLength": 120
+    },
+    "crew": {
+     "$ref": "common.json#/$defs/crew"
+    },
+    "cargo_t": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000.0
+    },
+    "escape_places": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100000
+    },
+    "speed_ly_day": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Light-years a day between stars. 0: it can't"
+    },
+    "range_ly": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 2000
+    },
+    "jump_charge_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 600
+    },
+    "stance": {
+     "$ref": "common.json#/$defs/stance"
+    },
+    "build": {
+     "enum": [
+      "light",
+      "standard",
+      "dense",
+      "armored"
+     ],
+     "description": "What the hull is made of: it decides the mass"
+    },
+    "split": {
+     "$ref": "common.json#/$defs/split"
+    },
+    "beam": {
+     "$ref": "common.json#/$defs/beam"
+    },
+    "torpedo": {
+     "$ref": "common.json#/$defs/torpedo"
+    },
+    "tractor_range_m": {
+     "type": "number",
+     "minimum": 100,
+     "maximum": 10000
+    },
+    "volume_m3": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 1000000000.0,
+     "description": "Only if the model has no collision shapes"
+    },
+    "set": {
+     "$ref": "common.json#/$defs/set"
+    }
+   },
+   "required": [
+    "role",
+    "build",
+    "split",
+    "crew",
+    "cargo_t",
+    "escape_places",
+    "speed_ly_day",
+    "range_ly",
+    "jump_charge_s",
+    "stance",
+    "beam",
+    "torpedo"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "model",
+  "scan",
+  "values"
+ ],
+ "additionalProperties": false
+}

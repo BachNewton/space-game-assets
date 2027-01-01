@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_5_moon_3",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "Denial",
+ "state": "ready",
+ "short": "A moon about which there is nothing to say.",
+ "long": "That is the official entry. Most official entries of the Assembly are true in a way.",
+ "system": "selvane_system",
+ "orbit": [5, 3],
+ "values": {},
+ "scan": {
+  "scan": "Dark rock, hardly any light, no air. No structures. The ground is unusually clean.",
+  "study": "Dust settles everywhere at the same rate. In one place it is missing, so somebody comes here to sweep."
+ }
+}

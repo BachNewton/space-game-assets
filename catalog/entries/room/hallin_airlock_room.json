@@ -1,0 +1,11 @@
+{
+ "id": "hallin_airlock_room",
+ "kind": "room",
+ "culture": "hallin",
+ "name": "Hallin airlock",
+ "state": "ready",
+ "short": "A lock that is kept warm.",
+ "long": "Blankets, hot water, a bench at the right height for somebody who can't stand. No lock on the inner door.",
+ "model": "long-winter/airlock_interiors.glb",
+ "values": {"place": "hallin_ship", "room": "airlock"}
+}

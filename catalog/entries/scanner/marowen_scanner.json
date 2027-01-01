@@ -1,0 +1,18 @@
+{
+ "id": "marowen_scanner",
+ "kind": "scanner",
+ "culture": "marowen",
+ "name": "Survey frame",
+ "state": "ready",
+ "short": "A frame held up to the land that turns it into a map.",
+ "long": "What it measures goes onto the Concord's public charts the same day. There is no switch for that. Travelers have asked.",
+ "model": "open-horizon/survey_frame.glb",
+ "values": {
+  "range_m": 1500,
+  "seconds": {"scan": 6, "study": 30},
+  "best_at": ["minerals", "structure"],
+  "price": 340,
+  "mass_kg": 2.4,
+  "special": "Draws a map as you walk and sends it home."
+ }
+}

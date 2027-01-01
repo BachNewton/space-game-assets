@@ -1,0 +1,16 @@
+{
+ "id": "pellin_money",
+ "kind": "currency",
+ "culture": "pellin",
+ "name": "Tide share",
+ "state": "planned",
+ "short": "A part in the profit of a ship, a run or a rumor.",
+ "long": "A share in a ship that was seized is worth nothing, and nobody throws theirs away. They are pinned up in the hall, next to the names.",
+ "look": "A cut piece of colored cargo tag with a hole in it, strung on a wire with others.",
+ "values": {
+  "form": "share",
+  "marks_each": 0.8,
+  "way": "Every run is divided equally among those who worked it. Shares can be sold, lost at cards, or left to somebody. The tally is read out at high tide.",
+  "taken_by": ["pellin", "marowen", "tender"]
+ }
+}

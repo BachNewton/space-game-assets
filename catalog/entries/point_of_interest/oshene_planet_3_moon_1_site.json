@@ -1,0 +1,12 @@
+{
+ "id": "oshene_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "oshene",
+ "name": "The One Swing",
+ "state": "planned",
+ "short": "A 60 m pendulum hangs in the arch of a crater wall.",
+ "long": "A 60 m pendulum hangs in the arch of a crater wall. It was let go once, 300 years ago, and with no air to stop it each swing still takes about a minute.",
+ "look": "A 60 m pendulum hangs in the arch of a crater wall. It was let go once, 300 years ago, and with no air to stop it each swing still takes about a minute.",
+ "values": {"world": "oshene_planet_3_moon_1", "number": 22, "type": "machine"},
+ "secret": "Lately it leans a hair to one side as it passes. Something heavy is moving under the moon's surface."
+}

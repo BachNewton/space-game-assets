@@ -1,0 +1,12 @@
+{
+ "id": "debris_beam_bent",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Bent beam",
+ "state": "ready",
+ "short": "A hull beam bent by a blast. It takes a great deal to do that.",
+ "long": "A hull beam bent by a blast. It takes a great deal to do that. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/beam_bent.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["good_hull_plate"]}
+}

@@ -1,0 +1,19 @@
+{
+ "id": "oshene_elder",
+ "kind": "person",
+ "culture": "oshene",
+ "name": "Oshene elder",
+ "state": "ready",
+ "short": "He ground glass for the instrument that saw the flare and was not believed.",
+ "long": "His teacher's lens had shown it first, ninety years ago, and the Order waited, as the rule demands. He has ground glass for fifty years in that workshop, and no longer waits to speak.",
+ "model": "still-reckoning/civilians/oshene_elder.glb",
+ "picture": "still-reckoning/renders/60_civilians.png",
+ "values": {
+  "species": "oshene",
+  "role": "Glass grinder",
+  "place": "oshene_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

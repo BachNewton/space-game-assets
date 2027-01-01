@@ -1,0 +1,11 @@
+{
+ "id": "stelk_gear_belt_pouches",
+ "kind": "clothing",
+ "culture": "stelk",
+ "name": "Belt pouches",
+ "state": "ready",
+ "short": "Square pouches in a fixed order.",
+ "long": "In the dark an officer can find any item in any other officer's belt.",
+ "kit": "stelk_people_kit",
+ "values": {"worn": "gear", "part": "belt_pouches", "for": "anyone", "carries_kg": 4, "price": 6}
+}

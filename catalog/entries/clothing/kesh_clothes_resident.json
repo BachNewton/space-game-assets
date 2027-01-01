@@ -1,0 +1,11 @@
+{
+ "id": "kesh_clothes_resident",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Minder's clothes",
+ "state": "ready",
+ "short": "Soft clothes for work among shells.",
+ "long": "The sleeves are worn smooth. Newly grown Kesh hold on to them.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "outfits", "part": "resident", "for": "civilians", "carries_kg": 1, "price": 8}
+}

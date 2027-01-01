@@ -1,0 +1,16 @@
+{
+ "id": "amarit_satellite_a",
+ "kind": "satellite",
+ "culture": "amarit",
+ "name": "Road lamp",
+ "state": "ready",
+ "short": "A relay with a lamp, so that ships find the way home without a chart.",
+ "long": "The exiles came back along a line of these. They were built from what could be spared, and no two are the same.",
+ "model": "lamp-unbroken/space/satellite_a.glb",
+ "values": {"job": "Relays calls along the way home.", "hull": 90},
+ "scan": {
+  "glance": "A patched relay with a warm light.",
+  "scan": "Old parts of four makes, gold seams, strong signal. It repeats one call: this way, there is room.",
+  "study": "The call was recorded in the first ship home. In the background somebody is crying, or laughing. They left it in."
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "amarit_station",
+ "kind": "station",
+ "culture": "amarit",
+ "name": "Returning Place",
+ "state": "ready",
+ "short": "A settlement grown around one long table, for those coming home and those with no home yet.",
+ "long": "A hundred and fifty people live here, and a hundred more can be taken in. The modules are from three different eras and don't match. Everyone who arrives is asked for their name, and it is written down, so that nobody can say later that they never existed.",
+ "model": "lamp-unbroken/returning_place.glb",
+ "values": {
+  "role": "Refuge and way home",
+  "build": "light",
+  "split": {"shield": 50, "hull": 30, "beams": 20},
+  "beam": {"name": "Lamp projectors", "range_m": 4000, "interval_s": 2},
+  "people": {"live": 150, "guests": 100},
+  "berths": 2,
+  "bays": 2,
+  "services": ["refuge", "medical", "repair"],
+  "open_to": "everyone"
+ },
+ "scan": {
+  "glance": "An Amarit station, patched bands over old hulls, farms along both sides.",
+  "scan": "Shielded, a few beams, far more lifeboats than usual. Most of the berths are cots.",
+  "study": "The oldest module is the ship that first brought them here. Its airlock still bears the marks of a Directorate boarding collar."
+ }
+}

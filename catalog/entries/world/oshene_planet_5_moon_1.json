@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_5_moon_1",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Lemma",
+ "state": "ready",
+ "short": "A moon whose two volcanoes don't agree.",
+ "long": "The pull of {oshene_planet_5} keeps it molten. Two vents on one hill behave as if they had nothing to do with each other.",
+ "system": "oshene_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Lava, sulfur, no air. Two separate eruptions with two separate rhythms, 300 m apart.",
+  "study": "They must be fed from the same chamber. They must also, by every measurement, not be."
+ }
+}

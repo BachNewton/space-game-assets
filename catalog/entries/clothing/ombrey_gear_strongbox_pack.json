@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_gear_strongbox_pack",
+ "kind": "clothing",
+ "culture": "ombrey",
+ "name": "Strongbox pack",
+ "state": "ready",
+ "short": "An armored pack that only its owner can open.",
+ "long": "If the owner dies, it waits for the heirs, and it knows them.",
+ "kit": "ombrey_people_kit",
+ "values": {"worn": "gear", "part": "strongbox_pack", "for": "away_team", "carries_kg": 12, "price": 85}
+}

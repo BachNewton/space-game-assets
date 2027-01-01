@@ -1,0 +1,17 @@
+{
+ "id": "asteroid_carbon_1",
+ "kind": "asteroid",
+ "culture": "none",
+ "name": "Loose rubble",
+ "state": "ready",
+ "short": "A heap of black gravel that only looks like a rock.",
+ "long": "Its own weak pull holds it together, and nothing else. Land on it and you go in to the waist. Push off and it follows you.",
+ "model": "shared/asteroids/carbon_rubble.glb",
+ "picture": "shared/renders/asteroids.png",
+ "values": {"type": "carbon", "can_land": false, "materials": {"material_carbon": 0.7, "material_ice": 0.2}},
+ "scan": {
+  "glance": "A black lump, 60 m.",
+  "scan": "Loose carbon-rich rubble with hollow spaces. Some ice inside.",
+  "study": "It has been broken up and has come together again at least four times. It can't be destroyed in any way that lasts."
+ }
+}

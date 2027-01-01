@@ -1,0 +1,12 @@
+{
+ "id": "kesh_planet_5_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "kesh",
+ "name": "The Door",
+ "state": "planned",
+ "short": "The founders' seal is on it, and a twelve stands guard, with orders not to ask.",
+ "long": "The founders' seal is on it, and a twelve stands guard, with orders not to ask. The dust in front of the door has never been stepped in.",
+ "look": "The founders' seal is on it, and a twelve stands guard, with orders not to ask. The dust in front of the door has never been stepped in.",
+ "values": {"world": "kesh_planet_5_moon_3", "number": 113, "type": "vault"},
+ "secret": "The guards have looked closer than they were told to. The hinges are worn."
+}

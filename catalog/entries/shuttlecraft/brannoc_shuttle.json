@@ -1,0 +1,29 @@
+{
+ "id": "brannoc_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "brannoc",
+ "name": "First Spark",
+ "state": "ready",
+ "short": "A breaching boat that carries one hearth of twelve through somebody else's wall.",
+ "long": "Twelve sworn adults stand in it shoulder to shoulder. It strikes, clamps on, and opens the way with breaching torpedoes at arm's length. The same boat carries the wounded back, whoever they belong to.",
+ "model": "oathkeepers-anvil/first_spark.glb",
+ "values": {
+  "role": "Breaching and recovery",
+  "build": "armored",
+  "split": {"shield": 25, "hull": 30, "beams": 15, "torpedoes": 15, "drive": 15},
+  "beam": {"name": "Spark beams", "range_m": 800, "interval_s": 1},
+  "torpedo": {"name": "Breaching torpedoes", "range_m": 1200, "interval_s": 10, "carried": 6},
+  "crew": {"normal": 14, "fewest": 1, "most": 18},
+  "cargo_t": 2,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 20,
+  "stance": {"distance_m": 400, "leaves_at": 0.15}
+ },
+ "scan": {
+  "glance": "A Brannoc breaching boat, 10 m, going the shortest way.",
+  "scan": "Armored nose, two beams, breaching torpedoes. Twelve people standing, in full kit.",
+  "study": "The launchers can't aim far. They are made to open one door, from very close."
+ }
+}

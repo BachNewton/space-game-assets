@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_4",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Thole",
+ "state": "ready",
+ "short": "A cold stop on the way home.",
+ "long": "Ships that carried exiles often got this far and no farther. Some people stayed longer than they had meant to.",
+ "system": "amarit_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, 79 below. Ship hulls standing on their ends, in a row, with doors cut into them.",
+  "study": "There were children here. The marks on one door frame show how they grew, for eleven years."
+ }
+}

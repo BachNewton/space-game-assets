@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_5_moon_1",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Hearthpool",
+ "state": "ready",
+ "short": "A yellow moon of sulfur and slow eruptions.",
+ "long": "Volcanoes throw sulfur a hundred kilometers up, and without air it falls where it likes. Prospectors come for the metal under the yellow.",
+ "system": "marowen_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Sulfur, sulfur frost, lava. Heavy metals carried up from below. No air.",
+  "study": "The plumes rise and land on a pattern that can be learned. People who didn't learn it are under the snow."
+ }
+}

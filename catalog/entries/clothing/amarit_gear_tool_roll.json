@@ -1,0 +1,11 @@
+{
+ "id": "amarit_gear_tool_roll",
+ "kind": "clothing",
+ "culture": "amarit",
+ "name": "Tool roll",
+ "state": "ready",
+ "short": "A mender's tools, rolled in cloth.",
+ "long": "Half of them were something else before.",
+ "kit": "amarit_people_kit",
+ "values": {"worn": "gear", "part": "tool_roll", "for": "anyone", "carries_kg": 4, "price": 8}
+}

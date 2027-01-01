@@ -1,0 +1,29 @@
+{
+ "id": "human_ship",
+ "kind": "starship",
+ "culture": "human",
+ "name": "Common Resolve",
+ "state": "ready",
+ "short": "Human explorer built to hold a line, and to bring home everyone aboard.",
+ "long": "Three hundred and ten people serve aboard, ninety of them family. Their homes lie in a sphere at the heart of the ship, behind six armor petals that open to greet and close to protect. Fuel and drive are kept far behind the families. She can fight, and trains to, but she was built to still be there afterward.",
+ "model": "common-resolve/common_resolve.glb",
+ "values": {
+  "role": "Exploration, able to defend",
+  "build": "standard",
+  "split": {"shield": 28, "hull": 24, "beams": 18, "torpedoes": 12, "drive": 13, "reach": 5},
+  "beam": {"name": "Forward beams", "range_m": 3000, "interval_s": 2},
+  "torpedo": {"name": "Guided torpedoes", "range_m": 9000, "interval_s": 12, "carried": 48},
+  "crew": {"normal": 310, "fewest": 24, "most": 460},
+  "cargo_t": 2000,
+  "escape_places": 392,
+  "speed_ly_day": 1.2,
+  "range_ly": 200,
+  "jump_charge_s": 20,
+  "stance": {"distance_m": 2500, "leaves_at": 0.45}
+ },
+ "scan": {
+  "glance": "A human ship, sapphire light, six great plates folded back from a sphere.",
+  "scan": "Strong shield, even arms, fuel and drive held far aft. Hundreds aboard, and some of them are children.",
+  "study": "She is laid out to take a beating at the front and lose nobody in the middle. Ships built that way are made by people who expect to be shot at while they are still talking."
+ }
+}

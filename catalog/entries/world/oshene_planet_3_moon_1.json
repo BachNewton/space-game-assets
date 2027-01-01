@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_3_moon_1",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "First Reader",
+ "state": "ready",
+ "short": "The moon that measures first.",
+ "long": "Two moons watch {oshene_planet_3}, and by custom neither is told what the other saw. This one is close and quick.",
+ "system": "oshene_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, almost no gravity. One very old moving object in a crater wall.",
+  "study": "It has been moving for 300 years without a motor. The Order reads the turning of the moon from it."
+ }
+}

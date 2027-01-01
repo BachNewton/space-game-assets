@@ -1,0 +1,22 @@
+{
+ "id": "good_forged_papers",
+ "kind": "good",
+ "culture": "selvane",
+ "name": "Another name",
+ "state": "planned",
+ "short": "Papers for a person who doesn't exist yet.",
+ "long": "For some it is a way to steal, and for others the only way out of a country. The printer doesn't ask which.",
+ "look": "A slim wallet with cards, stamps and a worn photograph.",
+ "values": {
+  "group": "documents",
+  "price": 300,
+  "unit": "set",
+  "mass_kg": 0.1,
+  "volume_m3": 0.0003,
+  "made_by": ["selvane", "pellin"],
+  "wanted_by": ["amarit"],
+  "banned_by": ["stelk", "ombrey"],
+  "why_banned": "A false name makes every signature worthless.",
+  "danger": "none"
+ }
+}

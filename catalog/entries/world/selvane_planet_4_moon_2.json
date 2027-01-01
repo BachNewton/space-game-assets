@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_4_moon_2",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "Cipher",
+ "state": "ready",
+ "short": "A dull little moon that shivers without a pattern.",
+ "long": "Tides crack its crust at random, thousands of times a day. Mathematicians envy the Assembly for owning it.",
+ "system": "selvane_system",
+ "orbit": [4, 2],
+ "values": {},
+ "scan": {
+  "scan": "Loose rock, no air, constant small quakes. One building, very strong, very plain.",
+  "study": "No formula predicts the quakes. Whoever reads them first owns a list of numbers that nobody can guess."
+ }
+}

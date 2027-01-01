@@ -1,0 +1,21 @@
+{
+ "id": "pellin_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "pellin",
+ "name": "Shock baton",
+ "state": "ready",
+ "short": "Half tool, half threat, wired by its owner.",
+ "long": "It started life as a tester for power lines. Most Pellin will tell you that it still is.",
+ "model": "borrowed-fortune/shock_baton.glb",
+ "values": {
+  "damage": 12,
+  "interval_s": 0.65,
+  "reach_m": 0.75,
+  "blocks": 0.2,
+  "hands": 1,
+  "price": 45,
+  "mass_kg": 0.8,
+  "special": "Can charge a battery, start an engine or stop an argument.",
+  "stun": 42
+ }
+}

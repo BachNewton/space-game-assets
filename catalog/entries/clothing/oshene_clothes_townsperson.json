@@ -1,0 +1,11 @@
+{
+ "id": "oshene_clothes_townsperson",
+ "kind": "clothing",
+ "culture": "oshene",
+ "name": "Town clothes",
+ "state": "ready",
+ "short": "Long layers against the evening wind.",
+ "long": "The rings at the hem give the wearer's age, and nobody would lie about that here.",
+ "kit": "oshene_people_kit",
+ "values": {"worn": "outfits", "part": "townsperson", "for": "civilians", "carries_kg": 0, "price": 12}
+}

@@ -1,0 +1,12 @@
+{
+ "id": "kesh_planet_3_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "kesh",
+ "name": "Terrace Nine",
+ "state": "planned",
+ "short": "Row after row of barracks stand swept, lit and heated for Kesh who don't exist yet.",
+ "long": "Row after row of barracks stand swept, lit and heated for Kesh who don't exist yet. There are beds for eleven times as many as have ever lived.",
+ "look": "Row after row of barracks stand swept, lit and heated for Kesh who don't exist yet. There are beds for eleven times as many as have ever lived.",
+ "values": {"world": "kesh_planet_3_moon_2", "number": 109, "type": "outpost"},
+ "secret": "One bunk has been slept in. A cord lies under the pillow, tied in a knot that no nursery teaches."
+}

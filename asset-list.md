@@ -30,8 +30,8 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | People of all ages, and crowds (`universe-guide.md` 25) | Planned |
 | Star backdrop: 48,505 stars with real positions, and a picture of the galaxy's band (`shared/sky/`) | Ready; untested in a game engine |
 | Nebulae to fly into, as 3D clouds: four kinds (`shared/nebulae/volumes/`) | Ready; untested in a game engine, and without a place on the star map |
-| Mining: ores and crystals in the ground and in asteroids, whole and broken, a hand drill, a ship's mining beam and its collector, the raw materials | Missing; there are 14 kinds of asteroid, one of them mined out |
-| Trade: 30 to 40 goods with their crates and containers, each culture's money, shop counters and price boards | Missing |
+| Mining: 13 raw materials in the ground and in asteroids, whole and broken, a hand drill, a ship's mining beam and its collector | Described in the catalog; models being made |
+| Trade: 39 goods with their crates and containers, 14 kinds of money, shop counters and price boards | Described in the catalog; models being made |
 | Ground vehicles and cargo handlers | Missing; a few machines stand in bays |
 | Day and night on the ground: sky, sun, clouds and stars for each world, and lit windows, lamps and signs in cities | Planned with the cities and wild places |
 | Explosions, and the starships' shields, beams, torpedoes and tractor beams | Ready |
@@ -66,17 +66,17 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 |---|---|
 | Cultures, their history, ships and relations | Ready |
 | Names of people, ships and places, in each culture's style | Missing |
-| Descriptions of every item, ship, world and place | Missing |
+| Descriptions of every item, ship, world and place (`catalog/`) | Ready |
 | Dialogue and missions | Missing |
-| Scan results: what a player learns about each world, plant, animal, material, ship and ruin | Partly: every world has its physical facts |
-| Values for trade and combat: price, mass, strength, damage, range, for every item and ship | Missing |
+| Scan results in three steps for every world, starship, station, satellite, derelict and asteroid (`catalog/`) | Ready; plants, animals and ruins come with their places |
+| Values for trade and combat: price, mass, strength, damage, range, for every item and ship (`catalog/balance.md`) | Ready as starting values |
 
 ## What makes it plug in
 
 | Asset | State |
 |---|---|
 | The same names, clips and markers on everything of one kind | Ready |
-| A catalog of every asset that a game can read: name, kind, culture, files, size, markers, clips, values, text. New content is then a new entry, without code | Missing; the site has a simple list |
+| A catalog of every asset that a game can read: name, kind, culture, files, size, markers, clips, values, text (`catalog/`) | Ready |
 | Templates and a check, so that somebody new can add a ship, item, person, place or mission | Partly: the guides and tools |
 | Lanes and holding places for ship traffic, and walking routes for people | Missing |
 | Collision shapes | On 276 of 737 files; check which of the rest need one |

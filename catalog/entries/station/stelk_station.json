@@ -1,0 +1,28 @@
+{
+ "id": "stelk_station",
+ "kind": "station",
+ "culture": "stelk",
+ "name": "Central Registry",
+ "state": "ready",
+ "short": "One straight wall of identical blocks, with gates that ships pass through and don't always leave.",
+ "long": "Everyone who enters Directorate space is written down here. Families of serving crews live in the residence blocks. Two gates take a starship whole. The same walls have stopped the Mandate's assaults eleven times, and the record of that is public too.",
+ "model": "standing-order/central_registry.glb",
+ "values": {
+  "role": "Customs, records and defense",
+  "build": "dense",
+  "split": {"shield": 25, "hull": 30, "beams": 20, "torpedoes": 15, "reach": 10},
+  "beam": {"name": "Lances", "range_m": 4000, "interval_s": 2},
+  "torpedo": {"name": "Writ torpedoes", "range_m": 9000, "interval_s": 12, "carried": 300},
+  "tractor_range_m": 2500,
+  "people": {"live": 2600, "guests": 1320},
+  "berths": 2,
+  "bays": 2,
+  "services": ["repair", "fuel", "medical", "archive"],
+  "open_to": "those_it_knows"
+ },
+ "scan": {
+  "glance": "A Directorate station: a wall, half a kilometer long.",
+  "scan": "Heavy beams in strict rows, launchers, tractors at both gates. Thousands of people in numbered blocks.",
+  "study": "Damage from eleven assaults has been repaired to the original drawing. The repairs are labelled. Nobody has labelled the grave behind the ninth block."
+ }
+}

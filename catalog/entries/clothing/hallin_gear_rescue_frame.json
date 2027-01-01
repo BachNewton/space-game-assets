@@ -1,0 +1,11 @@
+{
+ "id": "hallin_gear_rescue_frame",
+ "kind": "clothing",
+ "culture": "hallin",
+ "name": "Carrying frame",
+ "state": "ready",
+ "short": "A frame for carrying a person on your back.",
+ "long": "It was made so that both can see where they are going.",
+ "kit": "hallin_people_kit",
+ "values": {"worn": "gear", "part": "rescue_frame", "for": "away_team", "carries_kg": 90, "price": 24}
+}

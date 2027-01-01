@@ -1,0 +1,12 @@
+{
+ "id": "debris_pipe_burst",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Burst pipe",
+ "state": "ready",
+ "short": "A coolant pipe that burst from inside.",
+ "long": "A coolant pipe that burst from inside. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/pipe_burst.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["material_copper"]}
+}

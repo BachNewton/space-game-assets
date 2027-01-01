@@ -1,0 +1,12 @@
+{
+ "id": "human_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "human",
+ "name": "The Treaty Line",
+ "state": "planned",
+ "short": "Humans and the Hearth-Oath Clans ended their war here, on open ground, with both fleets overhead.",
+ "long": "Humans and the Hearth-Oath Clans ended their war here, on open ground, with both fleets overhead. A furrow burned by a ship's beam marks where each side stood, and the last dead of both lie along it.",
+ "look": "Humans and the Hearth-Oath Clans ended their war here, on open ground, with both fleets overhead. A furrow burned by a ship's beam marks where each side stood, and the last dead of both lie along it.",
+ "values": {"world": "human_planet_3_moon_1", "number": 3, "type": "monument"},
+ "secret": "A mine has come to the surface, and it was laid after the treaty was signed. Someone wanted the peace to fail on its first day. Both ambassadors ask you to find out who, before their fleets do."
+}

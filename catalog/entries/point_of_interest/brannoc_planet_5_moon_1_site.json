@@ -1,0 +1,12 @@
+{
+ "id": "brannoc_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "brannoc",
+ "name": "The Well of Ended Feuds",
+ "state": "planned",
+ "short": "When a feud ends, both sides drop their weapons down this shaft into the lava.",
+ "long": "When a feud ends, both sides drop their weapons down this shaft into the lava. A beam across it holds the chains that lower them, and one hook is hung there, ready for the war with the Selvane.",
+ "look": "When a feud ends, both sides drop their weapons down this shaft into the lava. A beam across it holds the chains that lower them, and one hook is hung there, ready for the war with the Selvane.",
+ "values": {"world": "brannoc_planet_5_moon_1", "number": 43, "type": "monument"},
+ "secret": "Somebody has been hauling weapons back up. The well is not as deep as the clans believe."
+}

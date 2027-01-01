@@ -1,0 +1,21 @@
+{
+ "id": "good_mended_cloth",
+ "kind": "good",
+ "culture": "amarit",
+ "name": "Mended cloth",
+ "state": "planned",
+ "short": "Old cloth, mended with gold thread.",
+ "long": "Each mend covers something that happened. The seller will tell you about it if you ask, and the price goes up if you don't.",
+ "look": "A folded indigo and terracotta weave crossed by thin gold seams.",
+ "values": {
+  "group": "culture",
+  "price": 35,
+  "unit": "piece",
+  "mass_kg": 1.2,
+  "volume_m3": 0.004,
+  "made_by": ["amarit"],
+  "wanted_by": ["human", "lorune", "hallin", "ombrey"],
+  "banned_by": [],
+  "danger": "none"
+ }
+}

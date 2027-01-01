@@ -1,0 +1,16 @@
+{
+ "id": "kesh_system",
+ "kind": "system",
+ "culture": "kesh",
+ "name": "Assent",
+ "state": "ready",
+ "short": "A hard white star, and a plan that has never been late.",
+ "long": "The founders chose this system, drew everything that should be built in it, and sealed the rest in dated orders. They haven't been seen for two centuries. The orders still open.",
+ "data": "foregone-conclusion/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "A hard white star. Ships in groups of four.",
+  "scan": "An F-class star, seven planets, six moons. Shipyards, nurseries, and assault groups forming up by number.",
+  "study": "The plan allows for beds, ships and graves in exact amounts. The number of graves is the only one that has needed correcting."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "brannoc_resident",
+ "kind": "person",
+ "culture": "brannoc",
+ "name": "Brannoc yard resident",
+ "state": "ready",
+ "short": "He puts plates from lost ships into new ones.",
+ "long": "He reads the old name aloud before the first weld. His sister's ship came in last spring, as plates.",
+ "model": "oathkeepers-anvil/civilians/brannoc_resident.glb",
+ "picture": "oathkeepers-anvil/renders/60_civilians.png",
+ "values": {
+  "species": "brannoc",
+  "role": "Ship smith",
+  "place": "brannoc_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "joined_medical_bay",
+ "kind": "room",
+ "culture": "joined",
+ "name": "Joined medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Joined ship.",
+ "long": "This is where people are taken in. It is warm and clean, and the cradles fit. The door doesn't lock. It has never needed to.",
+ "model": "unanimous/unanimous_medical_bay.glb",
+ "values": {"place": "joined_ship", "room": "medical_bay", "beds": 8}
+}

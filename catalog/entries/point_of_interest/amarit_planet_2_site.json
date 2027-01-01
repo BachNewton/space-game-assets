@@ -1,0 +1,12 @@
+{
+ "id": "amarit_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "amarit",
+ "name": "The Jar Makers",
+ "state": "planned",
+ "short": "Patient, crab-like animals build clay jars 3 m tall, which stay cool inside at noon.",
+ "long": "Patient, crab-like animals build clay jars 3 m tall, which stay cool inside at noon. Families from {amarit_planet_3} hid in the empty ones during the occupation and patched the cracks with gold.",
+ "look": "Patient, crab-like animals build clay jars 3 m tall, which stay cool inside at noon. Families from {amarit_planet_3} hid in the empty ones during the occupation and patched the cracks with gold.",
+ "values": {"world": "amarit_planet_2", "number": 84, "type": "living_thing"},
+ "secret": "The animals now mend cracks too, with a yellow clay that they carry from far away. Did they learn it, or did the Amarit?"
+}

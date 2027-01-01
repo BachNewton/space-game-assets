@@ -1,0 +1,12 @@
+{
+ "id": "debris_shard_strut",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Strut shard",
+ "state": "ready",
+ "short": "A broken strut, light and quick.",
+ "long": "A broken strut, light and quick. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/shard_strut.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["material_titanium"]}
+}

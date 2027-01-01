@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_6",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Long Odds",
+ "state": "ready",
+ "short": "A lonely ball of ice with bad chances.",
+ "long": "No one lands on {pellin_planet_6} if they can help it. The surface is blades of ice from pole to pole.",
+ "system": "pellin_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice ridges, 226 below. One weak signal, very old, from the only smooth ground there is.",
+  "study": "The signal is a distress call that was sent ninety years ago. It is still being sent."
+ }
+}

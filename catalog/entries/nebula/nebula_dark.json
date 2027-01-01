@@ -1,0 +1,17 @@
+{
+ "id": "nebula_dark",
+ "kind": "nebula",
+ "culture": "none",
+ "name": "Dark cloud",
+ "state": "ready",
+ "short": "A cloud so thick that the stars behind it are gone.",
+ "long": "No light and hardly any signal gets through. Crews who cross it put somebody at a window, although there is nothing to see.",
+ "model": "shared/nebulae/dark_flythrough.glb",
+ "picture": "shared/renders/nebula_dark.png",
+ "values": {"sensor_range_share": 0.25, "shield_recharge_share": 1},
+ "scan": {
+  "glance": "A hole in the stars.",
+  "scan": "Dense cold dust. Sensors reach a quarter of their range. Something large could be very near.",
+  "study": "The cloud is slowly falling in on itself. There will be a star here, a long time after everybody who reads this."
+ }
+}

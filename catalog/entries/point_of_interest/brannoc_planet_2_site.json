@@ -1,0 +1,12 @@
+{
+ "id": "brannoc_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "brannoc",
+ "name": "The Iron Reef",
+ "state": "planned",
+ "short": "A rust-red growth covers 40 km of desert.",
+ "long": "A rust-red growth covers 40 km of desert. It draws iron out of the sand and lays it down in curved ribs 10 m high, purer than any forge can make. The clans have cut it for their hulls since they first flew.",
+ "look": "A rust-red growth covers 40 km of desert. It draws iron out of the sand and lays it down in curved ribs 10 m high, purer than any forge can make. The clans have cut it for their hulls since they first flew.",
+ "values": {"world": "brannoc_planet_2", "number": 39, "type": "living_thing"},
+ "secret": "It no longer grows back where it is cut, and the clans need the iron for their border. A young smith says that it can be taught to grow a hull plate whole, if nobody cuts it for ten years. Is she right?"
+}

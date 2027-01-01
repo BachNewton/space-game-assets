@@ -1,0 +1,29 @@
+{
+ "id": "lorune_ship",
+ "kind": "starship",
+ "culture": "lorune",
+ "name": "Second Memory",
+ "state": "ready",
+ "short": "Two ribbons around one archive, and the reason that several wars are over.",
+ "long": "Twenty-eight people live aboard, and five of them are young readers. The two hulls spiral around the spine that holds the archive. She carries copies between worlds and settles disputes by finding what was once agreed. She is armed because an archive that nobody can defend is a loan.",
+ "model": "second-memory/second_memory.glb",
+ "values": {
+  "role": "Knowledge and diplomacy",
+  "build": "light",
+  "split": {"shield": 36, "hull": 18, "beams": 14, "torpedoes": 8, "drive": 20, "reach": 4},
+  "beam": {"name": "Ribbon lances", "range_m": 4000, "interval_s": 3},
+  "torpedo": {"name": "Courier torpedoes", "range_m": 9000, "interval_s": 15, "carried": 12},
+  "crew": {"normal": 28, "fewest": 4, "most": 110},
+  "cargo_t": 300,
+  "escape_places": 36,
+  "speed_ly_day": 1,
+  "range_ly": 200,
+  "jump_charge_s": 12,
+  "stance": {"distance_m": 4200, "leaves_at": 0.55}
+ },
+ "scan": {
+  "glance": "A Lorune ship: two green ribbons wound around a bright spine.",
+  "scan": "Most of her shield strength gathers around the spine, not the crew decks. The store inside holds more records than most cities.",
+  "study": "The shield is tuned to protect paper and glass before people. The crew voted for that. Their names and their reasons are in the margin of the log."
+ }
+}

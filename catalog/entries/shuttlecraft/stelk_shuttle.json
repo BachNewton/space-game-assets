@@ -1,0 +1,28 @@
+{
+ "id": "stelk_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "stelk",
+ "name": "Second Notice",
+ "state": "ready",
+ "short": "The launch that comes after the first warning was ignored.",
+ "long": "An inspection party of eight, a scribe, and a form for everyone aboard. It is taller than it needs to be, because those it meets should have to look up. A shield and a beam support the paperwork.",
+ "model": "standing-order/second_notice.glb",
+ "values": {
+  "role": "Inspection and boarding",
+  "build": "dense",
+  "split": {"shield": 25, "hull": 35, "beams": 20, "drive": 20},
+  "beam": {"name": "Launch lance", "range_m": 1200, "interval_s": 1},
+  "crew": {"normal": 9, "fewest": 2, "most": 20},
+  "cargo_t": 4,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 25,
+  "stance": {"distance_m": 600, "leaves_at": 0.2}
+ },
+ "scan": {
+  "glance": "A Directorate launch, square, 9 m, showing its number.",
+  "scan": "Shield, one beam, a boarding collar that fits every port. Nine people sitting in rows.",
+  "study": "The collar overrides ordinary hatch locks. The same key opens every lock that the Directorate has ever licensed."
+ }
+}

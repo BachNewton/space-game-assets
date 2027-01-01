@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_5_moon_2",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "Second Provision",
+ "state": "ready",
+ "short": "An ice moon that the schedule forgot.",
+ "long": "It was a depot once. The order that closed it never said what should become of those who worked there.",
+ "system": "kesh_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 135 below. A depot, closed. Smoke from nineteen chimneys.",
+  "study": "Kesh live there who are older than Kesh are supposed to get. Every roof is a different color."
+ }
+}

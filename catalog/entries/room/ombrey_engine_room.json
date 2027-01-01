@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_engine_room",
+ "kind": "room",
+ "culture": "ombrey",
+ "name": "Ombrey engine room",
+ "state": "ready",
+ "short": "The engine room of the Ombrey ship.",
+ "long": "The power for each turret is stored by itself. Every cable has a tag with a name and a value.",
+ "model": "compound-interest/compound_interest_engine_room.glb",
+ "values": {"place": "ombrey_ship", "room": "engine_room", "stations": 4}
+}

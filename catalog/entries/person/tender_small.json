@@ -1,0 +1,19 @@
+{
+ "id": "tender_small",
+ "kind": "person",
+ "culture": "tender",
+ "name": "Small Tender",
+ "state": "ready",
+ "short": "Built to go where nobody else fits.",
+ "long": "A small Tender for ducts and hull spaces. They have found eleven leaks, two stowaways and a letter, and kept quiet about one of the three.",
+ "model": "made-people/tender_small.glb",
+ "picture": "made-people/renders/tender_small_front.png",
+ "values": {
+  "species": "tender",
+  "role": "Inspector of narrow places",
+  "place": "human_ship",
+  "age": "none",
+  "fights": false,
+  "carries": ["tender_tool"]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "oshene_scanner",
+ "kind": "scanner",
+ "culture": "oshene",
+ "name": "Proving slate",
+ "state": "ready",
+ "short": "A slate that doesn't believe its first answer.",
+ "long": "It is slower than any other and never wrong by more than it says. Evidence from it is accepted in every court.",
+ "model": "still-reckoning/proving_slate.glb",
+ "values": {
+  "range_m": 120,
+  "seconds": {"scan": 9, "study": 60},
+  "best_at": ["minerals", "structure", "records"],
+  "price": 780,
+  "mass_kg": 1.1,
+  "special": "Takes every reading twice and tells you if they differ."
+ }
+}

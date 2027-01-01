@@ -1,0 +1,12 @@
+{
+ "id": "marowen_planet_5_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "marowen",
+ "name": "The Long Line",
+ "state": "planned",
+ "short": "A cable as thick as a wrist rises from its anchor and goes straight up, out of sight, to a weight 60,000 km away.",
+ "long": "A cable as thick as a wrist rises from its anchor and goes straight up, out of sight, to a weight 60,000 km away. The Marowen gave up on their skyway a generation ago, when a car fell and killed thirty people.",
+ "look": "A cable as thick as a wrist rises from its anchor and goes straight up, out of sight, to a weight 60,000 km away. The Marowen gave up on their skyway a generation ago, when a car fell and killed thirty people.",
+ "values": {"world": "marowen_planet_5_moon_3", "number": 18, "type": "machine"},
+ "secret": "The cable has started to tremble. A car is on its way down, and nobody sent it up."
+}

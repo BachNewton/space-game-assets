@@ -1,0 +1,17 @@
+{
+ "id": "cargo_unit",
+ "kind": "tool",
+ "culture": "none",
+ "name": "Cargo unit",
+ "state": "ready",
+ "short": "A standard container, 39 m long, that fits every freighter.",
+ "long": "Every yard in known space builds them to the same size, and that took longer to agree on than any peace. A colony can live on one for a winter.",
+ "model": "civilian-ships/cargo_unit.glb",
+ "picture": "civilian-ships/renders/1_freighter.png",
+ "values": {
+  "use": "Carries up to 3,000 t of anything, on a freighter's keel or alone.",
+  "price": 45000,
+  "worn": false,
+  "mass_kg": 40
+ }
+}

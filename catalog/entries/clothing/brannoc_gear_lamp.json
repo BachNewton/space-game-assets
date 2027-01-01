@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_gear_lamp",
+ "kind": "clothing",
+ "culture": "brannoc",
+ "name": "Ember lamp",
+ "state": "ready",
+ "short": "A dark red lamp for the shoulder.",
+ "long": "Red spares the eyes of those who follow.",
+ "kit": "brannoc_people_kit",
+ "values": {"worn": "gear", "part": "lamp", "for": "away_team", "carries_kg": 0, "price": 9}
+}

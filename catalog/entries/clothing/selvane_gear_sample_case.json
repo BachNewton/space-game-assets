@@ -1,0 +1,11 @@
+{
+ "id": "selvane_gear_sample_case",
+ "kind": "clothing",
+ "culture": "selvane",
+ "name": "Sample case",
+ "state": "ready",
+ "short": "A sealed case for the thigh.",
+ "long": "It can be told to burn what is inside.",
+ "kit": "selvane_people_kit",
+ "values": {"worn": "gear", "part": "sample_case", "for": "away_team", "carries_kg": 2, "price": 18}
+}

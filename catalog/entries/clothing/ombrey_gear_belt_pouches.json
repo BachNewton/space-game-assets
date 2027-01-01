@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_gear_belt_pouches",
+ "kind": "clothing",
+ "culture": "ombrey",
+ "name": "Belt pouches",
+ "state": "ready",
+ "short": "Stitched pouches for seals and samples.",
+ "long": "Each has a small lock, more for manners than for safety.",
+ "kit": "ombrey_people_kit",
+ "values": {"worn": "gear", "part": "belt_pouches", "for": "anyone", "carries_kg": 3, "price": 14}
+}

@@ -1,0 +1,11 @@
+{
+ "id": "oshene_medical_bay",
+ "kind": "room",
+ "culture": "oshene",
+ "name": "Oshene medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Oshene ship.",
+ "long": "Every diagnosis is made twice. In an emergency the second comes after the treatment, and is written down all the same.",
+ "model": "still-reckoning/still_reckoning_medical_bay.glb",
+ "values": {"place": "oshene_ship", "room": "medical_bay", "beds": 2}
+}

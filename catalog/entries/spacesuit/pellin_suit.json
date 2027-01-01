@@ -1,0 +1,19 @@
+{
+ "id": "pellin_suit",
+ "kind": "spacesuit",
+ "culture": "pellin",
+ "name": "Pellin suit",
+ "state": "ready",
+ "short": "Patched, mended and older than its owner.",
+ "long": "The gloves come from one suit and the helmet from another. It has been tested by three generations, and none of them died in it.",
+ "model": "borrowed-fortune/pellin_eva.glb",
+ "values": {
+  "species": "pellin",
+  "air_hours": 8,
+  "coldest_c": -180,
+  "hottest_c": 120,
+  "mass_kg": 44,
+  "thruster_ms": 26,
+  "price": 700
+ }
+}

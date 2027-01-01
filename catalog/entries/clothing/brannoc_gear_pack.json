@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_gear_pack",
+ "kind": "clothing",
+ "culture": "brannoc",
+ "name": "Breach pack",
+ "state": "ready",
+ "short": "A pack for a load that others would call furniture.",
+ "long": "It holds rope, wedges, water and two folded stretchers.",
+ "kit": "brannoc_people_kit",
+ "values": {"worn": "gear", "part": "pack", "for": "away_team", "carries_kg": 45, "price": 20}
+}

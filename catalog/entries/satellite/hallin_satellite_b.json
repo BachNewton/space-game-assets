@@ -1,0 +1,16 @@
+{
+ "id": "hallin_satellite_b",
+ "kind": "satellite",
+ "culture": "hallin",
+ "name": "Emergency cache",
+ "state": "ready",
+ "short": "Air, water and heat for anybody who gets this far.",
+ "long": "There is no lock, and nobody asks who took what. A note inside requests that you say you are alive.",
+ "model": "long-winter/space/satellite_b.glb",
+ "values": {"job": "Holds air, water and heat for the lost.", "hull": 150},
+ "scan": {
+  "glance": "A white box with a coral lamp and a large handle.",
+  "scan": "Air for six people for twelve days. Heat packs, water, a radio, a blanket with somebody's name sewn in.",
+  "study": "It has been emptied nine times and filled ten. On the inside of the lid are the names of those who got home."
+ }
+}

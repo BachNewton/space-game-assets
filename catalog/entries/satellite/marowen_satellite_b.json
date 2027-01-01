@@ -1,0 +1,16 @@
+{
+ "id": "marowen_satellite_b",
+ "kind": "satellite",
+ "culture": "marowen",
+ "name": "Harbor relay",
+ "state": "ready",
+ "short": "Tells every harbor who is coming, and who is late.",
+ "long": "Ships report to it on leaving and on coming in. When one is late, it asks every other ship on the way to look out for her.",
+ "model": "open-horizon/space/satellite_b.glb",
+ "values": {"job": "Carries harbor calls and arrivals.", "hull": 80},
+ "scan": {
+  "glance": "A small relay with a lamp on it.",
+  "scan": "Traffic lists, weather, one open search for a ship eleven days late.",
+  "study": "The search has already turned three ships from their course. None of them was asked twice."
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "marowen_capital",
+ "kind": "capital",
+ "culture": "marowen",
+ "name": "Longquay",
+ "state": "ready",
+ "short": "Three long quays round a harbor light that has never gone out.",
+ "long": "Every ship may tie up, and every crew is asked what it saw. In the harbor hall the Concord is arguing about raiders who found their victims on its own charts.",
+ "model": "open-horizon/capital/capital.glb",
+ "values": {"world": "marowen_planet_3", "people": 310000}
+}

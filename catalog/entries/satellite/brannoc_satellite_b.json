@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_satellite_b",
+ "kind": "satellite",
+ "culture": "brannoc",
+ "name": "Ash Watcher",
+ "state": "ready",
+ "short": "Warns a hold before the ground does.",
+ "long": "It watches vents and slopes above the holds of the clans. The warning goes to everyone at once, and the strongest go up the slope to fetch those who can't run.",
+ "model": "oathkeepers-anvil/space/satellite_b.glb",
+ "values": {"job": "Warns of eruptions and falling rock.", "hull": 150},
+ "scan": {
+  "glance": "A squat, heat-scarred box in low orbit.",
+  "scan": "Heat cameras and a siren channel. It has given forty-one warnings, two of them false.",
+  "study": "The two false ones are marked with honor. Nobody was late for them either."
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "oshene_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "oshene",
+ "name": "The Balanced Towers",
+ "state": "planned",
+ "short": "Nine towers of flat stones stand balanced, thirty meters high, left behind as the softer rock between them crumbled away.",
+ "long": "Nine towers of flat stones stand balanced, thirty meters high, left behind as the softer rock between them crumbled away. They prove that this ground has not shaken in two billion years.",
+ "look": "Nine towers of flat stones stand balanced, thirty meters high, left behind as the softer rock between them crumbled away. They prove that this ground has not shaken in two billion years.",
+ "values": {"world": "oshene_planet_4", "number": 24, "type": "natural_wonder"},
+ "secret": "One fell last month. Land far off, walk gently, and find out what shook the quietest place in known space."
+}

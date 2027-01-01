@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_1",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Shoal",
+ "state": "ready",
+ "short": "A hot rock that turns so slowly that you can outwalk its sunset.",
+ "long": "Day and night last months. Surveyors camp on the line between them and move with it, because on either side a suit gives up.",
+ "system": "marowen_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "No air, 200 degrees on average and far more at noon. The dust along the day line carries a strong electric charge.",
+  "study": "The charge lifts the dust clear of the ground, and what it covers isn't flat. Every Marowen chart of {marowen_planet_1} shows its pits, and who found each one."
+ }
+}

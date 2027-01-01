@@ -1,0 +1,27 @@
+{
+ "id": "oshene_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "oshene",
+ "name": "Small Proof",
+ "state": "ready",
+ "short": "An unarmed launch that carries an instrument, and sometimes its maker.",
+ "long": "It has neither shield nor weapons, and the Order sees no reason for either: a small thing that is not worth shooting at is rarely shot. Its clamp holds an instrument perfectly still against a hull or a rock for weeks.",
+ "model": "still-reckoning/small_proof.glb",
+ "values": {
+  "role": "Placing instruments",
+  "build": "standard",
+  "split": {"hull": 45, "drive": 55},
+  "crew": {"normal": 2, "fewest": 1, "most": 6},
+  "cargo_t": 2,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 12,
+  "stance": {"distance_m": 5000, "leaves_at": 1}
+ },
+ "scan": {
+  "glance": "An Oshene launch, 10 m. Almost silent.",
+  "scan": "No shield, no weapons. One precise clamp, and an instrument that weighs more than the crew.",
+  "study": "The engines stop in pairs so that nothing shakes. It was built around what it measures."
+ }
+}

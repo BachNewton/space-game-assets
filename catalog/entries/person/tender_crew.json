@@ -1,0 +1,19 @@
+{
+ "id": "tender_crew",
+ "kind": "person",
+ "culture": "tender",
+ "name": "Tender engineer",
+ "state": "ready",
+ "short": "Two hundred and twelve years old and, at last, paid.",
+ "long": "They have parts from nineteen ships and know the story of each. They were sold four times before the ruling, and have kept the receipts.",
+ "model": "made-people/tender_crew.glb",
+ "picture": "made-people/renders/tender_front.png",
+ "values": {
+  "species": "tender",
+  "role": "Ship's engineer",
+  "place": "human_ship",
+  "age": "none",
+  "fights": true,
+  "carries": ["tender_tool"]
+ }
+}

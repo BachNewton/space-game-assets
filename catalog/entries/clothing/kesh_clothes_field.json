@@ -1,0 +1,11 @@
+{
+ "id": "kesh_clothes_field",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Assault clothes",
+ "state": "ready",
+ "short": "Padded clothes for the way in.",
+ "long": "They are cut for people of one size, and so can be worn by whoever is left.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "outfits", "part": "field", "for": "away_team", "carries_kg": 5, "price": 30}
+}

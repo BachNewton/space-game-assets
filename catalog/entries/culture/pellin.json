@@ -1,0 +1,26 @@
+{
+ "id": "pellin",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Loose Tide",
+ "state": "ready",
+ "short": "Free crews without a flag who run blockades with medicine, people, and worse.",
+ "long": "Most Pellin are born under green hills that can't feed them all, and leave as soon as someone shares a berth. A ship belongs to those who work her, in equal shares. They have carried medicine through a blockade when no navy would try. What sells best is often what should not be sold.",
+ "values": {
+  "species": "Pellin",
+  "species_plural": "Pellin",
+  "signature_color": "#45e0e6",
+  "wants": "To owe nobody, obey nobody and trade with everybody.",
+  "fears": "A seized ship: five people in cells, and five families without an income.",
+  "currency": "pellin_money",
+  "home": "pellin_planet_3_moon_2",
+  "fights_to": "Run, and make chasing them expensive.",
+  "opening_reputation": 20,
+  "trade_manners": "Everything has a price and every price has a story. They expect you to argue, and think less of you if you don't."
+ },
+ "hail": {
+  "friendly": "Look who still owes me a dock fee. What are you carrying?",
+  "wary": "No names on the air. Are you buying, selling, or lost?",
+  "hostile": "You'll burn more fuel catching us than we're worth. Do the sum."
+ }
+}

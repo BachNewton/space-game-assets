@@ -1,0 +1,11 @@
+{
+ "id": "selvane_gear_hooded_lamp",
+ "kind": "clothing",
+ "culture": "selvane",
+ "name": "Hooded lamp",
+ "state": "ready",
+ "short": "A lamp that lights one page and nothing else.",
+ "long": "Seen from the side it is dark.",
+ "kit": "selvane_people_kit",
+ "values": {"worn": "gear", "part": "hooded_lamp", "for": "away_team", "carries_kg": 0, "price": 12}
+}

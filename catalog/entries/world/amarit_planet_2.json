@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_2",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Potter",
+ "state": "ready",
+ "short": "A hot, clay-red world with builders of its own.",
+ "long": "Warm wind, red dust, and tall shapes that look like pots, because they are.",
+ "system": "amarit_system",
+ "orbit": [2],
+ "values": {},
+ "scan": {
+  "scan": "Clay, thin air, 99 degrees. Hundreds of hollow jars, cool inside. Living things between them.",
+  "study": "Animals make the jars, and some of the jars are mended with gold. Animals don't do that."
+ }
+}

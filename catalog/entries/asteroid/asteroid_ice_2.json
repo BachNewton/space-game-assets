@@ -1,0 +1,21 @@
+{
+ "id": "asteroid_ice_2",
+ "kind": "asteroid",
+ "culture": "none",
+ "name": "Sleeping comet",
+ "state": "ready",
+ "short": "A comet 1.2 km across, far from its sun.",
+ "long": "It wakes when it comes near a star, and then it isn't a place to stand. Out here it is a quiet hill of dirty snow.",
+ "model": "shared/asteroids/ice_comet.glb",
+ "picture": "shared/renders/asteroids.png",
+ "values": {
+  "type": "ice",
+  "can_land": true,
+  "materials": {"material_ice": 0.9, "material_carbon": 0.3, "material_deuterium": 0.2}
+ },
+ "scan": {
+  "glance": "A dark, icy body, 1.2 km. No tail.",
+  "scan": "Water ice, frozen gases, black carbon crust. Small vents, all shut for now.",
+  "study": "The crust contains the same simple molecules as the beginnings of life on nine worlds. Something like this brought them."
+ }
+}

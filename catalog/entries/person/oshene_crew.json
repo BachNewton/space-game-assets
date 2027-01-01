@@ -1,0 +1,19 @@
+{
+ "id": "oshene_crew",
+ "kind": "person",
+ "culture": "oshene",
+ "name": "Oshene crew member",
+ "state": "ready",
+ "short": "An observer who hasn't spoken to half of her shipmates in a year.",
+ "long": "It is the rule, and she believes in it. She has started to leave a light on in the corridor where the other team walks.",
+ "model": "still-reckoning/oshene_crew.glb",
+ "picture": "still-reckoning/renders/8_crew_front.png",
+ "values": {
+  "species": "oshene",
+  "role": "Observer of the second team",
+  "place": "oshene_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["oshene_scanner", "oshene_ranged_weapon"]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "hallin_bridge",
+ "kind": "room",
+ "culture": "hallin",
+ "name": "Hallin bridge",
+ "state": "ready",
+ "short": "The bridge of the Hallin ship.",
+ "long": "The watch-keeper sits where all the channels come together. There is a second chair, so that nobody has to choose alone.",
+ "model": "long-winter/long_winter_bridge.glb",
+ "values": {"place": "hallin_ship", "room": "bridge", "stations": 6}
+}

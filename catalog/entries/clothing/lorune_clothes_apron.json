@@ -1,0 +1,11 @@
+{
+ "id": "lorune_clothes_apron",
+ "kind": "clothing",
+ "culture": "lorune",
+ "name": "Binder's apron",
+ "state": "ready",
+ "short": "An apron stained with six colors of ink.",
+ "long": "The stains show who works on which century.",
+ "kit": "lorune_people_kit",
+ "values": {"worn": "outfits", "part": "apron", "for": "civilians", "carries_kg": 2, "price": 8}
+}

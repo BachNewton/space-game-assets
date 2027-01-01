@@ -1,0 +1,12 @@
+{
+ "id": "lorune_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "lorune",
+ "name": "The Skipped Stone",
+ "state": "planned",
+ "short": "A small asteroid came in almost flat, bounced four times and stopped here without breaking.",
+ "long": "A small asteroid came in almost flat, bounced four times and stopped here without breaking. Its polished track runs back to the horizon like the path of a stone skipped on a pond.",
+ "look": "A small asteroid came in almost flat, bounced four times and stopped here without breaking. Its polished track runs back to the horizon like the path of a stone skipped on a pond.",
+ "values": {"world": "lorune_planet_1", "number": 91, "type": "natural_wonder"},
+ "secret": "Its underside has been melted before, by thick air, so it bounced off another world first. If that was {lorune_planet_3}, the scar should be there, and it would explain why half of that world's oldest life vanished at once."
+}

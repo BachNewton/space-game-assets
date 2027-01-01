@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_6",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Far Door",
+ "state": "ready",
+ "short": "The last giant, and the first sight of home.",
+ "long": "Exiles coming back passed it in the dark, and knew. Ships still dip their lamps when they go by.",
+ "system": "amarit_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant, faint blue, 198 below. Regular traffic of small ships, both ways.",
+  "study": "The ships going out are full of beds, and they are empty. The ships coming in are not."
+ }
+}

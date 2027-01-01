@@ -1,0 +1,12 @@
+{
+ "id": "lorune_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "lorune",
+ "name": "The Borrowed Shells",
+ "state": "planned",
+ "short": "Soft animals under the ice wear whatever they find as a shell.",
+ "long": "Soft animals under the ice wear whatever they find as a shell. When one moves to a bigger shell, the rest line up by size and each takes the next one along.",
+ "look": "Soft animals under the ice wear whatever they find as a shell. When one moves to a bigger shell, the rest line up by size and each takes the next one along.",
+ "values": {"world": "lorune_planet_5_moon_2", "number": 97, "type": "living_thing"},
+ "secret": "They have found the College's lost equipment. One wears the helmet of a diver who vanished nine years ago, and its recorder is still running."
+}

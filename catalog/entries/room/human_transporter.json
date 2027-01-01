@@ -1,0 +1,11 @@
+{
+ "id": "human_transporter",
+ "kind": "room",
+ "culture": "human",
+ "name": "Human transporter room",
+ "state": "ready",
+ "short": "The transporter room of the Human ship.",
+ "long": "It takes people to places where no shuttle can land. The operator asks each of them by name whether they are ready, and waits for the answer.",
+ "model": "common-resolve/common_resolve_transporter.glb",
+ "values": {"place": "human_ship", "room": "transporter", "stations": 1}
+}

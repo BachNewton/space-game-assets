@@ -1,0 +1,17 @@
+{
+ "id": "asteroid_metal_1",
+ "kind": "asteroid",
+ "culture": "none",
+ "name": "Iron nugget",
+ "state": "ready",
+ "short": "Eight meters of solid metal.",
+ "long": "One of these pays for a crew's winter. Two crews have shot at each other over a smaller one.",
+ "model": "shared/asteroids/metal_nugget.glb",
+ "picture": "shared/renders/asteroids.png",
+ "values": {"type": "metal", "can_land": false, "materials": {"material_iron": 0.9, "material_platinum": 0.2}},
+ "scan": {
+  "glance": "A shining lump, 8 m.",
+  "scan": "Nickel-iron, nearly pure, with platinum metals in it.",
+  "study": "It cooled by one degree in ten thousand years, inside something that no longer exists."
+ }
+}

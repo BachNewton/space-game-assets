@@ -1,0 +1,11 @@
+{
+ "id": "joined_engine_room",
+ "kind": "room",
+ "culture": "joined",
+ "name": "Joined engine room",
+ "state": "ready",
+ "short": "The engine room of the Joined ship.",
+ "long": "The loop hums here at the edge of hearing. Nobody is on duty, because everybody is.",
+ "model": "unanimous/unanimous_engine_room.glb",
+ "values": {"place": "joined_ship", "room": "engine_room", "stations": 0}
+}

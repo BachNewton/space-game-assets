@@ -1,0 +1,11 @@
+{
+ "id": "pellin_capital",
+ "kind": "capital",
+ "culture": "pellin",
+ "name": "Tidefall",
+ "state": "ready",
+ "short": "A city built round the ship that brought its first families down.",
+ "long": "At every high tide the harbor hall reads out debts, shares and seized ships. Nobody here admits to being rich. Everybody here has somebody away.",
+ "model": "borrowed-fortune/capital/capital.glb",
+ "values": {"world": "pellin_planet_3_moon_2", "people": 150000}
+}

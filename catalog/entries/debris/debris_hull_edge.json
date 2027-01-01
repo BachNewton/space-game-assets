@@ -1,0 +1,12 @@
+{
+ "id": "debris_hull_edge",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Hull edge",
+ "state": "ready",
+ "short": "The torn rim of a breach, folded outward.",
+ "long": "The torn rim of a breach, folded outward. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/hull_edge.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["good_hull_plate"]}
+}

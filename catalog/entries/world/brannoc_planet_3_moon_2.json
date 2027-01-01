@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_3_moon_2",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Watchman",
+ "state": "ready",
+ "short": "The moon that has never looked away.",
+ "long": "A bare rock that always shows {brannoc_planet_3} the same face, with one post on it, always manned.",
+ "system": "brannoc_system",
+ "orbit": [3, 2],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, one shelter, one telescope. One Brannoc, standing.",
+  "study": "The post has been held for six centuries without a gap. Who would relieve them if the fires went out was settled before the post was built."
+ }
+}

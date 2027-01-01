@@ -1,0 +1,11 @@
+{
+ "id": "oshene_clothes_uniform",
+ "kind": "clothing",
+ "culture": "oshene",
+ "name": "Oshene uniform",
+ "state": "ready",
+ "short": "Long, plain and without one seam that isn't needed.",
+ "long": "The first team closes it on the left and the second on the right. They notice each other by that, and look away.",
+ "kit": "oshene_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 40}
+}

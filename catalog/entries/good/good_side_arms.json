@@ -1,0 +1,22 @@
+{
+ "id": "good_side_arms",
+ "kind": "good",
+ "culture": "none",
+ "name": "Crated side arms",
+ "state": "planned",
+ "short": "Weapons without a history.",
+ "long": "Somebody always says that they are for defense. Sometimes it is true, and the seller is never there to see.",
+ "look": "A long grey crate with its stencil painted over, foam cut for six.",
+ "values": {
+  "group": "arms",
+  "price": 180,
+  "unit": "piece",
+  "mass_kg": 2,
+  "volume_m3": 0.006,
+  "made_by": ["brannoc", "kesh", "ombrey"],
+  "wanted_by": ["pellin", "amarit", "stelk"],
+  "banned_by": ["human", "marowen", "lorune", "oshene"],
+  "why_banned": "No private trade in weapons.",
+  "danger": "none"
+ }
+}

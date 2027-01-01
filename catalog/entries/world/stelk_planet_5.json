@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_5",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Tallywarden",
+ "state": "ready",
+ "short": "A giant counted down to its last moon.",
+ "long": "The ring particles were inventoried once. It took eleven years, and the clerk who ordered it was promoted.",
+ "system": "stelk_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen, helium, deuterium, bright rings. Tankers in a line with equal gaps.",
+  "study": "The fuel goes to the front against the Mandate. If the line stopped, so would the gates, and everything behind them would learn what they were for."
+ }
+}

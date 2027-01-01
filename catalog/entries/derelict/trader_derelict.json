@@ -1,0 +1,22 @@
+{
+ "id": "trader_derelict",
+ "kind": "derelict",
+ "culture": "none",
+ "name": "Empty Table",
+ "state": "ready",
+ "short": "A family trader found with the table still laid.",
+ "long": "Three generations, nine stops, no yard. At four of the nine no other ship has called since. Someone ought to tell them why.",
+ "model": "civilian-ships/kitchen_table_derelict.glb",
+ "picture": "civilian-ships/renders/17_trader_derelict.png",
+ "values": {
+  "abandoned_years": 11,
+  "way_in": "The open shop front.",
+  "salvage": ["good_ship_log", "good_tinned_food", "good_toy"],
+  "hull": 1400
+ },
+ "scan": {
+  "glance": "A small trader, 38 m, shop front open, one lamp blinking.",
+  "scan": "No air. One seal failed, all at once. They had no warning: there is food on the plates.",
+  "study": "One escape pod is gone, so somebody got away. The heading is still in the log. It is eleven years old, and nobody has followed it."
+ }
+}

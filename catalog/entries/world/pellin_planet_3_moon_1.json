@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_3_moon_1",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Interest",
+ "state": "ready",
+ "short": "A little moon that grows, and melts, and grows.",
+ "long": "The closer you live to {pellin_planet_3}, the more it takes. This one has been paying longest.",
+ "system": "pellin_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Lava and ash, 160 degrees, no air. The crust rises and sinks by 90 m on every turn.",
+  "study": "The crust can't take it for ever. In a few million years it will join the rings."
+ }
+}

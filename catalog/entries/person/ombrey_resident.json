@@ -1,0 +1,19 @@
+{
+ "id": "ombrey_resident",
+ "kind": "person",
+ "culture": "ombrey",
+ "name": "Ombrey station resident",
+ "state": "ready",
+ "short": "He writes contracts between people who are at war.",
+ "long": "He knows forty ways to say that neither side trusts the other. Lately he has been asked to write one about medicine, and he keeps putting it off.",
+ "model": "compound-interest/civilians/ombrey_resident.glb",
+ "picture": "compound-interest/renders/60_civilians.png",
+ "values": {
+  "species": "ombrey",
+  "role": "Market clerk",
+  "place": "ombrey_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

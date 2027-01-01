@@ -1,0 +1,16 @@
+{
+ "id": "selvane_beacon",
+ "kind": "beacon",
+ "culture": "selvane",
+ "name": "Overheard",
+ "state": "ready",
+ "short": "It looks broken. Ships that know better listen to the static.",
+ "long": "The faults in the signal are the signal. It tells Selvane ships which ports have become unsafe, and tells everyone else nothing.",
+ "model": "unspoken-answer/space/beacon.glb",
+ "values": {"job": "Seems to be a broken beacon.", "hull": 150},
+ "scan": {
+  "glance": "A faint pink light, badly out of order.",
+  "scan": "A failing transmitter with irregular gaps. It has been failing at the same rate for sixty years.",
+  "study": "The gaps spell out a list of harbors. One of them is the last place that you docked."
+ }
+}

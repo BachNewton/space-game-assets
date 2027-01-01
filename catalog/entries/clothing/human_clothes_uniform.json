@@ -1,0 +1,11 @@
+{
+ "id": "human_clothes_uniform",
+ "kind": "clothing",
+ "culture": "human",
+ "name": "Human uniform",
+ "state": "ready",
+ "short": "Plain, comfortable, and the same for every rank.",
+ "long": "The color shows the work and a small mark shows the rank. You have to stand close to see it, and that was the idea.",
+ "kit": "human_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 30}
+}

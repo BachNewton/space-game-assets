@@ -1,0 +1,21 @@
+{
+ "id": "human_derelict",
+ "kind": "derelict",
+ "culture": "human",
+ "name": "First Welcome",
+ "state": "ready",
+ "short": "An early human ship that went to say hello and didn't come back.",
+ "long": "She carried gifts, a choir recording and weapons that had been welded shut. She found somebody, and left nobody alive to say who. The gifts are gone. The weapons are still shut.",
+ "model": "common-resolve/space/derelict.glb",
+ "values": {
+  "abandoned_years": 100,
+  "way_in": "The forward airlock, which stands open.",
+  "salvage": ["good_ship_log", "good_hull_plate", "material_copper"],
+  "hull": 2600
+ },
+ "scan": {
+  "glance": "A small old human hull with one broken drive ring.",
+  "scan": "No power, no air. The commons is open to the stars. No marks of a fight.",
+  "study": "The ring failed first, and she couldn't go home. Whoever came afterward took the gifts and left something in exchange: a stone, set where the captain would have seen it."
+ }
+}

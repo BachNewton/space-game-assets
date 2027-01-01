@@ -1,0 +1,17 @@
+{
+ "id": "asteroid_ice_1",
+ "kind": "asteroid",
+ "culture": "none",
+ "name": "Ice shard",
+ "state": "ready",
+ "short": "A block of clean ice 15 m long.",
+ "long": "Water, air and fuel for a ship in trouble. Hallin crews mark these on their charts as gifts.",
+ "model": "shared/asteroids/ice_shard.glb",
+ "picture": "shared/renders/asteroids.png",
+ "values": {"type": "ice", "can_land": false, "materials": {"material_ice": 0.9}},
+ "scan": {
+  "glance": "A bright shard, 15 m.",
+  "scan": "Water ice, very pure.",
+  "study": "Enough air is locked in it to keep six people alive for three years, if they have power."
+ }
+}

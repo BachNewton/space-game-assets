@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_3",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Tarrow",
+ "state": "ready",
+ "short": "The Stelk home world: quiet rivers, full files and nothing left to dig.",
+ "long": "A third of the Stelk died here in the years before the record, over water that nobody could prove was theirs. Order ended that. In {stelk_capital} they will show you the line of graves, and then the line for permits.",
+ "system": "stelk_system",
+ "orbit": [3],
+ "values": {"owner": "Stelk"},
+ "scan": {
+  "scan": "Breathable, 18 degrees, orderly cities on regulated rivers. Every door reads a number.",
+  "study": "The rivers are measured at 4,000 points, and the count is public and true. It is the one thing that no official here has ever dared to falsify."
+ }
+}

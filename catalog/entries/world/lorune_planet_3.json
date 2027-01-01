@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_3",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Vellmere",
+ "state": "ready",
+ "short": "The Lorune home world: lakes, reed beds and nine thousand years of handwriting.",
+ "long": "The Lorune began to write things down because their lakes moved and nobody could agree on the old shore. They still argue, quietly and with sources. Students have lately begun to read the margins aloud.",
+ "system": "lorune_system",
+ "orbit": [3],
+ "values": {"owner": "Lorune"},
+ "scan": {
+  "scan": "Breathable, 12 degrees, a day of 38 hours. Shallow lakes, and a library the size of a mountain.",
+  "study": "One wing of the library isn't on its own plan. The plan says so, in pencil."
+ }
+}

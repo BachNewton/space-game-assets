@@ -1,0 +1,11 @@
+{
+ "id": "lorune_medical_bay",
+ "kind": "room",
+ "culture": "lorune",
+ "name": "Lorune medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Lorune ship.",
+ "long": "The medic writes down what the patient says and not only what it means. It has saved lives that way.",
+ "model": "second-memory/second_memory_medical_bay.glb",
+ "values": {"place": "lorune_ship", "room": "medical_bay", "beds": 2}
+}

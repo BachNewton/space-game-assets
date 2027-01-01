@@ -1,0 +1,29 @@
+{
+ "id": "kesh_ship",
+ "kind": "starship",
+ "culture": "kesh",
+ "name": "Foregone Conclusion",
+ "state": "ready",
+ "short": "An assault ship in twelve equal segments, never sent alone.",
+ "long": "Eighty-four Kesh and one administrator serve aboard. The hull follows the founders' drawing to the last oddity, because there must have been a reason. Its front segments open to let the assault out. She has little shield, no patience, and two to four others like her close behind.",
+ "model": "foregone-conclusion/foregone_conclusion.glb",
+ "values": {
+  "role": "Assault, in packs",
+  "build": "dense",
+  "split": {"shield": 10, "hull": 28, "beams": 27, "torpedoes": 23, "drive": 10, "reach": 2},
+  "beam": {"name": "Reeds", "range_m": 2200, "interval_s": 1.5},
+  "torpedo": {"name": "Notice torpedoes", "range_m": 7000, "interval_s": 10, "carried": 36},
+  "crew": {"normal": 85, "fewest": 8, "most": 200},
+  "cargo_t": 800,
+  "escape_places": 108,
+  "speed_ly_day": 1,
+  "range_ly": 130,
+  "jump_charge_s": 15,
+  "stance": {"distance_m": 1500, "leaves_at": 0}
+ },
+ "scan": {
+  "glance": "A Mandate assault ship: a twelve-sided pod, yellow-green light. There are usually more.",
+  "scan": "Heavy guns forward, thin shield, racks for thirty-six soldiers. All of them have the same build and the same face.",
+  "study": "Her plan allows for losses, and her makers wrote the number down. Alone she can be stopped. Her sisters will arrive at the minute that the order gives."
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "kesh_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "kesh",
+ "name": "The Standing Flame",
+ "state": "planned",
+ "short": "A mountain on the edge of night is so tall that its peak has always been in sunlight.",
+ "long": "A mountain on the edge of night is so tall that its peak has always been in sunlight. The peak blazes white over a black valley and is the only lamp the valley has ever had.",
+ "look": "A mountain on the edge of night is so tall that its peak has always been in sunlight. The peak blazes white over a black valley and is the only lamp the valley has ever had.",
+ "values": {"world": "kesh_planet_1", "number": 106, "type": "natural_wonder"},
+ "secret": "A twelve of Kesh comes here between orders, just to look. No schedule mentions it. Their administrator has noticed and must decide whether to report it, and has asked you what you would do."
+}

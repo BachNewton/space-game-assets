@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_3_moon_2",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Writling",
+ "state": "ready",
+ "short": "A small moon that turns as regularly as an office.",
+ "long": "It is used for storage and for training clerks. Apart from the basalt there is nothing remarkable about it.",
+ "system": "stelk_system",
+ "orbit": [3, 2],
+ "values": {},
+ "scan": {
+  "scan": "Basalt in very regular columns, no air, a fourteenth of normal gravity.",
+  "study": "The columns formed by themselves, as the lava cooled. There is a file about that, and it says otherwise."
+ }
+}

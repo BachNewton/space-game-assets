@@ -1,0 +1,30 @@
+{
+ "id": "freighter",
+ "kind": "civilian_ship",
+ "culture": "none",
+ "name": "Slow and Certain",
+ "state": "ready",
+ "short": "A bulk freighter with fourteen units on her keel and a colony waiting for each.",
+ "long": "Sixteen people live in the forward house, two hundred meters from the engines. They own a share of each cargo that arrives on time, so a detour round a war comes out of their own pay, and so does a distress call. She can't run and can't hide. Her safety is the convoy, if there is one.",
+ "model": "civilian-ships/slow_and_certain.glb",
+ "picture": "civilian-ships/renders/1_freighter.png",
+ "values": {
+  "role": "Bulk freight",
+  "build": "light",
+  "split": {"hull": 60, "beams": 5, "drive": 35},
+  "beam": {"name": "Rock breaker", "range_m": 800, "interval_s": 1},
+  "crew": {"normal": 16, "fewest": 2, "most": 24},
+  "cargo_t": 42000,
+  "escape_places": 24,
+  "speed_ly_day": 0.55,
+  "range_ly": 80,
+  "jump_charge_s": 60,
+  "stance": {"distance_m": 4000, "leaves_at": 0.9},
+  "price": 2400000
+ },
+ "scan": {
+  "glance": "A bulk freighter, over 300 m, fully loaded.",
+  "scan": "Sixteen aboard. One small mount against rocks. No shield. The cargo is worth far more than the ship.",
+  "study": "Her route and timetable are public, because whole colonies plan by them. So do pirates."
+ }
+}

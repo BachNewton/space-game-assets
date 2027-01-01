@@ -1,0 +1,11 @@
+{
+ "id": "lorune_gear_case",
+ "kind": "clothing",
+ "culture": "lorune",
+ "name": "Document case",
+ "state": "ready",
+ "short": "A sealed case to wear on the back.",
+ "long": "It floats, sends out a signal, and can survive a fire. It has done all three on one day.",
+ "kit": "lorune_people_kit",
+ "values": {"worn": "gear", "part": "case", "for": "away_team", "carries_kg": 4, "price": 30}
+}

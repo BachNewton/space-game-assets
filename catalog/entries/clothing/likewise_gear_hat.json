@@ -1,0 +1,12 @@
+{
+ "id": "likewise_gear_hat",
+ "kind": "clothing",
+ "culture": "likewise",
+ "name": "Hat",
+ "state": "ready",
+ "short": "A hat with a soft brim.",
+ "long": "It doesn't hide anything. They take it off when they greet you.",
+ "picture": "made-people/renders/67_likewise_crew.png",
+ "kit": "likewise_people_kit",
+ "values": {"worn": "gear", "part": "hat", "for": "anyone", "carries_kg": 0, "price": 5}
+}

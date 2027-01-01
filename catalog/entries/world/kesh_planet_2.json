@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_2",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "Preface",
+ "state": "ready",
+ "short": "A hot, plain world that comes before the real one.",
+ "long": "The founders landed here first. They stayed for 91 days and left no explanation.",
+ "system": "kesh_system",
+ "orbit": [2],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, 162 degrees. Caves, and a landing field older than any other in the system.",
+  "study": "The field was built for larger ships than the Mandate has ever had."
+ }
+}

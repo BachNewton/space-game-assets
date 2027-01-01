@@ -1,0 +1,16 @@
+{
+ "id": "hallin_planet_3_moon_3",
+ "kind": "world",
+ "culture": "hallin",
+ "name": "Stray",
+ "state": "ready",
+ "short": "A moon that came from somewhere else.",
+ "long": "It is the odd one out. Something flung it from another system long ago, and here it was caught.",
+ "system": "hallin_system",
+ "orbit": [3, 3],
+ "values": {},
+ "scan": {
+  "scan": "Old rock, no air, 67 below. Its make-up matches nothing else in the system.",
+  "study": "It spent about two billion years alone between the stars. Layers on its surface kept a record of the trip."
+ }
+}

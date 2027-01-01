@@ -1,0 +1,12 @@
+{
+ "id": "human_planet_3_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "human",
+ "name": "The Glass Rushes",
+ "state": "planned",
+ "short": "Sunlight has carved the ice into blades 40 m tall and as thin as a hand, all leaning toward noon.",
+ "long": "Sunlight has carved the ice into blades 40 m tall and as thin as a hand, all leaning toward noon. Only this weak gravity lets them stand, and the warmth of a suit can bring one down without a sound.",
+ "look": "Sunlight has carved the ice into blades 40 m tall and as thin as a hand, all leaning toward noon. Only this weak gravity lets them stand, and the warmth of a suit can bring one down without a sound.",
+ "values": {"world": "human_planet_3_moon_2", "number": 4, "type": "natural_wonder"},
+ "secret": "The blades hold layers of dust blown off young {human_planet_3}. The oldest layers are in the middle, where the gaps are narrowest."
+}

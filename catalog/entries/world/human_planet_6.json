@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_6",
+ "kind": "world",
+ "culture": "human",
+ "name": "Hush",
+ "state": "ready",
+ "short": "A blue, silent giant far from the sun.",
+ "long": "Humans named it for what you hear out here. It marks the end of the patrolled space and the start of the long flight to other stars.",
+ "system": "human_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant: water, ammonia and methane around a small core. Deep blue, almost no storms.",
+  "study": "Almost no radio noise either. It shields its moon from the sun's chatter, and that is the only reason why anyone comes."
+ }
+}

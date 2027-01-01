@@ -1,0 +1,11 @@
+{
+ "id": "amarit_clothes_field",
+ "kind": "clothing",
+ "culture": "amarit",
+ "name": "Field clothes",
+ "state": "ready",
+ "short": "Strong clothes for landings under fire.",
+ "long": "The back is the color of earth and the front is bright: hide from above, be seen by those who wait.",
+ "kit": "amarit_people_kit",
+ "values": {"worn": "outfits", "part": "field", "for": "away_team", "carries_kg": 5, "price": 34}
+}

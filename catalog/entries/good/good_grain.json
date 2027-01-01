@@ -1,0 +1,21 @@
+{
+ "id": "good_grain",
+ "kind": "good",
+ "culture": "marowen",
+ "name": "Island grain",
+ "state": "planned",
+ "short": "Plain grain that keeps for nine years.",
+ "long": "The Concord ships it below cost to anyone who is short of it. Two harbors once were, and nobody knew.",
+ "look": "Woven sacks with an amber stripe and a harbor stamp, stacked on a net.",
+ "values": {
+  "group": "food",
+  "price": 0.4,
+  "unit": "kilogram",
+  "mass_kg": 1,
+  "volume_m3": 0.0014,
+  "made_by": ["marowen", "amarit", "lorune"],
+  "wanted_by": ["hallin", "stelk", "brannoc", "pellin"],
+  "banned_by": [],
+  "danger": "none"
+ }
+}

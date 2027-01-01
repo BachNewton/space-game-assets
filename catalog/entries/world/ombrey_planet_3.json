@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_planet_3",
+ "kind": "world",
+ "culture": "ombrey",
+ "name": "Vaultmere",
+ "state": "ready",
+ "short": "The Ombrey home world: gold light on deep water, and a signature on everything.",
+ "long": "A mild and wealthy world. In {ombrey_capital} it is possible to buy safety, silence and a hospital bed. People who can't afford the third have started to gather in front of the first.",
+ "system": "ombrey_system",
+ "orbit": [3],
+ "values": {"owner": "Ombrey"},
+ "scan": {
+  "scan": "Breathable, 15 degrees, 1.05 g. Rich cities, shielded vaults, a great deal of encrypted traffic.",
+  "study": "Much of the wealth is promises held in other people's names. If three Houses failed in the same month, eleven worlds would go hungry. The Houses have calculated that too."
+ }
+}

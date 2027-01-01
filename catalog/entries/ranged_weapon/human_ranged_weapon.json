@@ -1,0 +1,22 @@
+{
+ "id": "human_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "human",
+ "name": "Longreach",
+ "state": "ready",
+ "short": "A two-handed pulse rifle with its setting on stun.",
+ "long": "Officers sign for it, and for every shot on the lethal setting. Most of them have never used that setting, and can tell you exactly how it works.",
+ "model": "common-resolve/equipment/longreach.glb",
+ "values": {
+  "damage": 14,
+  "interval_s": 0.6,
+  "shots": 40,
+  "reload_s": 2.5,
+  "range_m": 90,
+  "hands": 2,
+  "price": 420,
+  "mass_kg": 3.4,
+  "special": "Starts on stun and returns to it after every fight.",
+  "stun": 30
+ }
+}

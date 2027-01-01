@@ -1,0 +1,11 @@
+{
+ "id": "lorune_bridge",
+ "kind": "room",
+ "culture": "lorune",
+ "name": "Lorune bridge",
+ "state": "ready",
+ "short": "The bridge of the Lorune ship.",
+ "long": "The helm stands beside the reading desk. Before a hard decision somebody reads aloud what was done the last time.",
+ "model": "second-memory/second_memory_bridge.glb",
+ "values": {"place": "lorune_ship", "room": "bridge", "stations": 5}
+}

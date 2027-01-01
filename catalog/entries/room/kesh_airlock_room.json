@@ -1,0 +1,11 @@
+{
+ "id": "kesh_airlock_room",
+ "kind": "room",
+ "culture": "kesh",
+ "name": "Kesh airlock",
+ "state": "ready",
+ "short": "A lock for twelve at a time.",
+ "long": "Twelve hooks, twelve lamps. A lamp is lit for each one who has come back in.",
+ "model": "foregone-conclusion/airlock_interior.glb",
+ "values": {"place": "kesh_ship", "room": "airlock"}
+}

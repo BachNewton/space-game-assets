@@ -1,0 +1,11 @@
+{
+ "id": "pellin_gear_bobble_cap",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Knitted cap",
+ "state": "ready",
+ "short": "A knitted cap from home.",
+ "long": "Somebody's mother makes them for the whole wharf and refuses money.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "gear", "part": "bobble_cap", "for": "anyone", "carries_kg": 0, "price": 3}
+}

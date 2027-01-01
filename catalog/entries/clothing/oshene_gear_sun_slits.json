@@ -1,0 +1,11 @@
+{
+ "id": "oshene_gear_sun_slits",
+ "kind": "clothing",
+ "culture": "oshene",
+ "name": "Sun slits",
+ "state": "ready",
+ "short": "Narrow slits for the eyes against glare.",
+ "long": "They cut out everything except what you are looking at.",
+ "kit": "oshene_people_kit",
+ "values": {"worn": "gear", "part": "sun_slits", "for": "anyone", "carries_kg": 0, "price": 6}
+}

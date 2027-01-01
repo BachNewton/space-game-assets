@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_clothes_quay_vest",
+ "kind": "clothing",
+ "culture": "ombrey",
+ "name": "Quay vest",
+ "state": "ready",
+ "short": "A vest for the people who do the lifting.",
+ "long": "It is good cloth. The Houses have noticed that clients look at the porters first.",
+ "kit": "ombrey_people_kit",
+ "values": {"worn": "outfits", "part": "quay_vest", "for": "civilians", "carries_kg": 3, "price": 18}
+}

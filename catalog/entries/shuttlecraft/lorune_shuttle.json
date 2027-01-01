@@ -1,0 +1,27 @@
+{
+ "id": "lorune_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "lorune",
+ "name": "Margin Note",
+ "state": "ready",
+ "short": "A cutter for six that carries envoys and sealed papers, unarmed.",
+ "long": "Delegations trust it because it can't threaten them. It has no shield, no weapon and no recorder in the cabin. What is said aboard is written down only if everyone present agrees.",
+ "model": "second-memory/margin_note.glb",
+ "values": {
+  "role": "Envoys and papers",
+  "build": "light",
+  "split": {"hull": 45, "drive": 55},
+  "crew": {"normal": 2, "fewest": 1, "most": 8},
+  "cargo_t": 1,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 10,
+  "stance": {"distance_m": 4000, "leaves_at": 1}
+ },
+ "scan": {
+  "glance": "A Lorune cutter, under 10 m.",
+  "scan": "No shield, no weapons. One case aboard with a seal from two governments.",
+  "study": "Firing on it would break four treaties that are still in force. The College made sure that everyone signed them."
+ }
+}

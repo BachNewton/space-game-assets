@@ -1,0 +1,12 @@
+{
+ "id": "selvane_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "selvane",
+ "name": "The Listening Floor",
+ "state": "planned",
+ "short": "There is no air for sound, but lava running through pipes below makes the ground murmur, and you hear it through your boots.",
+ "long": "There is no air for sound, but lava running through pipes below makes the ground murmur, and you hear it through your boots. Young Selvane come here to learn how to listen.",
+ "look": "There is no air for sound, but lava running through pipes below makes the ground murmur, and you hear it through your boots. Young Selvane come here to learn how to listen.",
+ "values": {"world": "selvane_planet_5_moon_1", "number": 34, "type": "natural_wonder"},
+ "secret": "Under the murmur somebody is knocking, slowly and evenly. The nearest way into the pipes is 60 m off."
+}

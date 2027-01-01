@@ -1,0 +1,12 @@
+{
+ "id": "likewise_clothes_uniform",
+ "kind": "clothing",
+ "culture": "likewise",
+ "name": "Likewise uniform",
+ "state": "ready",
+ "short": "A ship's uniform with sleeves that stop short of the wrist.",
+ "long": "The seams on the wrist are the first thing that a stranger should see.",
+ "picture": "made-people/renders/67_likewise_crew.png",
+ "kit": "likewise_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 32}
+}

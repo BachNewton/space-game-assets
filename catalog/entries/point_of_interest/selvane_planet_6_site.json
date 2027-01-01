@@ -1,0 +1,12 @@
+{
+ "id": "selvane_planet_6_site",
+ "kind": "point_of_interest",
+ "culture": "selvane",
+ "name": "The Hovering Stones",
+ "state": "planned",
+ "short": "The ore in this valley loses all electrical resistance in the deep cold.",
+ "long": "The ore in this valley loses all electrical resistance in the deep cold. Magnetic boulders as big as houses float knee-high above it and drift away at a push.",
+ "look": "The ore in this valley loses all electrical resistance in the deep cold. Magnetic boulders as big as houses float knee-high above it and drift away at a push.",
+ "values": {"world": "selvane_planet_6", "number": 37, "type": "natural_wonder"},
+ "secret": "How far the ore reaches. Your lamps and boots warm it, and a boulder over warm ore comes down."
+}

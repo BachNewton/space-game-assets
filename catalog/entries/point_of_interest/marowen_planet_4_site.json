@@ -1,0 +1,12 @@
+{
+ "id": "marowen_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "marowen",
+ "name": "The Open Ring",
+ "state": "planned",
+ "short": "A living ring 90 m wide floats in the surf, with calm water inside.",
+ "long": "A living ring 90 m wide floats in the surf, with calm water inside. It opens for anything that needs shelter, boats included, and closes against storms. It has saved hundreds of crews.",
+ "look": "A living ring 90 m wide floats in the surf, with calm water inside. It opens for anything that needs shelter, boats included, and closes against storms. It has saved hundreds of crews.",
+ "values": {"world": "marowen_planet_4", "number": 14, "type": "living_thing"},
+ "secret": "What that costs it. Each opening tears the ring a little, and it is shrinking. The fishing fleet counts on it every winter and has only now thought to ask."
+}

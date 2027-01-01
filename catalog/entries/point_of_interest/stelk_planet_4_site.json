@@ -1,0 +1,12 @@
+{
+ "id": "stelk_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "stelk",
+ "name": "Block Nine",
+ "state": "planned",
+ "short": "The Directorate held people from {amarit_planet_3} here during the occupation.",
+ "long": "The Directorate held people from {amarit_planet_3} here during the occupation. They mended the cracks in the walls with yellow wire from broken lamps, and every mend is still listed as damage.",
+ "look": "The Directorate held people from {amarit_planet_3} here during the occupation. They mended the cracks in the walls with yellow wire from broken lamps, and every mend is still listed as damage.",
+ "values": {"world": "stelk_planet_4", "number": 78, "type": "ruin"},
+ "secret": "The register says that all of them were released. The names scratched beside the bunks say otherwise."
+}

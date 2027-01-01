@@ -1,0 +1,21 @@
+{
+ "id": "ombrey_derelict",
+ "kind": "derelict",
+ "culture": "ombrey",
+ "name": "Late Payment",
+ "state": "ready",
+ "short": "A House trader that was worth more lost than found.",
+ "long": "Her insurance was paid out within a week. That alone would be reason to look. The guarantee on her cargo has never been called in.",
+ "model": "compound-interest/space/derelict.glb",
+ "values": {
+  "abandoned_years": 180,
+  "way_in": "The display front, through a window.",
+  "salvage": ["good_antique", "good_contract_seal", "material_gold"],
+  "hull": 4200
+ },
+ "scan": {
+  "glance": "An eight-sided trader, gold paint gone dull.",
+  "scan": "The vault is open and empty, and the lock was worked from inside. The lifeboats are gone.",
+  "study": "She was emptied first and lost afterward. Three Houses would fall if someone carried the proof to the right table."
+ }
+}

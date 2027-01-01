@@ -1,0 +1,11 @@
+{
+ "id": "pellin_clothes_rain_vest",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Rain vest",
+ "state": "ready",
+ "short": "A short oiled vest for a wet moon.",
+ "long": "On {pellin_planet_3_moon_2} it rains sideways when the giant is overhead.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "outfits", "part": "rain_vest", "for": "civilians", "carries_kg": 1, "price": 7}
+}

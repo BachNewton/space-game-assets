@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_4",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Fence",
+ "state": "ready",
+ "short": "A cold rock with a crack that lights up.",
+ "long": "A small moon races round it so close that the ground flexes. Goods that fall off a transport tend to fall here.",
+ "system": "pellin_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "Rock and quartz, 91 below, no air. One long fault, working all the time.",
+  "study": "The crystals flash when they are squeezed. The flash travels along the fault with the moon, and honest people have built a clock on it."
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "oshene_clothes_field",
+ "kind": "clothing",
+ "culture": "oshene",
+ "name": "Field robe",
+ "state": "ready",
+ "short": "A robe that keeps its wearer at one temperature.",
+ "long": "An observer who shivers is a source of error.",
+ "kit": "oshene_people_kit",
+ "values": {"worn": "outfits", "part": "field", "for": "away_team", "carries_kg": 4, "price": 60}
+}

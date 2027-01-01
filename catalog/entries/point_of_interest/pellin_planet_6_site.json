@@ -1,0 +1,12 @@
+{
+ "id": "pellin_planet_6_site",
+ "kind": "point_of_interest",
+ "culture": "pellin",
+ "name": "The One Soft Landing",
+ "state": "planned",
+ "short": "An escape pod came down by chance on the only smooth patch for 1,000 km.",
+ "long": "An escape pod came down by chance on the only smooth patch for 1,000 km. Its pilot has been in cold sleep for ninety years, and the pod still has power for one waking.",
+ "look": "An escape pod came down by chance on the only smooth patch for 1,000 km. Its pilot has been in cold sleep for ninety years, and the pod still has power for one waking.",
+ "values": {"world": "pellin_planet_6", "number": 57, "type": "wreck"},
+ "secret": "Who she is, and whether to wake her. Families on {pellin_planet_3_moon_2} have been told for ninety years that she left forty people on a burning ship. Her log is locked, and only she can open it."
+}

@@ -1,0 +1,29 @@
+{
+ "id": "amarit_ship",
+ "kind": "starship",
+ "culture": "amarit",
+ "name": "Lamp Unbroken",
+ "state": "ready",
+ "short": "Two mended halves on one tether, flying in under fire to carry people out.",
+ "long": "Twelve people in three households crew her, and she has forty places. Her two halves swing on a tether, wrapped in overlapping bands that take hits for what is inside. Every repair is finished in gold, so that whoever comes later can see what broke and that it held.",
+ "model": "lamp-unbroken/lamp_unbroken.glb",
+ "values": {
+  "role": "Refuge, and carrying people home",
+  "build": "light",
+  "split": {"shield": 34, "hull": 24, "beams": 10, "torpedoes": 6, "drive": 20, "reach": 6},
+  "beam": {"name": "Lamp projectors", "range_m": 2500, "interval_s": 2},
+  "torpedo": {"name": "Candle torpedoes", "range_m": 8000, "interval_s": 16, "carried": 10},
+  "crew": {"normal": 12, "fewest": 2, "most": 40},
+  "cargo_t": 150,
+  "escape_places": 48,
+  "speed_ly_day": 1.1,
+  "range_ly": 140,
+  "jump_charge_s": 10,
+  "stance": {"distance_m": 3000, "leaves_at": 0.5}
+ },
+ "scan": {
+  "glance": "An Amarit refuge ship: two halves turning about each other, candle light between them.",
+  "scan": "Layered shield bands, light weapons, many warm bodies for so small a hull.",
+  "study": "The bands are arranged to cover a landing field below her and not the ship itself. She has been hit in the same places, over and over, and mended each time."
+ }
+}

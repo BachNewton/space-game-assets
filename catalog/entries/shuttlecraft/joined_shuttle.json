@@ -1,0 +1,27 @@
+{
+ "id": "joined_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "joined",
+ "name": "Every Courtesy",
+ "state": "ready",
+ "short": "The envoy craft: it lands without a sound, opens one wide door, and waits.",
+ "long": "One joined person sits at the front and has no need to. There are cradles in the back, clean and the right size. The door stays open as long as anyone is talking.",
+ "model": "unanimous/every_courtesy.glb",
+ "values": {
+  "role": "Invitation",
+  "build": "standard",
+  "split": {"shield": 45, "hull": 30, "drive": 25},
+  "crew": {"normal": 1, "fewest": 1, "most": 14},
+  "cargo_t": 2,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 30,
+  "stance": {"distance_m": 200, "leaves_at": 0.1}
+ },
+ "scan": {
+  "glance": "A white craft, 13 m. It has landed already.",
+  "scan": "Shield. No weapons. One wide door, and a warm empty space behind it.",
+  "study": "The cradles adjust to any species. Someone measured you from orbit, and one of them is now yours."
+ }
+}

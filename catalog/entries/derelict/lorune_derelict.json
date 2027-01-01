@@ -1,0 +1,21 @@
+{
+ "id": "lorune_derelict",
+ "kind": "derelict",
+ "culture": "lorune",
+ "name": "Torn Page",
+ "state": "ready",
+ "short": "An old Lorune ship with one ribbon where every other has two.",
+ "long": "She sailed with two hulls. The College's history says that the second was lost in an accident. Her own log is less sure.",
+ "model": "second-memory/space/derelict.glb",
+ "values": {
+  "abandoned_years": 640,
+  "way_in": "Where the second ribbon should be.",
+  "salvage": ["good_manuscript", "good_ship_log", "material_platinum"],
+  "hull": 3000
+ },
+ "scan": {
+  "glance": "One green ribbon of 62 m, curving round nothing.",
+  "scan": "The couplings to the second hull are undamaged. They were released.",
+  "study": "One half of the crew wanted to publish something and the other half wanted to burn it. They did what Lorune do. They each took a copy and left."
+ }
+}

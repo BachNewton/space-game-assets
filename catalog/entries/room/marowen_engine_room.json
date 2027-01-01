@@ -1,0 +1,11 @@
+{
+ "id": "marowen_engine_room",
+ "kind": "room",
+ "culture": "marowen",
+ "name": "Marowen engine room",
+ "state": "ready",
+ "short": "The engine room of the Marowen ship.",
+ "long": "Three drives, one for each hull, so that any of them can leave alone. Children are shown around, and told why.",
+ "model": "open-horizon/open_horizon_engine_room.glb",
+ "values": {"place": "marowen_ship", "room": "engine_room", "stations": 4}
+}

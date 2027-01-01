@@ -1,0 +1,11 @@
+{
+ "id": "joined_clothes_mantle",
+ "kind": "clothing",
+ "culture": "joined",
+ "name": "White mantle",
+ "state": "ready",
+ "short": "A mantle for those who meet visitors.",
+ "long": "It makes them look more like a person. That was worked out, and it is true.",
+ "kit": "joined_people_kit",
+ "values": {"worn": "outfits", "part": "mantle", "for": "anyone", "carries_kg": 0, "price": 1}
+}

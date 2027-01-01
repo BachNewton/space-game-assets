@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_2",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Pawnshop",
+ "state": "ready",
+ "short": "A hot desert that has bought and sold everything.",
+ "long": "Dust, heat, a long afternoon and fair credit. People come here when they have run out of other things to sell.",
+ "system": "pellin_system",
+ "orbit": [2],
+ "values": {},
+ "scan": {
+  "scan": "Thin air, 101 degrees, drifting sand over old hulls. One buried settlement with working lights.",
+  "study": "The hulls were landed on purpose, as walls. Somebody here expected a siege, and then opened a shop."
+ }
+}

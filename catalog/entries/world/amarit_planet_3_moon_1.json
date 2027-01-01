@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_3_moon_1",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Keepsake",
+ "state": "ready",
+ "short": "The moon that was left when its sister broke.",
+ "long": "{amarit_planet_3} used to have two. This one kept its distance and was spared.",
+ "system": "amarit_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, a tenth of normal gravity. One large block that doesn't belong here, standing upright.",
+  "study": "The block matches the ring. Somebody brushes the dust off it from time to time."
+ }
+}

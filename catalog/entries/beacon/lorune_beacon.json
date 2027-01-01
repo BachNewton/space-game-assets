@@ -1,0 +1,19 @@
+{
+ "id": "lorune_beacon",
+ "kind": "beacon",
+ "culture": "lorune",
+ "name": "Bookmark",
+ "state": "ready",
+ "short": "Left in space where something happened that somebody ought to remember.",
+ "long": "Each tells a story in the words of those who were there, and of both sides if there were two. They don't always agree.",
+ "model": "second-memory/space/beacon.glb",
+ "values": {
+  "job": "Marks the place where something happened.",
+  "hull": 180
+ },
+ "scan": {
+  "glance": "A lilac light with slow-moving leaves.",
+  "scan": "Two accounts of one battle, side by side. They differ in who fired first.",
+  "study": "A third account was added later, in small writing. It says that neither side did, and gives the source."
+ }
+}

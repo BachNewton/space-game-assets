@@ -1,0 +1,29 @@
+{
+ "id": "ferry",
+ "kind": "civilian_ship",
+ "culture": "none",
+ "name": "Every Half Hour",
+ "state": "ready",
+ "short": "A local ferry with thirty seats. The first ship seized in a war and the last to stop running.",
+ "long": "Both ends are the front. The pilot walks to the other cab and she goes back the way she came. The fare is small and children ride free. When a town has to be emptied, this is usually what it has.",
+ "model": "civilian-ships/every_half_hour.glb",
+ "picture": "civilian-ships/renders/6_ferry.png",
+ "values": {
+  "role": "Local passengers",
+  "build": "standard",
+  "split": {"hull": 50, "drive": 50},
+  "crew": {"normal": 2, "fewest": 1, "most": 60},
+  "cargo_t": 3,
+  "escape_places": 30,
+  "speed_ly_day": 0,
+  "range_ly": 0,
+  "jump_charge_s": 0,
+  "stance": {"distance_m": 3000, "leaves_at": 1},
+  "price": 140000
+ },
+ "scan": {
+  "glance": "A shuttle-ferry, 20 m.",
+  "scan": "One pilot, thirty seats, no shield and no weapons. It has no drive for the jump between stars.",
+  "study": "The route plate has been changed nine times in two wars. The pilot has not."
+ }
+}

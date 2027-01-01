@@ -1,0 +1,21 @@
+{
+ "id": "good_engine_part",
+ "kind": "good",
+ "culture": "pellin",
+ "name": "Second-hand engine parts",
+ "state": "planned",
+ "short": "Parts for an engine that might be yours.",
+ "long": "They were taken from ships that were wrecked, sold or not watched closely. They come with no papers, or with too many.",
+ "look": "An open crate with coils, valves and a pump, each tied with a colored rag.",
+ "values": {
+  "group": "ship_parts",
+  "price": 420,
+  "unit": "crate",
+  "mass_kg": 180,
+  "volume_m3": 0.5,
+  "made_by": ["pellin", "brannoc"],
+  "wanted_by": ["marowen", "hallin", "amarit", "kesh"],
+  "banned_by": [],
+  "danger": "none"
+ }
+}

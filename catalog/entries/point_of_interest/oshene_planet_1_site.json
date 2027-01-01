@@ -1,0 +1,12 @@
+{
+ "id": "oshene_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "oshene",
+ "name": "The Stopping Place",
+ "state": "planned",
+ "short": "A river of lava runs from the day side into the cold and freezes at the same spot every time.",
+ "long": "A river of lava runs from the day side into the cold and freezes at the same spot every time. It has built a stone wave 30 m high that hangs over you, as if about to break.",
+ "look": "A river of lava runs from the day side into the cold and freezes at the same spot every time. It has built a stone wave 30 m high that hangs over you, as if about to break.",
+ "values": {"world": "oshene_planet_1", "number": 20, "type": "natural_wonder"},
+ "secret": "Each layer in the wave is one flood, and thick layers mean that the star flared. The next flood can be worked out from them."
+}

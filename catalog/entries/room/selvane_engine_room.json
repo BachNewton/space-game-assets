@@ -1,0 +1,11 @@
+{
+ "id": "selvane_engine_room",
+ "kind": "room",
+ "culture": "selvane",
+ "name": "Selvane engine room",
+ "state": "ready",
+ "short": "The engine room of the Selvane ship.",
+ "long": "The heat has nowhere to go, so it is stored. A gauge by the door shows how many hours are left before the ship can be seen.",
+ "model": "unspoken-answer/unspoken_answer_engine_room.glb",
+ "values": {"place": "selvane_ship", "room": "engine_room", "stations": 2}
+}

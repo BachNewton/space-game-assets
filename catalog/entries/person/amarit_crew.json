@@ -1,0 +1,19 @@
+{
+ "id": "amarit_crew",
+ "kind": "person",
+ "culture": "amarit",
+ "name": "Amarit crew member",
+ "state": "ready",
+ "short": "She mends the ship, and counts aloud as people come aboard.",
+ "long": "The count stops at forty. Everyone on the field can hear it. She has never learned a way to say the last number.",
+ "model": "lamp-unbroken/amarit_crew.glb",
+ "picture": "lamp-unbroken/renders/8_crew_front.png",
+ "values": {
+  "species": "amarit",
+  "role": "Ship's mender",
+  "place": "amarit_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["amarit_scanner", "amarit_ranged_weapon"]
+ }
+}

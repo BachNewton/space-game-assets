@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_6_moon_1",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Lastfile",
+ "state": "ready",
+ "short": "The last address in the Directorate.",
+ "long": "One small office on a moon of ice, with one official in it, far from anyone who could give her an order.",
+ "system": "stelk_system",
+ "orbit": [6, 1],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 206 below. One room, one person, one message a year, and always the same.",
+  "study": "The message asks for a signature. It hasn't had one yet."
+ }
+}

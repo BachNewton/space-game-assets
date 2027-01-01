@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_3_moon_1",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Docket",
+ "state": "ready",
+ "short": "A moon with one very long queue.",
+ "long": "Anyone may appeal against the Directorate. They do it here. It takes a while.",
+ "system": "stelk_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, one enormous hall with sixty thousand people inside.",
+  "study": "The average wait is thirty-one years. Few give up, because leaving means that the ruling stands."
+ }
+}

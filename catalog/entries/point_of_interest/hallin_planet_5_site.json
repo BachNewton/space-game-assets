@@ -1,0 +1,12 @@
+{
+ "id": "hallin_planet_5_site",
+ "kind": "point_of_interest",
+ "culture": "hallin",
+ "name": "The Hearth Nobody Lit",
+ "state": "planned",
+ "short": "Uranium in the rock is rich enough to run as a natural reactor.",
+ "long": "Uranium in the rock is rich enough to run as a natural reactor. Ice melts into it, sets it going, boils off and lets it die, so a warm pool steams here every three hours on a world at 220 below.",
+ "look": "Uranium in the rock is rich enough to run as a natural reactor. Ice melts into it, sets it going, boils off and lets it die, so a warm pool steams here every three hours on a world at 220 below.",
+ "values": {"world": "hallin_planet_5", "number": 73, "type": "natural_wonder"},
+ "secret": "It has run for a million years, and something small lives around the edge of the pool, with no sun and no other heat. If life can begin here, it can begin almost anywhere."
+}

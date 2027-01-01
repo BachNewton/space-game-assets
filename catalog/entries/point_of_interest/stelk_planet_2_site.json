@@ -1,0 +1,12 @@
+{
+ "id": "stelk_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "stelk",
+ "name": "The Unnumbered",
+ "state": "planned",
+ "short": "In a cooling pit that closed long ago stand 214 people cast from slag.",
+ "long": "In a cooling pit that closed long ago stand 214 people cast from slag. Some worker made one of every person on the shift, each with a different face and none with a number.",
+ "look": "In a cooling pit that closed long ago stand 214 people cast from slag. Some worker made one of every person on the shift, each with a different face and none with a number.",
+ "values": {"world": "stelk_planet_2", "number": 75, "type": "hideout"},
+ "secret": "Who made them, and why. Pictures of staff are forbidden, and the maker would lose his work and his name. The last figure is new and only half done, so he is still here."
+}

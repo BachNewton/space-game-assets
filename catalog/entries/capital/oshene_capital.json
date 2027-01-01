@@ -1,0 +1,11 @@
+{
+ "id": "oshene_capital",
+ "kind": "capital",
+ "culture": "oshene",
+ "name": "Evenfall",
+ "state": "ready",
+ "short": "A city of pairs, where no door is opened by one person.",
+ "long": "Its towers stand apart so that nobody hears what the neighbors conclude. Students have begun to meet in the open ground between them, to ask about the colony that was not warned.",
+ "model": "still-reckoning/capital/capital.glb",
+ "values": {"world": "oshene_planet_3", "people": 260000}
+}

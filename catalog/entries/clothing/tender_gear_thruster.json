@@ -1,0 +1,12 @@
+{
+ "id": "tender_gear_thruster",
+ "kind": "clothing",
+ "culture": "tender",
+ "name": "Thruster pack",
+ "state": "ready",
+ "short": "Small jets for work in space.",
+ "long": "It has enough fuel to go out, and, as a rule, to come back with two people.",
+ "picture": "made-people/renders/67_tenders_crew.png",
+ "kit": "tender_people_kit",
+ "values": {"worn": "gear", "part": "thruster", "for": "away_team", "carries_kg": 0, "price": 260}
+}

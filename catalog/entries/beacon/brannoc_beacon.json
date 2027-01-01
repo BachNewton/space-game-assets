@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_beacon",
+ "kind": "beacon",
+ "culture": "brannoc",
+ "name": "Vigil lamp",
+ "state": "ready",
+ "short": "An ember lamp where a ship went first and didn't return.",
+ "long": "It gives her name, her hearth and the number who got out because of her. Clan ships cut their engines as they pass.",
+ "model": "oathkeepers-anvil/space/beacon.glb",
+ "values": {"job": "Burns where a clan ship was lost.", "hull": 260},
+ "scan": {
+  "glance": "A dark red flame, perfectly steady.",
+  "scan": "A ship's name, a hearth, and a number: 212 saved.",
+  "study": "The iron of the lamp comes from the ship. It is still warm, and is meant to stay so for a thousand years."
+ }
+}

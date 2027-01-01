@@ -1,0 +1,19 @@
+{
+ "id": "kesh_townsperson",
+ "kind": "person",
+ "culture": "kesh",
+ "name": "Kesh maker",
+ "state": "ready",
+ "short": "Forms shells, and mends the ones that come back.",
+ "long": "They can tell from the damage how it happened. They have changed the shape a little, without permission, and fewer come back with that hole.",
+ "model": "foregone-conclusion/civilians/kesh_townsperson.glb",
+ "picture": "foregone-conclusion/renders/60_civilians.png",
+ "values": {
+  "species": "kesh",
+  "role": "Maker of armor",
+  "place": "kesh_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

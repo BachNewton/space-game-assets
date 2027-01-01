@@ -1,0 +1,11 @@
+{
+ "id": "stelk_gear_sun_hat",
+ "kind": "clothing",
+ "culture": "stelk",
+ "name": "Sun hat",
+ "state": "ready",
+ "short": "A plain hat for outdoor duty.",
+ "long": "It is issued on the first day of summer whatever the weather.",
+ "kit": "stelk_people_kit",
+ "values": {"worn": "gear", "part": "sun_hat", "for": "anyone", "carries_kg": 0, "price": 5}
+}

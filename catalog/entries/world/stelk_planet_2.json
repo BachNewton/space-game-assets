@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_2",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Slagwright",
+ "state": "ready",
+ "short": "A hot rock covered in its own waste.",
+ "long": "They have dug here for three centuries. Half of the surface is what was left over.",
+ "system": "stelk_system",
+ "orbit": [2],
+ "values": {"materials": {"material_iron": 0.1, "material_copper": 0.05, "material_titanium": 0.1}},
+ "scan": {
+  "scan": "Slag, pits, 123 degrees, no air. Tens of thousands at work under domes.",
+  "study": "Production figures have been rising for ten years, and so have the shifts. The accident figures were discontinued."
+ }
+}

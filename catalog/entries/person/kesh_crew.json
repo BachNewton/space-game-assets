@@ -1,0 +1,19 @@
+{
+ "id": "kesh_crew",
+ "kind": "person",
+ "culture": "kesh",
+ "name": "Kesh soldier",
+ "state": "ready",
+ "short": "One of twelve with the same face, six years old and fully grown.",
+ "long": "They were raised for this. They have a name that is not in any file, and have told it to eleven people.",
+ "model": "foregone-conclusion/kesh_crew.glb",
+ "picture": "foregone-conclusion/renders/8_crew_front.png",
+ "values": {
+  "species": "kesh",
+  "role": "Soldier of a twelve",
+  "place": "kesh_ship",
+  "age": "young_adult",
+  "fights": true,
+  "carries": ["kesh_scanner", "kesh_ranged_weapon"]
+ }
+}

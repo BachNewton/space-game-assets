@@ -1,0 +1,18 @@
+{
+ "id": "joined_scanner",
+ "kind": "scanner",
+ "culture": "joined",
+ "name": "Discerner",
+ "state": "ready",
+ "short": "It looks at you and decides what is worth keeping.",
+ "long": "It sorts everything into two groups. For people there is only one group, and you are in it.",
+ "model": "unanimous/discerner.glb",
+ "values": {
+  "range_m": 300,
+  "seconds": {"scan": 2, "study": 8},
+  "best_at": ["life", "people", "machines"],
+  "price": 1,
+  "mass_kg": 0.4,
+  "special": "Sees at once what is worth keeping."
+ }
+}

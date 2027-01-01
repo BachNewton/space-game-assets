@@ -1,0 +1,19 @@
+{
+ "id": "lorune_suit",
+ "kind": "spacesuit",
+ "culture": "lorune",
+ "name": "Lorune suit",
+ "state": "ready",
+ "short": "A suit with a dry, sealed case for whatever is found.",
+ "long": "The case is better protected than the wearer. The College has been asked to change that and is studying the history of the question.",
+ "model": "second-memory/lorune_eva.glb",
+ "values": {
+  "species": "lorune",
+  "air_hours": 9,
+  "coldest_c": -200,
+  "hottest_c": 120,
+  "mass_kg": 46,
+  "thruster_ms": 16,
+  "price": 2900
+ }
+}

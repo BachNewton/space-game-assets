@@ -1,0 +1,12 @@
+{
+ "id": "amarit_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "amarit",
+ "name": "The Sister Stone",
+ "state": "planned",
+ "short": "Mendhome had a second moon once, and its pieces are the ring.",
+ "long": "Mendhome had a second moon once, and its pieces are the ring. One piece, 50 m tall, fell here and stands upright in its own small crater.",
+ "look": "Mendhome had a second moon once, and its pieces are the ring. One piece, 50 m tall, fell here and stands upright in its own small crater.",
+ "values": {"world": "amarit_planet_3_moon_1", "number": 85, "type": "natural_wonder"},
+ "secret": "One face of it was melted to glass, all at once, before the fall. The moon didn't simply break."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "likewise_gear_lamp",
+ "kind": "clothing",
+ "culture": "likewise",
+ "name": "Shoulder lamp",
+ "state": "ready",
+ "short": "A green lamp for the shoulder.",
+ "long": "They can see well in the dark. The lamp is for the others.",
+ "picture": "made-people/renders/67_likewise_crew.png",
+ "kit": "likewise_people_kit",
+ "values": {"worn": "gear", "part": "lamp", "for": "away_team", "carries_kg": 0, "price": 8}
+}

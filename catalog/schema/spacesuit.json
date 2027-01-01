@@ -1,0 +1,100 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "spacesuit",
+ "description": "A sealed suit",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "spacesuit"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "model": {
+   "$ref": "common.json#/$defs/model"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "species": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "air_hours": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000
+    },
+    "coldest_c": {
+     "type": "number",
+     "minimum": -273,
+     "maximum": 100
+    },
+    "hottest_c": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000
+    },
+    "mass_kg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 500
+    },
+    "thruster_ms": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 200,
+     "description": "All the speed that its thrusters can give"
+    },
+    "price": {
+     "$ref": "common.json#/$defs/marks"
+    }
+   },
+   "required": [
+    "species",
+    "air_hours",
+    "coldest_c",
+    "hottest_c",
+    "mass_kg",
+    "thruster_ms",
+    "price"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "model",
+  "values"
+ ],
+ "additionalProperties": false
+}

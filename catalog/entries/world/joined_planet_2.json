@@ -1,0 +1,16 @@
+{
+ "id": "joined_planet_2",
+ "kind": "world",
+ "culture": "joined",
+ "name": "Granted",
+ "state": "ready",
+ "short": "A bare world where nothing is ever thrown away.",
+ "long": "The Joined took the planet apart for metal, and kept what people had been carrying.",
+ "system": "joined_system",
+ "orbit": [2],
+ "values": {},
+ "scan": {
+  "scan": "Stripped rock, 61 degrees, no air. Objects in straight lines, millions of them.",
+  "study": "They are sorted by size and material. Somebody has also turned all the photographs face up."
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "tender_clothes_field",
+ "kind": "clothing",
+ "culture": "tender",
+ "name": "Field shell",
+ "state": "ready",
+ "short": "A sealed shell for dust, rain and mud.",
+ "long": "The joints are covered. It has taken two hundred years to get that approved.",
+ "picture": "made-people/renders/67_tenders_crew.png",
+ "kit": "tender_people_kit",
+ "values": {"worn": "outfits", "part": "field", "for": "away_team", "carries_kg": 10, "price": 210}
+}

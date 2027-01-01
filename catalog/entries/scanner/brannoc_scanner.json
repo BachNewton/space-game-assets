@@ -1,0 +1,18 @@
+{
+ "id": "brannoc_scanner",
+ "kind": "scanner",
+ "culture": "brannoc",
+ "name": "Plain Hearing",
+ "state": "ready",
+ "short": "Strikes a hull and hears where it will break.",
+ "long": "Every smith of the clans carries one and trusts it over any drawing. Breaching crews use the same tool for the opposite purpose.",
+ "model": "oathkeepers-anvil/plain_hearing.glb",
+ "values": {
+  "range_m": 6,
+  "seconds": {"scan": 3, "study": 15},
+  "best_at": ["structure"],
+  "price": 70,
+  "mass_kg": 1.8,
+  "special": "Strike, listen, and know where the metal is weak."
+ }
+}

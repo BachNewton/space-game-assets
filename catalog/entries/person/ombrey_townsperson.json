@@ -1,0 +1,19 @@
+{
+ "id": "ombrey_townsperson",
+ "kind": "person",
+ "culture": "ombrey",
+ "name": "Ombrey townsperson",
+ "state": "ready",
+ "short": "She works in the best hospital in known space, near the door.",
+ "long": "It is her job to tell people what it costs. She has begun to tell some of them about a Pellin ship.",
+ "model": "compound-interest/civilians/ombrey_townsperson.glb",
+ "picture": "compound-interest/renders/60_civilians.png",
+ "values": {
+  "species": "ombrey",
+  "role": "Nurse",
+  "place": "ombrey_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

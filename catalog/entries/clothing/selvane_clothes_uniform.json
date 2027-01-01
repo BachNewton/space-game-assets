@@ -1,0 +1,11 @@
+{
+ "id": "selvane_clothes_uniform",
+ "kind": "clothing",
+ "culture": "selvane",
+ "name": "Selvane uniform",
+ "state": "ready",
+ "short": "Dark outside and finely worked inside.",
+ "long": "Only the wearer and close friends ever see the lining.",
+ "kit": "selvane_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 65}
+}

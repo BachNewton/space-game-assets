@@ -1,0 +1,27 @@
+{
+ "id": "marowen_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "marowen",
+ "name": "Day Trip",
+ "state": "ready",
+ "short": "A survey craft that carries a shield and no weapon, on purpose.",
+ "long": "Two surveyors and their instruments, and room for a guest, because someone from each harbor is always asked along. The Concord argued for a year about arming it and decided that an unarmed boat is welcome in more places.",
+ "model": "open-horizon/day_trip.glb",
+ "values": {
+  "role": "Survey and visits",
+  "build": "light",
+  "split": {"shield": 45, "hull": 25, "drive": 30},
+  "crew": {"normal": 2, "fewest": 1, "most": 8},
+  "cargo_t": 2,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 15,
+  "stance": {"distance_m": 3000, "leaves_at": 0.9}
+ },
+ "scan": {
+  "glance": "A Marowen survey craft, 10 m.",
+  "scan": "Shielded, and no weapons at all. Its instruments are on and its data is being shared.",
+  "study": "The shield is strong for the size. They expect to be shot at and have decided not to shoot back."
+ }
+}

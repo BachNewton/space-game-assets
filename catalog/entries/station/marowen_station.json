@@ -1,0 +1,25 @@
+{
+ "id": "marowen_station",
+ "kind": "station",
+ "culture": "marowen",
+ "name": "Common Harbor",
+ "state": "ready",
+ "short": "An open quay in an S, with a harbor light and no weapons at all.",
+ "long": "Any ship may tie up, and the market in the middle never closes. The Concord put a shield around it and no guns. Its allies defend it, and everyone knows which allies. It has been tested twice.",
+ "model": "open-horizon/common_harbor.glb",
+ "values": {
+  "role": "Market and charts",
+  "build": "light",
+  "split": {"shield": 60, "hull": 40},
+  "people": {"live": 260, "guests": 120},
+  "berths": 2,
+  "bays": 2,
+  "services": ["trade", "repair", "fuel", "archive", "refuge"],
+  "open_to": "everyone"
+ },
+ "scan": {
+  "glance": "A Marowen harbor, lamps along the whole quay.",
+  "scan": "Shielded and unarmed. Several human and Hallin ships list it as a place they will defend.",
+  "study": "Every ship that docks has its charts copied, with leave, and posted in the market hall. The newest sheet is an hour old."
+ }
+}

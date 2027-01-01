@@ -1,0 +1,26 @@
+{
+ "id": "selvane_station",
+ "kind": "station",
+ "culture": "selvane",
+ "name": "Quiet Address",
+ "state": "ready",
+ "short": "A heap of folded dark blades. Each hides a slip that no other slip can see.",
+ "long": "No two openings face the same way, so nobody outside can tell who is docked, and nobody inside can either. Twenty-four residents keep it running. They know when a ship is due and what its crew eats, and nobody tells them where it has been.",
+ "model": "unspoken-answer/quiet_address.glb",
+ "values": {
+  "role": "Hidden anchorage",
+  "build": "dense",
+  "split": {"shield": 30, "hull": 30, "torpedoes": 30, "hide": 10},
+  "torpedo": {"name": "Hidden Postscripts", "range_m": 10000, "interval_s": 25, "carried": 80},
+  "people": {"live": 24, "guests": 72},
+  "berths": 2,
+  "bays": 2,
+  "services": ["repair", "fuel", "medical"],
+  "open_to": "its_own"
+ },
+ "scan": {
+  "glance": "A dark heap of plates. No lights, no beacon.",
+  "scan": "Shielded, with launchers hidden under at least three of the blades. Two slips may be occupied. You can't tell.",
+  "study": "It isn't on any chart, and the chart makers know that it's there. You were allowed to find it."
+ }
+}

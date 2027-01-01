@@ -1,0 +1,12 @@
+{
+ "id": "brannoc_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "brannoc",
+ "name": "The Moving Hole",
+ "state": "planned",
+ "short": "A huge, slow animal keeps one breathing hole open in the ice, and the fish gather around it.",
+ "long": "A huge, slow animal keeps one breathing hole open in the ice, and the fish gather around it. It has just crossed the line between two clans' fishing grounds, and both have brought their nets and their guns.",
+ "look": "A huge, slow animal keeps one breathing hole open in the ice, and the fish gather around it. It has just crossed the line between two clans' fishing grounds, and both have brought their nets and their guns.",
+ "values": {"world": "brannoc_planet_5_moon_2", "number": 44, "type": "living_thing"},
+ "secret": "Why it left. It hasn't moved in living memory, and the ice behind it is getting thin."
+}

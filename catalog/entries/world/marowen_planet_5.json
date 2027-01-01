@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_5",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Breakwater",
+ "state": "ready",
+ "short": "A great ringed wall against whatever drifts in.",
+ "long": "Its pull sweeps the system and its clouds feed the tankers. Pirates like the rings. So do the patrols.",
+ "system": "marowen_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen and helium, good deuterium, broad ice rings with a great deal of traffic hidden in them.",
+  "study": "Eleven transponders in the rings belong to ships that were reported lost. Three of them are moving."
+ }
+}

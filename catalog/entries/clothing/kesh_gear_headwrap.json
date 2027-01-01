@@ -1,0 +1,11 @@
+{
+ "id": "kesh_gear_headwrap",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Head wrap",
+ "state": "ready",
+ "short": "A strip of cloth tied around the head.",
+ "long": "It is made of spare cloth, and tied differently by each of them.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "gear", "part": "headwrap", "for": "civilians", "carries_kg": 0, "price": 2}
+}

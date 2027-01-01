@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_2_moon_1",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "Aside",
+ "state": "ready",
+ "short": "A small moon where radio dies.",
+ "long": "It hangs close and large over the dusk. Meetings are held here that did not take place.",
+ "system": "selvane_system",
+ "orbit": [2, 1],
+ "values": {"materials": {"material_copper": 0.4}},
+ "scan": {
+  "scan": "Metal-rich rock, no air. Signals fade near one crater and stop inside it.",
+  "study": "The ore soaks up radio at every frequency. Nobody can listen in there, and so it is the one place where the Selvane don't lower their voices."
+ }
+}

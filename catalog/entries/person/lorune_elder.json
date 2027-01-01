@@ -1,0 +1,19 @@
+{
+ "id": "lorune_elder",
+ "kind": "person",
+ "culture": "lorune",
+ "name": "Lorune elder",
+ "state": "ready",
+ "short": "She signed the letter that sent nine thousand people to the Joined.",
+ "long": "She believed that it was true. She reads the names at every anniversary, and doesn't leave out any of them.",
+ "model": "second-memory/civilians/lorune_elder.glb",
+ "picture": "second-memory/renders/60_civilians.png",
+ "values": {
+  "species": "lorune",
+  "role": "Former head of the archive",
+  "place": "lorune_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

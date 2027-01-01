@@ -1,0 +1,12 @@
+{
+ "id": "oshene_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "oshene",
+ "name": "The Disagreement",
+ "state": "planned",
+ "short": "Two lava vents share one hill and erupt at different times.",
+ "long": "Two lava vents share one hill and erupt at different times. Two Oshene teams on either side of a wall have measured them for eighty years, and their results contradict each other. They may not speak until the count is finished.",
+ "look": "Two lava vents share one hill and erupt at different times. Two Oshene teams on either side of a wall have measured them for eighty years, and their results contradict each other. They may not speak until the count is finished.",
+ "values": {"world": "oshene_planet_5_moon_1", "number": 25, "type": "outpost"},
+ "secret": "Both are right. Only someone who reads both books can see what that means: the ground between the vents is splitting, under the wall and both teams. Telling them ends eighty years of work."
+}

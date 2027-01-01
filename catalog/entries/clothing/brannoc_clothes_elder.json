@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_clothes_elder",
+ "kind": "clothing",
+ "culture": "brannoc",
+ "name": "Elder's coat",
+ "state": "ready",
+ "short": "A long coat with oaths stitched along the hem.",
+ "long": "Those that were kept are in brass thread. So are those that should not have been.",
+ "kit": "brannoc_people_kit",
+ "values": {"worn": "outfits", "part": "elder", "for": "civilians", "carries_kg": 0, "price": 28}
+}

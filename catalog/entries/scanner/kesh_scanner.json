@@ -1,0 +1,18 @@
+{
+ "id": "kesh_scanner",
+ "kind": "scanner",
+ "culture": "kesh",
+ "name": "Fair Reading",
+ "state": "ready",
+ "short": "A probe that only asks whether things are as they should be.",
+ "long": "It answers with one light, green or not. Some twelves have learned to open it and read the rest.",
+ "model": "foregone-conclusion/fair_reading.glb",
+ "values": {
+  "range_m": 200,
+  "seconds": {"scan": 4, "study": 18},
+  "best_at": ["machines", "structure", "life"],
+  "price": 110,
+  "mass_kg": 0.8,
+  "special": "Compares what it finds with what the order expects."
+ }
+}

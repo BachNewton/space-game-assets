@@ -1,0 +1,16 @@
+{
+ "id": "stelk_money",
+ "kind": "currency",
+ "culture": "stelk",
+ "name": "Permit unit",
+ "state": "planned",
+ "short": "State money that is valid only with a stamp.",
+ "long": "It never loses its worth and can't be used for anything unexpected. Outside the gates people take it at half its value, if there are no officials about.",
+ "look": "A square grey plastic note with a number, a date of expiry and a yellow-green stamp.",
+ "values": {
+  "form": "permit",
+  "marks_each": 1.2,
+  "way": "Nothing may be bought without a permit to buy it. The price is fixed and fair. The permit has a fee, and the fee has a queue.",
+  "taken_by": ["stelk", "ombrey"]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "pellin_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "pellin",
+ "name": "The Reading",
+ "state": "planned",
+ "short": "The treaty that ended the trade war between the Pellin and the Ombrey is cut into this cliff, in letters 2 mm high, so that nobody could ever alter it.",
+ "long": "The treaty that ended the trade war between the Pellin and the Ombrey is cut into this cliff, in letters 2 mm high, so that nobody could ever alter it. It names the debt that the Pellin still pay.",
+ "look": "The treaty that ended the trade war between the Pellin and the Ombrey is cut into this cliff, in letters 2 mm high, so that nobody could ever alter it. It names the debt that the Pellin still pay.",
+ "values": {"world": "pellin_planet_5_moon_2", "number": 56, "type": "monument"},
+ "secret": "Clause 4,112 says that the debt was settled ninety years ago. One clerk from each side has found it, and neither has told anyone. If it is read out, the Houses owe more than they have, and the peace rests on those payments."
+}

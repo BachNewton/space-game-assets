@@ -1,0 +1,19 @@
+{
+ "id": "kesh_beacon",
+ "kind": "beacon",
+ "culture": "kesh",
+ "name": "Standing instruction",
+ "state": "ready",
+ "short": "Repeats an order that was given long ago, until its hour comes.",
+ "long": "It is 16 m tall and sealed. At the set time it opens one of its twelve hatches, and every ship that hears it obeys.",
+ "model": "foregone-conclusion/space/beacon.glb",
+ "values": {
+  "job": "Gives ships of the Mandate their next order.",
+  "hull": 240
+ },
+ "scan": {
+  "glance": "A yellow-green light that counts.",
+  "scan": "A countdown. Nine hatches open, three closed. The next one opens in 61 days.",
+  "study": "Inside the three are orders that even the administrators haven't seen. One of the hatches is empty. You can tell by the weight."
+ }
+}

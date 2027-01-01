@@ -1,0 +1,22 @@
+{
+ "id": "selvane_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "selvane",
+ "name": "Quiet Word",
+ "state": "ready",
+ "short": "A silent pulse weapon that fits in a letter case.",
+ "long": "Nobody hears it and few people see it. The Assembly issues it with three cells and asks for three back.",
+ "model": "unspoken-answer/quiet_word.glb",
+ "values": {
+  "damage": 36,
+  "interval_s": 0.75,
+  "shots": 14,
+  "reload_s": 2,
+  "range_m": 40,
+  "hands": 1,
+  "price": 1100,
+  "mass_kg": 1.1,
+  "special": "Silent, and folds into a case that looks like anything else.",
+  "stun": 45
+ }
+}

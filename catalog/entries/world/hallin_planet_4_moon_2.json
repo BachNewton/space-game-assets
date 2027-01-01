@@ -1,0 +1,16 @@
+{
+ "id": "hallin_planet_4_moon_2",
+ "kind": "world",
+ "culture": "hallin",
+ "name": "Tarn",
+ "state": "ready",
+ "short": "A small moon with an open sea where none should be.",
+ "long": "Heat from below keeps the water free, and the weak gravity lets the waves grow tall and slow.",
+ "system": "hallin_system",
+ "orbit": [4, 2],
+ "values": {},
+ "scan": {
+  "scan": "Salt water at eleven degrees under thin air. Waves of 15 m at walking speed. Flying animals in large numbers.",
+  "study": "None of the animals ever lands, because there isn't any land. They sleep in the air, a few seconds at a time."
+ }
+}

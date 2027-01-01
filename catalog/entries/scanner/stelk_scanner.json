@@ -1,0 +1,18 @@
+{
+ "id": "stelk_scanner",
+ "kind": "scanner",
+ "culture": "stelk",
+ "name": "Inspection set",
+ "state": "ready",
+ "short": "A wand, a reader and a printer for tags.",
+ "long": "Whatever it finds gets a number, whether it is a crate or a child. Without a number nothing may leave.",
+ "model": "standing-order/inspection_set.glb",
+ "values": {
+  "range_m": 40,
+  "seconds": {"scan": 5, "study": 20},
+  "best_at": ["goods", "people", "records"],
+  "price": 260,
+  "mass_kg": 2.1,
+  "special": "Prints a tag that says what was found."
+ }
+}

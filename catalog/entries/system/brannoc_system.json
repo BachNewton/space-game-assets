@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_system",
+ "kind": "system",
+ "culture": "brannoc",
+ "name": "Orrhold",
+ "state": "ready",
+ "short": "An orange star, a heavy world, and twelve fires that can be seen from orbit.",
+ "long": "The clans come from deep gravity and short days. Their system is a chain of holds, each sworn to the next, and the last of them stands where the sun is one star among many.",
+ "data": "oathkeepers-anvil/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "An orange star and twelve fires on its third world.",
+  "scan": "A K-class star, seven planets, six moons. Dense worlds, a great deal of iron, strong forts on the outer moons.",
+  "study": "The forts on one side look toward Selvane space. They are older than the newest treaty and better kept."
+ }
+}

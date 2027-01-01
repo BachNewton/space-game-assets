@@ -1,0 +1,16 @@
+{
+ "id": "likewise_pack",
+ "kind": "tool",
+ "culture": "likewise",
+ "name": "Likewise pack",
+ "state": "ready",
+ "short": "A field pack with a spare cell for its owner.",
+ "long": "The cell would keep a person's suit alive for a week. Likewise carry two for that reason.",
+ "model": "made-people/likewise_pack.glb",
+ "values": {
+  "use": "Carries field gear and a spare power cell.",
+  "price": 120,
+  "mass_kg": 8,
+  "worn": true
+ }
+}

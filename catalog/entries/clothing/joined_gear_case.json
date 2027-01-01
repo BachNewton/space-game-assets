@@ -1,0 +1,11 @@
+{
+ "id": "joined_gear_case",
+ "kind": "clothing",
+ "culture": "joined",
+ "name": "White case",
+ "state": "ready",
+ "short": "A case with what is needed to take somebody in.",
+ "long": "It is light. It doesn't take much.",
+ "kit": "joined_people_kit",
+ "values": {"worn": "gear", "part": "case", "for": "away_team", "carries_kg": 3, "price": 1}
+}

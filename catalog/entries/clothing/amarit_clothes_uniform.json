@@ -1,0 +1,11 @@
+{
+ "id": "amarit_clothes_uniform",
+ "kind": "clothing",
+ "culture": "amarit",
+ "name": "Amarit ship clothes",
+ "state": "ready",
+ "short": "Woven layers in terracotta and indigo.",
+ "long": "Every household weaves its own edge. On a field full of people, children look for the edge.",
+ "kit": "amarit_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 20}
+}

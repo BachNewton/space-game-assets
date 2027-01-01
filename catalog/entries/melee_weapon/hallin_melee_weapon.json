@@ -1,0 +1,20 @@
+{
+ "id": "hallin_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "hallin",
+ "name": "Icebreaker spade",
+ "state": "ready",
+ "short": "A rescue spade with a sharpened edge.",
+ "long": "It opens hatches and digs out whoever is behind them. Hallin crews would ask you to remember which use came first.",
+ "model": "long-winter/icebreaker_spade.glb",
+ "values": {
+  "damage": 42,
+  "interval_s": 0.95,
+  "reach_m": 1.5,
+  "blocks": 0.35,
+  "hands": 2,
+  "price": 50,
+  "mass_kg": 3.2,
+  "special": "Digs, cuts ice, and gets a frozen hatch open."
+ }
+}

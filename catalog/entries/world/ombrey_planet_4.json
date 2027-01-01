@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_planet_4",
+ "kind": "world",
+ "culture": "ombrey",
+ "name": "Overdue",
+ "state": "ready",
+ "short": "A cold desert that is late with everything.",
+ "long": "Every survey said that its rivers would come back. Settlers borrowed money on that and lost it.",
+ "system": "ombrey_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "Dry channels, salt crust, thin air, 56 below. Water locked deep in the ground.",
+  "study": "There is life in the salt, waiting. The flood is a matter of when. So was the loan."
+ }
+}

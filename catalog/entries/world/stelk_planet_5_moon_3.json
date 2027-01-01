@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_5_moon_3",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Sealing",
+ "state": "ready",
+ "short": "A frozen desert that bleeds tar.",
+ "long": "Dark sand, no wind, and pools of red that harden like wax. Prints made here last for ever.",
+ "system": "stelk_system",
+ "orbit": [5, 3],
+ "values": {},
+ "scan": {
+  "scan": "Sand and frozen hydrocarbons at 154 below. Warm tar that rises in slow pulses.",
+  "study": "The tar has been taking prints for longer than there has been anyone to make them. The oldest pools have never been searched."
+ }
+}

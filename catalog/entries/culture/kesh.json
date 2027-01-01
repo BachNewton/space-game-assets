@@ -1,0 +1,26 @@
+{
+ "id": "kesh",
+ "kind": "culture",
+ "culture": "none",
+ "name": "The Provident Mandate",
+ "state": "ready",
+ "short": "Soldiers bred from one face, following sealed orders that still open on time.",
+ "long": "The founders planned everything and then stopped appearing. Kesh are raised in twelves, grown in four years, and serve for about fifteen. Idrin administrators open the sealed orders on their dates. Nobody can negotiate with a plan whose authors are gone, but a few soldiers have begun to ask why.",
+ "values": {
+  "species": "Kesh",
+  "species_plural": "Kesh",
+  "signature_color": "#c8f04a",
+  "wants": "To arrive on schedule. What the Kesh themselves want, nobody has asked them.",
+  "fears": "An order that is blank.",
+  "currency": "kesh_money",
+  "home": "kesh_planet_3",
+  "fights_to": "Arrive on schedule, in numbers, at any cost.",
+  "opening_reputation": -60,
+  "trade_manners": "There is no trade, only allotment. A few twelves swap small things among themselves, and no order mentions it."
+ },
+ "hail": {
+  "friendly": "This contact is not on the schedule. Keep talking.",
+  "wary": "You are early. Identify yourself so that it can be entered.",
+  "hostile": "The instruction gives this hour. Your objection has been noted."
+ }
+}

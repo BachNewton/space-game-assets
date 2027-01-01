@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_6",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "Afterthought",
+ "state": "ready",
+ "short": "A frozen world that even its discoverers nearly forgot.",
+ "long": "It was found last and lies farthest out, in a cold that changes how metal behaves.",
+ "system": "selvane_system",
+ "orbit": [6],
+ "values": {"materials": {"material_rare_earths": 0.5}},
+ "scan": {
+  "scan": "Ice at 230 below over magnetic ore. Strong, odd fields near the valleys.",
+  "study": "In this cold the ore carries current without any loss, for ever. A current that was started a billion years ago is still running."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "joined_planet_5_moon_2",
+ "kind": "world",
+ "culture": "joined",
+ "name": "Holdout",
+ "state": "ready",
+ "short": "An ice moon under the Joined's own fuel route.",
+ "long": "Ships pass over it every hour. It has been surveyed, listed and ruled out.",
+ "system": "joined_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 174 below. Old drill holes, natural caves. Nothing of value.",
+  "study": "The listing is wrong in one small respect. Whoever finds out should say so very quietly, or better still not at all."
+ }
+}

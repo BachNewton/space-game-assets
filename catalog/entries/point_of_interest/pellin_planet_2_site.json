@@ -1,0 +1,12 @@
+{
+ "id": "pellin_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "pellin",
+ "name": "The Unredeemed",
+ "state": "planned",
+ "short": "A shop in half a buried freighter lends money on anything.",
+ "long": "A shop in half a buried freighter lends money on anything. The rule has held for a century: you can always buy your own thing back, for exactly what you were lent.",
+ "look": "A shop in half a buried freighter lends money on anything. The rule has held for a century: you can always buy your own thing back, for exactly what you were lent.",
+ "values": {"world": "pellin_planet_2", "number": 49, "type": "settlement"},
+ "secret": "A Ledger House once pawned its own seal here, in secret, to get through a bad year. With the seal go all its contracts. The House and its rivals have both come for it, and both came armed."
+}

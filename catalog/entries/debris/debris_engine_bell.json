@@ -1,0 +1,12 @@
+{
+ "id": "debris_engine_bell",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Engine bell",
+ "state": "ready",
+ "short": "The outlet of a main engine, whole and worth a good price.",
+ "long": "The outlet of a main engine, whole and worth a good price. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/engine_bell.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["good_engine_part"]}
+}

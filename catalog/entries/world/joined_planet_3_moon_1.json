@@ -1,0 +1,16 @@
+{
+ "id": "joined_planet_3_moon_1",
+ "kind": "world",
+ "culture": "joined",
+ "name": "Abstention",
+ "state": "ready",
+ "short": "A small moon of which the Joined don't speak.",
+ "long": "It is always in view from the city and never mentioned. If you ask, they ask you something else.",
+ "system": "joined_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air. Nothing unusual. Nothing at all, in fact, in one place where there should be rubble.",
+  "study": "The gap is too clean to be natural. Somebody took great care that the Joined shouldn't notice it. It may be kinder to leave it out of your report."
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "kesh_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "kesh",
+ "name": "Settled Matter",
+ "state": "ready",
+ "short": "A clamp, a door, and twelve standing places.",
+ "long": "It flies to a hull, closes its claws and lowers the ramp. It carries no shield; the plan allows for losses. A twelve stays together on the way in, and those who come back take the empty places with them, because nobody else may stand there.",
+ "model": "foregone-conclusion/settled_matter.glb",
+ "values": {
+  "role": "Boarding",
+  "build": "armored",
+  "split": {"hull": 35, "beams": 25, "torpedoes": 20, "drive": 20},
+  "beam": {"name": "Short Reeds", "range_m": 900, "interval_s": 1},
+  "torpedo": {"name": "Small Notices", "range_m": 3000, "interval_s": 10, "carried": 4},
+  "crew": {"normal": 13, "fewest": 1, "most": 20},
+  "cargo_t": 1,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 20,
+  "stance": {"distance_m": 300, "leaves_at": 0}
+ },
+ "scan": {
+  "glance": "A Mandate boarding craft, 11 m. Claws folded.",
+  "scan": "No shield. Two beams, torpedoes, twelve soldiers. It isn't slowing down.",
+  "study": "The plan gives a third of these craft as lost before contact. The crews know the figure. It is painted inside the door."
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "stelk_planet_3_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "stelk",
+ "name": "The Unlicensed Structure",
+ "state": "planned",
+ "short": "Cooling lava split into thousands of six-sided columns, so regular that a Directorate survey recorded them as a building without a permit.",
+ "long": "Cooling lava split into thousands of six-sided columns, so regular that a Directorate survey recorded them as a building without a permit. They are among the finest in known space.",
+ "look": "Cooling lava split into thousands of six-sided columns, so regular that a Directorate survey recorded them as a building without a permit. They are among the finest in known space.",
+ "values": {"world": "stelk_planet_3_moon_2", "number": 77, "type": "natural_wonder"},
+ "secret": "The order to demolish them has been signed, and 300 prisoners are on their way to do it by hand, without enough air. The inspector on the spot knows that it is rock. To stop it, he must write that the record is wrong."
+}

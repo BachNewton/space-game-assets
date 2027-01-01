@@ -1,0 +1,19 @@
+{
+ "id": "ombrey_elder",
+ "kind": "person",
+ "culture": "ombrey",
+ "name": "Ombrey elder",
+ "state": "ready",
+ "short": "Her House stands surety for eleven worlds, and is tired.",
+ "long": "She knows precisely what will happen if it fails, and to whom. She sleeps very little and signs very slowly.",
+ "model": "compound-interest/civilians/ombrey_elder.glb",
+ "picture": "compound-interest/renders/60_civilians.png",
+ "values": {
+  "species": "ombrey",
+  "role": "Head of a small House",
+  "place": "ombrey_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

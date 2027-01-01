@@ -1,0 +1,11 @@
+{
+ "id": "stelk_medical_bay",
+ "kind": "room",
+ "culture": "stelk",
+ "name": "Stelk medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Stelk ship.",
+ "long": "Clean, equal and numbered. Detainees and officers get the same treatment, and the medic is proud of that.",
+ "model": "standing-order/standing_order_medical_bay.glb",
+ "values": {"place": "stelk_ship", "room": "medical_bay", "beds": 6}
+}

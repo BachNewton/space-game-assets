@@ -1,0 +1,11 @@
+{
+ "id": "stelk_engine_room",
+ "kind": "room",
+ "culture": "stelk",
+ "name": "Stelk engine room",
+ "state": "ready",
+ "short": "The engine room of the Stelk ship.",
+ "long": "Every valve is numbered. The emergency stop needs a form, and the form hangs next to it, filled in, except for the date.",
+ "model": "standing-order/standing_order_engine_room.glb",
+ "values": {"place": "stelk_ship", "room": "engine_room", "stations": 6}
+}

@@ -1,0 +1,16 @@
+{
+ "id": "hallin_satellite_a",
+ "kind": "satellite",
+ "culture": "hallin",
+ "name": "Listener",
+ "state": "ready",
+ "short": "Hears the calls that are too weak for anybody else.",
+ "long": "Every one of them is a call that somebody might have missed. When two come in the same hour it passes on both, and doesn't choose. That is done by people.",
+ "model": "long-winter/space/satellite_a.glb",
+ "values": {"job": "Listens for distress calls.", "hull": 130},
+ "scan": {
+  "glance": "A frost-white frame with a lamp burning on it.",
+  "scan": "Receivers so sensitive that a suit radio is enough. It answers each call at once with one sentence: we hear you.",
+  "study": "The sentence was recorded by a watch-keeper, and not by a machine. It was decided that this matters."
+ }
+}

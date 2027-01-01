@@ -1,0 +1,11 @@
+{
+ "id": "selvane_gear_shade_cap",
+ "kind": "clothing",
+ "culture": "selvane",
+ "name": "Shade cap",
+ "state": "ready",
+ "short": "A cap with a brim that hides the eyes.",
+ "long": "It is considered polite to lift it, briefly.",
+ "kit": "selvane_people_kit",
+ "values": {"worn": "gear", "part": "shade_cap", "for": "anyone", "carries_kg": 0, "price": 7}
+}

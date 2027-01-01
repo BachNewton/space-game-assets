@@ -1,0 +1,12 @@
+{
+ "id": "likewise_clothes_field",
+ "kind": "clothing",
+ "culture": "likewise",
+ "name": "Field clothes",
+ "state": "ready",
+ "short": "Light field clothes without insulation.",
+ "long": "The pocket on the chest is for other people's medicine.",
+ "picture": "made-people/renders/67_likewise_crew.png",
+ "kit": "likewise_people_kit",
+ "values": {"worn": "outfits", "part": "field", "for": "away_team", "carries_kg": 5, "price": 50}
+}

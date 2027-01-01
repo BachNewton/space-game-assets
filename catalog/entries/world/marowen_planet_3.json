@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_3",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Islen",
+ "state": "ready",
+ "short": "The Marowen home world: a thousand islands and no wall.",
+ "long": "Islanders learned early that a neighbor's news could save them. Two harbors starved because that news came too late, and their names are still on the charts, with nothing beside them.",
+ "system": "marowen_system",
+ "orbit": [3],
+ "values": {"owner": "Marowen"},
+ "scan": {
+  "scan": "Warm seas, breathable air, ten thousand islands. Every settlement shows a light and answers a call.",
+  "study": "Some islands are marked as harbors and hold nobody. They are kept lit all the same. Ask before you tie up there."
+ }
+}

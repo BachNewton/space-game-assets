@@ -1,0 +1,12 @@
+{
+ "id": "selvane_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "selvane",
+ "name": "The Convincing Wreck",
+ "state": "planned",
+ "short": "This crashed ship never flew.",
+ "long": "This crashed ship never flew. The Assembly built it, papers and scorch marks included, for the Hearth-Oath Clans to find.",
+ "look": "This crashed ship never flew. The Assembly built it, papers and scorch marks included, for the Hearth-Oath Clans to find.",
+ "values": {"world": "selvane_planet_1", "number": 29, "type": "wreck"},
+ "secret": "The forger hid one true thing among the lies. It was the only way she could tell anyone."
+}

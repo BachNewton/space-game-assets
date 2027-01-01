@@ -1,0 +1,28 @@
+{
+ "id": "ombrey_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "ombrey",
+ "name": "Petty Cash",
+ "state": "ready",
+ "short": "A House launch that carries contracts, coin and the people who sign for both.",
+ "long": "Its cabin has a table with room for two parties and a witness. It carries a shield and a gun for the same reason that a bank has a door. Every trip is insured, and the premium depends on the passenger.",
+ "model": "compound-interest/petty_cash.glb",
+ "values": {
+  "role": "Contracts and couriers",
+  "build": "standard",
+  "split": {"shield": 35, "hull": 30, "beams": 15, "drive": 20},
+  "beam": {"name": "Small Guarantor", "range_m": 1200, "interval_s": 1.5},
+  "crew": {"normal": 2, "fewest": 1, "most": 8},
+  "cargo_t": 3,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 20,
+  "stance": {"distance_m": 900, "leaves_at": 0.4}
+ },
+ "scan": {
+  "glance": "An Ombrey launch, 10 m, polished.",
+  "scan": "Good shield, one turret, one strongbox bolted to the frame.",
+  "study": "The strongbox is the strongest part of the hull. In a wreck it would be found first, and intact."
+ }
+}

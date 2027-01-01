@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_5_moon_2",
+ "kind": "world",
+ "culture": "human",
+ "name": "Stillwater",
+ "state": "ready",
+ "short": "An ice moon with a dark, clear sea beneath.",
+ "long": "Under the ice lies more water than {human_planet_3} has. Few places hide so little and are understood so badly.",
+ "system": "human_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Ice of unusual clarity, then a deep salt ocean. Something below changes the chemistry of the water by a tiny amount, regularly.",
+  "study": "The change follows no tide and no temperature. Regular isn't proof of life, and the survey says so, but it also asks for a second team."
+ }
+}

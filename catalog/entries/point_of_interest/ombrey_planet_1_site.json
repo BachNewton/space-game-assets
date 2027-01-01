@@ -1,0 +1,12 @@
+{
+ "id": "ombrey_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "ombrey",
+ "name": "The First Coins",
+ "state": "planned",
+ "short": "The slow swing between heat and cold peels round flakes off the boulders, flat as coins and as wide as a table.",
+ "long": "The slow swing between heat and cold peels round flakes off the boulders, flat as coins and as wide as a table. They lie in heaps, and another springs loose with a jolt every few minutes.",
+ "look": "The slow swing between heat and cold peels round flakes off the boulders, flat as coins and as wide as a table. They lie in heaps, and another springs loose with a jolt every few minutes.",
+ "values": {"world": "ombrey_planet_1", "number": 58, "type": "natural_wonder"},
+ "secret": "The first House took a small one as its first coin. The mark on it matches one boulder here. Two Houses claim that boulder, and the right to mint goes with it."
+}

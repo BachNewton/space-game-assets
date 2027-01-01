@@ -1,0 +1,11 @@
+{
+ "id": "amarit_gear_pouches",
+ "kind": "clothing",
+ "culture": "amarit",
+ "name": "Belt pouches",
+ "state": "ready",
+ "short": "Woven pouches for small things.",
+ "long": "One is for the things of a person who can't carry them any more.",
+ "kit": "amarit_people_kit",
+ "values": {"worn": "gear", "part": "pouches", "for": "anyone", "carries_kg": 4, "price": 4}
+}

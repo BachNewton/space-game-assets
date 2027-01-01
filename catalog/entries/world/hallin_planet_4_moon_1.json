@@ -1,0 +1,16 @@
+{
+ "id": "hallin_planet_4_moon_1",
+ "kind": "world",
+ "culture": "hallin",
+ "name": "Vigil",
+ "state": "ready",
+ "short": "The moon where rescuers learn what it is like.",
+ "long": "Close enough to the storm lanes to be useful, and cold enough to be honest.",
+ "system": "hallin_system",
+ "orbit": [4, 1],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 189 below. One ship, far down in it, with power and people aboard.",
+  "study": "That ship isn't in distress. The screams are part of it. Please don't respond, unless you would like to take the course."
+ }
+}

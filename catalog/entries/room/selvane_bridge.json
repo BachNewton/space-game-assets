@@ -1,0 +1,11 @@
+{
+ "id": "selvane_bridge",
+ "kind": "room",
+ "culture": "selvane",
+ "name": "Selvane bridge",
+ "state": "ready",
+ "short": "The bridge of the Selvane ship.",
+ "long": "Dark, close and quiet. Every screen can be read from one seat only.",
+ "model": "unspoken-answer/unspoken_answer_bridge.glb",
+ "values": {"place": "selvane_ship", "room": "bridge", "stations": 5}
+}

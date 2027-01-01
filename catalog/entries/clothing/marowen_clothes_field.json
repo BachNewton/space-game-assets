@@ -1,0 +1,11 @@
+{
+ "id": "marowen_clothes_field",
+ "kind": "clothing",
+ "culture": "marowen",
+ "name": "Shore clothes",
+ "state": "ready",
+ "short": "Made for cold water and long walks.",
+ "long": "It floats, and holds up whoever is in it.",
+ "kit": "marowen_people_kit",
+ "values": {"worn": "outfits", "part": "field", "for": "away_team", "carries_kg": 4, "price": 48}
+}

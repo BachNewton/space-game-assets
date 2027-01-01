@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_clothes_long_coat",
+ "kind": "clothing",
+ "culture": "ombrey",
+ "name": "Long coat",
+ "state": "ready",
+ "short": "A heavy coat with a good deal of gold on it.",
+ "long": "It is meant to say that its owner could lose it and not mind.",
+ "kit": "ombrey_people_kit",
+ "values": {"worn": "outfits", "part": "long_coat", "for": "civilians", "carries_kg": 1, "price": 60}
+}

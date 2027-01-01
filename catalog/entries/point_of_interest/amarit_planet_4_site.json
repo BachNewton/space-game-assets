@@ -1,0 +1,12 @@
+{
+ "id": "amarit_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "amarit",
+ "name": "Eleven Years Street",
+ "state": "planned",
+ "short": "A worn-out ship full of exiles could go no farther.",
+ "long": "A worn-out ship full of exiles could go no farther. They stood her pieces on end as houses, and for eleven years this was a street, with a school and a clinic.",
+ "look": "A worn-out ship full of exiles could go no farther. They stood her pieces on end as houses, and for eleven years this was a street, with a school and a clinic.",
+ "values": {"world": "amarit_planet_4", "number": 86, "type": "ruin"},
+ "secret": "One household stayed when the rescue came. Their lamp is still wired up, and the reason is written on the inside of the door."
+}

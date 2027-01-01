@@ -1,0 +1,21 @@
+{
+ "id": "stelk_derelict",
+ "kind": "derelict",
+ "culture": "stelk",
+ "name": "Prior Notice",
+ "state": "ready",
+ "short": "A customs cutter from the days when the Directorate guarded people.",
+ "long": "She stood between a grain convoy and raiders, and lost. In the files she is listed as equipment written off. The convoy's descendants put flowers on her, once a year, without a permit.",
+ "model": "standing-order/space/derelict.glb",
+ "values": {
+  "abandoned_years": 200,
+  "way_in": "The inspection collar.",
+  "salvage": ["good_permit_stamp", "good_ship_log", "material_iron"],
+  "hull": 5200
+ },
+ "scan": {
+  "glance": "A small square cutter with a grey hull and no lights.",
+  "scan": "Damage from nine directions. Every form aboard is filled in, the last one in haste.",
+  "study": "The last form asks for permission to abandon ship. It is signed once. They were waiting for the second signature."
+ }
+}

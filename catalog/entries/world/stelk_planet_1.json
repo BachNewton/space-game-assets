@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_1",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Forfeit",
+ "state": "ready",
+ "short": "A lava world where seized ships wait in the dark.",
+ "long": "The night side is cold and out of reach, which makes it useful. The Directorate leaves things here that it doesn't wish to discuss.",
+ "system": "stelk_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "Molten day side, no air. On the night side, long rows of ships without power.",
+  "study": "Two hundred and six ships. By Directorate law each owner may appeal. The form has to be handed in on board."
+ }
+}

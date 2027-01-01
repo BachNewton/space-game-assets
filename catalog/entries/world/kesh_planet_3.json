@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_3",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "Tenet",
+ "state": "ready",
+ "short": "The home of the Mandate: warm, green, and not theirs.",
+ "long": "The Kesh were raised here, and the founders who designed them came from somewhere else. Short days, storms, rows of shells in the fields. In {kesh_capital} thirty floors of children are learning to march, and lately to ask.",
+ "system": "kesh_system",
+ "orbit": [3],
+ "values": {"owner": "Kesh"},
+ "scan": {
+  "scan": "Breathable, 27 degrees, a day of 18 hours. Nurseries in rows, barracks in rows, one office that never opens.",
+  "study": "No house here is older than three hundred years and no grave is older than that either. The Mandate came from somewhere. It isn't in the files, and asking has been forbidden in writing."
+ }
+}

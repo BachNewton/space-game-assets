@@ -1,0 +1,11 @@
+{
+ "id": "oshene_engine_room",
+ "kind": "room",
+ "culture": "oshene",
+ "name": "Oshene engine room",
+ "state": "ready",
+ "short": "The engine room of the Oshene ship.",
+ "long": "Everything that could shake is hung on springs. The engineers wear felt soles.",
+ "model": "still-reckoning/still_reckoning_engine_room.glb",
+ "values": {"place": "oshene_ship", "room": "engine_room", "stations": 4}
+}

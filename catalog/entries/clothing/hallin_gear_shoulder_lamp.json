@@ -1,0 +1,11 @@
+{
+ "id": "hallin_gear_shoulder_lamp",
+ "kind": "clothing",
+ "culture": "hallin",
+ "name": "Shoulder lamp",
+ "state": "ready",
+ "short": "A coral lamp that burns for a month.",
+ "long": "It is never switched off outdoors. If it goes out, people start to walk toward it.",
+ "kit": "hallin_people_kit",
+ "values": {"worn": "gear", "part": "shoulder_lamp", "for": "away_team", "carries_kg": 0, "price": 8}
+}

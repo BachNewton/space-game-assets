@@ -1,0 +1,95 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "clothing",
+ "description": "An outfit, or something worn with it, out of a people kit",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "clothing"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "model": {
+   "$ref": "common.json#/$defs/model"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "worn": {
+     "enum": [
+      "outfits",
+      "gear"
+     ]
+    },
+    "part": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_]+$",
+     "description": "Its key in the kit's kit.json"
+    },
+    "for": {
+     "enum": [
+      "crew",
+      "away_team",
+      "civilians",
+      "anyone"
+     ]
+    },
+    "carries_kg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "price": {
+     "$ref": "common.json#/$defs/marks"
+    }
+   },
+   "required": [
+    "worn",
+    "part",
+    "for",
+    "price"
+   ],
+   "additionalProperties": false
+  },
+  "kit": {
+   "$ref": "common.json#/$defs/id"
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "values",
+  "kit"
+ ],
+ "additionalProperties": false
+}

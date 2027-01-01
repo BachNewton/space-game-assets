@@ -1,0 +1,30 @@
+{
+ "id": "hallin_ship",
+ "kind": "starship",
+ "culture": "hallin",
+ "name": "Long Winter",
+ "state": "ready",
+ "short": "A rescue cutter with more beds than crew and a shield wide enough for two ships.",
+ "long": "Forty-two Hallin live aboard, with more beds than people. The shelter wards are kept warm and empty for whoever is found. Each of the four outer modules is a lifeboat. Her shield reaches out over a ship alongside, and she has held it there until her own emitters burned.",
+ "model": "long-winter/long_winter.glb",
+ "values": {
+  "role": "Rescue and border watch",
+  "build": "standard",
+  "split": {"shield": 38, "hull": 20, "beams": 11, "torpedoes": 7, "drive": 12, "reach": 12},
+  "beam": {"name": "Warding beams", "range_m": 3000, "interval_s": 2},
+  "torpedo": {"name": "Signal torpedoes", "range_m": 9000, "interval_s": 15, "carried": 20},
+  "tractor_range_m": 2000,
+  "crew": {"normal": 42, "fewest": 4, "most": 320},
+  "cargo_t": 900,
+  "escape_places": 384,
+  "speed_ly_day": 1.4,
+  "range_ly": 160,
+  "jump_charge_s": 15,
+  "stance": {"distance_m": 1500, "leaves_at": 0.3}
+ },
+ "scan": {
+  "glance": "A Hallin rescue ship: a bundle of frosted prisms, every lamp lit.",
+  "scan": "An unusually wide shield, strong tractors, hundreds of empty beds at cabin heat. The guns are few and point outward.",
+  "study": "Her shield can be pushed out around a second hull at the cost of her own protection. It is the only shield of its kind, and the Rimewatch gives the plans to anyone who asks. Few others build it."
+ }
+}

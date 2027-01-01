@@ -1,0 +1,19 @@
+{
+ "id": "hallin_suit",
+ "kind": "spacesuit",
+ "culture": "hallin",
+ "name": "Hallin suit",
+ "state": "ready",
+ "short": "The warmest suit there is, with a lamp that stays lit.",
+ "long": "It was made for the ice and for carrying people over it. The lamp on the chest has its own cell, and burns for a year.",
+ "model": "long-winter/hallin_eva.glb",
+ "values": {
+  "species": "hallin",
+  "air_hours": 14,
+  "coldest_c": -245,
+  "hottest_c": 90,
+  "mass_kg": 71,
+  "thruster_ms": 15,
+  "price": 2600
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "hallin_planet_4",
+ "kind": "world",
+ "culture": "hallin",
+ "name": "Palisade",
+ "state": "ready",
+ "short": "A ringed blue giant that stands in the storm.",
+ "long": "It takes the worst of what blows in from the north. Ships in trouble try to get behind it, and the Rimewatch knows to look there first.",
+ "system": "hallin_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant, 179 below, charged rings that spoil every signal. Six wrecks in low orbit.",
+  "study": "All six wrecks are on the sheltered side. They had nearly made it."
+ }
+}

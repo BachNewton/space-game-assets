@@ -1,0 +1,11 @@
+{
+ "id": "hallin_clothes_resident",
+ "kind": "clothing",
+ "culture": "hallin",
+ "name": "Ward clothes",
+ "state": "ready",
+ "short": "Soft clothes for people who sit beside beds.",
+ "long": "The pockets are for hand warmers and for letters to be sent.",
+ "kit": "hallin_people_kit",
+ "values": {"worn": "outfits", "part": "resident", "for": "civilians", "carries_kg": 1, "price": 14}
+}

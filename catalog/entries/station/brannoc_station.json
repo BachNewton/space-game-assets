@@ -1,0 +1,27 @@
+{
+ "id": "brannoc_station",
+ "kind": "station",
+ "culture": "brannoc",
+ "name": "Common Hearth",
+ "state": "ready",
+ "short": "An armored shipyard where the clans are born, armed, mended and mourned.",
+ "long": "Nine hundred people live here and raise the families of two crews. Two drydocks grip a ship like a jaw. In the kitchens a place is laid for everyone who went out, and cleared when it is known that they won't come back.",
+ "model": "oathkeepers-anvil/common_hearth.glb",
+ "values": {
+  "role": "Shipyard and home of the clans' families",
+  "build": "armored",
+  "split": {"shield": 30, "hull": 35, "beams": 20, "torpedoes": 15},
+  "beam": {"name": "Yard beams", "range_m": 3500, "interval_s": 1.5},
+  "torpedo": {"name": "Hammerfall torpedoes", "range_m": 6000, "interval_s": 14, "carried": 200},
+  "people": {"live": 900, "guests": 288},
+  "berths": 2,
+  "bays": 2,
+  "services": ["repair", "fuel", "medical", "shipyard"],
+  "open_to": "those_it_knows"
+ },
+ "scan": {
+  "glance": "A Brannoc yard: black iron and furnace light.",
+  "scan": "Massive armor, heavy beams and launchers, two drydocks. The heat in it never goes out.",
+  "study": "Half of the plating comes from ships that were lost. Each plate still carries the name of the hull that it came from."
+ }
+}

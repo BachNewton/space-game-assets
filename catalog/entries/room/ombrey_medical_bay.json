@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_medical_bay",
+ "kind": "room",
+ "culture": "ombrey",
+ "name": "Ombrey medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Ombrey ship.",
+ "long": "The best equipment that money can buy, and nobody aboard is billed. Ashore it is different, and the medics have been saying so for a century.",
+ "model": "compound-interest/compound_interest_medical_bay.glb",
+ "values": {"place": "ombrey_ship", "room": "medical_bay", "beds": 4}
+}

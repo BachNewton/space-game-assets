@@ -1,0 +1,26 @@
+{
+ "id": "material_carbon",
+ "kind": "material",
+ "culture": "none",
+ "name": "Carbon stock",
+ "state": "planned",
+ "short": "What food, cloth and plastic begin as.",
+ "long": "Any ship's kitchen can turn it into supper. Nobody has yet made it taste the way that they remember.",
+ "look": "Black crumbly matter in clear sacks inside a crate.",
+ "values": {
+  "price": 0.25,
+  "unit": "kilogram",
+  "mass_kg": 1,
+  "volume_m3": 0.0006,
+  "made_by": ["marowen", "lorune"],
+  "wanted_by": ["stelk", "ombrey", "kesh"],
+  "banned_by": [],
+  "danger": "none",
+  "found": {
+   "worlds": {"ice": 0.15, "ocean": 0.2, "desert": 0.1},
+   "asteroids": {"carbon": 0.8, "ice": 0.3},
+   "where": "Black asteroids, comets and old sea beds."
+  },
+  "mining": {"hardness": 0.15, "kg_per_m3": 500, "how": "Scoop it up. Most of it is loose."}
+ }
+}

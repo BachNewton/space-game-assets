@@ -1,0 +1,12 @@
+{
+ "id": "joined_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "joined",
+ "name": "The Unsettled Question",
+ "state": "planned",
+ "short": "Frost flowers cover this hollow, and no two are alike.",
+ "long": "Frost flowers cover this hollow, and no two are alike. The Assent took this whole system apart but not this, and one joined person always stands at the edge, looking.",
+ "look": "Frost flowers cover this hollow, and no two are alike. The Assent took this whole system apart but not this, and one joined person always stands at the edge, looking.",
+ "values": {"world": "joined_planet_4", "number": 103, "type": "natural_wonder"},
+ "secret": "Ask, and they all give the same answer: \"We are deciding.\" It is the only thing on which they have ever disagreed."
+}

@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_4",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Second Harbor",
+ "state": "ready",
+ "short": "A cold ocean world that could be a second home.",
+ "long": "{marowen_planet_4} is larger than {marowen_planet_3} and nearly all of it is water. Settlers tried it, lost boats, learned from what lives there, and stayed.",
+ "system": "marowen_system",
+ "orbit": [4],
+ "values": {"air": "breathable"},
+ "scan": {
+  "scan": "A deep ocean at two degrees, snowbound islands, air you can breathe if you bring a coat.",
+  "study": "The storms circle the planet without meeting land. Boats that survive them often report help, and the reports agree too well to be stories."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_6",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Colophon",
+ "state": "ready",
+ "short": "The blue giant at the end of the text.",
+ "long": "{lorune_planet_6} is the last thing that a Lorune ship sees before open space. By custom the crew sign the log as they pass.",
+ "system": "lorune_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant, 213 below, calm. One small moon.",
+  "study": "Every ship's log names it. So the College has a complete list of who left, and could tell at once who never came back."
+ }
+}

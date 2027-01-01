@@ -1,0 +1,19 @@
+{
+ "id": "stelk_satellite_b",
+ "kind": "satellite",
+ "culture": "stelk",
+ "name": "Order relay",
+ "state": "ready",
+ "short": "Nothing in the Directorate happens until it has passed through one of these.",
+ "long": "An order needs a second signature, and the signature needs a relay. Cut the relay and a whole sector stands still, correctly.",
+ "model": "standing-order/space/satellite_b.glb",
+ "values": {
+  "job": "Carries orders and their second signatures.",
+  "hull": 170
+ },
+ "scan": {
+  "glance": "A grey relay, one of a numbered series.",
+  "scan": "Orders, countersigned orders, and a queue of four thousand that are still waiting for a signature.",
+  "study": "The oldest in the queue would close a prison. It was sent out 22 years ago."
+ }
+}

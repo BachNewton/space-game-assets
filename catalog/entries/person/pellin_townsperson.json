@@ -1,0 +1,19 @@
+{
+ "id": "pellin_townsperson",
+ "kind": "person",
+ "culture": "pellin",
+ "name": "Pellin townsperson",
+ "state": "ready",
+ "short": "She has three children, all of them away on ships.",
+ "long": "At high tide, when the seized ships are read out, she stops working. Afterward she goes on.",
+ "model": "borrowed-fortune/civilians/pellin_townsperson.glb",
+ "picture": "borrowed-fortune/renders/60_civilians.png",
+ "values": {
+  "species": "pellin",
+  "role": "Net mender",
+  "place": "pellin_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

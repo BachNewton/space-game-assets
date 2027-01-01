@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_6",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Abeyance",
+ "state": "ready",
+ "short": "A giant on which a decision is pending.",
+ "long": "Three agencies claim authority over {stelk_planet_6}. Until that is settled, nobody may go near it, and so smugglers do.",
+ "system": "stelk_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant, 199 below. Official traffic: none. Other traffic: some.",
+  "study": "The case has been open for 140 years. Every agency knows about the smugglers. To act would be to claim authority."
+ }
+}

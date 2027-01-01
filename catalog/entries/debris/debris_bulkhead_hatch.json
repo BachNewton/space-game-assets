@@ -1,0 +1,12 @@
+{
+ "id": "debris_bulkhead_hatch",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Bulkhead hatch",
+ "state": "ready",
+ "short": "A hatch in its piece of wall, shut from one side.",
+ "long": "A hatch in its piece of wall, shut from one side. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/bulkhead_hatch.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["good_hull_plate"]}
+}

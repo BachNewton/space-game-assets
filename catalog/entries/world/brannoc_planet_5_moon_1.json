@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_5_moon_1",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Cinderwell",
+ "state": "ready",
+ "short": "A moon of wells that go down to the fire.",
+ "long": "The pull of {brannoc_planet_5} has cracked it to the bottom. The clans bring here what they have sworn to be rid of.",
+ "system": "brannoc_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Lava under a thin crust, deep round shafts, no air. Traces of weapon steel in the smoke.",
+  "study": "Thousands of blades have gone into that lava, always two at a time."
+ }
+}

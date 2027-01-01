@@ -1,0 +1,19 @@
+{
+ "id": "pellin_crew",
+ "kind": "person",
+ "culture": "pellin",
+ "name": "Pellin crew member",
+ "state": "ready",
+ "short": "One fifth of a ship, and all of her pilot.",
+ "long": "He left home at sixteen on a shared berth. What he sends back feeds four people, and he tells them that the work is dull.",
+ "model": "borrowed-fortune/pellin_crew.glb",
+ "picture": "borrowed-fortune/renders/8_crew_front.png",
+ "values": {
+  "species": "pellin",
+  "role": "Partner and pilot",
+  "place": "pellin_ship",
+  "age": "young_adult",
+  "fights": true,
+  "carries": ["pellin_scanner", "pellin_ranged_weapon"]
+ }
+}

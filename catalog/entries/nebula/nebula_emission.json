@@ -1,0 +1,17 @@
+{
+ "id": "nebula_emission",
+ "kind": "nebula",
+ "culture": "none",
+ "name": "Glowing nebula",
+ "state": "ready",
+ "short": "A cloud of hot gas where new stars light up.",
+ "long": "Young stars at its heart make the gas glow. Ships hide here, because every sensor is blinded by light.",
+ "model": "shared/nebulae/emission_flythrough.glb",
+ "picture": "shared/renders/nebula_emission.png",
+ "values": {"sensor_range_share": 0.5, "shield_recharge_share": 1},
+ "scan": {
+  "glance": "A wide red and blue glow with stars inside.",
+  "scan": "Hot hydrogen, strong light, sensor range cut to half.",
+  "study": "There are forty stars in there younger than the oldest living tree on {human_planet_3}."
+ }
+}

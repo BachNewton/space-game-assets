@@ -1,0 +1,16 @@
+{
+ "id": "selvane_money",
+ "kind": "currency",
+ "culture": "selvane",
+ "name": "Said thing",
+ "state": "planned",
+ "short": "Among Selvane a secret is the coin.",
+ "long": "For strangers the Assembly pays in marks, and pays well. If they offer to pay you in the other way, think about what they will want.",
+ "look": "Nothing to see. At most a small black card, blank on both sides.",
+ "values": {
+  "form": "favor",
+  "marks_each": null,
+  "way": "You are told something, and later you are asked for something of equal weight. Nobody writes down what is owed. Nobody has ever needed to.",
+  "taken_by": ["selvane"]
+ }
+}

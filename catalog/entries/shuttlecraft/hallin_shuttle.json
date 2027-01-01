@@ -1,0 +1,27 @@
+{
+ "id": "hallin_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "hallin",
+ "name": "Short Thaw",
+ "state": "ready",
+ "short": "A rescue craft whose shield is wide enough for two.",
+ "long": "It flies to a wreck, throws its shield around it and keeps it there while the crew work. There are no weapons. Pilots train for the moment when the shield starts to fail and there is still somebody inside.",
+ "model": "long-winter/short_thaw.glb",
+ "values": {
+  "role": "Rescue and shelter",
+  "build": "light",
+  "split": {"shield": 55, "hull": 25, "drive": 20},
+  "crew": {"normal": 3, "fewest": 1, "most": 14},
+  "cargo_t": 2,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 15,
+  "stance": {"distance_m": 100, "leaves_at": 0.1}
+ },
+ "scan": {
+  "glance": "A Hallin rescue craft, 10 m, lamps on.",
+  "scan": "A shield several times larger than the craft. No weapons. The heater is running with the hatch open.",
+  "study": "Widened, the shield covers a second craft completely and lasts a few minutes. They have never turned it off first."
+ }
+}

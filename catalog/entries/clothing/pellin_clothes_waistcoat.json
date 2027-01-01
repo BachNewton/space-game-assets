@@ -1,0 +1,11 @@
+{
+ "id": "pellin_clothes_waistcoat",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Trading waistcoat",
+ "state": "ready",
+ "short": "Bright, and a size too loud, for doing business.",
+ "long": "It is worn to draw the eye while the other partner looks at the goods.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "outfits", "part": "waistcoat", "for": "civilians", "carries_kg": 1, "price": 18}
+}

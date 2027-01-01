@@ -1,0 +1,12 @@
+{
+ "id": "ombrey_planet_3_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "ombrey",
+ "name": "The House That Paid",
+ "state": "planned",
+ "short": "One House went broke and sold its palace piece by piece until it had paid back every stranger it owed.",
+ "long": "One House went broke and sold its palace piece by piece until it had paid back every stranger it owed. The family lives in the last room, among door frames that lead nowhere.",
+ "look": "One House went broke and sold its palace piece by piece until it had paid back every stranger it owed. The family lives in the last room, among door frames that lead nowhere.",
+ "values": {"world": "ombrey_planet_3_moon_2", "number": 61, "type": "ruin"},
+ "secret": "One debt is left, and the money lies ready on the table. The Pellin whom they owe has vanished, and another House is paying to keep it so: a House that pays everyone makes the rest look bad."
+}

@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_6",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "Deferral",
+ "state": "ready",
+ "short": "A blue giant to which everything is postponed.",
+ "long": "No order names it before the year 412. Administrators therefore use it as a word for never.",
+ "system": "kesh_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant, 181 below. No traffic, no posts.",
+  "study": "Long-range images show a thin line of beacons in its orbit, all dark. They are dated as well."
+ }
+}

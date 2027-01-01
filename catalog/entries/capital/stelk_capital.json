@@ -1,0 +1,11 @@
+{
+ "id": "stelk_capital",
+ "kind": "capital",
+ "culture": "stelk",
+ "name": "Meridine Court",
+ "state": "ready",
+ "short": "An orderly river city where every arrival passes under the same gate.",
+ "long": "The water is clean, the files are complete and nobody goes hungry if their papers are in order. People here remember what came before. Some have started to remember it less well than they used to.",
+ "model": "standing-order/capital/capital.glb",
+ "values": {"world": "stelk_planet_3", "people": 3900000}
+}

@@ -1,0 +1,12 @@
+{
+ "id": "stelk_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "stelk",
+ "name": "The Catalogued Animal",
+ "state": "planned",
+ "short": "A quarry saw cut straight through the fossil of an animal 20 m long, on a moon with no air or water.",
+ "long": "A quarry saw cut straight through the fossil of an animal 20 m long, on a moon with no air or water. Half is still in the wall, and the rest was shipped as numbered building stone.",
+ "look": "A quarry saw cut straight through the fossil of an animal 20 m long, on a moon with no air or water. Half is still in the wall, and the rest was shipped as numbered building stone.",
+ "values": {"world": "stelk_planet_5_moon_1", "number": 79, "type": "fossil"},
+ "secret": "How it lived here. The missing half is in walls all over {stelk_capital}, and the serial numbers say where."
+}

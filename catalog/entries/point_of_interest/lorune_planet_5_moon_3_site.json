@@ -1,0 +1,12 @@
+{
+ "id": "lorune_planet_5_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "lorune",
+ "name": "The Returns Shelf",
+ "state": "planned",
+ "short": "Selvane agents steal books from the College, copy them and bring them back to this hut, with the mistakes corrected.",
+ "long": "Selvane agents steal books from the College, copy them and bring them back to this hut, with the mistakes corrected. Neither government admits to it, and both would be poorer without it.",
+ "look": "Selvane agents steal books from the College, copy them and bring them back to this hut, with the mistakes corrected. Neither government admits to it, and both would be poorer without it.",
+ "values": {"world": "lorune_planet_5_moon_3", "number": 98, "type": "outpost"},
+ "secret": "One correction moves the date of an old treaty by a day. If it is right, a border has been in the wrong place for a century, and there are warships on both sides of it."
+}

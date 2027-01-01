@@ -1,0 +1,11 @@
+{
+ "id": "pellin_clothes_dungarees",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Dungarees",
+ "state": "ready",
+ "short": "Work trousers with more pockets than law allows.",
+ "long": "There is one that an inspector has never found, and they aren't telling.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "outfits", "part": "dungarees", "for": "civilians", "carries_kg": 3, "price": 8}
+}

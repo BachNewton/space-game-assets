@@ -1,0 +1,22 @@
+{
+ "id": "good_field_coil",
+ "kind": "good",
+ "culture": "brannoc",
+ "name": "Field coil",
+ "state": "planned",
+ "short": "The heart of a shield or a star drive.",
+ "long": "There is a field crystal in it, and weeks of a smith's work around it. A ship without a good one doesn't come home.",
+ "look": "A heavy ring of dark coils around a clamp with one faint light, bolted in a frame.",
+ "values": {
+  "group": "ship_parts",
+  "price": 9500,
+  "unit": "coil",
+  "mass_kg": 900,
+  "volume_m3": 1.5,
+  "made_by": ["brannoc", "ombrey"],
+  "wanted_by": ["human", "marowen", "kesh", "hallin"],
+  "banned_by": ["stelk"],
+  "why_banned": "No private ship may repair its own drive.",
+  "danger": "fragile"
+ }
+}

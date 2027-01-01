@@ -1,0 +1,12 @@
+{
+ "id": "marowen_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "marowen",
+ "name": "The Upside-Down Shore",
+ "state": "planned",
+ "short": "Below a shaft in the ice, your suit's floats press your boots against the ceiling of the sea.",
+ "long": "Below a shaft in the ice, your suit's floats press your boots against the ceiling of the sea. You walk upside down through a forest that hangs into the dark.",
+ "look": "Below a shaft in the ice, your suit's floats press your boots against the ceiling of the sea. You walk upside down through a forest that hangs into the dark.",
+ "values": {"world": "marowen_planet_5_moon_2", "number": 17, "type": "living_thing"},
+ "secret": "The forest leans one way, with no current to push it. Follow it to find what it is leaning toward."
+}

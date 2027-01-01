@@ -1,0 +1,11 @@
+{
+ "id": "kesh_clothes_uniform",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Kesh uniform",
+ "state": "ready",
+ "short": "Dark, plain and the same for everyone.",
+ "long": "It is issued once. What a twelve does to it afterward isn't in the order.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 12}
+}

@@ -1,0 +1,11 @@
+{
+ "id": "kesh_clothes_elder",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Old one's clothes",
+ "state": "ready",
+ "short": "Many pieces of many uniforms, sewn into one.",
+ "long": "Each piece is from one of the twelve.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "outfits", "part": "elder", "for": "civilians", "carries_kg": 0, "price": 7}
+}

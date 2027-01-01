@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_system",
+ "kind": "system",
+ "culture": "ombrey",
+ "name": "Surety",
+ "state": "ready",
+ "short": "Two suns, and a guarantee that has held for four hundred years.",
+ "long": "The Houses like to say that a promise made under two suns has two witnesses. Everything in the system is owned, insured and guarded. Nearly everybody in it is in debt to somebody else.",
+ "data": "compound-interest/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "Two suns, one yellow and one small and orange.",
+  "scan": "A yellow G-class star with a small orange companion. Six planets, six moons, well-armed merchant traffic.",
+  "study": "The guards around the vaults are paid by eleven Houses that don't trust each other. That is the design."
+ }
+}

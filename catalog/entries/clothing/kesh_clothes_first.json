@@ -1,0 +1,11 @@
+{
+ "id": "kesh_clothes_first",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "First's uniform",
+ "state": "ready",
+ "short": "The same uniform with one line more.",
+ "long": "The line can be taken off in a second and put on somebody else.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "outfits", "part": "first", "for": "crew", "carries_kg": 0, "price": 12}
+}

@@ -1,0 +1,12 @@
+{
+ "id": "selvane_planet_4_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "selvane",
+ "name": "The Needle",
+ "state": "planned",
+ "short": "A needle writes down the moon's own shivers, which are truly random.",
+ "long": "A needle writes down the moon's own shivers, which are truly random. Every Selvane code in use starts from this strip of paper.",
+ "look": "A needle writes down the moon's own shivers, which are truly random. Every Selvane code in use starts from this strip of paper.",
+ "values": {"world": "selvane_planet_4_moon_2", "number": 33, "type": "vault"},
+ "secret": "A pattern has appeared in it. Either the moon is changing, or someone has learned to shake it."
+}

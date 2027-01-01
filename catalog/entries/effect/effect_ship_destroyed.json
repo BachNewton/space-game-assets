@@ -1,0 +1,15 @@
+{
+ "id": "effect_ship_destroyed",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Ship destroyed",
+ "state": "ready",
+ "short": "Small blasts run along the hull, and then there is no hull.",
+ "long": "Small blasts run along the hull, and then there is no hull. Everybody's ships share this effect; the color of the light comes from the ship.",
+ "model": "shared/explosions/ship_destroyed.glb",
+ "files": {
+  "sheet": "shared/explosions/ship_destroyed_sheet.png"
+ },
+ "picture": "shared/renders/explosion_ship_destroyed.png",
+ "values": {"use": "The end of a ship. Use it seldom."}
+}

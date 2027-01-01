@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_3_moon_2",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Slackwater",
+ "state": "ready",
+ "short": "The Pellin home: green, mild, and too small for its children.",
+ "long": "Half the gravity, twice the tide, and hills that can't feed everyone born under them. The children leave as soon as somebody shares a berth. What they send back pays for those who stayed.",
+ "system": "pellin_system",
+ "orbit": [3, 2],
+ "values": {"owner": "Pellin"},
+ "scan": {
+  "scan": "Breathable, 20 degrees, half of normal gravity. Green hills, flooded streets, one enormous planet overhead.",
+  "study": "More people call this moon home than it has ever held. In the capital a list of seized ships is read at every high tide, and everyone stops to listen."
+ }
+}

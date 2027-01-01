@@ -1,0 +1,21 @@
+{
+ "id": "kesh_derelict",
+ "kind": "derelict",
+ "culture": "kesh",
+ "name": "First Provision",
+ "state": "ready",
+ "short": "A seed ship of the founders, sent ahead long before the borders reached here.",
+ "long": "45 m long and not made to fight. She carried grain, tools and a nursery. No order that has been opened so far mentions her.",
+ "model": "foregone-conclusion/space/derelict.glb",
+ "values": {
+  "abandoned_years": 300,
+  "way_in": "The port hatch, which stands open.",
+  "salvage": ["good_seed_stock", "good_ration", "material_field_crystal"],
+  "hull": 3400
+ },
+ "scan": {
+  "glance": "A dark pod, 45 m, older than any other Kesh ship.",
+  "scan": "The nursery is empty. Every shell in it was opened, a long time ago, from inside.",
+  "study": "No weapons and no racks for any. If the founders built this first, they once had another plan."
+ }
+}

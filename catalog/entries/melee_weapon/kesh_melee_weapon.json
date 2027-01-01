@@ -1,0 +1,20 @@
+{
+ "id": "kesh_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "kesh",
+ "name": "Kept edge",
+ "state": "ready",
+ "short": "A blade fixed to the forearm.",
+ "long": "It is handed on within a twelve. The names scratched inside the clasp are all numbers, and on the newest ones they aren't.",
+ "model": "foregone-conclusion/kept_edge.glb",
+ "values": {
+  "damage": 36,
+  "interval_s": 0.55,
+  "reach_m": 0.65,
+  "blocks": 0.3,
+  "hands": 1,
+  "price": 40,
+  "mass_kg": 0.6,
+  "special": "Worn on the forearm, so the hand stays free."
+ }
+}

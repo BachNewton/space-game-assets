@@ -1,0 +1,19 @@
+{
+ "id": "lorune_townsperson",
+ "kind": "person",
+ "culture": "lorune",
+ "name": "Lorune townsperson",
+ "state": "ready",
+ "short": "He rows delegates over the lake, enemies at different hours.",
+ "long": "He has heard more secret talks than any spy. He has written all of it down. He is Lorune.",
+ "model": "second-memory/civilians/lorune_townsperson.glb",
+ "picture": "second-memory/renders/60_civilians.png",
+ "values": {
+  "species": "lorune",
+  "role": "Ferryman",
+  "place": "lorune_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

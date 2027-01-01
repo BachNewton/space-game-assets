@@ -1,0 +1,11 @@
+{
+ "id": "oshene_clothes_resident",
+ "kind": "clothing",
+ "culture": "oshene",
+ "name": "Station clothes",
+ "state": "ready",
+ "short": "Simple layers for life among instruments.",
+ "long": "The soles are felt. So are most of the chairs.",
+ "kit": "oshene_people_kit",
+ "values": {"worn": "outfits", "part": "resident", "for": "civilians", "carries_kg": 0, "price": 14}
+}

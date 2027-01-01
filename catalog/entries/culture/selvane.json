@@ -1,0 +1,26 @@
+{
+ "id": "selvane",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Veiled Assembly",
+ "state": "ready",
+ "short": "A people of the twilight who live by knowing first and saying little.",
+ "long": "The Selvane live in the ring between a day that burns and a night that freezes. Their Assembly has stopped wars with one sentence in the right ear. It once let a city be attacked to protect a source. New agents are told how many died, and are not told where.",
+ "values": {
+  "species": "Selvane",
+  "species_plural": "Selvane",
+  "signature_color": "#ff6fae",
+  "wants": "To stop wars before anyone else knows that they were coming.",
+  "fears": "That what it knows will be used against it, or that it will be asked what it knew.",
+  "currency": "selvane_money",
+  "home": "selvane_planet_2",
+  "fights_to": "Strike once, unseen, and be gone.",
+  "opening_reputation": 0,
+  "trade_manners": "They pay well for what nobody else has heard. They tell you what they want only after you have said what you have."
+ },
+ "hail": {
+  "friendly": "You are expected. Say nothing further on this channel.",
+  "wary": "You have the wrong address. Most people do.",
+  "hostile": "We know your name, your course and your cargo. Consider what else we know."
+ }
+}

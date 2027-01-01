@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_3",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Stillmere",
+ "state": "ready",
+ "short": "The Oshene home world: a light hand, long evenings, and doors that come in pairs.",
+ "long": "Gravity is low and the seas are still. Ninety years ago the Order waited here for a second reading while a colony died of what the first had shown. There is no monument. There is a footnote, and everybody knows its number.",
+ "system": "oshene_system",
+ "orbit": [3],
+ "values": {"owner": "Oshene"},
+ "scan": {
+  "scan": "Cool air, still seas, three fifths of normal gravity. Cities of thin towers with a surprising amount of space between them.",
+  "study": "Each city has two archives that may not speak to each other. They disagree about what should have been done, and a growing number of the young would like to ask them both."
+ }
+}

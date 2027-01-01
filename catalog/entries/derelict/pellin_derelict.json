@@ -1,0 +1,21 @@
+{
+ "id": "pellin_derelict",
+ "kind": "derelict",
+ "culture": "pellin",
+ "name": "Last Refund",
+ "state": "ready",
+ "short": "An old tug, abandoned in a hurry, with her papers in order for once.",
+ "long": "Five partners owned her. Four of them are on the list of the overdue at {pellin_station}. The fifth sold her twice.",
+ "model": "borrowed-fortune/space/derelict.glb",
+ "values": {
+  "abandoned_years": 65,
+  "way_in": "The cab door, which was always broken.",
+  "salvage": ["good_engine_part", "good_bottled_fuel", "material_copper"],
+  "hull": 1900
+ },
+ "scan": {
+  "glance": "A tug of 34 m with one big dead engine.",
+  "scan": "No air, cargo clamps open. Scratches from a Directorate boarding collar on the lock.",
+  "study": "The false panel is still closed. The Directorate didn't find it. Somebody in there had written the date on the wall, nineteen times."
+ }
+}

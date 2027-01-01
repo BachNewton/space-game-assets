@@ -1,0 +1,12 @@
+{
+ "id": "kesh_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "kesh",
+ "name": "The Dark Room",
+ "state": "planned",
+ "short": "Sunlight comes into this cave through one small hole and throws a sharp picture of the star onto the floor, as wide as a table.",
+ "long": "Sunlight comes into this cave through one small hole and throws a sharp picture of the star onto the floor, as wide as a table. You can watch its spots turn, and see anything that flies across it.",
+ "look": "Sunlight comes into this cave through one small hole and throws a sharp picture of the star onto the floor, as wide as a table. You can watch its spots turn, and see anything that flies across it.",
+ "values": {"world": "kesh_planet_2", "number": 107, "type": "natural_wonder"},
+ "secret": "A shape crosses the picture at the same hour each day. It is in no record, and it is in low orbit right above you."
+}

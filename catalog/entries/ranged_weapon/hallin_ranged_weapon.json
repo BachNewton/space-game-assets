@@ -1,0 +1,21 @@
+{
+ "id": "hallin_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "hallin",
+ "name": "Flare rifle",
+ "state": "ready",
+ "short": "A signal rifle whose flare burns hot.",
+ "long": "The Rimewatch uses it to be found. In the long dark it has also been used on other things, and nobody is proud of that.",
+ "model": "long-winter/flare_rifle.glb",
+ "values": {
+  "damage": 46,
+  "interval_s": 0.9,
+  "shots": 12,
+  "reload_s": 3.5,
+  "range_m": 50,
+  "hands": 2,
+  "price": 180,
+  "mass_kg": 2.9,
+  "special": "The flare burns for a minute and can be seen from orbit. It also lights fires."
+ }
+}

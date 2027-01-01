@@ -1,0 +1,82 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "room",
+ "description": "A room that players walk in",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "room"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "model": {
+   "$ref": "common.json#/$defs/model"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "place": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "room": {
+     "type": "string",
+     "pattern": "^[a-z_]+$",
+     "description": "As in interior-standard.md: bridge, medical_bay"
+    },
+    "stations": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 40,
+     "description": "Posts where somebody works"
+    },
+    "beds": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 200
+    }
+   },
+   "required": [
+    "place",
+    "room"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "model",
+  "values"
+ ],
+ "additionalProperties": false
+}

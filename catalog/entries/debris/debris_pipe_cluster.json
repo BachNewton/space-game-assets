@@ -1,0 +1,12 @@
+{
+ "id": "debris_pipe_cluster",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Pipe cluster",
+ "state": "ready",
+ "short": "A bundle of pipes, cut clean at both ends.",
+ "long": "A bundle of pipes, cut clean at both ends. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/pipe_cluster.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["material_copper"]}
+}

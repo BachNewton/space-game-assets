@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_2",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Tally",
+ "state": "ready",
+ "short": "A burning desert that grows its own iron.",
+ "long": "Ore from {brannoc_planet_2} has gone into clan hulls since the first ship. Where it comes from, the clans learned late, and it troubles some of them.",
+ "system": "brannoc_system",
+ "orbit": [2],
+ "values": {"materials": {"material_iron": 0.9}},
+ "scan": {
+  "scan": "Red dust, thin air, 92 degrees. Ridges of iron purer than any ore should be.",
+  "study": "The ridges were laid down a hair at a time by something alive. It is slower than the cutting."
+ }
+}

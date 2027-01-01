@@ -1,0 +1,11 @@
+{
+ "id": "hallin_medical_bay",
+ "kind": "room",
+ "culture": "hallin",
+ "name": "Hallin medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Hallin ship.",
+ "long": "The largest room in the ship. The blankets are warmed before anyone knows whether they will be needed.",
+ "model": "long-winter/long_winter_medical_bay.glb",
+ "values": {"place": "hallin_ship", "room": "medical_bay", "beds": 8}
+}

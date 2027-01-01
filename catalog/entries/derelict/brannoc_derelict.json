@@ -1,0 +1,21 @@
+{
+ "id": "brannoc_derelict",
+ "kind": "derelict",
+ "culture": "brannoc",
+ "name": "The Elder Wedge",
+ "state": "ready",
+ "short": "A breacher from the clans' first century, torn open behind a ram that held.",
+ "long": "She went through a fortress gate so that two other ships could follow. The gate is gone and so are the ships. Her ram is still in one piece.",
+ "model": "oathkeepers-anvil/space/derelict.glb",
+ "values": {
+  "abandoned_years": 900,
+  "way_in": "The forward hatch, and out through the broken stern.",
+  "salvage": ["good_ram_plate", "good_oath_iron", "material_iron"],
+  "hull": 9800
+ },
+ "scan": {
+  "glance": "A black iron wedge, 46 m, badly burned.",
+  "scan": "Ram plates fused by heat. The hearths behind it are intact. Twelve places are laid on the table.",
+  "study": "She could have turned back after the first hit. The log says so, in one line, and then says: not today."
+ }
+}

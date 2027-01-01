@@ -1,0 +1,16 @@
+{
+ "id": "hallin_planet_1",
+ "kind": "world",
+ "culture": "hallin",
+ "name": "Cairn",
+ "state": "ready",
+ "short": "A hot rock on which the shade is worth following.",
+ "long": "It always keeps about the same face to the star, and rocks a little, so the line of shade creeps back and forth over the same stones.",
+ "system": "hallin_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, 129 degrees, and bearable in the shade. Small piles of stones in a row.",
+  "study": "People built the piles. They are one day's walk apart."
+ }
+}

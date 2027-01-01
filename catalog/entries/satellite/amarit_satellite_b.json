@@ -1,0 +1,16 @@
+{
+ "id": "amarit_satellite_b",
+ "kind": "satellite",
+ "culture": "amarit",
+ "name": "Ring watcher",
+ "state": "ready",
+ "short": "Warns when a piece of the ring is about to fall.",
+ "long": "The ring above the home world sheds stones. This tracks nine thousand of them, and the towns below sleep because of it.",
+ "model": "lamp-unbroken/space/satellite_b.glb",
+ "values": {"job": "Tracks fragments of the broken moon.", "hull": 90},
+ "scan": {
+  "glance": "A small mended craft close to the ring.",
+  "scan": "Radar, tracking nine thousand stones. Also, without a comment, two Directorate watchers at the edge of the system.",
+  "study": "It was built to watch the ring. Nobody quite remembers who turned the second antenna outward."
+ }
+}

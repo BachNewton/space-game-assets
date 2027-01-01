@@ -1,0 +1,12 @@
+{
+ "id": "kesh_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "kesh",
+ "name": "The Rehearsal Rooms",
+ "state": "planned",
+ "short": "The Mandate builds full-size copies of the places it plans to take, so that its Kesh can practice.",
+ "long": "The Mandate builds full-size copies of the places it plans to take, so that its Kesh can practice. There is a Directorate gate, a Kindled hall and the bridge of a ship you know very well.",
+ "look": "The Mandate builds full-size copies of the places it plans to take, so that its Kesh can practice. There is a Directorate gate, a Kindled hall and the bridge of a ship you know very well.",
+ "values": {"world": "kesh_planet_3_moon_1", "number": 108, "type": "outpost"},
+ "secret": "Every room has a date on its door. Find yours, and find out who measured it."
+}

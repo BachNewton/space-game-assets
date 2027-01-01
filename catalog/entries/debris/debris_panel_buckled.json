@@ -1,0 +1,12 @@
+{
+ "id": "debris_panel_buckled",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Buckled panel",
+ "state": "ready",
+ "short": "A wall panel, crushed by sudden pressure.",
+ "long": "A wall panel, crushed by sudden pressure. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/panel_buckled.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["good_hull_plate"]}
+}

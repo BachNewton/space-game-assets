@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_5",
+ "kind": "world",
+ "culture": "human",
+ "name": "Patience",
+ "state": "ready",
+ "short": "A ringed gas giant that guards the inner worlds.",
+ "long": "Its pull catches much of what would otherwise fall on {human_planet_3}. Ships skim fuel from its clouds and rest in the shadow of its rings.",
+ "system": "human_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen and helium, with deuterium worth skimming. Winds of 400 km an hour at the cloud tops. Rings of clean ice.",
+  "study": "The rings are young, perhaps a hundred million years. They used to be a moon."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_5_moon_1",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "Murmur",
+ "state": "ready",
+ "short": "A moon with cold skin and a molten throat.",
+ "long": "The ground is frozen hard, and lava runs through it in pipes. You don't hear it. You feel it.",
+ "system": "selvane_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Frozen rock over flowing lava, no air. Steady vibration at the edge of what a hand can feel.",
+  "study": "The pipes cross and meet, and the vibration tells you which. With practice you can map a country through your boots."
+ }
+}

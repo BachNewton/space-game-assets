@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_5_moon_3",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Toll",
+ "state": "ready",
+ "short": "A moon struck by a splinter of a dead world.",
+ "long": "Old and airless, with nothing to offer but metal that no smith has managed to work.",
+ "system": "brannoc_system",
+ "orbit": [5, 3],
+ "values": {"materials": {"material_iron": 0.9, "material_platinum": 0.2}},
+ "scan": {
+  "scan": "Rock, no air. One standing mass of nickel-iron with crystals longer than an arm.",
+  "study": "Metal like that forms only in the heart of a planet, cooling for ten million years. Somewhere that planet no longer exists."
+ }
+}

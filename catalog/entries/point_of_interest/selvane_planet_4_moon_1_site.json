@@ -1,0 +1,12 @@
+{
+ "id": "selvane_planet_4_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "selvane",
+ "name": "The Oldest Ear",
+ "state": "planned",
+ "short": "The Assembly's first listening post hangs under the ice, where no one can scan it.",
+ "long": "The Assembly's first listening post hangs under the ice, where no one can scan it. The animals of the sea have listened to it for centuries, and now they sing its secrets back in perfect Selvane voices.",
+ "look": "The Assembly's first listening post hangs under the ice, where no one can scan it. The animals of the sea have listened to it for centuries, and now they sing its secrets back in perfect Selvane voices.",
+ "values": {"world": "selvane_planet_4_moon_1", "number": 32, "type": "living_thing"},
+ "secret": "Which secrets they know. The listeners are deciding whether to move the post or silence the sea."
+}

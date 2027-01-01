@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_planet_5_moon_3",
+ "kind": "world",
+ "culture": "ombrey",
+ "name": "Ballast",
+ "state": "ready",
+ "short": "A plain grey moon that keeps a strange market.",
+ "long": "Nobody guards it and nobody steals. Traders who would be arrested for speaking to each other do very good business here.",
+ "system": "ombrey_system",
+ "orbit": [5, 3],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, 159 below. Crates in neat rows on open ground, from two different makers.",
+  "study": "Half of the crates have Directorate seals. The Houses' own law forbids that trade. The Houses' own ledgers show it."
+ }
+}

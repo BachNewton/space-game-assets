@@ -1,0 +1,11 @@
+{
+ "id": "hallin_gear_storm_hood",
+ "kind": "clothing",
+ "culture": "hallin",
+ "name": "Storm hood",
+ "state": "ready",
+ "short": "A deep hood with a clear front.",
+ "long": "The front folds away to show the wearer's face to whoever has been found.",
+ "kit": "hallin_people_kit",
+ "values": {"worn": "gear", "part": "storm_hood", "for": "away_team", "carries_kg": 0, "price": 10}
+}

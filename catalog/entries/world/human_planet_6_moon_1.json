@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_6_moon_1",
+ "kind": "world",
+ "culture": "human",
+ "name": "Quill",
+ "state": "ready",
+ "short": "An icy speck where humans listen to the dark.",
+ "long": "The farthest moon of the system, and the quietest spot in human space. Tours of duty here last one year and can't be extended.",
+ "system": "human_system",
+ "orbit": [6, 1],
+ "values": {},
+ "scan": {
+  "scan": "Ice and frozen nitrogen, 208 below zero. One dish, one shelter, one heartbeat.",
+  "study": "The dish points toward the Joined. The rule about the year was made after the third observer asked for a transfer to them."
+ }
+}

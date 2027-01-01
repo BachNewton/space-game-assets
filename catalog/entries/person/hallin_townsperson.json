@@ -1,0 +1,19 @@
+{
+ "id": "hallin_townsperson",
+ "kind": "person",
+ "culture": "hallin",
+ "name": "Hallin townsperson",
+ "state": "ready",
+ "short": "She goes round the public lamps before every night.",
+ "long": "There are 312 of them. She comes from the town that is no longer lit, and has never told her neighbors.",
+ "model": "long-winter/civilians/hallin_townsperson.glb",
+ "picture": "long-winter/renders/60_civilians.png",
+ "values": {
+  "species": "hallin",
+  "role": "Lamp keeper",
+  "place": "hallin_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

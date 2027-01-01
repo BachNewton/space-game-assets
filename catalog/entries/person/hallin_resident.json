@@ -1,0 +1,19 @@
+{
+ "id": "hallin_resident",
+ "kind": "person",
+ "culture": "hallin",
+ "name": "Hallin outpost resident",
+ "state": "ready",
+ "short": "He keeps a hundred beds warm for people he has never met.",
+ "long": "Two patients from opposite sides once asked him to move one of them. He gave them a chessboard.",
+ "model": "long-winter/civilians/hallin_resident.glb",
+ "picture": "long-winter/renders/60_civilians.png",
+ "values": {
+  "species": "hallin",
+  "role": "Ward keeper",
+  "place": "hallin_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "stelk_ship",
+ "kind": "starship",
+ "culture": "stelk",
+ "name": "Standing Order",
+ "state": "ready",
+ "short": "A gate on a long slab, built to take a ship whole and hold everyone aboard.",
+ "long": "She is a courthouse, a customs shed and a detention block in one hull. Ten tractor emitters pull a vessel into the gate, four arms hold it, and the paperwork begins. Four hundred and twenty staff serve aboard, and up to two hundred and forty detainees in the same cabins. Nothing happens without a second signature.",
+ "model": "standing-order/standing_order.glb",
+ "values": {
+  "role": "Control and occupation",
+  "build": "dense",
+  "split": {"shield": 20, "hull": 26, "beams": 19, "torpedoes": 14, "drive": 6, "reach": 15},
+  "beam": {"name": "Lances", "range_m": 3000, "interval_s": 2},
+  "torpedo": {"name": "Writ torpedoes", "range_m": 9000, "interval_s": 12, "carried": 96},
+  "tractor_range_m": 1500,
+  "crew": {"normal": 530, "fewest": 34, "most": 900},
+  "cargo_t": 6000,
+  "escape_places": 768,
+  "speed_ly_day": 0.9,
+  "range_ly": 120,
+  "jump_charge_s": 25,
+  "stance": {"distance_m": 1400, "leaves_at": 0.2}
+ },
+ "scan": {
+  "glance": "A Directorate vessel: concrete grey, square, with an opening wide enough for a ship.",
+  "scan": "Ten tractor emitters in strict rows. Forty beam mounts. Hundreds of people in identical cabins, some of them behind gates.",
+  "study": "Her own engines are weak for her mass. Within the pull of her tractors few ships can turn away, and none can jump. Outside it she is easily left behind."
+ }
+}

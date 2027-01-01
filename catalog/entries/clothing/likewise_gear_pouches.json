@@ -1,0 +1,12 @@
+{
+ "id": "likewise_gear_pouches",
+ "kind": "clothing",
+ "culture": "likewise",
+ "name": "Waist pouches",
+ "state": "ready",
+ "short": "Pouches for small repairs.",
+ "long": "Of their own hands, mostly.",
+ "picture": "made-people/renders/67_likewise_crew.png",
+ "kit": "likewise_people_kit",
+ "values": {"worn": "gear", "part": "pouches", "for": "anyone", "carries_kg": 4, "price": 5}
+}

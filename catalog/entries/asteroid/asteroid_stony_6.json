@@ -1,0 +1,21 @@
+{
+ "id": "asteroid_stony_6",
+ "kind": "asteroid",
+ "culture": "none",
+ "name": "Twin rock",
+ "state": "ready",
+ "short": "Two rocks that met so gently that they stayed together.",
+ "long": "They touched at walking speed, ages ago, and have turned as one ever since. The neck between them holds ice that has never seen the sun.",
+ "model": "shared/asteroids/contact_binary.glb",
+ "picture": "shared/renders/asteroids.png",
+ "values": {
+  "type": "stony",
+  "can_land": true,
+  "materials": {"material_iron": 0.3, "material_quartz": 0.3, "material_ice": 0.2}
+ },
+ "scan": {
+  "glance": "Two rocks joined by a narrow neck, 700 m.",
+  "scan": "Two different make-ups, one dark, one pale. Ice in the shaded joint.",
+  "study": "They formed at opposite ends of their system. What brought them together at that speed is more luck than most things get."
+ }
+}

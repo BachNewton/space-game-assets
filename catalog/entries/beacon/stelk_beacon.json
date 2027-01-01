@@ -1,0 +1,16 @@
+{
+ "id": "stelk_beacon",
+ "kind": "beacon",
+ "culture": "stelk",
+ "name": "Standing notice",
+ "state": "ready",
+ "short": "Tells you that you have entered controlled space, and since when.",
+ "long": "It lists the rules, the fees and the office where you can object. It doesn't say that the border was moved last year.",
+ "model": "standing-order/space/beacon.glb",
+ "values": {"job": "Marks the border of controlled space.", "hull": 260},
+ "scan": {
+  "glance": "A yellow-green light with a number under it.",
+  "scan": "Notice 4471. You are in controlled space. You were in controlled space for the last nine minutes.",
+  "study": "The beacon has been towed twice. There are older marks on it, from further back."
+ }
+}

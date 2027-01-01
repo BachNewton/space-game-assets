@@ -1,0 +1,12 @@
+{
+ "id": "hallin_planet_4_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "hallin",
+ "name": "The Slow Surf",
+ "state": "planned",
+ "short": "In this weak gravity the waves rise as high as houses and take their time to fall.",
+ "long": "In this weak gravity the waves rise as high as houses and take their time to fall. Flocks of gliding animals ride them, leaping from one crest to the next without ever touching land.",
+ "look": "In this weak gravity the waves rise as high as houses and take their time to fall. Flocks of gliding animals ride them, leaping from one crest to the next without ever touching land.",
+ "values": {"world": "hallin_planet_4_moon_2", "number": 72, "type": "living_thing"},
+ "secret": "They all turn aside at the same empty stretch of water. Three Hallin boats that kept straight on were never found."
+}

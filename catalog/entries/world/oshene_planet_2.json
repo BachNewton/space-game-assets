@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_2",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Caveat",
+ "state": "ready",
+ "short": "A desert where the wind has never changed its mind.",
+ "long": "{oshene_planet_2} keeps one face to the star. Hot air rises there, cold air comes in to replace it, and it has blown from the same side since before there were Oshene.",
+ "system": "oshene_system",
+ "orbit": [2],
+ "values": {},
+ "scan": {
+  "scan": "Dust, thin air, a wind that is always from the night side. The day side can't be survived, and the edge can.",
+  "study": "Everything loose has been carried to one place. Everything that is still here has been tested."
+ }
+}

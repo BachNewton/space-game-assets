@@ -1,0 +1,19 @@
+{
+ "id": "ombrey_beacon",
+ "kind": "beacon",
+ "culture": "ombrey",
+ "name": "Price beacon",
+ "state": "ready",
+ "short": "Tells you what your cargo is worth, and who is buying.",
+ "long": "The prices are honest. So is the line at the end that says what reading them has cost you.",
+ "model": "compound-interest/space/beacon.glb",
+ "values": {
+  "job": "Gives the day's prices and the nearest market.",
+  "hull": 200
+ },
+ "scan": {
+  "glance": "A gold light with a slow, confident rhythm.",
+  "scan": "Forty prices, the nearest market, and a small fee, charged to your registry.",
+  "study": "Look at the price of fever medicine: it has gone up every month for a year, and so has the number of fevers."
+ }
+}

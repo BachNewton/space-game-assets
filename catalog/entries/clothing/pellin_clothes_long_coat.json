@@ -1,0 +1,11 @@
+{
+ "id": "pellin_clothes_long_coat",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Long coat",
+ "state": "ready",
+ "short": "A coat that hides what it should.",
+ "long": "Every captain has one, and somebody else's name is inside.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "outfits", "part": "long_coat", "for": "civilians", "carries_kg": 4, "price": 20}
+}

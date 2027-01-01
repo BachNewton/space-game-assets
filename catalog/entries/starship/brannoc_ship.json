@@ -1,0 +1,29 @@
+{
+ "id": "brannoc_ship",
+ "kind": "starship",
+ "culture": "brannoc",
+ "name": "Oathkeeper's Anvil",
+ "state": "ready",
+ "short": "A forged ram that opens the way in, takes the fire, and brings people out.",
+ "long": "The same great ram faces you from every side, with twelve hearths ringed in its shelter. A hundred and forty-four sworn adults serve aboard, and no families. She goes through the door first so that others don't have to. The medical bay is far larger than she needs for her own.",
+ "model": "oathkeepers-anvil/oathkeepers_anvil.glb",
+ "values": {
+  "role": "Breaching and assault",
+  "build": "armored",
+  "split": {"shield": 22, "hull": 36, "beams": 14, "torpedoes": 16, "drive": 8, "reach": 4},
+  "beam": {"name": "Forge beams", "range_m": 1600, "interval_s": 1.5},
+  "torpedo": {"name": "Hammerfall torpedoes", "range_m": 5000, "interval_s": 14, "carried": 40},
+  "crew": {"normal": 144, "fewest": 12, "most": 480},
+  "cargo_t": 1500,
+  "escape_places": 168,
+  "speed_ly_day": 1.1,
+  "range_ly": 90,
+  "jump_charge_s": 18,
+  "stance": {"distance_m": 900, "leaves_at": 0.15}
+ },
+ "scan": {
+  "glance": "A Brannoc breacher: black iron, ember light, and the front of her is a hammer.",
+  "scan": "The heaviest armor for her size in known space. Short, hard beams and penetrator torpedoes. She isn't built to chase.",
+  "study": "The ram is load-bearing all the way to the keel, and strikes on it heat the whole hull evenly. To hurt her, stay behind her and stay far away. She knows that too."
+ }
+}

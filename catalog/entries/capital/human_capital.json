@@ -1,0 +1,11 @@
+{
+ "id": "human_capital",
+ "kind": "capital",
+ "culture": "human",
+ "name": "Commonhold",
+ "state": "ready",
+ "short": "The human capital, built round a bowl where anyone may speak.",
+ "long": "War was declared here once, and the names of its dead are read aloud each year in the same place. Runaways from the Directorate land here every week, and so do the notes that demand them back.",
+ "model": "common-resolve/capital/capital.glb",
+ "values": {"world": "human_planet_3", "people": 2400000}
+}

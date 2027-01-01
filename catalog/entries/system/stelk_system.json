@@ -1,0 +1,16 @@
+{
+ "id": "stelk_system",
+ "kind": "system",
+ "culture": "stelk",
+ "name": "Assize",
+ "state": "ready",
+ "short": "A yellow star whose every stone has a number.",
+ "long": "One worked-out world and five that are being worked. The Directorate began as a way to stop wars over water, and it still can. What it costs is written down too, in volumes that may be read on request, once the request has been approved.",
+ "data": "standing-order/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "A yellow star with straight lines of traffic.",
+  "scan": "A G-class star, six planets, six moons. Strict lanes, strong gates, heavy ore traffic inward.",
+  "study": "Almost nothing flows out again, except for orders. The home world has used up its rivers, its ore and its neighbors' patience, in that order."
+ }
+}

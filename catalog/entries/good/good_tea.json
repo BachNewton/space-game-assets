@@ -1,0 +1,21 @@
+{
+ "id": "good_tea",
+ "kind": "good",
+ "culture": "lorune",
+ "name": "Reed tea",
+ "state": "planned",
+ "short": "A smoky green tea for long reading.",
+ "long": "Talks at the College begin when it is poured and pause when it runs out. Envoys have been known to drink slowly.",
+ "look": "A tall tin with a lilac paper band, loose dark leaves rolled like scrolls.",
+ "values": {
+  "group": "food",
+  "price": 22,
+  "unit": "kilogram",
+  "mass_kg": 1,
+  "volume_m3": 0.005,
+  "made_by": ["lorune"],
+  "wanted_by": ["oshene", "human", "ombrey", "hallin"],
+  "banned_by": [],
+  "danger": "none"
+ }
+}

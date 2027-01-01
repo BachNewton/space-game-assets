@@ -1,0 +1,12 @@
+{
+ "id": "hallin_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "hallin",
+ "name": "The Cold Breath",
+ "state": "planned",
+ "short": "On this scorching moon, gas roars out of a deep crack and expands so fast that it freezes.",
+ "long": "On this scorching moon, gas roars out of a deep crack and expands so fast that it freezes. It keeps one hollow well below zero, full of white frost trees, with lava glowing on every side.",
+ "look": "On this scorching moon, gas roars out of a deep crack and expands so fast that it freezes. It keeps one hollow well below zero, full of white frost trees, with lava glowing on every side.",
+ "values": {"world": "hallin_planet_3_moon_1", "number": 69, "type": "natural_wonder"},
+ "secret": "Two Hallin miners took shelter there when their lander failed. The jet is getting weaker."
+}

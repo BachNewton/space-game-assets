@@ -1,0 +1,16 @@
+{
+ "id": "joined_planet_4",
+ "kind": "world",
+ "culture": "joined",
+ "name": "Nobody's Garden",
+ "state": "ready",
+ "short": "A frozen world that was left alone once.",
+ "long": "The Joined used everything else in the system. Here they stopped, at the edge of one hollow.",
+ "system": "joined_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "Ice and frost at 107 below, half of normal gravity. Cuttings in a grid that ends without a reason.",
+  "study": "The grid would have crossed the hollow next. Nothing in there is rare, useful or dangerous. No other cutting in the system has an edge like that."
+ }
+}

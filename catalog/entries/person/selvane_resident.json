@@ -1,0 +1,19 @@
+{
+ "id": "selvane_resident",
+ "kind": "person",
+ "culture": "selvane",
+ "name": "Selvane station resident",
+ "state": "ready",
+ "short": "She knows what every crew eats and has never met one.",
+ "long": "Meals go out through a hatch for so many people, and come back for fewer. She keeps that number to herself.",
+ "model": "unspoken-answer/civilians/selvane_resident.glb",
+ "picture": "unspoken-answer/renders/60_civilians.png",
+ "values": {
+  "species": "selvane",
+  "role": "Quartermaster",
+  "place": "selvane_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

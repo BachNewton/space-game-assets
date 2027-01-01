@@ -1,0 +1,19 @@
+{
+ "id": "lorune_resident",
+ "kind": "person",
+ "culture": "lorune",
+ "name": "Lorune archive resident",
+ "state": "ready",
+ "short": "She copies what may not be lost, by hand.",
+ "long": "The machine copies are perfect. Hers have small mistakes, and a forger would leave those out. That is the reason she is employed.",
+ "model": "second-memory/civilians/lorune_resident.glb",
+ "picture": "second-memory/renders/60_civilians.png",
+ "values": {
+  "species": "lorune",
+  "role": "Copyist",
+  "place": "lorune_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

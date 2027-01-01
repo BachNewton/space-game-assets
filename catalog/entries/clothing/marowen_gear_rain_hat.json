@@ -1,0 +1,11 @@
+{
+ "id": "marowen_gear_rain_hat",
+ "kind": "clothing",
+ "culture": "marowen",
+ "name": "Rain hat",
+ "state": "ready",
+ "short": "A hat that sheds rain down the back.",
+ "long": "It can be used to bail out a boat.",
+ "kit": "marowen_people_kit",
+ "values": {"worn": "gear", "part": "rain_hat", "for": "anyone", "carries_kg": 0, "price": 4}
+}

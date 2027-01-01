@@ -12,8 +12,10 @@ Models, art and animations for a non-commercial space game: assets only, no game
    surfaces that would flicker. It also checks that old wiring still works. Publishing and releasing stop if a model fails any check.
 2. **Put it on the showcase site.** Run `python tools/showcase/publish.py --check`. If it lists anything, run
    `python tools/showcase/publish.py`, then open the live page and look at what you added.
-3. **Commit and push** the scripts, notes and `interface.json`. Models, pictures and films are ignored by Git.
-4. **At a milestone**, save the models themselves with `python tools/release.py v<next number>`. It is the only remote copy that
+3. **Put it in the catalog**: `python tools/catalog.py --new <kind> <id>` for a new thing, then `python tools/catalog.py`. It is what a game reads
+   (`catalog/README.md`). Names of things are written only there and on the site.
+4. **Commit and push** the scripts, notes and `interface.json`. Models, pictures and films are ignored by Git.
+5. **At a milestone**, save the models themselves with `python tools/release.py v<next number>`. It is the only remote copy that
    holds everything needed to continue, so don't skip it for long.
 
 New models and pictures in a culture's folder appear on the site by themselves. These need a hand:

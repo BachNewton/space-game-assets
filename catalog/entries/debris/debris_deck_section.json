@@ -1,0 +1,12 @@
+{
+ "id": "debris_deck_section",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Deck section",
+ "state": "ready",
+ "short": "A piece of floor with the marks of furniture on it.",
+ "long": "A piece of floor with the marks of furniture on it. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/deck_section.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["good_hull_plate"]}
+}

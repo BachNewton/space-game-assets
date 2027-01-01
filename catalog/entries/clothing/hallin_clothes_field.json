@@ -1,0 +1,11 @@
+{
+ "id": "hallin_clothes_field",
+ "kind": "clothing",
+ "culture": "hallin",
+ "name": "Ice clothes",
+ "state": "ready",
+ "short": "Clothes for eight hours at 60 below.",
+ "long": "There is room inside the coat for a second, smaller person. That is how it is cut.",
+ "kit": "hallin_people_kit",
+ "values": {"worn": "outfits", "part": "field", "for": "away_team", "carries_kg": 6, "price": 80}
+}

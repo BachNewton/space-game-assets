@@ -1,0 +1,12 @@
+{
+ "id": "joined_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "joined",
+ "name": "The Tenth Chair",
+ "state": "planned",
+ "short": "Nine people in a failing shelter linked their minds to save air, and it worked.",
+ "long": "Nine people in a failing shelter linked their minds to save air, and it worked. This is the room where the Assent began, with ten chairs around one table.",
+ "look": "Nine people in a failing shelter linked their minds to save air, and it worked. This is the room where the Assent began, with ten chairs around one table.",
+ "values": {"world": "joined_planet_1", "number": 100, "type": "ruin"},
+ "secret": "One chair is pushed back and the door was opened from inside. Somebody said no, went out into the dark, and may have written down why."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "brannoc_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "brannoc",
+ "name": "The Nameless Hull",
+ "state": "planned",
+ "short": "The breakers never cut up a ship before her name has been read aloud.",
+ "long": "The breakers never cut up a ship before her name has been read aloud. This one has had her name ground off, so she has stood in line for forty years.",
+ "look": "The breakers never cut up a ship before her name has been read aloud. This one has had her name ground off, so she has stood in line for forty years.",
+ "values": {"world": "brannoc_planet_4", "number": 42, "type": "wreck"},
+ "secret": "Which ship she is. Someone will pay well to have her cut before you find out, and someone else has come here every year to look at her."
+}

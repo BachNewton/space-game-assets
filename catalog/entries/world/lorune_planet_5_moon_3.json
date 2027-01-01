@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_5_moon_3",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Third Hand",
+ "state": "ready",
+ "short": "A far moon with a hut that isn't on the list.",
+ "long": "The Lorune and the Selvane agree that there is nothing here. They rarely agree so quickly.",
+ "system": "lorune_system",
+ "orbit": [5, 3],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 181 below. One hut with shelves, unlocked.",
+  "study": "There are two sets of tracks. They never cross, and they are never from the same week."
+ }
+}

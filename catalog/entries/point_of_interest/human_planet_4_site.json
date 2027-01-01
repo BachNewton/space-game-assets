@@ -1,0 +1,12 @@
+{
+ "id": "human_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "human",
+ "name": "The Patient Margin",
+ "state": "planned",
+ "short": "The nine Tenders of the freighter Patient Margin went to court for their wages, were recognized as people, bought the ship and set her down here.",
+ "long": "The nine Tenders of the freighter Patient Margin went to court for their wages, were recognized as people, bought the ship and set her down here. Her garden is still alive, and her log is open to anyone who asks.",
+ "look": "The nine Tenders of the freighter Patient Margin went to court for their wages, were recognized as people, bought the ship and set her down here. Her garden is still alive, and her log is open to anyone who asks.",
+ "values": {"world": "human_planet_4", "number": 5, "type": "settlement"},
+ "secret": "One of her lifeboats was never found. The log gives its last heading, and no court ever asked for it."
+}

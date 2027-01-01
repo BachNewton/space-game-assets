@@ -1,0 +1,16 @@
+{
+ "id": "pellin_system",
+ "kind": "system",
+ "culture": "pellin",
+ "name": "Haggle",
+ "state": "ready",
+ "short": "An ordinary yellow star where everything has been somebody else's first.",
+ "long": "The Tide has no flag and no border, only a home. Half the traffic here has a false name, and the harbor masters are good enough to tell you which half, for a fee.",
+ "data": "borrowed-fortune/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "A yellow star and a great many ships, few of them named.",
+  "scan": "A G-class star, six planets, seven moons. More ships than registries, and more registries than ships.",
+  "study": "The Directorate would like to inspect this system. So far it has managed to seize single ships, and each time the whole system paid for the families."
+ }
+}

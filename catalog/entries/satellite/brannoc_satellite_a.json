@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_satellite_a",
+ "kind": "satellite",
+ "culture": "brannoc",
+ "name": "Long Ear",
+ "state": "ready",
+ "short": "Armored like a ship, because it is meant to be shot at.",
+ "long": "The clans put it where an attack would come first. If it goes silent, the nearest fort launches without waiting for a reason.",
+ "model": "oathkeepers-anvil/space/satellite_a.glb",
+ "values": {"job": "Watches the disputed border.", "hull": 180},
+ "scan": {
+  "glance": "An iron post, 17 m long, with two turning dishes.",
+  "scan": "Heavy plating, strong receiver, a short signal every ten minutes. It is calling the nearest fort now.",
+  "study": "The signal only says that it still lives. The clans decided that no message could be clearer than its absence."
+ }
+}

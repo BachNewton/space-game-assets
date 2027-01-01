@@ -1,0 +1,12 @@
+{
+ "id": "debris_cable_tangle",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Cable tangle",
+ "state": "ready",
+ "short": "Power cable torn out of a wall. It may still be live.",
+ "long": "Power cable torn out of a wall. It may still be live. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/cable_tangle.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["material_copper"]}
+}

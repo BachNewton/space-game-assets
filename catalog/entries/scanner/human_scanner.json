@@ -1,0 +1,18 @@
+{
+ "id": "human_scanner",
+ "kind": "scanner",
+ "culture": "human",
+ "name": "Fieldglass",
+ "state": "ready",
+ "short": "The scanner that every human officer carries.",
+ "long": "It is good at many things and best at none. It marks anything it can't identify, and it asks before it scans a person.",
+ "model": "common-resolve/equipment/fieldglass.glb",
+ "values": {
+  "range_m": 400,
+  "seconds": {"scan": 4, "study": 20},
+  "best_at": ["life", "machines", "people"],
+  "price": 160,
+  "mass_kg": 0.5,
+  "special": "Shares what it sees with everyone in the team."
+ }
+}

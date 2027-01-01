@@ -1,0 +1,16 @@
+{
+ "id": "amarit_money",
+ "kind": "currency",
+ "culture": "amarit",
+ "name": "Mended thing",
+ "state": "planned",
+ "short": "The Kindled mostly do without money.",
+ "long": "In exile money was always the first thing to be taken from them. What you could do with your hands was not.",
+ "look": "A small worn object with a gold seam in it: a spoon, a button, a hinge.",
+ "values": {
+  "form": "favor",
+  "marks_each": null,
+  "way": "Something is given, and something is given back, sooner or later, to you or to somebody else. Keeping count is thought to be sad.",
+  "taken_by": ["amarit"]
+ }
+}

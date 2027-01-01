@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_5_moon_2",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Long Wait",
+ "state": "ready",
+ "short": "An ice moon that kept nine hundred people.",
+ "long": "It looks empty. That was the point.",
+ "system": "amarit_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 170 below, caves, no lights. In one cave the ice on the ceiling is not like the rest.",
+  "study": "It is frozen breath, fourteen months of it. The cave has no marks of a fire or a lamp from that time."
+ }
+}

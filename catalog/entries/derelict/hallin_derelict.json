@@ -1,0 +1,21 @@
+{
+ "id": "hallin_derelict",
+ "kind": "derelict",
+ "culture": "hallin",
+ "name": "Lamplighter",
+ "state": "ready",
+ "short": "A rescue ship that answered two calls in the same hour.",
+ "long": "She reached the first. On the way to the second the storm took her. Her lamps burned for eleven more years and led other ships around the place.",
+ "model": "long-winter/space/derelict.glb",
+ "values": {
+  "abandoned_years": 97,
+  "way_in": "The rescue lock, still on standby.",
+  "salvage": ["good_medical_kit", "good_heat_pack", "good_ship_lamp"],
+  "hull": 3700
+ },
+ "scan": {
+  "glance": "A frosted hull of 60 m. One lamp housing still faces outward.",
+  "scan": "Batteries drained to nothing by the lamps. Life support had been turned off first.",
+  "study": "The watch-keeper's note names both ships that had called, and asks somebody to tell the second that they were coming."
+ }
+}

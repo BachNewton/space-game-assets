@@ -1,0 +1,16 @@
+{
+ "id": "marowen_system",
+ "kind": "system",
+ "culture": "marowen",
+ "name": "Fairhaven",
+ "state": "ready",
+ "short": "A busy white-gold star where every ship that comes in is asked what it saw.",
+ "long": "The Concord began here as a handful of islands that traded weather reports. Now four of its worlds have harbors, and each keeps a light burning for strangers, including strangers who robbed the last one.",
+ "data": "open-horizon/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "A bright white-gold star with many small lights around it.",
+  "scan": "A bright F-class star, six planets, seven moons. Hundreds of small ships and no fleet worth the name.",
+  "study": "Every chart they own is broadcast in the clear. Raiders use the same charts. The Concord knows, and has voted to keep sending."
+ }
+}

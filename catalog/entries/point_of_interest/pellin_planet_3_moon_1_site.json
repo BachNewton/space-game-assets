@@ -1,0 +1,12 @@
+{
+ "id": "pellin_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "pellin",
+ "name": "The Leaning Stake",
+ "state": "planned",
+ "short": "A thin tower of lava spatter grows by about a meter on every trip around the Landlord.",
+ "long": "A thin tower of lava spatter grows by about a meter on every trip around the Landlord. It is 90 m tall and leans farther out than rock should be able to.",
+ "look": "A thin tower of lava spatter grows by about a meter on every trip around the Landlord. It is 90 m tall and leans farther out than rock should be able to.",
+ "values": {"world": "pellin_planet_3_moon_1", "number": 50, "type": "natural_wonder"},
+ "secret": "Why it still stands. Something in it is stronger than any hull metal the Pellin can buy. Two crews have already drilled the base to get it, and it won't take a third hole."
+}

@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_clothes_house_linen",
+ "kind": "clothing",
+ "culture": "ombrey",
+ "name": "House linen",
+ "state": "ready",
+ "short": "Fine linen for the family floors, where no client comes.",
+ "long": "It has no mark on it at all. That is the luxury.",
+ "kit": "ombrey_people_kit",
+ "values": {"worn": "outfits", "part": "house_linen", "for": "civilians", "carries_kg": 0, "price": 24}
+}

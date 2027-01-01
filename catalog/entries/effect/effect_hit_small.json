@@ -1,0 +1,13 @@
+{
+ "id": "effect_hit_small",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Small hit",
+ "state": "ready",
+ "short": "A short, sharp burst with a few fragments.",
+ "long": "A short, sharp burst with a few fragments. Everybody's ships share this effect; the color of the light comes from the ship.",
+ "model": "shared/explosions/hit_small.glb",
+ "files": {"sheet": "shared/explosions/hit_small_sheet.png"},
+ "picture": "shared/renders/explosion_hit_small.png",
+ "values": {"use": "A torpedo or beam striking bare hull."}
+}

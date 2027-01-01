@@ -1,0 +1,22 @@
+{
+ "id": "good_music",
+ "kind": "good",
+ "culture": "human",
+ "name": "Recorded music",
+ "state": "planned",
+ "short": "A thousand years of songs.",
+ "long": "It weighs nothing and gets through every blockade. In two occupied towns people were arrested for humming.",
+ "look": "A thin blue card in a hand-painted sleeve.",
+ "values": {
+  "group": "culture",
+  "price": 8,
+  "unit": "collection",
+  "mass_kg": 0.05,
+  "volume_m3": 0.0001,
+  "made_by": ["human", "lorune"],
+  "wanted_by": ["marowen", "amarit", "ombrey"],
+  "banned_by": ["stelk", "kesh"],
+  "why_banned": "It hasn't been reviewed.",
+  "danger": "none"
+ }
+}

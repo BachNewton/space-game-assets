@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_3_moon_1",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Pilot",
+ "state": "ready",
+ "short": "The near moon, by which the islands set their tides.",
+ "long": "For as long as there have been boats on {marowen_planet_3}, pilots have steered by this moon. Crews come here before a long voyage and after it.",
+ "system": "marowen_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Grey plains, no air, a seventh of normal gravity. Thousands of footprints, most of them in lines.",
+  "study": "The lines are deliberate. The Marowen laid something out here, and it is larger every year."
+ }
+}

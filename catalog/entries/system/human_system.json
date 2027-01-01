@@ -1,0 +1,16 @@
+{
+ "id": "human_system",
+ "kind": "system",
+ "culture": "human",
+ "name": "Meridian",
+ "state": "ready",
+ "short": "The yellow sun under which humans ended want, and the port from which they leave.",
+ "long": "The home system of humankind: one living world, a young foundry planet, two giants and a listening post at the edge. Most ships here are going somewhere else to help, or to look.",
+ "data": "common-resolve/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "A yellow star with a good deal of traffic around it.",
+  "scan": "A yellow star of the G class with six planets and six moons. Traffic is heavy, orderly and lightly armed.",
+  "study": "Nothing in the outer system is fortified. Humans argue about that every few years and have voted the same way each time."
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "stelk_bridge",
+ "kind": "room",
+ "culture": "stelk",
+ "name": "Stelk bridge",
+ "state": "ready",
+ "short": "The bridge of the Stelk ship.",
+ "long": "Raised seats in strict rows. Each order is spoken, entered and signed twice, and then it happens.",
+ "model": "standing-order/standing_order_bridge.glb",
+ "values": {"place": "stelk_ship", "room": "bridge", "stations": 8}
+}

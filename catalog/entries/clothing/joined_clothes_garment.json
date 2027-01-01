@@ -1,0 +1,11 @@
+{
+ "id": "joined_clothes_garment",
+ "kind": "clothing",
+ "culture": "joined",
+ "name": "White garment",
+ "state": "ready",
+ "short": "A white garment that fits everyone.",
+ "long": "It is warm, and there are no pockets. There is nothing that you would need to carry.",
+ "kit": "joined_people_kit",
+ "values": {"worn": "outfits", "part": "garment", "for": "anyone", "carries_kg": 0, "price": 1}
+}

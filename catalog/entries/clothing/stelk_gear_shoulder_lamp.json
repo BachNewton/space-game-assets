@@ -1,0 +1,11 @@
+{
+ "id": "stelk_gear_shoulder_lamp",
+ "kind": "clothing",
+ "culture": "stelk",
+ "name": "Shoulder lamp",
+ "state": "ready",
+ "short": "A yellow-green lamp.",
+ "long": "It can be seen from far away, and that is its purpose.",
+ "kit": "stelk_people_kit",
+ "values": {"worn": "gear", "part": "shoulder_lamp", "for": "away_team", "carries_kg": 0, "price": 9}
+}

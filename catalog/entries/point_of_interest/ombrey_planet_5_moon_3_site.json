@@ -1,0 +1,12 @@
+{
+ "id": "ombrey_planet_5_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "ombrey",
+ "name": "The Silent Trade",
+ "state": "planned",
+ "short": "Directorate and Ledger House traders swap goods here without meeting.",
+ "long": "Directorate and Ledger House traders swap goods here without meeting. One side leaves its crates and withdraws, the other sets down a price, and in 140 years no one has said a word.",
+ "look": "Directorate and Ledger House traders swap goods here without meeting. One side leaves its crates and withdraws, the other sets down a price, and in 140 years no one has said a word.",
+ "values": {"world": "ombrey_planet_5_moon_3", "number": 65, "type": "outpost"},
+ "secret": "This week a crate holds a Stelk family and a note that asks what they are worth. Their guards are watching from the far shed."
+}

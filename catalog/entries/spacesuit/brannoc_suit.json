@@ -1,0 +1,19 @@
+{
+ "id": "brannoc_suit",
+ "kind": "spacesuit",
+ "culture": "brannoc",
+ "name": "Brannoc suit",
+ "state": "ready",
+ "short": "An armored suit for going first through a breach.",
+ "long": "It will take a hit that would kill the next in line. That is why it goes first.",
+ "model": "oathkeepers-anvil/brannoc_eva.glb",
+ "values": {
+  "species": "brannoc",
+  "air_hours": 6,
+  "coldest_c": -180,
+  "hottest_c": 260,
+  "mass_kg": 140,
+  "thruster_ms": 9,
+  "price": 3100
+ }
+}

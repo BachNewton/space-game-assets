@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_5_moon_3",
+ "kind": "world",
+ "culture": "human",
+ "name": "Farrow",
+ "state": "ready",
+ "short": "A quiet rock moon with a wreck from the clan war.",
+ "long": "Its far side turns away from everything. In the war both fleets used it to hide and to bury, and some families still visit.",
+ "system": "human_system",
+ "orbit": [5, 3],
+ "values": {},
+ "scan": {
+  "scan": "Old craters, no air. Two hulls lie so close together that they read as one. Their reactors are cold.",
+  "study": "The air tanks of both were emptied at the same rate. Whoever lived here at the end was sharing."
+ }
+}

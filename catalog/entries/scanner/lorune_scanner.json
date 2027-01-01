@@ -1,0 +1,18 @@
+{
+ "id": "lorune_scanner",
+ "kind": "scanner",
+ "culture": "lorune",
+ "name": "Open Leaf",
+ "state": "ready",
+ "short": "A recorder like a book that remembers how things were said.",
+ "long": "Envoys lay it open on the table, so that everyone can see that it is listening. Closing it is a diplomatic act.",
+ "model": "second-memory/open_leaf.glb",
+ "values": {
+  "range_m": 30,
+  "seconds": {"scan": 5, "study": 45},
+  "best_at": ["records", "people"],
+  "price": 640,
+  "mass_kg": 0.7,
+  "special": "Records both what was said and how it was said."
+ }
+}

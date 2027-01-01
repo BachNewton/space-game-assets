@@ -1,0 +1,21 @@
+{
+ "id": "good_contract_seal",
+ "kind": "good",
+ "culture": "ombrey",
+ "name": "House surety",
+ "state": "planned",
+ "short": "A House promises to pay if somebody else doesn't.",
+ "long": "With one of these enemies can trade. If the House should fall it is a pretty piece of metal, and everybody tries not to think about that.",
+ "look": "A burgundy folder with a brass seal as large as a palm and two signatures.",
+ "values": {
+  "group": "documents",
+  "price": 1200,
+  "unit": "bond",
+  "mass_kg": 0.1,
+  "volume_m3": 0.0002,
+  "made_by": ["ombrey"],
+  "wanted_by": ["marowen", "brannoc", "stelk", "lorune"],
+  "banned_by": [],
+  "danger": "none"
+ }
+}

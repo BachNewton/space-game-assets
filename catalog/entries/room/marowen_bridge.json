@@ -1,0 +1,11 @@
+{
+ "id": "marowen_bridge",
+ "kind": "room",
+ "culture": "marowen",
+ "name": "Marowen bridge",
+ "state": "ready",
+ "short": "The bridge of the Marowen ship.",
+ "long": "No captain's chair, only a round table with a chart in it. Whoever found the route explains it, and anyone may object.",
+ "model": "open-horizon/open_horizon_bridge.glb",
+ "values": {"place": "marowen_ship", "room": "bridge", "stations": 6}
+}

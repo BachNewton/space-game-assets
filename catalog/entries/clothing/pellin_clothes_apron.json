@@ -1,0 +1,11 @@
+{
+ "id": "pellin_clothes_apron",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Galley apron",
+ "state": "ready",
+ "short": "An apron for whoever lost the draw.",
+ "long": "The list of who has cooked is the only one that they keep honestly.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "outfits", "part": "apron", "for": "civilians", "carries_kg": 1, "price": 5}
+}

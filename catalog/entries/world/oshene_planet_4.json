@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_4",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Plumb",
+ "state": "ready",
+ "short": "A cold, plain, perfectly quiet world.",
+ "long": "No volcano, no quake, no weather worth the name. The Order does its finest work here, and walks softly.",
+ "system": "oshene_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "Solid to the core, no tremor on record. Instruments in sealed huts all over the plains.",
+  "study": "It is the stillest place that anyone has found. Landing anywhere but on the marked pads ruins an average of three careers."
+ }
+}

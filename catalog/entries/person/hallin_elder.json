@@ -1,0 +1,19 @@
+{
+ "id": "hallin_elder",
+ "kind": "person",
+ "culture": "hallin",
+ "name": "Hallin elder",
+ "state": "ready",
+ "short": "He once had two calls in the same hour and one ship.",
+ "long": "He chose. He has written to the families of both, every winter since. One of them writes back.",
+ "model": "long-winter/civilians/hallin_elder.glb",
+ "picture": "long-winter/renders/60_civilians.png",
+ "values": {
+  "species": "hallin",
+  "role": "Retired watch-keeper",
+  "place": "hallin_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

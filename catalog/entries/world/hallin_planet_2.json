@@ -1,0 +1,16 @@
+{
+ "id": "hallin_planet_2",
+ "kind": "world",
+ "culture": "hallin",
+ "name": "Drywell",
+ "state": "ready",
+ "short": "A dry world that hides its water well.",
+ "long": "Warm, quiet and nearly empty. Hallin who can't bear the cold any more come here, and miss it.",
+ "system": "hallin_system",
+ "orbit": [2],
+ "values": {},
+ "scan": {
+  "scan": "Sand and hard earth, 40 degrees, thin air. Water far below the ground.",
+  "study": "Only the oldest trees reach the water. Everything else alive depends on what they spill."
+ }
+}

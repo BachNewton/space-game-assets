@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_gear_pouches",
+ "kind": "clothing",
+ "culture": "brannoc",
+ "name": "Hip pouches",
+ "state": "ready",
+ "short": "Riveted pouches for tools.",
+ "long": "They outlive their owners and are left to somebody by name.",
+ "kit": "brannoc_people_kit",
+ "values": {"worn": "gear", "part": "pouches", "for": "anyone", "carries_kg": 8, "price": 7}
+}

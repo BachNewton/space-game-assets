@@ -1,0 +1,11 @@
+{
+ "id": "amarit_medical_bay",
+ "kind": "room",
+ "culture": "amarit",
+ "name": "Amarit medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Amarit ship.",
+ "long": "Cots that fold out of the wall, more than there is room for. They have all been used at once, many times.",
+ "model": "lamp-unbroken/lamp_unbroken_medical_bay.glb",
+ "values": {"place": "amarit_ship", "room": "medical_bay", "beds": 6}
+}

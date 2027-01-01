@@ -1,0 +1,12 @@
+{
+ "id": "stelk_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "stelk",
+ "name": "The Impound Rows",
+ "state": "planned",
+ "short": "The Directorate parks the ships it seizes in the dark, wings folded, in numbered rows.",
+ "long": "The Directorate parks the ships it seizes in the dark, wings folded, in numbered rows. Most are Pellin, and all of them have been stripped of fuel but not of cargo.",
+ "look": "The Directorate parks the ships it seizes in the dark, wings folded, in numbered rows. Most are Pellin, and all of them have been stripped of fuel but not of cargo.",
+ "values": {"world": "stelk_planet_1", "number": 74, "type": "outpost"},
+ "secret": "The newest arrival still has people hidden behind her false panels. They have air for two days, and the next count is in one."
+}

@@ -1,0 +1,22 @@
+{
+ "id": "good_ram_plate",
+ "kind": "good",
+ "culture": "brannoc",
+ "name": "Ram plate",
+ "state": "planned",
+ "short": "Forged armor from the clans' own yards.",
+ "long": "Each is struck by hand, and rings. A smith listens to that ring and then signs or melts it down.",
+ "look": "A thick black wedge-edged plate with hammer marks and a brass name.",
+ "values": {
+  "group": "arms",
+  "price": 5200,
+  "unit": "plate",
+  "mass_kg": 3800,
+  "volume_m3": 0.6,
+  "made_by": ["brannoc"],
+  "wanted_by": ["human", "hallin", "marowen"],
+  "banned_by": ["stelk", "ombrey"],
+  "why_banned": "Armor for a private ship is taken as a declaration.",
+  "danger": "none"
+ }
+}

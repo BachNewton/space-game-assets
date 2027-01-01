@@ -1,0 +1,16 @@
+{
+ "id": "tender_pack",
+ "kind": "tool",
+ "culture": "tender",
+ "name": "Tender pack",
+ "state": "ready",
+ "short": "Workshop, battery and crane in one pack.",
+ "long": "It locks to the frame of a Tender, and weighs more than most people could lift.",
+ "model": "made-people/tender_pack.glb",
+ "values": {
+  "use": "Carries tools, a cell and a folding crane arm on the back.",
+  "price": 180,
+  "mass_kg": 24,
+  "worn": true
+ }
+}

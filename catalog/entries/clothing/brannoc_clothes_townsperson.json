@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_clothes_townsperson",
+ "kind": "clothing",
+ "culture": "brannoc",
+ "name": "Hearth clothes",
+ "state": "ready",
+ "short": "Warm wool in the color of the wearer's hearth.",
+ "long": "There are twelve colors. One of them isn't often seen in company.",
+ "kit": "brannoc_people_kit",
+ "values": {"worn": "outfits", "part": "townsperson", "for": "civilians", "carries_kg": 0, "price": 13}
+}

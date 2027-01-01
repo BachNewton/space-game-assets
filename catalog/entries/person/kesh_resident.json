@@ -1,0 +1,19 @@
+{
+ "id": "kesh_resident",
+ "kind": "person",
+ "culture": "kesh",
+ "name": "Kesh nursery minder",
+ "state": "ready",
+ "short": "Keeps the shells warm, and hums to them, which isn't in the order.",
+ "long": "The minder has raised forty twelves. They know which of them are gone from the allotments that come back.",
+ "model": "foregone-conclusion/civilians/kesh_resident.glb",
+ "picture": "foregone-conclusion/renders/60_civilians.png",
+ "values": {
+  "species": "kesh",
+  "role": "Nursery minder",
+  "place": "kesh_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

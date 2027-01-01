@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_bridge",
+ "kind": "room",
+ "culture": "brannoc",
+ "name": "Brannoc bridge",
+ "state": "ready",
+ "short": "The bridge of the Brannoc ship.",
+ "long": "The commander stands, in front, and the strongest plate of the ship is right behind her back.",
+ "model": "oathkeepers-anvil/oathkeepers_anvil_bridge.glb",
+ "values": {"place": "brannoc_ship", "room": "bridge", "stations": 6}
+}

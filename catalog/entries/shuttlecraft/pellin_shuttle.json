@@ -1,0 +1,29 @@
+{
+ "id": "pellin_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "pellin",
+ "name": "Loose Change",
+ "state": "ready",
+ "short": "Half a cab, half a container, one salvaged engine, and a gun that isn't there.",
+ "long": "The cab sits to port and the cargo to starboard. Officially it is a harbor tug. The beam behind the false panel isn't on any list, and neither is half of what it has delivered.",
+ "model": "borrowed-fortune/loose_change.glb",
+ "values": {
+  "role": "Quiet deliveries",
+  "build": "standard",
+  "split": {"hull": 30, "beams": 15, "drive": 50, "reach": 5},
+  "beam": {"name": "Panel gun", "range_m": 900, "interval_s": 1},
+  "tractor_range_m": 400,
+  "crew": {"normal": 1, "fewest": 1, "most": 4},
+  "cargo_t": 4,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 6,
+  "stance": {"distance_m": 1200, "leaves_at": 0.95}
+ },
+ "scan": {
+  "glance": "A Pellin tug, under 8 m, lopsided.",
+  "scan": "One thruster far too large for it, a small tractor, and a panel that is warmer than it should be.",
+  "study": "The panel hides a beam. The crew would like you to know that now, and not later."
+ }
+}

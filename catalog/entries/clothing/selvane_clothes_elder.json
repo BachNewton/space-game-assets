@@ -1,0 +1,11 @@
+{
+ "id": "selvane_clothes_elder",
+ "kind": "clothing",
+ "culture": "selvane",
+ "name": "Elder's mantle",
+ "state": "ready",
+ "short": "A heavy mantle that covers the hands.",
+ "long": "Hands give a lot away. Elders know precisely how much.",
+ "kit": "selvane_people_kit",
+ "values": {"worn": "outfits", "part": "elder", "for": "civilians", "carries_kg": 0, "price": 35}
+}

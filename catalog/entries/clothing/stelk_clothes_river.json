@@ -1,0 +1,11 @@
+{
+ "id": "stelk_clothes_river",
+ "kind": "clothing",
+ "culture": "stelk",
+ "name": "River clothes",
+ "state": "ready",
+ "short": "Waterproof clothes for the people who tend the locks.",
+ "long": "They are cut as they were before the record. Nobody has thought of changing them, and the keepers keep quiet about it.",
+ "kit": "stelk_people_kit",
+ "values": {"worn": "outfits", "part": "river", "for": "civilians", "carries_kg": 2, "price": 12}
+}

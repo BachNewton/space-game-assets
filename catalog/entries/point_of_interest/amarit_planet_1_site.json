@@ -1,0 +1,12 @@
+{
+ "id": "amarit_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "amarit",
+ "name": "The Place With No Shine",
+ "state": "planned",
+ "short": "A hollow is filled chest deep with black dust so fluffy that no light comes back from it.",
+ "long": "A hollow is filled chest deep with black dust so fluffy that no light comes back from it. Lamps show you your friends, floating in nothing, and never the ground.",
+ "look": "A hollow is filled chest deep with black dust so fluffy that no light comes back from it. Lamps show you your friends, floating in nothing, and never the ground.",
+ "values": {"world": "amarit_planet_1", "number": 83, "type": "natural_wonder"},
+ "secret": "A Kindled mender went in after a survey team that had lost its way, tied to a rope. The team is out. The rope is still taut."
+}

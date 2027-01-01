@@ -1,0 +1,12 @@
+{
+ "id": "joined_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "joined",
+ "name": "The Way Back",
+ "state": "planned",
+ "short": "Tenders and Likewise can't be joined, so they built a clinic right under the Assent's eyes.",
+ "long": "Tenders and Likewise can't be joined, so they built a clinic right under the Assent's eyes. It has three beds, no radio, and a chair beside each bed for when somebody wakes up alone in their own head.",
+ "look": "Tenders and Likewise can't be joined, so they built a clinic right under the Assent's eyes. It has three beds, no radio, and a chair beside each bed for when somebody wakes up alone in their own head.",
+ "values": {"world": "joined_planet_3_moon_1", "number": 102, "type": "hideout"},
+ "secret": "How they do it, and how to move the people in the beds before the next sweep. One of them doesn't want to wake."
+}

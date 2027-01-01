@@ -1,0 +1,16 @@
+{
+ "id": "oshene_system",
+ "kind": "system",
+ "culture": "oshene",
+ "name": "Long Count",
+ "state": "ready",
+ "short": "An old orange star, chosen because it will still be here when the counting ends.",
+ "long": "The Oshene like this star because it hardly changes. They have measured it every day for six hundred years, twice, and the two records differ in four places.",
+ "data": "still-reckoning/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "A steady orange star. Nothing flickers.",
+  "scan": "A steady K-class star, six planets, six moons. Instruments everywhere, and very little talk.",
+  "study": "Its light varies by less than one part in ten thousand. Most of the known galaxy sets its clocks by it, and is not charged."
+ }
+}

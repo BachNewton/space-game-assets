@@ -1,0 +1,21 @@
+{
+ "id": "good_fireproof_cloth",
+ "kind": "good",
+ "culture": "amarit",
+ "name": "Spun-glass blanket",
+ "state": "planned",
+ "short": "A blanket that no fire can get through.",
+ "long": "The exiles wove it from volcanic glass. It was made to cover children while a ship took off under fire.",
+ "look": "A heavy pale blanket with a silky shine, rolled and tied with indigo cord.",
+ "values": {
+  "group": "tools",
+  "price": 70,
+  "unit": "blanket",
+  "mass_kg": 3,
+  "volume_m3": 0.008,
+  "made_by": ["amarit"],
+  "wanted_by": ["brannoc", "hallin", "pellin", "kesh"],
+  "banned_by": [],
+  "danger": "none"
+ }
+}

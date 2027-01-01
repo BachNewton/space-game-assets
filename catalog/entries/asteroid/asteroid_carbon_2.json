@@ -1,0 +1,21 @@
+{
+ "id": "asteroid_carbon_2",
+ "kind": "asteroid",
+ "culture": "none",
+ "name": "Spinning top",
+ "state": "ready",
+ "short": "A carbon asteroid spun into the shape of a top.",
+ "long": "It turns so fast that stones on its middle line are nearly weightless. Land near a pole.",
+ "model": "shared/asteroids/carbon_top.glb",
+ "picture": "shared/renders/asteroids.png",
+ "values": {
+  "type": "carbon",
+  "can_land": true,
+  "materials": {"material_carbon": 0.8, "material_ice": 0.3, "material_rare_earths": 0.2}
+ },
+ "scan": {
+  "glance": "A black top, 500 m, turning fast.",
+  "scan": "Carbon, clay and bound water. Loose stones drift off the equator.",
+  "study": "A little faster and it would throw off a moon. It has done that before: the moon is four kilometers away."
+ }
+}

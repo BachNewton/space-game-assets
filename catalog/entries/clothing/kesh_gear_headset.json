@@ -1,0 +1,11 @@
+{
+ "id": "kesh_gear_headset",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Headset",
+ "state": "ready",
+ "short": "Links a twelve with each other, and with whoever gives orders.",
+ "long": "The second channel can be blocked with a bit of cloth. Many have a bit of cloth.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "gear", "part": "headset", "for": "away_team", "carries_kg": 0, "price": 12}
+}

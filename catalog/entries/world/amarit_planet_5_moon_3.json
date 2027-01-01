@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_5_moon_3",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Borrowed Room",
+ "state": "ready",
+ "short": "A dark moon that gave shelter and no name.",
+ "long": "The first exiles lived here for a while on supplies that weren't theirs. They have paid it back ever since.",
+ "system": "amarit_system",
+ "orbit": [5, 3],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, 153 below. One cave with forty bunks, clean water and stores.",
+  "study": "The fittings are older than the exile, and older than the Kindled's first ship. Nobody has ever put a name to whoever installed them."
+ }
+}

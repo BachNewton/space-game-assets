@@ -1,0 +1,11 @@
+{
+ "id": "selvane_clothes_ringwalker",
+ "kind": "clothing",
+ "culture": "selvane",
+ "name": "Ringwalker's clothes",
+ "state": "ready",
+ "short": "Clothes for walking between the burning side and the frozen one.",
+ "long": "One half is white and the other is black. You turn the coat as you turn yourself.",
+ "kit": "selvane_people_kit",
+ "values": {"worn": "outfits", "part": "ringwalker", "for": "away_team", "carries_kg": 5, "price": 70}
+}

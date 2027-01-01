@@ -1,0 +1,12 @@
+{
+ "id": "brannoc_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "brannoc",
+ "name": "The Second Sky",
+ "state": "planned",
+ "short": "Lava once pooled here and set as black glass, 100 m wide and without a ripple.",
+ "long": "Lava once pooled here and set as black glass, 100 m wide and without a ripple. Every star shows in it, so you seem to walk across space.",
+ "look": "Lava once pooled here and set as black glass, 100 m wide and without a ripple. Every star shows in it, so you seem to walk across space.",
+ "values": {"world": "brannoc_planet_1", "number": 38, "type": "natural_wonder"},
+ "secret": "Young Brannoc cross it alone before their first oath. A crack is running toward the middle, and tonight someone is out there."
+}

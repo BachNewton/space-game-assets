@@ -1,0 +1,16 @@
+{
+ "id": "joined_beacon",
+ "kind": "beacon",
+ "culture": "joined",
+ "name": "Standing invitation",
+ "state": "ready",
+ "short": "Greets you by name and says that there is room.",
+ "long": "It is never pushy. It asks how you are, and the question is honest. It has all the time there is.",
+ "model": "unanimous/space/beacon.glb",
+ "values": {"job": "Greets every ship, and waits.", "hull": 220},
+ "scan": {
+  "glance": "A soft white light. You feel expected.",
+  "scan": "It knows the name of your ship and of everyone who has used the radio. It asks after the one who hasn't.",
+  "study": "There is a pause after each question, the length that people need. It has been adjusted to you."
+ }
+}

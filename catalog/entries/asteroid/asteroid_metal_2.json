@@ -1,0 +1,21 @@
+{
+ "id": "asteroid_metal_2",
+ "kind": "asteroid",
+ "culture": "none",
+ "name": "Cleft iron",
+ "state": "ready",
+ "short": "A metal body split almost in two.",
+ "long": "The cleft is wide enough to work in and deep enough to worry about. Radio doesn't reach the bottom.",
+ "model": "shared/asteroids/metal_cleft.glb",
+ "picture": "shared/renders/asteroids.png",
+ "values": {
+  "type": "metal",
+  "can_land": true,
+  "materials": {"material_iron": 0.9, "material_platinum": 0.3, "material_gold": 0.1}
+ },
+ "scan": {
+  "glance": "A metal asteroid, 140 m, with a deep split.",
+  "scan": "Nickel-iron. Gold and platinum metals show in the walls of the cleft.",
+  "study": "The halves still move, by a hair, each time it turns toward the sun. Don't leave anything valuable in there, such as yourself."
+ }
+}

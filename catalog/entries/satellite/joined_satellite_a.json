@@ -1,0 +1,16 @@
+{
+ "id": "joined_satellite_a",
+ "kind": "satellite",
+ "culture": "joined",
+ "name": "Listener",
+ "state": "ready",
+ "short": "Listens for people who have fallen out with each other.",
+ "long": "It doesn't search for ships. It searches for tone of voice. Where there is a quarrel somebody is lonely, and an envoy is soon on the way.",
+ "model": "unanimous/space/satellite_a.glb",
+ "values": {"job": "Hears who is arguing with whom.", "hull": 160},
+ "scan": {
+  "glance": "A white ring, silent, no larger than a shuttle.",
+  "scan": "It is listening on every channel for raised voices. It has isolated yours and is playing it back, very softly.",
+  "study": "It has sorted the last ten thousand speakers by how long they paused before they said that they were fine."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_1",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Premise",
+ "state": "ready",
+ "short": "A lava world that gives the same answer every time.",
+ "long": "One side faces the star and runs like water. At the line of night it freezes, in the same place, so exactly that the Order calibrates with it.",
+ "system": "oshene_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "Molten day side, frozen night side, no air. The edge between them moves by less than a meter in a year.",
+  "study": "The balance is so fine that the line records every change of the star. Reading it backwards gives forty thousand years of weather on a sun."
+ }
+}

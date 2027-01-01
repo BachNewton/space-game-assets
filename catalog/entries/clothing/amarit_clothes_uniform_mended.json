@@ -1,0 +1,11 @@
+{
+ "id": "amarit_clothes_uniform_mended",
+ "kind": "clothing",
+ "culture": "amarit",
+ "name": "Mended ship clothes",
+ "state": "ready",
+ "short": "The same clothes after some years, with gold in them.",
+ "long": "A mend is never hidden. New crew are given a mended set, and it counts as the better one.",
+ "kit": "amarit_people_kit",
+ "values": {"worn": "outfits", "part": "uniform_mended", "for": "crew", "carries_kg": 0, "price": 18}
+}

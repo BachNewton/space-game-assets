@@ -1,0 +1,28 @@
+{
+ "id": "selvane_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "selvane",
+ "name": "Sealed Note",
+ "state": "ready",
+ "short": "Carries one message, one passenger or two torpedoes, and no shield that could give it away.",
+ "long": "The Assembly sends it where a ship would be seen. It has no shield, because a shield shines. If it is found, its two torpedoes buy the time to leave. Crews are told to burn the cargo first.",
+ "model": "unspoken-answer/sealed_note.glb",
+ "values": {
+  "role": "Messages and quiet landings",
+  "build": "dense",
+  "split": {"hull": 30, "torpedoes": 35, "drive": 20, "hide": 15},
+  "torpedo": {"name": "Short Postscripts", "range_m": 3500, "interval_s": 20, "carried": 2},
+  "crew": {"normal": 2, "fewest": 1, "most": 5},
+  "cargo_t": 1,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 8,
+  "stance": {"distance_m": 2000, "leaves_at": 0.9}
+ },
+ "scan": {
+  "glance": "A dark splinter, 11 m. You noticed it only because it moved.",
+  "scan": "No shield. Two launch tubes behind closed covers. A sealed compartment that returns nothing.",
+  "study": "It came from a larger ship that isn't in any log. The absence of a shield is the giveaway: someone chose silence over safety."
+ }
+}

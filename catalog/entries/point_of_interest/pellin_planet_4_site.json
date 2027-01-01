@@ -1,0 +1,12 @@
+{
+ "id": "pellin_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "pellin",
+ "name": "The Bright Fault",
+ "state": "planned",
+ "short": "The pull of {pellin_planet_4_moon_1} works a crack 200 km long, and the crystals in it flash blue as they grind.",
+ "long": "The pull of {pellin_planet_4_moon_1} works a crack 200 km long, and the crystals in it flash blue as they grind. Each time the little moon goes over, a line of light runs across the whole plain, faster than any ship could follow.",
+ "look": "The pull of {pellin_planet_4_moon_1} works a crack 200 km long, and the crystals in it flash blue as they grind. Each time the little moon goes over, a line of light runs across the whole plain, faster than any ship could follow.",
+ "values": {"world": "pellin_planet_4", "number": 53, "type": "natural_wonder"},
+ "secret": "One stretch has been dark for a month: the rock has locked, and the strain is building. The Pellin and the Ombrey both have a camp on it, and whichever leaves first loses its claim."
+}

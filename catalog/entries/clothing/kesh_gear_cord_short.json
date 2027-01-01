@@ -1,0 +1,11 @@
+{
+ "id": "kesh_gear_cord_short",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Short cord",
+ "state": "ready",
+ "short": "A cord with a few knots in it.",
+ "long": "One knot for each year. Nobody is meant to have more than fifteen.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "gear", "part": "cord_short", "for": "anyone", "carries_kg": 0, "price": 0.5}
+}

@@ -1,0 +1,12 @@
+{
+ "id": "kesh_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "kesh",
+ "name": "The Cooling Ring",
+ "state": "planned",
+ "short": "Forty towers stand around a valley, drink the heat of the ground and throw it at the sky as light.",
+ "long": "Forty towers stand around a valley, drink the heat of the ground and throw it at the sky as light. Inside the ring the rock is cool enough to walk on. The Mandate fires the shells here in which its Kesh are grown.",
+ "look": "Forty towers stand around a valley, drink the heat of the ground and throw it at the sky as light. Inside the ring the rock is cool enough to walk on. The Mandate fires the shells here in which its Kesh are grown.",
+ "values": {"world": "kesh_planet_5_moon_1", "number": 111, "type": "machine"},
+ "secret": "The towers are going dark one by one, in an order that the founders drew on the plan. Two twelves are still at work in the valley. Their instructions say nothing about leaving, and they have noticed."
+}

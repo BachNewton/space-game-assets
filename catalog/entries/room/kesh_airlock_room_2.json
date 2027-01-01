@@ -1,0 +1,11 @@
+{
+ "id": "kesh_airlock_room_2",
+ "kind": "room",
+ "culture": "kesh",
+ "name": "Kesh assault lock",
+ "state": "ready",
+ "short": "The wide lock that the assault goes out through.",
+ "long": "The floor is worn in two lines. Nobody has ever said anything in here, and the recorder proves it.",
+ "model": "foregone-conclusion/airlock_interior_02.glb",
+ "values": {"place": "kesh_ship", "room": "airlock"}
+}

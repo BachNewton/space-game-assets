@@ -1,0 +1,12 @@
+{
+ "id": "lorune_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "lorune",
+ "name": "The Next Page",
+ "state": "planned",
+ "short": "Lava covers this plain in thin sheets.",
+ "long": "Lava covers this plain in thin sheets. Before each new flood somebody cuts one line of writing into the last sheet, and the cliff at the edge shows 400 lines, stacked like pages.",
+ "look": "Lava covers this plain in thin sheets. Before each new flood somebody cuts one line of writing into the last sheet, and the cliff at the edge shows 400 lines, stacked like pages.",
+ "values": {"world": "lorune_planet_5_moon_1", "number": 96, "type": "monument"},
+ "secret": "The Reader who came to cut the next line has found that the last one was changed: somebody cut new words over the old. The flood is a day away. Then both are gone for good, and only what you copy remains."
+}

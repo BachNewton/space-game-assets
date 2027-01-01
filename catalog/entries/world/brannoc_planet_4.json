@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_4",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Breakers",
+ "state": "ready",
+ "short": "A cold rock where ships come to their end.",
+ "long": "The breakers of {brannoc_planet_4} take hulls apart plate by plate, and the metal goes into new ones. They don't start until the ship has been spoken for.",
+ "system": "brannoc_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "No air, 90 below, hundreds of hulls in rows. Cutting torches, and silence between cuts.",
+  "study": "Every hull in the rows has its name freshly painted, except for one."
+ }
+}

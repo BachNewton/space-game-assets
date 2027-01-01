@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_6_moon_1",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Longhand",
+ "state": "ready",
+ "short": "The last desk of the Quiet Order.",
+ "long": "A frozen moon with one keeper, who records what arrives and doesn't interpret it.",
+ "system": "oshene_system",
+ "orbit": [6, 1],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 211 below. One receiver, one person, and a second chair that is always empty.",
+  "study": "The second chair is there by law. No finding made here counts until somebody sits in it."
+ }
+}

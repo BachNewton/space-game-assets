@@ -1,0 +1,21 @@
+{
+ "id": "joined_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "joined",
+ "name": "Settling Hand",
+ "state": "ready",
+ "short": "A white cuff that stills the arm it touches.",
+ "long": "They take your hand, as a friend would. After that it isn't entirely yours.",
+ "model": "unanimous/settling_hand.glb",
+ "values": {
+  "damage": 0,
+  "interval_s": 0.7,
+  "reach_m": 0.6,
+  "blocks": 0.5,
+  "hands": 1,
+  "price": 1,
+  "mass_kg": 0.3,
+  "special": "Stills whatever it touches. The person stays awake.",
+  "stun": 48
+ }
+}

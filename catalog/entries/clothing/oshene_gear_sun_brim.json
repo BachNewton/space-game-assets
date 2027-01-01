@@ -1,0 +1,11 @@
+{
+ "id": "oshene_gear_sun_brim",
+ "kind": "clothing",
+ "culture": "oshene",
+ "name": "Sun brim",
+ "state": "ready",
+ "short": "A flat brim for bright worlds.",
+ "long": "{oshene_planet_3} has a mild sun. Other worlds come as a surprise.",
+ "kit": "oshene_people_kit",
+ "values": {"worn": "gear", "part": "sun_brim", "for": "anyone", "carries_kg": 0, "price": 5}
+}

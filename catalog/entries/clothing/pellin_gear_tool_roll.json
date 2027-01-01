@@ -1,0 +1,11 @@
+{
+ "id": "pellin_gear_tool_roll",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Tool roll",
+ "state": "ready",
+ "short": "Tools in a roll on the thigh.",
+ "long": "Two of them open locks, and the rest pay for the ship.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "gear", "part": "tool_roll", "for": "anyone", "carries_kg": 4, "price": 9}
+}

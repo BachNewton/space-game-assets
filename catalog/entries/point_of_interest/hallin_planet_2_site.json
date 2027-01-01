@@ -1,0 +1,12 @@
+{
+ "id": "hallin_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "hallin",
+ "name": "The Truce at the Well",
+ "state": "planned",
+ "short": "A hollow tree 25 m tall lifts water from deep rock and lets it run for one hour at dusk.",
+ "long": "A hollow tree 25 m tall lifts water from deep rock and lets it run for one hour at dusk. Every animal for miles comes to drink, and during that hour none of them hunts.",
+ "look": "A hollow tree 25 m tall lifts water from deep rock and lets it run for one hour at dusk. Every animal for miles comes to drink, and during that hour none of them hunts.",
+ "values": {"world": "hallin_planet_2", "number": 68, "type": "living_thing"},
+ "secret": "What happens to one that breaks the truce. The scars on the trunk are deeper than any claw you will see here."
+}

@@ -1,0 +1,11 @@
+{
+ "id": "hallin_gear_pack",
+ "kind": "clothing",
+ "culture": "hallin",
+ "name": "Rescue pack",
+ "state": "ready",
+ "short": "A pack with a heater, rope and broth.",
+ "long": "The broth is checked before the rope.",
+ "kit": "hallin_people_kit",
+ "values": {"worn": "gear", "part": "pack", "for": "away_team", "carries_kg": 25, "price": 18}
+}

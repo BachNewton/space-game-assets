@@ -1,0 +1,12 @@
+{
+ "id": "lorune_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "lorune",
+ "name": "The Other Side's Desk",
+ "state": "planned",
+ "short": "The College ends other people's wars in this room.",
+ "long": "The College ends other people's wars in this room. Nobody may speak until they have written down their enemy's case, by hand, well enough for the enemy to sign it.",
+ "look": "The College ends other people's wars in this room. Nobody may speak until they have written down their enemy's case, by hand, well enough for the enemy to sign it.",
+ "values": {"world": "lorune_planet_3_moon_1", "number": 93, "type": "outpost"},
+ "secret": "Two delegations have been stuck for a month, and their truce ends in four days. Each is proud of what it wrote and offended by what it read."
+}

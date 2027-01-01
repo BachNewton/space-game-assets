@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_clothes_uniform",
+ "kind": "clothing",
+ "culture": "brannoc",
+ "name": "Brannoc uniform",
+ "state": "ready",
+ "short": "Thick cloth and brass, made for 1.7 g.",
+ "long": "Each plate on the shoulder is for a door gone through first.",
+ "kit": "brannoc_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 38}
+}

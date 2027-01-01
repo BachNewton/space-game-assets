@@ -1,0 +1,19 @@
+{
+ "id": "ombrey_satellite_b",
+ "kind": "satellite",
+ "culture": "ombrey",
+ "name": "Orbital strongroom",
+ "state": "ready",
+ "short": "A vault in orbit, with no door that opens in less than a day.",
+ "long": "Two parties who don't trust a planet can trust an orbit. The combination is split among three Houses who aren't on speaking terms.",
+ "model": "compound-interest/space/satellite_b.glb",
+ "values": {
+  "job": "Keeps valuables where no one can walk in.",
+  "hull": 400
+ },
+ "scan": {
+  "glance": "A small armored octagon.",
+  "scan": "Solid plate, no windows, and a transmitter that has just sent your registry to three addresses.",
+  "study": "The contents are listed as one envelope. It is insured for more than most cities."
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "lorune",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Palimpsest College",
+ "state": "ready",
+ "short": "Keepers of the archive that ends wars, and that some would rather burn.",
+ "long": "The College ends other people's wars by finding what was once agreed. Three long wars ended in its rooms because both sides believed the same page. Everyone wants that page to say that they were right. The College has also kept quiet about what it found, and its own margins say so.",
+ "values": {
+  "species": "Lorune",
+  "species_plural": "Lorune",
+  "signature_color": "#c0a2ff",
+  "wants": "That no people loses its past, and no war is fought over a false version of it.",
+  "fears": "A forged page, and a true one that nobody dares to read.",
+  "currency": "lorune_money",
+  "home": "lorune_planet_3",
+  "fights_to": "Protect the archive.",
+  "opening_reputation": 45,
+  "trade_manners": "They would rather copy than buy. A document they have not seen opens doors that money does not."
+ },
+ "hail": {
+  "friendly": "We have read of you. We would like to hear the rest.",
+  "wary": "Your account and ours may differ. Shall we compare them?",
+  "hostile": "You are firing on the only copy. Whatever you wanted to prove is aboard this ship."
+ }
+}

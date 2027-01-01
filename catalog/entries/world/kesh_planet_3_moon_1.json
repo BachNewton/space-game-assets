@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_3_moon_1",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "Proof",
+ "state": "ready",
+ "short": "A small moon full of other people's rooms.",
+ "long": "The Mandate practices here. Nothing on it was built to last longer than one exercise.",
+ "system": "kesh_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air. Buildings in the styles of six different peoples, all of them empty.",
+  "study": "They are exact, down to the scratches on the walls. None of the peoples concerned was asked."
+ }
+}

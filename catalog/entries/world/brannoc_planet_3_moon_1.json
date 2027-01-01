@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_3_moon_1",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Firstfire",
+ "state": "ready",
+ "short": "A small moon that the clans tell time by.",
+ "long": "{brannoc_planet_3} kneads it until it burns. The clans learned to count by it before they learned to write.",
+ "system": "brannoc_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Vents in a ring, sulfur, lava, no air. They flare one after another.",
+  "study": "The order of the flares follows the pull of the planet. The calendar has been right for three thousand years. Lately it has been slightly off."
+ }
+}

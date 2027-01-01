@@ -1,0 +1,12 @@
+{
+ "id": "kesh_planet_7_site",
+ "kind": "point_of_interest",
+ "culture": "kesh",
+ "name": "The Edge of the Frost",
+ "state": "planned",
+ "short": "Half of this plain is white frost and half is bare black ground, with a border as sharp as a cut.",
+ "long": "Half of this plain is white frost and half is bare black ground, with a border as sharp as a cut. Frost settles only where it is already white, so the line sharpens itself and creeps a hand's width each year.",
+ "look": "Half of this plain is white frost and half is bare black ground, with a border as sharp as a cut. Frost settles only where it is already white, so the line sharpens itself and creeps a hand's width each year.",
+ "values": {"world": "kesh_planet_7", "number": 115, "type": "natural_wonder"},
+ "secret": "The Mandate's only marker stands on it and says \"{kesh_planet_7}\". It faces inward, toward home."
+}

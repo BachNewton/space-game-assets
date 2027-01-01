@@ -1,0 +1,19 @@
+{
+ "id": "kesh_satellite_a",
+ "kind": "satellite",
+ "culture": "kesh",
+ "name": "Attentive",
+ "state": "ready",
+ "short": "Reports whatever isn't in the order.",
+ "long": "It compares everything that it sees with what the sealed order says should be there. Differences are reported, and no one is told who reads the reports.",
+ "model": "foregone-conclusion/space/satellite_a.glb",
+ "values": {
+  "job": "Watches for departures from the schedule.",
+  "hull": 170
+ },
+ "scan": {
+  "glance": "A dark segmented craft 18 m long, turning to follow you.",
+  "scan": "You aren't on its schedule. It has reported a difference. It is waiting for an instruction that covers you.",
+  "study": "The instruction isn't coming. The reports go to an address that hasn't answered in two hundred years."
+ }
+}

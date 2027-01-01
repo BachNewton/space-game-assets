@@ -1,0 +1,21 @@
+{
+ "id": "marowen_derelict",
+ "kind": "derelict",
+ "culture": "marowen",
+ "name": "First Light",
+ "state": "ready",
+ "short": "A Marowen ship, overdue for two generations.",
+ "long": "She left to look past the edge of the charts, and sent home everything that she measured until the day she stopped. Her numbers are still in use. Nobody has taken her off the list.",
+ "model": "open-horizon/space/derelict.glb",
+ "values": {
+  "abandoned_years": 60,
+  "way_in": "A split between two hull plates.",
+  "salvage": ["good_star_chart", "good_hull_plate", "good_ship_lamp"],
+  "hull": 3100
+ },
+ "scan": {
+  "glance": "An old hull of 64 m, two blunt shapes side by side, no lamp.",
+  "scan": "Hull split by cold, and no heat inside. The transmitter is the only thing that was repaired to the end.",
+  "study": "The transmitter drew its last power from the heating. They voted on that. The votes are in the log, and there is no vote against."
+ }
+}

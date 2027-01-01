@@ -1,0 +1,21 @@
+{
+ "id": "brannoc_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "brannoc",
+ "name": "Long Answer",
+ "state": "ready",
+ "short": "A heavy slug thrower with a drum and a shield.",
+ "long": "Made to be carried at the front of a corridor by the strongest of the hearth, slowly, with eleven people behind it.",
+ "model": "oathkeepers-anvil/long_answer.glb",
+ "values": {
+  "damage": 34,
+  "interval_s": 0.75,
+  "shots": 24,
+  "reload_s": 4.5,
+  "range_m": 55,
+  "hands": 2,
+  "price": 380,
+  "mass_kg": 9.2,
+  "special": "A plate in front of the barrel stops a quarter of what comes from ahead."
+ }
+}

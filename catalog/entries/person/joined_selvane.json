@@ -1,0 +1,19 @@
+{
+ "id": "joined_selvane",
+ "kind": "person",
+ "culture": "joined",
+ "name": "Joined Selvane",
+ "state": "ready",
+ "short": "The only Selvane who will tell you everything.",
+ "long": "The Assembly would give a fleet to know what was learned from him. He will answer any question you ask. That is how they knew he was lost.",
+ "model": "unanimous/joined_selvane_crew.glb",
+ "picture": "unanimous/renders/8_crew_front.png",
+ "values": {
+  "species": "selvane",
+  "role": "One of the Joined",
+  "place": "joined_ship",
+  "age": "adult",
+  "fights": false,
+  "carries": ["joined_scanner"]
+ }
+}

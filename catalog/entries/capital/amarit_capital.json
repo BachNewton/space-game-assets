@@ -1,0 +1,11 @@
+{
+ "id": "amarit_capital",
+ "kind": "capital",
+ "culture": "amarit",
+ "name": "Tableside",
+ "state": "ready",
+ "short": "A city rebuilt at one long table.",
+ "long": "Everybody can sit down together, and does before a ship goes into danger. One garden in {amarit_capital} is always dark. The Directorate's garrison stood there.",
+ "model": "lamp-unbroken/capital/capital.glb",
+ "values": {"world": "amarit_planet_3", "people": 130000}
+}

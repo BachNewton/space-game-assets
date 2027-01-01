@@ -1,0 +1,18 @@
+{
+ "id": "amarit_scanner",
+ "kind": "scanner",
+ "culture": "amarit",
+ "name": "Threefold tester",
+ "state": "ready",
+ "short": "Tests soil, air and water, and answers yes or no.",
+ "long": "It was built by people who had to settle wherever they were let in. It can be repaired with a spoon.",
+ "model": "lamp-unbroken/threefold_tester.glb",
+ "values": {
+  "range_m": 5,
+  "seconds": {"scan": 6, "study": 25},
+  "best_at": ["water", "minerals", "life"],
+  "price": 55,
+  "mass_kg": 1,
+  "special": "Says in one word whether you can drink, plant or breathe."
+ }
+}

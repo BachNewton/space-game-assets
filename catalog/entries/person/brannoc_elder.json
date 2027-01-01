@@ -1,0 +1,19 @@
+{
+ "id": "brannoc_elder",
+ "kind": "person",
+ "culture": "brannoc",
+ "name": "Brannoc elder",
+ "state": "ready",
+ "short": "He holds four thousand oaths in his head.",
+ "long": "Six of them should never have been sworn. He can't release anyone. He has started to say so out loud, and that has never been done.",
+ "model": "oathkeepers-anvil/civilians/brannoc_elder.glb",
+ "picture": "oathkeepers-anvil/renders/60_civilians.png",
+ "values": {
+  "species": "brannoc",
+  "role": "Oath keeper",
+  "place": "brannoc_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

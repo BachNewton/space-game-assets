@@ -1,0 +1,12 @@
+{
+ "id": "marowen_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "marowen",
+ "name": "The Snow Wall",
+ "state": "planned",
+ "short": "A volcano beyond the horizon throws sulfur 100 km up.",
+ "long": "A volcano beyond the horizon throws sulfur 100 km up. With no air to scatter it, all of it lands in one great circle, so one step takes you from a clear night into thick yellow snowfall.",
+ "look": "A volcano beyond the horizon throws sulfur 100 km up. With no air to scatter it, all of it lands in one great circle, so one step takes you from a clear night into thick yellow snowfall.",
+ "values": {"world": "marowen_planet_5_moon_1", "number": 16, "type": "natural_wonder"},
+ "secret": "The circle has begun to shrink. The plume is dying, or it is getting ready to come up somewhere else."
+}

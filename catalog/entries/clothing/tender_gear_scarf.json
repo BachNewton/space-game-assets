@@ -1,0 +1,12 @@
+{
+ "id": "tender_gear_scarf",
+ "kind": "clothing",
+ "culture": "tender",
+ "name": "Scarf",
+ "state": "ready",
+ "short": "A scarf on somebody who doesn't feel cold.",
+ "long": "Somebody gave it to them. They were property at that time, and couldn't own it. Now they do.",
+ "picture": "made-people/renders/67_tenders_crew.png",
+ "kit": "tender_people_kit",
+ "values": {"worn": "gear", "part": "scarf", "for": "anyone", "carries_kg": 0, "price": 5}
+}

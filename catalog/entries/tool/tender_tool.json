@@ -1,0 +1,16 @@
+{
+ "id": "tender_tool",
+ "kind": "tool",
+ "culture": "tender",
+ "name": "Fitall",
+ "state": "ready",
+ "short": "One tool for every bolt in known space.",
+ "long": "The first was made from a dead friend's hand, with permission. Tenders lend each other anything except this.",
+ "model": "made-people/fitall.glb",
+ "values": {
+  "use": "Fits every fastener that anyone has ever made, and three that nobody has yet.",
+  "price": 220,
+  "mass_kg": 3.5,
+  "worn": false
+ }
+}

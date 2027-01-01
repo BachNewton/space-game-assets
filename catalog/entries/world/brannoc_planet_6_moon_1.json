@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_6_moon_1",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Farwatch",
+ "state": "ready",
+ "short": "A border fort on ice, facing the Selvane.",
+ "long": "Service here is cold, dull and honored. A sentry sees one enemy in ten years, if that.",
+ "system": "brannoc_system",
+ "orbit": [6, 1],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 212 below. One fort with heavy beams. One more heat source, very faint, 300 m outside the wall.",
+  "study": "The faint source has been there for years. It is odd that no report mentions it."
+ }
+}

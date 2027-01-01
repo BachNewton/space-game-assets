@@ -1,0 +1,134 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "culture",
+ "description": "A people, or a side in the game",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "culture"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "species": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 40
+    },
+    "species_plural": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 40
+    },
+    "signature_color": {
+     "type": "string",
+     "pattern": "^#[0-9a-f]{6}$"
+    },
+    "wants": {
+     "type": "string",
+     "minLength": 10,
+     "maxLength": 200
+    },
+    "fears": {
+     "type": "string",
+     "minLength": 10,
+     "maxLength": 200
+    },
+    "currency": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "home": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "fights_to": {
+     "type": "string",
+     "minLength": 5,
+     "maxLength": 160
+    },
+    "opening_reputation": {
+     "type": "number",
+     "minimum": -100,
+     "maximum": 100,
+     "description": "How they take to a human player at the start"
+    },
+    "trade_manners": {
+     "type": "string",
+     "minLength": 10,
+     "maxLength": 240
+    }
+   },
+   "required": [
+    "species",
+    "species_plural",
+    "signature_color",
+    "wants",
+    "fears",
+    "currency",
+    "fights_to",
+    "opening_reputation",
+    "trade_manners"
+   ],
+   "additionalProperties": false
+  },
+  "hail": {
+   "type": "object",
+   "properties": {
+    "friendly": {
+     "type": "string",
+     "minLength": 5,
+     "maxLength": 240
+    },
+    "wary": {
+     "type": "string",
+     "minLength": 5,
+     "maxLength": 240
+    },
+    "hostile": {
+     "type": "string",
+     "minLength": 5,
+     "maxLength": 240
+    }
+   },
+   "required": [
+    "friendly",
+    "wary",
+    "hostile"
+   ],
+   "additionalProperties": false,
+   "description": "Their first words over the radio"
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "values",
+  "hail"
+ ],
+ "additionalProperties": false
+}

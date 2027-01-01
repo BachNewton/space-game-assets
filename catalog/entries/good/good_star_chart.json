@@ -1,0 +1,22 @@
+{
+ "id": "good_star_chart",
+ "kind": "good",
+ "culture": "marowen",
+ "name": "Current charts",
+ "state": "planned",
+ "short": "The newest map of the lanes, storms and shoals.",
+ "long": "At home the Concord gives them away. Abroad you pay for the paper and the trip. Raiders get them for free as well.",
+ "look": "A rolled amber sheet with fine lines that change as you tilt it.",
+ "values": {
+  "group": "documents",
+  "price": 12,
+  "unit": "copy",
+  "mass_kg": 0.1,
+  "volume_m3": 0.0002,
+  "made_by": ["marowen"],
+  "wanted_by": ["pellin", "hallin", "lorune", "oshene"],
+  "banned_by": ["selvane"],
+  "why_banned": "Some of what is on them was not meant to be known.",
+  "danger": "none"
+ }
+}

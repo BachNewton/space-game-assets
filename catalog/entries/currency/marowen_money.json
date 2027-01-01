@@ -1,0 +1,16 @@
+{
+ "id": "marowen_money",
+ "kind": "currency",
+ "culture": "marowen",
+ "name": "Harbor tally",
+ "state": "planned",
+ "short": "Credit with every harbor, for goods and for news.",
+ "long": "A ship that warns of a storm is credited for the ships that didn't sail into it. The sum is always argued about, and always generous.",
+ "look": "A palm-sized amber wood board with rows of notches, and a cord through the corner.",
+ "values": {
+  "form": "favor",
+  "marks_each": 1.1,
+  "way": "A harbor writes down what you brought, news included, and you may draw on it in any other harbor. Charts count as cargo.",
+  "taken_by": ["marowen", "pellin", "hallin"]
+ }
+}

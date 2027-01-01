@@ -1,0 +1,22 @@
+{
+ "id": "ombrey_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "ombrey",
+ "name": "Long Guarantor",
+ "state": "ready",
+ "short": "A fine long-barreled emitter that keeps its own record.",
+ "long": "House guards carry it where it can be seen. The record is admissible in every court that the Houses have paid for, and in most of the others.",
+ "model": "compound-interest/long_guarantor.glb",
+ "values": {
+  "damage": 32,
+  "interval_s": 1,
+  "shots": 20,
+  "reload_s": 3,
+  "range_m": 130,
+  "hands": 2,
+  "price": 2200,
+  "mass_kg": 3.6,
+  "special": "Records every shot with the time and the distance.",
+  "stun": 35
+ }
+}

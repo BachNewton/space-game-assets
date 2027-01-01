@@ -1,0 +1,16 @@
+{
+ "id": "lorune_system",
+ "kind": "system",
+ "culture": "lorune",
+ "name": "Emberwick",
+ "state": "ready",
+ "short": "An old orange star where the past is the main industry.",
+ "long": "Delegations come here to find out what their grandparents signed. The College feeds them, lends them paper, and tells them nothing that it can't show. What it has decided not to show is written in the margins.",
+ "data": "second-memory/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "An old orange star and many envoy ships.",
+  "scan": "A K-class star, six planets, six moons. Envoy ships of nine peoples, three of them at war with each other.",
+  "study": "The ships are parked so that no two enemies can see one another. Somebody thinks about that every morning."
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "amarit_shuttle",
+ "kind": "shuttlecraft",
+ "culture": "amarit",
+ "name": "Carried Ember",
+ "state": "ready",
+ "short": "Goes down to the field where people are waiting, as often as it can.",
+ "long": "The hold has no seats, because people standing take less room. The shield faces down while it loads. Crews count places out loud as people come aboard, so that everyone in line can hear when it will be full.",
+ "model": "lamp-unbroken/carried_ember.glb",
+ "values": {
+  "role": "Carrying people out",
+  "build": "standard",
+  "split": {"shield": 45, "hull": 30, "drive": 25},
+  "crew": {"normal": 2, "fewest": 1, "most": 24},
+  "cargo_t": 2,
+  "escape_places": 0,
+  "speed_ly_day": 0.3,
+  "range_ly": 3,
+  "jump_charge_s": 12,
+  "stance": {"distance_m": 300, "leaves_at": 0.3}
+ },
+ "scan": {
+  "glance": "An Amarit lander, 9 m, many times mended.",
+  "scan": "Shield, no weapons, a hold for more people than is comfortable.",
+  "study": "Its flight log is full of the same short hop, forty or fifty times in a day. The last entry of each day is a number: how many were left."
+ }
+}

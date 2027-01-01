@@ -1,0 +1,19 @@
+{
+ "id": "joined_human",
+ "kind": "person",
+ "culture": "joined",
+ "name": "Joined human",
+ "state": "ready",
+ "short": "He was a dock engineer once, and can still tell you about it.",
+ "long": "He remembers his daughter's name and says it without any trouble. If you ask him to say it again, slowly, something happens to his hands.",
+ "model": "unanimous/joined_human_crew.glb",
+ "picture": "unanimous/renders/8_crew_front.png",
+ "values": {
+  "species": "human",
+  "role": "One of the Joined",
+  "place": "joined_ship",
+  "age": "adult",
+  "fights": false,
+  "carries": ["joined_scanner"]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_5_moon_1",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "First Hand",
+ "state": "ready",
+ "short": "A moon that writes over itself.",
+ "long": "Thin floods of lava cover the plains every few decades, sheet on sheet, and bury whatever was there.",
+ "system": "lorune_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Lava in thin, even layers, no air, 163 below between floods. Something is cut into the layers at the cliff.",
+  "study": "The marks are words, one line to a layer. Each was written by somebody who knew that it would be covered."
+ }
+}

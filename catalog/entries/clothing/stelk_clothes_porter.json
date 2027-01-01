@@ -1,0 +1,11 @@
+{
+ "id": "stelk_clothes_porter",
+ "kind": "clothing",
+ "culture": "stelk",
+ "name": "Porter's clothes",
+ "state": "ready",
+ "short": "A thick vest and trousers for work at the gates.",
+ "long": "The shoulders wear out first. A replacement takes two forms.",
+ "kit": "stelk_people_kit",
+ "values": {"worn": "outfits", "part": "porter", "for": "civilians", "carries_kg": 3, "price": 11}
+}

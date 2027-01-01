@@ -1,0 +1,21 @@
+{
+ "id": "asteroid_stony_4",
+ "kind": "asteroid",
+ "culture": "none",
+ "name": "Cratered rock",
+ "state": "ready",
+ "short": "A plain asteroid 420 m long with four billion years of dents in it.",
+ "long": "The standard claim of every new mining crew: easy to land on, easy to leave, and rarely worth the trip twice.",
+ "model": "shared/asteroids/rocky_potato.glb",
+ "picture": "shared/renders/asteroids.png",
+ "values": {
+  "type": "stony",
+  "can_land": true,
+  "materials": {"material_iron": 0.3, "material_quartz": 0.4, "material_titanium": 0.2}
+ },
+ "scan": {
+  "glance": "A cratered rock, 420 m.",
+  "scan": "Solid stone with titanium in the dark patches. Gravity is enough to hold dust, and not you.",
+  "study": "In the largest crater lie tracks and a dropped glove. Someone has made this claim before."
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "kesh_planet_6_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "kesh",
+ "name": "The Early Reader",
+ "state": "planned",
+ "short": "An Idrin administrator opened a sealed order forty years too soon, read it and came here alone to see if it would come true.",
+ "long": "An Idrin administrator opened a sealed order forty years too soon, read it and came here alone to see if it would come true. She answers every question except the one that matters.",
+ "look": "An Idrin administrator opened a sealed order forty years too soon, read it and came here alone to see if it would come true. She answers every question except the one that matters.",
+ "values": {"world": "kesh_planet_6_moon_1", "number": 114, "type": "outpost"},
+ "secret": "The date is tomorrow. There is still time to warn the people it names, and no Idrin has ever done such a thing. She has not sent you away."
+}

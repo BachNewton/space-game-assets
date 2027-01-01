@@ -1,0 +1,26 @@
+{
+ "id": "ombrey",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Ledger Houses",
+ "state": "ready",
+ "short": "Trading families whose guarantee lets enemies sign the same page.",
+ "long": "The Houses began as keepers of other people's valuables. Enemies who won't speak to each other will both sign what a House guarantees. That keeps the peace in many places, at a price that some worlds can't pay. When a House fails, everyone it guaranteed fails with it.",
+ "values": {
+  "species": "Ombrey",
+  "species_plural": "Ombrey",
+  "signature_color": "#f2c14e",
+  "wants": "A galaxy in which every promise can be enforced.",
+  "fears": "A failed House, and the auditors who find it.",
+  "currency": "ombrey_money",
+  "home": "ombrey_planet_3",
+  "fights_to": "Make attacking them a bad investment.",
+  "opening_reputation": 20,
+  "trade_manners": "Everything is written and signed twice. They will tell you an unpleasant truth about a contract if you ask, and only if you ask."
+ },
+ "hail": {
+  "friendly": "Your credit is good here. That is not something we say lightly.",
+  "wary": "This channel is recorded for the protection of both parties. What do you propose?",
+  "hostile": "Be advised that the cost of this action has been calculated, and that it will be collected."
+ }
+}

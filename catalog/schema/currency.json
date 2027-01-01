@@ -1,0 +1,97 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "currency",
+ "description": "Money, or a way to trade without it",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "currency"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "model": {
+   "$ref": "common.json#/$defs/model"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "form": {
+     "enum": [
+      "coin",
+      "account",
+      "contract",
+      "favor",
+      "share",
+      "permit",
+      "none"
+     ]
+    },
+    "marks_each": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "Worth of one in marks. null: it can't be exchanged"
+    },
+    "way": {
+     "type": "string",
+     "minLength": 20,
+     "maxLength": 400,
+     "description": "How a deal is made there"
+    },
+    "taken_by": {
+     "type": "array",
+     "minItems": 0,
+     "items": {
+      "$ref": "common.json#/$defs/id"
+     }
+    }
+   },
+   "required": [
+    "form",
+    "marks_each",
+    "way",
+    "taken_by"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "look",
+  "values"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,11 @@
+{
+ "id": "joined_airlock_room",
+ "kind": "room",
+ "culture": "joined",
+ "name": "Joined airlock",
+ "state": "ready",
+ "short": "A white room that opens before you knock.",
+ "long": "There is no handle on either side. People who have come back from here remember the light, and that someone had thought of a chair.",
+ "model": "unanimous/unanimous_airlock.glb",
+ "values": {"place": "joined_ship", "room": "airlock"}
+}

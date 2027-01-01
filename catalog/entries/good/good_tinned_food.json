@@ -1,0 +1,21 @@
+{
+ "id": "good_tinned_food",
+ "kind": "good",
+ "culture": "none",
+ "name": "Tinned supper",
+ "state": "planned",
+ "short": "A hot meal for somebody far from a kitchen.",
+ "long": "Nobody loves it, and every ship has it. It has been traded for information, a berth, and once for a prisoner.",
+ "look": "A plain tin with a pull ring and a paper label that has faded.",
+ "values": {
+  "group": "food",
+  "price": 1.5,
+  "unit": "tin",
+  "mass_kg": 0.6,
+  "volume_m3": 0.0005,
+  "made_by": ["human", "pellin", "stelk"],
+  "wanted_by": ["hallin", "brannoc", "kesh"],
+  "banned_by": [],
+  "danger": "none"
+ }
+}

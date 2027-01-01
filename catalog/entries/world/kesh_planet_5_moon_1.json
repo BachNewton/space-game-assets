@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_5_moon_1",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "Quota",
+ "state": "ready",
+ "short": "A moon of fire, tamed in one small ring.",
+ "long": "770 degrees, and the Mandate has a factory on it, because the order said so.",
+ "system": "kesh_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Lava and bare rock, no air. One circle of cool ground, ringed by towers.",
+  "study": "The shells in which Kesh are grown come from here. The towers were built by the first twelves. None of those lived to see them finished."
+ }
+}

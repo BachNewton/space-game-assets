@@ -1,0 +1,125 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "scanner",
+ "description": "An instrument that looks into things",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "scanner"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "model": {
+   "$ref": "common.json#/$defs/model"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "species_hands": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "price": {
+     "$ref": "common.json#/$defs/marks"
+    },
+    "mass_kg": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 40
+    },
+    "range_m": {
+     "type": "number",
+     "minimum": 0.01,
+     "maximum": 10000
+    },
+    "seconds": {
+     "type": "object",
+     "properties": {
+      "scan": {
+       "type": "number",
+       "minimum": 0.5,
+       "maximum": 60
+      },
+      "study": {
+       "type": "number",
+       "minimum": 1,
+       "maximum": 600
+      }
+     },
+     "required": [
+      "scan",
+      "study"
+     ],
+     "additionalProperties": false
+    },
+    "best_at": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "enum": [
+       "life",
+       "machines",
+       "minerals",
+       "water",
+       "sound",
+       "people",
+       "records",
+       "structure",
+       "goods"
+      ]
+     }
+    },
+    "special": {
+     "type": "string",
+     "minLength": 5,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "range_m",
+    "seconds",
+    "best_at",
+    "price",
+    "mass_kg",
+    "special"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "model",
+  "values"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,12 @@
+{
+ "id": "rescue_ward",
+ "kind": "room",
+ "culture": "none",
+ "name": "Rescue ward",
+ "state": "ready",
+ "short": "A long ward where enemies lie in neighboring beds.",
+ "long": "The lamps are dim and the curtains are never drawn between two sides of a war. The medics insisted on that. They say that it works better than talking.",
+ "model": "civilian-ships/nearest_hand_ward.glb",
+ "picture": "civilian-ships/renders/64_medical_bay.png",
+ "values": {"place": "rescue_ship", "room": "medical_bay"}
+}

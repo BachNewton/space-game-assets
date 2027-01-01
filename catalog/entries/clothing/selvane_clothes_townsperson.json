@@ -1,0 +1,11 @@
+{
+ "id": "selvane_clothes_townsperson",
+ "kind": "clothing",
+ "culture": "selvane",
+ "name": "Town clothes",
+ "state": "ready",
+ "short": "A layered coat for a town that is always at dusk.",
+ "long": "It has an outer pocket for what you wish to be seen carrying.",
+ "kit": "selvane_people_kit",
+ "values": {"worn": "outfits", "part": "townsperson", "for": "civilians", "carries_kg": 0, "price": 22}
+}

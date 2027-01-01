@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_7",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Lastdoor",
+ "state": "ready",
+ "short": "The last clan world, and the first to be passed.",
+ "long": "Every ship that leaves for deep space goes by it. Some don't come by again.",
+ "system": "brannoc_system",
+ "orbit": [7],
+ "values": {},
+ "scan": {
+  "scan": "Ice and rock at 228 below. Long rows of small lamps, all of them lit.",
+  "study": "There are more lamps than there were on the last chart."
+ }
+}

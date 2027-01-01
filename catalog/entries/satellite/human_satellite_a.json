@@ -1,0 +1,19 @@
+{
+ "id": "human_satellite_a",
+ "kind": "satellite",
+ "culture": "human",
+ "name": "Deep relay",
+ "state": "ready",
+ "short": "The dish that carries a distress call home.",
+ "long": "Dozens of these stand along the human lanes. Each stores what it can't pass on, and keeps trying for as long as it has power.",
+ "model": "common-resolve/space/satellite_a.glb",
+ "values": {
+  "job": "Passes messages between ships and worlds.",
+  "hull": 120
+ },
+ "scan": {
+  "glance": "A human relay with one large dish.",
+  "scan": "It is relaying on forty channels. Every channel is open, by law. One message in its store is marked undelivered, and is nine years old.",
+  "study": "The old message is still sent once a day, to a ship that was lost. Nobody has had the heart to delete it, and the rules say that nobody may."
+ }
+}

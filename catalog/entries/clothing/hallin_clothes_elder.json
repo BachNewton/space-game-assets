@@ -1,0 +1,11 @@
+{
+ "id": "hallin_clothes_elder",
+ "kind": "clothing",
+ "culture": "hallin",
+ "name": "Elder's furs",
+ "state": "ready",
+ "short": "Heavy old furs, mended many times.",
+ "long": "They have been lent to whoever was cold for three generations.",
+ "kit": "hallin_people_kit",
+ "values": {"worn": "outfits", "part": "elder", "for": "civilians", "carries_kg": 0, "price": 30}
+}

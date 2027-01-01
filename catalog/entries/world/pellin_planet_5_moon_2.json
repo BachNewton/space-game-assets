@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_5_moon_2",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Small Print",
+ "state": "ready",
+ "short": "A flat white moon with the longest contract in space.",
+ "long": "The treaty with the Houses is kept here, out of reach of both. Everybody quotes it. Very few have read it.",
+ "system": "pellin_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Clean ice at 176 below. One cliff with writing in it, far too small to read from orbit.",
+  "study": "The letters are two millimeters high and there are about nine million of them. The part that still costs the Pellin money is near the bottom."
+ }
+}

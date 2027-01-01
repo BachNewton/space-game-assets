@@ -1,0 +1,11 @@
+{
+ "id": "kesh_gear_cord_ladder",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Ladder cord",
+ "state": "ready",
+ "short": "A cord knotted like a ladder.",
+ "long": "Each rung stands for one of the twelve. Some rungs have been tied off.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "gear", "part": "cord_ladder", "for": "anyone", "carries_kg": 0, "price": 0.5}
+}

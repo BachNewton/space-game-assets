@@ -1,0 +1,12 @@
+{
+ "id": "stelk_planet_5_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "stelk",
+ "name": "The Red Seals",
+ "state": "planned",
+ "short": "Red tar wells up through the sand, spreads into round pools and hardens with rippled edges, like wax on a letter.",
+ "long": "Red tar wells up through the sand, spreads into round pools and hardens with rippled edges, like wax on a letter. Whatever steps in it leaves a print that never fades.",
+ "look": "Red tar wells up through the sand, spreads into round pools and hardens with rippled edges, like wax on a letter. Whatever steps in it leaves a print that never fades.",
+ "values": {"world": "stelk_planet_5_moon_3", "number": 81, "type": "natural_wonder"},
+ "secret": "The oldest pool has a line of tracks across it. They were made before there were any Stelk to make them."
+}

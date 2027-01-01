@@ -1,0 +1,12 @@
+{
+ "id": "debris_radiator_fragment",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Radiator fragment",
+ "state": "ready",
+ "short": "Part of a heat panel, still a little warmer than space.",
+ "long": "Part of a heat panel, still a little warmer than space. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/radiator_fragment.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["material_copper"]}
+}

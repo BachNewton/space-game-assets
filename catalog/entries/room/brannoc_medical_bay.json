@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_medical_bay",
+ "kind": "room",
+ "culture": "brannoc",
+ "name": "Brannoc medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Brannoc ship.",
+ "long": "Much larger than the crew needs. The clans built it for the people they bring out.",
+ "model": "oathkeepers-anvil/oathkeepers_anvil_medical_bay.glb",
+ "values": {"place": "brannoc_ship", "room": "medical_bay", "beds": 6}
+}

@@ -1,0 +1,19 @@
+{
+ "id": "joined_marowen",
+ "kind": "person",
+ "culture": "joined",
+ "name": "Joined Marowen",
+ "state": "ready",
+ "short": "She was a surveyor, and still draws the coast of her island.",
+ "long": "She draws it without being asked and without looking. The others let her. They don't say why, and perhaps they don't know.",
+ "model": "unanimous/joined_marowen_crew.glb",
+ "picture": "unanimous/renders/8_crew_front.png",
+ "values": {
+  "species": "marowen",
+  "role": "One of the Joined",
+  "place": "joined_ship",
+  "age": "adult",
+  "fights": false,
+  "carries": ["joined_scanner"]
+ }
+}

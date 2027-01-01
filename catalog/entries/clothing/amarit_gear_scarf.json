@@ -1,0 +1,11 @@
+{
+ "id": "amarit_gear_scarf",
+ "kind": "clothing",
+ "culture": "amarit",
+ "name": "Wool scarf",
+ "state": "ready",
+ "short": "A long wool scarf.",
+ "long": "It is wound around two people as often as around one.",
+ "kit": "amarit_people_kit",
+ "values": {"worn": "gear", "part": "scarf", "for": "anyone", "carries_kg": 0, "price": 5}
+}

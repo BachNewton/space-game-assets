@@ -1,0 +1,206 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "material",
+ "description": "A raw material to mine",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "material"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "model": {
+   "$ref": "common.json#/$defs/model"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "price": {
+     "$ref": "common.json#/$defs/marks"
+    },
+    "unit": {
+     "type": "string",
+     "minLength": 3,
+     "maxLength": 60
+    },
+    "mass_kg": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 1000000.0
+    },
+    "volume_m3": {
+     "type": "number",
+     "minimum": 1e-08,
+     "maximum": 10000.0
+    },
+    "made_by": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "common.json#/$defs/id"
+     }
+    },
+    "wanted_by": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "common.json#/$defs/id"
+     }
+    },
+    "banned_by": {
+     "type": "array",
+     "minItems": 0,
+     "items": {
+      "$ref": "common.json#/$defs/id"
+     }
+    },
+    "why_banned": {
+     "type": "string",
+     "minLength": 5,
+     "maxLength": 240
+    },
+    "danger": {
+     "enum": [
+      "none",
+      "fragile",
+      "cold_chain",
+      "toxic",
+      "radioactive",
+      "explosive",
+      "alive"
+     ]
+    },
+    "legal_care": {
+     "type": "string",
+     "minLength": 5,
+     "maxLength": 200
+    },
+    "found": {
+     "type": "object",
+     "properties": {
+      "worlds": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": {
+        "$ref": "common.json#/$defs/share"
+       },
+       "description": "Kind of world, and how rich it is, 0 to 1"
+      },
+      "asteroids": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": {
+        "$ref": "common.json#/$defs/share"
+       }
+      },
+      "denser_than": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 20000
+      },
+      "colder_than_c": {
+       "type": "number",
+       "minimum": -273,
+       "maximum": 2000
+      },
+      "hotter_than_c": {
+       "type": "number",
+       "minimum": -273,
+       "maximum": 2000
+      },
+      "where": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 240
+      }
+     },
+     "required": [
+      "worlds",
+      "asteroids",
+      "where"
+     ],
+     "additionalProperties": false
+    },
+    "mining": {
+     "type": "object",
+     "properties": {
+      "hardness": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "kg_per_m3": {
+       "type": "number",
+       "minimum": 0.0001,
+       "maximum": 20000,
+       "description": "Out of a cubic meter of good ground"
+      },
+      "how": {
+       "type": "string",
+       "minLength": 5,
+       "maxLength": 200
+      }
+     },
+     "required": [
+      "hardness",
+      "kg_per_m3",
+      "how"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "price",
+    "unit",
+    "mass_kg",
+    "volume_m3",
+    "made_by",
+    "wanted_by",
+    "banned_by",
+    "danger",
+    "found",
+    "mining"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "look",
+  "values"
+ ],
+ "additionalProperties": false
+}

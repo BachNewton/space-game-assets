@@ -1,0 +1,11 @@
+{
+ "id": "lorune_gear_pack",
+ "kind": "clothing",
+ "culture": "lorune",
+ "name": "Field pack",
+ "state": "ready",
+ "short": "A pack with a flat, dry compartment.",
+ "long": "Nothing may ever be put into it wet, and that includes the reader.",
+ "kit": "lorune_people_kit",
+ "values": {"worn": "gear", "part": "pack", "for": "away_team", "carries_kg": 18, "price": 13}
+}

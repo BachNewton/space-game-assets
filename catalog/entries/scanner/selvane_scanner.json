@@ -1,0 +1,18 @@
+{
+ "id": "selvane_scanner",
+ "kind": "scanner",
+ "culture": "selvane",
+ "name": "Patient Ear",
+ "state": "ready",
+ "short": "Listens through two walls and a door.",
+ "long": "It picks out one voice in a crowd and the pulse below the voice. Owning one is a crime on nine worlds, and on those nine it sells best.",
+ "model": "unspoken-answer/patient_ear.glb",
+ "values": {
+  "range_m": 250,
+  "seconds": {"scan": 8, "study": 40},
+  "best_at": ["sound", "people"],
+  "price": 1400,
+  "mass_kg": 0.3,
+  "special": "Hears through walls, if you hold still."
+ }
+}

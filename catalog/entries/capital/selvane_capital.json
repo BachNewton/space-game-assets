@@ -1,0 +1,11 @@
+{
+ "id": "selvane_capital",
+ "kind": "capital",
+ "culture": "selvane",
+ "name": "Undertone",
+ "state": "ready",
+ "short": "Dark folded towers in the ring of dusk, and a gap that never closes.",
+ "long": "Every street has two names, and visitors are told one. People here have learned to say what they mean by what they leave out. A rumor that reaches you in {selvane_capital} was sent.",
+ "model": "unspoken-answer/capital/capital.glb",
+ "values": {"world": "selvane_planet_2", "people": 900000}
+}

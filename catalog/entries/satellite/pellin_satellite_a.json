@@ -1,0 +1,16 @@
+{
+ "id": "pellin_satellite_a",
+ "kind": "satellite",
+ "culture": "pellin",
+ "name": "Patrol lookout",
+ "state": "ready",
+ "short": "Tells every crew in range where the patrols are.",
+ "long": "It is paid for by a collection at the wharf. It has saved more ships than any shield, and every patrol in the Directorate wants it gone.",
+ "model": "borrowed-fortune/space/satellite_a.glb",
+ "values": {"job": "Watches for patrols.", "hull": 60},
+ "scan": {
+  "glance": "A bundle of spare parts with four antennas.",
+  "scan": "It is following nineteen Directorate ships by their drive signatures and sending out their courses in a children's rhyme.",
+  "study": "The rhyme changes every week. The Directorate has an office for it."
+ }
+}

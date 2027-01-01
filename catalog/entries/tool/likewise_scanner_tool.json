@@ -1,0 +1,16 @@
+{
+ "id": "likewise_scanner_tool",
+ "kind": "tool",
+ "culture": "likewise",
+ "name": "Seam Light",
+ "state": "ready",
+ "short": "A lamp that shows every seam.",
+ "long": "Under it a forged paper, a false wall and a well-made hand all look like what they are. Likewise shine it on themselves first.",
+ "model": "made-people/seam_light.glb",
+ "values": {
+  "use": "Shows where things were joined, mended or hidden.",
+  "price": 310,
+  "mass_kg": 0.4,
+  "worn": false
+ }
+}

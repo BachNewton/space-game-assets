@@ -1,0 +1,11 @@
+{
+ "id": "amarit_clothes_apron",
+ "kind": "clothing",
+ "culture": "amarit",
+ "name": "Mender's apron",
+ "state": "ready",
+ "short": "An apron with needles, thread and wire.",
+ "long": "The gold thread is the only expensive thing in most houses.",
+ "kit": "amarit_people_kit",
+ "values": {"worn": "outfits", "part": "apron", "for": "civilians", "carries_kg": 3, "price": 6}
+}

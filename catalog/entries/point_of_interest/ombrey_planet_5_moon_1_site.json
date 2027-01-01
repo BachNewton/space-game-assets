@@ -1,0 +1,12 @@
+{
+ "id": "ombrey_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "ombrey",
+ "name": "The Unminted Field",
+ "state": "planned",
+ "short": "A vent sprays molten metal that freezes in flight and falls as perfect beads.",
+ "long": "A vent sprays molten metal that freezes in flight and falls as perfect beads. They lie ankle deep, and about a third of each one is gold.",
+ "look": "A vent sprays molten metal that freezes in flight and falls as perfect beads. They lie ankle deep, and about a third of each one is gold.",
+ "values": {"world": "ombrey_planet_5_moon_1", "number": 63, "type": "natural_wonder"},
+ "secret": "The Houses swore never to touch it, because this much gold would make gold worthless. Fresh scoop marks run along the edge."
+}

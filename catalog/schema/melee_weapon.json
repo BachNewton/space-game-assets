@@ -1,0 +1,116 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "melee_weapon",
+ "description": "A weapon for close quarters",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "melee_weapon"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "model": {
+   "$ref": "common.json#/$defs/model"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "species_hands": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "price": {
+     "$ref": "common.json#/$defs/marks"
+    },
+    "mass_kg": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 40
+    },
+    "damage": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "stun": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 200
+    },
+    "interval_s": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 10
+    },
+    "reach_m": {
+     "type": "number",
+     "minimum": 0.3,
+     "maximum": 4
+    },
+    "blocks": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "Share of a blow that it stops"
+    },
+    "hands": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2
+    },
+    "special": {
+     "type": "string",
+     "minLength": 5,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "damage",
+    "interval_s",
+    "reach_m",
+    "blocks",
+    "hands",
+    "price",
+    "mass_kg",
+    "special"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "model",
+  "values"
+ ],
+ "additionalProperties": false
+}

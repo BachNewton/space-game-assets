@@ -1,0 +1,11 @@
+{
+ "id": "marowen_gear_pouches",
+ "kind": "clothing",
+ "culture": "marowen",
+ "name": "Belt pouches",
+ "state": "ready",
+ "short": "Pouches for chalk, line and lunch.",
+ "long": "The smallest holds a coin for the first person who helps you.",
+ "kit": "marowen_people_kit",
+ "values": {"worn": "gear", "part": "pouches", "for": "anyone", "carries_kg": 4, "price": 5}
+}

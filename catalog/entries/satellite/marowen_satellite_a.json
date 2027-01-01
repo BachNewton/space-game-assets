@@ -1,0 +1,16 @@
+{
+ "id": "marowen_satellite_a",
+ "kind": "satellite",
+ "culture": "marowen",
+ "name": "Surveyor",
+ "state": "ready",
+ "short": "A long telescope that maps whatever it passes and tells everybody.",
+ "long": "Coasts, storms, lanes, shoals: the Concord's charts begin here. Everything that it sees is broadcast within the minute, to friends and to anybody else with a receiver.",
+ "model": "open-horizon/space/satellite_a.glb",
+ "values": {"job": "Maps coasts, weather and lanes.", "hull": 90},
+ "scan": {
+  "glance": "A long shaded telescope in amber and white.",
+  "scan": "It is mapping the nearest world and watching its weather. Your position has just been published, along with everyone else's.",
+  "study": "It can't be told to leave something out. Harbor crews have asked, after raids. The Concord has voted on it six times."
+ }
+}

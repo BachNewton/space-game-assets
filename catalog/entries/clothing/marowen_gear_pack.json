@@ -1,0 +1,11 @@
+{
+ "id": "marowen_gear_pack",
+ "kind": "clothing",
+ "culture": "marowen",
+ "name": "Survey pack",
+ "state": "ready",
+ "short": "A pack with a tube for charts.",
+ "long": "The charts stay dry even if the surveyor doesn't.",
+ "kit": "marowen_people_kit",
+ "values": {"worn": "gear", "part": "pack", "for": "away_team", "carries_kg": 20, "price": 13}
+}

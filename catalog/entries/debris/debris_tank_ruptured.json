@@ -1,0 +1,12 @@
+{
+ "id": "debris_tank_ruptured",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Ruptured tank",
+ "state": "ready",
+ "short": "A fuel tank split along its seam. It is empty now.",
+ "long": "A fuel tank split along its seam. It is empty now. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/tank_ruptured.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["good_hull_plate"]}
+}

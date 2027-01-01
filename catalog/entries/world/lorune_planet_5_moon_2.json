@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_5_moon_2",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Second Hand",
+ "state": "ready",
+ "short": "A cold sea where everything fits something else.",
+ "long": "Warmth from below keeps a shallow sea open under the ice. What lives there owns nothing for long.",
+ "system": "lorune_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Salt water at 19 below, ice, a little air. Many soft animals in hard shells that aren't theirs.",
+  "study": "No animal here makes a shell of its own. Every one in use was made by something that has since died out."
+ }
+}

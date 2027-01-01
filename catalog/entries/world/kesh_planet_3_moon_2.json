@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_3_moon_2",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "The Reserve",
+ "state": "ready",
+ "short": "A moon prepared for soldiers who don't exist yet.",
+ "long": "Everything is ready, warm and lit. It has been for two centuries.",
+ "system": "kesh_system",
+ "orbit": [3, 2],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, thousands of heated halls. Nobody in them.",
+  "study": "The beds are made. The number of beds tells you how long the founders thought that this would take, and it is far longer than anyone has said."
+ }
+}

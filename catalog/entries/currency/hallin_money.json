@@ -1,0 +1,16 @@
+{
+ "id": "hallin_money",
+ "kind": "currency",
+ "culture": "hallin",
+ "name": "Watch hour",
+ "state": "planned",
+ "short": "An hour of somebody's watch, owed to you.",
+ "long": "Most people die with far more than they ever asked for. The hours pass to whoever has the fewest.",
+ "look": "A smooth white counter of bone or ice-glass, with a coral dot.",
+ "values": {
+  "form": "favor",
+  "marks_each": 3,
+  "way": "One hour on watch for the community. You can earn it, give it away, or ask for it when you need help. Nobody is turned away for having none.",
+  "taken_by": ["hallin", "marowen", "human"]
+ }
+}

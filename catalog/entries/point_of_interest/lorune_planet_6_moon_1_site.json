@@ -1,0 +1,12 @@
+{
+ "id": "lorune_planet_6_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "lorune",
+ "name": "The Mistake",
+ "state": "planned",
+ "short": "The College once told a colony that the Joined would respect a refusal.",
+ "long": "The College once told a colony that the Joined would respect a refusal. Nine thousand people believed it, and all of them were taken. Their names stand here in stone, under the letter that the College sent.",
+ "look": "The College once told a colony that the Joined would respect a refusal. Nine thousand people believed it, and all of them were taken. Their names stand here in stone, under the letter that the College sent.",
+ "values": {"world": "lorune_planet_6_moon_1", "number": 99, "type": "monument"},
+ "secret": "Who warned the College before the letter went out. The objection is on file, and it was read."
+}

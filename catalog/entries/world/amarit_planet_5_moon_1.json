@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_5_moon_1",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Anneal",
+ "state": "ready",
+ "short": "A moon of fire and fine glass thread.",
+ "long": "Hot glass blows out of the ground and comes down as soft as hair. Don't touch it with bare hands. Then again, don't touch anything here with bare hands.",
+ "system": "amarit_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Lava fountains, frozen ground, no air. Long glass fibers over everything downwind.",
+  "study": "The fibers were gathered, and there are the remains of looms. Cloth made of this doesn't burn, and the Kindled had reason to want that."
+ }
+}

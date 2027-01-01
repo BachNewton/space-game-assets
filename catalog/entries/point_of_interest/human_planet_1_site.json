@@ -1,0 +1,12 @@
+{
+ "id": "human_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "human",
+ "name": "The Silver Hour",
+ "state": "planned",
+ "short": "On the twilight line the sun lifts a little way, stops and sinks again, once every 73 days.",
+ "long": "On the twilight line the sun lifts a little way, stops and sinks again, once every 73 days. Metal vapor from the day side freezes in the shade and grows a waist-high field of silver ferns, until the sun comes back and boils it away.",
+ "look": "On the twilight line the sun lifts a little way, stops and sinks again, once every 73 days. Metal vapor from the day side freezes in the shade and grows a waist-high field of silver ferns, until the sun comes back and boils it away.",
+ "values": {"world": "human_planet_1", "number": 1, "type": "natural_wonder"},
+ "secret": "Which metals the planet is losing, and how fast. The last ferns to grow each time hold the answer, and they go first."
+}

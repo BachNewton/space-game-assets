@@ -1,0 +1,19 @@
+{
+ "id": "kesh_engineer",
+ "kind": "person",
+ "culture": "kesh",
+ "name": "Kesh engineer",
+ "state": "ready",
+ "short": "Keeps the ship exactly as drawn, faults included.",
+ "long": "There is a valve in the founders' drawing that does nothing. They clean it every week, and have started to wonder whom it was for.",
+ "model": "foregone-conclusion/crew/kesh_engineer.glb",
+ "picture": "foregone-conclusion/renders/8_crew_front.png",
+ "values": {
+  "species": "kesh",
+  "role": "Engineer",
+  "place": "kesh_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["kesh_scanner", "kesh_ranged_weapon"]
+ }
+}

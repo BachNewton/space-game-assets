@@ -1,0 +1,21 @@
+{
+ "id": "ombrey_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "ombrey",
+ "name": "Surety cane",
+ "state": "ready",
+ "short": "A walking cane with a stun fork in it.",
+ "long": "It is carried by those who sign for others. To be struck with one is an insult that has a fixed price.",
+ "model": "compound-interest/surety_cane.glb",
+ "values": {
+  "damage": 10,
+  "interval_s": 0.8,
+  "reach_m": 1,
+  "blocks": 0.35,
+  "hands": 1,
+  "price": 950,
+  "mass_kg": 0.9,
+  "special": "Looks like a walking cane until it is needed.",
+  "stun": 50
+ }
+}

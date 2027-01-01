@@ -1,0 +1,12 @@
+{
+ "id": "selvane_planet_3_site",
+ "kind": "point_of_interest",
+ "culture": "selvane",
+ "name": "The Vapor Slides",
+ "state": "planned",
+ "short": "Slabs of frozen gas break off the shaded crest and shoot down the dunes, hovering on their own vapor.",
+ "long": "Slabs of frozen gas break off the shaded crest and shoot down the dunes, hovering on their own vapor. Each weighs tons and passes at the speed of a runner, with only a hiss to warn you.",
+ "look": "Slabs of frozen gas break off the shaded crest and shoot down the dunes, hovering on their own vapor. Each weighs tons and passes at the speed of a runner, with only a hiss to warn you.",
+ "values": {"world": "selvane_planet_3", "number": 31, "type": "natural_wonder"},
+ "secret": "The Assembly says that the hut at the top is a weather station. Its crew of four has been silent for a week, and the Assembly won't say what they were listening for, even to you."
+}

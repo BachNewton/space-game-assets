@@ -1,0 +1,25 @@
+{
+ "id": "oshene_station",
+ "kind": "station",
+ "culture": "oshene",
+ "name": "Long Proof",
+ "state": "ready",
+ "short": "Three tall slabs where two teams work who may not speak to each other.",
+ "long": "Families of ship crews live here for years at a time. Two sets of laboratories stand on either side of a wall, and the door between them is opened once a year. It has no weapons: the Order believes that it has nothing worth taking, and that what it has is free.",
+ "model": "still-reckoning/long_proof.glb",
+ "values": {
+  "role": "Research, and home of the crews' families",
+  "build": "standard",
+  "split": {"shield": 65, "hull": 35},
+  "people": {"live": 340, "guests": 80},
+  "berths": 2,
+  "bays": 2,
+  "services": ["repair", "fuel", "archive", "talks"],
+  "open_to": "everyone"
+ },
+ "scan": {
+  "glance": "An Oshene station: three dark slabs on one deck.",
+  "scan": "Shielded, unarmed, and remarkably still. Instruments in it can feel your engines.",
+  "study": "Your arrival has spoiled a measurement. They won't mention it. They have written it down, twice."
+ }
+}

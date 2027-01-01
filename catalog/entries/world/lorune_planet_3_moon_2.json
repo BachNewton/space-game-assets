@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_3_moon_2",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Blot",
+ "state": "ready",
+ "short": "A small moon that is turning black.",
+ "long": "It was grey in the oldest records. The black has spread ever since, and nobody has stopped it, because it seems to do no harm.",
+ "system": "lorune_system",
+ "orbit": [3, 2],
+ "values": {},
+ "scan": {
+  "scan": "Rock in a twentieth of normal gravity, covered in a dark living crust. One bright square.",
+  "study": "The crust lives on sunlight, and nothing else here competes with it. The square has never been crossed. Its edges are exact."
+ }
+}

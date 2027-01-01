@@ -1,0 +1,11 @@
+{
+ "id": "lorune_clothes_uniform",
+ "kind": "clothing",
+ "culture": "lorune",
+ "name": "College uniform",
+ "state": "ready",
+ "short": "Moss green, with wide sleeves that hold notes.",
+ "long": "Students embroider a line on it each year. By the end it can be read.",
+ "kit": "lorune_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 33}
+}

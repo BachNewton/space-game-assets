@@ -1,0 +1,22 @@
+{
+ "id": "good_fever_medicine",
+ "kind": "good",
+ "culture": "ombrey",
+ "name": "Fever medicine",
+ "state": "planned",
+ "short": "Cures a fever that kills one child in nine.",
+ "long": "It costs four marks to make. The Houses own the process. Pellin crews carry it through blockades in boxes marked as tea.",
+ "look": "A flat white box with a gold House seal and a temperature strip, twelve glass vials inside.",
+ "values": {
+  "group": "medicine",
+  "price": 60,
+  "unit": "course",
+  "mass_kg": 0.4,
+  "volume_m3": 0.001,
+  "made_by": ["ombrey"],
+  "wanted_by": ["marowen", "amarit", "pellin", "hallin"],
+  "banned_by": ["stelk"],
+  "why_banned": "Medicine may reach occupied worlds only by permit, and permits take longer than fevers.",
+  "danger": "cold_chain"
+ }
+}

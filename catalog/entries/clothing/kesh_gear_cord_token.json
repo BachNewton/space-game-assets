@@ -1,0 +1,11 @@
+{
+ "id": "kesh_gear_cord_token",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Cord with a token",
+ "state": "ready",
+ "short": "A cord with something small on the end.",
+ "long": "A button, a seed, a bit of glass. It is the only thing that its owner owns.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "gear", "part": "cord_token", "for": "anyone", "carries_kg": 0, "price": 0.5}
+}

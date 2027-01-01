@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_1",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Slag",
+ "state": "ready",
+ "short": "A world of fire where glass lies as flat as water.",
+ "long": "The first smiths of the clans looked up at it and took it for a forge. Nobody lives there, and it has a seat in every oath.",
+ "system": "brannoc_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "Lava on the day side, glass and black rock on the other. No air. Iron, and plenty of it.",
+  "study": "The glass is old flows that cooled without a tremor. That takes centuries of quiet, on a world that looks as if it had none."
+ }
+}

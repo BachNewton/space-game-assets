@@ -1,0 +1,12 @@
+{
+ "id": "marowen_planet_4_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "marowen",
+ "name": "The Moorings",
+ "state": "planned",
+ "short": "A Marowen family ties a line here for every ship that is overdue and unties it when she comes home.",
+ "long": "A Marowen family ties a line here for every ship that is overdue and unties it when she comes home. Some knots are centuries old, because nobody may untie one on a guess.",
+ "look": "A Marowen family ties a line here for every ship that is overdue and unties it when she comes home. Some knots are centuries old, because nobody may untie one on a guess.",
+ "values": {"world": "marowen_planet_4_moon_1", "number": 15, "type": "monument"},
+ "secret": "One line is for the {marowen_derelict}, overdue for two generations. Her beacon has just been heard. The families want a ship sent, and the harbor fears that it is bait."
+}

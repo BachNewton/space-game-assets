@@ -1,0 +1,19 @@
+{
+ "id": "hallin_crew",
+ "kind": "person",
+ "culture": "hallin",
+ "name": "Hallin crew member",
+ "state": "ready",
+ "short": "A rescuer who counts the people she reached and the ones she didn't.",
+ "long": "She keeps two lists, and reads the second one more often. She will still be the first out of the lock.",
+ "model": "long-winter/hallin_crew.glb",
+ "picture": "long-winter/renders/8_crew_front.png",
+ "values": {
+  "species": "hallin",
+  "role": "Rescuer",
+  "place": "hallin_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["hallin_scanner", "hallin_ranged_weapon"]
+ }
+}

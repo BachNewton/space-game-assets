@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_3_moon_2",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Little Wake",
+ "state": "ready",
+ "short": "A boulder of ice with a day exactly as long as a working shift.",
+ "long": "So small that a good jump takes minutes to end. Ice evaporates in the morning sun and nudges loose stones across the plain.",
+ "system": "marowen_system",
+ "orbit": [3, 2],
+ "values": {},
+ "scan": {
+  "scan": "Dirty water ice in a twenty-fifth of normal gravity. Long straight tracks cross the ground.",
+  "study": "Stones made the tracks, pushed by a few grams of vapor each dawn. Most of them go the same way."
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "stelk_gear_tag_reader",
+ "kind": "clothing",
+ "culture": "stelk",
+ "name": "Tag reader",
+ "state": "ready",
+ "short": "Reads any number that the Directorate has ever issued.",
+ "long": "It answers with a name, a file and a color.",
+ "kit": "stelk_people_kit",
+ "values": {"worn": "gear", "part": "tag_reader", "for": "away_team", "carries_kg": 0, "price": 45}
+}

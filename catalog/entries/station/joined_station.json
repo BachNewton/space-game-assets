@@ -1,0 +1,26 @@
+{
+ "id": "joined_station",
+ "kind": "station",
+ "culture": "joined",
+ "name": "The Threshold",
+ "state": "ready",
+ "short": "A human station with its doors still open, and something else growing out of the middle of it.",
+ "long": "Its four arms, berths and gangways still fit the ships they were made for, and that is why ships keep coming. The people who used to work here are still here. They will help you with your mooring lines.",
+ "model": "unanimous/the_threshold.glb",
+ "values": {
+  "role": "Welcome",
+  "build": "standard",
+  "split": {"shield": 30, "hull": 50, "reach": 20},
+  "tractor_range_m": 1800,
+  "people": {"live": 1900, "guests": 4000},
+  "berths": 4,
+  "bays": 2,
+  "services": ["repair", "fuel", "medical", "refuge"],
+  "open_to": "everyone"
+ },
+ "scan": {
+  "glance": "A human station of an old class. It answers on the usual channel.",
+  "scan": "A white loop has grown through its hub and along its arms. No weapons. Everyone aboard breathes at the same moment.",
+  "study": "The station's old name is still painted under the white. Its last log entry is a vote: yes, yes, yes, and one line scratched out."
+ }
+}

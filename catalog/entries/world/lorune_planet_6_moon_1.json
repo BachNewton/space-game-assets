@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_6_moon_1",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Errata",
+ "state": "ready",
+ "short": "A scrap of ice with a monument on it.",
+ "long": "The College put its worst mistake as far from home as it could, and then made every student visit it.",
+ "system": "lorune_system",
+ "orbit": [6, 1],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 219 below. One wall of dressed stone with nine thousand names on it.",
+  "study": "The names are of people who were told that they would be safe. The letter is signed."
+ }
+}

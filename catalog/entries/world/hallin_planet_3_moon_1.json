@@ -1,0 +1,16 @@
+{
+ "id": "hallin_planet_3_moon_1",
+ "kind": "world",
+ "culture": "hallin",
+ "name": "Kettle",
+ "state": "ready",
+ "short": "The hot moon, which feeds on the same tides.",
+ "long": "It is closest to the giant, and the heat that keeps {hallin_planet_3_moon_2} alive has nearly killed it.",
+ "system": "hallin_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Scorching ground, 359 degrees, lava, no air. A few spots are far too cold to be real.",
+  "study": "The cold spots are real. Gas that bursts out from below chills as it spreads. You can freeze to death on {hallin_planet_3_moon_1} with lava in sight."
+ }
+}

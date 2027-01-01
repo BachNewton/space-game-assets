@@ -1,0 +1,27 @@
+{
+ "id": "kesh_station",
+ "kind": "station",
+ "culture": "kesh",
+ "name": "Ample Provision",
+ "state": "ready",
+ "short": "A nursery and a shipyard under one roof, sending out both together.",
+ "long": "Young Kesh grow in the lacquered shells while the ships that will carry them are built below. Four cradles hold a whole pack. About sixty minders teach the newly grown to walk, eat and mend. Nobody has seen the small pale office on top open.",
+ "model": "foregone-conclusion/ample_provision.glb",
+ "values": {
+  "role": "Nursery and shipyard",
+  "build": "armored",
+  "split": {"shield": 25, "hull": 35, "beams": 22, "torpedoes": 18},
+  "beam": {"name": "Reeds", "range_m": 3000, "interval_s": 1.5},
+  "torpedo": {"name": "Notice torpedoes", "range_m": 7000, "interval_s": 10, "carried": 240},
+  "people": {"live": 2400, "guests": 340},
+  "berths": 4,
+  "bays": 2,
+  "services": ["repair", "fuel", "shipyard"],
+  "open_to": "its_own"
+ },
+ "scan": {
+  "glance": "A Mandate yard: dark shells in rows, yellow-green light.",
+  "scan": "Beams, launchers, four berths for starships. Several thousand lives, nearly all of them very young.",
+  "study": "The shells open on a date. So do the ships. Counting both gives you the day of the next assault."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_5_moon_2",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Annex",
+ "state": "ready",
+ "short": "A frozen moon full of files.",
+ "long": "The archive at home is full. What can't be thrown away comes here, and nothing may be thrown away.",
+ "system": "stelk_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 170 below. Large hollow spaces near the surface, dry, cold and full of paper.",
+  "study": "Some of it has been misfiled on purpose. Whoever did that wanted it to be found, by somebody patient."
+ }
+}

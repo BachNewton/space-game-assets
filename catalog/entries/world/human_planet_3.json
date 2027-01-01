@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_3",
+ "kind": "world",
+ "culture": "human",
+ "name": "Verity",
+ "state": "ready",
+ "short": "The human home world: blue, mild, and governed in the open.",
+ "long": "Humans end up here however far they go. Nobody is hungry, and nobody has to work to eat. The assembly in {human_capital} has declared a war in living memory, and its members read the names of the dead aloud every year.",
+ "system": "human_system",
+ "orbit": [3],
+ "values": {"owner": "Humans"},
+ "scan": {
+  "scan": "Breathable air, oceans, forests, cities with a great deal of green between them. No weapons track you, though several could.",
+  "study": "There are scars under the forests: three wars, and a century of bad air. They are marked on every map and taught to every child, so that nobody thinks it was always like this."
+ }
+}

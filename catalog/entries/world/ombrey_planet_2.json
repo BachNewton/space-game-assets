@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_planet_2",
+ "kind": "world",
+ "culture": "ombrey",
+ "name": "Crucible",
+ "state": "ready",
+ "short": "A world hot enough to melt tin.",
+ "long": "Lava in the lowlands and streams of metal on the slopes. High up there is ground where a suit will cope, and where the Houses have sunk a fortune.",
+ "system": "ombrey_system",
+ "orbit": [2],
+ "values": {},
+ "scan": {
+  "scan": "236 degrees on average, lava, metal vapor that rains out at night. Cooler above 9,000 m.",
+  "study": "Each metal condenses at its own height, so the mountains are sorted like a shelf. Mining it would be easy if anyone could stay."
+ }
+}

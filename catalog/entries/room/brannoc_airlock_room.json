@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_airlock_room",
+ "kind": "room",
+ "culture": "brannoc",
+ "name": "Brannoc airlock",
+ "state": "ready",
+ "short": "The lock where a hearth stands before it goes.",
+ "long": "There is a handprint in the iron at shoulder height, worn in by everyone who went first.",
+ "model": "oathkeepers-anvil/airlock_interior.glb",
+ "values": {"place": "brannoc_ship", "room": "airlock"}
+}

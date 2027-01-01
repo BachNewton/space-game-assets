@@ -1,0 +1,16 @@
+{
+ "id": "stelk_satellite_a",
+ "kind": "satellite",
+ "culture": "stelk",
+ "name": "Traffic watch",
+ "state": "ready",
+ "short": "Counts every ship and doesn't look away.",
+ "long": "It reads each hull, compares it with the file and reports what doesn't match. It can't fire. What it reports to can.",
+ "model": "standing-order/space/satellite_a.glb",
+ "values": {"job": "Counts and identifies every ship.", "hull": 200},
+ "scan": {
+  "glance": "A grey block with a yellow-green lamp and a number.",
+  "scan": "You have been counted. Your hull, course, mass and the number of people aboard are in the record.",
+  "study": "It was built to protect ships from pirates, and for forty years it did only that. The equipment hasn't changed."
+ }
+}

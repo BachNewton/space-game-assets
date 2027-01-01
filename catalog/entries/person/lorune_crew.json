@@ -1,0 +1,19 @@
+{
+ "id": "lorune_crew",
+ "kind": "person",
+ "culture": "lorune",
+ "name": "Lorune crew member",
+ "state": "ready",
+ "short": "An archivist who reads what both sides once signed.",
+ "long": "He found the page that ended a war. He also found the page before it, and wrote in the margin that it exists.",
+ "model": "second-memory/lorune_crew.glb",
+ "picture": "second-memory/renders/8_crew_front.png",
+ "values": {
+  "species": "lorune",
+  "role": "Archivist",
+  "place": "lorune_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["lorune_scanner", "lorune_ranged_weapon"]
+ }
+}

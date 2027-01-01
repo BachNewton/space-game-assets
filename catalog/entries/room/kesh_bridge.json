@@ -1,0 +1,11 @@
+{
+ "id": "kesh_bridge",
+ "kind": "room",
+ "culture": "kesh",
+ "name": "Kesh bridge",
+ "state": "ready",
+ "short": "The bridge of the Kesh ship.",
+ "long": "Built to the founders' drawing, with one chair too many. It has never been used, and nobody may sit in it.",
+ "model": "foregone-conclusion/foregone_conclusion_bridge.glb",
+ "values": {"place": "kesh_ship", "room": "bridge", "stations": 6}
+}

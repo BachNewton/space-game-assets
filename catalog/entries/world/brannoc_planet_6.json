@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_6",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Stillhammer",
+ "state": "ready",
+ "short": "A blue giant without a storm.",
+ "long": "It looks like a hammer at rest, and the clans named it so. Behind it begins the disputed border.",
+ "system": "brannoc_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant, deep blue, nothing moving but the patrols.",
+  "study": "Two fleets have met here four times. The wreckage has sunk below every depth that a scanner reaches, and neither side has asked for it back."
+ }
+}

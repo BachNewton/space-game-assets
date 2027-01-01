@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_2",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Pounce",
+ "state": "ready",
+ "short": "A powder-white world that copies what it sees.",
+ "long": "One side always faces the star. In the twilight lie flats of powder as fine as flour, and it isn't only dust.",
+ "system": "lorune_system",
+ "orbit": [2],
+ "values": {},
+ "scan": {
+  "scan": "White mineral powder, thin air, 63 degrees. Movement in it that the wind doesn't explain.",
+  "study": "The movement follows visitors. It has made you, twice, from behind. It doesn't seem to want anything."
+ }
+}

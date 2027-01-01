@@ -1,0 +1,19 @@
+{
+ "id": "kesh_second",
+ "kind": "person",
+ "culture": "kesh",
+ "name": "Second of a twelve",
+ "state": "ready",
+ "short": "The one who takes over, and hopes not to.",
+ "long": "They know the First's orders by heart, and also which of them the First has quietly failed to hear.",
+ "model": "foregone-conclusion/crew/kesh_second.glb",
+ "picture": "foregone-conclusion/renders/8_crew_front.png",
+ "values": {
+  "species": "kesh",
+  "role": "Second of a twelve",
+  "place": "kesh_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["kesh_scanner", "kesh_ranged_weapon"]
+ }
+}

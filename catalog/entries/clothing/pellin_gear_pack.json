@@ -1,0 +1,11 @@
+{
+ "id": "pellin_gear_pack",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Duffel pack",
+ "state": "ready",
+ "short": "Everything that its owner has.",
+ "long": "It can be packed in forty seconds. They have practiced.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "gear", "part": "pack", "for": "anyone", "carries_kg": 18, "price": 8}
+}

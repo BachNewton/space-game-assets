@@ -1,0 +1,16 @@
+{
+ "id": "selvane_satellite_a",
+ "kind": "satellite",
+ "culture": "selvane",
+ "name": "Ear to the Wall",
+ "state": "ready",
+ "short": "A dark antenna 19 m wide that isn't on any chart.",
+ "long": "The Assembly places these near borders that are about to become interesting. If you find one, it was either careless or meant for you.",
+ "model": "unspoken-answer/space/satellite_a.glb",
+ "values": {"job": "Listens to other people's traffic.", "hull": 130},
+ "scan": {
+  "glance": "A patch of sky with no stars in it.",
+  "scan": "A folded antenna, cold, pointed at the nearest settlement. It stopped receiving as your scan touched it.",
+  "study": "It recorded your scan and will report what you looked at first. That may be the most useful thing it has learned all month."
+ }
+}

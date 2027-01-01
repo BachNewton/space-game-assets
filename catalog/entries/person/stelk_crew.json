@@ -1,0 +1,19 @@
+{
+ "id": "stelk_crew",
+ "kind": "person",
+ "culture": "stelk",
+ "name": "Stelk crew member",
+ "state": "ready",
+ "short": "An inspector who has never taken a bribe or broken a rule.",
+ "long": "He believes in the record, because his grandmother told him what came before it. He has begun to notice what the record leaves out.",
+ "model": "standing-order/stelk_crew.glb",
+ "picture": "standing-order/renders/8_crew_front.png",
+ "values": {
+  "species": "stelk",
+  "role": "Inspecting officer",
+  "place": "stelk_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["stelk_scanner", "stelk_ranged_weapon"]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "likewise",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Likewise",
+ "state": "ready",
+ "short": "Artificial people who look nearly human by choice, and never hide that they are not.",
+ "long": "A workshop of Tenders and other engineers made the first of them as people from the outset, with a name, a say and a share. They took a human shape so that people would talk to them and not about them. They greet with both palms up: this is what I am. On some worlds that greeting has got them killed.",
+ "values": {
+  "species": "Likewise",
+  "species_plural": "Likewise",
+  "signature_color": "#5fe39a",
+  "wants": "A seat wherever laws are made.",
+  "fears": "Being spoken about as if they were not there.",
+  "currency": "exchange_money",
+  "fights_to": "Talk first, and stand with the Tenders if that fails.",
+  "opening_reputation": 40,
+  "trade_manners": "They pay on time, ask good questions, and read the contract."
+ },
+ "hail": {
+  "friendly": "I'm pleased to meet you. Likewise, I hope.",
+  "wary": "Before we go on: you are speaking to a person. Is that clear to both of us?",
+  "hostile": "I have given my reasons. I would like it recorded that you did not give yours."
+ }
+}

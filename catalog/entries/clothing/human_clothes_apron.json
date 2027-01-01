@@ -1,0 +1,11 @@
+{
+ "id": "human_clothes_apron",
+ "kind": "clothing",
+ "culture": "human",
+ "name": "Work apron",
+ "state": "ready",
+ "short": "An apron for kitchens, gardens and workshops.",
+ "long": "People at home don't have to work. Those who wear this do anyway, and the apron gets passed on.",
+ "kit": "human_people_kit",
+ "values": {"worn": "outfits", "part": "apron", "for": "civilians", "carries_kg": 2, "price": 6}
+}

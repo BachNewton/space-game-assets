@@ -1,0 +1,12 @@
+{
+ "id": "selvane_planet_2_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "selvane",
+ "name": "The Deaf Bowl",
+ "state": "planned",
+ "short": "The metal in this crater swallows every radio signal, so helmets go silent at the rim.",
+ "long": "The metal in this crater swallows every radio signal, so helmets go silent at the rim. Down inside, people touch helmets to talk, and nobody else in the galaxy can hear them.",
+ "look": "The metal in this crater swallows every radio signal, so helmets go silent at the rim. Down inside, people touch helmets to talk, and nobody else in the galaxy can hear them.",
+ "values": {"world": "selvane_planet_2_moon_1", "number": 30, "type": "natural_wonder"},
+ "secret": "Enemies meet here because even the Assembly can't listen. Someone has asked to meet you, alone."
+}

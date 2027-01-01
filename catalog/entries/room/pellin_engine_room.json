@@ -1,0 +1,11 @@
+{
+ "id": "pellin_engine_room",
+ "kind": "room",
+ "culture": "pellin",
+ "name": "Pellin engine room",
+ "state": "ready",
+ "short": "The engine room of the Pellin ship.",
+ "long": "An engine four times too big, held by what was at hand. Nobody has ever shut it down completely, in case it doesn't start again.",
+ "model": "borrowed-fortune/borrowed_fortune_engine_room.glb",
+ "values": {"place": "pellin_ship", "room": "engine_room", "stations": 2}
+}

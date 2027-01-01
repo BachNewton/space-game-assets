@@ -1,0 +1,21 @@
+{
+ "id": "kesh_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "kesh",
+ "name": "Last Clause",
+ "state": "ready",
+ "short": "A plain carbine, made in twelves, for people who aren't expected to keep it.",
+ "long": "Every part fits every other. It fires fast and wears out after about fifteen years, like its owner.",
+ "model": "foregone-conclusion/last_clause.glb",
+ "values": {
+  "damage": 15,
+  "interval_s": 0.3,
+  "shots": 36,
+  "reload_s": 2,
+  "range_m": 65,
+  "hands": 2,
+  "price": 150,
+  "mass_kg": 3.7,
+  "special": "Any Kesh can pick up any other's and go on."
+ }
+}

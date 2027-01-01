@@ -1,0 +1,19 @@
+{
+ "id": "oshene_resident",
+ "kind": "person",
+ "culture": "oshene",
+ "name": "Oshene station resident",
+ "state": "ready",
+ "short": "Raises seedlings on a station of instruments.",
+ "long": "He has two beds of the same plant on two sides of a wall. His partner serves on the other side of a longer one, for four more months.",
+ "model": "still-reckoning/civilians/oshene_resident.glb",
+ "picture": "still-reckoning/renders/60_civilians.png",
+ "values": {
+  "species": "oshene",
+  "role": "Seedling keeper",
+  "place": "oshene_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

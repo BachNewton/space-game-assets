@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "system",
+ "description": "A star system",
+ "type": "object",
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "kind": {
+   "const": "system"
+  },
+  "culture": {
+   "$ref": "common.json#/$defs/culture"
+  },
+  "name": {
+   "$ref": "common.json#/$defs/name"
+  },
+  "short": {
+   "$ref": "common.json#/$defs/short"
+  },
+  "long": {
+   "$ref": "common.json#/$defs/long"
+  },
+  "state": {
+   "$ref": "common.json#/$defs/state"
+  },
+  "model": {
+   "$ref": "common.json#/$defs/model"
+  },
+  "files": {
+   "$ref": "common.json#/$defs/files"
+  },
+  "picture": {
+   "$ref": "common.json#/$defs/picture"
+  },
+  "look": {
+   "$ref": "common.json#/$defs/look"
+  },
+  "scan": {
+   "$ref": "common.json#/$defs/scan"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "materials_note": {
+     "type": "string",
+     "minLength": 5,
+     "maxLength": 200
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "data": {
+   "type": "string",
+   "pattern": "system_data\\.json$"
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "culture",
+  "name",
+  "short",
+  "long",
+  "state",
+  "scan",
+  "values",
+  "data"
+ ],
+ "additionalProperties": false
+}

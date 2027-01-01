@@ -1,0 +1,11 @@
+{
+ "id": "marowen_gear_lamp",
+ "kind": "clothing",
+ "culture": "marowen",
+ "name": "Shoulder lamp",
+ "state": "ready",
+ "short": "A small amber harbor lamp to wear.",
+ "long": "Two long and one short means: here is a berth.",
+ "kit": "marowen_people_kit",
+ "values": {"worn": "gear", "part": "lamp", "for": "away_team", "carries_kg": 0, "price": 7}
+}

@@ -1,0 +1,12 @@
+{
+ "id": "kesh_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "kesh",
+ "name": "The Standing Whirl",
+ "state": "planned",
+ "short": "A bowl of cliffs has trapped a whirlwind, and it has turned in the same place for longer than the Mandate has been here.",
+ "long": "A bowl of cliffs has trapped a whirlwind, and it has turned in the same place for longer than the Mandate has been here. Kesh let go of the cords of dead friends at its edge, and hundreds circle in it.",
+ "look": "A bowl of cliffs has trapped a whirlwind, and it has turned in the same place for longer than the Mandate has been here. Kesh let go of the cords of dead friends at its edge, and hundreds circle in it.",
+ "values": {"world": "kesh_planet_4", "number": 110, "type": "natural_wonder"},
+ "secret": "The eye is calm, and you can walk in. Someone has been standing in there, catching the cords and tying them together. Hundreds of twelves are joined in one line, which no order allows."
+}

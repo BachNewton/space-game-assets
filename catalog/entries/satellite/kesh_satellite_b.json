@@ -1,0 +1,16 @@
+{
+ "id": "kesh_satellite_b",
+ "kind": "satellite",
+ "culture": "kesh",
+ "name": "Allotment",
+ "state": "ready",
+ "short": "Drops supplies on the minute, whether anyone is there or not.",
+ "long": "Everything is measured out in twelves. If a twelve has lost somebody, the twelfth share still comes.",
+ "model": "foregone-conclusion/space/satellite_b.glb",
+ "values": {"job": "Hands out supplies at set times.", "hull": 140},
+ "scan": {
+  "glance": "A yellow-green canister with twelve hatches.",
+  "scan": "Twelve equal packages, next release in six hours. The fuel is exact, to the last drop.",
+  "study": "The place below was abandoned eleven years ago. The ground is covered in untouched packages, in neat rows."
+ }
+}

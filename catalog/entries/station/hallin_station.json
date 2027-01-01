@@ -1,0 +1,26 @@
+{
+ "id": "hallin_station",
+ "kind": "station",
+ "culture": "hallin",
+ "name": "Near Shelter",
+ "state": "ready",
+ "short": "A wall against whatever is coming, with a hospital in its lee.",
+ "long": "The thick six-sided wall faces the hazard. Everything alive stands behind it: wards for a hundred and twenty, a hangar, two berths and thirty staff who never lock a door. Ships of enemies have been treated here on the same day, in neighboring beds.",
+ "model": "long-winter/near_shelter.glb",
+ "values": {
+  "role": "Hospital and refuge",
+  "build": "standard",
+  "split": {"shield": 60, "hull": 25, "beams": 15},
+  "beam": {"name": "Warding beams", "range_m": 4500, "interval_s": 2},
+  "people": {"live": 30, "guests": 240},
+  "berths": 2,
+  "bays": 1,
+  "services": ["medical", "refuge", "repair", "fuel"],
+  "open_to": "everyone"
+ },
+ "scan": {
+  "glance": "A Hallin outpost: one great wall, and warm windows behind it.",
+  "scan": "The shield is stronger than that of some fortresses. Few beams. A hundred beds, most of them in use.",
+  "study": "Its door has no lock. That isn't an oversight. It has a name, and a date that every Hallin knows."
+ }
+}

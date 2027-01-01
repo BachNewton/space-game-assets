@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_2",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "Halfword",
+ "state": "ready",
+ "short": "The Selvane home world: one ring of dusk between fire and ice.",
+ "long": "The day side burns and the night side freezes, and all life has the strip between. Everyone there lives close to their enemies. The Assembly learned in that strip what a sentence can do, and what a silence can.",
+ "system": "selvane_system",
+ "orbit": [2],
+ "values": {"owner": "Selvane"},
+ "scan": {
+  "scan": "Breathable air and dense cities, all in one band around the planet. Strong winds from the cold side.",
+  "study": "The band moves by a few hundred meters in a century. Whole districts have been surrendered to it, and the Assembly has always known which ones before it told them."
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "human_medical_bay",
+ "kind": "room",
+ "culture": "human",
+ "name": "Human medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Human ship.",
+ "long": "Beds for anyone, enemies included. The names of those who were lost are on the inside of the door, where only the medics see them.",
+ "model": "common-resolve/common_resolve_medical_bay.glb",
+ "values": {"place": "human_ship", "room": "medical_bay", "beds": 3}
+}

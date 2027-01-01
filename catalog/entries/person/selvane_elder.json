@@ -1,0 +1,19 @@
+{
+ "id": "selvane_elder",
+ "kind": "person",
+ "culture": "selvane",
+ "name": "Selvane elder",
+ "state": "ready",
+ "short": "She let a city burn to protect a source.",
+ "long": "It was a correct decision, and four wars didn't happen. She tells new agents the number of dead. She isn't allowed to tell them where.",
+ "model": "unspoken-answer/civilians/selvane_elder.glb",
+ "picture": "unspoken-answer/renders/60_civilians.png",
+ "values": {
+  "species": "selvane",
+  "role": "Retired agent",
+  "place": "selvane_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

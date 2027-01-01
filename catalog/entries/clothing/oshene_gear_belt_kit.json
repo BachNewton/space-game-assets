@@ -1,0 +1,11 @@
+{
+ "id": "oshene_gear_belt_kit",
+ "kind": "clothing",
+ "culture": "oshene",
+ "name": "Belt kit",
+ "state": "ready",
+ "short": "Small tools, each in its own place.",
+ "long": "An empty place is noticed before the tool is missed.",
+ "kit": "oshene_people_kit",
+ "values": {"worn": "gear", "part": "belt_kit", "for": "anyone", "carries_kg": 3, "price": 9}
+}

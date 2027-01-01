@@ -1,0 +1,11 @@
+{
+ "id": "oshene_gear_field_pack",
+ "kind": "clothing",
+ "culture": "oshene",
+ "name": "Instrument pack",
+ "state": "ready",
+ "short": "A rigid pack lined with foam.",
+ "long": "The instrument goes in first, and then there is a little room for food.",
+ "kit": "oshene_people_kit",
+ "values": {"worn": "gear", "part": "field_pack", "for": "away_team", "carries_kg": 14, "price": 22}
+}

@@ -1,0 +1,19 @@
+{
+ "id": "marowen_townsperson",
+ "kind": "person",
+ "culture": "marowen",
+ "name": "Marowen townsperson",
+ "state": "ready",
+ "short": "He builds boats, and gives the drawings away.",
+ "long": "A raider's boat that was caught last year had been built from his plans. He has thought about that, and published the next ones.",
+ "model": "open-horizon/civilians/marowen_townsperson.glb",
+ "picture": "open-horizon/renders/60_civilians.png",
+ "values": {
+  "species": "marowen",
+  "role": "Boat builder",
+  "place": "marowen_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

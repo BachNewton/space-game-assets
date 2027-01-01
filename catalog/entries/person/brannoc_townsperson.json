@@ -1,0 +1,19 @@
+{
+ "id": "brannoc_townsperson",
+ "kind": "person",
+ "culture": "brannoc",
+ "name": "Brannoc townsperson",
+ "state": "ready",
+ "short": "Cooks for twelve every night, whoever is there.",
+ "long": "She has a son of oath age who won't swear to fight the Selvane. She hasn't asked him to. She hasn't told the hearth either.",
+ "model": "oathkeepers-anvil/civilians/brannoc_townsperson.glb",
+ "picture": "oathkeepers-anvil/renders/60_civilians.png",
+ "values": {
+  "species": "brannoc",
+  "role": "Cook of a hearth",
+  "place": "brannoc_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

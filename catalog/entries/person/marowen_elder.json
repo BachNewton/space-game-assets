@@ -1,0 +1,19 @@
+{
+ "id": "marowen_elder",
+ "kind": "person",
+ "culture": "marowen",
+ "name": "Marowen elder",
+ "state": "ready",
+ "short": "She keeps the chart with the two harbors that starved.",
+ "long": "Every year someone suggests taking them off. She asks them to come and do it themselves.",
+ "model": "open-horizon/civilians/marowen_elder.glb",
+ "picture": "open-horizon/renders/60_civilians.png",
+ "values": {
+  "species": "marowen",
+  "role": "Chart keeper",
+  "place": "marowen_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

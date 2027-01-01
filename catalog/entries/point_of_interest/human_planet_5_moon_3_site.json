@@ -1,0 +1,12 @@
+{
+ "id": "human_planet_5_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "human",
+ "name": "Nine Days' Air",
+ "state": "planned",
+ "short": "A clan breacher rammed a human frigate in the old war, and both came down here, locked together.",
+ "long": "A clan breacher rammed a human frigate in the old war, and both came down here, locked together. The two crews shut the breach between them, then opened it again to share what air was left.",
+ "look": "A clan breacher rammed a human frigate in the old war, and both came down here, locked together. The two crews shut the breach between them, then opened it again to share what air was left.",
+ "values": {"world": "human_planet_5_moon_3", "number": 8, "type": "wreck"},
+ "secret": "Both logs survive. Each says that the other side opened the door first."
+}

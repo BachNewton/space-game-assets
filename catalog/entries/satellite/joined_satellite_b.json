@@ -1,0 +1,16 @@
+{
+ "id": "joined_satellite_b",
+ "kind": "satellite",
+ "culture": "joined",
+ "name": "Ferryman",
+ "state": "ready",
+ "short": "Offers air, light and a safe course, and all of it is real.",
+ "long": "Anyone who is lost may wait here. The air is good and the voice is kind. It knows one course, and ships that follow it always arrive. They arrive at {joined_station}.",
+ "model": "unanimous/space/satellite_b.glb",
+ "values": {"job": "Keeps clean air and light for the lost.", "hull": 160},
+ "scan": {
+  "glance": "A white frame around a pool of light.",
+  "scan": "Breathable air, held in place without walls. It offers you a course that is safe, short and correct to the last figure.",
+  "study": "In a year it has saved 312 people from certain death. Not one of them has been heard from since."
+ }
+}

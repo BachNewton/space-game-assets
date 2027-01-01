@@ -1,0 +1,12 @@
+{
+ "id": "brannoc_planet_3_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "brannoc",
+ "name": "The Long Look",
+ "state": "planned",
+ "short": "One Brannoc always stands here at a telescope and counts the {brannoc_capital} each time the capital turns into view.",
+ "long": "One Brannoc always stands here at a telescope and counts the {brannoc_capital} each time the capital turns into view. In 600 years no count has been missed.",
+ "look": "One Brannoc always stands here at a telescope and counts the {brannoc_capital} each time the capital turns into view. In 600 years no count has been missed.",
+ "values": {"world": "brannoc_planet_3_moon_2", "number": 41, "type": "outpost"},
+ "secret": "The log says that one fire was dark for an hour, ninety years ago. At home they swear that none ever has been."
+}

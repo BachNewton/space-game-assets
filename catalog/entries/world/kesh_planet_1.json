@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_1",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "Anvil Light",
+ "state": "ready",
+ "short": "A half-molten world with one mountain that is always lit.",
+ "long": "Too close to the star for anything but metal and light. The Mandate takes both.",
+ "system": "kesh_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "496 degrees, lava, no air. One peak that stands in sunlight above a dark valley.",
+  "study": "The valley has been surveyed for a yard nine times. Each time the order that would open it has been for a later date."
+ }
+}

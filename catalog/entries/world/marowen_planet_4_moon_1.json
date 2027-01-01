@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_4_moon_1",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Moorstone",
+ "state": "ready",
+ "short": "The moon to which Marowen families tie their hopes.",
+ "long": "It has no harbor and no value, and no Marowen pilot passes it without slowing down.",
+ "system": "marowen_system",
+ "orbit": [4, 1],
+ "values": {},
+ "scan": {
+  "scan": "Cold rock, no air. Thousands of ropes, some of them centuries old, made fast to rings in the stone.",
+  "study": "Each rope has a name on it. About nine in ten have been untied. The rest have not."
+ }
+}

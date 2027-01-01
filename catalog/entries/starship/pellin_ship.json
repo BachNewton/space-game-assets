@@ -1,0 +1,29 @@
+{
+ "id": "pellin_ship",
+ "kind": "starship",
+ "culture": "pellin",
+ "name": "Borrowed Fortune",
+ "state": "ready",
+ "short": "Parts of other ships on one oversized drive, and no flag to call for help.",
+ "long": "Five partners own her in equal shares. The drive came off a wreck four times her size, and the cargo swings out on a long cable as a counterweight. Behind false panels there is room for goods, or for people. She isn't meant to win a fight. She is meant to have left.",
+ "model": "borrowed-fortune/borrowed_fortune.glb",
+ "values": {
+  "role": "Smuggling and free trade",
+  "build": "dense",
+  "split": {"shield": 14, "hull": 12, "beams": 10, "torpedoes": 8, "drive": 50, "reach": 6},
+  "beam": {"name": "Odd guns", "range_m": 2000, "interval_s": 1},
+  "torpedo": {"name": "Bottle torpedoes", "range_m": 7000, "interval_s": 10, "carried": 8},
+  "crew": {"normal": 5, "fewest": 2, "most": 14},
+  "cargo_t": 600,
+  "escape_places": 18,
+  "speed_ly_day": 2.5,
+  "range_ly": 60,
+  "jump_charge_s": 6,
+  "stance": {"distance_m": 5000, "leaves_at": 0.95}
+ },
+ "scan": {
+  "glance": "A Pellin trader, 65 m, patched from at least four other ships.",
+  "scan": "One enormous drive. The engine output doesn't match the hull at all. Two of her cargo panels ring hollow.",
+  "study": "Nothing in the Directorate's service can catch her in a straight line. Her shield is thin, and if something grips her before she has turned away she won't pull free quickly."
+ }
+}

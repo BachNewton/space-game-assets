@@ -1,0 +1,11 @@
+{
+ "id": "pellin_gear_pouches",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Waist pouches",
+ "state": "ready",
+ "short": "Pouches from four different belts.",
+ "long": "One of them rattles on purpose.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "gear", "part": "pouches", "for": "anyone", "carries_kg": 4, "price": 4}
+}

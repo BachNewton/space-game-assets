@@ -1,0 +1,17 @@
+{
+ "id": "nebula_reflection",
+ "kind": "nebula",
+ "culture": "none",
+ "name": "Blue mist",
+ "state": "ready",
+ "short": "Cold dust that shines with borrowed light.",
+ "long": "It gives off nothing of its own. Turn off the star behind it and it would be as black as the rest.",
+ "model": "shared/nebulae/reflection_flythrough.glb",
+ "picture": "shared/renders/nebula_reflection.png",
+ "values": {"sensor_range_share": 0.7, "shield_recharge_share": 1},
+ "scan": {
+  "glance": "A pale blue veil around a few bright stars.",
+  "scan": "Fine cold dust. Sensor range down by a third.",
+  "study": "The dust is carbon and ice, as fine as smoke. Give it a few million years and it will be somebody's ground."
+ }
+}

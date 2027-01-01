@@ -1,0 +1,19 @@
+{
+ "id": "amarit_resident",
+ "kind": "person",
+ "culture": "amarit",
+ "name": "Amarit household member",
+ "state": "ready",
+ "short": "Counted in with a household, whoever he was born to.",
+ "long": "He came aboard as a child, off a field, with a number around his neck. He has kept the tag to remember what it is for.",
+ "model": "lamp-unbroken/civilians/amarit_resident.glb",
+ "picture": "lamp-unbroken/renders/60_civilians.png",
+ "values": {
+  "species": "amarit",
+  "role": "Cook and weaver",
+  "place": "amarit_ship",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

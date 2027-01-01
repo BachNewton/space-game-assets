@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_capital",
+ "kind": "capital",
+ "culture": "brannoc",
+ "name": "Twelve Fires",
+ "state": "ready",
+ "short": "Twelve open furnaces, one for each founding hearth.",
+ "long": "Crews walk out through the first gate, strongest first, and the city stands at the road without a word. Eleven fires have sworn the human treaty. The twelfth burns behind a rope.",
+ "model": "oathkeepers-anvil/capital/capital.glb",
+ "values": {"world": "brannoc_planet_3", "people": 480000}
+}

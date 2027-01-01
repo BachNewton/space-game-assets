@@ -1,0 +1,11 @@
+{
+ "id": "stelk_gear_field_case",
+ "kind": "clothing",
+ "culture": "stelk",
+ "name": "Field case",
+ "state": "ready",
+ "short": "A hard case for documents.",
+ "long": "It is fireproof, and the officer isn't.",
+ "kit": "stelk_people_kit",
+ "values": {"worn": "gear", "part": "field_case", "for": "away_team", "carries_kg": 10, "price": 26}
+}

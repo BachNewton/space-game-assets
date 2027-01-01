@@ -1,0 +1,19 @@
+{
+ "id": "stelk_resident",
+ "kind": "person",
+ "culture": "stelk",
+ "name": "Stelk station resident",
+ "state": "ready",
+ "short": "She carries what comes through the gates, and sees who does.",
+ "long": "People in the line ask her how long it takes. She used to quote the regulation. Now she brings them water.",
+ "model": "standing-order/civilians/stelk_resident.glb",
+ "picture": "standing-order/renders/60_civilians.png",
+ "values": {
+  "species": "stelk",
+  "role": "Dock porter",
+  "place": "stelk_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

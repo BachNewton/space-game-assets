@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_5",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "Long Silence",
+ "state": "ready",
+ "short": "A pale giant on the edge of hearing.",
+ "long": "It is so far out that the red star is only a bright point. The Assembly uses its shadow for things that need shadow.",
+ "system": "selvane_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen and helium, very cold, few storms. No rings, and that is unusual.",
+  "study": "There are marks of old rings. Something cleared them away in the last few thousand years, and the Selvane have been flying for only part of that."
+ }
+}

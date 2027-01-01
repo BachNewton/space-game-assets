@@ -1,0 +1,16 @@
+{
+ "id": "joined_system",
+ "kind": "system",
+ "culture": "joined",
+ "name": "Concurrence",
+ "state": "ready",
+ "short": "An orange star with one mind around it.",
+ "long": "Everything here has been agreed on. Two planets have been used up to build ships and a city that is turning into another ship. You will be welcomed by name, and that is the time to leave.",
+ "data": "unanimous/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "An orange star. No signal at all, and then a greeting.",
+  "scan": "A K-class star, six planets, three moons. Total silence on every channel, and perfect traffic.",
+  "study": "No ship here has ever asked another for the right of way. The silence isn't empty. It is thinking, and for the last minute some of it has been about you."
+ }
+}

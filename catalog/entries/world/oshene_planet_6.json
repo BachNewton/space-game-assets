@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_6",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Unasked",
+ "state": "ready",
+ "short": "The giant that nobody has asked anything.",
+ "long": "It is blue, calm and far out. The Order lists it as observed, not understood, and has sent nobody since.",
+ "system": "oshene_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant, hardly any weather. Its heat doesn't quite add up.",
+  "study": "It gives off a little less warmth than it should. Two teams agree on that, which makes it a fact, and nobody has an explanation."
+ }
+}

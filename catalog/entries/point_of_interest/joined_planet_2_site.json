@@ -1,0 +1,12 @@
+{
+ "id": "joined_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "joined",
+ "name": "The Kept Things",
+ "state": "planned",
+ "short": "The Joined never throw anything away.",
+ "long": "The Joined never throw anything away. Shoes, toys, tools and wedding rings lie in straight rows on the open ground, sorted by size, unused.",
+ "look": "The Joined never throw anything away. Shoes, toys, tools and wedding rings lie in straight rows on the open ground, sorted by size, unused.",
+ "values": {"world": "joined_planet_2", "number": 101, "type": "vault"},
+ "secret": "People will ask you to look for one thing here. The rows have a caretaker, and he keeps coming back to the same pair of shoes."
+}

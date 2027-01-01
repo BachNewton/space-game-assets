@@ -1,0 +1,11 @@
+{
+ "id": "pellin_bridge",
+ "kind": "room",
+ "culture": "pellin",
+ "name": "Pellin bridge",
+ "state": "ready",
+ "short": "The bridge of the Pellin ship.",
+ "long": "Five seats from five ships, and an argument about who steers. The fifth seat is older than all the partners.",
+ "model": "borrowed-fortune/borrowed_fortune_bridge.glb",
+ "values": {"place": "pellin_ship", "room": "bridge", "stations": 5}
+}

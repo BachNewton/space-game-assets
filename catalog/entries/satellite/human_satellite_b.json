@@ -1,0 +1,16 @@
+{
+ "id": "human_satellite_b",
+ "kind": "satellite",
+ "culture": "human",
+ "name": "Survey satellite",
+ "state": "ready",
+ "short": "Watches a world's weather and tells everyone below.",
+ "long": "It maps a world for whoever lives there, and hands them the map. It carries no lens that could make out a face, after a long debate at home.",
+ "model": "common-resolve/space/satellite_b.glb",
+ "values": {"job": "Maps worlds and watches their weather.", "hull": 90},
+ "scan": {
+  "glance": "A small human survey craft over the day side.",
+  "scan": "Radar, cameras, weather instruments. Its pictures go out in the clear, to the ground first.",
+  "study": "The camera is deliberately worse than it could be. A plate on the side gives the reason, and the number of votes."
+ }
+}

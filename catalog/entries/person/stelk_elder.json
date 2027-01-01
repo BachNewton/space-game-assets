@@ -1,0 +1,19 @@
+{
+ "id": "stelk_elder",
+ "kind": "person",
+ "culture": "stelk",
+ "name": "Stelk elder",
+ "state": "ready",
+ "short": "She taught three generations to write a clear complaint.",
+ "long": "None of the complaints she has sent in herself has been answered. She keeps copies, in order, and they fill a room.",
+ "model": "standing-order/civilians/stelk_elder.glb",
+ "picture": "standing-order/renders/60_civilians.png",
+ "values": {
+  "species": "stelk",
+  "role": "Retired teacher",
+  "place": "stelk_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "amarit_suit",
+ "kind": "spacesuit",
+ "culture": "amarit",
+ "name": "Amarit suit",
+ "state": "ready",
+ "short": "A suit mended so often that every seam is gold.",
+ "long": "It adjusts to fit a child or a grown person. On the worst days it has had to, in between two flights.",
+ "model": "lamp-unbroken/amarit_eva.glb",
+ "values": {
+  "species": "amarit",
+  "air_hours": 10,
+  "coldest_c": -200,
+  "hottest_c": 130,
+  "mass_kg": 52,
+  "thruster_ms": 17,
+  "price": 900
+ }
+}

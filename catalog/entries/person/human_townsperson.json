@@ -1,0 +1,19 @@
+{
+ "id": "human_townsperson",
+ "kind": "person",
+ "culture": "human",
+ "name": "Human townsperson",
+ "state": "ready",
+ "short": "He plants trees on ground that a war left bare.",
+ "long": "Nobody has to work, and he does, every day. His brother is on the list that is read aloud in the assembly.",
+ "model": "common-resolve/civilians/human_townsperson.glb",
+ "picture": "common-resolve/renders/60_civilians.png",
+ "values": {
+  "species": "human",
+  "role": "Gardener",
+  "place": "human_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

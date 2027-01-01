@@ -1,0 +1,16 @@
+{
+ "id": "joined_planet_1",
+ "kind": "world",
+ "culture": "joined",
+ "name": "First Yes",
+ "state": "ready",
+ "short": "A scorched world with one shelter on its night side.",
+ "long": "It was a mining post, and the post was failing. What nine people did to survive there began all this.",
+ "system": "joined_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "Lava by day, frozen by night, no air. A small ruin, kept exactly as it was.",
+  "study": "The Joined maintain this ruin and nothing else from before. They would say that it has no meaning. They have repaired the same hinge forty times."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "joined_planet_3",
+ "kind": "world",
+ "culture": "joined",
+ "name": "Entire",
+ "state": "ready",
+ "short": "The home of the Joined: mild, clean and perfectly quiet.",
+ "long": "Rings overhead, good air, no fences. People were at home here once, several peoples together, and had reasons to argue. {joined_capital} is taking their streets apart, one at a time, to build another ship.",
+ "system": "joined_system",
+ "orbit": [3],
+ "values": {"owner": "the Joined"},
+ "scan": {
+  "scan": "Breathable, 11 degrees. Two million people on the surface, moving in step. No weapons pointed at you.",
+  "study": "The birds are still here. Nobody planned that. In one old street the houses are left standing for no reason that the Joined will give."
+ }
+}

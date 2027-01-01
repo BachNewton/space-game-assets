@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_7",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "No Further",
+ "state": "ready",
+ "short": "The last ball of ice. The plan ends here.",
+ "long": "Nobody knows whether the founders chose the name as an order or as a promise.",
+ "system": "kesh_system",
+ "orbit": [7],
+ "values": {},
+ "scan": {
+  "scan": "Ice and bare black rock, 213 below, with a sharp border between them.",
+  "study": "The Mandate has put up one marker here and nothing else. Everything beyond this point is somebody's own decision."
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "oshene_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "oshene",
+ "name": "Plumbline",
+ "state": "ready",
+ "short": "A rail along the forearm, for one shot that needs no second.",
+ "long": "Oshene carriers record the wind, the distance and the reason before firing. If the reason doesn't fit on one line, they don't fire.",
+ "model": "still-reckoning/plumbline.glb",
+ "values": {
+  "damage": 85,
+  "interval_s": 2.8,
+  "shots": 5,
+  "reload_s": 4,
+  "range_m": 220,
+  "hands": 2,
+  "price": 900,
+  "mass_kg": 3.9,
+  "special": "Needs half a second of stillness, and then misses almost nothing."
+ }
+}

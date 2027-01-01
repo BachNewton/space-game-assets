@@ -1,0 +1,16 @@
+{
+ "id": "joined_planet_6",
+ "kind": "world",
+ "culture": "joined",
+ "name": "Acquiescence",
+ "state": "ready",
+ "short": "A still blue giant where they have agreed to do nothing.",
+ "long": "Nothing is mined here and nothing is posted. They say that it isn't needed yet.",
+ "system": "joined_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant, 207 below. No traffic. One slow signal that repeats.",
+  "study": "The signal is a greeting in every known language. New ones are added as they are learned. Yours was added this morning."
+ }
+}

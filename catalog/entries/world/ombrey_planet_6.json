@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_planet_6",
+ "kind": "world",
+ "culture": "ombrey",
+ "name": "Remittance",
+ "state": "ready",
+ "short": "The far blue giant, paid off long ago.",
+ "long": "It was the last world that the Houses bought from each other. The debt took them ninety years, and they held a festival when it was done.",
+ "system": "ombrey_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant, calm, 203 below. Two sunrises, one of them faint.",
+  "study": "The second sun lights its night side for half of every year. On some of its moons things have adapted to that."
+ }
+}

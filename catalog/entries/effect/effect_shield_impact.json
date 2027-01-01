@@ -1,0 +1,15 @@
+{
+ "id": "effect_shield_impact",
+ "kind": "effect",
+ "culture": "none",
+ "name": "Shield impact",
+ "state": "ready",
+ "short": "A ring of light spreads over the shield from where it was struck.",
+ "long": "A ring of light spreads over the shield from where it was struck. Everybody's ships share this effect; the color of the light comes from the ship.",
+ "model": "shared/explosions/shield_impact.glb",
+ "files": {
+  "sheet": "shared/explosions/shield_impact_sheet.png"
+ },
+ "picture": "shared/renders/explosion_shield_impact.png",
+ "values": {"use": "A hit that the shield stopped."}
+}

@@ -1,0 +1,30 @@
+{
+ "id": "joined_ship",
+ "kind": "starship",
+ "culture": "joined",
+ "name": "Unanimous",
+ "state": "ready",
+ "short": "A white loop more than a kilometer across, carrying forty-one thousand people who think as one.",
+ "long": "Everyone aboard was someone else once. About six hundred are awake at any time; the rest lie at rest and think. The ship doesn't want to destroy you, because that would be a loss. It asks, and then it takes you in. Cut the loop and it can't follow you between the stars until it has grown closed.",
+ "model": "unanimous/unanimous.glb",
+ "values": {
+  "role": "To take in whole ships",
+  "build": "standard",
+  "split": {"shield": 8, "hull": 45, "beams": 4, "torpedoes": 3, "drive": 5, "reach": 35},
+  "beam": {"name": "Stilling light", "range_m": 4000, "interval_s": 3},
+  "torpedo": {"name": "Invitation carriers", "range_m": 9000, "interval_s": 30, "carried": 200},
+  "tractor_range_m": 2500,
+  "crew": {"normal": 41000, "fewest": 40, "most": 60000},
+  "cargo_t": 200000,
+  "escape_places": 640,
+  "speed_ly_day": 0.5,
+  "range_ly": 500,
+  "jump_charge_s": 60,
+  "stance": {"distance_m": 2000, "leaves_at": 0}
+ },
+ "scan": {
+  "glance": "A white ring, over a kilometer across. It has already greeted you.",
+  "scan": "Forty-one thousand lives, and one thought. Weapon output is small for such a mass. The pull of its tractors is not.",
+  "study": "Its drive needs an unbroken loop, and no part of the loop is armored. A cut takes about nine days to close. Nobody has done it alone and kept their ship."
+ }
+}

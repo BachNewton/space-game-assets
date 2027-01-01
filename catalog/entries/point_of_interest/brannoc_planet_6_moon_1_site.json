@@ -1,0 +1,12 @@
+{
+ "id": "brannoc_planet_6_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "brannoc",
+ "name": "The Night Game",
+ "state": "planned",
+ "short": "A sentry of this border fort found a hidden Selvane listener six years ago, 300 m from the wall.",
+ "long": "A sentry of this border fort found a hidden Selvane listener six years ago, 300 m from the wall. He never reported her, and they play a board game by lamp signals every night.",
+ "look": "A sentry of this border fort found a hidden Selvane listener six years ago, 300 m from the wall. He never reported her, and they play a board game by lamp signals every night.",
+ "values": {"world": "brannoc_planet_6_moon_1", "number": 46, "type": "outpost"},
+ "secret": "Both sides have now ordered an attack for the same night. The two players are the only ones who know both plans."
+}

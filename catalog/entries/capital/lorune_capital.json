@@ -1,0 +1,11 @@
+{
+ "id": "lorune_capital",
+ "kind": "capital",
+ "culture": "lorune",
+ "name": "Firstline",
+ "state": "ready",
+ "short": "Two ribbons of reading rooms that gain a turn in every generation.",
+ "long": "Nothing is ever taken down here, and that includes the mistakes. Delegates of enemies live on opposite sides of the lake, and meet in the reading room because it is raining.",
+ "model": "second-memory/capital/capital.glb",
+ "values": {"world": "lorune_planet_3", "people": 210000}
+}

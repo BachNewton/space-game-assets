@@ -1,0 +1,22 @@
+{
+ "id": "marowen_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "marowen",
+ "name": "Line launcher",
+ "state": "ready",
+ "short": "Fires a stunning line that can also pull somebody out of the water.",
+ "long": "It was a rescue tool first. The Concord added the charge after the raids, and argued about it for longer than the raids lasted.",
+ "model": "open-horizon/line_launcher.glb",
+ "values": {
+  "damage": 0,
+  "interval_s": 1.25,
+  "shots": 8,
+  "reload_s": 3,
+  "range_m": 50,
+  "hands": 2,
+  "price": 260,
+  "mass_kg": 4.1,
+  "special": "The line holds whoever it hits, and will also carry a person up a cliff.",
+  "stun": 85
+ }
+}

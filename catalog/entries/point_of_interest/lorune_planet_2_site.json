@@ -1,0 +1,12 @@
+{
+ "id": "lorune_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "lorune",
+ "name": "The Copying Flats",
+ "state": "planned",
+ "short": "Stand still for a minute and the fine white powder rises, builds a statue of you and lets it fall.",
+ "long": "Stand still for a minute and the fine white powder rises, builds a statue of you and lets it fall. Tiny things live in it, and nobody knows why they do it.",
+ "look": "Stand still for a minute and the fine white powder rises, builds a statue of you and lets it fall. Tiny things live in it, and nobody knows why they do it.",
+ "values": {"world": "lorune_planet_2", "number": 92, "type": "living_thing"},
+ "secret": "Sometimes the flats make people who aren't there. The College recognizes one: a reader who was lost here 200 years ago."
+}

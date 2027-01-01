@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_airlock_room",
+ "kind": "room",
+ "culture": "ombrey",
+ "name": "Ombrey airlock",
+ "state": "ready",
+ "short": "Where a visitor's name is taken before the second door opens.",
+ "long": "The bench is comfortable and the scanner is built into it. Guests are told so, if they ask.",
+ "model": "compound-interest/airlock_room.glb",
+ "values": {"place": "ombrey_ship", "room": "airlock"}
+}

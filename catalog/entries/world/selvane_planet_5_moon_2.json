@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_5_moon_2",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "The Vault",
+ "state": "ready",
+ "short": "A frozen moon whose only door is known to everyone.",
+ "long": "Its name is not a code. The Assembly stores here what it has promised never to use, and has told its enemies so.",
+ "system": "selvane_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Ice and rock at 205 below. One chamber, deep down, that returns no reading at all.",
+  "study": "The door needs two people at once, and always has. It was built by those who knew exactly how far they could trust themselves."
+ }
+}

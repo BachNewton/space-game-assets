@@ -1,0 +1,16 @@
+{
+ "id": "amarit_beacon",
+ "kind": "beacon",
+ "culture": "amarit",
+ "name": "Way marker",
+ "state": "ready",
+ "short": "Points to the nearest place where you would be taken in.",
+ "long": "The exiles left these behind them, so that the next ones would have it easier. The names of places that shut their doors are on it as well.",
+ "model": "lamp-unbroken/space/beacon.glb",
+ "values": {"job": "Leads to the nearest safe place.", "hull": 160},
+ "scan": {
+  "glance": "A candle-colored light under a mended shade.",
+  "scan": "A heading to shelter, and the words: they are kind there.",
+  "study": "It has a list of eleven more that were kind, and three that weren't. One of the three has since asked to be moved."
+ }
+}

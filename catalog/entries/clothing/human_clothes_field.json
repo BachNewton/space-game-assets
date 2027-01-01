@@ -1,0 +1,11 @@
+{
+ "id": "human_clothes_field",
+ "kind": "clothing",
+ "culture": "human",
+ "name": "Field uniform",
+ "state": "ready",
+ "short": "Tough clothes for landings, with room for a medic's kit.",
+ "long": "It is bright from behind, so that whoever is carried out can be seen.",
+ "kit": "human_people_kit",
+ "values": {"worn": "outfits", "part": "field", "for": "away_team", "carries_kg": 4, "price": 55}
+}

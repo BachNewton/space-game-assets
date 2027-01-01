@@ -1,0 +1,11 @@
+{
+ "id": "marowen_clothes_apron",
+ "kind": "clothing",
+ "culture": "marowen",
+ "name": "Dock apron",
+ "state": "ready",
+ "short": "A heavy apron for work on the quays.",
+ "long": "It smells of tar and rope, and there is usually a chart in the pocket.",
+ "kit": "marowen_people_kit",
+ "values": {"worn": "outfits", "part": "apron", "for": "civilians", "carries_kg": 2, "price": 7}
+}

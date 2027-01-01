@@ -1,0 +1,19 @@
+{
+ "id": "amarit_elder",
+ "kind": "person",
+ "culture": "amarit",
+ "name": "Amarit elder",
+ "state": "ready",
+ "short": "He teaches the names of the households, including those that ended.",
+ "long": "He was born on a borrowed ship. He was forty when he first stood on the ground that he had been homesick for.",
+ "model": "lamp-unbroken/civilians/amarit_elder.glb",
+ "picture": "lamp-unbroken/renders/60_civilians.png",
+ "values": {
+  "species": "amarit",
+  "role": "Teacher and keeper of names",
+  "place": "amarit_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

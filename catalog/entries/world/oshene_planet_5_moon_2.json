@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_5_moon_2",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Brinewell",
+ "state": "ready",
+ "short": "A cold salt sea under drifting ice.",
+ "long": "Under a sky full of rings lies a shallow sea so salty that it hardly freezes. Small things live in it, and they build.",
+ "system": "oshene_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Salt water at ten below, ice floes, a little air that you can't breathe. Structures on the ice made of salt.",
+  "study": "Animals made them, each no longer than your hand. No one of them knows the plan, as far as anyone can measure."
+ }
+}

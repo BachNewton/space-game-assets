@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_gear_mask",
+ "kind": "clothing",
+ "culture": "brannoc",
+ "name": "Breath mask",
+ "state": "ready",
+ "short": "A mask against smoke and dust.",
+ "long": "It hangs at the collar, so that an enemy may see your face until the last moment.",
+ "kit": "brannoc_people_kit",
+ "values": {"worn": "gear", "part": "mask", "for": "away_team", "carries_kg": 0, "price": 15}
+}

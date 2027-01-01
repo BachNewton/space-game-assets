@@ -1,0 +1,11 @@
+{
+ "id": "human_clothes_raincoat",
+ "kind": "clothing",
+ "culture": "human",
+ "name": "Raincoat",
+ "state": "ready",
+ "short": "A bright coat for a planet where it rains a lot.",
+ "long": "The forests were planted to bring back the rain, and it took sixty years. People still like to go out in it.",
+ "kit": "human_people_kit",
+ "values": {"worn": "outfits", "part": "raincoat", "for": "civilians", "carries_kg": 1, "price": 9}
+}

@@ -1,0 +1,11 @@
+{
+ "id": "pellin_gear_wide_hat",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Wide hat",
+ "state": "ready",
+ "short": "A wide hat with a history.",
+ "long": "It was won, or so it is said.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "gear", "part": "wide_hat", "for": "anyone", "carries_kg": 0, "price": 6}
+}

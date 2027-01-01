@@ -1,0 +1,19 @@
+{
+ "id": "likewise_civilian",
+ "kind": "person",
+ "culture": "likewise",
+ "name": "Likewise advocate",
+ "state": "ready",
+ "short": "An advocate who has read every law about what they are.",
+ "long": "Seven worlds count them as a person, two as equipment, and one has postponed the matter. They are on their way to that one.",
+ "model": "made-people/likewise_civilian.glb",
+ "picture": "made-people/renders/likewise_civilian_front.png",
+ "values": {
+  "species": "likewise",
+  "role": "Advocate for made people",
+  "place": "human_station",
+  "age": "none",
+  "fights": false,
+  "carries": []
+ }
+}

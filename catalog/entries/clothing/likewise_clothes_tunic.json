@@ -1,0 +1,12 @@
+{
+ "id": "likewise_clothes_tunic",
+ "kind": "clothing",
+ "culture": "likewise",
+ "name": "Tunic",
+ "state": "ready",
+ "short": "A plain tunic for town.",
+ "long": "It was chosen to look like nothing in particular. That took a long time.",
+ "picture": "made-people/renders/67_likewise_crew.png",
+ "kit": "likewise_people_kit",
+ "values": {"worn": "outfits", "part": "tunic", "for": "civilians", "carries_kg": 0, "price": 11}
+}

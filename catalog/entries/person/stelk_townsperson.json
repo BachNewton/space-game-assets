@@ -1,0 +1,19 @@
+{
+ "id": "stelk_townsperson",
+ "kind": "person",
+ "culture": "stelk",
+ "name": "Stelk townsperson",
+ "state": "ready",
+ "short": "He opens the river gates and writes down the level.",
+ "long": "His figures are true to the millimeter. The week in which somebody asked him to change one was the worst of his life, and he didn't.",
+ "model": "standing-order/civilians/stelk_townsperson.glb",
+ "picture": "standing-order/renders/60_civilians.png",
+ "values": {
+  "species": "stelk",
+  "role": "Lock keeper",
+  "place": "stelk_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

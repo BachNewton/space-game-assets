@@ -1,0 +1,12 @@
+{
+ "id": "kesh_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "kesh",
+ "name": "The Unlisted",
+ "state": "planned",
+ "short": "A few Kesh who outlived their service were sent here and forgotten.",
+ "long": "A few Kesh who outlived their service were sent here and forgotten. They built a village where every house is different. They have learned to farm, to argue and to sing, and nobody told them how.",
+ "look": "A few Kesh who outlived their service were sent here and forgotten. They built a village where every house is different. They have learned to farm, to argue and to sing, and nobody told them how.",
+ "values": {"world": "kesh_planet_5_moon_2", "number": 112, "type": "settlement"},
+ "secret": "The Mandate is about to remember them. They won't run. They want to be the first Kesh whose place is on no schedule, and they need a reason that an administrator can read aloud."
+}

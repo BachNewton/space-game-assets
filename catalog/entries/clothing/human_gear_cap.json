@@ -1,0 +1,11 @@
+{
+ "id": "human_gear_cap",
+ "kind": "clothing",
+ "culture": "human",
+ "name": "Cap",
+ "state": "ready",
+ "short": "A simple cap with the ship's mark.",
+ "long": "The mark is small. The shade is useful.",
+ "kit": "human_people_kit",
+ "values": {"worn": "gear", "part": "cap", "for": "anyone", "carries_kg": 0, "price": 3}
+}

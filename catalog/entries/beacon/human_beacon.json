@@ -1,0 +1,19 @@
+{
+ "id": "human_beacon",
+ "kind": "beacon",
+ "culture": "human",
+ "name": "Lane marker",
+ "state": "ready",
+ "short": "Marks the safe lane, and answers if you call.",
+ "long": "Anyone may follow it, in war as well. In the last one both sides did.",
+ "model": "common-resolve/space/beacon.glb",
+ "values": {
+  "job": "Marks the safe lane and answers in an emergency.",
+  "hull": 200
+ },
+ "scan": {
+  "glance": "A blue light that blinks once every four seconds.",
+  "scan": "Position, lane data, weather, and a radio that reaches the nearest human ship within an hour.",
+  "study": "Its log shows both fleets of the clan war using it in the same night. Neither touched it."
+ }
+}

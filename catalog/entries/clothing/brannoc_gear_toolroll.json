@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_gear_toolroll",
+ "kind": "clothing",
+ "culture": "brannoc",
+ "name": "Tool roll",
+ "state": "ready",
+ "short": "A leather roll with a smith's tools.",
+ "long": "Each tool has been forged by its owner. The first is always crooked and always kept.",
+ "kit": "brannoc_people_kit",
+ "values": {"worn": "gear", "part": "toolroll", "for": "anyone", "carries_kg": 6, "price": 12}
+}

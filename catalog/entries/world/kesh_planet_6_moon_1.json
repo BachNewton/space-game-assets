@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_6_moon_1",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "Appendix",
+ "state": "ready",
+ "short": "A frozen moon, last on the list.",
+ "long": "One person lives here, by her own choice, and that alone is unusual for the Mandate.",
+ "system": "kesh_system",
+ "orbit": [6, 1],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 191 below. One lodge, one Idrin, one fire.",
+  "study": "She knows a date. She won't say of what."
+ }
+}

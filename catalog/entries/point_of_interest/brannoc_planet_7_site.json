@@ -1,0 +1,12 @@
+{
+ "id": "brannoc_planet_7_site",
+ "kind": "point_of_interest",
+ "culture": "brannoc",
+ "name": "The Lamp Rows",
+ "state": "planned",
+ "short": "The clans light one lamp here for every ship that went through first and did not come back.",
+ "long": "The clans light one lamp here for every ship that went through first and did not come back. The rows follow the curve of the ice, and nobody speaks among them.",
+ "look": "The clans light one lamp here for every ship that went through first and did not come back. The rows follow the curve of the ice, and nobody speaks among them.",
+ "values": {"world": "brannoc_planet_7", "number": 47, "type": "monument"},
+ "secret": "One lamp at the end is of Selvane make, and it is always kept filled. The clans have not decided what to do about it."
+}

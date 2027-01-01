@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_planet_5",
+ "kind": "world",
+ "culture": "ombrey",
+ "name": "Magnate",
+ "state": "ready",
+ "short": "A giant with a pull to match its name.",
+ "long": "It has the strongest grip of any world in the system and three moons that pay for it. Its fuel rights alone keep two Houses in business.",
+ "system": "ombrey_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Dense hydrogen and helium, rich in deuterium, 3.4 g at the cloud tops. Bright rings.",
+  "study": "Skimming here takes engines that only the large Houses can afford. That was not nature's idea, but it has been written into the lease."
+ }
+}

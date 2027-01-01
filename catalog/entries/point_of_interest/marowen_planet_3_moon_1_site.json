@@ -1,0 +1,12 @@
+{
+ "id": "marowen_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "marowen",
+ "name": "The Floor Chart",
+ "state": "planned",
+ "short": "A map of all known space, 80 m across, with a stone for every star and raked paths for the safe routes.",
+ "long": "A map of all known space, 80 m across, with a stone for every star and raked paths for the safe routes. Each crew that comes home walks out and adds what it found.",
+ "look": "A map of all known space, 80 m across, with a stone for every star and raked paths for the safe routes. Each crew that comes home walks out and adds what it found.",
+ "values": {"world": "marowen_planet_3_moon_1", "number": 12, "type": "monument"},
+ "secret": "Some stones mark harbors that no longer answer. The three newest lie in a straight line, and the next stone on it is a living harbor with 60,000 people."
+}

@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_5",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Bellows",
+ "state": "ready",
+ "short": "A heavy ringed giant with a voice like a furnace.",
+ "long": "Three and a half times the pull of a human world at the cloud tops. Clan pilots earn their mark by skimming fuel here, and not all of them come back up.",
+ "system": "brannoc_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen, helium, rich deuterium, violent storms. Skimming is possible and not wise.",
+  "study": "Forty hulls have gone down in those clouds in the last century. The clans know the names. Nobody else would skim here."
+ }
+}

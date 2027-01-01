@@ -1,0 +1,12 @@
+{
+ "id": "likewise_gear_backpack",
+ "kind": "clothing",
+ "culture": "likewise",
+ "name": "Backpack",
+ "state": "ready",
+ "short": "A pack with a strap for a second person's bag.",
+ "long": "They can carry more than they let on.",
+ "picture": "made-people/renders/67_likewise_crew.png",
+ "kit": "likewise_people_kit",
+ "values": {"worn": "gear", "part": "backpack", "for": "anyone", "carries_kg": 18, "price": 12}
+}

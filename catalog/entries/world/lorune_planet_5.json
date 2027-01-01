@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_5",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Folio",
+ "state": "ready",
+ "short": "A small, dense, ringed giant.",
+ "long": "Its rings are so finely divided that students count them for practice. No two of them have ever had the same number.",
+ "system": "lorune_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen, helium, an unusually large core. More than ten thousand narrow rings.",
+  "study": "The divisions shift when ships pass. The count that you get depends partly on you, and the College thinks that every reader should do this once."
+ }
+}

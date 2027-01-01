@@ -1,0 +1,21 @@
+{
+ "id": "asteroid_stony_5",
+ "kind": "asteroid",
+ "culture": "none",
+ "name": "Small world",
+ "state": "ready",
+ "short": "A stony body two kilometers wide, with hills of its own.",
+ "long": "Large enough for a base, a landing field and a border dispute. Ships hide behind rocks like this, from storms and from each other.",
+ "model": "shared/asteroids/rocky_giant.glb",
+ "picture": "shared/renders/asteroids.png",
+ "values": {
+  "type": "stony",
+  "can_land": true,
+  "materials": {"material_iron": 0.3, "material_quartz": 0.5, "material_titanium": 0.3, "material_uranium": 0.1}
+ },
+ "scan": {
+  "glance": "A large asteroid, 2 km, slowly turning.",
+  "scan": "Solid, with valleys, loose slopes, and a trace of uranium deep down.",
+  "study": "There is room inside for ten thousand people, if somebody hollowed it out. Two peoples have done the sum and filed plans."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "marowen_beacon",
+ "kind": "beacon",
+ "culture": "marowen",
+ "name": "Harbor buoy",
+ "state": "ready",
+ "short": "An 18 m buoy with a lamp that says: come in.",
+ "long": "It gives the depth, the berths and the name of whoever is on duty. You may call them by it.",
+ "model": "open-horizon/space/beacon.glb",
+ "values": {"job": "Shows the way into a harbor.", "hull": 220},
+ "scan": {
+  "glance": "An amber lamp, seen from very far off.",
+  "scan": "Free berths: four. On duty: somebody who would like to hear your news.",
+  "study": "Scratch marks at the height of a docking arm: ships have tied up here in storms, and left notes of thanks. Nobody has painted them over."
+ }
+}

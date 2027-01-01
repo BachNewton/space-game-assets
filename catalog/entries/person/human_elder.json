@@ -1,0 +1,19 @@
+{
+ "id": "human_elder",
+ "kind": "person",
+ "culture": "human",
+ "name": "Human elder",
+ "state": "ready",
+ "short": "She sat at the table when the clan war ended.",
+ "long": "She shook a hand that had killed her crew. She says that it was the hardest thing she ever did and that she would do it again tomorrow.",
+ "model": "common-resolve/civilians/human_elder.glb",
+ "picture": "common-resolve/renders/60_civilians.png",
+ "values": {
+  "species": "human",
+  "role": "Former negotiator",
+  "place": "human_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

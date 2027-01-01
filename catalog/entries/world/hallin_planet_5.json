@@ -1,0 +1,16 @@
+{
+ "id": "hallin_planet_5",
+ "kind": "world",
+ "culture": "hallin",
+ "name": "Far Post",
+ "state": "ready",
+ "short": "The last outpost before the northern dark.",
+ "long": "The Rimewatch keeps a store of air and fuel out here, and replaces what was taken without asking by whom.",
+ "system": "hallin_system",
+ "orbit": [5],
+ "values": {"materials": {"material_uranium": 0.9}},
+ "scan": {
+  "scan": "Ice at 221 below, rock rich in uranium. One warm spot, where there is no station.",
+  "study": "The rock itself makes the heat, on and off, like a reactor that nobody built. Keep your distance while it steams."
+ }
+}

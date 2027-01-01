@@ -1,0 +1,20 @@
+{
+ "id": "tender_suit",
+ "kind": "spacesuit",
+ "culture": "tender",
+ "name": "Tender suit",
+ "state": "ready",
+ "short": "A shell for a Tender who works outside.",
+ "long": "A Tender doesn't breathe. The shell is for the dust and for the joints, and the long range is for going after people who do.",
+ "model": "made-people/tender_eva.glb",
+ "picture": "made-people/renders/tender_eva_front.png",
+ "values": {
+  "species": "tender",
+  "air_hours": 400,
+  "coldest_c": -250,
+  "hottest_c": 220,
+  "mass_kg": 210,
+  "thruster_ms": 24,
+  "price": 3900
+ }
+}

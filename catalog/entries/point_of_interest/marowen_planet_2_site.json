@@ -1,0 +1,12 @@
+{
+ "id": "marowen_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "marowen",
+ "name": "The Struck Wood",
+ "state": "planned",
+ "short": "Dry lightning hits this ridge again and again and melts the sand into glass tubes.",
+ "long": "Dry lightning hits this ridge again and again and melts the sand into glass tubes. The wind has dug them out, and they stand like the trunks of a bare forest, up to 6 m tall.",
+ "look": "Dry lightning hits this ridge again and again and melts the sand into glass tubes. The wind has dug them out, and they stand like the trunks of a bare forest, up to 6 m tall.",
+ "values": {"world": "marowen_planet_2", "number": 11, "type": "natural_wonder"},
+ "secret": "The glass keeps a record of every strike for 9,000 years, and the strikes are coming closer together. What lies under the ridge that keeps calling the lightning down?"
+}

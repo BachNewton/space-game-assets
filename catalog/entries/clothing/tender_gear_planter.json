@@ -1,0 +1,12 @@
+{
+ "id": "tender_gear_planter",
+ "kind": "clothing",
+ "culture": "tender",
+ "name": "Planter",
+ "state": "ready",
+ "short": "A planter with something growing in it.",
+ "long": "It has no use. That is why they wear it.",
+ "picture": "made-people/renders/67_tenders_crew.png",
+ "kit": "tender_people_kit",
+ "values": {"worn": "gear", "part": "planter", "for": "anyone", "carries_kg": 5, "price": 12}
+}

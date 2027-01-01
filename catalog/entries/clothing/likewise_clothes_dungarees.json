@@ -1,0 +1,12 @@
+{
+ "id": "likewise_clothes_dungarees",
+ "kind": "clothing",
+ "culture": "likewise",
+ "name": "Dungarees",
+ "state": "ready",
+ "short": "Work clothes for a day among machines.",
+ "long": "The Tenders call them cousin in these.",
+ "picture": "made-people/renders/67_likewise_crew.png",
+ "kit": "likewise_people_kit",
+ "values": {"worn": "outfits", "part": "dungarees", "for": "civilians", "carries_kg": 3, "price": 8}
+}

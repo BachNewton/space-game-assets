@@ -1,0 +1,12 @@
+{
+ "id": "amarit_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "amarit",
+ "name": "The Spinners' Reach",
+ "state": "planned",
+ "short": "A lava fountain throws out glass in threads as fine as hair, which settle over the rocks like cloth.",
+ "long": "A lava fountain throws out glass in threads as fine as hair, which settle over the rocks like cloth. Exiles set up looms here and wove it into blankets that no fire can burn.",
+ "look": "A lava fountain throws out glass in threads as fine as hair, which settle over the rocks like cloth. Exiles set up looms here and wove it into blankets that no fire can burn.",
+ "values": {"world": "amarit_planet_5_moon_1", "number": 87, "type": "natural_wonder"},
+ "secret": "One loom still holds a half-made piece. Its pattern is a map of where the families went next, and two of those places were never found."
+}

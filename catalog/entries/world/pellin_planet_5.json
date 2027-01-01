@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_5",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Windfall",
+ "state": "ready",
+ "short": "A pale, light giant full of cheap fuel.",
+ "long": "The gas is thin and easily skimmed. Three wars have been fought over cheaper things, and one over this.",
+ "system": "pellin_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen and helium with deuterium in quantity. Rings of ice. Low gravity for a giant.",
+  "study": "There are old mines drifting in the rings, from the trade war with the Houses. Neither side admits to the last of them."
+ }
+}

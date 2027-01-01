@@ -1,0 +1,19 @@
+{
+ "id": "human_resident",
+ "kind": "person",
+ "culture": "human",
+ "name": "Human station resident",
+ "state": "ready",
+ "short": "Teaches aboard a station whose door can't be closed.",
+ "long": "On the days when warships come in she takes the class to the window. Her pupils know eleven greetings and where the shelters are.",
+ "model": "common-resolve/civilians/human_resident.glb",
+ "picture": "common-resolve/renders/60_civilians.png",
+ "values": {
+  "species": "human",
+  "role": "Teacher",
+  "place": "human_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

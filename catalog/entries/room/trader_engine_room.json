@@ -1,0 +1,12 @@
+{
+ "id": "trader_engine_room",
+ "kind": "room",
+ "culture": "none",
+ "name": "Trader engine room",
+ "state": "ready",
+ "short": "An engine room that is also where the children do their homework.",
+ "long": "The ring is second-hand and too large, and it purrs. Somebody has drawn a line of heights on the door frame, with dates.",
+ "model": "civilian-ships/kitchen_table_engine_room.glb",
+ "picture": "civilian-ships/renders/62_engine_room.png",
+ "values": {"place": "trader", "room": "engine_room"}
+}

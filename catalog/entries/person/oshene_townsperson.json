@@ -1,0 +1,19 @@
+{
+ "id": "oshene_townsperson",
+ "kind": "person",
+ "culture": "oshene",
+ "name": "Oshene townsperson",
+ "state": "ready",
+ "short": "Walks the channels before the sun is up and writes down the level.",
+ "long": "The figure has gone down a little each year. She has reported it. Somebody else is walking the same channels to check.",
+ "model": "still-reckoning/civilians/oshene_townsperson.glb",
+ "picture": "still-reckoning/renders/60_civilians.png",
+ "values": {
+  "species": "oshene",
+  "role": "Keeper of the water channels",
+  "place": "oshene_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

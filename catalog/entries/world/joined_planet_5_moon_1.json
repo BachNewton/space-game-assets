@@ -1,0 +1,16 @@
+{
+ "id": "joined_planet_5_moon_1",
+ "kind": "world",
+ "culture": "joined",
+ "name": "Siphon",
+ "state": "ready",
+ "short": "A moon with a pump as tall as a cathedral.",
+ "long": "The machine never stops and has no controls that a hand could use.",
+ "system": "joined_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, 159 below. One enormous machine, and forty slow heartbeats in its walls.",
+  "study": "The heartbeats are part of the machine. Each of them has a name, and somebody somewhere is still looking for it."
+ }
+}

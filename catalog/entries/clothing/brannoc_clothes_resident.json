@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_clothes_resident",
+ "kind": "clothing",
+ "culture": "brannoc",
+ "name": "Yard clothes",
+ "state": "ready",
+ "short": "Leather and heavy cloth against sparks.",
+ "long": "The burns on the sleeves are a record of sorts, and nobody mends them.",
+ "kit": "brannoc_people_kit",
+ "values": {"worn": "outfits", "part": "resident", "for": "civilians", "carries_kg": 3, "price": 16}
+}

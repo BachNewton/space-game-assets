@@ -1,0 +1,11 @@
+{
+ "id": "kesh_capital",
+ "kind": "capital",
+ "culture": "kesh",
+ "name": "First Nursery",
+ "state": "ready",
+ "short": "The first place where the Mandate raised its own soldiers.",
+ "long": "Six great shells close over it when a storm comes. Inside are thirty floors of lit rooms and children learning to march. Lately some of them have asked what the marching is for.",
+ "model": "foregone-conclusion/capital/capital.glb",
+ "values": {"world": "kesh_planet_3", "people": 700000}
+}

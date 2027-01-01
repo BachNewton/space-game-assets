@@ -1,0 +1,12 @@
+{
+ "id": "pellin_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "pellin",
+ "name": "The Hollow Domes",
+ "state": "planned",
+ "short": "Old gas bubbles pushed the lava up into 200 hollow domes with walls as thin as a plate.",
+ "long": "Old gas bubbles pushed the lava up into 200 hollow domes with walls as thin as a plate. Smugglers hide their goods inside, because every dome looks the same.",
+ "look": "Old gas bubbles pushed the lava up into 200 hollow domes with walls as thin as a plate. Smugglers hide their goods inside, because every dome looks the same.",
+ "values": {"world": "pellin_planet_1", "number": 48, "type": "natural_wonder"},
+ "secret": "One dome holds 40,000 doses of medicine, taken back from a Directorate convoy and meant for a town that is waiting. The only person who knew which one is dead. A careless step brings a roof down on them."
+}

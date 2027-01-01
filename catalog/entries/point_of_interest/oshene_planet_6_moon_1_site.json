@@ -1,0 +1,12 @@
+{
+ "id": "oshene_planet_6_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "oshene",
+ "name": "The Second Reading",
+ "state": "planned",
+ "short": "Four hundred years ago the Order asked the stars a question, and an answer has just arrived.",
+ "long": "Four hundred years ago the Order asked the stars a question, and an answer has just arrived. Two people who have not spoken must read it separately, and only one Oshene lives here.",
+ "look": "Four hundred years ago the Order asked the stars a question, and an answer has just arrived. Two people who have not spoken must read it separately, and only one Oshene lives here.",
+ "values": {"world": "oshene_planet_6_moon_1", "number": 28, "type": "signal"},
+ "secret": "She turns her back and points at the receiver. You are the second reader, so tell her nothing until you have both written it down."
+}

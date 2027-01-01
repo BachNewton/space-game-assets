@@ -1,0 +1,16 @@
+{
+ "id": "kesh_money",
+ "kind": "currency",
+ "culture": "kesh",
+ "name": "Allotted share",
+ "state": "planned",
+ "short": "The Mandate has no money, and no word for price.",
+ "long": "A soldier who was offered a coin by a prisoner kept it. It had a hole drilled in it, and he wore it on his cord until the end.",
+ "look": "A numbered yellow-green slip, torn off at the hour that is printed on it.",
+ "values": {
+  "form": "none",
+  "marks_each": null,
+  "way": "There is nothing to buy. Everyone gets what the order gives them, at the hour it gives. Small things change hands within a twelve, at night.",
+  "taken_by": ["kesh"]
+ }
+}

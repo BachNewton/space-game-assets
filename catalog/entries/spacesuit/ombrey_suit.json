@@ -1,0 +1,19 @@
+{
+ "id": "ombrey_suit",
+ "kind": "spacesuit",
+ "culture": "ombrey",
+ "name": "Ombrey suit",
+ "state": "ready",
+ "short": "A fine suit with a full record of its own maintenance.",
+ "long": "Each seal is signed by whoever checked it. If it fails, the family is paid. It rarely fails.",
+ "model": "compound-interest/ombrey_eva.glb",
+ "values": {
+  "species": "ombrey",
+  "air_hours": 10,
+  "coldest_c": -190,
+  "hottest_c": 140,
+  "mass_kg": 58,
+  "thruster_ms": 16,
+  "price": 6800
+ }
+}

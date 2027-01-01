@@ -1,0 +1,16 @@
+{
+ "id": "kesh_planet_4",
+ "kind": "world",
+ "culture": "kesh",
+ "name": "Contingency",
+ "state": "ready",
+ "short": "A cold desert with one wind that never leaves.",
+ "long": "Settled only by guards and weather. Kesh come here when a twelve has become an eleven.",
+ "system": "kesh_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "Cold sand, thin air, 45 below. One whirlwind that stays in the same place.",
+  "study": "There are thousands of short cords in the wind. The administrators have been told that it is dust."
+ }
+}

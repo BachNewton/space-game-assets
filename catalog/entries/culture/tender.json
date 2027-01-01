@@ -1,0 +1,25 @@
+{
+ "id": "tender",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Tenders",
+ "state": "ready",
+ "short": "Machines who went to court, were recognized as people, and repair themselves with parts from every ship they served.",
+ "long": "Shipyards built the Tenders to keep ships running. For two hundred years they were counted as equipment. Nine of them brought an abandoned freighter home, were claimed as salvage, and answered with a claim for back pay. Since that ruling, whoever can refuse a task and give a reason is a person.",
+ "values": {
+  "species": "Tender",
+  "species_plural": "Tenders",
+  "signature_color": "#5fe39a",
+  "wants": "To be left in peace, and paid.",
+  "fears": "Being reset.",
+  "currency": "exchange_money",
+  "fights_to": "Get people out, then the ship.",
+  "opening_reputation": 40,
+  "trade_manners": "They barter in parts and labor, and remember who was fair two hundred years ago."
+ },
+ "hail": {
+  "friendly": "Good hull you have. Anything broken?",
+  "wary": "State your registry. And say whether anyone aboard is owned.",
+  "hostile": "We have been scrapped by better people than you."
+ }
+}

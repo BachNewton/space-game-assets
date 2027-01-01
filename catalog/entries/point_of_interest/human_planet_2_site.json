@@ -1,0 +1,12 @@
+{
+ "id": "human_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "human",
+ "name": "The Plant Never Started",
+ "state": "planned",
+ "short": "Humans meant to give {human_planet_2} a mild climate and built the first of 4,000 air plants, 40 m tall.",
+ "long": "Humans meant to give {human_planet_2} a mild climate and built the first of 4,000 air plants, 40 m tall. The day before it was switched on, a survey found living crust inside the rocks. They stopped, and gave up a second home.",
+ "look": "Humans meant to give {human_planet_2} a mild climate and built the first of 4,000 air plants, 40 m tall. The day before it was switched on, a survey found living crust inside the rocks. They stopped, and gave up a second home.",
+ "values": {"world": "human_planet_2", "number": 2, "type": "machine"},
+ "secret": "The settlers who were promised this world still petition to start the plant. The crust now grows faster on the machine than anywhere else. Does it need the thing that would have killed it?"
+}

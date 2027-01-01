@@ -1,0 +1,26 @@
+{
+ "id": "brannoc",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Hearth-Oath Clans",
+ "state": "ready",
+ "short": "Clans whose strongest go through the door first, and whose word can't be taken back.",
+ "long": "An oath is the strongest thing the clans have, and it can't be taken back, even a bad one. They are still bound to fight the Selvane by people who died centuries ago, and many of the young would rather not. Eleven of the twelve founding hearths swore the treaty with humans.",
+ "values": {
+  "species": "Brannoc",
+  "species_plural": "Brannoc",
+  "signature_color": "#ff6a35",
+  "wants": "To be the people whose word never needs a guarantee.",
+  "fears": "An oath that cannot be kept, or should not be.",
+  "currency": "brannoc_money",
+  "home": "brannoc_planet_3",
+  "fights_to": "Go through the door first and take the fire.",
+  "opening_reputation": 10,
+  "trade_manners": "A price is sworn once, aloud, hand to hand. Haggling is an insult, and so is counting the goods in front of them."
+ },
+ "hail": {
+  "friendly": "You stood when it mattered. Our door is open to you.",
+  "wary": "Say who you are, and who you are sworn to. Plainly.",
+  "hostile": "Then we have nothing left to say. Strongest first!"
+ }
+}

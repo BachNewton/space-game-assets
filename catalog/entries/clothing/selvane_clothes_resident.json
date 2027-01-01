@@ -1,0 +1,11 @@
+{
+ "id": "selvane_clothes_resident",
+ "kind": "clothing",
+ "culture": "selvane",
+ "name": "Station clothes",
+ "state": "ready",
+ "short": "Quiet clothes that don't rustle.",
+ "long": "The cloth is woven so that two layers make no sound on each other.",
+ "kit": "selvane_people_kit",
+ "values": {"worn": "outfits", "part": "resident", "for": "civilians", "carries_kg": 0, "price": 25}
+}

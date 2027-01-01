@@ -1,0 +1,19 @@
+{
+ "id": "brannoc_crew",
+ "kind": "person",
+ "culture": "brannoc",
+ "name": "Brannoc crew member",
+ "state": "ready",
+ "short": "The strongest of her hearth, and so the first to go in.",
+ "long": "She has been first nine times. There are eleven others in the hearth, and she knows which of them would be next.",
+ "model": "oathkeepers-anvil/brannoc_crew.glb",
+ "picture": "oathkeepers-anvil/renders/8_crew_front.png",
+ "values": {
+  "species": "brannoc",
+  "role": "First through the door",
+  "place": "brannoc_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["brannoc_scanner", "brannoc_ranged_weapon"]
+ }
+}

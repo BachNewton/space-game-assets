@@ -1,0 +1,19 @@
+{
+ "id": "selvane_crew",
+ "kind": "person",
+ "culture": "selvane",
+ "name": "Selvane crew member",
+ "state": "ready",
+ "short": "A listener five months into a tour that nobody will confirm.",
+ "long": "He knows a ship's mood from its engine noise. He was never told how the last thing that he overheard turned out.",
+ "model": "unspoken-answer/selvane_crew.glb",
+ "picture": "unspoken-answer/renders/8_crew_front.png",
+ "values": {
+  "species": "selvane",
+  "role": "Listener",
+  "place": "selvane_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["selvane_scanner", "selvane_ranged_weapon"]
+ }
+}

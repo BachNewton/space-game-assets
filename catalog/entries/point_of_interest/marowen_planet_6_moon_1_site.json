@@ -1,0 +1,12 @@
+{
+ "id": "marowen_planet_6_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "marowen",
+ "name": "The Far Jetty",
+ "state": "planned",
+ "short": "A jetty stands on dry ice plains at the edge of the system, with a light, air, stores and one berth.",
+ "long": "A jetty stands on dry ice plains at the edge of the system, with a light, air, stores and one berth. The Marowen have kept the berth free for two centuries, so that whoever comes from farther out is met by a welcome and not by a warship.",
+ "look": "A jetty stands on dry ice plains at the edge of the system, with a light, air, stores and one berth. The Marowen have kept the berth free for two centuries, so that whoever comes from farther out is met by a welcome and not by a warship.",
+ "values": {"world": "marowen_planet_6_moon_1", "number": 19, "type": "outpost"},
+ "secret": "The berth is taken. The small boat in it belongs to no known people, its air is running out, and nobody knows what its crew breathes. How this meeting goes will be remembered on both sides."
+}

@@ -1,0 +1,11 @@
+{
+ "id": "kesh_medical_bay",
+ "kind": "room",
+ "culture": "kesh",
+ "name": "Kesh medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Kesh ship.",
+ "long": "Four beds for eighty-five people. The plan allows for no more. Somebody has hung blankets between them.",
+ "model": "foregone-conclusion/foregone_conclusion_medical_bay.glb",
+ "values": {"place": "kesh_ship", "room": "medical_bay", "beds": 4}
+}

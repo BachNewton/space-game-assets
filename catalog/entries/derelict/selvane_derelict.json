@@ -1,0 +1,21 @@
+{
+ "id": "selvane_derelict",
+ "kind": "derelict",
+ "culture": "selvane",
+ "name": "Half a Word",
+ "state": "ready",
+ "short": "A Selvane listening ship that the Assembly says it never built.",
+ "long": "She had heard something that couldn't wait. It didn't arrive, and a city burned that might have been emptied. The Assembly will neither confirm that nor deny it.",
+ "model": "unspoken-answer/space/derelict.glb",
+ "values": {
+  "abandoned_years": 60,
+  "way_in": "A seam that no longer closes.",
+  "salvage": ["good_cipher_key", "good_ship_log", "material_platinum"],
+  "hull": 3300
+ },
+ "scan": {
+  "glance": "A dark splinter of 46 m, one seam open, no light.",
+  "scan": "Most of the records burned on purpose. One compartment resisted the fire.",
+  "study": "The fragment that is left is the name of a city and half a date. It is enough to know that they knew."
+ }
+}

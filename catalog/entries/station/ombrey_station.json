@@ -1,0 +1,27 @@
+{
+ "id": "ombrey_station",
+ "kind": "station",
+ "culture": "ombrey",
+ "name": "Fair Exchange",
+ "state": "ready",
+ "short": "The market where enemies trade, because the House between them has the larger guns.",
+ "long": "Goods from every border change hands on the square deck. Here the Houses guarantee every contract, and they are paid for it. Medicine is on sale at a fixed price that the Houses call fair, and it is the reason for most of the protests in the arrivals hall.",
+ "model": "compound-interest/fair_exchange.glb",
+ "values": {
+  "role": "Trade and contracts",
+  "build": "standard",
+  "split": {"shield": 35, "hull": 30, "beams": 20, "torpedoes": 15},
+  "beam": {"name": "Guarantor beams", "range_m": 4500, "interval_s": 2.5},
+  "torpedo": {"name": "Final Notice torpedoes", "range_m": 10000, "interval_s": 15, "carried": 150},
+  "people": {"live": 1200, "guests": 480},
+  "berths": 2,
+  "bays": 2,
+  "services": ["trade", "repair", "fuel", "medical", "contracts", "talks"],
+  "open_to": "everyone"
+ },
+ "scan": {
+  "glance": "An Ombrey exchange: a gold octagon on a square deck.",
+  "scan": "Strong shield, beams and launchers, one vault that returns no reading. More ships are docked than anywhere nearby.",
+  "study": "Two fleets that are at war with each other are trading on this deck today. The guns above them belong to neither."
+ }
+}

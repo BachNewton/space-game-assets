@@ -1,0 +1,11 @@
+{
+ "id": "joined_bridge",
+ "kind": "room",
+ "culture": "joined",
+ "name": "Joined bridge",
+ "state": "ready",
+ "short": "The bridge of the Joined ship.",
+ "long": "No seats, no screens, no voices. Forty people stand facing outward, and the ship turns.",
+ "model": "unanimous/unanimous_bridge.glb",
+ "values": {"place": "joined_ship", "room": "bridge", "stations": 0}
+}

@@ -1,0 +1,19 @@
+{
+ "id": "stelk_suit",
+ "kind": "spacesuit",
+ "culture": "stelk",
+ "name": "Stelk suit",
+ "state": "ready",
+ "short": "A heavy service suit with its number on both sides.",
+ "long": "The number is large enough to read through a telescope. Control can close its air valve from a distance, for safety.",
+ "model": "standing-order/stelk_eva.glb",
+ "values": {
+  "species": "stelk",
+  "air_hours": 9,
+  "coldest_c": -190,
+  "hottest_c": 150,
+  "mass_kg": 76,
+  "thruster_ms": 11,
+  "price": 1500
+ }
+}

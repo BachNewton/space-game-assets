@@ -1,0 +1,17 @@
+{
+ "id": "alcove",
+ "kind": "tool",
+ "culture": "none",
+ "name": "Alcove",
+ "state": "ready",
+ "short": "Where a made person goes to rest.",
+ "long": "Every alcove has a door that locks from inside. That was a line in the first contract, and the Tenders wouldn't sign without it.",
+ "model": "made-people/alcove.glb",
+ "picture": "made-people/renders/71_alcove.png",
+ "values": {
+  "use": "A place where Tenders and Likewise rest and charge.",
+  "price": 1600,
+  "mass_kg": 260,
+  "worn": false
+ }
+}

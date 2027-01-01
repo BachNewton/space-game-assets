@@ -1,0 +1,12 @@
+{
+ "id": "debris_frame_segment",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Frame segment",
+ "state": "ready",
+ "short": "Ribs of a hull with nothing left between them.",
+ "long": "Ribs of a hull with nothing left between them. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/frame_segment.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["good_hull_plate"]}
+}

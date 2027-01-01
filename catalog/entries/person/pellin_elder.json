@@ -1,0 +1,19 @@
+{
+ "id": "pellin_elder",
+ "kind": "person",
+ "culture": "pellin",
+ "name": "Pellin elder",
+ "state": "ready",
+ "short": "She has been boarded eleven times and caught once.",
+ "long": "The one time cost her nine years. She says that the medicine got through, and that she would like to talk about something else.",
+ "model": "borrowed-fortune/civilians/pellin_elder.glb",
+ "picture": "borrowed-fortune/renders/60_civilians.png",
+ "values": {
+  "species": "pellin",
+  "role": "Former captain",
+  "place": "pellin_capital",
+  "age": "elder",
+  "fights": false,
+  "carries": []
+ }
+}

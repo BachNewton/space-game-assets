@@ -1,0 +1,11 @@
+{
+ "id": "human_gear_pouches",
+ "kind": "clothing",
+ "culture": "human",
+ "name": "Belt pouches",
+ "state": "ready",
+ "short": "Pouches for small tools and samples.",
+ "long": "They close with one hand, even in gloves.",
+ "kit": "human_people_kit",
+ "values": {"worn": "gear", "part": "pouches", "for": "anyone", "carries_kg": 4, "price": 5}
+}

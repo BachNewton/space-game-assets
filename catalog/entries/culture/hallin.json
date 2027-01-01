@@ -1,0 +1,26 @@
+{
+ "id": "hallin",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Rimewatch",
+ "state": "ready",
+ "short": "Rescuers of the frozen lanes who answer every call, from friend or enemy.",
+ "long": "On the Hallin moon a lit window is a promise. It was broken once: one town shut its doors on another, and four thousand people froze in sight of its lamps. Those who had shut them founded the Rimewatch. There are too few ships, so sometimes the watch-keeper must choose.",
+ "values": {
+  "species": "Hallin",
+  "species_plural": "Hallin",
+  "signature_color": "#ff8f84",
+  "wants": "That every call is answered, whoever sends it.",
+  "fears": "Two calls in the same hour.",
+  "currency": "hallin_money",
+  "home": "hallin_planet_3_moon_2",
+  "fights_to": "Stand between the danger and the people.",
+  "opening_reputation": 50,
+  "trade_manners": "They buy what keeps people alive and ask for credit when they have to. They always pay it back, sometimes late."
+ },
+ "hail": {
+  "friendly": "We have your light. Come in out of the cold.",
+  "wary": "We hear you. Is anyone hurt? That comes first.",
+  "hostile": "There are wounded behind us. You will have to go through this ship."
+ }
+}

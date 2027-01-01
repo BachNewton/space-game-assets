@@ -1,0 +1,12 @@
+{
+ "id": "brannoc_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "brannoc",
+ "name": "The Thirteenth Fire",
+ "state": "planned",
+ "short": "Twelve vents flare in turn as {brannoc_planet_3}'s pull kneads the moon, and the clans use them as their calendar.",
+ "long": "Twelve vents flare in turn as {brannoc_planet_3}'s pull kneads the moon, and the clans use them as their calendar. A thirteenth opened this year.",
+ "look": "Twelve vents flare in turn as {brannoc_planet_3}'s pull kneads the moon, and the clans use them as their calendar. A thirteenth opened this year.",
+ "values": {"world": "brannoc_planet_3_moon_1", "number": 40, "type": "natural_wonder"},
+ "secret": "Every oath runs by that calendar, and some clans already say that theirs has ended. If the new fire takes its heat from the first, one of the two will go out. The clans want to know before they choose which to believe."
+}

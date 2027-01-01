@@ -1,0 +1,22 @@
+{
+ "id": "material_sulfur",
+ "kind": "material",
+ "culture": "none",
+ "name": "Sulfur",
+ "state": "planned",
+ "short": "Smells of bad places and is good for the fields.",
+ "long": "It makes fertilizer, rubber and medicine. Whoever brings it in is asked to change clothes first.",
+ "look": "Bright yellow lumps and dust in open bins.",
+ "values": {
+  "price": 0.15,
+  "unit": "kilogram",
+  "mass_kg": 1,
+  "volume_m3": 0.0005,
+  "made_by": ["marowen", "brannoc"],
+  "wanted_by": ["amarit", "stelk", "pellin"],
+  "banned_by": [],
+  "danger": "toxic",
+  "found": {"worlds": {"lava": 0.9}, "asteroids": {}, "where": "Volcanic moons close to a giant."},
+  "mining": {"hardness": 0.1, "kg_per_m3": 1400, "how": "Shovel it up between two eruptions."}
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "kesh_clothes_townsperson",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Maker's clothes",
+ "state": "ready",
+ "short": "Work clothes with a heavy front.",
+ "long": "The allotment has no colors. This one has a blue thread, and nobody has reported it.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "outfits", "part": "townsperson", "for": "civilians", "carries_kg": 3, "price": 9}
+}

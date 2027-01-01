@@ -1,0 +1,12 @@
+{
+ "id": "oshene_planet_5_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "oshene",
+ "name": "The Floor That Never Repeats",
+ "state": "planned",
+ "short": "Slow frost has cracked the ice into neat tiles, and the pattern never repeats.",
+ "long": "Slow frost has cracked the ice into neat tiles, and the pattern never repeats. The Oshene have mapped it by hand for a century, because a rule that holds forever is the thing they most want to find.",
+ "look": "Slow frost has cracked the ice into neat tiles, and the pattern never repeats. The Oshene have mapped it by hand for a century, because a rule that holds forever is the thing they most want to find.",
+ "values": {"world": "oshene_planet_5_moon_3", "number": 27, "type": "natural_wonder"},
+ "secret": "Two patches have turned out to be the same after all. One of them wasn't there on the older maps."
+}

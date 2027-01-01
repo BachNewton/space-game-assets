@@ -1,0 +1,11 @@
+{
+ "id": "pellin_clothes_landfall",
+ "kind": "clothing",
+ "culture": "pellin",
+ "name": "Landfall clothes",
+ "state": "ready",
+ "short": "Light gear for quick visits.",
+ "long": "The soles leave the print of a Directorate boot.",
+ "kit": "pellin_people_kit",
+ "values": {"worn": "outfits", "part": "landfall", "for": "away_team", "carries_kg": 5, "price": 32}
+}

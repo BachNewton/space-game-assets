@@ -1,0 +1,16 @@
+{
+ "id": "hallin_beacon",
+ "kind": "beacon",
+ "culture": "hallin",
+ "name": "Long Lamp",
+ "state": "ready",
+ "short": "A lamp 15 m tall that says shelter is near, and how near.",
+ "long": "It has to be seen through an ion storm, so it is mostly lamp. Hallin crews service these before they repair their own ships.",
+ "model": "long-winter/space/beacon.glb",
+ "values": {"job": "Marks shelter in a storm.", "hull": 200},
+ "scan": {
+  "glance": "A coral light that gets through anything.",
+  "scan": "Nearest shelter: four hours. Air there: enough. Somebody is awake.",
+  "study": "The last line is never automatic. If nobody is awake, the lamp says so, and why."
+ }
+}

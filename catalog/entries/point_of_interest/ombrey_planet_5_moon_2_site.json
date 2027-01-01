@@ -1,0 +1,12 @@
+{
+ "id": "ombrey_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "ombrey",
+ "name": "Deposit One",
+ "state": "planned",
+ "short": "The oldest deposit in the Ledger Houses' care is a plain casket, 4 m long.",
+ "long": "The oldest deposit in the Ledger Houses' care is a plain casket, 4 m long. Nobody knows who left it, but the fee arrives early every hundred years.",
+ "look": "The oldest deposit in the Ledger Houses' care is a plain casket, 4 m long. Nobody knows who left it, but the fee arrives early every hundred years.",
+ "values": {"world": "ombrey_planet_5_moon_2", "number": 64, "type": "vault"},
+ "secret": "This time the payment came from inside the casket."
+}

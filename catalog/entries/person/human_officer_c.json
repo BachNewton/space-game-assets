@@ -1,0 +1,19 @@
+{
+ "id": "human_officer_c",
+ "kind": "person",
+ "culture": "human",
+ "name": "Human officer, slate",
+ "state": "ready",
+ "short": "An officer of the human ship, in slate.",
+ "long": "She was on a colony that failed. She volunteers for every landing and never says why.",
+ "model": "common-resolve/crew/officer_slate.glb",
+ "picture": "common-resolve/renders/9_crew_front.png",
+ "values": {
+  "species": "human",
+  "role": "Ship's officer",
+  "place": "human_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["human_scanner", "human_ranged_weapon"]
+ }
+}

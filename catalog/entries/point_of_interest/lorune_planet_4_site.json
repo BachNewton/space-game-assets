@@ -1,0 +1,12 @@
+{
+ "id": "lorune_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "lorune",
+ "name": "The Book That Closes",
+ "state": "planned",
+ "short": "A crack in the ice opens each morning, wide enough for two people, and shuts tight each night.",
+ "long": "A crack in the ice opens each morning, wide enough for two people, and shuts tight each night. Every mark on the left wall has its mirror on the right, like facing pages.",
+ "look": "A crack in the ice opens each morning, wide enough for two people, and shuts tight each night. Every mark on the left wall has its mirror on the right, like facing pages.",
+ "values": {"world": "lorune_planet_4", "number": 95, "type": "natural_wonder"},
+ "secret": "A survey sled was caught in it long ago and pressed flat, records and all. You have eleven hours to climb down and back."
+}

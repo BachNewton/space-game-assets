@@ -1,0 +1,12 @@
+{
+ "id": "tender_gear_mast",
+ "kind": "clothing",
+ "culture": "tender",
+ "name": "Signal mast",
+ "state": "ready",
+ "short": "A mast with a lamp and an antenna.",
+ "long": "It lets a Tender speak to others far away, on a channel that they have never explained.",
+ "picture": "made-people/renders/67_tenders_crew.png",
+ "kit": "tender_people_kit",
+ "values": {"worn": "gear", "part": "mast", "for": "anyone", "carries_kg": 0, "price": 60}
+}

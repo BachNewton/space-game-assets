@@ -1,0 +1,11 @@
+{
+ "id": "marowen_clothes_uniform",
+ "kind": "clothing",
+ "culture": "marowen",
+ "name": "Marowen uniform",
+ "state": "ready",
+ "short": "Loose, warm and trimmed in the color of the wearer's work.",
+ "long": "Marigold for hands, ember for engineers, lagoon for surveyors. A stranger can tell at once whom to ask.",
+ "kit": "marowen_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 26}
+}

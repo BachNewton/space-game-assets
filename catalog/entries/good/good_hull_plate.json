@@ -1,0 +1,21 @@
+{
+ "id": "good_hull_plate",
+ "kind": "good",
+ "culture": "none",
+ "name": "Salvaged hull plate",
+ "state": "planned",
+ "short": "A plate from a ship that no longer needs it.",
+ "long": "It is good metal, already tested. Clan buyers want to know the ship's name first, and will pay for that alone.",
+ "look": "A curved scorched plate with a row of cut bolts and half a letter.",
+ "values": {
+  "group": "ship_parts",
+  "price": 160,
+  "unit": "plate",
+  "mass_kg": 400,
+  "volume_m3": 0.1,
+  "made_by": ["pellin", "brannoc"],
+  "wanted_by": ["human", "marowen", "amarit", "hallin"],
+  "banned_by": [],
+  "danger": "none"
+ }
+}

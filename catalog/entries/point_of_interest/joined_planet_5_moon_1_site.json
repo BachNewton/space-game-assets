@@ -1,0 +1,12 @@
+{
+ "id": "joined_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "joined",
+ "name": "The Forty",
+ "state": "planned",
+ "short": "A pump as tall as a cathedral draws gas off the giant to build more ships.",
+ "long": "A pump as tall as a cathedral draws gas off the giant to build more ships. Forty sleepers in the walls do its thinking, and with one fewer it would stop.",
+ "look": "A pump as tall as a cathedral draws gas off the giant to build more ships. Forty sleepers in the walls do its thinking, and with one fewer it would stop.",
+ "values": {"world": "joined_planet_5_moon_1", "number": 104, "type": "machine"},
+ "secret": "Break it and all forty die. Wake a single one and it shuts down just as surely, but then you have to carry her out."
+}

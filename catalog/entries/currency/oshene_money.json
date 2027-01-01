@@ -1,0 +1,16 @@
+{
+ "id": "oshene_money",
+ "kind": "currency",
+ "culture": "oshene",
+ "name": "Measure",
+ "state": "planned",
+ "short": "A coin that weighs exactly what it says.",
+ "long": "Other peoples use it to test their scales. The Order thinks that this is a better use for it than buying things.",
+ "look": "A small plain disc of pale gold with one hairline across it.",
+ "values": {
+  "form": "coin",
+  "marks_each": 4,
+  "way": "One price, stated once, after weighing twice. Nobody haggles and nobody gives change, because nobody would name a price that needed any.",
+  "taken_by": ["oshene", "human", "ombrey"]
+ }
+}

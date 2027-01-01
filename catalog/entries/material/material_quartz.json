@@ -1,0 +1,26 @@
+{
+ "id": "material_quartz",
+ "kind": "material",
+ "culture": "none",
+ "name": "Clear quartz",
+ "state": "planned",
+ "short": "Becomes windows, lenses and clocks.",
+ "long": "Oshene buyers hold each piece up to the light, twice, and give most of them back.",
+ "look": "Long clear crystals in rows, each in its own paper nest.",
+ "values": {
+  "price": 0.8,
+  "unit": "kilogram",
+  "mass_kg": 1,
+  "volume_m3": 0.0004,
+  "made_by": ["marowen", "pellin"],
+  "wanted_by": ["oshene", "lorune", "ombrey"],
+  "banned_by": [],
+  "danger": "fragile",
+  "found": {
+   "worlds": {"rock": 0.3, "desert": 0.6},
+   "asteroids": {"stony": 0.45},
+   "where": "Desert worlds and quiet old rock."
+  },
+  "mining": {"hardness": 0.5, "kg_per_m3": 300, "how": "Cut it out whole. Cracked pieces are worth a tenth."}
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "lorune_clothes_field",
+ "kind": "clothing",
+ "culture": "lorune",
+ "name": "Field clothes",
+ "state": "ready",
+ "short": "Light clothes for digging where others lived.",
+ "long": "The knees are padded and the pockets hold brushes.",
+ "kit": "lorune_people_kit",
+ "values": {"worn": "outfits", "part": "field", "for": "away_team", "carries_kg": 5, "price": 54}
+}

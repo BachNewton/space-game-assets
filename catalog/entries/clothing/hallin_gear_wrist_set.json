@@ -1,0 +1,11 @@
+{
+ "id": "hallin_gear_wrist_set",
+ "kind": "clothing",
+ "culture": "hallin",
+ "name": "Wrist set",
+ "state": "ready",
+ "short": "Radio, compass and thermometer on one wrist.",
+ "long": "It calls for help by itself if the wrist gets too cold.",
+ "kit": "hallin_people_kit",
+ "values": {"worn": "gear", "part": "wrist_set", "for": "away_team", "carries_kg": 0, "price": 20}
+}

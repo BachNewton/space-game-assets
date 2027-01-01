@@ -1,0 +1,19 @@
+{
+ "id": "kesh_first",
+ "kind": "person",
+ "culture": "kesh",
+ "name": "First of a twelve",
+ "state": "ready",
+ "short": "The first of a twelve that has nine left.",
+ "long": "They walk at the front and call out twelve names every morning. Nine answer, and nobody corrects the count.",
+ "model": "foregone-conclusion/crew/kesh_first.glb",
+ "picture": "foregone-conclusion/renders/8_crew_front.png",
+ "values": {
+  "species": "kesh",
+  "role": "Leader of a twelve",
+  "place": "kesh_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["kesh_scanner", "kesh_ranged_weapon"]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_planet_3_moon_1",
+ "kind": "world",
+ "culture": "ombrey",
+ "name": "Tare",
+ "state": "ready",
+ "short": "A tiny moon that holds the standard of every scale.",
+ "long": "It was chosen because no House owns it. That took sixty years to agree.",
+ "system": "ombrey_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "A lump of rock in a twentieth of normal gravity. One sealed building, three sets of guards.",
+  "study": "The guards are changed by lot and never told who the others work for. Whatever is in there, they trust no one with it, and themselves least."
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "material_copper",
+ "kind": "material",
+ "culture": "none",
+ "name": "Copper",
+ "state": "planned",
+ "short": "Carries power through every ship there is.",
+ "long": "Wreck crews pull it out of walls and miners out of rock, and the buyers don't ask which.",
+ "look": "Rough red slabs with a green edge, tied with wire.",
+ "values": {
+  "price": 0.9,
+  "unit": "kilogram",
+  "mass_kg": 1,
+  "volume_m3": 0.00012,
+  "made_by": ["ombrey", "pellin"],
+  "wanted_by": ["human", "hallin", "amarit", "stelk"],
+  "banned_by": [],
+  "danger": "none",
+  "found": {
+   "worlds": {"rock": 0.3, "lava": 0.4, "desert": 0.35},
+   "asteroids": {"metal": 0.15},
+   "where": "Hot, dense worlds, where water or lava once sorted the metals.",
+   "denser_than": 4400
+  },
+  "mining": {"hardness": 0.35, "kg_per_m3": 25, "how": "Follow the green stains and dig."}
+ }
+}

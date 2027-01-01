@@ -1,0 +1,19 @@
+{
+ "id": "marowen_resident",
+ "kind": "person",
+ "culture": "marowen",
+ "name": "Marowen harbor resident",
+ "state": "ready",
+ "short": "Keeps the berths, the lamp and the list of who is late.",
+ "long": "She knows each ship by its horn. There are four names on her list today, and she hasn't gone to bed.",
+ "model": "open-horizon/civilians/marowen_resident.glb",
+ "picture": "open-horizon/renders/60_civilians.png",
+ "values": {
+  "species": "marowen",
+  "role": "Berth keeper",
+  "place": "marowen_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "kesh_medic",
+ "kind": "person",
+ "culture": "kesh",
+ "name": "Kesh medic",
+ "state": "ready",
+ "short": "Treats soldiers whom the plan has already counted as lost.",
+ "long": "The allotment covers a third of the wounded. They have become very good at writing reports that don't say how the rest survived.",
+ "model": "foregone-conclusion/crew/kesh_medic.glb",
+ "picture": "foregone-conclusion/renders/8_crew_front.png",
+ "values": {
+  "species": "kesh",
+  "role": "Medic",
+  "place": "kesh_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["kesh_scanner", "kesh_ranged_weapon"]
+ }
+}

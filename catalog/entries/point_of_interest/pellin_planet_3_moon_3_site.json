@@ -1,0 +1,12 @@
+{
+ "id": "pellin_planet_3_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "pellin",
+ "name": "The Low-Tide Stairs",
+ "state": "planned",
+ "short": "The sea in this crack drops 40 m and rises again every 28 days.",
+ "long": "The sea in this crack drops 40 m and rises again every 28 days. Each time it leaves a shelf of ice on the walls, so a stairway leads down to a floor that is dry for one day.",
+ "look": "The sea in this crack drops 40 m and rises again every 28 days. Each time it leaves a shelf of ice on the walls, so a stairway leads down to a floor that is dry for one day.",
+ "values": {"world": "pellin_planet_3_moon_3", "number": 51, "type": "natural_wonder"},
+ "secret": "A ship's hull lies at the bottom, and no one has got her door open in a single day."
+}

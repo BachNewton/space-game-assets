@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_3",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Deephold",
+ "state": "ready",
+ "short": "The Brannoc home world: nearly twice the weight on every step.",
+ "long": "Everything here is short, strong and held up by something else. That goes for buildings, and for families. Twelve hearths founded the clans. Eleven swore the human treaty, and the twelfth still sits at its own fire and isn't spoken of lightly.",
+ "system": "brannoc_system",
+ "orbit": [3],
+ "values": {"owner": "Brannoc"},
+ "scan": {
+  "scan": "Breathable, warm, 1.7 g. Lift with your legs. Twelve great heat sources stand in a ring in the capital.",
+  "study": "The twelve fires are on every chart, older than the oldest oath, and have never gone out. One of them is guarded from the others."
+ }
+}

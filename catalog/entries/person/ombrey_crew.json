@@ -1,0 +1,19 @@
+{
+ "id": "ombrey_crew",
+ "kind": "person",
+ "culture": "ombrey",
+ "name": "Ombrey crew member",
+ "state": "ready",
+ "short": "He signs for other people's promises, and remembers each one.",
+ "long": "He can find the false figure in a page at a glance. Last year he found one in the House's own books, and he hasn't told anyone yet.",
+ "model": "compound-interest/ombrey_crew.glb",
+ "picture": "compound-interest/renders/8_crew_front.png",
+ "values": {
+  "species": "ombrey",
+  "role": "Auditor's officer",
+  "place": "ombrey_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": ["ombrey_scanner", "ombrey_ranged_weapon"]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_3_moon_4",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Neap",
+ "state": "ready",
+ "short": "The outermost moon, where nobody asks.",
+ "long": "Small, dark and out of the way. The Directorate has searched it nine times.",
+ "system": "pellin_system",
+ "orbit": [3, 4],
+ "values": {},
+ "scan": {
+  "scan": "Loose rock, no air. Nothing to see.",
+  "study": "One of the boulders is warmer than the rest, by half a degree. You could mention it to somebody. People here would rather you didn't."
+ }
+}

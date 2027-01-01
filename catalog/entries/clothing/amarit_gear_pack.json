@@ -1,0 +1,11 @@
+{
+ "id": "amarit_gear_pack",
+ "kind": "clothing",
+ "culture": "amarit",
+ "name": "Pack",
+ "state": "ready",
+ "short": "A woven pack that opens into a blanket.",
+ "long": "It has been a cradle as well, and a stretcher.",
+ "kit": "amarit_people_kit",
+ "values": {"worn": "gear", "part": "pack", "for": "away_team", "carries_kg": 22, "price": 9}
+}

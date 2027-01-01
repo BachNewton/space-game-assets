@@ -1,0 +1,16 @@
+{
+ "id": "exchange_money",
+ "kind": "currency",
+ "culture": "none",
+ "name": "Mark",
+ "state": "planned",
+ "short": "The money of the exchanges. One mark is a day of plain food.",
+ "long": "It began as a receipt for one day's meals at a neutral dock, in a war in which nobody trusted anyone's coin. It is still worth precisely that, and the Houses see to it.",
+ "look": "A thin eight-sided brass token with a bowl on one side and a number on the other.",
+ "values": {
+  "form": "account",
+  "marks_each": 1,
+  "way": "Prices everywhere are compared in marks, even by those who would rather not. An account at any exchange holds them.",
+  "taken_by": ["marowen", "oshene", "selvane", "pellin", "ombrey", "hallin", "lorune", "tender", "likewise"]
+ }
+}

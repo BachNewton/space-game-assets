@@ -1,0 +1,19 @@
+{
+ "id": "pellin_satellite_b",
+ "kind": "satellite",
+ "culture": "pellin",
+ "name": "Dead drop",
+ "state": "ready",
+ "short": "A box with a lock, in an orbit that no one mentions.",
+ "long": "One crew leaves something and another picks it up, and the two never meet. What is inside is none of your business, and the box says so.",
+ "model": "borrowed-fortune/space/satellite_b.glb",
+ "values": {
+  "job": "Holds goods until somebody collects them.",
+  "hull": 60
+ },
+ "scan": {
+  "glance": "A dented crate that somebody gave a small engine.",
+  "scan": "A lock with two keys, one of them used. The contents are shielded.",
+  "study": "Medicine, by weight and temperature. Or something that is meant to look like medicine on a scan like yours."
+ }
+}

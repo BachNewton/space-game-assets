@@ -1,0 +1,11 @@
+{
+ "id": "kesh_engine_room",
+ "kind": "room",
+ "culture": "kesh",
+ "name": "Kesh engine room",
+ "state": "ready",
+ "short": "The engine room of the Kesh ship.",
+ "long": "Twelve equal segments, each with its own stop. Each is stopped if its crew is lost.",
+ "model": "foregone-conclusion/foregone_conclusion_engine_room.glb",
+ "values": {"place": "kesh_ship", "room": "engine_room", "stations": 12}
+}

@@ -1,0 +1,30 @@
+{
+ "id": "trader",
+ "kind": "civilian_ship",
+ "culture": "none",
+ "name": "Kitchen Table",
+ "state": "ready",
+ "short": "A family trader that is a shop, a mail boat, and everything that the family owns.",
+ "long": "Two or three generations live on the upper deck and sell on the lower one. At some of their nine stops no other ship calls, so they bring the medicine, the mail and the news. One bad stop, one inspection or one failed seal can cost them the ship.",
+ "model": "civilian-ships/kitchen_table.glb",
+ "picture": "civilian-ships/renders/4_trader.png",
+ "values": {
+  "role": "Family trade",
+  "build": "dense",
+  "split": {"hull": 45, "beams": 5, "drive": 50},
+  "beam": {"name": "Rock breaker", "range_m": 800, "interval_s": 1},
+  "crew": {"normal": 6, "fewest": 1, "most": 12},
+  "cargo_t": 350,
+  "escape_places": 10,
+  "speed_ly_day": 0.9,
+  "range_ly": 40,
+  "jump_charge_s": 25,
+  "stance": {"distance_m": 4000, "leaves_at": 1},
+  "price": 260000
+ },
+ "scan": {
+  "glance": "A small trader, 38 m, with one large second-hand ring.",
+  "scan": "Six people, two of them young. Goods for a dozen small settlements, and one passenger who isn't listed.",
+  "study": "She has been repaired every year for sixty years, and never by a yard. Some of the welds were made by children who now fly her."
+ }
+}

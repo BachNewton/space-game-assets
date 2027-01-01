@@ -1,0 +1,11 @@
+{
+ "id": "human_gear_pack",
+ "kind": "clothing",
+ "culture": "human",
+ "name": "Field pack",
+ "state": "ready",
+ "short": "A pack for two days on the ground.",
+ "long": "The top third is always rescue gear. That is a rule and not a suggestion.",
+ "kit": "human_people_kit",
+ "values": {"worn": "gear", "part": "pack", "for": "away_team", "carries_kg": 20, "price": 14}
+}

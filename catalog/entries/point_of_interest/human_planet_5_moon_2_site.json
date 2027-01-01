@@ -1,0 +1,12 @@
+{
+ "id": "human_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "human",
+ "name": "The Bubble Rows",
+ "state": "planned",
+ "short": "The ice is as clear as window glass here.",
+ "long": "The ice is as clear as window glass here. Under it, bubbles of gas hang in straight, even rows, and something in the black sea adds one more every few days.",
+ "look": "The ice is as clear as window glass here. Under it, bubbles of gas hang in straight, even rows, and something in the black sea adds one more every few days.",
+ "values": {"world": "human_planet_5_moon_2", "number": 7, "type": "living_thing"},
+ "secret": "Whether the rows are food, a tool or a message. Tap on the ice and a new row starts under your feet."
+}

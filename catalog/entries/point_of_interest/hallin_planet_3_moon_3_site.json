@@ -1,0 +1,12 @@
+{
+ "id": "hallin_planet_3_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "hallin",
+ "name": "The Drift Record",
+ "state": "planned",
+ "short": "Stray came here from another star.",
+ "long": "Stray came here from another star. One cliff, 800 m high, shows the whole journey: band upon band of dust, from every region of space that the moon crossed in two billion years.",
+ "look": "Stray came here from another star. One cliff, 800 m high, shows the whole journey: band upon band of dust, from every region of space that the moon crossed in two billion years.",
+ "values": {"world": "hallin_planet_3_moon_3", "number": 70, "type": "natural_wonder"},
+ "secret": "One thin black band is soot from a world that burned. How old it is, which way it lies, and whether anything like it is still out there. No other rock in known space remembers that far."
+}

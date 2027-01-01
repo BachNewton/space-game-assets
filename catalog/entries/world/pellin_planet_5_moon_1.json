@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_5_moon_1",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Sweetheart Deal",
+ "state": "ready",
+ "short": "A cold ocean moon with one warm place.",
+ "long": "A sea under thin air, a hundred below, ice as far as you can see. Then somebody finds the cove, and it looks like luck.",
+ "system": "pellin_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Salt water under ice, thin air, one spot that is 120 degrees warmer than anything around it.",
+  "study": "The warm spot is alive. It has no reason to be kind, and it isn't always in the same place."
+ }
+}

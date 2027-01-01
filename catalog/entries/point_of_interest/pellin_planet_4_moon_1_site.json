@@ -1,0 +1,12 @@
+{
+ "id": "pellin_planet_4_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "pellin",
+ "name": "The Thrower",
+ "state": "planned",
+ "short": "A 30 m arm flings cargo off this little moon to land on {pellin_planet_4}, with no engine for a patrol to see.",
+ "long": "A 30 m arm flings cargo off this little moon to land on {pellin_planet_4}, with no engine for a patrol to see. It is how medicine and people's letters get past the Directorate, and how weapons do.",
+ "look": "A 30 m arm flings cargo off this little moon to land on {pellin_planet_4}, with no engine for a patrol to see. It is how medicine and people's letters get past the Directorate, and how weapons do.",
+ "values": {"world": "pellin_planet_4_moon_1", "number": 54, "type": "machine"},
+ "secret": "A parcel has come back up, unopened. Nobody on {pellin_planet_4} has a thrower."
+}

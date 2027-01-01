@@ -1,0 +1,11 @@
+{
+ "id": "human_engine_room",
+ "kind": "room",
+ "culture": "human",
+ "name": "Human engine room",
+ "state": "ready",
+ "short": "The engine room of the Human ship.",
+ "long": "The drive stands behind glass, far from the families. A wheel on the wall throws it overboard, and it takes two people to turn it.",
+ "model": "common-resolve/common_resolve_engine_room.glb",
+ "values": {"place": "human_ship", "room": "engine_room", "stations": 4}
+}

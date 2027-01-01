@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_3_moon_3",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Ebb",
+ "state": "ready",
+ "short": "An ice moon whose sea comes and goes.",
+ "long": "The giant's pull lifts its hidden water and lets it fall. Ice marks the level, like rings in a bath.",
+ "system": "pellin_system",
+ "orbit": [3, 3],
+ "values": {},
+ "scan": {
+  "scan": "Ice over salt water, a fourteenth of normal gravity. Cracks that open and close with the month.",
+  "study": "The level moves by 40 m. When it is down there is a floor to stand on. It isn't down for long."
+ }
+}

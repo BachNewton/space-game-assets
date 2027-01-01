@@ -1,0 +1,16 @@
+{
+ "id": "lorune_satellite_a",
+ "kind": "satellite",
+ "culture": "lorune",
+ "name": "Lake reader",
+ "state": "ready",
+ "short": "Writes down where the shore is, every day.",
+ "long": "The Lorune began to write because their lakes moved and nobody could prove where the water had been. This goes on with it, from above.",
+ "model": "second-memory/space/satellite_a.glb",
+ "values": {"job": "Records how the lakes move.", "hull": 80},
+ "scan": {
+  "glance": "A pale green ribbon of a craft, looking down.",
+  "scan": "Exact maps of every shore, one a day. Nothing has ever been erased.",
+  "study": "Compare the first map with today's and you will see why three families are still in court, and why all of them are right."
+ }
+}

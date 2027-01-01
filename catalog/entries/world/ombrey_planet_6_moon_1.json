@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_planet_6_moon_1",
+ "kind": "world",
+ "culture": "ombrey",
+ "name": "Stub",
+ "state": "ready",
+ "short": "A scrap of ice lit by the smaller sun.",
+ "long": "One House took it as change in a larger deal, and has never found a use for it. Lately it has been asking what it would fetch.",
+ "system": "ombrey_system",
+ "orbit": [6, 1],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 211 below. Deep canyons, and in one of them a dark red color that isn't mineral.",
+  "study": "Its molecules belong in living cells. Nothing here is alive yet. Give it time, and don't let anybody buy it."
+ }
+}

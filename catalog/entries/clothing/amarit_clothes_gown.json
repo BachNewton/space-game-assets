@@ -1,0 +1,11 @@
+{
+ "id": "amarit_clothes_gown",
+ "kind": "clothing",
+ "culture": "amarit",
+ "name": "Table gown",
+ "state": "ready",
+ "short": "Good cloth, for eating together.",
+ "long": "It is worn before a ship leaves, and the evening when it comes back.",
+ "kit": "amarit_people_kit",
+ "values": {"worn": "outfits", "part": "gown", "for": "civilians", "carries_kg": 0, "price": 14}
+}

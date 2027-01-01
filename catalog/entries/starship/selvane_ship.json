@@ -1,0 +1,29 @@
+{
+ "id": "selvane_ship",
+ "kind": "starship",
+ "culture": "selvane",
+ "name": "Unspoken Answer",
+ "state": "ready",
+ "short": "A closed seed of dark plates that drifts near other people's borders and listens.",
+ "long": "From every side the hull is blank. Along its seams it opens onto fine, lit work that no outsider sees. Thirty-six people serve five to seven months, then rotate out together. She carries four launchers for one blow and then nothing in reserve, because she should be gone before the answer comes.",
+ "model": "unspoken-answer/unspoken_answer.glb",
+ "values": {
+  "role": "Intelligence",
+  "build": "dense",
+  "split": {"shield": 12, "hull": 12, "beams": 14, "torpedoes": 30, "drive": 16, "reach": 4, "hide": 12},
+  "beam": {"name": "Needle pulses", "range_m": 3500, "interval_s": 2},
+  "torpedo": {"name": "Postscript torpedoes", "range_m": 8000, "interval_s": 45, "carried": 16},
+  "crew": {"normal": 36, "fewest": 4, "most": 48},
+  "cargo_t": 120,
+  "escape_places": 48,
+  "speed_ly_day": 1.6,
+  "range_ly": 180,
+  "jump_charge_s": 9,
+  "stance": {"distance_m": 3500, "leaves_at": 0.7}
+ },
+ "scan": {
+  "glance": "A dark hull with no lights and no name. It may be a rock.",
+  "scan": "Not a rock. Uneven plates, closed seams, almost no heat. Something behind them is listening on every channel, this one included.",
+  "study": "All her heat goes into sealed stores that fill within hours, so she can't hide for long after a fight. Four loaded launchers, and room for only a few salvos more."
+ }
+}

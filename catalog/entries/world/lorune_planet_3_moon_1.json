@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_3_moon_1",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Stylus",
+ "state": "ready",
+ "short": "The moon where enemies learn to write.",
+ "long": "The College ends wars here, because nothing else on {lorune_planet_3_moon_1} could distract anyone.",
+ "system": "lorune_system",
+ "orbit": [3, 1],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, a ninth of normal gravity. One room with two desks.",
+  "study": "The pages that were written here are kept. In all of them the handwriting gets slower toward the end."
+ }
+}

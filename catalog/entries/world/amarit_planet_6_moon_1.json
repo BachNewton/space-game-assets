@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_6_moon_1",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Doorstep",
+ "state": "ready",
+ "short": "A small moon with a very large step.",
+ "long": "The gravity is so weak that a fall is more like a decision. The first ones home took it because they had no other way down.",
+ "system": "amarit_system",
+ "orbit": [6, 1],
+ "values": {},
+ "scan": {
+  "scan": "Snow over ice at 206 below, a twentieth of normal gravity. One cliff with a worn edge.",
+  "study": "The edge is worn by feet, all going the same way."
+ }
+}

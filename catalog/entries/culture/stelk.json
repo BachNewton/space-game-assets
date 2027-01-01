@@ -1,0 +1,26 @@
+{
+ "id": "stelk",
+ "kind": "culture",
+ "culture": "none",
+ "name": "Directorate",
+ "state": "ready",
+ "short": "An order built on written rules that now needs other people's water, ore and labor.",
+ "long": "A third of the Stelk died in wars over rivers that nobody could prove were theirs. Writing it down ended that. Now their world is worked out, and they take what they need with permits that only they have signed. Their gates are also what holds the Mandate back.",
+ "values": {
+  "species": "Stelk",
+  "species_plural": "Stelk",
+  "signature_color": "#d3e05a",
+  "wants": "An end to the years before the record.",
+  "fears": "Disorder, and a page that is missing.",
+  "currency": "stelk_money",
+  "home": "stelk_planet_3",
+  "fights_to": "Stop a ship and take it whole.",
+  "opening_reputation": -25,
+  "trade_manners": "Every sale needs a permit, and every permit has a fee. The price is fixed and fair. The permit may take a while."
+ },
+ "hail": {
+  "friendly": "Your file is complete. You may proceed without inspection.",
+  "wary": "You are entering controlled space. Cut your engines and prepare your documents.",
+  "hostile": "You are in violation. This vessel will be held, and everyone aboard will be entered in the record."
+ }
+}

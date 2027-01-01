@@ -1,0 +1,16 @@
+{
+ "id": "oshene_satellite_a",
+ "kind": "satellite",
+ "culture": "oshene",
+ "name": "Long Ear",
+ "state": "ready",
+ "short": "An antenna 19 m long that listens to one star at a time.",
+ "long": "It gives each star a year and then moves on. The jump tables of half the galaxy come out of its records, and no one is charged for them.",
+ "model": "still-reckoning/space/satellite_a.glb",
+ "values": {"job": "Listens for changes in distant stars.", "hull": 140},
+ "scan": {
+  "glance": "A very long, very thin antenna. It isn't pointed at you.",
+  "scan": "Passive instruments only. It sends out nothing, and would prefer that you didn't either.",
+  "study": "Your engines have cost it eleven days of work. It will begin again. There is no complaint in the log, only the time."
+ }
+}

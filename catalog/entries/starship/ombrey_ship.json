@@ -1,0 +1,29 @@
+{
+ "id": "ombrey_ship",
+ "kind": "starship",
+ "culture": "ombrey",
+ "name": "Compound Interest",
+ "state": "ready",
+ "short": "A trading hall with eight fronts, a vault at its center, and the families who stand surety for it.",
+ "long": "Two hundred and forty people live around the vault, a quarter of them family of the House that runs her. Their presence is the guarantee. She is a home, a market and a treasury, and she is armed so that taking her would cost more than she holds. No gun fires first without the Auditor's signature.",
+ "model": "compound-interest/compound_interest.glb",
+ "values": {
+  "role": "Trade",
+  "build": "standard",
+  "split": {"shield": 27, "hull": 21, "beams": 20, "torpedoes": 20, "drive": 7, "reach": 5},
+  "beam": {"name": "Guarantor beams", "range_m": 3500, "interval_s": 2.5},
+  "torpedo": {"name": "Final Notice torpedoes", "range_m": 10000, "interval_s": 15, "carried": 60},
+  "crew": {"normal": 240, "fewest": 9, "most": 480},
+  "cargo_t": 18000,
+  "escape_places": 288,
+  "speed_ly_day": 0.7,
+  "range_ly": 150,
+  "jump_charge_s": 25,
+  "stance": {"distance_m": 3200, "leaves_at": 0.3}
+ },
+ "scan": {
+  "glance": "An Ombrey trade ship: eight carved sides, all of them the front, gold light.",
+  "scan": "Strong shield, heavy turrets and six launchers covering every direction. A shielded vault at the center that scanners don't enter.",
+  "study": "Every weapon has its own power store, so the last turret can still fire when all else is gone. She is designed to make sure that whoever takes her can't afford it."
+ }
+}

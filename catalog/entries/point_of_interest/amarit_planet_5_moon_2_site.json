@@ -1,0 +1,12 @@
+{
+ "id": "amarit_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "amarit",
+ "name": "The Breath Ceiling",
+ "state": "planned",
+ "short": "Nine hundred people hid in this cave for fourteen months with every lamp put out.",
+ "long": "Nine hundred people hid in this cave for fourteen months with every lamp put out. Their breath froze on the ceiling, and when you raise a lamp it comes down as snow.",
+ "look": "Nine hundred people hid in this cave for fourteen months with every lamp put out. Their breath froze on the ceiling, and when you raise a lamp it comes down as snow.",
+ "values": {"world": "amarit_planet_5_moon_2", "number": 88, "type": "ruin"},
+ "secret": "There is enough for perhaps ten more visits. The Kindled let each guest choose whether to light the lamp."
+}

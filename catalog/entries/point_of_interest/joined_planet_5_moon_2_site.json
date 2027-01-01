@@ -1,0 +1,12 @@
+{
+ "id": "joined_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "joined",
+ "name": "The Loud Minority",
+ "state": "planned",
+ "short": "Sixty-one people of five species live hidden beneath the Assent's own fuel route.",
+ "long": "Sixty-one people of five species live hidden beneath the Assent's own fuel route. They vote on everything, in whispers, and by law somebody must always vote no.",
+ "look": "Sixty-one people of five species live hidden beneath the Assent's own fuel route. They vote on everything, in whispers, and by law somebody must always vote no.",
+ "values": {"world": "joined_planet_5_moon_2", "number": 105, "type": "settlement"},
+ "secret": "They have been offered rescue before and turned it down, 60 to 1. The one who voted yes has called you."
+}

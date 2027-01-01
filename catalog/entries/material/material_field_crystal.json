@@ -1,0 +1,28 @@
+{
+ "id": "material_field_crystal",
+ "kind": "material",
+ "culture": "none",
+ "name": "Field crystal",
+ "state": "planned",
+ "short": "The crystal in every shield and star drive.",
+ "long": "It forms only under the weight of a planet and in the heat of its core. Nobody has made one that lasts. Three wars began with somebody finding some.",
+ "look": "A dark splinter no longer than a finger, with a light inside that leans toward metal, held in a clamp in a small case.",
+ "values": {
+  "price": 420,
+  "unit": "gram",
+  "mass_kg": 0.001,
+  "volume_m3": 4e-07,
+  "made_by": ["ombrey", "selvane"],
+  "wanted_by": ["human", "brannoc", "kesh", "marowen"],
+  "banned_by": ["stelk"],
+  "why_banned": "Every gram has to be surrendered, because without it no ship can leave.",
+  "danger": "fragile",
+  "found": {
+   "worlds": {"lava": 0.03},
+   "asteroids": {"metal": 0.05},
+   "where": "The densest lava worlds and the cores of broken planets.",
+   "denser_than": 4800
+  },
+  "mining": {"hardness": 0.95, "kg_per_m3": 0.0005, "how": "Find it by the way it bends a compass. Lift it out by hand."}
+ }
+}

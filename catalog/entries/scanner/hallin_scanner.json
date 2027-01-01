@@ -1,0 +1,18 @@
+{
+ "id": "hallin_scanner",
+ "kind": "scanner",
+ "culture": "hallin",
+ "name": "Breathfinder",
+ "state": "ready",
+ "short": "Finds the living, through snow, steel and ice.",
+ "long": "It shows a light for each heartbeat. The rescuers' hardest lesson is the order in which to walk toward them.",
+ "model": "long-winter/breathfinder.glb",
+ "values": {
+  "range_m": 600,
+  "seconds": {"scan": 3, "study": 10},
+  "best_at": ["life"],
+  "price": 210,
+  "mass_kg": 1.2,
+  "special": "Finds a heartbeat under 30 m of ice."
+ }
+}

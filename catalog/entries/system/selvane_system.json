@@ -1,0 +1,16 @@
+{
+ "id": "selvane_system",
+ "kind": "system",
+ "culture": "selvane",
+ "name": "Lowlight",
+ "state": "ready",
+ "short": "A small red star, close worlds, and far more ears than ships.",
+ "long": "The star is dim, so its living world huddles near and shows it one face. The Assembly has never published how many stations it has here. Everybody who does publish a number receives a polite correction, and it is always wrong.",
+ "data": "unspoken-answer/home-system/system_data.json",
+ "values": {},
+ "scan": {
+  "glance": "A small, dim red star. It seems quiet.",
+  "scan": "A cool M-class star, six planets, six moons. Very little traffic that admits to being there.",
+  "study": "Count the signals, subtract the ones meant to be found, and there are still forty left over. One of them has just noticed that you are counting."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "brannoc_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "brannoc",
+ "name": "Threshold",
+ "state": "ready",
+ "short": "A breaching hammer that opens what was shut.",
+ "long": "It was made for doors. A clan doesn't draw it on someone who stands in the open with empty hands, and remembers those who did.",
+ "model": "oathkeepers-anvil/threshold.glb",
+ "values": {
+  "damage": 65,
+  "interval_s": 1.4,
+  "reach_m": 1.4,
+  "blocks": 0.45,
+  "hands": 2,
+  "price": 240,
+  "mass_kg": 11.5,
+  "special": "Breaks doors, locks and shields as well as bones."
+ }
+}

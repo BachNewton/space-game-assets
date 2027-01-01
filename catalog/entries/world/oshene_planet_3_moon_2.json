@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_3_moon_2",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Second Reader",
+ "state": "ready",
+ "short": "The moon that measures again.",
+ "long": "The smallest and farthest of the two, built half of ice. Visitors say that they feel watched here. They are, politely.",
+ "system": "oshene_system",
+ "orbit": [3, 2],
+ "values": {},
+ "scan": {
+  "scan": "Ice and grit in a thirtieth of normal gravity. Nothing falls quickly.",
+  "study": "Grains are still falling from a collapse that happened before the first observers came. It isn't finished."
+ }
+}

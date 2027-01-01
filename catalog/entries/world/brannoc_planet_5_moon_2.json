@@ -1,0 +1,16 @@
+{
+ "id": "brannoc_planet_5_moon_2",
+ "kind": "world",
+ "culture": "brannoc",
+ "name": "Quench",
+ "state": "ready",
+ "short": "A half-frozen sea with two fishing fleets and one border.",
+ "long": "Warm from below and cold from above. Two clans live by what swims here, and each remembers the line differently.",
+ "system": "brannoc_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Salt water and broken ice at six below. Something very large is moving under the floes.",
+  "study": "The line was drawn by the place where the fish gather. Nobody asked why they gather there, or whether it might move."
+ }
+}

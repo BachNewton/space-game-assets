@@ -1,0 +1,11 @@
+{
+ "id": "amarit_airlock_room",
+ "kind": "room",
+ "culture": "amarit",
+ "name": "Amarit airlock",
+ "state": "ready",
+ "short": "The lock where people are counted in.",
+ "long": "A board on the wall shows the number of places left. Children are let in first, and the board doesn't count them.",
+ "model": "lamp-unbroken/lamp_unbroken_airlock.glb",
+ "values": {"place": "amarit_ship", "room": "airlock"}
+}

@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_engine_room",
+ "kind": "room",
+ "culture": "brannoc",
+ "name": "Brannoc engine room",
+ "state": "ready",
+ "short": "The engine room of the Brannoc ship.",
+ "long": "A forge as much as an engine. Oaths are sworn with one hand on the warm casing.",
+ "model": "oathkeepers-anvil/oathkeepers_anvil_engine_room.glb",
+ "values": {"place": "brannoc_ship", "room": "engine_room", "stations": 5}
+}

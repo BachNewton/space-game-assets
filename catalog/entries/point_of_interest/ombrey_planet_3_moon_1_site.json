@@ -1,0 +1,12 @@
+{
+ "id": "ombrey_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "ombrey",
+ "name": "The True Weight",
+ "state": "planned",
+ "short": "Inside three doors sits the metal block that sets the weight of everything the Ledger Houses buy and sell.",
+ "long": "Inside three doors sits the metal block that sets the weight of everything the Ledger Houses buy and sell. It was put on this small moon to keep it away from every House's hands.",
+ "look": "Inside three doors sits the metal block that sets the weight of everything the Ledger Houses buy and sell. It was put on this small moon to keep it away from every House's hands.",
+ "values": {"world": "ombrey_planet_3_moon_1", "number": 60, "type": "vault"},
+ "secret": "It has become lighter by the weight of an eyelash, so 300 years of contracts are wrong. The keeper wants to announce it. Her House has ordered her not to, and she has sent for a witness."
+}

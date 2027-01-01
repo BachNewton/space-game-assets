@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_5",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Old Shelter",
+ "state": "ready",
+ "short": "The giant that hid a fleet.",
+ "long": "While the Directorate held the system, the exiles' ships lay in these clouds and waited. Some of them waited for too long.",
+ "system": "amarit_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen and helium, low density, good for hiding. Deuterium near the top.",
+  "study": "Nine hulls are still drifting at the depth where the pressure holds them. Their lamps were put out from inside."
+ }
+}

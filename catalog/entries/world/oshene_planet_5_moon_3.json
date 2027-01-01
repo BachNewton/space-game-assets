@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_5_moon_3",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Quod",
+ "state": "ready",
+ "short": "A moon tiled with ice that never repeats itself.",
+ "long": "Frost has split the plains into shapes that fit without a gap and without a pattern. People have come to look for the rule, and some have stayed for life.",
+ "system": "oshene_system",
+ "orbit": [5, 3],
+ "values": {},
+ "scan": {
+  "scan": "Water ice, flat to the horizon, cracked into a few kinds of tile. No air.",
+  "study": "There is a rule. It decides each tile from its neighbors and never comes round to the same arrangement. Who or what needs such a floor is another question."
+ }
+}

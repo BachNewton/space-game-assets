@@ -1,0 +1,16 @@
+{
+ "id": "hallin_planet_3_moon_2",
+ "kind": "world",
+ "culture": "hallin",
+ "name": "Hallinhold",
+ "state": "ready",
+ "short": "The Hallin home: an ice moon where a lit window is a promise.",
+ "long": "It was broken once. One town shut its doors on another, and four thousand people froze in sight of its lamps. Those who had shut them founded the Rimewatch. Since then no public door on the moon has a lock.",
+ "system": "hallin_system",
+ "orbit": [3, 2],
+ "values": {"owner": "Hallin", "air": "breathable"},
+ "scan": {
+  "scan": "Ice and dark sea, 28 below, air you can breathe through a scarf. Every window on the surface is lit, day and night.",
+  "study": "One old town isn't lit at all. All routes lead past it. Nobody will tell you to look, and everybody will wait while you do."
+ }
+}

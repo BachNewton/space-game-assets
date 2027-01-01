@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_satellite_a",
+ "kind": "satellite",
+ "culture": "ombrey",
+ "name": "Market relay",
+ "state": "ready",
+ "short": "Carries the prices of forty markets, a second ahead of everyone else.",
+ "long": "The second is for sale. The Houses call that a service, and the Exchange has been asked to look into it for sixty years.",
+ "model": "compound-interest/space/satellite_a.glb",
+ "values": {"job": "Carries prices and contracts.", "hull": 120},
+ "scan": {
+  "glance": "A polished relay with a gold rim.",
+  "scan": "Heavily encrypted traffic. Prices, contracts, and one appeal for credit that has been refused eleven times.",
+  "study": "The appeal is from a hospital. The refusals were automatic. So is the next."
+ }
+}

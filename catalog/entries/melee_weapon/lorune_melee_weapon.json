@@ -1,0 +1,20 @@
+{
+ "id": "lorune_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "lorune",
+ "name": "Reed guard",
+ "state": "ready",
+ "short": "A light guard for somebody who doesn't intend to strike first.",
+ "long": "It is woven from lake reed and wire. Archive keepers train to hold a door for four minutes, which is how long the vault takes to close.",
+ "model": "second-memory/reed_guard.glb",
+ "values": {
+  "damage": 20,
+  "interval_s": 0.6,
+  "reach_m": 1.1,
+  "blocks": 0.6,
+  "hands": 1,
+  "price": 300,
+  "mass_kg": 1,
+  "special": "Made to turn a blade aside. It stops more than any other."
+ }
+}

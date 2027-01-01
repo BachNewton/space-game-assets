@@ -1,0 +1,12 @@
+{
+ "id": "debris_hull_plate_window",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Plate with a window",
+ "state": "ready",
+ "short": "A hull plate with its window unbroken.",
+ "long": "A hull plate with its window unbroken. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/hull_plate_window.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["good_hull_plate"]}
+}

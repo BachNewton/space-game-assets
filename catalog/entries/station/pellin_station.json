@@ -1,0 +1,26 @@
+{
+ "id": "pellin_station",
+ "kind": "station",
+ "culture": "pellin",
+ "name": "Finders' Wharf",
+ "state": "ready",
+ "short": "Three old cargo hulls through one enormous hoop, and no questions at the dock.",
+ "long": "About four hundred Pellin live here, families included. Anything can be bought, and some of it should not be. By the harbor bell hangs the list of overdue ships. The guns don't match, because each was bought from someone who no longer needed it.",
+ "model": "borrowed-fortune/finders_wharf.glb",
+ "values": {
+  "role": "Free port",
+  "build": "standard",
+  "split": {"shield": 35, "hull": 40, "beams": 25},
+  "beam": {"name": "Mixed guns", "range_m": 3000, "interval_s": 1},
+  "people": {"live": 400, "guests": 60},
+  "berths": 2,
+  "bays": 2,
+  "services": ["trade", "repair", "fuel", "mining_sales"],
+  "open_to": "everyone"
+ },
+ "scan": {
+  "glance": "A Pellin free port: three old hulls through one hoop.",
+  "scan": "A patchwork of beams from five makers, and a shield that flickers on one side. Everyone aboard knows about the flicker.",
+  "study": "The flicker is real, and so is the gun that covers it. Two Directorate ships learned that here."
+ }
+}

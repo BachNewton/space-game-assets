@@ -1,0 +1,11 @@
+{
+ "id": "brannoc_airlock_room_2",
+ "kind": "room",
+ "culture": "brannoc",
+ "name": "Brannoc recovery lock",
+ "state": "ready",
+ "short": "The wide lock for bringing people in.",
+ "long": "It was made for stretchers, two side by side. The clans use it far more often than the other.",
+ "model": "oathkeepers-anvil/airlock_interior_02.glb",
+ "values": {"place": "brannoc_ship", "room": "airlock"}
+}

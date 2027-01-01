@@ -1,0 +1,19 @@
+{
+ "id": "selvane_suit",
+ "kind": "spacesuit",
+ "culture": "selvane",
+ "name": "Selvane suit",
+ "state": "ready",
+ "short": "A dark suit that gives off neither light nor signal.",
+ "long": "The radio has to be switched on by hand, and so does the lamp. Few Selvane who have needed them did it in time.",
+ "model": "unspoken-answer/selvane_eva.glb",
+ "values": {
+  "species": "selvane",
+  "air_hours": 7,
+  "coldest_c": -210,
+  "hottest_c": 120,
+  "mass_kg": 39,
+  "thruster_ms": 30,
+  "price": 5200
+ }
+}

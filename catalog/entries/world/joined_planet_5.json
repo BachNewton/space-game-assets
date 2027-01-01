@@ -1,0 +1,16 @@
+{
+ "id": "joined_planet_5",
+ "kind": "world",
+ "culture": "joined",
+ "name": "Patience Kept",
+ "state": "ready",
+ "short": "A dense giant that feeds the building.",
+ "long": "Its gas goes into new ships and its moons have been fitted to the work. It has no rings. It used to.",
+ "system": "joined_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen, helium, deuterium, drawn off in one steady column. Traces of ice where rings once were.",
+  "study": "At this rate the giant would last for two million years. They have planned for that."
+ }
+}

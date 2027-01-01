@@ -1,0 +1,12 @@
+{
+ "id": "debris_hull_plate_large",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Large hull plate",
+ "state": "ready",
+ "short": "Armor plate with a third of a ship's name on it.",
+ "long": "Armor plate with a third of a ship's name on it. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/hull_plate_large.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["good_hull_plate"]}
+}

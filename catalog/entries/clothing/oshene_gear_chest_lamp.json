@@ -1,0 +1,11 @@
+{
+ "id": "oshene_gear_chest_lamp",
+ "kind": "clothing",
+ "culture": "oshene",
+ "name": "Chest lamp",
+ "state": "ready",
+ "short": "An ivory lamp that gives the same light every day.",
+ "long": "Colors can be compared under it, and that is its whole purpose.",
+ "kit": "oshene_people_kit",
+ "values": {"worn": "gear", "part": "chest_lamp", "for": "away_team", "carries_kg": 0, "price": 9}
+}

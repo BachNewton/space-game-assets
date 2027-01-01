@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_2",
+ "kind": "world",
+ "culture": "human",
+ "name": "Ochre",
+ "state": "ready",
+ "short": "The second home that humans gave up.",
+ "long": "A dry world with thin, dusty air and a day of 61 hours. It was to be settled and made mild. It wasn't, and the reason is still argued over at home.",
+ "system": "human_system",
+ "orbit": [2],
+ "values": {},
+ "scan": {
+  "scan": "Dust, salt flats and old shorelines. The air is thin and mostly carbon dioxide. Faint organic traces in the rock.",
+  "study": "The traces are alive. {human_planet_2} is the reason that human law now asks who lives somewhere before it asks who would like to."
+ }
+}

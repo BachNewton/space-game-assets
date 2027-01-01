@@ -1,0 +1,19 @@
+{
+ "id": "selvane_townsperson",
+ "kind": "person",
+ "culture": "selvane",
+ "name": "Selvane townsperson",
+ "state": "ready",
+ "short": "He makes coats with more pockets than you will find.",
+ "long": "Half of his customers work for the Assembly. He knows which, and they know that he knows, and the prices are fair.",
+ "model": "unspoken-answer/civilians/selvane_townsperson.glb",
+ "picture": "unspoken-answer/renders/60_civilians.png",
+ "values": {
+  "species": "selvane",
+  "role": "Tailor",
+  "place": "selvane_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

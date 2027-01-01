@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_1",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Soot",
+ "state": "ready",
+ "short": "A black, burned world that swallows light.",
+ "long": "Too hot, too dark and too soft to build on. In the occupation, people looked at it and thought that it could be worse.",
+ "system": "amarit_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "Carbon dust over rock, 177 degrees, no air. Scanner beams don't come back from some of the hollows.",
+  "study": "The dust is so loose that a boot finds no bottom. Use a line, and somebody at the other end who won't let go."
+ }
+}

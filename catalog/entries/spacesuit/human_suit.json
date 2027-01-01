@@ -1,0 +1,19 @@
+{
+ "id": "human_suit",
+ "kind": "spacesuit",
+ "culture": "human",
+ "name": "Human suit",
+ "state": "ready",
+ "short": "A suit made to bring back whoever wears it, and one more.",
+ "long": "It has a second air hose, for somebody else. In human training nobody passes until they have used it.",
+ "model": "common-resolve/human_eva.glb",
+ "values": {
+  "species": "human",
+  "air_hours": 10,
+  "coldest_c": -190,
+  "hottest_c": 130,
+  "mass_kg": 62,
+  "thruster_ms": 18,
+  "price": 2400
+ }
+}

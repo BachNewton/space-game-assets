@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_planet_3_moon_2",
+ "kind": "world",
+ "culture": "ombrey",
+ "name": "Counterweight",
+ "state": "ready",
+ "short": "A moon where a great House paid its last debt.",
+ "long": "When a House falls, others usually fall with it. One didn't let that happen, and the place where it lived is out here.",
+ "system": "ombrey_system",
+ "orbit": [3, 2],
+ "values": {},
+ "scan": {
+  "scan": "Grey rock, no air. A large ruin with most of its stone taken away, and one room still heated.",
+  "study": "The stone was sold, not stolen. Receipts for each piece are still carved where it stood."
+ }
+}

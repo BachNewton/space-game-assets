@@ -1,0 +1,12 @@
+{
+ "id": "amarit_planet_5_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "amarit",
+ "name": "The Host",
+ "state": "planned",
+ "short": "The first exiles found a cave with forty bunks, clean water and working heat, and it saved them.",
+ "long": "The first exiles found a cave with forty bunks, clean water and working heat, and it saved them. They have left supplies here each year in thanks. Each year the supplies have been accepted, and nobody has ever seen by whom.",
+ "look": "The first exiles found a cave with forty bunks, clean water and working heat, and it saved them. They have left supplies here each year in thanks. Each year the supplies have been accepted, and nobody has ever seen by whom.",
+ "values": {"world": "amarit_planet_5_moon_3", "number": 89, "type": "hideout"},
+ "secret": "The bunks are too long for any known people. This year the supplies lie untouched, and the heat has gone out. Whoever saved the Kindled may need saving."
+}

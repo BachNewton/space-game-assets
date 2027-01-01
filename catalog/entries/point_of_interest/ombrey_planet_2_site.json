@@ -1,0 +1,12 @@
+{
+ "id": "ombrey_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "ombrey",
+ "name": "The Tin Falls",
+ "state": "planned",
+ "short": "Crucible is just hot enough to melt tin.",
+ "long": "Crucible is just hot enough to melt tin. High on a mountain, where a suit can cope, a stream of it pours over a cliff and freezes as it falls into tall, bright pipes.",
+ "look": "Crucible is just hot enough to melt tin. High on a mountain, where a suit can cope, a stream of it pours over a cliff and freezes as it falls into tall, bright pipes.",
+ "values": {"world": "ombrey_planet_2", "number": 59, "type": "natural_wonder"},
+ "secret": "The Houses have fought in court for years over whether it counts as land or as goods, and now their guards are camped at its foot. The answer depends on where the stream starts, and no one has climbed that far."
+}

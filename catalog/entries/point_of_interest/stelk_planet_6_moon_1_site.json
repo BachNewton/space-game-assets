@@ -1,0 +1,12 @@
+{
+ "id": "stelk_planet_6_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "stelk",
+ "name": "The Second Signature",
+ "state": "planned",
+ "short": "No order of the Directorate is valid until a second official signs it.",
+ "long": "No order of the Directorate is valid until a second official signs it. One refused, so they posted her out here with the order, a pen and a yearly reminder. That was 22 years ago.",
+ "look": "No order of the Directorate is valid until a second official signs it. One refused, so they posted her out here with the order, a pen and a yearly reminder. That was 22 years ago.",
+ "values": {"world": "stelk_planet_6_moon_1", "number": 82, "type": "outpost"},
+ "secret": "What the order says, and why they can't simply ask somebody else. It has to do with {amarit_planet_3}."
+}

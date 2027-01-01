@@ -1,0 +1,22 @@
+{
+ "id": "good_listening_device",
+ "kind": "good",
+ "culture": "selvane",
+ "name": "Small ear",
+ "state": "planned",
+ "short": "Hears a room, and looks like a button.",
+ "long": "The Assembly sells only the older ones. Buyers ought to wonder who else is listening in on those.",
+ "look": "A matte black button in a velvet tray with one missing.",
+ "values": {
+  "group": "tools",
+  "price": 420,
+  "unit": "piece",
+  "mass_kg": 0.02,
+  "volume_m3": 5e-05,
+  "made_by": ["selvane"],
+  "wanted_by": ["ombrey", "stelk", "brannoc"],
+  "banned_by": ["marowen", "human", "lorune"],
+  "why_banned": "Nobody may be listened to without knowing it.",
+  "danger": "none"
+ }
+}

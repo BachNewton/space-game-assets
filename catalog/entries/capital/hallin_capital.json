@@ -1,0 +1,11 @@
+{
+ "id": "hallin_capital",
+ "kind": "capital",
+ "culture": "hallin",
+ "name": "First Hearth",
+ "state": "ready",
+ "short": "A city whose largest hall can shelter everyone in it, and has no locks.",
+ "long": "One great lamp has burned here every night since the first winter. Below it hangs the list of ships on watch, and next to that, the list of calls that nobody could reach.",
+ "model": "long-winter/capital/capital.glb",
+ "values": {"world": "hallin_planet_3_moon_2", "people": 95000}
+}

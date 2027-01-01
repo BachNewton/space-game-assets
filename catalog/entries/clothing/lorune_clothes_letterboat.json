@@ -1,0 +1,11 @@
+{
+ "id": "lorune_clothes_letterboat",
+ "kind": "clothing",
+ "culture": "lorune",
+ "name": "Letterboat clothes",
+ "state": "ready",
+ "short": "Waterproof clothes for those who row the mail.",
+ "long": "The inner pocket is drier than the boat.",
+ "kit": "lorune_people_kit",
+ "values": {"worn": "outfits", "part": "letterboat", "for": "civilians", "carries_kg": 3, "price": 13}
+}

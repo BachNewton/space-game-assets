@@ -1,0 +1,12 @@
+{
+ "id": "lorune_planet_3_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "lorune",
+ "name": "The Stain",
+ "state": "planned",
+ "short": "A black crust that lives on sunlight and needs no air has covered most of this moon.",
+ "long": "A black crust that lives on sunlight and needs no air has covered most of this moon. It stops at the edges of one bare square, 8 m on each side, and has never grown across it.",
+ "look": "A black crust that lives on sunlight and needs no air has covered most of this moon. It stops at the edges of one bare square, 8 m on each side, and has never grown across it.",
+ "values": {"world": "lorune_planet_3_moon_2", "number": 94, "type": "living_thing"},
+ "secret": "What lies under the square. The College voted twice to dig and wrote down the same objection both times."
+}

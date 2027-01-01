@@ -1,0 +1,12 @@
+{
+ "id": "selvane_planet_5_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "selvane",
+ "name": "The Swept Ground",
+ "state": "planned",
+ "short": "The charts say that there is nothing here.",
+ "long": "The charts say that there is nothing here. It is a burial ground for agents whom the Assembly never admitted to, with plain stones, no names and no dust on any of them.",
+ "look": "The charts say that there is nothing here. It is a burial ground for agents whom the Assembly never admitted to, with plain stones, no names and no dust on any of them.",
+ "values": {"world": "selvane_planet_5_moon_3", "number": 36, "type": "monument"},
+ "secret": "Each stone has a different small mark on its underside. A family may ask you to find the right one."
+}

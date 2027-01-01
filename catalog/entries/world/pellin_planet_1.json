@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_1",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "Skint",
+ "state": "ready",
+ "short": "A hot, hollow rock with too many hiding places.",
+ "long": "Gas blew the cooling lava up into domes and left them empty. Every smuggler in the system has a favorite, and most of them have forgotten which one it was.",
+ "system": "pellin_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, 190 degrees in the sun. Hundreds of hollow spaces close under the surface.",
+  "study": "Some of the domes hold goods, and a few hold people who ran out of time. Knock before you cut."
+ }
+}

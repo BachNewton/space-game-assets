@@ -1,0 +1,26 @@
+{
+ "id": "amarit",
+ "kind": "culture",
+ "culture": "none",
+ "name": "The Kindled",
+ "state": "ready",
+ "short": "A people who lost their world, came home, and now carry others out under fire.",
+ "long": "The Directorate took the Amarit home world within living memory. They spent generations in borrowed ships, came back, and rebuilt by hand with every mend on show. Now they fly into other people's wars to carry strangers out. A ship with forty places often leaves a field where hundreds stand.",
+ "values": {
+  "species": "Amarit",
+  "species_plural": "Amarit",
+  "signature_color": "#ffa14a",
+  "wants": "That what was done to them is done to nobody else.",
+  "fears": "Losing home a second time.",
+  "currency": "amarit_money",
+  "home": "amarit_planet_3",
+  "fights_to": "Cover those who are leaving.",
+  "opening_reputation": 60,
+  "trade_manners": "They trade work and mended goods among themselves and keep little money. Those who once sheltered them pay nothing."
+ },
+ "hail": {
+  "friendly": "You are known here. There is a place at the table.",
+  "wary": "We are carrying people. Tell us what you want before you come closer.",
+  "hostile": "There are children aboard this ship. Look at what you are aiming at."
+ }
+}

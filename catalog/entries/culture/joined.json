@@ -1,0 +1,26 @@
+{
+ "id": "joined",
+ "kind": "culture",
+ "culture": "none",
+ "name": "The Assent",
+ "state": "ready",
+ "short": "Forty-one thousand people of every species, thinking together, who would like you to agree.",
+ "long": "They ask before they take you in, and the answer makes no difference. Nobody among them is hungry, lonely or afraid of death. Nobody has ever been allowed to leave. A few have been taken back by force, and each one proves that a person is still in there.",
+ "values": {
+  "species": "The Joined",
+  "species_plural": "the Joined",
+  "signature_color": "#f4f6ff",
+  "wants": "That nobody is left outside.",
+  "fears": "They would say nothing. They have been seen to hesitate.",
+  "currency": "joined_money",
+  "home": "joined_planet_3",
+  "fights_to": "Lose nobody they could take in.",
+  "opening_reputation": -50,
+  "trade_manners": "They want nothing that you could sell. They will give you almost anything to make you stay."
+ },
+ "hail": {
+  "friendly": "We are glad that you came. There is room.",
+  "wary": "You sound tired. You may stop whenever you like.",
+  "hostile": "Please don't be frightened. You are only frightened because you are alone."
+ }
+}

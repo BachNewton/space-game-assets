@@ -1,0 +1,26 @@
+{
+ "id": "human",
+ "kind": "culture",
+ "culture": "none",
+ "name": "The united human future",
+ "state": "ready",
+ "short": "A people that ended want at home and went out to learn what else is possible.",
+ "long": "Humans ended want at home. It took them three wars and a failed colony to learn how, and they remember both. They believe that any people can get there, and that nobody gets there alone. Not every neighbor wants one like that.",
+ "values": {
+  "species": "Human",
+  "species_plural": "Humans",
+  "signature_color": "#5b9dff",
+  "wants": "To learn, to help where they are asked, and to bring everyone home.",
+  "fears": "Becoming a people that decides for others.",
+  "currency": "human_money",
+  "home": "human_planet_3",
+  "fights_to": "Hold, talk, and get everyone home.",
+  "opening_reputation": 100,
+  "trade_manners": "At home nothing has a price. Abroad a ship trades its surplus through an account in marks, and its officers answer for every entry."
+ },
+ "hail": {
+  "friendly": "We read you clearly. You have a friend in range.",
+  "wary": "You are approaching a human vessel. State your business, and tell us if anyone is hurt.",
+  "hostile": "Our shields are up and we are still listening. Break off, and nobody has to die today."
+ }
+}

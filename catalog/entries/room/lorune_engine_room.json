@@ -1,0 +1,11 @@
+{
+ "id": "lorune_engine_room",
+ "kind": "room",
+ "culture": "lorune",
+ "name": "Lorune engine room",
+ "state": "ready",
+ "short": "The engine room of the Lorune ship.",
+ "long": "The engineers' log goes back six hundred years, and includes what didn't work.",
+ "model": "second-memory/second_memory_engine_room.glb",
+ "values": {"place": "lorune_ship", "room": "engine_room", "stations": 3}
+}

@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_4",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Recto",
+ "state": "ready",
+ "short": "A cold world that opens and shuts like a book.",
+ "long": "The ice warms, cracks, cools and closes, once in every day of 22 hours, and has for longer than there have been readers.",
+ "system": "lorune_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 130 below, half of normal gravity. Deep parallel cracks, moving.",
+  "study": "The two walls of each crack match in every detail. Be out by evening."
+ }
+}

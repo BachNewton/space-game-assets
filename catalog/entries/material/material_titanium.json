@@ -1,0 +1,27 @@
+{
+ "id": "material_titanium",
+ "kind": "material",
+ "culture": "none",
+ "name": "Titanium ore",
+ "state": "planned",
+ "short": "Light, strong and slow to get out of the ground.",
+ "long": "Every suit, shuttle and artificial hip has some in it. Yards are always short of it.",
+ "look": "Black sand with a violet shine, in clear-lidded drums.",
+ "values": {
+  "price": 1.1,
+  "unit": "kilogram",
+  "mass_kg": 1,
+  "volume_m3": 0.0003,
+  "made_by": ["human", "pellin"],
+  "wanted_by": ["brannoc", "marowen", "stelk"],
+  "banned_by": [],
+  "danger": "none",
+  "found": {
+   "worlds": {"rock": 0.35, "lava": 0.3},
+   "asteroids": {"stony": 0.25},
+   "where": "Old dark lava plains on rock moons.",
+   "denser_than": 3200
+  },
+  "mining": {"hardness": 0.7, "kg_per_m3": 45, "how": "Crush it and keep the dark part."}
+ }
+}

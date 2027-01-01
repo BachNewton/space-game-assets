@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_people_kit",
+ "kind": "people_kit",
+ "culture": "ombrey",
+ "name": "Ombrey people kit",
+ "state": "ready",
+ "short": "Parts for a crowd of Ombrey people without look-alikes.",
+ "long": "Faces, hair, clothes and gear on one skeleton. A game shows the parts that one person needs and hides the rest, so that no two people in a room look the same.",
+ "model": "compound-interest/people-kit/ombrey_kit.glb",
+ "values": {"species": "ombrey"}
+}

@@ -1,0 +1,12 @@
+{
+ "id": "selvane_planet_5_moon_2_site",
+ "kind": "point_of_interest",
+ "culture": "selvane",
+ "name": "The Door for Two",
+ "state": "planned",
+ "short": "The Assembly locks away the secrets that it has agreed never to use.",
+ "long": "The Assembly locks away the secrets that it has agreed never to use. The door needs two people who don't trust each other, and the two keepers have been friends for years, so it no longer opens.",
+ "look": "The Assembly locks away the secrets that it has agreed never to use. The door needs two people who don't trust each other, and the two keepers have been friends for years, so it no longer opens.",
+ "values": {"world": "selvane_planet_5_moon_2", "number": 35, "type": "vault"},
+ "secret": "They need a stranger to be suspicious of. What they want to take out, they won't say."
+}

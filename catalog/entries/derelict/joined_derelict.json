@@ -1,0 +1,21 @@
+{
+ "id": "joined_derelict",
+ "kind": "derelict",
+ "culture": "joined",
+ "name": "Held Breath",
+ "state": "ready",
+ "short": "A Marowen ship, half taken in, that tore itself loose.",
+ "long": "The white had grown through one hull when the crew blew the couplings and let it go. They stayed on the side that was left. It wasn't large enough to reach a harbor.",
+ "model": "unanimous/space/derelict.glb",
+ "values": {
+  "abandoned_years": 6,
+  "way_in": "Her own boat bay, doors open.",
+  "salvage": ["good_star_chart", "good_hull_plate", "material_field_crystal"],
+  "hull": 2700
+ },
+ "scan": {
+  "glance": "Amber and white. The white part is smoother than it should be.",
+  "scan": "Two hulls Marowen, one no longer. The growth stopped the moment it was cut off.",
+  "study": "The last one alive wrote down how they had done it, step by step. It works. It costs one hull."
+ }
+}

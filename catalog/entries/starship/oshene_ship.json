@@ -1,0 +1,29 @@
+{
+ "id": "oshene_ship",
+ "kind": "starship",
+ "culture": "oshene",
+ "name": "Still Reckoning",
+ "state": "ready",
+ "short": "Upright blades around one slit of light: a ship that is a single instrument.",
+ "long": "The ship is one long instrument with two crews. Thirty-six Oshene measure in teams of eighteen and compare results once a year. Nothing aboard is there without a reason. She would rather leave than fire, because weapons disturb the measurements, and she usually knows that you are coming.",
+ "model": "still-reckoning/still_reckoning.glb",
+ "values": {
+  "role": "Science and proof",
+  "build": "light",
+  "split": {"shield": 20, "hull": 12, "beams": 12, "torpedoes": 6, "drive": 30, "reach": 3, "hide": 17},
+  "beam": {"name": "Gauge lances", "range_m": 5000, "interval_s": 4},
+  "torpedo": {"name": "Corollary torpedoes", "range_m": 9000, "interval_s": 16, "carried": 12},
+  "crew": {"normal": 36, "fewest": 5, "most": 46},
+  "cargo_t": 250,
+  "escape_places": 54,
+  "speed_ly_day": 0.8,
+  "range_ly": 260,
+  "jump_charge_s": 10,
+  "stance": {"distance_m": 6000, "leaves_at": 0.75}
+ },
+ "scan": {
+  "glance": "An Oshene ship: tall dark blades with one line of light between them.",
+  "scan": "Very quiet for her size. Long-range sensors of a quality that few others have. Light arms, fast engines.",
+  "study": "She noticed you some time before you noticed her. Her emitters sit flush in the blade edges: precise, far-reaching and seldom used."
+ }
+}

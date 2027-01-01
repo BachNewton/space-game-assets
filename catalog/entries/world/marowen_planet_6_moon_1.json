@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_6_moon_1",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Lastlight",
+ "state": "ready",
+ "short": "The last light in Marowen space.",
+ "long": "Beyond here the Concord has no harbor. It keeps one berth ready for whoever arrives from outside.",
+ "system": "marowen_system",
+ "orbit": [6, 1],
+ "values": {},
+ "scan": {
+  "scan": "Hard ice at 200 below. A small station with power, air and a light.",
+  "study": "The station's log has been open for two centuries. It holds eleven arrivals. Four of them were peoples whom nobody had met before."
+ }
+}

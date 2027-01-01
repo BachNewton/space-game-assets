@@ -1,0 +1,19 @@
+{
+ "id": "marowen_suit",
+ "kind": "spacesuit",
+ "culture": "marowen",
+ "name": "Marowen suit",
+ "state": "ready",
+ "short": "A light surveyor's suit with a long safety line.",
+ "long": "The line is always clipped to somebody. Marowen crews say that a person without a line is a chart without a harbor.",
+ "model": "open-horizon/marowen_eva.glb",
+ "values": {
+  "species": "marowen",
+  "air_hours": 9,
+  "coldest_c": -200,
+  "hottest_c": 110,
+  "mass_kg": 48,
+  "thruster_ms": 22,
+  "price": 1900
+ }
+}

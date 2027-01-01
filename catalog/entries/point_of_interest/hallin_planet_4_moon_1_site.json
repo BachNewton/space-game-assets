@@ -1,0 +1,12 @@
+{
+ "id": "hallin_planet_4_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "hallin",
+ "name": "The Practice Wreck",
+ "state": "planned",
+ "short": "The Rimewatch sank a ship in the ice on purpose, to train its rescuers.",
+ "long": "The Rimewatch sank a ship in the ice on purpose, to train its rescuers. Smoke, darkness and casualties are all part of the drill, and so are cries for help.",
+ "look": "The Rimewatch sank a ship in the ice on purpose, to train its rescuers. Smoke, darkness and casualties are all part of the drill, and so are cries for help.",
+ "values": {"world": "hallin_planet_4_moon_1", "number": 71, "type": "outpost"},
+ "secret": "The ice has shifted and the trainees really are trapped. They have called three times. Their teachers outside take it for the exercise, and the rule says that nobody may step in."
+}

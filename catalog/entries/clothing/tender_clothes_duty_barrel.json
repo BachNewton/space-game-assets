@@ -1,0 +1,12 @@
+{
+ "id": "tender_clothes_duty_barrel",
+ "kind": "clothing",
+ "culture": "tender",
+ "name": "Barrel shell, ship's colors",
+ "state": "ready",
+ "short": "A wide shell painted for ship's duty.",
+ "long": "The dent on the side is from a breach that it blocked for nine hours.",
+ "picture": "made-people/renders/67_tenders_crew.png",
+ "kit": "tender_people_kit",
+ "values": {"worn": "outfits", "part": "duty_barrel", "for": "crew", "carries_kg": 0, "price": 150}
+}

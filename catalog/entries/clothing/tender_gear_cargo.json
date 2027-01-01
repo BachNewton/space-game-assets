@@ -1,0 +1,12 @@
+{
+ "id": "tender_gear_cargo",
+ "kind": "clothing",
+ "culture": "tender",
+ "name": "Cargo rack",
+ "state": "ready",
+ "short": "A rack for the back.",
+ "long": "It was standard once. Now it is hired out by the day.",
+ "picture": "made-people/renders/67_tenders_crew.png",
+ "kit": "tender_people_kit",
+ "values": {"worn": "gear", "part": "cargo", "for": "anyone", "carries_kg": 80, "price": 30}
+}

@@ -1,0 +1,19 @@
+{
+ "id": "likewise_crew",
+ "kind": "person",
+ "culture": "likewise",
+ "name": "Likewise officer",
+ "state": "ready",
+ "short": "An officer who shows both wrists when greeting, every time.",
+ "long": "On a friendly ship it is a courtesy. On some worlds it has ended badly, and they go on doing it, because hiding would end worse.",
+ "model": "made-people/likewise_crew.glb",
+ "picture": "made-people/renders/likewise_crew_front.png",
+ "values": {
+  "species": "likewise",
+  "role": "Ship's officer",
+  "place": "human_ship",
+  "age": "none",
+  "fights": true,
+  "carries": ["likewise_scanner_tool"]
+ }
+}

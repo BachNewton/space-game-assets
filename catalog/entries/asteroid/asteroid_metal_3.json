@@ -1,0 +1,21 @@
+{
+ "id": "asteroid_metal_3",
+ "kind": "asteroid",
+ "culture": "none",
+ "name": "Iron heart",
+ "state": "ready",
+ "short": "The core of a world that never finished.",
+ "long": "900 m of metal. All the yards in known space could build from it for a generation. Whoever owns it will need a fleet.",
+ "model": "shared/asteroids/metal_giant.glb",
+ "picture": "shared/renders/asteroids.png",
+ "values": {
+  "type": "metal",
+  "can_land": true,
+  "materials": {"material_iron": 1, "material_platinum": 0.4, "material_gold": 0.2, "material_uranium": 0.1}
+ },
+ "scan": {
+  "glance": "A metal giant, 900 m.",
+  "scan": "Solid nickel-iron down to the center, magnetic, rich in platinum metals.",
+  "study": "It has its own faint magnetic field, a memory of the time when it was molten and something was growing around it."
+ }
+}

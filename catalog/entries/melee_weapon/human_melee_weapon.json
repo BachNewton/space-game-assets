@@ -1,0 +1,21 @@
+{
+ "id": "human_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "human",
+ "name": "Stay",
+ "state": "ready",
+ "short": "A baton that stuns and is meant to be the end of it.",
+ "long": "The name is what officers are taught to say first. Three times, loudly, and with the other hand open.",
+ "model": "common-resolve/equipment/stay.glb",
+ "values": {
+  "damage": 8,
+  "interval_s": 0.75,
+  "reach_m": 0.8,
+  "blocks": 0.3,
+  "hands": 1,
+  "price": 80,
+  "mass_kg": 0.9,
+  "special": "Off unless the handle is gripped. It can't be locked on.",
+  "stun": 45
+ }
+}

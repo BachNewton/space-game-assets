@@ -1,0 +1,16 @@
+{
+ "id": "oshene_planet_5",
+ "kind": "world",
+ "culture": "oshene",
+ "name": "Interval",
+ "state": "ready",
+ "short": "A banded giant that keeps the time of the outer system.",
+ "long": "Its storms return on a schedule. Its moons cross in front of it so regularly that ships without clocks have come home by them.",
+ "system": "oshene_system",
+ "orbit": [5],
+ "values": {},
+ "scan": {
+  "scan": "Hydrogen and helium, low density, broad rings with sharp edges.",
+  "study": "The edges of the rings are held by moons too small to see from here. The Order predicted four and found five."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "amarit_planet_3",
+ "kind": "world",
+ "culture": "amarit",
+ "name": "Mendhome",
+ "state": "ready",
+ "short": "The Amarit home world, lost once and mended by hand.",
+ "long": "Half of a shattered moon hangs above it as a ring. Everything that the Directorate broke has been repaired in gold, except for one garden, where no lamp is ever lit.",
+ "system": "amarit_system",
+ "orbit": [3],
+ "values": {"owner": "Amarit"},
+ "scan": {
+  "scan": "Breathable, 13 degrees, farms and small towns under a bright ring. Mended walls everywhere.",
+  "study": "Under many houses there is a second way out. The newest ones have it as well. Nobody here believes that it is over."
+ }
+}

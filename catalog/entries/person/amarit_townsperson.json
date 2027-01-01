@@ -1,0 +1,19 @@
+{
+ "id": "amarit_townsperson",
+ "kind": "person",
+ "culture": "amarit",
+ "name": "Amarit townsperson",
+ "state": "ready",
+ "short": "She sells mended cloth, and keeps the shelter under the street in order.",
+ "long": "There is food down there for ninety days. She changes it every spring and hopes to have wasted it.",
+ "model": "lamp-unbroken/civilians/amarit_townsperson.glb",
+ "picture": "lamp-unbroken/renders/60_civilians.png",
+ "values": {
+  "species": "amarit",
+  "role": "Mender and trader",
+  "place": "amarit_capital",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

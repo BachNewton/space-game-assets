@@ -1,0 +1,19 @@
+{
+ "id": "pellin_resident",
+ "kind": "person",
+ "culture": "pellin",
+ "name": "Pellin wharf resident",
+ "state": "ready",
+ "short": "He finds you a berth, a buyer or a way out.",
+ "long": "He asks for a tenth, and for nothing if there are children. There is a name on the overdue list that he never looks at.",
+ "model": "borrowed-fortune/civilians/pellin_resident.glb",
+ "picture": "borrowed-fortune/renders/60_civilians.png",
+ "values": {
+  "species": "pellin",
+  "role": "Dock broker",
+  "place": "pellin_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

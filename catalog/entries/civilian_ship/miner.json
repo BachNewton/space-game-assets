@@ -1,0 +1,31 @@
+{
+ "id": "miner",
+ "kind": "civilian_ship",
+ "culture": "none",
+ "name": "Stubborn Ounce",
+ "state": "ready",
+ "short": "A mining and salvage ship built around a crusher, owned by the eighteen who work her.",
+ "long": "One arm cuts, the other picks up, and both feed the mouth. Four legs grip the rock. In a wreck yard the same arms take ships apart, slowly, because there may be bodies aboard, or air. A tired driver is how people die in this trade, and anyone may call a stop.",
+ "model": "civilian-ships/stubborn_ounce.glb",
+ "picture": "civilian-ships/renders/3_miner.png",
+ "values": {
+  "role": "Mining and salvage",
+  "build": "dense",
+  "split": {"hull": 50, "beams": 8, "drive": 27, "reach": 15},
+  "beam": {"name": "Rock breaker", "range_m": 900, "interval_s": 1},
+  "tractor_range_m": 600,
+  "crew": {"normal": 18, "fewest": 3, "most": 24},
+  "cargo_t": 9000,
+  "escape_places": 24,
+  "speed_ly_day": 0.6,
+  "range_ly": 50,
+  "jump_charge_s": 45,
+  "stance": {"distance_m": 3000, "leaves_at": 0.9},
+  "price": 1900000
+ },
+ "scan": {
+  "glance": "A mining ship, 112 m, all arms.",
+  "scan": "Three engines from three other ships. A cutter that goes through hull plate as easily as stone.",
+  "study": "The hopper is half full and the crew are two months overdue for home. It has been a bad season."
+ }
+}

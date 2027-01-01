@@ -1,0 +1,11 @@
+{
+ "id": "human_gear_sling",
+ "kind": "clothing",
+ "culture": "human",
+ "name": "Shoulder sling",
+ "state": "ready",
+ "short": "A bag to wear across the back.",
+ "long": "It opens in front without being taken off.",
+ "kit": "human_people_kit",
+ "values": {"worn": "gear", "part": "sling", "for": "anyone", "carries_kg": 8, "price": 6}
+}

@@ -1,0 +1,19 @@
+{
+ "id": "joined_suit",
+ "kind": "spacesuit",
+ "culture": "joined",
+ "name": "Joined suit",
+ "state": "ready",
+ "short": "A seamless white suit that breathes for whoever is inside.",
+ "long": "The wearer doesn't need to be awake. The suit knows where to go.",
+ "model": "unanimous/joined_eva.glb",
+ "values": {
+  "species": "joined",
+  "air_hours": 24,
+  "coldest_c": -240,
+  "hottest_c": 180,
+  "mass_kg": 33,
+  "thruster_ms": 28,
+  "price": 1
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "stelk_planet_3_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "stelk",
+ "name": "The Appeal Queue",
+ "state": "planned",
+ "short": "Everyone who appeals a ruling waits in this hall for a number to come up.",
+ "long": "Everyone who appeals a ruling waits in this hall for a number to come up. Some were born here, places in line are left to children, and they keep order among themselves better than the guards do.",
+ "look": "Everyone who appeals a ruling waits in this hall for a number to come up. Some were born here, places in line are left to children, and they keep order among themselves better than the guards do.",
+ "values": {"world": "stelk_planet_3_moon_1", "number": 76, "type": "settlement"},
+ "secret": "The number on the board has not changed in nine years. Whoever leaves the line to ask why loses their place. Some of them have begun to talk about leaving it all together."
+}

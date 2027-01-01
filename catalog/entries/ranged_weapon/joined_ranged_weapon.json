@@ -1,0 +1,22 @@
+{
+ "id": "joined_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "joined",
+ "name": "Distant Courtesy",
+ "state": "ready",
+ "short": "A white ring that makes you sit down.",
+ "long": "It doesn't hurt. You stay awake, you can hear them coming, and they apologize. That is worse, say the few who have been brought back.",
+ "model": "unanimous/distant_courtesy.glb",
+ "values": {
+  "damage": 0,
+  "interval_s": 0.8,
+  "shots": 30,
+  "reload_s": 2,
+  "range_m": 45,
+  "hands": 1,
+  "price": 1,
+  "mass_kg": 1.6,
+  "special": "Stills the muscles of whoever it reaches. It can't do harm.",
+  "stun": 40
+ }
+}

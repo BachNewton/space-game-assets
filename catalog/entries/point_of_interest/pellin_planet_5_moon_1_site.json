@@ -1,0 +1,12 @@
+{
+ "id": "pellin_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "pellin",
+ "name": "The Warm Cove",
+ "state": "planned",
+ "short": "In the middle of the ice lies a green pool with warm water, soft light and a sheltered beach.",
+ "long": "In the middle of the ice lies a green pool with warm water, soft light and a sheltered beach. All of it is the lure of one enormous animal, and it has waited a long time.",
+ "look": "In the middle of the ice lies a green pool with warm water, soft light and a sheltered beach. All of it is the lure of one enormous animal, and it has waited a long time.",
+ "values": {"world": "pellin_planet_5_moon_1", "number": 55, "type": "living_thing"},
+ "secret": "A Pellin crew landed yesterday and reports that the place is perfect and that they don't mean to leave. Get them out before it closes."
+}

@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_5_moon_1",
+ "kind": "world",
+ "culture": "human",
+ "name": "Kiln",
+ "state": "ready",
+ "short": "A moon kept molten by the giant beside it.",
+ "long": "The pull of {human_planet_5} kneads this moon until it melts. The ground is cold, the lava isn't, and the difference can be one step.",
+ "system": "human_system",
+ "orbit": [5, 1],
+ "values": {},
+ "scan": {
+  "scan": "Sulfur frost over fresh lava. No air. The crust is moving in several places while you read this.",
+  "study": "The crust floats. What looks like solid ground is often a raft, and rafts on {human_planet_5_moon_1} go under in the end."
+ }
+}

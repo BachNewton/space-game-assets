@@ -1,0 +1,16 @@
+{
+ "id": "lorune_planet_1",
+ "kind": "world",
+ "culture": "lorune",
+ "name": "Scrape",
+ "state": "ready",
+ "short": "A scratched and airless rock, close to the star.",
+ "long": "Stone that has been scored and polished by everything that ever grazed it. Lorune scholars read it as the system's oldest page.",
+ "system": "lorune_system",
+ "orbit": [1],
+ "values": {},
+ "scan": {
+  "scan": "Rock, no air, 165 degrees. Long grooves, one of them straight and polished.",
+  "study": "The long groove isn't a fault. Something came in very flat and very fast, and it is still here."
+ }
+}

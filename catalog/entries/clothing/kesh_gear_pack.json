@@ -1,0 +1,11 @@
+{
+ "id": "kesh_gear_pack",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Assault pack",
+ "state": "ready",
+ "short": "A pack with a fixed load.",
+ "long": "The load was worked out two hundred years ago, to the gram.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "gear", "part": "pack", "for": "away_team", "carries_kg": 20, "price": 8}
+}

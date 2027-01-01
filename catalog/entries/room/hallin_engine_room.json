@@ -1,0 +1,11 @@
+{
+ "id": "hallin_engine_room",
+ "kind": "room",
+ "culture": "hallin",
+ "name": "Hallin engine room",
+ "state": "ready",
+ "short": "The engine room of the Hallin ship.",
+ "long": "Two engines, one always warm. The time from call to departure is painted on the wall: four minutes.",
+ "model": "long-winter/long_winter_engine_room.glb",
+ "values": {"place": "hallin_ship", "room": "engine_room", "stations": 4}
+}

@@ -1,0 +1,18 @@
+{
+ "id": "pellin_scanner",
+ "kind": "scanner",
+ "culture": "pellin",
+ "name": "Salvage reader",
+ "state": "ready",
+ "short": "Tells you what is inside, whether it works and what it would fetch.",
+ "long": "It was made to see through false panels, by people who make false panels.",
+ "model": "borrowed-fortune/salvage_reader.glb",
+ "values": {
+  "range_m": 60,
+  "seconds": {"scan": 3, "study": 12},
+  "best_at": ["machines", "goods"],
+  "price": 95,
+  "mass_kg": 0.9,
+  "special": "Gives a price along with everything it finds."
+ }
+}

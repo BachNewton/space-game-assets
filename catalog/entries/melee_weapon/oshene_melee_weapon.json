@@ -1,0 +1,20 @@
+{
+ "id": "oshene_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "oshene",
+ "name": "Two Halves",
+ "state": "ready",
+ "short": "Two blades that are only whole together.",
+ "long": "They are given to two people. Whoever draws one is expected to have asked the other.",
+ "model": "still-reckoning/two_halves.glb",
+ "values": {
+  "damage": 28,
+  "interval_s": 0.5,
+  "reach_m": 0.6,
+  "blocks": 0.4,
+  "hands": 2,
+  "price": 500,
+  "mass_kg": 1.1,
+  "special": "Two short blades that lock into one."
+ }
+}

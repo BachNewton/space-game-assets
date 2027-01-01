@@ -1,0 +1,20 @@
+{
+ "id": "likewise_suit",
+ "kind": "spacesuit",
+ "culture": "likewise",
+ "name": "Likewise suit",
+ "state": "ready",
+ "short": "A light suit for somebody who doesn't need air.",
+ "long": "The clear helmet isn't necessary. They wear it so that people can see a face.",
+ "model": "made-people/likewise_eva.glb",
+ "picture": "made-people/renders/likewise_eva_front.png",
+ "values": {
+  "species": "likewise",
+  "air_hours": 300,
+  "coldest_c": -230,
+  "hottest_c": 180,
+  "mass_kg": 41,
+  "thruster_ms": 20,
+  "price": 2800
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "human_planet_4",
+ "kind": "world",
+ "culture": "human",
+ "name": "Foundry",
+ "state": "ready",
+ "short": "A cold iron world where machines won their freedom.",
+ "long": "Yards and foundries have worked here since the first ships. The Tenders own a good part of it, bought with back wages after a court agreed that they were owed.",
+ "system": "human_system",
+ "orbit": [4],
+ "values": {"materials": {"material_iron": 0.8, "material_quartz": 0.1}},
+ "scan": {
+  "scan": "Iron-rich rock, no air to speak of, hundreds of heat sources under roofs. Most of the workers don't breathe.",
+  "study": "The oldest yards are listed as crime scenes and as monuments in the same register. The Tenders asked for both words."
+ }
+}

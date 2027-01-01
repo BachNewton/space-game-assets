@@ -1,0 +1,11 @@
+{
+ "id": "lorune_clothes_robe",
+ "kind": "clothing",
+ "culture": "lorune",
+ "name": "Reader's robe",
+ "state": "ready",
+ "short": "A long warm robe for cold reading rooms.",
+ "long": "They hang at the entrance and belong to nobody.",
+ "kit": "lorune_people_kit",
+ "values": {"worn": "outfits", "part": "robe", "for": "civilians", "carries_kg": 0, "price": 21}
+}

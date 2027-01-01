@@ -1,0 +1,12 @@
+{
+ "id": "amarit_planet_6_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "amarit",
+ "name": "The Sixteen Seconds",
+ "state": "planned",
+ "short": "The first exiles to come home had no lander left that could reach the ground, so they stepped off a 60 m cliff into deep snow.",
+ "long": "The first exiles to come home had no lander left that could reach the ground, so they stepped off a 60 m cliff into deep snow. Every returning crew still makes the same fall, which takes sixteen seconds here.",
+ "look": "The first exiles to come home had no lander left that could reach the ground, so they stepped off a 60 m cliff into deep snow. Every returning crew still makes the same fall, which takes sixteen seconds here.",
+ "values": {"world": "amarit_planet_6_moon_1", "number": 90, "type": "natural_wonder"},
+ "secret": "One set of prints runs to the edge, with no landing below. They belong to the pilot who should be flying the next ship home."
+}

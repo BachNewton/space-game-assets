@@ -1,0 +1,11 @@
+{
+ "id": "kesh_gear_pouches",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Belt pouches",
+ "state": "ready",
+ "short": "Twelve pouches, all alike.",
+ "long": "Eleven are for what the order lists.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "gear", "part": "pouches", "for": "away_team", "carries_kg": 5, "price": 4}
+}

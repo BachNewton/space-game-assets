@@ -1,0 +1,16 @@
+{
+ "id": "stelk_planet_4",
+ "kind": "world",
+ "culture": "stelk",
+ "name": "Remand",
+ "state": "ready",
+ "short": "A cold world to which people were sent.",
+ "long": "The Directorate calls it administrative. The Kindled use another word, and name the blocks by number when they speak of it.",
+ "system": "stelk_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "Ice and rock at 107 below. Empty buildings in rows, nine of them, with the heating off.",
+  "study": "There is room for forty thousand. The records list every repair in detail, and say little about the people."
+ }
+}

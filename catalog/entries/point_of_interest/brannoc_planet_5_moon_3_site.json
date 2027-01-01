@@ -1,0 +1,12 @@
+{
+ "id": "brannoc_planet_5_moon_3_site",
+ "kind": "point_of_interest",
+ "culture": "brannoc",
+ "name": "The Unforged Blade",
+ "state": "planned",
+ "short": "A splinter from the iron heart of a dead world stands 60 m high, with crystals in it as long as your arm.",
+ "long": "A splinter from the iron heart of a dead world stands 60 m high, with crystals in it as long as your arm. Every clan has tried to take a blade from it, and the broken tools lie at its foot with their makers' names.",
+ "look": "A splinter from the iron heart of a dead world stands 60 m high, with crystals in it as long as your arm. Every clan has tried to take a blade from it, and the broken tools lie at its foot with their makers' names.",
+ "values": {"world": "brannoc_planet_5_moon_3", "number": 45, "type": "natural_wonder"},
+ "secret": "One thin slice is gone, cut clean. Whoever took it has something that cuts better than the clans do."
+}

@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_clothes_uniform",
+ "kind": "clothing",
+ "culture": "ombrey",
+ "name": "House uniform",
+ "state": "ready",
+ "short": "Burgundy and brass, and always perfectly pressed.",
+ "long": "The House's mark is on the cuff, where it shows when somebody signs.",
+ "kit": "ombrey_people_kit",
+ "values": {"worn": "outfits", "part": "uniform", "for": "crew", "carries_kg": 0, "price": 75}
+}

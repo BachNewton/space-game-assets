@@ -1,0 +1,12 @@
+{
+ "id": "tender_clothes_bell",
+ "kind": "clothing",
+ "culture": "tender",
+ "name": "Bell shell",
+ "state": "ready",
+ "short": "A body shell that widens toward the bottom.",
+ "long": "It rings when it is struck. Some of them tune it.",
+ "picture": "made-people/renders/67_tenders_crew.png",
+ "kit": "tender_people_kit",
+ "values": {"worn": "outfits", "part": "bell", "for": "anyone", "carries_kg": 0, "price": 160}
+}

@@ -1,0 +1,12 @@
+{
+ "id": "ombrey_planet_6_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "ombrey",
+ "name": "The Ember Frost",
+ "state": "planned",
+ "short": "The bright sun never reaches the floor of this canyon, and only the faint orange one shines in.",
+ "long": "The bright sun never reaches the floor of this canyon, and only the faint orange one shines in. In that light a dark red frost grows in sheets as thick as an arm, built of the same molecules as living cells.",
+ "look": "The bright sun never reaches the floor of this canyon, and only the faint orange one shines in. In that light a dark red frost grows in sheets as thick as an arm, built of the same molecules as living cells.",
+ "values": {"world": "ombrey_planet_6_moon_1", "number": 66, "type": "natural_wonder"},
+ "secret": "How far it has come by itself on the way to life. In eleven years the canyon turns toward the bright sun and all of it boils away. The House that owns the ground wants to sell it by weight before then."
+}

@@ -1,0 +1,11 @@
+{
+ "id": "joined_capital",
+ "kind": "capital",
+ "culture": "joined",
+ "name": "The Remaking",
+ "state": "ready",
+ "short": "A city being taken apart to build a ship.",
+ "long": "There is no noise, no litter and no sign of anyone in charge. A ring more than a kilometer wide stands over the old streets, two thirds grown. It gets another street every eleven days.",
+ "model": "unanimous/capital/capital.glb",
+ "values": {"world": "joined_planet_3", "people": 2000000}
+}

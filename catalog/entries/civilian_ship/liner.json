@@ -1,0 +1,29 @@
+{
+ "id": "liner",
+ "kind": "civilian_ship",
+ "culture": "none",
+ "name": "The Scenic Route",
+ "state": "ready",
+ "short": "A passenger liner that calls where no fast ship bothers to.",
+ "long": "Six hundred travelers of one class: settlers, workers, students, people who must move. A cooperative of harbor towns owns her. For many places she is the only way in, and for some people the only way out. The purser decides about those whose papers are false.",
+ "model": "civilian-ships/the_scenic_route.glb",
+ "picture": "civilian-ships/renders/2_liner.png",
+ "values": {
+  "role": "Passengers",
+  "build": "light",
+  "split": {"shield": 20, "hull": 50, "drive": 30},
+  "crew": {"normal": 160, "fewest": 67, "most": 900},
+  "cargo_t": 1500,
+  "escape_places": 896,
+  "speed_ly_day": 1.5,
+  "range_ly": 60,
+  "jump_charge_s": 40,
+  "stance": {"distance_m": 5000, "leaves_at": 1},
+  "price": 5200000
+ },
+ "scan": {
+  "glance": "A passenger liner, 262 m, lit from end to end.",
+  "scan": "Seven hundred and sixty people, a light shield, no weapons.",
+  "study": "About forty of the passengers have papers printed on the same machine. The purser knows, and has written nothing down."
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "material_rare_earths",
+ "kind": "material",
+ "culture": "none",
+ "name": "Rare earths",
+ "state": "planned",
+ "short": "Every screen, magnet and scanner has some.",
+ "long": "It isn't really rare. Places where somebody will let you dig for it are.",
+ "look": "Pale pink and green powders in sealed jars, packed in a tray.",
+ "values": {
+  "price": 14,
+  "unit": "kilogram",
+  "mass_kg": 1,
+  "volume_m3": 0.0003,
+  "made_by": ["oshene", "lorune"],
+  "wanted_by": ["human", "selvane", "marowen"],
+  "banned_by": [],
+  "danger": "toxic",
+  "found": {
+   "worlds": {"desert": 0.15, "rock": 0.15},
+   "asteroids": {"carbon": 0.15, "stony": 0.08},
+   "where": "Dry sea beds, and cracks in old asteroids.",
+   "denser_than": 4400
+  },
+  "mining": {"hardness": 0.55, "kg_per_m3": 1.5, "how": "Leach it out with acid. What is left poisons the ground."}
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "amarit_clothes_coat",
+ "kind": "clothing",
+ "culture": "amarit",
+ "name": "Weather coat",
+ "state": "ready",
+ "short": "A long coat for a walk that may take longer than planned.",
+ "long": "The lining holds papers, seeds and a day's food. It always has.",
+ "kit": "amarit_people_kit",
+ "values": {"worn": "outfits", "part": "coat", "for": "civilians", "carries_kg": 2, "price": 12}
+}

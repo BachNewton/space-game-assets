@@ -1,0 +1,12 @@
+{
+ "id": "oshene_planet_2_site",
+ "kind": "point_of_interest",
+ "culture": "oshene",
+ "name": "The Turning Stone",
+ "state": "planned",
+ "short": "The wind on this world has blown one way forever.",
+ "long": "The wind on this world has blown one way forever. It has turned a boulder in its socket until it is a perfect ball, 12 m across, that spins once every four minutes.",
+ "look": "The wind on this world has blown one way forever. It has turned a boulder in its socket until it is a perfect ball, 12 m across, that spins once every four minutes.",
+ "values": {"world": "oshene_planet_2", "number": 21, "type": "natural_wonder"},
+ "secret": "The Oshene set clocks by it. It has slowed by a tenth of a second this year, so the wind of a whole planet is changing."
+}

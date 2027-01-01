@@ -1,0 +1,15 @@
+{
+ "id": "effect_system_blast",
+ "kind": "effect",
+ "culture": "none",
+ "name": "System failure",
+ "state": "ready",
+ "short": "Something aboard gives way and vents through the hull.",
+ "long": "Something aboard gives way and vents through the hull. Everybody's ships share this effect; the color of the light comes from the ship.",
+ "model": "shared/explosions/system_blast.glb",
+ "files": {"sheet": "shared/explosions/system_blast_sheet.png"},
+ "picture": "shared/renders/explosion_system_blast.png",
+ "values": {
+  "use": "A system blowing out on a damaged section."
+ }
+}

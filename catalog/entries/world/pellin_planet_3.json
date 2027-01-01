@@ -1,0 +1,16 @@
+{
+ "id": "pellin_planet_3",
+ "kind": "world",
+ "culture": "pellin",
+ "name": "The Landlord",
+ "state": "ready",
+ "short": "A ringed giant on which the whole system depends.",
+ "long": "It owns the moon that the Pellin live on, and takes its rent in tides. They have named its storms after their creditors.",
+ "system": "pellin_system",
+ "orbit": [3],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant with bright rings and five warm-sided storms. Strong tides on everything near it.",
+  "study": "Without its pull the home moon would freeze within a few thousand years. The Pellin have run the sum. They always do."
+ }
+}

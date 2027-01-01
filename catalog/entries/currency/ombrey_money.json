@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_money",
+ "kind": "currency",
+ "culture": "ombrey",
+ "name": "House bond",
+ "state": "planned",
+ "short": "Worth whatever the House behind it is worth.",
+ "long": "The bonds of eleven Houses are accepted everywhere. There used to be twelve, and whole towns had their savings in the twelfth.",
+ "look": "A stiff cream note edged in burgundy, with a raised gold seal and two signatures.",
+ "values": {
+  "form": "contract",
+  "marks_each": 10,
+  "way": "A written promise by a House, signed twice. It pays the bearer, in anything, anywhere a House has a door.",
+  "taken_by": ["ombrey", "stelk", "human", "lorune", "oshene"]
+ }
+}

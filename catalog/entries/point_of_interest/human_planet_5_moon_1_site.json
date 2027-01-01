@@ -1,0 +1,12 @@
+{
+ "id": "human_planet_5_moon_1_site",
+ "kind": "point_of_interest",
+ "culture": "human",
+ "name": "Station Adrift",
+ "state": "planned",
+ "short": "Three scientists built a station on solid rock.",
+ "long": "Three scientists built a station on solid rock. The rock turned out to be a slab afloat on a lava lake, and now it is drifting toward the place where the lake sinks back into the moon.",
+ "look": "Three scientists built a station on solid rock. The rock turned out to be a slab afloat on a lava lake, and now it is drifting toward the place where the lake sinks back into the moon.",
+ "values": {"world": "human_planet_5_moon_1", "number": 6, "type": "outpost"},
+ "secret": "How long the slab will last. The three won't leave yet: their readings are the first that foretell an eruption, and four more days would prove it for every settlement on a lava moon."
+}

@@ -1,0 +1,18 @@
+{
+ "id": "ombrey_scanner",
+ "kind": "scanner",
+ "culture": "ombrey",
+ "name": "Assay glass",
+ "state": "ready",
+ "short": "A lens that knows what something is worth and whether it is real.",
+ "long": "House appraisers swear on it. It has ended three marriages, one dynasty and a great many friendships.",
+ "model": "compound-interest/assay_glass.glb",
+ "values": {
+  "range_m": 0.5,
+  "seconds": {"scan": 3, "study": 25},
+  "best_at": ["goods", "minerals"],
+  "price": 1900,
+  "mass_kg": 0.4,
+  "special": "Tells the real from the copied, and by whom it was copied."
+ }
+}

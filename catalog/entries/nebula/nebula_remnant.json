@@ -1,0 +1,17 @@
+{
+ "id": "nebula_remnant",
+ "kind": "nebula",
+ "culture": "none",
+ "name": "Star remnant",
+ "state": "ready",
+ "short": "What is left of a star that blew apart.",
+ "long": "Its shell is still racing outward, full of charge. It wears shields down and makes metal that no world could.",
+ "model": "shared/nebulae/remnant_flythrough.glb",
+ "picture": "shared/renders/nebula_remnant.png",
+ "values": {"sensor_range_share": 0.4, "shield_recharge_share": 0.5},
+ "scan": {
+  "glance": "Torn threads of light in a great ring.",
+  "scan": "Charged gas and heavy elements. Shields recharge at half speed in here.",
+  "study": "All the gold in every ring and coin came out of something like this. It lasted for about a second."
+ }
+}

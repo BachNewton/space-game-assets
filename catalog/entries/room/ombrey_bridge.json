@@ -1,0 +1,11 @@
+{
+ "id": "ombrey_bridge",
+ "kind": "room",
+ "culture": "ombrey",
+ "name": "Ombrey bridge",
+ "state": "ready",
+ "short": "The bridge of the Ombrey ship.",
+ "long": "A bridge with a witness stand. No order to fire is valid until the Auditor has signed it.",
+ "model": "compound-interest/compound_interest_bridge.glb",
+ "values": {"place": "ombrey_ship", "room": "bridge", "stations": 7}
+}

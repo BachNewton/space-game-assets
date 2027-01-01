@@ -1,0 +1,22 @@
+{
+ "id": "lorune_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "lorune",
+ "name": "Long Line",
+ "state": "ready",
+ "short": "A precise emitter on two legs, for guarding a door from very far away.",
+ "long": "Archive guards fire at a boot's width in front of a person first. The mark that this leaves is known as the first footnote.",
+ "model": "second-memory/long_line.glb",
+ "values": {
+  "damage": 60,
+  "interval_s": 2.2,
+  "shots": 6,
+  "reload_s": 4,
+  "range_m": 250,
+  "hands": 2,
+  "price": 1300,
+  "mass_kg": 6.1,
+  "special": "Steady on its two legs; poor from the hip.",
+  "stun": 45
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "oshene_suit",
+ "kind": "spacesuit",
+ "culture": "oshene",
+ "name": "Oshene suit",
+ "state": "ready",
+ "short": "A suit for standing still for a very long time.",
+ "long": "Its joints lock, so that the wearer can hold an instrument for hours. The air is good for two full measurements.",
+ "model": "still-reckoning/oshene_eva.glb",
+ "values": {
+  "species": "oshene",
+  "air_hours": 16,
+  "coldest_c": -230,
+  "hottest_c": 140,
+  "mass_kg": 55,
+  "thruster_ms": 12,
+  "price": 3600
+ }
+}

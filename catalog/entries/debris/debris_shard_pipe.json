@@ -1,0 +1,12 @@
+{
+ "id": "debris_shard_pipe",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Pipe shard",
+ "state": "ready",
+ "short": "A short piece of pipe moving faster than a bullet.",
+ "long": "A short piece of pipe moving faster than a bullet. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/shard_pipe.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["material_copper"]}
+}

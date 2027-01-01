@@ -1,0 +1,22 @@
+{
+ "id": "stelk_ranged_weapon",
+ "kind": "ranged_weapon",
+ "culture": "stelk",
+ "name": "Lance carbine",
+ "state": "ready",
+ "short": "A square carbine that checks who is holding it.",
+ "long": "It reads the glove, looks up the officer, and logs each shot for review. Taken from its owner, it is a club.",
+ "model": "standing-order/lance_carbine.glb",
+ "values": {
+  "damage": 24,
+  "interval_s": 0.9,
+  "shots": 30,
+  "reload_s": 3,
+  "range_m": 80,
+  "hands": 2,
+  "price": 450,
+  "mass_kg": 4.4,
+  "special": "Won't fire for a person it has no record of.",
+  "stun": 45
+ }
+}

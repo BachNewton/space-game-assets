@@ -1,0 +1,20 @@
+{
+ "id": "selvane_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "selvane",
+ "name": "Last Word",
+ "state": "ready",
+ "short": "A short folding blade.",
+ "long": "It is carried for years and used once. The Assembly's advice is to have said something better first.",
+ "model": "unspoken-answer/last_word.glb",
+ "values": {
+  "damage": 30,
+  "interval_s": 0.5,
+  "reach_m": 0.9,
+  "blocks": 0.25,
+  "hands": 1,
+  "price": 700,
+  "mass_kg": 0.7,
+  "special": "Folds to the size of a pen and shows on no scanner."
+ }
+}

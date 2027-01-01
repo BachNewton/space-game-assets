@@ -1,0 +1,12 @@
+{
+ "id": "ombrey_planet_4_site",
+ "kind": "point_of_interest",
+ "culture": "ombrey",
+ "name": "The Waiting River",
+ "state": "planned",
+ "short": "This canyon floods about once in ninety years.",
+ "long": "This canyon floods about once in ninety years. In the dry bed, seeds and shelled animals sleep under a crust of salt, and the flood is twelve years late.",
+ "look": "This canyon floods about once in ninety years. In the dry bed, seeds and shelled animals sleep under a crust of salt, and the flood is twelve years late.",
+ "values": {"world": "ombrey_planet_4", "number": 62, "type": "living_thing"},
+ "secret": "The ice dam upstream is groaning. Without the flood the sleepers will die, and you could help the dam to break. But the canyon now has a camp in it, whose people had nowhere else to go."
+}

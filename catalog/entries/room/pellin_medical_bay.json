@@ -1,0 +1,11 @@
+{
+ "id": "pellin_medical_bay",
+ "kind": "room",
+ "culture": "pellin",
+ "name": "Pellin medical bay",
+ "state": "ready",
+ "short": "The medical bay of the Pellin ship.",
+ "long": "A bench, a locker, a good lamp, and a partner who has learned from books. It has delivered two babies.",
+ "model": "borrowed-fortune/borrowed_fortune_medical_bay.glb",
+ "values": {"place": "pellin_ship", "room": "medical_bay", "beds": 1}
+}

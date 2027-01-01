@@ -1,0 +1,16 @@
+{
+ "id": "marowen_planet_6",
+ "kind": "world",
+ "culture": "marowen",
+ "name": "Leeward",
+ "state": "ready",
+ "short": "A tilted blue giant with thin dark rings.",
+ "long": "It rolls around its star on its side, so each pole has decades of light and decades of dark. Past it there are no charts but the ones that visitors bring.",
+ "system": "marowen_system",
+ "orbit": [6],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant with narrow, dark rings. Its seasons last a human generation.",
+  "study": "Something knocked it over long ago. Its moon was born from the same blow."
+ }
+}

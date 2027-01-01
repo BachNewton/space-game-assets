@@ -1,0 +1,12 @@
+{
+ "id": "debris_shard_plate",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Plate shard",
+ "state": "ready",
+ "short": "A sharp scrap of hull plate.",
+ "long": "A sharp scrap of hull plate. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/shard_plate.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["material_iron"]}
+}

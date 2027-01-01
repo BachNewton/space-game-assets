@@ -1,0 +1,16 @@
+{
+ "id": "ombrey_planet_5_moon_2",
+ "kind": "world",
+ "culture": "ombrey",
+ "name": "Strongroom",
+ "state": "ready",
+ "short": "A frozen moon full of other people's treasures.",
+ "long": "What nobody may ever reach is stored under this ice. The owners include both sides of several wars.",
+ "system": "ombrey_system",
+ "orbit": [5, 2],
+ "values": {},
+ "scan": {
+  "scan": "Ice at 174 below over a maze of chambers. Every chamber is shielded.",
+  "study": "Some of the deposits are older than the Houses. The fees for them have never been late."
+ }
+}

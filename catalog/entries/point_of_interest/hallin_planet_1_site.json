@@ -1,0 +1,12 @@
+{
+ "id": "hallin_planet_1_site",
+ "kind": "point_of_interest",
+ "culture": "hallin",
+ "name": "The Walk in the Shade",
+ "state": "planned",
+ "short": "A crew was wrecked here with failing suits.",
+ "long": "A crew was wrecked here with failing suits. The line of shade creeps back and forth as the sun rocks, so they walked with it, 30 km a day, and piled up stones at each camp.",
+ "look": "A crew was wrecked here with failing suits. The line of shade creeps back and forth as the sun rocks, so they walked with it, 30 km a day, and piled up stones at each camp.",
+ "values": {"world": "hallin_planet_1", "number": 67, "type": "ruin"},
+ "secret": "The trail bends toward the pole, where the shade moves less, and the piles come closer and closer together. Somebody worked out how to stop walking."
+}

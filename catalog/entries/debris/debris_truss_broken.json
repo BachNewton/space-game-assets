@@ -1,0 +1,12 @@
+{
+ "id": "debris_truss_broken",
+ "kind": "debris",
+ "culture": "none",
+ "name": "Broken truss",
+ "state": "ready",
+ "short": "A length of light framework, twisted at one end.",
+ "long": "A length of light framework, twisted at one end. It drifts where its ship was lost, and keeps the speed that the blast gave it.",
+ "model": "shared/debris/truss_broken.glb",
+ "picture": "shared/renders/debris.png",
+ "values": {"salvage": ["material_titanium"]}
+}

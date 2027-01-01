@@ -1,0 +1,16 @@
+{
+ "id": "selvane_planet_4",
+ "kind": "world",
+ "culture": "selvane",
+ "name": "The Confidant",
+ "state": "ready",
+ "short": "A ringed blue giant that gives nothing away.",
+ "long": "The Assembly named it. They say that it has heard everything and repeated none of it.",
+ "system": "selvane_system",
+ "orbit": [4],
+ "values": {},
+ "scan": {
+  "scan": "Ice giant with dark rings. Thick clouds that swallow sensor beams at every depth.",
+  "study": "Objects are parked in the cloud layer, at the one height where the pressure holds them up. They don't answer."
+ }
+}

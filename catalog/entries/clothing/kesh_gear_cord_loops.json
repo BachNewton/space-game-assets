@@ -1,0 +1,11 @@
+{
+ "id": "kesh_gear_cord_loops",
+ "kind": "clothing",
+ "culture": "kesh",
+ "name": "Looped cord",
+ "state": "ready",
+ "short": "A cord in loops, made by somebody for somebody.",
+ "long": "It isn't equipment. It has been worn through eleven assaults.",
+ "kit": "kesh_people_kit",
+ "values": {"worn": "gear", "part": "cord_loops", "for": "anyone", "carries_kg": 0, "price": 0.5}
+}

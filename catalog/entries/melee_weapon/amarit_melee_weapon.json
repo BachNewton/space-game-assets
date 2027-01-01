@@ -1,0 +1,20 @@
+{
+ "id": "amarit_melee_weapon",
+ "kind": "melee_weapon",
+ "culture": "amarit",
+ "name": "Furrow staff",
+ "state": "ready",
+ "short": "A farmer's staff that outlasted an army.",
+ "long": "Weapons were forbidden under the occupation and staffs were not. Amarit children still learn all twenty-four holds, as a dance.",
+ "model": "lamp-unbroken/furrow_staff.glb",
+ "values": {
+  "damage": 30,
+  "interval_s": 0.85,
+  "reach_m": 1.8,
+  "blocks": 0.45,
+  "hands": 2,
+  "price": 30,
+  "mass_kg": 2,
+  "special": "A planting staff. It doesn't look like a weapon."
+ }
+}
