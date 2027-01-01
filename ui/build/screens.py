@@ -157,7 +157,7 @@ def _(s):
 @screen("settings_together", "Settings: play together", "menu", CR + "12_bridge_wide.png", about="Who may join, and how players talk to each other.")
 def _(s):
     def sample(p):
-        p.para("Seen by others as", SMALL, SOFT).title("Ines", "First officer", "map/player", OWN, size=STRONG).rule()
+        p.para("Seen by others as", SMALL, SOFT).title("Ines", "Captain", "map/player", OWN, size=STRONG).rule()
         p.para("Only friends can find your ship.", BODY)
     settings(s, "settings_together", [
         dict(id="who_joins", title="Who may join", value="Friends", options=["Friends", "Invited only", "Anyone", "Nobody"]),
@@ -400,11 +400,11 @@ def _(s):
     choices(s, (("say", "Tell them the truth.", None, None), ("consult", "Ask the two of them first.", None, None), ("science", "Ask for the second signature.", None, None)), "The Directorate wants them for it. What do I tell it?", "The captain", None, 420, 36)
 
 
-@screen("invitation", "An invitation", "first person", CR + "12_bridge_wide.png", about="A friend asks the player to come. It stands at the side without stopping the game and waits. Joining takes a held button, so nobody joins by accident.")
+@screen("invitation", "An invitation", "first person", CR + "12_bridge_wide.png", about="A friend asks the player to come. It stands at the side while the world goes on, until it is answered. Joining takes a held button, so nobody joins by accident.")
 def _(s):
     w = 560 * s.g
     with s.panel("invitation", "right", W - MX - w, MY - 4, w, op=.9, pad=30, data=dict(who=("invite.from", "Ines"))) as p:
-        p.title("Ines asks you aboard", size=STRONG)
+        p.title("Ines calls your ship", size=STRONG)
         p.keys([("a", "Hold to join", dict(keys=dict(a="key_j"))), ("b", "Not now", dict(go="first_person"))], 46, BODY)
 
 

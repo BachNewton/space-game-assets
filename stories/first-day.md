@@ -53,8 +53,8 @@ Everything below can be done, and most of it without opening a conversation. Non
 | Give Sarkis another cabin, or their own | Ask the science lab to look for the tone |
 | Leave the list unsigned. Sleep | Ask the captain for a day's delay |
 
-**Time:** it is 16:00, and it stays 16:00 until the player spends some of it. A test takes an hour, an evening with somebody takes the evening, and there is room for about six such things before the morning. Looking around, reading and thinking cost nothing. The ship leaves
-after the player has gone to sleep, and not before.
+**Time:** the ship is in the middle of its afternoon watch, and lives on around the player: people load, eat, argue, go off duty. The story goes on when the player decides something. A test takes an hour, an evening with somebody takes the evening, and there
+is room for about six such things before the morning. Looking around, reading and thinking cost nothing. The ship leaves after the player has chosen to go to sleep.
 
 ## Where each road leads
 

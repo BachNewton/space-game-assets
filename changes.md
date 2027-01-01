@@ -25,8 +25,10 @@ For engineers who already load these assets. The notes of release v3 come from t
   Shoal, Farthing and Skint. The moon Interest circles backward (`inclination_deg` 178.1). In `effects/weather.json`, Crucible has no air and Stillhammer no lightning. Sweetheart Deal, Tarn, Quench, Second Hand, Sealing
   and Brinewell have weather now.
 - **New culture** `idrin`, the administrators of the Mandate: planned, no model yet.
+- **Co-op:** a player who joins a friend's world is the captain of a different ship, and may come aboard the friend's ship.
 - **Names and languages.** Each `culture` has `language` (sound, own name, names that others use, words that stay untranslated), and each home world has `names`.
-- **No timer.** The clock of the game moves only through the new effect `pass_hours`. Scenes have lost `view` and `camera`: everything is seen through the player's eyes.
+- **`meanwhile`** in a dialogue says what goes on around a decision, for as long as the player thinks.
+- **The world never freezes, and nothing rushes the player.** The story's hours pass only through the new effect `pass_hours`. No timers. Scenes have lost `view` and `camera`: everything is seen through the player's eyes.
 - **First person only.** There is no camera behind the ship or the person, and no display over the view (`ui/style.md`, "Through your own eyes"). Flight, battle, docking, scans, maps, cargo and trade have no screens:
   they happen in the world, on the glass of consoles, tables, wrists and beds (`ui/instruments/instruments.json`).
 - **Effects** (`effects/README.md`) and **menus, instruments, icons and fonts** (`ui/style.md`) are new. None has been tried in a game engine.

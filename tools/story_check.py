@@ -182,7 +182,7 @@ def check(entries, built, problem, note):
             if kind(p) != "character":
                 problem(i, f"names {p}, who is no character")
         if e["kind"] == "dialogue":
-            talk(i, v, problem, clip)
+            talk(i, v, problem, clip, kind)
         elif e["kind"] == "scene":
             last = 0
             for a in v["acts"]:
@@ -215,7 +215,7 @@ def check(entries, built, problem, note):
 ROOM_KIND = {"engine": "engine_room", "medical": "medical_bay"}         # the floor plan's word: the catalog's word
 
 
-def talk(i, v, problem, clip):
+def talk(i, v, problem, clip, kind):
     nodes, out = v["nodes"], {}
     for n, x in nodes.items():
         out[n] = [a.get("next") for a in x["answers"]] if "answers" in x else [x.get("next")]
@@ -225,6 +225,23 @@ def talk(i, v, problem, clip):
             problem(i, f"{n}: every answer needs something, so a player may have none")
         if "clip" in x:
             clip(i, x["who"], x["clip"])
+        around = x.get("meanwhile", [])
+        if around and "answers" not in x:
+            problem(i, f"{n} has meanwhile, but nothing to decide")
+        if around and sum(not a.get("once") for a in around) < 6:
+            problem(i, f"{n}: fewer than six things in meanwhile may come again, so a player would hear the loop")
+        for a in around:
+            need = NEEDS[a["do"]]
+            if need not in a or (a["do"] != "effect") != ("who" in a):
+                problem(i, f"{n}: {a['do']} in meanwhile needs {need}" + ("" if a["do"] == "effect" else " and who"))
+            elif a["do"] == "say" and len(a["line"].split()) > 7:
+                problem(i, f"{n}: a call in meanwhile has more than seven words: {a['line']}")
+            elif a["do"] == "play":
+                clip(i, a["who"], a["clip"])
+            elif a["do"] == "effect" and kind(a["effect"]) != "effect":
+                problem(i, f"{n} shows {a['effect']}, which is no effect")
+            if "who" in a and kind(a["who"]) != "character":
+                problem(i, f"{n} names {a['who']}, who is no character")
         for m in out[n]:
             if m and m not in nodes:
                 problem(i, f"{n} leads to {m}, which doesn't exist")
@@ -337,6 +354,9 @@ def lines(built):
         if k == "dialogue":
             for n, x in v["nodes"].items():
                 out[f"{i}.{n}"] = {"who": x["who"], "text": x["line"], "spoken": True}
+                for m, a in enumerate(x.get("meanwhile", []), 1):
+                    if a["do"] == "say":
+                        out[f"{i}.{n}.meanwhile_{m}"] = {"who": a["who"], "text": a["line"], "spoken": True}
                 for m, a in enumerate(x.get("answers", []), 1):
                     out[f"{i}.{n}.answer_{m}"] = {"who": "player", "text": a["text"], "spoken": False}
                     if "means" in a:

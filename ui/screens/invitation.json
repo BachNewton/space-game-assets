@@ -6,7 +6,7 @@
   1920,
   1080
  ],
- "about": "A friend asks the player to come. It stands at the side without stopping the game and waits. Joining takes a held button, so nobody joins by accident.",
+ "about": "A friend asks the player to come. It stands at the side while the world goes on, until it is answered. Joining takes a held button, so nobody joins by accident.",
  "layers": [
   "panels"
  ],

@@ -62,6 +62,8 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | What the glass in a ship shows: flight, docking, shields, their ship, chart and more, 18 pictures with their moving parts (`ui/instruments/`) | Ready; only in the human colors |
 | Glass that an engine can draw on, in every room, shuttlecraft, suit and device: a part of its own with its own coordinates | Missing |
 | Each people's and home world's own name, what others call it, and words that stay untranslated | Ready as a starting place. The same for capitals, stations and other worlds: missing |
+| Enough for a battle that goes on around a decision: different hits, shakes, sparks, smoke, failing lamps, ways to brace, stumble and call out, seen from every seat | Partly: effects and clips exist, and haven't been counted and tried together on the bridge |
+| Battles in the story format: who is there, what each side wants, the large orders, and the decisions in the middle | Missing |
 | Signs, maps and chart tables with a people's own name first | Missing |
 | The player's notes, a strip of light for the shots on each weapon, an air ring on the wrist of each suit | Missing |
 | Menus, settings, controls, answers in a talk: 17 screens with their data (`ui/screens/`) | Ready; untested in a game engine |

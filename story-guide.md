@@ -150,16 +150,50 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 
 - **A first officer knows every station a little and owns none.** They can take the helm for an hour or hold a lamp in the engine room, and somebody else there is better at it. What only they can do is understand the whole, listen, guide, and help to decide.
 - **Story comes through what that person can see and hear.** No scene that the player isn't in. What happens elsewhere arrives by a voice, a face or a trace.
-- **Co-op is part of the game,** but a second player never fills a crew station. Who they are is open.
 
-## Time is spent, and never runs out
+## A friend comes: the visiting captain
 
-**No clock runs while the player plays.** Time moves when they choose to do something that takes time: an evening with somebody, a watch in the engine room, a night's sleep, a journey. Within a scene it stands still, however long they look around, think, or say nothing.
+**In their own world every player is the first officer. In a friend's world they are the captain of another ship.** They come when called, help from their own bridge, or go aboard the friend's ship and take part in the story there.
 
-- **The choice is what to spend it on.** A day has room for a few such things, and not for all. Before spending, the player knows roughly what it takes: "That will be the whole evening."
-- **Nothing counts down.** No timer, no answer that vanishes, no "hurry". Silence is an answer only if the player chooses it.
-- **Urgency is a matter of order.** Two calls, and one ship: whoever is second waits longer. The player decides who that is, and may think as long as they like.
-- **Somebody may leave because the player went elsewhere first,** never because they took long to get there.
+- **The world and its story belong to the host.** The visitor changes what happens in it by what they do, like anybody else who lives there.
+- **Nobody commands the other.** A captain stands above a first officer, and has nothing to say on somebody else's ship. The host's captain receives the visitor as an equal. That gives both players something the other lacks.
+- **From the outside:** the visitor's ship can tow, shield, search, carry people, stand between two sides, or be somewhere else at the same moment. It is their ship and their crew that they put at risk.
+- **Aboard as a guest:** the crew of the host talks to the visitor differently. They ask a strange captain for things that they wouldn't ask their own first officer, they are more polite, and some are less honest. Two players who compare what they heard know more than one.
+- **The visitor never fills a station** and is never needed for one. Every story works without them. With them it gets more roads, and not more of the same.
+- **What the two want may differ.** The visitor's ship has a crew, a people and orders of its own. A dilemma may put them on two sides, and then the other side has a voice and reasons. The game never makes them enemies, and never says who was right.
+- **Coming and going are part of the world:** a ship arrives and hails, a ship takes its leave. Nobody appears out of nothing, and nobody in the middle of a talk falls silent because a player has left.
+- **The host's time counts.** An evening passes when the host spends it, and the visitor is asked first.
+- **In talks** each speaks for themself, and nobody votes. Whoever was asked answers. What the other says at that table is heard by everyone there.
+
+## The world never freezes, and never hurries
+
+**Time is always moving, and the story moves when the player decides something.** People work, eat, talk, change watches and go to bed. Ships come and go. The player can stand in the middle of it, explore as long as they like, and miss nothing that matters.
+
+- **Life goes on by itself.** It never stops for the player, and nobody stands frozen until spoken to. A person who has asked something turns back to their work, and takes up the thread when the player returns.
+- **What changes the story needs a decision.** The harbor's answer, the departure, the quarrel that breaks out: each follows from something that the player did, said, or chose to leave alone. Never from how long they took.
+- **Larger pieces of time are chosen:** an evening with somebody, a watch in the engine room, a night's sleep, a journey. There is room for a few before the next turn of the story, and not for all. The player knows roughly what each takes: "That will be the
+  whole evening."
+- **No countdown,** no answer that vanishes, no "hurry". Silence is an answer only if the player chooses it.
+- **Urgency is a matter of order.** Two calls, and one ship: the player decides who comes second, and that has its price. How long they think about it has none.
+- **Battles move by themselves** ("Battles", below).
+
+## Battles
+
+**They run in real time, and the player mostly decides what matters, not every shot.** How that plays is up to the engine. There are two kinds, and a battle may change from one to the other:
+
+- **The battle as a part of the story.** What happens is written, and the player decides in the middle of it: whom we shield, whether we follow, what we tell those who surrender. While they think, the ship stays under heavy fire, in a loop that must not feel like one:
+  hits, sparks, a lamp that fails, someone who calls out. None of it decides anything. The next turn comes with the decision, and thinking long costs nothing. It is an illusion, and a player who takes the moment seriously keeps it alive with us.
+- **The battle as something one does.** The player gives the large orders, such as protect them, hold the distance, break off, or sits down and takes the helm or the weapons. Then it is their hands, and the crew does the rest.
+
+For both:
+
+- **The crew is good at its work.** If the player gives no order, it goes on sensibly with the last one.
+- **A loop that doesn't show:** at least eight different things go on around a decision (`meanwhile`), in changing order, with uneven pauses. Calls say what goes on ("Another hit, port side!") and never what would change things ("Shields are gone!"), because it will be
+  said again. Nobody says "hurry" twice.
+- **Orders are few and mean something.** Each can be said in one sentence, and shows at once in what the ship does.
+- **Nobody has to take the controls.** Each battle can be led from standing, by voice, and is not worse for it.
+- **A battle is about something other than winning:** someone to be got out, something to be stopped, time for others. Breaking off and talking are always possible, if the other side would do it.
+- **What it did stays.** Damage, the wounded and the dead are still there afterward, aboard and in what people say.
 
 ## Heard, not read
 
@@ -201,6 +235,8 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 - Numbers appear only where someone feels them.
 
 ## How a story is made
+
+Ideas that wait for their turn are in `stories/ideas.md`.
 
 1. **The choice first, with Kyle.** Before a line is written, lay out: the situation and why it is hard; what each person wants and why; what the player can do, including nothing, and what each thing gets and costs, and whom;
    the ways out a clever player will try; which of all this is done rather than said; what stays unknown. Kyle decides.

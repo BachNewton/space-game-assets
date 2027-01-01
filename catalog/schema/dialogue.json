@@ -151,6 +151,57 @@
          "additionalProperties": false
         },
         "description": "The player chooses. An answer without next ends the dialogue"
+       },
+       "meanwhile": {
+        "type": "array",
+        "minItems": 8,
+        "description": "What goes on around the player until they decide, in loose order and without an end. Nothing in it changes the story",
+        "items": {
+         "type": "object",
+         "properties": {
+          "do": {
+           "enum": [
+            "say",
+            "play",
+            "effect"
+           ]
+          },
+          "who": {
+           "$ref": "common.json#/$defs/id",
+           "description": "say, play: a character"
+          },
+          "line": {
+           "type": "string",
+           "minLength": 2,
+           "maxLength": 90,
+           "description": "say: under eight words"
+          },
+          "clip": {
+           "type": "string",
+           "minLength": 2,
+           "maxLength": 40,
+           "description": "play: a clip of the person"
+          },
+          "effect": {
+           "$ref": "common.json#/$defs/id",
+           "description": "effect: an entry of the kind effect"
+          },
+          "variant": {
+           "type": "string",
+           "minLength": 2,
+           "maxLength": 40,
+           "description": "effect: which form of it"
+          },
+          "once": {
+           "type": "boolean",
+           "description": "Never again after the first time. For what would sound false when repeated"
+          }
+         },
+         "required": [
+          "do"
+         ],
+         "additionalProperties": false
+        }
        }
       },
       "required": [

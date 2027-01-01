@@ -90,7 +90,7 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | `fact` | One thing that the story remembers: yes or no, a number, or one of several words. A saved game stores its value, under its id |
 | `character` | Somebody with a name: their role, where they usually are, whose model they use (`stand_in` says that it is only borrowed), and how much they trust the player at the start, 0 to 100 |
 | `dialogue` | Nodes that lead to each other, starting with `first`. A node has a speaker and a line, and then `next`, or `answers` for the player, or neither: then it ends |
-| `scene` | Acts on a timeline, in seconds, seen through the player's own eyes. It never waits for the player to be quick, and never decides anything while it runs |
+| `scene` | Acts on a timeline, in seconds, seen through the player's own eyes. It never asks the player to be quick, and never decides anything for them |
 | `quest` | Steps. A step is done when its `done_when` is true. Then comes `next`, the first of its `branches` that is true, or an ending (`ends`) |
 
 **Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `has`, `quest` (with `is`), `did` (with `to`, and `at_least` or `at_most`), `supply` (with `in` and `is`) or `trade_with` (with `is`).
@@ -113,7 +113,7 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | `stole_from` | times | Whether or not somebody saw |
 | `sent` | times | The player ordered this person to do something dangerous or unwelcome |
 
-- **The clock of the game stands still until the player does something that takes time.** Only `pass_hours` moves it: an evening with somebody, a watch, a night's sleep, a journey. The answer that leads to it says so (`means`).
+- **The world is always moving; the story's time moves by decisions.** People, ships and light go on without end. What stories count in hours and days moves only through `pass_hours`: an evening with somebody, a watch, a night's sleep, a journey. The answer that leads to it says so (`means`).
   A game measures no time within a scene, and no condition can ask for it. `days_since` counts days that passed this way.
 - `to` is an id. A culture's id stands for everyone and everything of that culture. `during` limits it to one quest, and `days_since` waits until the last time is that long ago.
 - `at_most: 0` asks for what the player did **not** do.
@@ -129,6 +129,8 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 
 - A dialogue or scene with `starts_when` begins as soon as that is true. Without it, something has to `start` it. It runs once, unless `again` is true.
 - Rooms are ids from the floor plan of `place`, and markers are points in the model of that room.
+- **`meanwhile`** in a node with answers is what goes on around the player until they decide: calls, movements, effects such as hits and sparks. Play them in changing order with uneven pauses, for as long as it takes. What is marked `once` comes only once.
+  Nothing in it changes the story.
 - An answer whose `needs` isn't met isn't shown. `means` tells the player roughly what they would be doing.
 - **Text:** every line has an id of its own in `catalog/text/en.json`, such as `<dialogue>.<node>.answer_2`, with its speaker and whether it is spoken. A translation is a copy with the same ids. Recordings get the same ids as names.
 - `draft: true` means that the words aren't accepted yet. Build with them, but don't record or translate them.
