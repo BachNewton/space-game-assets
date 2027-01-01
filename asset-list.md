@@ -20,7 +20,8 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Movements for playing: hand to hand attacks, block, dodge and stagger, aim and shoot from cover, climb a ladder, press, pull, pick up, carry, use a tool, scan, mine | Missing or being made; `tools/clips.py` has the list |
 | Player characters: a choice of faces, bodies, hair and clothes, so that two players on one ship look different | Partly: the people's kits |
 | Shuttlecraft cockpits that hold up in first person, with working controls | Missing; cabins are simple |
-| Bridge, medical bay, engine room | Being raised |
+| Bridge, medical bay, engine room | At the new standard on the Common Resolve; the other 12 ships are to follow |
+| Briefing room | Ready on the Common Resolve; missing on the other 12 ships |
 | The other rooms, hallways and lifts (`interior-standard.md`) | Planned |
 | Walkable space stations, eleven rooms each (`interior-standard.md`) | Planned, *Open Door* first. Stations have bays on the outside today, not yet measured against the cargo bay rule |
 | Airlocks and handholds on the outside of stations | On *Quiet Address* (airlocks only) and *Returning Place*; missing on the other 11 |

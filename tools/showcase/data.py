@@ -98,6 +98,12 @@ CHAPTERS = [
  ("Bridge", ("bridge",)),
  ("Engine room", ("engine",)),
  ("Medical bay", ("medical",)),
+ ("Briefing room", ("briefing",)),
+ ("Security", ("security",)),
+ ("Officer quarters", ("officer_quarters",)),
+ ("Crew quarters", ("crew_quarters",)),
+ ("Transporter room", ("transporter",)),
+ ("Hallways", ("hallways",)),
  ("Airlock", ("airlock", "boarding")),
  ("Civilians", ("civilian", "small_tender")),
  ("Spacesuit", ("eva", "suit", "on_the_hull")),
@@ -109,7 +115,7 @@ CHAPTERS = [
  ("Crew", ("crew", "tender", "alcove")),
  ("Ship", ("",)),
 ]
-ORDER = ["Ship", "Combat", "Bridge", "View from the bridge", "Engine room", "Medical bay", "Airlock", "Small craft and hangar", "Station", "Crew", "Away team and people", "Civilians", "Movement", "Equipment", "Spacesuit",
+ORDER = ["Ship", "Combat", "Bridge", "View from the bridge", "Engine room", "Medical bay", "Briefing room", "Security", "Officer quarters", "Crew quarters", "Transporter room", "Hallways", "Airlock", "Small craft and hangar", "Station", "Crew", "Away team and people", "Civilians", "Movement", "Equipment", "Spacesuit",
          "Home world and system", "Capital city", "Damage and wreck", "Derelict", "Beacon and satellites"]
 NOTES = [
  ("Start with these", [

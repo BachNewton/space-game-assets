@@ -38,12 +38,12 @@ LOOK = {
 }
 DAY = {"still-reckoning", "long-winter", "second-memory", "unanimous"}
 ACTS = [("The ship", ["Ship", "Combat", "Small craft and hangar", "Station", "Damage and wreck"]),
-        ("On board", ["Bridge", "View from the bridge", "Engine room", "Medical bay", "Airlock"]),
+        ("On board", ["Bridge", "View from the bridge", "Engine room", "Medical bay", "Briefing room", "Security", "Officer quarters", "Crew quarters", "Transporter room", "Hallways", "Airlock"]),
         ("The people", ["Crew", "Away team and people", "Civilians", "Movement", "Spacesuit", "Equipment"]),
         ("The worlds", ["Home world and system", "Capital city"]),
         ("Adrift", ["Derelict", "Beacon and satellites"])]
 # chapter: the model that the hangar opens for it
-MODEL = {"Small craft and hangar": "{craft}\\.glb", "Station": "{station}\\.glb", "Damage and wreck": "damaged\\.glb", "Bridge": "_bridge\\.glb", "Engine room": "engine_room\\.glb", "Medical bay": "medical_bay\\.glb",
+MODEL = {"Small craft and hangar": "{craft}\\.glb", "Station": "{station}\\.glb", "Damage and wreck": "damaged\\.glb", "Bridge": "_bridge\\.glb", "Engine room": "engine_room\\.glb", "Medical bay": "medical_bay\\.glb", "Briefing room": "_briefing\\.glb", "Security": "_security\\.glb", "Officer quarters": "_officer_quarters\\.glb", "Crew quarters": "_crew_quarters\\.glb", "Transporter room": "_transporter\\.glb", "Hallways": "_hallways\\.glb",
          "Crew": "/crew/|_crew\\.glb", "Away team and people": "_kit\\.glb", "Civilians": "civilian", "Spacesuit": "_eva\\.glb", "Equipment": "/equipment/", "Capital city": "capital\\.glb", "Derelict": "derelict\\.glb",
          "Beacon and satellites": "beacon\\.glb", "Ship": "{ship}\\.glb"}
 FONTS = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..600&family=Antonio:wght@600&display=block">'

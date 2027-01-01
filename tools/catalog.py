@@ -29,7 +29,7 @@ NOT_ALONE = re.compile(r"_LOD\d\.glb$|_sections\.glb$|_shield\.glb$|/effects/|/d
 PICTURES = {"starship": "1_hero", "shuttlecraft": "6_craft", "station": "15_station_hero", "beacon": "34_beacon", "satellite": "35_satellites", "derelict": "33_derelict", "system": "25_system",
             "capital": "50_capital_orbit", "spacesuit": "22_eva_front", "ranged_weapon": "19_equipment", "melee_weapon": "19_equipment", "scanner": "19_equipment", "tool": "19_equipment",
             "people_kit": "67_people_crew", "clothing": "67_people_crew"}
-ROOM_PICTURES = {"bridge": "12_bridge_wide", "engine_room": "62_engine_room", "medical_bay": "64_medical_bay", "airlock": "28_airlock_inside"}
+ROOM_PICTURES = {"bridge": "12_bridge_wide", "engine_room": "62_engine_room", "medical_bay": "64_medical_bay", "airlock": "28_airlock_inside", "briefing": "20_briefing_door"}
 # Which way a marker's own +Z points (that is -Y in Blender). +Y is up. Only kinds on which the guides or all of today's models agree
 MARKERS = {"axis": [0, 0, 1], "up": [0, 1, 0], "kinds": {
     "Port": "straight out of the docking collar", "PortMedium": "straight out of the docking collar", "PortLarge": "straight out of the docking collar", "Airlock": "out of the ship",

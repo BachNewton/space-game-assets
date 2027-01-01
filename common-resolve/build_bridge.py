@@ -924,7 +924,7 @@ def control_report(top, prefix=("RCS_", "Main_"), arm=80.0, share=.2):
 # ================================================================ where the room sits in the ship
 A, FRONT, REAR = 7.2, 6.4, 5.6                   # half width, and distance from the origin to the front and back walls
 SKIN = .30                                       # wall thickness
-SHIP_AT = Vector((0, -55.0, 10.2))                # the floor lies just above the ship's upper hull, inside the bridge crown
+SHIP_AT = Vector((0, -111.6, -1.16))             # the bow, on the upper deck: the visitors' deck is level with the hallway
 PANES_N, BAND_END = 9, -1.5                      # windows in the band, and how far aft (y) it wraps on each side
 
 new_root("CommonResolveBridge")
@@ -1148,7 +1148,7 @@ for i, (a, b) in enumerate(zip(EDGE_S, EDGE_S[1:])):
     shutters.append(s)
     clip("Shutters_Close", s, "location", [(1, tuple(down)), (6 + late, tuple(down)), (44 + late, tuple(c)), (60, tuple(c))])
 
-# ================================================================ floor, visitors' deck, step, door and corridor
+# ================================================================ floor, visitors' deck, step and door
 deck_edge = lambda x: 3.02 - .012 * x * x
 CMD = Vector((0, -1.25, .36))                    # the captain's place, two steps up, so the crew ahead never hide the view
 outline = [plan(k / 360)[:2] for k in range(360)]
@@ -1226,41 +1226,7 @@ for s in (1, -1):
         revolve(b, [(.022, -.002), (.022, .004), (.018, .007), (0, .007)], BRONZE, face_ @ Matrix.Translation((-s * .345, y, 0)), 28, closed=False)
     finish(b, p.name + "_Leaf", p)
     solid(f"Collision_{p.name}", (s * .43, .05, DOOR_H / 2), (.86, .12, DOOR_H), p)
-    clip("Door_01_Open", p, "location", [(1, (0, wall_y, STEP)), (24, (s * .84, wall_y, STEP))])
-bm = bmesh.new()                                 # a finished stretch of corridor behind the door
-y0, y1 = REAR + .22, REAR + 3.4
-prof = [tuple(q) for q in smooth([(-1.27, 0), (-1.34, .5), (-1.35, 1.2), (-1.33, 1.75), (-1.14, 2.20), (-.72, 2.39), (-.30, 2.42), (.30, 2.42), (.72, 2.39), (1.14, 2.20), (1.33, 1.75), (1.35, 1.2), (1.34, .5), (1.27, 0)], 5)]
-rows = [[Vector((x, y, STEP + z)) for x, z in prof] for y in np.linspace(y0, y1, 9)]
-
-
-def lining(i, k):
-    (xa, za), (xb, zb) = prof[k], prof[(k + 1) % len(prof)]
-    if za == zb == 0:
-        return DECK
-    return LIT if abs(xa + xb) < .60 and za > 2 and i % 2 else BLUE if za + zb < 1.02 else PALE
-
-
-loft(bm, rows, lining, cap=False)
-f = bm.faces.new([bm.verts.new(p) for p in rows[-1]])
-f.material_index = PALE
-for s in (1, -1):                                # skirting, a handrail on brackets, and the next door, like the bridge's own
-    box(bm, (s * 1.275, (y0 + y1) / 2 + .03, STEP + .040), (.030, y1 - y0 - .10, .10), DARK, .004)
-    sweep(bm, smooth([(s * 1.36, y0 + .30, STEP + .95), (s * 1.275, y0 + .33, STEP + .95), (s * 1.265, y0 + .42, STEP + .95), (s * 1.265, y1 - .42, STEP + .95), (s * 1.275, y1 - .33, STEP + .95), (s * 1.36, y1 - .30, STEP + .95)], 5), .019, EDGE, 20)
-    for y in np.linspace(y0 + .9, y1 - .9, 2):
-        sweep(bm, smooth([(s * 1.36, y, STEP + .87), (s * 1.30, y, STEP + .87), (s * 1.268, y, STEP + .895), (s * 1.265, y, STEP + .935)], 5), .008, BRONZE, 12)
-    box(bm, (s * .425, y1 - .045, STEP + 1.05), (.842, .06, 2.14), PALE, .006)
-    box(bm, (s * .885, y1 - .050, STEP + 1.09), (.07, .09, 2.20), BRONZE, .012)
-    m = Matrix.Translation((s * .425, y1 - .0752, STEP)) @ Matrix((X, Z, -Y)).transposed().to_4x4()
-    framed(bm, flat_at(m @ Matrix.Translation((-.17, 1.06, 0))), .34, .60, r=.05, rim=.022, high=.014, fill=TINT, bend=1)
-    for y in (.36, .40, .44):
-        box(bm, m @ Matrix.Translation((0, y + .02, .002)), (.66, .020, .010), BLUE, .002)
-box(bm, (0, y1 - .036, STEP + 1.05), (.03, .03, 2.13), DARK)
-box(bm, (0, y1 - .050, STEP + 2.165), (1.84, .088, .07), BRONZE, .012)
-box(bm, (0, y0 + .020, STEP + DOOR_H + .16), (1.68, .04, .30), SHADE)     # collar between the wall and the corridor
-for s in (1, -1):
-    box(bm, (s * 1.10, y0 + .020, STEP + 1.13), (.52, .04, 2.30), SHADE)
-box(bm, (0, REAR + .0975, STEP - .006), (DOOR_W - .02, .235, .020), BRONZE, .003)      # threshold
-finish(bm, "Corridor", recalc=False)
+    clip("Door_01_Open", p, "location", [(1, (0, wall_y, STEP)), (24, (s * .895, wall_y, STEP))])
 
 # ================================================================ consoles
 NOSE = [(-.018 * math.cos(q), .7275 + .0225 * math.sin(q)) for q in np.linspace(-math.pi / 2, math.pi / 2, 11)]
@@ -1442,6 +1408,10 @@ for s in (1, -1):
     dress(bm, (0, CMD.y + .02, CMD.z), .47, face, [(0, 13.5, 1 if s > 0 else 4, 14)], squeeze=.62)
     duty_kit.armour(bm, (0, CMD.y + .02, CMD.z), .47, face, -17, 17, squeeze=.62, thick=.030)
 finish(bm, "Console_Command")
+bm = bmesh.new()                                 # battery lamps on the outside of the wings, which show the floor round the middle of the room
+for face in (-28, -152):
+    duty_kit.battery_lamp(bm, lambda u, v, l, face=face: turned((0, CMD.y + .02, CMD.z), .47, face, math.degrees((u - .15) / .922), .731 + l / .62, .80 + v, 0, .62), .30, .046, .003)
+finish(bm, "CommandLamps")
 STATIONS["Command"] = CMD, -90
 
 bm = bmesh.new()                                 # plot table behind command, where talks and planning happen standing up
@@ -1695,7 +1665,7 @@ for k, (a, b) in enumerate(zip(ring_, ring_[1:])):
     m = (a + b) / 2
     out = Vector((m.x, m.y, 0)).normalized() * .15
     convex(f"Collision_Wall_{k + 1:02d}", [q + o + Z * z for q in (a, b) for o in (Vector((0, 0, 0)), out) for z in (0, 3.0)])
-solid("Collision_Ceiling", (0, 0, 3.85), (2 * A, FRONT + REAR, .2))
+solid("Collision_Ceiling", (0, (5.8 - (FRONT + REAR) / 2) / 2, 3.85), (2 * A, 5.8 + (FRONT + REAR) / 2, .2))      # it ends short of the hallway on the deck above
 for i, (a, b) in enumerate(zip(EDGE_S, EDGE_S[1:])):      # the leaning band
     q = [wall(u, v_arc(s_)) for u in (.32, .61) for s_ in (a, b)]
     convex(f"Collision_Window_{i + 1:02d}", q + [p + room.normal(.46, v_arc((a + b) / 2)) * .25 for p in q])
@@ -1732,9 +1702,9 @@ def nearest(p):
     return min((a - Vector(p.middle) for a in aims), key=lambda d: d.to_2d().length)
 
 
-lamps.add("Ceiling", room_lamps.round_(room_lamps.glowing("Walls", LAMP)[0], 8, centre), 120, alert="dim", lift=.09)
+lamps.add("Ceiling", room_lamps.round_(room_lamps.glowing("Walls", LAMP)[0], 8, centre), 340, alert="dim", lift=.09)
 lamps.add("Cove", room_lamps.round_(room_lamps.glowing("Walls", "Signal light")[0], 8, centre), 22, color=(.45, .65, 1), alert="red")
-lamps.add("Spot", [p for p in room_lamps.glowing("CeilingFittings", LAMP) if p.area > .005], 18 * 115, shape="disc", toward=nearest, cone=56)
+lamps.add("Spot", [p for p in room_lamps.glowing("CeilingFittings", LAMP) if p.area > .005], 18 * 265, shape="disc", toward=nearest, cone=56)
 for key in list(STATIONS):
     p, face = STATIONS[key]
     screens = room_lamps.joined(room_lamps.glowing("Console_" + key, "Displays"))
@@ -1742,11 +1712,11 @@ for key in list(STATIONS):
 lamps.add("PlotTable", room_lamps.glowing("PlotTable", "Displays"), 5, color=(.50, .70, 1), shape="disc", power_loss="dim", toward=Z)
 lamps.add("Dais", room_lamps.round_(room_lamps.glowing("CommandDais", LAMP)[0], 4, CMD), 3, shape="point", power_loss="same")
 lamps.add("Step", room_lamps.row(room_lamps.glowing("Floor", LAMP)[0], 2), 4, power_loss="same")
-lamps.add("Corridor", room_lamps.joined(room_lamps.glowing("Corridor", LAMP)[:4]), 14, alert="dim")
 battery = dict(color=(.70, .84, 1), normal="off", alert="off", power_loss="on")
 for side_ in "PS":
     lamps.add("Emergency", room_lamps.joined(room_lamps.glowing(f"EmergencyLockers_{side_}", "Emergency light")), 32, toward=(0, -1, .25), sizes=(.03, 1.6), **battery)
 lamps.add("Emergency", room_lamps.glowing("WallFittings", "Emergency light"), 120, **battery)
+lamps.add("Emergency", room_lamps.glowing("CommandLamps", "Emergency light"), 2 * 32, toward=lambda p: (p.middle[0], p.middle[1] - CMD.y, -.45), **battery)
 lamps.report()
 
 # ================================================================ checks
@@ -1777,7 +1747,7 @@ if "fit" in ARGS:                                # does the room fit under the c
     faces = [(k * 96 + i, k * 96 + (i + 1) % 96, (k + 1) * 96 + (i + 1) % 96, (k + 1) * 96 + i) for k in range(len(CROWN) - 1) for i in range(96)] + [tuple(range(len(flat) - 96, len(flat)))]
     ct = BVHTree.FromPolygons(flat, faces)
     solid_wall = BVHTree.FromPolygons([v.co for v in bpy.data.objects["Walls"].data.vertices], [tuple(p.vertices) for p in bpy.data.objects["Walls"].data.polygons])
-    for o, when in [(bpy.data.objects["Walls"], 0), (bpy.data.objects["Corridor"], 0)] + [(o, w) for w in (0, .2, .3, .4, .5, .6, .7, .8, 1) for o in shutters]:
+    for o, when in [(bpy.data.objects["Walls"], 0)] + [(o, w) for w in (0, .2, .3, .4, .5, .6, .7, .8, 1) for o in shutters]:
         pose("Shutters_Close", when)
         bpy.context.view_layer.update()
         gap, P = [], [o.matrix_world @ v.co for v in o.data.vertices]

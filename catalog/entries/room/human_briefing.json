@@ -1,0 +1,11 @@
+{
+ "id": "human_briefing",
+ "kind": "room",
+ "culture": "human",
+ "name": "Human briefing room",
+ "state": "ready",
+ "short": "The briefing room of the Human ship.",
+ "long": "Plans are made here in front of everyone they concern. On the wall hangs a plate for each mission from which everyone came home; the other missions are spoken of at the table.",
+ "model": "common-resolve/common_resolve_briefing.glb",
+ "values": {"place": "human_ship", "room": "briefing"}
+}

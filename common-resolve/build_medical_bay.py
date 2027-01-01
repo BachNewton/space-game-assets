@@ -1124,7 +1124,7 @@ def pebbles(bm, spots, rng, size=.012):
 
 
 # ================================================================ the room and where it lies
-SHIP_AT = Vector((21, -47, 0))                   # port side, on the middle deck between the bridge and the commons
+SHIP_AT = Vector((9.7, -72.15, -1.0))            # port side of the main street, on the upper deck
 A, B = 8.0, 6.5                                  # half width and half length
 TOP_Z = 3.22                                     # height of the ceiling over the middle
 new_root("CommonResolveMedicalBay")
@@ -1310,7 +1310,7 @@ for v in RUN:
 loft(bm, rows, BRONZE)
 finish(bm, "Frames")
 
-# ================================================================ floor, skirting, door and corridor
+# ================================================================ floor, skirting and door
 floor = Skin(lambda u, v: Vector((v, u, 0)), list(np.linspace(-B, B, 14)), list(np.linspace(-A, A, 17)), 1.0, DECK, closed=False, sign=1)
 flip = lambda pts: [(y, x) for x, y in pts]     # noqa: E731
 floor.area("Room", flip([plan(v)[:2] for v in ROUND[:-1]]), DECK)
@@ -1376,36 +1376,7 @@ for s in (1, -1):
     leaf_dressing(b, facing((s * .455, .005, 0), -Y), s)
     finish(b, p.name + "_Leaf", p)
     solid(f"Collision_{p.name}", (s * DOOR_W / 4, 0, DOOR_H / 2), (DOOR_W / 2, .12, DOOR_H), p)
-    clip("Door_01_Open", p, "location", [(1, (0, B + .12, 0)), (24, (s * (DOOR_W / 2 - .02), B + .12, 0))])
-bm = bmesh.new()                                 # a finished stretch of corridor behind the door, the same as behind the bridge
-y0, y1 = B + .24, B + 3.4
-prof = [tuple(q) for q in smooth([(-1.27, 0), (-1.34, .5), (-1.35, 1.2), (-1.33, 1.75), (-1.14, 2.20), (-.72, 2.39), (-.30, 2.42), (.30, 2.42), (.72, 2.39), (1.14, 2.20), (1.33, 1.75), (1.35, 1.2), (1.34, .5), (1.27, 0)], 5)]
-
-
-def lining(i, k):
-    (xa, za), (xb, zb) = prof[k], prof[(k + 1) % len(prof)]
-    if za == zb == 0:
-        return DECK
-    return LIT if abs(xa + xb) < .60 and za > 2 and i % 2 else BLUE if za + zb < 1.02 else PALE
-
-
-rows = [[Vector((x, y, z)) for x, z in prof] for y in np.linspace(y0, y1, 9)]
-loft(bm, rows, lining, cap=False)
-bm.faces.new([bm.verts.new(p) for p in rows[-1]]).material_index = PALE
-for s in (1, -1):                                # skirting, a handrail on brackets, and the next door
-    box(bm, (s * 1.275, (y0 + y1) / 2 + .03, .040), (.030, y1 - y0 - .10, .10), DARK, .004)
-    sweep(bm, smooth([(s * 1.36, y0 + .30, .95), (s * 1.275, y0 + .33, .95), (s * 1.265, y0 + .42, .95), (s * 1.265, y1 - .42, .95), (s * 1.275, y1 - .33, .95), (s * 1.36, y1 - .30, .95)], 5), .019, EDGE, 20)
-    for y in np.linspace(y0 + .9, y1 - .9, 2):
-        sweep(bm, smooth([(s * 1.36, y, .87), (s * 1.30, y, .87), (s * 1.268, y, .895), (s * 1.265, y, .935)], 5), .008, BRONZE, 12)
-    box(bm, (s * .425, y1 - .045, 1.05), (.842, .06, 2.14), PALE, .006)
-    box(bm, (s * .885, y1 - .050, 1.09), (.07, .09, 2.20), BRONZE, .012)
-    leaf_dressing(bm, facing((s * .425, y1 - .0752, 0), -Y), s)
-    box(bm, (s * 1.12, y0 + .010, 1.13), (.46, .04, 2.30), SHADE)              # collar between the wall and the corridor
-box(bm, (0, y1 - .036, 1.05), (.03, .03, 2.13), DARK)
-box(bm, (0, y1 - .050, 2.165), (1.84, .088, .07), BRONZE, .012)
-box(bm, (0, y0 + .010, DOOR_H + .16), (1.80, .04, .30), SHADE)
-box(bm, (0, B + .11, -.006), (DOOR_W - .02, .28, .020), BRONZE, .003)          # threshold
-finish(bm, "Corridor", recalc=False)
+    clip("Door_01_Open", p, "location", [(1, (0, B + .12, 0)), (24, (s * (DOOR_W / 2 + .035), B + .12, 0))])
 
 # ================================================================ consoles, the same as on the bridge
 NOSE = [(-.018 * math.cos(q), .7275 + .0225 * math.sin(q)) for q in np.linspace(-math.pi / 2, math.pi / 2, 11)]
@@ -2554,7 +2525,6 @@ lamps.add("VisitorBed", glow("VisitorBed")[0], 2, toward=-Z, sizes=(1.4, 2.0), s
 lamps.add("Scanner", glow("Scanner_Light", mat="Field light")[0], 2, color=(.12, .30, 1), toward=-Z, parent=scan, sizes=(.05, 1.3), power_loss="same")
 screens = room_lamps.joined(room_lamps.glowing("Console_Medics", "Displays"))
 lamps.add("Screens", screens, 6, color=(.50, .70, 1), shape="panel", power_loss="dim", sizes=(.25, 1.6), toward=MK + Vector((0, .42, 1.5)) - Vector(screens.middle))
-lamps.add("Corridor", room_lamps.joined(glow("Corridor", .1)), 14, alert="dim")
 feet = glow("EmergencyLockers", mat="Emergency light")
 for s in (1, -1):
     lamps.add("Emergency", room_lamps.joined([p for p in feet if p.middle[0] * s > 0]), 32, toward=(-s, -1, .3), sizes=(.03, 1.0), **battery)

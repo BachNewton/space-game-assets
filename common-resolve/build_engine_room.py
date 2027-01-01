@@ -1068,7 +1068,7 @@ def grating(name, w, d, pitch=.040):
 
 
 # ================================================================ the room and where it lies
-SHIP_AT = Vector((0, -33.5, -5.6))               # room origin in the ship: the core's axis is the ship's centre line
+SHIP_AT = Vector((0, 59.6, -5.6))               # room origin in the ship: the core's axis is the ship's centre line
 HALF_L, WIDE, TALL, AXIS = 12.5, 9.4, 12.6, 5.6  # half length, half width, height, height of the core's axis above the floor
 DECK_Z, DECK_X, DECK_Y = 4.6, 6.7, -8.9          # gallery: height, inner edge of the side walks, aft edge of the front deck
 RINGS = [-2.833, 7.833]                          # coil rings: ship y -36.33 and -25.67, in step with the ship's
@@ -1459,7 +1459,7 @@ for s in (1, -1):
 orient(bm, base)
 finish(bm, "Bulkhead_Aft", recalc=False)
 
-# ================================================================ doors and corridors, as on the bridge
+# ================================================================ doors, as on the bridge
 for n, (x, z, w, h) in enumerate(DOORS, 1):
     for s in (1, -1):
         y = -HALF_L - .10
@@ -1483,32 +1483,7 @@ for n, (x, z, w, h) in enumerate(DOORS, 1):
             revolve(b, [(.022, -.002), (.022, .004), (.018, .007), (0, .007)], BRONZE, face_ @ Matrix.Translation((in_, q, 0)), 28, closed=False)
         finish(b, p.name + "_Leaf", p)
         solid(f"Collision_{p.name}", (s * w / 4, -.05, h / 2), (w / 2, .12, h), p)
-        clip(f"Door_{n:02d}_Open", p, "location", [(1, (0, y, z)), (24, (s * (w / 2 - .02), y, z))])
-bm = bmesh.new()
-for x, z, w, h in DOORS:
-    y0, y1, k = -HALF_L - .24, -HALF_L - 3.0, w / 2 + .36
-    prof = [tuple(q) for q in smooth([(-k + .06, 0), (-k, .5), (-k, 1.2), (-k + .02, 1.75), (-k + .20, 2.25), (-k + .58, 2.52), (-.30, 2.58), (.30, 2.58), (k - .58, 2.52), (k - .20, 2.25), (k - .02, 1.75), (k, 1.2), (k, .5), (k - .06, 0)], 5)]
-    lay = lambda i, j: DECK if j == len(prof) - 1 else LIT if abs(prof[j][0] + prof[j + 1][0]) < .60 and prof[j][1] > 2 and i % 2 else BLUE if prof[j][1] + prof[j + 1][1] < 1.02 else PALE     # noqa: E731
-    rows = [[Vector((px, y, z + pz)) for px, pz in prof] for y in np.linspace(y0, y1, 8)]
-    old = set(bm.faces)
-    loft(bm, rows, lay, cap=False)
-    bm.faces.new([bm.verts.new(p) for p in rows[-1]]).material_index = PALE
-    bm.normal_update()
-    base = [f for f in bm.faces if f not in old]
-    if base[0].normal.dot(Vector((0, base[0].calc_center_median().y, z + 1.2)) - base[0].calc_center_median()) < 0:
-        bmesh.ops.reverse_faces(bm, faces=base)
-    for s in (1, -1):
-        block(bm, (s * (k - .09), (y0 + y1) / 2, z + .045), (.06, y0 - y1 - .04, .09), DARK, .004)
-        sweep(bm, fillet([(s * (k + .01), y0 - .30, z + .95), (s * (k - .085), y0 - .30, z + .95), (s * (k - .085), y1 + .30, z + .95), (s * (k + .01), y1 + .30, z + .95)], .06), .019, EDGE, 20)
-        block(bm, (s * w * .245, y1 + .05, z + 1.10), (w * .48, .06, 2.20), PALE, .006, 2)
-        block(bm, (s * (w / 2 + .03), y1 + .055, z + 1.14), (.07, .09, 2.28), BRONZE, .012, 2)
-        framed(bm, flat_at(frame_at(Vector((s * w * .245 + .17, y1 + .081, z + 1.10)), -X, Z)), .34, .62, r=.05, rim=.022, high=.014, fill=GLASS, bend=1)
-    block(bm, (0, y1 + .055, z + 2.25), (w + .13, .088, .07), BRONZE, .012, 2)
-    for s in (1, -1):                            # collar between the wall and the corridor
-        block(bm, (s * (w / 2 + .30), y0 - .005, z + 1.3), (.58, .03, 2.7), SHADE, 0)
-    block(bm, (0, y0 - .005, z + h + .22), (w, .03, .40), SHADE, 0)
-    block(bm, (0, -HALF_L - .12, z - .006), (w - .02, .27, .022), BRONZE, .003)      # threshold
-finish(bm, "Corridors", recalc=False)
+        clip(f"Door_{n:02d}_Open", p, "location", [(1, (0, y, z)), (24, (s * (w / 2 + .035), y, z))])
 
 # ================================================================ the core
 R0, R1 = RINGS
@@ -2264,6 +2239,17 @@ dress(bm, UP, 2.55, 90, [(-26, 5.9, 2, 12), (-13, 5.9, 7, 13), (0, 5.9, 1, 12), 
 duty_kit.armour(bm, UP, 2.55, 90, -34, 34, .28)
 finish(bm, "Console_Control")
 STAND_UP = [UP + Vector((math.cos(math.radians(90 + a)), math.sin(math.radians(90 + a)), 0)) * 2.26 for a in (-17, 17)]
+over_desk = lambda a, r, z: UP + Vector((math.cos(math.radians(90 + a)) * r, math.sin(math.radians(90 + a)) * r, z))     # noqa: E731
+bm = bmesh.new()                                 # an arch with the light to work by, from one end of the desk to the other, above everyone's view of the core
+arch = [over_desk(-36.4, 2.98, z) for z in (.01, .8, 1.6, 2.06)] + [over_desk(a, 2.98, z) for a, z in ((-35.6, 2.20), (-33.0, 2.27), *((a, 2.285) for a in range(-27, 28, 6)), (33.0, 2.27), (35.6, 2.20))] + [over_desk(36.4, 2.98, z) for z in (2.06, 1.6, .8, .01)]
+sweep(bm, smooth(arch, 5), .024, BRONZE, 20)
+rows = lambda half, z0, z1, a1: [[over_desk(a, 2.98 + half * q, z) for q, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))] for a in np.linspace(-a1, a1, 41)]     # noqa: E731
+loft(bm, rows(.050, 2.228, 2.266, 31), SHADE)
+loft(bm, rows(.034, 2.220, 2.224, 30), LIT)
+for s in (1, -1):
+    revolve(bm, [(.062, 0), (.062, .006), (.052, .013), (.030, .016), (.025, .045), (.024, .045)], SHADE, Matrix.Translation(over_desk(s * 36.4, 2.98, .001)), 32, closed=False)
+    solid(f"Collision_DeskLight_{'S' if s > 0 else 'P'}", over_desk(s * 36.4, 2.98, 1.1), (.08, .08, 2.2))
+finish(bm, "DeskLight")
 OFF = Vector((-3.0, -7.9, 0))                    # lower desk beside the nose: local readings
 bm = bmesh.new()
 desk(bm, OFF, .62, 90, -40, 40, .16, n=25)
@@ -2876,6 +2862,8 @@ for k in (1, 4, 7):                              # battery lamps on the frames o
     for z0 in (.34, DECK_Z + .34):
         for s in (1, -1):
             duty_kit.battery_lamp(bm, part(on_port(FRAMES[k] + s * .11, up_to(z0), s), 0, 0), .22, .050, .332)
+for s in (1, -1):                                # and on the wall behind the gallery console, one on each side of whoever works there
+    duty_kit.battery_lamp(bm, part(lambda u, v, l, s=s: front(s * 2.45, DECK_Z + .34) @ Vector((u, v, l)), -.11, 0), .22, .050, .002)
 finish(bm, "SafetyGear")
 
 # ================================================================ warning lights: folded almost to nothing until they are needed
@@ -2969,12 +2957,11 @@ lamps.add("Ceiling", [room_lamps.joined([p for i in (k, k + 1) for p in over[i, 
 lamps.add("Cove", [room_lamps.joined([glow(bay_(i, s), "Signal light")[0] for i in range(k, k + 4)]) for s in "PS" for k in (1, 5)], 130, color=(.45, .65, 1), sizes=(.07, 11.5), alert="red")
 deck_ = sorted(glow("GalleryCeiling"), key=lambda p: (round(p.middle[1]), p.middle[0]))
 lamps.add("Gallery", [room_lamps.joined(deck_[k:k + 2]) for k in (0, 2, 4, 6)], 400, color=WHITE, shape="panel", sizes=(1.7, 2.0))
+lamps.add("Desk", room_lamps.cut(room_lamps.joined(glow("DeskLight")), 3, lambda q: np.arctan2(q[:, 1] - UP.y, q[:, 0] - UP.x)), 3 * 85, color=(1, .95, .89), shape="panel", toward=(0, -.25, -1), cone=130, alert="same", power_loss="dim")
 lamps.add("GallerySide", [glow(f"GalleryLight_{k:02d}")[0] for k in range(1, 13)], 12 * 42, color=WHITE, shape="panel", cone=130)
 lamps.add("Core", room_lamps.cut(room_lamps.joined(glow("Core_Glow", "Core glow")), 6, lambda q: np.arctan2(q[:, 2] - AXIS, q[:, 0])), 2300, color=(.16, .36, 1), power_loss="dim")
 lamps.add("Stairs", [room_lamps.joined(glow(n)).side(-Z) for n in ("Stairs", "Stairs_S")], 10, power_loss="same", toward=lambda p: (0, -abs(p.along[2]), -abs(p.along[1])))
 lamps.add("Channel", room_lamps.joined(glow("ServiceChannel")), 24, toward=Z)
-for z in (0, DECK_Z):
-    lamps.add("Corridor", room_lamps.joined([p for p in glow("Corridors") if z < p.middle[2] < z + 3]), 14, alert="dim")
 lamps.add("Bench", glow("Workbench")[0], 9)
 lamps.add("Rack", glow("CellRack")[0].side(-Z), 20)
 for name, at_ in (("Control", UP + Vector((0, 2.1, 1.6))), ("Local", OFF + Vector((0, .3, 1.5)))):
@@ -2984,7 +2971,9 @@ lamps.add("Alarm", [glow(f"Alarm_{k:02d}", "Alarm light")[0] for k in range(1, 1
 feet = glow("EmergencyLockers", "Emergency light")
 for s in (1, -1):
     lamps.add("Emergency", room_lamps.joined([p for p in feet if p.middle[0] * s > 0]), 45, toward=(0, 1, .25), sizes=(.03, 1.0), **battery)
-lamps.add("Emergency", glow("SafetyGear", "Emergency light"), 12 * 55, toward=lambda p: (-p.middle[0], 0, -.5), **battery)
+on_ends = [p for p in glow("SafetyGear", "Emergency light") if p.middle[1] < -HALF_L + .3]
+lamps.add("Emergency", [p for p in glow("SafetyGear", "Emergency light") if p.middle[1] >= -HALF_L + .3], 12 * 55, toward=lambda p: (-p.middle[0], 0, -.5), **battery)
+lamps.add("Emergency", on_ends, 2 * 22, toward=(0, 1, -.1), **battery)
 lamps.report()
 bpy.context.view_layer.update()
 export(root, os.path.join(HERE, "common_resolve_engine_room.glb"))
