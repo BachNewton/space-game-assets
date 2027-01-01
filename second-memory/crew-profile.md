@@ -1,7 +1,14 @@
 # Crew profile: Second Memory, the Palimpsest College
 
-The College holds that knowledge kept only in a record is already half lost. It lives when an older mind reads it with
-a younger one and the two write the next layer together. So the ship is a small moving school, and families come along.
+The College holds that knowledge kept only in a record is already half lost. It lives when an older mind reads it with a
+younger one and the two write the next layer together. So the ship is a small moving school, and families come along.
+
+**What they strive for.** That no people loses its own past, and that no war is fought over a false version of it. Three
+long wars ended in the College's rooms, because both sides believed the same page.
+
+**What stands in the way.** Everyone wants that page to say that they were right. Archives have been burned to change a
+border, and Readers have been killed on the way to talks. The College itself is not clean: it has kept quiet about what
+it found, to keep a peace, and its own margins say so. Younger Readers want those pages opened.
 
 ## 1. Complement
 - **Normal: 28.** Nine bridge and flight crew in three watches, four engineers, four archivists, two envoys, two
@@ -21,19 +28,23 @@ a younger one and the two write the next layer together. So the ship is a small 
 
 ## 3. Life aboard
 Voyages last twelve to eighteen months, from archive to archive, trading copies and settling disputes by finding what
-was once agreed. Mornings are for work, afternoons for paired reading, and everyone eats together in the commons behind
-the long window on the port side, just aft of the bridge. A family keeps its cabin for the voyage and leaves one written line on its wall. The ship is
-armed because an archive nobody can defend is a loan.
+was once agreed. The losing side does not always let the ship leave. Mornings are for work, afternoons for paired
+reading, and everyone eats together in the commons behind the long window on the port side, just aft of the bridge. A
+family keeps its cabin for the voyage and leaves one written line on its wall. The ship is armed because an archive
+nobody can defend is a loan.
 
 ## 4. Civilians
 Seven of the 28 aboard don't serve, and nobody salutes them or orders them about. Three Lorune show how most of the
 species lives. All three are adults.
-- **Oru, the resident, is the ship's binder.** Mends cases and spines at the record shelves in the morning, teaches the
-  young readers to sew a page after lunch, and carries thread and bone folders in one wide apron pocket.
+- **Oru, the resident, is the ship's binder.** Mends cases and spines at the record shelves, many of them saved from
+  fires, and can tell a forged page by its thread. Teaches the young readers to sew, and carries thread and bone folders
+  in one wide apron pocket.
 - **Teska, the townsperson, poles a letter boat in Firstline.** Out on the canals before light in a quilted vest and
-  scarf, with letters in the bag, and home by early afternoon. Knows every door on one canal and no others.
-- **Ansa, the elder, is a retired reader who lives in Firstline.** Reads with whoever knocks. Each stripe on the stole
-  stands for one line written by a pupil, so no two are the same length.
+  scarf, carrying sealed papers for delegations that don't trust a radio. Has been offered money for them, and has been
+  followed.
+- **Ansa, the elder, is a retired reader who lives in Firstline.** Once wrote an objection that might have stopped a
+  war, and nobody read it. Now teaches pupils to start with the margins. Each stripe on the stole stands for one line
+  written by a pupil, so no two are the same length.
 
 ## 5. Colors, ranks and the field coat
 - **The coat's color is the work:** moss for flight and bridge, rust for engines, dusk violet for archivists and envoys,

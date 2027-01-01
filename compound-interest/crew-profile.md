@@ -4,6 +4,14 @@ The Ledger Houses began as keepers of other people's valuables: whoever held you
 House therefore puts its own families above the vaults. Their presence is the guarantee, so the ship is a home, a
 market and a treasury in one, and it is built to protect all three.
 
+**What they strive for.** A galaxy in which every promise can be enforced, so that strangers can trade instead of
+fight. It works: enemies who won't speak to each other will both sign a contract that a House holds.
+
+**What stands in the way.** A contract has no mercy in it. The Houses sell medicine at a price that some worlds can't
+pay. They supply the Directorate through guarded gates, and argue among themselves about what their goods are used
+for. When a House fails, everyone it guaranteed fails with it, so they hide their losses from each other, and the
+Auditors are feared.
+
 ## Complement
 
 | Who | Normal |
@@ -47,16 +55,18 @@ the walls at the heights where the cage's own feeds and mounts reach the hull. C
 pumps to two finned exchangers, then up to the radiators on the after quarters. If all power fails, one person can close
 the dampers by turning the hand brake on the gallery.
 
-**Medical bay.** The Houses call it the House of Care. Care is the one thing aboard that is never entered in a ledger: nobody
-is billed, guests included. Five beds for 240 people, a wide lifting bed for visitors of other shapes, a treatment bed with a
-scanner arch, an isolation and operating room, and a chair beside every bed, because nobody should wait alone.
+**Medical bay.** The Houses call it the House of Care. Care is the one thing aboard that is never entered in a ledger:
+nobody is billed, guests included. The medics have asked the Principals for a century why that rule ends at the
+airlock. Five beds for 240 people, a wide lifting bed for visitors of other shapes, a treatment bed with a scanner
+arch, an isolation and operating room, and a chair beside every bed.
 
 ## Who lives aboard, and why
 
-Families come along because a contract is only as good as the people who stay with it. Children learn weighing, languages
-and arbitration on the hall's galleries, and marry between Houses. A circuit of eight to twelve ports takes about
-fourteen months, with a week or more at each. Days run by the market bell: vault count, breakfast, trading, a shared
-evening meal in the House gallery at the stern. Guests change at every port.
+Families come along because a contract is only as good as the people who stay with it. Children learn weighing,
+languages and arbitration on the hall's galleries. They marry between Houses, and those marriages are contracts too,
+which not all of them would have signed. A circuit of eight to twelve ports takes about fourteen months, with a week
+or more at each. Days run by the market bell: vault count, trading, a shared evening meal in the House gallery at the
+stern. Guests change at every port.
 
 ## Uniform, departments and ranks
 
@@ -92,9 +102,9 @@ work; only the ship's crew wear the burgundy jacket with the brass closure.
 
 | File in `civilians/` | Who | What they do all day |
 |---|---|---|
-| `ombrey_resident.glb` | A family member who keeps the kitchen of the House gallery | Bakes before the market bell, feeds the galleries, and takes tea to anyone in the medical bay. Linen with rolled sleeves, a long apron, an ochre sash |
-| `ombrey_townsperson.glb` | A weigher on the Bonded Quays of Highbalance | Checks cargo against the public scales from first boat to last, in the wind off the harbor. Quilted vest, wide trousers, a pouch of test weights |
-| `ombrey_elder.glb` | A retired factor who came home to Copperline | Teaches the neighborhood's children to weigh, count and shake hands on it. Long wool coat, soft scarf, felt shoes |
+| `ombrey_resident.glb` | A family member who keeps the kitchen of the House gallery | Feeds the galleries and the watch, and hears what the guests say at table. The Principal asks for her opinion before signing. Linen with rolled sleeves, a long apron, an ochre sash |
+| `ombrey_townsperson.glb` | A weigher on the Bonded Quays of Highbalance | Checks cargo against the public scales from first boat to last, in the wind off the harbor. Has refused bribes from two Houses and lost a post for it once. Quilted vest, wide trousers, a pouch of test weights |
+| `ombrey_elder.glb` | A retired factor who came home to Copperline | Called in debts for thirty years. Now argues in public that some of them should be forgiven, and teaches the neighborhood's children to read a contract before they sign it. Long wool coat, soft scarf, felt shoes |
 
 All Ombrey share one skin color, a little lighter or darker from person to person, and it means nothing more than that. The
 gold on one eyebrow is set when a debt is repaid; most adults have one.

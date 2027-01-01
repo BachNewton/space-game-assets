@@ -52,7 +52,7 @@
   },
   "lights": {"color": [1.0, 0.56, 0.24], "second": [0.36, 0.36, 1.0], "pattern": "soft", "strength": 1.0, "lit_windows": 0.5},
   "landmarks": [
-    {"name": "The Long Table", "at": [0.0, 0.25], "radius_m": 430, "height_m": 120, "shape": "custom", "angle_deg": 14, "note": "An open hall 800 m long under seven curved bands. The whole city can sit down together."},
+    {"name": "The Long Table", "at": [0.0, 0.25], "radius_m": 430, "height_m": 120, "shape": "custom", "angle_deg": 14, "note": "An open hall 800 m long under seven curved bands. The whole city can meet here, and does, before any ship is sent into danger."},
     {"name": "The Mended Bridge", "at": [1.31, -1.47], "radius_m": 70, "height_m": 95, "shape": "custom", "angle_deg": 107, "note": "Broken by the Directorate, joined again with a golden middle span that was never painted over."},
     {"name": "The Unlit Garden", "at": [2.3, 1.7], "radius_m": 190, "height_m": 34, "shape": "custom", "angle_deg": 20, "note": "Where the occupier's garrison stood. Dark on purpose: no lamps are ever placed here."}
   ],

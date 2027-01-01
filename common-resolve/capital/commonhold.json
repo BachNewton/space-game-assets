@@ -35,6 +35,6 @@
   "lights": {"color": [1.0, 0.56, 0.22], "second": [0.55, 0.75, 1.0], "pattern": "streets"},
   "landmarks": [
     {"name": "The Open Hand", "shape": "custom", "at": [-1.35, -1.9], "radius_m": 360, "height_m": 620, "island": true,
-     "note": "The planetary assembly. Five leaning spires around an open bowl where anyone may speak."}
+     "note": "The planetary assembly. Five leaning spires around an open bowl where anyone may speak. The war with the clans was declared here, and so was its end."}
   ]
 }

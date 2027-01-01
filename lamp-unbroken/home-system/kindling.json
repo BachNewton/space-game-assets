@@ -20,7 +20,7 @@
     {"name": "Old Shelter", "kind": "gas", "mass_earth": 150, "au": 4.1, "ecc": 0.03, "day_hours": 12.5, "tilt_deg": 9,
      "look": {"palette": [[0.20, 0.09, 0.05], [0.34, 0.16, 0.08], [0.48, 0.27, 0.14], [0.60, 0.40, 0.24], [0.70, 0.54, 0.36], [0.82, 0.70, 0.54]], "band_count": 9, "storms": 5},
      "moons": [
-       {"name": "Bellows", "kind": "lava", "mass_earth": 0.011, "orbit_km": 360000},
+       {"name": "Anneal", "kind": "lava", "mass_earth": 0.011, "orbit_km": 360000},
        {"name": "Long Wait", "kind": "ice", "mass_earth": 0.019, "orbit_km": 720000},
        {"name": "Borrowed Room", "kind": "rock", "mass_earth": 0.016, "orbit_km": 1450000}]},
     {"name": "Far Door", "kind": "icegiant", "mass_earth": 14, "au": 9.8, "ecc": 0.02, "day_hours": 16, "tilt_deg": 31,

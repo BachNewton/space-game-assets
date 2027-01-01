@@ -4,6 +4,13 @@
 then stopped appearing. What is left is their instructions, sealed and dated, and the certainty that each one was written
 with care. The Mandate doesn't think of itself as conquering anyone. It thinks of itself as arriving on schedule.
 
+**What the others see.** Each world in its path is told a date. Some have been emptied in time, some have held a gate for a
+year, and some were not warned because the instruction didn't say so. Nobody can negotiate with a plan whose authors are gone.
+
+**What the Kesh could be.** They are brave, patient and loyal to each other, and they were never asked. A few refuse an order
+now, in small ways: a door left open, a shot held for a breath. If a twelve ever decides *whether*, the war could end from
+inside.
+
 ## Who is aboard
 - **85: eighty-four Kesh and one administrator.** Kesh are raised in twelves, and a twelve stays together for life. Two
   twelves work the ship (drive, hull, stores), one the guns and shields, one the boats and bridge, and three are the assault.
@@ -42,9 +49,10 @@ knotted cord that every nursery teaches and no manual mentions.
 - **Civilians: none aboard the ship.** The Mandate has no word for a Kesh who doesn't serve, so each of these has a post on paper.
 - **The nursery minder** (`kesh_resident`) lives on Ample Provision, one of about sixty. They keep a terrace of shells warm, teach the
   newly grown to walk, eat and mend, and teach the cord game, which is on no schedule.
-- **The maker** (`kesh_townsperson`) works in the capital, forming shell and mending what comes back. Chose the ochre shirt.
+- **The maker** (`kesh_townsperson`) works in the capital, forming shell and mending what comes back. Knows from the damage
+  how each of them died, and has begun to change the shells without an instruction. Chose the ochre shirt.
 - **The old one** (`kesh_elder`) is well past the fifteen years. No order covers them, so none has been broken. They keep the
-  lamps in the hall where the returned are counted, and tie one knot for every year since.
+  lamps in the hall where the returned are counted, and tie one knot for everyone who didn't.
 
 ## Engine room and medical bay
 - **Engine room:** keel frames y +12 to +33, directly under the seam, 17 m wide and 12 m high. Two working levels. The four

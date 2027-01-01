@@ -14,10 +14,10 @@
      "look": {"water": 0.66, "clouds": 0.62, "cloud_color": [0.86, 0.88, 0.80], "air": [0.42, 0.62, 0.50], "continent_scale": 2.6, "desert_color": [0.30, 0.27, 0.14],
               "palette": [[0.006, 0.020, 0.040], [0.020, 0.075, 0.085], [0.060, 0.105, 0.030], [0.035, 0.060, 0.040], [0.085, 0.080, 0.105], [0.34, 0.34, 0.40]]},
      "moons": [{"name": "The Reserve", "kind": "rock", "mass_earth": 0.011, "orbit_km": 340000}, {"name": "Proof", "kind": "rock", "mass_earth": 0.0007, "orbit_km": 105000}]},
-    {"name": "Remainder", "kind": "desert", "mass_earth": 0.60, "au": 2.75, "ecc": 0.05, "day_hours": 31, "tilt_deg": 22, "greenhouse_k": 22, "look": {"clouds": 0.08, "desert_color": [0.21, 0.17, 0.20], "air": [0.50, 0.46, 0.56]}},
+    {"name": "Contingency", "kind": "desert", "mass_earth": 0.60, "au": 2.75, "ecc": 0.05, "day_hours": 31, "tilt_deg": 22, "greenhouse_k": 22, "look": {"clouds": 0.08, "desert_color": [0.21, 0.17, 0.20], "air": [0.50, 0.46, 0.56]}},
     {"name": "The Granary", "kind": "gas", "mass_earth": 270, "au": 6.1, "ecc": 0.03, "day_hours": 11, "tilt_deg": 4, "rings": {"inner": 1.5, "outer": 2.1, "opacity": 0.40, "color": [0.30, 0.32, 0.24]},
      "look": {"bands": [[0.40, 0.42, 0.24], [0.58, 0.58, 0.38], [0.26, 0.30, 0.20], [0.66, 0.64, 0.50]], "band_count": 13, "storms": 7},
-     "moons": [{"name": "Tally", "kind": "lava", "mass_earth": 0.012, "orbit_km": 430000, "tidal_heat_k": 900}, {"name": "Second Provision", "kind": "ice", "mass_earth": 0.020, "orbit_km": 1050000, "tidal_heat_k": 18}, {"name": "The Unopened", "kind": "rock", "mass_earth": 0.004, "orbit_km": 2300000}]},
+     "moons": [{"name": "Quota", "kind": "lava", "mass_earth": 0.012, "orbit_km": 430000, "tidal_heat_k": 900}, {"name": "Second Provision", "kind": "ice", "mass_earth": 0.020, "orbit_km": 1050000, "tidal_heat_k": 18}, {"name": "The Unopened", "kind": "rock", "mass_earth": 0.004, "orbit_km": 2300000}]},
     {"name": "Deferral", "kind": "icegiant", "mass_earth": 16, "au": 13.0, "ecc": 0.04, "day_hours": 16, "tilt_deg": 33, "look": {"bands": [[0.10, 0.13, 0.24], [0.14, 0.19, 0.31], [0.18, 0.22, 0.34], [0.11, 0.15, 0.27]], "storms": 2},
      "moons": [{"name": "Appendix", "kind": "ice", "mass_earth": 0.003, "orbit_km": 410000}]},
     {"name": "No Further", "kind": "ice", "mass_earth": 0.06, "au": 24.0, "ecc": 0.12, "inclination_deg": 9, "day_hours": 90}
@@ -25,6 +25,6 @@
   "places_to_visit": {
     "The Unopened": "A small moon with one door in it, and the founders' seal on the door. Every administrator knows the standing order: guard it, and do not ask. Nobody has ever been told what for.",
     "The Reserve": "Tenet's large moon, cut into terraces of empty barracks, all swept, lit and heated. There are places for eleven times as many Kesh as have ever lived.",
-    "Second Provision": "An ice moon with a warm sea, set aside as a second home in case the first was lost. A few Kesh who finished their service were sent there and forgotten. They have started a village."
+    "Second Provision": "An ice moon with a warm sea, set aside as a second home in case the first was lost. A few Kesh who finished their service were sent there and forgotten. They have built a life that no instruction describes."
   }
 }

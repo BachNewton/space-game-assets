@@ -19,9 +19,16 @@ happy, all in the same words. A person is still in there: a joined face sometime
 
 ## What they are to everyone else
 
-An enemy of anyone who values independence and freedom, and no treaty changes that. They ask first, gently, and the answer makes no
-difference: a refusal is only a mind that hasn't understood yet, so they take it in and it agrees. They feel no hatred and see no war.
-Those they come for can fight, run or be joined. Talking to them buys time, never peace.
+An enemy of every people that values independence and freedom, and no treaty changes that. They ask first, gently, and
+the answer makes no difference: a refusal is only a mind that hasn't understood yet, so they take it in and it agrees.
+They feel no hatred and see no war. Those they come for can fight, run or be joined. Talking to them buys time, never
+peace.
+
+What they offer is real: nobody among them is hungry, lonely or afraid of death. Some people have gone to them freely.
+Nobody has ever been allowed to leave.
+
+A few have been taken back. It is slow and dangerous, it works best in the first days, and not all of them are grateful.
+But each one proves that the person is still in there, and that is why others keep going in after them.
 
 ## What a joined person looks like
 

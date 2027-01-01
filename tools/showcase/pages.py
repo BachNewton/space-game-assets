@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 REPO = "https://github.com/BachNewton/space-game-assets"
 HOME = "https://bachnewton.github.io/space-game-assets/"             # shared links need the full address of their picture
-ABOUT = "Ships, people and worlds made to share one game, to explore in 3D."
+ABOUT = "Ships, people and worlds for a serious space game, to explore in 3D."
 esc = html.escape
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 KINDS = {"ally": ("Allies", "#6fe0a4"), "trade": ("Trade", "#f2cf78"), "rival": ("Rivals", "#ff9a52"), "conflict": ("At war", "#ff4d5e")}
@@ -102,7 +102,7 @@ class Site:
         key = "".join(f'<span style="--c:{c};--dash:{d}">{n}</span>' for (n, c), d in zip(KINDS.values(), ("solid", "dotted", "dashed", "solid")))
         ties = json.dumps([{"between": b["between"], "kind": b["kind"]} for b in self.sky["borders"]])
         body = (f'<canvas id="sky" aria-hidden="true"></canvas>'
-                f'<header class="launch here"><div><h1>Space Game Assets</h1><p>Ships, people and worlds made to share one game. Some are allies, some trade, and some are at war.</p><p class="cue"><a class="go" href="#{SETS[0][0]}">Fly out</a></p></div></header>'
+                f'<header class="launch here"><div><h1>Space Game Assets</h1><p>Ships, people and worlds for one serious space game. Thirteen cultures explore, trade, bargain and fight, and each of them wants something that another cannot give up.</p><p class="cue"><a class="go" href="#{SETS[0][0]}">Fly out</a></p></div></header>'
                 f'<main>{stops}{ports}</main><div id="names"></div><div class="key">{key}<p>Drag to turn, scroll or pinch to zoom, pick a star to fly there. The positions are provisional and may move once the game has an engine.</p></div>'
                 f'<nav class="bridge"><a href="index.html">Space Game Assets</a><div><a class="all" href="#made-people">Everything else</a><button type="button" id="chart" aria-pressed="false">Star chart</button></div></nav>'
                 f'<div class="dots"></div>{HELM}<script type="application/json" id="ties">{ties}</script>')

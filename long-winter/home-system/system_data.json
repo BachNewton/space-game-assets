@@ -206,7 +206,7 @@
    },
    "moons": [
     {
-     "name": "Lastlight",
+     "name": "Vigil",
      "kind": "ice",
      "orbits": "Palisade",
      "mass_kg": 5.3747999999999995e+22,
@@ -229,7 +229,7 @@
      "axial_tilt_deg": 0,
      "rings": null,
      "moons": [],
-     "model": "bodies/lastlight.glb"
+     "model": "bodies/vigil.glb"
     },
     {
      "name": "Tarn",

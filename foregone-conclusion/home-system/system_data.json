@@ -147,7 +147,7 @@
    "model": "bodies/tenet.glb"
   },
   {
-   "name": "Remainder",
+   "name": "Contingency",
    "kind": "desert",
    "orbits": "Provider",
    "mass_kg": 3.5832e+24,
@@ -170,7 +170,7 @@
    "axial_tilt_deg": 22,
    "rings": null,
    "moons": [],
-   "model": "bodies/remainder.glb"
+   "model": "bodies/contingency.glb"
   },
   {
    "name": "The Granary",
@@ -206,7 +206,7 @@
    },
    "moons": [
     {
-     "name": "Tally",
+     "name": "Quota",
      "kind": "lava",
      "orbits": "The Granary",
      "mass_kg": 7.1664e+22,
@@ -229,7 +229,7 @@
      "axial_tilt_deg": 0,
      "rings": null,
      "moons": [],
-     "model": "bodies/tally.glb"
+     "model": "bodies/quota.glb"
     },
     {
      "name": "Second Provision",

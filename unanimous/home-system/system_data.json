@@ -101,7 +101,7 @@
    },
    "moons": [
     {
-     "name": "Remainder",
+     "name": "Abstention",
      "kind": "rock",
      "orbits": "Entire",
      "mass_kg": 6.5692e+21,
@@ -124,7 +124,7 @@
      "axial_tilt_deg": 0,
      "rings": null,
      "moons": [],
-     "model": "bodies/remainder.glb"
+     "model": "bodies/abstention.glb"
     }
    ],
    "model": "bodies/entire.glb"
@@ -235,7 +235,7 @@
    "model": "bodies/patience_kept.glb"
   },
   {
-   "name": "Unasked",
+   "name": "Acquiescence",
    "kind": "icegiant",
    "orbits": "Concurrence",
    "mass_kg": 7.7636e+25,
@@ -258,7 +258,7 @@
    "axial_tilt_deg": 71,
    "rings": null,
    "moons": [],
-   "model": "bodies/unasked.glb"
+   "model": "bodies/acquiescence.glb"
   }
  ],
  "home": "Entire",

@@ -1,10 +1,18 @@
 # Crew profile: Borrowed Fortune
 
 The Loose Tide has a home moon, Slackwater, and a capital, Tidefall, but no flag, and no port gives a ship its orders.
-Most Pellin are born under Slackwater's green hills and leave as soon as someone will share a berth. A ship belongs to
-the people who work her, in equal shares, and a crew is only as big as the profit it can split. That keeps Borrowed
-Fortune streamlined: nobody aboard is a passenger in ordinary times, everyone can do two jobs, and no children ride on a
-run that might be chased.
+Most Pellin are born under Slackwater's green hills and leave as soon as someone will share a berth, because the hills
+can't feed them all. A ship belongs to the people who work her, in equal shares, and a crew is only as big as the
+profit it can split. That keeps Borrowed Fortune streamlined: nobody aboard is a passenger in ordinary times, everyone
+can do two jobs, and no children ride on a run that might be chased.
+
+**What they strive for.** To owe nobody, obey nobody and trade with everybody. A Pellin crew has carried medicine
+through a blockade when no navy would try, and people out the same way.
+
+**What stands in the way.** The Directorate seizes every ship it catches, and a seized ship means five people in cells
+and five families without an income. The Ledger Houses hold debts older than anyone alive, and call them in when it
+hurts. A crew without a flag has nobody to send for help. And what sells best is often what should not be sold: crews
+have split for good over a cargo of weapons.
 
 **Complement.** Five partners: a pilot, a drive-minder who is the ship's engineer, a crane hand, a broker who buys and
 sells, and a runner who flies the Loose Change and is the ship's medic. Two can bring her home. In an emergency she carries fourteen, because the false panels have
@@ -15,9 +23,9 @@ up: pilot, drive and shields, and guns in the three sliding seats, tractor and c
 the broker standing behind them, talking. Whoever sits in the pilot's seat decides while the ship is moving, so that
 seat is furthest forward, in the middle of the glass. Everything else is settled by a vote at the galley corner.
 
-**Watches.** The drive-minder is on call for the engine room at all hours and naps in the hammock above it on long
-runs. In a crisis the drive seat on the bridge does the same job from further away. The runner keeps the medical bay;
-the broker is second pair of hands there, having the best bedside manner aboard.
+**Watches.** The drive-minder is on call for the engine room at all hours and sleeps in the hammock above it on long
+runs. In a crisis the drive seat on the bridge does the same job from further away. The runner keeps the medical bay,
+with the broker as second pair of hands.
 
 **Engine room.** The Follower, a field coil a quarter the size of the big drum's, stands in the port hull beside the
 drum's after end. It turns on the same axis with the same sixteen cells, and the drum copies whatever it does. Feeds
@@ -25,17 +33,19 @@ come in from the drum to starboard, leave aft for the three drives, and shed the
 coral handle by the door throws the drive out by hand.
 
 **Medical bay.** On the lower deck between the bow airlock and the hidden bay, so anyone hurt outside or in the Loose
-Change is carried through one door. Nobody is left alone in it: there is a rocker beside the bunks for a friend.
+Change is carried through one door. Nobody is left alone in it: there is a seat beside the bunks for a partner.
 
 **Life aboard.** Runs last three to ten weeks. Families live at Finders' Wharf, where partners swap out between runs.
-Aboard, there are five small cabins with real windows, one shared table, and a standing argument over the music.
+Aboard, there are five small cabins with real windows and one shared table, where every share, risk and change of
+course is argued out before the vote. Nobody sleeps much inside Directorate space.
 
-**Civilians.** None live aboard: the ship carries five partners and, now and then, people in trouble. About four hundred
-Pellin live at Finders' Wharf, families included. The one in `civilians/pellin_resident.glb` mends cargo nets in the
-small bays by day and runs the wharf's supper table at night, and knows which partners owe for how many dinners. The
-townsperson keeps the hanging terraces of Tidefall, in a rain vest and a wide hat against the drizzle. The elder worked
-cranes for forty years, now rings the harbour bell, and has opinions on everybody's knots. Pellin skin runs from peach
-and brick to plum and cocoa, in every family and every trade.
+**Civilians.** None live aboard: the ship carries five partners and, now and then, people in trouble. About four
+hundred Pellin live at Finders' Wharf, families included. The one in `civilians/pellin_resident.glb` mends cargo nets
+in the small bays by day, and at night runs the wharf's kitchen and its list of overdue ships. She decides when a
+family is told. The townsperson keeps the hanging terraces that feed Tidefall, in a rain vest and a wide hat against
+the drizzle. Two bad harvests would empty the city. The elder worked cranes for forty years and now rings the harbour
+bell: once for a ship that comes home, and through the night for one that was taken. Pellin skin runs from peach and
+brick to plum and cocoa, in every family and every trade.
 
 | Check | Needed | In the model |
 |---|---|---|

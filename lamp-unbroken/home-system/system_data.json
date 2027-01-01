@@ -180,7 +180,7 @@
    "rings": null,
    "moons": [
     {
-     "name": "Bellows",
+     "name": "Anneal",
      "kind": "lava",
      "orbits": "Old Shelter",
      "mass_kg": 6.5692e+22,
@@ -203,7 +203,7 @@
      "axial_tilt_deg": 0,
      "rings": null,
      "moons": [],
-     "model": "bodies/bellows.glb"
+     "model": "bodies/anneal.glb"
     },
     {
      "name": "Long Wait",

@@ -3,6 +3,14 @@
 **Purpose.** Intelligence. The Veiled Assembly has survived by knowing first and saying little. This ship drifts near
 other people's borders, listens, and carries answers home.
 
+**What they strive for.** To stop wars before anyone else knows that they were coming. The Assembly has done it more
+often than it will ever say, with one sentence in the right ear.
+
+**What stands in the way.** What nobody is told, nobody can thank them for, or forgive. The Assembly once knew that a
+city would be attacked. A warning would have given away its source, and it said nothing. New teams are told how many
+died, and are not told where. Since then some agents have warned people on their own account, which is treason. Their
+neighbors, the clans above all, see only a people that listens at every wall.
+
 ## 1. Complement
 - **Normal: 36.** 9 listeners and analysts, 6 flight and drive officers, 6 engineers, 5 emissions and weapons
   officers, 4 linguists, 3 hangar crew, 2 medics, 1 Holder of the watch rotation's final word.
@@ -26,8 +34,8 @@ other people's borders, listens, and carries answers home.
 ## 3. Who lives aboard
 Crew only, no families: what you don't know can't be taken from you, and children can't be asked to keep that rule.
 Teams of 36 serve voyages of five to seven months, then the whole team rotates out together. Days are quiet: three
-watches, soft shoes, shared meals in the lower citadel where talk of work is forbidden, and a nightly game in which
-each player reveals one true thing.
+watches, soft shoes, and shared meals in the lower citadel where talk of work is forbidden. Every night each of them
+says one true thing aloud, because people who only keep secrets lose the habit.
 
 ## 4. Engine room and medical bay
 Places are in metres in the ship's own axes: x to port, y toward the stern, z up.
@@ -45,12 +53,15 @@ Places are in metres in the ship's own axes: x to port, y toward the stern, z up
 **None live aboard the ship.** Those who keep her supplied live at Quiet Address: 24 residents beside the quarters for 72
 visiting crew. They know when a ship is due and what it eats, and nobody tells them where it has been.
 
-- **The resident** keeps the station's night kitchen and stores. Meets each supply craft in the bay, carries the crates up,
-  and has something hot ready whenever a crew comes in. Soft wrapped tunic, sleeves turned back, a long work apron.
-- **The townsperson** runs the tram sheds in the capital, outdoors on an icy coast in every season. Quilted coat with
-  toggles, thick scarf, fleece-topped boots.
-- **The elder** taught listening for forty years and now minds a neighborhood reading room, where the rule of the house is
-  that everyone who comes in tells one true thing. Long felt robe, wide shawl, hair in a low knot.
+- **The resident** keeps the station's night kitchen and stores. Meets each supply craft in the bay, carries the crates
+  up, and counts every crew that comes in. When the count is short, may not ask, and may not tell the families. Soft
+  wrapped tunic, sleeves turned back, a long work apron.
+- **The townsperson** runs the tram sheds in the capital, outdoors on an icy coast in every season. Hears what a whole
+  city says, is asked for it once a week, and has to decide each time what to leave out. Quilted coat with toggles,
+  thick scarf, fleece-topped boots.
+- **The elder** taught listening for forty years and now runs a reading room. Former agents come there with what they
+  can't say at home, and none of them has ever been reported. That is a crime too. Long felt robe, wide shawl, hair in a
+  low knot.
 
 Skin runs through violet, dusk, teal and ash in every family and every trade, and the darker patch around one eye has a
 different shape on everyone.

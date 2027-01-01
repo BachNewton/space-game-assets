@@ -206,7 +206,7 @@
    },
    "moons": [
     {
-     "name": "Bellows",
+     "name": "Touchstone",
      "kind": "lava",
      "orbits": "Magnate",
      "mass_kg": 8.360800000000001e+22,
@@ -229,7 +229,7 @@
      "axial_tilt_deg": 0,
      "rings": null,
      "moons": [],
-     "model": "bodies/bellows.glb"
+     "model": "bodies/touchstone.glb"
     },
     {
      "name": "Strongroom",

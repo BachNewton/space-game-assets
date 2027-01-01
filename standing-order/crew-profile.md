@@ -1,8 +1,16 @@
 # Standing Order: crew profile
 
-The Directorate believes that order is a record nobody can dispute. The ship exists to stop a vessel, take it whole
-into the gate, inspect it, and hold its people until the paperwork is settled. She is a courthouse, customs shed and
+The Directorate believes that order is a record nobody can dispute. The ship exists to stop a vessel, take it whole into
+the gate, inspect it, and hold its people until the paperwork is settled. She is a courthouse, customs shed and
 detention block in one hull.
+
+**What they strive for.** An end to the years before the record. Tarrow's rivers were fought over until a third of its
+people were dead, because nobody could prove whose water it was. Writing it down ended that. Nobody on Tarrow has
+starved or been robbed of a ruling since, and its gates are what the Mandate's assaults break on.
+
+**What stands in the way.** Tarrow is worked out. It lives on water, ore and labor from elsewhere, and it takes them
+with permits that only it has signed. It held Mendhome for that and was driven off. Inside, more and more officials see
+what the rules do to people. A refusal needs a form, and the form needs a second signature.
 
 ## 1. Complement
 
@@ -75,13 +83,15 @@ It has never asked why its fairness needs a gate.
 **No civilians live aboard the Standing Order.** They live at Central Registry and on Tarrow. All Stelk share one grey-green skin color,
 a little lighter or darker from person to person, and it says nothing about them.
 
-- **Resident**, `stelk_resident`: a dock porter at Central Registry. She lives in the residence blocks, where the families of
-  serving crews live too. She moves cargo through the launch bays, and nothing leaves until its tag has been read twice. Blue
-  work jacket with the sleeves rolled, load belt, boots.
-- **Townsperson**, `stelk_townsperson`: keeps a river lock in Meridine Court. He opens gates, notes water levels and knows
-  every barge by its paperwork. Loose pale cotton for the dry heat, tied with a reed-green sash.
-- **Elder**, `stelk_elder`: a retired teacher in Meridine Court. She taught three generations to write a clear complaint and
-  still helps neighbors with their forms. Long wool wrap, a stole, and slow, careful steps.
+- **Resident**, `stelk_resident`: a dock porter at Central Registry. She lives in the residence blocks, where the
+  families of serving crews live too. She moves cargo through the launch bays, and nothing leaves until its tag has been
+  read twice. Now and then she reads one wrong, and a family's belongings reach them. Blue work jacket with the sleeves
+  rolled, load belt, boots.
+- **Townsperson**, `stelk_townsperson`: keeps a river lock in Meridine Court. He opens gates and notes water levels.
+  They have fallen every year he has worked there, and his reports come back stamped as received. Loose pale cotton for
+  the dry heat, tied with a reed-green sash.
+- **Elder**, `stelk_elder`: a retired teacher in Meridine Court. She taught three generations to write a clear complaint
+  and still helps neighbors with their appeals. Two of them have won. Long wool wrap, a stole, and slow, careful steps.
 
 ## 7. People for the game: `people-kit/`
 

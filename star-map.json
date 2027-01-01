@@ -23,17 +23,17 @@
     {"between": ["borrowed-fortune", "standing-order"], "kind": "conflict", "state": "Pellin smugglers run the Directorate's blockades, and it seizes every ship it catches"},
     {"between": ["unanimous", "everyone"], "kind": "conflict", "state": "no border and no war declared: the Assent arrives, invites, and absorbs, whatever the answer. An enemy of every people that values its freedom"},
     {"between": ["unspoken-answer", "oathkeepers-anvil"], "kind": "rival", "state": "old enemies with a fortified, disputed border and a truce that both sides test"},
-    {"between": ["borrowed-fortune", "compound-interest"], "kind": "rival", "state": "rival traders, many unpaid debts"},
+    {"between": ["borrowed-fortune", "compound-interest"], "kind": "rival", "state": "rival traders: each says that the other still owes for the last trade war, and ships are seized over it"},
     {"between": ["common-resolve", "standing-order"], "kind": "rival", "state": "a cold peace: humans shelter the Directorate's runaways, and it calls that theft"},
     {"between": ["common-resolve", "oathkeepers-anvil"], "kind": "rival", "state": "they fought once, hard; now there is respect, a treaty, and very little trust"},
-    {"between": ["compound-interest", "standing-order"], "kind": "trade", "state": "strictly business, through guarded trade gates"},
-    {"between": ["compound-interest", "common-resolve"], "kind": "trade", "state": "steady trade, and a standing argument about the price of medicine"},
-    {"between": ["borrowed-fortune", "open-horizon"], "kind": "trade", "state": "Pellin goods land in every Marowen harbor, and nobody asks where they came from"},
-    {"between": ["unspoken-answer", "second-memory"], "kind": "trade", "state": "scholars cross this border freely, and warships don't"},
-    {"between": ["common-resolve", "open-horizon"], "kind": "ally", "state": "shared shipyards and rescue service"},
-    {"between": ["common-resolve", "still-reckoning"], "kind": "ally", "state": "the oldest friendship on the map"},
-    {"between": ["common-resolve", "second-memory"], "kind": "ally", "state": "the College hosts the talks that keep other people's wars short"},
-    {"between": ["open-horizon", "long-winter"], "kind": "ally", "state": "the Rimewatch patrol the northern lanes for everyone"},
-    {"between": ["common-resolve", "lamp-unbroken"], "kind": "ally", "state": "human escorts fly with the ships that carry people home"}
+    {"between": ["compound-interest", "standing-order"], "kind": "trade", "state": "strictly business, through guarded trade gates: the Houses don't ask what their goods are used for"},
+    {"between": ["compound-interest", "common-resolve"], "kind": "trade", "state": "steady trade, and a bitter dispute over medicine that the Houses price out of reach"},
+    {"between": ["borrowed-fortune", "open-horizon"], "kind": "trade", "state": "Pellin goods land in every Marowen harbor, and whether to ask who they were taken from divides the Concord"},
+    {"between": ["unspoken-answer", "second-memory"], "kind": "trade", "state": "scholars cross this border freely, and warships don't; both sides know that some of the scholars are spies"},
+    {"between": ["common-resolve", "open-horizon"], "kind": "ally", "state": "shared shipyards and one rescue service, and a dispute over whether everything they discover should be told to everyone"},
+    {"between": ["common-resolve", "still-reckoning"], "kind": "ally", "state": "the oldest alliance on the map, strained whenever humans want to act and the Order wants a second reading"},
+    {"between": ["common-resolve", "second-memory"], "kind": "ally", "state": "the College hosts the talks that keep other people's wars short, and humans guard the door"},
+    {"between": ["open-horizon", "long-winter"], "kind": "ally", "state": "the Rimewatch patrol the northern lanes for everyone, with Marowen supplies and too few ships"},
+    {"between": ["common-resolve", "lamp-unbroken"], "kind": "ally", "state": "human escorts fly with the ships that carry people out, within range of Directorate guns"}
   ]
 }

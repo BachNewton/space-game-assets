@@ -1,7 +1,15 @@
 # Crew profile: Still Reckoning, of the Quiet Order
 
-**Purpose: science.** The Order believes a thing is known only when it has been measured patiently, twice, by people
-who did not speak to each other in between. The ship carries one long instrument for that work.
+**Purpose: science.** The Order believes a thing is known only when it has been measured patiently, twice, by people who
+did not speak to each other in between. The ship carries one long instrument for that work.
+
+**What they strive for.** To leave behind something that is true, and stays true for everyone. Jump drives, flare
+warnings and half of medicine rest on numbers that the Order measured and gave away.
+
+**What stands in the way.** Patience has a price, and others paid it. Ninety years ago the Order saw signs of a flare
+and waited for the second reading. It agreed with the first, and by then the colony under that star was gone. The Order
+has been divided ever since. Some would speak after one reading. Others answer that a false warning kills too, and that
+nobody believes the second one. Every crew has both kinds aboard.
 
 ## 1. Complement
 - **Normal: 36 Oshene.** 12 observers, 8 engineers, 6 navigators and pilots, 4 instrument makers, 3 physicians and
@@ -27,12 +35,15 @@ person has a private cell with a window. Meals are shared and silent; the evenin
 ## 4. Civilians
 **None live aboard Still Reckoning.** Partners, children and parents of the crew live on Long Proof, and most Oshene never
 leave Stillmere. Every Oshene wears one fine gold ring on the neck for each ten years of life.
-- **Resident** (`oshene_resident`, three rings). Lives on Long Proof in a room beside the berths. Raises seedlings for the
-  station's beds in the morning and teaches the crew's children to count and to wait in the afternoon.
-- **Townsperson** (`oshene_townsperson`, five rings). Walks the water channels of Evenfall before the low sun is up, reads their
-  levels and sets the gates. The wrapped coat, neck cloth and bound shins keep out the dust; the bag holds the gate keys.
-- **Elder** (`oshene_elder`, eight rings). Ground glass for instruments for fifty years. Now sits on the Long Walk in the
-  evening, where anyone may bring an argument and have it heard to the end.
+- **Resident** (`oshene_resident`, three rings). Lives on Long Proof in a room beside the berths. Raises seedlings for
+  the station's beds in the morning and teaches the crew's children in the afternoon. Some of them will be grown when
+  their parents come back.
+- **Townsperson** (`oshene_townsperson`, five rings). Walks the water channels of Evenfall before the low sun is up,
+  reads their levels and sets the gates. One wrong reading would dry out a quarter of the city. The wrapped coat, neck
+  cloth and bound shins keep out the dust; the bag holds the gate keys.
+- **Elder** (`oshene_elder`, eight rings). Ground glass for instruments for fifty years, some of it for the ship that
+  saw the flare. Now sits on the Long Walk in the evening, where anyone may bring an argument and have it heard to the
+  end.
 
 ## 5. Engine room and medical bay
 **Engine room.** In the Works hull, against the channel wall, where the line of light passes: y = 40 to 52, z = -7.9 to 4.2,

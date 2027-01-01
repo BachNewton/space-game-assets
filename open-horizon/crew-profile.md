@@ -1,7 +1,15 @@
 # Crew profile: Open Horizon, Concord of Harbors
 
-**Purpose: exploration and sharing.** The Concord is many harbor worlds that survived by trading what they learned.
-A discovery kept private is, to them, a debt. The ship goes out to look, then comes back to tell everyone.
+**Purpose: exploration and sharing.** The Concord is many harbor worlds that survived by trading what they learned. Two
+that did not are still on its charts: they starved, while a neighbor had grain and never knew. Since then, a discovery
+kept private is a debt. The ship goes out to look, then comes back to tell everyone.
+
+**What they strive for.** A galaxy where nobody dies of something that somebody else already knew. Half the charts in
+known space began with a Marowen survey, and anyone may copy them.
+
+**What stands in the way.** Anyone does. Raiders have followed those charts to three settlements, and the Assent reads
+everything that the Concord publishes. Some crews now hold back what they find until they know who will use it, and
+others call that the first step to becoming the neighbor with the grain.
 
 ## Complement
 - **Normal: 44.** 12 ship's hands (helm and deck, 4 of them engineers), 12 surveyors and lab staff, 6 growers and cooks, 4 medics and
@@ -21,20 +29,23 @@ A discovery kept private is, to them, a debt. The ship goes out to look, then co
   for it afterwards. There is no captain's chair, only a lamp at the head of the table that marks the convenor's place.
 
 ## Who lives aboard
-Families. Voyages last one to three years, and the Marowen think it wrong to ask people to choose between home and
-the horizon. Children sit in on surveys. Days follow the garden lamps: shared breakfast under the ribs, work
-until midday, then an open hour when anyone may present what they found. Each harbor visited may send a guest.
+Families. Voyages last one to three years, and the Marowen hold that a people who explore without their children soon
+stop exploring. Children sit in on surveys, and on the talks about what went wrong in them. Days follow the garden
+lamps: work until midday, then an open hour when anyone may present what they found, and anyone may challenge it. Each
+harbor visited may send a guest.
 
 ## Civilians
 **16 of the 44 aboard don't serve in the crew:** the 6 growers and cooks, and the 10 children and elders. They wear their own
 clothes, have the same say at the open hour, and never stand a watch.
 
-- **The resident** grows food under the garden ribs and cooks it. Mornings go to the beds, midday to the shared table, and
-  afternoons to the galley with whichever children are helping. Linen apron, rolled sleeves, soft shoes.
-- **The townsperson** builds boats on the quays of Longquay and has never wanted to leave. Days follow the tide: hulls at low
-  water, launches at high, news from the harbor in between. Quilted coat against the wind, wide sash, ankle boots.
-- **The elder** sailed on three voyages and now teaches the ship's children to read charts, then tells them what the charts
-  leave out. Long loose tunic, woven stole, felt shoes.
+- **The resident** grows food under the garden ribs and cooks it. Mornings go to the beds and afternoons to the galley,
+  and every evening to the stores book: on a voyage of three years a failed crop is found out early or too late. Linen
+  apron, rolled sleeves, soft shoes.
+- **The townsperson** builds boats on the quays of Longquay. Days follow the tide: hulls at low water, launches at high.
+  Two of those hulls are overdue, and the plans lie open on the bench for anyone who can find the fault. Quilted coat
+  against the wind, wide sash, ankle boots.
+- **The elder** sailed on three voyages, and came home from the last with half the crew. Now teaches the ship's children
+  to read charts, and what each mark on them cost. Long loose tunic, woven stole, felt shoes.
 
 Marowen skin runs from sand through amber and clay to umber, in every family and every trade. It says nothing about rank or work.
 
