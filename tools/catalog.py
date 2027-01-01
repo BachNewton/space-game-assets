@@ -20,9 +20,9 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(ROOT, "catalog")
-OUT, CACHE = os.path.join(HOME, "catalog.json"), os.path.join(HOME, ".cache.json")
-MEASURED = ("size_m", "collision_m3", "triangles", "markers", "clips")
-MEASURE = 4                                              # raise it when measure() changes, so that every model is read again
+OUT, CACHE, VERSIONS = os.path.join(HOME, "catalog.json"), os.path.join(HOME, ".cache.json"), os.path.join(HOME, "versions.json")
+MEASURED = ("size_m", "center_m", "collision_m3", "triangles", "markers", "clips")
+MEASURE = 5                                              # raise it when measure() changes, so that every model is read again
 SKIP = {".git", ".github", "tools", "downloads", "catalog", "renders", "video", "raw", "parts", "clothes", "officer-base", "ground", "materials", "sky", "__pycache__"}
 NOT_ALONE = re.compile(r"_LOD\d\.glb$|_sections\.glb$|_shield\.glb$|/effects/|/damage/|_damaged\.glb$|/people-kit/field/")
 # a culture's pictures by kind, for an entry that doesn't name its own; {n} is the number at the end of the id
@@ -30,6 +30,13 @@ PICTURES = {"starship": "1_hero", "shuttlecraft": "6_craft", "station": "15_stat
             "capital": "50_capital_orbit", "spacesuit": "22_eva_front", "ranged_weapon": "19_equipment", "melee_weapon": "19_equipment", "scanner": "19_equipment", "tool": "19_equipment",
             "people_kit": "67_people_crew", "clothing": "67_people_crew"}
 ROOM_PICTURES = {"bridge": "12_bridge_wide", "engine_room": "62_engine_room", "medical_bay": "64_medical_bay", "airlock": "28_airlock_inside"}
+# Which way a marker's own +Z points (that is -Y in Blender). +Y is up. Only kinds on which the guides or all of today's models agree
+MARKERS = {"axis": [0, 0, 1], "up": [0, 1, 0], "kinds": {
+    "Port": "straight out of the docking collar", "PortMedium": "straight out of the docking collar", "PortLarge": "straight out of the docking collar", "Airlock": "out of the ship",
+    "Escape": "out of the hatch", "Muzzle": "the way it fires", "Launcher": "out of the tube", "Tractor": "along the pull line, away from the ship", "RCS": "along the exhaust, so it pushes the other way",
+    "Main": "along the exhaust, so it pushes the other way", "Sensor": "the way it looks", "Lamp_L": "along the light", "Lamp_R": "along the light", "Pad": "the way the craft's nose points when parked",
+    "BayApproach": "along the flight path into the bay", "LandingPath": "the way the craft's nose points", "Dock_Approach": "the way the docking craft's front points", "Dock_Hold": "the way the docking craft's front points",
+    "Dock_Rest": "the way the docking craft's front points", "Seat": "the way the seated person faces", "Stand": "the way the standing person faces", "Ship_Origin": "the way the ship's front points"}}
 problems, notes = [], []
 
 
@@ -76,6 +83,32 @@ def numbers(j, blob, i):
     return rows if wide > 1 else [r[0] for r in rows]
 
 
+def turned(M):
+    """Which way a node is turned: a quaternion x, y, z, w without its size. +Z is kept exactly, also in a mirrored or squeezed node."""
+    unit = lambda v: [x / (math.hypot(*v) or 1) for x in v]
+    cross = lambda a, b: [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+    z = unit([M[r][2] for r in range(3)])
+    x = unit(cross([M[r][1] for r in range(3)], z))
+    y = cross(z, x)
+    R = [[x[r], y[r], z[r]] for r in range(3)]
+    k = [R[0][0] - R[1][1] - R[2][2], R[1][1] - R[0][0] - R[2][2], R[2][2] - R[0][0] - R[1][1], R[0][0] + R[1][1] + R[2][2]]
+    i = max(range(4), key=k.__getitem__)                                            # the largest part first, so that nothing is divided by almost zero
+    big = math.sqrt(max(0, k[i] + 1)) / 2
+    if i == 3:
+        q = [(R[2][1] - R[1][2]) / (4 * big), (R[0][2] - R[2][0]) / (4 * big), (R[1][0] - R[0][1]) / (4 * big), big]
+    else:
+        a, b = (i + 1) % 3, (i + 2) % 3
+        q = [0, 0, 0, (R[b][a] - R[a][b]) / (4 * big)]
+        q[i], q[a], q[b] = big, (R[a][i] + R[i][a]) / (4 * big), (R[b][i] + R[i][b]) / (4 * big)
+    return [round(-v if q[3] < 0 else v, 4) + 0.0 for v in q]
+
+
+def ahead(q):
+    """Where +Z of a marker points."""
+    x, y, z, w = q
+    return [2 * (x * z + y * w), 2 * (y * z - x * w), 1 - 2 * (x * x + y * y)]
+
+
 def solid(j, blob, mesh, M):
     """Volume of a convex collision piece."""
     total = 0
@@ -120,7 +153,7 @@ def measure(path):
             n, name = nodes[i], nodes[i].get("name", "")
             if "mesh" not in n:
                 if i not in bones and name and not (i in roots and n.get("children") and not re.search(r"_\d\d$", name)) and "." not in name:
-                    markers[name] = [round(M[r][3], 3) + 0.0 for r in range(3)]
+                    markers[name] = {"position": [round(M[r][3], 3) + 0.0 for r in range(3)], "rotation": turned(M)}
                 continue
             if name.startswith("Collision"):
                 if blob is None:
@@ -144,6 +177,7 @@ def measure(path):
     out = {"triangles": triangles, "markers": dict(sorted(markers.items())), "clips": dict(sorted(clips.items()))}
     if triangles:
         out["size_m"] = {k: round(hi[i] - lo[i], 3) for i, k in enumerate(("width", "height", "length"))}
+        out["center_m"] = [round((hi[i] + lo[i]) / 2, 3) + 0.0 for i in range(3)]
     if volume:
         out["collision_m3"] = round(volume, 4 if volume < 10 else 0)
     return out
@@ -284,6 +318,37 @@ def r3(x):
     return int(x) if d <= 0 or float(x).is_integer() else x
 
 
+def flight(a, mass, got, d):
+    """How hard a ship pushes each way and how fast it can start to turn. a is what the main engines give, in m/s2.
+
+    The thrusters together push with a share of that. Where the RCS markers sit and point decides how it is spread over the directions and
+    what turns the ship, within limits. Without enough markers every direction gets the same. Mass lies evenly in the box around the ship."""
+    size, mid = got.get("size_m", {}), got.get("center_m", [0, 0, 0])
+    w, h, long = (size.get(k, 100) for k in ("width", "height", "length"))
+    marks = lambda name: [m for k, m in got.get("markers", {}).items() if re.fullmatch(name + r"_\d\d", k)]
+    small, push = d["thruster_share"] * a, [([p - c for p, c in zip(m["position"], mid)], [-x for x in ahead(m["rotation"])]) for m in marks("RCS")]
+    known = len(push) >= d["fewest_thrusters"]
+    even = lambda x, low, high: min(high, max(low, x))
+    ways = {}
+    for name, k, sign in (("left", 0, 1), ("right", 0, -1), ("up", 1, 1), ("down", 1, -1), ("front", 2, 1), ("back", 2, -1)):
+        ways[name] = sum(max(0, sign * f[k]) for _, f in push)
+    mean = sum(ways.values()) / 6 or 1
+    give = {k: small * (even(x / mean, *d["direction_limits"]) if known else 1) for k, x in ways.items()}
+    main = [ahead(m["rotation"])[2] for m in marks("Main")]
+    reverse, drives = sum(z > .9 for z in main), sum(z < -.9 for z in main)
+    out = {"acceleration_ms2": {"forward": r3(a), "back": r3(max(give["back"], a * min(1, reverse / drives) if drives else 0)), "sideways": r3(min(give["left"], give["right"])), "up": r3(give["up"]), "down": r3(give["down"])},
+           "thrust_kn": r3(a * mass), "turn": {}}
+    for name, k, p, q in (("pitch", 0, h, long), ("yaw", 1, w, long), ("roll", 2, w, h)):
+        inertia = (p * p + q * q) / 12                                               # for each ton
+        plain = d["lever_share"] * small * max(p, q) / 2 / inertia
+        i, j = (k + 1) % 3, (k + 2) % 3
+        both = [sum(max(0, sign * (r[i] * f[j] - r[j] * f[i])) for r, f in push) * small / mean / inertia for sign in (1, -1)]
+        x = math.degrees(even(min(both), plain * d["turn_limits"][0], plain * d["turn_limits"][1]) if known else plain)
+        x /= 1 + x / d["turn_acceleration_never_above_deg_s2"]                       # small craft could spin harder than people can bear
+        out["turn"][name] = {"greatest_deg_s": r3(math.sqrt(2 * x * d["full_turn_rate_after_deg"])), "acceleration_deg_s2": r3(x)}
+    return out
+
+
 def ship_values(e, got, files, B):
     """Everything about a ship, craft or station that follows from its size, its build and how it splits its power."""
     b, v, kind = B["ship"], e["values"], e["kind"]
@@ -303,10 +368,9 @@ def ship_values(e, got, files, B):
             at[k] += bool(re.fullmatch(w + r"_\d\d", m))
     out.update(volume_m3=r3(volume), mass_t=r3(mass), power=r3(power))
     if split.get("drive"):
-        d, long = b["drive"], max(size.values(), default=100)
+        d = b["drive"]
         a = d["acceleration_ms2"] * math.sqrt(split["drive"] / d["at_split"]) * (b["standard_mass_t"] / mass) ** .25 * (d["craft_factor"] if kind == "shuttlecraft" else work)
-        out["flight"] = {"acceleration_ms2": r3(a), "top_speed_ms": r3(a * d["top_speed_seconds"]), "thrust_kn": r3(a * mass),
-                         "turn_deg_s": r3(min(60, d["turn_deg_s"] * a / d["acceleration_ms2"] * math.sqrt(d["at_length_m"] / long)))}
+        out["flight"] = flight(a, mass, got, d)
     if split.get("shield"):
         s = points["shield"] * b["shield_per_point"]
         out["shield"] = {"strength": r3(s), "recharge_per_s": r3(s * b["shield_recharge_share_per_s"]), "recharge_after_s": b["shield_recharge_delay_s"], "raise_s": b["shield_raise_s"]}
@@ -333,7 +397,8 @@ def ship_values(e, got, files, B):
         total = share * b[per] * math.sqrt(standard / reach)                          # reach costs strength
         w.update(mounts=n, interval_s=every, range_m=reach, damage=r3(total * every / n), per_s_all=r3(total))
         if key == "torpedo":
-            w["speed_ms"] = b["torpedo_speed_ms"]
+            go, more = b["torpedo_launch_speed_relative_ms"], b["torpedo_acceleration_ms2"]           # range_m is how far it gets before it burns out
+            w.update(launch_speed_relative_ms=go, acceleration_ms2=more, burn_s=r3((math.sqrt(go * go + 2 * more * reach) - go) / more), turn_deg_s=b["torpedo_turn_deg_s"])
         out[key] = w
         if not at[key]:
             lacks.append(marker + "_01")
@@ -701,6 +766,30 @@ def check(entries, B, models):
             notes.append(f"{p} has no entry yet")
 
 
+def check_ids(entries, past, old):
+    """An id lives as long as there are saved games: it may end only in the list of retired ids, and never comes back. True if catalog.json may be written."""
+    good, gone = True, {}
+    for r in past["retired"]:
+        i, new, at = r.get("id"), r.get("replaced_by"), r.get("version")
+        if i in gone:
+            problem(i, "is retired twice in versions.json")
+        gone[i] = new
+        if i in entries:
+            problem(i, "is retired, and an id is never used again. Give the new entry another one")
+            good = False
+        if new is not None and new not in entries:
+            problem(i, f"is retired in favor of {new!r}, which doesn't exist. Name an entry that does, or null")
+        if not isinstance(at, int) or not 1 < at <= past["version"]:
+            problem(i, f"is retired in version {at!r}, but versions.json is at {past['version']}. Raise its version when you retire an id")
+    for i in sorted({*old.get("entries", {}), *(r["id"] for r in old.get("retired", []))} - set(entries) - set(gone)):
+        problem(i, "has vanished. Bring its entry back, or add it to retired in catalog/versions.json with its replacement or null")
+        good = False
+    if past["version"] < old.get("version", 1):
+        problem("versions.json", f"is at {past['version']}, but catalog.json is at {old['version']} already")
+        good = False
+    return good
+
+
 def budget(kind, v):
     """What a hand weapon is worth: harm or stun a second, more for reach and for stopping blows, and less for a cell that runs out soon."""
     harm = max(v["damage"], v.get("stun", 0) * .8) / v["interval_s"]
@@ -723,9 +812,10 @@ def main(args):
         write_json(path, json.dumps({**blank(s, f"{kind}.json"), "id": i, "kind": kind}, indent=1, ensure_ascii=False) + "\n")
         sys.exit(f"Started {os.path.relpath(path, ROOT)}. Replace every TODO, then run python tools/catalog.py")
     try:
-        before = read_json(OUT)["entries"]
+        old = read_json(OUT)
+        before = old["entries"]
     except (OSError, ValueError, KeyError):
-        before = {}
+        old, before = {}, {}
     if args[:1] == ["--show"]:
         print(json.dumps(before.get(args[1], "no such id in catalog.json"), indent=1, ensure_ascii=False))
         return
@@ -735,6 +825,8 @@ def main(args):
     if not models.here:
         notes.append("No models here, as in a fresh copy of the repo: their last measurements stay, and paths to them aren't checked")
     check(entries, B, models)
+    past = read_json(VERSIONS)
+    keep = check_ids(entries, past, old)
     broken = {p.split(":")[0] for p in problems}
     try:
         built = build(entries, B, models, before)
@@ -751,10 +843,12 @@ def main(args):
     for p in problems:
         print("PROBLEM", p)
     wrote = ""
-    if "--check" not in args and built is not None:
+    if "--check" not in args and built is not None and not keep:
+        wrote = "catalog.json was NOT written. "
+    elif "--check" not in args and built is not None:
         models.save()
-        head = {"about": "Built by tools/catalog.py from catalog/entries. Don't edit. README.md explains it. Meters, seconds, kilograms, degrees Celsius; positions in the model's glTF axes (Y up).", "version": 1,
-                "counts": dict(sorted(counts.items()))}
+        head = {"about": "Built by tools/catalog.py from catalog/entries. Don't edit. README.md explains it. Meters, seconds, kilograms, degrees Celsius; positions in the model's glTF axes (Y up).", "version": past["version"],
+                "counts": dict(sorted(counts.items())), "retired": past["retired"], "marker_directions": MARKERS}
         text = json.dumps(head, ensure_ascii=False)[:-1] + ', "entries": {\n' + ",\n".join(f"{json.dumps(i)}: {json.dumps(built[i], ensure_ascii=False, separators=(',', ':'))}" for i in sorted(built)) + "\n}}\n"
         wrote = "catalog.json written. " if write_json(OUT, text) else "catalog.json was up to date. "
     print(f"{len(entries)} entries of {len(counts)} kinds, {models.read} models measured, {len(problems)} problems, {len(notes)} notes. {wrote}{time.time() - start:.1f} s")

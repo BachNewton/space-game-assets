@@ -14,11 +14,12 @@ single thing by name, so new content is a new entry.
 | `catalog.json` | What the game reads. The script builds it: the same entries, plus what it measured in the models and worked out. Don't edit it |
 | `schema/<kind>.json` | A JSON Schema for the files in `entries/`: every field of a kind, with its limits and what it means |
 | `balance.json`, `balance.md` | The few numbers from which ships, prices and weapons follow, and why |
+| `versions.json` | The version, what changed in it, and the retired ids |
 | `duels.py` | Simple fights that test the balance |
 
 ## An entry in `catalog.json`
 
-`{"about", "version", "counts", "entries": {id: entry}}`. Every entry has:
+`{"about", "version", "counts", "retired", "marker_directions", "entries": {id: entry}}`. Every entry has:
 
 | Field | Meaning |
 |---|---|
@@ -28,8 +29,8 @@ single thing by name, so new content is a new entry.
 | `state` | `ready`, `being_remade`, or `planned`: there is no model yet, and `look` says what it should be |
 | `values` | The numbers and links of its kind |
 | `files` | Paths from the top of the repo: `model`, and where they exist `lod` (lighter versions, nearest first), `sections` and `sections_data` (the ship in parts that break away), `shield`, `damaged`, `wreck`, `beam`, `torpedo`, `tractor_beam`, `layout` (floor plan), `ground`, `picture` |
-| `size_m` | Width, height and length in meters, in the model's rest pose |
-| `markers` | Named points in the model, in meters from its origin (Y up). `universe-guide.md` says what each name means |
+| `size_m`, `center_m` | Width, height and length in meters, in the model's rest pose, and where the middle of that box is |
+| `markers` | Named points in the model: `position` in meters from its origin and `rotation` as a quaternion x, y, z, w, both in the model's own space (Y up, front +Z), with parents and scale worked in. See below |
 | `clips` | Animations: `seconds`, and whether it is a `loop` |
 | `scan` | What a player learns at a `glance`, from a `scan` and from a `study` |
 
@@ -39,12 +40,37 @@ A field that is missing doesn't exist for that thing. Some kinds have more:
   ground is, from 0 to 1. `hazards` and `can_land` are ready to use.
 - **Point of interest:** `secret` is what there is to find out. Nothing else in the catalog gives it away, so show it only when it is earned.
 - **Culture:** `hail` (first words over the radio: friendly, wary, hostile) and `relations` with every neighbor, from `star-map.json`.
-- **Ship, craft, station:** `shield`, `hull` with its `sections`, `beam`, `torpedo`, `tractor`, `flight`, `crew`, `rooms`. `damage` is for one
+- **Ship, craft, station:** see "Flight" below. `shield`, `hull` with its `sections`, `beam`, `torpedo`, `tractor`, `flight`, `crew`, `rooms`. `damage` is for one
   mount and one shot. `model_lacks` lists what its model still needs.
 - **Good, material:** `made_by`, `wanted_by` and `banned_by` are cultures. Prices are in marks.
 - **Clothing:** `kit` is the people kit that holds it and `node` is the part to show.
 
 Another entry is always named by its id. Ignore fields and kinds that you don't know: more will come.
+
+## Flight
+
+- **Speed has no limit.** Nothing in this catalog is a greatest speed, and a game must not add one. Engines change velocity; without them it stays as it is.
+- `flight.acceleration_ms2` has `forward`, `back`, `sideways`, `up` and `down`, in the ship's own directions. `thrust_kn` is the force forward.
+- `flight.turn` has `pitch`, `yaw` and `roll`, each with `acceleration_deg_s2` and `greatest_deg_s`. Only turning has a greatest rate. It is a choice about
+  handling, so change it freely.
+- `speed_ly_day` is how fast a journey between stars goes, for the star map. It has nothing to do with flight.
+- **A torpedo** starts with its ship's velocity plus `launch_speed_relative_ms`, the way the launcher points. Its engine gives `acceleration_ms2` along
+  its nose for `burn_s`, and its nose turns by up to `turn_deg_s`. It steers only by pushing. After `burn_s` it coasts on, unguided.
+- **`range_m` of a torpedo** is the effective range against a ship that doesn't flee: about where it burns out. It doesn't vanish there.
+
+## Markers
+
+- **Direction:** a marker's own +Z (-Y in Blender) points the way that `marker_directions` says for its kind, and its +Y is up. `Muzzle_03` is of the kind `Muzzle`,
+  and `Dock_01_Rest` of the kind `Dock_Rest`. For a kind that isn't listed use only the position.
+- **They move:** these are the places at rest. Guns, launchers and docking ports move with their clips, so read the node in the model while it plays.
+  Some guns rest inside the hull until `Weapons_Deploy` has played.
+
+## Versions and saved games
+
+- `version` rises with any change that could break a reader: a field that is gone, renamed or means something else, another unit, or a retired id. New
+  entries, kinds and fields, and new numbers, don't raise it.
+- **An id is never used again.** `retired` lists each one that ended: `id`, `replaced_by` (an id or null) and the `version`. Saved games follow it. The script
+  refuses to build if an id vanishes without being there.
 
 ## Adding something
 

@@ -3,33 +3,38 @@
     python catalog/duels.py              duels, jobs, hand weapons and trade, in numbers
     python catalog/duels.py <id> <id>    one fight, told second by second
 
-It is a rough model, and says nothing about a good pilot: two ships on a line, each holding the distance that it likes. A shield takes the hits
-until it is gone, then the hull does. Beams fade to half at the end of their range, and torpedoes need time to arrive. A weakened hull shoots
-less. A ship that has lost its shield and too much hull turns away and charges its jump; it can't shoot meanwhile, and can't jump while something
-pulls it harder than its own engines push. Every shot does its average damage, so a fight always ends the same way.
+It is a rough model, and says nothing about a good pilot. Ships move in a plane with a position, a velocity and a heading. Nothing slows them but their
+own engines: to stop, a ship turns round and brakes with its main engines, or uses its weaker thrusters. Each one steers for the distance that it likes.
+A shield takes the hits until it is gone, then the hull does. Beams hit at once, in any direction, and fade to half at the end of their range. A torpedo
+starts with the velocity of its ship, flies, steers until it burns out and then coasts; it hits if it passes through the enemy. A weakened hull shoots less.
+A ship that has lost its shield and too much hull flies away and charges its jump; it can't shoot meanwhile, and can't jump while something pulls it harder than its
+own engines push. Every shot does its average damage, so a fight always ends the same way.
 Run tools/catalog.py first. Numbers that decide all this are in balance.json.
 """
 import json
+import math
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ALL = json.load(open(os.path.join(HERE, "catalog.json"), encoding="utf-8"))["entries"]
 B = json.load(open(os.path.join(HERE, "balance.json"), encoding="utf-8"))
-S, STEP = B["ship"], .5
+S, STEP = B["ship"], .25
 CUT = 15                                     # parts of the great loop: losing one stops its jump, and it breaks off to heal
 
 
 class Side:
-    def __init__(self, i, fires_from=0, shield=1.0, hull=1.0, flee=False, away=False, raised=0):
+    def __init__(self, i, fires_from=0, shield=1.0, hull=1.0, flee=False, raised=0):
         e = ALL[i]
         v = self.v = e["values"]
-        self.id, self.name, self.fires_from, self.flee, self.raised = i, e["name"], fires_from, flee, raised
+        self.id, self.name, self.flee, self.raised = i, e["name"], flee, raised
         self.full, self.hull_full = v.get("shield", {}).get("strength", 0), v["hull"]["strength"]
         self.shield, self.hull = self.full * shield, self.hull_full * hull
-        self.stops, f = v["hull"]["stops_share"], v.get("flight", {"acceleration_ms2": 0, "top_speed_ms": 0, "thrust_kn": 1e12})
-        self.acc, self.top, self.thrust = f["acceleration_ms2"], f["top_speed_ms"], f["thrust_kn"]
-        self.speed, self.hit_at, self.charge, self.state, self.long = 0, -99, 0, "fights", max(e["size_m"].values())
+        self.stops, f = v["hull"]["stops_share"], v.get("flight")
+        self.push, self.thrust, self.mass = f and f["acceleration_ms2"], f["thrust_kn"] if f else 1e12, v["mass_t"]
+        self.turn, self.turn_more = (math.radians(f["turn"]["yaw"][k]) for k in ("greatest_deg_s", "acceleration_deg_s2")) if f else (0, 0)
+        self.at, self.speed, self.gained, self.next, self.heading, self.spin = [0, 0], [0, 0], [0, 0], [0, 0], 0, 0
+        self.hit_at, self.charge, self.state, self.long = -99, 0, "fights", max(e["size_m"].values())
         st = v.get("stance", {"distance_m": 2000, "leaves_at": 0})
         self.wants, self.leaves = st["distance_m"], st["leaves_at"]
         # a cut loop ends the chase, as its own text says
@@ -38,8 +43,40 @@ class Side:
         for k in ("beam", "torpedo"):
             if k in v:
                 w = v[k]
-                self.guns.append(dict(k=k, damage=w["per_s_all"] * w["interval_s"], every=w["interval_s"], reach=w["range_m"], next=fires_from, left=w.get("carried", 10 ** 9), per=w["mounts"]))
+                self.guns.append(dict(w, k=k, all=w["per_s_all"] * w["interval_s"], next=fires_from, left=w.get("carried", 10 ** 9)))
         self.pull = v.get("tractor", {"range_m": 0, "pull_kn": 0})
+
+    def steer(self, foe, leaving, pulled):
+        """Turns, and decides how to push in this step. pulled: what tractor beams add, in m/s2."""
+        if not self.push:
+            return
+        gap = [foe.at[k] - self.at[k] for k in (0, 1)]
+        far = math.hypot(*gap) or 1
+        to, rel = [g / far for g in gap], [self.speed[k] - foe.speed[k] for k in (0, 1)]
+        main = self.push["forward"]
+        if leaving:
+            need = [-to[0] * 1e6, -to[1] * 1e6]
+        else:                                                         # the speed from which it can still turn round and stop in time
+            miss = far - self.wants
+            flip = math.pi / self.turn + self.turn / self.turn_more
+            brake = max(main * (math.sqrt(flip * flip + 2 * abs(miss) / main) - flip), math.sqrt(2 * self.push["back"] * abs(miss)))
+            want = math.copysign(brake, miss) * .9
+            need = [to[k] * want - rel[k] + foe.gained[k] for k in (0, 1)]                # in one second, and as the enemy speeds up, so must it
+        aim = need if math.hypot(*need) > self.push["back"] else to
+        off = (math.atan2(aim[1], aim[0]) - self.heading + math.pi) % (2 * math.pi) - math.pi
+        spin = math.copysign(min(self.turn, math.sqrt(1.6 * self.turn_more * abs(off)), abs(off) / STEP), off)
+        self.spin += max(-self.turn_more * STEP, min(self.turn_more * STEP, spin - self.spin))
+        self.heading += self.spin * STEP
+        c, s = math.cos(self.heading), math.sin(self.heading)
+        ahead = max(-self.push["back"], min(main, need[0] * c + need[1] * s))
+        side = max(-self.push["sideways"], min(self.push["sideways"], need[1] * c - need[0] * s))
+        self.next = [ahead * c - side * s + pulled[0], ahead * s + side * c + pulled[1]]
+
+    def move(self):
+        self.gained = self.next
+        for k in (0, 1):
+            self.at[k] += (self.speed[k] + self.gained[k] * STEP / 2) * STEP
+            self.speed[k] += self.gained[k] * STEP
 
     def takes(self, x, t):
         self.hit_at = t
@@ -54,61 +91,111 @@ class Side:
         return .5 + .5 * max(0, self.hull / self.hull_full)
 
 
-def fight(a, b, distance=4000, seconds=900, tell=False):
-    """a and b: lists of Side. Returns what became of each and when it ended. Each shoots at the first enemy still there."""
-    d, air, t = distance, [], 0
-    while t < seconds:
-        t += STEP
-        for us, them in ((a, b), (b, a)):
-            alive = [s for s in them if s.state == "fights"]
-            for s in us:
-                if s.state != "fights":
-                    continue
-                if not alive:
-                    continue
-                foe = alive[0]
-                leaving = s.flee or (s.hull + s.shield < s.leaves * (s.hull_full + s.full) and s.leaves)
-                held = sum(o.pull["pull_kn"] for o in alive if d < o.pull["range_m"])
-                want = 1e9 if leaving else s.wants
-                grip = max(0, 1 - held / s.thrust)
-                aim = (1 if want > d + 100 else -1 if want < d - 100 else 0) * s.top * (grip if want > d else 1)
-                s.speed += max(-s.acc * STEP, min(s.acc * STEP, aim - s.speed))
-                if leaving and s.acc:
-                    s.charge = s.charge + STEP if held < s.thrust and s.v["speed_ly_day"] else 0
-                    if s.charge >= s.v["jump_charge_s"] or d > 25000:
-                        s.state = "left"
-                        tell and print(f"{t:6.1f} s  {s.name} is gone, with {max(0, s.hull / s.hull_full):.0%} of its hull")
+def fly(x, t):
+    """One step of a torpedo: x is at, speed, nose, lit (seconds of engine left), foe, harm, g (its weapon). True when it is over."""
+    foe, g = x["foe"], x["g"]
+    gap = [foe.at[k] - x["at"][k] for k in (0, 1)]
+    rel = [x["speed"][k] - foe.speed[k] for k in (0, 1)]
+    push = [0, 0]
+    if x["lit"] > 0:
+        far = math.hypot(*gap) or 1
+        to = [g_ / far for g_ in gap]
+        closing = rel[0] * to[0] + rel[1] * to[1]
+        drift = [rel[k] - closing * to[k] for k in (0, 1)]                            # it pushes at the target, and against what would carry it past
+        arrive = max(.5, far / max(50, closing))
+        aim = [to[k] * g["acceleration_ms2"] - 3 * drift[k] / arrive for k in (0, 1)]
+        off = (math.atan2(aim[1], aim[0]) - x["nose"] + math.pi) % (2 * math.pi) - math.pi
+        most = math.radians(g["turn_deg_s"]) * STEP
+        x["nose"] += max(-most, min(most, off))
+        share = min(1, x["lit"] / STEP)
+        push = [g["acceleration_ms2"] * share * f(x["nose"]) for f in (math.cos, math.sin)]
+        x["lit"] -= STEP
+    step = [(rel[k] + push[k] * STEP / 2) * STEP for k in (0, 1)]                         # seen from the target, so that a fast one can't jump over it
+    long = step[0] ** 2 + step[1] ** 2 or 1
+    u = max(0, min(1, (gap[0] * step[0] + gap[1] * step[1]) / long))
+    for k in (0, 1):
+        x["at"][k] += (x["speed"][k] + push[k] * STEP / 2) * STEP
+        x["speed"][k] += push[k] * STEP
+    if math.hypot(gap[0] - step[0] * u, gap[1] - step[1] * u) < max(15, foe.long / 4):
+        if foe.state == "fights":
+            foe.takes(x["harm"], t)
+        return True
+    return x["lit"] <= 0 and gap[0] * step[0] + gap[1] * step[1] <= 0                       # burnt out, and the target is getting away
+
+
+class Fight:
+    """a and b: lists of Side, both at rest and facing each other. Each shoots at the first enemy still there."""
+    def __init__(self, a, b, distance=4000, tell=False):
+        self.a, self.b, self.air, self.t, self.tell = a, b, [], 0, tell
+        for us, x, way in ((a, 0, 0), (b, distance, math.pi)):
+            for n, s in enumerate(us):
+                s.at, s.speed, s.heading, s.spin = [x, 400.0 * n], [0, 0], way, 0
+
+    def run(self, seconds):
+        """Goes on for so long, or until one side is gone. Returns the time on the clock."""
+        a, b, air, tell, end = self.a, self.b, self.air, self.tell, self.t + seconds
+        on = lambda us: [s for s in us if s.state == "fights"]
+        while self.t < end and on(a) and on(b):
+            self.t += STEP
+            t, moves, struck = self.t, [], []
+            for us, them in ((on(a), on(b)), (on(b), on(a))):
+                for s in us:
+                    foe = them[0]
+                    d = math.dist(s.at, foe.at)
+                    leaving = s.flee or (s.hull + s.shield < s.leaves * (s.hull_full + s.full) and s.leaves)
+                    held, pulled = 0, [0, 0]
+                    for o in them:                                    # a tractor beam holds on to whoever wants to get away
+                        r = math.dist(s.at, o.at)
+                        if r < o.pull["range_m"] and (leaving or s.wants > r):
+                            held += o.pull["pull_kn"]
+                            to = [(o.at[k] - s.at[k]) / (r or 1) for k in (0, 1)]
+                            if sum((s.speed[k] - o.speed[k]) * to[k] for k in (0, 1)) < 30:           # without pulling it into its own hull
+                                pulled = [pulled[k] + to[k] * o.pull["pull_kn"] / s.mass for k in (0, 1)]
+                    moves.append((s, foe, leaving, pulled))
+                    if leaving and s.push:
+                        s.charge = s.charge + STEP if held < s.thrust and s.v["speed_ly_day"] else 0
+                        if s.charge >= s.v["jump_charge_s"] or d > 25000:
+                            s.state = "left"
+                            tell and print(f"{t:6.1f} s  {s.name} is gone, with {max(0, s.hull / s.hull_full):.0%} of its hull")
+                            continue
+                    if s.full and t - s.hit_at > S["shield_recharge_delay_s"]:
+                        s.shield = min(s.full, s.shield + s.full * S["shield_recharge_share_per_s"] * STEP)
+                    if leaving:
                         continue
-                if s.full and t - s.hit_at > S["shield_recharge_delay_s"]:
-                    s.shield = min(s.full, s.shield + s.full * S["shield_recharge_share_per_s"] * STEP)
-                if leaving:
+                    for g in s.guns:
+                        if t >= g["next"] and d <= g["range_m"] and g["left"] > 0:
+                            g["next"], g["left"] = t + g["interval_s"], g["left"] - g["mounts"]
+                            small = min(1, .4 + foe.long / 100) if g["k"] == "beam" else min(1, .2 + foe.long / 80)
+                            x = g["all"] * s.strength() * small
+                            if g["k"] == "beam":
+                                struck.append((foe, x * (1 if d < g["range_m"] / 2 else 1.5 - d / g["range_m"])))
+                            else:
+                                way, go = math.atan2(foe.at[1] - s.at[1], foe.at[0] - s.at[0]), g["launch_speed_relative_ms"]
+                                air.append(dict(at=list(s.at), speed=[s.speed[0] + go * math.cos(way), s.speed[1] + go * math.sin(way)], nose=way, lit=g["burn_s"], foe=foe, harm=x, g=g))
+            for foe, x in struck:                                     # all at once, so that it doesn't matter who is asked first
+                foe.takes(x, t)
+            for x in list(air):
+                fly(x, t) and air.remove(x)
+            for s, foe, leaving, pulled in moves:
+                s.state == "fights" and s.steer(foe, leaving, pulled)
+            for s in a + b:
+                s.state == "fights" and s.move()
+            for s in a + b:
+                if s.state == "fights" and s.hull < s.hull_full * S["disabled_at_hull_share"]:
+                    s.state = "disabled"
+                elif s.state == "fights" and s.loop and s.hull < s.loop:
+                    s.state = "cut"
+                else:
                     continue
-                for g in s.guns:
-                    if t >= g["next"] and d <= g["reach"] and g["left"] > 0:
-                        g["next"], g["left"] = t + g["every"], g["left"] - g["per"]
-                        small = min(1, .4 + foe.long / 100) if g["k"] == "beam" else min(1, .2 + foe.long / 80)
-                        x = g["damage"] * s.strength() * small
-                        if g["k"] == "beam":
-                            foe.takes(x * (1 if d < g["reach"] / 2 else 1.5 - d / g["reach"]), t)
-                        else:
-                            air.append((t + d / S["torpedo_speed_ms"], foe, x))
-        for hit in [h for h in air if h[0] <= t]:
-            air.remove(hit)
-            hit[1].state == "fights" and hit[1].takes(hit[2], t)
-        d = max(50, d + STEP * (max((s.speed for s in a if s.state == "fights"), default=0) + max((s.speed for s in b if s.state == "fights"), default=0)))
-        for s in a + b:
-            if s.state == "fights" and s.hull < s.hull_full * S["disabled_at_hull_share"]:
-                s.state = "disabled"
-            elif s.state == "fights" and s.loop and s.hull < s.loop:
-                s.state = "cut"
-            else:
-                continue
-            tell and print(f"{t:6.1f} s  {s.name} is {s.state}")
-        if tell and t % 20 == 0:
-            print(f"{t:6.1f} s  {d:6.0f} m   " + "   ".join(f"{s.name}: shield {max(0, s.shield):.0f}, hull {max(0, s.hull):.0f}" for s in a + b if s.state == "fights"))
-        if not any(s.state == "fights" for s in a) or not any(s.state == "fights" for s in b):
-            break
-    return t
+                tell and print(f"{t:6.1f} s  {s.name} is {s.state}")
+            if tell and t % 10 == 0 and on(a) and on(b):
+                x, y = on(a)[0], on(b)[0]
+                print(f"{t:6.1f} s  {math.dist(x.at, y.at):6.0f} m apart, {math.dist(x.speed, y.speed):4.0f} m/s   " + "   ".join(f"{s.name}: shield {max(0, s.shield):.0f}, hull {max(0, s.hull):.0f}" for s in (x, y)))
+        return self.t
+
+
+def fight(a, b, distance=4000, seconds=900, tell=False):
+    return Fight(a, b, distance, tell).run(seconds)
 
 
 SHIPS = [i for i in "human_ship marowen_ship oshene_ship selvane_ship brannoc_ship pellin_ship ombrey_ship hallin_ship stelk_ship amarit_ship lorune_ship kesh_ship joined_ship".split() if i in ALL]
@@ -142,15 +229,15 @@ def jobs():
         print(f"{'OK  ' if ok else 'FAIL'} {ALL[i]['name'] if i in ALL else i:21} {job}: {how}")
 
     def last(i, foes, hold, **k):
-        """Holds its place without shooting, then leaves. True if it gets away."""
+        """Holds its place without shooting, then leaves from wherever everyone is by then. True if it gets away."""
         s = Side(i, fires_from=10 ** 9, **k)
-        f = [Side(x) for x in foes]
-        t = fight([s], f, distance=2500, seconds=hold)
+        f = Fight([s], [Side(x) for x in foes], 2500)
+        f.run(hold)
         if s.state != "fights":
             return False
         s.flee = True
-        air_t = fight([s], f, distance=2500, seconds=120)
-        return s.state == "left" and t + air_t > hold
+        f.run(120)
+        return s.state == "left" and f.t > hold
 
     n = [x for x in others("human_ship") if last("human_ship", [x], 30)]
     say("human_ship", "holds fire for 30 s to talk, and still gets everyone home", len(n) >= 10, f"against {len(n)} of {len(others('human_ship'))} ships")
@@ -162,11 +249,12 @@ def jobs():
     n = []
     for x in others("selvane_ship"):
         a, b = Side("selvane_ship"), Side(x, fires_from=6, raised=S["shield_raise_s"] + 3)
-        fight([a], [b], distance=2500, seconds=25)
+        f = Fight([a], [b], 2500)
+        f.run(25)
         lost = 1 - max(0, b.hull + b.shield) / (b.hull_full + b.full)
         a.flee = True
         if b.state == "fights":
-            fight([a], [b], distance=3500, seconds=60)
+            f.run(60)
         n += [lost] if a.state in ("left", "fights") and a.hull > a.hull_full * .25 else []
     say("selvane_ship", "strikes once from hiding and is gone in under a minute", len(n) >= 9 and sum(n) / len(n) > .25, f"away from {len(n)} of 11, and took {sum(n) / max(1, len(n)):.0%} of their strength on average")
     held = {}
@@ -176,8 +264,13 @@ def jobs():
         t = fight([a], [Side("stelk_station")], distance=4000, seconds=300)
         held[x] = t
     rank = sorted(held, key=held.get, reverse=True)
-    say("brannoc_ship", "goes through the gate of the strongest station first", rank[0] == "brannoc_ship" and held["brannoc_ship"] > 4000 / ALL["brannoc_ship"]["values"]["flight"]["top_speed_ms"] + 20,
-        "lasts under its fire for " + ", ".join(f"{held[x]:.0f} s ({x.split('_')[0]})" for x in rank[:4]))
+    a = Side("brannoc_ship", fires_from=10 ** 9)
+    a.wants, a.leaves = 60, 0
+    f = Fight([a], [Side("stelk_station", fires_from=10 ** 9)], 4000)
+    while math.dist(a.at, f.b[0].at) > 200:
+        f.run(STEP)
+    say("brannoc_ship", "goes through the gate of the strongest station first", rank[0] == "brannoc_ship" and held["brannoc_ship"] > f.t + 20,
+        f"needs {f.t:.0f} s to get there and stop, and lasts under its fire for " + ", ".join(f"{held[x]:.0f} s ({x.split('_')[0]})" for x in rank[:4]))
     n = [x for x in others("pellin_ship") if last("pellin_ship", [x], 0)]
     say("pellin_ship", "runs", len(n) == 11, f"from {len(n)} of 11 ships")
     cost = []

@@ -63,11 +63,11 @@
      "minimum": 0,
      "maximum": 500
     },
-    "thruster_ms": {
+    "thruster_speed_change_ms": {
      "type": "number",
      "minimum": 0,
      "maximum": 200,
-     "description": "All the speed that its thrusters can give"
+     "description": "How much its thrusters can change the wearer's speed, in all, before the gas is gone. Not a greatest speed"
     },
     "price": {
      "$ref": "common.json#/$defs/marks"
@@ -79,7 +79,7 @@
     "coldest_c",
     "hottest_c",
     "mass_kg",
-    "thruster_ms",
+    "thruster_speed_change_ms",
     "price"
    ],
    "additionalProperties": false

@@ -13,7 +13,7 @@
   "coldest_c": -170,
   "hottest_c": 160,
   "mass_kg": 49,
-  "thruster_ms": 20,
+  "thruster_speed_change_ms": 20,
   "price": 500
  }
 }

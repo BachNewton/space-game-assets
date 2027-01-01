@@ -1,0 +1,8 @@
+{
+ "about": "Written by people. Raise version with any change that could break a reader: a field that is gone, renamed or means something else, another unit, or a retired id. New entries, kinds and fields, and new numbers, don't raise it. An id is never used again. replaced_by is the id that saved games should follow, or null.",
+ "version": 2,
+ "changes": [
+  {"version": 2, "what": "Flight without a speed limit: acceleration for each direction, turning for each axis. Torpedoes that move like ships. Markers with a rotation. A list of retired ids."}
+ ],
+ "retired": []
+}
