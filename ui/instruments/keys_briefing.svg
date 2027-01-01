@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 800" width="960" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="960" height="800" fill="#050A15"/>
+<g id="wall">
+<rect x="40" y="40" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(140 100) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M2.5 12C7 5 17 5 21.5 12C17 19 7 19 2.5 12z"/></g><g fill="currentColor"><circle cx="12" cy="12" r="3"/></g></g>
+</g>
+<g id="table">
+<rect x="490" y="40" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(590 100) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M12 1.5V5M12 19V22.5M1.5 12H5M19 12H22.5M4.6 4.6L7 7M17 17L19.4 19.4M4.6 19.4L7 17M17 7L19.4 4.6"/></g><g fill="currentColor"><circle cx="12" cy="12" r="4"/></g></g>
+</g>
+<g id="whole_ship">
+<rect x="40" y="410" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(140 470) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M3 9V15H7L12 20V4L7 9z"/><path d="M15.5 8.5A5 5 0 0 1 15.5 15.5M18.5 5A10 10 0 0 1 18.5 19"/></g></g>
+</g>
+<g id="write_down">
+<rect x="490" y="410" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(590 470) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M5 2.5H14.5L19 7V21.5H5z"/><path d="M8.5 11H15.5M8.5 15H13"/></g><g fill="currentColor"><circle cx="15" cy="18" r="1.8"/></g></g>
+</g>
+</svg>

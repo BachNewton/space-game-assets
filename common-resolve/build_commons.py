@@ -55,7 +55,7 @@ def draw(path):
         put(a, r)
     for k, r in enumerate(SLABS):                # slate with pale veins
         w, h = r[2:]
-        a = np.array((.33, .34, .35)) * (1 + .05 * noise(w, h, 9, 5) + .05 * noise(w, h, 40, 20) + .06 * noise(w, h, 250, 124))[..., None] * (1 + .10 * rng.normal())
+        a = np.array((.43, .44, .45)) * (1 + .05 * noise(w, h, 9, 5) + .05 * noise(w, h, 40, 20) + .06 * noise(w, h, 250, 124))[..., None] * (1 + .10 * rng.normal())
         if k % 3 == 0:
             vein = np.exp(-np.abs(noise(w, h, 5, 3)) * 46)
             a += vein[..., None] * .10
@@ -962,21 +962,22 @@ def plant(kind, shape, x, y, a=0, z=None, parent=None):
 
 plant("elm", "elm_c", -4.6, -1.9, 40)
 plant("elm", "elm_b", 4.7, -.9, 200)
-plant("elm", "elm_young", 1.4, 6.55, 0)["makes_way_for"] = "the second kind of tree, in the middle"
+plant("birch", "birch_b", 1.4, 6.55, 0)
 for k, (x, y, kind, form, a) in enumerate((
         (-6.2, -3.0, "aspidistra", "a", 0), (-5.5, -3.0, "aspidistra", "b", 30), (-3.1, -3.0, "lily", "a", 10), (-2.75, -2.1, "aspidistra", "b", 80), (-6.1, -.8, "lily", "b", 250), (-3.2, -.7, "lily", "b", 150), (-5.0, -.6, "aspidistra", "a", 190), (-6.2, -1.9, "lily", "a", 270),
         (-2.8, -1.3, "aspidistra", "a", 90), (2.8, -2.4, "lily", "a", 0), (3.6, -2.4, "aspidistra", "a", 20), (5.4, -2.4, "lily", "b", 0), (6.4, -2.2, "aspidistra", "a", 40), (6.4, -.9, "lily", "b", 90), (6.3, .5, "aspidistra", "b", 120), (5.0, .6, "lily", "b", 180),
         (3.4, .6, "aspidistra", "a", 170), (2.8, -.4, "aspidistra", "b", 270), (2.8, .6, "lily", "b", 210), (-4.1, 6.1, "aspidistra", "a", 0), (-3.1, 6.2, "lily", "a", 0), (-2.2, 6.0, "aspidistra", "b", 0), (-1.0, 6.3, "lily", "b", 0), (-.1, 5.95, "aspidistra", "a", 0),
         (2.6, 6.0, "lily", "b", 0), (3.5, 6.2, "aspidistra", "b", 0), (4.3, 6.0, "lily", "b", 0), (5.1, 6.2, "aspidistra", "a", 0))):
     plant(kind, f"{kind}_{form}_" + ("thirsty" if k == 5 else "fresh"), x, y, a)
-for name, (x0, x1, y0, y1) in BEDS.items():      # periwinkle covers the soil in drifts, and daisies stand where they seeded themselves
+for name, (x0, x1, y0, y1) in BEDS.items():      # periwinkle covers most of the soil and leaves some of it bare, and daisies stand where they seeded themselves
     rr = random.Random(len(name) * 5)
-    for d in range({"Aft": 4}.get(name, 5)):
-        cx, cy = rr.uniform(x0 + .8, x1 - .8), rr.uniform(y0 + .75, y1 - .75)
-        for k in range(3 + d % 2):
-            x, y = cx + .36 * math.cos(2.1 * k + d) * (k > 0) * (1 + .5 * (k > 2)), cy + .34 * math.sin(2.1 * k + d) * (k > 0)
-            if x0 + .62 < x < x1 - .62 and y0 + .62 < y < y1 - .62:
-                plant("periwinkle", "periwinkle_" + "abc"[(k + d) % 3] + "_fresh", x, y, rr.uniform(0, 360))
+    for i, x in enumerate(np.arange(x0 + .55, x1 - .50, .42)):
+        for k, y in enumerate(np.arange(y0 + .55 + .1 * (i % 2), y1 - .50, .42)):
+            if math.sin(x * 2.3 + len(name)) + math.sin(y * 2.9 + x * 1.1) + rr.uniform(-.5, .5) < -.95:
+                continue
+            e = plant("periwinkle", "periwinkle_" + "aabbc"[rr.randrange(5)] + "_fresh", x + rr.uniform(-.06, .06), y + rr.uniform(-.06, .06), rr.uniform(0, 360))
+            if min(x - x0, x1 - x, y - y0, y1 - y if name != "Aft" else 9) > .80:       # farther from whoever sits on the edge: the lighter version
+                e["lod"] = 1
     for d in range(1 if name != "Aft" else 2):
         plant("daisy", "daisy_" + "ab"[d % 2] + "_fresh", rr.uniform(x0 + .6, x1 - .6), rr.choice((y0 + .56, y1 - .56)), rr.uniform(0, 360))
 b = bmesh.new()                                  # wires up the aft wall, for what climbs
@@ -1283,7 +1284,7 @@ block("Collision_TableTennis", M @ T3(0, 0, .42), (2.74, 1.55, .84))
 
 # books and somewhere to read them, a game left standing in the middle of a move, and the board of notices
 b = bmesh.new()
-F = S.at(-12, -B)
+F = S.at(-12, -B) @ T3(0, -.045, 0)            # clear of the rail along the wall
 for x in (-2.6, -.87, .87, 2.6):
     rounded(b, F @ T3(x, -.15, 1.50), (.036, .29, 2.96), WOOD, .006, 2)
 for z in (.10, .48, .86, 1.24, 1.62, 2.00, 2.38, 2.76, 2.97):
@@ -1409,14 +1410,14 @@ block("Collision_Lounge_Table", T_ @ T3(0, 0, .19), (1.25, .66, .38))
 for s, a in ((1, 0), (-1, 180)):
     sofa(f"Sofa_{1 if s > 0 else 2}", T3(-11.6, .6 + s * 1.30, .0300) @ kit.RZ(a), 2.3, 3)
 
-# one place for somebody who wants to be alone among people: high sides, its back to the room, the glass in front, and a lamp of its own
+# one place for somebody who wants to be alone among people: a high back in the corner, the glass beside it, and a lamp of its own
 b = bmesh.new()
-N0 = T3(-27.35, -5.75) @ kit.RZ(-127)            # its sitter looks along -Y of this frame, out of the window
+N0 = T3(-28.35, -5.75) @ kit.RZ(183)            # its sitter looks along -Y of this frame, past the whole window, with a back to nobody
 pts = smooth([(-.52, -.34), (-.55, .05), (-.44, .36), (0, .47), (.44, .36), (.55, .05), (.52, -.34)], 5)
 rows = []
 for (x, y), q in zip(pts, [None] * len(pts)):
     n = Vector((x / .55, y / .47, 0)).normalized()
-    top = 1.42 + .05 * math.cos(x * 2.4) - .22 * max(0, (-y - .05) / .3)
+    top = 1.42 + .05 * math.cos(x * 2.4) - .66 * max(0, min(1, (.26 - y) / .34)) ** 1.5
     rows.append([N0 @ (Vector((x, y, 0)) + n * g + Z * z) for g, z in ((.0, .14), (-.055, .17), (-.060, .45), (-.060, top - .05), (-.035, top), (.010, top), (.030, top - .03), (.030, .17))])
 loft(b, rows, lambda i, k: (WOOD, WOOL, WOOL, WOOL, WOOL, WOOD, WOOD, WOOD)[k])
 rounded(b, N0 @ T3(0, -.02, .30), (.96, .74, .18), WOOD, .020, 3)
@@ -1426,13 +1427,13 @@ for x in (-.42, .42):
         sweep(b, [N0 @ Vector((x, y, .22)), N0 @ Vector((x * 1.05, y * 1.08, .013))], .020, WOOD, 10)
 kit.SEATS.append(((N0 @ T3(0, -.05)).translation, -(N0.to_3x3() @ Y), None))
 block("Collision_QuietSeat", N0 @ T3(0, .05, .70), (1.16, 1.0, 1.4))
-m = N0 @ T3(-.86, .05)
+m = N0 @ T3(.90, -.10)
 revolve(b, [(0, .013), (.15, .013), (.16, .020), (.15, .030), (.018, .045), (.014, .52), (.17, .535), (.18, .545), (.18, .560), (0, .560)], [kit.DARK, kit.SHADE, kit.SHADE, kit.SHADE, kit.BRONZE, WOOD, WOOD, WOOD, WOOD], m, 32, closed=False)
 home.cup(b, m @ T3(.05, -.04, .560) @ kit.RZ(30), FLAMES[5], False)
-m = N0 @ T3(.82, .30)
+m = N0 @ T3(-.82, .34)
 revolve(b, [(0, .013), (.13, .013), (.14, .020), (.13, .030), (.013, .042), (.011, 1.50)], kit.BRONZE, m, 24, closed=False)
-LAMP = m @ T3(-.20, -.14, 1.50)
-sweep(b, smooth([m @ Vector(p) for p in ((0, 0, 1.49), (-.03, -.02, 1.62), (-.12, -.09, 1.68), (-.20, -.14, 1.62))], 5), .009, kit.BRONZE, 10)
+LAMP = m @ T3(.20, -.14, 1.50)
+sweep(b, smooth([m @ Vector(p) for p in ((0, 0, 1.49), (.03, -.02, 1.62), (.12, -.09, 1.68), (.20, -.14, 1.62))], 5), .009, kit.BRONZE, 10)
 revolve(b, [(.030, .115), (.060, .100), (.115, .0), (.112, -.004), (.100, .006), (.050, .082), (0, .085)], [kit.BRONZE, kit.BLUE, kit.BLUE, kit.LIT, kit.LIT, kit.LIT], LAMP, 28, closed=False)
 finish(b, "QuietCorner")
 SPOTS.append((LAMP.translation - Z * .01, LAMP.translation - Z * 1.0 + Vector((-.1, .1, 0)), 34))

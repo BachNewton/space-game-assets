@@ -26,7 +26,8 @@ SMALL = {"of", "the", "at", "on", "and", "in", "to", "aa"}
 nice = lambda s: " ".join(w if w in SMALL and i else w[:1].upper() + w[1:] for i, w in enumerate(s.replace("-", "_").replace("_s_", "'s_").split("_")))
 MAIN = {s[0]: s[8] for s in SETS}
 CLASS = [("_bridge", "Bridge"), ("_engine_room", "Engine room"), ("_medical_bay", "Medical bay"), ("_ward", "Hospital ward"),
-         ("_briefing", "Briefing room"), ("_security", "Security"), ("_officer_quarters", "Officer quarters"), ("_crew_quarters", "Crew quarters"), ("_transporter", "Transporter room"), ("_hallways", "Hallways")]
+         ("_briefing", "Briefing room"), ("_security", "Security"), ("_officer_quarters", "Officer quarters"), ("_crew_quarters", "Crew quarters"), ("_transporter", "Transporter room"), ("_hallways", "Hallways"),
+         ("_science_lab", "Science lab"), ("_commons", "Commons"), ("_cargo", "Cargo bay"), ("_promenade", "Promenade"), ("_arrivals", "Arrivals"), ("_missing", "Register of the Missing")]
 
 
 def describe(path):

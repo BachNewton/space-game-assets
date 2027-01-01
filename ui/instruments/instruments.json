@@ -357,7 +357,7 @@
   "find": {
    "name": "What the scan found",
    "asks": "Is there anything there?",
-   "where": "sciences and the hand scanner",
+   "where": "sciences, the hand scanner, and the bench for samples in the medical bay",
    "format": "2D",
    "because": "It compares what was found with what is known",
    "size": [
@@ -374,7 +374,7 @@
   "doors": {
    "name": "Aboard",
    "asks": "Is everybody where they should be?",
-   "where": "operations, security and communications",
+   "where": "operations, communications and the security room",
    "format": "2D",
    "because": "One deck at a time, like the wall maps. Stacked decks would hide each other",
    "size": [
@@ -391,7 +391,7 @@
   "heart": {
    "name": "Patient",
    "asks": "Will they live?",
-   "where": "over a bed in the medical bay",
+   "where": "at the head and the foot of every bed in the medical bay",
    "format": "2D",
    "because": "A line in time and a level",
    "size": [
@@ -441,7 +441,7 @@
   "watches": {
    "name": "Watches",
    "asks": "Who is on watch?",
-   "where": "a wall in the quarters",
+   "where": "a wall in the quarters, the briefing room and the security room",
    "format": "2D",
    "because": "A table: places down, watches across",
    "size": [
@@ -499,7 +499,7 @@
   "room": {
    "name": "This room",
    "asks": "Is the air good in here?",
-   "where": "beside doors and on the walls of every room",
+   "where": "beside doors and on the walls of every room, and beside the visitors' bed",
    "format": "2D",
    "because": "Three levels against what people need",
    "size": [
@@ -781,6 +781,122 @@
     }
    }
   },
+  "keys_bed": {
+   "name": "Keys: beside a bed in the medical bay",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: beside a bed in the medical bay",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "head": {
+     "shows": "raise the head of the bed, and lower it again",
+     "moves": "lights up while it is under way"
+    },
+    "knees": {
+     "shows": "raise the knees, and lower them again",
+     "moves": "lights up while it is under way"
+    },
+    "warmth": {
+     "shows": "warm the bed, or cool it",
+     "moves": "lights up while it is under way"
+    },
+    "call": {
+     "shows": "call somebody",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "keys_medical": {
+   "name": "Keys: the medics' desk, and the treatment bed",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: the medics' desk, and the treatment bed",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "scan": {
+     "shows": "scan whoever lies on the treatment bed",
+     "moves": "lights up while it is under way"
+    },
+    "show": {
+     "shows": "show the bed that is lit on the large glass",
+     "moves": "lights up while it is under way"
+    },
+    "call": {
+     "shows": "speak to the bed that is lit",
+     "moves": "lights up while it is under way"
+    },
+    "everybody": {
+     "shows": "call whoever can help",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "keys_briefing": {
+   "name": "Keys: briefing",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: briefing",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "wall": {
+     "shows": "show on the wall what lies on this glass",
+     "moves": "lights up while it is under way"
+    },
+    "table": {
+     "shows": "show it over the table",
+     "moves": "lights up while it is under way"
+    },
+    "whole_ship": {
+     "shows": "speak to the whole ship",
+     "moves": "lights up while it is under way"
+    },
+    "write_down": {
+     "shows": "write down what was agreed",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "keys_security": {
+   "name": "Keys: security",
+   "asks": "What can I do here?",
+   "where": "the flat of the desk: security",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    960,
+    800
+   ],
+   "parts": {
+    "lock": {
+     "shows": "lock the cell that is lit",
+     "moves": "lights up while it is under way"
+    },
+    "open": {
+     "shows": "open it",
+     "moves": "lights up while it is under way"
+    },
+    "call": {
+     "shows": "speak to whoever is in it",
+     "moves": "lights up while it is under way"
+    },
+    "everybody": {
+     "shows": "call the whole watch",
+     "moves": "lights up while it is under way"
+    }
+   }
+  },
   "keys_ship": {
    "name": "Keys: the captain's wing, ship",
    "asks": "What can I do here?",
@@ -836,6 +952,423 @@
     "hold_fire": {
      "shows": "hold fire",
      "moves": "lights up while it is under way"
+    }
+   }
+  },
+  "body": {
+   "name": "Body",
+   "asks": "Where are they hurt?",
+   "where": "over the treatment bed and in the care room of the medical bay",
+   "format": "2D",
+   "because": "A front view, as the doctor stands before the patient",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "wound_1": {
+     "shows": "one place that is hurt, the most urgent first",
+     "moves": "its place on the body and its word; amber when it can't wait, gone when it is healed"
+    },
+    "wound_2": {
+     "shows": "one place that is hurt",
+     "moves": "its place on the body and its word; amber when it can't wait, gone when it is healed"
+    },
+    "wound_3": {
+     "shows": "one place that is hurt",
+     "moves": "its place on the body and its word; amber when it can't wait, gone when it is healed"
+    }
+   }
+  },
+  "ward": {
+   "name": "Ward",
+   "asks": "Who needs hands first?",
+   "where": "the medics' desk and the wall of the medical bay",
+   "format": "2D",
+   "because": "One floor, like the wall maps",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "bed_01": {
+     "shows": "the bed at Bed_01",
+     "moves": "empty, or with a dot for whoever lies there; amber for the one who needs hands first"
+    },
+    "bed_02": {
+     "shows": "the bed at Bed_02",
+     "moves": "empty, or with a dot for whoever lies there; amber for the one who needs hands first"
+    },
+    "bed_03": {
+     "shows": "the bed at Bed_03",
+     "moves": "empty, or with a dot for whoever lies there; amber for the one who needs hands first"
+    },
+    "bed_04": {
+     "shows": "the bed at Bed_04",
+     "moves": "empty, or with a dot for whoever lies there; amber for the one who needs hands first"
+    },
+    "bed_05": {
+     "shows": "the bed at Bed_05",
+     "moves": "empty, or with a dot for whoever lies there; amber for the one who needs hands first"
+    },
+    "bed_06": {
+     "shows": "the bed at Bed_06",
+     "moves": "empty, or with a dot for whoever lies there; amber for the one who needs hands first"
+    },
+    "bed_07": {
+     "shows": "the bed at Bed_07",
+     "moves": "empty, or with a dot for whoever lies there; amber for the one who needs hands first"
+    },
+    "bed_treatment": {
+     "shows": "the treatment bed",
+     "moves": "empty, or with a dot for whoever lies there; amber for the one who needs hands first"
+    },
+    "bed_visitor": {
+     "shows": "the visitors' bed",
+     "moves": "empty, or with a dot for whoever lies there; amber for the one who needs hands first"
+    }
+   }
+  },
+  "mission": {
+   "name": "Mission",
+   "asks": "What are we going to do, and in which order?",
+   "where": "the wall of the briefing room, and the places at its table",
+   "format": "2D",
+   "because": "A few steps in their order",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "step_1": {
+     "shows": "one step of the plan",
+     "moves": "its words; filled with a tick when it is done, amber while it is under way"
+    },
+    "step_2": {
+     "shows": "one step of the plan",
+     "moves": "its words; filled with a tick when it is done, amber while it is under way"
+    },
+    "step_3": {
+     "shows": "one step of the plan",
+     "moves": "its words; filled with a tick when it is done, amber while it is under way"
+    },
+    "step_4": {
+     "shows": "one step of the plan",
+     "moves": "its words; filled with a tick when it is done, amber while it is under way"
+    },
+    "goal": {
+     "shows": "where it happens",
+     "moves": "the world, station or ship that the plan is about"
+    },
+    "way": {
+     "shows": "how far we have come",
+     "moves": "the ship moves along the line to the goal"
+    }
+   }
+  },
+  "cells": {
+   "name": "Cells",
+   "asks": "Who is held, and are they well?",
+   "where": "the desk of the security room",
+   "format": "2D",
+   "because": "One box for each cell, side by side",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "cell_1": {
+     "shows": "one cell",
+     "moves": "somebody stands in it while it is used, and its door is closed; an empty one stands open"
+    },
+    "cell_2": {
+     "shows": "one cell",
+     "moves": "somebody stands in it while it is used, and its door is closed; an empty one stands open"
+    }
+   }
+  },
+  "weapons": {
+   "name": "Weapons",
+   "asks": "Is every weapon in its place?",
+   "where": "the desk of the security room",
+   "format": "2D",
+   "because": "Rows of places, of which one is empty",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "rifles": {
+     "shows": "rifles in the cabinet",
+     "moves": "one light for each place; a hollow one is out, and somebody has signed for it"
+    },
+    "staves": {
+     "shows": "stun staves in the cabinet",
+     "moves": "one light for each place; a hollow one is out, and somebody has signed for it"
+    },
+    "charges": {
+     "shows": "charges in the cabinet",
+     "moves": "one light for each place; a hollow one is out, and somebody has signed for it"
+    }
+   }
+  },
+  "record": {
+   "name": "Record",
+   "asks": "What was found, and do both agree?",
+   "where": "the post beside the search frame of the security room, with one side for each of the two",
+   "format": "2D",
+   "because": "A short list that two people agree on",
+   "size": [
+    1680,
+    800
+   ],
+   "parts": {
+    "name": {
+     "shows": "name",
+     "moves": "a tick when it is done; amber while it is under way, dim before"
+    },
+    "search": {
+     "shows": "search",
+     "moves": "a tick when it is done; amber while it is under way, dim before"
+    },
+    "belongings": {
+     "shows": "belongings",
+     "moves": "a tick when it is done; amber while it is under way, dim before"
+    },
+    "agreed": {
+     "shows": "read and agreed",
+     "moves": "a tick when it is done; amber while it is under way, dim before"
+    }
+   }
+  },
+  "cell_call": {
+   "name": "Call somebody",
+   "asks": "Who comes if I call?",
+   "where": "the wall inside a cell",
+   "format": "2D",
+   "because": "A finger lies on it",
+   "size": [
+    1024,
+    800
+   ],
+   "parts": {
+    "help": {
+     "shows": "call the watch",
+     "moves": "lights up until somebody has answered"
+    },
+    "doctor": {
+     "shows": "call a doctor",
+     "moves": "lights up until somebody has answered"
+    },
+    "counsel": {
+     "shows": "call whoever speaks for me",
+     "moves": "lights up until somebody has answered"
+    }
+   }
+  },
+  "station_board": {
+   "name": "Ships",
+   "asks": "Which ship is where, and who is still awaited?",
+   "where": "the board on the promenade of Open Door, on both its sides",
+   "format": "2D",
+   "because": "A list, read while walking past",
+   "size": [
+    2156,
+    800
+   ],
+   "parts": {
+    "row_1": {
+     "shows": "one ship, and where it lies",
+     "moves": "ship, place, where it comes from or goes to, and its state: here, boarding, due from <place>, overdue, being searched for; amber when somebody waits for news. Never an hour and never a countdown. A missing ship stays until it is known what happened"
+    },
+    "row_2": {
+     "shows": "one ship, and where it lies",
+     "moves": "ship, place, where it comes from or goes to, and its state: here, boarding, due from <place>, overdue, being searched for; amber when somebody waits for news. Never an hour and never a countdown. A missing ship stays until it is known what happened"
+    },
+    "row_3": {
+     "shows": "one ship, and where it lies",
+     "moves": "ship, place, where it comes from or goes to, and its state: here, boarding, due from <place>, overdue, being searched for; amber when somebody waits for news. Never an hour and never a countdown. A missing ship stays until it is known what happened"
+    },
+    "row_4": {
+     "shows": "one ship, and where it lies",
+     "moves": "ship, place, where it comes from or goes to, and its state: here, boarding, due from <place>, overdue, being searched for; amber when somebody waits for news. Never an hour and never a countdown. A missing ship stays until it is known what happened"
+    },
+    "row_5": {
+     "shows": "one ship, and where it lies",
+     "moves": "ship, place, where it comes from or goes to, and its state: here, boarding, due from <place>, overdue, being searched for; amber when somebody waits for news. Never an hour and never a countdown. A missing ship stays until it is known what happened"
+    },
+    "row_6": {
+     "shows": "one ship, and where it lies",
+     "moves": "ship, place, where it comes from or goes to, and its state: here, boarding, due from <place>, overdue, being searched for; amber when somebody waits for news. Never an hour and never a countdown. A missing ship stays until it is known what happened"
+    },
+    "row_7": {
+     "shows": "a ship that has no place yet",
+     "moves": "ship, place, where it comes from or goes to, and its state: here, boarding, due from <place>, overdue, being searched for; amber when somebody waits for news. Never an hour and never a countdown. A missing ship stays until it is known what happened"
+    },
+    "row_8": {
+     "shows": "a ship that has no place yet",
+     "moves": "ship, place, where it comes from or goes to, and its state: here, boarding, due from <place>, overdue, being searched for; amber when somebody waits for news. Never an hour and never a countdown. A missing ship stays until it is known what happened"
+    }
+   }
+  },
+  "station_clinic": {
+   "name": "Clinic",
+   "asks": "Where do I go, and may I wait?",
+   "where": "the wall before the clinic of a station",
+   "format": "2D",
+   "because": "Words",
+   "size": [
+    1464,
+    800
+   ],
+   "parts": {
+    "next": {
+     "shows": "who goes in next",
+     "moves": "a name instead of these words when somebody is called"
+    },
+    "urgent": {
+     "shows": "what to do when it can't wait",
+     "moves": "stands still; lights up while somebody is carried in"
+    }
+   }
+  },
+  "station_security": {
+   "name": "Promenade",
+   "asks": "What is closed, and where is something wrong?",
+   "where": "the left glass of the security post on a station",
+   "format": "2D",
+   "because": "One deck from above, like the wall maps",
+   "size": [
+    1464,
+    800
+   ],
+   "parts": {
+    "part_1": {
+     "shows": "one of the six parts of the ring, clockwise from the bow",
+     "moves": "amber when something is wrong there, dim while it is closed off"
+    },
+    "part_2": {
+     "shows": "one of the six parts of the ring, clockwise from the bow",
+     "moves": "amber when something is wrong there, dim while it is closed off"
+    },
+    "part_3": {
+     "shows": "one of the six parts of the ring, clockwise from the bow",
+     "moves": "amber when something is wrong there, dim while it is closed off"
+    },
+    "part_4": {
+     "shows": "one of the six parts of the ring, clockwise from the bow",
+     "moves": "amber when something is wrong there, dim while it is closed off"
+    },
+    "part_5": {
+     "shows": "one of the six parts of the ring, clockwise from the bow",
+     "moves": "amber when something is wrong there, dim while it is closed off"
+    },
+    "part_6": {
+     "shows": "one of the six parts of the ring, clockwise from the bow",
+     "moves": "amber when something is wrong there, dim while it is closed off"
+    },
+    "bulkhead_1": {
+     "shows": "the bulkhead between two parts",
+     "moves": "a bar across the ring when it is shut, two dots while it is open"
+    },
+    "bulkhead_2": {
+     "shows": "the bulkhead between two parts",
+     "moves": "a bar across the ring when it is shut, two dots while it is open"
+    },
+    "bulkhead_3": {
+     "shows": "the bulkhead between two parts",
+     "moves": "a bar across the ring when it is shut, two dots while it is open"
+    },
+    "bulkhead_4": {
+     "shows": "the bulkhead between two parts",
+     "moves": "a bar across the ring when it is shut, two dots while it is open"
+    },
+    "bulkhead_5": {
+     "shows": "the bulkhead between two parts",
+     "moves": "a bar across the ring when it is shut, two dots while it is open"
+    },
+    "bulkhead_6": {
+     "shows": "the bulkhead between two parts",
+     "moves": "a bar across the ring when it is shut, two dots while it is open"
+    },
+    "air": {
+     "shows": "air on this deck",
+     "moves": "a tick when all is well; amber without one when it is not"
+    },
+    "doors": {
+     "shows": "doors on this deck",
+     "moves": "a tick when all is well; amber without one when it is not"
+    },
+    "bulkheads": {
+     "shows": "bulkheads on this deck",
+     "moves": "a tick when all is well; amber without one when it is not"
+    },
+    "shutters": {
+     "shows": "shutters on this deck",
+     "moves": "a tick when all is well; amber without one when it is not"
+    }
+   }
+  },
+  "station_calls": {
+   "name": "Calls",
+   "asks": "Who needs us?",
+   "where": "the right glass of the security post on a station",
+   "format": "2D",
+   "because": "A list",
+   "size": [
+    1464,
+    800
+   ],
+   "parts": {
+    "call_1": {
+     "shows": "one call for help, the most urgent first",
+     "moves": "the place and what is wrong, in a few words; amber until somebody is on the way, gone when it is over"
+    },
+    "call_2": {
+     "shows": "one call for help",
+     "moves": "the place and what is wrong, in a few words; amber until somebody is on the way, gone when it is over"
+    },
+    "call_3": {
+     "shows": "one call for help",
+     "moves": "the place and what is wrong, in a few words; amber until somebody is on the way, gone when it is over"
+    },
+    "call_4": {
+     "shows": "one call for help",
+     "moves": "the place and what is wrong, in a few words; amber until somebody is on the way, gone when it is over"
+    }
+   }
+  },
+  "station_shop": {
+   "name": "Shop",
+   "asks": "Is anybody here?",
+   "where": "the counter of each shop on a station",
+   "format": "2D",
+   "because": "One word",
+   "size": [
+    1464,
+    800
+   ],
+   "parts": {
+    "state": {
+     "shows": "whether the shop is open",
+     "moves": "Open, Back soon or Closed; or what the keeper wants to say, in two words"
+    }
+   }
+  },
+  "ship_map": {
+   "name": "You are here",
+   "asks": "Where is what I look for?",
+   "where": "the map boards of a station or ship. The picture is the promenade deck of Open Door",
+   "format": "2D",
+   "because": "One deck from above",
+   "size": [
+    1600,
+    1000
+   ],
+   "parts": {
+    "here": {
+     "shows": "the place where this map hangs",
+     "moves": "moves to where the map stands"
     }
    }
   },

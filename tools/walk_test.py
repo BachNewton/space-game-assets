@@ -1,6 +1,7 @@
 """Walks through a ship: can a person get from every room to every other, without a step, a gap or a missing wall on the way?
 
     python tools/run_blender.py tools/walk_test.py common-resolve
+    python tools/run_blender.py tools/walk_test.py open_door             a station: every room with a model is walked by itself, its stairs and galleries too
 
 It reads floor-plans/<ship>.json, loads the hallways and every room that is finished, puts each where the plan has it, opens the doors and sends
 a person 0.6 m wide and 1.9 m tall through, by collision alone. Then it checks what the eye would catch:
@@ -10,10 +11,13 @@ a person 0.6 m wide and 1.9 m tall through, by collision alone. Then it checks w
     rooms        nothing of a room stands in a hallway, and its Ship_Origin puts it where the plan does
 Lifts and ladders join the decks at their markers <name>_Stop_<deck>. A room without a model counts as reached when a person stands in its door.
     ports        where the plan gives a port a gangway, a crouching person (1.3 m tall) gets through it to the collar, pulled in and extended
+In a station's room a person starts at Entry_01 and must get to every door and to every Seat_, Stand_, Interact_ and Entry_ of the room, on every level of it.
+Nobody may fall: wherever one can walk, the next step leads onto a floor or ends at something solid.
 Ends with exit code 1 if anything is wrong.
 """
 # farm below: *.glb
 # farm also: floor-plans/*.json
+import glob
 import json
 import math
 import os
@@ -27,8 +31,9 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SHIP = [a for a in sys.argv if os.path.isdir(os.path.join(ROOT, a)) and os.path.exists(os.path.join(ROOT, "floor-plans", a + ".json"))][-1]
-FOLDER = next((a.split("=")[1] for a in sys.argv if a.startswith("from=")), os.path.join(ROOT, SHIP))      # from=<folder>: try models that lie elsewhere first
+SHIP = [a for a in sys.argv if os.path.exists(os.path.join(ROOT, "floor-plans", a + ".json"))][-1]
+STATION = not os.path.isdir(os.path.join(ROOT, SHIP))
+FOLDER = next((a.split("=")[1] for a in sys.argv if a.startswith("from=")), os.path.join(ROOT, SHIP))                   # from=<folder>: try models that lie elsewhere first
 PLAN = json.load(open(os.path.join(ROOT, "floor-plans", SHIP + ".json"), encoding="utf8"))
 FLOOR = {d["id"]: d["floor"] for d in PLAN["decks"]}
 HALL = {c["id"]: c for c in PLAN["connectors"]}
@@ -96,6 +101,157 @@ class Soup:
         p, n, i, q = self.tree.ray_cast(Vector(a), Vector(d), far)
         return (p, self.of[i], q) if p else None
 
+
+# ================================================================ the person
+ring = [(WIDE / 2 * math.cos(a), WIDE / 2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 13)[:-1]]
+faces = [[k, (k + 1) % 12, 12 + (k + 1) % 12, 12 + k] for k in range(12)] + [list(range(12))[::-1], list(range(12, 24))]
+
+
+def touches(x, y, z):
+    vs = [(x + a, y + b, z + h) for h in (.06, TALL) for a, b in ring]
+    return body.tree.overlap(BVHTree.FromPolygons(vs, faces))
+
+
+def fits(x, y, z):
+    on = touches(x, y, z)
+    return not on or STATION and climbs(x, y, z, {body.of[i] for i, _ in on})
+
+
+def climbs(x, y, z, on):
+    """On stairs the legs bend: whatever the lower body meets must be what the feet stand on, no further than a step up or down."""
+    hits = [h for a, b in ring + [(0, 0)] if (h := body.hit((x + a + .003, y + b + .007, z + .5), (0, 0, -1), .9))]
+    if on - {h[1] for h in hits if abs(h[0].z - z) < .32} or max(h[0].z for h in hits) - min(h[0].z for h in hits) < .03:
+        return False
+    vs = [(x + a, y + b, z + h) for h in (.45, TALL) for a, b in ring]
+    return not body.tree.overlap(BVHTree.FromPolygons(vs, faces))
+
+
+def ground(x, y, z):
+    for a, b in ((.003, .007), (-.011, .003), (.007, -.011)):      # a ray may slip through the seam of two boxes
+        h = body.hit((x + a, y + b, z + .5), (0, 0, -1), .9)
+        if h:
+            return h[0].z
+
+
+cell = lambda x, y, z: (round(x / CELL), round(y / CELL), round(z / .5))     # noqa: E731
+links, been, steps = defaultdict(list), {}, {}
+
+
+def flood(start):
+    z = ground(*start)
+    if z is None or not fits(start[0], start[1], z):
+        return
+    todo = deque([(round(start[0] / CELL), round(start[1] / CELL), z)])
+    been[cell(start[0], start[1], z)] = z
+    while todo:
+        i, j, z = todo.popleft()
+        for q in links.get(cell(i * CELL, j * CELL, z), ()):
+            g = ground(*q)
+            k = cell(q[0], q[1], q[2])
+            if g is not None and k not in been and fits(q[0], q[1], g):
+                been[k] = g
+                todo.append((round(q[0] / CELL), round(q[1] / CELL), g))
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            x, y = (i + di) * CELL, (j + dj) * CELL
+            k = cell(x, y, z)
+            if k in been:
+                continue
+            g = ground(x, y, z)
+            if g is None or abs(g - z) > .22 or not fits(x, y, max(g, z)):
+                continue
+            if abs(g - z) > .02:
+                steps[k] = (x, y, g, g - z)
+            been[cell(x, y, g)] = g
+            todo.append((i + di, j + dj, g))
+
+
+def reached(x, y, z, near=.25):
+    n = math.ceil(near / CELL)
+    return any((round(x / CELL) + a, round(y / CELL) + b, round(z / .5)) in been for a in range(-n, n + 1) for b in range(-n, n + 1))
+
+
+# ================================================================ a station: its rooms lie in files of their own beside it, and its glass, shutters and doors in the station's
+if STATION:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    home = os.path.dirname(next(iter(glob.glob(os.path.join(ROOT, "*", SHIP + ".glb"))), FOLDER + "/"))
+    find = lambda n: next(p for p in (os.path.join(FOLDER, n), os.path.join(home, n)) if os.path.exists(p))     # noqa: E731
+    hull, hidden = load(find(SHIP + ".glb")), ("Collision", "Trigger", "Icosphere")
+    for r, c in ROOM.items():
+        if not c.get("file"):
+            continue
+        new = load(find(c["file"]))
+        bpy.context.view_layer.update()
+        M = next(o for o in new if plain(o) == "Ship_Origin").matrix_world.inverted()
+        for o in [o for o in new if o.parent is None]:
+            o.matrix_world = M @ o.matrix_world
+        pose(new + hull, "_Open", end=False)
+        bpy.context.view_layer.update()
+        closed, body = Soup(), Soup()
+        xs, ys = zip(*c["outline"])
+        z0 = FLOOR[c["deck"]]
+
+        def beside(o):                           # a part of the station that reaches into the room or its walls
+            b = [o.matrix_world @ Vector(q) for q in o.bound_box]
+            return all(min(v[i] for v in b) < hi + 4 and max(v[i] for v in b) > lo - 4 for i, lo, hi in ((0, min(xs), max(xs)), (1, min(ys), max(ys)), (2, z0, z0 + c["height"])))
+
+        around = [o for o in hull if o.type == "MESH" and beside(o) and not under(o, lambda n: n.startswith("View_"))]
+        for o in new + around:
+            if o.type == "MESH" and not plain(o).startswith(hidden):
+                closed.add(o)
+        closed.done()
+        pose(new, "_Open")                       # the doors open; the station's own blast doors, bulkheads and shutters stay as they are at rest
+        bpy.context.view_layer.update()
+        for o in new + around:
+            if o.type == "MESH" and plain(o).startswith("Collision"):
+                body.add(o)
+        body.done()
+        been.clear()
+        steps.clear()
+        at = {plain(o): o.matrix_world.translation.copy() for o in new if re.match(r"(Seat|Stand|Interact|Entry)_", plain(o))}
+        flood(at["Entry_01"])
+        levels = defaultdict(int)
+        for z in been.values():
+            levels[round(z * 2) / 2] += 1
+        print(f"WALKED {r}: {len(been) * CELL * CELL:.0f} m2 from its entry; by height " + ", ".join(f"{z:+.1f} m: {n * CELL * CELL:.0f} m2" for z, n in sorted(levels.items()) if n > 50), flush=True)
+        near = defaultdict(list)                 # where one can walk, sorted into squares of 2 m
+        for k, z in been.items():
+            for a in (-1, 0, 1):
+                for b in (-1, 0, 1):
+                    near[(round(k[0] * CELL / 2) + a, round(k[1] * CELL / 2) + b)].append((k, z))
+        for n, p in sorted(at.items()):          # a seat is reached from where its sitter's feet are, a thing to use from an arm's length
+            far = .95 if n.startswith("Seat") else .9 if n.startswith("Interact") else .35
+            if not any(abs(z - p.z) < 1.9 and math.hypot(k[0] * CELL - p.x, k[1] * CELL - p.y) < far for k, z in near[(round(p.x / 2), round(p.y / 2))]):
+                wrong(f"{r}: nobody gets to {n} at ({p.x:.1f}, {p.y:.1f}, {p.z:.1f})")
+        for d in PLAN["doors"]:
+            if r in d["between"] and not reached(*d["at"], FLOOR[d["deck"]], .45):
+                wrong(f"{r}: nobody gets to {d['id']}")
+        falls, out_ = [], []
+        for n, ((i, j, _), z) in enumerate(list(been.items())):
+            for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                x, y = (i + di) * CELL, (j + dj) * CELL
+                if cell(x, y, z) in been or any((i + di, j + dj, round(z / .5) + k) in been for k in (-1, 1)):
+                    continue
+                g = ground(x, y, z)
+                if (g is None or g < z - .22) and fits(x, y, z):       # nothing holds anybody back, and nothing is there to stand on
+                    falls.append((round(x, 1), round(y, 1), round(z, 1)))
+            if n % 17 == 0:
+                p = Vector((i * CELL, j * CELL, z + 1.6))
+                for a in range(12):
+                    for e in (-.5, 0, .5):
+                        q = a * math.pi / 6 + n
+                        if not closed.hit(p, (math.cos(q), math.sin(q), e), 1500):
+                            out_.append((round(p.x, 1), round(p.y, 1), round(p.z, 1), round(math.degrees(q) % 360), e))
+        doorsteps = [Vector((*d["at"], FLOOR[d["deck"]])) for d in PLAN["doors"] if r in d["between"]]           # behind a door comes a room or a hallway that has no model yet
+        falls = [f for f in falls if all((Vector(f) - p).length > 1.6 for p in doorsteps)]
+        if falls:
+            wrong(f"{r}: one can fall at {len(falls)} places, for example at {falls[0]} and {falls[-1]}")
+        notes.append(f"{r}: {len(out_)} looks of {len(been) // 17 * 36} end in open space" + (f", for example from {out_[0]}" if out_ else ""))
+        for o in new:
+            bpy.data.objects.remove(o)
+    for n in notes:
+        print("NOTE", n)
+    print("PASS: a person can walk everywhere in the rooms that are built" if not problems else f"{len(problems)} things to put right")
+    sys.exit(bool(problems))
 
 # ================================================================ load and place
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -211,65 +367,13 @@ body.done()
 look.done()
 
 # ================================================================ the walk
-ring = [(WIDE / 2 * math.cos(a), WIDE / 2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 13)[:-1]]
-faces = [[k, (k + 1) % 12, 12 + (k + 1) % 12, 12 + k] for k in range(12)] + [list(range(12))[::-1], list(range(12, 24))]
-
-
-def touches(x, y, z):
-    vs = [(x + a, y + b, z + h) for h in (.06, TALL) for a, b in ring]
-    return body.tree.overlap(BVHTree.FromPolygons(vs, faces))
-
-
-def fits(x, y, z):
-    return not touches(x, y, z)
-
-
-def ground(x, y, z):
-    for a, b in ((.003, .007), (-.011, .003), (.007, -.011)):      # a ray may slip through the seam of two boxes
-        h = body.hit((x + a, y + b, z + .5), (0, 0, -1), .9)
-        if h:
-            return h[0].z
-
-
-cell = lambda x, y, z: (round(x / CELL), round(y / CELL), round(z / .5))     # noqa: E731
-links = defaultdict(list)
 for c in HALL.values():
     if c["kind"] != "hallway":
         ps = [node[f"{c['id']}_Stop_{d}"].matrix_world.translation for d in c["stops"]]
         for p in ps:
             links[cell(*p)] += [tuple(q) for q in ps if q is not p]
-been, steps = {}, {}
 where_ = PLAN["connectors"][0]
 start = (0.0, sum(p[1] for p in where_["outline"]) / len(where_["outline"]), FLOOR[where_["deck"]])
-
-
-def flood(start):
-    z = ground(*start)
-    if z is None or not fits(start[0], start[1], z):
-        return
-    todo = deque([(round(start[0] / CELL), round(start[1] / CELL), z)])
-    been[cell(start[0], start[1], z)] = z
-    while todo:
-        i, j, z = todo.popleft()
-        for q in links.get(cell(i * CELL, j * CELL, z), ()):
-            g = ground(*q)
-            k = cell(q[0], q[1], q[2])
-            if g is not None and k not in been and fits(q[0], q[1], g):
-                been[k] = g
-                todo.append((round(q[0] / CELL), round(q[1] / CELL), g))
-        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            x, y = (i + di) * CELL, (j + dj) * CELL
-            k = cell(x, y, z)
-            if k in been:
-                continue
-            g = ground(x, y, z)
-            if g is None or abs(g - z) > .22 or not fits(x, y, max(g, z)):
-                continue
-            if abs(g - z) > .02:
-                steps[k] = (x, y, g, g - z)
-            been[cell(x, y, g)] = g
-            todo.append((i + di, j + dj, g))
-
 
 flood(start)
 print(f"WALKED {len(been) * CELL * CELL:.0f} m2 from {where_['id']}", flush=True)
@@ -287,11 +391,6 @@ for c in HALL.values():                          # where a hallway is shut
                     for i, _ in touches(x, y, FLOOR[c["deck"]]):
                         what[body.of[i]] += 1
                 wrong(f"{c['id']}: only {sum(ok)} of {len(n)} places between y {y0:.1f} and {y1:.1f} can be walked" + (f", as far as y {min(q[1] for q in part):.1f} to {max(q[1] for q in part):.1f}" if part else "") + f"; there: {', '.join(what)}")
-
-
-def reached(x, y, z, near=.25):
-    n = math.ceil(near / CELL)
-    return any((round(x / CELL) + a, round(y / CELL) + b, round(z / .5)) in been for a in range(-n, n + 1) for b in range(-n, n + 1))
 
 
 goals, Z_ = {}, Vector((0, 0, 1))

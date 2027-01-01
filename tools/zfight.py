@@ -11,7 +11,7 @@ lie closer together than a graphics card can tell apart: GAP times the model's s
 The fix moves flat patches out by three such gaps, a few millimeters to a few centimeters. Lights go on top, then whatever already sits
 higher, then the smaller object. Hallways, large halls and landing spots (INSIDE) count as 20 m at most, however large they are: inside a ship the distance is set by what somebody
 can see there, like in its rooms, and a player must never find a step that wasn't designed. Their build script itself keeps 2.5 mm under
-whatever is large and seen from far along a hallway. Nothing else in the file changes: names, clips, materials and triangle counts stay as they are.
+whatever is large and seen from far along a hallway. What a game shows only within visible_within_m is measured against that distance. Nothing else in the file changes: names, clips, materials and triangle counts stay as they are.
 """
 import glob
 import hashlib
@@ -229,12 +229,21 @@ def remembered(T, W, gap, memory):
     return R
 
 
+def near_only(j, W, R):
+    """Without the pairs that a player only sees from near: what a game shows within visible_within_m is measured against that distance, not against the whole model."""
+    far = np.array([n.get("extras", {}).get("visible_within_m", 0) for n in j.get("nodes", [])], float)
+    if not far.any() or not len(R):
+        return R
+    d = np.maximum(far[W[R[:, 0].astype(int), 0]], far[W[R[:, 1].astype(int), 0]])
+    return R[(d == 0) | (np.abs(R[:, 3]) < np.maximum(GAP * d, GAP_MIN))]
+
+
 def look(path, gap=None, memory=None):
     j, blob = load(path)
     T, W = triangles(j, blob)
     size = size_of(T, path)
     gap = gap or max(GAP * size, GAP_MIN)
-    R = overlaps(T, gap, W[:, 0]) if KIT.search(path) else remembered(T, W, gap, memory) if len(T) else overlaps(T, gap)
+    R = near_only(j, W, overlaps(T, gap, W[:, 0]) if KIT.search(path) else remembered(T, W, gap, memory) if len(T) else overlaps(T, gap))
     p, q = R[:, 0].astype(int), R[:, 1].astype(int)
     seen = W[p, 4] != W[q, 4]
     return j, T, W, R[seen], R[~seen], size, gap
@@ -282,14 +291,14 @@ def fix(path, turns=12):
     for i, n in enumerate(j["nodes"]):
         if "mesh" in n:
             copies.setdefault(n["mesh"], []).append(np.eye(3) if "skin" in n else world(i)[:3, :3])
-    R = overlaps(T, gap * 1.2, W[:, 0] if KIT.search(path) else None)              # most files are clean already, and then there is nothing to prepare
+    R = near_only(j, W, overlaps(T, gap * 1.2, W[:, 0] if KIT.search(path) else None))  # most files are clean already, and then there is nothing to prepare
     if (W[R[:, 0].astype(int), 4] == W[R[:, 1].astype(int), 4]).all():
         return
     pairs = close_pairs(T, gap * LIMIT, W[:, 0] if KIT.search(path) else None)
     pairs = pairs[W[pairs[:, 0], 4] != W[pairs[:, 1], 4]]
     for turn in range(turns + 1):
         T, W = triangles(j, blob)
-        R = overlaps(T, gap * 1.2, pairs=pairs)                                     # a little stricter than the check
+        R = near_only(j, W, overlaps(T, gap * 1.2, pairs=pairs))                    # a little stricter than the check
         R = R[W[R[:, 0].astype(int), 4] != W[R[:, 1].astype(int), 4]]
         if first is None:
             first = len(R)

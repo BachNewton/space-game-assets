@@ -390,8 +390,13 @@ def cord_grip(p, q, side="L", wood=(.20, .125, .065), cord=(.27, .22, .15)):
         way = np.stack([np.cos(t), np.sin(t)], 1)
         reach = (np.stack([x - cx, y - cy], 1) @ way.T).max(0)                  # the cord is drawn tight: it spans hollows
         r = np.array([min(reach[j] / (way[i] @ way[j]) for j in range(len(t)) if way[i] @ way[j] > .25) for i in range(len(t))])
+        way_ = np.stack([x - cx, y - cy], 1)                                    # and sinks into the fur between
+        far = np.linalg.norm(way_, axis=1)
+        true = np.array([far[(way_ @ w_) > .94 * far].max(initial=0) for w_ in way])
+        true = np.where(true > 0, true, r)
+        r = .35 * r + .65 * np.minimum(r, (np.roll(true, 1) + true + np.roll(true, -1)) / 3)
         P = c + across * (cx + r * np.cos(t))[:, None] + palm * (cy + r * np.sin(t))[:, None]
-        P += unit(P - c - across * cx - palm * cy) * .0009 + ax * (.0008 * np.sin(t * 2 + k))[:, None]
+        P += unit(P - c - across * cx - palm * cy) * .0011 + ax * (.0008 * np.sin(t * 2 + k))[:, None]
         loops.append(tube(P, .0014 * u, k=7, ends=False))
     a = (ring * .55 + little * .45) + ax * .012 * u + palm * .014 * u
     bend = np.linspace(0, 1, 30)
@@ -469,7 +474,7 @@ def dress(p, g, tmp, folder):
         at = np.cumsum([0] + [len(q["V"]) for q in qs])
         cat = lambda k: np.concatenate([q[k] for q in qs])
         moves = {n: np.concatenate([q["moves"][n] for q in qs]) for n in cloth.names}
-        prims.append(g.prim(cat("V"), cat("N"), np.concatenate([q["F"] + a for q, a in zip(qs, at)]), cat("uv"), look[name], cat("W"), moves))
+        prims.append(g.prim(cat("V"), cat("N"), np.concatenate([q["F"] + a for q, a in zip(qs, at)]), cat("uv"), look[name], cat("W"), moves, 6e-4))
     g.j["meshes"].append(dict(name=w.get("name", "Coat"), primitives=prims, extras=dict(targetNames=cloth.names)))
     g.j["meshes"].append(dict(name="Trousers", primitives=[g.prim(legs.V, legs.N, legs.F, legs.uv, woven("Trousers", "trousers", w["trousers"]), legs.W, dict(zip(legs.names, legs.moves)))], extras=dict(targetNames=legs.names)))
     V, F, uv, W = shoes(p, folder, legs)
@@ -510,6 +515,8 @@ if __name__ == "__main__":
     import shutil
     shutil.copy(bare, out)
     if "still" not in sys.argv:
-        run("retarget.py", out, out, "species=" + who.split("_")[0], how=None)
+        settings = os.path.join(folder, "movement_settings.json")
+        json.dump(row.get("moves", {}), open(settings, "w"))
+        run("retarget.py", out, out, settings, "species=" + who.split("_")[0], how=None)
         run("folds.py", out, how=None)
     print("DRESSED", out)

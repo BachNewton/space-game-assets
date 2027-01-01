@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1464 800" width="1464" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1464" height="800" fill="#050A15"/>
+<g id="next">
+<text x="732" y="190" font-size="150" font-weight="700" fill="#CEE8FF" text-anchor="middle">Please wait here</text>
+<text x="732" y="340" font-size="92" font-weight="700" fill="#4A9CFF" text-anchor="middle">You are called by name</text>
+</g>
+<g id="urgent">
+<rect x="130" y="470" width="1204" height="260" rx="44" fill="#FF7A59"/>
+<text x="732" y="585" font-size="100" font-weight="700" fill="#050A15" text-anchor="middle">Can't wait?</text>
+<text x="732" y="690" font-size="100" font-weight="700" fill="#050A15" text-anchor="middle">Walk straight in</text>
+</g>
+</svg>

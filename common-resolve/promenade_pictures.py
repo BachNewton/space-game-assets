@@ -77,76 +77,12 @@ def draw(folder):
         d.text((56, 84), title, font=font(h), fill=WHITE, anchor="lm")
         d.line([(50, 156), (w - 50, 156)], MID, 5)
 
-    im, d, w, h = panel("BOARD", BACK)           # berths and ships. Nothing is on its way until a game says so
-    d.text((70, 110), "Ships", font=font(124), fill=WHITE, anchor="lm")
-    d.text((w - 70, 110), "ships", font=font(70, "human"), fill=MID, anchor="rm")
-    for x, s in ((.02, "Ship"), (.40, "Place"), (.57, "From or to"), (.82, "State")):
-        d.text((w * x, 232), s, font=font(64, bold=False), fill=ICE, anchor="lm")
-    d.line([(60, 284), (w - 60, 284)], MID, 6)
-    for i, s in enumerate(("Berth 1", "Berth 1, above", "Berth 2", "Berth 2, above", "Outer collar", "Cargo bay", "", "")):
-        y = 284 + (i + .5) * 150
-        if i % 2:
-            d.rectangle([60, y - 74, w - 60, y + 74], fill=(9, 17, 34))
-        d.text((w * .40, y), s, font=font(80), fill=ICE, anchor="lm")
-        for x, l in ((.022, .20), (.572, .12), (.822, .09)) if s else ():
-            d.line([(w * x, y), (w * (x + l), y)], DEEP, 8)
-    put("BOARD", im)
-    im, d, w, h = panel("CLINIC", BACK)
-    head(d, w, "Clinic")
-    d.text((w / 2, h * .40), "Please wait here.", font=font(150), fill=WHITE, anchor="mm")
-    d.text((w / 2, h * .58), "You will be called by name.", font=font(104, bold=False), fill=ICE, anchor="mm")
-    d.rounded_rectangle([w * .12, h * .72, w * .88, h * .90], 30, fill=(96, 30, 22))
-    d.text((w / 2, h * .81), "Cannot wait? Walk straight in.", font=font(96), fill=WHITE, anchor="mm")
-    put("CLINIC", im)
-    im, d, w, h = panel("WATCH", BACK)           # the security post: the ring from above, and which parts can be closed
-    head(d, w, "Promenade")
-    cx, cy, r = w * .30, h * .60, h * .33
-    for k in range(6):
-        a = -37.5 + 60 * k - 90
-        d.arc([cx - r, cy - r, cx + r, cy + r], a + 3, a + 57, MID, 46)
-        x, y = cx + r * 1.0 * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))
-        d.ellipse([x - 20, y - 20, x + 20, y + 20], fill=ICE)
-    d.ellipse([cx - r * .55, cy - r * .55, cx + r * .55, cy + r * .55], outline=DEEP, width=8)
-    for k, s in enumerate(("Air", "Doors", "Bulkheads", "Shutters")):
-        y = h * (.27 + .165 * k)
-        d.rounded_rectangle([w * .58, y, w * .95, y + h * .135], 20, fill=(10, 20, 42), outline=MID, width=4)
-        d.text((w * .61, y + h * .0675), s, font=font(76), fill=WHITE, anchor="lm")
-        d.ellipse([w * .90, y + h * .045, w * .90 + h * .045, y + h * .09], fill=(96, 200, 150))
-    put("WATCH", im)
-    im, d, w, h = panel("POST", BACK)
-    head(d, w, "Calls")
-    for k in range(5):
-        y = h * (.19 + .158 * k)
-        d.rounded_rectangle([56, y, w - 56, y + h * .135], 20, fill=(9, 17, 34), outline=DEEP, width=4)
-        d.line([(110, y + h * .067), (w * (.5 - .06 * (k % 3)), y + h * .067)], DEEP, 9)
-    put("POST", im)
-    im, d, w, h = panel("COUNTER", BACK)         # what a trader's pane shows: whether the place is open
-    d.text((w / 2, h * .42), "Open", font=font(300), fill=WHITE, anchor="mm")
-    d.text((w / 2, h * .74), "open", font=font(120, "human"), fill=ICE, anchor="mm")
-    put("COUNTER", im)
-
-    plan = json.load(open(os.path.join(HERE, "..", "floor-plans", "open_door.json"), encoding="utf8"))       # where somebody stands: this deck, as its plan has it
-    im, d, w, h = panel("MAP", BACK)
-    d.text((70, 110), "Open Door, promenade deck", font=font(112), fill=WHITE, anchor="lm")
-    k, cx, cy = h * .80 / 66, w * .40, h * .55
-    at = lambda p: (cx - p[0] * k, cy + p[1] * k)     # noqa: E731      port is on the left of somebody who faces the bow
-    names = dict(Room_Medical="Clinic", Room_Transporter="Transporter", Room_Security="Security", Lift_01="Lift")
-    for q in plan["rooms"] + plan["connectors"]:
-        if q.get("deck") == "Deck_03" or q["id"] == "Lift_01":
-            ring = q["id"] == "Room_Promenade"
-            d.polygon([at(p) for p in q["outline"]], (16, 38, 74) if ring else (36, 66, 112) if q["id"] in names else (22, 30, 46), ICE if ring else MID)
-    for q in plan["rooms"] + plan["connectors"]:
-        if q["id"] in names and (q.get("deck") == "Deck_03" or q["id"] == "Lift_01"):
-            P = np.array(q["outline"]).mean(0)
-            d.text(at(P), names[q["id"]], font=font(50), fill=WHITE, anchor="mm")
-    for s, a, r in (("Meals", -60, 25), ("Trade", 58, 27), ("Muster court", 180, 11), ("Provisions", -14, 27), ("Letters", 80, 27), ("Berth 1, below", 0, 30.5), ("Berth 2, below", 180, 30.5)):
-        p = (r * math.sin(math.radians(a)), -r * math.cos(math.radians(a)))
-        d.text(at(p), s, font=font(54), fill=GOLD if "Berth" in s else WHITE, anchor="mm")
-    for i, (c, s) in enumerate(((GOLD, "Where ships dock, two decks down"), (ICE, "The promenade runs all the way round"), (MID, "Rooms with doors of their own"))):
-        y = h * (.24 + .07 * i)
-        d.rectangle([w * .735, y - 18, w * .752, y + 18], c)
-        d.text((w * .76, y), s, font=fit(d, s, 50, w * .225), fill=ICE, anchor="lm")
-    put("MAP", im)
+    for name, of in dict(BOARD="station_board", CLINIC="station_clinic", WATCH="station_security", POST="station_calls", COUNTER="station_shop", MAP="ship_map").items():
+        im = Image.open(os.path.join(HERE, "..", "ui", "instruments", of + ".png")).convert("RGB")       # the panes show what a game draws there as long as nothing has happened
+        if name == "MAP":                        # the mark for "you are here" is a part of its own, which a game moves
+            g = im.width / 1600
+            ImageDraw.Draw(im).ellipse([498 * g, 831 * g, 592 * g, 925 * g], fill=im.getpixel((round(545 * g), round(780 * g))))
+        put(name, im)
 
     tones = ((232, 230, 222), (224, 228, 232), (236, 226, 200), (214, 224, 214), (238, 236, 232))
     asks = ("Work wanted", "Room to share", "Lost and found", "Passage sought", "Lessons", "For hire", "Berth wanted", "Thank you")

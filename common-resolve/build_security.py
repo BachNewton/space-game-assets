@@ -7,6 +7,7 @@ Axes as in the ship: bow -Y, port +X, up +Z, with the origin on the floor in the
 Door_33 of common_resolve_hallways.glb closes the opening in the +X wall. Cell_01_Open and Cell_02_Open slide the doors of the cells, which are mechanical:
 they hold without power, and open by hand from outside. Weapons_Open swings the four doors of the weapons cabinet. Everything in it is a node of its own,
 Weapon_nn, so that a game can hide what somebody took: its extras name the asset. Interact_01 is the watch desk, _02 the cabinet, _03 the lockers for belongings.
+Each screen is a part of its own, Screen_<place>_<nn>, and shows a picture of ui/instruments until a game draws on it.
 """
 import ast
 import math
@@ -16,19 +17,22 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "tools")]
-SHEET = (2048, 2560)
-NOTICE, LABEL = (0, 0, 1024, 1408), (0, 1420, 1024, 200)
-PICS = [(1024, 0, 1024, 640), (1024, 640, 1024, 640), (1024, 1280, 1024, 640), (0, 1632, 512, 400), (512, 1632, 512, 400), (0, 2048, 1024, 500)]
-LINE, POCKETS = (1024, 2048, 1024, 128), (1024, 2190, 1024, 128)       # what is written on the deck and on the tray
+SHEET = (2048, 2872)
+PICS = dict(cells=(1024, 0, 1024, 488), weapons=(1024, 488, 1024, 488), doors=(1024, 976, 1024, 488), watches=(1024, 1464, 1024, 488), record=(1024, 1952, 1024, 488), duties=(0, 1872, 1024, 439),
+            keys_security=(0, 2440, 512, 427), cell_call=(512, 2440, 547, 427), door=(1059, 2440, 299, 427), sliders=(1358, 2440, 224, 427), room=(1582, 2440, 464, 371))
+SHAPE = {k: w / h for k, (_, _, w, h) in PICS.items()}
+NOTICE, LABEL = (0, 0, 1024, 1408), (0, 1410, 1024, 200)         # the glass shows PICS, each an id of ui/instruments; these are printed
+LINE, POCKETS = (0, 1612, 1024, 128), (0, 1742, 1024, 128)       # what is written on the deck and on the tray
 
 
 def draw(path):
     import numpy as np
-    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    from PIL import Image, ImageDraw, ImageFont
     import console_pictures as cp
     cp.np_ = np
     sheet = Image.new("RGB", SHEET, cp.BACK)
-    GREEN = (96, 214, 150)
+    for id_, box in PICS.items():
+        sheet.paste(Image.open(os.path.join(HERE, "..", "ui", "instruments", id_ + ".png")).convert("RGB").resize(box[2:], Image.LANCZOS), box[:2])
 
     class Pen(cp.Sheet):
         def __init__(self, box, seed, back=cp.BACK):
@@ -40,14 +44,7 @@ def draw(path):
         def text(self, x, y, s, h, c=cp.ICE, anchor="lm"):
             self.d.text((x * self.s, y * self.s), s, font=ImageFont.truetype("bahnschrift.ttf", round(h * self.s)), fill=c, anchor=anchor)
 
-        def head(self, title, h=.075):
-            self.text(.05, .085, title, h)
-            self.line([(.04, .15), (self.w - .04, .15)], cp.MID, .004)
-
-        def put(self, glow=.3):
-            if glow:
-                soft = self.im.resize((self.im.width // 4, self.im.height // 4), Image.BOX).filter(ImageFilter.GaussianBlur(3)).resize(self.im.size, Image.BICUBIC)
-                self.im = Image.fromarray(np.clip(np.asarray(self.im, float) + glow * np.clip(np.asarray(soft, float) - cp.BACK, 0, None), 0, 255).astype(np.uint8))
+        def put(self):
             sheet.paste(self.im.resize(self.box[2:], Image.LANCZOS), self.box[:2])
 
     ink, blue = (26, 32, 42), (24, 62, 128)
@@ -64,80 +61,15 @@ def draw(path):
         p.text(.165, y + .028, small, .0235, (70, 78, 90))
         p.line([(.055, y + .075), (p.w - .055, y + .075)], (150, 156, 162), .002)
     p.text(.055, .955, "This holds for everyone aboard, and for every prisoner.", .0235, ink)
-    p.put(0)
+    p.put()
     p = Pen(LABEL, 2, (30, 38, 52))
     p.text(p.w / 2, .52, "Weapons: sign for what you take", .33, (222, 228, 234), "mm")
-    p.put(0)
+    p.put()
 
     for box, words in ((LINE, "Wait here until you are called"), (POCKETS, "Empty your pockets here")):
         p = Pen(box, 3, (206, 208, 206))
         p.text(p.w / 2, .53, words, .52, ink, "mm")
-        p.put(0)
-    p = Pen(PICS[5], 16)                         # the record of whoever is searched: what was found, and that they saw it written down
-    p.head("Record")
-    p.arc(.36, .34, .085, c=cp.SKY, w=.006)
-    p.line([(.36, .425), (.36, .70)], cp.SKY, .006)
-    for q in (((.18, .50), (.54, .50)), ((.36, .70), (.25, .93)), ((.36, .70), (.47, .93))):
-        p.line(q, cp.SKY, .006)
-    for k, (n, c) in enumerate((("Name", GREEN), ("Hands, face", GREEN), ("Belongings", cp.GOLD), ("Read and agreed", cp.MID))):
-        y = .20 + k * .185
-        p.rect(.74, y, p.w - .80, .155, cp.PANEL, c)
-        p.text(.79, y + .060, n, .060)
-        p.words(.79, y + .108, .70, h=.022)
-        p.dot(p.w - .13, y + .078, .026, c)
-    p.put()
-    p = Pen(PICS[0], 11)                         # the watch: both cells
-    p.head("Cells")
-    for k in range(2):
-        x, c = .05 + k * .775, cp.GOLD if k == 0 else GREEN
-        p.rect(x, .19, .735, .76, cp.PANEL, c, t=.006)
-        p.text(x + .04, .255, f"B-{k + 1}", .070)
-        p.text(x + .695, .255, "Held" if k == 0 else "Free", .055, c, "rm")
-        p.line([(x + .06, .62), (x + .06, .36), (x + .67, .36), (x + .67, .62), (x + .06, .62)], cp.MID, .004)
-        p.rect(x + .10, .39, .34, .075, cp.DEEP, cp.SKY)
-        if k == 0:                               # somebody sits on the bed
-            p.dot(x + .30, .455, .020, cp.GOLD)
-            p.rect(x + .278, .478, .044, .060, cp.GOLD, r=.018)
-            p.line([(x + .06 + .0102 * j, .72 - .055 * math.exp(-((j % 20 - 10) / 1.4) ** 2) + .02 * math.exp(-((j % 20 - 13) / 1.1) ** 2)) for j in range(61)], GREEN, .005)
-            p.text(x + .04, .82, "Hearing", .040, cp.MID)
-            p.text(x + .695, .82, "14:00", .050, cp.GOLD, "rm")
-            p.text(x + .04, .895, "Visitor allowed", .036)
-        else:
-            p.text(x + .04, .82, "Cleaned", .040, cp.MID)
-            p.text(x + .695, .82, "09:20", .050, cp.ICE, "rm")
-    p.put()
-    p = Pen(PICS[1], 12)                         # what is in the cabinet, and what somebody signed for
-    p.head("Cabinet")
-    for k, (n, have, all_) in enumerate((("Longreach", 9, 10), ("Stay", 8, 8), ("Fieldglass", 4, 4), ("Stun cells", 21, 24))):
-        y = .19 + k * .195
-        c = cp.SKY if have == all_ else cp.GOLD
-        p.rect(.05, y, p.w - .10, .175, cp.PANEL, c if c == cp.GOLD else cp.MID)
-        p.text(.09, y + .060, n, .055)
-        p.text(p.w - .10, y + .085, f"{have} / {all_}", .075, c, "rm")
-        for j in range(all_):
-            p.rect(.09 + j * .040, y + .115, .028, .034, c if j < have else cp.DEEP, r=.005)
-    p.put()
-    p = Pen(PICS[2], 13)                         # the doors of the ship, deck by deck
-    p.head("Doors")
-    for k in range(6):
-        y = .19 + k * .128
-        p.text(.05, y + .050, f"{k + 1}", .060, cp.MID)
-        p.line([(.13, y + .050), (p.w - .05, y + .050)], cp.DEEP, .020)
-        for j in range(13 - (k * 5) % 6):
-            lit = (k, j) in ((1, 4), (4, 7))
-            p.rect(.16 + j * .108 + .02 * ((j * k) % 3), y + .020, .042, .060, cp.GOLD if lit else cp.SKY if (j + k) % 4 else cp.MID, r=.008)
-    p.put()
-    p = Pen(PICS[3], 14)                         # beside a cell's door
-    p.text(p.w / 2, .30, "Locked", .20, cp.GOLD, "mm")
-    p.rect(.12, .55, p.w - .24, .30, cp.PANEL, cp.GOLD)
-    p.text(p.w / 2, .70, "Open", .15, cp.ICE, "mm")
-    p.put()
-    p = Pen(PICS[4], 15)                         # inside a cell: the hour, and three people to call
-    p.text(p.w / 2, .24, "11:42", .26, cp.ICE, "mm")
-    for k, n in enumerate(("Help", "Doctor", "Counsel")):
-        p.rect(.08, .45 + k * .175, p.w - .16, .150, cp.PANEL, cp.SKY)
-        p.text(p.w / 2, .527 + k * .175, n, .090, cp.ICE, "mm")
-    p.put()
+        p.put()
     sheet.save(path, quality=90, subsampling=0)
 
 
@@ -156,6 +88,7 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 
 import duty_kit  # noqa: E402
+import glass  # noqa: E402
 import interior_kit as kit  # noqa: E402
 import room_lamps  # noqa: E402
 import solid_room  # noqa: E402
@@ -178,9 +111,9 @@ kit.picture(SERVICE, bpy.data.images.load(path, check_existing=True), "Base Colo
 # the chairs, the screens and the desk are the ones of the briefing room and the bridge
 text = open(os.path.join(HERE, "build_briefing.py"), encoding="utf8").read()
 for node in ast.parse(text).body:
-    if getattr(node, "name", None) in ("framed", "engraved", "from_bridge", "pad", "chair"):
+    if getattr(node, "name", None) in ("framed", "shown", "on_sheet", "engraved", "from_bridge", "pad", "chair"):
         exec(ast.get_source_segment(text, node))
-bridge = from_bridge("NOSE", "TOP_RAIL", "SEATED_PROFILE", "DESK_MATS", "turned", "top_at", "knob", "rocker", "desk", "dress")     # noqa: F821
+bridge = from_bridge("NOSE", "TOP_RAIL", "SEATED_PROFILE", "DESK_MATS", "turned", "top_at", "part_of", "knob", "rocker", "desk", "dress")     # noqa: F821
 duty_kit.use(bridge)
 rng = random.Random(8)
 
@@ -245,7 +178,7 @@ for k, (x0, x1) in enumerate(CELLS, 1):
     kit.stencil(b, facing((c, FRONT - .066, HEAD + .25), -Y), f"B-{k}", .13)
     m = facing((post, FRONT - .066, 1.30), -Y)
     rounded(b, m @ T3(0, 0, .004), (.118, .22, .014), kit.PEARL, .005, 3)
-    framed(b, flat_at(m @ T3(-.045, -.005, .0112)), .090, .0703, 3, r=.006, rim=.004, high=.003, bend=1, mat=kit.BRONZE)      # noqa: F821
+    framed(b, flat_at(m @ T3(-.0315, -.010, .0112)), .063, .090, "door", r=.006, rim=.004, high=.003, bend=1, mat=kit.BRONZE)      # noqa: F821
     for j in range(2):
         kit.button(b, m @ T3(-.022 + .044 * j, -.050, .0110), .0095, (kit.FIELD, kit.RED)[j])
     block(f"Collision_CellFront_{k}", T3((x0 + d0) / 2, FRONT, H / 2), (d0 - x0, .13, H))
@@ -305,8 +238,10 @@ for k, (x0, x1) in enumerate(CELLS, 1):
             row = []
             for v in vs:
                 fold = .034 * max(0, 1 - abs(u + .10 + .10 * math.sin(4 * v)) / .09) + .013 * math.sin(9 * u + 5 * v) * math.sin(6 * v + 1) + .007 * math.sin(23 * u - 9 * v)
-                drop = max(0, -.355 - v)
-                row.append(Vector((x + u + .03 * math.sin(5 * v), y + max(v, -.395) - .010 * math.sin(14 * u) * (drop > 0), .580 + max(0, fold) - 2.6 * drop)))
+                hang = 2.6 * max(0, -.340 - v)     # round the edge of the mattress, and down
+                turn_ = min(hang / .055, math.pi / 2)
+                row.append(Vector((x + u + .03 * math.sin(5 * v), y + max(v, -.340) - .055 * math.sin(turn_) - .008 * (1 + math.sin(14 * u)) * (hang > .09),
+                                   .5275 + .055 * math.cos(turn_) + max(0, fold) * math.cos(turn_) - max(0, hang - .055 * math.pi / 2))))
             rows.append(row)
         kit.cloth(b, rows, .006, kit.BLANKET)
     else:                                        # and as one finds it
@@ -326,8 +261,8 @@ for k, (x0, x1) in enumerate(CELLS, 1):
     if k == 1:
         q = m @ T3(.40, .015, .10)
         revolve(b, [(0, .001), (.032, .001), (.036, .006), (.038, .085), (.0365, .088), (.034, .084), (.032, .010), (0, .008)], kit.BLUE, q @ Matrix.Rotation(-math.pi / 2, 4, "X"), 36, closed=False)
-    m = wall(x1 - .36 - .36, B, 1.44)            # the hour, and whom one may call
-    framed(b, flat_at(m @ T3(-.16, -.125, .0)), .32, .25, 4, r=.014, rim=.014, high=.010, bend=1, mat=kit.SHADE)     # noqa: F821
+    m = wall(x1 - .36 - .36, B, 1.44)            # whom one may call
+    framed(b, flat_at(m @ T3(-.16, -.125, .0)), .32, .25, "cell_call", r=.014, rim=.014, high=.010, bend=1, mat=kit.SHADE)     # noqa: F821
     x, y = x1 - .36, B - .30                     # the corner to wash in
     rounded(b, T3(x, B - .105, .52), (.56, .16, 1.02), kit.PALE, .014, 3)
     rounded(b, T3(x, B - .12, 1.035), (.58, .20, .030), kit.SHADE, .010, 3)
@@ -353,7 +288,7 @@ for k, (x0, x1) in enumerate(CELLS, 1):
     kit.SEATS.append(((x + .25, B - .62, 0), Vector((0, -1, 0)), None))
 
 b = bmesh.new()                                  # a game that two people play through the glass: one on watch, one inside
-m = T3(CELLS[0][0] + .37, FRONT - .225, .942) @ kit.RZ(3)
+m = T3(CELLS[0][0] + .37, FRONT - .225, .943) @ kit.RZ(3)
 rounded(b, m @ T3(0, 0, .0045), (.236, .236, .009), kit.UMBER, .003, 3)
 for i in range(8):
     for j in range(8):
@@ -377,7 +312,7 @@ MID, BAY, DEEP, TALL = -1.90, .92, .50, 2.12
 F = S.at(MID, -B)                                # X to the right of whoever stands before it, -Y towards them
 b = bmesh.new()
 W = 4 * BAY + .08
-rounded(b, F @ T3(0, -.045, TALL / 2), (W, .05, TALL), kit.DARK, .004)
+rounded(b, F @ T3(0, -.045, TALL / 2), (W - .02, .05, TALL - .008), kit.DARK, .004)
 for k in range(5):
     rounded(b, F @ T3((k - 2) * BAY, -DEEP / 2 - .02, TALL / 2), (.06 if k % 4 else .08, DEEP - .04, TALL - .01), kit.SHADE, .006)
 for z, h_ in ((.05, .10), (TALL - .03, .07)):
@@ -526,7 +461,7 @@ f = Vector((math.cos(math.radians(FACE)), math.sin(math.radians(FACE)), 0))
 K = AT - f * .35
 b = bmesh.new()
 bridge["desk"](b, K[:2], .66, FACE, -50, 50)
-bridge["dress"](b, K[:2], .66, FACE, [(-31, 14, 1, 3), (0, 14, 0, 4), (31, 14, 2, 3)])
+bridge["dress"](b, K[:2], .66, FACE, [(-31, 14, "weapons", ("sliders",)), (0, 14, "cells", ("keys_security",)), (31, 14, "doors", None)])
 duty_kit.armour(b, K[:2], .66, FACE, -50, 50)
 finish(b, "Console_Watch")
 for k, a in enumerate((-34, 0, 34), 1):
@@ -562,8 +497,8 @@ for s in (1, -1):
     c = m @ T3(s * .46, -s * .20 + .02, .7455)   # water for whoever is asked
     revolve(b, [(0, .001), (.030, .001), (.033, .004), (.037, .092), (.0355, .094), (.0325, .088), (.029, .008), (0, .007)], kit.SOFT, c, 40, closed=False)
 q = m @ T3(-.30, .20, .7500) @ kit.RZ(186)
-rounded(b, q, (.235, .165, .010), kit.SHADE, .0045, 2)
-framed(b, flat_at(q @ T3(-.105, -.070, .0050)), .21, .140, 0, r=.008, rim=.004, high=.0022, bend=1, mat=kit.EDGE)            # noqa: F821
+rounded(b, q, (.255, .137, .010), kit.SHADE, .0045, 2)
+framed(b, flat_at(q @ T3(-.1125, -.0536, .0050)), .225, .1071, "duties", r=.008, rim=.004, high=.0022, bend=1, mat=kit.EDGE)            # noqa: F821
 finish(b, "Table")
 block("Collision_Table", m @ T3(0, 0, .37), (1.50, .78, .75))
 
@@ -611,9 +546,9 @@ g = T3(C.x - 1.02, C.y)                          # the record: it turns its scre
 rounded(b, g @ T3(0, 0, .012), (.34, .44, .024), kit.DARK, .010, 3)
 rounded(b, g @ T3(0, 0, .52), (.11, .24, 1.00), kit.SHADE, .030, 5)
 for s in (1, -1):
-    q = g @ facing((s * .030, 0, 1.20), (s, 0, .45))
+    q = g @ facing((s * .090, 0, 1.20), (s, 0, .45))
     rounded(b, q @ T3(0, 0, -.018), (.46, .255, .036), kit.PEARL, .012, 4)
-    framed(b, flat_at(q @ T3(-.205, -.100, .0005)), .41, .20, 5, r=.012, rim=.006, high=.004, bend=1, mat=kit.BRONZE)     # noqa: F821
+    framed(b, flat_at(q @ T3(-.205, -.100, .0005)), .41, .1952, "record", r=.012, rim=.006, high=.004, bend=1, mat=kit.BRONZE)     # noqa: F821
 q = g @ facing((.085, 0, .96), (1, 0, .55))      # and a plate for the hand
 rounded(b, q @ T3(0, 0, -.010), (.20, .20, .030), kit.SHADE, .010, 3)
 framed(b, flat_at(q @ T3(-.080, -.080, .0055)), .16, .16, r=.016, rim=.006, high=.004, fill=kit.TINT, bend=1, mat=kit.BRONZE)     # noqa: F821
@@ -660,7 +595,7 @@ kit.SEATS += [((g @ T3((k - 1) * .57, -.03, 0)).translation, -(g.to_3x3() @ Y), 
 
 # ================================================================ along the walls
 b = bmesh.new()
-kit.board(b, wall(-A, -.60, 1.72), "WATCH", 1.90)
+shown(kit.board, b, wall(-A, -.60, 1.72), "watches", 1.60)     # noqa: F821
 m = wall(-A, 1.42, 1.28)                         # what people hand in when they come, under lock: they get all of it back
 kit.slab(b, m @ T3(0, 0, .030), 1.00, 1.06, .034, kit.SHADE, .03, back=False)
 for r in range(4):
@@ -675,10 +610,10 @@ for k, y in enumerate((-2.35, -2.955), 1):       # air and rescue, then fire
     kit.stores(b, S.at(-A, y), f"Collision_Locker_{k}", None, k == 2)
 poster(b, wall(2.70, -B, 1.66), NOTICE, .80, 1.10)
 kit.print_(b, wall(A, -3.35, 1.62), "DRILL", .60, .478)
-kit.board(b, wall(TABLE.x, B, 1.70), "STATUS", .80)
+shown(kit.board, b, wall(TABLE.x, B, 1.70), "room", .78)     # noqa: F821
 m = wall(A, DOOR[1] + .96, 1.22)                 # the crank that opens the door without power
 rounded(b, m @ T3(0, 0, .007), (.19, .44, .018), kit.PEARL, .006, 3)
-kit.middle(b, m @ T3(0, .125, .016), .135, .105, "STATUS", r=.008, rim=.005, high=.004, mat=kit.BRONZE)
+shown(kit.middle, b, m @ T3(0, .125, .016), .0735, .105, "door", r=.008, rim=.005, high=.004, mat=kit.BRONZE)     # noqa: F821
 for k in range(2):
     kit.button(b, m @ T3(-.035 + .07 * k, .030, .016), .013, (kit.FIELD, kit.RED)[k])
 revolve(b, [(.050, .015), (.050, .020), (.045, .024), (.030, .024), (.028, .019), (.014, .019), (.013, .034), (.010, .037), (0, .037)], [kit.BRONZE] * 3 + [kit.DARK] * 2 + [kit.BRONZE] * 3, m @ T3(0, -.100), 48, closed=False)
@@ -732,6 +667,9 @@ empty("Stand_02", (-3.45, 1.55, 0), (0, 1, 0))                                 #
 empty("Stand_03", (-1.9, -3.30, 0), (0, -1, 0))
 empty("Stand_04", (2.6, 1.2, 0), (-1, .1, 0))
 empty("Stand_05", C, (-1, 0, 0))                                               # whoever is searched
+for k, (_, x1) in enumerate(CELLS):            # in each cell, before the glass that calls somebody
+    empty(f"Stand_{k + 6:02d}", (x1 - .95, B - 1.15, 0), (.25, 1, 0))
+empty("Stand_08", C + Vector((-1.55, 0, 0)), (1, 0, 0))
 empty("Interact_04", C + Vector((-1.45, 0, 0)), (1, 0, 0))                     # and whoever records it
 empty("Interact_01", AT, f)
 empty("Interact_02", (-1.9, -3.30, 0), (0, -1, 0))
@@ -740,6 +678,9 @@ empty("Entry_01", (A - .6, DOOR[1], 0), (-1, 0, 0))
 empty("Ship_Origin", -SHIP_AT, (0, -1, 0))
 kit.tidy(root)
 solid_room.close(root, also=[(x, y, z) for x in (-3.8, -2.4, -1.0, .2, 1.8, 3.6) for y in (-3.5, -1.8, 1.2, 3.1) for z in (.5, 1.1, 1.7)] + [(-1.9, -4.35, z) for z in (.6, 1.2)])
+panes = glass.part(root, {"Console_Watch": "Watch", "Cells": "Door", "Cell_01_Room": "Cell_01!", "Cell_02_Room": "Cell_02!", "Reception": "Record", "Table": "Slate!",
+                          "Fittings": lambda shows: "Door" if shows == "door" else "Wall"}, on_sheet, "Display Security")     # noqa: F821
+shine = lambda start: [p for o in panes if o.name.startswith("Screen_" + start) for p in room_lamps.glowing(o.name, "Display Security")]     # noqa: E731
 
 # ================================================================ lamps
 battery = dict(color=(.70, .84, 1), normal="off", alert="off", power_loss="on")
@@ -757,8 +698,8 @@ for k in (1, 2):                                 # nobody is left in the dark be
 lamps.add("Cabinet", room_lamps.glowing("Cabinet", "Cabin light"), 4 * 9, color=WHITE, toward=F.to_3x3() @ Vector((0, .55, -1)), power_loss="dim")
 lamps.add("State", [p for p in room_lamps.glowing("Cells", "Signal light")], 3, color=(.45, .65, 1), alert="red")
 lamps.add("Search", room_lamps.glowing("Reception", "Signal light"), 2 * 4, color=(.45, .65, 1), toward=lambda p: p.normal, alert="same")
-lamps.add("Console", room_lamps.joined(room_lamps.glowing("Console_Watch", "Display Security")), 4, color=(.42, .62, 1), shape="panel", toward=-f + Z, sizes=(.35, 1.5), power_loss="dim")
-lamps.add("Boards", [p for p in room_lamps.glowing("Fittings", "Displays") if p.area > .3], 7, color=(.42, .62, 1), shape="panel")
+lamps.add("Console", room_lamps.joined(shine("Watch")), 4, surface="Screen_Watch_*/Display Security", color=(.42, .62, 1), shape="panel", toward=-f + Z, sizes=(.35, 1.5), power_loss="dim")
+lamps.add("Boards", [p for p in shine("Wall") if p.area > .3], 7, color=(.42, .62, 1), shape="panel")
 lamps.add("Emergency", room_lamps.glowing("Fittings", "Emergency light"), 8 * 24, toward=lambda p: (p.normal[0], p.normal[1], -.15), **battery)
 kit.seats()
 lamps.report()

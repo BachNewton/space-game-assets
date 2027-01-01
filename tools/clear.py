@@ -4,7 +4,8 @@
 
 The fold shapes of sew.py are fitted to the poses that cloth was hung in. Every body moves a little differently, so a thigh can still come through the front of a tunic
 or sweater in a crouch or a climb. This looks at each body clip, finds where the skirt lies closer than CLEAR to the trousers, and moves the fold shape that is at work there
-outward by what is missing, softly spread over the cloth around it. Pockets and buttons go along. It repeats that until hardly anything is left.
+outward by what is missing, softly spread over the cloth around it. Pockets and buttons go along. At the belt nothing moves: there, in the bend of the hip, belly and
+thigh press against each other and nobody can see it, so those points are only counted.
 """
 import os
 import sys
@@ -19,7 +20,7 @@ import sway  # noqa: E402
 from movement import C, Glb  # noqa: E402
 
 CLEAR = .0035                                    # meters between trousers and the cloth over them
-LOOKS, PASSES = 9, 7                             # moments of each clip that are looked at, and rounds
+LOOKS, PASSES = 9, 3                             # moments of each clip that are looked at, and rounds
 LEAST = .25                                      # a shape has to be at work at least this much to be changed
 MOST, ALL = .020, .050                           # the farthest that one round moves a shape, and all rounds together
 
@@ -100,6 +101,7 @@ def main(path, check):
     fade = fade * fade * (3 - 2 * fade)
     _, lead = cKDTree(top.V[face]).query(top.V[inner])
     hips = rig.ids[rig.at["hips"]]
+    low = top.V[face][:, 2] < belt - .045         # below the bend of the hip, where it would be seen
     clips = []
     for a in g.j["animations"]:
         if any(c["target"].get("node") == hips for c in a["channels"]):
@@ -118,7 +120,7 @@ def main(path, check):
                 beside = np.sqrt(np.maximum(d * d - out * out, 0))
                 TN = folds.normals(T, top.F)[face]
                 need = np.where((beside < .008) & (out > -.045) & ((TN * LN[i]).sum(1) > .1), CLEAR - out, 0).clip(0, None)
-                bare = need > CLEAR + .001       # a millimeter and more under the trousers' surface
+                bare = (need > CLEAR + .001) & low       # a millimeter and more under the trousers' surface
                 old = worst.get(name, (0, 0.0))
                 worst[name] = max(old[0], int(bare.sum())), max(old[1], float((need[bare] - CLEAR).max()) * 1000 if bare.any() else 0.0)
                 j = int(np.argmax(w[f])) if len(w[f]) else 0

@@ -1,0 +1,99 @@
+{
+ "species": "human",
+ "body": {
+  "gender": 0.97,
+  "age": 0.6,
+  "muscle": 0.42,
+  "weight": 0.4,
+  "height": 0.61,
+  "proportions": 0.6,
+  "cupsize": 0.5,
+  "firmness": 0.5
+ },
+ "origin": {
+  "asian": 0.12,
+  "caucasian": 0.76,
+  "african": 0.12
+ },
+ "skin": [
+  "middleage_caucasian_male",
+  "young_asian_male",
+  "young_african_male"
+ ],
+ "hair": [
+  0.15,
+  0.098,
+  0.064
+ ],
+ "style": {
+  "kind": "curls",
+  "length": 0.06,
+  "lift": 0.016,
+  "wave": 0.0045,
+  "turns": 1.5,
+  "cards": 1250,
+  "width": 0.0076,
+  "hairline": 0.004,
+  "fine": 420
+ },
+ "beard": {
+  "length": 0.0021,
+  "strips": 11000,
+  "uneven": 0.6,
+  "roots": 1.0
+ },
+ "brows": "eyebrow009",
+ "brow_color": [
+  0.11,
+  0.075,
+  0.052,
+  0.85
+ ],
+ "eyes": "brown",
+ "warm": [
+  0.98,
+  0.94,
+  0.88
+ ],
+ "lashes": "eyelashes01",
+ "face": {
+  "*head/head-oval": 0.4,
+  "*head/head-rectangular": 0.15,
+  "cheek/cheek-volume-decr": 0.35,
+  "cheek/cheek-bones-incr": 0.2,
+  "*mouth/mouth-angles-down": 0.12
+ },
+ "uniform": {
+  "cloth": [
+   0.2,
+   0.105,
+   0.022
+  ],
+  "trousers": [
+   0.02,
+   0.021,
+   0.026
+  ],
+  "trim": [
+   0.42,
+   0.25,
+   0.12
+  ],
+  "leather": [
+   0.018,
+   0.014,
+   0.013
+  ]
+ },
+ "fine_hands": false,
+ "movement": {
+  "hem_fix": 0,
+  "greeting": true,
+  "stance_width": 0.8,
+  "fall_back": 0.05,
+  "sway": 1.1,
+  "cadence": 0.94,
+  "stoop": 8,
+  "head_pitch": 3
+ }
+}

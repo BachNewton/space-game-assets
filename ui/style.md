@@ -46,7 +46,7 @@ all screens. Text size, colors, ground and language under Settings change every 
 
 ## The glass in the world
 
-`instruments/` holds 18 pictures for consoles, tables, beds, wrists and hand scanners. `instruments.json` says for each part with an id what it stands for and how it moves.
+`instruments/` holds the pictures for consoles, tables, walls, beds, wrists and hand scanners. `instruments.json` says for each part with an id what it stands for and how it moves.
 
 - **One glass answers one question,** at a glance and from the seat. "Where does the ship really go, and when must I brake?" What answers no question isn't on it: no decoration, no made-up readings.
 - **2D or 3D: whichever makes the situation easier to grasp.** `format` says it for each, and `because` says why.

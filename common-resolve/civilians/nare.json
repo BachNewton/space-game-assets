@@ -2,10 +2,10 @@
  "species": "human",
  "body": {
   "gender": 0.2,
-  "age": 0.147,
+  "age": 0.15,
   "muscle": 0.45,
   "weight": 0.5,
-  "height": 0.5,
+  "height": 0.62,
   "proportions": 0.5,
   "cupsize": 0,
   "firmness": 0.5
@@ -27,8 +27,8 @@
  ],
  "style": {
   "kind": "bun",
-  "lift": 0.016,
-  "cards": 430,
+  "lift": 0.012,
+  "cards": 370,
   "width": 0.011,
   "wave": 0.0055,
   "turns": 3.2,
@@ -37,17 +37,22 @@
    -0.005,
    0.02
   ],
-  "tail": 0.155,
-  "hairline": 0.006,
-  "wisps": 90,
-  "locks": 170,
-  "young": 1
+  "tail": 0.17,
+  "hairline": 0.019,
+  "wisps": 170,
+  "locks": 185,
+  "young": 1,
+  "single": 900,
+  "stray": 11,
+  "bushy": 1.8,
+  "fall": 240
  },
- "brows": "eyebrow010",
+ "brows": "eyebrow001",
  "brow_color": [
-  0.13,
-  0.09,
-  0.062
+  0.2,
+  0.145,
+  0.105,
+  0.62
  ],
  "eyes": "brown",
  "warm": [
@@ -57,21 +62,22 @@
  ],
  "lashes": "eyelashes01",
  "face": {
-  "*head/head-round": 0.2,
-  "*mouth/mouth-upperlip-volume-decr": 0.45,
-  "*mouth/mouth-lowerlip-volume-decr": 0.5,
-  "*mouth/mouth-scale-horiz-incr": 0.15,
-  "cheek/cheek-volume-incr": 0.25,
-  "*mouth/mouth-angles-up": 0.2
+  "*head/head-round": 0.25,
+  "*mouth/mouth-upperlip-volume-decr": 0.7,
+  "*mouth/mouth-lowerlip-volume-decr": 0.75,
+  "*mouth/mouth-scale-horiz-decr": 0.1,
+  "cheek/cheek-volume-incr": 0.3
  },
  "shoes": "shoes01",
  "uniform": {
   "cut": {
    "kind": "sweater",
    "belt": false,
-   "hem": 0.16,
+   "hem": 0.17,
    "collar": 0.022,
-   "ease": 1.7
+   "ease": 1.45,
+   "loose": 0.03,
+   "fabric": "chunky"
   },
   "cloth": [
    0.52,
@@ -108,8 +114,11 @@
  },
  "pores": 0.35,
  "lash_color": [
-  0.16,
-  0.11,
-  0.08
- ]
+  0.24,
+  0.17,
+  0.13,
+  0.6
+ ],
+ "lash_length": 0.62,
+ "lips": 0.25
 }

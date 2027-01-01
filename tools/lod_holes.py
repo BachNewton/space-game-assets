@@ -106,15 +106,16 @@ def blocks(a, r):
     return np.logical_or.reduce([np.roll(core, (i, k), (0, 1)) for i in range(r) for k in range(r)])[r:-r, r:-r]
 
 
-def holes(full, light, pixels, sides=SIDES):
-    """The size of the holes in a version from its worst side, in pixels of a screen on which the model is `pixels` large, and that side. Both as surface() gives them."""
+def holes(full, light, pixels, stands=False, sides=SIDES):
+    """The size of the holes in a version from its worst side, in pixels of a screen on which the model is `pixels` large, and that side. Both as surface() gives them.
+    What stands in the ground or on a rock, like a deposit, is open below: with stands, only sides above that plane count."""
     P = full[0].reshape(-1, 3)
     lo, hi = P.min(0), P.max(0)
     size, middle = float(np.linalg.norm(hi - lo)), (lo + hi) / 2
     dots = 1 if pixels > 300 else 2                                    # per pixel of the screen
     n = int(pixels * size / (hi - lo).max() / .9 * dots)
     i = np.arange(sides) + .5
-    up, a = 1 - 2 * i / sides, i * math.pi * (1 + 5 ** .5)
+    up, a = 1 - (1 if stands else 2) * i / sides, i * math.pi * (1 + 5 ** .5)
     worst, side = 0.0, 0
     for k, w in enumerate(np.stack([np.sqrt(1 - up ** 2) * np.cos(a), up, np.sqrt(1 - up ** 2) * np.sin(a)], 1)):
         (zf, of), (zl, _) = (depth(*m, w, middle, size, n) for m in (full, light))
@@ -127,8 +128,8 @@ def holes(full, light, pixels, sides=SIDES):
 
 
 if __name__ == "__main__":
-    from lod import HEIGHT, SCREEN
+    from lod import HEIGHT, SCREEN, kind_of
     full = surface(sys.argv[1])
     for f in sys.argv[2:]:
-        found, side = holes(full, surface(f), SCREEN[int(f[-5])] * HEIGHT)
+        found, side = holes(full, surface(f), SCREEN[int(f[-5])] * HEIGHT, kind_of(sys.argv[1]) == "deposit")
         print(f"{os.path.basename(f)}: {found:.1f} pixels of holes at most, from side {side}")

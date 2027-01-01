@@ -44,9 +44,7 @@ def draw_sheet(path):
     import numpy as np
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     import console_pictures as cp
-    import medical_pictures as mp
     cp.np_ = np
-    mp.Image, mp.ImageFilter = Image, ImageFilter
     plan = json.load(open(os.path.join(HERE, "..", "floor-plans", "common-resolve.json"), encoding="utf8"))
     sheet = Image.new("RGB", SHEET, cp.BACK)
     font = lambda s: ImageFont.truetype("bahnschrift.ttf", round(s))     # noqa: E731

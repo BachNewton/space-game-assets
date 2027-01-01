@@ -25,11 +25,12 @@
   0.095
  ],
  "hair_length": 0.0045,
- "brows": "eyebrow005",
+ "brows": "eyebrow001",
  "brow_color": [
   0.2,
   0.115,
-  0.06
+  0.06,
+  0.8
  ],
  "eyes": "green",
  "warm": [
@@ -48,7 +49,7 @@
   "*mouth/mouth-lowerlip-volume-incr": 0.15,
   "*chin/chin-width-decr": 0.35,
   "*chin/chin-bones-decr": 0.2,
-  "*eyebrows/eyebrows-angle-up": 0.8
+  "*eyebrows/eyebrows-angle-up": 0.5
  },
  "uniform": {
   "cloth": [
@@ -75,14 +76,15 @@
  "fine_hands": false,
  "style": {
   "kind": "bob",
-  "cards": 1000,
-  "fine": 200,
-  "width": 0.0115,
+  "cards": 1900,
+  "fine": 420,
+  "width": 0.0062,
   "part": 0.42,
   "end": 0.104,
   "lift": 0.017,
   "hairline": 0.007,
-  "fringe": 0.027
+  "fringe": 0.024,
+  "ragged": 0.011
  },
  "movement": {
   "hem_fix": 0,

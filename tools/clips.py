@@ -42,6 +42,7 @@ MUST = {
     "hallways": "Door_02_Open Lift_01_Door_Open".split(), "transporter room": ["Transporter_Energize"],
     "briefing room": ["Hologram_Off"], "security room": "Cell_01_Open Weapons_Open".split(),
     "officer quarters": "Bedroom_Door_Open Shutters_Close".split(), "crew quarters": "Bunk_01_Open Shutters_Close".split(),
+    "science lab": "Shutters_Close Furnace_Open Drawer_Open".split(), "commons": [], "cargo bay": "Crane_Travel Crane_Cross Crane_Lower Hoist_Raise".split(),
     "airlock room": [],                                                # each has the inner doors of the airlocks it holds
     "person": BODY, "child": [c for c in BODY if c not in FIGHT], "spacesuit": BODY + "EVA_Float EVA_Walk EVA_Reach Visor_Close".split(),
     "helper": "Idle Walk Turn_L Turn_R Greeting Work".split(),
@@ -110,7 +111,7 @@ def kind_of(path):
         return HELD[f]
     if place:
         return None
-    for end, k in (("_bridge", "bridge"), ("_engine_room", "engine room"), ("_medical_bay", "medical bay"), ("_hallways", "hallways"), ("_transporter", "transporter room"), ("_ward", "medical bay"), ("_briefing", "briefing room"), ("_security", "security room"), ("_officer_quarters", "officer quarters"), ("_crew_quarters", "crew quarters"), ("_eva", "spacesuit"), ("_small", "helper"),
+    for end, k in (("_bridge", "bridge"), ("_engine_room", "engine room"), ("_medical_bay", "medical bay"), ("_hallways", "hallways"), ("_transporter", "transporter room"), ("_ward", "medical bay"), ("_briefing", "briefing room"), ("_security", "security room"), ("_officer_quarters", "officer quarters"), ("_crew_quarters", "crew quarters"), ("_science_lab", "science lab"), ("_commons", "commons"), ("_cargo", "cargo bay"), ("_eva", "spacesuit"), ("_small", "helper"),
                    ("_crew", "person"), ("_civilian", "person")):
         if f.endswith(end):
             return k

@@ -24,9 +24,10 @@
  "hair_length": 0.0032,
  "brows": "eyebrow012",
  "brow_color": [
-  0.24,
-  0.23,
-  0.22
+  0.2,
+  0.19,
+  0.18,
+  0.85
  ],
  "eyes": "brown",
  "warm": [
@@ -45,12 +46,12 @@
   "*nose/nose-scale-horiz-incr": 0.15,
   "*nose/nose-hump-incr": 0.2,
   "*mouth/mouth-laugh-lines-in": 0.4,
-  "*eyebrows/eyebrows-trans-down": 0.25,
+  "*eyebrows/eyebrows-trans-down": 0.1,
   "eyes/eye-bag-incr": 0.35,
   "eyes/eye-scale-decr": 0.12,
   "ears/ear-scale-incr": 0.2,
   "*mouth/mouth-angles-up": 0.3,
-  "*eyebrows/eyebrows-angle-down": 0.15
+  "*eyebrows/eyebrows-angle-up": 0.45
  },
  "uniform": {
   "cloth": [

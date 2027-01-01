@@ -33,9 +33,11 @@ import clay_bed
 import lamp_priority
 import materials
 import duty_kit
+import glass
 import room_lamps
 import solid_room
-from medical_pictures import DAYLIGHT, RECTS, SHEET
+from medical_pictures import DAYLIGHT, DRAWN, RECTS, SHEET
+from medical_pictures import SHAPE as PICTURE  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 DRAFT = "draft" in ARGS
 ONLY = next((a[6:].split(",") for a in ARGS if a.startswith("views=")), None)
@@ -626,18 +628,19 @@ def export(top, path):
 
 
 # ================================================================ screens
-DISPLAY = None
+DISPLAY = LABEL = None
 
 
 def displays(glow=1.5):
-    """One material for every screen: dark glass over the pictures of medical_pictures.py."""
-    global DISPLAY, SHEET_IMAGE
+    """Dark glass over the pictures of medical_pictures.py: one material for the panes that a game draws on, and one for lit labels and keys that stay as they are."""
+    global DISPLAY, LABEL, SHEET_IMAGE
     sheet, source = os.path.join(HERE, "medical_pictures.jpg"), os.path.join(HERE, "medical_pictures.py")
-    if not os.path.exists(sheet) or os.path.getmtime(sheet) < os.path.getmtime(source):
+    if not os.path.exists(sheet) or os.path.getmtime(sheet) < max(os.path.getmtime(q) for q in (source, *DRAWN)):
         subprocess.run(["python", source], check=True)
     SHEET_IMAGE = bpy.data.images.load(sheet)
-    DISPLAY = extra("Displays", (.006, .008, .012), 0, .16, glow=glow)
+    DISPLAY, LABEL = (extra(n, (.006, .008, .012), 0, .16, glow=glow) for n in ("Displays", "Lit labels"))
     show(DISPLAY)
+    show(LABEL)
 
 
 def show(k):
@@ -649,7 +652,7 @@ def show(k):
 
 
 def picture_uv(k, u, v):
-    x, y, w, h = RECTS[k] if isinstance(k, int) else k
+    x, y, w, h = RECTS[k] if isinstance(k, str) else k
     return (x + 3 + (w - 6) * u) / SHEET[0], 1 - (y + h - 3 - (h - 6) * v) / SHEET[1]
 
 
@@ -665,9 +668,13 @@ def ring_of(at, u0, u1, v0, v1, grow, lift, r, n=None, m=10):
     return [at(u, v, lift) for u, v in out]
 
 
-def framed(bm, at, w, h, k=None, r=.008, rim=.009, high=.007, mat=None, bend=11, crop=(0, 0, 1, 1), fill=None):
+def framed(bm, at, w, h, k=None, r=.008, rim=.009, high=.007, mat=None, bend=11, crop=None, fill=None, pane=True):
     """A screen set in its frame: a rounded metal rim stands around glass that lies a little lower. at(u, v, lift) gives points, u 0 to w to
-    the viewer's right, v 0 to h upward. crop shows part of picture k; without k it is a plate of material `fill`."""
+    the viewer's right, v 0 to h upward. crop shows part of picture k, or else a narrow screen loses the empty ends, so that circles stay round;
+    pane=False: lit keys that no game draws on. Without k it is a plate of material `fill`."""
+    if k is not None and crop is None:
+        lost = max(0, 1 - w / h / PICTURE[k]) / 2
+        crop = (lost, 0, 1 - lost, 1)
     rows = [ring_of(at, 0, w, 0, h, g, l, r, m=bend) for g, l in ((-.0005, .0005), (.001, high - .0005), (rim - .0015, high), (rim, high - .002), (rim + .0005, -.006))]
     loft(bm, rows, SHADE if mat is None else mat, cap=False)
     lay = bm.loops.layers.uv.verify()
@@ -676,7 +683,7 @@ def framed(bm, at, w, h, k=None, r=.008, rim=.009, high=.007, mat=None, bend=11,
     for i in range(len(us) - 1):
         for j in range(len(vs) - 1):
             f = bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
-            f.material_index = DISPLAY if k is not None else fill
+            f.material_index = fill if k is None else DISPLAY if pane else LABEL
             for l, (a, b) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
                 if k is not None:
                     l[lay].uv = picture_uv(k, crop[0] + (crop[2] - crop[0]) * us[a] / w, crop[1] + (crop[3] - crop[1]) * vs[b] / h)
@@ -971,7 +978,7 @@ def pull(bm, m, w=.16, r=.0055, out=.028):
 def label(bm, m, n, w=.105, h=.026):
     """A small lit label with the ship's script, one of 32."""
     n %= 32
-    middle(bm, m, w, h, 10, r=.004, rim=.003, high=.0025, crop=(n % 4 / 4, 1 - (n // 4 + 1) / 8, (n % 4 + .98) / 4, 1 - n // 4 / 8))
+    middle(bm, m, w, h, "labels", pane=False, r=.004, rim=.003, high=.0025, crop=(n % 4 / 4, 1 - (n // 4 + 1) / 8, (n % 4 + .98) / 4, 1 - n // 4 / 8))
 
 
 def cloth(bm, P, thick, mat, hem=.6):
@@ -1077,9 +1084,9 @@ def bottle(bm, p, r, h, mat, cap_=None, n=0):
     vs = [[bm.verts.new(m @ Vector((r_ * math.cos(q), r_ * math.sin(q), h * z))) for z in (.20, .52)] for q in a]
     for i in range(18):
         f = bm.faces.new((vs[i][0], vs[i + 1][0], vs[i + 1][1], vs[i][1]))
-        f.material_index = DISPLAY
+        f.material_index = LABEL
         for l, (s, t) in zip(f.loops, ((i, 0), (i + 1, 0), (i + 1, 1), (i, 1))):
-            l[lay].uv = picture_uv(10, u0 + s / 18 * .245, v0 + t / 8)
+            l[lay].uv = picture_uv("labels", u0 + s / 18 * .245, v0 + t / 8)
 
 
 def case(bm, m, w, d, h, mat, n=0):
@@ -1454,12 +1461,19 @@ def desk(bm, K, R, face, a0, a1, lift=0.0, squeeze=1.0, n=49, sectors=3):
 
 
 def dress(bm, K, R, face, spots, lift=0.0, squeeze=1.0):
-    """spots: (angle, half its width in degrees, picture on the slope, picture on the flat part)."""
+    """spots: (angle, half its width in degrees, picture on the slope, pictures side by side on the flat part, which is a bare plate without any)."""
     for a, half, top, flat in spots:
         w, h, at = top_at(K, R, face, a - half, a + half, .352, .8013, .583, .9724, lift, squeeze)
         framed(bm, at, w, h, top)
-        w, h, at = top_at(K, R, face, a - half * .86, a + half * .86, .086, .7543, .282, .7641, lift, squeeze)
-        framed(bm, at, w, h, flat)
+        half *= .86
+        w, h, at = top_at(K, R, face, a - half, a + half, .086, .7543, .282, .7641, lift, squeeze)
+        if not flat:
+            framed(bm, at, w, h, fill=SOFT)
+        gap = .030
+        x = (w - sum(h * PICTURE[k] for k in flat) - gap * (len(flat) - 1)) / 2
+        for k in flat:
+            framed(bm, sub(at, x, 0, 0), h * PICTURE[k], h, k)
+            x += h * PICTURE[k] + gap
     for (a, ha, *_), (b, hb, *_) in zip(spots, spots[1:]):       # between two screens: switches on the slope, turning controls on the flat
         w, h, at = top_at(K, R, face, a + ha, b - hb, .352, .8013, .583, .9724, lift, squeeze)
         for k in range(6):
@@ -1561,7 +1575,7 @@ def side_rail(bm, m, s, wide, base, top):
     rounded(bm, mid, (.026, .200, .150), PALE, .009)
     for side in (1, -1):                         # both sides, so patient and medic can reach it
         f = facing(mid @ Vector((side * .013, 0, 0)), m.to_3x3() @ (X * side))
-        middle(bm, f, .168, .118, 7, crop=(0, .01, .62, .99) if side == s else (.38, .01, 1, .99), rim=.004, high=.003, r=.007)
+        middle(bm, f, .1416, .118, "keys_bed", pane=False, rim=.004, high=.003, r=.007)
     for y in (y0 + .11, y1 - .11):
         f = m @ T3(s * (wide / 2 + .018), y, base - .010)
         loft(bm, [[f @ Vector((dx, dy, dz)) for dx, dy in ((-.008, -.016), (.010, -.016), (.010, .016), (-.008, .016))] for dz in (-.012, .030, .075)], SHADE)
@@ -1583,7 +1597,7 @@ for y, z1, out in ((-1.062, .80, -1), (1.052, .84, 1)):      # boards at foot an
     for x in (-.30, .30):
         tube(bm, (x, y - out * .002, .44), (x, y - out * .050, .44), .014, .014, BRONZE, 18)
 f = facing((0, -1.0785, .678), -Y)
-middle(bm, f, .235, .112, 6, rim=.006, high=.005)
+middle(bm, f, .1344, .112, "keys_bed", pane=False, rim=.006, high=.005)
 pillow = lambda bm, m, w, l, h, k=0: cushion(bm, m, w, l, h, LINEN, seed=k)     # noqa: E731
 pillow(bm, T3(0, .77, .615) @ Matrix.Rotation(.10, 4, "X"), .64, .42, .19)
 blanket(bm, M1)
@@ -1612,8 +1626,8 @@ for n, (x, y) in enumerate(WARD, 1):             # at the head of each bed: read
     inner = [(p[0], p[1]) for p in ring_of(lambda u, v, l: (u, v), 0, W_, 0, H_, -.050, 0, .17, m=10)]
     loft(b, [ring_of(at, 0, W_, 0, H_, g, l, .17, m=10) for g, l in ((-.0465, .034), (-.049, .040))], PALE, cap=False)
     field(b, at, inner, PALE, .0405, step=.17)
-    framed(b, sub(at, .13, .455, .041), .98, .467, 1 if n == 2 else 0, bend=7, r=.014, rim=.014, high=.010)
-    framed(b, sub(at, 1.19, .60, .041), .335, .320, 7, bend=4, r=.010, rim=.009, high=.007, crop=(0, .005, .5, .995))
+    framed(b, sub(at, .13, .455, .041), .98, .467, "heart", bend=7, r=.014, rim=.014, high=.010)
+    framed(b, sub(at, 1.19, .62, .041), .335, .279, "keys_bed", bend=4, r=.010, rim=.009, high=.007)
     for k in range(4):                           # keys that work without the screen
         button(b, spot(at, 1.225 + k * .088, .528, .041), .012, (PALE, PALE, BLUE, LIT)[k])
     prof_ = [(.040, .328), (.186, .328), (.194, .332), (.197, .3415), (.194, .351), (.186, .355), (.040, .355)]
@@ -1759,7 +1773,7 @@ for s in (1, -1):                                # carriages that ride on the tr
         g = facing(Vector((s * .715, face_ * .126, .86)), Y * face_)
         pull(b, g @ Matrix.Rotation(math.pi / 2, 4, "Z"), .20, .0085, .040)
 side = facing(Vector((.7905, 0, 1.03)), X)       # its own small screen on the outside, where whoever stands there can stop it
-middle(b, side, .118, .22, 2, crop=(.800, .082, .994, .885), r=.012, rim=.006, high=.005)
+middle(b, side, .1155, .22, "sliders", r=.012, rim=.006, high=.005)
 button(b, side @ T3(0, -.165, .0), .017, BRONZE)
 for d in np.linspace(cuts[1], cuts[4], 9):       # small lights along both edges show where the scan has got to
     c, o = arch(d)
@@ -1776,9 +1790,9 @@ finish(b, "Scanner_Light", scan)
 clip("Scanner_Sweep", scan, "location", [(1, tuple(p0)), (10, tuple(p0)), (100, tuple(p1)), (115, tuple(p1)), (170, tuple(p0))])
 
 
-def standing_screen(bm, foot, high, turn, tilt, w, k, crop=(0, 0, 1, 1), tray=False):
+def standing_screen(bm, foot, high, turn, tilt, w, k, tray=False):
     """A screen on a post that is bolted to the floor. turn: where it faces, in degrees; tilt: how far it leans back."""
-    h = w / 2.1 * (crop[3] - crop[1]) / (crop[2] - crop[0])
+    h = w / PICTURE[k]
     d = Vector((math.cos(math.radians(turn)), math.sin(math.radians(turn)), 0))
     f = T3(*foot)
     revolve(bm, [(.19, -.001), (.19, .010), (.184, .016), (.165, .020), (.075, .028), (.050, .040), (.040, .065), (.036, .10)], DARK, f, 64, closed=False)
@@ -1795,7 +1809,7 @@ def standing_screen(bm, foot, high, turn, tilt, w, k, crop=(0, 0, 1, 1), tray=Fa
     rounded(bm, m @ T3(0, 0, -.052), (.13, .13, .05), SHADE, .012)
     slab(bm, m, w + .050, h + .050, .034, PEARL, .030, edge=.011, back=True)
     soften(bm, 0)
-    middle(bm, m, w, h, k, crop=crop, r=.014, rim=.010, high=.006)
+    middle(bm, m, w, h, k, r=.014, rim=.010, high=.006)
     vent(bm, flat_at(m @ T3(.11, -h * .30, -.034) @ Matrix.Rotation(math.pi, 4, "Y") @ T3(.0, 0)), .22, .07, 4)
     for q in (1, -1):                            # handles to turn it by
         pull(bm, facing(m @ Vector((q * (w / 2 + .025), 0, -.017)), m.to_3x3() @ (X * q), m.to_3x3() @ Z), .16, .0070, .032)
@@ -1803,7 +1817,8 @@ def standing_screen(bm, foot, high, turn, tilt, w, k, crop=(0, 0, 1, 1), tray=Fa
         g = facing(Vector(foot) + d * .17 + Z * (high - .235), (Z + d * .30), d * -1)
         slab(bm, g, .40, .20, .022, PEARL, .025, edge=.008)
         soften(bm, 0)
-        middle(bm, g, .344, .152, 8, crop=(0, 0, 1, .93), r=.010, rim=.007, high=.004)
+        for x, w_, q in ((-.052, .1824, "keys_medical"), (.110, .0798, "sliders")):
+            middle(bm, g @ T3(x, 0), w_, .152, q, r=.010, rim=.007, high=.004)
         rounded(bm, Vector(foot) + d * .055 + Z * (high - .262), (.075, .075, .050), SHADE, .012)
     sweep(bm, smooth([hinge - d * .05 - Z * .005, hinge - d * .085 - Z * .06, hinge - d * .055 - Z * .19, hinge - d * .031 - Z * .26, Vector(foot) - d * .033 + Z * (high * .45), Vector(foot) - d * .044 + Z * .10], 5), .0052, DARK, 10)      # its cable
 
@@ -1856,7 +1871,7 @@ def care_lamp(bm, c, r, top_z):
 
 bm = bmesh.new()
 S = TB + Vector((-1.35, .55, 0))
-standing_screen(bm, S, 1.33, -10, 14, .76, 2, tray=True)
+standing_screen(bm, S, 1.33, -10, 14, .76, "body", tray=True)
 care_lamp(bm, TB + Vector((.95, .25, 2.22)), .30, 3.225)
 care_lamp(bm, Vector((-5.75, -3.85, 2.25)), .34, CARE_Z)
 finish(bm, "LampsAndReadings")
@@ -1884,7 +1899,7 @@ soften(bm, 0)
 for k in range(3):                               # loose cushions of three sizes
     cushion(bm, T3(*(VB + Vector((-.74 + k * .62, .56 - .04 * abs(k - 1), .405)))) @ Matrix.Rotation((.22, -.08, -.30)[k], 4, "Z") @ Matrix.Rotation(-.22, 4, "X"), (.56, .50, .44)[k], (.38, .36, .34)[k], (.16, .15, .15)[k], (BLANKET, CLOTH, BLANKET)[k], .06, k)
 V2 = VB + Vector((1.45, .5, 0))
-standing_screen(bm, V2, 1.10, 110, 18, .46, 9)
+standing_screen(bm, V2, 1.10, 110, 18, .34, "room")
 finish(bm, "VisitorBed")
 empty("Bed_Visitor", VB + Z * .40, (0, -1, 0))
 empty("Bed_Treatment", TB + Z * TOP, (0, -1, 0))
@@ -1966,7 +1981,7 @@ for y in (-4.7, -4.1, -3.5, -2.9, -2.4):
 for s in (1, -1):                                # beside the door on both sides: a touch screen, and a button that works without it
     f = facing((CX + s * .0705, D1 + .19, 1.32), X * s)
     slab(bm, f @ T3(0, 0, .016), .190, .345, .018, PEARL, .022, edge=.006, back=False)
-    middle(bm, f @ T3(0, .040, .0165), .138, .205, 8, crop=(.01, .02, .335, .98), rim=.005, high=.004)
+    middle(bm, f @ T3(0, .040, .0165), .1435, .205, "door", rim=.005, high=.004)
     button(bm, f @ T3(0, -.118, .0165), .016, LIT)
     f = facing((CX + s * .0705, D1 + .19, 2.02), X * s)
     slab(bm, f @ T3(0, 0, .010), .20, .046, .012, DARK, .020, edge=.004, back=False)
@@ -2122,8 +2137,8 @@ at = on_wall(1.62, near(-8, -2.80), 1.98, .92, .004)       # readings above the 
 loft(bm, [ring_of(at, 0, 1.98, 0, .92, g, l, .14, m=10) for g, l in ((0, -.01), (0, .072), (-.003, .082), (-.010, .088), (-.036, .088), (-.043, .082), (-.046, .072), (-.046, .034))], EDGE, cap=False)
 loft(bm, [ring_of(at, 0, 1.98, 0, .92, g, l, .14, m=10) for g, l in ((-.0465, .034), (-.049, .040))], PALE, cap=False)
 field(bm, at, [tuple(q) for q in ring_of(lambda u, v, l: (u, v), 0, 1.98, 0, .92, -.050, 0, .14, m=10)], PALE, .0405, step=.17)
-framed(bm, sub(at, .10, .27, .041), 1.12, .534, 11, bend=9, r=.014, rim=.014, high=.010)
-framed(bm, sub(at, 1.29, .27, .041), .58, .534, 12, bend=5, r=.012, rim=.012, high=.010, crop=(0, 0, .52, 1))
+for x, q in ((.10, "heart"), (1.02, "body")):
+    framed(bm, sub(at, x, .33, .041), .86, .41, q, bend=9, r=.014, rim=.014, high=.010)
 for k in range(6):
     button(bm, spot(at, 1.36 + k * .088, .155, .041), .012, (LIT, PALE, PALE, PALE, BLUE, BRONZE)[k])
 vent(bm, sub(at, .14, .105, .041), .50, .10, 5)
@@ -2155,7 +2170,7 @@ finish(bm, "CareRoom_Fittings")
 MK, MR = Vector((0, .80, 0)), .72                # the medic stands inside the curve and sees door, ward and treatment bed
 bm = bmesh.new()
 desk(bm, MK, MR, 90, -78, 78, .10, n=61, sectors=5)
-dress(bm, MK, MR, 90, [(-54, 14.4, 6, 8), (-18, 14.4, 3, 8), (18, 14.4, 13, 8), (54, 14.4, 4, 8)], .10)
+dress(bm, MK, MR, 90, [(-60, 12.1, "find", ()), (-30, 12.1, "watches", ()), (0, 12.1, "ward", ("keys_medical", "sliders")), (30, 12.1, "heart", ()), (60, 12.1, "body", ())], .10)
 duty_kit.armour(bm, MK, MR, 90, -78, 78, .10)
 finish(bm, "Console_Medics")
 empty("Stand_01", MK + Vector((0, .42, 0)), (0, 1, 0))
@@ -2217,7 +2232,7 @@ f = T3(2.45, B - .37, top_z)
 rounded(bm, f @ T3(0, .02, .022), (.62, .42, .030), DARK, .010, 2)
 rounded(bm, f @ T3(0, .02, .175), (.60, .40, .275), PEARL, .040, 5)
 g = facing(f @ Vector((-.085, -.183, .205)), (0, -1, .05))
-middle(bm, g, .360, .171, 5, r=.012, rim=.008, high=.005)
+middle(bm, g, .359, .171, "find", r=.012, rim=.008, high=.005)
 framed(bm, flat_at(facing(f @ Vector((.205, -.1805, .185)), -Y) @ T3(-.065, -.075)), .13, .15, fill=TINT, r=.02, rim=.010, high=.008, bend=1)       # the window of its sample drawer
 pull(bm, facing(f @ Vector((.205, -.1805, .080)), -Y), .10)
 for k in range(4):
@@ -2245,7 +2260,7 @@ def reader(bm, m):
     for z, rx, ry, y in smooth([(0, .017, .015, 0), (.02, .0185, .017, 0), (.06, .017, .016, .001), (.10, .0185, .0165, .001), (.125, .024, .019, -.002), (.150, .031, .021, -.006), (.185, .033, .021, -.008), (.205, .030, .018, -.008), (.213, .020, .011, -.008)], 2):
         rows.append([f @ Vector((rx * math.copysign(abs(math.cos(q)) ** .75, math.cos(q)), y + ry * math.copysign(abs(math.sin(q)) ** .75, math.sin(q)), z)) for q in np.linspace(0, math.tau, 20, endpoint=False)])
     loft(bm, rows, PALE)
-    middle(bm, facing(f @ Vector((0, -.0290, .170)), f.to_3x3() @ -Y, f.to_3x3() @ Z), .040, .046, 7, crop=(0, 0, .42, 1), rim=.003, high=.002, r=.005)
+    middle(bm, facing(f @ Vector((0, -.0290, .170)), f.to_3x3() @ -Y, f.to_3x3() @ Z), .040, .046, fill=DARK, rim=.003, high=.002, r=.005)
     button(bm, facing(f @ Vector((0, -.0188, .118)), f.to_3x3() @ -Y, f.to_3x3() @ Z), .0055, BRONZE)
     tube(bm, f @ Vector((0, -.008, .210)), f @ Vector((0, -.008, .222)), .011, .009, DARK, 20)
 
@@ -2422,7 +2437,7 @@ bm = bmesh.new()
 for s in (1, -1):                                # beside the ward door: a touch screen over a real button, and clean hands for whoever comes in
     m = wall_frame(u_at(1.38), near(s * 1.165, B), .022)
     slab(bm, m, .205, .345, .030, PEARL, .024, edge=.008, back=False)
-    middle(bm, m @ T3(0, .040), .150, .220, 8, crop=(.01, .02, .335, .98), rim=.006, high=.005)
+    middle(bm, m @ T3(0, .040), .154, .220, "door", rim=.006, high=.005)
     button(bm, m @ T3(0, -.128), .016, LIT)
 m = wall_frame(u_at(1.30), near(1.60, B), .0)
 rounded(bm, m @ T3(0, 0, .050), (.13, .24, .10), PALE, .022, 4)
@@ -2442,9 +2457,9 @@ for q in np.linspace(sa + .45, sb - .45, 5):
 for a, b in (((5.35, -B), (A, -5.35)),):         # the round corner behind it takes the echo out of the ward
     a, b = s_at(*a) + .12, s_at(*b) - .12
     slats(bm, on_wall(1.66, turn_at((a + b) / 2), b - a, .94, .002), b - a, .94)
-art = on_wall(1.66, turn_at((s_at(5.35, -B) + s_at(2.55, -B)) / 2), 1.90, .84, .004)
-loft(bm, [ring_of(art, 0, 1.90, 0, .84, g, l, .05, m=14) for g, l in ((0, -.01), (0, .036), (-.003, .040), (-.014, .040), (-.017, .036), (-.017, .010))], EDGE, cap=False)
-framed(bm, sub(art, .020, .020, .004), 1.86, .80, 1, r=.035, rim=.014, high=.010, bend=14)       # who lies where, and who needs hands first
+art = on_wall(1.66, turn_at((s_at(5.35, -B) + s_at(2.55, -B)) / 2), 1.72, .84, .004)
+loft(bm, [ring_of(art, 0, 1.72, 0, .84, g, l, .05, m=14) for g, l in ((0, -.01), (0, .036), (-.003, .040), (-.014, .040), (-.017, .036), (-.017, .010))], EDGE, cap=False)
+framed(bm, sub(art, .020, .020, .004), 1.68, .80, "ward", r=.035, rim=.014, high=.010, bend=14)       # who lies where, and who needs hands first
 for x, y, z, w, h, kind in ((8, -5.0, .42, .60, .36, "plate"), (4.2, -B, .30, .80, .13, "vent"), (2.75, -B, .42, .50, .36, "plate"), (-8, 5.05, .30, .60, .13, "vent"), (-8, -.55, .42, .52, .36, "plate"), (6.1, B, .42, .46, .36, "plate"), (-4.4, -B, .30, .80, .13, "vent"), (-6.7, -B, .42, .50, .36, "plate"), (-8, -5.2, .30, .50, .13, "vent")):
     at = on_wall(z, near(x, y), w, h, .002)
     plate(bm, at, w, h, BLUE) if kind == "plate" else vent(bm, at, w, h, 6)
@@ -2514,6 +2529,12 @@ hidden(solid("Trigger_01", (0, B, 1.1), (1.8, 2.0, 2.2)))
 hidden(solid("Trigger_02", (CX, (D0 + D1) / 2, 1.1), (2.0, W2, 2.2)))
 tidy(root)
 solid_room.close(root, also=[(0, B + 1.7, 1.5), (CX - 2, CY - 2, 1.5)])
+panes = glass.part(root, {"Console_Medics": "Medics", "BedsideWalls": "Beds", "LampsAndReadings": "Treatment", "VisitorBed": "Visitor!", "Scanner_Arch": "Scanner!", "CareRoom_Walls": "Door",
+                          "CareRoom_Fittings": "Care", "Supplies": "Bench!", "WallFittings": lambda shows: "Door" if shows == "door" else "Wall!"}, lambda u, v: glass.on_sheet(RECTS, 1, {k: k for k in RECTS})(u * SHEET[0], 1 - (1 - v) * SHEET[1]))
+for o in [o for o in panes if o.name.startswith("Screen_Beds_")]:        # Screen_Bed_03 and Screen_Keys_03 belong to Bed_03
+    mid = o.matrix_world @ (sum((Vector(c) for c in o.bound_box), Vector()) / 8)
+    n = min(range(len(WARD)), key=lambda i: (Vector(WARD[i]) - mid.to_2d()).length) + 1
+    o.name = o.data.name = f"Screen_{'Bed' if o['shows'] == 'heart' else 'Keys'}_{n:02d}"
 lamps, LAMP = room_lamps.Lamps(root), "Cabin light"      # strengths: fitted to the light in the pictures
 glow = lambda name, least=.004, mat=LAMP: [p for p in room_lamps.glowing(name, mat) if p.area > least]     # noqa: E731
 WHITE = (1, .95, .89)
@@ -2534,8 +2555,8 @@ lamps.add("Counter", [p.side(-Z) for p in glow("Supplies", .1)], 12, color=WHITE
 lamps.add("Daylight", glow("GardenLedge", .5, "Daylight panel") + glow("CareRoom_Fittings", .5, "Daylight panel"), 52, color=(.78, .88, 1), shape="panel", alert="dim")
 lamps.add("VisitorBed", glow("VisitorBed")[0], 2, toward=-Z, sizes=(1.4, 2.0), shape="panel")
 lamps.add("Scanner", glow("Scanner_Light", mat="Field light")[0], 2, color=(.12, .30, 1), toward=-Z, parent=scan, sizes=(.05, 1.3), power_loss="same")
-screens = room_lamps.joined(room_lamps.glowing("Console_Medics", "Displays"))
-lamps.add("Screens", screens, 6, color=(.50, .70, 1), shape="panel", power_loss="dim", sizes=(.25, 1.6), toward=MK + Vector((0, .42, 1.5)) - Vector(screens.middle))
+screens = room_lamps.joined([p for o in panes if o.name.startswith("Screen_Medics_") for p in room_lamps.glowing(o.name, "Displays")])
+lamps.add("Screens", screens, 6, surface="Screen_Medics_*/Displays", color=(.50, .70, 1), shape="panel", power_loss="dim", sizes=(.25, 1.6), toward=MK + Vector((0, .42, 1.5)) - Vector(screens.middle))
 feet = glow("EmergencyLockers", mat="Emergency light")
 for s in (1, -1):
     lamps.add("Emergency", room_lamps.joined([p for p in feet if p.middle[0] * s > 0]), 32, toward=(-s, -1, .3), sizes=(.03, 1.0), **battery)

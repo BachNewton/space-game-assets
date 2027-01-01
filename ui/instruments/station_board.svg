@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2156 800" width="2156" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="2156" height="800" fill="#050A15"/>
+<text x="70" y="74" font-size="56" font-weight="700" fill="#4A9CFF" text-anchor="start">Ship</text>
+<text x="700" y="74" font-size="56" font-weight="700" fill="#4A9CFF" text-anchor="start">Place</text>
+<text x="1190" y="74" font-size="56" font-weight="700" fill="#4A9CFF" text-anchor="start">From or to</text>
+<text x="1730" y="74" font-size="56" font-weight="700" fill="#4A9CFF" text-anchor="start">State</text>
+<path d="M60.0 104.0L2096.0 104.0" fill="none" stroke="#265CB0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="row_1">
+<text x="700" y="170" font-size="62" font-weight="700" fill="#CEE8FF" text-anchor="start">Berth 1</text>
+<path d="M76.0 149.0L500.0 149.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1196.0 149.0L1490.0 149.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1736.0 149.0L1950.0 149.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="60" y="191" width="2036" height="84" rx="14" fill="#102854" fill-opacity=".45"/>
+<g id="row_2">
+<text x="700" y="254" font-size="62" font-weight="700" fill="#CEE8FF" text-anchor="start">Berth 1, above</text>
+<path d="M76.0 233.0L500.0 233.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1196.0 233.0L1490.0 233.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1736.0 233.0L1950.0 233.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="row_3">
+<text x="700" y="338" font-size="62" font-weight="700" fill="#CEE8FF" text-anchor="start">Berth 2</text>
+<path d="M76.0 317.0L500.0 317.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1196.0 317.0L1490.0 317.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1736.0 317.0L1950.0 317.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="60" y="359" width="2036" height="84" rx="14" fill="#102854" fill-opacity=".45"/>
+<g id="row_4">
+<text x="700" y="422" font-size="62" font-weight="700" fill="#CEE8FF" text-anchor="start">Berth 2, above</text>
+<path d="M76.0 401.0L500.0 401.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1196.0 401.0L1490.0 401.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1736.0 401.0L1950.0 401.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="row_5">
+<text x="700" y="506" font-size="62" font-weight="700" fill="#CEE8FF" text-anchor="start">Outer collar</text>
+<path d="M76.0 485.0L500.0 485.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1196.0 485.0L1490.0 485.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1736.0 485.0L1950.0 485.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="60" y="527" width="2036" height="84" rx="14" fill="#102854" fill-opacity=".45"/>
+<g id="row_6">
+<text x="700" y="590" font-size="62" font-weight="700" fill="#CEE8FF" text-anchor="start">Cargo bay</text>
+<path d="M76.0 569.0L500.0 569.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1196.0 569.0L1490.0 569.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1736.0 569.0L1950.0 569.0" fill="none" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="row_7">
+</g>
+<g id="row_8">
+</g>
+</svg>

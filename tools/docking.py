@@ -39,7 +39,7 @@ SKIP = ("collision", "trigger", "beam_", "fx_", "hologram", "grab", "bayfield", 
 CELL, GAPS, REACH, TURNS = .75, (0, 3, 6, 10, 20, 40, 80), 6, 24
 ENVELOPE = ((0, 20), (5, 75), (10, 90), (400, 90))                     # meters behind the two faces that meet, and the radius that is free or filled there
 OLD = "built before the docking space, waits to be built anew"
-KNOWN = {**dict.fromkeys("""finders_wharf open_door fair_exchange ample_provision returning_place near_shelter common_hearth common_harbor open_stacks central_registry
+KNOWN = {**dict.fromkeys("""finders_wharf fair_exchange ample_provision returning_place near_shelter common_hearth common_harbor open_stacks central_registry
                          long_proof the_threshold quiet_address""".split(), OLD),
          "foregone_conclusion": "its collars lie 7 m deep between parts of the hull", "standing_order": "its free collars sit at one end of a 190 m hull",
          "unanimous": "2 km long, and its collars lie deep between its parts"}

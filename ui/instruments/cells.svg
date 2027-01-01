@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<g id="cell_1">
+<path d="M540 540H110V80H810V540H760" fill="none" stroke="#4A9CFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540.0 540.0L760.0 540.0" fill="none" stroke="#FFB85C" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 190h250v80h-250z" fill="#102854" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="460" y="680" font-size="96" font-weight="700" fill="#FFB85C" text-anchor="middle">Held</text>
+</g>
+<circle cx="560.0" cy="250.0" r="42.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<path d="M480 450v-60a80 74 0 0 1 160 0v60z" fill="#CEE8FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="cell_2">
+<path d="M1300 540H870V80H1570V540H1520" fill="none" stroke="#265CB0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1300.0 540.0L1300.0 330.0" fill="none" stroke="#265CB0" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930 190h250v80h-250z" fill="#102854" stroke="#265CB0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1220" y="680" font-size="96" font-weight="700" fill="#4A9CFF" text-anchor="middle">Free</text>
+</g>
+</svg>

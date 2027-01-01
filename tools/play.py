@@ -18,7 +18,7 @@ STORY = ("quest", "dialogue", "scene", "character", "fact", "thing")
 START = {"room": "Room_Transporter", "hour": 16}                       # a new game: in the transporter room, at the beginning of the evening watch
 WATCH = ("night", "day", "evening")
 CALLED = {"Hallway_01": "the main street, where people live", "Hallway_02": "the long walk to the engine room", "Hallway_03": "the hall in front of the engine room", "Room_Officer_Quarters": "your quarters", "Room_Engine": "the engine room",
-          "Room_Medical": "the medical bay", "Room_Transporter": "the transporter room", "Room_Bridge": "the bridge", "Room_Crew_Quarters": "the crew's quarters", "Room_Science_Lab": "the science lab"}
+          "Room_Medical": "the medical bay", "Room_Transporter": "the transporter room", "Room_Bridge": "the bridge", "Room_Crew_Quarters": "the crew's quarters", "Room_Science_Lab": "the science lab", "Room_Cargo": "the hangar", "Room_Shelter": "the shelter", "Room_Shelter_Lock": "the airlock of the shelter"}
 
 
 def load(raw):
@@ -59,7 +59,7 @@ class Game:
         self.es, self.say, self.ask, self.log = es, say, ask, set()
         self.of = {k: {i: e["values"] for i, e in es.items() if e["kind"] == k} for k in STORY}
         self.s = {"room": START["room"], "hour": START["hour"], "facts": {i: v["start"] for i, v in self.of["fact"].items()}, "trust": {i: v["trust"] for i, v in self.of["character"].items()},
-                  "has": [], "quests": {}, "done": [], "talked": [], "used": [], "deeds": {}, "paused": {}, "notes": [], "flying": False, "away": []}
+                  "has": [], "quests": {}, "done": [], "talked": [], "used": [], "deeds": {}, "paused": {}, "notes": [], "flying": False, "away": [], "elsewhere": {}, "been": []}
         self.queue = []
 
     # ------------------------------------------------------------ questions and changes
@@ -124,6 +124,10 @@ class Game:
                     if k in e:
                         self.deed(w, e[k], e["pass_hours"])
                 self.say("time", self.clock())
+            elif "appear" in e and e["appear"] in s["trust"]:
+                s["elsewhere"][e["appear"]] = e["at"]
+            elif "leave" in e and e["leave"] in s["trust"]:
+                s["elsewhere"][e["leave"]] = "gone"
             elif "pass_until" in e:
                 s["hour"] += 8 - s["hour"] % 8
                 while self.watch() != e["pass_until"]:
@@ -140,6 +144,9 @@ class Game:
     # ------------------------------------------------------------ who is where
     def place(self, who):
         v = self.of["character"][who]
+        at = self.s["elsewhere"].get(who, v["place"])
+        if at != v["place"]:                                           # somewhere else: beside the player, once the player is there
+            return self.s["room"] if self.where(self.s["room"]) == at else None
         if v["place"] != "human_ship":
             return None
         for d in v.get("day", []):
@@ -218,6 +225,8 @@ class Game:
         v = e["values"]
         if v.get("room", self.s["room"]) != self.s["room"]:
             self.s["room"] = v["room"]
+            if v["room"] not in self.s["been"]:
+                self.s["been"].append(v["room"])
             self.say("room", self.room_name(v["room"]))
         for p in v.get("by_voice", []):
             if self.place(p) == self.s["room"] and self.es[p]["values"]["place"] == v.get("place"):
@@ -295,15 +304,19 @@ class Game:
     def room_name(self, r):
         return CALLED.get(r, r.replace("Room_", "").replace("_", " "))
 
+    def where(self, room):
+        """The place that a room belongs to. The ids of rooms differ from place to place."""
+        return next((v["place"] for k in ("dialogue", "scene", "thing") for v in self.of[k].values() if v.get("room") == room and "place" in v), "human_ship")
+
     def rooms(self):
-        return sorted({v["room"] for k in ("dialogue", "scene", "thing") for v in self.of[k].values() if "room" in v and v.get("place") == "human_ship"} | {START["room"]})
+        return sorted({v["room"] for k in ("dialogue", "scene", "thing") for v in self.of[k].values() if "room" in v and v.get("place") == self.where(self.s["room"])} | ({START["room"]} if self.where(self.s["room"]) == "human_ship" else set()))
 
     def moves(self):
         """Everything that can be done here and now, as (words, more, what, which)."""
         s, out = self.s, []
         for i, n in s["paused"].items():
             v = self.of["dialogue"][i]
-            if v.get("room", s["room"]) == s["room"] and ("starts_when" not in v or any(self.true(v["starts_when"], p) for p in v["with"])) and all(self.place(p) == s["room"] for p in v["with"] if p not in v.get("by_voice", []) and "day" in self.of["character"][p]):       # not once its time has passed
+            if v.get("room", s["room"]) == s["room"] and ("starts_when" not in v or any(self.true(v["starts_when"], p) for p in v["with"])) and ((who := v["nodes"][n]["who"]) in v.get("by_voice", []) or "day" not in self.of["character"][who] or self.place(who) == s["room"]):       # not once its time has passed
                 out.append(("Take up the talk again: " + self.es[i]["name"], None, "resume", i))
         for p, v in self.of["character"].items():
             if self.place(p) == s["room"]:
@@ -317,10 +330,15 @@ class Game:
         i = self.held()
         stays = i and self.step(i).get("holds", {}).get("stays") and s["paused"]
         for r in self.rooms():
-            if r != s["room"] and not stays:
+            if r != s["room"] and not stays and (r in s["been"] or self.where(r) == "human_ship"):      # away from the ship only where a story has led already
                 out.append(("Go to: " + self.room_name(r), None, "go", r))
         if not self.held() and s["facts"]["course_handed_over"]:          # nobody sets a course before it is theirs to set
             out.append(("Send the ship on a flight through the night, and go to bed", None, "fly", None))
+            if "end" in s["quests"].get("first_night", {}):
+                for i, v in self.of["quest"].items():                  # where a story waits. In the game every world on the chart can be chosen
+                    c = v.get("starts_when", {})
+                    if c.get("did") == "visited" and i not in s["quests"]:
+                        out.append((f"Set a course for {self.es[c['to']]['name']}", None, "course", c["to"]))
         if not self.held():
             if "first_night" in s["quests"]:
                 out.append(("Let time go by until the next watch", None, "wait", None))
@@ -369,6 +387,12 @@ class Game:
             s["hour"] += 24 - s["hour"] % 24 + (8 if "end" in s["quests"].get("first_night", {}) else 3)               # the first night is not slept through
             s["room"] = "Room_Officer_Quarters"
             self.deed("nights_under_way", "human_ship")
+            self.say("time", self.clock())
+        elif what == "course":
+            s["hour"] += 24 - s["hour"] % 24 + 8
+            s["room"] = "Room_Bridge"
+            self.deed("nights_under_way", "human_ship")
+            self.deed("visited", x)
             self.say("time", self.clock())
         elif what == "wait":
             s["hour"] += 8 - s["hour"] % 8
@@ -471,7 +495,7 @@ def onward(g):
         brings = lambda a: any(d.get("set") == out.get("fact") and d.get("to") == out.get("is") for d in a.get("does", []))
         for t in g.of["thing"].values():
             for u in t.get("uses", []):
-                if brings(u) and ("there_when" not in t or g.true(t["there_when"])):
+                if (brings(u) or any("start" in d and d["start"] not in g.s["done"] for d in u.get("does", []))) and ("there_when" not in t or g.true(t["there_when"])):
                     words |= {u["text"], "Look at: " + next(g.es[i]["name"] for i, x in g.of["thing"].items() if x is t)}
                     want = t.get("room", here)
         words |= {a["text"] for d in g.of["dialogue"].values() for n in d["nodes"].values() for a in n.get("answers", []) if brings(a)}
@@ -510,7 +534,7 @@ def walk_all(es, walks):
                 if t not in likes:
                     likes[t] = 10 ** random.Random(f"{seed} {t}").uniform(-1, 1)
                 return likes[t]
-            w = [(0.05 if o[0].startswith("(Walk away") else 0.01 if soon and not at[0] == "move" and soon(o, at) else taste(o[0])) / (1 + tries.get(k, 0)) ** (0.5 if bold > 0.3 else 0) for o, k in zip(options, keys)]
+            w = [(0.05 if o[0].startswith(("(Walk away", "Set a course")) else 0.01 if soon and not at[0] == "move" and soon(o, at) else taste(o[0])) / (1 + tries.get(k, 0)) ** (0.5 if bold > 0.3 else 0) for o, k in zip(options, keys)]
             n = r.choices(range(len(options)), w)[0]
             tries[keys[n]] = tries.get(keys[n], 0) + 1
             trail.append(options[n][0])

@@ -59,7 +59,8 @@ CLIPS = ["Idle", "Walk", "Run", "Turn_L", "Turn_R", "Sit", "Seated", "Stand_Up",
          "Push_Off", "Catch_Grip", "Land", "Guard", "Strike_Light", "Strike_Heavy", "Block", "Dodge", "Stagger", "Shoot", "Crouch_Aim", "Crouch_Shoot", "Press", "Climb",
          "Talk_Firm", "Listen", "Draw", "Put_Away", "Melee_Guard", "Melee_Light", "Melee_Heavy", "Melee_Guard_2H", "Melee_Light_2H", "Melee_Heavy_2H", "Melee_Draw", "Melee_Put_Away",
          "Carry", "Carry_Walk", "Scan", "Treat"]
-LOOPS = {"Idle", "Walk", "Run", "Turn_L", "Turn_R", "Seated", "Console", "Talk", "Aim", "Crouch", "Lying", "Float", "Guard", "Crouch_Aim", "Climb",
+EXTRAS = ["Seated_Hand_Rest", "Seated_Press", "Seated_Listen"]                 # only for whoever needs them: "also" in the settings names them
+LOOPS = {"Seated_Hand_Rest", "Seated_Listen", "Idle", "Walk", "Run", "Turn_L", "Turn_R", "Seated", "Console", "Talk", "Aim", "Crouch", "Lying", "Float", "Guard", "Crouch_Aim", "Climb",
          "Talk_Firm", "Listen", "Melee_Guard", "Melee_Guard_2H", "Carry", "Carry_Walk", "Scan", "Treat"}
 
 # How a people moves. Human is 1 or 0 throughout, and the others are measured against it.
@@ -100,6 +101,8 @@ STAFF = dict(guard=((-.34, -.34, -.60), (.34, -.72, .60), -6, 1, 0, 0),
              heavy=([(.26, (-.38, -.34, -.10), (.02, -.20, .98), -12, -2, .030, 0), (.48, (-.34, -.36, -.02), (.16, .22, .96), -16, -4, .040, 0),
                      (.68, (-.14, -.56, -.16), (.06, -.84, .54), 10, 13, -.070, .035), (.84, (-.08, -.52, -.52), (.16, -.96, -.05), 15, 20, -.070, .060)], .68, 1.5))
 PANEL = (.595, 1.30)                                                          # how far ahead, and how high, Press touches: the face of a panel behind an Interact_ marker
+TABLE = .74                                                                   # the top of a table to sit at, and the thing that lies on it under the right hand: its middle before the seat, its size (wide, deep, high), and the key on it
+THING = dict(at=(-.045, -.50), size=(.105, .130, .034), key=.006)
 SEAT_FRONT = .30                                                              # from a Seat_ marker to the front edge of the deepest cushion
 CRATE = (.46, .34, .30)                                                       # wide, deep and high: what Carry is made for, in meters for a person of ordinary size
 
@@ -982,6 +985,8 @@ class Body(mv.Mover):
             z = f["ankle"][:, 2]
             f["ankle"][:, 2] = z.min() + lift * (z - z.min())
             f["yaw"] = f["yaw"] - np.median(f["yaw"][f["planted"]]) + SIDE[t] * .7 * (c["toe_out"] + s["toe_out"] - 6)
+            if not name.startswith("Walk"):                                       # from heel to flat in a single frame: a steep foot would hover between the two
+                f["pitch"] = np.where(f["planted"], np.maximum(f["pitch"], .6 * f["pitch"]), f["pitch"])
             self.plant(t, f, True, speed)
         hips = vec(side * c["sway"] * s["sway"], mid[:, 1], up * bob * c["bounce"] * s["bounce"] + mid[:-1, 2].mean())
         p.root = hips + act(p.Q["hips"], self.hip_off)
@@ -1214,6 +1219,89 @@ class Body(mv.Mover):
         self.settle(p)
         self.on_marker(p, b)
         return p, self.seat_note(b)
+
+    # ---- at a table, a hand on something that lies there
+    def at_table(self, p, listen=0.0):
+        """Everybody's seat at a table: bent a little over it, the right hand flat on the thing before them, the left at rest beside it. listen: degrees the head turns an ear toward somebody."""
+        r, s, c = self.r, self.s, self.c
+        end, b = self.seated_pose()
+        F, e = p.F, s["energy"] * c["life"]
+        a = 2 * math.pi * np.arange(F) / max(F - 1, 1)
+        breath = (1 - np.cos(a * 2)) / 2
+        p.Q, p.root = {n: np.repeat(m, F, 0) for n, m in end.Q.items()}, np.repeat(end.root, F, 0)
+        for n, deg in (("spine", 5 - .6 * breath * e), ("chest", 5 - .8 * breath * e), ("neck", 5 + .4 * breath * e), ("head", 9 + (.5 * breath - 1.2 * np.sin(a) ** 2) * e)):
+            p.Q[n] = p.q(n) @ rx(np.broadcast_to(deg, (F,)))
+        if np.any(listen):
+            q = np.broadcast_to(listen, (F,))
+            p.Q["neck"], p.Q["head"] = p.q("neck") @ rz(.40 * q), p.q("head") @ rz(.60 * q) @ rx(-7 * np.abs(q) / 50) @ ry(np.sign(q) * 8 * np.abs(q) / 50)
+        self.on_marker(p, b)
+        return b
+
+    def rest_hands(self, p, lift=0.0):
+        """Both hands on the table in every frame; lift: how far the right one is raised, in meters."""
+        r, one = self.r, Pose(self.r, 1)
+        one.Q, one.root = {n: m[:1].copy() for n, m in p.Q.items()}, p.root[:1].copy()
+        skin = {t: np.where(r.weight(*[n for n in r.names if n.endswith("_" + t) and n.startswith(("hand", *DIGITS))]) > .8)[0][::2] for t in "LR"}
+        long = (THING["at"][1] + .085 * r.size)
+        place = dict(R=(THING["at"][0] - .012 * r.size, long, TABLE + THING["size"][2], 7), L=(.165 * r.size, -.41, TABLE, 12))
+        for t, (x, y, top, bend) in place.items():
+            sd, z = SIDE[t], top + .05 * r.size
+            point, palm, elbow = vec(-sd * (.16 if t == "R" else .42), -1, -.05), vec(0, .02, -1), vec(sd * .75, .45, -.45)
+            one.curl(t, bend, self.s), p.curl(t, bend, self.s)
+            for _ in range(5):                                                # lower the hand until its lowest point lies on what is under it
+                self.reach(one, t, vec(x, y, z), point, palm, elbow)
+                z += top + .0015 - float(one.heights(skin[t]).min())
+            up = np.broadcast_to(lift if t == "R" else 0.0, (p.F,))
+            self.reach(p, t, vec(x, y + .3 * up, z + up), point, palm, elbow)
+            if t == "R":
+                wrist = np.array([x, y, z])
+        return wrist
+
+    def table_note(self, b):
+        x, y = THING["at"]
+        return dict(self.seat_note(b), table_top_m=TABLE, thing_xyz_m=[x, round(y, 3), TABLE], thing_size_m=dict(zip(("wide", "deep", "high"), THING["size"])))
+
+    def Seated_Hand_Rest(self):
+        """At a table, bent a little over it: the right hand lies flat on a small thing and stays there."""
+        p = Pose(self.r, 181)
+        b = self.at_table(p)
+        self.rest_hands(p)
+        self.settle(p)
+        return p, self.table_note(b)
+
+    def Seated_Listen(self):
+        """The same, with an ear turned to whoever speaks, to the left of straight ahead."""
+        p = Pose(self.r, 181)
+        b = self.at_table(p, 46.0)
+        self.rest_hands(p)
+        self.settle(p)
+        return p, self.table_note(b)
+
+    def Seated_Press(self):
+        """The hand on the thing rises, waits, and one finger presses its key down. Then it lies there again."""
+        r, F, k = self.r, 97, 45
+        t = np.arange(F)
+        p = Pose(r, F)
+        b = self.at_table(p)
+        up = np.minimum(smooth(t, 2, 20), 1 - smooth(t, k + 16, F - 8))
+        wrist = self.rest_hands(p, .030 * r.size * up)
+        q = p.copy()
+        q.curl("R", 46, self.s)
+        for n in ("index_01_R", "index_02_R", "index_03_R"):
+            q.turn(n, rot(cross(r.along["R"], r.palm["R"]), 10))
+        pad = np.where(r.weight("index_03_R") > .9)[0] if "index_03_R" in r.at else r.tips["R"]
+        down = smooth(t, k - 5, k) - smooth(t, k + 12, k + 18)
+        want = np.array([THING["at"][0], THING["at"][1] + .012, TABLE + THING["size"][2] + THING["key"]])
+        spot = wrist + [0, .02, .05]
+        for _ in range(5):
+            self.reach(q, "R", spot + vec(0, 0, .022 * r.size * (1 - down) - THING["key"] * .8 * down), vec(.10, -1, -.62), vec(.05, .6, -1), vec(-.75, .45, -.45))
+            tip = q.skin(pad)[k + 4]
+            low = tip[tip[:, 2].argmin()]
+            spot = spot + want - [0, 0, THING["key"] * .8] - low
+        p.mix(q, up, ARM("R", r.names))
+        p.Q["head"] = p.q("head") @ rx(4 * up)
+        self.settle(p)
+        return p, dict(self.table_note(b), presses_at_s=round(k / FPS, 2), lets_go_at_s=round((k + 12) / FPS, 2), key_xyz_m=[round(float(v), 3) for v in want], key_travel_m=round(THING["key"] * .8, 4), hand="R", starts_and_ends="in the first pose of Seated_Hand_Rest")
 
     def hold(self, p, t, wrist, D, elbow):
         """An arm that keeps its hand where it is."""
@@ -2429,7 +2517,7 @@ class Body(mv.Mover):
         self.more = 0
         for _ in range(8):                                                    # open the arms until they clear the body
             p, note = getattr(self, name)()
-            if name in ("Sit", "Stand_Up", "Seated", "Idle", "Lying", "Greeting", "Aim", "Shoot", "Crouch_Aim", "Crouch_Shoot", "Climb", "Guard", "Strike_Light", "Strike_Heavy", "Block", "Dodge",
+            if name in ("Sit", "Stand_Up", "Seated", *EXTRAS, "Idle", "Lying", "Greeting", "Aim", "Shoot", "Crouch_Aim", "Crouch_Shoot", "Climb", "Guard", "Strike_Light", "Strike_Heavy", "Block", "Dodge",
                         "Talk", "Talk_Firm", "Listen", "Draw", "Put_Away", "Carry", "Carry_Walk", "Scan", "Treat") or name.startswith("Melee"):
                 break
             deep = max(0, self.r.inside(p, self.r.armpart, 0.0).max() - .004)
@@ -2679,10 +2767,10 @@ def build(source, target=None, species="human", settings=None, only=None):
             nodes.append(dict(name=f"Hand_{t}"))
             nodes[hand].setdefault("children", []).append(here)
         nodes[here].update(spot)
-    names = [n for n in CLIPS if not only or n in only]
+    names = [n for n in CLIPS + [n for n in EXTRAS if n in s.get("also", [])] if not only or n in only]
     anims = j.setdefault("animations", [])
     anims[:] = [a for a in anims if a["name"] not in names and not a["name"].endswith("_Original")]
-    info = {} if not only else {k: v for k, v in old.get("clips", {}).items() if k in CLIPS}
+    info = {} if not only else {k: v for k, v in old.get("clips", {}).items() if k in CLIPS + EXTRAS}
     planted = {}
     for name in names:
         p, note = body.make(name)
@@ -2713,7 +2801,7 @@ def build(source, target=None, species="human", settings=None, only=None):
         anims.append(anim)
         info[name] = dict(length_s=round((p.F - 1) / FPS, 4), frames=p.F - 1, loops=name in LOOPS, **note)
         print("made", name, p.F, flush=True)
-    order = {n: i for i, n in enumerate(CLIPS)}
+    order = {n: i for i, n in enumerate(CLIPS + EXTRAS)}
     anims.sort(key=lambda a: order.get(a["name"], -1))
     j["asset"]["extras"]["movement"] = dict(accessors=[0, -1], views=0, bytes=0, fixed=fixed)
     glb.bin = tidy(j, glb.bin)
@@ -2735,7 +2823,7 @@ def build(source, target=None, species="human", settings=None, only=None):
               f"{m['hardest_change_cm']:7.2f} | {m['lowest_point_cm']:6.2f} | {m['arm_in_body_cm']:6.1f} | " + "  ".join(f"{d[k][0]}..{d[k][1]}" for k in ("knee", "elbow", "wrist")) + ("   CHECK " + "; ".join(m["check"]) if m["check"] else ""))
     with open(os.path.splitext(target)[0] + ".movement.json", "w", encoding="utf-8") as f:
         json.dump(dict(fps=FPS, forward="+Z in glTF, -Y in Blender", species=species, settings=settings, sole_weights_adjusted=fixed["sole"], hem_weights_adjusted=fixed["hem"],
-                       other_clips=[a["name"] for a in anims if a["name"] not in info], clips={n: info[n] for n in CLIPS if n in info}), f, indent=1)
+                       other_clips=[a["name"] for a in anims if a["name"] not in info], clips={n: info[n] for n in CLIPS + EXTRAS if n in info}), f, indent=1)
     return info
 
 

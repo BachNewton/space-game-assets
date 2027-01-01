@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 800" width="960" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="960" height="800" fill="#050A15"/>
+<g id="head">
+<rect x="40" y="40" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(140 100) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M3 5L10 14H21"/><path d="M12 14V20"/><path d="M7 20H17"/></g></g>
+</g>
+<g id="knees">
+<rect x="490" y="40" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(590 100) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M3 14H9L14 8L21 14"/><path d="M12 15V20"/><path d="M7 20H17"/></g></g>
+</g>
+<g id="warmth">
+<rect x="40" y="410" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(140 470) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M7 4Q4 8 7 12T7 20"/><path d="M12 4Q9 8 12 12T12 20"/><path d="M17 4Q14 8 17 12T17 20"/></g></g>
+</g>
+<g id="call">
+<rect x="490" y="410" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(590 470) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M5 16A7 7 0 0 1 19 16z"/><path d="M3 19H21"/><path d="M12 5V9"/></g></g>
+</g>
+</svg>

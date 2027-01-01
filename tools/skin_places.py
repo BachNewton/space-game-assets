@@ -56,4 +56,5 @@ def beard(xyz, kind="full"):
     line = np.interp(x, (0, .012, .022, .032, .044, .055, .063, .072), (.6885, .6885, .6865, .677, .674, .686, .706, .732))
     lips = np.hypot(x / .0265, (y - .6675) / .0118)
     bare = np.exp(-(x / .020) ** 2 - ((y - .652) / .0035) ** 2) * .5            # thin on both sides under the lower lip
-    return step(.0035, -.0045, y - line) * step(1.0, 1.22, lips) * step(.592, .612, y) * step(.045, .062, z) * step(.0725, .069, x) * (1 - bare)
+    thick = .42 + .58 * np.maximum(np.exp(-(x / .036) ** 2 - ((y - .645) / .034) ** 2), np.exp(-((x - .045) / .022) ** 2 - ((y - .640) / .016) ** 2) * .8)          # densest at chin, lip and jaw
+    return step(.002, -.018, y - line) * step(1.0, 1.22, lips) * step(.590, .634, y) * step(.045, .062, z) * step(.0735, .066, x) * (1 - bare) * thick

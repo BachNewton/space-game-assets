@@ -1,0 +1,115 @@
+{
+ "species": "human",
+ "body": {
+  "gender": 1.0,
+  "age": 0.84,
+  "muscle": 0.52,
+  "weight": 0.95,
+  "height": 0.56,
+  "proportions": 0.45,
+  "cupsize": 0.5,
+  "firmness": 0.5
+ },
+ "origin": {
+  "asian": 0.05,
+  "caucasian": 0.95,
+  "african": 0
+ },
+ "skin": "old_caucasian_male",
+ "hair": [
+  0.78,
+  0.77,
+  0.75
+ ],
+ "hair_length": 0.006,
+ "brows": "eyebrow009",
+ "brow_color": [
+  0.55,
+  0.53,
+  0.5,
+  0.75
+ ],
+ "eyes": "blue",
+ "warm": [
+  1,
+  0.96,
+  0.93
+ ],
+ "lashes": "eyelashes01",
+ "lash_color": [
+  0.35,
+  0.31,
+  0.28,
+  0.7
+ ],
+ "lash_length": 0.7,
+ "face": {
+  "*head/head-round": 0.35,
+  "cheek/cheek-volume-incr": 0.5,
+  "*nose/nose-scale-horiz-incr": 0.2,
+  "*mouth/mouth-laugh-lines-in": 0.5,
+  "*mouth/mouth-angles-up": 0.1,
+  "*neck/neck-double-incr": 0.5,
+  "eyes/eye-bag-incr": 0.3
+ },
+ "shoes": "shoes01",
+ "uniform": {
+  "cut": {
+   "kind": "vest",
+   "belt": false,
+   "hem": 0.24,
+   "collar": 0.022,
+   "ease": 1.2,
+   "fabric": "chunky"
+  },
+  "cloth": [
+   0.26,
+   0.065,
+   0.025
+  ],
+  "trousers": [
+   0.075,
+   0.045,
+   0.027
+  ],
+  "trim": [
+   0.42,
+   0.25,
+   0.12
+  ],
+  "leather": [
+   0.09,
+   0.05,
+   0.03
+  ],
+  "shirt": [
+   0.5,
+   0.47,
+   0.4
+  ]
+ },
+ "fine_hands": false,
+ "movement": {
+  "hem_fix": 0,
+  "greeting": true,
+  "stance_width": 1.1,
+  "stride": 0.9,
+  "cadence": 0.9,
+  "bounce": 0.8,
+  "sway": 1.15,
+  "stoop": 5
+ },
+ "style": {
+  "kind": "bald",
+  "cards": 4200,
+  "side": 0.017,
+  "width": 0.0042
+ },
+ "beard": {
+  "kind": "mustache",
+  "length": 0.013,
+  "strips": 2400,
+  "uneven": 0.2,
+  "roots": 0.15
+ }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<circle cx="290.0" cy="130.0" r="58.0" fill="#4A9CFF" stroke="none" stroke-width="0"/>
+<path d="M290 250V440" fill="none" stroke="#4A9CFF" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 235L165 450M380 235L415 450" fill="none" stroke="#4A9CFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 460V705M324 460V705" fill="none" stroke="#4A9CFF" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="name">
+<circle cx="660.0" cy="130.0" r="44.0" fill="none" stroke="#4A9CFF" stroke-width="12"/>
+<path d="M638 132l16 18l30 -38" fill="none" stroke="#4A9CFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="760" y="164" font-size="96" font-weight="700" fill="#CEE8FF" text-anchor="start">Name</text>
+</g>
+<g id="search">
+<circle cx="660.0" cy="310.0" r="44.0" fill="none" stroke="#4A9CFF" stroke-width="12"/>
+<path d="M638 312l16 18l30 -38" fill="none" stroke="#4A9CFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="760" y="344" font-size="96" font-weight="700" fill="#CEE8FF" text-anchor="start">Search</text>
+</g>
+<g id="belongings">
+<circle cx="660.0" cy="490.0" r="44.0" fill="#FFB85C" stroke="#FFB85C" stroke-width="12"/>
+<text x="760" y="524" font-size="96" font-weight="700" fill="#FFB85C" text-anchor="start">Belongings</text>
+</g>
+<g id="agreed">
+<circle cx="660.0" cy="670.0" r="44.0" fill="none" stroke="#265CB0" stroke-width="12"/>
+<text x="760" y="704" font-size="96" font-weight="700" fill="#265CB0" text-anchor="start">Read and agreed</text>
+</g>
+</svg>

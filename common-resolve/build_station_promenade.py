@@ -115,7 +115,7 @@ pic.image = bpy.data.images.load(floor_file)
 mix = next(n for n in nt.nodes if n.type == "MIX")
 nt.links.remove(mix.inputs[6].links[0])
 nt.links.new(pic.outputs["Color"], mix.inputs[6])
-mix.inputs[7].default_value = (.56, .575, .60, 1)
+mix.inputs[7].default_value = (.42, .43, .45, 1)
 for t in [n for n in nt.nodes if n.type == "TEX_IMAGE" and n.name != pic.name]:
     uv, by = nt.nodes.new("ShaderNodeUVMap"), nt.nodes.new("ShaderNodeMapping")
     uv.uv_map, by.vector_type = "UVMap", "POINT"
@@ -519,6 +519,7 @@ finish(b, "Court_Wall", recalc=False)
 kit.door("Door_10", W0 @ T3(d0, .15, 0), 1.2, 2.2, .30, "street")
 for x0, x1, z0, z1 in ((-xs, d0 - .7, 0, TOP), (d0 + .7, xs, 0, TOP), (d0 - .7, d0 + .7, 2.3, TOP)):
     hard("CourtWall", W0 @ T3((x0 + x1) / 2, .1, (z0 + z1) / 2), (x1 - x0, .2, z1 - z0))
+hard("Floor", W0 @ T3(0, -9.8, -.11), (43.6, 20.0, .2))
 b = bmesh.new()
 for x in np.linspace(-xs + .3, xs - .3, 13):     # ribs up the wall, and seams between
     if abs(x - d0) > 1.3:
@@ -1121,7 +1122,7 @@ for i, (x, k) in enumerate(((-.62, "WATCH"), (.62, "POST")), 1):
     rounded(pb, m @ T3(0, 0, -.016), (w + .04, h + .04, .028), S, .008, 2)
     rounded(pb, F @ T3(x, -.78, .90), (.08, .06, .26), S, .01, 1)
     loft(pb, [kit.ring_of(flat_at(m @ T3(-w / 2, -h / 2)), 0, w, 0, h, g, l, .008, m=1) for g, l in ((.018, -.004), (.018, .006), (.012, .009), (.002, .007), (.0005, .001), (.0005, -.004))], S, cap=False)
-    pane(f"Screen_Security_{i:02d}", m, w, h, k, "station_security")
+    pane(f"Screen_Security_{i:02d}", m, w, h, k, ("station_security", "station_calls")[i - 1])
 finish(pb, "Security_Panes")
 empty("Stand_Security_01", F @ Vector((-.6, .05, 0)), F.to_3x3() @ Vector((-.5, -1, 0)))
 empty("Stand_Security_02", F @ Vector((.6, .05, 0)), F.to_3x3() @ Vector((.5, -1, 0)))
@@ -1325,6 +1326,7 @@ hanging(120.0, 28.2, ("on_court",), ("on_trade", "on_security"), 1.7, 4.3)
 hanging(-120.0, 28.2, ("on_meals", "on_lift"), ("on_court",), 1.7, 4.3)
 finish(b, "Hanging_Signs")
 b = bmesh.new()
+HERE_LIT = kit.add(kit.material("Mark light", (1, .48, .11), 0, .5, 1.6))
 MAPS = ((inner(6.3), 1.15, 1.58, 1), (W0 @ T3(d0 + 3.5, -.13, 0), 1.7, 1.75, 2))
 for F, w, z, n in MAPS:
     h = w * 1288 / 2048
@@ -1337,10 +1339,10 @@ for F, w, z, n in MAPS:
     pane(f"Map_{n:02d}_Screen", T3(0, 0, .0235), w, h, "MAP", "ship_map", o)
     a, r = ((6.3, 22.8), (0, 0))[n - 1]
     p = at(a, r) if n == 1 else F @ Vector((0, -.8, 0))
-    k = h * .80 / 1288 * 1288 / 66               # meters on the map for a meter on the deck, as the picture is drawn
-    x, y = (-w / 2 + w * .40 - p.x * k, h / 2 - h * .55 - p.y * k)
+    k = w / 1600                                 # the picture ship_map: 14 of its 1600 units are a meter, and the middle of the deck lies at 545, 500 of 1000
+    x, y = (-w / 2 + (545 - 14 * p.x) * k, -14 * p.y * k)
     bb = bmesh.new()
-    revolve(bb, [(.022, .0), (.022, .006), (.014, .010), (.008, .010), (.0, .003)], [kit.ALARM, kit.ALARM, kit.ALARM, D], T3(0, 0, 0), 24, closed=False)
+    revolve(bb, [(.022, .0), (.022, .006), (.014, .010), (.008, .010), (.0, .003)], [HERE_LIT, HERE_LIT, HERE_LIT, D], T3(0, 0, 0), 24, closed=False)
     finish(bb, f"Map_{n:02d}_Here", o, (x, y, .0245))
 b.free()
 b = bmesh.new()
@@ -1419,11 +1421,11 @@ def grouped(ps, n):
 
 ceiling = downward(room_lamps.glowing("Ceiling_Lights", "Cabin light"))
 for p in grouped([q for q in ceiling if radius(q) > 27], 12):
-    lamps.add("Walk", p, 1700, color=WHITE, toward=-Z, sizes=(.5, 8.0), cone=150, alert="dim")
+    lamps.add("Walk", p, 1060, color=WHITE, toward=-Z, sizes=(.5, 8.0), cone=150, alert="dim")
 for p in grouped([q for q in ceiling if radius(q) < 27], 6):
     lamps.add("Gallery", p, 330, color=WHITE, toward=-Z, sizes=(.4, 9.0), cone=150, alert="dim")
 for p in grouped(downward(room_lamps.glowing("Gallery_Under", "Cabin light")), 8):
-    lamps.add("Under", p, 900, color=WHITE, toward=-Z, sizes=(.3, 10.0), cone=150)
+    lamps.add("Under", p, 270, color=WHITE, toward=-Z, sizes=(.3, 10.0), cone=150)
 for p in [q for q in downward(room_lamps.glowing("Court_Lights", "Cabin light")) if q.middle[2] < TOP - .5]:
     lamps.add("Court", room_lamps.round_(p, 2 if radius(p) < 14 else 3, (0, 0)), 2600 if radius(p) > 14 else 1500, color=WHITE, toward=-Z, sizes=(.5, 9.0), cone=150, alert="dim", power_loss="off" if radius(p) > 14 else "dim")        # people gather here when something is wrong, so the inner ring also burns on batteries
 up = room_lamps.joined([q for q in (p.side((0, 0, 1)) for p in room_lamps.glowing("Court_Lights", "Cabin light")) if q.area > .01])
@@ -1431,13 +1433,13 @@ lamps.add("Court_Up", room_lamps.round_(up, 2, (0, 0)), 500, color=WHITE, toward
 for p in downward(room_lamps.glowing("Tree_Beds", "Work light")):
     lamps.add("Trees", p, 420, color=(.90, .95, 1), toward=-Z, shape="panel", sizes=(1.5, 1.5), cone=60)
 for name in LIGHTS:
-    lamps.add("Shops", room_lamps.joined(downward(room_lamps.glowing(name, "Cabin light"))), 230, color=WHITE, toward=-Z, sizes=(1.2, 3.2), cone=150)
+    lamps.add("Shops", room_lamps.joined(downward(room_lamps.glowing(name, "Cabin light"))), 115, color=WHITE, toward=-Z, sizes=(1.2, 3.2), cone=150)
 lamps.add("Interpreters", room_lamps.joined(downward(room_lamps.glowing("Interpreters", "Cabin light"))), 75, color=WHITE, toward=-Z, sizes=(.16, 1.8), cone=140)
 lamps.add("Post", room_lamps.joined(downward(room_lamps.glowing("Security_Post", "Cabin light"))), 70, color=WHITE, toward=-Z, sizes=(.2, 2.0), cone=130)
 board = looking(at(NA, 30.95), -TAN(NA) * .75 - OUTW(NA) * .66)
 for o in (-1, 1):                                # one on each side of the board of the missing
     ps = [p for p in downward(room_lamps.glowing("Notice_Boards", "Cabin light")) if (board.inverted() @ Vector(p.middle)).y * o > 0]
-    lamps.add("Notices", room_lamps.joined(ps), 34, color=WHITE, toward=board.to_3x3() @ Vector((0, -o * .45, -1)), sizes=(.06, 2.8), cone=140)
+    lamps.add("Notices", room_lamps.joined(ps), 20, color=WHITE, toward=board.to_3x3() @ Vector((0, -o * .45, -1)), sizes=(.06, 2.8), cone=140)
 for i, n in enumerate(("Screen_Ships_01", "Screen_Ships_02")):
     lamps.add("Board", room_lamps.glowing(n, "Display Promenade"), 22, color=(.50, .66, 1), shape="panel", sizes=(1.7, 4.6), power_loss="dim")
 em = []

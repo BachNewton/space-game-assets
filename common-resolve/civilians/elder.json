@@ -23,8 +23,8 @@
  ],
  "style": {
   "kind": "bun",
-  "lift": 0.009,
-  "cards": 430,
+  "lift": 0.006,
+  "cards": 480,
   "width": 0.015,
   "knot": [
    0.108,
@@ -32,7 +32,6 @@
    0.033
   ],
   "hairline": 0.008,
-  "part": 0.35,
   "wisps": 40
  },
  "brows": "eyebrow010",
@@ -59,9 +58,10 @@
   "cut": {
    "kind": "cardigan",
    "hem": 0.3,
-   "collar": 0.042,
+   "collar": 0.026,
    "ease": 1.2,
-   "belt": false
+   "belt": false,
+   "loose": 0.02
   },
   "cloth": [
    0.15,
@@ -105,9 +105,9 @@
     0.205,
     0.28
    ],
-   "z": 0.12,
-   "half": 0.07,
-   "high": 0.15,
+   "z": 0.075,
+   "half": 0.062,
+   "high": 0.125,
    "at": 0.12
   }
  ],

@@ -270,7 +270,7 @@ class Person:
         # hair in layers: the scalp's own faces, a little further out each time
         H, W = self.mask.shape
         look = lambda u: self.mask[np.clip(((1 - u[:, 1]) * H).astype(int), 0, H - 1), np.clip((u[:, 0] * W).astype(int), 0, W - 1)]
-        hairy = np.array([look(u).max() > .12 and (u[:, 0] < (.892 if self.who.get("style", {}).get("kind", "short") != "short" else SCALP[2])).all() for u in head.uv])
+        hairy = np.array([look(u).max() > .12 and (u[:, 0] < (.892 if self.who.get("style", {}).get("kind", "short") not in ("short", "parted", "bald") else SCALP[2])).all() for u in head.uv])
         scalp = [f for f, h in zip(head.faces, hairy) if h]
         suv = [u for u, h in zip(head.uv, hairy) if h]
         P = body[head.of]
@@ -297,7 +297,7 @@ class Person:
         full_ = np.zeros(len(P))
         full_[used] = thick
         head.faces = [tuple(int(i) for i in f) for f in head.faces]
-        long_ = bool(style) and style["kind"] != "short"
+        long_ = bool(style) and style["kind"] not in ("short", "parted", "bald")
         eye = rest["eyes"].mean(0)
 
         def hidden(f, u):
@@ -309,10 +309,10 @@ class Person:
         head.hidden = [bool(hidden(f, u)) for f, u in zip(head.faces, head.uv)]
         if style:                                # longer hair stands on the skin; the head shapes move each strip by its root
             import hair
-            hv, hn, hf, hu, root = hair.grow(P, head.faces, scalp, full_, rest["eyes"].mean(0), style) if style["kind"] != "bald" else (np.zeros((0, 3)), np.zeros((0, 3)), [], [], np.zeros(0, int))
+            hv, hn, hf, hu, root = hair.grow(P, head.faces, scalp, full_, rest["eyes"].mean(0), style)
             if self.who.get("beard"):
                 import skin_places
-                bv, bn, bf, bu, br = hair.beard(P, head.faces, skin_places.beard(skin_places.load()[0][head.of], self.who["beard"].get("kind", "full")), self.who["beard"])
+                bv, bn, bf, bu, br = hair.beard(P, head.faces, skin_places.beard(skin_places.load()[0][head.of], self.who["beard"].get("kind", "full")), self.who["beard"], skin_places.load()[0][head.of])
                 hf, hv, hn, hu, root = [*hf, *(tuple(int(i) + len(hv) for i in f) for f in bf)], np.concatenate([hv, bv]), np.concatenate([hn, bn]), [*hu, *bu], np.concatenate([root, br])
             at = sum(len(v) for v in V)
             V.append(hv)
@@ -323,7 +323,7 @@ class Person:
             layer = type("Layer", (), {})()
             layer.of, layer.faces, layer.points, layer.normals, layer.sway = head.of[root], hf, hv, hn, getattr(hair.grow, "sway", None)
             self.pieces.append(("strips", layer, hu, 3, None))
-        close = not style or style["kind"] in ("short", "bald")            # clipped hair: layers over the whole scalp, and for a short cut the strips of the top grow out of them
+        close = not style or style["kind"] == "short"            # clipped hair: layers over the whole scalp, and for a short cut the strips of the top grow out of them
         for k in range(LAYERS if close else 0):
             at = sum(len(v) for v in V)
             off = nrm[used] * (self.who["hair_length"] * (k + .4) / LAYERS * thick)[:, None]
@@ -348,7 +348,7 @@ class Person:
         hob = mesh("HandsPreview", body[hands.of], hands.faces, [hand_uv(u) for u in hands.uv], [skin])
         self.hands_of = hands.of
         count = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
-        print("TRIANGLES head", count(ob), "of which hair", (2 * len(hf) if style else 0) + (LAYERS * sum(len(f) - 2 for f in scalp) if close else 0), "hands", count(hob), "neck bottom", round(self.neck_z, 3))
+        print("TRIANGLES head", count(ob), "of which hair", (sum(len(f) - 2 for f in hf) if style else 0) + (LAYERS * sum(len(f) - 2 for f in scalp) if close else 0), "hands", count(hob), "neck bottom", round(self.neck_z, 3))
         return ob, hob
 
 

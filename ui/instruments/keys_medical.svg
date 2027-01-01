@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 800" width="960" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="960" height="800" fill="#050A15"/>
+<g id="scan">
+<rect x="40" y="40" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(140 100) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16"/><path d="M3 12H21"/></g></g>
+</g>
+<g id="show">
+<rect x="490" y="40" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(590 100) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M2.5 12C7 5 17 5 21.5 12C17 19 7 19 2.5 12z"/></g><g fill="currentColor"><circle cx="12" cy="12" r="3"/></g></g>
+</g>
+<g id="call">
+<rect x="40" y="410" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(140 470) scale(9.583)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="8"><path d="M3 9V15H7L12 20V4L7 9z"/><path d="M15.5 8.5A5 5 0 0 1 15.5 15.5M18.5 5A10 10 0 0 1 18.5 19"/></g></g>
+</g>
+<g id="everybody">
+<rect x="490" y="410" width="430" height="350" rx="40" fill="#102854" fill-opacity="0.62"/>
+<g color="#4A9CFF" transform="translate(590 470) scale(9.583)"><g fill="currentColor"><path d="M12 1L23 12L12 23L1 12zM10.6 6L11.1 13.5H12.9L13.4 6zM12 15.2A1.4 1.4 0 1 0 12 18A1.4 1.4 0 0 0 12 15.2z"/></g></g>
+</g>
+</svg>

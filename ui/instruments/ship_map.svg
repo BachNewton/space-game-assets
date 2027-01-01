@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1600" height="1000" fill="#050A15"/>
+<path d="M87 530L95 590L110 648L133 703L163 755L200 803L242 845L290 882L342 912L397 935L455 950L515 958L575 958L635 950L693 935L748 912L800 882L848 845L890 803L927 755L957 703L980 648L995 590L1003 530L1003 470L995 410L980 352L957 297L927 245L890 197L848 155L800 118L748 88L693 65L635 50L575 42L515 42L455 50L397 65L342 88L290 118L242 155L200 197L163 245L133 297L110 352L95 410L87 470L87 530L237 524L238 480L243 440L253 401L269 364L289 329L313 297L342 268L374 244L409 224L446 208L485 198L525 193L565 193L605 198L644 208L681 224L716 244L748 268L777 297L801 329L821 364L837 401L847 440L852 480L853 524L237 524z" fill="#102854" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="545.0" cy="500.0" r="457.8" fill="none" stroke="#4A9CFF" stroke-width="6"/>
+<path d="M521 430L521 199L486 202L447 212L411 228L376 247L345 272L317 300L465 430z" fill="#102854" stroke="#4A9CFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M569 430L569 199L604 202L643 212L679 228L714 247L745 272L773 300L625 430z" fill="#102854" stroke="#4A9CFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M459 428L311 307L292 331L273 366L257 402L247 441L242 480L243 520L497 520L497 436L472 436z" fill="#102854" stroke="#4A9CFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M588 479L502 479L502 434L524 434L524 195L566 195L566 434L588 434z" fill="#102854" stroke="#265CB0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M586 482L549 482L549 518L586 518z" fill="#102854" stroke="#4A9CFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="432.1" cy="280.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="432" y="300" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">1</text>
+<circle cx="657.9" cy="280.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="658" y="300" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">3</text>
+<circle cx="344.6" cy="424.1" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="345" y="444" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">2</text>
+<circle cx="567.4" cy="500.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="567" y="520" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">4</text>
+<circle cx="872.4" cy="311.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="872" y="331" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">5</text>
+<circle cx="224.4" cy="299.7" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="224" y="320" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">6</text>
+<circle cx="636.4" cy="133.2" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="636" y="153" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">7</text>
+<g id="here">
+<circle cx="545.0" cy="878.0" r="38.0" fill="#FFB85C" stroke="none" stroke-width="0"/>
+</g>
+<circle cx="1120.0" cy="90.0" r="38.0" fill="#FFB85C" stroke="none" stroke-width="0"/>
+<text x="1185" y="114" font-size="64" font-weight="700" fill="#FFB85C" text-anchor="start">You are here</text>
+<circle cx="1120.0" cy="207.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="1120" y="227" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">1</text>
+<text x="1185" y="231" font-size="64" font-weight="700" fill="#CEE8FF" text-anchor="start">Clinic</text>
+<circle cx="1120.0" cy="324.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="1120" y="344" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">2</text>
+<text x="1185" y="348" font-size="64" font-weight="700" fill="#CEE8FF" text-anchor="start">Security</text>
+<circle cx="1120.0" cy="441.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="1120" y="461" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">3</text>
+<text x="1185" y="465" font-size="64" font-weight="700" fill="#CEE8FF" text-anchor="start">Transporter</text>
+<circle cx="1120.0" cy="558.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="1120" y="578" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">4</text>
+<text x="1185" y="582" font-size="64" font-weight="700" fill="#CEE8FF" text-anchor="start">Lift</text>
+<circle cx="1120.0" cy="675.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="1120" y="695" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">5</text>
+<text x="1185" y="699" font-size="64" font-weight="700" fill="#CEE8FF" text-anchor="start">Meals</text>
+<circle cx="1120.0" cy="792.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="1120" y="812" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">6</text>
+<text x="1185" y="816" font-size="64" font-weight="700" fill="#CEE8FF" text-anchor="start">Trade</text>
+<circle cx="1120.0" cy="909.0" r="38.0" fill="#CEE8FF" stroke="none" stroke-width="0"/>
+<text x="1120" y="929" font-size="56" font-weight="700" fill="#050A15" text-anchor="middle">7</text>
+<text x="1185" y="933" font-size="64" font-weight="700" fill="#CEE8FF" text-anchor="start">Provisions</text>
+</svg>

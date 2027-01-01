@@ -1,6 +1,6 @@
 """Puts finished models into a room: a node whose extras say {"plant": "elm_b"} (Plant_<kind>_<nn>, as a rule) gets that shape from plants/<kind>/<kind>.glb below it, and
 a node whose extras say {"model": "trade/containers/stelk_crate_l.glb"} gets that whole file, without its clips. {"pictures": {"Field_Owner": "trade/tags/pictures/owner/stelk.png"}}
-beside "model" gives a material of it another picture.
+beside "model" gives a material of it another picture, and {"lod": 1} beside "plant" takes the lighter version, for what nobody comes near.
 
     python tools/plant_in.py <room.glb> [more.glb]          plants it in place; run it again whenever the plants or models have changed
     python tools/plant_in.py <room.glb> --out               takes the plants out again (stand-ins don't come back: build the room for that)
@@ -11,6 +11,7 @@ without "plant" keeps its own. The shape's place in its own file, where it only 
 Do it last, after finish.py.
 """
 import copy
+import hashlib
 import json
 import os
 import struct
@@ -18,6 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KINDS = {"pot": "pots", "vase": "pots", "glass": "pots"}                # shapes whose first word isn't the name of their folder
+PICTURES = {}
 TEXTURES = ("baseColorTexture", "metallicRoughnessTexture", "normalTexture", "occlusionTexture", "emissiveTexture", "specularTexture", "specularColorTexture", "diffuseTransmissionTexture", "diffuseTransmissionColorTexture",
             "transmissionTexture", "thicknessTexture", "clearcoatTexture", "clearcoatRoughnessTexture", "clearcoatNormalTexture", "sheenColorTexture", "sheenRoughnessTexture")
 
@@ -93,7 +95,15 @@ class Copy:
         return self.take("accessors", i, f)
 
     def image(self, i):
-        return self.take("images", i, lambda d: d.update(bufferView=self.view(d["bufferView"])) if "bufferView" in d else None)
+        if ("images", i) not in self.done and "bufferView" in self.src["images"][i]:     # the same picture from another file, such as a plant and its lighter version, is there already
+            v = self.src["bufferViews"][self.src["images"][i]["bufferView"]]
+            a = v.get("byteOffset", 0)
+            k = id(self.dst), hashlib.md5(self.data[a:a + v["byteLength"]]).digest()
+            if k in PICTURES:
+                self.done["images", i] = PICTURES[k]
+            else:
+                PICTURES[k] = self.take("images", i, lambda d: d.update(bufferView=self.view(d["bufferView"])))
+        return self.take("images", i)
 
     def texture(self, i):
         def f(d):
@@ -205,9 +215,9 @@ def plant(path, empty=False):
     for n in todo:
         file, pictures = n["extras"].get("model"), n["extras"].get("pictures", {})
         shape = n["extras"].get("plant")
-        kind = file + json.dumps(pictures, sort_keys=True) if file else KINDS.get(shape.split("_")[0], shape.split("_")[0])
+        kind = file + json.dumps(pictures, sort_keys=True) if file else KINDS.get(shape.split("_")[0], shape.split("_")[0]) + (f"_LOD{n['extras']['lod']}" if n["extras"].get("lod") else "")
         if kind not in files:
-            src = read(os.path.join(HERE, "..", file or f"plants/{kind}/{kind}.glb"))
+            src = read(os.path.join(HERE, "..", file or f"plants/{kind.split('_')[0]}/{kind}.glb"))
             files[kind] = Copy(*src, j, data), {m["name"]: i for i, m in enumerate(src[0]["nodes"])}
             repaint(*files[kind][:1], pictures, drawn)
             for k in ("extensionsUsed", "extensionsRequired"):

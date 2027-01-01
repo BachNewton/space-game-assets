@@ -32,12 +32,13 @@ OUT, CACHE, VERSIONS = os.path.join(HOME, "catalog.json"), os.path.join(HOME, ".
 MEASURED = ("size_m", "center_m", "collision_m3", "triangles", "markers", "clips")
 MEASURE = 5                                              # raise it when measure() changes, so that every model is read again
 SKIP = {".git", ".github", "tools", "downloads", "catalog", "renders", "video", "raw", "parts", "clothes", "officer-base", "ground", "materials", "sky", "__pycache__"}
-NOT_ALONE = re.compile(r"_LOD\d\.glb$|_sections\.glb$|_shield\.glb$|/effects/|/damage/|_damaged\.glb$|/people-kit/field/")
+NOT_ALONE = re.compile(r"_LOD\d\.glb$|_hallways\.glb$|_sections\.glb$|_shield\.glb$|/effects/|/damage/|_damaged\.glb$|/people-kit/field/")
 # a culture's pictures by kind, for an entry that doesn't name its own; {n} is the number at the end of the id
 PICTURES = {"starship": "1_hero", "shuttlecraft": "6_craft", "station": "15_station_hero", "beacon": "34_beacon", "satellite": "35_satellites", "derelict": "33_derelict", "system": "25_system",
             "capital": "50_capital_orbit", "spacesuit": "22_eva_front", "ranged_weapon": "19_equipment", "melee_weapon": "19_equipment", "scanner": "19_equipment", "tool": "19_equipment",
             "people_kit": "67_people_crew", "clothing": "67_people_crew"}
-ROOM_PICTURES = {"bridge": "12_bridge_wide", "engine_room": "62_engine_room", "medical_bay": "64_medical_bay", "airlock": "28_airlock_inside", "briefing": "20_briefing_door", "security": "21_security_door", "officer_quarters": "22_officer_living", "crew_quarters": "23_crew_door"}
+ROOM_PICTURES = {"bridge": "12_bridge_wide", "engine_room": "62_engine_room", "medical_bay": "64_medical_bay", "airlock": "28_airlock_inside", "briefing": "20_briefing_door", "security": "21_security_door", "officer_quarters": "22_officer_living", "crew_quarters": "23_crew_door", "transporter": "26_transporter_door",
+                 "science_lab": "37_science_lab_door", "commons": "38_commons_garden", "cargo": "39_cargo_bay_door"}
 # Which way a marker's own +Z points (that is -Y in Blender). +Y is up. Only kinds on which the guides or all of today's models agree
 MARKERS = {"axis": [0, 0, 1], "up": [0, 1, 0], "kinds": {
     "Port": "straight out of the docking collar", "PortMedium": "straight out of the docking collar", "PortLarge": "straight out of the docking collar", "Airlock": "out of the ship",
@@ -514,7 +515,7 @@ def related(e, entries, here):
         out["lod"] = lod
     first = lambda *ps: next((p for p in ps if p in here or (not p.endswith(".glb") and os.path.exists(os.path.join(ROOT, p)))), None)
     ship = e["kind"] == "starship"
-    wanted = {"sections": (f"{d}/damage/{name}_sections.glb",), "sections_data": (f"{d}/damage/{name}_sections.json",), "damaged": (f"{d}/damage/{name}_damaged.glb", f"{d}/{name}_damaged.glb"),
+    wanted = {"hallways": (f"{d}/{name}_hallways.glb",), "sections": (f"{d}/damage/{name}_sections.glb",), "sections_data": (f"{d}/damage/{name}_sections.json",), "damaged": (f"{d}/damage/{name}_damaged.glb", f"{d}/{name}_damaged.glb"),
               "wreck": (f"{d}/damage/{name}_wreck.glb",), "shield": (f"{d}/effects/{name}_shield.glb", f"{d}/{name}_shield.glb") + ((f"{d}/effects/shield.glb",) if ship else ()),
               "movement": (f"{d}/{name}.movement.json",), "tones": (f"{d}/{name}.tones.json",)}
     if ship:
@@ -535,11 +536,12 @@ PLAN_KIND = {"engine_room": "engine", "medical_bay": "medical"}                 
 def rooms_of(e, entries):
     """Ids in the floor plan of its ship or station that this room's model fills."""
     place = entries.get(e["values"]["place"], {})
-    path = next((p for p in (f"floor-plans/{e['model'].split('/')[0]}.json",) if place.get("kind") == "starship" and os.path.exists(os.path.join(ROOT, p))), None)
-    if not path:
+    plan = {"starship": e["model"].split("/")[0], "station": os.path.basename(place.get("model") or "")[:-4]}.get(place.get("kind"))
+    path = f"floor-plans/{plan}.json"
+    if not plan or not os.path.exists(os.path.join(ROOT, path)):
         return []
     what = lambda x: PLAN_KIND.get(x["values"]["room"], x["values"]["room"])
-    here = [r["id"] for r in read_json(os.path.join(ROOT, path))["rooms"] if r["kind"] == what(e)]
+    here = [r["id"] for r in read_json(os.path.join(ROOT, path))["rooms"] if r["kind"] == what(e) and r.get("source") != "ship"]
     same = sorted((x["id"] for x in entries.values() if x["kind"] == "room" and x["values"]["place"] == e["values"]["place"] and what(x) == what(e)))
     return here[same.index(e["id"])::len(same)]
 

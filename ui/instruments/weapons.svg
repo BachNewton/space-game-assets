@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 800" width="1680" height="800"><style>@font-face{font-family:W;font-weight:400;src:url(../fonts/WatchkeeperSans-Regular.ttf)}@font-face{font-family:W;font-weight:700;src:url(../fonts/WatchkeeperSans-Bold.ttf)}text{font-family:W,sans-serif}</style><rect width="1680" height="800" fill="#050A15"/>
+<text x="95" y="194" font-size="96" font-weight="700" fill="#CEE8FF" text-anchor="start">Rifles</text>
+<g id="rifles">
+<path d="M720 94h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M804 94h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M888 94h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M972 94h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1056 94h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140 94h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1224 94h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1308 94h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1392 94h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1476 94h52v132h-52z" fill="none" stroke="#FFB85C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M95.0 280.0L1585.0 280.0" fill="none" stroke="#102854" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="95" y="434" font-size="96" font-weight="700" fill="#CEE8FF" text-anchor="start">Stun staves</text>
+<g id="staves">
+<path d="M720 334h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M804 334h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M888 334h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M972 334h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1056 334h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140 334h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1224 334h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1308 334h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M95.0 520.0L1585.0 520.0" fill="none" stroke="#102854" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="95" y="674" font-size="96" font-weight="700" fill="#CEE8FF" text-anchor="start">Charges</text>
+<g id="charges">
+<path d="M720 574h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M804 574h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M888 574h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M972 574h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1056 574h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140 574h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1224 574h52v132h-52z" fill="#4A9CFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1308 574h52v132h-52z" fill="none" stroke="#FFB85C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

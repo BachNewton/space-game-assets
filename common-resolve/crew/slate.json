@@ -26,11 +26,12 @@
   0.018
  ],
  "hair_length": 0.004,
- "brows": "eyebrow005",
+ "brows": "eyebrow001",
  "brow_color": [
-  0.03,
+  0.035,
+  0.027,
   0.022,
-  0.018
+  0.8
  ],
  "eyes": "brown",
  "warm": [
@@ -49,7 +50,7 @@
   "*mouth/mouth-lowerlip-volume-incr": 0.2,
   "*eyebrows/eyebrows-trans-up": 0.25,
   "*forehead/forehead-scale-vert-decr": 0.3,
-  "*eyebrows/eyebrows-angle-up": 0.5
+  "*eyebrows/eyebrows-angle-up": 0.4
  },
  "uniform": {
   "cloth": [
@@ -77,8 +78,8 @@
  "style": {
   "kind": "bun",
   "lift": 0.009,
-  "cards": 430,
-  "width": 0.015,
+  "cards": 950,
+  "width": 0.0078,
   "knot": [
    0.098,
    0.052,
@@ -86,7 +87,10 @@
   ],
   "hairline": 0.008,
   "part": 0.35,
-  "wisps": 40
+  "wisps": 40,
+  "young": 0.5,
+  "fall": 40,
+  "single": 1300
  },
  "movement": {
   "hem_fix": 0,
