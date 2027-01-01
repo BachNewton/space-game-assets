@@ -17,7 +17,7 @@ import sys
 import time
 import msvcrt
 
-SLOTS, EXTRA, THREADS = 4, 3, 4
+SLOTS, EXTRA, THREADS = 4, 5, 5
 GENTLE = 2
 BUSY, FREE_GB = 92, 6          # an extra copy needs the processor below this percentage and this much free memory
 GPU_MB, SETTLE = 3600, 8       # what a large run takes on the graphics card, and the seconds a new run gets to claim it
