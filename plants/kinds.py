@@ -165,7 +165,7 @@ SHAPES = {
     "hazel_bough_dry": dict(kind="hazel", seed=6, light=(.3, -.1, 1.0), years=3, set=dict(stems=1, cut=True, dry=True, hang=1.2, top=.72, cap=.70, wide=.34, full=46, clear=.16, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7)),
     "cherry_a": dict(kind="cherry", seed=5, light=(.10, -.12, 1.0)),
     "cherry_branch": dict(kind="cherry", seed=9, light=(.5, -.1, 1.0), years=5, set=dict(cut=True, top=.70, cap=.68, wide=.30, full=60, clear=.18, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7, bloom=dict(bunches=0, each=(1, 2), long=.076, leaves=0))),     # bare, for a bowl
-    "cherry_branch_bloom": dict(kind="cherry", seed=9, light=(.5, -.1, 1.0), years=5, set=dict(cut=True, top=.70, cap=.68, wide=.30, full=60, clear=.18, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7, bloom=dict(bunches=11, each=(1, 3), long=.076, leaves=0))),     # the same one, a few days later
+    "cherry_branch_bloom": dict(kind="cherry", seed=9, light=(.5, -.1, 1.0), years=5, set=dict(cut=True, top=.70, cap=.68, wide=.30, full=60, clear=.18, clear_year=3, roots=0, hull=(), leader_young=.56, longest=7, bloom=dict(bunches=12, each=(1, 3), long=.058, leaves=0))),     # the same one, a few days later
     # leaves: how many; scale: of the whole plant; light: where they turn to; wall: how far behind the stem there is a wall (+y); pot: how far the soil reaches round it, else it reaches to the sides and
     # .20 m to the front. What grows beyond the soil hangs down
     "aspidistra_a": dict(kind="aspidistra", seed=3, light=(.1, -.8, 1.0), leaves=34, scale=1.0, wall=.17),

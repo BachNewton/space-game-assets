@@ -94,6 +94,7 @@
   "sway": 1.1,
   "cadence": 0.94,
   "stoop": 8,
-  "head_pitch": 3
+  "head_pitch": 3,
+  "manner": "tired"
  }
 }

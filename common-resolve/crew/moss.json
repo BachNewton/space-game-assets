@@ -95,7 +95,8 @@
   "stride": 1.02,
   "bounce": 1.1,
   "energy": 1.05,
-  "sway": 1.08
+  "sway": 1.08,
+  "manner": "curious"
  },
  "shape": {
   "*torso/measure-shoulder-dist-decr": 0.15,

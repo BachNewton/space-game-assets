@@ -97,7 +97,8 @@
   "cadence": 0.9,
   "bounce": 0.8,
   "sway": 1.15,
-  "stoop": 5
+  "stoop": 5,
+  "manner": "door"
  },
  "style": {
   "kind": "bald",

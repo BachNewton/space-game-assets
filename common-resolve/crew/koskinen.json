@@ -128,6 +128,7 @@
   "stride": 0.92,
   "cadence": 1.03,
   "sway": 1.1,
-  "stoop": 3
+  "stoop": 3,
+  "manner": "good_ear"
  }
 }

@@ -110,7 +110,8 @@
   "arm_swing": 1.1,
   "sway": 1.0,
   "greeting": true,
-  "stance_width": 0.8
+  "stance_width": 0.8,
+  "manner": "restless"
  },
  "pores": 0.35,
  "lash_color": [

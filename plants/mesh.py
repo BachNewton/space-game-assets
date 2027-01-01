@@ -163,8 +163,8 @@ def foot_radius(an, z, r, foot):
 NECK = .215                                                            # a cut branch is bare up to here: it stands in a vase
 
 
-def strip_foot(t, runs):
-    """Takes off the twigs and leaves that would stand in the water. What is left is at least as thick as a hand can hold."""
+def strip_foot(t, runs, bloom):
+    """Takes off the twigs and leaves that would stand in the water. Flowers hang, so they begin a little higher. What is left is thick enough to hold in a hand."""
     keep, out, gone = {}, [], np.zeros(len(t["pos"]), bool)
     for c, (run, up) in enumerate(runs):
         if c and (up not in keep or t["pos"][run[0], 2] < NECK):
@@ -172,7 +172,7 @@ def strip_foot(t, runs):
             continue
         keep[c] = len(out)
         out.append((run, keep[up] if up >= 0 else up))
-    t["leaf"] = np.where(gone | (t["pos"][:, 2] < NECK), 0, t["leaf"]).astype(np.asarray(t["leaf"]).dtype)
+    t["leaf"] = np.where(gone | (t["pos"][:, 2] < NECK + (.05 if bloom else 0)), 0, t["leaf"]).astype(np.asarray(t["leaf"]).dtype)
     t["r"] = np.maximum(t["r"] * 1.3, .0010)
     return out
 
@@ -186,7 +186,7 @@ def build(shape):
     lines, ends_, w = [], [], Wood()
     runs = chains(t)
     if k.get("cut"):
-        runs = strip_foot(t, runs)
+        runs = strip_foot(t, runs, "bloom" in k)
     phase = rng.random(len(runs))
     limb_of = {}                                                        # which limb of the stem a chain belongs to: it sways as one
     far = np.zeros(len(t["pos"]))                                       # meters of branch between a node and the stem

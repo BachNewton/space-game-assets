@@ -100,7 +100,8 @@
   "fall_back": 0.05,
   "stride": 0.98,
   "cadence": 1.03,
-  "sway": 1.12
+  "sway": 1.12,
+  "manner": "ready"
  },
  "shape": {
   "*torso/measure-shoulder-dist-decr": 0.15,

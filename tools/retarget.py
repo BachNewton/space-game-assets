@@ -85,6 +85,26 @@ CULTURE = {
     "kesh":    dict(pace=1.00, stride=1.06, arm_swing=0.75, sway=0.50, bounce=0.80, hip_turn=0.55, life=0.35, gesture=0.60, stoop=3, head=-2, stance=1.10, toe_out=4, arm_out=3, curl=20),
     "joined":  dict(pace=0.90, stride=0.95, arm_swing=0.35, sway=0.30, bounce=0.35, hip_turn=0.50, life=0.20, gesture=0.35, stoop=-1, head=0, stance=0.90, toe_out=4, arm_out=-1, curl=-6),
 }
+
+# How somebody stands, laid over the one resting stance that everybody shares. "manner" in a person's movement settings names one; "plain" is for whoever has none. All but `habit` are plain numbers:
+#   seconds  length of Idle      weight   when the weight rests where: 1 on the left leg, -1 on the right       lean  how far the hips go over that leg
+#   look     degrees the head turns, by time      nod  degrees it bends down, by time      tilt  degrees it lies to the right      still  how little everything else stirs (0 a statue, 1 ordinary)
+#   slump    degrees the chest sinks forward      habit  what the hands or feet do by themselves: a method of Body named habit_<name>
+MANNERS = {
+    "plain": dict(seconds=12, weight=[(0, -.9), (.30, -1), (.42, .8), (.70, .95), (.83, -.85)], lean=1.0, look=[(0, 0), (.12, 0), (.17, 11), (.30, 9), (.37, 1), (.56, 0), (.62, -13), (.76, -11), (.83, 0)], nod=[(0, 0), (.2, -1), (.45, 2), (.7, -1)], tilt=0, still=1.0, slump=0, habit=None),
+    "command": dict(weight=[(0, -.6), (.55, -.7), (.68, .5), (.88, .5)], lean=.7, look=[(0, 0), (.08, 0), (.20, 16), (.40, 14), (.58, -14), (.80, -12), (.92, 0)], nod=[(0, -2), (.5, -2)], still=.7, slump=-2),
+    "curious": dict(look=[(0, 0), (.10, 0), (.14, 16), (.26, 14), (.31, -4), (.48, -2), (.53, -18), (.66, -15), (.72, 4), (.9, 0)], nod=[(0, 0), (.16, 5), (.27, 4), (.33, -3), (.55, 2), (.68, -4)], tilt=4, still=1.2),
+    "ready": dict(seconds=10, weight=[(0, -.45), (.35, -.5), (.5, .45), (.8, .45)], lean=.7, look=[(0, 0), (.10, 0), (.14, 18), (.30, 16), (.36, 0), (.55, 0), (.60, -18), (.78, -15), (.84, 0)], still=.9, slump=-1),
+    "tired": dict(seconds=13, weight=[(0, 1), (.62, 1.1), (.74, -.8), (.9, -.7)], lean=1.15, look=[(0, 0), (.3, -5), (.45, -4), (.7, 7), (.85, 2)], nod=[(0, 5), (.25, 9), (.42, 8), (.5, 2), (.75, 6)], tilt=-2, still=.8, slump=5, habit="shrug"),
+    "hands": dict(look=[(0, 0), (.14, 0), (.24, 4), (.44, 3), (.52, -14), (.66, -12), (.74, 0)], nod=[(0, 0), (.16, 2), (.24, 15), (.42, 14), (.50, 0), (.8, 2)], habit="hands"),
+    "steps": dict(seconds=10, weight=[(0, -.8), (.55, -.9), (.66, .6), (.88, .5)], look=[(0, 0), (.1, 0), (.2, -6), (.55, -5), (.62, 9), (.78, 8), (.86, 0)], nod=[(0, 0), (.12, 4), (.5, 5), (.6, -2), (.8, -1)], still=1.25, habit="steps"),
+    "door": dict(seconds=14, weight=[(0, -.5), (.4, -.5), (.52, .5), (.85, .5)], lean=.6, look=[(0, 0), (.22, 0), (.28, 26), (.40, 24), (.47, 0), (.7, 0), (.76, 18), (.82, 17), (.88, 0)], still=.7, habit="door"),
+    "still": dict(weight=[(0, -.9), (.5, -.95)], look=[(0, 0), (.3, 2), (.7, -2)], nod=[(0, 1), (.5, 2)], tilt=3, still=.45),
+    "restless": dict(seconds=8, weight=[(0, -.9), (.14, -1), (.22, .9), (.44, 1), (.52, -.9), (.66, -.8), (.74, 1), (.90, .8)], lean=1.2, look=[(0, 0), (.08, 24), (.20, 20), (.27, -16), (.42, -20), (.5, 4), (.62, 14), (.72, -10), (.9, 0)], nod=[(0, 0), (.1, -6), (.25, 6), (.45, 10), (.6, -4), (.8, 3)], tilt=2, still=1.6, habit="restless"),
+    "count": dict(weight=[(0, 1), (.7, 1), (.8, -.6), (.93, -.5)], lean=.8, look=[(0, 0), (.2, 5), (.5, 6), (.7, -4)], nod=[(0, 3), (.4, 6), (.7, 1)], tilt=1, still=.8, slump=4, habit="count"),
+    "fold": dict(seconds=13, weight=[(0, .7), (.45, .8), (.58, -.7), (.88, -.6)], lean=.8, still=.8, habit="fold"),
+    "good_ear": dict(seconds=13, weight=[(0, .7), (.45, .8), (.58, -.7), (.88, -.6)], lean=.8, look=[(0, 7), (.3, 9), (.42, 20), (.6, 18), (.7, 6)], tilt=-4, still=.75, habit="fold"),
+}
 CUSHION = .437                                                                # height of a chair's cushion with somebody on it
 STYLE = dict(oshene="precise", selvane="restrained", stelk="precise", joined="restrained", kesh="restrained", brannoc="broad", pellin="broad")
 
@@ -690,8 +710,14 @@ class Body(mv.Mover):
         self.c, self.lib, self.seated_y = culture, lib, 0
         self.r = rig
         self.more = 0
+        hip, foot = abs(rig.p("thigh_L")[0]), abs(rig.p("foot_L")[0])
+        s["stance_width"] = .98 * hip / max(foot, .01) * (s["stance_width"] / .8) ** .6        # feet under the hips, however wide the body was modeled
+        self.ease, self.whole_hand = {}, all(f"{f}_0{n}_L" in rig.at for f in ("thumb", "index", "middle", "ring", "little") for n in (1, 2, 3))
         super().__init__(rig, s)
         r = rig
+        self.ease = self.hanging()
+        self.arm_out = max(self.ease[t]["out"] for t in "LR")
+        self.made = {}                                                        # what was made before the arms knew how to hang
         self.k = r.hip_h / lib.hip_h
         self.sign_up()
         self.sole_points()
@@ -717,7 +743,69 @@ class Body(mv.Mover):
 
     def feet_down(self, p, spread=0.0):
         for t, s in SIDE.items():
-            p.foot(t, s * self.half * (1 + spread), self.y0 + (-.020 if t == "L" else .022) * self.r.size, s * (self.s["toe_out"] + (-2 if t == "L" else 4)))
+            p.foot(t, s * self.half * (1 + spread), self.y0 + (-.034 if t == "L" else .022) * self.r.size, s * (self.s["toe_out"] + (6 if t == "L" else 0)))
+
+    def hanging(self):
+        """How far each arm must be held out so that it hangs by gravity and just touches what the body wears."""
+        ease = {}
+        for t in "LR":
+            mine = self.r.armpart[[self.r.names[k].endswith("_" + t) for k in self.r.J[self.r.armpart, self.r.W[self.r.armpart].argmax(1)]]]
+            how = dict(forward=1.0 if t == "L" else 2.5, bend=self.s["elbow"] + (4 if t == "L" else 6), mine=mine)
+            for out in np.arange(max(1.0, self.c["arm_out"]), 24, .5):
+                p = self.stand(1)
+                p.hang(t, how["forward"], out, how["bend"])
+                if self.r.inside(p, mine).max() < -.002 * self.r.size:
+                    break
+            ease[t] = dict(how, out=float(out))
+        return ease
+
+    def arms_down(self, p, extra=0.0):
+        if not self.ease:
+            return super().arms_down(p, extra)
+        for t in "LR":
+            e = self.ease[t]
+            p.hang(t, e["forward"], e["out"] + extra, e["bend"])
+            self.rest_hand(p, t)
+
+    def rest_hand(self, p, t, more=0.0):
+        """A hand that nobody thinks about: the fingers lie together and curl a little more toward the little one, the thumb lies beside the index finger."""
+        r, deg = self.r, np.asarray(more, float) + self.s["finger_curl"] - 18
+        if not self.whole_hand:
+            return p.curl(t, self.s["finger_curl"] + np.asarray(more, float), self.s)
+        ax, side = np.cross(r.along[t], r.palm[t]), np.cross(r.palm[t], r.along[t])
+        side = side * np.sign((r.p(f"index_01_{t}") - r.p(f"little_01_{t}")) @ side)
+        for f, a in dict(index=(13, 20, 9), middle=(19, 25, 12), ring=(25, 29, 14), little=(30, 31, 16)).items():
+            for n, g in zip((1, 2, 3), a):
+                bone = f"{f}_0{n}_{t}"
+                q = rot(ax, np.maximum(g + deg * (.9 + .1 * n), 0))
+                if n == 1:
+                    d = unit(r.p(f"{f}_02_{t}") - r.p(bone))
+                    q = q @ rot(r.palm[t], -.92 * np.degrees(np.arctan2(d @ np.cross(r.palm[t], r.along[t]), d @ r.along[t])))
+                p.turn(bone, q)
+        d = unit(r.p(f"thumb_02_{t}") - r.p(f"thumb_01_{t}"))
+        to = unit(.86 * r.along[t] + .34 * side + .38 * r.palm[t])
+        p.turn(f"thumb_01_{t}", slerp(np.eye(3)[None], mv.swing(d, to)[None], [.62]))
+        flex = unit(np.cross(d, unit(r.palm[t] - .8 * side)))
+        p.turn(f"thumb_02_{t}", rot(flex, 9 + .3 * deg))
+        p.turn(f"thumb_03_{t}", rot(flex, 14 + .4 * deg))
+
+    def near(self, p, t, forward, bend, inward=12.0, least=0.0, gap=.0015, wrist=0.0):
+        """Lets an arm hang by gravity in every frame: as close as clothes and hips leave room for, without a jump."""
+        F, mine = p.F, self.ease[t]["mine"][::2]
+        key = np.unique(np.linspace(0, F - 1, max(2, F // 8)).round().astype(int))
+        q, full = Pose(self.r, len(key)), lambda v: np.broadcast_to(np.asarray(v, float), (F,))
+        q.Q, q.root, q.pitch = {n: (m[key] if len(m) == F else m) for n, m in p.Q.items()}, p.root[key], np.broadcast_to(p.pitch, (F,))[key]
+        tries = np.arange(0, 27, 3.0)
+        deep = []
+        for o in tries:
+            q.hang(t, full(forward)[key], o, full(bend)[key], full(inward)[key], full(wrist)[key])
+            deep.append(self.r.inside(q, mine)[:, 0])
+        deep = np.minimum.accumulate(np.stack(deep), 0)                       # further out is never deeper
+        need = np.array([np.interp(gap * self.r.size, -d, tries) for d in deep.T])
+        out = np.maximum(np.interp(np.arange(F), key, need), least)
+        out = np.maximum(soft(np.maximum(out, np.roll(out, 4)), 10, False), out - .6)
+        p.hang(t, forward, out, bend, inward, wrist)
+        return out
 
     # ---- how the two skeletons compare at rest
     def sign_up(self):
@@ -1076,27 +1164,124 @@ class Body(mv.Mover):
             feet[t] = dict(ankle=np.repeat(D[1], p.F, 0), D=np.repeat(D[0], p.F, 0), Dt=np.repeat(D[0], p.F, 0), on=on, hinge=act(D[0], np.array([1., 0, 0])))
         self.walk_on(p, feet, False)
 
+    def manner(self):
+        return {**MANNERS["plain"], **MANNERS[self.s.get("manner") or "plain"]}
+
     def Idle(self):
-        """Weight rests on one leg, then the other; slow breath, a look around. Never the same on both sides."""
-        r, s, c = self.r, self.s, self.c
-        F, e = 241, s["energy"] * c["life"]
+        """Weight rests on one leg and then on the other, the arms hang, a slow breath, a look around; over it lies the manner of this person. It begins and ends with the arms hanging."""
+        r, s, c, m = self.r, self.s, self.c, self.manner()
+        F = int(round(m["seconds"] * FPS / 2)) * 2 + 1
+        e = s["energy"] * c["life"] * m["still"]
         u = np.arange(F) / (F - 1)
         a = 2 * math.pi * u
-        breath = (1 - np.cos(a * 2 + .35 * np.sin(a))) / 2
-        shift = curve([(0, .25), (.10, .3), (.24, 1), (.46, .9), (.60, -.8), (.80, -.9), (.93, .2)], u, True)
-        late = curve([(0, .25), (.13, .3), (.28, 1), (.49, .9), (.64, -.8), (.83, -.9), (.96, .2)], u, True)
-        look = curve([(0, 0), (.07, 0), (.11, 9), (.29, 8), (.34, 1), (.54, 1), (.58, -10), (.73, -9), (.78, -1), (.93, 0)], u, True) * e
-        nod = curve([(0, 0), (.13, -1), (.30, 1.5), (.58, -1), (.74, 2.5), (.9, 0)], u, True) * e
+        breaths = max(2, round(m["seconds"] / 3.9))
+        breath = (1 - np.cos(a * breaths + .3 * np.sin(a))) / 2
+        shift = curve(m["weight"] + [(1, m["weight"][0][1])], u, False) * m["lean"] * min(1, c["life"] ** .5)
+        late = np.interp((u - .025) % 1, u, shift)
+        most = max(c["life"], .3)
+        look, nod = (curve(m[k] + [(1, m[k][0][1])], u, False) * min(1.1, most) for k in ("look", "nod"))
+        drift = (.6 * np.sin(a * 2 + 1) + .4 * np.sin(a * 5 + .3)) * e                       # nobody is ever quite still
         p = Pose(r, F)
-        self.trunk(p, (2.2 * shift * e, .3 * shift, -2.6 * shift * e), (.18 * look - 1.4 * late * e, -1.2 * breath * e - .4, 2.0 * late * e), (look, nod + .3 * breath, -1.0 * late * e))
-        p.root = self.still.root + vec(.027 * r.size * s["sway"] * c["sway"] * e * shift, .004 * r.size * np.sin(a + 1) * e, 0)
-        self.arms_down(p)
+        self.trunk(p, (2.5 * shift, .4 * np.abs(shift), -4.3 * shift), (-.8 * shift + .15 * look + .5 * drift, m["slump"] - 1.3 * breath * min(e, 1) - .4, 2.6 * late + .3 * drift),
+                   (look + .6 * drift, .5 * m["slump"] + nod + .3 * breath, m["tilt"] - .8 * late))
+        p.root = self.still.root + vec(.043 * s["sway"] ** .5 * shift + .0016 * drift, .004 * np.sin(a + 1) * e, 0) * r.size
         for t, sd in SIDE.items():
-            p.turn(f"shoulder_{t}", ry(-sd * 1.6 * breath * e) @ rz(sd * .8 * late * e))
-            p.hang(t, 2 + (2.0 * np.sin(a + .6 * sd) + 1.5 * sd * late) * e, self.arm_out + 1.0 * breath * e, s["elbow"] + (2 if t == "R" else -1) + 2.5 * np.sin(a + sd) * e)
-            p.curl(t, s["finger_curl"] + (3 if t == "R" else 0) + 4 * np.sin(a * 2 + sd * 1.3) * e, s)
+            p.turn(f"shoulder_{t}", ry(-sd * 1.5 * breath * min(e, 1) + 1.2 * late) @ rz(sd * .6 * late))
+        hands = {t: dict(forward=self.ease[t]["forward"] + .8 * m["slump"] - sd * 1.6 * late + (1.4 * np.sin(a * 2 + sd) + .5 * np.sin(a * 5 - sd)) * e, bend=self.ease[t]["bend"] + 1.8 * np.sin(a + 2 * sd) * e, curl=(3 if t == "R" else 0) + 3 * np.sin(a * 2 + 1.3 * sd) * e)
+                 for t, sd in SIDE.items()}
+        habit = getattr(self, f"habit_{m['habit']}", None) if m["habit"] else None
+        if habit:
+            habit(p, u, hands, "before")
+        for t in "LR":
+            self.near(p, t, hands[t]["forward"], hands[t]["bend"])
+            self.rest_hand(p, t, hands[t]["curl"])
         self.settle(p)
+        if habit:
+            habit(p, u, hands, "after")
+            loopy(p)
         return p, {}
+
+    # ---- habits: each is called before the arms are hung, to change `hands`, and after everybody has come to stand, to do more
+    def front(self, p, z):
+        """The front of the clothes at a height in meters, for every frame: where hands that meet before the body can lie."""
+        r = self.r
+        if not hasattr(self, "_front"):
+            self._front = np.where(r.trunk & (np.abs(r.V[:, 0]) < .09 * r.size) & (r.V[:, 1] < r.cy.mean()))[0][::2]
+        v = p.skin(self._front)
+        hit = np.abs(v[..., 2] - np.broadcast_to(z, (p.F,))[:, None]) < .05 * r.size
+        return np.where(hit, v[..., 1], 9).min(1)
+
+    def together(self, p, w, high=.02, rub=0.0, over="L"):
+        """Brings both hands together before the body, w from 0 to 1: one holds the back of the other. high: where, in meters over the hips. rub: meters that the upper hand strokes along the other."""
+        r, k = self.r, self.r.size
+        q = p.copy()
+        z = p.root[:, 2] + high * k
+        mid = p.root[:, 0]
+        y = soft(self.front(p, z), 6, False) - .030 * k
+        under = "R" if over == "L" else "L"
+        su, so = SIDE[under], SIDE[over]
+        rub = np.broadcast_to(rub, (p.F,))
+        self.reach(q, under, np.stack([mid + su * .070 * k, y - .012 * k, z + .020 * k], 1), vec(-su * .86, -.20, -.46), vec(0, 1, -.12), vec(su * .8, .55, -.6))
+        self.reach(q, over, np.stack([mid + so * (.062 * k + rub), y - .047 * k, z + .030 * k], 1), vec(-so * .86, -.10, -.50), vec(0, 1, -.16), vec(so * .8, .50, -.6))
+        self.rest_hand(q, under, 4)
+        self.rest_hand(q, over, 9)
+        for t in "LR":
+            p.mix(q, w, ARM(t, r.names))
+
+    def habit_door(self, p, u, hands, when):
+        """Waits as one waits at a door: hands together before him, and now and then his weight goes to the toes and back."""
+        if when == "after":
+            self.together(p, smooth(u, .05, .13) * (1 - smooth(u, .86, .95)), .0)
+
+    def habit_fold(self, p, u, hands, when):
+        if when == "after":
+            self.together(p, smooth(u, .08, .17) * (1 - smooth(u, .80, .90)), .05, over="R")
+
+    def habit_hands(self, p, u, hands, when):
+        """Hands that look for something to do: they meet, one thumb rubs the other palm, they part, and the right one taps the leg."""
+        if when == "after":
+            w = smooth(u, .13, .21) * (1 - smooth(u, .44, .52))
+            self.together(p, w, .09, rub=.014 * np.sin(2 * math.pi * 7 * u) * w)
+            tap = smooth(u, .66, .69) * (1 - smooth(u, .84, .87))
+            for f, late in (("index", 0), ("middle", .25), ("ring", .5), ("little", .75)):
+                beat = np.maximum(np.sin(2 * math.pi * (18 * u - late)), 0) ** 2 * tap
+                p.turn(f"{f}_01_R", rot(np.cross(self.r.along["R"], self.r.palm["R"]), -15 * beat) @ p.q(f"{f}_01_R"))
+
+    def habit_steps(self, p, u, hands, when):
+        """Goes through the steps of a job in the head: beside the leg one finger after the other touches the thumb, twice."""
+        on = smooth(u, .08, .14) * (1 - smooth(u, .52, .58))
+        if when == "before":
+            hands["R"]["bend"] = hands["R"]["bend"] + 24 * on
+            hands["R"]["forward"] = hands["R"]["forward"] + 2 * on
+        elif self.whole_hand:
+            ax = np.cross(self.r.along["R"], self.r.palm["R"])
+            for k, f in enumerate(("index", "middle", "ring", "little")):
+                beat = sum(smooth(u, .14 + .045 * (k + 4 * n), .16 + .045 * (k + 4 * n)) * (1 - smooth(u, .175 + .045 * (k + 4 * n), .20 + .045 * (k + 4 * n))) for n in range(2))
+                for n, g in ((1, 30), (2, 34), (3, 14)):
+                    p.turn(f"{f}_0{n}_R", rot(ax, g * beat - 6 * on * (n == 1)) @ p.q(f"{f}_0{n}_R"))
+
+    def habit_count(self, p, u, hands, when):
+        """Counts seconds with one finger against the leg."""
+        if when == "after" and self.whole_hand:
+            n = self.manner()["seconds"]
+            beat = np.exp(-(((u * n) % 1 - .5) / .13) ** 2)
+            p.turn("index_01_R", rot(np.cross(self.r.along["R"], self.r.palm["R"]), 16 * beat - 8) @ p.q("index_01_R"))
+
+    def habit_shrug(self, p, u, hands, when):
+        """Rolls a stiff shoulder."""
+        if when == "before":
+            roll, a = smooth(u, .44, .47) * (1 - smooth(u, .57, .61)), 2 * math.pi * smooth(u, .45, .60)
+            p.Q["shoulder_R"] = ry(9 * roll * np.sin(a / 2) ** 2) @ rz(-7 * roll * np.sin(a)) @ p.q("shoulder_R")
+
+    def habit_restless(self, p, u, hands, when):
+        """A child who waits: the arms swing round, one heel comes up."""
+        a = 2 * math.pi * u
+        if when == "before":
+            swing = np.sin(4 * a) * smooth(u, .46, .54) * (1 - smooth(u, .88, .97))
+            p.Q["chest"] = p.q("chest") @ rz(7 * swing)
+            for t, sd in SIDE.items():
+                hands[t]["forward"] = hands[t]["forward"] + sd * 15 * np.sin(4 * a - .5) * smooth(u, .46, .54) * (1 - smooth(u, .88, .97))
+                hands[t]["curl"] = hands[t]["curl"] + 10 * np.sin(3 * a + sd)
 
     def Hit(self):
         """Struck in the chest: thrown back in a tenth of a second, then a second to find the balance again."""
@@ -1113,7 +1298,7 @@ class Body(mv.Mover):
         for b, deg in (("chest", 2), ("neck", 7), ("head", 13)):
             p2.Q[b] = p2.q(b) @ rx(deg * knock * self.s["energy"] ** .5)
         p2.root += vec(0, .035 * self.r.size * knock, -.030 * self.r.size * np.where(t > lead, np.exp(-(t - lead - 3) ** 2 / 50.), smooth(t, 0, lead) * .8))
-        self.join(p2, self.still, np.maximum(1 - .80 * smooth(t, 0, lead + 1), smooth(t, lead + 6, F - 1)))
+        self.join(p2, self.idle_start(1), np.maximum(1 - .80 * smooth(t, 0, lead + 1), smooth(t, lead + 6, F - 1)))
         self.settle(p2)
         return p2, {}
 
@@ -1161,7 +1346,7 @@ class Body(mv.Mover):
         for t in "LR":
             p.mix(q, smooth(done, .42, .78), ARM(t, self.r.names))
         self.join(p, end, smooth(done, .74, 1))
-        self.join(p, self.still, 1 - smooth(done, 0, .30))
+        self.join(p, self.idle_start(1), 1 - smooth(done, 0, .30))
         self.settle(p)
         self.on_marker(p, b)
         return p, self.seat_note(b)
@@ -1346,7 +1531,7 @@ class Body(mv.Mover):
             self.plant(t, f, False, free=1.0)
             f["D"] = slerp(f["D"], src.D[f"foot_{t.lower()}"], smooth(u, .9, 1.15))
             f["Dt"] = slerp(f["Dt"], f["D"], smooth(u, .9, 1.15))
-        self.join(p, self.still, 1 - smooth(u, 0, .22))
+        self.join(p, self.idle_start(1), 1 - smooth(u, 0, .22))
         self.walk_on(p, feet, False)
         up = self.rest_on_floor(p)
         loose = smooth(u, 1.25, 2.0)
@@ -1668,7 +1853,7 @@ class Body(mv.Mover):
         t = np.arange(F)
         q.root = self.still.root + vec(0, .25 * low, -low)
         q.root[:, 2] += 0
-        self.join(q, self.still, smooth(t, F - 20, F - 1))
+        self.join(q, self.idle_start(1), smooth(t, F - 20, F - 1))
         self.settle(q)
         air, touch = self.adrift(F), Pose(r, F)                               # the legs reach for the floor
         touch.Q, touch.root = {n: np.repeat(m[lead:lead + 1], F, 0) for n, m in q.Q.items()}, np.repeat(q.root[lead:lead + 1], F, 0)
@@ -1710,10 +1895,10 @@ class Body(mv.Mover):
         r, F = self.r, 91
         t = np.arange(F) / FPS
         up, bow = smooth(t, .05, .85) * (1 - smooth(t, 1.95, 2.85)), smooth(t, .65, 1.25) * (1 - smooth(t, 1.70, 2.40))
-        p = self.stand(F)
-        self.trunk(p, (0, 1.5 * bow, 0), (0, -1.2 * up + 7 * bow, 0), (0, -1 * up + 15 * bow, 0))
-        p.root = np.repeat(self.still.root, F, 0) + vec(0, .010 * r.size * bow, 0)
-        self.arms_down(p)
+        p = self.idle_start(F)
+        for b, deg in (("hips", 1.5 * bow), ("spine", 2.5 * bow - .5 * up), ("chest", 3 * bow - .7 * up), ("neck", 3.5 * bow), ("head", 4.5 * bow + .2 * up)):
+            p.Q[b] = p.q(b) @ rx(deg)
+        p.root = p.root + vec(0, .010 * r.size * bow, 0)
         D, o = p.world("chest")
         at = o + act(D, np.array([-.085 * r.size, -.20 * r.size, .115 * r.size]))
         self.on_chest(p, "R", at, act(D, unit(np.array([1., -.12, .42]))), act(D, np.array([0, 1., .05])), act(D, np.array([-1., .25, -.9])), up, 8)
@@ -1821,7 +2006,7 @@ class Body(mv.Mover):
             q.hang(s_, (34 if s_ == "L" else 12) * o, self.arm_out + 24 * o + self.more, self.s["elbow"] + 42 * o, 14)
             q.curl(s_, 24, self.s)
             p.mix(q, smooth(t, .02, .2), ARM(s_, r.names))
-        self.join(p, self.still, np.maximum(1 - smooth(t, 0, .12), smooth(t, 1.1, F / FPS - 1 / FPS)))
+        self.join(p, self.idle_start(1), np.maximum(1 - smooth(t, 0, .12), smooth(t, 1.1, F / FPS - 1 / FPS)))
         feet = {}
         for s_ in "LR":
             D0, at = self.still.world(f"foot_{s_}")
@@ -1890,7 +2075,7 @@ class Body(mv.Mover):
         out = -(p.world("hand_R")[1])[:, 1]
         k = int(np.argmax(out))
         for n in ARM("R", r.names):                                           # straight from hanging to the panel: nothing may pass through what is under it
-            p.Q[n] = np.repeat(self.still.q(n)[:1], F, 0)
+            p.Q[n] = np.repeat(self.idle_start(1).q(n)[:1], F, 0)
         w = np.minimum(smooth(t, 2, k - 1), 1 - smooth(t, k + 4, F - 4))
         q = p.copy()
         sh = p.world("upper_arm_R")[1]
@@ -1912,7 +2097,7 @@ class Body(mv.Mover):
         p.mix(q, w, ARM("R", r.names))
         gaze = np.minimum(smooth(t, 0, 8), 1 - smooth(t, k + 2, F - 4))
         p.aim("head", p.world("head")[0] @ rx(9 * gaze) @ rz(-5 * gaze))
-        self.join(p, self.still, np.maximum(1 - smooth(t, 0, 8), smooth(t, F - 14, F - 1)))
+        self.join(p, self.idle_start(1), np.maximum(1 - smooth(t, 0, 8), smooth(t, F - 14, F - 1)))
         self.settle(p)
         return p, dict(presses_at_s=round(k / FPS, 2), press_xyz_m=[round(float(v), 3) for v in want], hand="R", place="an Interact_ marker stands 0.6 m before its panel")
 
@@ -2241,7 +2426,7 @@ class Body(mv.Mover):
         b = Pose(r, 1)
         b.Q, b.root = {n: np.array(m[:1]) for n, m in end.Q.items()}, end.root[:1]
         p = Pose(r, F)
-        p.Q, p.root = {n: np.repeat(m[:1], F, 0) for n, m in self.still.Q.items()}, np.repeat(self.still.root[:1], F, 0)
+        p.Q, p.root = {n: np.repeat(m[:1], F, 0) for n, m in self.idle_start(1).Q.items()}, np.repeat(self.idle_start(1).root[:1], F, 0)
         q = p.copy()                                                          # the moment the hand closes
         q.Q["chest"] = q.q("chest") @ rz(-9 if long else 12) @ rx(3 if long else 4)
         mid = q.copy()
@@ -2266,7 +2451,7 @@ class Body(mv.Mover):
         left = smooth(t, .55, 1.15)
         self.join(p, b, smooth(t, .30, done))
         d = p.copy()
-        d.Q.update({n: np.repeat(self.still.q(n)[:1], F, 0) for n in ARM("L", r.names)})
+        d.Q.update({n: np.repeat(self.idle_start(1).q(n)[:1], F, 0) for n in ARM("L", r.names)})
         for n in ARM("L", r.names):
             p.Q[n] = slerp(d.q(n), np.broadcast_to(b.q(n), (F, 3, 3)), left)
         p.Q.update(right)
@@ -2397,7 +2582,7 @@ class Body(mv.Mover):
     # ---- talking and listening
     def idle_start(self, F):
         """Standing as in the first moment of Idle, for F frames."""
-        i, _ = self.Idle()
+        i, _ = self.Idle()                                                    # kept by `get`, so it is made once
         p = Pose(self.r, F)
         p.Q, p.root = {n: np.repeat(m[:1], F, 0) for n, m in i.Q.items()}, np.repeat(i.root[:1], F, 0)
         return p
@@ -2445,20 +2630,19 @@ class Body(mv.Mover):
         return p, {}
 
     def Listen(self):
-        """Weight on the right leg, the head a little to one side, two small nods."""
+        """Weight on one leg as Idle begins, the head a little to one side, two small nods."""
         r, F = self.r, 241
         t, u = np.arange(F) / FPS, np.arange(F) / (F - 1)
-        e = self.c["life"] ** .5
+        e = self.c["life"] ** .5 * min(self.manner()["still"], 1)
         p = self.idle_start(F)
         a = 2 * math.pi * u
         nod = curve([(0, 0), (2.2, 0), (2.5, 5.5), (2.85, 1), (3.1, 3), (3.5, 0), (5.9, 0), (6.25, 4), (6.8, 0), (9, 0)], t)
         here = {b: p.world(b)[0] for b in BACK}
-        p.Q["hips"] = ry(-2.6) @ p.q("hips")
-        p.aim("spine", here["spine"])
+        nod = nod * (.5 + .5 * e)
         p.aim("chest", here["chest"] @ ry(1.2)[0] @ rx(.9 * np.sin(2 * a) * e))
         p.aim("neck", here["neck"] @ rx(.35 * nod) @ rz(2.0)[0])
         p.aim("head", here["head"] @ rz(4 + .8 * np.sin(a) * e) @ ry(3.5)[0] @ rx(nod + 1))
-        p.root += vec(-.048, .004, -.012) * r.size + vec(.003 * np.sin(a) * e, 0, 0) * r.size
+        p.root += vec(.003 * np.sin(a) * e, 0, 0) * r.size
         self.settle(p)
         loopy(p)
         return p, {}

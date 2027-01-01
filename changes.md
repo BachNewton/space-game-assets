@@ -6,8 +6,9 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **New in the catalog**: `new_game` at the top says where a game begins. A room's `layout_rooms` names the rooms of the floor plan that its model fills, a station's `docks` says which dock is for a starship and which for shuttlecraft,
   and a culture's `trade_with` how it trades at the start. The order in which stories move on, docking step by step, doors, reach and eye height are written down (`catalog/README.md`, `docking-standard.md`, `building-a-game.md`).
 - **Plants** are new, a folder `plants/` and a kind `plant` of the catalog: an elm in four shapes with three lighter versions, aspidistra, lily, pothos, tulips, violets, daisies, periwinkle as ground cover, pots and vases;
-  a birch in two shapes with three lighter versions, fern, moss, and lettuce, chard, basil and tomato at several ages, each with a lighter version; and `soil_bed`, a tile of soil for beds.
-  All but the trees come fresh, thirsty and dead. Wind is in `COLOR_1`, and light goes through the leaves (`plants/README.md`).
+  a birch in two shapes with three lighter versions, fern, moss, and lettuce, chard, basil and tomato at several ages, each with a lighter version; a flowering cherry and hazel shrubs; cut branches for a vase or a bowl; grass and turf; a huge climber for a wall or a pipe;
+  stones, driftwood, and `soil_bed`, a tile of soil for beds. `pots/pots.glb` also holds a water bowl with a lid (`bowl_dark`) and a tin for a sprout (`ration_tin`).
+  All but trees, shrubs, cut branches, stones and wood come fresh, thirsty and dead. Wind is in `COLOR_1`, and light goes through the leaves (`plants/README.md`).
 - **Rooms of the Common Resolve** (`common_resolve_bridge`, `_engine_room`, `_medical_bay`): new look. Every lamp carries its settings for three states in its extras:
   normal, `alert` and `power_loss` (`interior-standard.md`). Gone: in the bridge `Planters`, `Collision_Planter_P`, `Collision_Planter_S`; in the medical bay `Collision_Tub_P`,
   `Collision_Tub_S`, `Tub_Pebbles_01`, `Tub_Pebbles_02` and `Plant_15` to `Plant_20`.

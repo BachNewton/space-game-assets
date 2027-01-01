@@ -80,7 +80,8 @@
   "hem_fix": 0,
   "greeting": true,
   "stance_width": 0.76,
-  "fall_back": 0.05
+  "fall_back": 0.05,
+  "manner": "command"
  },
  "shape": {
   "*torso/measure-shoulder-dist-decr": 1.6,

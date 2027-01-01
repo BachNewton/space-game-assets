@@ -92,7 +92,8 @@
   "greeting": true,
   "stance_width": 0.8,
   "fall_back": 0.05,
-  "sway": 1.05
+  "sway": 1.05,
+  "manner": "count"
  },
  "pores": 0.7,
  "lips": 0.55

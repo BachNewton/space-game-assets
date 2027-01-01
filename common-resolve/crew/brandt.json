@@ -99,7 +99,8 @@
   "greeting": true,
   "stance_width": 1.0,
   "fall_back": 0.05,
-  "sway": 0.95
+  "sway": 0.95,
+  "manner": "hands"
  },
  "lash_color": [
   0.2,

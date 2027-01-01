@@ -277,9 +277,10 @@ A `thing` is what the player looks at and handles without a conversation. Show w
 ## Plants
 
 - `plants/<kind>/<kind>.glb` holds all shapes of a kind as nodes side by side. Take one and set its translation to zero.
-- All but trees, pots and soil come as `<shape>_fresh`, `_thirsty` and `_dead`: show one. Who cares for a plant, and who has stopped, is a part of stories.
+- All but trees, shrubs, cut branches, stones, driftwood, pots and soil come as `<shape>_fresh`, `_thirsty` and `_dead`: show one. Who cares for a plant, and who has stopped, is a part of stories.
 - `COLOR_1` holds how far each part sways in moving air. Tell your importer to keep it, and keep the covered share of a leaf's cut-out the same in each mipmap. Light through leaves is `KHR_materials_diffuse_transmission`; where a leaf's picture holds stalks and fruit, its small picture lets none through.
-- Trees have `_LOD1` to `_LOD3`, ground cover and food plants `_LOD1`, with the same nodes. Lay a bed with `soil_bed` of `plants/soil/soil.glb`, a tile of 1 x 1 m, and put the plants on it. Details: `plants/README.md`.
+- Cut branches stand at the same place as `vase_tulip`, or at the node `Stand_bowl_dark` of the water bowl `bowl_dark`, whose lid `bowl_dark_Lid` can be left away. A sprout (`basil_sprout`) goes into `ration_tin`.
+- Trees and shrubs have `_LOD1` to `_LOD3`; ground cover, grass, food plants and the huge climber `_LOD1`, with the same nodes. Lay a bed with `soil_bed` of `plants/soil/soil.glb`, a tile of 1 x 1 m, and put the plants on it. Details: `plants/README.md`.
 
 ## Making people speak and move
 
