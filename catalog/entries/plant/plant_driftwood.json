@@ -1,0 +1,24 @@
+{
+ "id": "plant_driftwood",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Driftwood",
+ "state": "ready",
+ "short": "Gray wood that water has carried and worn smooth.",
+ "long": "Only a world with trees and open water makes it, so each piece was brought aboard by somebody.",
+ "model": "plants/driftwood/driftwood.glb",
+ "values": {
+  "form": "decoration",
+  "shapes": {
+   "driftwood_a": {
+    "height_m": 0.34
+   },
+   "driftwood_b": {
+    "height_m": 0.1
+   },
+   "driftwood_c": {
+    "height_m": 0.57
+   }
+  }
+ }
+}

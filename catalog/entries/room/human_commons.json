@@ -7,6 +7,6 @@
  "short": "One hall through the heart of the ship, where everybody eats, talks, plays and mourns.",
  "long": "Everybody aboard has a cup on the wall. Officers eat at the same tables as everybody else. In danger the middle of the hall, around the garden, is the shelter, because it lies farthest from every wall of the ship.",
  "model": "common-resolve/common_resolve_commons.glb",
-  "picture": "common-resolve/renders/38_commons_garden.png",
+ "picture": "common-resolve/renders/38_commons_garden.png",
  "values": {"place": "human_ship", "room": "commons"}
 }

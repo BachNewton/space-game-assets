@@ -129,32 +129,37 @@ for c in PLAN["connectors"]:
         continue
     (x0, x1), (y0, y1) = ((min(q), max(q)) for q in zip(*c["outline"]))
     zs = [DECK[s] for s in c["stops"]]
-    H, side = c["height"], -1 if x0 > 0 else 1                                     # its doors look toward the middle of the ship
-    face = x0 if x0 > 0 else x1
-    bm = bmesh.new()
-    for (a, b), (p, q) in (((x0 - WALL, y0 - WALL), (x1 + WALL, y0)), ((x0 - WALL, y1), (x1 + WALL, y1 + WALL)), ((x1, y0), (x1 + WALL, y1)) if x0 > 0 else ((x0 - WALL, y0), (x0, y1))):
-        block(bm, ((a + p) / 2, (b + q) / 2, (min(zs) + max(zs) + H) / 2), (p - a, q - b, max(zs) - min(zs) + H + .6), LINING)
+    H = c["height"]
     own = [d for d in DOORS if c["id"] in d["between"]]
-    low = sorted(zs)
-    for d in own:                                     # the wall with the doors, from each floor to the next
-        z, top = gate(d), min([q for q in low if q > gate(d) + .1] + [max(zs) + H])
-        u, w = d["at"][1], d.get("width", 1.2) / 2
-        m = face - WALL / 2 if x0 > 0 else face + WALL / 2
-        block(bm, (m, (y0 + y1) / 2, (z + d["height"] + top) / 2), (WALL, y1 - y0, top - z - d["height"]), LINING)
-        for a, b in ((y0, u - w), (u + w, y1)):
-            if b - a > .01:
-                block(bm, (m, (a + b) / 2, z + d["height"] / 2), (WALL, b - a, d["height"]), LINING)
+    sides = {(-1 if d["at"][0] < (x0 + x1) / 2 else 1) for d in own}              # where its doors are
+    side = 1 if x0 < 0 else -1
+    face = x0 if side < 0 else x1
+    bm = bmesh.new()
+    for y in (y0 - WALL / 2, y1 + WALL / 2):
+        block(bm, ((x0 + x1) / 2, y, (min(zs) + max(zs) + H) / 2), (x1 - x0 + WALL * 2, WALL, max(zs) - min(zs) + H + .6), LINING)
+    for s in (-1, 1):
+        m, mine = (x0 - WALL / 2 if s < 0 else x1 + WALL / 2), sorted([d for d in own if (d["at"][0] < (x0 + x1) / 2) == (s < 0)], key=gate)
+        at, top = min(zs) - .3, max(zs) + H + .3
+        for d in mine:                                # the wall with the doors, from each floor to the next
+            z, u, w = gate(d), d["at"][1], d.get("width", 1.2) / 2
+            if z > at:
+                block(bm, (m, (y0 + y1) / 2, (at + z) / 2), (WALL, y1 - y0, z - at), LINING)
+            at = z + d["height"]
+            for a, b in ((y0, u - w), (u + w, y1)):
+                if b - a > .01:
+                    block(bm, (m, (a + b) / 2, (z + at) / 2), (WALL, b - a, at - z), LINING)
+        block(bm, (m, (y0 + y1) / 2, (at + top) / 2), (WALL, y1 - y0, top - at), LINING)
     block(bm, ((x0 + x1) / 2, (y0 + y1) / 2, max(zs) + H + .25), (x1 - x0, y1 - y0, .1), LINING)
     mid = V(((x0 + x1) / 2, (y0 + y1) / 2, 0))
     if c["kind"] == "lift":
         both(bm, c["id"] + "_Shaft")
-        rest = DECK["Deck_02"]
+        rest = DECK["Deck_02"]                                        # where the watch room is
         car = empty(c["id"], root, mid + V((0, 0, rest)))
         bm = bmesh.new()
         X, Y = (x1 - x0) / 2, (y1 - y0) / 2
         block(bm, (0, 0, -.06), (X * 2 - .02, Y * 2 - .06, .12), WOOD)
         block(bm, (0, 0, H + .04), (X * 2 - .06, Y * 2 - .06, .08), LINING)
-        for p, s in (((0, -Y + .05, H / 2), (X * 2 - .06, .05, H)), ((0, Y - .05, H / 2), (X * 2 - .06, .05, H)), ((-side * (X - .05), 0, H / 2), (.05, Y * 2 - .06, H))):
+        for p, s in (((0, -Y + .05, H / 2), (X * 2 - .06, .05, H)), ((0, Y - .05, H / 2), (X * 2 - .06, .05, H)), *([((-side * (X - .05), 0, H / 2), (.05, Y * 2 - .06, H))] if len(sides) == 1 else [])):
             block(bm, p, s, WOOD)
         both(bm, c["id"] + "_Car", car)
     else:

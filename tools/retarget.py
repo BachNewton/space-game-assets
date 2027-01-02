@@ -1328,6 +1328,25 @@ class Body(mv.Mover):
         np.maximum.at(top, i[near], g[j[near], 2])
         return float(np.percentile(top - h[:, 2], 99))
 
+    def lap(self, p, part, lift=None):
+        """Hands resting on the thighs of the pose as it stands; part 0 is at the hip, 1 at the knee. The right one lies a little further back, and no arm is stretched to get there."""
+        r = self.r
+        for t, sd in SIDE.items():
+            hip, knee, sh = p.world(f"thigh_{t}")[1], p.world(f"shin_{t}")[1], p.world(f"upper_arm_{t}")[1]
+            along = unit(knee - hip)
+            up = unit(np.cross(np.cross(along, [0, 0, 1.]), along))
+            hand = .08 * r.size
+            want = np.broadcast_to(np.asarray(part, float).ravel() - (.09 if t == "R" else 0), (p.F,)).copy()
+            for _ in range(12):
+                thick = np.interp(want, np.linspace(0, 1, 11), r.thigh_front)[:, None]
+                wrist = hip + along * r.L1 * want[:, None] + up * (np.minimum(thick, 1.6 * r.thigh_r) + .030 * r.size + (lift or {}).get(t, 0)) + vec(sd * .016 * r.size, 0, 0)
+                far = np.linalg.norm(wrist - sh, axis=1) > .955 * r.arm       # an elbow bent by some 35 degrees
+                if not far.any():
+                    break
+                want -= .05 * far
+            p.reach(t, wrist, along + vec(-sd * (.12 if t == "L" else .26), 0, -.10 - .1 * hand), -up + vec(-sd * .1, 0, 0), vec(sd * .75, .65, -.35))
+            self.rest_hand(p, t, -5) if self.whole_hand else p.curl(t, 13, self.s)
+
     def seated_pose(self):
         p, b = super().sit_down(np.array([0., .999, 1.]), False)
         q = Pose(self.r, 1)
@@ -2939,6 +2958,16 @@ def measure(body, anim, name, note, planted):
     return out
 
 
+def spared(values, step, kind):
+    """Whether every step-th key is enough: a straight line between those left stays within a fiftieth of a degree, or a twentieth of a millimeter, of all the others."""
+    at = np.arange(len(values))
+    line = np.stack([np.interp(at, at[::step], values[::step, c]) for c in range(values.shape[1])], 1)
+    if kind == "VEC4":
+        line /= np.linalg.norm(line, axis=1, keepdims=True)
+        return 2 * np.linalg.norm(line - values, axis=1).max() < math.radians(.02)
+    return np.abs(line - values).max() < 5e-5
+
+
 def build(source, target=None, species="human", settings=None, only=None):
     target = target or source
     side = os.path.splitext(source)[0] + ".movement.json"
@@ -2999,10 +3028,11 @@ def build(source, target=None, species="human", settings=None, only=None):
 
         def channel(node, path, values, kind):
             still = np.abs(values - values[0]).max() < 1e-6
-            values = values[[0, -1]] if still else values
-            if still not in times:
-                times[still] = glb.add((np.array([0, p.F - 1]) if still else np.arange(p.F)) / FPS, "SCALAR")
-            anim["samplers"].append(dict(input=times[still], output=glb.add(values, kind), interpolation="LINEAR"))
+            step = p.F - 1 if still else next(k for k in (6, 5, 4, 3, 2, 1) if (p.F - 1) % k == 0 and (k == 1 or spared(values, k, kind)))
+            values = values[::step]
+            if step not in times:
+                times[step] = glb.add(np.arange(0, p.F, step) / FPS, "SCALAR")
+            anim["samplers"].append(dict(input=times[step], output=glb.add(values, kind), interpolation="LINEAR"))
             anim["channels"].append(dict(sampler=len(anim["samplers"]) - 1, target=dict(node=node, path=path)))
 
         for k, n in enumerate(rig.ids):

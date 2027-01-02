@@ -1,0 +1,28 @@
+{
+ "id": "plant_hazel",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Hazel",
+ "state": "ready",
+ "short": "A shrub with many stems from one foot, and cut boughs of it.",
+ "long": "Cut it down to the ground, and it comes back with more stems. Its straight shoots make handles, baskets and poles.",
+ "model": "plants/hazel/hazel.glb",
+ "values": {
+  "form": "shrub",
+  "species": "Corylus avellana",
+  "shapes": {
+   "hazel_a": {
+    "height_m": 1.64
+   },
+   "hazel_b": {
+    "height_m": 1.15
+   },
+   "hazel_bough": {
+    "height_m": 0.72
+   },
+   "hazel_bough_dry": {
+    "height_m": 0.7
+   }
+  }
+ }
+}

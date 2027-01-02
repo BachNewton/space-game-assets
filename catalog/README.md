@@ -98,10 +98,11 @@ Quests, conversations and scenes are data, like everything else. They hold no co
 | `dialogue` | Nodes that lead to each other, starting with `first`, or with the first of `begins` that is true. A node has a speaker and a line, and then `next` (or the first of its `branches` that is true), or `answers` for the player, or `answers_of` (the answers of an earlier node again, without those given already in this talk), or none of these: then it ends |
 | `thing` | Something that the player looks at closely: `looks` says what they see (the first that fits), `uses` what they can do with it, without a word said. A list to write on, a wall to listen at, a tray to carry |
 | `scene` | Acts in order, seen through the player's own eyes. It never asks the player to be quick, and never decides anything for them |
+| `battle` | What is at stake between ships, what the player can order, and how it can end. **Our draft:** see "Battles" below |
 | `quest` | Steps. A step is done when its `done_when` is true. Then comes the first of its `branches` that is true, or else `next`, or an ending (`ends`). `story` says how it holds the player (below) |
 
-**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `watch`, `speaks_to`, `talked`, `has`, `quest` (with `is`), `did` (with `to`, and `at_least` or `at_most`), `supply` (with `in` and `is`) or `trade_with` (with `is`).
-**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave`, `supply` (with `in` and `to`) or `trade_with` (with `to`), `pass_hours` (with `with` and `at`) or `pass_until` (the next `day`, `evening` or `night` watch). Both are the same everywhere, in `catalog/schema/story.json`.
+**Conditions** (`starts_when`, `done_when`, `needs`, `when`) ask exactly one thing: `all`, `any`, `not`, `fact` (with `is` or `at_least`), `trust` (with `at_least`), `in_room`, `at`, `used`, `watch`, `speaks_to`, `talked`, `has`, `quest` (with `is`), `did` (with `to`, and `at_least` or `at_most`), `supply` (with `in` and `is`) or `trade_with` (with `is`); in a battle also `ship` and `ordered`.
+**Effects** (`does`, `on_start`, `on_done`, `at_end`) change exactly one thing each, in the order of the list: `set`, `add`, `trust`, `give`, `take`, `start`, `appear` (with `at`), `leave`, `supply` (with `in` and `to`) or `trade_with` (with `to`), `pass_hours` (with `with` and `at`) or `pass_until` (the next `day`, `evening` or `night` watch), or `damage` (with `part` and `rooms`). Both are the same everywhere, in `catalog/schema/story.json`.
 
 **Deeds** (`did`) are what the player does in the world, without a word. The engine keeps a diary of them in the saved game: what, to which id, where, and when (in days of the game). It writes down
 **every** deed from the first minute, also those that no story asks for yet, because a later story may. A deed that stands in `noted_deeds` is asked about by some story: then the player's character makes a note of it, seen and heard.
@@ -177,6 +178,24 @@ Answers say the same with `noted`, and `note` is the line that they write (`stor
 - **`holds`**: the player has heard the line `threshold` (`<entry>.<node>`) before they are held, and `way_out` is something that they can always bring about. Whoever wants out early gets out by a deed, never by a menu. With `stays` the player has promised not to leave the room until then.
 - **A step that holds nobody** says in `away` how things stand while the player is elsewhere, for however long. If they come back after a day or more, the person in `back` says its one or two sentences when they first meet, once for each step. Nothing changes meanwhile: the hours of a story move only through what the player does.
 - **Try it:** `python tools/play.py` plays all of it in the terminal, by these rules alone. `--all` walks through it by itself and finds dead ends, lines that nobody can hear, answers that do the same, and steps that can't be left and taken up again. It is short enough to be read as an example of a reader.
+
+### Battles
+
+**The format is our draft, and the engineers of the game decide on the final one.** It says what a battle is about and what people say. How ships fly, aim, hit and take damage isn't in it, and no numbers are.
+
+| Field | What it holds |
+|---|---|
+| `stake` | What it is about besides winning. For people who build and test |
+| `ships` | Who takes part: `side` (`ours`, `theirs`, `between`), where it `begins` and what it `wants`, in words, and `gives_way`: `when` it stops wanting that, and what one sees then (`shows`) |
+| `orders` | What the player can say, `text`, and `to` whom. `verb` is one of `stand_between`, `keep_distance`, `follow`, `tow`, `aim_at`, `hold_fire`, `break_off`; `of` names the ship, `part` what is aimed at. `objects` is what that person says against it, once, before they do it. `does` changes the story at once |
+| `calls` | What is called out when something happens, by `who`, in several wordings: `hit`, `shield_worn`, `shield_down`, `hull_hurt`, `pulled_closer`, `pulled_free`, `fires`, `gives_way`, and `quiet` when nothing does |
+| `turns` | Dialogues that begin once, as soon as their `when` is true, or at the start without one. The battle goes on around them |
+| `ends` | The first that is true ends it. `how`: `agreed`, `achieved`, `left`, `nothing_done` or `lost`. There is always one for each of the last three, and the story goes on after it |
+
+- A battle begins with the effect `start`. Orders can be given from every room in which the bridge can hear the player. The crew goes on with the last one.
+- **Conditions:** `ship` with `shield` (`whole`, `worn`, `down`), with `hull` (`whole`, `hurt`, `failing`) or with `near` another ship (`inside`, `close`, `away`); and `ordered`, an order of this battle that was given. What these words mean in numbers is up to the engine.
+- **Effect:** `damage` hurts a `part` of a ship, which is a section from its `files.sections_data`, and can be seen in its `rooms`, until a story or a shipyard mends it.
+- The example is `the_gate`, in the quest `nine_days`.
 
 - **Text:** every line has an id of its own in `catalog/text/en.json`, such as `<dialogue>.<node>.answer_2`, with its speaker and whether it is spoken. A translation is a copy with the same ids. Recordings get the same ids as names.
 - `draft: true` means that the words aren't accepted yet. Build with them, but don't record or translate them.

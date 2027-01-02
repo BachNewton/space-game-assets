@@ -1,6 +1,6 @@
 """The pictures of Open Door's Register of the Missing: a card for every name, each in the script of its own people, and the room's signs. Ordinary Python, and the build of the room runs it by itself.
 
-    python common-resolve/missing_pictures.py <folder>      writes missing_cards_1.jpg, missing_cards_2.jpg, missing_sheet.jpg and missing_floor.jpg
+    python common-resolve/missing_pictures.py <folder>      writes missing_cards_1.jpg, missing_cards_2.jpg, missing_sheet.jpg, and the floor and the big table: missing_floor.jpg, missing_table.jpg and their _orm.jpg
 
 The names are made up from the sound of each language (`sound` in catalog/entries/culture) and belong to nobody in a story. A person whom a story looks for has a card that a game writes: Screen_Case_nn.
 """
@@ -9,7 +9,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from arrivals_pictures import HERE, ICE, MID, NAVY, PEOPLES, WHITE, arrow, fit, font, own_name  # noqa: E402
+from arrivals_pictures import HERE, ICE, MID, NAVY, PEOPLES, WHITE, arrow, fit, font, own_name, papers  # noqa: E402
 
 CARD, COLS, LINES = (160, 70), 25, 58            # pixels of a card, and how many stand on a sheet
 COUNT = {"human": 480, "selvane": 12, "joined": 6, "kesh": 140, "idrin": 60, "likewise": 90, "tender": 90}      # different cards of a people. All others: 200
@@ -17,6 +17,7 @@ SIGNS = {"Found": "found", "Ask for a name": "ask for a name", "Register of the 
 SIZE = 4096
 FLOOR = 25.0, (11.5, -33.8)                      # the floor's picture: how many meters it covers, and where it begins
 RECTS = {"LOOKING": (0, 0, 2560, 416), "CASE": (2560, 0, 640, 280), "FIND": (3200, 0, 672, 416)}
+RECTS.update({n: (3880 + 106 * (k % 2), 8 + 204 * (k // 2), 100, 196) for k, n in enumerate(("NOTE_0", "NOTE_1", "FORM", "LABEL"))})
 RECTS.update({n: (k % 4 * 1024, 416 + k // 4 * 224, 1024, 224) for k, n in enumerate(SIGNS)})
 RECTS.update({f"name_{p}": (k % 8 * 512, 640 + k // 8 * 160, 512, 160) for k, p in enumerate(PEOPLES)})
 SOUND = {"amarit": ("ma ri mar sa te ta me re sim", "m r t"), "brannoc": ("bra gar dor bur rho gra dun bor har", "gh r n d"), "hallin": ("ha li lae nae hael il en lo hi", "n l "), "idrin": ("i dre li sa ren ca the ve", "th n s"),
@@ -107,18 +108,24 @@ def draw(folder):
             d.text((w / 2, h * .38), own.lower() if p != "idrin" else own, font=fit(d, own.lower(), h * .50, w * .90, p), fill=WHITE, anchor="mm")
             d.text((w / 2, h * .82), common, font=fit(d, common, h * .20, w * .8, bold=False), fill=ICE, anchor="mm")
         put(f"name_{p}", paint)
+    papers(put)
     x, y, w, h = RECTS["FIND"]                   # what stands on the table's glass until somebody asks
     sheet.paste(Image.open(os.path.join(HERE, "..", "ui", "instruments", "station_register.png")).convert("RGB").resize((w, h), Image.LANCZOS), (x, y))
     sheet.save(os.path.join(folder, "missing_sheet.jpg"), quality=93)
 
 
+TABLE = 5.0, (-2.5, -2.5)                        # the big table's picture, in meters of the table itself
+
+
 def floor(folder):
-    """The carpet: a path runs along the walls, and it is deepest where most people stood."""
+    """The carpet: along the walls its pile is trodden flat, most of all where most people stood. And the top of the table, polished by the arms of those who sat at it."""
     import worn_floor
     wall = [(13.35, -10.1), (28.3, -10.0), (26.95, -13.3), (24.35, -17.6), (21.6, -20.9), (17.0, -22.9), (13.35, -23.6), (13.35, -10.1)]
-    worn_floor.draw(os.path.join(folder, "missing_floor.jpg"), *FLOOR, [([(11, -35), (36, -35), (36, -8), (11, -8)], (.022, .038, .070), (.112, .113, .116))],
-                    [(wall, .95, .75), ([(12.3, -15), (15.0, -14.0)], 1.0, .9), ([(12.3, -15), (17, -18.5), (20.6, -23.6)], .9, .7), ([(13.5, -15), (18.5, -14.6)], .8, .45)],
-                    [(16.3, -10.15, 1.15, 1), (21.1, -10.15, 1.15, 1), (22.9, -20.0, 1.3, 1), (14.9, -13.6, .8, .8), (19.6, -24.4, 1.6, .6), (20.5, -15.8, 2.6, .35)], 9)
+    worn_floor.draw(os.path.join(folder, "missing_floor.jpg"), *FLOOR, [dict(outline=[(11, -35), (36, -35), (36, -8), (11, -8)], color=(.020, .036, .068), worn=(.088, .104, .132), rough=.96, worn_rough=.70)],
+                    [(wall, .95, .85), ([(12.3, -15), (15.0, -14.0)], 1.0, .9), ([(12.3, -15), (17, -18.5), (20.6, -23.6)], .9, .75), ([(13.5, -15), (18.5, -14.6)], .8, .55)],
+                    [(16.3, -10.15, 1.15, 1), (21.1, -10.15, 1.15, 1), (22.9, -20.0, 1.3, 1), (14.9, -13.6, .8, .9), (19.6, -24.4, 1.6, .65)], 9)
+    worn_floor.draw(os.path.join(folder, "missing_table.jpg"), *TABLE, [dict(outline=[(-2.4, -1), (2.4, -1), (2.4, 1), (-2.4, 1)], color=(.300, .195, .108), worn=(.430, .318, .205), rough=.56, worn_rough=.26)],
+                    [([(x - .22, s * .66), (x + .22, s * .66)], .22, 1) for s in (-1, 1) for x in (-1.35, -.45, .45, 1.35)], [(x, s * .48, .20, .45) for s in (-1, 1) for x in (-1.35, -.45, .45, 1.35)], 4, 2048, .06)
 
 
 if __name__ == "__main__":

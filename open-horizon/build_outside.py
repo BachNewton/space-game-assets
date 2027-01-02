@@ -33,11 +33,11 @@ MATS = {"Hull white": ((.60, .60, .565), .55, 0, 0, 1, "painted"), "Hull white w
         "Mended wood": ((.50, .31, .15), .6, 0, 0, 1, "wood"), "Rib wood": ((.235, .125, .06), .5, 0, 0, 1, "wood"), "Seam": ((.03, .026, .022), .9, 0, 0, 1, None),
         "Bare alloy": ((.42, .41, .39), .38, .9, 0, 1, "brushed"), "Bronze fittings": ((.42, .27, .12), .4, .9, 0, 1, "cast"), "Marigold marking": ((.68, .29, .03), .55, 0, 0, 1, "painted"),
         "Tank green": ((.155, .235, .17), .5, 0, 0, 1, "painted"), "Cord": ((.42, .32, .19), .9, 0, 0, 1, "cloth"), "Glass": ((.10, .15, .125), .06, 0, 0, .17, None),
-        "Cabin light": ((1, .72, .42), .4, 0, 2.0, 1, None), "Dark room": ((.022, .024, .026), .12, 0, 0, 1, None), "Day lamp": ((1, .93, .80), .5, 0, 26, 1, None),
-        "Engine core": ((1, .47, .10), .5, 0, 4.2, 1, None), "Engine rim": ((1, .30, .035), .5, 0, 1.3, 1, None), "Warm vent": ((1, .42, .09), .5, 0, .9, 1, None),
+        "Cabin light": ((1, .66, .33), .25, 0, 1.5, 1, None), "Dark room": ((.022, .024, .026), .12, 0, 0, 1, None), "Day lamp": ((1, .93, .80), .5, 0, 26, 1, None),
+        "Engine core": ((1, .40, .065), .5, 0, 1.9, 1, None), "Engine rim": ((1, .26, .03), .5, 0, .8, 1, None), "Warm vent": ((1, .36, .06), .5, 0, .55, 1, None),
         "Port light": ((1, .03, .02), .4, 0, 6, 1, None), "Starboard light": ((.02, 1, .12), .4, 0, 6, 1, None), "Stern light": ((1, .97, .9), .4, 0, 6, 1, None),
-        "Leaf": ((.075, .20, .03), .6, 0, .20, 1, None), "Leaf pale": ((.20, .34, .06), .6, 0, .20, 1, None), "Blossom": ((.75, .42, .30), .6, 0, .25, 1, None), "Root": ((.30, .20, .11), .8, 0, .16, 1, None),
-        "Soil": ((.05, .032, .02), .95, 0, 0, 1, None), "Path": ((.36, .30, .22), .9, 0, 0, 1, None), "Force field": ((1, .55, .15), .5, 0, .5, .12, None)}
+        "Leaf": ((.075, .20, .03), .6, 0, .45, 1, None), "Leaf pale": ((.20, .34, .06), .6, 0, .40, 1, None), "Blossom": ((.75, .42, .30), .6, 0, .25, 1, None), "Root": ((.30, .20, .11), .8, 0, .16, 1, None),
+        "Soil": ((.05, .032, .02), .95, 0, 0, 1, None), "Path": ((.36, .30, .22), .9, 0, 0, 1, None), "Force field": ((1, .55, .15), .5, 0, .10, .035, None)}
 NAMES, MAT = list(MATS), {}
 for name, (c, rough, metal, glow, alpha, kind) in MATS.items():
     m = MAT[name] = bpy.data.materials.new(name)
@@ -45,6 +45,8 @@ for name, (c, rough, metal, glow, alpha, kind) in MATS.items():
     p = m.node_tree.nodes["Principled BSDF"]
     p.inputs["Base Color"].default_value, p.inputs["Roughness"].default_value, p.inputs["Metallic"].default_value = (*c, 1), rough, metal
     if glow:
+        if name not in ("Leaf", "Leaf pale", "Blossom", "Root", "Force field"):
+            p.inputs["Base Color"].default_value = (*[v * .06 for v in c], 1)      # dark in itself, so that sunlight doesn't wash its color out
         p.inputs["Emission Color"].default_value, p.inputs["Emission Strength"].default_value = (*c, 1), glow
     if alpha < 1:
         p.inputs["Alpha"].default_value = alpha
@@ -254,8 +256,23 @@ def hull(k):
             y = y1
     M = T(0, Y0, -KEYS[0][1]) @ Matrix.Rotation(rad(90), 4, "X")  # z ahead: the collar in the bow
     b.lathe(M, [(1.66, -.55), (1.66, -.10), (1.56, .04), (1.25, .08)], ["Rib wood", "Rib wood", "Bronze fittings"], 48)
-    b.lathe(M, [(1.2, -.1), (1.2, .54), (1.14, .6), (.86, .6), (.8, .54), (.8, .1), (0, .1)], ["Bare alloy", "Bare alloy", "Bare alloy", "Marigold marking", "Bare alloy", "Hull white worn"], 48)
+    b.lathe(M, [(1.2, -.1), (1.2, .54), (1.14, .6), (.86, .6), (.8, .54), (.8, .1)], ["Bare alloy", "Bare alloy", "Bare alloy", "Marigold marking", "Bare alloy"], 48)
+    door_in(b, M @ T(0, 0, .12))
     return b
+
+
+def door_in(b, M):
+    """The pressure door inside a collar: seven planks, two iron bands and a wheel."""
+    for i in range(7):
+        x = -.6 + .2 * i
+        b.box(M @ T(x, 0, 0), (.19, 2 * math.sqrt(.80 ** 2 - min(.79, abs(x) + .09) ** 2), .08), "Rib wood" if i % 2 else "Weathered wood", .015)
+    for s in (1, -1):
+        b.box(M @ T(0, s * .36, .055), (1.34, .12, .05), "Bare alloy", .01)
+    b.lathe(M @ T(0, 0, .17), [(.25, 0), (.28, .025), (.25, .05), (.22, .025), (.25, 0)], "Bronze fittings", 20)
+    b.tube([M @ Vector((0, 0, .03)), M @ Vector((0, 0, .21))], .05, "Bronze fittings", 8)
+    for a in (0, 60, 120):
+        q = Matrix.Rotation(rad(a), 4, "Z")
+        b.tube([M @ q @ Vector((-.24, 0, .195)), M @ q @ Vector((.24, 0, .195))], .02, "Bronze fittings", 5)
 
 
 def window(b, M, w, h, lit):
@@ -269,7 +286,7 @@ def window(b, M, w, h, lit):
 def lid(b, M, r=.42):
     """A round hatch for tending what lies behind: rim, lid, wheel, two hinges."""
     b.lathe(M, [(r + .12, -.05), (r + .12, .15), (r + .06, .18), (r, .18), (r, .12)], "Bronze fittings", 24)
-    b.lathe(M, [(r + .01, .13), (r - .03, .165), (.10, .19), (0, .19)], "Hull white worn", 24)
+    b.lathe(M, [(r + .01, .13), (r - .03, .165), (.10, .19), (0, .19)], "Weathered wood", 24)
     b.lathe(M @ T(0, 0, .25), [(.20, 0), (.225, .02), (.20, .04), (.175, .02), (.20, 0)], "Bronze fittings", 16)
     b.tube([M @ Vector((0, 0, .18)), M @ Vector((0, 0, .29))], .03, "Bronze fittings", 6)
     for a in (0, 60, 120):
@@ -306,7 +323,7 @@ def fittings(k):
         lamp(b, facing(y - .95, d, .03))
     for d in (52, -52):                                          # a rope to hold on to, from bow to tail, through an eye every 2.4 m
         eyes = [-54 + 2.4 * i for i in range(41)]
-        rope = [skin(a + (c - a) * u, d, .25 - .10 * math.sin(math.pi * u)) for a, c in zip(eyes, eyes[1:]) for u in (0, .25, .5, .75)] + [skin(eyes[-1], d, .25)]
+        rope = [skin(a + (c - a) * u, d, .25 - .025 * math.sin(math.pi * u)) for a, c in zip(eyes, eyes[1:]) for u in (0, .25, .5, .75)] + [skin(eyes[-1], d, .25)]
         b.tube(rope, .022, "Cord", 6)
         for y in eyes:
             M = facing(y, d, .02)
@@ -367,7 +384,7 @@ def under(x, y, d=0.0):
 
 def shelf(k):
     b, rnd, n = Part(), random.Random(500 + k), 21
-    ys = [GARDEN[0] - .4 + (GLASS_END + .8 - GARDEN[0]) * i / n for i in range(n + 1)]
+    ys = [GARDEN[0] - .4 + (GLASS_END + .9 - GARDEN[0]) * i / n for i in range(n + 1)]
     for s in (1, -1):
         def X(y, t):
             w = line(y)[2] - .25
@@ -393,12 +410,21 @@ def shelf(k):
                     b.tube([at(t, v, bulge(t, v) + .03) for v in (.02, .2, .5, .8, .98)], .03, "Cord", 6)
             elif kind == 1:                                      # a pane where one sees the roots
                 sheet(6, lambda t, v: -.20, "Soil")
-                for _ in range(26):
-                    t, v, pts = rnd.uniform(.08, .92), rnd.uniform(.1, .9), []
-                    for q in range(6):
-                        pts.append(at(t, v, -.19 + .035 * q))
-                        t, v = min(.97, max(.03, t + rnd.gauss(0, .045))), min(.95, max(.05, v + rnd.gauss(0, .09)))
-                    b.tube(pts, [.028 - .004 * q for q in range(6)], "Root", 5)
+                for q in range(15):
+                    t, v, turn = rnd.uniform(.03, .97), .03 + .94 * (q % 2), rnd.gauss(0, .35)
+                    way, pts = (1 if v < .5 else -1), []
+                    for step in range(13):                       # from a knee into the field, thinner and thinner
+                        pts.append(at(t, v, -.185 + .055 * math.sin(step * .9 + q) ** 2))
+                        turn = .75 * turn + rnd.gauss(0, .30)
+                        t, v = min(.98, max(.02, t + .018 * turn)), min(.98, max(.02, v + way * .055))
+                        if step in (4, 7):                       # and it forks
+                            f, g, u, fork = t, v, turn + rnd.choice((-1.6, 1.6)), []
+                            for c in range(6):
+                                fork.append(at(f, g, -.17 + .01 * c))
+                                u += rnd.gauss(0, .35)
+                                f, g = min(.98, max(.02, f + .022 * u)), min(.98, max(.02, g + way * .035))
+                            b.tube(fork, [.013 - .002 * c for c in range(6)], "Root", 5)
+                    b.tube(pts, [.032 - .0023 * c for c in range(13)], "Root", 6)
                 sheet(6, lambda t, v: .05, "Glass")
                 for t in (.02, .34, .66, .98):
                     b.beam([at(t, 0), at(t, 1)], out(X(y, t)), .09, .12, "Rib wood", .015)
@@ -539,7 +565,7 @@ def glass():
             timber(fr, [sail(g, a / 3, y) for a in range(3 * NA + 1)], .34 if big else .11, .46 if big else .20, "Rib wood" if big else "Weathered wood")
             if big:                                              # a bronze shoe where the rib stands on the gunwale
                 for a, e in ((0, E0), (NA, E1)):
-                    fr.box(Matrix.Translation(sail(g, a, y)) @ Matrix.Rotation(rad(-120 * g - e), 4, "Y") @ T(0, 0, .05), (.50, .50, .60), "Bronze fittings", .04)
+                    fr.box(Matrix.Translation(sail(g, a, y)) @ Matrix.Rotation(rad(-120 * g - e), 4, "Y") @ T(0, .013, .05), (.53, .52, .62), "Bronze fittings", .04)
         for a in range(NA + 1):
             rim = a in (0, NA)
             timber(fr, [sail(g, a, y) for y in ys], .22 if rim else .10, .30 if rim else .17, "Hull white" if rim else "Weathered wood")
@@ -560,8 +586,24 @@ def glass():
     for a in range(N):
         big = a % 6 == 3
         timber(fr, [r[a] for r in ring], .26 if big else .09, .36 if big else .17, "Rib wood" if big else "Weathered wood")
+    for g in range(3):                                           # each hull sends a stem of white planks to the middle: three boats, tied together at the bow
+        way = [(-47.6, 11.02), (-49, 10.55), (-50.3, 9.85), (-51.7, 8.6), (-53, 7.1), (-54, 5.45), (-54.85, 3.7), (-55.35, 2.2), (-55.55, .9)]
+        mid = [Vector((0, y, -r)) for y, r in way]
+        for s in (-1, 0, 1):
+            pts = [spin(g) @ (p + Vector((s * (.62 - .30 * i / 8), 0, 0))) for i, p in enumerate(mid)]
+            ups = []
+            for i in range(len(mid)):
+                d = mid[min(i + 1, 8)] - mid[max(i - 1, 0)]
+                ups.append((spin(g).to_3x3() @ Vector((0, d.z, -d.y))).normalized())
+            ups = [u if u.dot(spin(g).to_3x3() @ Vector((0, -1, -1))) > 0 else -u for u in ups]
+            fr.beam([p + u * .05 for p, u in zip(pts, ups)], ups, .60 - .0 * s, .26 if s else .34, "Hull white" if s else "Hull white worn", .04)
+        for i in (1, 4, 7):                                      # bands hold the planks of a stem
+            p, u = spin(g) @ mid[i], ups[i]
+            x = spin(g).to_3x3() @ Vector((1, 0, 0))
+            w = .62 - .30 * i / 8 + .36
+            fr.beam([p + x * q * w + u * .30 for q in (-1, 1)], u, .16, .13, "Bronze fittings", .02)
     M = T(0, fine[-1][0], 0) @ Matrix.Rotation(rad(90), 4, "X")
-    fr.lathe(M, [(1.16, -.25), (1.16, .05), (1.02, .16), (.52, .20), (.5, .14), (0, .14)], ["Rib wood", "Rib wood", "Rib wood", "Bronze fittings", "Cabin light"], 36)
+    fr.lathe(M, [(1.30, -.30), (1.30, .30), (1.12, .46), (.40, .56), (.30, .62), (0, .64)], ["Rib wood", "Rib wood", "Rib wood", "Bronze fittings", "Bronze fittings"], 36)
     return gl, fr
 
 
@@ -569,12 +611,21 @@ def middle():
     """Inside the glass: the day lamp and the garden's two end walls."""
     b, N = Part(), 72
     for y, d in ((GARDEN[0] - .15, 1), (GARDEN[1] + .15, -1)):
-        for r0, r1 in ((6.1, 11.3), (1.1, 1.3)):                 # boards outside the cabins' ring, open glazing bars inside it
-            for i in range(N):
-                P = [seat(polar(360 * (i + a) / N, r, y))[0] for a, r in ((0, r0), (1, r0), (1, r1), (0, r1))]
-                mat = "Hull white worn" if i % 6 else "Rib wood"
-                b.face(P, mat)
-                b.face([p + Vector((0, .12, 0)) for p in P][::-1], mat)
+        rnd = random.Random(int(y * 10))
+        for i in range(36):                                      # a trellis with panes, where beans and ivy climb: one looks from the commons down the whole garden
+            a0, a1 = 10 * i, 10 * (i + 1)
+            P = [seat(polar(a, r, y))[0] for a, r in ((a0, 6.2), (a1, 6.2), (a1, 11.3), (a0, 11.3))]
+            b.face([p + Vector((0, .02, 0)) for p in P], "Glass")
+            b.face([p - Vector((0, .02, 0)) for p in P][::-1], "Glass")
+            b.beam([P[0], P[3]], Vector((0, d, 0)), .09 if i % 3 else .20, .14 if i % 3 else .22, "Weathered wood" if i % 3 else "Rib wood")
+            for q in range(70):
+                r = 11.1 - 4.8 * rnd.random() ** (1.3 if i % 4 else 2.5)
+                c = seat(polar(a0 + rnd.gauss(0, 1.3), r, y))[0] + Vector((0, d * rnd.uniform(.16, .34), 0))
+                e, f = (Vector([rnd.gauss(0, .11), rnd.gauss(0, .04), rnd.gauss(0, .11)]) for _ in range(2))
+                b.face([c + e, c + f, c - e, c - f], rnd.choice(("Leaf", "Leaf", "Leaf pale")))
+        for r in (7.9, 9.6, 11.2):
+            for run in clear_runs([polar(5 * i, r, y) for i in range(72)], True, .05):
+                b.beam(run, Vector((0, d, 0)), .09, .13, "Weathered wood")
         for i in range(12):
             b.beam([polar(30 * i, 1.25, y + .06), polar(30 * i, 6.1, y + .06)], Vector((0, d, 0)), .10, .14, "Rib wood")
         for r in (3.6, 6.1):
@@ -587,6 +638,39 @@ def middle():
     for y in range(GARDEN[0] + 5, GARDEN[1], 9):
         for g in range(3):
             b.tube([polar(120 * g + 60, .15, y), polar(120 * g + 60, 11.5, y)], .018, "Bare alloy", 6)
+    return b
+
+
+def commons():
+    """What one sees through the bow: a deck, the long table, the galley, lamps. A game hides it where the finished commons is shown."""
+    b, w = Part(), lambda y: math.sqrt(max(0, (next(r + (q - r) * (y - a) / (c - a) for (a, r), (c, q) in zip(FRONT, FRONT[1:]) if a >= y >= c) - .45) ** 2 - G * G))     # noqa: E731
+    ys = [-36.4 - .6 * i for i in range(23)]
+    for y, y1 in zip(ys, ys[1:]):
+        n = 12
+        for i in range(n):
+            u0, u1 = -1 + 2 * i / n, -1 + 2 * (i + 1) / n
+            b.face([(u0 * w(y1), y1, -G), (u1 * w(y1), y1, -G), (u1 * w(y), y, -G), (u0 * w(y), y, -G)], "Weathered wood" if (i + int(-y * 2)) % 5 else "Mended wood")
+    b.box(T(1.4, -43, -G + .74), (1.05, 6.2, .07), "Rib wood", .02)
+    for s in (1, -1):
+        b.box(T(1.4 + s * .95, -43, -G + .44), (.34, 6.0, .06), "Weathered wood", .02)
+        for y in (-45.6, -43, -40.4):
+            b.box(T(1.4 + s * .95, y, -G + .21), (.28, .08, .41), "Rib wood")
+    for y in (-45.4, -43, -40.6):
+        b.box(T(1.4, y, -G + .36), (.8, .10, .70), "Rib wood")
+    b.box(T(3.5, -38.4, -G + .46), (.7, 2.6, .92), "Hull white worn", .02)
+    b.box(T(3.5, -38.4, -G + .945), (.8, 2.7, .05), "Rib wood", .01)
+    for i in range(9):                                           # lamps on long cords over the table, hung where somebody sat last
+        x, y, z = 1.4 + .9 * math.sin(i * 2.4), -46.2 + .85 * i, -G + 2.5 + .7 * math.sin(i * 1.7)
+        b.lathe(T(x, y, z), [(0, -.20), (.15, -.14), (.20, 0), (.15, .14), (.04, .19)], "Cabin light", 12)
+        b.tube([Vector((x, y, z + .18)), Vector((x, y, z + 2.2 + .3 * (i % 3)))], .012, "Cord", 5)
+    rnd = random.Random(5)
+    for x, y in ((-3.4, -39), (3.2, -46.5), (-1.2, -48.2), (-3.7, -41.5)):
+        b.lathe(T(x, y, -G), [(.24, 0), (.34, .5), (.30, .5), (.28, .42), (0, .42)], "Bronze fittings", 14)
+        for q in range(60):
+            a, h = rnd.uniform(0, 6.28), rnd.uniform(.3, 1.3)
+            c = Vector((x + math.cos(a) * h * .35, y + math.sin(a) * h * .35, -G + .45 + h * .9))
+            e, f = (Vector([rnd.gauss(0, .13) for _ in range(3)]) for _ in range(2))
+            b.face([c + e, c + f, c - e, c - f], "Leaf" if q % 3 else "Leaf pale")
     return b
 
 
@@ -673,6 +757,7 @@ panes, ribs = glass()
 panes.make("GardenGlass", parent=top)
 ribs.make("GardenRibs", parent=top)
 middle().make("Garden_Ends_Inside", parent=top)
+commons().make("Commons_Inside", parent=top)
 body().make("Body", parent=top)
 bay().make("Bay_01_Inside", parent=top)
 field = Part()

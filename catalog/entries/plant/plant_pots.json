@@ -24,6 +24,12 @@
    },
    "glass_daisy": {
     "height_m": 0.21
+   },
+   "bowl_dark": {
+    "height_m": 0.1
+   },
+   "ration_tin": {
+    "height_m": 0.05
    }
   }
  }

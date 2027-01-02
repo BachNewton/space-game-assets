@@ -20,6 +20,9 @@
    "basil_small": {
     "height_m": 0.21
    },
+   "basil_sprout": {
+    "height_m": 0.06
+   },
    "basil_seedling": {
     "height_m": 0.09
    }

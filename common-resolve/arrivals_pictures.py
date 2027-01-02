@@ -1,6 +1,6 @@
 """The pictures of Open Door's arrivals hall: its signs, and the name of every people in its own script. Ordinary Python, and the build of the room runs it by itself.
 
-    python common-resolve/arrivals_pictures.py <folder>      writes arrivals_sheet.jpg and arrivals_floor.jpg
+    python common-resolve/arrivals_pictures.py <folder>      writes arrivals_sheet.jpg, arrivals_floor.jpg and arrivals_floor_orm.jpg
 
 No picture tells a story, names a ship or shows an hour.
 """
@@ -22,6 +22,7 @@ RECTS.update({n: (k % 4 * 1024, 896 + k // 4 * 224, 1024, 224) for k, n in enume
 RECTS.update({n: (k % 4 * 1024, 1344 + k // 4 * 192, 1024, 192) for k, n in enumerate(WAYS)})
 RECTS.update({f"name_{p}": (k % 8 * 512, 1728 + k // 8 * 160, 512, 160) for k, p in enumerate(PEOPLES)})
 RECTS.update({f"child_{k}": (3456 + k % 4 * 160, 448 + k // 4 * 224, 160, 224) for k in range(8)})
+RECTS.update({n: (1040 + 190 * k, 1540, 176, 184) for k, n in enumerate(("NOTE_0", "NOTE_1", "FORM", "LABEL"))})
 NAVY, WHITE, ICE, MID, GOLD = (10, 24, 52), (236, 238, 240), (196, 220, 250), (70, 118, 190), (226, 166, 74)
 
 
@@ -131,19 +132,56 @@ def draw(folder):
             if k not in (2, 7):
                 shaky([(.05, .9), (.95, .9)], (60, 130, 72))
         put(f"child_{k}", paint, (r.randint(212, 226), r.randint(206, 216), r.randint(190, 204)))
+    papers(put)
     sheet.save(os.path.join(folder, "arrivals_sheet.jpg"), quality=93)
 
 
 def floor(folder):
-    """The hall's floor: blue before the gates, wood on the side where people rest, gray where they ask, and stone on the way through."""
+    """The hall's floor: blue before the gates, gray where they ask, and stone on the way through. Where people rest lie real boards."""
     import worn_floor
     box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]           # noqa: E731
+    gray = dict(color=(.118, .123, .130), worn=(.150, .150, .148), rough=.80, worn_rough=.42, tiles=(.60, .60))
     worn_floor.draw(os.path.join(folder, "arrivals_floor.jpg"), *FLOOR, [
-        (box(-12.1, -24.2, 12.1, -19.06), (.026, .052, .094), (.062, .078, .100)), (box(-12.1, -19.06, -1.5, -4.9), (.110, .066, .037), (.165, .118, .078), "boards"),
-        (box(1.5, -19.06, 12.1, -4.9), (.135, .140, .146), (.060, .058, .055)), (box(-1.5, -24.2, 1.5, -4.9), (.140, .134, .124), (.078, .071, .061))],
-        [([(0, -24), (0, -5)], 1.7, .75), ([(0, -23), (4.2, -20), (4.2, -18), (3.4, -15.4)], .9, .7), ([(0, -23), (-4.2, -20), (-4.2, -18), (-9.9, -14)], .8, .6), ([(1, -17.5), (7.5, -16.2), (11.8, -15)], .9, .8),
-         ([(-10.1, -16.2), (-10.3, -10.3), (-9.4, -6.4)], .8, .65), ([(3.2, -11), (1, -7), (0, -5)], .9, .5), ([(0, -23), (8.6, -21.5)], .8, .6), ([(-3.2, -11.6), (-1, -9)], .7, .6)],
-        [(3.5, -15.3, 1.1, 1), (-9.8, -13.9, 1.0, .9), (-10.9, -10.3, .6, .9), (-5.4, -11.6, 2.5, .45), (8.7, -21.5, .9, .8), (-10.2, -17.4, 1.0, .7), (0, -5.6, 1.3, .7), (10.9, -15, .9, .8)], 7)
+        dict(outline=box(-12.1, -24.2, 12.1, -19.06), color=(.026, .052, .094), worn=(.046, .074, .112), rough=.80, worn_rough=.44, tiles=(.60, .60)), dict(outline=box(1.5, -19.06, 12.1, -4.9), **gray),
+        dict(outline=box(-1.5, -24.2, 1.5, -4.9), color=(.128, .121, .110), worn=(.160, .150, .134), rough=.72, worn_rough=.34, tiles=(1.0, 1.0))],
+        [([(0, -24), (0, -5)], 1.7, .85), ([(0, -23), (4.2, -20), (4.2, -18), (3.4, -15.4)], .9, .9), ([(0, -23), (-4.2, -20), (-4.2, -18), (-9.9, -14)], .8, .8), ([(1, -17.5), (7.5, -16.2), (11.8, -15)], .9, .9),
+         ([(3.2, -11), (1, -7), (0, -5)], .9, .7), ([(0, -23), (8.6, -21.5)], .8, .8)],
+        [(3.5, -15.3, 1.1, 1), (8.7, -21.5, .9, .9), (0, -5.6, 1.3, .9), (10.9, -15, .9, .9), (8.6, -8.4, 1.0, .6)], 7)
+
+
+def scribble(d, w, h, seed, lines, ink, margin=.08):
+    """A page in somebody's hand, in the script of the humans. What it says is not meant to be read."""
+    import random
+    r = random.Random(seed)
+    words = "door harbor river small quiet orange letter stone winter north still seven garden window paper after before under moving".split()
+    for i in range(lines):
+        y, s = h * (margin + (1 - 2 * margin) * (i + .5) / lines), ""
+        f, wide = font(h * (1 - 2 * margin) / lines * .56, "human"), w * (1 - 2 * margin) * (r.uniform(.35, .8) if i % 5 == 4 else r.uniform(.86, 1))
+        while d.textlength(s + " " + r.choice(words), font=f) < wide and len(s) < 90:
+            s += " " + r.choice(words)
+        d.text((w * margin, y + r.gauss(0, h * .002)), s.strip(), font=f, fill=ink, anchor="lm")
+
+
+def papers(put):
+    """What lies on the tables and under the clips: two written pages, a form that is half filled in, and the label of a file."""
+    put("NOTE_0", lambda d, w, h: scribble(d, w, h, 1, 9, (34, 44, 92)), (214, 208, 190))
+    put("NOTE_1", lambda d, w, h: scribble(d, w, h, 2, 7, (52, 44, 40)), (198, 190, 166))
+
+    def form(d, w, h):
+        d.rectangle([w * .07, h * .06, w * .93, h * .15], fill=(150, 160, 176))
+        for i in range(9):
+            y = h * (.24 + .08 * i)
+            d.line([(w * .07, y), (w * .93, y)], (150, 156, 166), 2)
+            if i < 6:
+                d.text((w * .09, y - h * .008), ("river", "stone harbor", "north", "seven small", "quiet window", "after")[i], font=font(h * .045, "human"), fill=(34, 44, 92), anchor="ls")
+    put("FORM", form, (222, 220, 212))
+
+    def label(d, w, h):
+        d.rectangle([w * .04, h * .08, w * .96, h * .92], outline=(96, 90, 78), width=4)
+        d.line([(w * .04, h * .40), (w * .96, h * .40)], (96, 90, 78), 3)
+        d.text((w * .5, h * .26), "harbor", font=font(h * .20, "human"), fill=(40, 40, 48), anchor="mm")
+        d.text((w * .5, h * .66), "still north", font=font(h * .11, "human"), fill=(34, 44, 92), anchor="mm")
+    put("LABEL", label, (206, 198, 176))
 
 
 if __name__ == "__main__":

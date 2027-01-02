@@ -272,6 +272,16 @@ What the first stories ask of a game:
 - People can be away from the ship: `appear` with `at` puts them beside the player there, and `appear` at their own `place` brings them home. Somebody in `with` of a dialogue who didn't come along isn't shown.
 - If the fact `third_clamp` is `player_held`, the player's right hand is in a bandage for three weeks.
 
+- `the_six` begins with the deed `visited` at the station `human_ice_station`, which has no model yet.
+
+**Battles in a story are a draft of ours** (`catalog/README.md`, "Battles"). The final format is yours to propose. What we need an engine to be able to do:
+
+- **Seven orders**, spoken to a person at a post from anywhere aboard, and seen at once in what the ship does: stand between, keep a distance, follow, tow, aim at a ship or a part of it, hold fire, break off. Without a new order the crew goes on with the last one.
+- **Three questions** that a story asks: how a ship's shield and hull are (in three words each), how near it is to another ship, and whether an order was given.
+- **One effect:** a named section of a ship is damaged, can be seen from outside and in its rooms, and stays so.
+- **Talk in the middle of it.** A dialogue runs while the battle goes on around the player, for as long as they think. Nothing is decided by how long that takes.
+- **No game over.** Leaving, doing nothing and losing each lead on.
+
 A `thing` is what the player looks at and handles without a conversation. Show what `looks` describes, with the words in `reads` really on it, and offer its `uses` only while the player is looking at it.
 
 ## Plants

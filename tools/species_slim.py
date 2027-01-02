@@ -14,6 +14,7 @@ import struct
 import sys
 
 import numpy as np
+from scipy.sparse import csr_matrix
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zfight  # noqa: E402
@@ -72,13 +73,14 @@ def fewer(V, N, U, more, F, most):
     i, j = np.triu_indices(m)
     for s in range(0, len(T), 20000):
         g = slice(s, s + 20000)
+        k_ = len(T[g])
+        to = csr_matrix((np.ones(3 * k_, np.float32), (T[g].T.ravel(), np.tile(np.arange(k_), 3))), (n, k_))
         K = ((i == j) - e1[g][:, i] * e1[g][:, j] - e2[g][:, i] * e2[g][:, j]) * area[g][:, None]
         b = (a1[g][:, None] * e1[g] + a2[g][:, None] * e2[g] - p[g]) * area[g][:, None]
         c = ((p[g] ** 2).sum(1) - a1[g] ** 2 - a2[g] ** 2) * area[g]
-        for k in range(3):
-            np.add.at(Q, T[g, k], K.astype(np.float32))
-            np.add.at(B, T[g, k], b)
-            np.add.at(C, T[g, k], c)
+        Q += to @ K.astype(np.float32)
+        B += to @ b
+        C += to @ c
     two = np.where(i == j, 1, 2).astype(np.float32)
     alive = F
     while len(alive) > most:
@@ -91,7 +93,7 @@ def fewer(V, N, U, more, F, most):
         for s in range(0, len(e), 60000):
             g = slice(s, s + 60000)
             v, y = e[g, 0], x[g]
-            cost[g] = ((Q[v] + 0) * (y[:, i] * y[:, j] * two)).sum(1) + 2 * (B[v] * y).sum(1) + C[v]
+            cost[g] = np.einsum("ab,ab->a", Q[v], (y[:, i] * y[:, j] * two).astype(np.float32)) + 2 * (B[v] * y).sum(1) + C[v]
         cost = np.maximum(cost, 0) + 1e-14 * np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1) + 1e-22 * np.arange(len(e))
         # the ring of triangles around each point
         ring = np.argsort(T.ravel(), kind="stable")
@@ -138,9 +140,10 @@ def fewer(V, N, U, more, F, most):
         o = o[np.argsort(cost[o])][:max(1, (len(alive) - most + 1) // 2)]
         into = np.arange(n)
         into[e[o, 0]] = e[o, 1]
-        np.add.at(Q, e[o, 1], Q[e[o, 0]])
-        np.add.at(B, e[o, 1], B[e[o, 0]])
-        np.add.at(C, e[o, 1], C[e[o, 0]])
+        to = csr_matrix((np.ones(len(o), np.float32), (e[o, 1], np.arange(len(o)))), (n, len(o)))
+        Q += to @ Q[e[o, 0]]
+        B += to @ B[e[o, 0]]
+        C += to @ C[e[o, 0]]
         moved = into[T] != T
         # a point that moves onto a seam takes the copy of it that the triangle beside already uses
         pick = alive.copy()
@@ -353,6 +356,7 @@ def slim(path, tris=None, sheets=None):
             more.append(main_parts(np.concatenate([m.at(t["POSITION"]) for t in p["targets"]], 1).astype(float), 8, 1.5 if mesh == "Head" else .7))
         F = fewer(V, N, U, np.concatenate(more, 1), m.at(p["indices"]).reshape(-1, 3).astype(int), most)
         say[mesh + "/" + name] = (count(p), len(F))
+        print(mesh, name, count(p), "->", len(F), flush=True)
         p["indices"] = m.copy(p["indices"], F.reshape(-1))
         m.own(p)
     # the skin on two sheets

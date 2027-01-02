@@ -217,6 +217,50 @@ def ease_folds(body, d, x, torso, sleeve, left, k):
     return out
 
 
+def leg_folds(d, x, k, edge):
+    """What makes trousers hang like cloth and not like pipes, as heights along their normal: they are a little too long, so they break over the shoe and gather above it; cloth stays
+    gathered behind the knee; it is pulled from the crotch down the thigh and hangs in an arc under the seat. Two legs are never alike, nor two people. edge: how high the skirt ends."""
+    rng = np.random.default_rng(int(k * 1e5))
+    out = np.zeros(len(x))
+    for s_, t in ((1, "L"), (-1, "R")):
+        ids = d["id_leg_" + t]
+        p = x[ids]
+        c = p.mean(1, keepdims=True)
+        g = np.arctan2((p[..., 0] - c[..., 0]) * s_, -(p[..., 1] - c[..., 1]))                # 0 in front, a quarter turn outside, a half behind, minus a quarter inside
+        up = (p[..., 2] - c[-1, 0, 2]) / k                                                     # above the hem, for somebody of 1.80 m
+        fork = float(up[0].mean())
+        knee = .47 * fork + .03
+        h = np.zeros(ids.shape)
+
+        def fold(z, at, half, wide, high, slant=0.0, sag=0.0, hollow=.5):
+            """A soft ridge round part of the leg, with the hollow under it. slant: how much it climbs toward the outside. sag: how much lower its middle lies."""
+            e = (g - at + np.pi) % (2 * np.pi) - np.pi
+            z = z + rng.normal(0, .005) + (slant + rng.normal(0, .006)) * np.sin(e) + sag * (1 - np.cos(e)) + .003 * np.sin(3 * e + rng.uniform(0, 6))
+            v = (up - z) / (wide * (1 + .25 * np.sin(2 * e + rng.uniform(0, 6))))
+            around = ease(half, half * .25, np.abs(e))
+            return high * rng.uniform(.85, 1.2) * k * around * (np.exp(-v ** 2) - hollow * np.exp(-(v + 1.65) ** 2))
+        turn = rng.normal(0, .18)
+        h += fold(.076, turn, 1.75, .0150, .0125, .010, .018)                                  # the break, and what gathers over it
+        h += fold(.118, turn - .55, 1.35, .0150, .0080, .024, .010)
+        h += fold(.152, turn + .75, 1.20, .0170, .0055, -.026, .006)
+        h += fold(.064, np.pi - .5, 1.10, .0140, .0070, -.018, -.010)
+        h += fold(.105, -np.pi / 2 - .5, 1.00, .0160, .0060, .020)
+        for z, at, high, slant in ((.050, .25, .0062, .030), (.016, -.35, .0085, -.026), (-.022, .30, .0070, .024), (-.060, -.15, .0045, -.030)):
+            h += fold(knee + z, np.pi + at, 1.45, .0140, high, slant, -.012)                   # behind the knee
+        h += fold(knee - .050, .25, 1.10, .0210, .0052, .020, .016)                            # and the sag under the kneecap
+        h += fold(knee - .140, -.9, 1.50, .0260, .0042, .070)
+        for n in range(4):                                                                     # from the crotch down and outward over the front of the thigh
+            h += fold(fork - .030 - .034 * n, -.75 + .10 * n, 1.25, .0135 + .002 * n, .0072 - .0012 * n, -.060 - .012 * n)
+        for n in range(3):                                                                     # under the seat
+            h += fold(fork - .020 - .038 * n, np.pi - .25, 1.15, .0165, .0080 - .002 * n, -.022, -.030)
+        for n in range(3):                                                                     # no leg is as round as a pipe
+            h += .0026 * k * np.sin((n + 2) * g + rng.uniform(0, 6) + up * rng.uniform(5, 11)) * ease(0, .06, up)
+        h *= ease(.004, .030, up)                                                              # the hem itself is stiff
+        out[ids[1:]] = h[1:]
+        out[ids[0]] = np.where(np.abs(out[ids[0]]) > np.abs(h[0]), out[ids[0]], h[0])
+    return np.clip(out, -.0075 * k, .018 * k) * ease(edge + .02 * k, edge - .05 * k, x[:, 2])
+
+
 def spread(F, n):
     """A matrix that gives every point the average of its neighbors."""
     E = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 3]], F[:, [3, 0]]])
@@ -578,6 +622,12 @@ def main(folder, piece, pattern=False):
         for _ in range(2):
             soft = (soft + N4 @ soft) / 2
         base = base + normals(base, F) * soft[:, None]
+    else:
+        over_ = os.path.join(folder, "tunic_cut.npz")
+        soft = leg_folds(d, x, k, float(np.load(over_, allow_pickle=True)["hem"]) if os.path.exists(over_) else 9.0)
+        for _ in range(2):
+            soft = (soft + N4 @ soft) / 2
+        base = base + normals(base, F) * soft[:, None]
     # ---- texture coordinates of any square of the plain cloth
     look = {}
     for f, u in zip(F, uv):
@@ -661,7 +711,7 @@ def main(folder, piece, pattern=False):
         for t in "LR":
             lg = d["id_leg_" + t]
             for c in ((hf + inn - LEG) // 2, (hf + inn) // 2):
-                ridge[lg[:, c]] = .0034 * ease(.05, .22, np.linspace(0, 1, len(lg))) * k
+                ridge[lg[:, c]] = .0024 * ease(.05, .22, np.linspace(0, 1, len(lg))) * ease(1, .84, np.linspace(0, 1, len(lg))) * k
         cut = os.path.join(folder, "tunic_cut.npz")
         if os.path.exists(cut):                  # slimmer where the skirt covers them, so that it has room to move
             edge = np.load(cut, allow_pickle=True)["hem"]

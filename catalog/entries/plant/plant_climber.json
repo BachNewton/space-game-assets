@@ -1,0 +1,27 @@
+{
+ "id": "plant_climber",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Overgrown climber",
+ "state": "ready",
+ "short": "A climber that has taken over a wall or a pipe.",
+ "long": "It lives for years on little light and the water that runs down a cold pipe. To grow this large it only needs to be left alone.",
+ "model": "plants/climber/climber.glb",
+ "values": {
+  "form": "climber",
+  "species": "Epipremnum aureum",
+  "shapes": {
+   "climber_wall": {
+    "height_m": 2.63
+   },
+   "climber_pipe": {
+    "height_m": 0.18
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

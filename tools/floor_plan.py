@@ -191,13 +191,17 @@ def measure(ship, task, out, model=""):
         P = [p for a, b in zip(poly, np.roll(poly, -1, axis=0)) for p in a + np.linspace(0, 1, max(2, int(np.linalg.norm(b - a))), endpoint=False)[:, None] * (b - a)]
         tall = r["height"] if "slope" in r else high - low
         room = "kind" in r and r["kind"] not in ("hallway", "crawlway", "lift", "ladder", "threshold")
-        levels = (low + .1, low + UPRIGHT) if room and tall > UPRIGHT else np.linspace(low + .1, low + tall - .1, max(3, min(12, int(tall / 1.5))))
-        P = np.array([(*p, z) for z in levels for p in P])
-        if room:                                                           # the walls may lean in over people's heads, but the middle has the height that the plan says
-            P = np.concatenate([P, [(*core(poly), low + tall - .1)]])
-        P[:, 2] += rise(r, P, low)
-        away = np.mean([[tree.ray_cast(Vector(p), d)[0] is None for d in rays] for p in P], axis=1)
-        out_of = P[away > .3]
+        ways = [np.array([(*p, z) for z in np.linspace(low + .1, low + tall - .1, max(3, min(12, int(tall / 1.5)))) for p in P])]
+        if room and tall > UPRIGHT:                                        # or: the walls lean in over people's heads, and the middle has the height that the plan says
+            ways.append(np.array([(*p, z) for z in (low + .1, low + UPRIGHT) for p in P] + [(*core(poly), low + tall - .1)]))
+        tries = []
+        for P in ways:                                                     # the better of the two counts
+            P[:, 2] += rise(r, P, low)
+            away = np.mean([[tree.ray_cast(Vector(p), d)[0] is None for d in rays] for p in P], axis=1)
+            tries.append((len(P[away > .3]) / len(P), P[away > .3], P))
+            if not len(tries[-1][1]):
+                break
+        _, out_of, P = min(tries, key=lambda q: q[0])
         near = ((T.min(1) < [*poly.max(0), high]) & (T.max(1) > [*poly.min(0), low])).all(1)
         cuts = {}
         if near.any() and r.get("source") != "ship":

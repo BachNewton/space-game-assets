@@ -1,0 +1,25 @@
+{
+ "id": "plant_cherry",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Flowering cherry",
+ "state": "ready",
+ "short": "A low cherry in full flower, and cut branches of it.",
+ "long": "The flowers last about ten days. A tree that seems to flower all year is really several trees, and somebody exchanges them at night.",
+ "model": "plants/cherry/cherry.glb",
+ "values": {
+  "form": "tree",
+  "species": "Prunus serrulata",
+  "shapes": {
+   "cherry_a": {
+    "height_m": 2.42
+   },
+   "cherry_branch": {
+    "height_m": 0.63
+   },
+   "cherry_branch_bloom": {
+    "height_m": 0.63
+   }
+  }
+ }
+}

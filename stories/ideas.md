@@ -59,3 +59,32 @@ Both stand in the model of the Common Resolve's cargo bay, hidden until a story 
 
 - **`Load_Nobodys`, a mystery:** a crate for something living stands alone in a ring on the floor, with its day lamp on. The field for the owner's name is empty. Beside it stands a chair. Somebody from the crew sits there at night and has told nobody. What does one owe a living thing that nobody has asked for?
 - **`Load_Broken_Seal`, a detour:** among the Stelk crates with lead seals one seal is broken, and the papers say that nobody has touched them. Whoever delivers it will be asked. Whoever opens it to look becomes the one who broke it.
+
+## Aboard the ship of the Hallin
+
+Their rooms are being planned, in `long-winter/concepts/`. Each of these is a question that a room asks:
+
+- **Two chairs at the watch.** The second one came after Naehal's night with two calls and one ship. Who sits in it when there is only one call?
+- **The log** has one line for each call. Some say: second call, no ship. Somebody reads them out to those who are new.
+- **The warm room between the airlocks** has no lock inside, and two litters. Somebody turns down one blanket on each, every evening, and has never said why.
+- **Three hundred and eighty-four made beds** for people who may never come. Who makes them, and what happens in the week when they are all needed?
+- **"Four minutes"** is painted before the engine room. It is from an earlier ship, and nobody has measured it since.
+- **The year's choices** hang in the briefing room, written by hand and with names. One of them is a choice that somebody regrets.
+- **Two front doors face each other.** One is asked into one of them, and the other family has noticed.
+
+## Aboard the ship of the Marowen
+
+Its rooms are being planned. Facts so far are in `open-horizon/crew-profile.md`.
+
+- **A garden with three grounds,** each with a down of its own. An old man nods to the player from overhead. Somebody aboard never goes to one of the three, and everybody knows which.
+- **The cabin between two grounds** is so small that two people who avoid each other have to share the ride.
+- **Seeds from every harbor** are planted without a label. One has come up that nobody knows.
+- **The convenor changes,** and the new one inherits a decision that they spoke against.
+- **Children practice casting off.** Into which hull does a child go whose parents are in two?
+- **"A discovery kept private is a debt."** At the open hour somebody says that they have one, and not what it is.
+
+## At the station Open Door
+
+- **The Register of the Missing** has a card for everybody lost, of any people. The Joined have almost none, the Kesh leave places open, and the Selvane give cards without names. Marit Soler's card could hang there, and somebody would have to say in which bay.
+- **The wall "Found"** is for those who came back. Someone stands before their own card and doesn't take it down.
+- **The lost things in Arrivals** hold one shoe. There is a height chart scratched into a post, and the last line is from a child who should have come by since.

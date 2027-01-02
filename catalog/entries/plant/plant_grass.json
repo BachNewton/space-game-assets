@@ -1,0 +1,30 @@
+{
+ "id": "plant_grass",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Grass",
+ "state": "ready",
+ "short": "Turf to walk on, and tufts that nobody mows.",
+ "long": "It bends under a foot and is up again the next day. A path across it shows where people really walk.",
+ "model": "plants/grass/grass.glb",
+ "values": {
+  "form": "grass",
+  "species": "Festuca rubra",
+  "shapes": {
+   "grass_tuft_a": {
+    "height_m": 0.62
+   },
+   "grass_tuft_b": {
+    "height_m": 0.23
+   },
+   "grass_turf": {
+    "height_m": 0.07
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

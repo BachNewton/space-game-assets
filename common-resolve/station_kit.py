@@ -12,7 +12,7 @@ from mathutils import Matrix, Vector
 
 import interior_kit as kit
 import materials
-from interior_kit import T3, Y, Z, block, empty, finish, loft, revolve, rounded, sweep
+from interior_kit import T3, Y, Z, block, empty, finish, flat_at, loft, revolve, rounded, sweep
 
 OWN = PAPER = SIGNP = None
 
@@ -59,6 +59,12 @@ WHITEP = dressed("Floor paint white", "painted", (.55, .56, .57), .62)
 RUSTP = dressed("Rust paint", "painted", (.20, .060, .032), .58)
 OCHREP = dressed("Ochre paint", "painted", (.30, .175, .055), .58)
 EARTH = dressed("Soil", "cast", (.055, .036, .022), .95, 0, 3)
+HANDLED = dressed("Handled wood", "wood", (.43, .315, .20), .30)                 # where hands and arms have lain for years
+ENAMEL = [dressed(f"Enamel {k + 1}", "painted", c, q) for k, (c, q) in enumerate((((.355, .385, .425), .50), ((.385, .410, .445), .44), ((.37, .395, .425), .56)))]       # wall panels of three deliveries
+ENAMELB = [dressed(f"Blue enamel {k + 1}", "painted", c, q) for k, (c, q) in enumerate((((.022, .068, .165), .38), ((.027, .077, .175), .46)))]
+PANELW = [WOODP, dressed("Pale wood, darker", "wood", (.305, .20, .115), .50)]
+BOARDS = [dressed(f"Floor board {k + 1}", "wood", c, q) for k, (c, q) in enumerate((((.110, .060, .031), .58), ((.135, .074, .038), .54), ((.092, .050, .027), .60), ((.20, .130, .076), .36), ((.235, .158, .098), .32)))]       # the last two are worn pale
+RUBBER = dressed("Bumper rubber", "composite", (.020, .022, .026), .72)
 P, L, S, B, D, BZ, E = kit.PEARL, kit.PALE, kit.SHADE, kit.BLUE, kit.DARK, kit.BRONZE, kit.EDGE
 
 
@@ -79,6 +85,12 @@ def worn_floor(name, set_, file, side, rough):
     pic.image = bpy.data.images.load(file, check_existing=True)
     nt.links.new(pic.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
     nt.nodes.remove(mix)
+    gloss = next(n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image.name.endswith("_orm.jpg"))           # how smooth it is, from the room's picture as well
+    nt.links.remove(gloss.inputs["Vector"].links[0])
+    gloss.image = bpy.data.images.load(file.replace(".jpg", "_orm.jpg"), check_existing=True)
+    gloss.image.colorspace_settings.name = "Non-Color"
+    for n in [n for n in nt.nodes if n.type == "MATH"]:
+        n.inputs[1].default_value = 0 if any(k.to_socket.name == "Metallic" for k in n.outputs[0].links) else 1
     m["tile_m"] = side
     return kit.add(m)
 
@@ -102,16 +114,43 @@ def cup(bm, M, mat, k=1.0, full=None):
         revolve(bm, [(0, .058), (.0332, .058)], full, m, 24, closed=False)
 
 
+def paper(bm, m, w, h, key, curl=0.0, lift=.0009):
+    """A single sheet with one of the room's pictures on it. m: the middle of its lower side, Z up. curl: how far its upper edge has risen."""
+    lay, drawn = bm.loops.layers.uv.verify(), bm.faces.layers.int.get("drawn") or bm.faces.layers.int.new("drawn")
+    n = 6 if curl else 1
+    V = [[bm.verts.new(m @ Vector((x * w / 2, y * h / n, lift + curl * max(0, y / n - .35) ** 2 * 2.4))) for x in (-1, 1)] for y in range(n + 1)]
+    for y in range(n):
+        f = bm.faces.new((V[y][0], V[y][1], V[y + 1][1], V[y + 1][0]))
+        f.material_index, f[drawn] = PAPER, 1
+        for lo, q in zip(f.loops, ((0, y / n), (1, y / n), (1, (y + 1) / n), (0, (y + 1) / n))):
+            lo[lay].uv = kit.picture_uv(key, *q)
+
+
 def files(bm, M, n, seed=1, open_=False):
-    """A pile of case files, laid down by hand, with the edges of their papers in view."""
+    """Case files as somebody put them down: covers of card, sheets that don't quite lie flush, a colored tab, a band round the thick ones and a label on the top one."""
     r, z = np.random.default_rng(seed), 0.0
     for i in range(n):
-        h = r.uniform(.006, .022)
+        h, cover = r.uniform(.006, .022), (OCHRE, GREYC, GREENC, OCHRE)[(i + seed) % 4]
         q = M @ T3(r.uniform(-.015, .015), r.uniform(-.015, .015), z) @ kit.RZ(r.uniform(-9, 9))
-        rounded(bm, q @ T3(0, 0, .0012), (.235, .320, .0024), (OCHRE, GREYC, GREENC, OCHRE)[i % 4], .0008, 1)
-        rounded(bm, q @ T3(.004, .002, .0024 + h / 2), (.215, .300, h), P, .001, 1)
-        rounded(bm, q @ T3(0, 0, h + .0036), (.235, .320, .0024), (OCHRE, GREYC, GREENC, OCHRE)[i % 4], .0008, 1)
-        z += h + .0052
+        kit.slab(bm, q @ T3(0, 0, .0022), .235, .320, .0022, cover, .006, edge=.0007, step=1)
+        sheets = max(3, round(h / .0024))
+        for k in range(sheets):                  # each of these is a few sheets
+            t = h / sheets
+            rounded(bm, q @ T3(.004 + r.normal(0, .0016), .002 + r.normal(0, .0022), .0024 + t * (k + .5)) @ kit.RZ(r.normal(0, .5)), (.215, .300, t * .90), P if k % 3 else kit.PALE, .0003, 1)
+        kit.slab(bm, q @ T3(-.001, 0, h + .0048) @ Matrix.Rotation(math.radians(r.uniform(.1, .7)), 4, "Y"), .235, .320, .0022, cover, .006, edge=.0007, step=1)
+        for k in range(r.integers(1, 4)):        # tabs that say where to look
+            rounded(bm, q @ T3(.122, -.10 + .065 * k, .004 + h * r.uniform(.2, .8)), (.024, .026, .0010), (RUSTP, B, OCHREP)[k], .0003, 1)
+        if h > .014:
+            x = r.uniform(-.05, .05)
+            loft(bm, [[q @ Vector((x + u, y, zz)) for y, zz in ((-.1612, -.0002), (-.1612, h + .0062), (.1612, h + .0062), (.1612, -.0002))] for u in (-.004, .004)], HIDE, closed=False, cap=False)
+            loft(bm, [[q @ Vector((x + u, y, zz)) for y, zz in ((.1620, -.0002), (.1620, h + .0070), (-.1620, h + .0070), (-.1620, -.0002))] for u in (-.004, .004)], HIDE, closed=False, cap=False)
+        if i == n - 1 and "LABEL" in RECTS:
+            paper(bm, q @ T3(-.03, .055, h + .0082), .10, .070, "LABEL")
+        z += h + .0074
+    if "NOTE_0" in RECTS and n < 4:              # a sheet that was taken out and not put back
+        q = M @ T3(.19 * (1 if seed % 2 else -1), -.17, 0) @ kit.RZ(r.uniform(-24, 24))
+        for k in range(1 + seed % 3):
+            paper(bm, q @ T3(r.normal(0, .01), r.normal(0, .01), .0026 * k) @ kit.RZ(r.normal(0, 4)), .210, .297, ("NOTE_0", "FORM", "NOTE_1")[(seed + k) % 3], .006 * (k == seed % 3))
 
 
 SCREENS, COLLIDE, PROPS, RECTS = {}, [], {}, kit.RECTS
@@ -180,28 +219,282 @@ def hard(name, m, size):
 
 
 def lamp_box(bm, m, w, l, key, case=S, high=.05):
-    """A light in a slim case. m: on the ceiling, Z down into the room."""
-    rounded(bm, m @ T3(0, 0, high / 2), (w + .06, l + .06, high), case, .012)
-    rounded(bm, m @ T3(0, 0, high), (w, l, .012), key, .004)
+    """A light in its housing: a back plate on the ceiling, a slim case with end caps, and a pane held by clips. m: on the ceiling, Z down into the room."""
+    w_, l_, turn = (w, l, 0) if w >= l else (l, w, 90)
+    m = m @ kit.RZ(turn)
+    rounded(bm, m @ T3(0, 0, .006), (w_ * .92, l_ * .55, .014), D, .004, 1)
+    loft(bm, [[m @ Vector((x, y, z)) for x, y in kit.flat_ring(w_ + .07, l_ + .07, .018, g)] for g, z in ((-.022, .012), (-.004, .018), (0, .024), (0, high - .004), (-.004, high), (-.030, high), (-.034, high - .006))], case, cap=False)
+    rounded(bm, m @ T3(0, 0, high - .002), (w_, l_, .012), key, .004)
+    for x in (-1, 1):
+        rounded(bm, m @ T3(x * (w_ / 2 + .040), 0, high / 2 + .008), (.022, l_ + .078, high - .010), BZ, .005, 2)
+        for y in (-1, 1):
+            kit.fastener(bm, m @ T3(x * (w_ / 2 + .051), y * l_ * .3, high / 2 + .008) @ Matrix.Rotation(math.pi / 2 * x, 4, "Y"), .006)
+    for k in range(max(1, round(w_ / .9))):
+        x = -w_ / 2 + w_ * (k + .5) / max(1, round(w_ / .9))
+        for y in (-1, 1):
+            rounded(bm, m @ T3(x, y * (l_ / 2 + .006), high + .004), (.040, .030, .010), case, .003, 1)
+
+
+# ================================================================ walls, ceilings and floors as this station's people build them
+def run(bm, F, x0, x1, section, mats):
+    """A bar along a wall. section: closed outline of (y, z); mats: an index, or one for each side."""
+    loft(bm, [[F @ Vector((x, y, z)) for y, z in section] for x in (x0, x1)], mats if isinstance(mats, int) else lambda i, k: mats[k])
+
+
+def panel(bm, F, x0, x1, z0, z1, mat, gap=.005, thick=.016, r=.010):
+    """One wall panel with its face at y = 0: rounded corners, an edge that catches the light, and a dark joint round it."""
+    w, h = x1 - x0 - gap, z1 - z0 - gap
+    m = F @ facing_((x0 + x1) / 2, (z0 + z1) / 2)
+    r = min(r, w / 3, h / 3)
+    loft(bm, [[m @ Vector((x, y, z)) for x, y in kit.flat_ring(w, h, r, g, n=3)] for g, z in ((0, -thick), (0, -.0030), (-.0009, -.0009), (-.0030, 0))], mat, cap=False, uv=False)
+    ring = [bm.verts.new(m @ Vector((x, y, 0))) for x, y in kit.flat_ring(w, h, r, -.0030, n=3)]
+    bm.faces.new(ring).material_index = mat
+
+
+def facing_(x, z, y=0.0):
+    return kit.facing((x, y, z), -Y)
+
+
+def cut(spans, gaps):
+    """What is left of (from, to) after the gaps are taken out."""
+    for a, b in gaps:
+        spans = [q for x0, x1 in spans for q in ((x0, min(x1, a)), (max(x0, b), x1)) if q[1] - q[0] > .02]
+    return spans
+
+
+def clad(bm, F, half, top, zones, holes, rng, wide=1.5, deep=.016):
+    """A wall: a dark back, and panels on it. zones: (from, to, materials or a function of x that gives them). holes: (middle, width, from, to). Returns where its joints are."""
+    lay, drawn = bm.loops.layers.uv.verify(), bm.faces.layers.int.get("drawn") or bm.faces.layers.int.new("drawn")
+    main = sorted({-half, half, *[c + s_ * w / 2 for c, w, _, _ in holes for s_ in (-1, 1)]})
+    cols = []
+    for a, b in zip(main, main[1:]):
+        n = max(1, round((b - a) / wide))
+        cols += [(a + (b - a) * i / n, a + (b - a) * (i + 1) / n) for i in range(n) if b - a > .004]
+    zs = sorted({0, top, *[z for _, _, lo, hi in holes for z in (lo, hi)]})
+    over = lambda x, z: any(abs(x - c) < w / 2 and lo < z < hi for c, w, lo, hi in holes)       # noqa: E731
+    for x0, x1 in cols:
+        for z0, z1 in zip(zs, zs[1:]):
+            if not over((x0 + x1) / 2, (z0 + z1) / 2):
+                f = bm.faces.new([bm.verts.new(F @ Vector((x, deep, z))) for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))])
+                f.material_index = D
+    for z0, z1, mats in zones:
+        for x0, x1 in cols:
+            x = (x0 + x1) / 2
+            choice = mats(x) if callable(mats) else mats
+            for a, b in cut([(z0, z1)], [(lo, hi) for c, w, lo, hi in holes if abs(x - c) < w / 2]):
+                if b - a > .05 and x1 - x0 > .03:
+                    panel(bm, F, x0, x1, a, b, rng.choice(choice), thick=deep)
+    return [c for c, _ in cols[1:]]
+
+
+def skirting(bm, F, spans, bumper=True):
+    """The foot of a wall: a dark plinth with the fine line of light that the ships have, and above it a rubber rail that takes the knocks of trolleys and trunks."""
+    for a, b in spans:
+        run(bm, F, a, b, [(.014, 0), (-.034, 0), (-.034, .046), (-.030, .046), (-.030, .056), (-.034, .056), (-.034, .086), (-.028, .094), (.014, .094)], [D, D, D, kit.GUIDE, D, D, D, D, D])
+        if not bumper or b - a < .6:
+            continue
+        a, b = a + .06, b - .06
+        run(bm, F, a, b, [(.0, .232), (-.030, .232), (-.030, .318), (.0, .318)], S)
+        n = max(1, round((b - a) / 2.4))
+        for i in range(n):
+            x0, x1 = a + (b - a) * i / n + .004, a + (b - a) * (i + 1) / n - .004
+            run(bm, F, x0, x1, [(-.030, .242), (-.046, .242), (-.056, .250), (-.060, .262), (-.060, .288), (-.056, .300), (-.046, .308), (-.030, .308)], RUBBER)
+            for x in (x0 + .10, x1 - .10):
+                kit.fastener(bm, F @ kit.facing((x, -.0605, .275), -Y), .008)
+        for x in (a - .012, b + .012):
+            rounded(bm, F @ T3(x, -.032, .275), (.030, .062, .100), BZ, .012, 3)
+
+
+def handrail(bm, F, spans, z=.99, d=.085, r_=.019):
+    """The dark grip rail on bronze brackets of the hallways, for a straight wall."""
+    for a, b in spans:
+        if b - a < .7:
+            continue
+        sweep(bm, [F @ Vector(q) for q in ((a, .005, z), (a, -.045, z), (a + .012, -.073, z), (a + .045, -d, z), *[(a + (b - a) * k / 6, -d, z) for k in range(1, 6)], (b - .045, -d, z), (b - .012, -.073, z), (b, -.045, z), (b, .005, z))], r_, E, 16)
+        for x in (a, b):
+            revolve(bm, [(r_ * 1.9, .001), (r_ * 1.9, .004), (r_ * 1.6, .008), (r_, .008)], BZ, F @ kit.facing((x, 0, z), -Y), 24, closed=False)
+        n = max(1, round((b - a) / 1.3))
+        for k in range(n):
+            x = a + (b - a) * (k + .5) / n
+            sweep(bm, kit.smooth([F @ Vector((x, -u, z + v)) for u, v in ((0, -.085), (.035, -.083), (.072, -.062), (d, -.014))], 4), .0075, BZ, 10)
+            revolve(bm, [(.022, 0), (.022, .004), (.018, .007), (0, .007)], BZ, F @ kit.facing((x, 0, z - .085), -Y), 20, closed=False)
+
+
+def cover(bm, F, x, z, w, h, mat):
+    """A plate over what is behind the wall."""
+    kit.plate(bm, flat_at(F @ facing_(x - w / 2, z - h / 2)), w, h, mat, .008, .018, w > .25)
+
+
+def outlet(bm, F, x, z, w=.60, h=.22, slats=6):
+    kit.vent(bm, flat_at(F @ facing_(x - w / 2, z - h / 2)), w, h, slats)
+
+
+def pipe(bm, pts, r_, mat, every=1.2, n=None):
+    """A pipe with clamps that hold it to what runs along it. n: the way away from the wall or the ceiling."""
+    sweep(bm, kit.smooth(pts, 1) if len(pts) < 2 else pts, r_, mat, 12)
+    for a, b in zip(pts, pts[1:]):
+        a, b = Vector(a), Vector(b)
+        far, t = (b - a).length, (b - a).normalized()
+        for k in range(int(far / every)):
+            p = a + t * (every * (k + .5))
+            loops = [[p + t * (q * .013) + (n * math.cos(v) + t.cross(n) * math.sin(v)) * (r_ + o) for v in [math.tau * j / 14 for j in range(14)]] for q, o in ((-1, .001), (-1, .005), (1, .005), (1, .001))]
+            loft(bm, loops, S, cap=False)
+            rounded(bm, Matrix.Translation(p - n * (r_ + .010)) @ Matrix((t, n.cross(t), n)).transposed().to_4x4(), (.026, r_ * 2 + .05, .020), S, .003, 1)
+
+
+def duct(bm, a, b, r_, top, mat=None, out=()):
+    """A round air duct with its joints, on hangers. out: places along it, 0 to 1, where air comes out underneath."""
+    a, b = Vector(a), Vector(b)
+    t, far = (b - a).normalized(), (b - a).length
+    M = Matrix.Translation(a) @ Matrix((t.cross(Z), Z, t)).transposed().to_4x4()
+    mat = S if mat is None else mat
+    revolve(bm, [(r_, 0), (r_, far)], mat, M, 32, closed=False, exact=True)
+    for x in (0, far):
+        revolve(bm, [(r_ + .006, -.01), (r_ + .006, .01), (0, .01)] if x else [(0, -.01), (r_ + .006, -.01), (r_ + .006, .01)], mat, M @ T3(0, 0, x), 32, closed=False, exact=True)
+    n = max(1, round(far / 1.5))
+    for k in range(1, n):
+        x = far * k / n
+        revolve(bm, [(r_ - .001, -.020), (r_ + .011, -.016), (r_ + .011, -.002), (r_ + .004, -.001), (r_ + .004, .001), (r_ + .011, .002), (r_ + .011, .016), (r_ - .001, .020)], mat, M @ T3(0, 0, x), 32, closed=False, exact=True)
+        for s_ in (-1, 1):
+            c = a + t * (x + .12) + t.cross(Z) * (s_ * (r_ + .006))
+            sweep(bm, [c, Vector((c.x, c.y, top))], .005, S, 6)
+    for o in out:
+        c = a + t * far * o - Z * r_
+        rounded(bm, Matrix.Translation(c + Z * .01) @ Matrix((t, Z.cross(t), Z)).transposed().to_4x4(), (.46, r_ * 1.3, .07), mat, .006, 1)
+        kit.vent(bm, flat_at(Matrix.Translation(c - Z * .0255) @ Matrix((t, -Z.cross(t), -Z)).transposed().to_4x4() @ T3(-.20, -r_ * .5)), .40, r_, 4)
+
+
+def tray(bm, a, b, top, rng, wide=.26, cables=7):
+    """A tray of cables under the ceiling."""
+    a, b = Vector(a), Vector(b)
+    t, far = (b - a).normalized(), (b - a).length
+    M = Matrix.Translation(a) @ Matrix((t, Z.cross(t), Z)).transposed().to_4x4()
+    for s_ in (-1, 1):
+        loft(bm, [[M @ Vector((x, s_ * (wide / 2 + y), z)) for y, z in ((0, 0), (.018, 0), (.018, .004), (.004, .004), (.004, .062), (0, .062))] for x in (0, far)], S)
+    for k in range(int(far / .32) + 1):
+        rounded(bm, M @ T3(.03 + .32 * k, 0, .006), (.030, wide, .010), S, .002, 1)
+    for k in range(int(far / 1.6) + 1):
+        for s_ in (-1, 1):
+            p = M @ Vector((min(.10 + 1.6 * k, far - .05), s_ * (wide / 2 + .012), .03))
+            sweep(bm, [p, Vector((p.x, p.y, top))], .004, S, 6)
+    for k in range(cables):
+        y, r_ = (k - (cables - 1) / 2) * (wide - .05) / cables, rng.choice((.008, .011, .014))
+        sweep(bm, [M @ Vector((x, y + rng.gauss(0, .006), .012 + r_)) for x in np.linspace(0, far, max(3, int(far / .8)))], r_, (D, E, RUBBER, B, D, RUSTP, E)[k % 7], 7)
+
+
+def sensor(bm, p):
+    """A smoke detector with a small nozzle beside it. p: on the ceiling."""
+    m = Matrix.Translation(p) @ Matrix.Rotation(math.pi, 4, "X")
+    revolve(bm, [(.062, 0), (.062, .012), (.050, .020), (.050, .026), (.042, .040), (.020, .046), (0, .046)], [P, P, D, P, P, P], m, 28, closed=False)
+    revolve(bm, [(.026, 0), (.026, .006), (.008, .010), (.008, .040), (.020, .046), (.020, .049), (0, .050)], BZ, m @ T3(.16, 0), 16, closed=False)
+
+
+def frame_rib(bm, path, along, mat=None, deep=.17, wide=.24, face=None):
+    """A flanged frame of the station that follows a path of points. along: the way of its width."""
+    mat, face, rows = S if mat is None else mat, S if face is None else face, []
+    for i, p in enumerate(path):
+        t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        n = along.cross(t).normalized()
+        h, f = wide / 2, wide / 2 - .045
+        rows.append([p + along * u + n * v for u, v in ((-f, -.02), (f, -.02), (f, deep - .034), (h, deep - .030), (h, deep - .004), (h - .005, deep), (.5 * h, deep), (-.5 * h, deep), (5e-3 - h, deep), (-h, deep - .004), (-h, deep - .030), (-f, deep - .034))])
+    loft(bm, rows, lambda i, k: (mat, mat, mat, BZ, BZ, mat, face, mat, BZ, BZ, mat, mat)[k])
+
+
+def boards(bm, M, x0, x1, y0, y1, walked, rng, clip=None, w=.158, long_=2.4):
+    """Real floor boards along Y of M, each with a bevel. walked(x, y): how much people walk there, 0 to 1; the boards there are pale and smooth. clip: a convex outline, counterclockwise."""
+    lay, drawn = bm.loops.layers.uv.verify(), bm.faces.layers.int.get("drawn") or bm.faces.layers.int.new("drawn")
+    n = max(1, round((x1 - x0) / w))
+    w = (x1 - x0) / n
+
+    def inside_(ps):
+        for a, b in zip(clip, clip[1:] + clip[:1]) if clip else ():
+            side, out = lambda p: (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]), []
+            for p, q in zip(ps, ps[1:] + ps[:1]):
+                s0, s1 = side(p), side(q)
+                if s0 >= 0:
+                    out.append(p)
+                if (s0 < 0) != (s1 < 0):
+                    t = s0 / (s0 - s1)
+                    out.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
+            ps = out
+            if len(ps) < 3:
+                return []
+        return ps
+    for i in range(n):
+        y = y0 - rng.uniform(.2, long_ - .2)
+        while y < y1:
+            a, b = max(y, y0), min(y + long_, y1)
+            y += long_
+            if b - a < .03:
+                continue
+            g, e, u0, u1 = .0016, .0028, x0 + w * i, x0 + w * (i + 1)
+            box_ = lambda q: [(u0 + q, a + q), (u1 - q, a + q), (u1 - q, b - q), (u0 + q, b - q)]                # noqa: E731
+            top, low = inside_(box_(g + e)), inside_(box_(g))
+            if len(top) < 3:
+                continue
+            pale = rng.random() < walked((u0 + u1) / 2, (a + b) / 2)
+            mat, shift, off = BOARDS[rng.choice((3, 4)) if pale else rng.randrange(3)], rng.uniform(0, 5), rng.uniform(0, 5)
+            T = [bm.verts.new(M @ Vector((*p, 0))) for p in top]
+            faces = [(T, top)]
+            if len(low) == len(top):
+                K = [bm.verts.new(M @ Vector((*p, -.0045))) for p in low]
+                m = len(top)
+                faces += [((K[j], K[(j + 1) % m], T[(j + 1) % m], T[j]), (low[j], low[(j + 1) % m], top[(j + 1) % m], top[j])) for j in range(m)]
+            for vs, uv in faces:
+                f = bm.faces.new(vs)
+                f.material_index, f[drawn] = mat, 1
+                for lo, (p, q) in zip(f.loops, uv):
+                    lo[lay].uv = q + off, p - u0 + shift
 
 
 def settle(F, n=3, cloth=None):
-    """A bench with a back, for n people. F: on the floor in its middle; they look along its -Y."""
+    """A bench with a back, for n people: seats and backs of molded plywood with padded covers, on cast feet. F: on the floor in its middle; they look along its -Y."""
     w, cloth = n * .62, cloth if cloth is not None else kit.CLOTH
 
     def make(b):
+        rounded(b, T3(0, .02, .350), (w - .16, .070, .050), S, .010, 2)            # the beam that carries them all
         for x in (-w / 2 + .16, w / 2 - .16):    # cast feet, bolted down
-            loft(b, [[Vector((x + q * t, y, z)) for q, y in ((-1, y0), (1, y0), (1, y1), (-1, y1))] for z, y0, y1, t in ((0, -.27, .27, .035), (.014, -.27, .27, .035), (.03, -.24, .24, .018), (.20, -.16, .20, .016), (.36, -.24, .24, .018), (.385, -.26, .26, .030))], S)
-            sweep(b, kit.smooth([Vector((x, .22, .37)), Vector((x, .29, .52)), Vector((x, .35, .86))], 4), .017, S, 10)
-            for y in (-.22, .22):
-                kit.fastener(b, T3(x, y, .0145), .009)
+            loft(b, [[Vector((x + q * t, y, z)) for q, y in ((-1, y0), (1, y0), (1, y1), (-1, y1))] for z, y0, y1, t in ((0, -.262, .262, .033), (.004, -.27, .27, .036), (.014, -.27, .27, .036), (.019, -.264, .264, .032), (.03, -.24, .24, .020), (.10, -.19, .215, .017), (.20, -.16, .20, .016), (.30, -.19, .215, .017),
+                                                                                                  (.355, -.235, .235, .020), (.366, -.25, .25, .033), (.3795, -.25, .25, .033))], S)
+            for y in (-.235, .235):
+                revolve(b, [(.019, .0135), (.019, .018), (.011, .0185), (.011, .027), (.008, .029), (0, .029)], [STEEL] * 5, T3(x, y), 12, closed=False)
+            for y in (-.17, .19):                # bolts through the plate under the seat
+                revolve(b, [(.012, 0), (.012, .006), (0, .007)], STEEL, T3(x + .026, y, .3665) @ Matrix.Rotation(math.pi, 4, "X"), 8, closed=False)
         for k in range(n):
             x = (k - (n - 1) / 2) * .62
-            rounded(b, T3(x, 0, .400), (.585, .52, .032), WOODP, .012, 2)
-            kit.cushion(b, T3(x, -.01, .4215), .55, .48, .060, cloth, .02, k, 10, 9, .24)
-            rounded(b, T3(x, .325, .70) @ Matrix.Rotation(-.17, 4, "X"), (.585, .024, .34), WOODP, .010, 2)
-        for x in (-w / 2 - .005, w / 2 + .005):
-            sweep(b, kit.smooth([Vector((x, .30, .62)), Vector((x, .0, .64)), Vector((x, -.20, .63)), Vector((x, -.235, .55)), Vector((x, -.22, .39))], 5), .014, S, 10)
+            for z, t, g, c in ((.387, .013, .004, WOODP), (.3975, .008, .0, WOOD), (.408, .013, .0, WOODP)):       # three plies, as the edge shows
+                kit.slab(b, T3(x, 0, z + t / 2), .585 - 2 * g, .52 - 2 * g, t, c, .050, edge=.003, step=1)
+            for v, d_, t in ((.078, .330, .062), (-.176, .150, .068)):             # the pad is sewn in two: where one sits, and a roll under the knees
+                kit.cushion(b, T3(x, v - .008, .4150), .545, d_, t, cloth, .012, k + round(t * 1000), 14, 9, .22, E)
+            M = T3(x, .300, .640) @ Matrix.Rotation(-.17, 4, "X")                  # the back, bent round whoever sits there
+            shell = lambda u, v, o=0.0: M @ Vector((u, -.052 * (abs(u) / .29) ** 2.2 + o, v))      # noqa: E731
+            us, vs = np.linspace(-.29, .29, 11), (-.155, -.145, -.10, 0, .10, .175, .188)
+            pinch = lambda v: 1 - .045 * max(0, (abs(v - .016) - .12) / .06) ** 2                  # noqa: E731
+            kit.cloth(b, [[shell(u * pinch(v), v) for v in vs] for u in us], .017, WOODP, .45)
+            kit.cloth(b, [[shell(u * pinch(v) * .9985, v * .9985 + .00002, .0003) for v in (-.1555, .1885)] for u in us], .006, WOOD, 1.9)        # its middle ply shows at the edge
+            for i, (v, high) in enumerate(((-.052, .155), (.098, .115))):
+                kit.cushion(b, M @ T3(0, -.0095, v) @ Matrix.Rotation(math.pi / 2, 4, "X"), .46, high, .036, cloth, .014, k * 2 + i, 14, 8, .20, E)
+            for u in (-.15, .15):                # uprights behind it, in sleeves, and the screws that hold the back
+                sweep(b, kit.smooth([Vector((x + u, .215, .352)), Vector((x + u, .262, .375)), Vector((x + u, .296, .47)), Vector((x + u, .336, .68)), Vector((x + u, .355, .79))], 4), .0135, S, 10)
+                revolve(b, [(.021, 0), (.021, .034), (.016, .038)], S, Matrix.Translation((x + u, .290, .45)) @ Matrix.Rotation(-.20, 4, "X"), 14, closed=False)
+                for v in (-.06, .10):
+                    p = shell(u, v, .0095)
+                    rounded(b, Matrix.Translation(p) @ M.to_3x3().to_4x4(), (.050, .010, .030), S, .003, 1)
+                    for s_ in (-.017, .017):
+                        kit.fastener(b, Matrix.Translation(p + M.to_3x3() @ Vector((s_, .0055, 0))) @ M.to_3x3().to_4x4() @ kit.facing((0, 0, 0), Y), .0055)
+        for s_, x in ((-1, -w / 2 - .005), (1, w / 2 + .005)):                     # arms: a steel bow, and on it a pad of wood, pale where hands have lain
+            sweep(b, kit.smooth([Vector((x, .215, .392)), Vector((x, .235, .47)), Vector((x, .20, .600)), Vector((x, .12, .622)), Vector((x, -.14, .622)), Vector((x, -.215, .600)), Vector((x, -.232, .50)), Vector((x, -.215, .392))], 5), .0125, S, 10)
+            for y in (.215, -.215):
+                revolve(b, [(.026, 0), (.026, .006), (.019, .009), (.017, .030), (.0135, .032)], S, T3(x, y, .386), 14, closed=False)
+                rounded(b, T3(x - s_ * .030, y, .381), (.085, .045, .010), S, .003, 1)
+            rows, ys = [], np.linspace(-.205, .175, 15)
+            for i, y in enumerate(ys):
+                t = (i / (len(ys) - 1) * 2 - 1)
+                half, sag = .029 * max(.12, 1 - abs(t) ** 7) ** .5, .0022 * math.exp(-((t + .35) / .4) ** 2)
+                rows.append([Vector((x + half * u, y, .6475 + .0135 * v - (sag if v > 0 else 0))) for u, v in ((-.72, -1), (.72, -1), (1, -.45), (1, .35), (.78, .9), (.3, 1), (-.3, 1), (-.78, .9), (-1, .35), (-1, -.45))])
+            loft(b, rows, lambda i, k: WOODP if k in (0, 1, 2, 8, 9) else HANDLED if 1 <= i <= 9 or 4 <= k <= 6 and i < 12 else WOODP)
+            for y in (-.11, .09):
+                kit.fastener(b, T3(x, y, .6338) @ Matrix.Rotation(math.pi, 4, "X") @ T3(.018, 0, 0), .0045)
     name = kit.count("Settle")
     kit.place(name, kit.again(f"Settle_{n}_{cloth}", make), F)
     hard("Settle", F @ T3(0, .04, .42), (w, .62, .84))

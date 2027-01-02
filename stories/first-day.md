@@ -179,8 +179,38 @@ spoon, soup; Joon's list; a model of Ines Aalto; the voices of the Joined, many 
 **What four readers said** (2 January 2027). Three played everything from the beginning, and one played the voyage with the captain. All four believe that somebody in there answers, all four doubt it, and none saw a right answer in the shelter. They found the Joined strange and not creepy, because they are kind.
 Now better through them: whoever walks away in the hangar can come back; nobody asks about a night that they stood through themselves; the missing night costs Brandt something when Wen tells her; Wen's wish to leave knows who leads the nights; fewer scenes end in an interruption.
 
+## The six at Far Count
+
+`the_six` begins when the player sets the course to the station. One drum of air was meant for a year, and the year is over. They have been polite because talking costs air. They kept one of them asleep, far beyond the ten days to which he had said yes, and left the lamp on for ships that went round them.
+
+- **What arrives there:** each day that the player's ship lost stands on the door as a stroke. Signe kept quiet so that nobody would hurry and get hurt, and asks whether anybody was. What people say on the main street about the player's promises has reached the relief.
+- **What the player decides:** where Tomek wakes and who tells him; what number he hears; until when the next six stay, in writing.
+- **Afterward** all four live aboard until the next harbor. A kind lie comes back twice. Tomek and Dr. Obi sit at one table in the end, and nothing is forgiven aloud.
+
+**What is still missing for it:** the station, with one lamp on a mast and ice around it; its airlock and common room with a floor plan (`Room_Ice_Lock`, `Room_Ice_Common`); a cabin door with strokes in pencil, the lever with its tape, the list of ships; six bowls, one turned over; models of Signe, Dr. Obi, Pilar,
+Tomek and Livia, and of two more who don't speak; the clips being carried asleep, waking up, and sitting down because standing is too much.
+
+## Nine days at a gate
+
+`nine_days` comes to the player on the bridge, after five nights under way. A trader with a family aboard is being pulled into the Directorate's ship, because of one passenger: Orrak, who signed for a hundred and eighty days at the shield of a gate and has held it for eleven years. In nine days comes the next assault, and thirty-one thousand people live behind the gate.
+
+| The player | It gives | It costs |
+|---|---|---|
+| Sends Halla, Davit or Wen to the gate | Orrak is free, and the gate holds | They are missing for nine days or more, and come back changed or late. The other side sends its list of two hundred and four names |
+| Gives Orrak back | The family flies on, and the gate holds | She goes back, and does it as well as ever |
+| Stands in the beams until the Registrar lets go | Orrak and the family are free, without a shot | The gate holds for two hours |
+| Shoots out the emitters | The same, at once | Three people with names, one of whom doesn't get up again |
+| Leaves, waits, or holds on until the captain ends it | Nobody from our ship is missing | The trader goes through the gate. Once, the starboard hangar is bent |
+
+What makes the Registrar stop: he won't sign for a beam that could break a ship with children in it. One learns it by asking, or when he sees that nobody here fires.
+
+**What is still missing for it:** a beam that pulls one ship out of another's; a floor with a wave in it in the starboard hangar; models of Roy, Haddad, Registrar Tarvek, Orrak and Kit; a strip of tape with boxes in crayon; a sheet over the simulator; a pencil across the log; a lamp that fails while people talk. The Directorate's ship has no list of sections yet, so nothing is damaged on her.
+
+**What four readers said about these two** (2 January 2027). Two went to the station. Both told its people apart by their speech alone, found no right answer about the date, and found the strokes on the door and the lie that came back the strongest parts. Two fought at the gate. Both found nobody in the wrong, understood the Registrar best, and found too little battle in it.
+Now better through them: the people from the station can be spoken to from the next day on, one after the other; Tomek gets an answer; the lamp is explained by whoever keeps it; the Registrar, the engine room and Kit answer when the ship goes into the beams; the captain says what he thinks of the shots; Kit calls again; Nare counts the days.
+
 **Still owed:**
 
-- **The flight to the six.** The captain speaks of them on the first day and says that the course is the player's to plan, and no story waits there yet.
-- **The second month aboard.** About ten days after the long night, nearly everybody has said what they have to say.
-- **The day by which the departure was put off** on the first day is mentioned by nobody.
+- **The next harbor.** The six are aboard until then, and Wen may leave there.
+- **The date on the wall** at the station. Whoever wrote one has to keep it or not.
+- **Orrak's second signature,** which somebody above the Registrar would have to give.

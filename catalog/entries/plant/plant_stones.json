@@ -1,0 +1,36 @@
+{
+ "id": "plant_stones",
+ "kind": "plant",
+ "culture": "human",
+ "name": "Stones",
+ "state": "ready",
+ "short": "Stones worn round by water, one with lichen, and pebbles.",
+ "long": "Lichen grows about a millimeter in a year. A patch as wide as a hand is older than anybody who looks at it.",
+ "model": "plants/stones/stones.glb",
+ "values": {
+  "form": "decoration",
+  "shapes": {
+   "stone_a": {
+    "height_m": 0.19
+   },
+   "stone_b": {
+    "height_m": 0.32
+   },
+   "stone_lichen": {
+    "height_m": 0.14
+   },
+   "stone_c": {
+    "height_m": 0.07
+   },
+   "stone_d": {
+    "height_m": 0.07
+   },
+   "stone_e": {
+    "height_m": 0.07
+   },
+   "pebbles": {
+    "height_m": 0.03
+   }
+  }
+ }
+}

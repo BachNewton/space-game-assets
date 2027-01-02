@@ -225,6 +225,16 @@ The names are for us and the engineers. Players never see them: they feel the di
 - **Urgency is a matter of order.** Two calls, and one ship: the player decides who comes second, and that has its price. How long they think about it has none.
 - **Battles move by themselves** ("Battles", below).
 
+### Signs that life went on
+
+After some days aboard, most people have said what they had to say. Nobody is given small talk to fill the gap. Instead, the player sees that the days went by for others as well:
+
+- **By a deed, not by talk.** Something has been moved, mended or used up: three plates are washed instead of two, two chairs have changed places, a sheet hangs on the wall. Nobody explains it, and nobody points at it.
+- **It grows out of something that the player knows.** The child who came from school alone now comes with two others. Whoever never saw her alone misses nothing.
+- **Few, and far apart.** Four or five for the whole ship, a line each. One that changes once more later is worth more than three new ones.
+- **The player may leave a sign, too:** write a name on the sheet, and find an answer under it another day.
+- **How:** an entry of `day` or a `looks` with a `when` that asks for `nights_under_way`, or a `thing` with `there_when`. So it comes with the nights that the player chose, and nothing is missed by staying away. Each longer story adds one of its own, for when it is over.
+
 ## Battles
 
 **They run in real time, and the player mostly decides what matters, not every shot.** How that plays is up to the engine. There are two kinds, and a battle may change from one to the other:
@@ -242,6 +252,10 @@ For both:
 - **Nobody has to take the controls.** Each battle can be led from standing, by voice, and is not worse for it.
 - **A battle is about something other than winning:** someone to be got out, something to be stopped, time for others. Breaking off and talking are always possible, if the other side would do it.
 - **What it did stays.** Damage, the wounded and the dead are still there afterward, aboard and in what people say.
+- **Everybody has something that makes them stop,** our own ship included. The player can find out what it is: by asking, by scanning, by listening, or from an earlier story.
+- **An order is spoken to somebody at a post.** That person may object once, briefly, in their own voice, and then does it well.
+- **The other side answers.** Each bold order brings something back: a word, a countermove, a call from the engine room. Without that it is a switch and not a battle.
+- **Leaving, doing nothing and losing are ends like the others.** Each has its consequences, and the story goes on after it.
 
 ## Heard, not read
 
