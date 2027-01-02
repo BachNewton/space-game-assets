@@ -20,7 +20,7 @@
   "nodes": {
    "lets_go_": {
     "who": "gate_registrar",
-    "line": "Two signatures are missing, and there is one ship too many. We are letting go. In nine days I'll be standing at the gate. Tell her that. No. Don't tell her.",
+    "line": "No. I won't sign for this. We are letting go. In nine days I'll be standing at the gate. Tell her that. No. Don't tell her.",
     "intent": "He corrects himself, and has never done that before.",
     "performance": [
      {

@@ -1,0 +1,100 @@
+{
+ "species": "human",
+ "body": {
+  "gender": 0.85,
+  "age": 0.3,
+  "muscle": 0.42,
+  "weight": 0.38,
+  "height": 0.46,
+  "proportions": 0.7,
+  "cupsize": 0.5,
+  "firmness": 0.5
+ },
+ "origin": {
+  "asian": 0.15,
+  "caucasian": 0.35,
+  "african": 0.5
+ },
+ "skin": [
+  "young_african_male",
+  "young_caucasian_male"
+ ],
+ "hair": [
+  0.055,
+  0.042,
+  0.035
+ ],
+ "hair_length": 0.006,
+ "style": {
+  "kind": "curls",
+  "length": 0.085,
+  "lift": 0.022,
+  "wave": 0.0055,
+  "turns": 2.4,
+  "cards": 1150,
+  "fine": 420,
+  "width": 0.0076,
+  "part": 0,
+  "hairline": 0.004
+ },
+ "brows": "eyebrow009",
+ "brow_color": [
+  0.05,
+  0.04,
+  0.035,
+  0.6
+ ],
+ "eyes": "brown",
+ "warm": [
+  1,
+  0.97,
+  0.94
+ ],
+ "lashes": "eyelashes01",
+ "face": {
+  "*head/head-oval": 0.35,
+  "cheek/cheek-volume-incr": 0.15,
+  "*nose/nose-scale-horiz-incr": 0.1
+ },
+ "shoes": "shoes01",
+ "uniform": {
+  "cut": {
+   "kind": "sweater",
+   "belt": false,
+   "hem": 0.24,
+   "collar": 0.028,
+   "ease": 1.5,
+   "fabric": "knit",
+   "loose": 0.03
+  },
+  "cloth": [
+   0.42,
+   0.27,
+   0.055
+  ],
+  "trousers": [
+   0.055,
+   0.07,
+   0.1
+  ],
+  "trim": [
+   0.42,
+   0.25,
+   0.12
+  ],
+  "leather": [
+   0.3,
+   0.27,
+   0.23
+  ]
+ },
+ "fine_hands": false,
+ "movement": {
+  "hem_fix": 0,
+  "greeting": true,
+  "stance_width": 0.9,
+  "fall_back": 0.1,
+  "sway": 1.1,
+  "manner": "restless"
+ }
+}

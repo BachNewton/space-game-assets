@@ -2,34 +2,38 @@
  "species": "human",
  "body": {
   "gender": 0.05,
-  "age": 0.48,
+  "age": 0.62,
   "muscle": 0.45,
-  "weight": 0.55,
-  "height": 0.52,
-  "proportions": 0.7,
-  "cupsize": 0.5,
-  "firmness": 0.55
+  "weight": 0.62,
+  "height": 0.5,
+  "proportions": 0.6,
+  "cupsize": 0.55,
+  "firmness": 0.5
  },
  "origin": {
   "asian": 0.02,
   "caucasian": 0.06,
   "african": 0.92
  },
- "skin": "young_african_female",
- "hair": [
-  0.16,
-  0.13,
-  0.11
+ "skin": [
+  "middleage_african_female",
+  "young_african_female"
  ],
+ "hair": [
+  0.05,
+  0.045,
+  0.042
+ ],
+ "hair_length": 0.006,
  "style": {
   "kind": "curls",
-  "length": 0.04,
-  "lift": 0.024,
-  "wave": 0.0038,
-  "turns": 1.7,
-  "cards": 440,
+  "length": 0.05,
+  "lift": 0.02,
+  "wave": 0.0042,
+  "turns": 2.2,
+  "cards": 1250,
   "fine": 420,
-  "width": 0.0125,
+  "width": 0.0072,
   "part": 0,
   "hairline": 0.004
  },
@@ -37,38 +41,43 @@
  "brow_color": [
   0.05,
   0.04,
-  0.035
+  0.035,
+  0.8
  ],
  "eyes": "brown",
  "warm": [
-  0.92,
-  0.9,
-  0.88
+  1,
+  0.98,
+  0.96
  ],
  "lashes": "eyelashes01",
  "face": {
   "*head/head-round": 0.35,
   "cheek/cheek-bones-incr": 0.25,
-  "*mouth/mouth-angles-up": 0.45,
-  "*nose/nose-scale-horiz-incr": 0.12
+  "*mouth/mouth-angles-up": 0.35,
+  "*nose/nose-scale-horiz-incr": 0.12,
+  "*mouth/mouth-laugh-lines-in": 0.3
  },
  "shoes": "shoes01",
  "uniform": {
   "cut": {
-   "kind": "sweater",
-   "hem": 0.035,
-   "collar": 0.03,
-   "ease": 1.15
+   "kind": "cardigan",
+   "belt": false,
+   "hem": 0.26,
+   "collar": 0.024,
+   "ease": 1.2,
+   "fabric": "knit",
+   "loose": 0.02
   },
   "cloth": [
-   0.6,
-   0.5,
-   0.36
+   0.05,
+   0.13,
+   0.15
   ],
   "trousers": [
-   0.105,
-   0.055,
-   0.032
+   0.2,
+   0.15,
+   0.1
   ],
   "trim": [
    0.42,
@@ -76,31 +85,27 @@
    0.12
   ],
   "leather": [
-   0.3,
-   0.24,
-   0.17
+   0.1,
+   0.055,
+   0.03
   ]
  },
  "wears": [
   {
-   "what": "apron",
-   "color": [
-    0.05,
-    0.105,
-    0.205
-   ]
+   "what": "buttons",
+   "count": 6
   }
  ],
  "fine_hands": false,
  "movement": {
-  "hem_fix": 0.9,
+  "hem_fix": 0,
   "stride": 0.98,
   "cadence": 1.02,
   "sway": 1.15,
   "gesture": "open",
   "greeting": true,
-  "stance_width": 0.76,
-  "fall_back": 0.05
- },
- "hair_length": 0.004
+  "stance_width": 0.8,
+  "fall_back": 0.05,
+  "manner": "command"
+ }
 }

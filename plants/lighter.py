@@ -75,6 +75,8 @@ def wood(t, level, top):
 
 def leaves(L, level, rng, fit=1.):
     """Fewer leaves, each larger, so that together they cover what all of them did."""
+    if not len(L[0]):                                                  # a bare branch
+        return L
     V, N, U, C, W = (a.reshape(-1, 11, a.shape[1]) for a in L[:5])
     n = len(V)
     share = {1: .80, 2: .235, 3: .05}[level]
@@ -207,7 +209,7 @@ def write(kind):
         t, w, L, _, _ = mesh.build(shape)
         w, L_ = clean(*w), clean(*L)
         parts = [drawn(w, full_pics[0], False), drawn(L_, full_pics[1], True)]
-        high, total = float(L_[0][:, 2].max()), len(w[5]) + len(L_[5])
+        high, total = float(max(a[0][:, 2].max(initial=0) for a in (w, L_))), len(w[5]) + len(L_[5])
         for n, g in files.items():
             scale = SCREEN[n] * 1440 / high
             seen = [view(parts, a, scale, high)[1] for a in AROUND]
@@ -228,11 +230,12 @@ def write(kind):
             nodes.append(dict(name=shape, translation=[6. * s, 0, 0], children=me, extras=dict(kind=kind, age=t["year"], wind="COLOR_1: r stem, g branch, b time offset, a leaf")))
             if n == 3:                                                 # both in one
                 w_ = Wood()
-                for q in (plain(a, light_pics[3][0]), plain(b, light_pics[3][1])):
-                    w_.add(*q)
+                for q, im in ((a, light_pics[3][0]), (b, light_pics[3][1])):
+                    if len(q[5]):
+                        w_.add(*plain(q, im))
                 a, b = None, w_.all()
             for part, q, mat in (("Wood", a, 0), ("Leaves", b, 1 if n < 3 else 0)):
-                if q is not None:
+                if q is not None and len(q[5]):
                     me.append(len(nodes))
                     nodes.append(dict(name=f"{shape}_{part}", mesh=g.mesh(f"{shape}_{part}", *q, mat)))
             count = sum(len(q[5]) for q in (a, b) if q is not None)

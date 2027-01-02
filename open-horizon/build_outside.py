@@ -98,15 +98,15 @@ class Part:
         self.rows([ring(0, -z), ring(0, z - b), ring(b, z)] if b else [ring(0, -z), ring(0, z)], mat, True, (mat, mat))
 
     def beam(self, pts, ups, w, h, mat, b=.02, closed=False):
-        """A squared timber of width w along pts; it stands h high along ups."""
+        """A squared timber of width w (or one width per point) along pts; it stands h high along ups."""
         out = []
         for i, p in enumerate(pts):
             d = (pts[(i + 1) % len(pts)] - pts[i - 1]) if closed else (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)])
             d = d.normalized()
             u = ups[i] if isinstance(ups, list) else ups
             u = (u - d * u.dot(d)).normalized()
-            s = d.cross(u)
-            out.append([p + s * x + u * z for x, z in ((w / 2, 0), (w / 2, h - b), (w / 2 - b, h), (-w / 2 + b, h), (-w / 2, h - b), (-w / 2, 0))])
+            s, q = d.cross(u), (w[i] if isinstance(w, list) else w) / 2
+            out.append([p + s * x + u * z for x, z in ((q, 0), (q, h - b), (q - b, h), (-q + b, h), (-q, h - b), (-q, 0))])
         if closed:
             out.append(out[0])
         self.rows(out, mat, True, (None, None) if closed else (mat, mat))
@@ -197,7 +197,7 @@ def skin(y, deg, lift=0.0, part=1.0):
 def facing(y, deg, lift=0.0):
     """Axes on the hull: x round it, y astern, z outward."""
     ty = (skin(min(y + .3, Y1), deg) - skin(max(y - .3, Y0), deg)).normalized()
-    ta = skin(y, deg + 3) - skin(y, deg - 3)
+    ta = skin(y, deg - 3) - skin(y, deg + 3)
     ta = (ta - ty * ta.dot(ty)).normalized()
     M = Matrix((ta, ty, ta.cross(ty))).transposed().to_4x4()
     M.translation = skin(y, deg, lift)
@@ -277,6 +277,7 @@ def door_in(b, M):
 
 def window(b, M, w, h, lit):
     """Stands on the planks: a wooden frame, and the pane sunk 8 cm into it."""
+    M = M @ T(0, 0, .006)
     b.box(M @ T(0, 0, .075), (w, h, .09), "Cabin light" if lit else "Dark room")
     for s in (1, -1):
         b.box(M @ T(s * (w / 2 + .055), 0, .08), (.11, h + .22, .24), "Rib wood", .018)
@@ -398,7 +399,8 @@ def shelf(k):
             b.beam(pts, [out(p.x) for p in pts], .30 if big else .15, .30 if big else .17, "Rib wood", .025)
         for i, (y, y1) in enumerate(zip(ys, ys[1:])):
             kind = (i * 3 + (s > 0) * 2 + k) % 5
-            at = lambda t, v, d=0.0: under(X(y + (y1 - y) * v, t), y + (y1 - y) * v, d)     # noqa: E731, B023
+            ya, yb = y + (.17 if i % 4 == 0 else .095), y1 - (.17 if (i + 1) % 4 == 0 or i + 1 == n else .095)      # from knee to knee
+            at = lambda t, v, d=0.0: under(X(ya + (yb - ya) * v, t), ya + (yb - ya) * v, d)     # noqa: E731, B023
 
             def sheet(m, down, mat):                             # a skin over the whole field, seen from below
                 r = [[at(t / m, v, down(t / m, v)) for t in range(m + 1)] for v in (0, .2, .5, .8, 1)]     # noqa: B023
@@ -432,7 +434,7 @@ def shelf(k):
                 sheet(6, lambda t, v: -.16, lambda a, j: "Warm vent" if 1 <= j <= 4 else "Seam")
                 for t in range(13):
                     u = .03 + .94 * t / 12
-                    b.beam([at(u, 0), at(u, 1)], out(X(y, u)), .17, .05, "Hull white worn" if t in (0, 1, 11, 12) else "Weathered wood", .012)
+                    b.beam([at(u, 0), at(u, 1)], out(X(y, u)), .068 * abs(X(y, 1) - X(y, 0)) * .8, .05, "Hull white worn" if t in (0, 1, 11, 12) else "Weathered wood", .012)
             else:                                                # plain boards, a round lid in the middle
                 sheet(9, lambda t, v: .05 + .018 * (round(t * 9) % 2), lambda a, j: "Hull white" if j % 3 else "Hull white worn")
                 z = out(X((y + y1) / 2, .55))
@@ -576,7 +578,7 @@ def glass():
     ring = [[polar(360 * i / N, r, y) for i in range(N)] for y, r in fine]
     for i in range(len(ring) - 1):
         for a in range(N):
-            S = [seat(p) for p in (ring[i][a], ring[i][(a + 1) % N], ring[i + 1][(a + 1) % N], ring[i + 1][a])]
+            S = [seat(p, .10) for p in (ring[i][a], ring[i][(a + 1) % N], ring[i + 1][(a + 1) % N], ring[i + 1][a])]
             if sum(h for _, h in S) < 3:
                 pane(gl, [p for p, _ in S])
     for i, (y, r) in enumerate(fine):
@@ -590,20 +592,35 @@ def glass():
         way = [(-47.6, 11.02), (-49, 10.55), (-50.3, 9.85), (-51.7, 8.6), (-53, 7.1), (-54, 5.45), (-54.85, 3.7), (-55.35, 2.2), (-55.55, .9)]
         mid = [Vector((0, y, -r)) for y, r in way]
         for s in (-1, 0, 1):
-            pts = [spin(g) @ (p + Vector((s * (.62 - .30 * i / 8), 0, 0))) for i, p in enumerate(mid)]
+            pts = [spin(g) @ (p + Vector((s * (.80 - .44 * i / 8), 0, 0))) for i, p in enumerate(mid)]
             ups = []
             for i in range(len(mid)):
                 d = mid[min(i + 1, 8)] - mid[max(i - 1, 0)]
                 ups.append((spin(g).to_3x3() @ Vector((0, d.z, -d.y))).normalized())
             ups = [u if u.dot(spin(g).to_3x3() @ Vector((0, -1, -1))) > 0 else -u for u in ups]
-            fr.beam([p + u * .05 for p, u in zip(pts, ups)], ups, .60 - .0 * s, .26 if s else .34, "Hull white" if s else "Hull white worn", .04)
+            fr.beam([p + u * .05 for p, u in zip(pts, ups)], ups, [.78 - .44 * i / 8 for i in range(9)], .26 if s else .34, "Hull white" if s else "Hull white worn", .04)
         for i in (1, 4, 7):                                      # bands hold the planks of a stem
             p, u = spin(g) @ mid[i], ups[i]
             x = spin(g).to_3x3() @ Vector((1, 0, 0))
-            w = .62 - .30 * i / 8 + .36
+            w = 1.19 - .66 * i / 8 + .06
             fr.beam([p + x * q * w + u * .30 for q in (-1, 1)], u, .16, .13, "Bronze fittings", .02)
     M = T(0, fine[-1][0], 0) @ Matrix.Rotation(rad(90), 4, "X")
-    fr.lathe(M, [(1.30, -.30), (1.30, .30), (1.12, .46), (.40, .56), (.30, .62), (0, .64)], ["Rib wood", "Rib wood", "Rib wood", "Bronze fittings", "Bronze fittings"], 36)
+    fr.lathe(M, [(1.30, -.30), (1.30, .34), (1.22, .42), (.98, .43), (.90, .47), (.72, .47), (.66, .43), (0, .43)], ["Hull white worn", "Hull white", "Hull white", "Marigold marking", "Marigold marking", "Marigold marking", "Hull white"], 36)
+    for g in range(3):                                           # booms between the hulls, and the stays from their tips to bows and tails: along them one tends the glass
+        for y, far in ((GARDEN[0], -54.5), (GLASS_END, 38.0)):
+            foot, tip = sail(g, NA / 2, y), polar(120 * g + 60, 17.9, y)
+            out = (tip - foot).normalized()
+            Q = Matrix((Vector((0, 1, 0)).cross(out), Vector((0, 1, 0)), out)).transposed().to_4x4()
+            Q.translation = foot
+            high = (tip - foot).length
+            fr.lathe(Q, [(.27, -.1), (.27, .25), (.21, .32), (.17, high * .55), (.11, high - .25)], ["Bronze fittings", "Bronze fittings", "Rib wood", "Rib wood"], 12)
+            fr.lathe(Q @ T(0, 0, high), [(.115, -.34), (.17, -.30), (.17, -.14), (.12, -.10), (0, -.08)], "Bronze fittings", 12)
+            for q in range(1, 5):
+                fr.tube([Q @ Vector((0, s * .30, .25 + q * (high - .6) / 5)) for s in (-1, 1)], .022, "Bronze fittings", 5)
+            for h, d in ((g, 82), ((g + 1) % 3, -82)):
+                fr.tube([tip - out * .22, spin(h) @ skin(far, d, .16)], .03, "Cord", 6)
+                fr.lathe(spin(h) @ facing(far, d, .02), [(.13, 0), (.13, .06), (.06, .09), (.05, .18), (0, .19)], "Bronze fittings", 10)
+        fr.tube([polar(120 * g + 60, 17.68, y) for y in (GARDEN[0], GLASS_END)], .03, "Cord", 6)
     return gl, fr
 
 

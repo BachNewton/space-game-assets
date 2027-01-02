@@ -50,7 +50,7 @@ by everyone. Part 2 is yours alone. Part 3 adds ship weapons, tractor beams and 
   | Version | Triangles, against the full model | Show it when the thing fills less than | For |
   |---|---|---|---|
   | `LOD1` | about a quarter | 30% of the screen's height | Everything above |
-  | `LOD2` | about 3%, one or two materials (up to four on ships whose paint can be changed), small textures | 8% | Everything above |
+  | `LOD2` | about 3%, up to about 5,000 for a mining deposit; one or two materials (up to four on ships whose paint can be changed), small textures | 8% | Everything above |
   | `LOD3` | 60 to 150, up to 200 for a mining deposit: one simple closed shape with a small texture, or a few thick pieces for an open frame; what is flat is one flat picture | 2% | Crowds, trees, city buildings |
 
 - The switch can't be seen at those sizes: the same outline, colors and brightness, and the same lit windows and engine glow. Detail that is lost in shape goes
@@ -884,3 +884,58 @@ Likewise and Tender grow nothing of their own, and many keep a plant for somebod
 - **Not where it would be in the way or a danger**: no pots on a bridge console, no soil in a treatment bay or a clean laboratory, nothing that burns beside an engine. A flower by a sickbed stands in a closed glass.
 - **Plants come from the kit in `plants/`**, as parts of their own named `Plant_<kind>_<nn>`, so a game can change, move or remove them. They look fresh, thirsty or dead where a story may ask for it.
 - **Nothing that lives is perfect**: a browned tip, a bent stalk, a fallen petal, water marks on the shelf.
+
+## 31. Who is helped, and how? The injured, the old and the disabled
+
+**Each people has its own belief about what somebody is owed who can't do what others can,** at home and aboard. It decides who may serve, and whether a ship is built for everybody or for one kind of body. The answers are in each people's entry, under `care`.
+
+| People | Their ships and stations | To the medical bay | The belief in short |
+|---|---|---|---|
+| Human | For everybody | Beamed | Ask first, then fit the post to the person |
+| Hallin | For everybody | Beamed | Build for the one who walks worst. Whoever lost a hand keeps the watch |
+| Marowen | For everybody | Beamed if they agreed beforehand | A mind that can't reach the table is a debt. To want to be left alone is hard |
+| Oshene | For everybody | Beamed if they agreed beforehand | Who perceives differently is a better second observer |
+| Ombrey | For everybody, if it pays | Beamed | It is in the contract. Without one, you pay by the step |
+| Tenders | For everybody | Beamed | No body is the normal one. Change the thing and not the person |
+| Amarit | As needed | Beamed | Everybody was carried once. There are arms, and no lift |
+| Brannoc | As needed | Carried | The seat nearest the fire, for life. It is hard to get up from it again |
+| Pellin | As needed | Beamed | Nothing is arranged, and something can be rigged, for that one person |
+| Selvane | As needed | Carried, by a way that stands on no map | Nobody mentions it, and so nobody offers |
+| Likewise | As needed | Beamed | Never offer to repair somebody who hasn't asked |
+| Lorune | Not considered | Beamed | The old are honored on the lower decks. The ship may not be altered |
+| Stelk | Not considered | Beamed | What is in the file is provided for life. What isn't doesn't exist |
+| Kesh | Not considered | Beamed, and sorted by the days they have left | The plan has no page for afterward. Their twelve hold them up |
+| Idrin | Not considered | Carried by their own | Nobody helps, because that would be to have noticed |
+| The Joined | Not considered | Beamed | If a body can't climb, another goes |
+
+- **Every answer has a cost and a doubt** (`doubt`). Good lifts can go with little understanding, and a ship of ladders with great warmth. Nobody is shown to be right.
+- **People with a disability are people with a post, a temper and plans.** They are never there to be pitied, to inspire, to be cured at the end, or to teach somebody else a lesson. What they want in a story is seldom about their body.
+- **It shows without a word:** a ramp worn by sledges, a sling at a ladder, a rail welded for one person. `seen` says what to build.
+- **Players meet it when they bring somebody hurt aboard,** look for a person who doesn't come down any more, or find out who reads aloud to whom.
+
+## 32. Who serves with whom? Mixed crews
+
+**Some peoples fly only with their own, and others with anybody who will.** It follows from what they believe others are for: a danger, a witness, a partner, family. The answers are in each people's entry, under `company`.
+
+| People | Crew | Others aboard | Why |
+|---|---|---|---|
+| The Joined | Every people | All of them, and no difference between them | Nobody is turned away, and nobody could refuse |
+| Marowen | Very mixed | About 20 of 44 | Each harbor sees another side of a question |
+| Human | Very mixed | About 125 of 310 | Nobody gets there alone |
+| Pellin | Very mixed | 2 of 5 | A partner is whoever does the work |
+| Ombrey | Mixed | About 70 of 240 | One hires the best. Only family signs |
+| Lorune | Mixed | 8 of 28 | A page about two peoples needs a reader from each |
+| Amarit | Mixed | 3 of 12 | Some whom they fetched had nobody left |
+| Hallin | Some | 8 of 42 | Once fetched from the cold, now on the watch themselves |
+| Oshene | Few | 4 of 36 | Two who are alike make the same mistake |
+| Stelk | Hardly any | About a dozen interpreters | No file that goes back to birth, no responsibility |
+| Brannoc | Hardly any | 3 of 144 | Whoever swears at the fire is a Brannoc from then on |
+| Kesh | Hardly any | One Idrin | Nobody else occurs in the plan |
+| Selvane | None | None | Who knows who is aboard knows half of what the ship is for |
+
+Tenders, Likewise and Idrin have no starships of their own, and serve on those of others.
+
+- **Mixed isn't good, and alike isn't bad.** A mixed crew quarrels more, and one people's habits still rule it. A crew of one's own can be warm, and blind in the same spot. The most mixed ship of all is that of the Joined.
+- **Nobody stands for their people.** Somebody far from home has a reason to be there, and often disagrees with those who stayed.
+- **Crowds, beds and clothes follow the numbers.** Whoever fills a room takes the mix from `company`: `own_share`, and `others` with the most frequent first. A uniform keeps its cut and colors, and is made to fit each body.
+- **A station or a city is more mixed than a ship of the same people,** because others come there to trade, study or hide. Only the Selvane keep even that out of sight.

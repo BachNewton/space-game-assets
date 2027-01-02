@@ -86,5 +86,6 @@
   {"part": "Near_Section_01_Heart", "room": "Room_Airlock", "change": "None: these are the walls, racks and bench of the airlock itself."},
   {"part": "Section_06_Threshold_Tip_Hull", "room": "Room_Airlock_02", "change": "None: these are the walls, racks and bench of the airlock itself."},
   {"part": "Near_Section_06_Threshold_Tip", "room": "Room_Airlock_02", "change": "None: these are the walls, racks and bench of the airlock itself."}
- ]
+ ],
+ "step_free": true
 }

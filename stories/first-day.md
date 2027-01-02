@@ -209,6 +209,9 @@ What makes the Registrar stop: he won't sign for a beam that could break a ship 
 **What four readers said about these two** (2 January 2027). Two went to the station. Both told its people apart by their speech alone, found no right answer about the date, and found the strokes on the door and the lie that came back the strongest parts. Two fought at the gate. Both found nobody in the wrong, understood the Registrar best, and found too little battle in it.
 Now better through them: the people from the station can be spoken to from the next day on, one after the other; Tomek gets an answer; the lamp is explained by whoever keeps it; the Registrar, the engine room and Kit answer when the ship goes into the beams; the captain says what he thinks of the shots; Kit calls again; Nare counts the days.
 
+Two more readers played both after that. They found nobody in the wrong, took the gate for a battle with people at work in it, and found the station the stronger story. Going into the beams looked a little like the right order to one of them: the price is said aloud only nine days later. Now better through them: the captain takes the ship back in his own words and has to tell the girl; going into the beams costs the Registrar's people something, too; whoever promises to carry Dr. Obi's report can hand it over; whoever is offered the pen can sign.
+**Weak points:** Signe, Obi, Orrak and the Registrar all speak in short, finished sentences. And some days between the ninth and the sixteenth are empty for somebody who leaves everything else alone.
+
 **Still owed:**
 
 - **The next harbor.** The six are aboard until then, and Wen may leave there.

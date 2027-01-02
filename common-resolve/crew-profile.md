@@ -12,7 +12,7 @@ people or start a war, and the captain often has an hour to choose.
 
 | Question | Answer |
 |---|---|
-| Ship's complement | **310**: 220 crew and 90 family members |
+| Ship's complement | **310**: 220 crew and 90 family members. About 185 are human, and 125 of other peoples: most often Hallin, Marowen and Tenders, then Likewise, Brannoc, Pellin and Amarit |
 | Bridge crew | **7** at full readiness, **3** for quiet cruising (command, helm, operations) |
 | Families aboard? | **Yes.** Expeditions last years, and a crew that leaves its children behind for that long comes back to strangers. Not everyone agrees: the risk is real, and each family decides again before every voyage |
 | Shifts | Three of about 70, plus 10 on call |

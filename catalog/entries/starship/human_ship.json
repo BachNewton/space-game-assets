@@ -5,7 +5,7 @@
  "name": "Common Resolve",
  "state": "ready",
  "short": "Human explorer built to hold a line, and to bring home everyone aboard.",
- "long": "Three hundred and ten people serve aboard, ninety of them family. Their homes lie in a sphere at the heart of the ship, behind six armor petals that open to greet and close to protect. Fuel and drive are kept far behind the families. She can fight, and trains to, but she was built to still be there afterward.",
+ "long": "Three hundred and ten people of many species live aboard, ninety of them family. Their homes lie in a sphere at the heart of the ship, behind six armor petals that open to greet and close to protect. Fuel and drive are kept far behind the families. She can fight, and trains to, but she was built to still be there afterward.",
  "model": "common-resolve/common_resolve.glb",
  "values": {
   "role": "Exploration, able to defend",

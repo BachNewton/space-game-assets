@@ -1,0 +1,114 @@
+{
+ "species": "human",
+ "body": {
+  "gender": 0.06,
+  "age": 0.55,
+  "muscle": 0.5,
+  "weight": 0.3,
+  "height": 0.54,
+  "proportions": 0.6,
+  "cupsize": 0.4,
+  "firmness": 0.5
+ },
+ "origin": {
+  "asian": 0.02,
+  "caucasian": 0.98,
+  "african": 0
+ },
+ "skin": [
+  "young_caucasian_female",
+  "middleage_caucasian_female"
+ ],
+ "hair": [
+  0.4,
+  0.31,
+  0.2
+ ],
+ "hair_length": 0.006,
+ "style": {
+  "kind": "bob",
+  "cards": 1900,
+  "fine": 700,
+  "width": 0.0062,
+  "part": 0.3,
+  "end": 0.1,
+  "lift": 0.014,
+  "hairline": 0.008,
+  "fringe": 0.042,
+  "uneven": 0.016,
+  "sweep": 0.2,
+  "ragged": 0.02
+ },
+ "brows": "eyebrow009",
+ "brow_color": [
+  0.24,
+  0.17,
+  0.11,
+  0.6
+ ],
+ "eyes": "green",
+ "warm": [
+  1.03,
+  0.99,
+  0.97
+ ],
+ "lashes": "eyelashes01",
+ "lash_color": [
+  0.3,
+  0.22,
+  0.17,
+  0.8
+ ],
+ "lash_length": 0.8,
+ "face": {
+  "*head/head-oval": 0.35,
+  "cheek/cheek-bones-incr": 0.45,
+  "cheek/cheek-volume-decr": 0.45,
+  "eyes/eye-bag-incr": 0.3,
+  "*nose/nose-scale-vert-incr": 0.2,
+  "*mouth/mouth-laugh-lines-in": 0.25
+ },
+ "uniform": {
+  "cut": {
+   "kind": "sweater",
+   "belt": false,
+   "hem": 0.29,
+   "collar": 0.03,
+   "ease": 1.5,
+   "fabric": "chunky",
+   "loose": 0.03,
+   "sleeve": 1.1
+  },
+  "cloth": [
+   0.47,
+   0.39,
+   0.27
+  ],
+  "trousers": [
+   0.05,
+   0.052,
+   0.06
+  ],
+  "trim": [
+   0.42,
+   0.25,
+   0.12
+  ],
+  "leather": [
+   0.06,
+   0.045,
+   0.035
+  ]
+ },
+ "fine_hands": false,
+ "movement": {
+  "hem_fix": 0,
+  "greeting": true,
+  "stance_width": 0.85,
+  "fall_back": 0.05,
+  "sway": 1.05,
+  "manner": "asking"
+ },
+ "pores": 0.75,
+ "lips": 0.55
+}

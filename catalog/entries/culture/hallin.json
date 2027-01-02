@@ -84,6 +84,28 @@
    "with_guests": "They warm metal limbs before they help somebody out of the cold. It burns otherwise.",
    "doubt": "Some on the Rimewatch have let sound fingers go, because built ones don't freeze. The watch-keepers have forbidden it twice.",
    "seen": "Plain hooks and hands with cord grips, often made for work and not for show."
+  },
+  "care": {
+   "at_home": "Frost has taken something from every family. A house is built for the one who walks worst in it, and nobody is carried past a door because of its step.",
+   "aboard": "Whoever they fetch often can't stand, so the ship is made for people who can't. Crew who lost fingers or a foot take the watch: one needs ears for it, and somebody who stays.",
+   "ships": "for_everybody",
+   "to_medical": "beamed",
+   "doubt": "Some on the watch would rather go out to the boats again. They are told how much they are needed where they sit.",
+   "seen": "Ramps worn by sledges, cord rails at two heights, and a bench for whoever can't stand."
+  },
+  "company": {
+   "mix": "some",
+   "own_share": 0.8,
+   "others": [
+    "human",
+    "amarit",
+    "brannoc",
+    "tender"
+   ],
+   "why": "Nobody recruits. But now and then somebody who was fetched asks for a shift on the watch, and then for another. A voice that the caller understands has saved lives.",
+   "with_others": "They are given the warmest bunk and the easiest shifts, until they ask for that to stop.",
+   "doubt": "An old keeper says that one has to have been cold as a child to take a call seriously. Others have asked that keeper to say it again in front of the newcomers.",
+   "seen": "Thin-skinned people in borrowed coats near the stove, and a second, lower row of hooks by the door."
   }
  },
  "hail": {

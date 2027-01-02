@@ -84,6 +84,25 @@
    "with_guests": "They ask at the table how you came by it. A good story earns a seat, and \"I wanted it\" earns silence.",
    "doubt": "A young smith fitted herself with a better hand than the one she was born with. Her hearth hasn't decided yet whether she has broken something.",
    "seen": "Forged arms and legs with the giver's mark, polished where hands touch them."
+  },
+  "care": {
+   "at_home": "Whoever was hurt in keeping an oath has the seat nearest the fire for life. It is an honor, and it is hard to get up from it again.",
+   "aboard": "The wounded are carried by their own, on a shield, through doors wide enough for four. Nobody is beamed, not even to save their life, unless they have said aloud beforehand that they would rather live.",
+   "ships": "as_needed",
+   "to_medical": "carried",
+   "doubt": "Someone born with a weak body has kept no oath with it, and is asked kindly and often what happened. Some have invented a battle.",
+   "seen": "Broad straight ways to the medical bay, hooks for carrying shields, and one chair by the fire that is never empty."
+  },
+  "company": {
+   "mix": "hardly_any",
+   "own_share": 0.98,
+   "others": [
+    "human"
+   ],
+   "why": "Only who has sworn at the fire goes through the door with the others. Whoever swears is a Brannoc from then on, whatever they were born as. Few are asked, and fewer can mean it.",
+   "with_others": "No difference is made, and none may be mentioned. They have a hearth, its friends, and its dead enemies too.",
+   "doubt": "One of the three who swore this way is a human. Nobody has told her yet that her hearth is bound to fight the Selvane.",
+   "seen": "A short-statured crew all alike in step, and one among them who has to reach down to the handles."
   }
  },
  "hail": {

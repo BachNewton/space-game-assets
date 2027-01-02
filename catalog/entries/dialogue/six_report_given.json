@@ -1,0 +1,56 @@
+{
+ "id": "six_report_given",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "All the lines",
+ "short": "The captain gets a report.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_captain"
+    },
+    {
+     "fact": "six_report",
+     "is": "carried"
+    }
+   ]
+  },
+  "again": false,
+  "first": "crossed_out",
+  "nodes": {
+   "crossed_out": {
+    "who": "crew_captain",
+    "line": "Under the circumstances. That was mine, and he's crossed it out. Then it goes as he has written it. I'll put my four months beneath it, they belong there.",
+    "intent": "He reads it standing, to the end.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "pause": "long"
+     },
+     {
+      "on": "I'll put",
+      "mark": "i_ll_put",
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "set": "six_report",
+      "to": "given"
+     }
+    ]
+   }
+  }
+ }
+}

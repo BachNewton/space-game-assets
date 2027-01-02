@@ -85,7 +85,26 @@
    "doubt": "A few ask whether the fifteen years are an illness that somebody could heal. To ask it, they had to learn the word.",
    "seen": "One face in many ages. Missing fingers, and nothing in their place."
   },
-  "trade_with": "closed"
+  "trade_with": "closed",
+  "care": {
+   "at_home": "There is hardly any civilian life. Somebody who can't serve is given other duties, then lighter ones, and then none. The plan has no page for afterward.",
+   "aboard": "The ship is built for one body, the same in every size. The hurt are beamed to the medical bay, and sorted by the days that they have left. Their own twelve carry what they can't, and report nothing.",
+   "ships": "not_considered",
+   "to_medical": "beamed",
+   "doubt": "Ranks of eleven have answered for twelve at the roll call, in one voice, for months.",
+   "seen": "Steps and handles all of one measure, and one in the row whom two others hold up without looking."
+  },
+  "company": {
+   "mix": "hardly_any",
+   "own_share": 0.99,
+   "others": [
+    "idrin"
+   ],
+   "why": "The plan provides for eighty-four Kesh and one who opens the orders. Nobody else occurs in it.",
+   "with_others": "The Idrin has a cabin of their own and eats alone. Everybody rises when they come in, and breathes out when they leave.",
+   "doubt": "A rank once hid a stranger for eleven days, and had no word for what they had done.",
+   "seen": "Eighty-four of one build, and one slight figure for whom the doors are too wide."
+  }
  },
  "hail": {
   "friendly": "This contact is not on the schedule. Keep talking.",

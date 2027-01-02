@@ -5,7 +5,7 @@
  "name": "Long Winter",
  "state": "ready",
  "short": "A rescue cutter with more beds than crew and a shield wide enough for two ships.",
- "long": "Forty-two Hallin live aboard, with more beds than people. The shelter wards are kept warm and empty for whoever is found. Each of the four outer modules is a lifeboat. Her shield reaches out over a ship alongside, and she has held it there until her own emitters burned.",
+ "long": "Forty-two people live aboard, eight of them once fetched from the cold, with more beds than people. The shelter wards are kept warm and empty for whoever is found. Each of the four outer modules is a lifeboat. Her shield reaches out over a ship alongside, and she has held it there until her own emitters burned.",
  "model": "long-winter/long_winter.glb",
  "values": {
   "role": "Rescue and border watch",

@@ -104,6 +104,7 @@ MANNERS = {
     "count": dict(weight=[(0, 1), (.7, 1), (.8, -.6), (.93, -.5)], lean=.8, look=[(0, 0), (.2, 5), (.5, 6), (.7, -4)], nod=[(0, 3), (.4, 6), (.7, 1)], tilt=1, still=.8, slump=4, habit="count"),
     "fold": dict(seconds=13, weight=[(0, .7), (.45, .8), (.58, -.7), (.88, -.6)], lean=.8, still=.8, habit="fold"),
     "good_ear": dict(seconds=13, weight=[(0, .7), (.45, .8), (.58, -.7), (.88, -.6)], lean=.8, look=[(0, 7), (.3, 9), (.42, 20), (.6, 18), (.7, 6)], tilt=-4, still=.75, habit="fold"),
+    "asking": dict(seconds=13, weight=[(0, -.8), (.42, -.9), (.55, .6), (.88, .5)], lean=.9, look=[(0, 0), (.10, 2), (.15, 12), (.24, 10), (.34, -6), (.52, -4), (.66, 3), (.9, 0)], nod=[(0, -1), (.16, -4), (.30, 4), (.45, 6), (.6, 0)], tilt=6, still=1.05, slump=4, habit="ask"),
 }
 CUSHION = .437                                                                # height of a chair's cushion with somebody on it
 STYLE = dict(oshene="precise", selvane="restrained", stelk="precise", joined="restrained", kesh="restrained", brannoc="broad", pellin="broad")
@@ -1271,6 +1272,15 @@ class Body(mv.Mover):
             n = self.manner()["seconds"]
             beat = np.exp(-(((u * n) % 1 - .5) / .13) ** 2)
             p.turn("index_01_R", rot(np.cross(self.r.along["R"], self.r.palm["R"]), 16 * beat - 8) @ p.q("index_01_R"))
+
+    def habit_ask(self, p, u, hands, when):
+        """The left hand starts a gesture and forgets it halfway; later one hand holds the other's sleeve."""
+        if when == "before":
+            on = smooth(u, .11, .15) * (1 - smooth(u, .25, .38))
+            hands["L"]["bend"] = hands["L"]["bend"] + 58 * on
+            hands["L"]["forward"] = hands["L"]["forward"] + 9 * on
+        else:
+            self.together(p, smooth(u, .46, .56) * (1 - smooth(u, .84, .94)), .03, over="L")
 
     def habit_shrug(self, p, u, hands, when):
         """Rolls a stiff shoulder."""

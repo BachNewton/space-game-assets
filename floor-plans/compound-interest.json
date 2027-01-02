@@ -96,5 +96,6 @@
   {"part": "CoreHull", "room": "Ladder_02", "change": "Cut an opening the size of the shaft through the plate at z 26.4."},
   {"part": "DockingPier_PortUpper", "room": "Hallway_06", "change": "The pier's trim bands are solid discs and its root is closed. Make each band a ring, and open the root and the end behind the collar, so that people can walk through the pier."},
   {"part": "CoreHull", "room": "Hallway_06", "change": "Cut a doorway 3 m wide through the flank, inside the pier's root."}
- ]
+ ],
+ "step_free": true
 }

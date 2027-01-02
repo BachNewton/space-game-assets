@@ -53,7 +53,7 @@
    },
    "until_all": {
     "who": "crew_captain",
-    "line": "Once you're inside, it lasts until all of them are out. That will be most of your day. I shall stay here, First Officer. It's me they'd have to be polite to.",
+    "line": "Once you're inside, it lasts until all of them are out. That will be most of your day. I shall stay here, First Officer. If I come along, they'll only be polite again.",
     "intent": "He has thought about it, and it isn't cowardice.",
     "performance": [
      {

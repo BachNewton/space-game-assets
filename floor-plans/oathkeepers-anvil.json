@@ -108,5 +108,6 @@
   {"part": "CitadelHull", "room": "Lift_01", "change": "The citadel's leaning forward wall, its hidden roof and the plain walls around the launch bay cross this space inside the hull. Remove them here; nothing changes outside."},
   {"part": "RamAndShells", "room": "Ladder_01", "change": "The leaning end walls and hidden roofs of the overlapping armor shells. They are inside the hull and never show. Remove them inside this space; keep every shell's outer face and its visible edge."},
   {"part": "CitadelHull", "room": "Ladder_01", "change": "The citadel's leaning forward wall, its hidden roof and the plain walls around the launch bay cross this space inside the hull. Remove them here; nothing changes outside."}
- ]
+ ],
+ "carry": true
 }

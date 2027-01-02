@@ -36,8 +36,8 @@
    },
    "entered_eleven": {
     "who": "gate_registrar",
-    "line": "You are standing in a lawful beam, {human_ship}. That is entered. I have eight emitters on you, and I can go on until the morning.",
-    "intent": "He can, and he doesn't like it.",
+    "line": "You are standing in a lawful beam, {human_ship}. That is entered. All ten are on you now. I have six hundred people aboard, and they are holding on as well.",
+    "intent": "He tells them that it costs him something, too, and he tells it as a fact.",
     "performance": [
      {
       "when": "before",

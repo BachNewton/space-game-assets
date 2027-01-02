@@ -95,6 +95,31 @@
    "with_guests": "Nobody is asked about it in the first hour. The doctor asks once, for the file.",
    "doubt": "Some parents ask why a child may be cured of an illness, but not of being afraid all the time. Nobody has given them a good answer.",
    "seen": "Built hands and eyes that don't pretend to be grown, worn like a good watch."
+  },
+  "care": {
+   "at_home": "Nobody has to ask for a way in. Streets, schools and ships are built so that each can use them in their own way, and whoever needs help chooses who gives it. It took them long to learn to ask first.",
+   "aboard": "Posts are fitted to people. A navigator who doesn't see flies by ear and touch, and the next one gets the screens back. Whoever can't serve any longer is asked what they would like to do, and stays aboard if they wish.",
+   "ships": "for_everybody",
+   "to_medical": "beamed",
+   "doubt": "Some who are asked ten times a day whether they need anything would like to be left alone.",
+   "seen": "Lifts beside every stair, signs one can touch, and built chairs and limbs in everyday use."
+  },
+  "company": {
+   "mix": "many",
+   "own_share": 0.6,
+   "others": [
+    "hallin",
+    "marowen",
+    "tender",
+    "likewise",
+    "brannoc",
+    "pellin",
+    "amarit"
+   ],
+   "why": "Nobody gets there alone, and so they ask others along. Whoever wants to serve may apply, from any people that lets them go, and some have come without being let go. Mixed crews quarrel more and overlook less.",
+   "with_others": "The same oath, the same watches, the same pay in trust. Most signs, jokes and meals are human all the same, and the humans are the last to notice.",
+   "doubt": "Some captains at home ask whether a crew in which everybody else adapts is as open as it believes.",
+   "seen": "One uniform cut for every body, seats that adjust, and a spice shelf that six peoples argue about."
   }
  },
  "hail": {

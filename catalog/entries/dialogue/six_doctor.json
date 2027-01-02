@@ -176,7 +176,7 @@
    },
    "two_hours": {
     "who": "ice_station_doctor",
-    "line": "Two hours. Then you'll all have to sit here and be looked at. So will I.",
+    "line": "He needs two hours to wake up. Then we all have to sit here and be looked at. I most of all.",
     "intent": "He is grateful, and frightened.",
     "performance": [
      {

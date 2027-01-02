@@ -12,7 +12,7 @@ has been divided ever since. Some would speak after one reading. Others answer t
 nobody believes the second one. Every crew has both kinds aboard.
 
 ## 1. Complement
-- **Normal: 36 Oshene.** 12 observers, 8 engineers, 6 navigators and pilots, 4 instrument makers, 3 physicians and
+- **Normal: 36,** 32 Oshene and 4 invited observers of other peoples. 12 observers, 8 engineers, 6 navigators and pilots, 4 instrument makers, 3 physicians and
   gardeners, 3 stewards of the record. Everyone also stands watch.
 - **Fewest to fly it: 5.** Two at the lecterns, one navigator, two engineers.
 - **Most in an emergency: 46.** The Order answers distress calls, but will not promise more places than it has lifeboats.

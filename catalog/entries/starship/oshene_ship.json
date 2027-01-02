@@ -5,7 +5,7 @@
  "name": "Still Reckoning",
  "state": "ready",
  "short": "Upright blades around one slit of light: a ship that is a single instrument.",
- "long": "The ship is one long instrument with two crews. Thirty-six Oshene measure in teams of eighteen and compare results once a year. Nothing aboard is there without a reason. She would rather leave than fire, because weapons disturb the measurements, and she usually knows that you are coming.",
+ "long": "The ship is one long instrument with two crews. Thirty-six observers measure in teams of eighteen and compare results once a year. Nothing aboard is there without a reason. She would rather leave than fire, because weapons disturb the measurements, and she usually knows that you are coming.",
  "model": "still-reckoning/still_reckoning.glb",
  "values": {
   "role": "Science and proof",

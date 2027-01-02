@@ -84,6 +84,31 @@
    "with_guests": "They offer the recipe before you have asked, and expect yours in return.",
    "doubt": "After an open recipe was used to breed soldiers, one harbor asked whether everything has to hang in the hall. It is the quarrel of this generation.",
    "seen": "Work limbs in signal colors, with the repairs of three harbors on them."
+  },
+  "care": {
+   "at_home": "A mind that can't get to the quay is a discovery kept private, so the quay comes to them. Each harbor publishes what it built for one person, and the next one copies it.",
+   "aboard": "All ways meet in the garden, and a lift goes beside every stair, because an opinion that is missing at the table is a debt. Work is passed round until each has what they do well.",
+   "ships": "for_everybody",
+   "to_medical": "as_they_wrote",
+   "doubt": "To be useful to all is expected of everybody. Whoever is ill and wants to keep it to themself meets with little understanding.",
+   "seen": "Lifts and rails in signal colors, with the name of the harbor that first thought of them."
+  },
+  "company": {
+   "mix": "many",
+   "own_share": 0.55,
+   "others": [
+    "pellin",
+    "human",
+    "tender",
+    "lorune",
+    "oshene",
+    "hallin",
+    "amarit"
+   ],
+   "why": "A question looks different from every harbor, so each harbor they visit may send somebody along. Whoever is aboard for a year has a voice at the open hour like everybody else.",
+   "with_others": "They are asked what they know, at once and about everything. What they say is published under their name.",
+   "doubt": "Somebody who came for a year and stayed for ten is still introduced as a guest from another harbor.",
+   "seen": "Clothes from a dozen worlds under the same signal scarf, and beds of every length."
   }
  },
  "hail": {

@@ -51,7 +51,7 @@ CROWDS, UPRIGHT = "asteroid debris person helper animal plant building container
 OTHER = {"world": "smaller pictures instead of fewer triangles", "city": "lighter copies inside its own file", "people kit": "lighter parts for the whole wardrobe"}      # this tool doesn't make them
 # how far a version may be from the full model. outline: pixels its edge is off, on average. area: the share of it drawn too much or too little.
 # color: levels of 255, looked at a few pixels at a time. bright, glow: how much lighter or darker, over all sides together.
-ROCK = 1500                                                            # triangles in LOD2 of a rock in layers, whose outline is all notches
+ROCK = 1500                                                            # triangles to aim for in LOD2 of a rock in layers, whose outline is all notches. What closes its holes comes on top: about 5,000 in all at most
 PATCH = 20                                                             # of 255: so far off, hair counts as gone
 MORE = 4                                                               # a version that fails may have this many times the triangles of SHARE
 MOST = {1: 40, 2: 10}                                                  # square pixels of holes from the worst side, as lod_holes.py counts them
@@ -668,7 +668,7 @@ def work_there(files, to, more, *how):
 
 def work(files, to, compare_only, n, more=1, deep=(), extra={}, lamps=frozenset(), tint={}):
     """All models, from start to finish: made in short lots, n at once, then drawn in one run. Those that fail are made again, each time with more triangles in the version that fails, up to MORE times as many. deep: models that had holes; for these, what shows only far inside stays too.
-    lamps: models whose lights came out wrong; each light becomes a little pane by itself. tint: how much lighter or darker hair has to become, by model and version."""
+    lamps: models whose lights came out wrong; each light becomes a little pane by itself. tint: how much lighter or darker its color has to become, by model and version; of people only their hair."""
     bad = {}
     with tempfile.TemporaryDirectory(prefix="lod_", delete="--keep" not in sys.argv) as tmp:
         at = {f: os.path.join(tmp, str(i)) for i, f in enumerate(files)}
@@ -730,6 +730,7 @@ def work(files, to, compare_only, n, more=1, deep=(), extra={}, lamps=frozenset(
                 sheet(at[f], rel(f), list(notes), notes, os.path.join(folder, rel(f)[:-4].replace("../", "").replace("/", "__") + ".jpg"), counts)
             unlit = f not in lamps and costs[0]["triangles"] < 200_000 and any(re.match(r"LOD[23] glow ", x) for x in wrong)
             dull = {k: r["hair_tint"] for k, r in result.items() if any(x.startswith(f"LOD{k} hair_color") for x in wrong)}
+            dull |= {k: [1 / (1 + r["bright"])] * 3 for k, r in result.items() if k < 3 and not load(f)[0].get("skins") and any(x.startswith(f"LOD{k} bright") for x in wrong)}
             if wrong and more < MORE and not compare_only and (unlit or dull or any(x.startswith(("LOD1", "LOD2")) and not re.match(r"LOD\d (bright|glow|hair_color) ", x) for x in wrong)):        # more triangles don't mend a light or a color
                 again.append(f)
                 inside |= {f} if any("holes" in x for x in wrong) else set()

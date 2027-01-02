@@ -81,6 +81,23 @@
    "with_guests": "A guest with an implant is received kindly, in a room where nothing important is said.",
    "doubt": "Agents who came home without their memory of it have asked for an aid to remember. They were told how many others have asked.",
    "seen": "Nothing shows. If you notice a built limb, you were meant to."
+  },
+  "care": {
+   "at_home": "What ails somebody is theirs to tell. Nobody mentions it, and so nobody offers help either. Whoever needs something finds it one morning at the door, and nobody has brought it.",
+   "aboard": "The hurt are brought to the medical bay by hand, by a level way that stands on no map. An injury is a thing that somebody could use, so the doctor knows it, and the log says: indisposed.",
+   "ships": "as_needed",
+   "to_medical": "carried",
+   "doubt": "An agent lost her hearing and told no one for a year. Everybody had known. Nobody had said so.",
+   "seen": "Nothing that stands out. A way without steps that one is shown once, and a chair that looks like the others."
+  },
+  "company": {
+   "mix": "only_own",
+   "own_share": 1,
+   "others": [],
+   "why": "Whoever knows who is aboard knows half of what the ship is for. Many strangers work for the Assembly, and very few of them know it.",
+   "with_others": "A guest sees one corridor, one room, and one person who is pleasant. That there are thirty-five others, they aren't told.",
+   "doubt": "Some say that an Assembly which hears only Selvane will one day whisper the right sentence into the wrong ear.",
+   "seen": "Nobody else, ever. If a stranger does stand there, something has gone badly wrong."
   }
  },
  "hail": {

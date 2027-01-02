@@ -25,7 +25,7 @@
      "did": "hours_with",
      "to": "ice_station_head",
      "at_least": 3,
-     "days_since": 1.5
+     "days_since": 0.5
     }
    ]
   },
@@ -39,6 +39,13 @@
      "is": "ten"
     },
     "next": "still_ten"
+   },
+   {
+    "when": {
+     "fact": "six_told",
+     "is": "later"
+    },
+    "next": "how_often"
    }
   ],
   "nodes": {
@@ -60,11 +67,26 @@
     "answers": [
      {
       "text": "“I'll give it to him.”",
-      "next": "as_it_is"
+      "next": "as_it_is",
+      "does": [
+       {
+        "set": "six_report",
+        "to": "carried"
+       }
+      ],
+      "note": "Took Dr. Obi's report along, for the captain."
      },
      {
       "text": "“What does Tomek say?”",
-      "next": "good_morning"
+      "next": "good_morning",
+      "needs": {
+       "fact": "six_told",
+       "is": "truth"
+      }
+     },
+     {
+      "text": "“Give it to him yourself.”",
+      "next": "by_myself"
      }
     ]
    },
@@ -150,6 +172,35 @@
       "look": "down"
      }
     ]
+   },
+   "by_myself": {
+    "who": "ice_station_doctor",
+    "line": "Yes. You're right. I've hidden behind you long enough. I'll go up tomorrow.",
+    "intent": "He means it, and will stand before the door for a while.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "how_often": {
+    "who": "ice_station_doctor",
+    "line": "He has asked me how often I thought of waking him. Every evening, I said. He asked why I didn't, then, every evening. I've been thinking about that since.",
+    "intent": "He has no answer, and doesn't pretend to.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "four_lines"
    }
   }
  }

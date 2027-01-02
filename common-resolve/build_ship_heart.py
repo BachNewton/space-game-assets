@@ -150,6 +150,9 @@ def frame(at, z, x=(0, -1, 0)):
     return m
 
 
+LOOSE = 1                                        # how many times coarser round parts may be: more than 1 for a ship that breaks up
+
+
 def rev(key, prof, M, mats, seg=32, part=(0, 1)):
     """Turns (radius, height) round the Z axis of M. The profile runs up the outside and in over the top."""
     full = part == (0, 1)
@@ -157,7 +160,7 @@ def rev(key, prof, M, mats, seg=32, part=(0, 1)):
     if seg < 0:                                  # exactly so many corners
         seg = -seg
     elif wide < 4 and full:                      # round enough that nobody sees a corner from half a meter: never more than 1 mm off the circle
-        seg = min(112, max(seg, math.ceil(math.pi / math.acos(1 - min((.001 if wide < .5 else .0015) / max(wide, .002), .9)))))
+        seg = min(112, max(seg if LOOSE == 1 else 6, math.ceil(math.pi / math.acos(1 - min((.001 if wide < .5 else .0015) * LOOSE / max(wide, .002), .9)))))
     n = seg if full else seg + 1
     V = [M @ Vector((r * cos(a), r * sin(a), h)) for a in (T * (part[0] + (part[1] - part[0]) * s / seg) for s in range(n)) for r, h in prof]
     k, F, Q = len(prof), [], []
@@ -182,7 +185,7 @@ def rod(key, a, b, r, mat, seg=16, end=None):
 
 def block(key, M, w, d, h, mat, c=.08, r=.3):
     """A rounded box standing on the XY plane of M, w by d, h tall, with bevels c and corners r."""
-    k = min(10, max(2, math.ceil(math.pi / 4 / math.acos(1 - .001 / max(r, .01)))))
+    k = min(10, max(2, math.ceil(math.pi / 4 / math.acos(1 - min(.9, .001 * LOOSE / max(r, .01))))))
 
     def loop(i, z):
         W, D, q = w / 2 - i, d / 2 - i, max(r - i, min(.02, r))

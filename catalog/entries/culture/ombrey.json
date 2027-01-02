@@ -84,6 +84,29 @@
    "with_guests": "They notice at once what yours was worth. They will say so only if it was more than you think.",
    "doubt": "An auditor once paid for a stranger's heart out of her own account, and was dismissed for it. People know her name.",
    "seen": "Work so fine that it takes a second look, with a small seal where the warranty begins."
+  },
+  "care": {
+   "at_home": "It is in the contract. A member of a good House lacks nothing, and has somebody who does every errand. Whoever belongs to none pays by the step, and there are districts without a single lift.",
+   "aboard": "A client who has to climb is a client lost, so every room can be reached in comfort. Crew are insured: a lost hand is paid by a table, and the post is kept if the account says so.",
+   "ships": "for_everybody",
+   "to_medical": "beamed",
+   "doubt": "An underwriter has begun to publish what the table pays for a hand, and for whose.",
+   "seen": "Silent lifts, a chair that is brought before one needs it, and a small brass price nobody mentions."
+  },
+  "company": {
+   "mix": "some",
+   "own_share": 0.7,
+   "others": [
+    "tender",
+    "pellin",
+    "human",
+    "brannoc",
+    "likewise"
+   ],
+   "why": "One hires the best, wherever they were born, because a client pays for the best. Everybody has a contract, and it is kept to the letter.",
+   "with_others": "Well paid, well housed, and always called by name and function. Nobody who wasn't born or married into a House signs for it.",
+   "doubt": "A factor who has served three Principals knows the House better than the heir does, and everyone knows it.",
+   "seen": "Liveries of equal quality, and a House pin that some wear and others don't."
   }
  },
  "hail": {

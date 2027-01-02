@@ -110,6 +110,16 @@
       "when": "before",
       "look": "player"
      }
+    ],
+    "answers": [
+     {
+      "text": "“Give me the pen.”",
+      "next": "its_yours"
+     },
+     {
+      "text": "“Who holds it, if she goes?”",
+      "next": "same_question"
+     }
     ]
    },
    "it_held_": {
@@ -170,6 +180,30 @@
      {
       "when": "before",
       "pause": "long"
+     }
+    ]
+   },
+   "its_yours": {
+    "who": "crew_captain",
+    "line": "Below mine, or beside it. There's room for a few more. I'm taking it round the Commons afterward.",
+    "intent": "He has hoped for it.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "same_question": {
+    "who": "crew_captain",
+    "line": "He's written that, too. At the bottom, small. Whoever signs should please tell him whom to put there. I've thought about it all night, and I've signed.",
+    "intent": "He isn't sure, and shows it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
      }
     ]
    }

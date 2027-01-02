@@ -48,7 +48,7 @@
   {"id": "Door_02", "between": ["Hallway_01", "Room_Briefing"], "at": [1.07, -29.5], "deck": "Deck_02", "width": 1.3, "height": 2.35},
   {"id": "Door_03", "between": ["Hallway_01", "Hallway_02"], "at": [3.68, -24.3], "deck": "Deck_02", "width": 1.3, "height": 2.35},
   {"id": "Door_04", "between": ["Hallway_02", "Room_Crew_Quarters"], "at": [6.32, -24.3], "deck": "Deck_07", "width": 1.3, "height": 2.35},
-  {"id": "Door_05", "between": ["Hallway_01", "Hallway_03"], "at": [-3.68, -24.3], "deck": "Deck_02", "width": 1.3, "height": 2.35},
+  {"id": "Door_05", "between": ["Hallway_01", "Hallway_03"], "at": [-3.68, -24.25], "deck": "Deck_02", "width": 1.3, "height": 2.35},
   {"id": "Door_06", "between": ["Hallway_10", "Room_Officer_Quarters"], "at": [-8.0, -24.35], "deck": "Deck_07", "width": 1.3, "height": 2.35},
   {"id": "Door_07", "between": ["Hallway_10", "Room_Crew_Quarters_02"], "at": [-8.0, -22.6], "deck": "Deck_07", "width": 1.3, "height": 2.35},
   {"id": "Door_08", "between": ["Hallway_01", "Room_Engine"], "at": [2.0, -2.12], "deck": "Deck_02", "width": 1.2, "height": 2.35, "floor": -0.55},
@@ -76,15 +76,19 @@
   {"id": "Door_30", "between": ["Hallway_06", "Ladder_01"], "at": [-1.2, -20.5], "deck": "Deck_04", "width": 1.6, "height": 2.2},
   {"id": "Door_31", "between": ["Hallway_07", "Ladder_01"], "at": [-1.2, -20.5], "deck": "Deck_05", "width": 1.6, "height": 2.35},
   {"id": "Door_32", "between": ["Hallway_08", "Ladder_01"], "at": [-1.2, -20.5], "deck": "Deck_06", "width": 1.6, "height": 2.35},
-  {"id": "Door_33", "between": ["Hallway_01", "Lift_02"], "at": [3.72, -22.65], "deck": "Deck_02", "width": 1.3, "height": 2.35},
-  {"id": "Door_34", "between": ["Lift_02", "Room_Crew_Quarters"], "at": [6.28, -22.65], "deck": "Deck_07", "width": 1.3, "height": 2.35},
-  {"id": "Door_35", "between": ["Hallway_01", "Lift_03"], "at": [-3.72, -22.65], "deck": "Deck_02", "width": 1.3, "height": 2.35},
-  {"id": "Door_36", "between": ["Lift_03", "Hallway_10"], "at": [-6.28, -22.65], "deck": "Deck_07", "width": 1.3, "height": 2.35},
+  {"id": "Door_33", "between": ["Hallway_01", "Lift_02"], "at": [3.72, -22.65], "deck": "Deck_02", "width": 1.3, "height": 2.3},
+  {"id": "Door_34", "between": ["Lift_02", "Room_Crew_Quarters"], "at": [6.28, -22.65], "deck": "Deck_07", "width": 1.3, "height": 2.3},
+  {"id": "Door_35", "between": ["Hallway_01", "Lift_03"], "at": [-3.72, -22.65], "deck": "Deck_02", "width": 1.3, "height": 2.3},
+  {"id": "Door_36", "between": ["Lift_03", "Hallway_10"], "at": [-6.28, -22.65], "deck": "Deck_07", "width": 1.3, "height": 2.3},
   {"id": "Door_37", "between": ["Hallway_03", "Hallway_10"], "at": [-6.32, -24.3], "deck": "Deck_07", "width": 1.3, "height": 2.35}
  ],
  "ports": [
   {"id": "Port_01", "opens_to": "Hallway_05", "at": [0, -55.5], "deck": "Deck_03"}
  ],
- "hull_changes": [],
+ "hull_changes": [
+  {"part": "PortReach_01_a", "room": "Hallway_05", "change": "The collar's sleeves lie in this passage until they reach out. One walks through them; the floor of the passage rises to their lowest line."},
+  {"part": "PortReach_01_b", "room": "Hallway_05", "change": "The collar's sleeves lie in this passage until they reach out. One walks through them; the floor of the passage rises to their lowest line."},
+  {"part": "PortReach_01_c", "room": "Hallway_05", "change": "The collar's sleeves lie in this passage until they reach out. One walks through them; the floor of the passage rises to their lowest line."}
+ ],
  "step_free": true
 }

@@ -84,6 +84,29 @@
    "with_guests": "Nobody asks. Somebody will offer to fix the squeak.",
    "doubt": "Some ships vote on it after all, since the night when a used implant turned out to still have an owner.",
    "seen": "Mixed parts, mended with what was there, and painted by friends."
+  },
+  "care": {
+   "at_home": "Nothing is arranged, and something can always be rigged. Neighbors turn up with tools. Whoever has no neighbors has nothing.",
+   "aboard": "The ship is a climb from end to end. If a partner can't climb, the others weld until it works: a winch, a rail, a seat on a rope. It fits that one person, and goes with them when they leave.",
+   "ships": "as_needed",
+   "to_medical": "beamed",
+   "doubt": "A share is a share, also for somebody who can't work this month. In the third month somebody brings it up.",
+   "seen": "Winches, rope seats and hand rails that were plainly made for one certain person."
+  },
+  "company": {
+   "mix": "many",
+   "own_share": 0.6,
+   "others": [
+    "human",
+    "tender",
+    "brannoc",
+    "likewise",
+    "hallin"
+   ],
+   "why": "A partner is whoever does the work and can be lived with for half a year. They ask what somebody can do and whom they owe, and never where they come from.",
+   "with_others": "An equal share, and no allowance made for anything. Teasing is how they say that one belongs.",
+   "doubt": "When the money is gone, it has happened that the partners from Pelle voted together.",
+   "seen": "Names of all partners painted by the door in their own scripts, some of them painted over."
   }
  },
  "hail": {

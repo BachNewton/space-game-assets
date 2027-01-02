@@ -2,11 +2,11 @@
  "species": "human",
  "body": {
   "gender": 0.98,
-  "age": 0.56,
+  "age": 0.7,
   "muscle": 0.66,
   "weight": 0.66,
-  "height": 0.62,
-  "proportions": 0.62,
+  "height": 0.58,
+  "proportions": 0.55,
   "cupsize": 0.5,
   "firmness": 0.5
  },
@@ -15,58 +15,66 @@
   "caucasian": 0.08,
   "african": 0.02
  },
- "skin": "middleage_asian_male",
- "hair": [
-  0.13,
-  0.115,
-  0.105
+ "skin": [
+  "middleage_asian_male",
+  "old_asian_male"
  ],
+ "hair": [
+  0.17,
+  0.16,
+  0.155
+ ],
+ "hair_length": 0.006,
  "style": {
-  "kind": "swept",
-  "length": 0.024,
-  "lift": 0.0025,
-  "cards": 430,
-  "fine": 300,
-  "width": 0.012,
-  "part": 0.4
+  "kind": "parted",
+  "cards": 2700,
+  "width": 0.0054,
+  "part": 0.45,
+  "top": 0.034,
+  "side": 0.008,
+  "lift": 0.008,
+  "hairline": 0.006,
+  "fall": 10
  },
  "brows": "eyebrow009",
  "brow_color": [
+  0.07,
   0.06,
-  0.05,
-  0.045
+  0.055,
+  0.75
  ],
  "eyes": "brown",
  "warm": [
-  1.0,
+  1.02,
   0.97,
-  0.93
+  0.92
  ],
  "lashes": "eyelashes01",
  "face": {
   "*head/head-square": 0.35,
   "*chin/chin-width-incr": 0.35,
   "*nose/nose-scale-horiz-incr": 0.25,
-  "*mouth/mouth-laugh-lines-in": 0.3,
-  "*mouth/mouth-angles-up": 0.3
+  "*mouth/mouth-laugh-lines-in": 0.45,
+  "*mouth/mouth-angles-up": 0.2
  },
  "shoes": "shoes01",
  "uniform": {
   "cut": {
    "kind": "jacket",
-   "hem": 0.105,
-   "collar": 0.058,
-   "ease": 1.5
+   "belt": false,
+   "hem": 0.15,
+   "collar": 0.045,
+   "ease": 1.4
   },
   "cloth": [
-   0.52,
-   0.115,
-   0.052
+   0.25,
+   0.1,
+   0.035
   ],
   "trousers": [
-   0.06,
-   0.068,
-   0.07
+   0.05,
+   0.055,
+   0.05
   ],
   "trim": [
    0.42,
@@ -74,49 +82,42 @@
    0.12
   ],
   "leather": [
-   0.055,
-   0.04,
+   0.06,
+   0.042,
    0.03
   ]
  },
  "wears": [
   {
-   "what": "cap",
-   "color": [
-    0.03,
-    0.062,
-    0.155
-   ]
-  },
-  {
    "what": "pockets",
    "color": [
-    0.5,
-    0.11,
-    0.05
+    0.235,
+    0.092,
+    0.032
    ],
-   "z": 0.055,
-   "half": 0.078,
-   "high": 0.165,
+   "z": 0.06,
+   "half": 0.072,
+   "high": 0.135,
    "at": 0.125,
    "flap": true
   },
   {
-   "what": "bands"
+   "what": "buttons",
+   "count": 6
   }
  ],
  "fine_hands": false,
  "movement": {
-  "hem_fix": 0.9,
+  "hem_fix": 0,
   "stride": 0.97,
   "cadence": 0.95,
-  "sway": 1.25,
-  "stance_width": 0.9,
+  "sway": 1.2,
+  "stance_width": 0.95,
   "gesture": "broad",
   "gesture_size": 0.8,
   "toe_out": 9,
   "greeting": true,
-  "fall_back": 0.05
- },
- "hair_length": 0.004
+  "fall_back": 0.05,
+  "manner": "door"
+ }
 }

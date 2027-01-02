@@ -442,6 +442,7 @@ def carve(bm, bodies):
         todo = [f for f in bm.faces if close(f)]
         if not todo:
             continue
+        todo = [f for f in bmesh.ops.triangulate(bm, faces=todo)["faces"] if close(f)]        # a bent face is not cut reliably
         for p, n in planes:
             todo = [f for f in todo if f.is_valid]
             geom = list({v for f in todo for v in f.verts}) + list({e for f in todo for e in f.edges}) + todo

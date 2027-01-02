@@ -1563,8 +1563,8 @@ def paint(m, s, T, N, Tn, sign, UV, G, C, E, R, over, px, steepest=None):
         e = np.array(x.get("emissiveFactor", [0, 0, 0]), float) * x.get("extensions", {}).get("KHR_materials_emissive_strength", {}).get("emissiveStrength", 1)
         if e.max() > 0:
             glow_ref[q] = np.maximum(e, 1e-4)
-    if m.tint is not None:                                             # hair that came out too dark or too light before
-        hair = np.array([x.get("alphaMode") == "MASK" for x in m.mats])[np.maximum(C, 0)] & (C >= 0)
+    if m.tint is not None:                                             # what came out too dark or too light before: of people their hair, else everything
+        hair = np.ones(len(C), bool) if not m.skin else np.array([x.get("alphaMode") == "MASK" for x in m.mats])[np.maximum(C, 0)] & (C >= 0)
         look["rgb"] = np.where(hair[which][:, None], look["rgb"] * m.tint, look["rgb"])
     look["rgb"] = np.minimum(look["rgb"] / base_ref[slot[which]], 1)
     glow = np.minimum(look["glow"] / glow_ref[slot[which]], 1)

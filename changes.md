@@ -69,6 +69,8 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **`noted`, `note` and `noted_deeds`:** what a later story asks about. The player gets a quiet sign for it.
 - **Transporters:** each `culture` says in `transporter` whether it uses them and who the pads are for. With `pads: none` the room `Room_Transporter` has no `Pad_nn`.
 - **Genes and implants:** each `culture` says in `body` what may be changed in a person, and how it shows.
+- **The injured and the disabled:** each `culture` says in `care` how they are treated, how somebody hurt gets to the medical bay, and whether its ships are built for everybody.
+- **Mixed crews:** each `culture` says in `company` how many of other peoples serve aboard, and which. A layout file can promise `carry` and `step_free`.
 - **Names and languages.** Each `culture` has `language` (sound, own name, names that others use, words that stay untranslated), and each home world has `names`.
 - **`meanwhile`** in a dialogue says what goes on around a decision, for as long as the player thinks.
 - **The world never freezes, and nothing rushes the player.** The story's hours pass only through the new effect `pass_hours`. No timers. Scenes have lost `view` and `camera`: everything is seen through the player's eyes.

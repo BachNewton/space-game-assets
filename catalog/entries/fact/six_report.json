@@ -1,0 +1,18 @@
+{
+ "id": "six_report",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Dr. Obi's report",
+ "short": "The player carries it to the captain.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "none",
+  "choices": [
+   "none",
+   "carried",
+   "given"
+  ]
+ }
+}

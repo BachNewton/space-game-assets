@@ -77,6 +77,28 @@
    "with_guests": "They don't ask what of you is built. They know how it feels to be asked that first.",
    "doubt": "Some want to look less like people now. Others say that this is exactly what would get them killed.",
    "seen": "They look nearly human. Fine seams at the neck and wrists are left open on purpose."
+  },
+  "care": {
+   "at_home": "Each was built, and some were built badly. Whether that is a fault or simply who one is, only that person decides. An offer to repair somebody who hasn't asked is the worst insult they have.",
+   "aboard": "They ask what somebody wants to do, and build that. Two of them may need opposite things in one room, and then they talk about it, for a long time.",
+   "ships": "as_needed",
+   "to_medical": "beamed",
+   "doubt": "A few do wish to be rebuilt, and are afraid to say it in front of the others.",
+   "seen": "Places made for one person each, and a limp or a tremor that nobody has corrected."
+  },
+  "company": {
+   "mix": "elsewhere",
+   "others": [
+    "human",
+    "marowen",
+    "ombrey",
+    "lorune",
+    "oshene"
+   ],
+   "why": "They are too few for ships of their own, and don't want to be a people apart. They go where they are asked as somebody and not as something.",
+   "with_others": "They ask in the first week what may be joked about.",
+   "doubt": "A group of them wants a ship on which nobody has to explain themself. The others fear what people will say about it.",
+   "seen": "One in a crew, seldom two, with the seams at neck and wrist left open."
   }
  },
  "hail": {

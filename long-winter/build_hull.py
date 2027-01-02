@@ -21,6 +21,7 @@ HULL = empty("Hull", root)
 WAYS = ways()
 NEAR = {}                                             # bolts, grips and cords of a section, which only somebody near can see
 MARKS = {k: [] for k in ("Grab", "Escape", "RCS", "Muzzle", "Launcher")}
+form.layers.begin(130)                                                         # how far layers lie apart on something as large as a ship
 COUNT = {"plates": 0, "gouges": 0}
 V = Vector
 
@@ -189,7 +190,7 @@ def region_of(body, k, start=None, end=None, edge=.02):
     a, b = body.o[k], body.o[(k + 1) % len(body.o)]
     L = math.dist(a, b) / 2 - edge
     ends = sorted([-L, L] + ([body.at_height(k, body.bend)] if body.bend is not None and min(a[1], b[1]) < body.bend < max(a[1], b[1]) else []))
-    at = lambda u: body.bow((m + t * u).x, (m + t * u).z)                      # noqa: E731
+    p = [(body.stern - .03, ends[0]), (body.stern - .03, ends[-1]), *((at(u) + .03, u) for u in ends[::-1])]
     p = [(body.stern, ends[0]), (body.stern, ends[-1]), *((at(u), u) for u in ends[::-1])]
     p = p if area(p) > 0 else p[::-1]
     if start is not None:
@@ -383,6 +384,9 @@ for n, (name, (ang, bow, low, beam, floors)) in enumerate(HOUSES.items()):
                     clad(sec, bm, put, reg, gaps_of(body, flank, k), 3, seed=100 + n * 40 + part * 7 + k, hurt=.20 if not part else .10)
             for g in gaps_of(body, flank, k):
                 framed(bm, nb, put, g)
+        if not part:
+            carve(bm, WAYS)
+            carve(nb, WAYS)
         finish(bm, f"{sec}_House_{name}_{'abc'[part]}", HULL)
         if not part:
             hood(frames, body)
@@ -405,6 +409,17 @@ for n, (name, (ang, bow, low, beam, floors)) in enumerate(HOUSES.items()):
             elif t - s > 3:
                 for i in range(int((t - s) / 1.6)):
                     grip(nb, p + V((0, s + .8 + i * 1.6, 0)) + out * .08, (0, 1, 0), out)
+
+# the porches: closed bridges from the core to the houses, with the steps and a small lift side by side
+bm = bmesh.new()
+for ang in (30, 150):
+    n, t = polar(ang, 1), polar(ang + 90, 1 if ang == 30 else -1)
+    ring = lambda y, d, e=0: [n * a + t * b + V((0, y, 0)) for a, b in ((4.42 - e, -3.45 + d), (5.78 + e, -3.45 + d), (5.78 + e, 2.35 - d), (4.42 - e, 2.35 - d))]     # noqa: E731,B023
+    loft(bm, [ring(y, d) for y, d in ((-25.75, .12), (-25.6, 0), (-21.35, 0), (-21.2, .12))], [SLATE] * 3, (SLATE, SLATE))
+    for y in (-25.2, -23.5, -21.75):
+        loft(bm, [ring(q, -.09, .03) for q in (y - .11, y + .11)], [GREY], (GREY, GREY))
+carve(bm, WAYS)
+finish(bm, "Porches", HULL)
 
 # the pipes that share the warmth: they run in the dark between the houses
 bm = bmesh.new()
@@ -783,6 +798,7 @@ for i, (p, d, mat) in enumerate(((polar(30, 14.42, -20), (.87, 0, .5), RED), (po
     e["color"], e["candela"] = {RED: [1.0, .03, .02], GREEN: [.05, 1.0, .15], WHITE: [1.0, 1.0, 1.0]}[mat], 1000
 finish(bm, "Lights", HULL)
 
+carve(frames, WAYS)
 finish(frames, "Frames", HULL)
 for sec, b in NEAR.items():
     if len(b.faces):

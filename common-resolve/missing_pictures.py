@@ -63,7 +63,9 @@ def draw(folder):
         sheet = Image.new("RGB", (SIZE, SIZE), (180, 174, 158))
         for i, (people, name) in enumerate(cards[n * COLS * LINES:(n + 1) * COLS * LINES]):
             age = r.random() ** 2                # the older the card, the browner
-            paper = tuple(round(a + (b - a) * age) for a, b in zip((166, 163, 154), (138, 125, 98)))
+            paper = tuple(round(a + (b - a) * age) for a, b in zip((157, 154, 144), (124, 111, 84)))
+            if r.random() < .05:                 # written this month
+                age, paper = 0, (186, 185, 180)
             ink = tuple(round(a + (b - a) * age * .6) for a, b in zip((18, 25, 42), (62, 55, 50)))
             im = Image.new("RGB", (w * 3, h * 3), paper)
             d = ImageDraw.Draw(im)
@@ -91,7 +93,7 @@ def draw(folder):
 
     def case(d, w, h):                           # a card without a name: a game writes one on it
         d.line([(w * .05, h * .55), (w * .62, h * .55)], (150, 146, 136), 5)
-    put("CASE", case, (166, 163, 154))
+    put("CASE", case, (160, 157, 148))
     for name, small in SIGNS.items():
         def paint(d, w, h):
             left = name == "Arrivals"

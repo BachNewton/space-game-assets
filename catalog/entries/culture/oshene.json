@@ -84,6 +84,28 @@
    "with_guests": "They ask exactly how it works, in such detail that guests find it rude. It is meant as a compliment.",
    "doubt": "Since the colony died, some say that waiting three generations is the same mistake, made slowly.",
    "seen": "Built eyes are always of different makes. Nobody wears the same as their partner."
+  },
+  "care": {
+   "at_home": "A reading that only a healthy body can take is a bad reading. Instruments are made so that anybody can use them, and somebody who perceives differently is sought after as a second observer.",
+   "aboard": "Every room can be reached and every dial be read, heard or felt. Illness is written down with the measurements, since it may have changed them. That is meant kindly, and doesn't always arrive that way.",
+   "ships": "for_everybody",
+   "to_medical": "as_they_wrote",
+   "doubt": "Some are tired of being valued for their difference, and would like to be simply somebody's colleague.",
+   "seen": "Dials with raised marks, benches that change their height, and a line in the log about who was unwell."
+  },
+  "company": {
+   "mix": "some",
+   "own_share": 0.89,
+   "others": [
+    "likewise",
+    "lorune",
+    "marowen",
+    "human"
+   ],
+   "why": "Two who are alike make the same mistake. An observer with other eyes is worth more than a third who is the same, and so a few are invited for one year of readings.",
+   "with_others": "With great respect, and in great silence. They learn after months that someone was fond of them.",
+   "doubt": "Hardly anyone stays a second year. The Order has measured that too, and is divided about what it means.",
+   "seen": "One desk in nine with other instruments, and somebody at it who hums without knowing."
   }
  },
  "hail": {

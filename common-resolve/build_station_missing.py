@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "tools")]
 import bmesh  # noqa: E402
 import bpy  # noqa: E402
+import numpy as np  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 import interior_kit as kit  # noqa: E402
@@ -37,8 +38,9 @@ layers.begin(20, stop=not FAST)
 root = kit.new_root("OpenDoorMissing")
 folder = os.path.join(OUT, "pictures")
 os.makedirs(folder, exist_ok=True)
-files = [os.path.join(folder, f) for f in ("missing_sheet.jpg", "missing_cards_1.jpg", "missing_cards_2.jpg", "missing_floor.jpg")]
-if any(not os.path.exists(f) or os.path.getmtime(f) < os.path.getmtime(os.path.join(HERE, "missing_pictures.py")) for f in files):
+files = [os.path.join(folder, f) for f in ("missing_sheet.jpg", "missing_cards_1.jpg", "missing_cards_2.jpg", "missing_floor.jpg", "missing_table.jpg")]
+made = max(os.path.getmtime(os.path.join(HERE, f)) for f in ("missing_pictures.py", "worn_floor.py"))
+if any(not os.path.exists(f) or os.path.getmtime(f) < made for f in files):
     subprocess.run(["python", os.path.join(HERE, "missing_pictures.py"), folder], check=True)
 import station_kit as st  # noqa: E402
 
@@ -46,8 +48,8 @@ st.pictures(files[0], {k: (x, y * 4, w, h * 4) for k, (x, y, w, h) in pics.RECTS
 from station_kit import B, BZ, D, GREYC, L, P, PLAIN, S, STEEL, WOOD, WOODP, hard, lamp_box, looking, plant  # noqa: E402
 
 LIT = kit.LIT
-WOODF = st.dressed("Wood floor", "wood", (.125, .080, .048), .60)
-CARPET = st.worn_floor("Worn carpet", "cloth", files[3], pics.FLOOR[0], .95)
+CARPET = st.worn_floor("Worn carpet", "carpet", files[3], pics.FLOOR[0], .95)
+TABLETOP = st.worn_floor("Worn tabletop", "wood", files[4], pics.TABLE[0], .5)
 FELT = st.dressed("Card wall", "cloth", (.018, .030, .058), .95)
 CARDS = []
 for n in (1, 2):
@@ -94,7 +96,13 @@ xat = lambda name, p: (WALLS[name][0].inverted() @ Vector(p)).x        # noqa: E
 b = bmesh.new()
 xy = lambda ps: [(p.x, p.y) for p in ps]         # noqa: E731
 st.lay_floor(b, xy(ROOM), CARPET, pics.FLOOR[1])
-kit.sheet(b, xy(BAY), 0, WOODF, step=1.6)
+kit.sheet(b, xy(BAY), -.009, D, step=3)
+SILL = looking((BAY[0] + BAY[4]) / 2, at(37.6, -1))                               # the boards run from the room to the window
+inner = [(SILL.inverted() @ p).xy for p in BAY]
+if sum(p[0] * q[1] - p[1] * q[0] for p, q in zip(inner, inner[1:] + inner[:1])) < 0:
+    inner = inner[::-1]
+inner = [tuple(p) for p in inner]
+st.boards(b, SILL, min(p[0] for p in inner), max(p[0] for p in inner), min(p[1] for p in inner), max(p[1] for p in inner), lambda x, y: .75 * math.exp(-((abs(x) - .3) / .8) ** 2), rng, inner)
 F0 = looking((BAY[0] + BAY[4]) / 2, at(37.6, -1))
 box(b, F0 @ T3(0, 0, -.002), ((BAY[0] - BAY[4]).length, .07, .012), BZ)
 finish(b, "Floor", recalc=False)
@@ -113,36 +121,72 @@ for k, (ring, z) in enumerate(((ROOM, H), (BAY, LOW))):
 HOLES = {"West": [(xat("West", (12.3, DOOR_Y, 0)), 2.0, 0, 2.3)]}
 for name, a in (("Window_1", 32.45), ("Window_2", 42.55)):
     HOLES[name] = [(xat(name, at(a, 33.6)), 1.90, .72, 2.48)]
+x_ = HOLES["West"][0][0]
+h_ = {k: v[1] for k, v in WALLS.items()}
+FREE_ = {"West": [(-h_["West"] + .04, x_ - 8.50), (x_ - 1.27, x_ - 1.02), (x_ + 1.02, x_ + 1.27)], "Corner": None, "Bay_Port": None, "Bay_Starboard": None, "Window_1": None, "Window_2": None}       # where no cards hang
 b = bmesh.new()
-lay, drawn = b.loops.layers.uv.verify(), b.faces.layers.int.new("drawn")
+trim = bmesh.new()
 for name, (F, half) in WALLS.items():
     top = LOW if name.startswith(("Bay", "Window")) else H
-    upper = L
-    rows = [(0, -.012, D), (.12, -.012, D), (.126, 0, WOOD if top == H else WOODP), (.50, 0, BZ), (.515, -.014, BZ), (.535, -.014, BZ), (.55, 0, upper), (.72, 0, upper), (2.30, 0, upper), (2.48, 0, upper), (top, 0, None)]
     holes = HOLES.get(name, [])
-    cols = sorted({round(c, 4) for c in (-half, half, *[c + s * w / 2 for c, w, _, _ in holes for s in (-1, 1)])})
-    cols = sorted({*cols, *[round(x0 + (x1 - x0) * i / max(1, round((x1 - x0) / 1.5)), 4) for x0, x1 in zip(cols, cols[1:]) for i in range(max(1, round((x1 - x0) / 1.5)))]})
-    for x0, x1 in zip(cols, cols[1:]):
-        for (z0, y0, m), (z1, y1, _) in zip(rows, rows[1:]):
-            if any(abs((x0 + x1) / 2 - c) < w / 2 - .001 and lo - .001 <= z0 and z1 <= hi + .001 for c, w, lo, hi in holes):
-                continue
-            f = b.faces.new([b.verts.new(F @ Vector(q)) for q in ((x0, y0, z0), (x1, y0, z0), (x1, y1, z1), (x0, y1, z1))])
-            f.material_index, f[drawn] = m, 1
-            for lo_, q in zip(f.loops, ((x0, z0), (x1, z0), (x1, z1), (x0, z1))):
-                lo_[lay].uv = q
+    zones = [(.094, .505, [WOOD] if top == H else [WOODP]), (.545, 2.48, st.ENAMEL), (2.48, top - .01, st.ENAMEL)] if top == H else [(.094, .505, [WOODP]), (.545, top - .01, st.ENAMEL)]
+    st.clad(b, F, half, top - .01, zones, holes, rng, near=3.3 if top == H else 2.9)
+    low = [(c - w / 2 - .01, c + w / 2 + .01) for c, w, lo, hi in holes if lo < .1]
+    for x0, x1 in st.cut([(-half, half)], low):
+        st.run(trim, F, x0, x1, [(.014, .505), (0, .505), (-.011, .512), (-.014, .518), (-.014, .532), (-.011, .538), (0, .545), (.014, .545)], BZ)
+    if name in FREE_:
+        st.skirting(trim, F, st.cut(FREE_[name] or [(-half + .04, half - .04)], low), False)
     edges = [-half] + [e for c, w, lo, hi in holes for e in (c - w / 2, c + w / 2)] + [half]
     for x0, x1 in zip(edges[::2], edges[1::2]):
         if x1 - x0 > .02:
             hard("Wall", F @ T3((x0 + x1) / 2, .1, top / 2), (x1 - x0, .2, top))
     for c, w, lo, hi in holes:
         hard("Wall", F @ T3(c, .1, (top + hi) / 2), (w, .2, top - hi))
-        if lo:
+        if lo:                                   # a window: a deep frame of wood, a sill pale from the arms of those who wait, and the metal that holds the pane
             hard("Wall", F @ T3(c, .1, lo / 2), (w, .2, lo))
             hard("Pane", F @ T3(c, .2, (lo + hi) / 2), (w, .05, hi - lo))
-            for q, size in ((T3(c, .05, lo - .035), (w + .24, .30, .07)), (T3(c, .05, hi + .035), (w + .24, .20, .07)), (T3(c - w / 2 - .035, .05, (lo + hi) / 2), (.07, .20, hi - lo)), (T3(c + w / 2 + .035, .05, (lo + hi) / 2), (.07, .20, hi - lo))):
-                rounded(b, F @ q, size, WOODP, .014, 2)
-bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5)
+            rounded(trim, F @ T3(c, .05, lo - .035), (w + .24, .30, .07), WOODP, .014, 3)
+            rounded(trim, F @ T3(c, -.060, lo - .034), (w - .30, .075, .0705), st.HANDLED, .014, 3)
+            rounded(trim, F @ T3(c, .05, hi + .035), (w + .24, .20, .07), WOODP, .014, 3)
+            for s in (-1, 1):
+                rounded(trim, F @ T3(c + s * (w / 2 + .035), .05, (lo + hi) / 2), (.07, .20, hi - lo), WOODP, .014, 3)
+                rounded(trim, F @ T3(c + s * (w / 2 - .012), .115, (lo + hi) / 2), (.024, .030, hi - lo), S, .006, 2)
+                for k in range(5):
+                    kit.fastener(trim, F @ facing((c + s * (w / 2 - .012), .100, lo + .15 + (hi - lo - .3) * k / 4), -Y), .005)
+            for z in (lo + .012, hi - .012):
+                rounded(trim, F @ T3(c, .115, z), (w - .048, .030, .024), S, .006, 2)
 finish(b, "Walls", recalc=False)
+# what keeps the room running: air outlets, a conduit, and covers over what is behind the wall
+for name, x, z in (("Back", -4.4, 3.68), ("Back", 4.4, 3.68), ("West", x_ - 4.9, 3.68), ("West", x_ + 3.3, 3.68), ("Port_1", -.6, 3.68)):
+    st.outlet(trim, WALLS[name][0], x, z, .96, .22, 5)
+for name, v0, v1 in (("Back", -h_["Back"] + .2, h_["Back"] - .2), ("West", -h_["West"] + .2, h_["West"] - .2), ("Port_1", -h_["Port_1"] + .2, h_["Port_1"] - .2)):
+    F = WALLS[name][0]
+    for z, r_, mat in ((3.40, .014, S), (3.455, .010, BZ)):
+        st.pipe(trim, [F @ Vector((v0, -.046, z)), F @ Vector((v1, -.046, z))], r_, mat, 1.1, F.to_3x3() @ -Y)
+    for v in (v0 + .5, (v0 + v1) / 2 + .7, v1 - .5):
+        rounded(trim, F @ T3(v, -.036, 3.42), (.16, .070, .16), S, .010, 2)
+        kit.fastener(trim, F @ facing((v, -.071, 3.48), -Y), .006)
+st.cover(trim, WALLS["Corner"][0], .9, .30, .34, .26, WOOD)
+st.cover(trim, WALLS["Bay_Port"][0], 0, 1.55, .34, .46, st.ENAMEL[1])
+st.cover(trim, WALLS["Bay_Starboard"][0], 0, 1.55, .34, .46, st.ENAMEL[1])
+
+
+def across(y):
+    """Where the room begins and ends at this y."""
+    xs = [p.x + (q.x - p.x) * (y - p.y) / (q.y - p.y) for p, q in zip(ROOM, ROOM[1:] + ROOM[:1]) if (p.y - y) * (q.y - y) < 0]
+    return min(xs), max(xs)
+
+
+for y in (-10.55, -13.6, -17.1, -20.0, -24.3):   # the frames that carry the ceiling
+    x0, x1 = across(y)
+    st.frame_rib(trim, [Vector((x, y, H - .005)) for x in np.linspace(x0 + .02, x1 - .14, 7)], Y, None, .15, .20)
+    for x in (x0 + .05, x1 - .20):
+        rounded(trim, T3(x, y, H - .085), (.09, .26, .17), S, .010, 2)
+st.duct(trim, (14.35, -9.3, 3.64), (14.35, -25.4, 3.64), .125, H, S, (.12, .42, .68, .92))
+st.tray(trim, (12.6, -9.42, 3.72), (29.3, -9.42, 3.72), H, rng, .22, 6)
+for x, y in ((18.2, -15.5), (23.6, -13.1), (18.9, -18.5), (26.4, -11.2)):
+    st.sensor(trim, (x, y, H))
+finish(trim, "Walls_Trim")
 kit.door("Door_22", WALLS["West"][0] @ T3(HOLES["West"][0][0], .15, 0), 1.8, 2.2, .30, "street")
 
 # ================================================================ the cards
@@ -159,6 +203,21 @@ def card(bm, m, i):
     n, i = divmod(i, PER)
     c, r = i % pics.COLS, i // pics.COLS
     m = m @ Matrix.Rotation(math.radians(-4 + rng.uniform(-1.2, 1.2)), 4, "X") @ Matrix.Rotation(math.radians(rng.gauss(0, .5)), 4, "Z")
+    how = rng.random()
+    if how < .035:                               # somebody added something: a note behind it, or a second one
+        for k in range(1 + (how < .008)):
+            st.paper(bm, m @ T3(rng.uniform(-.035, .035), .012 + .010 * k, -.0026 - .0016 * k) @ RZ(rng.gauss(0, 4)), rng.uniform(.075, .105), .066 + .006 * rng.random(), rng.choice(("NOTE_0", "NOTE_1", "FORM")), .001)
+    if how > .94:                                # taken out and read so often that it no longer lies flat
+        s, much = rng.choice((-1, 1)), rng.uniform(.004, .010)
+        us = [-1, -.5, 0, .4, .7, 1] if s > 0 else [-1, -.7, -.4, 0, .5, 1]
+        rows = [[bm.verts.new(m @ Vector((u * CARD_W / 2, y * CARD_H, .0012 + much * max(0, s * u) ** 2 * (.25 + .75 * y)))) for u in us] for y in (0, .5, 1)]
+        for j in range(2):
+            for q in range(5):
+                f = bm.faces.new((rows[j][q], rows[j][q + 1], rows[j + 1][q + 1], rows[j + 1][q]))
+                f.material_index, f[bm.faces.layers.int["drawn"]] = CARDS[n], 1
+                for lo, (u, v) in zip(f.loops, ((us[q], j / 2), (us[q + 1], j / 2), (us[q + 1], (j + 1) / 2), (us[q], (j + 1) / 2))):
+                    lo[bm.loops.layers.uv.verify()].uv = (c + .01 + .98 * (u + 1) / 2) * pics.CARD[0] / pics.SIZE, 1 - (r + 1 - .01 - .98 * v) * pics.CARD[1] / pics.SIZE
+        return
     pts = [m @ Vector((x * CARD_W / 2, y, z)) for z in (.0012, 0) for x, y in ((-1, 0), (1, 0), (1, CARD_H), (-1, CARD_H))]
     vs = [bm.verts.new(p) for p in pts]
     for k, q in enumerate(((0, 1, 2, 3), (4, 5, 1, 0), (5, 6, 2, 1), (6, 7, 3, 2), (7, 4, 0, 3))):
@@ -259,8 +318,6 @@ def along(wall, x0, x1, n):
     return [(WALLS[wall][0] @ T3(x0 + w * (i + .5), 0, 0), w) for i in range(n)]
 
 
-x_ = HOLES["West"][0][0]
-h_ = {k: v[1] for k, v in WALLS.items()}
 places = along("West", x_ + 1.35, h_["West"] - .42, 2) + along("Back", -h_["Back"] + .42, h_["Back"] - .42, 7) + along("Port_1", -h_["Port_1"] + .42, h_["Port_1"] - .30, 2) + along("Port_2", -h_["Port_2"] + .30, h_["Port_2"] - .30, 2) \
     + along("West", x_ - 1.35 - 7.05, x_ - 1.35, 3)
 total = 0
@@ -297,7 +354,13 @@ finish(b, "Ceiling_Lights")
 b = bmesh.new()
 T = Matrix.Translation(MID + Vector((.6, .2, 0))) @ RZ(-52)
 oval = lambda g, z: [T @ Vector((math.copysign(abs(math.cos(t)) ** .72, math.cos(t)) * (2.15 + g), math.copysign(abs(math.sin(t)) ** .72, math.sin(t)) * (.78 + g), z)) for t in [math.tau * i / 72 for i in range(72)]]       # noqa: E731
-loft(b, [oval(g, z) for g, z in ((-.06, .700), (-.008, .706), (0, .716), (0, .738), (-.006, .746), (-.02, .750))], WOODP)
+loft(b, [oval(g, z) for g, z in ((-.06, .700), (-.008, .706), (0, .716), (0, .738), (-.006, .746), (-.02, .750))], lambda i, k: WOODP if i < 2 else st.HANDLED)
+lay = b.loops.layers.uv.verify()
+lid = max(b.faces, key=lambda f: len(f.verts) * 10 + f.calc_center_median().z)            # its top, polished by arms
+lid.material_index, lid[b.faces.layers.int["drawn"]] = TABLETOP, 1
+for lo in lid.loops:
+    q = T.inverted() @ lo.vert.co
+    lo[lay].uv = q.x - pics.TABLE[1][0], q.y - pics.TABLE[1][1]
 loft(b, [oval(g, z) for g, z in ((-.30, .60), (-.30, .699))], WOOD)
 for x in (-1.25, 1.25):
     loft(b, [[T @ Vector((x + u * kx, v * ky, z)) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z, kx, ky in ((0, .16, .42), (.03, .16, .42), (.05, .10, .36), (.60, .07, .30))], S)
@@ -320,7 +383,7 @@ finish(b, "Table_Light")
 b = bmesh.new()
 Q = Vector((15.9, -12.4, 0))
 R = Matrix.Translation(Q)
-revolve(b, [(.62, .70), (.65, .712), (.65, .735), (.63, .75), (0, .75)], WOODP, R, 56, closed=False, exact=True)
+revolve(b, [(.62, .70), (.65, .712), (.65, .735), (.63, .75), (.50, .75), (0, .75)], [WOODP, st.HANDLED, st.HANDLED, st.HANDLED, WOODP], R, 56, closed=False, exact=True)
 revolve(b, [(.32, 0), (.32, .02), (.08, .06), (.05, .12), (.05, .66), (.30, .70)], S, R, 32, closed=False)
 d = Vector((-.80, -.60, 0)).normalized()         # towards the door
 m = R @ looking(d * .42 + Z * .751, d)

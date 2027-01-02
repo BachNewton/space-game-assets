@@ -662,7 +662,7 @@ def walk_all(es, walks):
             options = g.moves()
             g.do(options[ask([(a, b) for a, b, _, _ in options], ("move", s["room"]))])
         else:
-            stuck.append((seed, {q: x["step"] for q, x in g.s["quests"].items() if "step" in x} | {"room": s["room"], "paused": list(s["paused"]), "last": trail[-4:]}))
+            stuck.append((seed, {q: x["step"] for q, x in g.s["quests"].items() if "step" in x} | {"room": s["room"], "paused": list(s["paused"]), "last": trail[-4:], "could still": [o[0] for o in g.moves() if not o[0].startswith("Go to")]}))
         seen |= g.log
         wrong |= {x[1:] for x in g.log if x[0] == "wrong"}
         if not again:

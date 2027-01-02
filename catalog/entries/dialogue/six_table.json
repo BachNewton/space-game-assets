@@ -21,7 +21,7 @@
   "nodes": {
    "onions_": {
     "who": "ice_station_cook",
-    "line": "Have you got onions? No, don't bring them in! I'd want to fry them, and fire breathes as well. I haven't had a flame in three months, I used to sing when I... Sorry. Sit.",
+    "line": "Have you got onions? No, don't bring them in! I'd want to fry them, and that takes air. I haven't had a flame in three months, I used to sing when I... Sorry. Sit.",
     "intent": "She has started like her old self, and hears it.",
     "performance": [
      {

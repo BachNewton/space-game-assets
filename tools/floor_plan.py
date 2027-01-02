@@ -213,9 +213,8 @@ def measure(ship, task, out, model=""):
             Q = t[k, 0] + u[:, None] * (t[k, 1] - t[k, 0]) + v[:, None] * (t[k, 2] - t[k, 0])
             deep = np.minimum(np.minimum(Q[:, 2] - low - rise(r, Q, low), low + rise(r, Q, low) + tall - Q[:, 2]), np.where(inside(Q[:, :2], poly), edge_distance(Q[:, :2], poly), -1))
             if room:
-                up = np.abs(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, 2] / 2 / np.maximum(area, 1e-9))[k]
                 over = Q[:, 2] - low - UPRIGHT
-                deep[(up > .15) & (up < .98) & (over > 0) & (deep < .15 + 2.2 * over)] = 0        # a wall that leans in over people's heads
+                deep[(over > 0) & (deep < .15 + 2.2 * over)] = 0           # a wall that leans in over people's heads, with its windows and ribs
             for part in set(n[k[deep > .15]]):
                 mine = (n[k] == part) & (deep > .15)
                 m2 = mine.sum() / 20000 * area.sum()
@@ -318,6 +317,19 @@ def bay(plan, pads, V):
     if any(np.linalg.norm(a - b) < 13 for i, a in enumerate(spots) for b in spots[i + 1:]):
         wrong.append("two pads are closer together than 13 m")
     return wrong
+
+
+def need_climb(plan):
+    """Rooms from which nobody can be carried to the medical bay: only a ladder, a crawlway or a hatch leads there. Stairs will do."""
+    bad = {r["id"] for r in plan["connectors"] if r["kind"] == "crawlway" or r["kind"] == "ladder" and not r.get("stairs")}
+    rides = {r["id"]: r.get("rides_to", []) for r in plan["connectors"]}
+    seen, todo = set(), [r["id"] for r in plan["rooms"] if r["kind"] == "medical"][:1]
+    while todo:
+        i = todo.pop()
+        if i not in seen and i not in bad:
+            seen.add(i)
+            todo += [o for d in plan["doors"] if i in d["between"] and not d.get("hatch") for o in d["between"]] + rides.get(i, [])
+    return [r["id"] for r in plan["rooms"] if r["id"] not in seen]
 
 
 def need_stairs(plan):
@@ -441,6 +453,8 @@ def check(plan, hull):
             wrong.append(f"{r['id']} can't be reached without a lift")
         elif r["id"] not in reached(("crawlway",)):
             wrong.append(f"{r['id']} can't be reached without a crawlway, which is for emergencies")
+    if plan.get("carry"):
+        wrong += [f"nobody can be carried from {i} to the medical bay, and the plan promises carry" for i in need_climb(plan)]
     if plan.get("step_free"):
         wrong += [f"{i} can't be reached on a stretcher or in a wheelchair, and the plan promises step_free" for i in need_stairs(plan)]
     bridge, briefing = "Room_Bridge", "Room_Briefing"

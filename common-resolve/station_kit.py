@@ -262,8 +262,8 @@ def cut(spans, gaps):
     return spans
 
 
-def clad(bm, F, half, top, zones, holes, rng, wide=1.5, deep=.016):
-    """A wall: a dark back, and panels on it. zones: (from, to, materials or a function of x that gives them). holes: (middle, width, from, to). Returns where its joints are."""
+def clad(bm, F, half, top, zones, holes, rng, wide=1.5, deep=.016, near=3.3):
+    """A wall: a dark back, and panels on it. zones: (from, to, materials or a function of x that gives them). holes: (middle, width, from, to). near: up to here its fasteners show. Returns where its joints are."""
     lay, drawn = bm.loops.layers.uv.verify(), bm.faces.layers.int.get("drawn") or bm.faces.layers.int.new("drawn")
     main = sorted({-half, half, *[c + s_ * w / 2 for c, w, _, _ in holes for s_ in (-1, 1)]})
     cols = []
@@ -284,6 +284,10 @@ def clad(bm, F, half, top, zones, holes, rng, wide=1.5, deep=.016):
             for a, b in cut([(z0, z1)], [(lo, hi) for c, w, lo, hi in holes if abs(x - c) < w / 2]):
                 if b - a > .05 and x1 - x0 > .03:
                     panel(bm, F, x0, x1, a, b, rng.choice(choice), thick=deep)
+                    if b < near and x1 - x0 > .4 and b - a > .4:
+                        for u in (x0 + .045, x1 - .045):
+                            for v in (a + .045, b - .045):
+                                kit.fastener(bm, F @ facing_(u, v), .0065)
     return [c for c, _ in cols[1:]]
 
 

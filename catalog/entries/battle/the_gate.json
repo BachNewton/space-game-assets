@@ -166,7 +166,7 @@
     "who": "crew_helm",
     "lines": [
      "Beam on us. All of it.",
-     "That's two more on us.",
+     "Two more beams on us.",
      "She's pulling. We're pulling back.",
      "Ten beams. I can feel them."
     ]
@@ -369,7 +369,7 @@
      "hull": true,
      "is": "failing"
     },
-    "text": "The captain said thank you, and took the ship back.",
+    "text": "The captain has taken the ship back.",
     "does": [
      {
       "set": "gate_outcome",
@@ -378,6 +378,9 @@
      {
       "pass_hours": 1,
       "with": "gate_registrar"
+     },
+     {
+      "start": "gate_taken_back"
      }
     ]
    },

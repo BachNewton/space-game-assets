@@ -18,7 +18,7 @@ Trees and plants for ships, stations, city quarters and nature areas, grown by o
 | `periwinkle/periwinkle.glb` | `periwinkle_a`, `_b`, `_c` | Ground cover: patches about 0.6, 0.6 and 0.45 m across, 0.1 m high. Let them overlap by a third and turn each |
 | `fern/fern.glb` | `fern_a`, `_b`, `_small` | Wood ferns: a ring of fronds, and young ones still rolled up. 0.65, 0.4 and 0.2 m high, 1.1, 0.75 and 0.5 m across |
 | `grass/grass.glb` | `grass_tuft_a`, `_b`, `grass_turf` | A tuft with ears, 0.6 m high, one without, 0.25 m, and turf: patches of about 0.6 m. Lay them 0.5 m apart and turn each |
-| `moss/moss.glb` | `moss_cushion`, `moss_patch_a`, `_b` | A cushion 0.14 m across and 0.06 m high for a bowl or a stone; patches of about 0.7 x 0.5 and 0.5 x 0.45 m for the ground, with loose tufts around them |
+| `moss/moss.glb` | `moss_cushion`, `moss_patch_a`, `_b` | A cushion 0.14 m across and 0.05 m high for a bowl or a stone; patches of about 0.7 x 0.5 and 0.5 x 0.45 m for the ground, with loose tufts around them |
 | `lettuce/lettuce.glb` | `lettuce_a`, `_b`, `_young` | Grown, half grown and young: 0.32, 0.23 and 0.12 m across |
 | `chard/chard.glb` | `chard_a`, `_b`, `_young` | Chard with red stalks, 0.33, 0.25 and 0.13 m high |
 | `basil/basil.glb` | `basil_a`, `_b`, `_small`, `_seedling`, `_sprout` | Basil, 0.31 and 0.23 m high, one for a pot, a seedling of 9 cm, and a sprout of 5 cm for `ration_tin` |

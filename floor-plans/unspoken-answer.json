@@ -115,5 +115,6 @@
   {"part": "JointFrames_Citadel", "room": "Lift_01", "change": "The frames at the bottom of the hull's joints cross this space. They carry the guide lights, so keep them along the joint and lead them around the walls instead of through the room."},
   {"part": "Citadel_Stbd", "room": "Ladder_01", "change": "The citadel's inner skin and the forward edge of its rear facet come into this space. Shape the wall to them, and move the rear facet's hidden edge out of the way."},
   {"part": "Fore_TopStbd", "room": "Ladder_01", "change": "The lower hull's top facets run on under the citadel and rise through this space. Remove the part inside; the citadel covers it from outside."}
- ]
+ ],
+ "carry": true
 }

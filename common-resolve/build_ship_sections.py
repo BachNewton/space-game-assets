@@ -28,7 +28,7 @@ from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_ship_heart as S  # noqa: E402
-from build_ship_heart import BLUE, BRONZE, C, CORE, CY, DARK, GUN, ID, PALE, PANEL, R, RIBS, SHADE, TORN, T, WARM, frame, rod, solid  # noqa: E402
+from build_ship_heart import BLUE, BRONZE, C, CORE, CY, DARK, GUN, ID, PALE, PANEL, R, RIBS, SHADE, TORN, T, WARM, frame, solid  # noqa: E402
 
 rad, cos, sin = math.radians, math.cos, math.sin
 HAZARD, FIELD, EMBER, LIT, CABIN, UNLIT = S.HAZARD, S.FIELD, S.EMBER, S.LIT, S.CABIN, S.UNLIT
@@ -107,6 +107,23 @@ def rack(key, M, rnd, w=2.6, d=.9, h=2.3):
         box(key, M @ Matrix.Translation((0, -d / 2 - .03, z)), w, .05, .05, HAZARD)
 
 
+def rev(key, prof, M, mats, seg=20):
+    """S.rev with few corners: nobody lives in here, and it is seen for as long as a wreck drifts by."""
+    S.rev(key, prof, M, mats, -min(seg, 18))
+
+
+def rod(key, a, b, r, mat, seg=12):
+    """A pipe or wire, closed where it ends: its start is always sunk in something."""
+    a, b = Vector(a), Vector(b)
+    L = (b - a).length
+    S.rev(key, [(r, 0), (r, L), (0, L)], frame(a, b - a), mat, -(5 if r < .05 else 7 if r < .12 else 10))
+
+
+def block(key, M, w, d, h, mat, c=0, r=0):
+    """S.block with square edges."""
+    box(key, M, w, d, h, mat)
+
+
 def broken(key, p, d, r, mat, rnd, back=2.4):
     """A pipe or conduit that ends where it was torn: its stump, a jagged rim, and sometimes wires hanging out."""
     p, d = Vector(p), Vector(d).normalized()
@@ -182,8 +199,8 @@ def homes(rnd):
                         d = at(1, arcs[i], 0) - at(0, arcs[i], 0)
                         p = at(r - (.05 if depth < 7 else -.05), arcs[i], f - .035)
                         M = frame(p, d * (1 if depth > 7 else -1), (0, 0, 1))
-                        S.block(key, M @ Matrix.Translation((1.05, 0, 0)), 2.15, 1.05, .06, PALE, .01, .03)
-                        S.block(key, M @ Matrix.Translation((1.75, 0, .05)), .10, 1.05, .03, HAZARD, .005, .01)
+                        block(key, M @ Matrix.Translation((1.05, 0, 0)), 2.15, 1.05, .06, PALE, .01, .03)
+                        block(key, M @ Matrix.Translation((1.75, 0, .05)), .10, 1.05, .03, HAZARD, .005, .01)
                 r = math.sqrt(R * R - (f + 1.5) ** 2) - 6.9
                 if r > 4:
                     step = max(2, math.ceil(1.75 / (r * T / 80)))               # lamps never touch, nor reach across the cut
@@ -191,7 +208,7 @@ def homes(rnd):
                         if r * (i + .5) * T / 80 < .9 or r * (19.5 - i) * T / 80 < .9:
                             continue
                         p = at(r, (arcs[i] + arcs[i + 1]) / 2, top - .33)
-                        S.block(key, frame(p, (0, 0, -1), at(r, arcs[i], 0) - at(r, arcs[i + 1], 0)), 1.4, .22, .05, DARK if rnd.random() < .6 else LIT, .01, .03)
+                        block(key, frame(p, (0, 0, -1), at(r, arcs[i], 0) - at(r, arcs[i + 1], 0)), 1.4, .22, .05, DARK if rnd.random() < .6 else LIT, .01, .03)
                 for i in range(1, 8):                                           # walls of the inner rooms, and the stores' racks and tanks
                     t, r1 = T / 4 * i / 8, math.sqrt(R * R - (f + 1.5) ** 2) - 8.1
                     if r1 > 5:
@@ -201,8 +218,8 @@ def homes(rnd):
                                 continue
                             M = frame(at(r, t + 1.1 / r, f - .035), (0, 0, 1), at(r + 1, t, 0) - at(r, t, 0))
                             if rnd.random() < .28:                              # an air or water tank on its cradle, piped to the deck above
-                                S.rev(key, [(0, .2), (.5, .2), (.62, .4), (.62, .62), (.66, .62), (.66, .72), (.62, .72), (.62, 1.5), (.66, 1.5), (.66, 1.6), (.62, 1.6), (.5, 1.95), (0, 2.0)], M, [PALE, PALE, PALE, GUN, GUN, GUN, PALE, GUN, GUN, GUN, PALE, PALE], 20)
-                                S.block(key, M, 1.0, 1.0, .25, GUN, .02, .05)
+                                rev(key, [(0, .2), (.5, .2), (.62, .4), (.62, .62), (.66, .62), (.66, .72), (.62, .72), (.62, 1.5), (.66, 1.5), (.66, 1.6), (.62, 1.6), (.5, 1.95), (0, 2.0)], M, [PALE, PALE, PALE, GUN, GUN, GUN, PALE, GUN, GUN, GUN, PALE, PALE], 20)
+                                block(key, M, 1.0, 1.0, .25, GUN, .02, .05)
                                 rod(key, M @ Vector((0, 0, 1.9)), M @ Vector((0, 0, top - f - .3)), .07, BRONZE, 8)
                             else:
                                 rack(key, M, rnd)
@@ -239,13 +256,13 @@ def core(rnd):
                     if rnd.random() < .5:
                         beam(key, (x - .5, CY + y - 1.4, z - s * .02), (x - .5, CY + y + 1.4, z - s * .02), .14, .14)
                     if rnd.random() < .10:
-                        S.block(key, frame((x + .4, CY + y, z - s * .05), (0, 0, s)), 1.1, .9, rnd.uniform(.2, .5), rnd.choice((GUN, SHADE)), .03, .08)
+                        block(key, frame((x + .4, CY + y, z - s * .05), (0, 0, s)), 1.1, .9, rnd.uniform(.2, .5), rnd.choice((GUN, SHADE)), .03, .08)
         for i in range(30):
             a, q = T * i / 30 + .1, rnd.uniform(6, r - 4)
             M = frame((q * cos(a), CY + q * sin(a), z - s * .1), (0, 0, s))
             if i % 3 == 0:                                                      # a stair or lift trunk, sealed the moment the homes went
-                S.rev(key, [(1.5, 0), (1.5, .8), (1.35, .8), (1.35, .15), (0, .15)], M, [PALE, TORN, DARK, GUN], 28)
-                S.block(key, M @ Matrix.Translation((0, 0, .16)), 1.5, .16, .05, HAZARD, .01, .04)          # the bar of the hatch that closed below it
+                rev(key, [(1.5, 0), (1.5, .8), (1.35, .8), (1.35, .15), (0, .15)], M, [PALE, TORN, DARK, GUN], 28)
+                block(key, M @ Matrix.Translation((0, 0, .16)), 1.5, .16, .05, HAZARD, .01, .04)          # the bar of the hatch that closed below it
                 teeth(key, [M @ Vector((1.42 * cos(T * k / 20), 1.42 * sin(T * k / 20), .78)) for k in range(21)], (0, 0, s), rnd, .7)
             else:
                 broken(key, M.translation, (0, 0, s), rnd.choice((.12, .2, .3)), rnd.choice((PALE, BRONZE, SHADE)), rnd, .5)
@@ -258,7 +275,7 @@ def core(rnd):
         for i in range(26):
             broken(key, (rnd.uniform(-19, 19), rnd.uniform(18, 66), s * Z), (0, 0, s), rnd.choice((.1, .16, .24, .34)), rnd.choice((PALE, BRONZE, SHADE)), rnd, .3)
     solid(key, [[(x, y, z) for y, z in ((16.8, -7.8), (41.3, -7.8), (41.3, 7.8), (16.8, 7.8))] for x in (-1.55, -1.36)], PALE)      # behind the starboard hangar
-    S.block(key, frame((-1.56, 38, .15), (-1, 0, 0), (0, 0, 1)), 2.3, 1.5, .10, HAZARD, .02, .04)            # its door, which sealed
+    block(key, frame((-1.56, 38, .15), (-1, 0, 0), (0, 0, 1)), 2.3, 1.5, .10, HAZARD, .02, .04)            # its door, which sealed
     for y in np.arange(18, 41, 4.4):
         beam(key, (-1.72, y, -7.6), (-1.72, y, 7.6), .3, .3, GUN, (1, 0, 0))
         for z in (-6.2, 5.4, 6.6):
@@ -303,9 +320,9 @@ def outer(rnd):
         key, d = (sec, "Inside"), Vector((cos(b), 0, sin(b)))
         mid = d * S.TANK_AT + Vector((0, S.TANK_Y, 0))
         h = S.TANK_L / 2
-        S.rev(key, [(0, -h + 1.1), (4.4, -h + 1.9), (7.4, -h + 4.2), (8.1, -h + 6.4), (8.1, h - 6.4), (7.4, h - 4.2), (4.4, h - 1.9), (0, h - 1.1)], frame(mid, (0, 1, 0)), PALE, 40)         # the inner tank
+        rev(key, [(0, -h + 1.1), (4.4, -h + 1.9), (7.4, -h + 4.2), (8.1, -h + 6.4), (8.1, h - 6.4), (7.4, h - 4.2), (4.4, h - 1.9), (0, h - 1.1)], frame(mid, (0, 1, 0)), PALE, 40)         # the inner tank
         for y in np.arange(-10.5, 10.6, 3.0):                                   # hoops between the two walls
-            S.rev(key, [(8.12, y - .15), (8.62, y - .15), (8.62, y + .15), (8.12, y + .15)], frame(mid, (0, 1, 0)), GUN, 40)
+            rev(key, [(8.12, y - .15), (8.62, y - .15), (8.62, y + .15), (8.12, y + .15)], frame(mid, (0, 1, 0)), GUN, 40)
         for y in (-3, 3):
             broken(key, d * 4.0 + Vector((0, S.TANK_Y + y, 0)), -d, .30, PALE, rnd, .5)
         for y in (-10, 10):
@@ -337,12 +354,12 @@ def works(rnd):
                 for x in np.arange(3.5, w - 2, 5.0):                            # pumps, coolers and switch gear
                     M = frame((sx * x, y + 2.2, sz * (z + .2)), (0, 0, sz))
                     if rnd.random() < .45:
-                        S.rev(key, [(0, 0), (1.1, 0), (1.1, .3), (.9, .4), (.9, 2.0), (.6, 2.4), (0, 2.5)], M, [GUN, GUN, GUN, rnd.choice((PALE, BLUE)), GUN, GUN], 20)
+                        rev(key, [(0, 0), (1.1, 0), (1.1, .3), (.9, .4), (.9, 2.0), (.6, 2.4), (0, 2.5)], M, [GUN, GUN, GUN, rnd.choice((PALE, BLUE)), GUN, GUN], 20)
                     else:
-                        S.block(key, M, 2.6, 1.5, rnd.uniform(1.4, 2.6), rnd.choice((PALE, SHADE)), .05, .1)
+                        block(key, M, 2.6, 1.5, rnd.uniform(1.4, 2.6), rnd.choice((PALE, SHADE)), .05, .1)
         for i in range(4):                                                      # the torpedo magazine
             for j in range(3):
-                S.rev(key, [(0, 0), (.28, 0), (.42, .5), (.42, 3.9), (.3, 4.4), (0, 4.5)], frame((sx * (2.2 + j * 1.05), 30.0 if sx * sz > 0 else 41.0, sz * (Z + .8 + i * .0 + 3.6 * (i > 1) + (i % 2) * 1.05)), (0, 1, 0)), [BLUE, BLUE, PALE, GUN, GUN], 14)
+                rev(key, [(0, 0), (.28, 0), (.42, .5), (.42, 3.9), (.3, 4.4), (0, 4.5)], frame((sx * (2.2 + j * 1.05), 30.0 if sx * sz > 0 else 41.0, sz * (Z + .8 + i * .0 + 3.6 * (i > 1) + (i % 2) * 1.05)), (0, 1, 0)), [BLUE, BLUE, PALE, GUN, GUN], 14)
     key = ("Hangar_Starboard", "Inside")
     for z in (-7.6, 7.6):
         solid(key, [[(x, y, z + o) for x, y in ((-1.9, 16.8), (-15.5, 16.8), (-21.2, 21), (-21.2, 41.2), (-1.9, 41.2))] for o in (-.12, .12)], SHADE)
@@ -359,7 +376,7 @@ def drive(rnd):
     for q, a in enumerate((60, 120, 240, 300)):
         key = ("Engine_" + S.QUAD[q], "Inside")
         M = frame((cos(rad(a)) * 17.6, 70.6, sin(rad(a)) * 17.6), (0, 1, 0), (cos(rad(a)), 0, sin(rad(a))))
-        S.rev(key, [(0, -.8), (2.9, -.8), (2.9, -.95)], M, [SHADE, GUN], 32)
+        rev(key, [(0, -.8), (2.9, -.8), (2.9, -.95)], M, [SHADE, GUN], 32)
         teeth(key, [M @ Vector((2.95 * cos(T * i / 24), 2.95 * sin(T * i / 24), -1.0)) for i in range(25)], (0, -1, 0), rnd, 1.1)
         for i in range(9):
             t = T * i / 9
@@ -371,7 +388,7 @@ def drive(rnd):
         for y, s in ((S.COIL0 + pitch * k + .03, -1), (S.COIL0 + pitch * (k + 1) - .03, 1)):
             if k == 3 and s > 0:
                 continue
-            S.rev(key, [(3.0, y - s * .5), (5.2, y - s * .5), (5.2, y - s * .1), (3.0, y - s * .1)], frame((0, 0, 0), (0, 1, 0)), [GUN, DARK, GUN], 36)
+            rev(key, [(3.0, y - s * .5), (5.2, y - s * .5), (5.2, y - s * .1), (3.0, y - s * .1)], frame((0, 0, 0), (0, 1, 0)), [GUN, DARK, GUN], 36)
             for a in RIBS:
                 d, t = Vector((cos(rad(a)), 0, sin(rad(a)))), Vector((-sin(rad(a)), 0, cos(rad(a))))
                 teeth(key, [d * r + t * w + Vector((0, y, 0)) for r, w in ((11.9, -.8), (12.9, -.8), (13.3, 0), (12.9, .8), (11.9, .8), (11.9, -.8))], (0, s, 0), rnd, 1.2)
@@ -694,6 +711,7 @@ def follow(ob, name, parent, data=None):
 
 
 def main():
+    S.LOOSE = 8                                                                # round parts 8 mm off the circle: from where one sees a ship break, nobody can tell
     out, _ = S.start()
     insides()
     wound(random.Random(17))

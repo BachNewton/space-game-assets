@@ -247,7 +247,7 @@
    },
    "is_entered": {
     "who": "gate_registrar",
-    "line": "It is entered. Twelve years, and four years. If you put yourselves into the beam, two ships pull at it, and theirs is the one that breaks. I wouldn't sign for that.",
+    "line": "It is entered. A girl of twelve, and a boy of four. If you put yourselves into the beam, two ships pull at it, and theirs is the one that breaks. I wouldn't sign for that.",
     "intent": "He has just told them how he can be stopped, and knows it.",
     "performance": [
      {

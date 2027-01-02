@@ -1,0 +1,50 @@
+{
+ "id": "gate_taken_back",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "I have the ship",
+ "short": "The captain ends it.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Bridge",
+  "with": [
+   "crew_captain",
+   "crew_watch_officer"
+  ],
+  "again": false,
+  "first": "i_have_it",
+  "nodes": {
+   "i_have_it": {
+    "who": "crew_captain",
+    "line": "Thank you, First Officer. I have the ship. Mr. Roy, take us out, slowly. Ms. Haddad, tell the girl that we... No. I'll tell her.",
+    "intent": "He would have given a great deal not to have to say it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "she_heard"
+   },
+   "she_heard": {
+    "who": "crew_watch_officer",
+    "line": "She's heard it, sir. She's said thank you. Over.",
+    "intent": "She repeats the last word because the girl had said it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

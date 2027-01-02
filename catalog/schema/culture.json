@@ -310,6 +310,125 @@
       "closed"
      ],
      "description": "How it trades with the player when a new game begins. Without it: open"
+    },
+    "care": {
+     "type": "object",
+     "description": "How they treat people who are hurt, ill, old or disabled",
+     "properties": {
+      "at_home": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 360,
+       "description": "In civilian life"
+      },
+      "aboard": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 360,
+       "description": "On a starship: who may serve, and who changes, the person or the place"
+      },
+      "ships": {
+       "enum": [
+        "for_everybody",
+        "as_needed",
+        "not_considered"
+       ],
+       "description": "How their ships and stations are built. for_everybody: every room can be reached without stairs or ladders. as_needed: only where it matters to them, or for somebody who is aboard. not_considered: nobody has thought of it, or they decided against it"
+      },
+      "to_medical": {
+       "enum": [
+        "beamed",
+        "as_they_wrote",
+        "carried"
+       ],
+       "description": "How somebody who can't walk gets to the medical bay. beamed: straight there by transporter. as_they_wrote: beamed if they agreed to it beforehand, otherwise carried. carried: never by transporter"
+      },
+      "doubt": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 260,
+       "description": "Who among them sees it differently"
+      },
+      "seen": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 200,
+       "description": "How it shows in rooms and on people. For whoever builds them"
+      }
+     },
+     "required": [
+      "at_home",
+      "aboard",
+      "ships",
+      "to_medical",
+      "doubt",
+      "seen"
+     ],
+     "additionalProperties": false
+    },
+    "company": {
+     "type": "object",
+     "description": "Who serves with whom aboard their starships",
+     "properties": {
+      "mix": {
+       "enum": [
+        "only_own",
+        "hardly_any",
+        "some",
+        "many",
+        "everyone",
+        "elsewhere"
+       ],
+       "description": "How many of other peoples serve in their crews, from none to all. elsewhere: they have no starship and serve on those of others"
+      },
+      "own_share": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1,
+       "description": "The share of their own people in a crew. Missing where there is no such thing"
+      },
+      "others": {
+       "type": "array",
+       "items": {
+        "$ref": "common.json#/$defs/id"
+       },
+       "uniqueItems": true,
+       "description": "The peoples found among them most often, or on whose ships they serve. The most frequent first"
+      },
+      "why": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 360,
+       "description": "What they believe about it"
+      },
+      "with_others": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 260,
+       "description": "How the others aboard are treated, or how they treat them"
+      },
+      "doubt": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 260,
+       "description": "Who among them sees it differently"
+      },
+      "seen": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 200,
+       "description": "How it shows. For whoever builds rooms, clothes and crowds"
+      }
+     },
+     "required": [
+      "mix",
+      "others",
+      "why",
+      "with_others",
+      "doubt",
+      "seen"
+     ],
+     "additionalProperties": false
     }
    },
    "required": [
@@ -325,7 +444,9 @@
     "economy",
     "language",
     "transporter",
-    "body"
+    "body",
+    "care",
+    "company"
    ],
    "additionalProperties": false
   },

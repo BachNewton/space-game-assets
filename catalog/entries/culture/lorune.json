@@ -84,6 +84,28 @@
    "with_guests": "They ask whether they may write it down. No is an answer, and it gets written down too.",
    "doubt": "The margin readers refuse every aid. Somebody has to be left, they say, who can forget, and notice it.",
    "seen": "Fine metal at the temple or round one eye, engraved with the year."
+  },
+  "care": {
+   "at_home": "Age and frailty are honored, as in a manuscript: with care, and not too much light. Students read to those whose eyes have gone, and learn more that way than in any lecture.",
+   "aboard": "The stacks are older than most peoples' ships, and no one may alter a document one can live in. Whoever can no longer climb stays on the lower decks, and the books come down to them.",
+   "ships": "not_considered",
+   "to_medical": "beamed",
+   "doubt": "A scholar who knows the upper stacks by heart hasn't been in them for twenty years. She has found a mistake in the catalog up there, and nobody believes her.",
+   "seen": "Ladders worn hollow, baskets on cords for books, and chairs with a reader beside them."
+  },
+  "company": {
+   "mix": "some",
+   "own_share": 0.7,
+   "others": [
+    "marowen",
+    "oshene",
+    "human",
+    "likewise"
+   ],
+   "why": "A page about two peoples needs a reader from each, or nobody will believe what was found. So there are always some aboard whose own past is in the stacks.",
+   "with_others": "They are honored readers, and may see everything except what the College has decided not to show about their own people. They are told that it exists.",
+   "doubt": "A visiting reader found such a page by herself. She is still aboard, and still hasn't said what she will do.",
+   "seen": "Reading desks of different heights in pairs, and marginal notes in scripts from half the chart."
   }
  },
  "hail": {

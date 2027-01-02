@@ -102,5 +102,7 @@
   {"part": "FTL_Cell_13", "room": "Hallway_07", "change": "The line of light ends its field cell and rail 1.4 m short here, at x -6.8 on the plan, so that a person can step past it. It stays unbroken over the rest of its width."},
   {"part": "WorksHull", "room": "Hallway_07", "change": "A doorway in the works hull's flat inner wall, 1.4 m wide."},
   {"part": "FTL_FieldPlates", "room": "Hallway_07", "change": "The edge of one field plate stands 0.6 m into this passage. Notch it there; the plate is 4 m apart from the next, and the passage lies between two."}
- ]
+ ],
+ "step_free": true,
+ "carry": true
 }

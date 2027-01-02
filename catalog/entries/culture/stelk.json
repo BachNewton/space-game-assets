@@ -84,6 +84,26 @@
    "with_guests": "A guest declares what has been changed. Whoever leaves something out has made a false statement, even if nobody asked.",
    "doubt": "Workers from the dry districts say that the wrist reader began as a help, and is now how the gate knows when they drink.",
    "seen": "A flat plate at the wrist, with an engraved number. Older people have a scar where they had it taken out."
+  },
+  "care": {
+   "at_home": "What is in the file is provided, all of it, promptly and for life. What is not in the file doesn't exist. To be entered takes a year, and some conditions have no number yet.",
+   "aboard": "Each post has a list of what its holder can do. Whoever no longer meets it is given another post on land, with the same pay, on the day the page is signed. That the post might be changed is a question without a form.",
+   "ships": "not_considered",
+   "to_medical": "beamed",
+   "doubt": "Crews have hidden a colleague's failing eyes for years, by reading aloud as if by habit.",
+   "seen": "Steep stairs of regulation height, a plate with the post's requirements, and colleagues who read aloud."
+  },
+  "company": {
+   "mix": "hardly_any",
+   "own_share": 0.97,
+   "others": [
+    "amarit",
+    "pellin"
+   ],
+   "why": "Responsibility needs a file that goes back to birth, and others don't have one. A few serve as interpreters, by a permit that is renewed each year.",
+   "with_others": "Correct, and never alone in a room with a seal. They eat at the same table, at the end that is kept for them.",
+   "doubt": "An Amarit interpreter speaks for the office that took her home. Ask her why, and she says: so that someone in the room understands them.",
+   "seen": "A colored corner on the badge, and one gray sleeve among the blue ones."
   }
  },
  "hail": {

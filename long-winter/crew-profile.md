@@ -13,7 +13,7 @@ the watch-keeper chooses. Every choice is written down and read out at home, wit
 for enemies either, and some of those who were saved came back armed.
 
 ## Complement
-- **Normal: 42.** 30 crew and 12 kin. Crew: 9 bridge and signals, 6 drive and engineering, 5 healers, 5 bay crew and craft
+- **Normal: 42.** 30 crew and 12 kin; 8 of the 42 are of other peoples, and were once fetched from the cold themselves. Crew: 9 bridge and signals, 6 drive and engineering, 5 healers, 5 bay crew and craft
   pilots, 3 shield and gun hands, 2 cooks and growers. Kin: 8 children and 4 adults, two of them elders, who run the school and hearths.
 - **Fewest to fly her: 4.** Helm, drive, shields and one watch-keeper.
 - **Most in an emergency: 320.** The 42 plus 278 rescued. The shelter wards are kept warm and empty for them.

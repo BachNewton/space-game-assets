@@ -76,6 +76,28 @@
    "with_guests": "They show you their own mends first, and then they ask about yours.",
    "doubt": "Some are tired of being a memorial, and would like an arm that looks like an arm. They get one, and a few looks along with it.",
    "seen": "Mends in bright metal and thread, on limbs as on cups and walls."
+  },
+  "care": {
+   "at_home": "In the borrowed ships nobody could be left behind, so everybody was carried once. To need help lowers nobody, and to refuse it is thought rude.",
+   "aboard": "There are ladders, and there are arms. The room that a lift takes would hold four more strangers, and so they carry each other up and down, without a word about it. Strangers are laid where nobody has to climb.",
+   "ships": "as_needed",
+   "to_medical": "beamed",
+   "doubt": "A young pilot without legs has asked for a lift. She is carried gladly, she says, and would like to go somewhere alone for once.",
+   "seen": "Carrying slings at every ladder, mended often, and grips worn by many hands."
+  },
+  "company": {
+   "mix": "some",
+   "own_share": 0.75,
+   "others": [
+    "tender",
+    "hallin",
+    "human",
+    "pellin"
+   ],
+   "why": "A household forms around whoever survived. They have fetched strangers out of other people's wars, and some had nobody left to go home to.",
+   "with_others": "They are family from the first meal, with the chores and the grief that go with it. Nobody asks for their story; a place at the table for it stays open.",
+   "doubt": "The elders fear that a people of which so few are left will dissolve out of pure kindness.",
+   "seen": "A strip of the old home's cloth sewn into an Amarit tunic."
   }
  },
  "hail": {

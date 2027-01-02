@@ -4467,7 +4467,7 @@
   },
   "gate_in_the_beam.entered_eleven": {
    "who": "gate_registrar",
-   "text": "You are standing in a lawful beam, Common Resolve. That is entered. I have eight emitters on you, and I can go on until the morning.",
+   "text": "You are standing in a lawful beam, Common Resolve. That is entered. All ten are on you now. I have six hundred people aboard, and they are holding on as well.",
    "spoken": true
   },
   "gate_in_the_beam.lamps_out": {
@@ -4517,7 +4517,7 @@
   },
   "gate_lets_go.lets_go_": {
    "who": "gate_registrar",
-   "text": "Two signatures are missing, and there is one ship too many. We are letting go. In nine days I'll be standing at the gate. Tell her that. No. Don't tell her.",
+   "text": "No. I won't sign for this. We are letting go. In nine days I'll be standing at the gate. Tell her that. No. Don't tell her.",
    "spoken": true
   },
   "gate_mandate.has_written": {
@@ -4581,9 +4581,19 @@
    "text": "It came in the night, at the gate. It held. Orrak stood there for five hours. Then she asked for her book.",
    "spoken": true
   },
+  "gate_news.its_yours": {
+   "who": "crew_captain",
+   "text": "Below mine, or beside it. There's room for a few more. I'm taking it round the Commons afterward.",
+   "spoken": true
+  },
   "gate_news.let_go": {
    "who": "crew_captain",
    "text": "It came in the night, at the gate. It held. They had brought Orrak back to it in time.",
+   "spoken": true
+  },
+  "gate_news.same_question": {
+   "who": "crew_captain",
+   "text": "He's written that, too. At the bottom, small. Whoever signs should please tell him whom to put there. I've thought about it all night, and I've signed.",
    "spoken": true
   },
   "gate_news.slept_": {
@@ -4606,6 +4616,16 @@
    "who": "crew_captain",
    "text": "His. Now he needs a second one, from somebody above him. He asks if we'd know anybody who would write, too. I've written. There's room under it.",
    "spoken": true
+  },
+  "gate_news.whose_.answer_1": {
+   "who": "player",
+   "text": "“Give me the pen.”",
+   "spoken": false
+  },
+  "gate_news.whose_.answer_2": {
+   "who": "player",
+   "text": "“Who holds it, if she goes?”",
+   "spoken": false
   },
   "gate_steps_out.i_can_see": {
    "who": "gate_keeper",
@@ -4640,6 +4660,16 @@
   "gate_steps_out.we_sing": {
    "who": "trader_daughter",
    "text": "She's staying. We've told him that it only has gums. Over.",
+   "spoken": true
+  },
+  "gate_taken_back.i_have_it": {
+   "who": "crew_captain",
+   "text": "Thank you, First Officer. I have the ship. Mr. Roy, take us out, slowly. Ms. Haddad, tell the girl that we... No. I'll tell her.",
+   "spoken": true
+  },
+  "gate_taken_back.she_heard": {
+   "who": "crew_watch_officer",
+   "text": "She's heard it, sir. She's said thank you. Over.",
    "spoken": true
   },
   "gate_talk.a_bag": {
@@ -4759,7 +4789,7 @@
   },
   "gate_talk.is_entered": {
    "who": "gate_registrar",
-   "text": "It is entered. Twelve years, and four years. If you put yourselves into the beam, two ships pull at it, and theirs is the one that breaks. I wouldn't sign for that.",
+   "text": "It is entered. A girl of twelve, and a boy of four. If you put yourselves into the beam, two ships pull at it, and theirs is the one that breaks. I wouldn't sign for that.",
    "spoken": true
   },
   "gate_talk.its_entered": {
@@ -6929,6 +6959,11 @@
    "text": "As it is. Thank you. They may take my license for it. Then somebody has at least read it.",
    "spoken": true
   },
+  "six_after_obi.by_myself": {
+   "who": "ice_station_doctor",
+   "text": "Yes. You're right. I've hidden behind you long enough. I'll go up tomorrow.",
+   "spoken": true
+  },
   "six_after_obi.four_lines": {
    "who": "ice_station_doctor",
    "text": "I've written the report. Your captain made four lines of it. It says: under the circumstances. I've crossed that out again. Would you give it to him? He takes it from you.",
@@ -6940,9 +6975,19 @@
    "text": "“I'll give it to him.”",
    "spoken": false
   },
+  "six_after_obi.four_lines.answer_1.note": {
+   "who": "player",
+   "text": "Took Dr. Obi's report along, for the captain.",
+   "spoken": false
+  },
   "six_after_obi.four_lines.answer_2": {
    "who": "player",
    "text": "“What does Tomek say?”",
+   "spoken": false
+  },
+  "six_after_obi.four_lines.answer_3": {
+   "who": "player",
+   "text": "“Give it to him yourself.”",
    "spoken": false
   },
   "six_after_obi.good_morning": {
@@ -6953,6 +6998,11 @@
   "six_after_obi.how_long_": {
    "who": "ice_station_doctor",
    "text": "And how long is that? I've asked myself that once before. It began with one more day.",
+   "spoken": true
+  },
+  "six_after_obi.how_often": {
+   "who": "ice_station_doctor",
+   "text": "He has asked me how often I thought of waking him. Every evening, I said. He asked why I didn't, then, every evening. I've been thinking about that since.",
    "spoken": true
   },
   "six_after_obi.still_ten": {
@@ -7232,7 +7282,7 @@
   },
   "six_doctor.two_hours": {
    "who": "ice_station_doctor",
-   "text": "Two hours. Then you'll all have to sit here and be looked at. So will I.",
+   "text": "He needs two hours to wake up. Then we all have to sit here and be looked at. I most of all.",
    "spoken": true
   },
   "six_doctor.what_day": {
@@ -7319,7 +7369,7 @@
   },
   "six_hail.until_all": {
    "who": "crew_captain",
-   "text": "Once you're inside, it lasts until all of them are out. That will be most of your day. I shall stay here, First Officer. It's me they'd have to be polite to.",
+   "text": "Once you're inside, it lasts until all of them are out. That will be most of your day. I shall stay here, First Officer. If I come along, they'll only be polite again.",
    "spoken": true
   },
   "six_hail.until_all.answer_1": {
@@ -7489,7 +7539,7 @@
   },
   "six_relief.not_the_name": {
    "who": "ice_station_head",
-   "text": "Not the name. The date. When they come for you. Ours is under yours. It's easy to read.",
+   "text": "Not the name. The date. When they come for you. Ours is still on the wall. Eight months, it says.",
    "spoken": true
   },
   "six_relief.put_out": {
@@ -7583,6 +7633,12 @@
    "who": "player",
    "text": "Gave the six new ones at Far Count no date.",
    "spoken": false
+  },
+  "six_report_given.crossed_out": {
+   "who": "crew_captain",
+   "text": "Under the circumstances. That was mine, and he's crossed it out. Then it goes as he has written it. I'll put my four months beneath it, they belong there.",
+   "spoken": true,
+   "marked": "Under the circumstances. That was mine, and he's crossed it out. Then it goes as he has written it. [i_ll_put]I'll put my four months beneath it, they belong there."
   },
   "six_ships.look_1.reads": {
    "who": null,
@@ -7705,9 +7761,9 @@
   },
   "six_table.onions_": {
    "who": "ice_station_cook",
-   "text": "Have you got onions? No, don't bring them in! I'd want to fry them, and fire breathes as well. I haven't had a flame in three months, I used to sing when I... Sorry. Sit.",
+   "text": "Have you got onions? No, don't bring them in! I'd want to fry them, and that takes air. I haven't had a flame in three months, I used to sing when I... Sorry. Sit.",
    "spoken": true,
-   "marked": "Have you got onions? No, don't bring them in! I'd want to fry them, and fire breathes as well. I haven't had a flame in three months, I used to sing when I... [sorry]Sorry. [sit]Sit."
+   "marked": "Have you got onions? No, don't bring them in! I'd want to fry them, and that takes air. I haven't had a flame in three months, I used to sing when I... [sorry]Sorry. [sit]Sit."
   },
   "six_table.with_him": {
    "who": "ice_station_doctor",
@@ -8019,7 +8075,7 @@
   },
   "the_gate.call_1_2": {
    "who": "crew_helm",
-   "text": "That's two more on us.",
+   "text": "Two more beams on us.",
    "spoken": true
   },
   "the_gate.call_1_3": {
@@ -8149,7 +8205,7 @@
   },
   "the_gate.ending.out": {
    "who": null,
-   "text": "The captain said thank you, and took the ship back.",
+   "text": "The captain has taken the ship back.",
    "spoken": false
   },
   "the_gate.ending.shot": {

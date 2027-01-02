@@ -17,7 +17,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "tools")]
 import bmesh  # noqa: E402
 import bpy  # noqa: E402
 import numpy as np  # noqa: E402
-from mathutils import Matrix, Vector  # noqa: E402
+from mathutils import Matrix, Vector, geometry  # noqa: E402
 
 import arrivals_pictures as pics  # noqa: E402
 import interior_kit as kit  # noqa: E402
@@ -51,7 +51,7 @@ st.pictures(sheet_file, {k: (x, y * 2, w, h * 2) for k, (x, y, w, h) in pics.REC
 from station_kit import B, BZ, D, EARTH, GREYC, L, P, PLAIN, S, STEEL, STONE, WOOD, WOODP, bag, hard, lamp_box, looking, plant  # noqa: E402
 
 LIT = kit.LIT
-WOODF, DECKF, STONEF = (st.worn_floor(n, k, floor_file, pics.FLOOR[0], q) for n, k, q in (("Worn boards", "wood", .62), ("Worn deck", "deck", .86), ("Worn stone", "cast", .74)))
+DECKF, STONEF = (st.worn_floor(n, k, floor_file, pics.FLOOR[0], q) for n, k, q in (("Worn deck", "deck", .86), ("Worn stone", "cast", .74)))
 WARM = (1, .82, .62)
 SHAPE = {k: w / h for k, (x, y, w, h) in pics.RECTS.items()}
 
@@ -67,12 +67,20 @@ def sign(bm, m, name, w, frame_=S, both=False):
 
 # ================================================================ floor: a stone way from the door to the lift, and blue where one may stop
 b = bmesh.new()
-for x0, x1, y0, y1, m in ((-W, -1.56, BOW, GATE, DECKF), (1.56, W, BOW, GATE, DECKF), (-W, -1.56, GATE, STERN, WOODF), (1.56, W, GATE, STERN, DECKF), (-1.5, 1.5, BOW, STERN, STONEF)):
+for x0, x1, y0, y1, m in ((-W, -1.56, BOW, GATE, DECKF), (1.56, W, BOW, GATE, DECKF), (1.56, W, GATE, STERN, DECKF), (-1.5, 1.5, BOW, STERN, STONEF)):
     st.lay_floor(b, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], m, pics.FLOOR[1])
 for s in (-1, 1):
     box(b, T3(s * 1.53, (BOW + STERN) / 2, -.002), (.06, STERN - BOW, .012), BZ)
-for i in range(13):
-    box(b, T3(0, BOW + 1.46 * i + .7, .0015), (3.0, .010, .005), D)
+TRODDEN = (((-4.2, -19), (-4.3, -17.2), (-8.6, -14.2)), ((-4.2, -17.5), (-2.6, -14.0), (-2.4, -6)), ((-8.6, -14.2), (-8.9, -8.2), (-9.6, -6.6)))       # where most of them walk over the boards
+
+
+def walked(x, y):
+    return .8 * max(math.exp(-((Vector((x, y)) - geometry.intersect_point_line(Vector((x, y)), Vector(p), Vector(q))[0]).length if 0 <= geometry.intersect_point_line(Vector((x, y)), Vector(p), Vector(q))[1] <= 1
+                               else min((Vector((x, y)) - Vector(p)).length, (Vector((x, y)) - Vector(q)).length)) ** 2 / .5) for way in TRODDEN for p, q in zip(way, way[1:]))
+
+
+kit.sheet(b, [(-W, GATE), (-1.56, GATE), (-1.56, STERN), (-W, STERN)], -.009, D, step=3)
+st.boards(b, Matrix(), -W, -1.56, GATE, STERN, walked, rng)
 floor_ = finish(b, "Floor", recalc=False)
 hard("Floor", T3(0, (BOW + STERN) / 2, -.1), (2 * W + .2, STERN - BOW + .2, .2))
 
@@ -80,52 +88,62 @@ hard("Floor", T3(0, (BOW + STERN) / 2, -.1), (2 * W + .2, STERN - BOW + .2, .2))
 WALLS = {"Bow": (looking((0, BOW, 0), Y), W, [(0, 2.4)]), "Stern": (looking((0, STERN, 0), -Y), W, [(0, 2.4)]),
          "Port": (looking((W, (BOW + STERN) / 2, 0), -X), (STERN - BOW) / 2, [(None, 1.8)]), "Starboard": (looking((-W, (BOW + STERN) / 2, 0), X), (STERN - BOW) / 2, [])}
 DOOR_Y = -15.0
+BEAMS = (-22.6, -20.2, -16.6, -13.6, -10.6, -7.6)
+FREE = dict(Starboard=(-22.6, -20.2), Port=(-16.6, -10.6))                        # where a frame of the hall comes down to the floor; the others stand on a shoe over what is there
+PILASTERS = dict(Bow=(-9, -6, -3, 3, 6, 9), Stern=(-9, -3, 3, 9))
+# what stands against the walls: (middle, half its width) in X on the walls at the ends, in Y on those at the sides
+TAKEN = dict(Bow=[], Stern=[(-10.6, 1.42)], Port=[(-21.5, 1.87)], Starboard=[(-13.9, 2.28), (-5.3, .75)])
+NO_RAIL = dict(Bow=[], Stern=[], Port=[(-8.4, 2.1)], Starboard=[(-17.35, 1.36), (-10.3, .62), (-7.55, 1.15)])
+along_ = lambda F, name, v: (F.inverted() @ Vector((v, v, 0))).x                  # noqa: E731
 b = bmesh.new()
-lay, drawn = b.loops.layers.uv.verify(), b.faces.layers.int.new("drawn")
+trim = bmesh.new()
 for name, (F, half, holes) in WALLS.items():
     holes = [((F.inverted() @ Vector((W, DOOR_Y, 0))).x if c is None else c, w) for c, w in holes]
     WALLS[name] = F, half, holes
-    rows = [(0, -.012, D), (.12, -.012, D), (.126, 0, B), (.94, 0, BZ), (.955, -.018, BZ), (.985, -.018, BZ), (1.0, 0, L), (2.28, 0, L), (3.24, 0, D), (3.255, .012, D), (3.275, .012, D), (3.29, 0, P), (H, 0, None)]
-    rest = {B: WOOD, L: WOODP}                   # where people rest, all of it is wood
-    cols = {-half, half}
-    for c, w in holes:
-        cols |= {c - w / 2 - .1, c + w / 2 + .1}
-    cols = sorted({round(c, 4) for c in cols})
-    cols = sorted({*cols, *[round(x0 + (x1 - x0) * i / max(1, round((x1 - x0) / 1.5)), 4) for x0, x1 in zip(cols, cols[1:]) for i in range(max(1, round((x1 - x0) / 1.5)))]})
-    if name == "Stern":
-        cols = sorted({*cols, -3.0})
-    for x0, x1 in zip(cols, cols[1:]):
-        at_ = F @ Vector(((x0 + x1) / 2, 0, 0))
-        resting = at_.x < (-3.0 if name == "Stern" else -1.9) and at_.y > GATE
-        for (z0, y0, m), (z1, y1, _) in zip(rows, rows[1:]):
-            if z1 <= 2.28 and any(abs((x0 + x1) / 2 - c) < w / 2 + .09 for c, w in holes):
-                continue
-            f = b.faces.new([b.verts.new(F @ Vector(q)) for q in ((x0, y0, z0), (x1, y0, z0), (x1, y1, z1), (x0, y1, z1))])
-            f.material_index, f[drawn] = rest.get(m, m) if resting else m, 1
-            for lo, q in zip(f.loops, ((x0, z0), (x1, z0), (x1, z1), (x0, z1))):
-                lo[lay].uv = q
+    here = lambda v: along_(F, name, v)          # noqa: E731
+    resting = lambda x: (F @ Vector((x, 0, 0))).x < (-3.0 if name == "Stern" else -1.9) and (F @ Vector((x, 0, 0))).y > GATE        # noqa: E731
+    wood = lambda mats, warm: lambda x: warm if resting(x) else mats                # noqa: E731
+    st.clad(b, F, half, H - .01, [(.094, .940, wood(st.ENAMELB, [WOOD])), (1.0, 2.28, wood(st.ENAMEL, st.PANELW)), (2.28, 3.24, wood(st.ENAMEL, st.PANELW)), (3.24, 4.24, st.ENAMEL), (4.24, H - .01, st.ENAMEL)],
+            [(c, w + .2, 0, 2.28) for c, w in holes], rng)
+    doors = [(c - w / 2 - .11, c + w / 2 + .11) for c, w in holes]
+    gap = lambda ps: [(here(c) - r, here(c) + r) for c, r in ps]                     # noqa: E731
+    feet = gap([(y, .125) for y in FREE.get(name, ())]) + gap([(x, .125) for x in PILASTERS.get(name, ())])
+    gate = gap([(GATE, .13 if name == "Port" else .29)]) if name in FREE else []
+    for x0, x1 in st.cut([(-half, half)], doors + feet):
+        st.run(trim, F, x0, x1, [(.014, .940), (0, .940), (-.014, .950), (-.018, .958), (-.018, .982), (-.014, .990), (0, 1.0), (.014, 1.0)], BZ)
+    spans = st.cut([(-half + .035, half - .035)], doors + [(x0 - .04, x1 + .04) for x0, x1 in feet] + gate + gap(TAKEN[name]))
+    st.skirting(trim, F, [q for q in spans if not resting(sum(q) / 2)])
+    st.skirting(trim, F, [q for q in spans if resting(sum(q) / 2)], False)
+    st.handrail(trim, F, [(x0 + .07, x1 - .07) for x0, x1 in st.cut(spans, gap(NO_RAIL[name]))])
+    for v in PILASTERS.get(name, ()):            # the frames at the two ends stand against the wall
+        x = here(v)
+        st.frame_rib(trim, [F @ Vector((x, 0, z)) for z in (0, 1.2, 2.4, 3.6, H - .005)], F.to_3x3() @ X, None, .11, .22)
+        rounded(trim, F @ T3(x, -.065, .06), (.28, .15, .12), S, .012, 2)
     edges = [-half] + [e for c, w in holes for e in (c - w / 2 - .1, c + w / 2 + .1)] + [half]
     for x0, x1 in zip(edges[::2], edges[1::2]):
         hard("Wall", F @ T3((x0 + x1) / 2, .1, H / 2), (x1 - x0, .2, H))
     for c, w in holes:
         hard("Wall", F @ T3(c, .1, (H + 2.3) / 2), (w + .2, .2, H - 2.3))
-bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5)
+    # what keeps the hall running: air outlets high up, two conduits along the wall with a box here and there, and covers over what is behind it
+    clear = [v for v in dict(Bow=(-7.5, 7.5), Stern=(-7.5, 7.5), Port=(-17.8, -12.1, -6.3), Starboard=(-21.4, -15.1, -12.1, -9.1)).get(name)]
+    for v in clear:
+        st.outlet(trim, F, here(v), 3.70, .96, .24, 6)
+    for z, r_, mat in ((4.05, .016, S), (4.115, .011, BZ)):
+        for x0, x1 in st.cut([(-half + .2, half - .2)], gap([(GATE, .27)]) if name in FREE else []):
+            st.pipe(trim, [F @ Vector((x0, -.050, z)), F @ Vector((x1, -.050, z))], r_, mat, 1.1, F.to_3x3() @ -Y)
+    for v in dict(Bow=(-4.5, 4.5), Stern=(-5, 5), Port=(-19.70, -11.6), Starboard=(-15.9, -8.9))[name]:           # a branch to each emergency light
+        x = here(v)
+        rounded(trim, F @ T3(x, -.040, 4.05), (.17, .078, .17), S, .010, 2)
+        kit.fastener(trim, F @ facing((x + .06, -.079, 4.11), -Y), .006)
+        kit.fastener(trim, F @ facing((x - .06, -.079, 3.99), -Y), .006)
+        if name != "Port" or v != -19.70:
+            st.pipe(trim, [F @ Vector((x, -.032, 3.97)), F @ Vector((x, -.032, 3.02))], .010, S, .45, F.to_3x3() @ -Y)
+    for v, z, w, h in dict(Bow=((-7.4, .60, .52, .40), (4.45, 1.62, .34, .46)), Stern=((7.4, .60, .52, .40),), Port=((-17.6, .60, .46, .40), (-12.4, 1.62, .34, .46)), Starboard=((-21.3, .60, .52, .40), (-9.1, .55, .42, .36)))[name]:
+        st.cover(trim, F, here(v), z, w, h, (WOOD if z < 1 else WOODP) if resting(here(v)) else (B if z < 1 else st.ENAMEL[1]))
+for f in b.faces:                                # every panel looks into the hall
+    f.normal_update()
 walls_ = finish(b, "Walls", recalc=False)
-b = bmesh.new()                                  # ribs that carry the ceiling, and the joints between the plates
-for name, (F, half, holes) in WALLS.items():
-    n = round(2 * half / 3)
-    for i in range(n + 1):
-        x = -half + 2 * half * i / n
-        y = (F @ Vector((x, 0, 0))).y
-        if name in ("Port", "Starboard") and any(abs(y - c) < w for c, w in dict(Port=((DOOR_Y, 1.6), (-8.4, 1.2), (-21.5, 1.95)), Starboard=((-17.3, 1.5), (-13.9, 2.3), (-10.3, .95), (-7.55, 1.15), (-5.6, .6)))[name]):
-            continue                             # a sign, a shelf or a door is there
-        if name == "Stern" and 3.5 < abs(x) < 7.0:
-            continue
-        if i in (0, n) or any(abs(x - c) < w / 2 + .35 for c, w in holes) or abs((F @ Vector((x, 0, 0))).y - GATE) < .5:
-            continue
-        rounded(b, F @ T3(x, -.055, H / 2), (.22, .15, H), P, .02, 2)
-        rounded(b, F @ T3(x, -.072, .13), (.26, .19, .28), S, .012, 1)
-finish(b, "Ribs")
+finish(trim, "Walls_Trim")
 kit.door("Door_19", WALLS["Bow"][0] @ T3(0, .10, 0), 2.4, 2.2, .20, "street")
 kit.door("Door_20", WALLS["Stern"][0] @ T3(0, .20, 0), 2.4, 2.2, .40, "street")
 kit.door("Door_22", WALLS["Port"][0] @ T3(WALLS["Port"][2][0][0], .15, 0), 1.8, 2.2, .30, "street")
@@ -135,10 +153,25 @@ b = bmesh.new()
 kit.sheet(b, [(-W, BOW), (W, BOW), (W, STERN), (-W, STERN)], H, PLAIN, up=False, step=2.0)
 finish(b, "Ceiling", recalc=False)
 b = bmesh.new()
-BEAMS = (-22.6, -20.2, -16.6, -13.6, -10.6, -7.6)
-for y in BEAMS:
-    rounded(b, T3(0, y, H - .12), (2 * W - .02, .30, .26), P, .03, 2)
-    rounded(b, T3(0, y, H - .255), (2 * W - .4, .09, .02), S, .005, 1)
+KNEE = ((0, 4.10), (.035, 4.42), (.12, 4.70), (.27, 4.92), (.48, 5.08), (.78, 5.165), (1.10, H - .005))
+for y in BEAMS:                                  # the hall's frames: up one side, across and down the other
+    feet = [0 if y in FREE[k] else 2.99 for k in ("Starboard", "Port")]
+    side_ = lambda s, z0: [Vector((s * (W - u), y, z)) for u, z in ((0, z0), (0, (z0 + 4.1) / 2), *KNEE)]        # noqa: E731
+    st.frame_rib(b, side_(-1, feet[0]) + [Vector((x, y, H - .005)) for x in np.linspace(-9.6, 9.6, 9)] + side_(1, feet[1])[::-1], Y, None, .17, .24)
+    for s, z in zip((-1, 1), feet):
+        rounded(b, T3(s * (W - .10), y, .07 if z == 0 else z), (.22, .31, .14), S, .014, 2)
+        for v in (-.11, .11):
+            kit.fastener(b, T3(s * (W - .211), y + v, .09 if z == 0 else z) @ facing((0, 0, 0), (-s, 0, 0)), .008)
+for s in (-1, 1):                                # stringers between them, and the trays that carry the cables to the lift
+    for y0, y1 in zip((BOW, *BEAMS), (*BEAMS, STERN)):
+        if y1 - y0 > .5:
+            rounded(b, T3(s * 6.25, (y0 + y1) / 2, H - .05), (.07, y1 - y0 - .15, .11), S, .006, 1)
+    st.tray(b, (s * 2.02, BOW + .05, 4.83), (s * 2.02, STERN - .05, 4.83), H, rng)
+st.duct(b, (10.35, BOW + .12, 4.72), (10.35, STERN - .12, 4.72), .165, H, S, (.14, .34, .55, .76, .93))
+for y in (-21.4, -15.1, -12.1, -9.1, -6.3):      # the line that feeds each row of lamps
+    st.pipe(b, [Vector((-9.9 if y == -21.4 else -1.9, y, H - .016)), Vector((9.9, y, H - .016))], .009, S, 1.3, -Z)
+for x, y in ((-5.85, -21.4), (5.70, -21.4), (5.70, -15.1), (5.70, -9.1), (-8.8, -15.1), (-8.8, -8.9)):
+    st.sensor(b, (x, y + .12, H))
 finish(b, "Ceiling_Beams")
 b = bmesh.new()
 for y, rows_ in ((-21.4, (-8, -4, 0, 4, 8)), (-15.1, (0, 4, 8)), (-12.1, (0, 4, 8)), (-9.1, (0, 4, 8)), (-6.3, (0, 4, 8))):
@@ -215,6 +248,8 @@ sign(b, F @ facing((0, 0, 2.70), -Y), "ARMS", 2.6)
 C = F @ T3(0, -2.15, 0)
 rounded(b, C @ T3(0, 0, .48), (3.3, .62, .92), B, .05, 3)
 rounded(b, C @ T3(0, 0, .97), (3.5, .78, .05), WOODP, .018, 2)
+for y in (-.377, .377):
+    rounded(b, C @ T3(0, y, .9705), (3.44, .034, .053), st.HANDLED, .016, 3)
 rounded(b, C @ T3(0, 0, .06), (3.2, .54, .12), D, .01, 1)
 rounded(b, C @ T3(0, -.32, .78), (3.3, .02, .03), BZ, .006, 1)
 hard("Counter", C @ T3(0, 0, .5), (3.5, .78, 1.0))
@@ -235,10 +270,10 @@ for a0, a1 in ((95, LOWER[0]), (LOWER[1], 395)):
     arc = (math.radians(a0), math.radians(a1))
     n = round((a1 - a0) / 5)
     revolve(b, [(1.20, .05), (1.55, .05), (1.55, .12), (1.66, .12), (1.66, .98), (1.20, .98)], [D, D, B, B, B, S], C, n, arc=arc, exact=True)
-    revolve(b, [(1.14, .981), (1.74, .981), (1.76, 1.00), (1.74, 1.03), (1.14, 1.03)], WOODP, C, n, arc=arc, exact=True)
+    revolve(b, [(1.14, .981), (1.74, .981), (1.76, 1.00), (1.74, 1.03), (1.60, 1.03), (1.14, 1.03)], [WOODP, st.HANDLED, st.HANDLED, st.HANDLED, WOODP, WOODP], C, n, arc=arc, exact=True)
     revolve(b, [(1.659, .80), (1.685, .80), (1.685, .83), (1.659, .83)], BZ, C, n, arc=(arc[0] + .004, arc[1] - .004), exact=True)
 arc = tuple(math.radians(a) for a in LOWER)
-revolve(b, [(1.16, .705), (1.80, .705), (1.82, .722), (1.80, .745), (1.16, .745)], WOODP, C, 9, arc=arc, exact=True)
+revolve(b, [(1.16, .705), (1.80, .705), (1.82, .722), (1.80, .745), (1.66, .745), (1.16, .745)], [WOODP, st.HANDLED, st.HANDLED, st.HANDLED, WOODP, WOODP], C, 9, arc=arc, exact=True)
 revolve(b, [(1.20, .05), (1.28, .05), (1.28, .700), (1.20, .700)], B, C, 9, arc=arc, exact=True)
 st.files(b, C @ RZ(210) @ T3(1.42, 0, 1.031) @ RZ(80), 2, 3)
 st.cup(b, C @ RZ(190) @ T3(1.34, 0, 1.031) @ RZ(40), P, 1.0, D)
@@ -268,7 +303,7 @@ for p, q in zip(vs, vs[1:]):
     for i in range(40):
         b.faces.new((p[i], p[(i + 1) % 40], q[(i + 1) % 40], q[i])).material_index = EARTH
 b.faces.new(vs[-1]).material_index = EARTH
-revolve(b, [(1.88, .42), (1.92, .43), (1.92, .47), (1.88, .48), (1.44, .48), (1.44, .42)], WOODP, M, 72, exact=True)
+revolve(b, [(1.88, .42), (1.92, .43), (1.92, .47), (1.88, .48), (1.80, .48), (1.44, .48), (1.44, .42)], [WOODP, st.HANDLED, st.HANDLED, st.HANDLED, WOODP, WOODP, WOODP], M, 72, exact=True)
 for k in range(10):
     rounded(b, M @ Matrix.Rotation(math.tau * k / 10, 4, "Z") @ T3(1.64, 0, .30), (.44, .05, .24), S, .008, 1)
 for k in range(8):
@@ -485,13 +520,13 @@ rows_ = {}
 for p in downward(room_lamps.glowing("Ceiling_Lights", "Cabin light")):
     rows_.setdefault((round(p.middle[1]), p.middle[0] > 2, p.middle[0] < -2), []).append(p)
 for ps in rows_.values():
-    lamps.add("Hall", room_lamps.joined(ps), 108 * len(ps), color=WHITE, toward=-Z, sizes=(.4, 6.5), cone=150, alert="dim")
+    lamps.add("Hall", room_lamps.joined(ps), 165 * len(ps), color=WHITE, toward=-Z, sizes=(.4, 6.5), cone=150, alert="dim")
 for p in downward(room_lamps.glowing("Gates", "Cabin light")):
     lamps.add("Gate", p, 22, color=WHITE, toward=-Z, sizes=(.05, 1.4), cone=120, power_loss="dim")
 lamps.add("Desk", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Desk", "Cabin light"))), 1, (5.2, -13.4)), 95, color=WHITE, toward=-Z, sizes=(2.6, 2.6), cone=120, power_loss="dim")
 lamps.add("Tree", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Tree_Bed", "Cabin light"))), 1, (-5.4, -11.6)), 210, color=(1, .88, .72), toward=-Z, sizes=(3.6, 3.6), cone=130)
 for p in downward(room_lamps.glowing("Pendants", "Cabin light")):
-    lamps.add("Rest", p, 75, color=WARM, toward=-Z, sizes=(.46, .46), cone=150, alert="dim")
+    lamps.add("Rest", p, 95, color=WARM, toward=-Z, sizes=(.46, .46), cone=150, alert="dim")
 for p in room_lamps.glowing("Signs", "Emergency light"):
     lamps.add("Emergency", p, 40, toward=lambda q: (-q.middle[0], -14.5 - q.middle[1], 3), **battery)
 kit.seats()

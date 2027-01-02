@@ -83,6 +83,29 @@
    "with_guests": "They look at the joint, and say what they would do differently. Then they ask whether you want it.",
    "doubt": "Some no longer swap their oldest part, though it is worn out. They can't give a reason, and under their own ruling that troubles them.",
    "seen": "Parts from every ship they served, each in the color it came in."
+  },
+  "care": {
+   "at_home": "No two of them have the same body, so no place is made for a normal one. A thing that doesn't fit is changed, and never the person, unless they ask.",
+   "aboard": "They had to squeeze through other people's ships for two hundred years. In their own, the ways are wide and the grips move. Worn parts are replaced, and whoever would rather keep a worn one keeps it.",
+   "ships": "for_everybody",
+   "to_medical": "beamed",
+   "doubt": "An old one has refused every spare part. They repair what she can no longer reach, and quarrel about whether that is respect.",
+   "seen": "Work places on rails at every height, and bodies with parts missing that weren't missed."
+  },
+  "company": {
+   "mix": "elsewhere",
+   "others": [
+    "human",
+    "pellin",
+    "ombrey",
+    "marowen",
+    "amarit",
+    "hallin"
+   ],
+   "why": "They were built into other people's ships, and most still live in them, by choice now and for pay. Those who sail alone take along whoever is useful and quiet.",
+   "with_others": "They judge a crew by how it treats its tools.",
+   "doubt": "Some hold that a Tender aboard a ship of others is still equipment, only a politer word for it.",
+   "seen": "One or two in the engine rooms of half the ships there are, with a name plate they wrote themselves."
   }
  },
  "hail": {

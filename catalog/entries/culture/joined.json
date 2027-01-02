@@ -82,7 +82,30 @@
    "doubt": "Those who were brought back disagree with one another. Some would have the last piece cut out at any price. One asks every day to be let in again.",
    "seen": "Small, clean, the same on everyone, and never hidden. On those who came back: a scar, or a piece that couldn't be taken out."
   },
-  "trade_with": "closed"
+  "trade_with": "closed",
+  "care": {
+   "at_home": "Nobody is ill alone. Who doesn't see uses the eyes of another, and who is in pain has it taken away. They can't think of anything that is lacking. That some had a language of hands, and no longer need it, they call good news.",
+   "aboard": "If a body can't climb, another one goes. It is the same to them which. So nothing is built for anybody, and nobody has ever asked.",
+   "ships": "not_considered",
+   "to_medical": "beamed",
+   "doubt": "People who came back have missed their own pain, and been ashamed of it. One who was deaf before was given sounds, and wants her silence again.",
+   "seen": "People who sit quite still while others do what they would have done, and nobody who says thank you."
+  },
+  "company": {
+   "mix": "everyone",
+   "others": [
+    "human",
+    "marowen",
+    "selvane",
+    "pellin",
+    "amarit",
+    "stelk"
+   ],
+   "why": "Nobody is turned away, and nobody was asked in a way that they could refuse. All peoples stand side by side here, and no one differs from anyone in what they think.",
+   "with_others": "There are no others.",
+   "doubt": "Now and then one of them lays the table in the way of a world that they came from, and can't say why.",
+   "seen": "Faces and bodies of every people, moving as one. No other ship is as mixed, and none is so much the same."
+  }
  },
  "hail": {
   "friendly": "We are glad that you came. There is room.",

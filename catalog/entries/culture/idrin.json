@@ -69,6 +69,24 @@
    "with_guests": "They note who carries what, and thank them for the information.",
    "doubt": "One of them wears gloves in every season. The others don't mention it.",
    "seen": "Long sleeves, gloves, and old age that nobody helps along."
+  },
+  "care": {
+   "at_home": "They grow frail early, and speak of it as of the weather. Nobody helps, because to offer would be to have noticed. The one who can no longer hold a seal hands on the orders, and is not seen again.",
+   "aboard": "They travel in other people's ships and ask for nothing. If one falls, the others wait until the person stands up. If nobody stands up, they carry them themselves, and let no one else touch them.",
+   "ships": "not_considered",
+   "to_medical": "carried",
+   "doubt": "One of them has been handing the letter to a neighbor for years, as if by politeness, whenever it has to be opened.",
+   "seen": "A hand on the wall in passing, and a pause before each stair that looks like thought."
+  },
+  "company": {
+   "mix": "elsewhere",
+   "others": [
+    "kesh"
+   ],
+   "why": "Each is sent alone to a ship of the Kesh, with the orders. They have never been seen in numbers.",
+   "with_others": "Polite, and always one chair apart.",
+   "doubt": "One has asked twice to be told the name of a Kesh.",
+   "seen": "A single slight person with a sealed case, among many who are all alike."
   }
  },
  "hail": {

@@ -12,6 +12,7 @@ import json
 import os
 import struct
 import sys
+import time
 
 import numpy as np
 from scipy.sparse import csr_matrix
@@ -24,6 +25,7 @@ SHEETS = {"skin_color": (3072, 1536), "skin_normal": (4096, 2048), "skin_orm": (
           "lashes": (256, 256), "fur": (1152, 512), "fur_normal": (1152, 512), "strands": (768, 1024), "strands_normal": (768, 1024), "tunic_color": (1024, 1024), "tunic_orm": (1024, 1024),
           "trousers_color": (1024, 1024), "trousers_normal": (1024, 1024), "trousers_orm": (512, 512), "leather_color": (512, 512), "leather_normal": (512, 512), "leather_orm": (512, 512)}
 REST = 512                                                                 # any other picture of cloth
+SAY = False
 SOFT = ("Fur", "Hair", "Brows", "Lashes")
 CUT = .5385                                                                # on the skin's picture, the head ends above this line; hands and shoulders lie below
 
@@ -82,8 +84,10 @@ def fewer(V, N, U, more, F, most):
         B += to @ b
         C += to @ c
     two = np.where(i == j, 1, 2).astype(np.float32)
-    alive = F
+    alive, rng = F, np.random.default_rng(1)
     while len(alive) > most:
+        if SAY:
+            print(time.strftime('%X'), len(alive), flush=True)
         T = same[alive]
         e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
         e = np.unique(np.concatenate([e, e[:, ::-1]]), axis=0)             # every way along every edge
@@ -103,7 +107,7 @@ def fewer(V, N, U, more, F, most):
         o = np.lexsort((cost, e[:, 0]))
         rank = np.arange(len(o)) - np.searchsorted(e[o, 0], e[o, 0])
         o = o[rank < 3]
-        o = o[cost[o] <= np.quantile(cost[o], .25)]
+        o = o[cost[o] <= np.quantile(cost[o], .15)]
         cnt = stop[o] - start[o]
         who = np.repeat(np.arange(len(o)), cnt)
         tri = ring[np.repeat(start[o], cnt) + np.arange(cnt.sum()) - np.repeat(np.cumsum(cnt) - cnt, cnt)] // 3
@@ -127,16 +131,18 @@ def fewer(V, N, U, more, F, most):
             break
         o = o[np.argsort(cost[o])]
         o = o[np.unique(e[o, 0], return_index=True)[1]]                    # one way each
-        # those that are the cheapest far and wide go at once
+        # of the cheap ones, those that are far enough apart go at once
         best = np.full(n, np.inf)
-        best[e[o, 0]] = cost[o]
+        turn = np.empty(n)
+        turn[e[o, 0]] = rng.random(len(o))
+        best[e[o, 0]] = turn[e[o, 0]]
         wide = best
         for _ in range(2):
             lo = wide[T].min(1)
             wide = wide.copy()
             for k in range(3):
                 np.minimum.at(wide, T[:, k], lo)
-        o = o[cost[o] <= wide[e[o, 0]]]
+        o = o[turn[e[o, 0]] <= wide[e[o, 0]]]
         o = o[np.argsort(cost[o])][:max(1, (len(alive) - most + 1) // 2)]
         into = np.arange(n)
         into[e[o, 0]] = e[o, 1]
@@ -368,6 +374,7 @@ def slim(path, tris=None, sheets=None):
     low = json.loads(json.dumps(look))
     low["name"] = "Skin_Hands"
     j["materials"].append(low)
+    m.name.append(low["name"])
     width, top = .60, .535
     tex = {}
     for k, i in part.items():
