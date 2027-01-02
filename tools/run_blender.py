@@ -3,9 +3,10 @@
     python run_blender.py my_script.py [arguments for the script]
     python run_blender.py --python my_script.py [arguments]     the same turn-taking for a Python script that uses the graphics card
     python run_blender.py --shape my_script.py [arguments]      for a run that renders and bakes nothing: building, converting, measuring
+    python run_blender.py --shape --python my_script.py [args]  the same for a plain Python script that computes for more than a moment: cutting cloth, growing plants, parting models
 
-Work also goes to other computers (farm.py), and this picks by itself: the checks in AWAY always; pictures when the graphics card here is busy, the other computer of ours has one, and
-the script names nothing that only Windows has. --here among the arguments keeps a run here, --there sends it to the other computer and --farm to GitHub, which has no graphics card.
+Work also goes to other computers (farm.py), and this picks by itself: the checks in AWAY always; shapes when the processor here is busy, pictures when the graphics card here is,
+as long as the other computer of ours has room and the script names nothing that only Windows has. --here among the arguments keeps a run here, --there sends it to the other computer and --farm to GitHub, which has no graphics card.
 
 Runs that only build shapes have a line of their own, with up to SHAPES at once, so they never wait for the graphics card.
 SLOTS copies always may run at once. Up to EXTRA more start only while the processor and memory have room, because
@@ -56,12 +57,16 @@ OWN = "lod.py", "zfight.py", "docking.py", "finish.py", "sew.py"       # these r
 SCRIPT = os.path.basename(next((a for a in sys.argv[1:] if a.endswith(".py")), ""))
 
 
+shape = "--shape" in sys.argv[1:3]
+plain = "--python" in sys.argv[1:3]
+
+
 def elsewhere():
     """Runs this script on another computer. Returns its exit code."""
     import farm
     how = [a for a in sys.argv[1:] if a not in ("--farm", "--there", "--shape", "--python")]
-    card = not {"--shape", "--python"} & set(sys.argv[1:2]) and SCRIPT not in AWAY and "--farm" not in sys.argv
-    return farm.command(os.path.abspath(how[0]), how[1:], sys.argv[1] != "--python", each=SCRIPT == "inside_out.py", card=card, tree=SCRIPT not in AWAY and "--farm" not in sys.argv)
+    card = not shape and not plain and SCRIPT not in AWAY and "--farm" not in sys.argv
+    return farm.command(os.path.abspath(how[0]), how[1:], not plain, each=SCRIPT == "inside_out.py", card=card, tree=SCRIPT not in AWAY and "--farm" not in sys.argv)
 
 
 STAY = SCRIPT in OWN
@@ -79,6 +84,7 @@ SHAPES = 9                     # runs at once that don't use the graphics card, 
                                # A number in the file slots/shapes replaces it at once, for waiting runs too
 GENTLE = 2
 LATER = "lod_make.py", "lod_compare.py"      # long batches that nobody waits for: every other run goes first
+AT_HOME = 60                   # shapes stay here only while the processor is below this percentage; above it, they go to the other computer
 BUSY, FREE_GB = 92, 6          # an extra copy needs the processor below this percentage and this much free memory
 GPU_MB, SETTLE = 3600, 8       # what a large run takes on the graphics card, and the seconds a new run gets to claim it
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
@@ -98,7 +104,7 @@ def shapes():
         return SHAPES
 
 
-def has_room(seconds=8):
+def has_room(seconds=8, busy=None):
     """True if the whole computer was below BUSY percent for a few seconds and has enough free memory."""
     def times():
         t = [ctypes.c_ulonglong() for _ in range(3)]
@@ -114,7 +120,7 @@ def has_room(seconds=8):
     a = times()
     time.sleep(seconds)
     idle, kernel, user = (y - x for x, y in zip(a, times()))
-    return 100 * (1 - idle / (kernel + user)) < BUSY
+    return 100 * (1 - idle / (kernel + user)) < (busy or BUSY)
 
 
 def gpu_has_room():
@@ -200,9 +206,8 @@ def take_slot():
             pass
 
 
-shape = "--shape" in sys.argv[1:2]
 if shape:
-    del sys.argv[1]
+    sys.argv.remove("--shape")
 if not os.path.exists(sys.argv[2] if sys.argv[1] == "--python" else sys.argv[1]):
     sys.exit(ran([], sys.argv[2] if sys.argv[1] == "--python" else sys.argv[1]))
 if not shape and sys.argv[1] != "--python" and not STAY and not os.environ.get("BLENDER_TURN") and card_busy():
@@ -213,12 +218,23 @@ if not shape and sys.argv[1] != "--python" and not STAY and not os.environ.get("
         if code != BROKE:
             sys.exit(code)
         print("[queue] it can't run there, so it runs here", flush=True)
+if shape and not STAY and not os.environ.get("BLENDER_TURN") and not has_room(3, AT_HOME):
+    import farm
+    if farm.needs(sys.argv[2] if plain else sys.argv[1])[2] and farm.look() and not farm.look()["line"]:
+        print("[queue] the processor here is busy, so this goes to the other computer", flush=True)
+        try:
+            code = elsewhere()
+        except SystemExit as why:
+            print(why, flush=True)
+            code = BROKE
+        if code != BROKE:
+            sys.exit(code)
+        print("[queue] it can't run there, so it runs here", flush=True)
 turn = "shape" if shape else "card"
 inside = os.environ.get("BLENDER_TURN")                     # the turn that this run was started in, if any
 slot, waited = (None, 0) if inside in ("card", turn) else take_slot()       # never waits for a second turn while holding one: that could block the line for good
 env = dict(os.environ, BLENDER_TURN=inside if slot is None else turn)
 begun = time.time()
-plain = sys.argv[1] == "--python"
 code = subprocess.call([sys.executable, *sys.argv[2:]] if plain else [BLENDER, "--background", "--factory-startup", "-t", str(GENTLE if gentle() else THREADS), "--python-exit-code", str(BROKE),
                         "--python", os.path.join(os.path.dirname(HERE), "soft_glow.py"), "--python", os.path.abspath(sys.argv[1]), "--", *sys.argv[2:]], env=env, creationflags=subprocess.IDLE_PRIORITY_CLASS if gentle() else subprocess.BELOW_NORMAL_PRIORITY_CLASS)
 print(f"[queue] waited {waited:.0f} s, ran {time.time() - begun:.0f} s, exit {code}", flush=True)

@@ -48,6 +48,7 @@ REPO, OWNER, DRAFT, FLOW = "BachNewton/space-game-assets", "BachNewton", "farm",
 PARTS, LONG, SHORT = 20, 14, 6                                         # the most parts of a batch, and how many may run at once: 20 together are all that the free plan gives
 LARGEST = 1.9e9                                                        # bytes; GitHub takes files below 2 GiB
 LOOK = 30                                                              # seconds between two looks at a run
+BESIDE = 4e8                                                           # bytes that may lie beside a file outside the repo when it goes along
 NEED = "numpy", "scipy", "pillow"
 
 
@@ -537,6 +538,15 @@ def command(script, args, blender=True, also=(), each=False, card=False, tree=Fa
         files.update({place(f): f for f in glob.glob(os.path.join(ROOT, pattern))})
     for a in map(str, args):
         key, _, path = a.rpartition("=") if not os.path.exists(a) else ("", "", a)
+        home = os.path.dirname(os.path.abspath(path))
+        if tree and path and place(path).startswith("elsewhere/") and os.path.isdir(home) and (os.path.isfile(path) or re.match(r"[A-Za-z]:[/\\]", path) and os.path.splitext(path)[1]):
+            near = [f for f in glob.glob(os.path.join(home, "*")) if os.path.isfile(f)]                     # a file outside the repo, to read or to write: what lies beside it may be needed too
+            if sum(map(os.path.getsize, near)) > BESIDE:
+                raise SystemExit(f"FARM: too much lies beside {os.path.basename(path)} to send it along")
+            below[place(home)] = home
+            files.update({f"{place(home)}/{os.path.basename(f)}": f for f in near})
+            new.append((key + "=" if key else "") + f"{place(home)}/{os.path.basename(path)}")
+            continue
         if os.path.isfile(path):
             files[place(path)] = os.path.abspath(path)
         elif path and (os.path.isdir(path) or tree and re.match(r"[A-Za-z]:[/\\]", path) and not os.path.splitext(path)[1]):
