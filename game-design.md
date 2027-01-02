@@ -3,6 +3,14 @@
 What the player can do and how it should feel, as decided by Kyle, the game's designer. Where another guide in this repo says something else, this file counts.
 What is still open stands at the end.
 
+## Two modes
+
+- **Sandbox.** There is no story. The player is the captain of a ship of their own, with full authority over it, and goes wherever they like: explore, scan, land, go on away missions, fight.
+  - It is a mode in its own right, for players who like that.
+  - It is also the place to try things out while the game is being built. It tests the engine and the assets without needing the story.
+- **Story.** The player is the first officer of the Common Resolve. Everything that the sandbox can do is there, with people, stories and consequences on top.
+- **Playing with a friend joins the two.** The friend plays a sandbox in the host's world, and can at any time leave their own ship, board the host's, and take part in the story.
+
 ## What the player does
 
 - **First person.** They walk and run through ships, stations and away missions.
@@ -48,7 +56,7 @@ What is still open stands at the end.
 
 - **It is part of the game from the first version.**
 - **The friend is a guest in the host's world:** a close friend of the first officer, who visits the ship and is swept up in the events of the story (`story-guide.md`, "A friend comes: the visiting captain").
-- **They are a captain, and can have a ship of their own** if they like, with the last word on everything it does. It is mostly a vessel: no story happens on it.
+- **They are the captain of their own ship,** as in the sandbox, with the last word on everything it does. It is mostly a vessel: no story happens on it. They may leave it behind, come aboard, and take part in talks, combat on foot and between ships, exploring and away missions.
 - **Only the host saves progress.** The guest keeps none.
 - **In conversations** the guest can take part wherever it makes sense. Where the story needs a talk to be private, they watch in silence.
 - **In combat** they are a partner, and the game waits until both players have decided.
@@ -86,5 +94,6 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 - Whether gear is chosen before an away mission. Deferred.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
-- Who the player's character is: made by the player or given, and whether they speak aloud.
+- Who the player's character is. Proposed (Claude): players make them, they are human at first, and they don't speak aloud.
+- Which ship a player has in the sandbox.
 - Which other guides have to change to match this file.

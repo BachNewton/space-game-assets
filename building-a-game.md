@@ -51,7 +51,7 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Write code for a kind, never for one ship.** All ships share their clips, kinds of markers and rooms, and so do all stations, people and weapons. Wire up
   one, then loop over the catalog. If you are typing the name of a ship into code, stop: read it from the entry.
 - **First person, always.** No camera behind the ship or the person. The HUD is small and holds only what the world can't say. The player flies from the seat at the helm (`Seat_nn`), reads the glass on the console, and hears the crew. `ui/style.md`, "Through your own eyes", says where each thing is shown.
-- **The player is the first officer.** They can help at any station and are responsible for none. A friend who joins is a guest aboard the same ship, a close friend of the first officer, and captain of a ship of their own if they want one: then two ships with a player each are in the same place, and either player can go aboard the other. No story happens on the friend's ship
+- **The player is the first officer.** They can help at any station and are responsible for none. A friend who joins is a guest aboard the same ship, a close friend of the first officer, and captain of a ship of their own, as in the sandbox mode (`game-design.md`): two ships with a player each are in the same place, and either player can go aboard the other. No story happens on the friend's ship
   (`story-guide.md`, "A friend comes"). The world, the story and the saved game are the host's. Write down for each deed (`did`) which player did it.
 - **Names depend on who speaks.** A people and its home world have a name of their own and names that others use (`language` of a `culture`, `names` of a `world`). Show the name that belongs to whoever drew the chart or made the sign. `say` is the pronunciation for voices.
 - **Not every people uses the transporter,** and some ships have no pads: `transporter` of a `culture` (`use`, `pads`). The room exists on every ship all the same.
@@ -294,6 +294,10 @@ A `thing` is what the player looks at and handles without a conversation. Show w
 - Cut branches stand at the same place as `vase_tulip`, or at the node `Stand_bowl_dark` of the water bowl `bowl_dark`, whose lid `bowl_dark_Lid` can be left away. A sprout (`basil_sprout`) goes into `ration_tin`.
 - `nightpod` opens only in the dark: show `<shape>_shut` while a lamp burns near it and `<shape>_fresh` a while after the light is gone. `nightpod_wall_fresh` has a dark rectangle of shut pods, which a player sees only then.
 - `tallyfan_row_a` and `_row_b` are the same bed on two sides of a wall, and only `_row_b` shows a missed day. Each stands on the node `Soil_tallyfan_tray` of `tallyfan_tray`.
+- `duskscroll` feels warmth: show `_shut` while somebody stands within about 2 m, and `_fresh` some minutes after the last one left. A shut one in a room that looks empty tells that it is not. It stands at `Stand_bowl_dark`.
+- `marginmoss_band_<state>` goes to the same place as `marginmoss_case`. Its glass is the node `marginmoss_case_Lid`: move it up by 0.2 m to take it off.
+- `hearthlichen_crust_<state>` goes to the same place as `hearthlichen_stone`, with its crust (+Z) toward the fire.
+- `lampbean_row_<state>` stands on `Soil_lampbean_tray` of `lampbean_tray`. `_unlit` is a bed whose lamp has been out for days. The leaves reach 0.27 m above the foot of the tray, and 0.37 m without light.
 - Trees and shrubs have `_LOD1` to `_LOD3`; ground cover, grass, food plants and the huge climber `_LOD1`, with the same nodes. Lay a bed with `soil_bed` of `plants/soil/soil.glb`, a tile of 1 x 1 m, and put the plants on it. Details: `plants/README.md`.
 
 ## Making people speak and move

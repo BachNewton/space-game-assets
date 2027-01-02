@@ -157,7 +157,7 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 **A second player is a close friend of the first officer and captain of a ship of their own. They visit, and are swept up in the story.** They know the first officer from before. Aboard the host's ship they are a guest and command nobody.
 
 - **The world and its story belong to the host.** Only the host saves, and the guest takes no progress home. What the guest does still counts in the host's world, and people remember it.
-- **Their own ship is theirs alone.** If they want one, it travels along, and they have the last word on everything it does: where it goes, whether it fights, whom it takes aboard. It can tow, shield, search and carry people. Whoever would rather do without comes by shuttlecraft.
+- **Their own ship is theirs alone.** They play as in the sandbox mode (`game-design.md`), with the last word on everything it does: where it goes, whether it fights, whom it takes aboard. It can tow, shield, search and carry people. They can also leave it behind and come aboard for as long as they like.
 - **No story happens on it.** It is a vessel with a crew that does its work and has no stories of its own. The stories are on the host's ship and out in the world.
 - **In talks** the guest may speak wherever it makes sense that they do. Where a story needs a talk to be private, they listen in silence, and nobody in the scene takes notice of them.
 - **The crew treats them as a guest:** they tell the friend things that they wouldn't tell their first officer, ask how long the two have known each other, and are more polite. What they say differs, and so two players who compare notes know more than one.
