@@ -25,6 +25,11 @@ What is still open stands at the end.
 - **Life aboard goes on.** A journey takes days in the story. Meanwhile the player walks about, talks to people, eats, reads, looks out of the windows and sleeps, and the wounded recover.
 - **The player can skip to the arrival at any time.** Nobody waits for real time to pass. The ship stops on the way only if something happens.
 
+## Exploring and scanning
+
+- **What the player gains is knowledge,** and never upgrades. What they learn opens another way in a later conversation or story, prepares them for whom and what they will meet, matters to somebody aboard or to a whole people, or is simply beautiful to see.
+- **So a scan always tells something that can be used or that somebody cares about.** It never counts toward a number.
+
 ## Away missions
 
 - **The player chooses who comes along,** as in Mass Effect. There are two kinds of people to choose from:
@@ -71,5 +76,5 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 - Whether gear is chosen before an away mission. Deferred.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
-- What a scan gives the player, and what they do with it.
+- Whether the game can be played with a friend from the start.
 - Which other guides have to change to match this file.
