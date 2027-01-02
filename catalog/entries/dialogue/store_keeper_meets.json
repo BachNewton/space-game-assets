@@ -1,0 +1,123 @@
+{
+ "id": "store_keeper_meets",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Two crates",
+ "short": "The store keeper has loaded something.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_02",
+  "with": [
+   "crew_store_keeper"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_store_keeper"
+    }
+   ]
+  },
+  "again": false,
+  "first": "good_manners",
+  "nodes": {
+   "good_manners": {
+    "who": "crew_store_keeper",
+    "line": "The six have asked for onions. In sixteen weeks, sixteen times. The captain says that it's good manners. I have loaded two crates of them.",
+    "intent": "They don't see what there is to interpret.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Why two?”",
+      "next": "one_thing"
+     },
+     {
+      "text": "“And if it was only manners?”",
+      "next": "then_onions"
+     }
+    ]
+   },
+   "one_thing": {
+    "who": "crew_store_keeper",
+    "line": "One for the sixteen times. One in case they ask again.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "the_books",
+    "intent": "A finding, made from the numbers."
+   },
+   "then_onions": {
+    "who": "crew_store_keeper",
+    "line": "Then we have onions.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "the_books",
+    "intent": "That is enough of a reason."
+   },
+   "the_books": {
+    "who": "crew_store_keeper",
+    "line": "Your predecessor left eleven crates of books. I'm reading them in the order in which she packed them. She has read the first half of each. One sees it on the backs.",
+    "intent": "They find it remarkable, not funny.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "One",
+      "mark": "one",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“And you?”",
+      "next": "to_the_end"
+     },
+     {
+      "text": "“She never had time.”",
+      "next": "always_one"
+     }
+    ]
+   },
+   "to_the_end": {
+    "who": "crew_store_keeper",
+    "line": "To the end. For a hundred and sixty years I had a hold to run, and nobody asked if I'd like to read what was in it.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "intent": "It is the best thing about being free."
+   },
+   "always_one": {
+    "who": "crew_store_keeper",
+    "line": "She had time for eleven halves. That comes to five and a half crates. I have reckoned it up.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "intent": "A sum. What it means, they leave to others."
+   }
+  }
+ }
+}

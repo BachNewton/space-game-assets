@@ -12,6 +12,7 @@ A person file asks for it with "style": {"kind": "short" | "parted" | "bob" | "b
     uneven, sweep   for a fringe: how much its locks differ in length, and how far it is combed to a side (positive: to his left)
     fall            for a bun: short hairs that slipped out in front; for a parted cut: strands on the forehead
     ragged          for a bob: how much its locks differ in length, in meters. A short cut with an uneven edge has .02
+    choppy          for a bob: cut without a good mirror, its locks uneven by this many meters and the left side that much shorter
     bushy           how wide the tail is, 1 for smooth hair and up to 2 for curls        stray     long strands that came out of the tie, at the temples and ears
     young           1 for the round hairline of a child
     single          for a bun: fine single hairs along the hairline in front
@@ -255,7 +256,7 @@ def bob(out, style, rng, roots, ground, c, part, eyes):
         lock = int(np.argmin(((locks - p) ** 2).sum(1)))
         over = 1.0 if p[0] > part else -1.0
         front = smooth(-.15, -.75, r[1])
-        last = end + rng.uniform(-.004, .011) + swing[lock, 0] * .003 + .012 * smooth(.3, .9, r[1]) + (.030 * rng.random() if fine else 0) + .018 * (1 - level) * (rng.random() < .25) + style.get("ragged", 0) * (.5 * swing[lock, 1] + .6 * rng.random())
+        last = end + rng.uniform(-.004, .011) + swing[lock, 0] * .003 + .012 * smooth(.3, .9, r[1]) + (.030 * rng.random() if fine else 0) + .018 * (1 - level) * (rng.random() < .25) + style.get("choppy", 0) * (.5 * swing[lock, 1] + 1.2 * smooth(-.02, .06, p[0]) + .5 * rng.random()) + style.get("ragged", 0) * (.5 * swing[lock, 1] + .6 * rng.random())
         q, n = ground(p)
         pos, d = q + n * .0021, None
         path, ups = [], []

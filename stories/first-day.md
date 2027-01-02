@@ -212,8 +212,12 @@ Now better through them: the people from the station can be spoken to from the n
 Two more readers played both after that. They found nobody in the wrong, took the gate for a battle with people at work in it, and found the station the stronger story. Going into the beams looked a little like the right order to one of them: the price is said aloud only nine days later. Now better through them: the captain takes the ship back in his own words and has to tell the girl; going into the beams costs the Registrar's people something, too; whoever promises to carry Dr. Obi's report can hand it over; whoever is offered the pen can sign.
 **Weak points:** Signe, Obi, Orrak and the Registrar all speak in short, finished sentences. And some days between the ninth and the sixteenth are empty for somebody who leaves everything else alone.
 
+**Six of other peoples in the crew.** None of them stands for a people, and each can be met in the evenings from the first day on: `crew_cook` Torve Askeld, `crew_doctor` Dr. Imra Solan, `crew_transporter_keeper` Corin, `crew_shuttle_pilot` Mirrin Dace, `crew_lock_keeper` Ysra Venn and `crew_store_keeper` Oriel. Each meets the player once before the six, and once after them about what the six have changed.
+**Who is carried, and why:** Tomek is carried out of the station because Corin sends nobody who can't say yes. Wen walks to the medical bay with a burned hand because the coil takes all the power on that night.
+
 **Still owed:**
 
+- **Torve's leave.** If the player has sent him home, he goes at the next harbor, and comes back or doesn't.
 - **The next harbor.** The six are aboard until then, and Wen may leave there.
 - **The date on the wall** at the station. Whoever wrote one has to keep it or not.
 - **Orrak's second signature,** which somebody above the Registrar would have to give.

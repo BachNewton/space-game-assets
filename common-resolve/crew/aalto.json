@@ -1,8 +1,8 @@
 {
  "species": "human",
  "body": {
-  "gender": 0.06,
-  "age": 0.55,
+  "gender": 0.0,
+  "age": 0.66,
   "muscle": 0.5,
   "weight": 0.3,
   "height": 0.54,
@@ -16,13 +16,13 @@
   "african": 0
  },
  "skin": [
-  "young_caucasian_female",
-  "middleage_caucasian_female"
+  "middleage_caucasian_female",
+  "young_caucasian_female"
  ],
  "hair": [
-  0.4,
-  0.31,
-  0.2
+  0.66,
+  0.56,
+  0.42
  ],
  "hair_length": 0.006,
  "style": {
@@ -30,21 +30,21 @@
   "cards": 1900,
   "fine": 700,
   "width": 0.0062,
-  "part": 0.3,
-  "end": 0.1,
+  "part": 0.38,
+  "end": 0.098,
   "lift": 0.014,
   "hairline": 0.008,
   "fringe": 0.042,
   "uneven": 0.016,
-  "sweep": 0.2,
-  "ragged": 0.02
+  "sweep": -0.3,
+  "choppy": 0.014
  },
  "brows": "eyebrow009",
  "brow_color": [
-  0.24,
-  0.17,
-  0.11,
-  0.6
+  0.36,
+  0.28,
+  0.2,
+  0.5
  ],
  "eyes": "green",
  "warm": [
@@ -64,9 +64,9 @@
   "*head/head-oval": 0.35,
   "cheek/cheek-bones-incr": 0.45,
   "cheek/cheek-volume-decr": 0.45,
-  "eyes/eye-bag-incr": 0.3,
+  "eyes/eye-bag-incr": 0.55,
   "*nose/nose-scale-vert-incr": 0.2,
-  "*mouth/mouth-laugh-lines-in": 0.25
+  "*mouth/mouth-laugh-lines-in": 0.45
  },
  "uniform": {
   "cut": {
@@ -107,7 +107,10 @@
   "stance_width": 0.85,
   "fall_back": 0.05,
   "sway": 1.05,
-  "manner": "asking"
+  "manner": "asking",
+  "also": [
+   "Kneel"
+  ]
  },
  "pores": 0.75,
  "lips": 0.55

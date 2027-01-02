@@ -1,0 +1,42 @@
+{
+ "id": "crew_cook",
+ "kind": "character",
+ "culture": "brannoc",
+ "name": "Torve Askeld",
+ "short": "The ship's cook. He has sworn to cook until he is sent home.",
+ "long": "He swore it to Commander Oduya, and she left without sending him. He isn't unhappy. He would like to be asked.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Brannoc, 54, broad and heavy. Came aboard through the docking port; he doesn't use the transporter. Needs an own model: coat of heavy wool on a hook behind him, two sizes too big for most."
+ ],
+ "values": {
+  "species": "brannoc",
+  "role": "Ship's cook",
+  "place": "human_ship",
+  "room": "Room_Crew_Quarters",
+  "person": "brannoc_townsperson",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Few words, each of them meant. Never promises lightly, so he says what he won't do. Calls food by what it is.",
+  "habit": "Wipes his hands before he says anything that matters.",
+  "day": [
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Crew_Quarters",
+    "about": "He stands at the stove with his back to the room, and knows who has come in.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "about": "He is asleep. He gets up at four."
+   }
+  ]
+ }
+}

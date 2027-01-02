@@ -129,6 +129,9 @@
   "cadence": 1.03,
   "sway": 1.1,
   "stoop": 3,
-  "manner": "good_ear"
+  "manner": "good_ear",
+  "also": [
+   "Seated_Knit"
+  ]
  }
 }

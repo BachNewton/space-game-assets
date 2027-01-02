@@ -1,0 +1,120 @@
+{
+ "id": "corin_after_the_ice",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Twenty meters",
+ "short": "Corin has been somewhere.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Transporter",
+  "with": [
+   "crew_transporter_keeper"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_transporter_keeper"
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 1.5
+    }
+   ]
+  },
+  "again": false,
+  "first": "on_foot",
+  "nodes": {
+   "on_foot": {
+    "who": "crew_transporter_keeper",
+    "line": "I was on the ice! Twenty meters, on foot, and back again. Nobody needed me there. I had cold feet, First Officer. Both of them!",
+    "intent": "They have told everybody.",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "clear"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "six_wake",
+       "is": "aboard"
+      },
+      "next": "he_slept"
+     }
+    ],
+    "next": "a_list"
+   },
+   "he_slept": {
+    "who": "crew_transporter_keeper",
+    "line": "And there was Tomek Reyes, asleep. I said I can't take him, he can't say yes. So four of them carried him out past everybody. Was that better for him?",
+    "intent": "They have been asking themselves since.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“You couldn't have asked him.”",
+      "next": "could_wait"
+     },
+     {
+      "text": "“It would have been quicker your way.”",
+      "next": "quicker_"
+     }
+    ]
+   },
+   "could_wait": {
+    "who": "crew_transporter_keeper",
+    "line": "No. But he could have been woken. Then I could.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "intent": "They have found the mistake, and it wasn't theirs alone."
+   },
+   "quicker_": {
+    "who": "crew_transporter_keeper",
+    "line": "Yes. Two seconds. He wouldn't even have been seen. I'll ask him which he'd have liked.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ],
+    "intent": "They will really ask him."
+   },
+   "a_list": {
+    "who": "crew_transporter_keeper",
+    "line": "Is there a list for that? For going along? Somebody must write it.",
+    "intent": "They would put themselves on top of it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   }
+  },
+  "because": "Corin refused to send a sleeping man through the transporter when the player had Tomek carried out, and went across on foot themselves."
+ }
+}

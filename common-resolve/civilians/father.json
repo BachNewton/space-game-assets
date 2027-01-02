@@ -11,13 +11,12 @@
   "firmness": 0.5
  },
  "origin": {
-  "asian": 0.3,
-  "caucasian": 0.62,
-  "african": 0.08
+  "asian": 0.2,
+  "caucasian": 0.5,
+  "african": 0.3
  },
  "skin": [
   "middleage_caucasian_male",
-  "young_asian_male",
   "young_african_male"
  ],
  "hair": [
@@ -34,7 +33,7 @@
   "top": 0.066,
   "side": 0.014,
   "lift": 0.018,
-  "hairline": 0.006,
+  "hairline": 0.013,
   "fall": 60
  },
  "brows": "eyebrow009",
@@ -46,18 +45,11 @@
  ],
  "eyes": "brown",
  "warm": [
-  1,
-  0.97,
-  0.93
+  1.0,
+  0.95,
+  0.9
  ],
  "lashes": "eyelashes01",
- "beard": {
-  "kind": "mustache",
-  "length": 0.011,
-  "strips": 2600,
-  "uneven": 0.25,
-  "roots": 0.3
- },
  "face": {
   "*head/head-rectangular": 0.3,
   "*nose/nose-scale-vert-incr": 0.25,
@@ -108,5 +100,23 @@
   "fall_back": 0.05,
   "sway": 1.05,
   "manner": "tired"
+ },
+ "built_hand": {
+  "side": "R",
+  "shell": [
+   0.11,
+   0.16,
+   0.17
+  ],
+  "grip": [
+   0.035,
+   0.035,
+   0.04
+  ],
+  "metal": [
+   0.45,
+   0.43,
+   0.4
+  ]
  }
 }

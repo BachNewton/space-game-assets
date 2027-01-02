@@ -892,7 +892,7 @@ Likewise and Tender grow nothing of their own, and many keep a plant for somebod
 | People | Their ships and stations | To the medical bay | The belief in short |
 |---|---|---|---|
 | Human | For everybody | Beamed | Ask first, then fit the post to the person |
-| Hallin | For everybody | Beamed | Build for the one who walks worst. Whoever lost a hand keeps the watch |
+| Hallin | For everybody | Beamed | Build for the one who walks worst, and sit with the one who can't get up |
 | Marowen | For everybody | Beamed if they agreed beforehand | A mind that can't reach the table is a debt. To want to be left alone is hard |
 | Oshene | For everybody | Beamed if they agreed beforehand | Who perceives differently is a better second observer |
 | Ombrey | For everybody, if it pays | Beamed | It is in the contract. Without one, you pay by the step |
@@ -909,7 +909,7 @@ Likewise and Tender grow nothing of their own, and many keep a plant for somebod
 | The Joined | Not considered | Beamed | If a body can't climb, another goes |
 
 - **Every answer has a cost and a doubt** (`doubt`). Good lifts can go with little understanding, and a ship of ladders with great warmth. Nobody is shown to be right.
-- **People with a disability are people with a post, a temper and plans.** They are never there to be pitied, to inspire, to be cured at the end, or to teach somebody else a lesson. What they want in a story is seldom about their body.
+- **People with a disability are people with a post, a temper and plans.** They are never there to be pitied, to inspire, to be cured at the end, or to teach somebody else a lesson. What they want in a story is seldom about their body. Most disabilities can't be seen: hearing, pain, tiredness, memory, a mind that goes dark in winter. So vary them, and never repeat one sign for a whole people.
 - **It shows without a word:** a ramp worn by sledges, a sling at a ladder, a rail welded for one person. `seen` says what to build.
 - **Players meet it when they bring somebody hurt aboard,** look for a person who doesn't come down any more, or find out who reads aloud to whom.
 

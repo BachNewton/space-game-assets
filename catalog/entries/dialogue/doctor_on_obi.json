@@ -1,0 +1,120 @@
+{
+ "id": "doctor_on_obi",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The night shift",
+ "short": "The ship's doctor about the other one.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "with": [
+   "crew_doctor"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_doctor"
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 1
+    }
+   ]
+  },
+  "again": false,
+  "first": "like_arrested",
+  "nodes": {
+   "like_arrested": {
+    "who": "crew_doctor",
+    "line": "Your Dr. Obi sat there for a whole day as if somebody were coming to arrest him. So I've given him the night shift.",
+    "intent": "She has decided nothing about him yet.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "six_told",
+       "is": "ten"
+      },
+      "next": "not_asked"
+     }
+    ],
+    "next": "what_he_did"
+   },
+   "what_he_did": {
+    "who": "crew_doctor",
+    "line": "I'd not have done what he did. And I'd not have had six people breathing in there at the end. I've read it four times now.",
+    "intent": "She doesn't get any further with it.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "not_asked": {
+    "who": "crew_doctor",
+    "line": "Tomek thinks it was ten days. He hasn't asked me. If he does ask, First Officer, I'll say the number.",
+    "intent": "A warning, and a fair one.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Please don't.”",
+      "next": "ask_him"
+     },
+     {
+      "text": "“That's right.”",
+      "next": "hope_so"
+     }
+    ]
+   },
+   "ask_him": {
+    "who": "crew_doctor",
+    "line": "Then see to it that he asks somebody else first.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "intent": "She won't lie for anybody."
+   },
+   "hope_so": {
+    "who": "crew_doctor",
+    "line": "I hope so. He sings in here, you know. While I take his blood.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "intent": "She likes Tomek, and wishes that she didn't have to know it."
+   }
+  },
+  "because": "Dr. Obi came aboard with the six and has told the ship's doctor everything. She has read his report."
+ }
+}

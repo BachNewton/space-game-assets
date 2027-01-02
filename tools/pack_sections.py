@@ -2,10 +2,11 @@
 
 The last step after the sections are built and parted (finish.py), safe to run again. What it does:
     shared      most of a hurt section is still the whole one. Both draw from the same points, each with its own list of triangles
-    directions  take 4 bytes instead of 12 (the glTF extension KHR_mesh_quantization, which every engine's importer reads)
+    whole numbers  for directions (4 bytes instead of 12) and picture places (4 instead of 8): the glTF extensions KHR_mesh_quantization and KHR_texture_transform
     left out    picture places where a material has no picture, and tones where all are white
 Names, nodes, materials, clips and triangles stay as they are.
 """
+import math
 import os
 import re
 import sys
@@ -60,6 +61,8 @@ class Pool:
 
 def pack(path):
     j, blob = load(path)
+    if "KHR_mesh_quantization" in j.get("extensionsUsed", []):
+        return print(f"PACKED {os.path.basename(path)} before, nothing to do")
     N, A, before = j["nodes"], j["accessors"], os.path.getsize(path)
     user = {}
     for i, n in enumerate(N):
@@ -109,13 +112,24 @@ def pack(path):
         pool = pools.setdefault((key, mat, U is None), Pool())
         I = pool.take(P, D.tolist(), U, C)[I.ravel()].reshape(-1, 3)
         lists.append((pool, I, q))
+    fine = {}                                        # picture places as whole numbers: how many make one turn of the picture, by material
+    for (_, mat, _), pool in pools.items():
+        if pool.U:
+            U = np.concatenate(pool.U)
+            pool.mat, pool.low = mat, np.floor(U.min(0))                  # pictures repeat, so whole turns can go
+            fine[mat] = min(fine.get(mat, 2 ** 15), 2.0 ** math.floor(math.log2(65535 / max((U - pool.low).max(), 1))))
+    for mat, k in fine.items():
+        m = j["materials"][mat]
+        for t in [v for q in (m, m.get("pbrMetallicRoughness", {})) for n, v in q.items() if n.endswith("Texture")]:
+            x = t.setdefault("extensions", {}).setdefault("KHR_texture_transform", {})
+            x["scale"] = [s / k for s in x.get("scale", (1, 1))]
     for pool in pools.values():
         P, D, C = np.concatenate(pool.P).astype("<f4"), np.concatenate(pool.N), np.concatenate(pool.C)
         a = {"POSITION": accessor(view(P.tobytes(), 34962), 5126, len(P), "VEC3", min=P.min(0).tolist(), max=P.max(0).tolist())}
         D = np.pad(np.round(D * 127).astype("i1"), ((0, 0), (0, 1)))
         a["NORMAL"] = accessor(view(D.tobytes(), 34962, 4), 5120, len(P), "VEC3", normalized=True)
         if pool.U:
-            a["TEXCOORD_0"] = accessor(view(np.concatenate(pool.U).astype("<f4").tobytes(), 34962), 5126, len(P), "VEC2")
+            a["TEXCOORD_0"] = accessor(view(np.round((np.concatenate(pool.U) - pool.low) * fine[pool.mat]).astype("<u2").tobytes(), 34962), 5123, len(P), "VEC2")
         if (C < 255).any():
             a["COLOR_0"] = accessor(view(C.tobytes(), 34962), 5121, len(P), "VEC4", normalized=True)
         pool.a, pool.kind = a, ("<u2", 5123) if len(P) < 65536 else ("<u4", 5125)
@@ -139,7 +153,7 @@ def pack(path):
         im["bufferView"] = view(blob[o:o + v["byteLength"]])
     j["accessors"], j["bufferViews"], j["buffers"] = accs, views, [{"byteLength": size[0]}]
     for k in ("extensionsUsed", "extensionsRequired"):
-        j[k] = sorted({*j.get(k, []), "KHR_mesh_quantization"})
+        j[k] = sorted({*j.get(k, []), "KHR_mesh_quantization", *(["KHR_texture_transform"] if fine else [])})
     save(path, j, b"".join(bins))
     print(f"PACKED {os.path.basename(path)}: {before / 1e6:.1f} MB to {os.path.getsize(path) / 1e6:.1f} MB, {sum(p.n for p in pools.values()):,} points, {sum(len(i) for _, i, _ in lists):,} triangles")
 

@@ -136,9 +136,9 @@ def draw(folder):
             base[y0:y1, x0:x1] *= 1 + float(rng.normal(0, .045)) + (.10 if (k, j) in ((1, 1), (4, 2), (3, 4)) else 0)
     v = np.linspace(0, 8, N, endpoint=False)[:, None]
     lane = np.exp(-((v - 1.1) / .55) ** 2) + np.exp(-((v - 2.9) / .6) ** 2) + .5 * np.exp(-((v - 2.0) / .9) ** 2) + .55 * np.exp(-((v - 6.6) / .8) ** 2)
-    wear = np.clip(lane * (.75 + .25 * noise(40, 3, 3)), 0, 1.3)
+    wear = np.clip(lane * (.90 + .10 * noise(600, 3)), 0, 1.3)
     base *= 1 + wear * .42                       # feet take the dark off
-    base *= 1 + .035 * noise(600, 4) * (.4 + wear) + .05 * noise(26, 5)
+    base *= 1 + .03 * noise(600, 4) * (.4 + wear)
     img = Image.fromarray(np.clip(base * 128, 0, 255).astype(np.uint8))
     marks = Image.new("L", (N, N), 128)
     d = ImageDraw.Draw(marks)
@@ -154,13 +154,15 @@ def draw(folder):
             pts = [(x, y + w_ + 26 * math.sin(2 * math.pi * x / N + y)) for x in range(0, N + 1, 64)]
             d.line(pts, int(rng.uniform(98, 118)), 5)
     out = np.asarray(img, np.float32) * (np.asarray(marks.filter(ImageFilter.GaussianBlur(1.1)), np.float32) / 128)
+    rough = .80 - .36 * np.clip(wear, 0, 1.15) + .05 * np.abs(np.asarray(marks, np.float32) / 128 - 1)
     for k in range(7):                           # the joints between the plates, and dirt that gathers there
         at_ = min(round(k * N / 6), N - 1)
         for axis in (0, 1):
             dist = np.abs(np.arange(N) - at_)
             dist = np.minimum(dist, N - dist) if axis else dist
-            f = 1 - .62 * np.exp(-(dist / 2.6) ** 2) - .13 * np.exp(-(dist / 26) ** 2)
+            f = 1 - .62 * np.exp(-(dist / 2.6) ** 2) + .09 * np.exp(-((dist - 7) / 4) ** 2)      # and the edges beside them are rubbed pale
             out *= f[None, :] if axis else f[:, None]
+            rough = np.maximum(rough, .82 * np.exp(-(dist / 2.6) ** 2)[None, :] if axis else .82 * np.exp(-(dist / 2.6) ** 2)[:, None])
     for k in range(6):                           # a fastener in each corner
         for j in range(6):
             for sx in (.07, .93):
@@ -172,6 +174,9 @@ def draw(folder):
     out = out / out.mean() * 128
     rgb = np.stack([out * 1.0, out * 1.0, out * 1.01], -1)
     Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(os.path.join(folder, "promenade_floor.jpg"), quality=88)
+    orm = np.zeros((N, N, 3), np.uint8)          # where feet go it is smooth and shines
+    orm[..., 0], orm[..., 1] = 255, np.clip(rough, .05, 1) * 255
+    Image.fromarray(orm).resize((N // 2, N // 2), Image.LANCZOS).save(os.path.join(folder, "promenade_floor_orm.jpg"), quality=90)
     print("floor", out.mean(), out.std())
 
 

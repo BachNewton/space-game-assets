@@ -1,0 +1,106 @@
+{
+ "id": "cook_asks_again",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "The six have eaten",
+ "short": "The cook has waited to be asked.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Crew_Quarters",
+  "with": [
+   "crew_cook"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_cook"
+    },
+    {
+     "fact": "cook_oath",
+     "is": "asked"
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 1
+    }
+   ]
+  },
+  "again": false,
+  "first": "they_ate",
+  "nodes": {
+   "they_ate": {
+    "who": "crew_cook",
+    "line": "They've eaten. All of it, and then they washed the plates, before I could stop them. You wanted to ask me something.",
+    "intent": "He has wiped his hands.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Go home, Torve. Hold that door.”",
+      "does": [
+       {
+        "set": "cook_oath",
+        "to": "goes"
+       }
+      ],
+      "next": "next_harbor"
+     },
+     {
+      "text": "“I'd like you to stay.”",
+      "does": [
+       {
+        "set": "cook_oath",
+        "to": "stays"
+       }
+      ],
+      "next": "i_stay"
+     }
+    ]
+   },
+   "next_harbor": {
+    "who": "crew_cook",
+    "line": "At the next harbor, then. I'll write down the bread for whoever comes. They'll get it wrong.",
+    "intent": "It is harder for him than he thought.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "long"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   },
+   "i_stay": {
+    "who": "crew_cook",
+    "line": "Good. Now it's you I've sworn it to. Don't go away without thinking of it.",
+    "intent": "He is relieved, and a little sad.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   }
+  },
+  "because": "The player was told about his oath before the six were fetched, and he said when he wanted to be asked. Now they have eaten at his table."
+ }
+}

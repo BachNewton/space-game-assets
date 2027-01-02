@@ -380,7 +380,7 @@ W = weave(u, v, FABRIC) * (1 - patch) + weave(v, -u, FABRIC) * patch
 hairy = F.interpolate(noise(N, N // 6, 1.5, 44), (N, N), mode="bilinear") * .5 + F.interpolate(noise(N // 6, N, 1.5, 45), (N, N), mode="bilinear") * .5
 nap = {"wool": .050, "knit": .05, "chunky": .07}.get(FABRIC, .015)
 fine = h + (W * DEEP * (1 - .35 * worn) + hairy * nap) * (1 - thread)
-save(small_relief(relief(blur(fine, .6) * MM), 2048), os.path.join(OUT, FILE + "_normal.jpg"), quality=66 if FABRIC == "chunky" else 80)          # thick yarn fills the picture with relief
+save(small_relief(relief(blur(fine, .6) * MM), 2048), os.path.join(OUT, FILE + "_normal.jpg"), quality=50 if FABRIC == "chunky" else 80)          # thick yarn fills the picture with relief
 shade = (blur(h, 1.5) - blur(h, 6 * MM)).clamp(-.8, .5)
 melange = hairy * .035 + noise(N, N, 1.4, 47) * .035       # wool is spun from light and dark fibers
 c = NEUTRAL * tone * (1 + .11 * W.clamp(-1.5, 1.5) * (1 - thread) + melange) * (1 + .020 * slow + .020 * mid_) * (1 + .12 * shade) * (1 + .13 * worn) * (1 - .22 * thread)

@@ -88,7 +88,7 @@ SIDES = {"Back": (V[0], V[1]), "Port_1": (V[1], V[2]), "Port_2": (V[2], V[3]), "
 WALLS = {}
 for name, (p, q) in SIDES.items():
     n = Z.cross(q - p).normalized()
-    n = -n if (MID - (p + q) / 2).dot(n) < 0 else n
+    n = -n if ((at(37.6, 32) if name.startswith("Bay") else MID) - (p + q) / 2).dot(n) < 0 else n
     WALLS[name] = looking((p + q) / 2, n), (q - p).length / 2
 xat = lambda name, p: (WALLS[name][0].inverted() @ Vector(p)).x        # noqa: E731
 
@@ -353,7 +353,10 @@ finish(b, "Ceiling_Lights")
 # ================================================================ the table in the middle: officers and those who wait sit at the same one
 b = bmesh.new()
 T = Matrix.Translation(MID + Vector((.6, .2, 0))) @ RZ(-52)
-oval = lambda g, z: [T @ Vector((math.copysign(abs(math.cos(t)) ** .72, math.cos(t)) * (2.15 + g), math.copysign(abs(math.sin(t)) ** .72, math.sin(t)) * (.78 + g), z)) for t in [math.tau * i / 72 for i in range(72)]]       # noqa: E731
+super_ = [(math.copysign(abs(math.cos(t)) ** .72, math.cos(t)), math.copysign(abs(math.sin(t)) ** .72, math.sin(t))) for t in np.linspace(0, math.tau, 4001)]
+far_ = np.concatenate([[0], np.cumsum([math.hypot((q[0] - p[0]) * 2.15, (q[1] - p[1]) * .78) for p, q in zip(super_, super_[1:])])])
+super_ = [super_[int(np.searchsorted(far_, far_[-1] * i / 132))] for i in range(132)]                  # evenly along the edge
+oval = lambda g, z: [T @ Vector((u * (2.15 + g), v * (.78 + g), z)) for u, v in super_]                # noqa: E731
 loft(b, [oval(g, z) for g, z in ((-.06, .700), (-.008, .706), (0, .716), (0, .738), (-.006, .746), (-.02, .750))], lambda i, k: WOODP if i < 2 else st.HANDLED)
 lay = b.loops.layers.uv.verify()
 lid = max(b.faces, key=lambda f: len(f.verts) * 10 + f.calc_center_median().z)            # its top, polished by arms
@@ -491,9 +494,9 @@ lamps = room_lamps.Lamps(root)
 WHITE, battery = (1, .94, .86), dict(color=(.70, .84, 1), normal="off", alert="off", power_loss="on")
 downward = lambda ps: [q for q in (p.side((0, 0, -1)) for p in ps) if q.area > .004]     # noqa: E731
 for p in downward(room_lamps.glowing("Card_Lights", "Cabin light")):
-    lamps.add("Cards", p, 27, color=WHITE, toward=-Z, sizes=(.3, 2.4), cone=150, alert="dim")
+    lamps.add("Cards", p, 24, color=WHITE, toward=-Z, sizes=(.3, 2.4), cone=150, alert="dim")
 for p in downward(room_lamps.glowing("Ceiling_Lights", "Cabin light")):
-    lamps.add("Hall", p, 135, color=WHITE, toward=-Z, sizes=(.4, 2.0), cone=150, alert="dim")
+    lamps.add("Hall", p, 200, color=WHITE, toward=-Z, sizes=(.4, 2.0), cone=150, alert="dim")
 lamps.add("Table", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Table_Light", "Cabin light"))), 1, (MID.x + .6, MID.y + .2)), 130, color=(1, .84, .66), toward=-Z, sizes=(2.4, 2.4), cone=140, power_loss="dim")
 for p in downward(room_lamps.glowing("Window_Lights", "Cabin light")):
     lamps.add("Window", p, 32, color=(1, .84, .66), toward=-Z, sizes=(.3, 1.6), cone=130)

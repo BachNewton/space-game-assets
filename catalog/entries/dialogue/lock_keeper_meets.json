@@ -1,0 +1,111 @@
+{
+ "id": "lock_keeper_meets",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Between eight and nine",
+ "short": "The lock keeper would like to sing.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_03",
+  "with": [
+   "crew_lock_keeper"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_lock_keeper"
+    }
+   ]
+  },
+  "again": false,
+  "first": "rings_here",
+  "nodes": {
+   "rings_here": {
+    "who": "crew_lock_keeper",
+    "line": "Say something! Right here, where you're standing. Loud! Do you hear that? It rings. It's the best spot on the whole ship.",
+    "intent": "She has nobody to show it to.",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "clear"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "because_radio"
+   },
+   "because_radio": {
+    "who": "crew_lock_keeper",
+    "line": "At home we whispered. Everybody, always. Somebody might be calling on the radio, and then you'd sung over them. I was nineteen when I heard for the first time how loud I am.",
+    "intent": "She laughs, and it isn't all laughter.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "next": "may_i"
+   },
+   "may_i": {
+    "who": "crew_lock_keeper",
+    "line": "May I sing here? Only between eight and nine, in the evening. Ilse Koskinen sleeps behind that wall. She says I should ask you, because she'd have to say no.",
+    "intent": "She has asked three people already.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Sing.”",
+      "does": [
+       {
+        "set": "lock_song",
+        "to": "yes"
+       }
+      ],
+      "next": "really_",
+      "note": "Ysra may sing in the corridor, from eight to nine."
+     },
+     {
+      "text": "“Not while she's asleep.”",
+      "does": [
+       {
+        "set": "lock_song",
+        "to": "no"
+       }
+      ],
+      "next": "of_course",
+      "note": "Ysra doesn't sing in the corridor. Ilse sleeps behind it."
+     }
+    ]
+   },
+   "really_": {
+    "who": "crew_lock_keeper",
+    "line": "Really? Then I need a song. I only know quiet ones!",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "clear"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "intent": "She hadn't reckoned with a yes."
+   },
+   "of_course": {
+    "who": "crew_lock_keeper",
+    "line": "No, of course. Of course not. I'm used to it.",
+    "intent": "She takes it at once, too quickly.",
+    "performance": [
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

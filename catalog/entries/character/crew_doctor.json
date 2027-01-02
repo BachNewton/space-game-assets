@@ -1,0 +1,42 @@
+{
+ "id": "crew_doctor",
+ "kind": "character",
+ "culture": "marowen",
+ "name": "Dr. Imra Solan",
+ "short": "The ship's doctor. What she is told stays with her.",
+ "long": "In her harbor every illness hung on the board the next morning, for the good of all. She believes in that, and couldn't bear it.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Marowen, 47. She uses a wheelchair, and nobody mentions it. Needs an own model and the chair."
+ ],
+ "values": {
+  "species": "marowen",
+  "role": "Doctor",
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "person": "marowen_elder",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Quick, dry and exact. Says what she knows and then where she stops. Changes the subject when somebody thanks her.",
+  "habit": "Turns the page face down before she looks up.",
+  "day": [
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Medical",
+    "about": "She sits at the desk in her chair and writes by hand.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "about": "She is asleep. A lamp by the medical bay says how to wake her."
+   }
+  ]
+ }
+}

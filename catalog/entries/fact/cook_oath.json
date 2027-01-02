@@ -1,0 +1,19 @@
+{
+ "id": "cook_oath",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Torve's oath",
+ "short": "What the player answered the cook, who waits to be sent home.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "open",
+  "choices": [
+   "open",
+   "asked",
+   "goes",
+   "stays"
+  ]
+ }
+}

@@ -3,7 +3,7 @@
 It only takes points away and moves none. So bones, face shapes, folds, paint and clips stay as they are, and every surface keeps the finish of the full one:
 what falls away is what the rest already says. Points stay where shape, paint or movement turns: the lids, the lips, the folds.
 
-  tris     {material, or mesh/material: triangles}; what isn't named keeps all of its own
+  tris     {material, or mesh/material: triangles}; cloth that isn't named shares what is left of ALL
   hair     hair and fur that nobody can see from outside goes first, such as under a collar
   sheets   {picture: (width, height)}; the skin is laid out as a sheet of its own for the head, and one for hands and shoulders
 """
@@ -16,6 +16,7 @@ import time
 
 import numpy as np
 from scipy.sparse import csr_matrix
+from scipy.spatial import cKDTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zfight  # noqa: E402
@@ -25,6 +26,7 @@ SHEETS = {"skin_color": (3072, 1536), "skin_normal": (4096, 2048), "skin_orm": (
           "lashes": (256, 256), "fur": (1152, 512), "fur_normal": (1152, 512), "strands": (768, 1024), "strands_normal": (768, 1024), "tunic_color": (1024, 1024), "tunic_orm": (1024, 1024),
           "trousers_color": (1024, 1024), "trousers_normal": (1024, 1024), "trousers_orm": (512, 512), "leather_color": (512, 512), "leather_normal": (512, 512), "leather_orm": (512, 512)}
 REST = 512                                                                 # any other picture of cloth
+ALL = 198000                                                               # triangles of a whole person
 SAY = False
 SOFT = ("Fur", "Hair", "Brows", "Lashes")
 CUT = .5385                                                                # on the skin's picture, the head ends above this line; hands and shoulders lie below
@@ -44,8 +46,9 @@ def main_parts(M, n, scale):
     return M @ v[:, np.argsort(-w)[:n]] * scale
 
 
-def fewer(V, N, U, more, F, most):
-    """Triangles of F that are left when points go one after another into a neighbor, the least missed first. V, N, U: points, normals, UVs. more: whatever else has to stay smooth, in meters."""
+def fewer(V, N, U, more, F, most, care=None):
+    """Triangles of F that are left when points go one after another into a neighbor, the least missed first. V, N, U: points, normals, UVs. more: whatever else has to stay smooth, in meters.
+    care: how much more a mistake counts at each point; those above 100 stay."""
     _, same = np.unique(np.round(V * 1e6).astype(np.int64), axis=0, return_inverse=True)
     same = same.ravel()
     n = same.max() + 1
@@ -58,6 +61,8 @@ def fewer(V, N, U, more, F, most):
     key, count = np.unique(e[:, 0].astype(np.int64) * n + e[:, 1], return_counts=True)
     for k in (key // n, key % n):
         held[k[count != 2]] = True                                         # and so do open edges
+    if care is not None:
+        held[same[care > 100]] = True
     P = V[first]
     size = np.median(np.linalg.norm(P[T[:, 0]] - P[T[:, 1]], axis=1))
     A = np.concatenate([V, N * size * .55, more], 1)[first]
@@ -68,6 +73,8 @@ def fewer(V, N, U, more, F, most):
     m = A.shape[1]
     p, q, r = A[T[:, 0]], A[T[:, 1]], A[T[:, 2]]
     area = .5 * np.linalg.norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1)
+    if care is not None:
+        area = area * care[F].max(1)
     e1 = unit(q - p)
     e2 = unit(r - p - ((r - p) * e1).sum(1)[:, None] * e1)
     a1, a2 = (p * e1).sum(1), (p * e2).sum(1)
@@ -186,7 +193,17 @@ class Model:
         self.pic = {}                                                      # picture: its new bytes
 
     def at(self, i):
-        return self.new[i] if i in self.new else zfight.values(self.j, self.blob, i)
+        if i in self.new:
+            return self.new[i]
+        q = self.j["accessors"][i]
+        a = zfight.values(self.j, self.blob, i) if "bufferView" in q else np.zeros((q["count"], 3), np.float32)
+        if "sparse" in q:
+            s, a = q["sparse"], np.array(a)
+            k, v = ({"bufferView": s[n]["bufferView"], "byteOffset": s[n].get("byteOffset", 0), "count": s["count"], "componentType": s[n].get("componentType", q["componentType"]), "type": t}
+                    for n, t in (("indices", "SCALAR"), ("values", q["type"])))
+            own = {**self.j, "accessors": [k, v]}
+            a[zfight.values(own, self.blob, 0).ravel().astype(int)] = zfight.values(own, self.blob, 1)
+        return a
 
     def prims(self):
         for m in self.j["meshes"]:
@@ -294,8 +311,6 @@ class Model:
 def unseen(m, near=.012, px=1100, views=90):
     """Hair that no eye can reach from outside: looked at from all around, in the pose the body stands in. What lies close to something visible stays, for the head turns."""
     import torch
-    from scipy.spatial import cKDTree
-
     from species import D, raster
     P, F, soft, n, where = [], [], [], 0, []
     for _, name, p in m.prims():
@@ -347,6 +362,12 @@ def slim(path, tris=None, sheets=None):
         say["hidden hair"] = say.get("hidden hair", 0) + int((~keep).sum())
         p["indices"] = m.copy(p["indices"], F[keep].reshape(-1))
         m.own(p)
+    # the cloth shares what head and hands leave; trousers say less than a coat, and small pieces keep all
+    goal = lambda mesh, name, p: min(count(p), tris.get(mesh + "/" + name, tris.get(name, 1 << 30)))      # noqa: E731
+    cloth = {name: count(p) * (.75 if mesh == "Trousers" else 1) for mesh, name, p in m.prims() if mesh not in ("Head", "Hands") and name not in tris and count(p) > 7000}
+    free = ALL - sum(goal(*q) for q in m.prims() if q[1] not in cloth)
+    for name, k in cloth.items():
+        tris[name] = int(k * free / sum(cloth.values()))
     # fewer points
     for mesh, name, p in m.prims():
         most = tris.get(mesh + "/" + name, tris.get(name))
@@ -359,8 +380,20 @@ def slim(path, tris=None, sheets=None):
         np.add.at(full, (np.arange(len(V))[:, None], J), W)
         more = [main_parts(full, 5, .05)]
         if p.get("targets"):
-            more.append(main_parts(np.concatenate([m.at(t["POSITION"]) for t in p["targets"]], 1).astype(float), 8, 1.5 if mesh == "Head" else .7))
-        F = fewer(V, N, U, np.concatenate(more, 1), m.at(p["indices"]).reshape(-1, 3).astype(int), most)
+            more.append(main_parts(np.concatenate([m.at(t["POSITION"]) for t in p["targets"]], 1).astype(float), *((8, 1.5) if mesh == "Head" else (14, 2.5))))
+        F0 = m.at(p["indices"]).reshape(-1, 3).astype(int)
+        care = np.ones(len(V))
+        others = [m.at(q["attributes"]["POSITION"]) for o, n_, q in m.prims() if o == mesh and q is not p and mesh not in ("Head", "Hands") and "Lining" not in (name, n_)]
+        if others:                                                         # one cloth must not come through another that lies on it
+            care += 400 * (cKDTree(np.concatenate(others)).query(V)[0] < .016)
+        for t in p.get("targets", []):                                     # where a movement folds the surface it needs its points
+            d = m.at(t["POSITION"])
+            for a_, b_ in ((0, 1), (1, 2), (2, 0)):
+                i_, k_ = F0[:, a_], F0[:, b_]
+                bend = (30 if mesh == "Head" else 130) * np.clip(np.linalg.norm(d[i_] - d[k_], axis=1) / np.maximum(np.linalg.norm(V[i_] - V[k_], axis=1), 1e-5) - .5, 0, 1)
+                np.maximum.at(care, i_, bend)
+                np.maximum.at(care, k_, bend)
+        F = fewer(V, N, U, np.concatenate(more, 1), F0, most, care)
         say[mesh + "/" + name] = (count(p), len(F))
         print(mesh, name, count(p), "->", len(F), flush=True)
         p["indices"] = m.copy(p["indices"], F.reshape(-1))

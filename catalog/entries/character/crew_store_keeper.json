@@ -1,0 +1,42 @@
+{
+ "id": "crew_store_keeper",
+ "kind": "character",
+ "culture": "tender",
+ "name": "Oriel",
+ "short": "Keeps the stores, and reads what was left in them.",
+ "long": "They were built into a freighter and ran its hold for a hundred and sixty years. They chose this hold themselves, and that is why they stay.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Tender, a hundred and ninety years old. Spoken of as they. Needs an own model, with a book in one of the hands."
+ ],
+ "values": {
+  "species": "tender",
+  "role": "Store keeper",
+  "place": "human_ship",
+  "room": "Hallway_02",
+  "person": "tender_crew",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Slow, literal and exact about things. Hears what somebody asks for, and not how it is meant.",
+  "habit": "Puts down whatever they hold before they answer.",
+  "day": [
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Hallway_02",
+    "about": "They stand at an open locker, count, and read in between.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "about": "They stand in the hold, and have switched off the light."
+   }
+  ]
+ }
+}

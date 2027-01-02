@@ -1312,6 +1312,242 @@
    "text": "Ilse told me what she wants. I haven't promised it yet.",
    "spoken": false
   },
+  "cook_asks_again.i_stay": {
+   "who": "crew_cook",
+   "text": "Good. Now it's you I've sworn it to. Don't go away without thinking of it.",
+   "spoken": true
+  },
+  "cook_asks_again.next_harbor": {
+   "who": "crew_cook",
+   "text": "At the next harbor, then. I'll write down the bread for whoever comes. They'll get it wrong.",
+   "spoken": true
+  },
+  "cook_asks_again.they_ate": {
+   "who": "crew_cook",
+   "text": "They've eaten. All of it, and then they washed the plates, before I could stop them. You wanted to ask me something.",
+   "spoken": true
+  },
+  "cook_asks_again.they_ate.answer_1": {
+   "who": "player",
+   "text": "“Go home, Torve. Hold that door.”",
+   "spoken": false
+  },
+  "cook_asks_again.they_ate.answer_2": {
+   "who": "player",
+   "text": "“I'd like you to stay.”",
+   "spoken": false
+  },
+  "cook_meets.her_post": {
+   "who": "crew_cook",
+   "text": "You've got Oduya's post. Have you got my oath, too?",
+   "spoken": true
+  },
+  "cook_meets.her_post.answer_1": {
+   "who": "player",
+   "text": "“Which oath?”",
+   "spoken": false
+  },
+  "cook_meets.her_post.answer_2": {
+   "who": "player",
+   "text": "“I don't think so.”",
+   "spoken": false
+  },
+  "cook_meets.i_swore": {
+   "who": "crew_cook",
+   "text": "I swore to her that I'd cook here until she sends me home. She sent me a card from her new ship. There's nothing about it on the card.",
+   "spoken": true
+  },
+  "cook_meets.i_swore.answer_1": {
+   "who": "player",
+   "text": "“Then I'm sending you home.”",
+   "spoken": false
+  },
+  "cook_meets.i_swore.answer_1.note": {
+   "who": "player",
+   "text": "Torve wants to be asked about his oath again when the six have eaten.",
+   "spoken": false
+  },
+  "cook_meets.i_swore.answer_2": {
+   "who": "player",
+   "text": "“Do you want to go home?”",
+   "spoken": false
+  },
+  "cook_meets.i_swore.answer_2.note": {
+   "who": "player",
+   "text": "Torve wants to be asked about his oath again when the six have eaten.",
+   "spoken": false
+  },
+  "cook_meets.i_swore.answer_3": {
+   "who": "player",
+   "text": "“She'll have forgotten.”",
+   "spoken": false
+  },
+  "cook_meets.i_swore.answer_3.note": {
+   "who": "player",
+   "text": "Torve wants to be asked about his oath again when the six have eaten.",
+   "spoken": false
+  },
+  "cook_meets.my_son": {
+   "who": "crew_cook",
+   "text": "My son swears this winter. I'd have held the door for him. Ask me again when the six have eaten. They come first.",
+   "spoken": true,
+   "marked": "My son swears this winter. I'd have held the door for him. [ask]Ask me again when the six have eaten. They come first."
+  },
+  "cook_meets.not_like_that": {
+   "who": "crew_cook",
+   "text": "You can do that. But you said it very fast. Ask me again when the six have eaten.",
+   "spoken": true
+  },
+  "cook_meets.she_forgot": {
+   "who": "crew_cook",
+   "text": "She has. I haven't.",
+   "spoken": true
+  },
+  "cook_meets.then_who": {
+   "who": "crew_cook",
+   "text": "Then I don't know who has.",
+   "spoken": true
+  },
+  "corin_after_the_ice.a_list": {
+   "who": "crew_transporter_keeper",
+   "text": "Is there a list for that? For going along? Somebody must write it.",
+   "spoken": true
+  },
+  "corin_after_the_ice.could_wait": {
+   "who": "crew_transporter_keeper",
+   "text": "No. But he could have been woken. Then I could.",
+   "spoken": true
+  },
+  "corin_after_the_ice.he_slept": {
+   "who": "crew_transporter_keeper",
+   "text": "And there was Tomek Reyes, asleep. I said I can't take him, he can't say yes. So four of them carried him out past everybody. Was that better for him?",
+   "spoken": true
+  },
+  "corin_after_the_ice.he_slept.answer_1": {
+   "who": "player",
+   "text": "“You couldn't have asked him.”",
+   "spoken": false
+  },
+  "corin_after_the_ice.he_slept.answer_2": {
+   "who": "player",
+   "text": "“It would have been quicker your way.”",
+   "spoken": false
+  },
+  "corin_after_the_ice.on_foot": {
+   "who": "crew_transporter_keeper",
+   "text": "I was on the ice! Twenty meters, on foot, and back again. Nobody needed me there. I had cold feet, First Officer. Both of them!",
+   "spoken": true
+  },
+  "corin_after_the_ice.quicker_": {
+   "who": "crew_transporter_keeper",
+   "text": "Yes. Two seconds. He wouldn't even have been seen. I'll ask him which he'd have liked.",
+   "spoken": true
+  },
+  "corin_meets.been_nowhere": {
+   "who": "crew_transporter_keeper",
+   "text": "I come from a place with seventy people in it, and we were always of one opinion. So I left. Now I send everybody somewhere, and I stand here. I've noticed that.",
+   "spoken": true
+  },
+  "corin_meets.each_time": {
+   "who": "crew_transporter_keeper",
+   "text": "I ask everybody, each time. Mr. Sarkis says yes before I've opened my mouth. The cook has said no for six years. He always thanks me for asking.",
+   "spoken": true
+  },
+  "corin_meets.ready_": {
+   "who": "crew_transporter_keeper",
+   "text": "Ready isn't the same. But it's something.",
+   "spoken": true
+  },
+  "corin_meets.then_now": {
+   "who": "crew_transporter_keeper",
+   "text": "Then I'll do it afterward. Was it all right with you?",
+   "spoken": true
+  },
+  "corin_meets.were_you_asked": {
+   "who": "crew_transporter_keeper",
+   "text": "You came aboard through here, First Officer. Did they ask you first, on the other side?",
+   "spoken": true
+  },
+  "corin_meets.were_you_asked.answer_1": {
+   "who": "player",
+   "text": "“Nobody asked me.”",
+   "spoken": false
+  },
+  "corin_meets.were_you_asked.answer_2": {
+   "who": "player",
+   "text": "“Whether I was ready, yes.”",
+   "spoken": false
+  },
+  "doctor_meets.four_hundred": {
+   "who": "crew_doctor",
+   "text": "And now I have a case here that would help four hundred others. She says no, I mustn't write about it. I ask her each spring.",
+   "spoken": true
+  },
+  "doctor_meets.hello_": {
+   "who": "crew_doctor",
+   "text": "Nobody does that here. Sit. Not on that, it's sterile.",
+   "spoken": true
+  },
+  "doctor_meets.my_harbor": {
+   "who": "crew_doctor",
+   "text": "In my harbor it all hangs on a board. Who coughs, who drinks, who's pregnant. It has saved a lot of people. I read my own name there once, before I'd told my husband.",
+   "spoken": true
+  },
+  "doctor_meets.no_": {
+   "who": "crew_doctor",
+   "text": "No. If somebody can't stand their watch, I'll tell you that they can't. I won't tell you why.",
+   "spoken": true
+  },
+  "doctor_meets.nobody_ill": {
+   "who": "crew_doctor",
+   "text": "Nobody's ill. Are you? No. Then you want to know who was.",
+   "spoken": true
+  },
+  "doctor_meets.nobody_ill.answer_1": {
+   "who": "player",
+   "text": "“Is there anything I should know?”",
+   "spoken": false
+  },
+  "doctor_meets.nobody_ill.answer_2": {
+   "who": "player",
+   "text": "“I only wanted to say hello.”",
+   "spoken": false
+  },
+  "doctor_on_obi.ask_him": {
+   "who": "crew_doctor",
+   "text": "Then see to it that he asks somebody else first.",
+   "spoken": true
+  },
+  "doctor_on_obi.hope_so": {
+   "who": "crew_doctor",
+   "text": "I hope so. He sings in here, you know. While I take his blood.",
+   "spoken": true
+  },
+  "doctor_on_obi.like_arrested": {
+   "who": "crew_doctor",
+   "text": "Your Dr. Obi sat there for a whole day as if somebody were coming to arrest him. So I've given him the night shift.",
+   "spoken": true
+  },
+  "doctor_on_obi.not_asked": {
+   "who": "crew_doctor",
+   "text": "Tomek thinks it was ten days. He hasn't asked me. If he does ask, First Officer, I'll say the number.",
+   "spoken": true
+  },
+  "doctor_on_obi.not_asked.answer_1": {
+   "who": "player",
+   "text": "“Please don't.”",
+   "spoken": false
+  },
+  "doctor_on_obi.not_asked.answer_2": {
+   "who": "player",
+   "text": "“That's right.”",
+   "spoken": false
+  },
+  "doctor_on_obi.what_he_did": {
+   "who": "crew_doctor",
+   "text": "I'd not have done what he did. And I'd not have had six people breathing in there at the end. I've read it four times now.",
+   "spoken": true
+  },
   "engine_log.compare.note": {
    "who": "player",
    "text": "Nare's kettle and the coil: four nights of six.",
@@ -4158,7 +4394,7 @@
   },
   "first_night_without_sarkis.bring_them": {
    "who": "crew_chief_engineer",
-   "text": "I'm taking Wen to the medical bay. Stay at the coil. Just stay there, and call if it changes.",
+   "text": "The transporter's got no power tonight, so we walk. Wen, come on, medical bay. And you stay at the coil. Just stay there, and call if it changes.",
    "spoken": true
   },
   "first_night_without_sarkis.done": {
@@ -5067,6 +5303,66 @@
    "text": "But you can't hear it.",
    "spoken": true
   },
+  "lock_keeper_after.i_was_good": {
+   "who": "crew_lock_keeper",
+   "text": "I didn't say one loud word in there. All day! I'm good at it, that's the worst part. And then she asks me why it's so quiet on this ship. Signe!",
+   "spoken": true
+  },
+  "lock_keeper_after.she_came": {
+   "who": "crew_lock_keeper",
+   "text": "She came at eight. She stood there, where you're standing. I sang, and she told me that I was flat.",
+   "spoken": true
+  },
+  "lock_keeper_after.she_wants": {
+   "who": "crew_lock_keeper",
+   "text": "I told her, Ilse sleeps behind there. So we went into the lock, the two of us, and shut it, and I sang in the lock.",
+   "spoken": true
+  },
+  "lock_keeper_meets.because_radio": {
+   "who": "crew_lock_keeper",
+   "text": "At home we whispered. Everybody, always. Somebody might be calling on the radio, and then you'd sung over them. I was nineteen when I heard for the first time how loud I am.",
+   "spoken": true
+  },
+  "lock_keeper_meets.may_i": {
+   "who": "crew_lock_keeper",
+   "text": "May I sing here? Only between eight and nine, in the evening. Ilse Koskinen sleeps behind that wall. She says I should ask you, because she'd have to say no.",
+   "spoken": true
+  },
+  "lock_keeper_meets.may_i.answer_1": {
+   "who": "player",
+   "text": "“Sing.”",
+   "spoken": false
+  },
+  "lock_keeper_meets.may_i.answer_1.note": {
+   "who": "player",
+   "text": "Ysra may sing in the corridor, from eight to nine.",
+   "spoken": false
+  },
+  "lock_keeper_meets.may_i.answer_2": {
+   "who": "player",
+   "text": "“Not while she's asleep.”",
+   "spoken": false
+  },
+  "lock_keeper_meets.may_i.answer_2.note": {
+   "who": "player",
+   "text": "Ysra doesn't sing in the corridor. Ilse sleeps behind it.",
+   "spoken": false
+  },
+  "lock_keeper_meets.of_course": {
+   "who": "crew_lock_keeper",
+   "text": "No, of course. Of course not. I'm used to it.",
+   "spoken": true
+  },
+  "lock_keeper_meets.really_": {
+   "who": "crew_lock_keeper",
+   "text": "Really? Then I need a song. I only know quiet ones!",
+   "spoken": true
+  },
+  "lock_keeper_meets.rings_here": {
+   "who": "crew_lock_keeper",
+   "text": "Say something! Right here, where you're standing. Loud! Do you hear that? It rings. It's the best spot on the whole ship.",
+   "spoken": true
+  },
   "night_log_page.leave_empty.means": {
    "who": null,
    "text": "Leave the page empty",
@@ -5497,6 +5793,66 @@
    "text": "Really? Does the chief... No. I'll tell her. I'll tell her today. Before I change my mind.",
    "spoken": true,
    "marked": "Really? Does the chief... No. I'll tell her. [i_ll_tell_her_to]I'll tell her today. Before I change my mind."
+  },
+  "pilot_after_the_six.my_two": {
+   "who": "crew_shuttle_pilot",
+   "text": "They've had a year in two rooms. I had half a year with mine, and we had three.",
+   "spoken": true
+  },
+  "pilot_after_the_six.not_a_word": {
+   "who": "crew_shuttle_pilot",
+   "text": "Six people aboard, and not a word, the whole way. I told them the one about the customs officer. Nothing. And when I open the door, one of them says: that was funny.",
+   "spoken": true
+  },
+  "pilot_meets.a_third": {
+   "who": "crew_shuttle_pilot",
+   "text": "A third of a ship was mine. A small one, she pulls to the left. Then the money ran out, and two people voted. And I go and sign on with the only ones who don't pay anybody!",
+   "spoken": true
+  },
+  "pilot_meets.a_third.answer_1": {
+   "who": "player",
+   "text": "“Why did you?”",
+   "spoken": false
+  },
+  "pilot_meets.a_third.answer_2": {
+   "who": "player",
+   "text": "“What's she called?”",
+   "spoken": false
+  },
+  "pilot_meets.her_name": {
+   "who": "crew_shuttle_pilot",
+   "text": "I don't say that any more. I'll say it again when she's mine.",
+   "spoken": true
+  },
+  "pilot_meets.nobody_sells": {
+   "who": "crew_shuttle_pilot",
+   "text": "Nothing is, here. It's dreadful.",
+   "spoken": true
+  },
+  "pilot_meets.onions_": {
+   "who": "crew_shuttle_pilot",
+   "text": "Done! See, one can talk with you.",
+   "spoken": true
+  },
+  "pilot_meets.they_asked": {
+   "who": "crew_shuttle_pilot",
+   "text": "They had a shuttle with nobody to fly it, and I had a bag. That was all I thought.",
+   "spoken": true
+  },
+  "pilot_meets.what_would_you": {
+   "who": "crew_shuttle_pilot",
+   "text": "What would you give for that shuttle? No, say a number. Any number.",
+   "spoken": true
+  },
+  "pilot_meets.what_would_you.answer_1": {
+   "who": "player",
+   "text": "“It isn't for sale.”",
+   "spoken": false
+  },
+  "pilot_meets.what_would_you.answer_2": {
+   "who": "player",
+   "text": "“Three crates of onions.”",
+   "spoken": false
   },
   "place_at_the_coil.look_1.shows": {
    "who": null,
@@ -7280,6 +7636,11 @@
    "spoken": true,
    "marked": "He's young, and he lay still better than the rest of us. That was the reason. [i_ve]I've looked for a better one."
   },
+  "six_doctor.no_yes": {
+   "who": "ice_station_doctor",
+   "text": "And he'll have to be carried. I've asked your transporter. They need a yes from whoever goes, and he can't give one. Nobody has asked me that in ninety-four days.",
+   "spoken": true
+  },
   "six_doctor.two_hours": {
    "who": "ice_station_doctor",
    "text": "He needs two hours to wake up. Then we all have to sit here and be looked at. I most of all.",
@@ -7446,6 +7807,11 @@
   "six_lock.close_": {
    "who": "ice_station_head",
    "text": "Close it. Please. Close it first.",
+   "spoken": true
+  },
+  "six_lock.closed_": {
+   "who": "crew_lock_keeper",
+   "text": "Closed.",
    "spoken": true
   },
   "six_lock.five_standing": {
@@ -7972,6 +8338,82 @@
    "who": null,
    "text": "The floor has a wave in it, as high as a knee. On the door hangs a card: Mind the step. Below it, in another hand: If you find a tooth, it's mine. Nils.",
    "spoken": false
+  },
+  "store_keeper_after.i_did": {
+   "who": "crew_store_keeper",
+   "text": "Yes. She wanted to see it written. Then she took another one.",
+   "spoken": true
+  },
+  "store_keeper_after.one_was": {
+   "who": "crew_store_keeper",
+   "text": "Two crates, less one onion. I had reckoned with fourteen on the first evening. Ms. Quint took one, and asked if I'd write it down.",
+   "spoken": true
+  },
+  "store_keeper_after.one_was.answer_1": {
+   "who": "player",
+   "text": "“And did you?”",
+   "spoken": false
+  },
+  "store_keeper_after.one_was.answer_2": {
+   "who": "player",
+   "text": "“She'll be back.”",
+   "spoken": false
+  },
+  "store_keeper_after.she_was": {
+   "who": "crew_store_keeper",
+   "text": "She was. She sat with them for an hour. I read to her. She asked how it ends, and I told her that I'm only on the fourth crate.",
+   "spoken": true
+  },
+  "store_keeper_meets.always_one": {
+   "who": "crew_store_keeper",
+   "text": "She had time for eleven halves. That comes to five and a half crates. I have reckoned it up.",
+   "spoken": true
+  },
+  "store_keeper_meets.good_manners": {
+   "who": "crew_store_keeper",
+   "text": "The six have asked for onions. In sixteen weeks, sixteen times. The captain says that it's good manners. I have loaded two crates of them.",
+   "spoken": true
+  },
+  "store_keeper_meets.good_manners.answer_1": {
+   "who": "player",
+   "text": "“Why two?”",
+   "spoken": false
+  },
+  "store_keeper_meets.good_manners.answer_2": {
+   "who": "player",
+   "text": "“And if it was only manners?”",
+   "spoken": false
+  },
+  "store_keeper_meets.one_thing": {
+   "who": "crew_store_keeper",
+   "text": "One for the sixteen times. One in case they ask again.",
+   "spoken": true
+  },
+  "store_keeper_meets.the_books": {
+   "who": "crew_store_keeper",
+   "text": "Your predecessor left eleven crates of books. I'm reading them in the order in which she packed them. She has read the first half of each. One sees it on the backs.",
+   "spoken": true,
+   "marked": "Your predecessor left eleven crates of books. I'm reading them in the order in which she packed them. She has read the first half of each. [one]One sees it on the backs."
+  },
+  "store_keeper_meets.the_books.answer_1": {
+   "who": "player",
+   "text": "“And you?”",
+   "spoken": false
+  },
+  "store_keeper_meets.the_books.answer_2": {
+   "who": "player",
+   "text": "“She never had time.”",
+   "spoken": false
+  },
+  "store_keeper_meets.then_onions": {
+   "who": "crew_store_keeper",
+   "text": "Then we have onions.",
+   "spoken": true
+  },
+  "store_keeper_meets.to_the_end": {
+   "who": "crew_store_keeper",
+   "text": "To the end. For a hundred and sixty years I had a hold to run, and nobody asked if I'd like to read what was in it.",
+   "spoken": true
   },
   "supper_tray.look_1.shows": {
    "who": null,

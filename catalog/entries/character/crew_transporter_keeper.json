@@ -1,0 +1,42 @@
+{
+ "id": "crew_transporter_keeper",
+ "kind": "character",
+ "culture": "likewise",
+ "name": "Corin",
+ "short": "Keeps the transporter. Asks everybody for a yes before each passage.",
+ "long": "They come from a town of seventy Likewise, who agreed with each other on everything. They have sent thousands of people off, and have seldom been anywhere.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Likewise, looks thirty, slender. Spoken of as they. Needs an own model."
+ ],
+ "values": {
+  "species": "likewise",
+  "role": "Transporter keeper",
+  "place": "human_ship",
+  "room": "Room_Transporter",
+  "person": "likewise_crew",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Polite, curious and a little too precise. Asks a question and really waits for the answer.",
+  "habit": "Shows both wrists when greeting. Keeps one hand on the switch as long as somebody is away.",
+  "day": [
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Room_Transporter",
+    "about": "They stand at the controls and polish a switch that is clean.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "about": "They are out walking, all the way round the ship."
+   }
+  ]
+ }
+}

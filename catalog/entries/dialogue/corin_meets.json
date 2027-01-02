@@ -1,0 +1,94 @@
+{
+ "id": "corin_meets",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "A yes",
+ "short": "The one who keeps the transporter.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Transporter",
+  "with": [
+   "crew_transporter_keeper"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_transporter_keeper"
+    }
+   ]
+  },
+  "again": false,
+  "first": "were_you_asked",
+  "nodes": {
+   "were_you_asked": {
+    "who": "crew_transporter_keeper",
+    "line": "You came aboard through here, First Officer. Did they ask you first, on the other side?",
+    "intent": "They show both wrists.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Nobody asked me.”",
+      "next": "then_now"
+     },
+     {
+      "text": "“Whether I was ready, yes.”",
+      "next": "ready_"
+     }
+    ]
+   },
+   "then_now": {
+    "who": "crew_transporter_keeper",
+    "line": "Then I'll do it afterward. Was it all right with you?",
+    "intent": "They wait for an answer.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "each_time"
+   },
+   "ready_": {
+    "who": "crew_transporter_keeper",
+    "line": "Ready isn't the same. But it's something.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "each_time",
+    "intent": "They take the difference seriously."
+   },
+   "each_time": {
+    "who": "crew_transporter_keeper",
+    "line": "I ask everybody, each time. Mr. Sarkis says yes before I've opened my mouth. The cook has said no for six years. He always thanks me for asking.",
+    "intent": "They enjoy both answers.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "next": "been_nowhere"
+   },
+   "been_nowhere": {
+    "who": "crew_transporter_keeper",
+    "line": "I come from a place with seventy people in it, and we were always of one opinion. So I left. Now I send everybody somewhere, and I stand here. I've noticed that.",
+    "intent": "The last sentence surprises them.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   }
+  }
+ }
+}

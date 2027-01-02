@@ -1,0 +1,42 @@
+{
+ "id": "crew_lock_keeper",
+ "kind": "character",
+ "culture": "hallin",
+ "name": "Ysra Venn",
+ "short": "Keeps the locks. At home one had to be quiet.",
+ "long": "In her town everybody spoke low, because of the radio. Somebody might be calling. She left for the noise, and is ashamed of it on some nights.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Hallin, 26, sturdy, short. Needs an own model; she carries a hand lamp and a coil of cord."
+ ],
+ "values": {
+  "species": "hallin",
+  "role": "Lock keeper",
+  "place": "human_ship",
+  "room": "Hallway_03",
+  "person": "hallin_crew",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Loud, quick and hearty. Interrupts herself with laughter. In a lock she says only what is needed.",
+  "habit": "Hums, and stops when somebody listens.",
+  "day": [
+   {
+    "watch": [
+     "day",
+     "evening"
+    ],
+    "room": "Hallway_03",
+    "about": "She checks the seal of a door with her palm, and hums.",
+    "cues": [
+     {
+      "look": "away"
+     }
+    ]
+   },
+   {
+    "about": "She is asleep, with the radio on."
+   }
+  ]
+ }
+}

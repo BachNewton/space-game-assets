@@ -53,8 +53,11 @@ def draw(file, side, origin, zones, paths, spots, seed=1, pixels=4096, wander=.6
             tone = tone * (1 + .16 * rub)
             gloss = gloss - .10 * rub
             joint = np.clip(1.5 - edge / (.0032 + .3 / k), 0, 1)
-            tone = tone * (1 - joint * (.42 + .22 * wear))               # and what the joints hold stays there
+            tone = tone * (1 - joint * (.42 + .22 * wear) * z.get("joint", 1))               # and what the joints hold stays there
             gloss = gloss + .2 * joint
+        if z.get("grain"):                       # wood: fine streaks along X
+            streaks = np.asarray(Image.fromarray(r.random((pixels // 3, 24)).astype(np.float32)).resize((pixels, pixels), Image.BICUBIC))
+            tone = tone * (1 + z["grain"] * (streaks - .5))
         c = np.array(z["color"])[None, None] * (1 - w[..., None]) + np.array(z["worn"])[None, None] * w[..., None]
         out[on] = (c * tone[..., None])[on]
         rough[on] = (z["rough"] * (1 - w) + z["worn_rough"] * w + gloss + .03 * (fine - .5))[on]

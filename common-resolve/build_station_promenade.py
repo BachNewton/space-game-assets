@@ -74,6 +74,7 @@ from station_kit import (B, BAGS, BZ, D, E, EARTH, GREENC, GREYC, HIDE, L, OCHRE
                          bag, hard, lamp_box, looking, pane, plant, prop, sign)  # noqa: E402
 
 LIGHTS = []
+WORN = st.dressed("Oiled wood, handled", "wood", (.245, .140, .075), .30)
 WALK = kit.material("Walk plates", (.1, .1, .1), 0, .6)
 materials.dress(WALK, "deck", (.2, .2, .2), .70)
 WALK["tile_m"] = 8.0                             # its picture covers 8 m; the grain of the deck repeats each meter
@@ -90,6 +91,12 @@ for t in [n for n in nt.nodes if n.type == "TEX_IMAGE" and n.name != pic.name]:
     by.inputs["Scale"].default_value = (8, 8, 8)
     nt.links.new(uv.outputs["UV"], by.inputs["Vector"])
     nt.links.new(by.outputs["Vector"], t.inputs["Vector"])
+gloss = next(n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image.name.endswith("_orm.jpg"))                # how smooth it is comes from the same walk
+nt.links.remove(gloss.inputs["Vector"].links[0])
+gloss.image = bpy.data.images.load(floor_file.replace(".jpg", "_orm.jpg"))
+gloss.image.colorspace_settings.name = "Non-Color"
+for n in [n for n in nt.nodes if n.type == "MATH"]:
+    n.inputs[1].default_value = 0 if any(k.to_socket.name == "Metallic" for k in n.outputs[0].links) else 1
 WALK = kit.add(WALK)
 
 down = lambda p, a: Matrix.Translation(p) @ Matrix((TAN(a), -OUTW(a), -Z)).transposed().to_4x4()     # noqa: E731      hangs from a ceiling: X along the walk
@@ -338,22 +345,60 @@ finish(b, "Bulkhead_Frames")
 # ================================================================ the inner side: a wall with doors, and above it the offices
 b = bmesh.new()
 cuts = sorted((q - deg(w / 2 + .10, RI), q + deg(w / 2 + .10, RI)) for q, w in DOORS.values())
-wall = [(RI - .05, 0), (RI - .05, .12), (RI, .14), (RI, .94), (RI + .018, .955), (RI + .018, .985), (RI, 1.0), (RI, 2.50), (RI - .012, 2.515), (RI - .012, 2.535), (RI, 2.55), (RI, G - .33)]
-mats = [D, D, B, BZ, BZ, BZ, L, D, D, D, L]
+IN = RI - .034                                   # the dark wall behind the panels
+wall = [(IN, 0), (IN, .938), (RI - .012, .940), (RI + .010, .946), (RI + .018, .955), (RI + .018, .985), (RI + .010, .994), (RI - .012, 1.0), (IN, 1.002), (IN, G - .33)]
+mats = [D, BZ, BZ, BZ, BZ, BZ, BZ, D, D]
 edges = [-94.3] + [v for c in cuts for v in c] + [94.3]
 for a0, a1 in zip(edges[::2], edges[1::2]):
     ring(b, wall, mats, a0, a1)
 for a0, a1 in cuts:                              # over the doors
-    ring(b, [(RI, 2.28), (RI, 2.50), *wall[8:]], [L, L, D, D, L], a0, a1)
+    ring(b, [(IN, 2.28), (IN, G - .33)], [D], a0, a1)
+pr = random.Random(23)
+JOINTS = [-94.3, *[-90 + 3.75 * k for k in range(49)], 94.3]
+for a0, a1 in zip(JOINTS, JOINTS[1:]):           # panels as in the other rooms of the station, each flat, so the wall is a ring of facets
+    free = st.cut([(a0, a1)], cuts)
+    for z0, z1, mats_, spans in ((.10, .938, st.ENAMELB, free), (1.002, 2.28, st.ENAMEL, free), (2.28, 2.54, st.ENAMEL, free + [(max(a0, c0), min(a1, c1)) for c0, c1 in cuts if min(a1, c1) - max(a0, c0) > .1]), (2.54, G - .335, st.ENAMEL, [(a0, a1)])):
+        for q0, q1 in spans:
+            w = rad(q1 - q0) * RI
+            if w > .06:
+                st.panel(b, inner((q0 + q1) / 2), -w / 2, w / 2, z0, z1, pr.choice(mats_))
+                if w > .5 and z1 - z0 > .5 and z1 < 3:
+                    for u in (-w / 2 + .045, w / 2 - .045):
+                        for v in (z0 + .045, z1 - .045):
+                            kit.fastener(b, inner((q0 + q1) / 2) @ st.facing_(u, v), .0065)
 up_ = [(RI, G), (RI - .03, G + .02), (RI - .03, G + .10), (RI, G + .12), (RI, G + 1.02), (RI + .015, G + 1.03), (RI + .015, G + 1.06), (RI, G + 1.07), (RI, TOP)]
 ring(b, up_, [D, D, D, S, BZ, BZ, BZ, L], -94.3, 94.3)
 finish(b, "Inner_Wall", recalc=False)
 b = bmesh.new()
-for k in range(49):                              # seams between its panels
-    a = -90 + 3.75 * k
-    if not any(a0 - .3 < a < a1 + .3 for a0, a1 in cuts):
-        for z0, z1 in ((.16, .92), (1.02, 2.48), (2.57, 3.88)):
-            rounded(b, inner(a) @ T3(0, .002, (z0 + z1) / 2), (.012, .010, z1 - z0), D, .002, 1)
+# along its foot a plinth with a line of light and a rail against trolleys, and higher up one to hold on to, wherever nothing stands before the wall
+BUSY = [(a - deg(w / 2 + .14, RI), a + deg(w / 2 + .14, RI)) for a, w in [*SHOPS.values()]] + [(q0 - .12, q1 + .12) for q0, q1 in cuts] + [(-73.2, -50.6), (7.4, 10.6), (33.6, 36.8)]
+side = lambda prof: [(RI - y, z) for y, z in prof]                     # noqa: E731
+foot = [(.03, 0), (-.034, 0), (-.034, .046), (-.030, .046), (-.030, .056), (-.034, .056), (-.034, .086), (-.028, .094), (.03, .094)]
+for a0, a1 in st.cut([(-94.1, 94.1)], BUSY):
+    if a1 - a0 < .8:
+        continue
+    ring(b, side(foot), [D, D, D, kit.GUIDE, D, D, D, D], a0, a1)
+    if a1 - a0 < 2.4:
+        continue
+    a0, a1 = a0 + .25, a1 - .25
+    ring(b, side([(.02, .232), (-.030, .232), (-.030, .318), (.02, .318)]), S, a0, a1)
+    n = max(1, round(rad(a1 - a0) * RI / 2.4))
+    for i in range(n):
+        q0, q1 = a0 + (a1 - a0) * i / n + .01, a0 + (a1 - a0) * (i + 1) / n - .01
+        ring(b, side([(-.030, .242), (-.046, .242), (-.056, .250), (-.060, .262), (-.060, .288), (-.056, .300), (-.046, .308), (-.030, .308)]), st.RUBBER, q0, q1)
+        for q in (q0 + .3, q1 - .3):
+            kit.fastener(b, inner(q) @ facing((0, -.0605, .275), -Y), .008)
+    for q in (a0, a1):
+        rounded(b, inner(q) @ T3(0, -.030, .275), (.030, .066, .100), BZ, .012, 3)
+    n = max(2, round(rad(a1 - a0) * RI / .5))
+    sweep(b, [at(a0, RI - .02, .99), at(a0, RI + .045, .99), at(a0 + .03, RI + .073, .99), *[at(a0 + .12 + (a1 - a0 - .24) * i / n, RI + .085, .99) for i in range(n + 1)], at(a1 - .03, RI + .073, .99), at(a1, RI + .045, .99), at(a1, RI - .02, .99)], .019, E, 16)
+    n = max(1, round(rad(a1 - a0) * RI / 1.3))
+    for i in range(n):
+        q = inner(a0 + (a1 - a0) * (i + .5) / n)
+        sweep(b, kit.smooth([q @ Vector((0, -u, .99 + v)) for u, v in ((-.01, -.085), (.035, -.083), (.072, -.062), (.085, -.014))], 4), .0075, BZ, 10)
+        revolve(b, [(.022, -.012), (.022, .004), (.018, .007), (0, .007)], BZ, q @ facing((0, 0, .905), -Y), 20, closed=False)
+for a in (4.6, -4.6, 45.0, -24.5, 88.0, -88.5, 73.0):          # air for the walk, and covers over what is behind the wall
+    st.outlet(b, inner(a), 0, 3.0, .90, .24, 6)
 ids = list(pics.PEOPLES)
 for k in range(12):                              # an office for each people that wants one. Their doors are shut for the night, and behind some windows there is light
     a = -82.5 + 15 * k
@@ -403,19 +448,9 @@ lx = -(-1.6)                                     # the lift's door lies at x = -
 W_ = lambda x: W0 @ Vector((x, 0, 0))            # noqa: E731
 right = (W0.to_3x3() @ X).x                      # -1: the frame's X points to starboard
 d0 = -1.6 * right
-rows = [(0, .05, D), (.12, .05, D), (.14, 0, B), (.94, 0, BZ), (.955, -.018, BZ), (.985, -.018, BZ), (1.0, 0, L), (2.28, 0, L), (3.3, 0, D), (3.315, .012, D), (3.335, .012, D), (3.35, 0, L), (6.1, 0, D), (6.115, .012, D), (6.135, .012, D), (6.15, 0, L), (TOP, 0, L)]
-lay, drawn = b.loops.layers.uv.verify(), b.faces.layers.int.new("drawn")
-cols = [-xs, d0 - .70, d0 + .70, xs]
-cols = sorted({*cols, *np.linspace(-xs, d0 - .70, 9), *np.linspace(d0 + .70, xs, 9)})
-for x0, x1 in zip(cols, cols[1:]):
-    for (z0, y0, m), (z1, y1, _) in zip(rows, rows[1:]):
-        if z1 <= 2.28 and abs((x0 + x1) / 2 - d0) < .69:
-            continue
-        f = b.faces.new([b.verts.new(W0 @ Vector(q)) for q in ((x0, y0, z0), (x1, y0, z0), (x1, y1, z1), (x0, y1, z1))])
-        f.material_index, f[drawn] = m, 1
-        for lo, q in zip(f.loops, ((x0, z0), (x1, z0), (x1, z1), (x0, z1))):
-            lo[lay].uv = q
-bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5)
+st.clad(b, W0, xs, TOP, [(.094, .940, st.ENAMELB), (1.0, 2.28, st.ENAMEL), (2.28, 3.60, st.ENAMEL), (3.60, 4.95, st.ENAMEL), (4.95, 6.30, st.ENAMEL), (6.30, 7.60, st.ENAMEL), (7.60, TOP, st.ENAMEL)], [(d0, 1.40, 0, 2.28)], pr, 1.75)
+for x0, x1 in st.cut([(-xs, xs)], [(d0 - .71, d0 + .71)]):
+    st.run(b, W0, x0, x1, [(.014, .940), (0, .940), (-.014, .950), (-.018, .958), (-.018, .982), (-.014, .990), (0, 1.0), (.014, 1.0)], BZ)
 finish(b, "Court_Wall", recalc=False)
 kit.door("Door_10", W0 @ T3(d0, .15, 0), 1.2, 2.2, .30, "street")
 for x0, x1, z0, z1 in ((-xs, d0 - .7, 0, TOP), (d0 + .7, xs, 0, TOP), (d0 - .7, d0 + .7, 2.3, TOP)):
@@ -669,6 +704,8 @@ def counter(b, F, x0, x1, y, deep=.70, top=WOOD, front_=None, high=.95):
         q = F @ facing((x0 + w * (i + .5) / n, y - deep / 2 + .030, .53), -Y)
         kit.plate(b, flat_at(q @ T3(-w / n / 2 + .045, -.34)), w / n - .09, .68, front_, .010, .02, False)
     rounded(b, F @ T3(c, y, high - .02), (w + .08, deep + .06, .045), top, .014, 3)
+    if top == WOOD:                              # where arms lie, the oil is gone
+        rounded(b, F @ T3(c, y - deep / 2 - .012, high - .0195), (w + .02, .040, .0475), WORN, .015, 3)
     rounded(b, F @ T3(c, y - deep / 2 - .008, .25), (w - .1, .03, .03), BZ, .008, 1)                # a bar that boots scrape along
     hard("Counter", F @ T3(c, y, high / 2), (w + .06, deep + .04, high))
 
@@ -999,7 +1036,7 @@ def table(M, w=2.3, set_=0):
     """A long table with a bench on both sides, for eight."""
     def make(b):
         for k in range(4):
-            rounded(b, T3(0, -.30 + .20 * k, .735), (w, .194, .040), WOOD, .010, 2)
+            rounded(b, T3(0, -.30 + .20 * k, .735), (w, .194, .040), WORN if k in (0, 3) else WOOD, .010, 2)
         for s in (-1, 1):
             x = s * (w / 2 - .30)
             rounded(b, T3(x, 0, .70), (.07, .72, .035), S, .006, 1)
@@ -1010,7 +1047,7 @@ def table(M, w=2.3, set_=0):
         rounded(b, T3(0, 0, .30), (w - .6, .04, .06), S, .008, 1)
         for y in (-.62, .62):
             for q in (-.085, .085):
-                rounded(b, T3(0, y + q, .435), (w, .160, .036), WOOD, .010, 2)
+                rounded(b, T3(0, y + q, .435), (w, .160, .036), WORN if q * y < 0 else WOOD, .010, 2)
             for s in (-1, 1):
                 x = s * (w / 2 - .30)
                 rounded(b, T3(x, y, .405), (.06, .30, .026), S, .006, 1)

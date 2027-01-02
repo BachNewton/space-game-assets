@@ -202,6 +202,21 @@
       "mark": "i_notice",
       "look": "player"
      }
+    ],
+    "next": "no_yes"
+   },
+   "no_yes": {
+    "who": "ice_station_doctor",
+    "line": "And he'll have to be carried. I've asked your transporter. They need a yes from whoever goes, and he can't give one. Nobody has asked me that in ninety-four days.",
+    "intent": "The question has hit him harder than any reproach.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
     ]
    }
   }

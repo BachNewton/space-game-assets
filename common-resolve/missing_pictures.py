@@ -123,10 +123,10 @@ def floor(folder):
     """The carpet: along the walls its pile is trodden flat, most of all where most people stood. And the top of the table, polished by the arms of those who sat at it."""
     import worn_floor
     wall = [(13.35, -10.1), (28.3, -10.0), (26.95, -13.3), (24.35, -17.6), (21.6, -20.9), (17.0, -22.9), (13.35, -23.6), (13.35, -10.1)]
-    worn_floor.draw(os.path.join(folder, "missing_floor.jpg"), *FLOOR, [dict(outline=[(11, -35), (36, -35), (36, -8), (11, -8)], color=(.020, .036, .068), worn=(.088, .104, .132), rough=.96, worn_rough=.70)],
+    worn_floor.draw(os.path.join(folder, "missing_floor.jpg"), *FLOOR, [dict(outline=[(11, -35), (36, -35), (36, -8), (11, -8)], color=(.020, .036, .068), worn=(.128, .146, .176), rough=.97, worn_rough=.62)],
                     [(wall, .95, .85), ([(12.3, -15), (15.0, -14.0)], 1.0, .9), ([(12.3, -15), (17, -18.5), (20.6, -23.6)], .9, .75), ([(13.5, -15), (18.5, -14.6)], .8, .55)],
                     [(16.3, -10.15, 1.15, 1), (21.1, -10.15, 1.15, 1), (22.9, -20.0, 1.3, 1), (14.9, -13.6, .8, .9), (19.6, -24.4, 1.6, .65)], 9)
-    worn_floor.draw(os.path.join(folder, "missing_table.jpg"), *TABLE, [dict(outline=[(-2.4, -1), (2.4, -1), (2.4, 1), (-2.4, 1)], color=(.300, .195, .108), worn=(.430, .318, .205), rough=.56, worn_rough=.26)],
+    worn_floor.draw(os.path.join(folder, "missing_table.jpg"), *TABLE, [dict(outline=[(-2.4, -1), (2.4, -1), (2.4, 1), (-2.4, 1)], color=(.300, .195, .108), worn=(.430, .318, .205), rough=.56, worn_rough=.24, tiles=(2.4, .125), joint=.45, grain=.34)],
                     [([(x - .22, s * .66), (x + .22, s * .66)], .22, 1) for s in (-1, 1) for x in (-1.35, -.45, .45, 1.35)], [(x, s * .48, .20, .45) for s in (-1, 1) for x in (-1.35, -.45, .45, 1.35)], 4, 2048, .06)
 
 

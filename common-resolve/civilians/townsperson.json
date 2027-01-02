@@ -2,7 +2,7 @@
  "species": "human",
  "body": {
   "gender": 0.98,
-  "age": 0.7,
+  "age": 0.82,
   "muscle": 0.66,
   "weight": 0.66,
   "height": 0.58,
@@ -15,26 +15,23 @@
   "caucasian": 0.08,
   "african": 0.02
  },
- "skin": [
-  "middleage_asian_male",
-  "old_asian_male"
- ],
+ "skin": "old_asian_male",
  "hair": [
-  0.17,
-  0.16,
-  0.155
+  0.36,
+  0.345,
+  0.33
  ],
  "hair_length": 0.006,
  "style": {
   "kind": "parted",
   "cards": 2700,
   "width": 0.0054,
-  "part": 0.45,
-  "top": 0.034,
-  "side": 0.008,
-  "lift": 0.008,
-  "hairline": 0.006,
-  "fall": 10
+  "part": 0.42,
+  "top": 0.05,
+  "side": 0.01,
+  "lift": 0.014,
+  "hairline": 0.013,
+  "fall": 90
  },
  "brows": "eyebrow009",
  "brow_color": [
@@ -54,8 +51,9 @@
   "*head/head-square": 0.35,
   "*chin/chin-width-incr": 0.35,
   "*nose/nose-scale-horiz-incr": 0.25,
-  "*mouth/mouth-laugh-lines-in": 0.45,
-  "*mouth/mouth-angles-up": 0.2
+  "*mouth/mouth-laugh-lines-in": 0.6,
+  "*mouth/mouth-angles-up": 0.2,
+  "eyes/eye-bag-incr": 0.35
  },
  "shoes": "shoes01",
  "uniform": {

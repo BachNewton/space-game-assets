@@ -2,7 +2,7 @@
  "species": "human",
  "body": {
   "gender": 0.05,
-  "age": 0.62,
+  "age": 0.68,
   "muscle": 0.45,
   "weight": 0.62,
   "height": 0.5,
@@ -27,15 +27,16 @@
  "hair_length": 0.006,
  "style": {
   "kind": "curls",
-  "length": 0.05,
-  "lift": 0.02,
-  "wave": 0.0042,
-  "turns": 2.2,
-  "cards": 1250,
+  "length": 0.034,
+  "lift": 0.026,
+  "wave": 0.0036,
+  "turns": 3.2,
+  "cards": 1700,
   "fine": 420,
-  "width": 0.0072,
+  "width": 0.0064,
   "part": 0,
-  "hairline": 0.004
+  "hairline": 0.004,
+  "back": 0.55
  },
  "brows": "eyebrow001",
  "brow_color": [
@@ -56,7 +57,8 @@
   "cheek/cheek-bones-incr": 0.25,
   "*mouth/mouth-angles-up": 0.35,
   "*nose/nose-scale-horiz-incr": 0.12,
-  "*mouth/mouth-laugh-lines-in": 0.3
+  "*mouth/mouth-laugh-lines-in": 0.45,
+  "eyes/eye-bag-incr": 0.25
  },
  "shoes": "shoes01",
  "uniform": {

@@ -1,0 +1,18 @@
+{
+ "id": "lock_song",
+ "kind": "fact",
+ "culture": "human",
+ "name": "Ysra sings",
+ "short": "Whether Ysra may sing in the corridor.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "type": "choice",
+  "start": "open",
+  "choices": [
+   "open",
+   "yes",
+   "no"
+  ]
+ }
+}

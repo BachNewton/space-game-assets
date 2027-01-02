@@ -1,0 +1,98 @@
+{
+ "id": "doctor_meets",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Face down",
+ "short": "The ship's doctor.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Medical",
+  "with": [
+   "crew_doctor"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_doctor"
+    }
+   ]
+  },
+  "again": false,
+  "first": "nobody_ill",
+  "nodes": {
+   "nobody_ill": {
+    "who": "crew_doctor",
+    "line": "Nobody's ill. Are you? No. Then you want to know who was.",
+    "intent": "She is used to first officers.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Is there anything I should know?”",
+      "next": "no_"
+     },
+     {
+      "text": "“I only wanted to say hello.”",
+      "next": "hello_"
+     }
+    ]
+   },
+   "hello_": {
+    "who": "crew_doctor",
+    "line": "Nobody does that here. Sit. Not on that, it's sterile.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "next": "my_harbor",
+    "intent": "She is pleased, and covers it."
+   },
+   "no_": {
+    "who": "crew_doctor",
+    "line": "No. If somebody can't stand their watch, I'll tell you that they can't. I won't tell you why.",
+    "intent": "It is a rule, and she has paid for it.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "next": "my_harbor"
+   },
+   "my_harbor": {
+    "who": "crew_doctor",
+    "line": "In my harbor it all hangs on a board. Who coughs, who drinks, who's pregnant. It has saved a lot of people. I read my own name there once, before I'd told my husband.",
+    "intent": "She says it lightly, and turns the page face down.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "next": "four_hundred"
+   },
+   "four_hundred": {
+    "who": "crew_doctor",
+    "line": "And now I have a case here that would help four hundred others. She says no, I mustn't write about it. I ask her each spring.",
+    "intent": "She would like to do it, and won't.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ]
+   }
+  }
+ }
+}

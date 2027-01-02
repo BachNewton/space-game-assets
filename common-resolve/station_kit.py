@@ -139,14 +139,14 @@ def files(bm, M, n, seed=1, open_=False):
             rounded(bm, q @ T3(.004 + r.normal(0, .0016), .002 + r.normal(0, .0022), .0024 + t * (k + .5)) @ kit.RZ(r.normal(0, .5)), (.215, .300, t * .90), P if k % 3 else kit.PALE, .0003, 1)
         kit.slab(bm, q @ T3(-.001, 0, h + .0048) @ Matrix.Rotation(math.radians(r.uniform(.1, .7)), 4, "Y"), .235, .320, .0022, cover, .006, edge=.0007, step=1)
         for k in range(r.integers(1, 4)):        # tabs that say where to look
-            rounded(bm, q @ T3(.122, -.10 + .065 * k, .004 + h * r.uniform(.2, .8)), (.024, .026, .0010), (RUSTP, B, OCHREP)[k], .0003, 1)
+            rounded(bm, q @ T3(.131, -.10 + .065 * k, .004 + h * r.uniform(.2, .8)), (.024, .026, .0010), (RUSTP, B, OCHREP)[k], .0003, 1)
         if h > .014:
             x = r.uniform(-.05, .05)
-            loft(bm, [[q @ Vector((x + u, y, zz)) for y, zz in ((-.1612, -.0002), (-.1612, h + .0062), (.1612, h + .0062), (.1612, -.0002))] for u in (-.004, .004)], HIDE, closed=False, cap=False)
-            loft(bm, [[q @ Vector((x + u, y, zz)) for y, zz in ((.1620, -.0002), (.1620, h + .0070), (-.1620, h + .0070), (-.1620, -.0002))] for u in (-.004, .004)], HIDE, closed=False, cap=False)
+            loft(bm, [[q @ Vector((x + u, y, zz)) for y, zz in ((-.1612, -.0002), (-.1612, h + .0074), (.1612, h + .0074), (.1612, -.0002))] for u in (-.004, .004)], HIDE, closed=False, cap=False)
+            loft(bm, [[q @ Vector((x + u, y, zz)) for y, zz in ((.1620, -.0002), (.1620, h + .0086), (-.1620, h + .0086), (-.1620, -.0002))] for u in (-.004, .004)], HIDE, closed=False, cap=False)
         if i == n - 1 and "LABEL" in RECTS:
-            paper(bm, q @ T3(-.03, .055, h + .0082), .10, .070, "LABEL")
-        z += h + .0074
+            paper(bm, q @ T3(-.03, .055, h + .0098), .10, .070, "LABEL")
+        z += h + .0100
     if "NOTE_0" in RECTS and n < 4:              # a sheet that was taken out and not put back
         q = M @ T3(.19 * (1 if seed % 2 else -1), -.17, 0) @ kit.RZ(r.uniform(-24, 24))
         for k in range(1 + seed % 3):
@@ -382,8 +382,8 @@ def tray(bm, a, b, top, rng, wide=.26, cables=7):
             p = M @ Vector((min(.10 + 1.6 * k, far - .05), s_ * (wide / 2 + .012), .03))
             sweep(bm, [p, Vector((p.x, p.y, top))], .004, S, 6)
     for k in range(cables):
-        y, r_ = (k - (cables - 1) / 2) * (wide - .05) / cables, rng.choice((.008, .011, .014))
-        sweep(bm, [M @ Vector((x, y + rng.gauss(0, .006), .012 + r_)) for x in np.linspace(0, far, max(3, int(far / .8)))], r_, (D, E, RUBBER, B, D, RUSTP, E)[k % 7], 7)
+        y, r_ = (k - (cables - 1) / 2) * (wide - .05) / cables, rng.choice((.007, .009, .012))
+        sweep(bm, [M @ Vector((x, y + rng.uniform(-.0014, .0014), .012 + r_)) for x in np.linspace(0, far, max(3, int(far / .8)))], r_, (D, E, RUBBER, B, D, RUSTP, E)[k % 7], 7)
 
 
 def sensor(bm, p):

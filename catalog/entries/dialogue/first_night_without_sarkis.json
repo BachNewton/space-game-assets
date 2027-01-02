@@ -193,7 +193,7 @@
    },
    "bring_them": {
     "who": "crew_chief_engineer",
-    "line": "I'm taking Wen to the medical bay. Stay at the coil. Just stay there, and call if it changes.",
+    "line": "The transporter's got no power tonight, so we walk. Wen, come on, medical bay. And you stay at the coil. Just stay there, and call if it changes.",
     "intent": "There is nobody else left to ask.",
     "performance": [
      {

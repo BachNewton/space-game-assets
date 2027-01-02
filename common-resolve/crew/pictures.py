@@ -1,6 +1,6 @@
 """Shared picture helpers for the human characters, and the pictures of crew and civilians.
 
-    python ..\\..\\tools\\run_blender.py pictures.py [--draft --out <folder>] [9 11 12 13 60 61]
+    python ..\\..\\tools\\run_blender.py pictures.py [--draft --out <folder>] [9 11 12 13 14 60 61]
 
 Imported by build_eva_suit.py.
 """
@@ -144,7 +144,8 @@ def shoot(name, loc, target, lens):
 
 
 if __name__ == "__main__":
-    every = ("9", "11", "12", "13", "60", "61")
+    every = ("9", "11", "12", "13", "14", "60", "61")
+    moment = dict(lindqvist=.5, anton=.34, koskinen=.45, nare=.62, sarkis=.28, brandt=.34, ruiz=.36, elder=.4, plum=.3, moss=.18, slate=.2)      # of Idle, when each does what only he or she does
     jobs = [a for a in args if a in every] or every
     floor, along = -1.0, -96.0                                                    # a clear stretch of the main street, which runs along Y
 
@@ -156,7 +157,7 @@ if __name__ == "__main__":
     if "9" in jobs:                                                               # as a player meets them: 3 m away, at eye height
         street()
         for c, x, y, t, smile in (("slate", -.78, .10, 10, .45), ("plum", 0, 0, 0, .3), ("moss", .78, .10, -10, .5)):
-            load(crew(c), (x, along + y, floor), t, "Idle", .1, smile=smile)
+            load(crew(c), (x, along + y, floor), t, "Idle", moment[c], smile=smile)
         shoot("9_crew_front", (0, along - 3.0, floor + 1.45), (0, along, floor + 1.02), 29)
     if "11" in jobs:
         street()
@@ -180,14 +181,20 @@ if __name__ == "__main__":
         commons()
         for i, (name, path, high) in enumerate(cast):
             x = (i - 3) * .74
-            load(path, (cx + x, cy + 1.2 - .10 * abs(i - 3), 0), -7 * x, "Idle", .1)
+            load(path, (cx + x, cy + 1.2 - .10 * abs(i - 3), 0), -7 * x, "Idle", moment[name])
         shoot("12_cast", (cx, cy - 3.9, 1.40), (cx, cy + 1.2, .93), 32)
         for name, path, high in cast if "13" in jobs else ():
             commons()
-            load(path, (cx, cy, 0), 14, "Idle", .1)
+            load(path, (cx, cy, 0), 14, "Idle", moment[name])
             s = bpy.context.scene
             s.render.resolution_x, s.render.resolution_y = 900, 1200
             shoot("13_whole_" + name, (cx, cy - 2.9, high * .80), (cx, cy, high * .53), 38)
+    if "14" in jobs:                                                              # what hands do while somebody waits
+        studio((1800, 700))
+        traced()
+        for i, (name, path) in enumerate((("ruiz", crew("ochre")), ("brandt", crew("brandt")), ("plum", crew("plum")), ("anton", person("anton")), ("koskinen", crew("koskinen")), ("slate", crew("slate")))):
+            load(path, ((i - 2.5) * .66, 0, 0), 12, "Idle", moment[name])
+        shoot("14_hands", (0, -3.6, 1.15), (0, 0, .93), 31)
     if "60" in jobs:
         studio()
         load(crew("slate"), (-1.42, .10, 0), 10, "Idle", .1, smile=.4)

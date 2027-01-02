@@ -111,7 +111,11 @@
   "sway": 1.0,
   "greeting": true,
   "stance_width": 0.8,
-  "manner": "restless"
+  "manner": "restless",
+  "also": [
+   "Seated_Floor",
+   "Seated_Floor_Listen"
+  ]
  },
  "pores": 0.35,
  "lash_color": [

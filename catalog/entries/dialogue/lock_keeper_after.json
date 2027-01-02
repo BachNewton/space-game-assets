@@ -1,0 +1,86 @@
+{
+ "id": "lock_keeper_after",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "So quiet here",
+ "short": "Signe Vasko has asked the lock keeper something.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_03",
+  "with": [
+   "crew_lock_keeper"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_lock_keeper"
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 2
+    }
+   ]
+  },
+  "again": false,
+  "first": "i_was_good",
+  "nodes": {
+   "i_was_good": {
+    "who": "crew_lock_keeper",
+    "line": "I didn't say one loud word in there. All day! I'm good at it, that's the worst part. And then she asks me why it's so quiet on this ship. Signe!",
+    "intent": "She hasn't got over it yet.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "branches": [
+     {
+      "when": {
+       "fact": "lock_song",
+       "is": "yes"
+      },
+      "next": "she_came"
+     }
+    ],
+    "next": "she_wants"
+   },
+   "she_came": {
+    "who": "crew_lock_keeper",
+    "line": "She came at eight. She stood there, where you're standing. I sang, and she told me that I was flat.",
+    "intent": "It has made her happy.",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "clear"
+     },
+     {
+      "look": "away"
+     }
+    ]
+   },
+   "she_wants": {
+    "who": "crew_lock_keeper",
+    "line": "I told her, Ilse sleeps behind there. So we went into the lock, the two of us, and shut it, and I sang in the lock.",
+    "intent": "She is proud of it.",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "clear"
+     },
+     {
+      "look": "player"
+     }
+    ]
+   }
+  },
+  "because": "Ysra closed the lock behind the player at {human_ice_station} and was quiet there all day. Signe heard it."
+ }
+}

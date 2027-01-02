@@ -151,6 +151,7 @@ def frame(at, z, x=(0, -1, 0)):
 
 
 LOOSE = 1                                        # how many times coarser round parts may be: more than 1 for a ship that breaks up
+coarse = lambda key: LOOSE > 1 and not isinstance(key, str) and key[1].startswith("Near_")     # noqa: E731   and handrails and the like get no bevels
 
 
 def rev(key, prof, M, mats, seg=32, part=(0, 1)):
@@ -180,6 +181,8 @@ def rev(key, prof, M, mats, seg=32, part=(0, 1)):
 def rod(key, a, b, r, mat, seg=16, end=None):
     a, b = Vector(a), Vector(b)
     L, r1, c = (b - a).length, r if end is None else end, min(r * .18, .12)
+    if coarse(key):
+        return rev(key, [(r, 0), (r1, L), (0, L)], frame(a, b - a), mat, -6)
     rev(key, [(0, 0), (r - c, 0), (r, c), (r1, L - c), (r1 - c, L), (0, L)], frame(a, b - a), mat, seg)
 
 
@@ -191,6 +194,8 @@ def block(key, M, w, d, h, mat, c=.08, r=.3):
         W, D, q = w / 2 - i, d / 2 - i, max(r - i, min(.02, r))
         return [M @ Vector((sx * (W - q) + q * cos(a), sy * (D - q) + q * sin(a), z))
                 for sx, sy, a0 in ((1, 1, 0), (-1, 1, 1), (-1, -1, 2), (1, -1, 3)) for a in (T / 4 * (a0 + t / k) for t in range(k + 1))]
+    if coarse(key):
+        return solid(key, [[M @ Vector((x * w / 2, y * d / 2, z)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z in (0, h)], mat, "top")
     if h < .05 and not isinstance(key, str) and key[1].startswith("Near_"):      # a plate on the hull: nobody sees its underside
         return solid(key, [loop(0, 0), loop(0, h - c), loop(c, h)], mat, "top")
     solid(key, [loop(c, 0), loop(0, c), loop(0, h - c), loop(c, h)], mat)

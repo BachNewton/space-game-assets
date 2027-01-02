@@ -95,6 +95,9 @@
   "cadence": 0.94,
   "stoop": 8,
   "head_pitch": 3,
-  "manner": "tired"
+  "manner": "tired",
+  "also": [
+   "Kneel"
+  ]
  }
 }

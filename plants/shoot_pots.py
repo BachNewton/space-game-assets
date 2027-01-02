@@ -35,6 +35,8 @@ AT, TO, FOV = vec(opt("--at", "0,-2.2,1.35")), vec(opt("--to", "0,0,.95")), floa
 SIZE, SAMPLES, SWAP, VIEWS, LIGHT = opt("--size", "1920x1080"), int(opt("--samples", "64")), opt("--swap", ""), opt("--views", ""), float(opt("--light", "1"))
 BACK = opt("--back", "")
 GROW = opt("--grow", "")
+NIGHT = opt("--night", "")                                            # the lamps are out
+SPLIT = opt("--split", "")                                            # a wall that parts the table in two
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 S.render.engine = "BLENDER_EEVEE_NEXT"
@@ -128,6 +130,8 @@ if A[0] == "table":
         o.data.materials.append(m)
     wall, top, soil, rim = flat("wall", (.20, .21, .22), .6, .001), flat("table", (.10, .105, .11), .5, .0005), flat("soil", (.030, .020, .013), .95, .012, 60), flat("rim", (.055, .065, .075), .45)
     box(-5, 5, 1.0, 1.1, 0, 3.4, wall), box(-5, 5, -5, 1.1, -.1, 0, wall), box(-1.9, 1.9, -.42, .36, .70, .74, top)
+    if SPLIT:
+        box(-.03, .03, -.36, 1.0, .74, 3.0, wall)
     T = .74
     for a in A[2:]:
         node, where = a.split("=")
@@ -178,7 +182,14 @@ if A[0] == "table":
             bpy.context.object.data.materials.append(rim)
             box(x - .30, x + .40, y + wire[1] + .01, y + wire[1] + .03, T, T + h + 1.5, wall, .003)
         put(node, Matrix.Translation((x, y, T + h - .004)) @ Matrix.Rotation(math.radians(float(turn[0])) if turn else 0, 4, "Z"))
-    if GROW:
+    if NIGHT:                                            # the lamps are out: only the door stands open
+        area((2.4, -2.2, 1.9), (0, .9, 1.4), 90, .5, 1.6, (.70, .80, 1))
+        w.node_tree.nodes["Background"].inputs[1].default_value = .10
+    elif SPLIT:
+        for x in (-.55, .55):
+            area((x, -1.3, 2.0), (x, 0, 1.1), 24, .7, .3, (1, .90, .78))
+        area((0, -2.6, 2.6), (0, 0, 1), 14, 1.6, 1, (.9, .95, 1))
+    elif GROW:
         area((0, -.1, 3.3), (0, -.1, 0), 150, 2.6, 1.4, (1, .97, .92)), area((-1.0, -2.6, 2.4), (0, 0, 1), 16, 1.6, 1.6, (.9, .95, 1))
     elif BACK:
         area((-.1, .9, 1.35), (0, 0, 1.1), 40, 1.6, 1.0, (1, .97, .92)), area((1.5, -2.2, 2.6), (0, 0, 1), 12, 1.2, 1.2, (.9, .95, 1))

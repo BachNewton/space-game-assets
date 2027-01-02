@@ -1,0 +1,48 @@
+{
+ "id": "crew_shuttle_pilot",
+ "kind": "character",
+ "culture": "pellin",
+ "name": "Mirrin Dace",
+ "short": "Flies the shuttles. She wants her own ship back.",
+ "long": "A third of a ship was hers, until two partners voted together. She means to buy it back, and has come aboard the one ship on which nobody is paid.",
+ "state": "ready",
+ "draft": true,
+ "notes": [
+  "Pellin, 41, wiry. Needs an own model and the clip of lying under a shuttle."
+ ],
+ "values": {
+  "species": "pellin",
+  "role": "Shuttle pilot",
+  "place": "human_ship",
+  "room": "Room_Cargo",
+  "person": "pellin_resident",
+  "stand_in": true,
+  "trust": 50,
+  "speaks": "Fast, teasing, haggles over everything. Gets short when it concerns her own ship.",
+  "habit": "Weighs things in her hand, as if to guess the price.",
+  "day": [
+   {
+    "watch": [
+     "day"
+    ],
+    "room": "Room_Cargo",
+    "about": "She lies under the shuttle. Only her boots can be seen."
+   },
+   {
+    "watch": [
+     "evening"
+    ],
+    "room": "Room_Cargo",
+    "about": "She sits in the open door of the shuttle and does sums.",
+    "cues": [
+     {
+      "look": "down"
+     }
+    ]
+   },
+   {
+    "about": "She is asleep in the shuttle."
+   }
+  ]
+ }
+}

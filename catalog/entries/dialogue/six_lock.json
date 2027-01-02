@@ -13,7 +13,8 @@
   "place": "human_ice_station",
   "room": "Room_Ice_Lock",
   "with": [
-   "ice_station_head"
+   "ice_station_head",
+   "crew_lock_keeper"
   ],
   "again": false,
   "first": "close_",
@@ -31,7 +32,7 @@
       "voice": "quiet"
      }
     ],
-    "next": "five_standing"
+    "next": "closed_"
    },
    "five_standing": {
     "who": "ice_station_head",
@@ -223,6 +224,18 @@
       "start": "six_table"
      }
     ]
+   },
+   "closed_": {
+    "who": "crew_lock_keeper",
+    "line": "Closed.",
+    "intent": "She has lowered her voice before anybody asked her to.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "away"
+     }
+    ],
+    "next": "five_standing"
    }
   }
  }

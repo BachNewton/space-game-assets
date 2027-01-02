@@ -1,0 +1,67 @@
+{
+ "id": "pilot_after_the_six",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Six passengers",
+ "short": "The pilot has flown people who didn't speak.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Cargo",
+  "with": [
+   "crew_shuttle_pilot"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_shuttle_pilot"
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 0.5
+    }
+   ]
+  },
+  "again": false,
+  "first": "not_a_word",
+  "nodes": {
+   "not_a_word": {
+    "who": "crew_shuttle_pilot",
+    "line": "Six people aboard, and not a word, the whole way. I told them the one about the customs officer. Nothing. And when I open the door, one of them says: that was funny.",
+    "intent": "She still has to laugh at it.",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "hint"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "my_two"
+   },
+   "my_two": {
+    "who": "crew_shuttle_pilot",
+    "line": "They've had a year in two rooms. I had half a year with mine, and we had three.",
+    "intent": "It has hit her, and she doesn't say what.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ]
+   }
+  },
+  "because": "Mirrin flew the shuttle that brought the six across after the player had been to them."
+ }
+}

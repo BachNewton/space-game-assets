@@ -59,8 +59,8 @@ CLIPS = ["Idle", "Walk", "Run", "Turn_L", "Turn_R", "Sit", "Seated", "Stand_Up",
          "Push_Off", "Catch_Grip", "Land", "Guard", "Strike_Light", "Strike_Heavy", "Block", "Dodge", "Stagger", "Shoot", "Crouch_Aim", "Crouch_Shoot", "Press", "Climb",
          "Talk_Firm", "Listen", "Draw", "Put_Away", "Melee_Guard", "Melee_Light", "Melee_Heavy", "Melee_Guard_2H", "Melee_Light_2H", "Melee_Heavy_2H", "Melee_Draw", "Melee_Put_Away",
          "Carry", "Carry_Walk", "Scan", "Treat"]
-EXTRAS = ["Seated_Hand_Rest", "Seated_Press", "Seated_Listen"]                 # only for whoever needs them: "also" in the settings names them
-LOOPS = {"Seated_Hand_Rest", "Seated_Listen", "Idle", "Walk", "Run", "Turn_L", "Turn_R", "Seated", "Console", "Talk", "Aim", "Crouch", "Lying", "Float", "Guard", "Crouch_Aim", "Climb",
+EXTRAS = ["Seated_Hand_Rest", "Seated_Press", "Seated_Listen", "Seated_Knit", "Seated_Floor", "Seated_Floor_Listen", "Kneel"]                 # only for whoever needs them: "also" in the settings names them
+LOOPS = {"Seated_Knit", "Seated_Floor", "Seated_Floor_Listen", "Kneel", "Seated_Hand_Rest", "Seated_Listen", "Idle", "Walk", "Run", "Turn_L", "Turn_R", "Seated", "Console", "Talk", "Aim", "Crouch", "Lying", "Float", "Guard", "Crouch_Aim", "Climb",
          "Talk_Firm", "Listen", "Melee_Guard", "Melee_Guard_2H", "Carry", "Carry_Walk", "Scan", "Treat"}
 
 # How a people moves. Human is 1 or 0 throughout, and the others are measured against it.
@@ -1527,6 +1527,65 @@ class Body(mv.Mover):
         r = self.r
         self.reach(p, t, wrist, act(D, r.along[t]), act(D, r.palm[t]), elbow)
 
+    def Seated_Knit(self):
+        """Knitting without a look at it: the left hand holds the needle with the work, the right one goes round its tip, stitch after stitch, and after a row both turn it."""
+        p, note = self.Seated()
+        p, r, k = p.copy(), self.r, self.r.size
+        u = np.arange(p.F) / (p.F - 1)
+        a = 2 * math.pi * 14 * u
+        rest = smooth(u, .46, .49) * (1 - smooth(u, .55, .58))                # the end of a row
+        go = 1 - rest
+        z = float(p.world("thigh_L")[1][0, 2]) + .165 * k
+        y = soft(self.front(p, np.full(p.F, z)), 6, True) - .150 * k
+        for t, sd in SIDE.items():
+            big = (1.0 if t == "R" else .3) * go
+            at = np.stack([sd * (.092 * k - .004 * np.cos(a) * big), y - .008 * np.sin(a) * big, z + .009 * np.cos(a) * big + .02 * rest], 1)
+            self.reach(p, t, at, vec(-sd * .80, -.52, -.12), vec(-sd * .25, .30, -.92), vec(sd * .8, .5, -.6))
+            p.curl(t, 34, self.s)
+        return p, dict(note, place=note["place"] + "; the knitting hangs on Hand_L")
+
+    def Seated_Floor(self, listen=0.0):
+        """On the floor with the knees drawn up, the forearms on the knees. listen: how far the head leans over, to an ear at the wall on the left."""
+        r, s, c = self.r, self.s, self.c
+        end, b = self.seated_pose()
+        F, e = 181, s["energy"] * c["life"]
+        u = np.arange(F) / (F - 1)
+        a = 2 * math.pi * u
+        breath = (1 - np.cos(a * 2)) / 2
+        look = curve([(0, 0), (.10, 0), (.20, 16), (.40, 14), (.50, 0), (.64, -12), (.82, -10), (.92, 0)], u, True) * e * (1 - listen)
+        p = Pose(r, F)
+        p.Q = {n: np.repeat(m, F, 0) for n, m in end.Q.items()}
+        p.root = np.repeat(vec(0, 0, .13 * r.size)[None], F, 0)
+        p.Q["hips"] = p.q("hips") @ rx(-10.0)
+        for n, deg in (("spine", 9 - .6 * breath * e), ("chest", 9 - .9 * breath * e), ("neck", -2 + .4 * breath * e), ("head", 2 + .5 * breath * e - 4 * listen)):
+            p.Q[n] = p.q(n) @ rx(np.broadcast_to(deg, (F,)))
+        for n, lean, turn in (("spine", 3, 0), ("chest", 5, .15), ("neck", 7, .35), ("head", 9, .5)):
+            p.Q[n] = p.q(n) @ ry(np.full(F, lean * listen)) @ rz(turn * look - 14 * listen * (n in ("neck", "head")))
+        feet = {}
+        for t, sd in SIDE.items():
+            D, at = (m[0] for m in self.still.world(f"foot_{t}"))
+            D = rz(-sd * 4.0) @ D
+            feet[t] = dict(ankle=np.repeat(vec(sd * .105 * r.size, -.50 * r.leg, at[2])[None], F, 0), D=np.repeat(D[None], F, 0), Dt=np.repeat(D[None], F, 0), on=np.ones(F, bool), hinge=act(D, np.array([1., 0, 0])))
+        for _ in range(2):
+            self.walk_on(p, feet, False)
+            self.rest_on_floor(p, True)
+        self.walk_on(p, feet, False)
+        for t, sd in SIDE.items():
+            knee = p.world(f"shin_{t}")[1]
+            far = .0
+            for _ in range(8):                                                # the sleeves lie on the trousers, not in them
+                self.reach(p, t, knee + vec(-sd * .035, -.055, .075 + far) * r.size, vec(-sd * .30, -.62, -.72), vec(-sd * .10, .62, -.74), vec(sd * .9, .35, -.35))
+                self.rest_hand(p, t, 4)
+                if self.r.inside(p, self.r.armpart, 0.0).max() < .004:
+                    break
+                far += .010
+        head = p.world("head")[1][0]
+        return p, dict(hips_xyz_m=[round(float(v), 3) for v in p.root[0]], head_xyz_m=[round(float(v), 3) for v in head], place="the origin is the floor under the hips" + ("; the wall is on the left of the head" if listen else ""))
+
+    def Seated_Floor_Listen(self):
+        """On the floor with an ear at the wall on the left, quite still."""
+        return self.Seated_Floor(1.0)
+
     # ---- falling, kneeling, crouching
     def rest_on_floor(self, p, loop=False, width=2, keep=None, floor=0.0):
         """Lifts the body wherever part of it would be under the floor."""
@@ -2612,6 +2671,37 @@ class Body(mv.Mover):
         loopy(p)
         at = (p.world("middle_01_L")[1] + p.world("middle_01_R")[1]).mean(0) / 2 if "middle_01_L" in self.r.at else p.world("hand_R")[1].mean(0)
         return p, dict(hands_work_at_xyz_m=[round(float(v), 3) for v in at])
+
+    def Kneel(self):
+        """On one knee, upright and in no hurry: one hand on the raised knee, the other hangs."""
+        r, s, c = self.r, self.s, self.c
+        t0, note = self.Treat()
+        F, e = 181, s["energy"] * c["life"]
+        u = np.arange(F) / (F - 1)
+        a = 2 * math.pi * u
+        breath = (1 - np.cos(a * 2)) / 2
+        p = Pose(r, F)
+        p.Q, p.root = {n: np.repeat(m[:1], F, 0) for n, m in t0.Q.items()}, np.repeat(t0.root[:1], F, 0)
+        i = self.idle_start(1)
+        look = curve([(0, 0), (.12, 0), (.22, 9), (.42, 8), (.52, 0), (.66, -10), (.82, -8), (.92, 0)], u, True) * e
+        for n, lean, part in (("spine", 4 - .6 * breath * e, 0), ("chest", 5 - .8 * breath * e, .15), ("neck", 5 + .4 * breath * e, .35), ("head", 7 + .5 * breath * e, .5)):
+            p.aim(n, np.repeat(i.world(n)[0], F, 0) @ rx(np.broadcast_to(lean, (F,))) @ rz(part * look))
+        up = max("LR", key=lambda t: float(p.world(f"shin_{t}")[1][0, 2]))    # the raised knee
+        for t, sd in SIDE.items():
+            p.Q[f"shoulder_{t}"] = np.repeat(i.q(f"shoulder_{t}"), F, 0)
+            if t == up:
+                knee, far = p.world(f"shin_{t}")[1], 0.0
+                for _ in range(8):
+                    self.reach(p, t, knee + vec(-sd * .01, .045, .065 + far) * r.size, vec(-sd * .22, -.80, -.45), vec(0, .45, -.89), vec(sd * .9, .4, -.3))
+                    self.rest_hand(p, t, 0)
+                    if self.r.inside(p, self.r.armpart, 0.0).max() < .004:
+                        break
+                    far += .008
+            else:
+                hip = p.world(f"thigh_{t}")[1]
+                self.reach(p, t, hip + vec(sd * .10, -.10, -.10) * r.size, vec(-sd * .15, -.45, -.88), vec(-sd * .95, .1, -.15), vec(sd * .7, .7, -.2))
+                self.rest_hand(p, t, 2)
+        return p, dict(eye_height_m=round(float(p.world("head")[1][0, 2] + r.eye - r.p("head")[2]), 3))
 
     # ---- talking and listening
     def idle_start(self, F):

@@ -1,0 +1,86 @@
+{
+ "id": "store_keeper_after",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Fourteen onions",
+ "short": "The store keeper counts.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Hallway_02",
+  "with": [
+   "crew_store_keeper"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_store_keeper"
+    },
+    {
+     "quest": "the_six",
+     "is": "done"
+    },
+    {
+     "did": "hours_with",
+     "to": "ice_station_head",
+     "at_least": 3,
+     "days_since": 0.5
+    }
+   ]
+  },
+  "again": false,
+  "first": "one_was",
+  "nodes": {
+   "one_was": {
+    "who": "crew_store_keeper",
+    "line": "Two crates, less one onion. I had reckoned with fourteen on the first evening. Ms. Quint took one, and asked if I'd write it down.",
+    "intent": "They have thought about it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“And did you?”",
+      "next": "i_did"
+     },
+     {
+      "text": "“She'll be back.”",
+      "next": "she_was"
+     }
+    ]
+   },
+   "i_did": {
+    "who": "crew_store_keeper",
+    "line": "Yes. She wanted to see it written. Then she took another one.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "intent": "They found it reasonable."
+   },
+   "she_was": {
+    "who": "crew_store_keeper",
+    "line": "She was. She sat with them for an hour. I read to her. She asked how it ends, and I told her that I'm only on the fourth crate.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "intent": "It was a good hour, and they'd like another."
+   }
+  },
+  "because": "The player brought the six aboard, and Pilar Quint went to see the two crates that Oriel had loaded for them."
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "id": "cook_meets",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Until she sends me home",
+ "short": "The ship's cook has a question about an oath.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Crew_Quarters",
+  "with": [
+   "crew_cook"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_cook"
+    }
+   ]
+  },
+  "again": false,
+  "first": "her_post",
+  "nodes": {
+   "her_post": {
+    "who": "crew_cook",
+    "line": "You've got Oduya's post. Have you got my oath, too?",
+    "intent": "He has waited for three weeks to ask it.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Which oath?”",
+      "next": "i_swore"
+     },
+     {
+      "text": "“I don't think so.”",
+      "next": "then_who"
+     }
+    ]
+   },
+   "then_who": {
+    "who": "crew_cook",
+    "line": "Then I don't know who has.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "next": "i_swore",
+    "intent": "He had hoped that it went with the post."
+   },
+   "i_swore": {
+    "who": "crew_cook",
+    "line": "I swore to her that I'd cook here until she sends me home. She sent me a card from her new ship. There's nothing about it on the card.",
+    "intent": "Nothing of it is meant as a reproach.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Then I'm sending you home.”",
+      "does": [
+       {
+        "set": "cook_oath",
+        "to": "asked"
+       }
+      ],
+      "next": "not_like_that",
+      "note": "Torve wants to be asked about his oath again when the six have eaten."
+     },
+     {
+      "text": "“Do you want to go home?”",
+      "does": [
+       {
+        "set": "cook_oath",
+        "to": "asked"
+       }
+      ],
+      "next": "my_son",
+      "note": "Torve wants to be asked about his oath again when the six have eaten."
+     },
+     {
+      "text": "“She'll have forgotten.”",
+      "next": "she_forgot",
+      "note": "Torve wants to be asked about his oath again when the six have eaten."
+     }
+    ]
+   },
+   "not_like_that": {
+    "who": "crew_cook",
+    "line": "You can do that. But you said it very fast. Ask me again when the six have eaten.",
+    "intent": "He has been hurt by quick people before.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ]
+   },
+   "my_son": {
+    "who": "crew_cook",
+    "line": "My son swears this winter. I'd have held the door for him. Ask me again when the six have eaten. They come first.",
+    "intent": "He has never told anybody aboard.",
+    "performance": [
+     {
+      "when": "before",
+      "look": "down"
+     },
+     {
+      "on": "Ask",
+      "mark": "ask",
+      "look": "player"
+     }
+    ]
+   },
+   "she_forgot": {
+    "who": "crew_cook",
+    "line": "She has. I haven't.",
+    "intent": "Without any anger.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "does": [
+     {
+      "set": "cook_oath",
+      "to": "asked"
+     }
+    ]
+   }
+  }
+ }
+}

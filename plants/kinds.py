@@ -149,7 +149,10 @@ GRASS = dict(
     name="grass", leaf_color=(.062, .112, .026), young_color=(.120, .190, .042), dry_color=(.270, .205, .100), back=(1.05, 1.05, 1.05), through=(2.2, 2.2, 1.2), share=.45, cells=(),
 )
 CLIMBER = dict(POTHOS, name="climber", form="sprawl", thin=5, pick=5, sheet="pothos", size=.150, rows=8, neglect=.20, lod=3, stalk=.10, stalk_r=.0022, stem_r=.0062, internode=.060)
-KINDS = {"climber": CLIMBER, "grass": GRASS, "hazel": HAZEL, "cherry": CHERRY, "elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
+# Plants from under other suns. Each has a file of its own that grows it; what is here are its colors
+TALLYFAN = dict(name="tallyfan", leaf_color=(.088, .046, .040), young_color=(.120, .138, .086), rib_color=(.215, .190, .125), stalk_color=(.120, .105, .070), back=(1.55, 1.50, 1.45), through=(3.2, 1.9, 1.1), share=.38)
+NIGHTPOD = dict(name="nightpod", leaf_color=(.085, .090, .072), stalk_color=(.075, .062, .050), back=(1, 1, 1), through=(1.3, 1.1, .9), share=.10)
+KINDS = {"nightpod": NIGHTPOD, "tallyfan": TALLYFAN, "climber": CLIMBER, "grass": GRASS, "hazel": HAZEL, "cherry": CHERRY, "elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
 
 # A shape of a kind: its seed, its age and where its light comes from (x, y, z: toward the lamps). `set` changes single values of its kind for it alone
 SHAPES = {
@@ -177,6 +180,8 @@ SHAPES = {
     # wire: where the wire stands that it climbs (x, y) and how high it has come; free: limits to the left and right
     "pothos_a": dict(kind="pothos", seed=5, light=(.3, -1.0, .8), stems=((1.17, 0), (.86, 0), (.40, .9), (.30, -.3)), wire=(.07, .136), free=(-.045, .45)),
     "pothos_b": dict(kind="pothos", seed=14, light=(-.2, -1.0, .8), stems=((1.08, 0), (.70, 0), (.34, 1.0), (.42, -1.1)), wire=(.03, .126), free=(-.35, .35)),
+    "nightpod_wall": dict(kind="nightpod"), "nightpod_patch": dict(kind="nightpod"),
+    "tallyfan_row_a": dict(kind="tallyfan"), "tallyfan_row_b": dict(kind="tallyfan"), "tallyfan_single": dict(kind="tallyfan"), "tallyfan_tray": dict(kind="tallyfan"),
     # a climber that nobody has cut back for years. runs: where each stem goes, as x and z on the wall; the plant hangs on a wall .14 m behind it
     "climber_wall": dict(kind="climber", seed=31, light=(.15, -1.0, .7), wall=.14, free=(-1.7, 1.7), wide=3.0, high=2.5, stems=30),
     "climber_pipe": dict(kind="climber", seed=47, light=(.1, -1.0, .1), free=(-1.55, 1.55), wide=2.6, pipe=.055, stems=12, hang=34),      # round a pipe .11 m thick; the pipe is not part of it

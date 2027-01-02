@@ -1,0 +1,125 @@
+{
+ "id": "pilot_meets",
+ "kind": "dialogue",
+ "culture": "human",
+ "name": "Nobody pays here",
+ "short": "The shuttle pilot and her third of a ship.",
+ "state": "ready",
+ "draft": true,
+ "values": {
+  "place": "human_ship",
+  "room": "Room_Cargo",
+  "with": [
+   "crew_shuttle_pilot"
+  ],
+  "starts_when": {
+   "all": [
+    {
+     "speaks_to": "crew_shuttle_pilot"
+    }
+   ]
+  },
+  "again": false,
+  "first": "what_would_you",
+  "nodes": {
+   "what_would_you": {
+    "who": "crew_shuttle_pilot",
+    "line": "What would you give for that shuttle? No, say a number. Any number.",
+    "intent": "She tries out everybody that way.",
+    "performance": [
+     {
+      "look": "player"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“It isn't for sale.”",
+      "next": "nobody_sells"
+     },
+     {
+      "text": "“Three crates of onions.”",
+      "next": "onions_"
+     }
+    ]
+   },
+   "nobody_sells": {
+    "who": "crew_shuttle_pilot",
+    "line": "Nothing is, here. It's dreadful.",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "hint"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "a_third",
+    "intent": "She feels at ease here, and finds that suspicious."
+   },
+   "onions_": {
+    "who": "crew_shuttle_pilot",
+    "line": "Done! See, one can talk with you.",
+    "performance": [
+     {
+      "face": "glad",
+      "strength": "clear"
+     },
+     {
+      "look": "player"
+     }
+    ],
+    "next": "a_third",
+    "intent": "Somebody is playing along at last."
+   },
+   "a_third": {
+    "who": "crew_shuttle_pilot",
+    "line": "A third of a ship was mine. A small one, she pulls to the left. Then the money ran out, and two people voted. And I go and sign on with the only ones who don't pay anybody!",
+    "intent": "She makes it a joke because it isn't one.",
+    "performance": [
+     {
+      "look": "away"
+     }
+    ],
+    "answers": [
+     {
+      "text": "“Why did you?”",
+      "next": "they_asked"
+     },
+     {
+      "text": "“What's she called?”",
+      "next": "her_name"
+     }
+    ]
+   },
+   "they_asked": {
+    "who": "crew_shuttle_pilot",
+    "line": "They had a shuttle with nobody to fly it, and I had a bag. That was all I thought.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "away"
+     }
+    ],
+    "intent": "For once she doesn't haggle."
+   },
+   "her_name": {
+    "who": "crew_shuttle_pilot",
+    "line": "I don't say that any more. I'll say it again when she's mine.",
+    "performance": [
+     {
+      "when": "before",
+      "pause": "beat"
+     },
+     {
+      "look": "down"
+     }
+    ],
+    "intent": "She misses her more than the two partners."
+   }
+  }
+ }
+}

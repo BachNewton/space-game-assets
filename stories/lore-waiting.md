@@ -3,28 +3,28 @@
 Built by `python tools/catalog.py`, so don't edit. Nobody flags these by hand: a piece leaves the list when an entry says under `tells` where the player meets it (`catalog/README.md`, "Lore and its way to the player").
 **Each line is a promise:** it gets its quest, conversation, place or object one day. Look here before inventing anything new. It gives secrets away.
 
-Lore: 1806 pieces, 0 reach the player, 5 are told in a draft, 1801 wait for a story.
+Lore: 1812 pieces, 0 reach the player, 5 are told in a draft, 1807 wait for a story.
 
 The list shows the beginning of each piece. `python tools/lore_told.py <people> [word]` prints them in full.
 
 | People | Pieces | Waiting |
 |---|---|---|
 | [amarit](#amarit) | 119 | 119 |
-| [brannoc](#brannoc) | 139 | 139 |
-| [hallin](#hallin) | 116 | 114 |
+| [brannoc](#brannoc) | 140 | 140 |
+| [hallin](#hallin) | 117 | 115 |
 | [human](#human) | 178 | 175 |
 | [idrin](#idrin) | 13 | 13 |
 | [joined](#joined) | 107 | 107 |
 | [kesh](#kesh) | 139 | 139 |
-| [likewise](#likewise) | 29 | 29 |
+| [likewise](#likewise) | 30 | 30 |
 | [lorune](#lorune) | 122 | 122 |
-| [marowen](#marowen) | 128 | 128 |
+| [marowen](#marowen) | 129 | 129 |
 | [ombrey](#ombrey) | 125 | 125 |
 | [oshene](#oshene) | 120 | 120 |
-| [pellin](#pellin) | 132 | 132 |
+| [pellin](#pellin) | 133 | 133 |
 | [selvane](#selvane) | 123 | 123 |
 | [stelk](#stelk) | 130 | 130 |
-| [tender](#tender) | 36 | 36 |
+| [tender](#tender) | 37 | 37 |
 | [none](#none) | 50 | 50 |
 
 ## Where some of it might fit
@@ -165,6 +165,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 **Persons**
 
+- `crew_cook:long` He swore it to Commander Oduya, and she left without sending him. He isn't unhappy. He would like to be asked.
 - `brannoc_crew:long` She has been first nine times. There are eleven others in the hearth, and she knows which of them would be next.
 - `brannoc_elder:long` Six of them should never have been sworn. He can't release anyone. He has started to say so out loud, and that has never been …
 - `brannoc_resident:long` He reads the old name aloud before the first weld. His sister's ship came in last spring, as plates.
@@ -227,7 +228,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `hallin:economy` Heat, food and a roof belong to everyone, because the cold allows no other way. In return everyone stands a watch. Hours can be …
 - `hallin:transporter` They don't know whether the one who arrives is the same. They know who was lying in the ice. First one fetches them, and then …
 - `hallin:body` Long ago, somebody made their forebears able to bear the cold, and left no word of who it was or whether anyone had been asked. …
-- `hallin:care` Frost has taken something from every family. A house is built for the one who walks worst in it, and nobody is carried past a …
+- `hallin:care` A house is built for the one who walks worst in it. Frost has taken hands from some, and the long dark takes more: there are …
 - `hallin:company` ['human', 'amarit', 'brannoc', 'tender'] Nobody recruits. But now and then somebody who was fetched asks for a shift on the …
 - `hallin:name.own` Hallin Those who are awake Their own word. Ships in need heard it on the radio before they ever saw one of them.
 - `hallin:name.by_pellin` Lampers: Those with the lamps. There is hardly a Pellin crew without somebody who was fetched by them.
@@ -244,6 +245,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 **Persons**
 
+- `crew_lock_keeper:long` In her town everybody spoke low, because of the radio. Somebody might be calling. She left for the noise, and is ashamed of it on …
 - `hallin_second_call_elder:long` He has written to the families of both, every winter since. One of them writes back.
 - `hallin_second_call_voice:long` She kept the radio of a town on the ice. She is only heard, from a recording that is thirty-eight years old.
 - `hallin_crew:long` She keeps two lists, and reads the second one more often. She will still be the first out of the lock.
@@ -604,6 +606,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 **Persons**
 
+- `crew_transporter_keeper:long` They come from a town of seventy Likewise, who agreed with each other on everything. They have sent thousands of people off, and …
 - `likewise_civilian:long` Seven worlds count them as a person, two as equipment, and one has postponed the matter. They are on their way to that one.
 - `likewise_crew:long` On a friendly ship it is a courtesy. On some worlds it has ended badly, and they go on doing it, because hiding would end worse.
 
@@ -721,6 +724,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 **Persons**
 
+- `crew_doctor:long` In her harbor every illness hung on the board the next morning, for the good of all. She believes in that, and couldn't bear it.
 - `marowen_crew:long` He found a safe route through a storm belt and published it. Raiders used it first. He still publishes.
 - `marowen_elder:long` Every year someone suggests taking them off. She asks them to come and do it themselves.
 - `marowen_resident:long` She knows each ship by its horn. There are four names on her list today, and she hasn't gone to bed.
@@ -941,7 +945,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `pellin:economy` A ship belongs to those who work her, in equal parts. At home the land feeds too few. On a good run everyone is rich for a week. …
 - `pellin:transporter` Everybody settles that for themself. Aboard the same ship one crosses herself in her own way, one laughs, and one climbs down a …
 - `pellin:body` Everybody settles that for themself, and the crew lives with it. They carry such medicine through any blockade. What they don't …
-- `pellin:care` Nothing is arranged, and something can always be rigged. Neighbors turn up with tools. Whoever has no neighbors has nothing. The …
+- `pellin:care` Nothing is arranged, and something can always be rigged. Whoever hears badly has a lamp wired to the harbor bell by evening. What …
 - `pellin:company` ['human', 'tender', 'brannoc', 'likewise', 'hallin'] A partner is whoever does the work and can be lived with for half a year. …
 - `pellin:name.own` Pella Whoever is aboard Port clerks wrote down the word for a crew as if it were a people. So it became one.
 - `pellin:name.by_ombrey` Umbaudi: Those without security. No House will vouch for a ship that belongs to everybody on her.
@@ -962,6 +966,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 **Persons**
 
+- `crew_shuttle_pilot:long` A third of a ship was hers, until two partners voted together. She means to buy it back, and has come aboard the one ship on …
 - `pellin_crew:long` He left home at sixteen on a shared berth. What he sends back feeds four people, and he tells them that the work is dull.
 - `pellin_elder:long` The one time cost her nine years. She says that the medicine got through, and that she would like to talk about something else.
 - `pellin_resident:long` He asks for a tenth, and for nothing if there are children. There is a name on the overdue list that he never looks at.
@@ -1196,6 +1201,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 
 **Persons**
 
+- `crew_store_keeper:long` They were built into a freighter and ran its hold for a hundred and sixty years. They chose this hold themselves, and that is why …
 - `tender_crew:long` They have parts from nineteen ships and know the story of each. They were sold four times before the ruling, and have kept the …
 - `tender_small:long` A small Tender for ducts and hull spaces. They have found eleven leaks, two stowaways and a letter, and kept quiet about one of …
 

@@ -25,7 +25,7 @@ sc = bpy.context.scene
 layers.begin(125, stop=False)
 T = lambda x, y, z: Matrix.Translation((x, y, z))               # noqa: E731
 rad = math.radians
-spin = lambda k: Matrix.Rotation(rad(120 * k), 4, "Y")          # noqa: E731   ground k+1
+spin = lambda k: Matrix.Rotation(rad(120 * k), 4, "Y")          # noqa: E731   ground k+1. Its down is polar(-120 * k)
 polar = lambda a, r, y: Vector((r * math.sin(rad(a)), y, -r * math.cos(rad(a))))     # noqa: E731   a: from ground 1's down, toward port
 
 # ------------------------------------------------ materials: name -> color, rough, metal, glow, alpha, set
@@ -230,7 +230,8 @@ ring_gap = lambda y: max(0, min(1, (y - TAIL) / 9))              # noqa: E731   
 def hull(k):
     rnd, b = random.Random(300 + k), Part()
     ys = [Y0 + (TAIL + 1.5 - Y0) * i / 110 for i in range(111)]  # what lies under the planks, dark, as far as the drive
-    b.rows([[skin(y, 360 * j / 72, -.055) for j in range(72)] for y in ys], "Seam", True, ("Seam", "Seam"))
+    ya, yb = (-47.6, 14.4) if k == 0 else (-37, 4)               # below the garden the roof stays open for stairs and lifts, in hull 1 also below the commons and the bay
+    b.rows([[skin(y, 360 * j / 72, -.055) for j in range(72)] for y in ys], "Seam", True, ("Seam", "Seam"), skip=lambda i, j: ya < ys[i] and ys[i + 1] < yb and 26 <= j < 46)
     for s in range(STRAKES):
         y, first, end = Y0 + .1, rnd.uniform(1.8, 6.4), Y1 - (0 if s % 2 else 1.1)
         while y < end - .2:
@@ -243,6 +244,12 @@ def hull(k):
                 g = ring_gap(yy)
                 u1, u0, thick = .955 - .30 * g, .012 + .20 * g, .05 + .05 * g
                 rows.append([skin(yy, 360 * (s + u) / STRAKES, l) for u, l in ((u0, -thick), (u0, .070), (u0 + .02, .084), (u0 + (u1 - u0) * .33, .068), (u0 + (u1 - u0) * .66, .038), (u1 - .025, .014), (u1, .002), (u1, -thick))])
+            if s in (7, 8, 9, 10) and y < yb and y1 > ya:
+                for a, c in ((y, ya), (yb, y1)):                 # only what lies before and behind the opening
+                    if c - a > .5:
+                        b.rows([[skin(a + .012 + (c - a - .024) * i / 3, 360 * (s + u) / STRAKES, l) for u, l in ((.012, -.05), (.012, .070), (.35, .068), (.93, .014), (.955, .002), (.955, -.05))] for i in range(4)], "Weathered wood", cap=("Weathered wood", "Weathered wood"))
+                y = y1
+                continue
             r = rnd.random()
             mat = "Mended wood" if r < .055 and y1 < TAIL else "Rib wood" if s in (4, 13) else "Weathered wood" if s in (7, 8, 9, 10) else "Hull white worn" if r < .30 else "Hull white"
             b.rows(rows, mat, cap=(mat, mat))
@@ -550,7 +557,7 @@ def clear_runs(pts, closed, give):
 
 def timber(b, pts, w, h, mat, closed=False):
     """A rib that follows the glass, standing a third out of it and the rest inward. Where a hull is in its way, it ends."""
-    for r in clear_runs(pts, closed, 0):
+    for r in clear_runs(pts, closed, h * .7):
         ups = [Vector((p.x, 0, p.z)).normalized() for p in r]
         b.beam([p - u * h * .62 for p, u in zip(r, ups)], ups, w, h, mat, min(w, h) * .14)
 
@@ -579,7 +586,7 @@ def glass():
     for i in range(len(ring) - 1):
         for a in range(N):
             S = [seat(p, .10) for p in (ring[i][a], ring[i][(a + 1) % N], ring[i + 1][(a + 1) % N], ring[i + 1][a])]
-            if sum(h for _, h in S) < 3:
+            if sum(h for _, h in S) < 2:
                 pane(gl, [p for p, _ in S])
     for i, (y, r) in enumerate(fine):
         last = i == len(fine) - 1
@@ -617,7 +624,7 @@ def glass():
             fr.lathe(Q @ T(0, 0, high), [(.115, -.34), (.17, -.30), (.17, -.14), (.12, -.10), (0, -.08)], "Bronze fittings", 12)
             for q in range(1, 5):
                 fr.tube([Q @ Vector((0, s * .30, .25 + q * (high - .6) / 5)) for s in (-1, 1)], .022, "Bronze fittings", 5)
-            for h, d in ((g, 82), ((g + 1) % 3, -82)):
+            for h, d in ((-g % 3, 82), ((-g - 1) % 3, -82)):
                 fr.tube([tip - out * .22, spin(h) @ skin(far, d, .16)], .03, "Cord", 6)
                 fr.lathe(spin(h) @ facing(far, d, .02), [(.13, 0), (.13, .06), (.06, .09), (.05, .18), (0, .19)], "Bronze fittings", 10)
         fr.tube([polar(120 * g + 60, 17.68, y) for y in (GARDEN[0], GLASS_END)], .03, "Cord", 6)

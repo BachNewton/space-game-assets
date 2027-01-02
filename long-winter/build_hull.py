@@ -21,7 +21,7 @@ HULL = empty("Hull", root)
 WAYS = ways()
 NEAR = {}                                             # bolts, grips and cords of a section, which only somebody near can see
 MARKS = {k: [] for k in ("Grab", "Escape", "RCS", "Muzzle", "Launcher")}
-form.layers.begin(130)                                                         # how far layers lie apart on something as large as a ship
+layers.begin(130)                                                         # how far layers lie apart on something as large as a ship
 COUNT = {"plates": 0, "gouges": 0}
 V = Vector
 
@@ -65,7 +65,7 @@ def mirrored(put):
 
 def shingle(bm, put, poly, h, tone, isle, mat=FROST, bevel=.035):
     """One plate. put(y, u, h) is the point h over the skin; h(y) is how high the plate lies there. Its rubbed edges shine through the paint."""
-    poly = clean(poly)
+    poly = clean(shrink(clean(poly), .010))                                    # a seam, so that the sides of neighbors don't lie in one plane
     if len(poly) < 3 or area(poly) < .15:
         return False
     rings = [(poly, lambda y: -.02, .45), (poly, lambda y: h(y) - bevel, .55), (shrink(poly, bevel), h, .74)]
@@ -96,7 +96,7 @@ def bolt(bm, at, out, r=.030, h=.028, mat=GREY):
 
 def gouge(bm, put, y, u, h, long_, wide, turn):
     """Where ice has torn the paint off: bright metal between two ragged lips."""
-    lay = layers.step(1)
+    lay = layers.step(2)
     c, s, n, side, flip = math.cos(turn), math.sin(turn), 7, ([], []), mirrored(put)
     for i in range(n + 1):
         t = i / n
@@ -137,12 +137,13 @@ def clad(name, bm, put, region, gaps=(), rows=3, long_=(2.3, 4.6), rise=(.035, .
     wider = [(a - .17, b + .17, c - .17, d + .17) for a, b, c, d in gaps]
     for r in range(rows):
         a, b = u0 + r * wide + .014, u0 + (r + 1) * wide - .014
-        y = y0 - rnd.uniform(0, long_[0])
+        y, odd = y0 - rnd.uniform(0, long_[0]), 0
         while y < y1 - .05:
             l = rnd.uniform(*long_)
             if y1 - (y + l) < 1.1:
                 l = y1 - y
-            cell = clip(clip(clip(clip(region, 1, 0, y + l), -1, 0, -y), 0, 1, b), 0, -1, -a)
+            cell = clip(clip(clip(clip(region, 1, 0, y + l), -1, 0, -y), 0, 1, b - odd * .007), 0, -1, -a - odd * .007)           # every other plate is a little narrower, where it lies under the next
+            odd = 1 - odd
             h = lambda q, s=y, z=l: rise[0] + (rise[1] - rise[0]) * min(max((q - s) / z, 0), 1)            # noqa: E731
             new = rnd.random()
             tone = rnd.uniform(.84, .99) if new > .07 else .60
@@ -190,8 +191,8 @@ def region_of(body, k, start=None, end=None, edge=.02):
     a, b = body.o[k], body.o[(k + 1) % len(body.o)]
     L = math.dist(a, b) / 2 - edge
     ends = sorted([-L, L] + ([body.at_height(k, body.bend)] if body.bend is not None and min(a[1], b[1]) < body.bend < max(a[1], b[1]) else []))
+    at = lambda u: body.bow((m + t * u).x, (m + t * u).z)                      # noqa: E731
     p = [(body.stern - .03, ends[0]), (body.stern - .03, ends[-1]), *((at(u) + .03, u) for u in ends[::-1])]
-    p = [(body.stern, ends[0]), (body.stern, ends[-1]), *((at(u), u) for u in ends[::-1])]
     p = p if area(p) > 0 else p[::-1]
     if start is not None:
         p = clip(p, -1, 0, -start)
@@ -427,6 +428,7 @@ for a, lower, upper in ((60, "Port", "Top"), (120, "Top", "Starboard"), (0, "Low
     y0 = max(HOUSES[lower][1], HOUSES[upper][1]) + 3.2
     for r, size, mat in ((11.25, .24, FROST), (10.55, .17, CORAL)):
         for s, e in ((y0, -12.6), (-3.4, 15.4), (28.6, 39.2)):
+            s, e = (s, e) if mat == FROST else (s + .8, e - .8)
             pipe_run(bm, [polar(a, r - 1.2, s), polar(a, r - .25, s + .1), polar(a, r, s + .5), polar(a, r, e - .5), polar(a, r - .25, e - .1), polar(a, r - 1.2, e)], size, mat, 14)
             for i in range(int((e - s - 2) / 3) + 1):
                 y = s + 1 + i * 3

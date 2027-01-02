@@ -774,7 +774,7 @@ def view(files, to):
                 if k:
                     still(beside(f, k, to), os.path.join(at, f"light{k}.glb"), False)
             jobs.append(dict(folder=at, middle=middle, across=across, light=light, distances=seen, views=list(EYES.values()), frames=frames))
-        blender("lod_view.py", jobs, tmp)
+        blender("lod_view.py", jobs, tmp, "--here")                   # its models lie in folders that only this computer has
         for f, job in zip(files, jobs):
             read = lambda n: np.asarray(Image.open(os.path.join(job["folder"], n + ".png")).convert("RGBA"), float) / 255
             lin = lambda x: (np.where(x[..., :3] <= .04045, x[..., :3] / 12.92, ((x[..., :3] + .055) / 1.055) ** 2.4) @ (.2126, .7152, .0722)) * x[..., 3]
