@@ -24,8 +24,12 @@ Combat isn't the priority of the game.
   - **The places come first, and never a grid.** Ships, stations and worlds are built as real places to walk through. A fight uses the furniture that is there: a table, a console, a doorway.
     Proposed (Claude): spots with cover are found by a tool from the shapes that are there, and movement is free, without tiles.
   - **Seen through the player's own eyes,** as everything else. Being behind cover must not leave the player blind: what helps them decide comes before what would be realistic.
-    Proposed (Claude): while nothing moves forward, they may lean out and look around without risk. What anybody on their side can see, they see too, as an outline through whatever is in the way, and where somebody was last seen stays marked.
-    The hand scanner shows the room from above. The others call out what they see.
+  - **The science tool shows where everybody is,** on its own screen in the player's hand. It scans for life. Aboard, the ship's sensors feed it, so as a rule the position of every enemy is known exactly.
+    On an away mission there are no such sensors. There the tools of the whole team work together by themselves and work out positions from several places at once. So the more of them there are, and the further apart they stand, the better the picture.
+    Proposed (Claude): while nothing moves forward, the player may lean out and look around without risk.
+  - **Death is final, for the player and for the crew.** So fights are very rare, and each is a great risk. When one goes badly, running is the better choice.
+  - **The wounded have to get to the medical bay.** To retreat and recover is better than to die.
+    Proposed (Claude): there is always a way to retreat and it can be seen from the start; somebody who goes down is wounded first, and dies only if nobody gets them out.
 - **Ship against ship,** in real time: the crew handles threats by itself. The player guides how, by orders and suggestions: what comes first, which targets, where resources go, and which tactics are used.
 - **Nobody else is ever controlled by the player,** on foot or aboard. They guide the others and set priorities. The others have a mind of their own: they judge the situation, act by themselves, and sometimes do what the player doesn't agree with.
 
@@ -40,6 +44,7 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 ## Still open
 
 - Whether the player ever flies a ship or shuttlecraft by hand.
-- What happens when the player loses a fight.
+- How the game goes on when the player's character dies.
+- How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
 - What a scan gives the player, and what they do with it.
 - Which other guides have to change to match this file.
