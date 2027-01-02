@@ -13,6 +13,8 @@ What is still open stands at the end.
   - **The character is given:** one certain person, of one species and culture, on one certain ship. That gives the story more control. What matters to them, and which choices they make, is up to the player.
 - **Playing with a friend joins the two.** The friend plays a sandbox in the host's world, and can at any time leave their own ship, board the host's, and take part in the story.
 
+**First comes a small sandbox:** one star system, the Common Resolve, a station, a shuttlecraft, one away mission, one fight on foot, one conversation, and a friend who can join. What it takes stands in `engine-needs.md`.
+
 ## What the player does
 
 - **First person.** They walk and run through ships, stations and away missions.
@@ -106,6 +108,5 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 - Whether gear is chosen before an away mission. Deferred.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
-- What the first playable version holds.
 - Who the character of the story is. Claude writes a first draft.
 - Which other guides have to change to match this file.

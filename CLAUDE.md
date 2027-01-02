@@ -2,6 +2,8 @@
 
 **Building a game with these assets?** Read [building-a-game.md](building-a-game.md): what to load, in which order, and how to check it. The rest of this file is for changing the assets.
 
+**How the game plays** stands in [game-design.md](game-design.md), decided by Kyle. It counts over every other guide. What it takes from the engineers: [engine-needs.md](engine-needs.md).
+
 **The goal: this repo provides every asset that a space game needs.** Engineers build the engine and plug these in; they create nothing
 of their own. `asset-list.md` lists what is ready and what is missing. Keep it up to date.
 
