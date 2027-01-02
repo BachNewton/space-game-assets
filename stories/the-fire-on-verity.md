@@ -26,8 +26,8 @@ A clearing in the forest: the fire in its ring of dark stones, a hut with two be
 ## 1. From orbit
 
 - **Seen:** on the night side, among forests without a light, one warm point.
-- **The ship's scan, first look:** "Open fire. Uninhabited forest. Five people beside it."
-- **Closer:** "The same fire stands in every picture of this forest for thirty-three years. Since yesterday there are five people beside it. Before that there was one."
+- **The ship's scan, first look:** "Open fire. Forest, no settlement. Five people nearby."
+- **Closer:** "The same fire stands in every picture of this forest for thirty-three years. Since yesterday there are five people there. Before that there was one."
 - Nobody gives an order to go down. The player can fly on.
 
 **What can be prepared.** Each is a page on the data pad, found by asking the ship's computer about the place, the fire or the stones:
@@ -42,7 +42,7 @@ A clearing in the forest: the fire in its ring of dark stones, a hut with two be
 
 - **By shuttle:** it lands in open ground. Ruk sees it, and the four expect somebody who comes on foot.
 - **By transporter, out of sight of the clearing:** as by shuttle, but nobody has seen it.
-- **By transporter into the clearing:** all four have their weapons up at once, and nobody shoots. Talk 3 begins at `beamed`. Asta says on the spot what is wrong, and what puts it right, so nobody has to have read it.
+- **By transporter into the clearing:** all four have their weapons up at once, and nobody shoots. Talk 3 begins at `beamed`. Asta says on the spot what is wrong, and what puts it right, so nobody has to have read it. Until they have heard a name, the weapons stay up and follow the player. Whoever walks back among the trees is let go.
 
 **Who comes along.** Up to three, and anybody will do. What they notice depends on what kind of person they are. Each says one thing at a place, and only if they are there:
 
@@ -56,12 +56,12 @@ A clearing in the forest: the fire in its ring of dark stones, a hut with two be
 
 ## 3. What the science tool says
 
-It can be used from the trees, unseen, as well as in the clearing.
+It can be used from the trees, unseen, as well as in the clearing. Only the closer look at the hatch has to be taken beside it, with everybody watching. Until then the player knows of a large charge, and no more.
 
 | At | First look | Closer |
 |---|---|---|
 | The fire | "Wood fire. Ring of stones that aren't from this world." | "Ash, in layers. One for each night, thirty-three years of them. Footprints of two people in the lower ones. Further up, of one." |
-| The hatch | "Metal shaft, four meters deep. Explosive charge, large." | "Full of water. The charge is dissolved, and has been for twenty-nine years. It can't go off. Something lives in there." |
+| The hatch | "Metal shaft, four meters deep. Explosive charge, large." | "Full of water, for twenty-nine years. What the charge was made of has dissolved in it. Something lives in there." |
 | The stone by the stream | "Salt, for cooking. A knitted cap." | "Salt of many years, in the cracks. Two people have worn the ground here. They have never stood here on the same day." |
 
 **Knowing that the charge is dead opens intents in all three talks.** Nobody asks the player what the tool has shown. If they never look closer, nobody finds out, unless the hatch is opened.
@@ -148,7 +148,7 @@ Hadrek: I know. It was on the radio, in the third year. I was glad. But nobody h
 -> h_guard
 
 ### h_runa
-Hadrek: Runa's. She lay down in the eleventh winter, and in the morning I made her bed. Since then I've made it every morning. It's a bed.
+Hadrek: Runa's. The two of us came down here together. She lay down in the eleventh winter, and in the morning I made her bed. Since then I've made it every morning. It's a bed.
 -> h_guard
 
 ### h_salt
@@ -190,7 +190,7 @@ Hadrek: The young one's got everything with her that she owns. It fits in one ba
 
 ### h_look
 Hadrek: I've sworn to guard it. Nobody said anything about looking.
--> h_guard
+-> h_truth
 
 ### h_offer
 Hadrek *(sits down, on the one that wobbles)*: You. Hm. Whoever stands here when the sun comes up has it. Then it's theirs, and they decide about it, and not me. And you can't go away before that.
@@ -251,7 +251,7 @@ Tyra: At home there are eleven trees. They've got names. This one here hasn't ev
 -> t_bag
 
 ### t_bag
-Tyra: I'm taking over from him. From tomorrow on. I've known him since yesterday. He's smaller than they tell it.
+Tyra: I'm taking over from my grandfather. The hatch, the fire, all of it. From tomorrow on. I've known him since yesterday. He's smaller than they tell it.
 
 **Tell her that the charge has been dead for twenty-nine years** -> t_truth
 Only if: the player has looked closer at the hatch. Whoever promised Hadrek to say nothing reads: Break your promise to Hadrek, and tell her that the charge has been dead for twenty-nine years.
@@ -371,7 +371,7 @@ Asta *(lowers her weapon, and the others follow, Gorm last)*: Good. Saying it on
 -> edge
 
 ### edge
-Asta: You can see our hands, and we can see yours. Leave the fire alone, and the hatch, and then nobody has to get up. What do you want here?
+Asta: I'm Asta. That's Hadrek at the fire, my father. Leave the fire alone, and the hatch. There's enough under it for this whole hill. What do you want here?
 
 **Tell them all that the charge has been dead for twenty-nine years** -> f_truth
 Only if: the player has looked closer at the hatch. Whoever promised Hadrek to say nothing reads: Break your promise to Hadrek, and tell them that the charge has been dead for twenty-nine years.
@@ -585,7 +585,7 @@ Nobody tells the player what was right. The ship's log asks for one sentence abo
 - **The places that give cover:** the woodpile, the hut, the hull plate, boulders and trunks. The fire gives light to both sides.
 - **Whoever stood their ground and goes down is spared.** Asta's people lay them beside the fire. Nobody of the player's team is killed who is lying down.
 - **Giving up:** saying so aloud ends it. They take the weapons, lay them on the flat stone by the stream, and let everybody go on foot.
-- **Running:** they come after them, as far as the shuttle, and call what they think of it. Being beamed out counts as running. Two things end it: reaching the ship, or Hadrek. If the player greeted him by name, and the fire is still burning, he calls from the clearing: "Let them go! They knew who I am." Then it is quiet behind them.
+- **Running:** they come after them, as far as the shuttle or the edge of the forest, and call what they think of it. Whoever of the player's team is down has to be carried, or stays behind and is spared. Being beamed out counts as running. Two things end it: reaching the ship, or Hadrek. If the player greeted him by name, and the fire is still burning, he calls from the clearing: "Let them go! They knew who I am." Then it is quiet behind them.
 
 **Afterward:**
 
