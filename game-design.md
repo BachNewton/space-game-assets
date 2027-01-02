@@ -15,6 +15,14 @@ What is still open stands at the end.
   The captain is easygoing, trusts them and does what they say. Now and then a story has the captain disagree and goes in a direction that the player can guide but not control, or has no say in at all.
 - **They explore:** with the starship and its scanners, and on away missions with a scanning tool in the hand.
 
+## Away missions
+
+- **The player chooses who comes along,** as in Mass Effect. There are two kinds of people to choose from:
+  - **Crew members with a story.** They are more skilled, a mission together builds the relationship, and if they die they are gone from every story.
+  - **Crew members without a story.** They can die without any consequence for a story. They are less skilled and capable, and a mission with them builds no relationship.
+- **To prepare is to understand what one is going into:** by scanning, by diplomacy, and by talking to other cultures. Sometimes the player is underprepared and has to work it out on the spot.
+- **Little to manage.** Which gear can be chosen, if any, is decided later. It won't be much.
+
 ## Combat
 
 Combat isn't the priority of the game.
@@ -46,7 +54,8 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 ## Still open
 
 - Whether the player ever flies a ship or shuttlecraft by hand.
-- How one prepares for a fight.
+- Whether gear is chosen before an away mission. Deferred.
+- What relationships lead to, and whether romance is possible.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
 - What a scan gives the player, and what they do with it.
 - Which other guides have to change to match this file.
