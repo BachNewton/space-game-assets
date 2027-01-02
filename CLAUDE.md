@@ -6,9 +6,11 @@
 
 **The engineers are reached through [issues in their repo](https://github.com/fore5fire/stellar-engine/issues).** That is the only channel, and the only place where our needs are written down.
 
-- **Say what the player should experience and why, never how to build it.** An issue is a product requirement with a clear design intent: what we want, why, what we need, and when it is done, seen from the player. No formats, file names, technology, numbers for the engine or structure of the code: how it is done is up to the engineers.
+- **Ask for an ability, never for our game.** The engine has to stay independent of our mechanics and could carry another game: it makes things possible, and we decide by content and rules what happens with them. So an issue asks for "conversations whose form we can design" and not for our four tones.
+  Each says what we need, why, what stays with us, and when it is done. Our own mechanics, rules, stories and names appear only under "Example from our game", in two or three sentences, to show why we ask.
+- **Say what should be possible and why, never how to build it.** These are product requirements with a clear design intent. No formats, file names, technology or structure of the code: that is up to the engineers.
 - Look through the issues before adding one, and keep them true: rewrite or close what the design has overtaken, and answer questions there.
-- Each carries a type and a priority (1 the small sandbox, 2 what stories need, 3 later), as labels where we may set them, otherwise in its first lines.
+- Each carries a type and a priority (1 the small sandbox, 2 next, 3 later), as labels where we may set them, otherwise in its first lines.
 - Posted with the `BachNewton` account, and opening with `_🤖 Written by Claude for Kyle_`.
 
 **Assets for the small sandbox come first,** and those for stories later. The list is at the top of `asset-list.md`.
