@@ -1,0 +1,26 @@
+{
+ "id": "plant_housetree",
+ "kind": "plant",
+ "culture": "ombrey",
+ "name": "House tree",
+ "state": "ready",
+ "short": "A tree with leaves like roof tiles, and flowers that let clear drops fall all day.",
+ "long": "It needs many times the water of any other tree, and shows what a House can afford to waste. Its twin from last month waits at the service lift. Nothing is wrong with it.",
+ "model": "plants/housetree/housetree.glb",
+ "values": {
+  "form": "tree",
+  "shapes": {
+   "housetree_hall": {
+    "height_m": 2.99
+   },
+   "housetree_retired": {
+    "height_m": 2.99
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

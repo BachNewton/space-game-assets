@@ -1,0 +1,29 @@
+{
+ "id": "plant_ironthorn",
+ "kind": "plant",
+ "culture": "brannoc",
+ "name": "Ironthorn",
+ "state": "ready",
+ "short": "A shrub with thorns as hard as iron, a dead bough of it, and the beam that carries the oaths.",
+ "long": "Each hearth that swore drove one thorn into the beam. Eleven stand together. The twelfth hole was bored and never used, and fingers have worn its rim smooth.",
+ "model": "plants/ironthorn/ironthorn.glb",
+ "values": {
+  "form": "shrub",
+  "shapes": {
+   "ironthorn_bush": {
+    "height_m": 1.12
+   },
+   "oathbeam": {
+    "height_m": 0.26
+   },
+   "ironthorn_bough": {
+    "height_m": 0.67
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "plant_moorvine",
+ "kind": "plant",
+ "culture": "marowen",
+ "name": "Moorvine",
+ "state": "ready",
+ "short": "A climber whose stems grow together where they touch, and bear fruit only there.",
+ "long": "Each half of a fruit comes from another stem. A vine that grows alone stays thin and bears nothing, so nobody plants one.",
+ "model": "plants/moorvine/moorvine.glb",
+ "values": {
+  "form": "food",
+  "shapes": {
+   "moorvine_net": {
+    "height_m": 2.22
+   },
+   "moorvine_post": {
+    "height_m": 2.39
+   },
+   "moorvine_young": {
+    "height_m": 0.84
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

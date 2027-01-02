@@ -129,7 +129,9 @@ if A[0] == "table":
         q.width, q.segments = r, 3
         o.data.materials.append(m)
     wall, top, soil, rim = flat("wall", (.20, .21, .22), .6, .001), flat("table", (.10, .105, .11), .5, .0005), flat("soil", (.030, .020, .013), .95, .012, 60), flat("rim", (.055, .065, .075), .45)
-    box(-5, 5, 1.0, 1.1, 0, 3.4, wall), box(-5, 5, -5, 1.1, -.1, 0, wall), box(-1.9, 1.9, -.42, .36, .70, .74, top)
+    box(-5, 5, 1.0, 1.1, 0, 3.4, wall), box(-5, 5, -5, 1.1, -.1, 0, wall)
+    if any(",bare,-.74" not in a for a in A[2:]):                       # a table, unless all of them stand on the floor
+        box(-1.9, 1.9, -.42, .36, .70, .74, top)
     if SPLIT:
         box(-.03, .03, -.36, 1.0, .74, 3.0, wall)
     T = .74

@@ -1,0 +1,26 @@
+{
+ "id": "plant_saltreed",
+ "kind": "plant",
+ "culture": "marowen",
+ "name": "Salt reed",
+ "state": "ready",
+ "short": "Reeds that drink salt water and wear the salt as white collars.",
+ "long": "Each collar marks a height at which the water once stood for long, so a reed is a record of its basin. The salt is knocked off into a bowl and goes to the table.",
+ "model": "plants/saltreed/saltreed.glb",
+ "values": {
+  "form": "grass",
+  "shapes": {
+   "saltreed_bank": {
+    "height_m": 1.1
+   },
+   "saltreed_clump": {
+    "height_m": 0.87
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

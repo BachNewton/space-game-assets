@@ -1,0 +1,29 @@
+{
+ "id": "plant_stowburr",
+ "kind": "plant",
+ "culture": "pellin",
+ "name": "Stowburr",
+ "state": "ready",
+ "short": "A climber that came aboard on a sleeve and winds round a cold pipe.",
+ "long": "It needs no soil, only the water that settles on cold metal. When the pipe runs warm, its beads shrink within days. Each harbor has its own burrs, so they tell where a cargo has lain.",
+ "model": "plants/stowburr/stowburr.glb",
+ "values": {
+  "form": "climber",
+  "shapes": {
+   "stowburr_pipe": {
+    "height_m": 0.15
+   },
+   "stowburr_young": {
+    "height_m": 0.1
+   },
+   "stowburr_loose": {
+    "height_m": 0.03
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

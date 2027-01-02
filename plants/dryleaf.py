@@ -67,7 +67,10 @@ def things(far):
         t = np.linspace(0, 1, n)
         line = lambda t: np.stack([.006 * np.sin(np.asarray(t) * 3.1), L * (np.asarray(t) - .5), .0125 + .0045 * np.sin(np.asarray(t) * 4.2 + .6)], -1)     # noqa: E731
         foot = .0011 * np.exp(-t / .05)
-        pipe(w, line(t), (.00135 - .0007 * t + foot) * np.where(t == 0, .1, 1), 7 if kept else 3, np.ones(3), np.zeros(4), 4 if far else 8, long=.06)
+        t, foot = np.r_[0, 0, t[1:]], np.r_[0, foot[0], foot[1:]]                # the foot is closed
+        P = line(t)
+        P[0] -= (P[2] - P[1]) * .02
+        pipe(w, P, np.where(np.arange(len(t)) == 0, .0004, .00135 - .0007 * t + foot), 7 if kept else 3, np.ones(3), np.zeros(4), 4 if far else 8, long=.06)
         for i in range(12):                                            # eleven in pairs that are a little apart, and one at the end
             s = (-1 if i % 2 else 1) if i < 11 else 0
             z = .24 + .068 * i if i < 11 else 1.

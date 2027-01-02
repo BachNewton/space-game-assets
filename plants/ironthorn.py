@@ -72,6 +72,8 @@ def bush(w, q, state, far, rng, luck):
         for j in range(n):                                             # each joint turns a little against the last: wood that has to carry iron grows in angles
             s = np.array((math.cos(twist + j * 2.4), math.sin(twist + j * 2.4), 0))
             d = norm(d + .24 * s * (1 if j % 2 else -1) + bend + np.array((0, 0, .07)))
+            if q.get("cut"):                                          # it hangs on a wall: nothing grows into that
+                d = norm(np.array((d[0], min(d[1], (.03 - P[-1][1]) * 4), d[2])))
             P.append(P[-1] + d * joint * (1 + .2 * rng.normal()))
             Rr.append(r * (1 - .78 * (j + 1) / n))
             Dd.append(d)
@@ -93,6 +95,8 @@ def bush(w, q, state, far, rng, luck):
             if depth < 2 and j > 1 and j < len(P) - 1 and k[0] < (.62 if depth == 0 else .30) and high[j] > .12:
                 a = twist + j * 2.4 + .5 * e[0]
                 o = norm(np.array((math.cos(a), math.sin(a), 0)) + .55 * d)
+                if q.get("cut"):
+                    o = norm(np.array((o[0], min(o[1], .1), o[2])))
                 todo.append((P[j], o, long * (1 - j / len(P)) * (.75 + .2 * k[1]) + .10, Rr[j] * .72, depth + 1, a + 1))
             for s in (-1, 1):
                 if k[1 + (s > 0)] > .25 + .9 * high[j] + .25 * depth or dry and k[3] < .38:
@@ -102,12 +106,14 @@ def bush(w, q, state, far, rng, luck):
                 o = np.array((math.cos(a), math.sin(a), 0))
                 o = norm(o - d * (o @ d))
                 way = norm(o * (1 - shut) + d * (.55 + .75 * shut) + np.array((0, 0, .45 * (1 - shut))))
+                if q.get("cut"):
+                    way = norm(np.array((way[0], min(way[1], .15), way[2])))
                 side = norm(np.cross(way, np.cross(way, (0, 0, 1.)) + 1e-6))         # edge up: the sun at noon finds no face to burn
                 size = (.060 + .055 * k[4]) * (1 - .22 * (j / len(P)))
                 thorn(w, P[j] + way * Rr[j] * .6, way, side, size, state, far, np.ones(3) * (.75 + .25 * k[5]), np.array((.25 * high[j] ** 2, .10, phase, 0)), rust=dry or k[5] < .07 + .12 * (state == "thirsty"))
         e = rng.normal(size=3)
         thorn(w, P[-1] - Dd[-1] * .004, Dd[-1], norm(np.cross(Dd[-1], (e[0], e[1], .3))), .085, state, far, np.ones(3), np.array((.25 * high[-1] ** 2, .1, phase, 0)), rust=dry)
-    for i in range(min(fallen, 60) // (2 if far else 1)):
+    for i in range(0 if q.get("cut") else min(fallen, 60) // (2 if far else 1)):
         k = luck.random(5)
         r, a, t = .05 + .34 * k[0] ** .7, 6.28 * k[1], 6.28 * k[2]
         thorn(w, np.array((r * math.cos(a), r * math.sin(a), .004 + .002 * (i % 4))), np.array((math.cos(t), math.sin(t), .03)), np.array((-math.sin(t), math.cos(t), .2 * k[3])), .07 + .04 * k[4], state, far, np.ones(3) * .9, np.zeros(4), rust=1)
@@ -120,7 +126,7 @@ def grow(name, state, far):
 
 
 L, DEEP, HIGH = 2.30, .22, .25                                          # the beam: origin in the middle of its lower face, its front toward +Z
-OATHS = [(-.66 + .056 * i + .010 * math.sin(i * 2.3), .142 + .016 * math.sin(i * 1.7 + .5)) for i in range(11)]
+OATHS = [(-.72 + .068 * i + .010 * math.sin(i * 2.3), .157 + .030 * (1 if i % 2 else -1) + .010 * math.sin(i * 1.7)) for i in range(11)]
 HOLE = (.585, .140)
 
 
@@ -195,10 +201,10 @@ def things(far):
     luck = np.random.default_rng(57)
     for i, (x, z) in enumerate(OATHS):                                 # each was driven in by another hand
         k, e = luck.random(3), luck.normal(size=3)
-        way = norm(np.array((.30 * e[0], -1, .22 + .20 * e[1])))
-        side = norm(np.array((1., 0, .55 * e[2])))
-        foot = np.array((x, -DEEP / 2 + .018, z))
-        thorn(thorns, foot, way, side, .150 + .045 * k[0], "dead", far, np.ones(3) * (.55 + .4 * k[1]), np.zeros(4), rust=1, wide=.088)
+        way = norm(np.array((.42 + .22 * e[0], -1, .18 + .14 * e[1])))
+        side = norm(np.array((1., 0, .95 + .30 * e[2])))               # aslant to the grain, so that it doesn't split the wood
+        foot = np.array((x, -DEEP / 2, z)) + way / way[1] * .052            # its widest part is in the wood
+        thorn(thorns, foot, way, side, .180 + .045 * k[0], "dead", far, np.ones(3) * (.55 + .4 * k[1]), np.zeros(4), rust=1, wide=.066)
     if not far:                                                        # the rim of the twelfth hole
         t, h = np.arange(25) / 24 * 2 * math.pi, np.linspace(0, 1, 6)[:, None]
         r = .0092 + .0088 * h
@@ -206,14 +212,12 @@ def things(far):
         V[-1, :, 1] = -DEEP / 2 - hewn(V[-1, :, 0], V[-1, :, 2] * 6) * step(.012, .03, np.full(25, .018)) + .0006
         patch(wood, V, np.array((0, -1, 0)) + 0 * V, place(6, (V[..., 0] - hx) / .05 + .5, (V[..., 2] - hz) / .05 + .5), np.ones(3), np.zeros(4))
     bough, ring = Wood(), Wood()                                       # a dead bough through an iron ring on the wall
-    q = dict(high=.62, stems=((.4, .28, 1.0),))
+    q = dict(cut=True, high=.62, stems=((.4, .28, 1.0),))
     bush(bough, q, "dead", far, np.random.default_rng(61), np.random.default_rng(64))
     t = np.arange(9 if far else 25) / (8 if far else 24) * 2 * math.pi
     for z, r in ((.030, .036), (.150, .062)):
         pipe(ring, np.stack([.014 + .016 * z / .15 + r * np.cos(t), .004 + r * np.sin(t), z + 0 * t], 1), .0042, 5, np.ones(3), np.zeros(4), 4 if far else 8, long=.1)
         pipe(ring, [(.014, r + .002, z), (.014, .088, z)], (.0048, .0048), 5, np.ones(3), np.zeros(4), 4 if far else 8, long=.1)
-    for a, b in ((-1, 0), (0, 1)):
-        pass
     X, Z = np.linspace(-.021, .021, 2), np.linspace(-.010, .190, 2)
     c = np.array((.014, .091, 0))
     V = lambda y: np.stack([*(np.meshgrid(X, Z)[:1]), np.full((2, 2), y), np.meshgrid(X, Z)[1]], -1) + c * (1, 1, 0)     # noqa: E731

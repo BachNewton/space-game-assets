@@ -1,0 +1,24 @@
+{
+ "id": "plant_dryleaf",
+ "kind": "plant",
+ "culture": "kesh",
+ "name": "Dry leaf",
+ "state": "ready",
+ "short": "A leaf with twelve leaflets that a crew has kept, and one leaflet of it.",
+ "long": "It was picked up during a landing and is on no list. Whoever goes elsewhere takes one leaflet along, and the rest stays with those who remain.",
+ "model": "plants/dryleaf/dryleaf.glb",
+ "values": {
+  "form": "decoration",
+  "shapes": {
+   "dryleaf_whole": {
+    "height_m": 0.03
+   },
+   "dryleaf_kept": {
+    "height_m": 0.02
+   },
+   "dryleaf_piece": {
+    "height_m": 0.01
+   }
+  }
+ }
+}

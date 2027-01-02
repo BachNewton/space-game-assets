@@ -1,0 +1,29 @@
+{
+ "id": "plant_paleward",
+ "kind": "plant",
+ "culture": "joined",
+ "name": "Paleward",
+ "state": "ready",
+ "short": "White paddles that turn to the lamp together, in a planter on a wall where others once hung.",
+ "long": "It is white because fine hairs scatter the light into it from all sides. Four of five planters have been taken down. Somebody still opens the tap of the last one.",
+ "model": "plants/paleward/paleward.glb",
+ "values": {
+  "form": "pot_plant",
+  "shapes": {
+   "paleward_row": {
+    "height_m": 0.35
+   },
+   "fixings_wall": {
+    "height_m": 0.56
+   },
+   "fixings_planter": {
+    "height_m": 0.12
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}
