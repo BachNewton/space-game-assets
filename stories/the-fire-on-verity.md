@@ -48,7 +48,8 @@ A clearing in the forest: the fire in its ring of dark stones, a hut with two be
 
 | Place | Works with their hands | Medic | Security officer | The youngest |
 |---|---|---|---|---|
-| The path by the stream | "Somebody's laid these steps. Each one a little lower than the last. They got older while they did it." | "One person walks here. The left foot drags, since a few years or so." | "No traps. No wire. He can hear us from here, that's all." | "There's salt on that stone. On purpose!" |
+| The worn path, up from the landing spot | "Somebody's laid these steps. Each one a little lower than the last. They got older while they did it." | "One person walks here. The left foot drags, since a few years or so." | "No traps. No wire. He can hear us from here, that's all." | "I smell smoke. And somebody's chopping wood!" |
+| The flat stone, where he fetches water | "That's been set level. By somebody who had time." | "The cap's for a big head. Somebody guessed." | "Somebody comes along the stream to here, and goes back the same way. Never any farther." | "There's salt on that stone. On purpose!" |
 | The lookout | "That's hull plate, on the roof. Good work. It doesn't leak." | "The one up here hasn't slept. Look at his hands." | "Four with weapons. Three of them stand well. This one wants to go home." | "He's as old as I am." |
 | The woodpile | "Split by one person. At the bottom with one blow each. At the top it takes three." | "That's enough for two winters. He eats well, too." | "It's chest high. I'd remember that." | "It's stacked by length. All of it!" |
 | The hut | "Two beds, same hand. One's never been mended." | "Nobody's slept in the second one for a long time. It's made, though." | "One door. He's got his back to it when he sleeps." | "He's got a vest like my grandfather's." |
@@ -493,7 +494,7 @@ End.
 
 It begins when the player takes the guard from Hadrek. The four make room without a word. Gorm says, "Somebody from outside. At that hatch," Tyra says, "They said somebody," and Asta says, "It gets cold around three. Ruk, give up your blanket."
 
-**What the player does.** They stay in the clearing until the sun comes up. They can sit, walk about, look at everything, scan, and talk to whom they brought along. **The fire needs wood three times,** and each time it is something else. Nothing about it is a game of skill. Between the three times the sky turns, mist comes up from the stream, animals come close and go again. Nothing attacks. With a second player, one can keep the lookout; from up there one sees both the fire and the lights of a town, far away.
+**What the player does.** They stay in the clearing until the sun comes up. They can sit, walk about, look at everything, scan, and talk to whom they brought along. **The fire needs wood three times,** and each time it is something else. Nothing about it is a game of skill. Between the three times the sky turns, mist comes up from the stream, animals come close and go again. Nothing attacks. With a second player, one can keep the lookout; from up there one sees the fire and the whole valley, and no other light in it.
 Nobody has to wait for a clock. Each part begins when the wood has been laid on, and whoever wants to can let the time until the next one pass.
 
 Each visitor says what they came to say. The player can answer once, or say nothing, and the visitor answers back once. Then it is quiet again.
@@ -681,7 +682,7 @@ End.
 
 **If the player leaves before the sun is up,** Hadrek sits at the fire again. "Then I've got it back." It isn't said as a reproach. The morning goes on as if nobody had taken it.
 
-**Before sunrise** somebody comes up the path by the stream, old, with a stick and a limp, in the coat of the forest wardens. He has a bag of salt with him. He sees strangers at the fire, and the player with the axe, and stops. Hadrek comes to the door of the hut. The two look at each other across the clearing.
+**Before sunrise** somebody comes along the stream, old, with a stick and a limp, in the coat of the forest wardens. He has a bag of salt with him. He sees strangers at the fire, and the player with the axe, and stops. Hadrek comes to the door of the hut. The two look at each other across the clearing.
 - The warden: It was getting late this year. I thought I'd better have a look.
 - Hadrek *(after a long time)*: The cap was too small.
 
