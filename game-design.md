@@ -57,6 +57,7 @@ What is still open stands at the end.
   Proposed (Claude): there are two to four, and each names everything that one commits to, such as an order or a promise. Saying nothing and walking away are always possible. An intent that isn't open to the player isn't shown, not even grayed out.
 - **The tones are always the same four:** friendly, direct, formal and dry. A tone changes how something lands, and never what is meant.
   Proposed (Claude): it stays as it was last set, and peoples take to the tones differently.
+- **The player's character speaks aloud,** with the same text-to-speech as everybody else. Every line has subtitles, and the player can skip ahead whenever they have read enough.
 
 ## Relationships
 
@@ -105,6 +106,6 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 - Whether gear is chosen before an away mission. Deferred.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
-- Whether the character of the story speaks aloud.
+- What the first playable version holds.
 - Who the character of the story is. Claude writes a first draft.
 - Which other guides have to change to match this file.
