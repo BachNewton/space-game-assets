@@ -2,7 +2,16 @@
 
 **Building a game with these assets?** Read [building-a-game.md](building-a-game.md): what to load, in which order, and how to check it. The rest of this file is for changing the assets.
 
-**How the game plays** stands in [game-design.md](game-design.md), decided by Kyle. It counts over every other guide. What it takes from the engineers: [engine-needs.md](engine-needs.md).
+**How the game plays** stands in [game-design.md](game-design.md), decided by Kyle. It counts over every other guide.
+
+**The engineers are reached through [issues in their repo](https://github.com/fore5fire/stellar-engine/issues).** That is the only channel, and the only place where our needs are written down.
+
+- **Say what the player should experience and why, never how to build it.** An issue is a product requirement with a clear design intent: what we want, why, what we need, and when it is done, seen from the player. No formats, file names, technology, numbers for the engine or structure of the code: how it is done is up to the engineers.
+- Look through the issues before adding one, and keep them true: rewrite or close what the design has overtaken, and answer questions there.
+- Each carries a type and a priority (1 the small sandbox, 2 what stories need, 3 later), as labels where we may set them, otherwise in its first lines.
+- Posted with the `BachNewton` account, and opening with `_🤖 Written by Claude for Kyle_`.
+
+**Assets for the small sandbox come first,** and those for stories later. The list is at the top of `asset-list.md`.
 
 **The goal: this repo provides every asset that a space game needs.** Engineers build the engine and plug these in; they create nothing
 of their own. `asset-list.md` lists what is ready and what is missing. Keep it up to date.

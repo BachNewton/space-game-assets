@@ -13,7 +13,7 @@ What is still open stands at the end.
   - **The character is given:** one certain person, of one species and culture, on one certain ship. That gives the story more control. What matters to them, and which choices they make, is up to the player.
 - **Playing with a friend joins the two.** The friend plays a sandbox in the host's world, and can at any time leave their own ship, board the host's, and take part in the story.
 
-**First comes a small sandbox:** one star system, the Common Resolve, a station, a shuttlecraft, one away mission, one fight on foot, one conversation, and a friend who can join. What it takes stands in `engine-needs.md`.
+**First comes a small sandbox:** one star system, the Common Resolve, a station, a shuttlecraft, one away mission, one fight on foot, one conversation, and a friend who can join. [What it takes](https://github.com/fore5fire/stellar-engine/issues/11) stands with the engineers.
 
 ## What the player does
 

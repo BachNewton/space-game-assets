@@ -6,6 +6,22 @@ Engineers build the engine and plug these assets in. If they would have to make 
 Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**: nothing exists.
 **Later**: wanted, but not to be started now.
 
+## First: the small sandbox
+
+What the first playable version needs (`game-design.md`). It goes before everything else on this page.
+
+| For | What we have | What is missing |
+|---|---|---|
+| The ship: Common Resolve | Hull, all twelve rooms, passages and lifts, captain and crew | The inside of the starboard cargo bay, where the shuttle starts and comes home; the sections in which it is hit, light enough to load |
+| The shuttlecraft: Good Errand | Cockpit, hull | Its new shape in full detail, one walkable inside with seats for a team |
+| The station: Open Door | Outside, docking, Arrivals, Promenade, Register of the Missing | Medical ward, security room, cargo bay and a resident's home |
+| One star system with a place to land | Worlds and star from orbit | The place itself: ground, plants, weather, a landing spot with its flight path, something worth finding |
+| Walking, using and fighting, in first person | Basic movements | The player's own arms and hands; movements for using things, hand to hand fighting, shooting from cover, being wounded, carrying somebody |
+| Companions | The crew | Three or four people without a story of their own, ready for an away mission |
+| The other side in a fight | Hand weapons and their effects | Four Brannoc, dressed and armed |
+| One conversation | Halla Brandt, and a first draft (`stories/trial-conversation.md`) | Her gestures and looks; the voices |
+| Something to scan, and one away mission | The science tool | Texts of what one finds, what companions say about it, and how the mission goes |
+
 ## Seen
 
 | Asset | State |
