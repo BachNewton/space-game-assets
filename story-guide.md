@@ -149,6 +149,7 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 
 ## Who the player is
 
+- **One certain person,** with a name, a face, a species and a past, which the story can count on. What matters to them and what they decide is up to the player, so the past never decides it for them.
 - **A first officer knows every station a little and owns none.** They can take the helm for an hour or hold a lamp in the engine room, and somebody else there is better at it. What only they can do is understand the whole, listen, guide, and help to decide.
 - **Story comes through what that person can see and hear.** No scene that the player isn't in. What happens elsewhere arrives by a voice, a face or a trace.
 

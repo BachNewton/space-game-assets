@@ -6,9 +6,11 @@ What is still open stands at the end.
 ## Two modes
 
 - **Sandbox.** There is no story. The player is the captain of a ship of their own, with full authority over it, and goes wherever they like: explore, scan, land, go on away missions, fight.
+  - **Players make their own character,** of any species, and fly any of the starships.
   - It is a mode in its own right, for players who like that.
   - It is also the place to try things out while the game is being built. It tests the engine and the assets without needing the story.
 - **Story.** The player is the first officer of the Common Resolve. Everything that the sandbox can do is there, with people, stories and consequences on top.
+  - **The character is given:** one certain person, of one species and culture, on one certain ship. That gives the story more control. What matters to them, and which choices they make, is up to the player.
 - **Playing with a friend joins the two.** The friend plays a sandbox in the host's world, and can at any time leave their own ship, board the host's, and take part in the story.
 
 ## What the player does
@@ -94,6 +96,5 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 - Whether gear is chosen before an away mission. Deferred.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
-- Who the player's character is. Proposed (Claude): players make them, they are human at first, and they don't speak aloud.
-- Which ship a player has in the sandbox.
+- Whether the character of the story speaks aloud. Who they are is written by Claude as a first draft.
 - Which other guides have to change to match this file.
