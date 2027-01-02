@@ -75,6 +75,23 @@ class Cloth:
         folds.light(g, self.mesh)
 
 
+def under(P, V, F):
+    """The triangle of the cloth that each point lies on, and how much of each of its corners: three points and their shares."""
+    from scipy.spatial import cKDTree
+    A, B, C_ = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
+    _, near = cKDTree((A + B + C_) / 3).query(P, 12)
+    a, u, v, p = A[near], (B - A)[near], (C_ - A)[near], P[:, None] - A[near]
+    uu, uv, vv, pu, pv = (u * u).sum(2), (u * v).sum(2), (v * v).sum(2), (p * u).sum(2), (p * v).sum(2)
+    d = uu * vv - uv * uv + 1e-18
+    s, t = ((vv * pu - uv * pv) / d).clip(0, 1), ((uu * pv - uv * pu) / d).clip(0, 1)
+    both = np.maximum(s + t, 1)
+    s, t = s / both, t / both
+    far = np.linalg.norm(p - u * s[..., None] - v * t[..., None], axis=2)
+    best, row = far.argmin(1), np.arange(len(P))
+    s, t = s[row, best], t[row, best]
+    return F[near[row, best]], np.stack([1 - s - t, s, t], 1)[:, :, None]
+
+
 def main(path, check):
     from scipy.sparse import coo_matrix, diags
     from scipy.spatial import cKDTree
@@ -149,14 +166,32 @@ def main(path, check):
                 top.add[j] *= np.minimum(1, ALL / np.maximum(size, 1e-9))
     if check:
         return
-    tree = cKDTree(top.V)
+    shown = ((top.V[:, :2] - mid) * N0[:, :2]).sum(1) > 0
+    outer = top.F[shown[top.F].all(1)]
+    tree = cKDTree(np.where(shown[:, None], top.V, 9.0))
     for name, i in of.items():                   # what is sewn to the cloth goes with it
         if name.startswith(("Pocket", "Buttons")):
             c = Cloth(g, i)
-            _, k = tree.query(c.V, 6)
+            at, whole = c.V, np.arange(len(c.V))
+            if name.startswith("Buttons"):       # each button is one hard thing
+                from scipy.sparse.csgraph import connected_components
+                e = np.concatenate([c.F[:, [0, 1]], c.F[:, [1, 2]]])
+                _, whole = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (len(c.V),) * 2), directed=False)
+                at = np.stack([np.bincount(whole, c.V[:, x]) for x in range(3)], 1) / np.bincount(whole)[:, None]
+            k, part = under(at, top.V, outer)
+            _, wide = tree.query(at, 9)
+            k, part, wide = k[whole], part[whole], wide[whole]
+            off, n0 = c.V - (top.V[k] * part).sum(1), N0[wide].mean(1)
+            n0 /= np.linalg.norm(n0, axis=1, keepdims=True) + 1e-12
             for j, n in enumerate(c.names):
-                if n in top.names:
-                    c.add[j] = top.add[top.names.index(n)][k].mean(1)
+                if n in top.names:               # it keeps its place over the cloth, and turns as the cloth turns in that fold
+                    q = top.names.index(n)
+                    P = top.V + top.moves[q] + top.add[q]
+                    n1 = folds.normals(P, top.F)[wide].mean(1)
+                    n1 /= np.linalg.norm(n1, axis=1, keepdims=True) + 1e-12
+                    v, cos = np.cross(n0, n1), (n0 * n1).sum(1, keepdims=True)
+                    turned = off * cos + np.cross(v, off) + v * ((v * off).sum(1, keepdims=True) / (1 + np.maximum(cos, -.9)))
+                    c.add[j] = (P[k] * part).sum(1) + turned - c.V - c.moves[j]
             c.store(g)
     top.store(g)
     from retarget import tidy

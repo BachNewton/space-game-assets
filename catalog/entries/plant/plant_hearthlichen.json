@@ -1,0 +1,26 @@
+{
+ "id": "plant_hearthlichen",
+ "kind": "plant",
+ "culture": "hallin",
+ "name": "Hearth lichen",
+ "state": "ready",
+ "short": "A crust of small cups that keep warm air, on a stone from a door frame.",
+ "long": "It lives only on stone that is kept warm. The stone comes from the town that shut its doors, and somebody has kept it beside a fire ever since.",
+ "model": "plants/hearthlichen/hearthlichen.glb",
+ "values": {
+  "form": "ground_cover",
+  "shapes": {
+   "hearthlichen_crust": {
+    "height_m": 0.23
+   },
+   "hearthlichen_stone": {
+    "height_m": 0.22
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

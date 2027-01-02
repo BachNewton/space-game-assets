@@ -228,7 +228,7 @@ def lamp_box(bm, m, w, l, key, case=S, high=.05):
     for x in (-1, 1):
         rounded(bm, m @ T3(x * (w_ / 2 + .040), 0, high / 2 + .008), (.022, l_ + .078, high - .010), BZ, .005, 2)
         for y in (-1, 1):
-            kit.fastener(bm, m @ T3(x * (w_ / 2 + .051), y * l_ * .3, high / 2 + .008) @ Matrix.Rotation(math.pi / 2 * x, 4, "Y"), .006)
+            screw(bm, m @ T3(x * (w_ / 2 + .051), y * l_ * .3, high / 2 + .008) @ Matrix.Rotation(math.pi / 2 * x, 4, "Y"))
     for k in range(max(1, round(w_ / .9))):
         x = -w_ / 2 + w_ * (k + .5) / max(1, round(w_ / .9))
         for y in (-1, 1):
@@ -451,6 +451,24 @@ def boards(bm, M, x0, x1, y0, y1, walked, rng, clip=None, w=.158, long_=2.4):
                     lo[lay].uv = q + off, p - u0 + shift
 
 
+def pad(bm, place_, w, l, h, mat, seed=0, piping=True, nu=9, nv=6):
+    """A sewn pad that is fixed to something: only what one sees of it. place_(x, y, z): where a point of it goes; z is 0 underneath."""
+    us, vs = np.sin(np.linspace(-1, 1, nu) * math.pi / 2), np.sin(np.linspace(-1, 1, nv) * math.pi / 2)
+    rise = lambda u, v: h * (.42 + .58 * (max(0, 1 - abs(u) ** 2.6) * max(0, 1 - abs(v) ** 2.6)) ** .22 * (1 + .05 * math.sin(3.1 * u + seed) * math.cos(2.7 * v + 2 * seed)))            # noqa: E731
+    flat = lambda u, v: (w / 2 * u * (1 - .012 * (1 - v * v)), l / 2 * v * (1 - .012 * (1 - u * u)))         # noqa: E731
+    loft(bm, [[Vector(place_(*flat(u, v), rise(u, v))) for v in vs] for u in us], mat, closed=False, cap=False)
+    ring_ = [(u, -1) for u in us] + [(1, v) for v in vs[1:]] + [(u, 1) for u in us[-2::-1]] + [(-1, v) for v in vs[-2:0:-1]]
+    out = lambda u, v, o, z: Vector(place_(flat(u, v)[0] + o * u * (abs(u) == 1), flat(u, v)[1] + o * v * (abs(v) == 1), z))           # noqa: E731
+    e = h * .42
+    rows = [(0, e), (.0035, e + .0025), (.0055, e - .0015), (.0015, e - .005), (.0005, 0)] if piping else [(0, e), (0, 0)]
+    loft(bm, [[out(u, v, o, z) for u, v in ring_] for o, z in rows], mat, cap=False)
+
+
+def screw(bm, m, r_=.0055):
+    """The small domed head of a screw. m: Z out of the surface."""
+    revolve(bm, [(r_, -.001), (r_ * .85, .0016), (0, .002)], S, m, 5, closed=False, exact=True)
+
+
 def settle(F, n=3, cloth=None):
     """A bench with a back, for n people: seats and backs of molded plywood with padded covers, on cast feet. F: on the floor in its middle; they look along its -Y."""
     w, cloth = n * .62, cloth if cloth is not None else kit.CLOTH
@@ -461,44 +479,43 @@ def settle(F, n=3, cloth=None):
             loft(b, [[Vector((x + q * t, y, z)) for q, y in ((-1, y0), (1, y0), (1, y1), (-1, y1))] for z, y0, y1, t in ((0, -.262, .262, .033), (.004, -.27, .27, .036), (.014, -.27, .27, .036), (.019, -.264, .264, .032), (.03, -.24, .24, .020), (.10, -.19, .215, .017), (.20, -.16, .20, .016), (.30, -.19, .215, .017),
                                                                                                   (.355, -.235, .235, .020), (.366, -.25, .25, .033), (.3795, -.25, .25, .033))], S)
             for y in (-.235, .235):
-                revolve(b, [(.019, .0135), (.019, .018), (.011, .0185), (.011, .027), (.008, .029), (0, .029)], [STEEL] * 5, T3(x, y), 12, closed=False)
+                revolve(b, [(.018, .0135), (.018, .018), (.011, .0185), (.010, .028), (0, .029)], S, T3(x, y), 6, closed=False)
             for y in (-.17, .19):                # bolts through the plate under the seat
-                revolve(b, [(.012, 0), (.012, .006), (0, .007)], STEEL, T3(x + .026, y, .3665) @ Matrix.Rotation(math.pi, 4, "X"), 8, closed=False)
+                revolve(b, [(.012, 0), (.012, .006), (0, .007)], S, T3(x + .026, y, .3665) @ Matrix.Rotation(math.pi, 4, "X"), 8, closed=False)
         for k in range(n):
             x = (k - (n - 1) / 2) * .62
-            for z, t, g, c in ((.387, .013, .004, WOODP), (.3975, .008, .0, WOOD), (.408, .013, .0, WOODP)):       # three plies, as the edge shows
-                kit.slab(b, T3(x, 0, z + t / 2), .585 - 2 * g, .52 - 2 * g, t, c, .050, edge=.003, step=1)
-            for v, d_, t in ((.078, .330, .062), (-.176, .150, .068)):             # the pad is sewn in two: where one sits, and a roll under the knees
-                kit.cushion(b, T3(x, v - .008, .4150), .545, d_, t, cloth, .012, k + round(t * 1000), 14, 9, .22, E)
+            loft(b, [[Vector((x + u, v, z)) for u, v in kit.flat_ring(.585, .52, .050, g, n=4)] for z, g in ((.387, -.003), (.3965, 0), (.3972, -.0006), (.4053, -.0006), (.4060, 0), (.4130, 0), (.4150, -.003))], lambda i, k: WOOD if i == 2 else WOODP)         # plies, as the edge shows
+            for v, d_, h in ((.070, .330, .058), (-.184, .150, .064)):             # the pad is sewn in two: where one sits, and a roll under the knees
+                pad(b, lambda px, py, pz, v=v: (x + px, v + py, .4150 + pz), .545, d_, h, cloth, k + round(h * 1000))
             M = T3(x, .300, .640) @ Matrix.Rotation(-.17, 4, "X")                  # the back, bent round whoever sits there
             shell = lambda u, v, o=0.0: M @ Vector((u, -.052 * (abs(u) / .29) ** 2.2 + o, v))      # noqa: E731
-            us, vs = np.linspace(-.29, .29, 11), (-.155, -.145, -.10, 0, .10, .175, .188)
+            us, vs = np.linspace(-.29, .29, 9), (-.155, -.145, -.08, .08, .175, .188)
             pinch = lambda v: 1 - .045 * max(0, (abs(v - .016) - .12) / .06) ** 2                  # noqa: E731
             kit.cloth(b, [[shell(u * pinch(v), v) for v in vs] for u in us], .017, WOODP, .45)
             kit.cloth(b, [[shell(u * pinch(v) * .9985, v * .9985 + .00002, .0003) for v in (-.1555, .1885)] for u in us], .006, WOOD, 1.9)        # its middle ply shows at the edge
             for i, (v, high) in enumerate(((-.052, .155), (.098, .115))):
-                kit.cushion(b, M @ T3(0, -.0095, v) @ Matrix.Rotation(math.pi / 2, 4, "X"), .46, high, .036, cloth, .014, k * 2 + i, 14, 8, .20, E)
+                pad(b, lambda px, py, pz, v=v: shell(px, v + py, -.0088 - pz), .46, high, .034, cloth, k * 2 + i, False, 7, 5)
             for u in (-.15, .15):                # uprights behind it, in sleeves, and the screws that hold the back
-                sweep(b, kit.smooth([Vector((x + u, .215, .352)), Vector((x + u, .262, .375)), Vector((x + u, .296, .47)), Vector((x + u, .336, .68)), Vector((x + u, .355, .79))], 4), .0135, S, 10)
-                revolve(b, [(.021, 0), (.021, .034), (.016, .038)], S, Matrix.Translation((x + u, .290, .45)) @ Matrix.Rotation(-.20, 4, "X"), 14, closed=False)
+                sweep(b, kit.smooth([Vector((x + u, .215, .352)), Vector((x + u, .262, .375)), Vector((x + u, .296, .47)), Vector((x + u, .336, .68)), Vector((x + u, .355, .79))], 2), .0135, S, 8)
+                revolve(b, [(.021, 0), (.021, .034), (.016, .038)], S, Matrix.Translation((x + u, .290, .45)) @ Matrix.Rotation(-.20, 4, "X"), 9, closed=False)
                 for v in (-.06, .10):
                     p = shell(u, v, .0095)
                     rounded(b, Matrix.Translation(p) @ M.to_3x3().to_4x4(), (.050, .010, .030), S, .003, 1)
                     for s_ in (-.017, .017):
-                        kit.fastener(b, Matrix.Translation(p + M.to_3x3() @ Vector((s_, .0055, 0))) @ M.to_3x3().to_4x4() @ kit.facing((0, 0, 0), Y), .0055)
+                        screw(b, Matrix.Translation(p + M.to_3x3() @ Vector((s_, .0055, 0))) @ M.to_3x3().to_4x4() @ kit.facing((0, 0, 0), Y))
         for s_, x in ((-1, -w / 2 - .005), (1, w / 2 + .005)):                     # arms: a steel bow, and on it a pad of wood, pale where hands have lain
-            sweep(b, kit.smooth([Vector((x, .215, .392)), Vector((x, .235, .47)), Vector((x, .20, .600)), Vector((x, .12, .622)), Vector((x, -.14, .622)), Vector((x, -.215, .600)), Vector((x, -.232, .50)), Vector((x, -.215, .392))], 5), .0125, S, 10)
+            sweep(b, kit.smooth([Vector((x, .215, .392)), Vector((x, .235, .47)), Vector((x, .20, .600)), Vector((x, .12, .622)), Vector((x, -.14, .622)), Vector((x, -.215, .600)), Vector((x, -.232, .50)), Vector((x, -.215, .392))], 3), .0125, S, 8)
             for y in (.215, -.215):
-                revolve(b, [(.026, 0), (.026, .006), (.019, .009), (.017, .030), (.0135, .032)], S, T3(x, y, .386), 14, closed=False)
+                revolve(b, [(.026, 0), (.026, .006), (.019, .009), (.017, .030), (.0135, .032)], S, T3(x, y, .386), 9, closed=False)
                 rounded(b, T3(x - s_ * .030, y, .381), (.085, .045, .010), S, .003, 1)
-            rows, ys = [], np.linspace(-.205, .175, 15)
+            rows, ys = [], .1900 * np.sin(np.linspace(-1, 1, 10) * 1.52) - .015
             for i, y in enumerate(ys):
-                t = (i / (len(ys) - 1) * 2 - 1)
+                t = (y + .015) / .1900
                 half, sag = .029 * max(.12, 1 - abs(t) ** 7) ** .5, .0022 * math.exp(-((t + .35) / .4) ** 2)
                 rows.append([Vector((x + half * u, y, .6475 + .0135 * v - (sag if v > 0 else 0))) for u, v in ((-.72, -1), (.72, -1), (1, -.45), (1, .35), (.78, .9), (.3, 1), (-.3, 1), (-.78, .9), (-1, .35), (-1, -.45))])
-            loft(b, rows, lambda i, k: WOODP if k in (0, 1, 2, 8, 9) else HANDLED if 1 <= i <= 9 or 4 <= k <= 6 and i < 12 else WOODP)
+            loft(b, rows, lambda i, k: WOODP if k in (0, 1, 2, 8, 9) else HANDLED if 1 <= i <= 6 or 4 <= k <= 6 and i < 8 else WOODP)
             for y in (-.11, .09):
-                kit.fastener(b, T3(x, y, .6338) @ Matrix.Rotation(math.pi, 4, "X") @ T3(.018, 0, 0), .0045)
+                screw(b, T3(x, y, .6338) @ Matrix.Rotation(math.pi, 4, "X") @ T3(.018, 0, 0), .0045)
     name = kit.count("Settle")
     kit.place(name, kit.again(f"Settle_{n}_{cloth}", make), F)
     hard("Settle", F @ T3(0, .04, .42), (w, .62, .84))

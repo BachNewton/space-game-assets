@@ -1,0 +1,30 @@
+{
+ "id": "plant_lampbean",
+ "kind": "plant",
+ "culture": "hallin",
+ "name": "Lamp bean",
+ "state": "ready",
+ "short": "Beans raised under lamps, below one closed roof of leaves.",
+ "long": "Without its lamp it grows long and pale within days. When power runs short, anybody who walks along the shelves can see whose lamp was turned off first.",
+ "model": "plants/lampbean/lampbean.glb",
+ "values": {
+  "form": "food",
+  "shapes": {
+   "lampbean_row": {
+    "height_m": 0.18
+   },
+   "lampbean_single": {
+    "height_m": 0.18
+   },
+   "lampbean_tray": {
+    "height_m": 0.1
+   }
+  },
+  "states": [
+   "fresh",
+   "unlit",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

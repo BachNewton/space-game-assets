@@ -152,7 +152,11 @@ CLIMBER = dict(POTHOS, name="climber", form="sprawl", thin=5, pick=5, sheet="pot
 # Plants from under other suns. Each has a file of its own that grows it; what is here are its colors
 TALLYFAN = dict(name="tallyfan", leaf_color=(.088, .046, .040), young_color=(.120, .138, .086), rib_color=(.215, .190, .125), stalk_color=(.120, .105, .070), back=(1.55, 1.50, 1.45), through=(3.2, 1.9, 1.1), share=.38)
 NIGHTPOD = dict(name="nightpod", leaf_color=(.085, .090, .072), stalk_color=(.075, .062, .050), back=(1, 1, 1), through=(1.3, 1.1, .9), share=.10)
-KINDS = {"nightpod": NIGHTPOD, "tallyfan": TALLYFAN, "climber": CLIMBER, "grass": GRASS, "hazel": HAZEL, "cherry": CHERRY, "elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
+DUSKSCROLL = dict(name="duskscroll", leaf_color=(.200, .140, .180), back=(1, 1, 1), through=(.95, .60, .60), share=.22, cells=(), solid=(3, 6, 7))
+MARGINMOSS = dict(name="marginmoss", leaf_color=(.170, .190, .165), back=(1, 1, 1), through=(.95, 1., .85), share=.40, cells=(), solid=(3, 4, 5, 6, 7))
+HEARTHLICHEN = dict(name="hearthlichen", leaf_color=(.210, .175, .110), back=(1, 1, 1), through=(1, .85, .6), share=.10, cells=(), solid=(3, 4, 5, 6, 7))
+LAMPBEAN = dict(name="lampbean", leaf_color=(.060, .085, .040), back=(1, 1, 1), through=(1, 1, .7), share=.35, cells=(), solid=(3, 5, 7))
+KINDS = {"duskscroll": DUSKSCROLL, "marginmoss": MARGINMOSS, "hearthlichen": HEARTHLICHEN, "lampbean": LAMPBEAN, "nightpod": NIGHTPOD, "tallyfan": TALLYFAN, "climber": CLIMBER, "grass": GRASS, "hazel": HAZEL, "cherry": CHERRY, "elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
 
 # A shape of a kind: its seed, its age and where its light comes from (x, y, z: toward the lamps). `set` changes single values of its kind for it alone
 SHAPES = {
@@ -180,6 +184,10 @@ SHAPES = {
     # wire: where the wire stands that it climbs (x, y) and how high it has come; free: limits to the left and right
     "pothos_a": dict(kind="pothos", seed=5, light=(.3, -1.0, .8), stems=((1.17, 0), (.86, 0), (.40, .9), (.30, -.3)), wire=(.07, .136), free=(-.045, .45)),
     "pothos_b": dict(kind="pothos", seed=14, light=(-.2, -1.0, .8), stems=((1.08, 0), (.70, 0), (.34, 1.0), (.42, -1.1)), wire=(.03, .126), free=(-.35, .35)),
+    "duskscroll_bloom": dict(kind="duskscroll", high=.175, leaves=((-.030, .175, -.16, .10), (.034, .140, .20, -.08), (-.052, .100, -.42, .05))),
+    "marginmoss_band": dict(kind="marginmoss"), "marginmoss_case": dict(kind="marginmoss"),
+    "hearthlichen_crust": dict(kind="hearthlichen"), "hearthlichen_stone": dict(kind="hearthlichen"),
+    "lampbean_row": dict(kind="lampbean", plants=((-.185, 5), (.0, 6), (.185, 9)), long=.56), "lampbean_single": dict(kind="lampbean", plants=((0, 7),), long=.20), "lampbean_tray": dict(kind="lampbean"),
     "nightpod_wall": dict(kind="nightpod"), "nightpod_patch": dict(kind="nightpod"),
     "tallyfan_row_a": dict(kind="tallyfan"), "tallyfan_row_b": dict(kind="tallyfan"), "tallyfan_single": dict(kind="tallyfan"), "tallyfan_tray": dict(kind="tallyfan"),
     # a climber that nobody has cut back for years. runs: where each stem goes, as x and z on the wall; the plant hangs on a wall .14 m behind it

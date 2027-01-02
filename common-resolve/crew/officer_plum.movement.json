@@ -6,7 +6,8 @@
   "hem_fix": 0,
   "greeting": true,
   "stance_width": 0.76,
-  "fall_back": 0.05
+  "fall_back": 0.05,
+  "manner": "command"
  },
  "sole_weights_adjusted": true,
  "hem_weights_adjusted": 0,
@@ -16,36 +17,36 @@
  ],
  "clips": {
   "Idle": {
-   "length_s": 8.0,
-   "frames": 240,
+   "length_s": 12.0,
+   "frames": 360,
    "loops": true,
    "measured": {
     "feet_cm": {
-     "sink": 0.14,
+     "sink": 0.15,
      "float": 0,
-     "slide": 0.0
+     "slide": 0.03
     },
-    "lowest_point_cm": -0.09,
+    "lowest_point_cm": -0.1,
     "joints_deg": {
      "knee": [
       10,
-      19
+      18
      ],
      "elbow": [
-      11,
-      18
+      17,
+      21
      ],
      "wrist": [
       0,
       0
      ]
     },
-    "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 0.3,
-    "hardest_change_cm": 0.06,
+    "arm_in_body_cm": 0.1,
+    "fastest_joint_cm_per_frame": 0.1,
+    "hardest_change_cm": 0.14,
     "loop_gap_cm": 0.0,
-    "loop_jerk_cm": 0.01,
-    "loop_jerk_ratio": 0.13,
+    "loop_jerk_cm": 0.15,
+    "loop_jerk_ratio": 1.13,
     "check": []
    }
   },
@@ -89,10 +90,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 12.7,
-    "hardest_change_cm": 8.69,
+    "hardest_change_cm": 8.22,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 3.09,
-    "loop_jerk_ratio": 0.36,
+    "loop_jerk_ratio": 0.38,
     "check": []
    }
   },
@@ -115,11 +116,11 @@
    },
    "measured": {
     "feet_cm": {
-     "sink": 0.55,
-     "float": 0.0,
+     "sink": 0.42,
+     "float": 0.13,
      "slide": 0
     },
-    "lowest_point_cm": 0.0,
+    "lowest_point_cm": 0.13,
     "joints_deg": {
      "knee": [
       30,
@@ -140,9 +141,7 @@
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 9.65,
     "loop_jerk_ratio": 0.63,
-    "check": [
-     "feet sink 0.55 cm"
-    ]
+    "check": []
    }
   },
   "Turn_L": {
@@ -154,7 +153,7 @@
    "duty": 0.62,
    "measured": {
     "feet_cm": {
-     "sink": 0.02,
+     "sink": 0.03,
      "float": 0,
      "slide": 0.06
     },
@@ -162,7 +161,7 @@
     "joints_deg": {
      "knee": [
       15,
-      44
+      45
      ],
      "elbow": [
       16,
@@ -175,10 +174,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 2.6,
-    "hardest_change_cm": 1.32,
+    "hardest_change_cm": 1.3,
     "loop_gap_cm": 0.0,
-    "loop_jerk_cm": 1.4,
-    "loop_jerk_ratio": 1.06,
+    "loop_jerk_cm": 1.27,
+    "loop_jerk_ratio": 0.97,
     "check": []
    }
   },
@@ -191,7 +190,7 @@
    "duty": 0.62,
    "measured": {
     "feet_cm": {
-     "sink": 0.02,
+     "sink": 0.03,
      "float": 0,
      "slide": 0.06
     },
@@ -199,7 +198,7 @@
     "joints_deg": {
      "knee": [
       15,
-      44
+      45
      ],
      "elbow": [
       16,
@@ -212,10 +211,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 2.6,
-    "hardest_change_cm": 1.4,
+    "hardest_change_cm": 1.3,
     "loop_gap_cm": 0.0,
-    "loop_jerk_cm": 0.9,
-    "loop_jerk_ratio": 0.64,
+    "loop_jerk_cm": 0.87,
+    "loop_jerk_ratio": 0.67,
     "check": []
    }
   },
@@ -223,13 +222,13 @@
    "length_s": 1.5333,
    "frames": 46,
    "loops": false,
-   "seat_height_m": 0.442,
+   "seat_height_m": 0.436,
    "hips_xyz_m": {
     "x": 0,
-    "y_blender": -0.022,
-    "z_blender": 0.555
+    "y_blender": -0.024,
+    "z_blender": 0.549
    },
-   "stand_in_front_m": 0.396,
+   "stand_in_front_m": 0.397,
    "place": "put the person on the Seat_ marker: the origin is the middle of the seat while seated",
    "measured": {
     "feet_cm": {
@@ -240,12 +239,12 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      13,
+      10,
       105
      ],
      "elbow": [
-      14,
-      98
+      19,
+      101
      ],
      "wrist": [
       0,
@@ -253,8 +252,8 @@
      ]
     },
     "arm_in_body_cm": 0.5,
-    "fastest_joint_cm_per_frame": 5.6,
-    "hardest_change_cm": 1.61,
+    "fastest_joint_cm_per_frame": 5.8,
+    "hardest_change_cm": 1.65,
     "check": []
    }
   },
@@ -262,13 +261,13 @@
    "length_s": 6.0,
    "frames": 180,
    "loops": true,
-   "seat_height_m": 0.442,
+   "seat_height_m": 0.436,
    "hips_xyz_m": {
     "x": 0,
-    "y_blender": -0.022,
-    "z_blender": 0.555
+    "y_blender": -0.024,
+    "z_blender": 0.549
    },
-   "stand_in_front_m": 0.396,
+   "stand_in_front_m": 0.397,
    "place": "put the person on the Seat_ marker: the origin is the middle of the seat while seated",
    "measured": {
     "feet_cm": {
@@ -279,24 +278,24 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      100,
+      99,
       105
      ],
      "elbow": [
-      92,
-      96
+      88,
+      98
      ],
      "wrist": [
-      40,
-      43
+      32,
+      39
      ]
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 0.1,
-    "hardest_change_cm": 0.02,
+    "hardest_change_cm": 0.03,
     "loop_gap_cm": 0.0,
-    "loop_jerk_cm": 0.0,
-    "loop_jerk_ratio": 0.2,
+    "loop_jerk_cm": 0.01,
+    "loop_jerk_ratio": 0.53,
     "check": []
    }
   },
@@ -304,13 +303,13 @@
    "length_s": 1.3667,
    "frames": 41,
    "loops": false,
-   "seat_height_m": 0.442,
+   "seat_height_m": 0.436,
    "hips_xyz_m": {
     "x": 0,
-    "y_blender": -0.022,
-    "z_blender": 0.555
+    "y_blender": -0.024,
+    "z_blender": 0.549
    },
-   "stand_in_front_m": 0.396,
+   "stand_in_front_m": 0.397,
    "place": "put the person on the Seat_ marker: the origin is the middle of the seat while seated",
    "measured": {
     "feet_cm": {
@@ -321,12 +320,12 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      13,
+      10,
       105
      ],
      "elbow": [
-      13,
-      140
+      16,
+      139
      ],
      "wrist": [
       0,
@@ -335,7 +334,7 @@
     },
     "arm_in_body_cm": 0.5,
     "fastest_joint_cm_per_frame": 9.0,
-    "hardest_change_cm": 2.4,
+    "hardest_change_cm": 2.41,
     "check": []
    }
   },
@@ -351,13 +350,13 @@
     "feet_cm": {
      "sink": 0.14,
      "float": 0,
-     "slide": 0.0
+     "slide": 0.02
     },
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      15,
-      19
+      14,
+      20
      ],
      "elbow": [
       57,
@@ -370,7 +369,7 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 1.9,
-    "hardest_change_cm": 2.19,
+    "hardest_change_cm": 2.18,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 1.27,
     "loop_jerk_ratio": 0.58,
@@ -390,21 +389,21 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      11,
-      15
+      10,
+      17
      ],
      "elbow": [
-      14,
-      77
+      19,
+      78
      ],
      "wrist": [
       0,
       21
      ]
     },
-    "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 7.1,
-    "hardest_change_cm": 1.65,
+    "arm_in_body_cm": 0.0,
+    "fastest_joint_cm_per_frame": 6.9,
+    "hardest_change_cm": 1.64,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 0.0,
     "loop_jerk_ratio": 0.0,
@@ -417,28 +416,28 @@
    "loops": false,
    "measured": {
     "feet_cm": {
-     "sink": 0.14,
+     "sink": 0.15,
      "float": 0,
-     "slide": 0.0
+     "slide": 0.02
     },
-    "lowest_point_cm": -0.09,
+    "lowest_point_cm": -0.1,
     "joints_deg": {
      "knee": [
-      12,
-      13
+      10,
+      17
      ],
      "elbow": [
-      14,
+      19,
       125
      ],
      "wrist": [
       0,
-      23
+      22
      ]
     },
     "arm_in_body_cm": 0.5,
-    "fastest_joint_cm_per_frame": 6.8,
-    "hardest_change_cm": 1.2,
+    "fastest_joint_cm_per_frame": 6.6,
+    "hardest_change_cm": 1.15,
     "check": []
    }
   },
@@ -463,8 +462,8 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      33,
-      37
+      34,
+      39
      ],
      "elbow": [
       66,
@@ -477,10 +476,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 0.0,
-    "hardest_change_cm": 0.0,
+    "hardest_change_cm": 0.01,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 0.0,
-    "loop_jerk_ratio": 0.03,
+    "loop_jerk_ratio": 0.02,
     "check": []
    }
   },
@@ -490,19 +489,19 @@
    "loops": false,
    "measured": {
     "feet_cm": {
-     "sink": 0.22,
+     "sink": 0.25,
      "float": 0,
      "slide": 0.01
     },
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      13,
+      10,
       36
      ],
      "elbow": [
-      14,
-      44
+      19,
+      45
      ],
      "wrist": [
       0,
@@ -510,8 +509,8 @@
      ]
     },
     "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 8.9,
-    "hardest_change_cm": 7.06,
+    "fastest_joint_cm_per_frame": 8.2,
+    "hardest_change_cm": 6.52,
     "check": []
    }
   },
@@ -529,7 +528,7 @@
       98
      ],
      "elbow": [
-      14,
+      15,
       116
      ],
      "wrist": [
@@ -571,10 +570,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 0.3,
-    "hardest_change_cm": 0.03,
+    "hardest_change_cm": 0.07,
     "loop_gap_cm": 0.0,
-    "loop_jerk_cm": 0.03,
-    "loop_jerk_ratio": 0.84,
+    "loop_jerk_cm": 0.05,
+    "loop_jerk_ratio": 0.7,
     "check": []
    }
   },
@@ -584,22 +583,22 @@
    "loops": false,
    "takes_hold_at_s": 1.33,
    "item_xyz_m": [
-    -0.062,
-    -0.138,
+    -0.102,
+    -0.153,
     0.012
    ],
    "hand": "R",
    "measured": {
     "feet_cm": {
-     "sink": 0.55,
+     "sink": 0.43,
      "float": 0,
-     "slide": 0.13
+     "slide": 0.14
     },
-    "lowest_point_cm": -0.21,
+    "lowest_point_cm": -0.11,
     "joints_deg": {
      "knee": [
       15,
-      135
+      136
      ],
      "elbow": [
       3,
@@ -611,11 +610,9 @@
      ]
     },
     "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 13.1,
-    "hardest_change_cm": 10.21,
-    "check": [
-     "feet sink 0.55 cm"
-    ]
+    "fastest_joint_cm_per_frame": 13.2,
+    "hardest_change_cm": 10.15,
+    "check": []
    }
   },
   "Lying": {
@@ -645,7 +642,7 @@
     "hardest_change_cm": 0.0,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 0.0,
-    "loop_jerk_ratio": 1.0,
+    "loop_jerk_ratio": 1.01,
     "check": []
    }
   },
@@ -672,10 +669,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 0.4,
-    "hardest_change_cm": 0.01,
+    "hardest_change_cm": 0.05,
     "loop_gap_cm": 0.0,
-    "loop_jerk_cm": 0.01,
-    "loop_jerk_ratio": 0.73,
+    "loop_jerk_cm": 0.04,
+    "loop_jerk_ratio": 0.78,
     "check": []
    }
   },
@@ -707,8 +704,8 @@
      ]
     },
     "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 21.0,
-    "hardest_change_cm": 7.17,
+    "fastest_joint_cm_per_frame": 21.1,
+    "hardest_change_cm": 7.19,
     "check": []
    }
   },
@@ -760,11 +757,11 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      13,
+      10,
       97
      ],
      "elbow": [
-      14,
+      19,
       72
      ],
      "wrist": [
@@ -784,11 +781,11 @@
    "loops": true,
    "measured": {
     "feet_cm": {
-     "sink": 0.0,
+     "sink": 0.01,
      "float": 0,
-     "slide": 0.0
+     "slide": 0.02
     },
-    "lowest_point_cm": 0.05,
+    "lowest_point_cm": 0.04,
     "joints_deg": {
      "knee": [
       33,
@@ -805,10 +802,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 0.1,
-    "hardest_change_cm": 0.01,
+    "hardest_change_cm": 0.04,
     "loop_gap_cm": 0.0,
-    "loop_jerk_cm": 0.0,
-    "loop_jerk_ratio": 0.38,
+    "loop_jerk_cm": 0.01,
+    "loop_jerk_ratio": 0.31,
     "check": []
    }
   },
@@ -961,18 +958,18 @@
    "loops": false,
    "measured": {
     "feet_cm": {
-     "sink": 0.04,
+     "sink": 0.08,
      "float": 0,
-     "slide": 0.06
+     "slide": 0.07
     },
     "lowest_point_cm": 0.05,
     "joints_deg": {
      "knee": [
-      15,
+      12,
       58
      ],
      "elbow": [
-      14,
+      15,
       56
      ],
      "wrist": [
@@ -981,8 +978,8 @@
      ]
     },
     "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 14.9,
-    "hardest_change_cm": 12.76,
+    "fastest_joint_cm_per_frame": 14.8,
+    "hardest_change_cm": 11.91,
     "check": []
    }
   },
@@ -1008,8 +1005,8 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      33,
-      37
+      35,
+      38
      ],
      "elbow": [
       66,
@@ -1030,11 +1027,11 @@
    "length_s": 3.0,
    "frames": 90,
    "loops": true,
-   "aim_height_m": 0.987,
+   "aim_height_m": 0.984,
    "grip_main_xyz_m": [
     -0.092,
     -0.369,
-    0.987
+    0.984
    ],
    "two_hands": true,
    "butt_to_grip_m": 0.345,
@@ -1044,11 +1041,11 @@
      "float": 0,
      "slide": 0.0
     },
-    "lowest_point_cm": -0.2,
+    "lowest_point_cm": -0.12,
     "joints_deg": {
      "knee": [
       112,
-      132
+      133
      ],
      "elbow": [
       66,
@@ -1061,7 +1058,7 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 0.0,
-    "hardest_change_cm": 0.0,
+    "hardest_change_cm": 0.01,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 0.0,
     "loop_jerk_ratio": 0.01,
@@ -1072,11 +1069,11 @@
    "length_s": 0.6,
    "frames": 18,
    "loops": false,
-   "aim_height_m": 0.987,
+   "aim_height_m": 0.984,
    "grip_main_xyz_m": [
     -0.092,
     -0.369,
-    0.987
+    0.984
    ],
    "two_hands": true,
    "butt_to_grip_m": 0.345,
@@ -1091,7 +1088,7 @@
     "joints_deg": {
      "knee": [
       112,
-      132
+      133
      ],
      "elbow": [
       66,
@@ -1124,16 +1121,16 @@
     "feet_cm": {
      "sink": 0.15,
      "float": 0,
-     "slide": 0.01
+     "slide": 0.02
     },
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
       10,
-      14
+      17
      ],
      "elbow": [
-      14,
+      19,
       106
      ],
      "wrist": [
@@ -1142,8 +1139,8 @@
      ]
     },
     "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 7.4,
-    "hardest_change_cm": 1.77,
+    "fastest_joint_cm_per_frame": 7.6,
+    "hardest_change_cm": 1.85,
     "check": []
    }
   },
@@ -1194,11 +1191,11 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      12,
-      14
+      10,
+      17
      ],
      "elbow": [
-      14,
+      19,
       61
      ],
      "wrist": [
@@ -1207,8 +1204,8 @@
      ]
     },
     "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 5.4,
-    "hardest_change_cm": 0.89,
+    "fastest_joint_cm_per_frame": 4.9,
+    "hardest_change_cm": 0.82,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 0.0,
     "loop_jerk_ratio": 0.0,
@@ -1228,24 +1225,24 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      16,
-      28
+      10,
+      17
      ],
      "elbow": [
-      14,
-      15
+      19,
+      19
      ],
      "wrist": [
       0,
       0
      ]
     },
-    "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 0.1,
+    "arm_in_body_cm": 0.0,
+    "fastest_joint_cm_per_frame": 0.0,
     "hardest_change_cm": 0.02,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 0.0,
-    "loop_jerk_ratio": 0.0,
+    "loop_jerk_ratio": 0.05,
     "check": []
    }
   },
@@ -1264,21 +1261,21 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      13,
+      10,
       54
      ],
      "elbow": [
-      14,
+      19,
       129
      ],
      "wrist": [
       0,
-      71
+      70
      ]
     },
-    "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 28.3,
-    "hardest_change_cm": 15.68,
+    "arm_in_body_cm": 0.1,
+    "fastest_joint_cm_per_frame": 27.5,
+    "hardest_change_cm": 15.12,
     "check": []
    }
   },
@@ -1297,21 +1294,21 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      13,
+      10,
       54
      ],
      "elbow": [
-      14,
+      19,
       129
      ],
      "wrist": [
       0,
-      71
+      70
      ]
     },
-    "arm_in_body_cm": 0,
-    "fastest_joint_cm_per_frame": 28.3,
-    "hardest_change_cm": 15.68,
+    "arm_in_body_cm": 0.1,
+    "fastest_joint_cm_per_frame": 27.5,
+    "hardest_change_cm": 15.12,
     "check": []
    }
   },
@@ -1342,10 +1339,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 0.0,
-    "hardest_change_cm": 0.0,
+    "hardest_change_cm": 0.02,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 0.0,
-    "loop_jerk_ratio": 0.01,
+    "loop_jerk_ratio": 0.0,
     "check": []
    }
   },
@@ -1454,10 +1451,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 0.0,
-    "hardest_change_cm": 0.0,
+    "hardest_change_cm": 0.02,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 0.0,
-    "loop_jerk_ratio": 0.01,
+    "loop_jerk_ratio": 0.0,
     "check": []
    }
   },
@@ -1554,24 +1551,22 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      13,
+      10,
       57
      ],
      "elbow": [
-      14,
+      19,
       126
      ],
      "wrist": [
       0,
-      46
+      59
      ]
     },
-    "arm_in_body_cm": 2.1,
-    "fastest_joint_cm_per_frame": 10.5,
-    "hardest_change_cm": 5.37,
-    "check": [
-     "arm in body"
-    ]
+    "arm_in_body_cm": 0.6,
+    "fastest_joint_cm_per_frame": 9.9,
+    "hardest_change_cm": 4.8,
+    "check": []
    }
   },
   "Melee_Put_Away": {
@@ -1589,24 +1584,22 @@
     "lowest_point_cm": -0.09,
     "joints_deg": {
      "knee": [
-      13,
+      10,
       57
      ],
      "elbow": [
-      14,
+      19,
       126
      ],
      "wrist": [
       0,
-      46
+      59
      ]
     },
-    "arm_in_body_cm": 2.1,
-    "fastest_joint_cm_per_frame": 10.5,
-    "hardest_change_cm": 5.37,
-    "check": [
-     "arm in body"
-    ]
+    "arm_in_body_cm": 0.6,
+    "fastest_joint_cm_per_frame": 9.9,
+    "hardest_change_cm": 4.8,
+    "check": []
    }
   },
   "Carry": {
@@ -1628,7 +1621,7 @@
     "feet_cm": {
      "sink": 0.14,
      "float": 0,
-     "slide": 0.0
+     "slide": 0.01
     },
     "lowest_point_cm": -0.09,
     "joints_deg": {
@@ -1647,7 +1640,7 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 0.1,
-    "hardest_change_cm": 0.01,
+    "hardest_change_cm": 0.04,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 0.0,
     "loop_jerk_ratio": 0.01,
@@ -1705,10 +1698,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 11.1,
-    "hardest_change_cm": 6.66,
+    "hardest_change_cm": 6.3,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 2.59,
-    "loop_jerk_ratio": 0.39,
+    "loop_jerk_ratio": 0.41,
     "check": []
    }
   },
@@ -1734,7 +1727,7 @@
       16
      ],
      "elbow": [
-      14,
+      18,
       98
      ],
      "wrist": [
@@ -1744,10 +1737,10 @@
     },
     "arm_in_body_cm": 0,
     "fastest_joint_cm_per_frame": 0.4,
-    "hardest_change_cm": 0.03,
+    "hardest_change_cm": 0.07,
     "loop_gap_cm": 0.0,
-    "loop_jerk_cm": 0.0,
-    "loop_jerk_ratio": 0.08,
+    "loop_jerk_cm": 0.01,
+    "loop_jerk_ratio": 0.13,
     "check": []
    }
   },
@@ -1758,19 +1751,19 @@
    "hands_work_at_xyz_m": [
     0.018,
     -0.57,
-    0.166
+    0.162
    ],
    "measured": {
     "feet_cm": {
-     "sink": 0.0,
+     "sink": 0.01,
      "float": 0,
-     "slide": 0.0
+     "slide": 0.02
     },
-    "lowest_point_cm": -0.18,
+    "lowest_point_cm": -0.15,
     "joints_deg": {
      "knee": [
       109,
-      132
+      133
      ],
      "elbow": [
       7,
@@ -1786,7 +1779,7 @@
     "hardest_change_cm": 1.95,
     "loop_gap_cm": 0.0,
     "loop_jerk_cm": 1.77,
-    "loop_jerk_ratio": 0.9,
+    "loop_jerk_ratio": 0.91,
     "check": []
    }
   }

@@ -3350,7 +3350,7 @@ def picture(name, out, root, secs, made, ship):
         for o in new:
             bpy.data.objects.remove(o)
     elif name == "bay":
-        new = put(f"{HERE}/good_errand.glb", (85 + BAY_X, 7.0, -10.6 + 2.26), math.pi / 2) + put(f"{HERE}/good_errand.glb", (106 + BAY_X, -7.0, -10.6 + 4.2), -math.pi / 2)
+        new = put(f"{HERE}/good_errand.glb", (85 + BAY_X, 7.0, -10.6 + 2.55), math.pi / 2) + put(f"{HERE}/good_errand.glb", (106 + BAY_X, -7.0, -10.6 + 4.2), -math.pi / 2)
         new += person((79.3 + BAY_X, -1.2, -10.6), math.pi / 2)
         eye, look = Vector((70.2 + BAY_X, -3.2, -7.2)), Vector((95 + BAY_X, 1.0, -7.2))
         suns(eye - look, fill=1.0)
@@ -3359,7 +3359,7 @@ def picture(name, out, root, secs, made, ship):
         for o in new:
             bpy.data.objects.remove(o)
     elif name == "mouth":
-        new = put(f"{HERE}/good_errand.glb", (85 + BAY_X, 7.0, -10.6 + 2.26), math.pi / 2) + put(f"{HERE}/good_errand.glb", (112 + BAY_X, -7.0, -10.6 + 4.2), -math.pi / 2) + person((91.5 + BAY_X, -.4, -10.6), math.pi / 2)
+        new = put(f"{HERE}/good_errand.glb", (85 + BAY_X, 7.0, -10.6 + 2.55), math.pi / 2) + put(f"{HERE}/good_errand.glb", (112 + BAY_X, -7.0, -10.6 + 4.2), -math.pi / 2) + person((91.5 + BAY_X, -.4, -10.6), math.pi / 2)
         eye, look = Vector((128 + BAY_X, -17, .5)), Vector((93 + BAY_X, .5, -5.0))
         suns(eye - look, fill=1.0)
         camera(eye - look, 32, eye=eye)

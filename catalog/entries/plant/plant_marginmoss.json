@@ -1,0 +1,26 @@
+{
+ "id": "plant_marginmoss",
+ "kind": "plant",
+ "culture": "lorune",
+ "name": "Margin moss",
+ "state": "ready",
+ "short": "A moss that grows only along the line where water ends.",
+ "long": "A shore keeps its line in this moss for years after the water has gone. This is the last of its kind, and the people of its world have asked for it back.",
+ "model": "plants/marginmoss/marginmoss.glb",
+ "values": {
+  "form": "moss",
+  "shapes": {
+   "marginmoss_band": {
+    "height_m": 0.09
+   },
+   "marginmoss_case": {
+    "height_m": 0.22
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

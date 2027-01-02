@@ -1,0 +1,19 @@
+{
+ "id": "human_aalto",
+ "kind": "person",
+ "culture": "human",
+ "name": "Ines Aalto, observer",
+ "state": "ready",
+ "short": "A thin woman in a sweater that is too long, with hair she cut herself.",
+ "long": "A year alone hasn't made her strange, only out of practice. Her hands begin a gesture and forget it.",
+ "model": "common-resolve/crew/officer_aalto.glb",
+ "picture": "common-resolve/renders/12_cast_aalto.png",
+ "values": {
+  "species": "human",
+  "role": "Observer",
+  "place": "human_ship",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "plant_duskscroll",
+ "kind": "plant",
+ "culture": "selvane",
+ "name": "Dusk scroll",
+ "state": "ready",
+ "short": "A dark bloom that winds itself shut when somebody is near.",
+ "long": "It feels the warmth of whatever might graze on it. In an empty room it stands open. Where it is shut, somebody is there, or has only just left.",
+ "model": "plants/duskscroll/duskscroll.glb",
+ "values": {
+  "form": "flower",
+  "shapes": {
+   "duskscroll_bloom": {
+    "height_m": 0.3
+   }
+  },
+  "states": [
+   "fresh",
+   "shut",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

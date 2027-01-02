@@ -3,7 +3,7 @@
 It only takes points away and moves none. So bones, face shapes, folds, paint and clips stay as they are, and every surface keeps the finish of the full one:
 what falls away is what the rest already says. Points stay where shape, paint or movement turns: the lids, the lips, the folds.
 
-  tris     {material, or mesh/material: triangles}; cloth that isn't named shares what is left of ALL
+  tris     {material, or mesh/material: triangles}; cloth that isn't named shares what is left of ALL (or of "all")
   hair     hair and fur that nobody can see from outside goes first, such as under a collar
   sheets   {picture: (width, height)}; the skin is laid out as a sheet of its own for the head, and one for hands and shoulders
 """
@@ -126,7 +126,7 @@ def fewer(V, N, U, more, F, most, care=None):
         n0, n1 = (np.cross(P[a[:, 1]] - P[a[:, 0]], P[a[:, 2]] - P[a[:, 0]]) for a in (t, new))
         l0, l1 = np.linalg.norm(n0, axis=1), np.linalg.norm(n1, axis=1)
         long = np.maximum.reduce([((P[new[:, a]] - P[new[:, b]]) ** 2).sum(1) for a, b in ((0, 1), (1, 2), (2, 0))])
-        bad = ~gone & (((n0 * n1).sum(1) < .5 * l0 * l1) | (l1 < .10 * long))
+        bad = ~gone & (((n0 * n1).sum(1) < .7 * l0 * l1) | (l1 < .10 * long))
         # a surface stays a surface: the two ends share exactly two neighbors
         links = np.stack([who.repeat(3), t.ravel()], 1)
         links = np.unique(links[links[:, 1] != v.repeat(3)], axis=0)
@@ -174,6 +174,17 @@ def fewer(V, N, U, more, F, most, care=None):
                 pick[r_, k] = c[0]
                 if len(set(c)) > 1:                                        # two different looks meet here: this one stays as it is
                     into[v] = v
+        # on the picture no triangle may turn over or be stretched: the relief would break there
+        rows = np.flatnonzero(moved.any(1))
+        flat = [(lambda q: q[:, 0, 0] * q[:, 1, 1] - q[:, 0, 1] * q[:, 1, 0])(U[f[rows, 1:]] - U[f[rows, :1]]) for f in (alive, pick)]
+        solid = [np.linalg.norm(np.cross(V[f[rows, 1]] - V[f[rows, 0]], V[f[rows, 2]] - V[f[rows, 0]]), axis=1) for f in (alive, pick)]
+        t = same[pick[rows]]
+        left = (t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 2] != t[:, 0])
+        scale = flat[1] / np.maximum(solid[1], 1e-12) / np.where(np.abs(flat[0]) < 1e-14, 1e-14, flat[0]) * np.maximum(solid[0], 1e-12)
+        for r_ in rows[left & ((scale < .5) | (scale > 2)) & (np.abs(flat[0]) > 1e-12)]:
+            v = T[r_][moved[r_]]
+            into[v] = v
+            held[v] = True
         undone = into[T] == T
         pick[undone] = alive[undone]
         t = same[pick]
@@ -310,46 +321,115 @@ class Model:
         return Image.open(io.BytesIO(raw))
 
 
-def unseen(m, near=.012, px=1100, views=90):
-    """Hair that no eye can reach from outside: looked at from all around, in the pose the body stands in. What lies close to something visible stays, for the head turns."""
+def seen_from_outside(m, px=1100, views=60):
+    """For each part, by the number of its points' list, which triangles an eye can reach: looked at from all around, in the pose the body stands in."""
     import torch
+
     from species import D, raster
-    P, F, soft, n, where = [], [], [], 0, []
+    P, F, soft, n, where = [], [], [], 0, {}
     for _, name, p in m.prims():
         v, f = m.at(p["attributes"]["POSITION"]), m.at(p["indices"]).reshape(-1, 3).astype(int)
         if name in ("Cornea",):
             continue
-        where.append((p, sum(len(q) for q in F), len(f), name))
+        k = sum(len(q) for q in F)
+        where[p["attributes"]["POSITION"]] = slice(k, k + len(f))
         P.append(v), F.append(f + n), soft.append(np.full(len(f), name in SOFT))
         n += len(v)
     P, F, soft = np.concatenate(P), np.concatenate(F), np.concatenate(soft)
     V, T = torch.tensor(P, device=D, dtype=torch.float32), torch.tensor(F, device=D)
     seen = torch.zeros(len(F), dtype=torch.bool, device=D)
-    box = P[np.unique(F[soft])]
-    for group in ([box[box[:, 1] > box[:, 1].max() - .5]] + [box[(box[:, 1] <= box[:, 1].max() - .5) & (s * box[:, 0] > 0)] for s in (1, -1)]):
+    hair, top = P[np.unique(F[soft])], P[:, 1].max()
+    boxes = [(hair[hair[:, 1] > top - .5], 1.5)] + [(hair[(hair[:, 1] <= top - .5) & (s * hair[:, 0] > 0)], 1) for s in (1, -1)]
+    boxes += [(P[(P[:, 1] >= top * a) & (P[:, 1] <= top * (a + .34))], 1) for a in (0, .33, .66)]
+    for group, more in boxes:
         if not len(group):
             continue
         c, r = (group.max(0) + group.min(0)) / 2, np.linalg.norm(group.max(0) - group.min(0)) / 2 + .01
-        for k in range(views):
-            y = 1 - 2 * (k + .5) / views
+        for k in range(int(views * more)):
+            y = 1 - 2 * (k + .5) / int(views * more)
             a = k * 2.399963
             z_ = np.array([np.sqrt(1 - y * y) * np.cos(a), y, np.sqrt(1 - y * y) * np.sin(a)])
             x_ = unit(np.cross([0, 1, .001], z_))
-            y_ = np.cross(z_, x_)
-            R = torch.tensor(np.stack([x_, -y_, -z_], 1) * px / 2 / r, device=D, dtype=torch.float32)
+            R = torch.tensor(np.stack([x_, -np.cross(z_, x_), -z_], 1) * px / 2 / r, device=D, dtype=torch.float32)
             t, _b = raster((V - torch.tensor(c, device=D, dtype=torch.float32)) @ R + torch.tensor([px / 2, px / 2, 4000.], device=D), T, px, px)
             seen[t[t >= 0].unique()] = True
     seen = seen.cpu().numpy()
-    mid = P[F].mean(1)
-    far = cKDTree(mid[seen & soft]).query(mid)[0]
+    return {k: seen[g] for k, g in where.items()}
+
+
+def unseen(m, seen, near=.012):
+    """Hair that no eye can reach from outside. What lies close to something visible stays, for the head turns."""
     out = {}
-    for p, a, k, name in where:
-        if name in SOFT:
-            out[id(p)] = far[a:a + k] < near
+    soft = [(p, m.at(p["attributes"]["POSITION"])[m.at(p["indices"]).reshape(-1, 3).astype(int)].mean(1), seen[p["attributes"]["POSITION"]]) for _, name, p in m.prims() if name in SOFT]
+    if soft:
+        tree = cKDTree(np.concatenate([c[s_] for _, c, s_ in soft]))
+        for p, c, _ in soft:
+            out[id(p)] = tree.query(c)[0] < near
     return out
 
 
-def slim(path, tris=None, sheets=None):
+def frames(V, N, U, F):
+    """Each point's normal, and the two directions of the picture around it, as engines make them from a model without tangents."""
+    a, b, c = (V[F[:, k]] for k in range(3))
+    d1, d2 = U[F[:, 1]] - U[F[:, 0]], U[F[:, 2]] - U[F[:, 0]]
+    det = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]
+    s = np.where(det < 0, -1, 1)[:, None]
+    t = unit(((b - a) * d2[:, 1:] - (c - a) * d1[:, 1:]) * s)
+    up = unit(((b - a) * d2[:, :1] - (c - a) * d1[:, :1]) * s)                # against V, which runs down the picture
+    T, B = np.zeros_like(V), np.zeros_like(V)
+    for k in range(3):
+        e, g = V[F[:, (k + 1) % 3]] - V[F[:, k]], V[F[:, (k + 2) % 3]] - V[F[:, k]]
+        w = np.arccos(np.clip((unit(e) * unit(g)).sum(1), -1, 1))[:, None]
+        np.add.at(T, F[:, k], t * w)
+        np.add.at(B, F[:, k], up * w)
+    T = unit(T - (T * N).sum(1)[:, None] * N)
+    X = np.cross(N, T)
+    return np.stack([T, X * np.where((X * B).sum(1) < 0, -1, 1)[:, None], N], 1)
+
+
+def fine_folds(m, jobs):
+    """What the full cloth showed between the points that are left goes into its relief picture. jobs: (picture, full (V, N, U, F), lighter (V, N, U, F))."""
+    import torch
+    from PIL import Image
+
+    from species import D, raster
+    for i in sorted({i for i, *_ in jobs}):
+        im = np.asarray(m.picture(i).convert("RGB"), np.float32) / 127.5 - 1
+        H, W = im.shape[:2]
+        used = torch.zeros(H, W, device=D, dtype=torch.int32)
+        out = torch.tensor(im, device=D)
+        for _, full, light in (q for q in jobs if q[0] == i):
+            at = []
+            for V, N, U, F in (full, light):
+                K = torch.tensor(frames(V, N, U, F), device=D, dtype=torch.float32)
+                xy = torch.tensor(np.c_[U[:, 0] * W, U[:, 1] * H, np.zeros(len(U))], device=D, dtype=torch.float32)
+                f = torch.tensor(F, device=D)
+                t, b = raster(xy, f, H, W)
+                on = t >= 0
+                M = (K[f[t[on]]] * b[on][:, :, None, None]).sum(1)
+                x = torch.zeros(H, W, 3, 3, device=D)
+                x[on] = torch.nn.functional.normalize(M, dim=-1)
+                at.append((on, x))
+            on = at[0][0] & at[1][0]
+            used += on
+            d = torch.nn.functional.normalize(out[on], dim=-1)
+            n = torch.nn.functional.normalize((at[0][1][on] * d[:, :, None]).sum(1), dim=-1)
+            d = (at[1][1][on] * n[:, None]).sum(-1)
+            d[:, 2] = d[:, 2].clamp(min=.45)
+            new = out.clone()
+            new[on] = torch.nn.functional.normalize(d, dim=-1)
+            out = torch.where((used == 1)[..., None] & on[..., None], new, out)
+        twice = (used > 1).cpu().numpy()                                   # two cloths share this spot of the picture: it stays as it was
+        o = out.cpu().numpy()
+        o[twice] = im[twice]
+        b_ = io.BytesIO()
+        Image.fromarray(((o + 1) * 127.5).round().clip(0, 255).astype("uint8")).save(b_, "JPEG", quality=94, subsampling=0)
+        m.pic[i] = b_.getvalue()
+        m.j["images"][i]["mimeType"] = "image/jpeg"
+        print("folds painted", m.j["images"][i].get("name"), f"{float((used > 0).float().mean()):.0%} of the picture, {twice.mean():.1%} shared", flush=True)
+
+
+def slim(path, tris=None, sheets=None, most=ALL):
     from PIL import Image
     tris, sheets = {**TRIS, **(tris or {})}, {**SHEETS, **(sheets or {})}
     m = Model(path)
@@ -358,7 +438,8 @@ def slim(path, tris=None, sheets=None):
     count = lambda p: j["accessors"][p["indices"]]["count"] // 3
     before = sum(count(p) for *_, p in m.prims())
     # hair under the clothes
-    for p_id, keep in unseen(m).items():
+    seen = seen_from_outside(m)
+    for p_id, keep in unseen(m, seen).items():
         p = next(p for *_, p in m.prims() if id(p) == p_id)
         F = m.at(p["indices"]).reshape(-1, 3)
         say["hidden hair"] = say.get("hidden hair", 0) + int((~keep).sum())
@@ -366,14 +447,15 @@ def slim(path, tris=None, sheets=None):
         m.own(p)
     # the cloth shares what head and hands leave; trousers say less than a coat, and small pieces keep all
     goal = lambda mesh, name, p: min(count(p), tris.get(mesh + "/" + name, tris.get(name, 1 << 30)))      # noqa: E731
-    cloth = {name: count(p) * (.75 if mesh == "Trousers" else 1) for mesh, name, p in m.prims() if mesh not in ("Head", "Hands") and name not in tris and count(p) > 10000}
-    free = ALL - sum(goal(*q) for q in m.prims() if q[1] not in cloth)
+    cloth = {name: count(p) * (.9 if mesh == "Trousers" else 1) for mesh, name, p in m.prims() if mesh not in ("Head", "Hands") and name not in tris and count(p) > 20000}
+    free = most - sum(goal(*q) for q in m.prims() if q[1] not in cloth)
     for name, k in cloth.items():
         tris[name] = int(k * free / sum(cloth.values()))
     # fewer points
+    folds = []
     for mesh, name, p in m.prims():
-        most = tris.get(mesh + "/" + name, tris.get(name))
-        if most is None or count(p) <= most * 1.02 or (mesh == "Head" and name == "Cornea" and count(p) < 600):
+        goal_ = tris.get(mesh + "/" + name, tris.get(name))
+        if goal_ is None or count(p) <= goal_ * 1.02 or (mesh == "Head" and name == "Cornea" and count(p) < 600):
             continue
         a = p["attributes"]
         V, N, U = (m.at(a[k]).astype(float) for k in ("POSITION", "NORMAL", "TEXCOORD_0"))
@@ -384,8 +466,10 @@ def slim(path, tris=None, sheets=None):
         if p.get("targets"):
             more.append(main_parts(np.concatenate([m.at(t["POSITION"]) for t in p["targets"]], 1).astype(float), *((8, 1.5) if mesh == "Head" else (14, 2.5))))
         F0 = m.at(p["indices"]).reshape(-1, 3).astype(int)
+        show = seen.get(a["POSITION"])
         care = np.ones(len(V))
-        others = [m.at(q["attributes"]["POSITION"]) for o, n_, q in m.prims() if o == mesh and q is not p and mesh not in ("Head", "Hands") and "Lining" not in (name, n_)]
+        others = [m.at(q["attributes"]["POSITION"]) for o, n_, q in m.prims()
+                  if (o == mesh or (mesh == "Tunic" and o not in ("Head", "Hands", "Trousers", "Shoes"))) and q is not p and mesh not in ("Head", "Hands") and "Lining" not in (name, n_)]
         if others:                                                         # one cloth must not come through another that lies on it
             under = count(p) == max(count(q) for o, _, q in m.prims() if o == mesh)
             care += (400 if under else 90) * (cKDTree(np.concatenate(others)).query(V)[0] < .016)
@@ -393,14 +477,23 @@ def slim(path, tris=None, sheets=None):
             d = m.at(t["POSITION"])
             for a_, b_ in ((0, 1), (1, 2), (2, 0)):
                 i_, k_ = F0[:, a_], F0[:, b_]
-                bend = (30 if mesh == "Head" else 130) * np.clip(np.linalg.norm(d[i_] - d[k_], axis=1) / np.maximum(np.linalg.norm(V[i_] - V[k_], axis=1), 1e-5) - .5, 0, 1)
+                bend = (30 if mesh == "Head" else 300) * np.clip(np.linalg.norm(d[i_] - d[k_], axis=1) / np.maximum(np.linalg.norm(V[i_] - V[k_], axis=1), 1e-5) - (.5 if mesh == "Head" else .25), 0, 1)
                 np.maximum.at(care, i_, bend)
                 np.maximum.at(care, k_, bend)
-        F = fewer(V, N, U, np.concatenate(more, 1), F0, most, care)
+        if show is not None and mesh not in ("Head", "Hands"):             # what nobody sees from outside gives most of its points
+            far = cKDTree(V[np.unique(F0[show])]).query(V)[0] > .015
+            care[far] = .02
+            say[mesh + "/" + name + " unseen"] = f"{far.mean():.0%}, held {(care > 100).mean():.0%}"
+        F = fewer(V, N, U, np.concatenate(more, 1), F0, goal_, care)
         say[mesh + "/" + name] = (count(p), len(F))
         print(mesh, name, count(p), "->", len(F), flush=True)
+        normal = j["materials"][p["material"]].get("normalTexture")
+        tiled = U.min() < -.01 or U.max() > 1.01                           # its picture repeats, so a fold can't be painted into it
+        if mesh not in ("Head", "Hands") and normal and not tiled:
+            folds.append((j["textures"][normal["index"]]["source"], (V, N, U, F0), (V, N, U, F)))
         p["indices"] = m.copy(p["indices"], F.reshape(-1))
         m.own(p)
+    fine_folds(m, folds)
     # the skin on two sheets
     skin = m.name.index("Skin")
     look = j["materials"][skin]
@@ -411,7 +504,10 @@ def slim(path, tris=None, sheets=None):
     low["name"] = "Skin_Hands"
     j["materials"].append(low)
     m.name.append(low["name"])
-    width, top = .60, .535
+    top = .535
+    width = min(1., max([.60] + [float(m.at(p["attributes"]["TEXCOORD_0"])[:, 0].max()) + .005 for *_, p in m.prims() if p["material"] == skin and m.at(p["attributes"]["TEXCOORD_0"])[:, 1].min() > CUT]))
+    if width > .65:                                                        # bare arms lie beside the hands
+        sheets.update({k: (1536, v[1]) for k, v in sheets.items() if k in ("low_color", "low_normal")})
     tex = {}
     for k, i in part.items():
         im = m.picture(i).convert("RGB")
@@ -459,7 +555,7 @@ def slim(path, tris=None, sheets=None):
             mesh["primitives"].insert(0, first[0])
     # smaller pictures
     for i, im in enumerate(j["images"]):
-        if i in m.pic:
+        if im["name"].startswith(("skin_", "low_")):
             continue
         q = m.picture(i)
         goal = sheets.get(im["name"])
@@ -498,4 +594,4 @@ def slim(path, tris=None, sheets=None):
 
 if __name__ == "__main__":
     s = json.load(open(sys.argv[2], encoding="utf-8")) if len(sys.argv) > 2 else {}
-    slim(sys.argv[1], s.get("tris"), {k: tuple(v) for k, v in s.get("sheets", {}).items()})
+    slim(sys.argv[1], s.get("tris"), {k: tuple(v) for k, v in s.get("sheets", {}).items()}, s.get("all", ALL))

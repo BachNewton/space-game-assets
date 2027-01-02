@@ -7,9 +7,6 @@
  "long": "She went for a year. She asks two million people a question every noon, and waits for one of them.",
  "state": "ready",
  "draft": true,
- "notes": [
-  "Her own model is missing: a woman in her late thirties, thin, hair cut by herself, two pullovers over the uniform. She isn't ill, and nothing about her is uncanny."
- ],
  "values": {
   "species": "human",
   "place": "human_ship",
@@ -87,8 +84,7 @@
     "about": "She is asleep, in a chair."
    }
   ],
-  "person": "human_officer_c",
-  "stand_in": true,
+  "person": "human_aalto",
   "trust": 50
  }
 }

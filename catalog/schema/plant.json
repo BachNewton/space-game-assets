@@ -87,11 +87,12 @@
       "enum": [
        "fresh",
        "shut",
+       "unlit",
        "thirsty",
        "dead"
       ]
      },
-     "description": "Each shape then has the nodes <shape>_<state>: show one. shut: closed against the light"
+     "description": "Each shape then has the nodes <shape>_<state>: show one. shut: closed, against light or warmth. unlit: grown pale without its lamp"
     },
     "stands_in": {
      "$ref": "common.json#/$defs/id",

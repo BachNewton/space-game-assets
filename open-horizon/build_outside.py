@@ -5,6 +5,7 @@
 Three equal hulls of lapped planks carry a garden between them. Each hull's own down points away from the ship's middle line, so the garden has three grounds.
 Everything of one hull is written once, in ground 1's axes, and turned 120 degrees for the other two. Meters, bow along -Y, port +X, up +Z.
 """
+import json
 import math
 import os
 import random
@@ -34,7 +35,7 @@ MATS = {"Hull white": ((.60, .60, .565), .55, 0, 0, 1, "painted"), "Hull white w
         "Bare alloy": ((.42, .41, .39), .38, .9, 0, 1, "brushed"), "Bronze fittings": ((.42, .27, .12), .4, .9, 0, 1, "cast"), "Marigold marking": ((.68, .29, .03), .55, 0, 0, 1, "painted"),
         "Tank green": ((.155, .235, .17), .5, 0, 0, 1, "painted"), "Cord": ((.42, .32, .19), .9, 0, 0, 1, "cloth"), "Glass": ((.10, .15, .125), .06, 0, 0, .17, None),
         "Cabin light": ((1, .56, .22), .25, 0, 1.15, 1, None), "Lit sill": ((1, .50, .18), .5, 0, .22, 1, None), "Dark room": ((.022, .024, .026), .12, 0, 0, 1, None), "Day lamp": ((1, .93, .80), .5, 0, 26, 1, None),
-        "Engine core": ((1, 1, 1), .5, 0, 2.2, 1, None), "Engine rim": ((1, .24, .03), .5, 0, .5, 1, None), "Jump core": ((1, .74, .42), .4, 0, 3.0, 1, None), "Warm vent": ((1, .36, .06), .5, 0, .55, 1, None),
+        "Engine core": ((1, 1, 1), .5, 0, 1.25, 1, None), "Jump core": ((1, .74, .42), .4, 0, 3.0, 1, None), "Warm vent": ((1, .36, .06), .5, 0, .55, 1, None),
         "Port light": ((1, .03, .02), .4, 0, 6, 1, None), "Starboard light": ((.02, 1, .12), .4, 0, 6, 1, None), "Stern light": ((1, .97, .9), .4, 0, 6, 1, None),
         "Leaf": ((.075, .20, .03), .6, 0, .45, 1, None), "Leaf pale": ((.20, .34, .06), .6, 0, .40, 1, None), "Leaf deep": ((.030, .085, .016), .7, 0, .30, 1, None), "Blossom": ((.75, .42, .30), .6, 0, .25, 1, None), "Root": ((.30, .20, .11), .8, 0, .16, 1, None),
         "Soil": ((.05, .032, .02), .95, 0, 0, 1, None), "Path": ((.36, .30, .22), .9, 0, 0, 1, None), "Force field": ((1, .55, .15), .5, 0, .10, .035, None),
@@ -47,11 +48,11 @@ def glow_picture(m):
     """The fire in the drive, from one hoop to the next (across) and once round (up): strands that wind through each other, bright in the middle, dark at the hoops."""
     W, H = 256, 512
     u, v = np.meshgrid((np.arange(W) + .5) / W, (np.arange(H) + .5) / H)
-    wave = lambda n, turn, sharp, ph: (np.cos(2 * np.pi * (n * v + turn * u) + ph + .9 * np.sin(2 * np.pi * u + 2 * np.pi * 2 * v)) * .5 + .5) ** sharp     # noqa: E731
-    strands = .75 * wave(7, 1, 7, 0) + .75 * wave(7, -1, 7, 1) + .35 * wave(19, 2, 5, 2) + .25 * wave(23, -2, 5, 0)
-    heart = np.sin(np.pi * u) ** 1.3
-    s = np.clip((.10 + .9 * np.clip(strands, 0, 1.3)) * (.10 + .90 * heart), 0, 1)
-    rgb = np.stack([np.clip(.16 + 1.25 * s, 0, 1), np.clip(.018 + .80 * s ** 1.5, 0, 1), np.clip(.002 + .42 * s ** 3, 0, 1), np.ones_like(s)], -1)
+    wave = lambda n, turn, sharp, ph: (np.cos(2 * np.pi * (n * v + turn * u) + ph + .35 * np.sin(2 * np.pi * u)) * .5 + .5) ** sharp     # noqa: E731
+    strands = .50 * wave(11, 1, 9, 0) + .50 * wave(11, -1, 9, 1) + .22 * wave(29, 1, 4, 2) + .22 * wave(31, -1, 4, 0)
+    heart = np.sin(np.pi * u) ** 1.6
+    s = np.clip((.42 + .58 * np.clip(strands, 0, 1.2)) * (.07 + .93 * heart), 0, 1)
+    rgb = np.stack([np.clip(.05 + .95 * s ** .8, 0, 1), np.clip(.010 + .60 * s ** 1.1, 0, 1), np.clip(.13 * s ** 2, 0, 1), np.ones_like(s)], -1)
     img = bpy.data.images.new("drive_fire", W, H)
     img.pixels.foreach_set(rgb.astype(np.float32).ravel())
     img.pack()
@@ -82,10 +83,49 @@ for name, (c, rough, metal, glow, alpha, kind) in MATS.items():
         x.inputs["Factor"].default_value = 1
         nt.links.new(a.outputs["Color"], x.inputs[7]), nt.links.new(old, x.inputs[6]), nt.links.new(x.outputs[2], p.inputs["Base Color"])
     m.use_backface_culling = name not in ("Leaf", "Leaf pale", "Leaf deep", "Blossom", "Force field")
+
+
+def weather():
+    """Ten years on the white paint, over 4 x 2 m: fine brush lines and dirt along the plank, hairline cracks, and chips down to the wood."""
+    W, H, rng = 1024, 512, np.random.default_rng(7)
+    fu, fv = np.meshgrid(np.fft.fftfreq(W, 4 / W), np.fft.fftfreq(H, 2 / H))
+
+    def noise(lu, lv):                                           # soft noise without a seam: lu m long, lv m wide
+        n = np.fft.ifft2(np.fft.fft2(rng.standard_normal((H, W))) * np.exp(-2 * np.pi ** 2 * ((fu * lu) ** 2 + (fv * lv) ** 2))).real
+        return n / n.std()
+    tone = 1 - .020 * np.abs(noise(.5, .004)) - .030 * noise(.9, .10) - .020 * noise(.25, .25)
+    run = np.clip(noise(.55, .010) - 1.25, 0, 2) * np.clip(noise(.6, .2) + .5, 0, 1.5)      # dirt, drawn out along the plank
+    chip, near = noise(.022, .009) + .9 * noise(.25, .12) + .35 * noise(.005, .004), noise(.4, .3)
+    hole = np.clip((chip - 3.15) * 4, 0, 1)
+    edge = np.clip((chip - 2.85) * 4, 0, 1) - hole
+    crack = np.clip(.10 - np.abs(noise(.30, .016)), 0, .1) * 10 * np.clip(near - .9, 0, 1)
+    rgb = np.repeat(tone[..., None], 3, 2) * (1 - run[..., None] * np.array([.16, .19, .25])) * (1 - .45 * crack[..., None]) * (1 + .05 * edge[..., None])
+    rgb = rgb * (1 - hole[..., None]) + np.array([.36, .25, .16]) * hole[..., None]
+    mean = np.array(materials.sets()["painted"]["mean_color"][:3])
+    lin = np.clip(rgb * mean, 0, 1)
+    out = np.ones((H, W, 4), np.float32)
+    out[..., :3] = np.where(lin < .0031308, lin * 12.92, 1.055 * lin ** (1 / 2.4) - .055)
+    img = bpy.data.images.new("plank_weather", W, H)
+    img.pixels.foreach_set(out.ravel())
+    img.pack()
+    for name in ("Hull white", "Hull white worn"):
+        nt = MAT[name].node_tree
+        x = next(n for n in nt.nodes if n.type == "TEX_IMAGE" and "color" in n.image.name)
+        x.image = img
+        at, by = nt.nodes.new("ShaderNodeUVMap"), nt.nodes.new("ShaderNodeMapping")
+        at.uv_map, by.vector_type = "UVMap", "POINT"
+        by.inputs["Scale"].default_value = (materials.tile("painted") / 4, materials.tile("painted") / 2, 1)
+        nt.links.new(at.outputs["UV"], by.inputs["Vector"]), nt.links.new(by.outputs["Vector"], x.inputs["Vector"])
+
+
+weather()
 TILE = [materials.tile(MATS[n][5]) if MATS[n][5] else 1.0 for n in NAMES]
 
 
 # ------------------------------------------------ a part: points, faces, materials
+FIT = [None] * 3                                                 # what stands on each hull and never moves
+
+
 class Part:
     def __init__(self):
         self.v, self.f, self.m, self.t = [], [], [], {}       # t: the tone of a point, where it isn't white
@@ -115,6 +155,12 @@ class Part:
                 ring = [n + i * w + j for j in range(w)]
                 self.f.append(tuple(ring[::-1] if back else ring))
                 self.m.append(NAMES.index(c))
+
+    def join(self, o):
+        n = len(self.v)
+        self.t.update({n + i: c for i, c in o.t.items()})
+        self.v, self.m = self.v + o.v, self.m + o.m
+        self.f += [tuple(i + n for i in q) for q in o.f]
 
     def box(self, M, size, mat, bevel=0.0):
         """A box round M. A bevel breaks its upright edges and the edge of its top."""
@@ -185,9 +231,10 @@ class Part:
             first = np.concatenate([[0], np.cumsum(size)[:-1]])
             turn += np.round(turn[first][face] - turn)               # a face that crosses the seam counts on
             uv[fire] = np.stack([(q[:, 1] - TAIL - 2.7) / HOOPS, turn], 1)[fire]
-        if self.t:
+        if any(MATS[NAMES[i]][5] for i in used):
             C = np.ones((len(P), 4), np.float32)
-            C[list(self.t)] = np.array([(*c, 1) for c in self.t.values()], np.float32)
+            if self.t:
+                C[list(self.t)] = np.array([(*c, 1) for c in self.t.values()], np.float32)
             me.color_attributes.new("Tone", "FLOAT_COLOR", "POINT").data.foreach_set("color", C.ravel())
         me.uv_layers.new(name="UVMap").data.foreach_set("uv", uv.astype(np.float32).ravel())
         me.set_sharp_from_angle(angle=rad(sharp))
@@ -445,7 +492,7 @@ def fittings(k):
                     n, lit = rnd.choice((2, 2, 3)), rnd.random() < .72
                     for i in range(n):
                         if y + .95 * i < c:
-                            window(b, facing(y + .95 * i, deg_at(y, z, side)), .58, .82, lit, -side)
+                            window(b, facing(y + .95 * i, deg_at(y, z, side)), .86, .52, lit, side)
                     y += .95 * n + rnd.choice((1.5, 2.6, 3.8))
     for y, d in ((-52, 20), (-39, -25), (-33.5, 28), (-28, -60), (3, 62), (8.5, -28), (19, 25), (30, -32), (36, 60), (39, -75)):
         lid(b, facing(y, d, .03))
@@ -502,7 +549,7 @@ def drive():
         y = TAIL + 2.7 + HOOPS * i
         hoop(y, [skin(y, 360 * j / 32, 0, .60) for j in range(32)], .12, .05, "Bare alloy")
     core = ((TAIL + 1.55, .30), (TAIL + 2.7, .46), (TAIL + 4.75, .50), (TAIL + 6.8, .52), (TAIL + 8.85, .51), (TAIL + 10.9, .49), (TAIL + 12.95, .46), (TAIL + 15, .42), (Y1 - 3.2, .32), (Y1 - 2.9, .10))
-    glow.rows([[skin(y, 360 * j / 32, 0, f) for j in range(32)] for y, f in core], lambda i, j: "Engine rim" if i < 1 or i > 7 else "Engine core", True, ("Engine rim", "Engine rim"))
+    glow.rows([[skin(y, 360 * j / 32, 0, f) for j in range(32)] for y, f in core], lambda i, j: "Bare alloy" if i < 1 or i > 7 else "Engine core", True, ("Bare alloy", "Bare alloy"))
     for s in range(5):                                           # strands stand out of the fire, wound round it
         for w in (1, -1):
             pts = [skin(TAIL + 2.8 + 12 * i / 40, 72 * s + w * 9 * i, 0, .565) for i in range(41)]
@@ -520,7 +567,7 @@ def shelf(k):
     ys = [GARDEN[0] - .4 + (GLASS_END + .9 - GARDEN[0]) * i / n for i in range(n + 1)]
     for s in (1, -1):
         def X(y, t):
-            w = line(y)[2] - .25
+            w = line(y)[2] - .28
             return s * (w + (SHELF - w) * t)                     # noqa: B023
 
         def out(x):
@@ -778,14 +825,14 @@ def middle():
             for q in range(rnd.choice((2, 2, 3)) if i % 4 else 1):   # climbers hang in masses, thick where the light is
                 r, lean = 10.6 - 3.6 * rnd.random() ** 1.6, rnd.uniform(-3, 3)
                 c = polar(a0 + 5 + lean, r, y)
-                n, wide = rnd.randint(7, 9), rnd.uniform(.55, .95)
-                edge = [seat(c + polar(360 * e / n, wide * rnd.uniform(.7, 1.15), 0))[0] + Vector((0, d * .17, 0)) for e in range(n)]
-                b.face([p for p in (edge if d < 0 else edge[::-1])], "Leaf deep")
-                for e in range(26):
-                    o = seat(c + polar(rnd.uniform(0, 360), wide * 1.1 * math.sqrt(rnd.random()), 0))[0] + Vector((0, d * rnd.uniform(.20, .42), 0))
-                    g, l = rnd.uniform(0, 6.28), rnd.uniform(.15, .24)
+                if any((c - spin(g) @ Vector((-3.8, y, -G + 1.15))).length < 2.1 for g in range(3)):
+                    continue                                     # the cabins' doors stay free
+                wide = rnd.uniform(.55, .95)
+                for e in range(44):
+                    o = seat(c + polar(rnd.uniform(0, 360), wide * 1.1 * math.sqrt(rnd.random()), 0))[0] + Vector((0, d * (.17 + .012 * e / 2 if e < 18 else (.28 + .008 * (e - 18))), 0))
+                    g, l = rnd.uniform(0, 6.28), rnd.uniform(.30, .44) if e < 18 else rnd.uniform(.15, .24)
                     u, v = Vector((math.cos(g), d * rnd.uniform(-.3, .5), math.sin(g))) * l, Vector((-math.sin(g), 0, math.cos(g))) * l * .55
-                    b.face([o - u, o - v, o + u, o + v], rnd.choice(("Leaf", "Leaf", "Leaf pale")))
+                    b.face([o - u, o - v, o + u, o + v], "Leaf deep" if e < 18 else rnd.choice(("Leaf", "Leaf", "Leaf pale")))
         for r in (7.9, 9.6, 11.2):
             for run in clear_runs([polar(5 * i, r, y) for i in range(72)], True, .05):
                 b.beam(run, Vector((0, d, 0)), .09, .13, "Weathered wood")
@@ -844,7 +891,7 @@ def commons():
 
 
 # ------------------------------------------------ astern of the glass: a planked body that draws in to the mouth of the bay, which looks aft
-BODY = ((4.0, 11.75, 0), (7, 11.8, 0), (10, 11.75, 0), (14, 11.4, .02), (18, 11.1, .08), (21, 10.9, .17), (24, 10.6, .33), (27, 10.2, .62), (29.5, 10, .93), (31, 10, 1))
+BODY = ((4.0, 11.75, 0), (7, 11.8, 0), (10, 11.75, 0), (14, 11.4, .02), (18, 11.1, .08), (21, 10.94, .17), (24, 10.6, .33), (27, 10.2, .62), (29.5, 10, .93), (31, 10, 1))
 AROUND = 144
 
 
@@ -870,12 +917,14 @@ def body():
     seats = [[seat(p, .03) for p in frame(y, -.06)] for y in grid]
     b.rows([[p for p, _ in r] for r in seats], "Seam", True, skip=lambda i, j: all(seats[a][c % AROUND][1] for a in (i, i + 1) for c in (j, j + 1)))
     for s in range(AROUND // W):                                 # planks along, each with its own joints
-        i, J = 0, [(s * W + w) % AROUND for w in range(W + 1)]
+        i, all_ = 0, [(s * W + w) % AROUND for w in range(W + 1)]
         while i < len(grid) - 1:
             e = min(len(grid) - 1, i + (rnd.randint(2, 5) if i == 0 else rnd.choice((4, 5, 6))))
             e = len(grid) - 1 if len(grid) - 1 - e < 2 else e
             rows, r = [], rnd.random()
             mat = ages(rnd) if r < .07 else "Rib wood" if s % 9 == 4 else "Hull white worn" if r < .25 else "Hull white"
+            free = [w for w, j in enumerate(all_) if not all(seats[q][j][1] for q in range(i, e + 1))] or [0, W]
+            J = all_[max(0, free[0] - 1):free[-1] + 2]           # where a hull's roof lies under it, a plank is narrower
             own = worn(rnd, grid[i:e + 1], grid[i], grid[e], 0, 1, lambda y, d: 0)
             tones = []
             for q in range(i, e + 1):
@@ -888,7 +937,7 @@ def body():
                         b.rows(rows, mat, tone=tones)
                     rows, tones = [], []
                 else:
-                    rows.append([seat(p, .05 if 0 < a < len(row) - 1 else 0)[0] for a, p in enumerate(row)])
+                    rows.append([seat(p, .10 if 0 < a < len(row) - 1 else .09)[0] for a, p in enumerate(row)])
                     tones.append([own[q - i][round(a * 10 / (len(row) - 1))] for a in range(len(row))])
             if len(rows) > 1:
                 b.rows(rows, mat, tone=tones)
@@ -914,42 +963,492 @@ def bay():
     return b
 
 
+# ------------------------------------------------ what moves: airlocks, docking port, bay doors, lamps that defend, lifeboats, and the points a game needs
+NODE = {}
 top = bpy.data.objects.new("OpenHorizon", None)
 sc.collection.objects.link(top)
+
+
+def mark(name, M, parent=None, **extras):
+    """An empty. Its -Y says which way it points, its +Z what is up there."""
+    e = NODE[name] = bpy.data.objects.new(name, None)
+    sc.collection.objects.link(e)
+    e.parent = parent or top
+    e.matrix_world = M
+    for a, v in extras.items():
+        e[a] = v
+    bpy.context.view_layer.update()
+    return e
+
+
+def aim(p, d, up=Vector((0, 0, 1))):
+    """Axes at p whose -Y points along d."""
+    y = -d.normalized()
+    z = up - y * up.dot(y)
+    z = z.normalized() if z.length > .05 else y.orthogonal().normalized()
+    M = Matrix((y.cross(z), y, z)).transposed().to_4x4()
+    M.translation = p
+    return M
+
+
+def put(part, name, k=0, at=None, parent=None, near=0, check=True):
+    o = NODE[name] = part.make(name, k, parent=parent or top, at=at, near=near, check=check)
+    return o
+
+
+def solid(name, pts, k=0, parent=None):
+    """A convex body that things bump into. Never drawn."""
+    import bmesh
+    bm = bmesh.new()
+    for q in pts:
+        bm.verts.new(q)
+    bmesh.ops.convex_hull(bm, input=bm.verts)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = NODE[name] = bpy.data.objects.new(name, me)
+    sc.collection.objects.link(o)
+    o.parent = parent or top
+    o.matrix_world = spin(k)
+    o.hide_render = True
+    return o
+
+
+block = lambda a, c: [Vector((x, y, z)) for x in (a[0], c[0]) for y in (a[1], c[1]) for z in (a[2], c[2])]     # noqa: E731   the corners of a box
+
+
+# ---- airlocks: a porch of planks lets an upright door out through the round of the hull
+LY, LF, LX = 12.4, -13.1, 5.06                                   # middle of the door, the deck's floor, the front of the porch
+
+
+def porch(k, n):
+    b, inner, door, idoor, near = Part(), Part(), Part(), Part(), Part()
+    y0, y1, z0, z1 = LOCK[0] + .012, LOCK[1] - .012, LF - .26, LF + 2.72
+    # cheeks and roof: boards from deep in the hull out to the front, the roof bent like a boat's cabin
+    arch = [Vector((0, y0, z0)), Vector((0, y0, LF + 2.1))] + [Vector((0, LY + (y0 - LY) * math.cos(rad(a)), LF + 2.1 + .62 * math.sin(rad(a)))) for a in range(15, 180, 15)] + [Vector((0, y1, LF + 2.1)), Vector((0, y1, z0))]
+    for a, c in zip(arch, arch[1:]):
+        mid = (a + c) / 2 - Vector((0, LY, LF + 1.1))
+        out, run = Vector((0, mid.y, mid.z)), c - a
+        out = (out - run * out.dot(run) / run.length_squared).normalized()
+        nb = max(1, round(run.length / .36))
+        for q in range(nb):
+            p, s = a + run * (q + .5) / nb, run.length / nb
+            M = Matrix((Vector((1, 0, 0)), out.cross(Vector((1, 0, 0))), out)).transposed().to_4x4()
+            M.translation = Vector((3.02 + (LX - 3.02) / 2, p.y, p.z)) - out * .05
+            b.box(M, (LX - 3.02, s - .012, .10), "Hull white worn" if (q + int(p.z * 9)) % 3 == 0 else "Hull white", .012)
+    b.box(T((3.02 + LX) / 2, LY, z0 + .05), (LX - 3.02, y1 - y0 - .22, .10), "Hull white worn", .01)
+    F = T(LX, LY, 0)                                             # the front: a stout frame, marigold round the opening, a step to stand on
+    for s in (1, -1):
+        b.box(F @ T(-.10, s * .86, LF + 1.115), (.26, .50, 2.69), "Rib wood", .03)
+        b.box(F @ T(.045, s * .645, LF + 1.1), (.05, .07, 2.2), "Marigold marking", .008)
+    b.box(F @ T(-.10, 0, LF + 2.40), (.26, 2.2, .36), "Rib wood", .03)
+    b.box(F @ T(.045, 0, LF + 2.245), (.05, 1.36, .07), "Marigold marking", .008)
+    b.box(F @ T(-.10, 0, LF - .13), (.26, 2.2, .24), "Rib wood", .03)
+    b.box(F @ T(.28, 0, LF - .14), (.50, 1.9, .07), "Bare alloy", .01)
+    for z in (LF - .33, LF + 2.66):                              # the rail on which the door slides aft, held off the hull
+        b.beam([Vector((LX + .24, LY - .95, z + .06)), Vector((LX + .24, LY + 2.25, z + .06))], Vector((0, 0, 1)), .10, .07, "Bare alloy", .01)
+        for y in (LY - .8, LY + .9, LY + 2.1):
+            x = skin(y, deg_at(y, z, 1)).x if y > LY + 1 else LX - .05
+            b.beam([Vector((x, y, z + .03)), Vector((LX + .30, y, z + .03))], Vector((0, 0, 1)), .07, .035, "Bronze fittings", .008)
+    for s in (1, -1):                                            # grips at two heights: for whoever floats in, however tall
+        for z, r in ((LF + .55, .30), (LF + 1.45, .38)):
+            near.tube([Vector((LX + .03, LY + s * 1.0, z - r)), Vector((LX + .13, LY + s * 1.0, z - r + .06)), Vector((LX + .13, LY + s * 1.0, z + r - .06)), Vector((LX + .03, LY + s * 1.0, z + r))], .02, "Marigold marking", 8)
+    for i in range(6):                                           # the door: upright planks, two bands, a round pane and a wheel
+        door.box(T(LX + .24, LY - .5625 + .225 * i, LF + 1.11), (.10, .215, 2.34), "Weathered wood" if i % 2 else "Mended wood grey", .015)
+    for z in (.36, 1.86):
+        door.box(T(LX + .30, LY, LF + z), (.05, 1.30, .12), "Bare alloy", .01)
+    D = T(LX + .29, LY, LF + 1.5) @ Matrix.Rotation(rad(90), 4, "Y")
+    door.lathe(D, [(.25, -.02), (.25, .05), (.19, .07), (.19, .055), (0, .055)], ["Bronze fittings", "Bronze fittings", "Bronze fittings", "Cabin light"], 24)
+    W = T(LX + .29, LY, LF + .98) @ Matrix.Rotation(rad(90), 4, "Y")
+    door.lathe(W @ T(0, 0, .12), [(.17, 0), (.195, .02), (.17, .04), (.145, .02), (.17, 0)], "Bronze fittings", 20)
+    door.tube([W @ Vector((0, 0, 0)), W @ Vector((0, 0, .15))], .03, "Bronze fittings", 8)
+    for a in (0, 60, 120):
+        q = W @ Matrix.Rotation(rad(a), 4, "Z")
+        door.tube([q @ Vector((-.16, 0, .14)), q @ Vector((.16, 0, .14))], .012, "Bronze fittings", 5)
+    for z in (LF - .24, LF + 2.56):
+        for s in (-.45, .45):
+            door.box(T(LX + .24, LY + s, z), (.06, .16, .20), "Bronze fittings", .01)
+    # inside: one sees a chamber of boards, suits would hang aft, benches forward
+    X0, X1, Y_, H_ = .85, LX - .24, (10.75, 14.05), 2.4
+    board = lambda a, c, mat: inner.box(T(*[(u + v) / 2 for u, v in zip(a, c)]), [abs(v - u) for u, v in zip(a, c)], mat)     # noqa: E731
+    wide = 2.88                                                  # from here outward the chamber narrows to the porch
+    board((X0, Y_[0], LF - .06), (wide, Y_[1], LF), "Weathered wood")
+    board((X0, Y_[0], LF + H_), (wide, Y_[1], LF + H_ + .05), "Hull white worn")
+    for y in Y_:
+        board((X0, y - .03, LF), (wide, y + .03, LF + H_), "Hull white")
+        for z in (.55, .95):                                     # two rails, one above the other
+            inner.tube([Vector((X0 + .2, y + (.10 if y < LY else -.10), LF + z)), Vector((wide - .15, y + (.10 if y < LY else -.10), LF + z))], .022, "Marigold marking", 8)
+    for a, c in ((Y_[0], LY - .95), (LY + .95, Y_[1])):
+        board((wide, a, LF), (wide + .05, c, LF + H_), "Hull white")
+    board((wide, LY - .95, LF + 2.2), (wide + .05, LY + .95, LF + H_), "Hull white")
+    board((wide, LY - .95, LF - .06), (LX - .24, LY + .95, LF), "Bare alloy")
+    for s in (1, -1):
+        board((wide + .05, LY + s * .95, LF), (X1, LY + s * .99, LF + 2.2), "Hull white worn")
+    board((wide + .05, LY - .95, LF + 2.2), (X1, LY + .95, LF + 2.24), "Hull white worn")
+    for a, c in ((Y_[0], LY - .62), (LY + .62, Y_[1])):
+        board((X0 - .05, a, LF), (X0, c, LF + H_), "Hull white")
+    board((X0 - .05, LY - .62, LF + 2.2), (X0, LY + .62, LF + H_), "Hull white")
+    board((X0 + .25, Y_[0] + .55, LF + H_ - .05), (wide - .25, Y_[0] + .75, LF + H_ - .03), "Cabin light")
+    board((X0 + .35, Y_[0] + .04, LF + .40), (wide - .2, Y_[0] + .46, LF + .46), "Rib wood")
+    for i in range(5):
+        idoor.box(T(X0 - .04, LY - .5 + .25 * i, LF + 1.1), (.06, .24, 2.2), "Mended wood grey" if i % 2 else "Weathered wood", .012)
+    idoor.lathe(T(X0 - .005, LY, LF + 1.5) @ Matrix.Rotation(rad(90), 4, "Y"), [(.22, -.02), (.22, .03), (.16, .04), (.15, .01), (0, .01)], ["Bronze fittings", "Bronze fittings", "Bronze fittings", "Cabin light"], 20)
+    FIT[k].join(b)
+    put(near, f"Near_Airlock_{n:02d}", k, near=100)
+    put(door, f"AirlockDoor_{n:02d}", k, T(LX + .24, LY, LF + 1.1))
+    view = put(inner, f"View_Airlock_{n:02d}", k)
+    put(idoor, f"AirlockInnerDoor_{n:02d}", k, T(X0 - .04, LY, LF + 1.1), view)
+    G_ = spin(k)
+    mark(f"Airlock_{n:02d}", G_ @ aim(Vector((LX + .3, LY, LF + 1.1)), Vector((1, 0, 0))))
+    mark(f"Interact_Airlock_{n:02d}", G_ @ aim(Vector((2.6, LY - 1.2, LF + 1.3)), Vector((0, 1, 0))), view)
+    mark(f"Lamp_Airlock_{n:02d}", G_ @ aim(Vector((1.9, Y_[0] + .65, LF + H_ - .08)), Vector((0, 0, -1)), Vector((0, 1, 0))), view, shape="panel", width_m=.2, length_m=1.5, length_axis="X")
+    for i in (0, 1):
+        mark(f"SuitRack_{2 * n - 1 + i:02d}", G_ @ aim(Vector((1.45 + .8 * i, Y_[1] - .25, LF)), Vector((0, -1, 0))), view)
+    for what, mat, y in (("Safe", "Status air", -.18), ("Unsafe", "Status vacuum", .18)):
+        q = Part()
+        q.lathe(T(LX + .03, LY + y, LF + 2.42) @ Matrix.Rotation(rad(90), 4, "Y"), [(.075, 0), (.075, .05), (.05, .075), (0, .08)], mat, 14)
+        put(q, f"Airlock_{n:02d}_Light_{what}", k, T(LX + .03, LY + y, LF + 2.42))
+    solid(f"Collision_AirlockDoor_{n:02d}", block((LX + .18, LY - .68, LF - .06), (LX + .33, LY + .68, LF + 2.28)), k, NODE[f"AirlockDoor_{n:02d}"])
+    solid(f"Collision_AirlockInnerDoor_{n:02d}", block((X0 - .07, LY - .62, LF), (X0 - .01, LY + .62, LF + 2.2)), k, NODE[f"AirlockInnerDoor_{n:02d}"])
+    for w, (a, c) in {"Floor": ((X0, Y_[0], LF - .26), (LX, Y_[1], LF)), "Step": ((LX, LY - .95, LF - .18), (LX + .5, LY + .95, LF - .10)), "Roof": ((X0, Y_[0], LF + 2.4), (wide, Y_[1], LF + 2.5)), "Roof_b": ((wide, y0, LF + 2.22), (LX, y1, LF + 2.7)),
+                      "Wall_a": ((X0, Y_[0] - .1, LF), (wide, Y_[0], LF + 2.4)), "Wall_b": ((X0, Y_[1], LF), (wide, Y_[1] + .1, LF + 2.4)), "Front_a": ((wide, Y_[0], LF), (LX, LY - .62, LF + 2.4)), "Front_b": ((wide, LY + .62, LF), (LX, Y_[1], LF + 2.4)),
+                      "Back_a": ((X0 - .1, Y_[0], LF), (X0, LY - .62, LF + 2.4)), "Back_b": ((X0 - .1, LY + .62, LF), (X0, Y_[1], LF + 2.4)), "Back_c": ((X0 - .1, LY - .62, LF + 2.2), (X0, LY + .62, LF + 2.4))}.items():
+        solid(f"Collision_Airlock_{n:02d}_{w}", block(a, c), k)
+
+
+# ---- the docking port in the bow of hull 2: three lengths of one tube, one in the other
+REACH, SLEEVE = 6.1, 3.05
+
+
+def port(k=1):
+    G_ = spin(k) @ BOW                                           # z ahead
+    b, sl, gw, hatch, near = Part(), Part(), Part(), Part(), Part()
+    b.lathe(BOW, [(.80, -2.9), (.80, .50), (.86, .60), (1.14, .60), (1.20, .54), (1.20, .22), (1.14, .16), (.93, .14), (.93, -2.9), (.80, -2.9)],
+            ["Hull white worn", "Marigold marking", "Bare alloy", "Bare alloy", "Bare alloy", "Bare alloy", "Bare alloy", "Hull white", "Bronze fittings"], 48)
+    for i in range(6):
+        b.lathe(BOW @ T(0, 0, -2.5 + .45 * i), [(.925, -.03), (.945, -.03), (.945, .03), (.925, .03)], "Bronze fittings", 48)
+    sl.lathe(BOW, [(.975, -3.05), (.975, .10), (1.06, .10), (1.06, -3.05), (.975, -3.05)], ["Dark recess", "Bronze fittings", "Hull white worn", "Bronze fittings"], 48)
+    for a in range(12):
+        near.lathe(BOW @ Matrix.Rotation(rad(30 * a + 15), 4, "Z") @ T(1.01, 0, .595), [(.05, 0), (.05, .018), (.03, .024), (0, .024)], "Bronze fittings", 6)
+    for a in range(4):                                           # grips round the collar
+        q = BOW @ Matrix.Rotation(rad(90 * a + 45), 4, "Z")
+        near.tube([q @ Vector((1.19, -.2, .38)), q @ Vector((1.29, -.16, .38)), q @ Vector((1.29, .16, .38)), q @ Vector((1.19, .2, .38))], .018, "Marigold marking", 8)
+    door_in(hatch, BOW @ T(0, 0, .30))
+    L0 = Y0 + 2.9                                                # the gangway grows from here
+    for i in range(5):
+        gw.box(T(-.40 + .20 * i, Y0 + 1.2, -12.1 - .625), (.185, 3.4, .05), "Weathered wood" if i % 2 else "Mended wood grey", .01)
+    for s in (1, -1):
+        for z in (-.05, .38):
+            gw.tube([Vector((s * (.70 if z < .2 else .60), y, -12.1 + z)) for y in (L0, Y0 - .5)], .018, "Marigold marking", 8)
+    reach = put(b, f"PortReach_{1:02d}", k, BOW)
+    put(near, "Near_PortReach_01", k, BOW, reach, near=100)
+    put(sl, "PortSleeve_01", k, BOW)
+    put(gw, "PortGangway_01", k, T(0, L0, -12.1))
+    h = put(hatch, "PortHatch_01", k, BOW @ T(0, 0, .30), reach)
+    for what, mat, x in (("Safe", "Status air", -.3), ("Unsafe", "Status vacuum", .3)):
+        q = Part()
+        q.lathe(BOW @ T(x, .62, .34), [(.05, 0), (.05, .03), (.03, .045), (0, .05)], mat, 12)
+        put(q, f"Port_01_Light_{what}", k, BOW @ T(x, .62, .34), h)
+    mark("Port_01", spin(k) @ T(0, Y0 - .6, -12.1), reach)
+    solid("Collision_PortHatch_01", [BOW @ Vector((.78 * math.cos(rad(a)), .78 * math.sin(rad(a)), z)) for a in range(0, 360, 30) for z in (.26, .36)], k, h)
+    for i in range(8):                                           # the tube, in eight staves, and the floor
+        A = [rad(45 * i + q) for q in (0, 45)]
+        solid(f"Collision_PortReach_01_{'abcdefgh'[i]}", [BOW @ Vector((r * math.cos(a), r * math.sin(a), z)) for a in A for r in (.83, 1.18) for z in (.2, .6)] + [BOW @ Vector((r * math.cos(a), r * math.sin(a), -2.9)) for a in A for r in (.83, .93)], k, reach)
+    solid("Collision_PortGangway_01_Floor", block((-.5, Y0 - .5, -12.1 - .65), (.5, L0, -12.1 - .60)), k, NODE["PortGangway_01"])
+
+
+# ---- the bay's doors, and what holds them
+def bay_doors():
+    yd, mid = MOUTH + .24, -.2
+    high = lambda x: 4.34 * max(0, 1 - (abs(x) / 7.94) ** 9) ** (1 / 9)     # noqa: E731
+    xs = np.linspace(-7.9, 7.9, 27)
+    for what, s in (("Upper", 1), ("Lower", -1)):
+        b, rnd = Part(), random.Random(20 + s)
+        for a, c in zip(xs, xs[1:]):                             # upright planks, their ends cut to the round of the mouth
+            a, c = a + .008, c - .008
+            mat = ages(rnd) if rnd.random() < .09 else "Hull white worn" if rnd.random() < .35 else "Hull white"
+            zz = [(a, .012), (c, .012), (c, high(c)), (a, high(a))]
+            P = [Vector((x, 0, mid + s * z)) for x, z in zz]
+            P = P if s > 0 else P[::-1]
+            w = rnd.uniform(.84, 1)
+            b.rows([[p + Vector((0, yd + d, 0)) for p in P[::-1]] for d in (0, .14)], mat, True, (mat, mat), tone=[[(w, w, w * .97)] * 4] * 2)
+        for z in (.35, 2.1, 3.55):                               # bands across
+            x = 7.55 if z < 3 else 7.0
+            b.beam([Vector((-x, yd + .145, mid + s * z)), Vector((x, yd + .145, mid + s * z))], Vector((0, 1, 0)), .26 if z > 1 else .34, .09, "Rib wood" if z > 1 else "Marigold marking", .02)
+        for x in (-5.4, -1.8, 1.8, 5.4):                         # one looks out of it, and in
+            M = T(x, yd + .15, mid + s * 1.25) @ Matrix.Rotation(rad(-90), 4, "X")
+            b.lathe(M, [(.44, -.02), (.44, .09), (.36, .12), (.33, .03), (0, .03)], ["Bronze fittings", "Bronze fittings", "Bronze fittings", "Cabin light" if x * s > 0 else "Dark room"], 28)
+        for x in (-5, 0, 5):                                     # hinges at the lip: the upper half opens to a roof, the lower half to a quay
+            b.tube([Vector((x - .45, yd + .02, mid + s * 4.50)), Vector((x + .45, yd + .02, mid + s * 4.50))], .10, "Bronze fittings", 12)
+            b.box(T(x, yd + .17, mid + s * 4.05), (.7, .07, .95), "Bronze fittings", .02)
+        put(b, f"BayDoor_01_{what}", 0, T(0, yd + .02, mid + s * 4.50))
+        solid(f"Collision_BayDoor_01_{what}", [Vector((x, yd + d, mid + s * z)) for d in (0, .24) for x, z in ((-7.9, 0), (7.9, 0), (7.9, 3.4), (-7.9, 3.4), (7.2, 4.3), (-7.2, 4.3))], 0, NODE[f"BayDoor_01_{what}"])
+    mark("Dock_01_Rest", T(0, 22.4, -3.9 + 3.22))                # a guest's boat flies in from astern, nose first, between the three tails
+    mark("Dock_01_Approach", T(0, 75, .2))
+    mark("Dock_01_Hold", T(0, 130, .2))
+    solid("Trigger_01", block((-7, 15, -3.9), (7, 31, 3.3)))
+
+
+# ---- the harbor lights: lamps with a lens, each in a well under a lid. Against what attacks they come up, and shine as beams
+WELLS = ((0, -45, 36), (0, 23, -36), (1, -45, 36), (1, 23, -36), (1, 33.5, 20), (2, -45, 36), (2, 23, -36), (2, 33.5, 20))
+
+
+def turrets():
+    for n, (k, y, d) in enumerate(WELLS, 1):
+        M = facing(y, d, .06)
+        b, base, gun = Part(), Part(), Part()
+        b.lathe(M, [(.98, -.08), (.98, .10), (.90, .16), (.80, .16), (.76, .10), (.76, -1.15)], ["Rib wood", "Bronze fittings", "Bronze fittings", "Marigold marking", "Dark recess"], 36)
+        b.lathe(M @ T(0, 0, -1.15), [(.76, 0), (0, 0)], "Dark recess", 24)
+        b.lathe(M, [(.765, .095), (0, .095)], "Dark recess", 36)      # a shutter closes round the stand
+        D = M @ T(0, 0, -1.02)                                   # stowed, its cap closes the well
+        base.lathe(D, [(.50, 0), (.50, .10), (.34, .16), (.34, .30), (.52, .36), (.52, .42), (0, .42)], "Bare alloy", 28)
+        for s in (1, -1):
+            base.box(D @ T(s * .47, 0, .68), (.09, .30, .56), "Bronze fittings", .02)
+        base.lathe(D @ T(0, 0, 1.13), [(.72, 0), (.74, .03), (.72, .07), (.30, .13), (0, .14)], ["Rib wood", "Hull white", "Hull white", "Hull white worn"], 36)
+        for a in (45, 135, 225, 315):
+            q = D @ Matrix.Rotation(rad(a), 4, "Z")
+            base.tube([q @ Vector((.50, 0, .40)), q @ Vector((.60, 0, 1.14))], .025, "Bronze fittings", 6)
+        A = D @ T(0, 0, .74) @ Matrix.Rotation(rad(90), 4, "X")   # the lamp: z ahead, where its lens is
+        gun.lathe(A, [(0, -.40), (.16, -.38), (.27, -.26), (.31, -.05), (.31, .24), (.36, .28), (.36, .36), (.30, .36), (.28, .30), (.15, .335), (0, .345)],
+                  ["Bronze fittings", "Bronze fittings", "Bronze fittings", "Hull white", "Bronze fittings", "Marigold marking", "Bronze fittings", "Dark recess", "Lens", "Lens"], 28)
+        for i in range(3):
+            gun.lathe(A @ T(0, 0, -.02 + .09 * i), [(.305, -.015), (.335, -.01), (.335, .01), (.305, .015)], "Bare alloy", 28)
+        FIT[k].join(b)
+        base_ = put(base, f"Turret_{n:02d}", k, D)
+        g = put(gun, f"Turret_{n:02d}_Gun", k, D @ T(0, 0, .74), base_)
+        mark(f"Muzzle_{n:02d}", spin(k) @ D @ T(0, -.40, .74), g)
+
+
+def keel():
+    """Along the outboard line of each hull: herald tubes, lifeboats, and on hull 1 the tractor."""
+    for n, k in ((1, 1), (2, 2)):                                # a herald is sent ahead, from a tube that lies half in the hull
+        b = Part()
+        p, q = skin(-47.5, 0, .20), skin(-43.0, 0, -.25)
+        M = aim(p, p - q)  @ Matrix.Rotation(rad(90), 4, "X")
+        b.lathe(M, [(.30, -5), (.52, -3.6), (.58, -1.2), (.58, -.1), (.52, 0), (.40, 0), (.38, -.05), (.38, -1.4), (0, -1.4)], ["Hull white worn", "Hull white", "Hull white", "Bronze fittings", "Marigold marking", "Bare alloy", "Dark recess", "Dark recess"], 32)
+        for h in (-3.2, -2.1, -.8):
+            b.lathe(M @ T(0, 0, h), [(.57, -.06), (.62, -.05), (.62, .05), (.57, .06)], "Bronze fittings", 32)
+        FIT[k].join(b)
+        mark(f"Launcher_{n:02d}", spin(k) @ aim(M @ Vector((0, 0, .1)), p - q))
+    n = 0
+    for k, ys in ((0, (15.2, 17.6, 20, 22.4)), (1, (15.2, 17.6, 20)), (2, (15.2, 17.6, 20))):      # sixty places: everybody who lives here, and their guests
+        for y in ys:
+            n += 1
+            b, near, M = Part(), Part(), facing(y, 0, .05)
+            b.lathe(M, [(1.02, -.06), (1.02, .09), (.95, .15), (.86, .15), (.84, .05)], ["Rib wood", "Rib wood", "Marigold marking", "Bronze fittings"], 36)
+            b.lathe(M, [(.845, .06), (.80, .13), (.55, .19), (.20, .215), (0, .22)], ["Bare alloy", "Hull white", "Hull white", "Hull white worn"], 36)
+            b.lathe(M @ T(0, -.42, .15), [(.14, .02), (.14, .06), (.10, .07), (0, .065)], ["Bronze fittings", "Bronze fittings", "Cabin light"], 16)
+            for s in (1, -1):
+                near.tube([M @ Vector((s * .30, -.30, .17)), M @ Vector((s * .33, -.24, .29)), M @ Vector((s * .33, .24, .29)), M @ Vector((s * .30, .30, .17))], .02, "Marigold marking", 8)
+            FIT[k].join(b)
+            put(near, f"Near_Escape_{n:02d}", k, near=100)
+            mark(f"Escape_{n:02d}", spin(k) @ aim(M @ Vector((0, 0, .25)), M.to_3x3() @ Vector((0, 0, 1)), Vector((0, -1, 0))))
+    b, v, M = Part(), Part(), facing(8.2, 0, .05)                # the towing hand: a bowl with turning vanes
+    b.lathe(M, [(1.25, -.06), (1.25, .14), (1.15, .22), (1.02, .22), (.96, .12), (.70, -.16), (.25, -.28), (0, -.28)], ["Rib wood", "Bronze fittings", "Marigold marking", "Bare alloy", "Bare alloy", "Bare alloy", "Warm vent"], 40)
+    for i in range(7):
+        q = M @ Matrix.Rotation(rad(360 * i / 7), 4, "Z") @ T(.56, 0, .02) @ Matrix.Rotation(rad(38), 4, "X")
+        v.box(q, (.66, .05, .26), "Bronze fittings", .01)
+    v.lathe(M, [(.20, -.14), (.24, .04), (.16, .16), (0, .20)], "Bare alloy", 20)
+    v.lathe(M, [(.86, -.03), (.91, -.02), (.91, .05), (.86, .06), (.86, -.03)], "Bronze fittings", 40)
+    FIT[0].join(b)
+    put(v, "TractorVanes_01", 0, M)
+    mark("Tractor_01", aim(M @ Vector((0, 0, .3)), M.to_3x3() @ Vector((0, 0, 1)), Vector((0, -1, 0))))
+
+
+def points():
+    """Steering slits, running lights, the jump, the drive, grips, grounds and cabins."""
+    plan, n = json.load(open(os.path.join(HERE, "concepts", "open-horizon.json"), encoding="utf8")), 0
+    for k in range(3):
+        b = Part()
+        for y in (-55.6, 39.0):                                  # warm gas through a slit: the ship leans on it gently
+            for d in (0, 64, -64):
+                n += 1
+                M = facing(y, d, .05)
+                b.box(M @ T(0, 0, .07), (.72, .52, .26), "Bronze fittings", .05)
+                b.box(M @ T(0, 0, .205), (.52, .16, .012), "Warm vent")
+                for s in (-1, 1):
+                    b.box(M @ T(0, s * .12, .225), (.56, .05, .05), "Bare alloy", .01)
+                mark(f"RCS_{n:02d}", spin(k) @ aim(M @ Vector((0, 0, .26)), M.to_3x3() @ Vector((0, 0, 1)), Vector((0, -1, 0))))
+        FIT[k].join(b)
+        mark(f"Main_{k + 1:02d}", spin(k) @ aim(Vector((0, Y1 + .2, -line(Y1)[0])), Vector((0, 1, 0))))
+        g, M = Part(), T(0, Y1 - 1.9, -line(Y1 - 1.9)[0])         # the jump gathers in the tips of the three tails
+        g.lathe(M, [(.34 * math.cos(rad(a)), .34 * math.sin(rad(a))) for a in range(-90, 91, 18)], "Jump core", 20)
+        put(g, f"FTLCore_{k + 1:02d}", k, M)
+        mark(f"Ground_{k + 1:02d}", spin(k) @ T(0, -16, -G))
+    mark("FTL_01", aim(Vector((0, Y1 + 2, 0)), Vector((0, 1, 0))))
+    lights = [("Port light", 2, y, -60) for y in (-52.3, 34.5)] + [("Starboard light", 1, y, 60) for y in (-52.3, 34.5)]
+    lights += [("Stern light", k, 57.4, 0) for k in range(3)]
+    for i, (mat, k, y, d) in enumerate(lights, 1):               # a lantern on a short post: red to port, green to starboard, white astern
+        b, M = Part(), facing(y, d, .05)
+        b.lathe(M, [(.14, 0), (.14, .05), (.05, .08), (.05, .30), (.12, .33), (.12, .37)], "Bronze fittings", 14)
+        b.lathe(M @ T(0, 0, .37), [(.10, 0), (.115, .10), (.10, .22)], mat, 14)
+        b.lathe(M @ T(0, 0, .59), [(.14, 0), (.13, .05), (.04, .11), (0, .12)], "Bronze fittings", 14)
+        FIT[k].join(b)
+        way = Vector((0, 1, 0)) if mat == "Stern light" else Vector((1, 0, 0)) if mat == "Port light" else Vector((-1, 0, 0))
+        mark(f"RunningLight_{i:02d}", aim(spin(k) @ M @ Vector((0, 0, .48)), way), color=list(MATS[mat][0]), candela=1000)
+    for k in range(3):
+        for i, (d, y) in enumerate((d, -54 + 2.4 * i) for d in ROPE for i in range(41)):
+            M = facing(y, d, .25)
+            mark(f"Grab_{82 * k + i + 1:03d}", spin(k) @ aim(M.translation, M.to_3x3() @ Vector((0, 0, 1)), Vector((0, -1, 0))))
+    K = {d["id"]: int(d["ground"][-1]) - 1 for d in plan["decks"]}
+    for c in plan["connectors"]:                                 # where a cabin stands on its own ground, and where its twin takes over
+        if c["id"].startswith("Threshold"):
+            xs, ys = zip(*c["outline"])
+            M = T((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, -G)
+            for what in ("In", "Out"):
+                mark(f"{c['id']}_{what}", spin(K[c["deck"]]) @ M, ground=f"Ground_{K[c['deck']] + 1:02d}", rides_to=[r + "_In" for r in c["rides_to"]])
+
+
+def solids():
+    """What a ship or a suit bumps into, in convex bodies."""
+    YS = [-60, -54, -47.6, -42, -36.5, -30, -23, -15, -8, -1, 4.2, 10.6, 14.2, 20, 26, 32, 38, 44, 50, 60]
+    for k in range(3):
+        for i, (a, c) in enumerate(zip(YS, YS[1:])):
+            P = [skin(y, d, .05) for y in (a, c) for d in range(0, 360, 15)]
+            if a == 10.6:                                        # round the airlock: below its floor, beside it, above it
+                for w, ok in (("a", lambda q: Vector((q.x, q.y, min(q.z, LF - .27)))), ("b", lambda q: Vector((min(q.x, .74), q.y, q.z)))):
+                    solid(f"Collision_Hull_{k + 1:02d}_{i + 1:02d}{w}", [ok(q) for q in P], k)
+            else:
+                solid(f"Collision_Hull_{k + 1:02d}_{i + 1:02d}", P, k)
+        for s in (1, -1):
+            solid(f"Collision_Shelf_{k + 1:02d}_{'a' if s > 0 else 'b'}", [Vector((s * x, y, z)) for y in (GARDEN[0], GLASS_END) for x, z in ((1.7, -11.9), (SHELF, -10.3), (SHELF, -G), (1.7, -G))], k)
+    for g in range(3):
+        for a in range(0, NA, 2):
+            for i, (y, y1) in enumerate(zip(range(-36, 4, 8), range(-28, 5, 8))):
+                P = [sail(g, e, v) for e in (a, a + 2) for v in (y, y1)]
+                solid(f"Collision_Glass_{g + 1:02d}_{a // 2 + 1}{'abcde'[i]}", P + [p - Vector((p.x, 0, p.z)).normalized() * .15 for p in P])
+        for i, ((y, r), (y1, r1)) in enumerate(zip(FRONT, FRONT[1:])):
+            for a in range(4):
+                P = [polar(120 * g + 30 * (a + e), q, v) for e in (0, 1) for v, q in ((y, r), (y1, r1))]
+                solid(f"Collision_Bow_{g + 1:02d}_{i + 1}{'abcd'[a]}", P + [p * 1.0 + Vector((0, .15, 0)) for p in P])
+    for i in range(24):
+        for j, (y, y1) in enumerate(((4.1, 14), (14, 22.5), (22.5, 31))):
+            A, B = frame(y), frame(y1)
+            P = [q for R in (A, B) for q in (R[i * 6], R[(i * 6 + 3) % AROUND], R[(i * 6 + 6) % AROUND])]
+            solid(f"Collision_Body_{i + 1:02d}{'abc'[j]}", P + [p - Vector((p.x, 0, p.z)).normalized() * .2 for p in P])
+    solid("Collision_Bay_01_Floor", block((-7.4, 14, -4.3), (7.4, 31, -3.9)))
+    solid("Collision_Bay_01_Back", block((-7.4, 13.8, -3.9), (7.4, 14.0, 3.9)))
+
+
+def clips():
+    """Every clip is a track of its own. Distances are in the ship's axes."""
+    sc.render.fps = 24
+
+    def track(ob, name, keys, how="BEZIER"):
+        for f, loc, q, size in keys:
+            if loc is not None:
+                ob.location = loc
+                ob.keyframe_insert("location", frame=f)
+            if q is not None:
+                ob.rotation_mode = "QUATERNION"
+                ob.rotation_quaternion = q
+                ob.keyframe_insert("rotation_quaternion", frame=f)
+            if size is not None:
+                ob.scale = size
+                ob.keyframe_insert("scale", frame=f)
+        ad = ob.animation_data
+        act, slot = ad.action, ad.action_slot
+        act.name = f"{name}_{ob.name}"
+        for fc in act.fcurves:
+            for kp in fc.keyframe_points:
+                kp.interpolation = how
+        tr = ad.nla_tracks.new()
+        tr.name = name
+        st = tr.strips.new(name, 1, act)
+        if st.action_slot is None:
+            st.action_slot = slot
+        ad.action = None
+        first = keys[0]                                          # back to the pose in the file
+        if first[1] is not None:
+            ob.location = first[1]
+        if first[2] is not None:
+            ob.rotation_quaternion = first[2]
+        if first[3] is not None:
+            ob.scale = first[3]
+    base = lambda ob: ob.matrix_basis.translation.copy()         # noqa: E731
+    way = lambda k, *v: spin(k).to_3x3() @ Vector(v)             # noqa: E731
+    for n, k in LOCKS:
+        o = NODE[f"AirlockDoor_{n:02d}"]
+        p = base(o)
+        track(o, f"Airlock_{n:02d}_Open", [(1, p, None, None), (9, p + way(k, .06, 0, 0), None, None), (36, p + way(k, .06, 1.38, 0), None, None)])
+        o = NODE[f"AirlockInnerDoor_{n:02d}"]
+        p = base(o)
+        q = NODE[f"View_Airlock_{n:02d}"].matrix_world.to_3x3().inverted() @ way(k, 0, -1.27, 0)
+        track(o, f"Airlock_{n:02d}_Inner_Open", [(1, p, None, None), (28, p + q, None, None)])
+    for name, far, t0 in (("PortReach_01", REACH, 12), ("PortSleeve_01", SLEEVE, 12)):
+        o = NODE[name]
+        p = base(o)
+        track(o, "Port_01_Extend", [(1, p, None, None), (t0, p + Vector((0, -.05, 0)), None, None), (108, p + Vector((0, -far, 0)), None, None)])
+    track(NODE["PortGangway_01"], "Port_01_Extend", [(1, None, None, (1, 1, 1)), (12, None, None, (1, 1, 1)), (108, None, None, (1, (3.4 + REACH) / 3.4, 1))])
+    for what, s in (("Upper", 1), ("Lower", -1)):
+        o = NODE[f"BayDoor_01_{what}"]
+        track(o, "BayDoor_01_Open", [(1 + 12 * i, None, Matrix.Rotation(rad(s * (96 if s > 0 else 90) * (3 * (i / 6) ** 2 - 2 * (i / 6) ** 3)), 3, "X").to_quaternion(), None) for i in range(7)], "LINEAR")
+    for k in range(1, 4):
+        track(NODE[f"EngineLight_{k:02d}"], "Drive_Ignite", [(1, None, None, (1, 1, 1)), (10, None, None, (.97, .96, .97)), (40, None, None, (1.10, 1.04, 1.10))])
+        track(NODE[f"FTLCore_{k:02d}"], "FTL_Charge", [(1, None, None, (1, 1, 1)), (100, None, None, (1.55, 2.2, 1.55)), (120, None, None, (1.9, 3.0, 1.9)), (130, None, None, (.25, .25, .25))])
+    for n, (k, y, d) in enumerate(WELLS, 1):
+        o = NODE[f"Turret_{n:02d}"]
+        p = base(o)
+        track(o, "Weapons_Deploy", [(1, p, None, None), (40, p + spin(k).to_3x3() @ facing(y, d).col[2].to_3d() * 1.12, None, None)])
+    o = NODE["TractorVanes_01"]
+    r = o.matrix_basis.to_quaternion()
+    track(o, "Idle", [(1 + 24 * i, None, r @ Matrix.Rotation(rad(90 * i), 3, "Z").to_quaternion(), None) for i in range(5)], "LINEAR")
+
+
+LOCKS = ((1, 1), (2, 0), (3, 2))                                 # airlock and the hull it is in
 for k in range(3):
-    hull(k).make(f"Hull_{k + 1:02d}", k, parent=top)
-    fittings(k).make(f"Fittings_{k + 1:02d}", k, parent=top)
+    planks, pegs = hull(k)
+    put(planks, f"Hull_{k + 1:02d}", k)
+    put(pegs, f"Near_Hull_{k + 1:02d}", k, near=60)
+    things, ropes = fittings(k)
+    FIT[k] = things
+    put(ropes, f"Near_Fittings_{k + 1:02d}", k, near=100)
     stands, glow = drive()
-    stands.make(f"Drive_{k + 1:02d}", k, parent=top)
-    glow.make(f"EngineLight_{k + 1:02d}", k, parent=top)
-    shelf(k).make(f"Shelf_{k + 1:02d}", k, parent=top)
-    garden(k).make(f"Garden_{k + 1:02d}_Inside", k, parent=top, check=False)
+    put(stands, f"Drive_{k + 1:02d}", k)
+    o = put(glow, f"EngineLight_{k + 1:02d}", k, T(0, TAIL + 1.55, -line(TAIL + 9)[0]))
+    o["color"], o["candela"] = [1.0, .40, .065], 120000
+    put(shelf(k), f"Shelf_{k + 1:02d}", k)
+    put(garden(k), "View_Room_Garden" + ("", "_02", "_03")[k], k, check=False)
     print("HULL", k + 1, flush=True)
 panes, ribs = glass()
-panes.make("GardenGlass", parent=top)
-ribs.make("GardenRibs", parent=top)
-middle().make("Garden_Ends_Inside", parent=top)
-commons().make("Commons_Inside", parent=top)
-body().make("Body", parent=top)
-bay().make("Bay_01_Inside", parent=top)
+put(panes, "GardenGlass")
+put(ribs, "GardenRibs")
+put(middle(), "View_Garden_Ends")
+put(commons(), "View_Room_Commons")
+put(body(), "Body")
+put(bay(), "View_Room_Cargo")
 field = Part()
 field.face([p + Vector((0, -.28, 0)) for p in frame(MOUTH, -.32)], "Force field")
-field.make("BayField_01", parent=top)
-for name, k in (("Port_01", 1), ("Port_02", 0), ("Port_03", 2)):
-    e = bpy.data.objects.new(name, None)
-    sc.collection.objects.link(e)
-    e.parent = top
-    e.matrix_world = spin(k) @ T(0, Y0 - .6, -KEYS[0][1])
+put(field, "BayField_01")
+for n, k in LOCKS:
+    porch(k, n)
+port()
+bay_doors()
+turrets()
+keel()
+points()
+for k in range(3):
+    put(FIT[k], f"Fittings_{k + 1:02d}", k)
+solids()
 bpy.context.view_layer.update()
 layers.summary()
-total = draws = 0
+clips()
+total = draws = near = 0
+kinds = {}
 for o in sc.objects:
-    if o.type == "MESH":
+    if o.type == "MESH" and not o.hide_render:
         n = sum(len(p.vertices) - 2 for p in o.data.polygons)
         total, draws = total + n, draws + len(o.data.materials)
-        print(f"  {o.name:22s}{n:8d} triangles {len(o.data.materials):3d} draws")
-print("TOTAL", total, "triangles", draws, "draws")
+        near += n if o.name.startswith("Near_") else 0
+        c = kinds.setdefault(o.name.rstrip("0123456789").rstrip("_"), [0, 0, 0])
+        c[0], c[1], c[2] = c[0] + 1, c[1] + n, c[2] + len(o.data.materials)
+for n, c in kinds.items():
+    print(f"  {n:24s}{c[0]:3d} nodes{c[1]:8d} triangles{c[2]:4d} draws")
+print("TOTAL", total, "triangles", draws, "draws,", near, "triangles of them only from nearby")
 os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "open_horizon.blend"))
-bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, "open_horizon.glb"), export_format="GLB", export_extras=True)
+bpy.ops.object.select_all(action="DESELECT")
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, "open_horizon.glb"), export_format="GLB", export_extras=True, export_yup=True, export_animations=True, export_animation_mode="NLA_TRACKS",
+                          export_vertex_color="MATERIAL", export_all_vertex_colors=False, export_image_format="AUTO")
 print("BUILT")

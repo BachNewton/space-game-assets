@@ -101,6 +101,9 @@ def tube(w, P, R, dry, tint, W, sides=6):
     w.add(V.reshape(-1, 3), N.reshape(-1, 3), U.reshape(-1, 2), np.broadcast_to(np.r_[np.clip(tint, 0, 1), 1], (n * m, 4)), np.repeat(W, m, 0), np.r_[np.stack([i, i + 1, i + m + 1], 1), np.stack([i, i + m + 1, i + m], 1)])
 
 
+TURNED = {(True, 60): {(5, 1): (.55, .86), (8, -1): (-.50, 1.12)}, (True, 61): {(4, -1): (.45, 1.14)}}      # plant, joint and side: turned by, and larger by
+
+
 def fan(w, foot, out, face, size, cell, opened, droop, tint, W, dark, far):
     """A fan: foot, the direction of its middle, where its face looks. opened: 1 flat, less as it folds. dark: where the band of the dry day is, 0 to 1, or None."""
     out = out / np.linalg.norm(out)
@@ -192,6 +195,10 @@ def grow(w, x0, age, seed, state, missed, far):
             tube(w, [q, q + o * stalk * .5 + (0, 0, .002), foot + o * full * .05], [.0017, .0012, .0010], dry, np.ones(3) * .9, np.tile(wind, (3, 1)), 3 if far else 5)
             when = None if missed is None or missed < born else (missed - born) / (1 - born)
             cell = (5 if r4[1] < .5 else 4) if dry else 6 if old < .14 else 2 if old > .80 else 1 if old > .45 and r4[1] < .5 else 0
+            if (j, s) in TURNED.get((missed is not None, seed), ()):   # two beds are never quite the same
+                roll, more = TURNED[True, seed][j, s]
+                full, n = full * more, n + np.array((roll, 0, .3 * roll))
+                o = o + np.array((0, 0, .5 * roll))
             tone = np.array((1., 1, 1)) * rng.uniform(.84, 1) * ((1, .88, .76) if state == "thirsty" else (1, 1, 1))
             fan(w, foot, o, n, full, cell, opened, slack * .8 + .12 * old, tone, wind, when if not dry else None, far)
 

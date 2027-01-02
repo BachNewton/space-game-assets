@@ -7,6 +7,7 @@ person.py calls dress() here once the tunic and trousers hang on the body. Color
     buttons   count, color, x       a row down the front, from the chest to the hem
     bands     color                 a reflecting band round each upper arm
     cap       color                 a knitted cap with a turned-up edge
+    undercollar  color, high, room, kind, name   the collar of something worn beneath: high: meters over the outer collar; room: 0 at the neck, 1 at the outer collar
     glasses   color, size, cord     round glasses with clear lenses; cord: the color of a cord round the neck
 """
 import math
@@ -408,6 +409,37 @@ class Wear:
                 F.append(tuple(a * (n + 1) + b for a, b in q))
                 uv.append(np.array([[b / n * .6, run[a]] for a, b in q]) / tile)
         self.on_head("Cap", V, F, uv, mat)
+
+    def undercollar(self, color, high=.006, room=.6, kind="knit", name="Undercollar"):
+        neck, n, k = np.asarray(self.J["neck"], float), 64, 7
+        skin = self.head[(self.head[:, 2] < self.eyes[:, 2].mean() - .13)]
+        cloth = self.TV[(self.TV[:, 2] > neck[2] - .03) & (np.abs(self.TV[:, 0]) < .10)]
+        c = np.array([0, (skin[:, 1].min() + skin[:, 1].max()) / 2 + .004])
+        polar = lambda P: (np.arctan2(P[:, 0], c[1] - P[:, 1]), np.hypot(P[:, 0], P[:, 1] - c[1]))
+        (ca, cr), (sa, sr) = polar(cloth), polar(skin)
+        around = np.linspace(0, 2 * np.pi, n, endpoint=False)
+        gap = lambda a, t: np.abs((a - t + np.pi) % (2 * np.pi) - np.pi)
+        top, edge, inner = np.zeros(n), np.zeros(n), np.zeros((k, n))
+        for j, t in enumerate(around):
+            near = (gap(ca, t) < .12) & (cr < .115)
+            top[j] = cloth[near, 2].max()
+            edge[j] = cr[near & (cloth[:, 2] > top[j] - .012)].min()
+        even = lambda v: (np.roll(v, 1, -1) + 2 * v + np.roll(v, -1, -1)) / 4
+        for _ in range(4):
+            top, edge = even(top), even(edge)
+        up = np.linspace(-.022, high, k)
+        for i, h in enumerate(up):
+            for j, t in enumerate(around):
+                near = (gap(sa, t) < .16) & (np.abs(skin[:, 2] - top[j] - h) < .010)
+                inner[i, j] = sr[near].max() if near.any() else edge[j] - .012
+        for _ in range(3):
+            inner = even(inner)
+        R_ = np.minimum(inner + .004 + room * np.maximum(edge - .006 - inner - .004, 0), edge - .0045)
+        V = np.stack([R_ * np.sin(around), c[1] - R_ * np.cos(around), top + up[:, None]], -1).reshape(-1, 3)
+        F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(k - 1) for j in range(n)]
+        tile = materials.tile(kind)
+        uv = [np.array([(x * .0062 / tile, y * .0075 / tile) for x, y in ((j, i), (j + 1, i), (j + 1, i + 1), (j, i + 1))]) for i in range(k - 1) for j in range(n)]
+        self.add(name, V, F, uv, cloth_of(name, kind, color), thick=.0022, deep=.010)
 
     def glasses(self, color=(.45, .30, .14), size=.0225, cord=None):
         """cord: the color of a cord from the ends of its arms round the back of the neck."""

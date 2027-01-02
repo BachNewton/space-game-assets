@@ -545,7 +545,7 @@ class Person:
             if f == "thumb":
                 d = unit(np.cross(unit(j[3] - j[1]), unit(np.cross(unit(j[3] - j[1]), back))) * -.45 + unit(j[1] - J["pinky"][0]) * .55)
             rows.append((f, tens(j), tens(d), W[f]))
-        HAND.update(wrist=tens(wrist), back=tens(back), fingers=rows, own=own)
+        HAND.update(elbow=at(rig["lowerarm_l"]["head"]), wrist=tens(wrist), back=tens(back), fingers=rows, own=own)
 
     def place(self, P):
         return (self.bend(P) - [0, 0, self.floor]) * self.scale
@@ -1392,6 +1392,32 @@ def lived(s, scars=(), worn=()):
         s.pale += .22 * k
 
 
+def along_arm(T):
+    """How far a place is from the wrist toward the elbow, in meters on the template, and the angle round the arm. Elsewhere: -1."""
+    Q = T * np.where(T[:, :1] < 0, [-1, 1, 1], [1, 1, 1])
+    wrist, mid = HAND["wrist"].cpu().numpy(), HAND["fingers"][2][1][0].cpu().numpy()
+    go = HAND["elbow"] - wrist
+    go = go / np.linalg.norm(go)
+    a = np.where(Q[:, 0] > .28, (Q - wrist) @ go, -1)
+    up = unit(np.cross(go, [0, 1, 0]))
+    c = Q - wrist - a[:, None] * go
+    return a, np.arctan2(c @ np.cross(go, up), c @ up)
+
+
+def burns(s, at=()):
+    """Old burns on the forearms, from stoves and pans: smooth, a little paler and pinker than the skin around them. at: (side, meters from the wrist, angle round the arm, half length, half width, lean)."""
+    a, g = (tens(q).to(s.T) for q in along_arm(s.T.double().cpu().numpy()))
+    for side, far, turn, long, wide, lean in at:
+        u, v = a - far, (torch.remainder(g - turn + math.pi, 2 * math.pi) - math.pi) * .034
+        u, v = u * math.cos(lean) + v * math.sin(lean), v * math.cos(lean) - u * math.sin(lean)
+        d = torch.hypot(u / long, v / wide) + .30 * noise(s.T, .009, 281) + .12 * noise(s.T, .0032, 282)
+        k = (s.X * side > 0).float() * (a > -.5).float() * step(1.05, .80, d)
+        s.pale = torch.maximum(s.pale, .55 * k)
+        s.blood = s.blood + .45 * k + .35 * (s.X * side > 0).float() * (a > -.5).float() * bell(d - 1.0, .12)
+        s.smooth = torch.maximum(s.smooth, .9 * k)
+        s.fine += -.00016 * k + .00010 * bell(d - 1.0, .10) * (a > -.5).float() * (s.X * side > 0).float()
+
+
 def brow_folds(s, high=.0014, ways=(0, 38), long=(.036, .034), start=.0240):
     """Three soft folds that fan up from between the brows: skin over small muscles, one upright and one leaning out on each side. They start above the brows, so that a face at rest doesn't seem to frown; round on top and gone without an edge."""
     front = step(.040, .0, s.y)
@@ -1527,7 +1553,7 @@ def horn_bed(s, path, size=.0125, out=.30):
     s.soot += .22 * bell(d - size * .95, size * .22) * (1 - near) * (s.y < .175).float()
 
 
-LAYERS = {f.__name__: f for f in (old_lids, countershade, frostbite, slits, keel, clay, violet, fan_bed, brow_folds, eye_band, lived, wedge, strata, pelt, shields, long_brow, long_ear, dusk_patch, dew_bands, bared_bone, cracks, script, horn_bed, mantle, freckles, roots, rim, ear_slit, neck_lines, veins, orbit, creases, scales, hearing_plate, hands, batch_mark)}
+LAYERS = {f.__name__: f for f in (burns, old_lids, countershade, frostbite, slits, keel, clay, violet, fan_bed, brow_folds, eye_band, lived, wedge, strata, pelt, shields, long_brow, long_ear, dusk_patch, dew_bands, bared_bone, cracks, script, horn_bed, mantle, freckles, roots, rim, ear_slit, neck_lines, veins, orbit, creases, scales, hearing_plate, hands, batch_mark)}
 
 
 def layers(spec, T, N, geometry=False):
@@ -2219,8 +2245,17 @@ def build(name, out, age="adult", fast=False, clothes=None, **change):
     grip = p.W[:, [i for i, n in enumerate(p.bones) if n.startswith("hand") or n.split("_")[0] in ("thumb", "index", "middle", "ring", "little")]].sum(1)
     hands = body & rect(paint.PLACES["hands"][1]) & (grip[b.faces].max(1) > .02)
     uv = b.uv[b.fuv]
+    bare = s.get("bare_arms", 0)                                           # meters of forearm that rolled sleeves leave free
+    arm = np.zeros(len(b.faces), bool)
+    if bare:
+        far, turn = along_arm(b.T)
+        arm = body & ~hands & (far[b.faces].min(1) > -.02) & (far[b.faces].min(1) < bare + .05) & (np.abs(b.T[b.faces][:, :, 0]).min(1) > .28)
+        g_ = turn[b.faces]
+        g_ = np.where(g_ - g_[:, :1] > np.pi, g_ - 2 * np.pi, np.where(g_ - g_[:, :1] < -np.pi, g_ + 2 * np.pi, g_)) / (2 * np.pi) + .5
+        right = b.T[b.faces][:, :, 0].mean(1) < 0
+        arm_uv = np.stack([(2560 + g_ * 560 + 90 + 740 * right[:, None]) / 4096, 1 - (2230 + far[b.faces] * 4600) / 4096], -1)
     place = np.where(hrect[:, None, None], paint.move_uv("head", uv.reshape(-1, 2)).reshape(-1, 4, 2), paint.move_uv("neck", uv.reshape(-1, 2)).reshape(-1, 4, 2))
-    hq, gq = Piece(b, head, 2, place[head]), Piece(b, hands, 1, paint.move_uv("hands", uv[hands].reshape(-1, 2)).reshape(-1, 4, 2))
+    hq, gq = Piece(b, head, 2, place[head]), Piece(b, hands | arm, 1, (np.where(arm[:, None, None], arm_uv, paint.move_uv("hands", uv.reshape(-1, 2)).reshape(-1, 4, 2)) if bare else paint.move_uv("hands", uv.reshape(-1, 2)).reshape(-1, 4, 2))[hands | arm])
     pieces = []
     for q in (hq, gq):
         q.Tn = q.normals(q.T)
@@ -2236,7 +2271,7 @@ def build(name, out, age="adult", fast=False, clothes=None, **change):
         pieces.append((q, P, P0, N0, q.uv, ao, lid))
     p.skin_T, p.skin_w, p.skin_faces = hq.T, hq.W, hq.faces
     wrist_points = gq.P
-    gq.P = gq.P - gq.N * (.0016 * smooth(-.003, -.009, cuff(gq.T)))[:, None]         # under the sleeve the arm gives way
+    gq.P = gq.P - gq.N * (.0016 * (smooth(bare - .012, bare, along_arm(gq.T)[0]) if bare else smooth(-.003, -.009, cuff(gq.T))))[:, None]         # under the sleeve the arm gives way
     skin_pictures(p, pieces, tmp, size)
     eye_picture(s["eyes"], tmp, 512 if fast else 1024)
     knit_pictures(tmp, s["suit"], 512 if fast else 1024)
@@ -2297,6 +2332,11 @@ def build(name, out, age="adult", fast=False, clothes=None, **change):
         look = g.material("Fur", pic("fur.png"), pic("fur_normal.jpg"), rough=.70, mode="MASK", alphaCutoff=.35)
         for V, N_, F_, uvp, w, moved, least in fur(p, hq, s["fur"], shapes):          # a lock doesn't need to follow what nobody can see
             prims.append(g.prim(V, N_, F_, uvp, look, w, moved, least))
+    if s.get("beard"):
+        fur_pictures(tmp, s["beard"])
+        look = g.material("Fur", pic("fur.png"), pic("fur_normal.jpg"), rough=.62, mode="MASK", alphaCutoff=.35)
+        *places, w, moved = beard(p, hq, s["beard"], shapes)
+        prims.append(g.prim(*places, look, w, moved, 1.1e-3))
     if s.get("cords"):
         cord_pictures(tmp, s["cords"])
         still = lambda V: {n: np.zeros_like(V) for n in shapes}
@@ -2939,6 +2979,48 @@ def fur(p, hq, st, shapes, seed=8):
         yield V[a:b], N[a:b], F_[own] - a, uv[own], hq.W[root[a:b]], {n: dd[root[a:b]] for n, dd in shapes.items()}, least
 
 
+def bearded(T):
+    """How long a full short beard is at a place, as a share of its length: cheeks, jaw and chin, and a moustache. Never on the lips, nor under the jaw where the collar stands."""
+    x, y, z = np.abs(T[:, 0]), T[:, 1], T[:, 2]
+    w = .0016 * np.sin(T @ [410., 330., 520.]) + .0010 * np.sin(T @ [-930., 610., 770.])
+    line = np.interp(y, [-.02, .0, .02, .045, .065, .078], [-.054, -.053, -.050, -.040, -.022, -.004])
+    cheek = smooth(0, -.007, z - line + w) * smooth(.020, .034, x + .6 * np.maximum(0, -.072 - z))
+    chin = smooth(-.0765, -.0810, z + w * .5)
+    lip = smooth(.0355, .0300, x) * smooth(-.0480, -.0510, z + w * .5) * smooth(.0008, .0030, x)
+    lips = np.hypot(np.maximum(x - .0235, 0), (z + .0665) * 1.25) + w * .5
+    nose = np.hypot(np.maximum(x - .0095, 0), np.maximum(np.abs(z + .0430) - .0040, 0))
+    on = np.maximum(np.maximum(cheek, chin), lip) * smooth(.0082, .0125, lips) * smooth(.0010, .0045, nose)
+    return on * smooth(.084, .076, y) * smooth(-.136, -.124, z + .20 * np.maximum(y - .03, 0)) * smooth(-.30, -.2, T[:, 2])
+
+
+def beard(p, hq, st, shapes, seed=23):
+    """A short full beard, lock by lock. st: many, long (meters), width, lift, tones as for fur, gray (share of white locks; the chin whitens first)."""
+    rng, u = np.random.default_rng(seed), p.scale * p.spec.get("head", 1)
+    on = bearded(hq.T)
+    f = hq.faces[on[hq.faces].min(1) > .12]
+    A, B, C, E = (hq.P[f[:, i]] for i in range(4))
+    w = np.linalg.norm(np.cross(C - A, E - B), axis=1) * (.35 + .65 * on[f].mean(1)) * (1 + 1.1 * smooth(.034, .026, np.abs(hq.T[f].mean(1)[:, 0])) * smooth(-.075, -.060, hq.T[f].mean(1)[:, 2]))
+    many = st["many"]
+    pick = rng.choice(len(f), many, p=w / w.sum())
+    a, b = rng.random((2, many, 1))
+    P = (A[pick] * (1 - a) + B[pick] * a) * (1 - b) + (E[pick] * (1 - a) + C[pick] * a) * b
+    tree = cKDTree(hq.P)
+    near = tree.query(P)[1]
+    T = hq.T[near]
+    x, z, sd = np.abs(T[:, 0]), T[:, 2], np.sign(T[:, 0])
+    lip = smooth(-.074, -.064, z) * smooth(.040, .030, x)
+    d = np.stack([sd * (.22 * (1 - lip) + .95 * lip), np.full(many, .12), -1. + .35 * lip], 1)
+    seat = cKDTree(P[rng.choice(many, 90)]).query(P + rng.normal(0, .003, P.shape))[1]
+    d = d + rng.normal(0, .17, (90, 3))[seat] + rng.normal(0, .12, d.shape)
+    long = st["long"] * u * (.45 + .55 * on[near]) * (1 + .45 * smooth(-.082, -.100, z) * smooth(.045, .02, x) - .35 * lip) * rng.uniform(.7, 1.25, many)
+    level = rng.random(many)
+    white = st.get("gray", .4) * (.55 + .9 * smooth(.045, .012, x) * smooth(-.070, -.085, z))
+    tone = np.where(rng.random(many) < white, 2, np.where(rng.random(many) < .5, 1, 0))
+    V, N, F_, uv = locks(rng, hq, tree, P, d, long, st["lift"] * (.3 + .9 * level), .0030 * level * (1 + smooth(-.085, -.1, z)), st["width"], rng.integers(0, 8, many), tone, u, 3)
+    root = np.repeat(near, 6)
+    return V, N, F_, uv, hq.W[root], {n: q[root] for n, q in shapes.items()}
+
+
 def check(p, hq):
     """Do the lids close, and does nothing go through the eye?"""
     gaps = {}
@@ -3185,7 +3267,7 @@ PEOPLE["kesh_3"] = another(PEOPLE["kesh"], {"head/head-age-incr": 1.0, "mouth/mo
 PEOPLE["hallin_elder"] = another(PEOPLE["hallin"], {"head/head-age-incr": .9, "cheek/cheek-volume-decr_both": .45, "eyes/eye-bag-incr_both": .6, "mouth/mouth-laugh-lines-in": .7, "mouth/mouth-angles-up": .46, "eyes/eye-height2-incr_both": 0}, dict(hard_skull=dict(brow=.0046, bridge=0, cheek=.0022, temple=.0030, angle=0, hollow=.0020, flat=0, top=0, chin=0, sunk=.0022), wry={}), skin=dict(photo=["old_caucasian_male", "old_asian_male", "old_caucasian_male"], folds=2.0, contrast=.70), pelt=dict(old=1.0), old_lids={}, frostbite=dict(ink=.8))
 PEOPLE["hallin_elder"].update(
     height=1.95, lost=dict(side="l", fingers=["ring", "pinky"]), moves=dict(also=["Seated_Hand_Rest", "Seated_Press", "Seated_Listen"]), grip=dict(side="L"), body={**PEOPLE["hallin"]["body"], "age": .95, "muscle": .60, "weight": .58}, fur={**PEOPLE["hallin"]["fur"], "old": 1.0, "white": (.66, .65, .62), "velvet": (.40, .382, .355), "color": (.36, .345, .32), "many": 4500},
-    wears=dict(make="watch_coat", name="Coat", cut=dict(kind="jacket", belt=False, hem=.25, ease=1.55, collar=.046, sleeve=1.0, leg=.066), fabric=dict(tunic="wool", trousers="twill"), shoes="shoes03", trousers=(.040, .038, .036), leather=(.060, .034, .020),
+    wears=dict(make="watch_coat", light=dict(all=208000), name="Coat", cut=dict(kind="jacket", belt=False, hem=.25, ease=1.55, collar=.046, sleeve=1.0, leg=.066), fabric=dict(tunic="wool", trousers="twill"), shoes="shoes03", trousers=(.040, .038, .036), leather=(.060, .034, .020),
                cloths=dict(Coat=dict(like="tunic", color=(.066, .033, .022)), Shirt=dict(like="tunic", color=(.25, .23, .18)), ShirtCollar=dict(color=(.25, .23, .18), pale=dict(at=(.034, .042), much=1.6)),
                            Lining=dict(stripes=[((.285, .248, .185), 5), ((.165, .100, .042), 3), ((.120, .046, .034), 2), ((.285, .248, .185), 2), ((.040, .060, .061), 4), ((.120, .046, .034), 1), ((.165, .100, .042), 2)]),
                            Patch=dict(like="tunic", color=(.060, .065, .050)), Rib=dict(stripes=[((.200, .172, .128), 1)]), Cord=dict(color=(.30, .24, .15), rough=.8), Horn=dict(color=(.26, .19, .11), rough=.35))))
@@ -3239,6 +3321,29 @@ CLOTHES = dict(
 for _n, _w in CLOTHES.items():
     PEOPLE[_n]["wears"] = _w
 
+
+
+def _crew(row, post, name_cut=(), also=(), rank=1, cloths=(), **more):
+    """Somebody of this people in the uniform of the Common Resolve. post: the color of the cloth, by what they do aboard."""
+    row = {k: v for k, v in row.items() if k != "wears"}
+    row.update(more)
+    color = dict(command=(.058, .0155, .046), science=(.055, .085, .022), rescue=(.058, .090, .135), engineering=(.200, .105, .022))[post]
+    row["wears"] = dict(make="uniform", name="Tunic", cut=dict(name_cut), fabric=dict(tunic="wool", trousers="twill"), rank=rank, trousers=(.020, .021, .026), leather=(.018, .014, .013), also=dict(also),
+                        cloths=dict(Tunic=dict(like="tunic", color=color), Trim=dict(color=(.42, .25, .12), rough=.55, metal=.35), Insignia=dict(color=(.62, .42, .22), rough=.30, metal=1.0),
+                                    Leather=dict(like="leather", color=(.018, .014, .013)), **dict(cloths)))
+    return row
+
+
+# The ship's cook of the Common Resolve: Torve Askeld, 54. Heavy and slow to turn, his sleeves rolled up over the burns of thirty years at stoves.
+PEOPLE["crew_cook"] = _crew(another(PEOPLE["brannoc"], {"head/head-age-incr": .25, "chin/chin-width-incr": .6, "chin/chin-bones-incr": .4, "nose/nose-scale-vert-decr": .0, "nose/nose-scale-horiz-decr": .0, "nose/nose-volume-decr": .0, "nose/nose-scale-depth-decr": .25, "nose/nose-hump-decr": .5,
+                                                        "eyes/eye-corner2-up_both": .1, "eyes/eye-bag-incr_both": .5, "mouth/mouth-angles-up": .12, "mouth/mouth-laugh-lines-in": .35, "neck/neck-double-incr": .35},
+                                    skin=dict(photo=["middleage_caucasian_male", "old_caucasian_male", "middleage_asian_male"], flush=.12, spots=.08),
+                                    burns=dict(at=[(1, .085, 2.2, .020, .0050, .25), (1, .120, 1.5, .012, .0060, -.3), (-1, .070, 2.0, .026, .0042, -.15), (-1, .135, 2.6, .010, .0070, .4), (-1, .105, 1.2, .015, .0035, .6)])),
+                            "engineering", dict(sleeve=.46, ease=1.0), dict(sleeve_rolls={}, apron={}, shoulder_cloth={}), cloths=dict(Apron=dict(like="trousers", color=(.135, .125, .105)), Towel=dict(like="tunic", color=(.52, .50, .45))),
+                            people="brannoc", height=1.63, bare_arms=.17, brawn=1.0, lean=.70, body=dict(gender=1.0, age=.70, muscle=.60, weight=.84, proportions=.28, height=.15),
+                            brows={**PEOPLE["brannoc"]["brows"], "many": 420, "long": .0105, "thick": .00018, "high": .0058, "color": (.20, .165, .13)},
+                            beard=dict(many=4600, long=.0110, width=.0038, lift=.0020, gray=.45, velvet=(.235, .205, .17), color=(.28, .25, .215), tips=(.37, .34, .30), white=(.42, .40, .37)),
+                            hair=dict(kind="swept", color=(.30, .27, .235), length=.040, lift=.006, back=.75, wave=.0008, single=420, cards=800, fine=120, width=.0060, part=.5, nape=-.040, loose=.3))
 
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in PEOPLE:

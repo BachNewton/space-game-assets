@@ -1,0 +1,19 @@
+{
+ "id": "human_teen",
+ "kind": "person",
+ "culture": "human",
+ "name": "Human teenager",
+ "state": "ready",
+ "short": "Fifteen, in a sweater that will fit next year.",
+ "long": "Runs messages between the docks for anybody who asks, and knows which of them are secret.",
+ "model": "common-resolve/civilians/human_teen_child.glb",
+ "picture": "common-resolve/renders/60_civilians.png",
+ "values": {
+  "species": "human",
+  "role": "Runs messages",
+  "place": "human_station",
+  "age": "child",
+  "fights": false,
+  "carries": []
+ }
+}

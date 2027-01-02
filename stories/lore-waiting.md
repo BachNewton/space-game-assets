@@ -3,7 +3,7 @@
 Built by `python tools/catalog.py`, so don't edit. Nobody flags these by hand: a piece leaves the list when an entry says under `tells` where the player meets it (`catalog/README.md`, "Lore and its way to the player").
 **Each line is a promise:** it gets its quest, conversation, place or object one day. Look here before inventing anything new. It gives secrets away.
 
-Lore: 1812 pieces, 0 reach the player, 5 are told in a draft, 1807 wait for a story.
+Lore: 1818 pieces, 0 reach the player, 5 are told in a draft, 1813 wait for a story.
 
 The list shows the beginning of each piece. `python tools/lore_told.py <people> [word]` prints them in full.
 
@@ -12,7 +12,7 @@ The list shows the beginning of each piece. `python tools/lore_told.py <people> 
 | [amarit](#amarit) | 119 | 119 |
 | [brannoc](#brannoc) | 140 | 140 |
 | [hallin](#hallin) | 117 | 115 |
-| [human](#human) | 178 | 175 |
+| [human](#human) | 184 | 181 |
 | [idrin](#idrin) | 13 | 13 |
 | [joined](#joined) | 107 | 107 |
 | [kesh](#kesh) | 139 | 139 |
@@ -365,18 +365,23 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `ice_station_relief:long` She volunteered when she heard that the others had been forgotten. She doesn't say that aloud.
 - `ice_station_sleeper:long` The youngest of the six. He lay still better than the others, so it was him.
 - `observer_aalto:long` She went for a year. She asks two million people a question every noon, and waits for one of them.
+- `human_aalto:long` A year alone hasn't made her strange, only out of practice. Her hands begin a gesture and forget it.
 - `human_anton:long` He has the face of somebody who lets others finish.
 - `human_brandt:long` She rolled the sleeves up on her first day aboard, and nobody has seen them down.
 - `human_elder:long` She shook a hand that had killed her crew. She says that it was the hardest thing she ever did and that she would do it again …
+- `human_father:long` The first one was better looking. This one can feel a hairline crack, and the children ask to shake it.
 - `human_koskinen:long` Her glasses hang on a cord, because she takes them off to listen.
 - `human_lindqvist:long` Attentive and serious. The face moves late.
 - `human_nare:long` She isn't afraid. She is awake.
+- `human_nare_night:long` She should be in bed.
 - `human_officer_a:long` Trained to talk first, and to get everyone home. She has signed for a weapon twice and brought it back unused both times.
 - `human_officer_b:long` He keeps the list of everyone aboard, children included, and could recite it in the dark. In one drill he had to.
 - `human_officer_c:long` She was on a colony that failed. She volunteers for every landing and never says why.
+- `human_park:long` He counts seconds with one finger against his leg.
 - `human_resident:long` On the days when warships come in she takes the class to the window. Her pupils know eleven greetings and where the shelters are.
 - `human_ruiz:long` Nobody remarks on the hand, and the engine room has long stopped noticing it.
 - `human_sarkis:long` He stoops a little, as tall people do who work between pipes.
+- `human_teen:long` Runs messages between the docks for anybody who asks, and knows which of them are secret.
 - `human_townsperson:long` Nobody has to work, and he does, every day. His brother is on the list that is read aloud in the assembly.
 
 **Places** (a world has several pieces, named here; its first one is shown)
@@ -420,6 +425,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - spacesuit: `human_suit`
 - container: `container_human_l`, `container_human_m`, `container_human_s`, `container_human_xl`
 - scanner: `human_scanner`
+- tool: `koskinen_knitting`
 - ranged weapon: `human_ranged_weapon`
 - melee weapon: `human_melee_weapon`
 

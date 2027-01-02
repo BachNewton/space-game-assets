@@ -5,7 +5,7 @@
  "name": "Good Errand",
  "state": "ready",
  "short": "The {human_ship}'s shuttle: first down, last up.",
- "long": "Two fly it and up to ten can be squeezed in. It is the first thing that a stranded colony sees of the human fleet, so it carries blankets, water and a medic's kit before it carries anything else. A shield and one beam make sure that it comes back.",
+ "long": "Two fly it, six sit behind them, and when it has to, it takes four more on their feet. It is the first thing that a stranded colony sees of the human fleet, so it carries blankets, water and a medic's kit before it carries anything else. A shield and one beam make sure that it comes back.",
  "model": "common-resolve/good_errand.glb",
  "values": {
   "role": "Landing and rescue",
@@ -22,7 +22,7 @@
  },
  "scan": {
   "glance": "A human shuttle, 12 m.",
-  "scan": "Light shield, one beam, room for about ten. Landing legs rated for bad ground.",
-  "study": "The hold is packed for a rescue, not for a raid. The seats fold flat into stretchers."
+  "scan": "Light shield, one beam, room for about ten. Landing legs that level themselves on bad ground.",
+  "study": "The hold is packed for a rescue, not for a raid. Its seats fold away to make room for two stretchers, and the room behind the ramp is an airlock."
  }
 }

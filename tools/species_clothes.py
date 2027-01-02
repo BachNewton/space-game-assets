@@ -12,6 +12,7 @@ import subprocess
 import sys
 
 import numpy as np
+from scipy.sparse import csr_matrix, diags
 from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +39,41 @@ def fit(p, folder):
     print("FIT", len(used), "points,", len(p.bones), "bones")
 
 
+def uncreased(V, F, sharp=-.25, rounds=40):
+    """The cloth without places where it folds back on itself within a few millimeters: there it would come through itself as soon as it bends. Around each such place it is drawn even, again and again, until the
+    fold is round. Returns how far each point moves."""
+    _, first, same = np.unique(np.round(V, 6), axis=0, return_index=True, return_inverse=True)
+    same = same.ravel()
+    T = same[F]
+    n = len(first)
+    e = np.stack([T, np.roll(T, -1, 1)], -1).reshape(-1, 2)
+    f = np.repeat(np.arange(len(T)), 4)
+    k = np.sort(e, 1) @ np.array([n, 1])
+    o = np.argsort(k, kind="stable")
+    hit = k[o[1:]] == k[o[:-1]]
+    a, b, ends = f[o[1:][hit]], f[o[:-1][hit]], e[o[1:][hit]]
+    both = np.concatenate([e, e[:, ::-1]])
+    A = csr_matrix((np.ones(len(both)), (both[:, 0], both[:, 1])), (n, n))
+    A.data[:] = 1
+    A = diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+    lone = np.ones(n, bool)
+    lone[ends.ravel()] = False
+    P = V[first].copy()
+    for _ in range(rounds):
+        N = unit(np.cross(P[T[:, 2]] - P[T[:, 0]], P[T[:, 3]] - P[T[:, 1]]))
+        bad = (N[a] * N[b]).sum(1) < sharp
+        if not bad.any():
+            break
+        w = np.zeros(n)
+        w[ends[bad].ravel()] = 1
+        for _ in range(3):
+            w = np.maximum(w, .75 * (A @ w > .01) * np.maximum(w, (A @ w)))
+            w = np.maximum(w, np.minimum(1, 1.6 * (A @ w)))
+        w[lone] = 0
+        P += (A @ P - P) * (.6 * w)[:, None]
+    return (P - V[first])[same], int(bad.sum())
+
+
 class Cloth:
     """A finished garment of sew.py. Whatever is laid on it gets its bones and folds from `like`."""
 
@@ -47,6 +83,11 @@ class Cloth:
         self.names, self.moves, self.n = [str(x) for x in s["names"]], s["moves"], int(s["plain"])
         self.cut, self.plain, self.folder = c, len(c["F"]), folder
         self.idle = s["M_idle"]
+        d, left = uncreased(self.V, self.F)
+        full = [self.V + m for m in self.moves]
+        self.V = self.V + d
+        self.moves = np.array([q + (lambda r: r[0])(uncreased(q, self.F)) - self.V for q in full], dtype=self.moves.dtype)
+        print("CREASES", piece, f"{(np.linalg.norm(d, axis=1) > 5e-4).sum()} points eased by up to {1000 * np.linalg.norm(d, axis=1).max():.1f} mm, {left} sharp edges left")
         self.N = self.normals()
         self.tree = cKDTree(self.V[:self.n])
 
@@ -558,6 +599,8 @@ def cut_coat(c, w):
     N0 = c.N
     V = c.V + N0 * up[:, None]
     V[c.n:] = c.V[c.n:] + N0[near] * L
+    V = V + uncreased(V, c.F)[0]                                              # a thicker cloth closes the folds of the one that was hung
+    c.moves = np.array([V + m + uncreased(V + m, c.F)[0] - V for m in c.moves], dtype=c.moves.dtype)
     N = np.zeros_like(V)
     d = np.cross(V[c.F[:, 2]] - V[c.F[:, 0]], V[c.F[:, 3]] - V[c.F[:, 1]])
     for a in range(4):
@@ -854,7 +897,19 @@ def dress(p, g, tmp, folder):
             look[name] = g.material(name, g.image(os.path.join(tmp, "shirt_collar_color.jpg")), g.image(os.path.join(tmp, "shirt_collar_normal.jpg")), rough=.90)
         else:
             look[name] = g.material(name, factor=(*m["color"], 1), rough=m.get("rough", .6), metal=m.get("metal", 0))
-    parts = MAKE[w["make"]](cloth, w)
+    if w["make"] == "uniform":
+        import species_uniform
+        for mesh, parts in species_uniform.uniform(cloth, legs, p.J, p.bones, w).items():
+            by = {}
+            for name, q in parts:
+                by.setdefault(name, []).append(species_uniform.turned_out(q, cloth))
+            by = {n: species_uniform.join(qs) for n, qs in by.items()}
+            still = all(np.abs(m).max() < 6e-4 for q in by.values() for m in q["moves"].values())
+            prims = [g.prim(q["V"], q["N"], q["F"], q["uv"], look[n], q["W"], None if still else q["moves"], 6e-4) for n, q in by.items()]
+            g.j["meshes"].append(dict(name=mesh, primitives=prims, **({} if still else dict(extras=dict(targetNames=cloth.names)))))
+        parts = []
+    else:
+        parts = MAKE[w["make"]](cloth, w)
     by = {}
     for name, q in parts:
         by.setdefault(name, []).append(q)
@@ -864,7 +919,8 @@ def dress(p, g, tmp, folder):
         cat = lambda k: np.concatenate([q[k] for q in qs])
         moves = {n: np.concatenate([q["moves"][n] for q in qs]) for n in cloth.names}
         prims.append(g.prim(cat("V"), cat("N"), np.concatenate([q["F"] + a for q, a in zip(qs, at)]), cat("uv"), look[name], cat("W"), moves, 6e-4))
-    g.j["meshes"].append(dict(name=w.get("name", "Coat"), primitives=prims, extras=dict(targetNames=cloth.names)))
+    if prims:
+        g.j["meshes"].append(dict(name=w.get("name", "Coat"), primitives=prims, extras=dict(targetNames=cloth.names)))
     g.j["meshes"].append(dict(name="Trousers", primitives=[g.prim(legs.V, legs.N, legs.F, legs.uv, woven("Trousers", "trousers", w["trousers"]), legs.W, dict(zip(legs.names, legs.moves)))], extras=dict(targetNames=legs.names)))
     V, F, uv, W = shoes(p, folder, legs)
     g.j["meshes"].append(dict(name="Shoes", primitives=[g.prim(V, sp.normals_of(V, F), F, uv, woven("Leather", "leather", w["leather"]), W)]))
@@ -896,7 +952,7 @@ if __name__ == "__main__":
             run("drape.py", folder, piece, how="--shape")
         for piece in ("trousers", "tunic"):
             run("sew.py", folder, piece, how=None)
-            run("cloth.py", os.path.join(folder, "wardrobe"), piece, "cut=" + os.path.join(folder, piece + "_cut.npz"), "fabric=" + w["fabric"][piece], "plain=1")
+            run("cloth.py", os.path.join(folder, "wardrobe"), piece, "cut=" + os.path.join(folder, piece + "_cut.npz"), "fabric=" + w["fabric"][piece], *(["plain=1"] if w["make"] != "uniform" else []))
         run("cloth.py", os.path.join(folder, "wardrobe"), "leather", "shoes=" + w.get("shoes", "shoes03"))
     bare = os.path.join(folder, "body.glb")
     if after("build"):
@@ -908,7 +964,7 @@ if __name__ == "__main__":
     if after("move") and "still" not in sys.argv:
         settings = os.path.join(folder, "movement_settings.json")
         json.dump(row.get("moves", {}), open(settings, "w"))
-        run("retarget.py", out, out, settings, "species=" + who.split("_")[0], how=None)
+        run("retarget.py", out, out, settings, "species=" + row.get("people", who.split("_")[0]), how=None)
         run("folds.py", out, how=None)
     if after("move"):
         shutil.copy(out, moved)

@@ -203,7 +203,7 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
 
 **On a ship, more names switch what is drawn.** So far only the Common Resolve has most of them:
 
-- **Breakaway sections** (`<ship>/damage/<ship>_sections.glb`, with a `.json` beside it; so far only the Common Resolve has them): use this file in place of the whole ship
+- **Breakaway sections** (`<ship>/damage/<ship>_sections.glb`, with a `.json` beside it; so far the Common Resolve and its shuttle Good Errand have them): use this file in place of the whole ship
   once it takes damage. Put together it looks the same from 20 m on; round parts and handrails are a little simpler. Show or hide a node with everything below it:
 
   | Section `nn` is | Shown | Hidden |
@@ -230,13 +230,19 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
   light has that at 20 km. Both `candela` and `color` (red, green, blue, linear) are in the node's `extras`. A running light shines into the half of space that its -Y points to (+Z in the
   file): red to port, green to starboard, white aft. One with `seconds_on` and `seconds_off` flashes; the others are steady. Never let anything flash more than three times a second. The
   drive shines aft, 60 degrees to each side; multiply it by the thrust, as `Drive_Ignite` does with its length. Hide the points of a section whose lights are out. So far only the
-  Common Resolve has these markers.
+  Common Resolve and the Good Errand have these markers.
 - **`Petal_nn_Close` and `Petal_nn_Spread`** (the Common Resolve's six armor petals): both clips start from the pose in the file, in which the petals stand 20 degrees open over the homes.
   `Petal_nn_Close` shuts a petal in 2 seconds: under attack, or in a storm of dust or radiation. `Petal_nn_Spread` opens it to 52 degrees in 4 seconds. Play that when the crew repairs the armor or
   the homes beneath it, when the ship shows trust at a meeting, or to give the radiators and windows the sun. A petal in one of the two clips goes back by playing it in reverse; never play both
   on one petal at the same time. Every petal moves alone, so one can close toward a shooter while the others stay.
 - **`Petals_Closed` and `Petals_Spread`** are blend shapes of that ship's shield (`effects/shield.glb`), both 0 at rest. Move each from 0 to 1 together with the clips of the same name. Nothing moves them for you.
 - **`Port_nn_Extend`** opens the armor in front of a docking port, then reaches out 7 m with the collar. Play it backward to pull in and close. The marker `Port_nn` moves with it.
+- **Landing on uneven ground** (the Good Errand): after `Gear_Deploy`, `Gear_nn_Longer` and `Gear_nn_Shorter` move one foot down or up by as much as `reach_m` in the `extras` of `Gear_nn` says.
+  Play each only as far as the ground below that foot needs: both clips run evenly, so half a clip is half the way. That levels the shuttle on slopes of up to 10 degrees. Tilt the nodes
+  `Gear_nn_Foot` to the ground yourself, up to `foot_tilt_deg`. After `Hatch_Open`, `Ramp_Lower` and `Ramp_Higher` do the same for the foot of the ramp (`foot_lower_m`, `foot_higher_m` of `Ramp`).
+- **The Good Errand's two ways in** lead to one aisle. The ramp at the stern (`Hatch_Open`) opens the airlock, and `Door_01_Open` the cabin: never open both where there is no air. The docking
+  port is in the nose, `Port_01`; `CollarHatch_Open` opens it once two collars have met. `Petal_01_Close` to `Petal_04_Close` shut the armor over the windows in 2 seconds; they leave the port and the ramp free.
+  `Seat_03_Fold` to `Seat_08_Fold` fold a seat up. Three on one side make room for a stretcher: then `Stretcher_01_Open` (port) or `Stretcher_02_Open`, and somebody lies at `Bed_01` or `Bed_02`.
 
 ## What a story can change in a room
 

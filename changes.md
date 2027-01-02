@@ -8,7 +8,8 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Plants** are new, a folder `plants/` and a kind `plant` of the catalog: an elm in four shapes with three lighter versions, aspidistra, lily, pothos, tulips, violets, daisies, periwinkle as ground cover, pots and vases;
   a birch in two shapes with three lighter versions, fern, moss, and lettuce, chard, basil and tomato at several ages, each with a lighter version; a flowering cherry and hazel shrubs; cut branches for a vase or a bowl; grass and turf; a huge climber for a wall or a pipe;
   stones, driftwood, and `soil_bed`, a tile of soil for beds. `pots/pots.glb` also holds a water bowl with a lid (`bowl_dark`) and a tin for a sprout (`ration_tin`).
-  the first two from other worlds, the Oshene `tallyfan` and the Amarit `nightpod`, which has a fourth state `_shut`.
+  from other worlds, the Oshene `tallyfan`, the Amarit `nightpod`, the Selvane `duskscroll`, the Lorune `marginmoss` in its case, and the Hallin `hearthlichen` on its stone and `lampbean`.
+  `nightpod` and `duskscroll` have a fourth state `_shut`, and `lampbean` a fourth state `_unlit`.
   All but trees, shrubs, cut branches, stones and wood come fresh, thirsty and dead. Wind is in `COLOR_1`, and light goes through the leaves (`plants/README.md`).
 - **Rooms of the Common Resolve** (`common_resolve_bridge`, `_engine_room`, `_medical_bay`): new look. Every lamp carries its settings for three states in its extras:
   normal, `alert` and `power_loss` (`interior-standard.md`). Gone: in the bridge `Planters`, `Collision_Planter_P`, `Collision_Planter_S`; in the medical bay `Collision_Tub_P`,
@@ -143,6 +144,14 @@ For engineers who already load these assets. The notes of release v3 come from t
   `View_Room_Commons`, `View_Room_Cargo` and `View_Room_Cargo_02` (the insides of the hangars, with their lamps and `Collision_Bay_nn_…` below them), `View_Hallway_02`, `View_Airlock_01` to `_04` (with `AirlockInnerDoor_nn` below it), `Lamp_Airlock_nn`, `Lamp_Bay_nn_mm`, `Lamp_Port_nn_mm`, and collision for petals, ports and hangar crates.
   More of: `Escape_nn` (28) and `Grab_nn` (254).
 
+- **Good Errand**: a new shuttle under the same file name, `good_errand.glb`, 11 m long, with an interior to walk through. Its front is still -Y (+Z in the file).
+  - **Ways in**: a ramp at the stern that leads into an airlock, instead of a hatch in the side. `Hatch_Open` lowers it. The docking port `Port_01` is in the nose and no longer at the side; `CollarHatch_Open` opens it.
+  - **Gone**: the markers `BoardingHatch` and `CollarHatch`. The halves of the hatch in the nose are `CollarHatch_P` and `CollarHatch_S`.
+  - **Height**: its origin stands 2.55 m above the ground it lands on, not 2.26 m (marker `Gear_Contact`). `Dock_01_Rest` and `Dock_02_Rest` of the Common Resolve lie 0.25 m higher for that.
+  - **New clips**: `Petal_01_Close` to `Petal_04_Close` (armor over the windows), `Gear_nn_Longer`, `Gear_nn_Shorter`, `Ramp_Higher` and `Ramp_Lower` for uneven ground, `Door_01_Open`, `Locker_01_Open`,
+    `Locker_02_Open`, `Seat_03_Fold` to `Seat_08_Fold`, `Stretcher_01_Open`, `Stretcher_02_Open`.
+  - **Instruments**: ten `Screen_…` panes that a game draws on, and real lamps for normal, alert and power loss.
+  - **Breakaway sections**: `damage/good_errand_sections.glb` and `.json`, nine sections. **Shield**: `effects/good_errand_shield.glb`.
 - **The Common Resolve can be walked from end to end.** New: `common_resolve_hallways` (all hallways, lifts, ladders, doors, signs and wall maps) and the rooms `common_resolve_transporter`, `common_resolve_airlock` (one for all four airlocks), `common_resolve_science_lab`,
   `common_resolve_commons` and `common_resolve_cargo` (the port hangar). Lift and ladder stops, port passages and pressure doors are nodes of their own (`building-a-game.md`, "Names that mean something"). What a story can show, hide or turn over in the rooms is
   in `building-a-game.md`, "What a story can change in a room".

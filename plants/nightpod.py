@@ -47,14 +47,14 @@ def paint():
         put(cell, C, .00045 * plate * (1 + .4 * g) + .00008 * fine, .70 + .12 * mid, .03)
     for cell, dry in ((1, 0), (5, 1)):                                 # inside: pale flesh with veins that run from the hinge
         lip = .935 + .05 * fbm(u, 0 * v + .5, 7, 1, 3, 3140 + cell) + .018 * fbm(u, 0 * v + .5, 40, 1, 2, 3150 + cell)
-        vein = np.abs(fbm(u, v * .25, 34, 3, 3, 3120 + cell))
-        C = flat((.600, .585, .500) if not dry else (.330, .265, .185)) * (1 + .10 * big + .06 * fine)[..., None]
-        C = mix(C, (.330, .300, .330) if not dry else (.16, .12, .09), .55 * step(.09, .0, vein) * step(1., .3, v) + .25 * step(.30, .0, v))
+        vein = np.abs(fbm((u + .05 * np.sin(v * 2.6 + u * 5) * v) % 1, v * .12, 20, 2, 2, 3120 + cell))
+        C = flat((.740, .715, .610) if not dry else (.330, .265, .185)) * (1 + .10 * big + .06 * fine)[..., None]
+        C = mix(C, (.330, .300, .330) if not dry else (.16, .12, .09), .34 * step(.10, .0, vein) * step(1., .2, v) + .25 * step(.30, .0, v))
         C = mix(C, (.300, .130, .150) if not dry else (.14, .09, .06), .75 * step(.07, .0, lip - v))
-        put(cell, C, .00012 * step(.12, 0, vein) + .00004 * fine, .42 + .25 * dry + .06 * mid, .03, (v < lip).astype(np.float32))
+        put(cell, C, .00005 * step(.16, 0, vein) + .00004 * fine, .42 + .25 * dry + .06 * mid, .03)
     for cell, dry in ((2, 0), (6, 1)):                                 # threads that catch dew, each with a drop at its end
         rng, A, C = np.random.default_rng(7), np.zeros_like(u), flat((.640, .600, .420) if not dry else (.24, .18, .11))
-        for _ in range(7):
+        for _ in range(8):
             b, high, lean, curl = rng.uniform(.30, .70), rng.uniform(.55, .95), rng.normal(0, .26), rng.normal(0, .10)
             t = np.clip(v / high, 0, 1)
             c = b + lean * t + curl * np.sin(t * 5)
@@ -124,42 +124,81 @@ def spread(q):
     return [np.array(p) for p in made + [t[2] for t in tips] if len(p) > 2]
 
 
-def pod(w, foot, along, out, size, opened, cells_, tint, wind, far, dry):
-    """Two shells on one hinge, which lies on the cord. opened: how far each shell turns outward, in radians."""
+NET = {}
+
+
+def net(rows):
+    """A surface whose rows have more and more corners, so that its rim is round and its hinge is cheap. Returns corner (u, row) and triangles."""
+    if rows not in NET:
+        at, F, n = [], [], 0
+        for k, m in enumerate(rows):
+            at += [(-math.cos(math.pi * i / (m - 1)), k) for i in range(m)]
+            if k:
+                b = rows[k - 1]
+                if m == b:
+                    F += [t for i in range(m - 1) for t in ((n - b + i, n + i, n + i + 1), (n - b + i, n + i + 1, n - b + i + 1))]
+                else:                                                  # two edges outside for each one inside
+                    F += [t for i in range(b - 1) for t in ((n - b + i, n + 2 * i, n + 2 * i + 1), (n - b + i, n + 2 * i + 1, n - b + i + 1), (n - b + i + 1, n + 2 * i + 1, n + 2 * i + 2))]
+            n += m
+        NET[rows] = np.array([a[0] for a in at]), np.array([a[1] for a in at]), np.array(F)
+    return NET[rows]
+
+
+def half(size, a, seed):
+    """One half of a pod as a function of u along the hinge, -1 to 1, and t from the hinge to the lip. a: 0 shut, 1 folded back. Its length from hinge to lip never changes: only its curve does."""
+    T = np.linspace(0, 1, 41)
+    turn = math.pi * (1 - a) + 1.15 * a
+    way = .12 * a + turn * T - 1.5 * a * np.clip((T - .72) / .28, 0, 1) ** 2         # the lip rolls outward
+    X, Z = (np.r_[0, np.cumsum((f(way)[1:] + f(way)[:-1]) / 2)] / 40 for f in (np.cos, np.sin))
+    X = X - X[-1] * T * (a < .02)
+
+    def at(u, t):
+        L = math.pi * .30 * size * (np.clip(1 - u * u, 0, 1) ** .56) * (1 + .10 * u)
+        L = L * (1 + a * .05 * np.sin(u * 5 + seed) * t)                # no lip is cut with a compass
+        x, z = np.interp(t, T, X) * L, np.interp(t, T, Z) * L
+        return np.stack([u * size * .62, x, z + a * .07 * size * u * u + a * .035 * size * np.sin(u * 4 + seed * 2) * t ** 3], -1)
+    return at
+
+
+def pod(w, foot, along, out, size, opened, cells_, tint, wind, far, dry, uneven=0.):
+    """Two curved halves on one hinge, which lies on the cord. opened: 0 shut, 1 folded back; uneven: how much further one half goes."""
     side = np.cross(out, along)
-    nu, nv = (4, 2 if opened > .6 else 3) if far else (9, 3) if opened > .6 else (8, 4)
-    u, t = np.sin(np.linspace(-1, 1, nu) * math.pi / 2), np.linspace(0, 1, nv)
-    R = .34 * size * (1 - np.abs(u) ** 2.1) ** .62 * (1 + .14 * u) * (1 + .07 * np.sin(u * 9 + size * 3000)) + .0002
+    small = size < .040
+    shut, flat = opened < .02, far and opened > .6
+    if far:
+        skins = (((3, 5, 5), (0, .5, 1)),) * 2
+    elif small:
+        skins = ((3, 5, 9), (0, .45, 1)) if shut else ((5, 5, 9), (.4, .7, 1)), ((3, 5, 9, 9), (0, .35, .74, 1))
+    else:
+        skins = ((5, 9, 9), (0, .45, 1)) if shut else ((9, 9, 17), (.4, .7, 1)), (      # the outer skin of an open half starts where it can be seen
+           (5, 9, 9, 9, 17), (0, .25, .5, .78, 1))
     for s in (-1, 1):
-        th = t[:, None] * math.pi * (.985 - .30 * min(1, opened))
-        x, z = R * np.sin(th) * .92, R * (1 - np.cos(th)) * .86
-        c, d = math.cos(opened), math.sin(opened)
-        x, z = x * c + z * d, z * c - x * d * .35
-        z = np.maximum(z, .0006 + .0016 * t[:, None])
-        V = foot + np.broadcast_to(u * size * .62, x.shape)[..., None] * along + (s * x)[..., None] * side + (z + .0016)[..., None] * out
-        du, dv = np.gradient(V, axis=1), np.gradient(V, axis=0)
-        N = norm(np.cross(dv, du) + 1e-12)
-        mid = foot + out * R.max() * (.9 if opened < .3 else 2.2)      # the inside looks here
-        if ((mid - V) * N).sum() > 0:
-            N = -N
-        i = (np.arange(nv - 1)[:, None] * nu + np.arange(nu - 1)).reshape(-1)
-        F = np.r_[np.stack([i, i + 1, i + nu + 1], 1), np.stack([i, i + nu + 1, i + nu], 1)]
-        P = V.reshape(-1, 3)
-        if (np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]) * N.reshape(-1, 3)[F[:, 0]]).sum() < 0:
-            F = F[:, ::-1]
-        sides = ((cells_[0], 1, 0.), (cells_[1], -1, .0007)) if .15 < opened < .6 else ((cells_[1], -1, 0.),) if opened > .15 else ((cells_[0], 1, 0.),)
-        for cell, k, inside in sides:
-            U = np.stack(np.broadcast_arrays((cell % 4 + .04 + .92 * (u + 1) / 2) / 4, (cell // 4 + 1 - .03 - .94 * t[:, None]) / 2), -1)
-            col = np.ones((nu * nv, 4))
-            col[:, :3] = np.clip(tint * (1 if k > 0 else 1.) * np.broadcast_to((.55 + .45 * t[:, None]) if k < 0 else 1., x.shape).reshape(-1)[:, None], 0, 1)
-            Wd = np.tile(wind, (nu * nv, 1))
-            Wd[:, 3] = np.broadcast_to(.25 * t[:, None], x.shape).reshape(-1)
-            w.add(P - N.reshape(-1, 3) * inside, k * N.reshape(-1, 3), U.reshape(-1, 2), col, Wd, F if k > 0 else F[:, ::-1])
+        a = float(np.clip(opened * (1 + s * uneven), 0, 1.12)) if opened > .02 else 0.
+        f = half(size, a, foot[0] * 90 + s)
+        M = np.stack([along, s * side, out])
+        for cell, d, (rows, ts) in zip(cells_, (-1, 1), skins):        # the outer skin, and the inner one where it can be seen
+            if d > 0 and a <= 0 or d < 0 and flat:
+                continue
+            u, k, F = net(rows)
+            t = np.array(ts)[k]
+            uc, tc, e = u.clip(-.96, .96), t.clip(.02, .98), .01
+            du, dt = f(uc + e, tc) - f(uc - e, tc), f(uc, tc + e) - f(uc, tc - e)
+            P, N = f(u, t), norm(np.cross(du, dt) + 1e-15)             # looks into the pod
+            fat = .045 * size * (d < 0 and a > 0) * np.sin(math.pi * t) * np.minimum(1, (1 - np.abs(u)) * 4)      # flesh between the skins, none at the lip
+            P, N = (P - N * fat[:, None]) @ M + foot, N @ M
+            if ((np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])) * N[F[:, 0]]).sum() * d < 0:
+                F = F[:, ::-1]
+            U = np.stack([(cell % 4 + .04 + .92 * (u + 1) / 2) / 4, (cell // 4 + 1 - .03 - .94 * t) / 2], -1)
+            C = np.ones((len(u), 4))
+            C[:, :3] = np.clip(tint * (np.interp(t, [0, .5, 1], [.60, .9, 1]) if d > 0 else np.ones(len(t)))[:, None], 0, 1)
+            W = np.tile(wind, (len(u), 1))
+            W[:, 3] = .25 * t
+            w.add(P, d * N, U, C, W, F)
     if opened > .5 and not far:                                        # the threads
         for a in (.2, 1.77, 3.34, 4.91):                               # each leans outward, so that one always looks at its front
             q = along * math.cos(a) + side * math.sin(a)
             lean = norm(np.cross(q, out) * .75 + out)
-            h, b = size * (.80 if not dry else .5), size * .50
+            h, b = size * (.62 if not dry else .4), size * .38
             V = np.array([foot - q * b, foot + q * b, foot + q * b + lean * h, foot - q * b + lean * h]) + out * .002
             c = cells_[2]
             U = np.array([(.01, .99), (.99, .99), (.99, .02), (.01, .02)]) + (c % 4, c // 4)
@@ -185,7 +224,22 @@ def grow(name, state, far):
         P[:, 1] = -.7 * r - .0012 * np.abs(np.sin(np.arange(L) * 1.3 + n))
         i = np.unique(np.r_[np.arange(0, L, 5 if far else 2), L - 1])
         wind = np.array((0, .02, rng.random(), 0))
-        tube(w, P[i], r[i], dry, np.ones(3) * .95, np.tile(wind, (len(i), 1)), 3 if far else 5)
+        line, thick = P[i], r[i]
+        for end in (0, 1):                                             # a cord that does not fork goes on into a growing tip
+            q0, q1 = (P[0], P[1]) if end == 0 else (P[-1], P[-2])
+            if sum(np.hypot(*(o[m, :2] - c[-end, :2])) < 1e-6 for o in cords for m in (0, -1)) > 1:
+                continue
+            d = norm(q0 - q1)
+            d = norm(np.array((d[0], 0, d[2])))
+            turn = norm(np.cross(out, d)) * (1 if (n + end) % 2 else -1)
+            k = np.array([.35, .7, 1.])[:, None] * .034
+            tip = q0 + d * k + turn * k ** 2 * 9
+            rr = r[-end] * np.array([.80, .58, .34])
+            line, thick = (np.r_[line, tip], np.r_[thick, rr]) if end else (np.r_[tip[::-1], line], np.r_[rr[::-1], thick])
+            if not dry:                                                # a bud, still wrapped
+                b = norm(tip[2] - tip[1])
+                pod(w, tip[2] + b * .0075, b, out, .016, 0., (0, 1, 2), np.ones(3) * .95, wind, far, dry)
+        tube(w, line, thick, dry, np.ones(3) * .95, np.tile(wind, (len(line), 1)), 3 if far else 4)
         for j in range(2, L, 2 if L < 9 else 3):
             e, z = rng.normal(size=4), luck.random(4)
             d = norm(P[min(L - 1, j + 1)] - P[j - 1])
@@ -195,18 +249,18 @@ def grow(name, state, far):
             size = (.052 - .024 * young[j]) * (1 + .22 * np.clip(e[2], -1.6, 1.6)) 
             o = norm(out + .22 * e[3] * d + .16 * e[1] * y)
             foot = P[j] + y * (.0015 + size * .50) + (0, 0, 0)
-            if len(taken) and (np.hypot(taken[:, 0] - foot[0], taken[:, 1] - foot[2]) < .36 * (taken[:, 2] + size)).any():
+            if len(taken) and (np.hypot(taken[:, 0] - foot[0], taken[:, 1] - foot[2]) < .61 * (taken[:, 2] + size)).any():
                 continue                                               # no pod grows on top of another
             taken = np.r_[taken, [(foot[0], foot[2], size)]]
             foot[1] = -.0085 - .0012 * (j % 4)                         # above the cords; shells that overlap lie at different heights
             if state == "dead" and z[0] < .40 or state == "thirsty" and z[0] < .12:
                 continue
             size *= .75 if dry else 1
-            opened = {"fresh": 1.02 + .45 * (z[1] - .5) - .95 * (z[2] < .07) - .5 * (young[j] > .93), "shut": .0, "thirsty": .28 * (z[1] < .4), "dead": .9 * (z[1] < .6)}[state]
-            if q["plate"] and state == "fresh" and abs(foot[0] - PLATE[0]) < PLATE[2] / 2 and abs(foot[2] - PLATE[1]) < PLATE[3] / 2:
+            opened = {"fresh": (.74 + .34 * z[1]) * (1 - .75 * (z[2] < .04)) * (.55 if young[j] > .93 else 1), "shut": .0, "thirsty": .22 * (z[1] < .4), "dead": .75 * (z[1] < .6)}[state]
+            if q["plate"] and state == "fresh" and abs(foot[0] - PLATE[0]) < PLATE[2] / 2 + .3 * size and abs(foot[2] - PLATE[1]) < PLATE[3] / 2 + .3 * size:
                 opened = 0                                             # grown since the plate was taken down, and too young to open
             tint = np.ones(3) * (.80 + .20 * z[3]) * ((1, .92, .84) if state == "thirsty" else (1, 1, 1))
-            pod(w, foot, along, o, size, max(0., opened), (4, 5, 6) if dry else (0, 1, 2), tint, np.array((0, .03, (wind[2] + .01 * j) % 1, 0)), far, dry)
+            pod(w, foot, along, o, size, max(0., opened), (4, 5, 6) if dry else (0, 1, 2), tint, np.array((0, .03, (wind[2] + .01 * j) % 1, 0)), far, dry, .30 * (z[3] - .5))
     a = clean(*w.all())
     a[0][:, 1] = np.minimum(a[0][:, 1], -.0006)
     return a

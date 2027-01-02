@@ -11,7 +11,7 @@
   "form": "climber",
   "shapes": {
    "nightpod_wall": {
-    "height_m": 1.9
+    "height_m": 1.88
    },
    "nightpod_patch": {
     "height_m": 0.65

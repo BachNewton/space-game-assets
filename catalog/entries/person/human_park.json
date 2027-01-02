@@ -1,0 +1,19 @@
+{
+ "id": "human_park",
+ "kind": "person",
+ "culture": "human",
+ "name": "Joon Park, scientist",
+ "state": "ready",
+ "short": "A slight man whose uniform is correct and unnoticed.",
+ "long": "He counts seconds with one finger against his leg.",
+ "model": "common-resolve/crew/officer_park.glb",
+ "picture": "common-resolve/renders/12_cast_park.png",
+ "values": {
+  "species": "human",
+  "role": "Scientist",
+  "place": "human_ship",
+  "age": "adult",
+  "fights": true,
+  "carries": []
+ }
+}

@@ -152,7 +152,7 @@ if A[0] == "table":
                 o = bpy.data.objects.new(pot, me)
                 bpy.context.collection.objects.link(o)
                 o.matrix_world = Matrix.Translation((x, y, T)) @ m
-            put(node, Matrix.Translation((x, y, T + (MADE["stand"] if "branch" in node and pot in MADE["stand"] else MADE["soil"])[pot])) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))
+            put(node, Matrix.Translation((x, y, T + (MADE["stand"] if ("branch" in node or "dusk" in node) and pot in MADE["stand"] else MADE["soil"])[pot])) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))
             continue
         if pot == "bare":
             put(node, Matrix.Translation((x, y, T + float(turn[2] if len(turn) > 2 else 0))) @ Matrix.Rotation(math.radians(float(turn[0])), 4, "Z"))

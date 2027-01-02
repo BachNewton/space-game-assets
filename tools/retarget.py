@@ -2690,7 +2690,7 @@ class Body(mv.Mover):
         for t, sd in SIDE.items():
             p.Q[f"shoulder_{t}"] = np.repeat(i.q(f"shoulder_{t}"), F, 0)
             if t == up:
-                at, far = p.world(f"shin_{t}")[1] * .62 + p.world(f"thigh_{t}")[1] * .38, 0.0      # on the thigh, short of the knee
+                at, far = p.world(f"shin_{t}")[1] * .78 + p.world(f"thigh_{t}")[1] * .22, 0.0      # on the thigh, short of the knee
                 for _ in range(8):
                     self.reach(p, t, at + vec(-sd * .01, .045, .128 + far) * r.size, vec(-sd * .22, -.80, -.45), vec(0, .45, -.89), vec(sd * .9, .4, -.3))
                     self.rest_hand(p, t, 0)

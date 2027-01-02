@@ -446,9 +446,6 @@ def station(name, root, x, y, face, wide, z=0, panes=(), key=None, deep=.74, see
         foot, head = m @ V((s * (wide / 2 - .08), -deep / 2 + .10, top)), m @ V((s * (wide / 2 - .34), -.05, top + .47))
         light = desk_lamp(bm, foot, head, m.to_3x3() @ V((-s * .22, .16, -1)), 1, SLATE_IN)
     finish(bm, f"Console_{name}", root)
-    solid(f"Collision_Console_{name}_A", root, (0, 0, 0), (.1, .1, .1))
-    c = bpy.data.objects[f"Collision_Console_{name}_A"]
-    bpy.data.objects.remove(c)
     kit.collider(f"Collision_Console_{name}", root, [m @ V(p) for p in kit.box_points((0, -.03, .56), (wide, deep + .04, 1.12))])
     return m, light
 

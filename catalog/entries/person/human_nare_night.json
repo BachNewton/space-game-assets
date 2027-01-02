@@ -1,0 +1,19 @@
+{
+ "id": "human_nare_night",
+ "kind": "person",
+ "culture": "human",
+ "name": "Nare Sarkis at night",
+ "state": "ready",
+ "short": "Nare in pajamas and socks.",
+ "long": "She should be in bed.",
+ "model": "common-resolve/civilians/human_nare_night_child.glb",
+ "picture": "common-resolve/renders/12_cast_nare_night.png",
+ "values": {
+  "species": "human",
+  "role": "Goes to school",
+  "place": "human_ship",
+  "age": "child",
+  "fights": false,
+  "carries": []
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "human_father",
+ "kind": "person",
+ "culture": "human",
+ "name": "Human dock mechanic",
+ "state": "ready",
+ "short": "He mends other people's ships with a hand that he built himself.",
+ "long": "The first one was better looking. This one can feel a hairline crack, and the children ask to shake it.",
+ "model": "common-resolve/civilians/human_father.glb",
+ "picture": "common-resolve/renders/60_civilians.png",
+ "values": {
+  "species": "human",
+  "role": "Dock mechanic",
+  "place": "human_station",
+  "age": "adult",
+  "fights": false,
+  "carries": []
+ }
+}

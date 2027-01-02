@@ -494,7 +494,7 @@ lamps = room_lamps.Lamps(root)
 WHITE, battery = (1, .94, .86), dict(color=(.70, .84, 1), normal="off", alert="off", power_loss="on")
 downward = lambda ps: [q for q in (p.side((0, 0, -1)) for p in ps) if q.area > .004]     # noqa: E731
 for p in downward(room_lamps.glowing("Card_Lights", "Cabin light")):
-    lamps.add("Cards", p, 16, color=WHITE, toward=-Z, sizes=(.3, 2.4), cone=150, alert="dim")
+    lamps.add("Cards", p, 12, color=WHITE, toward=-Z, sizes=(.3, 2.4), cone=150, alert="dim")
 for p in downward(room_lamps.glowing("Ceiling_Lights", "Cabin light")):
     lamps.add("Hall", p, 200, color=WHITE, toward=-Z, sizes=(.4, 2.0), cone=150, alert="dim")
 lamps.add("Table", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Table_Light", "Cabin light"))), 1, (MID.x + .6, MID.y + .2)), 116, color=(1, .84, .66), toward=-Z, sizes=(2.4, 2.4), cone=140, power_loss="dim")

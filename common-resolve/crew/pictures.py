@@ -145,7 +145,7 @@ def shoot(name, loc, target, lens):
 
 if __name__ == "__main__":
     every = ("9", "11", "12", "13", "14", "60", "61")
-    moment = dict(lindqvist=.5, anton=.34, koskinen=.45, nare=.62, sarkis=.28, brandt=.34, ruiz=.36, elder=.4, plum=.3, moss=.18, slate=.2)      # of Idle, when each does what only he or she does
+    moment = dict(lindqvist=.5, anton=.34, koskinen=.45, nare=.62, sarkis=.28, brandt=.34, ruiz=.36, elder=.4, park=.4, aalto=.66, plum=.3, moss=.18, slate=.2)      # of Idle, when each does what only he or she does
     jobs = [a for a in args if a in every] or every
     floor, along = -1.0, -96.0                                                    # a clear stretch of the main street, which runs along Y
 
@@ -165,7 +165,8 @@ if __name__ == "__main__":
         load(crew("moss"), (.50, along - .05, floor), -52, "Greeting", .45, smile=.7)
         shoot("11_crew_greeting", (0, along - 2.7, floor + 1.45), (0, along, floor + 1.20), 42)
     if "12" in jobs or "13" in jobs:                                              # the people of the first day: each from as near as one talks
-        cast = (("lindqvist", crew("lindqvist"), 1.66), ("anton", person("anton"), 1.66), ("koskinen", crew("koskinen"), 1.45), ("nare", person("nare_child"), 1.10), ("sarkis", crew("sarkis"), 1.72), ("brandt", crew("brandt"), 1.53), ("ruiz", crew("ochre"), 1.55))
+        cast = (("lindqvist", crew("lindqvist"), 1.66), ("anton", person("anton"), 1.66), ("koskinen", crew("koskinen"), 1.45), ("nare", person("nare_child"), 1.10), ("sarkis", crew("sarkis"), 1.72), ("brandt", crew("brandt"), 1.53), ("ruiz", crew("ochre"), 1.55),
+                ("park", crew("park"), 1.55), ("aalto", crew("aalto"), 1.53))
         for name, path, high in cast if "12" in jobs else ():
             street()
             load(path, (0, along, floor), 6, "Idle", .1)
@@ -180,8 +181,8 @@ if __name__ == "__main__":
             light("AREA", (cx - .8, cy - 2.6, 2.6), 120, 1.6, (1, .95, .89), (cx, cy + 1, 1.2))
         commons()
         for i, (name, path, high) in enumerate(cast):
-            x = (i - 3) * .74
-            load(path, (cx + x, cy + 1.2 - .10 * abs(i - 3), 0), -7 * x, "Idle", moment[name])
+            x = (i - (len(cast) - 1) / 2) * .66
+            load(path, (cx + x, cy + 1.2 - .08 * abs(i - (len(cast) - 1) / 2), 0), -7 * x, "Idle", moment[name])
         shoot("12_cast", (cx, cy - 3.9, 1.40), (cx, cy + 1.2, .93), 32)
         for name, path, high in cast if "13" in jobs else ():
             commons()
@@ -197,12 +198,14 @@ if __name__ == "__main__":
         shoot("14_hands", (0, -3.6, 1.15), (0, 0, .93), 31)
     if "60" in jobs:
         studio()
-        load(crew("slate"), (-1.42, .10, 0), 10, "Idle", .1, smile=.4)
-        load(person("resident"), (-.48, -.05, 0), 6, "Talk", .27, smile=.5, viseme_E=.4)
-        load(person("townsperson"), (.50, .05, 0), -4, "Idle", .3, smile=.4)
-        load(person("elder"), (1.42, -.05, 0), -12, "Talk", .5, smile=.7)
-        shoot("60_civilians", (0, -7.4, 1.18), (0, 0, .915), 69)
-    if "61" in jobs:                                                              # the gardener brings the air and food reserves to whoever plots the next jump
+        load(person("father"), (-1.72, .05, 0), 14, "Idle", .55, smile=.3)
+        load(person("teen_child"), (-.98, -.10, 0), 10, "Idle", .30, smile=.3)
+        load(person("resident"), (-.22, -.05, 0), 6, "Talk", .27, smile=.5, viseme_E=.4)
+        load(person("nare_child"), (.48, -.22, 0), -6, "Idle", .62, smile=.3)
+        load(person("townsperson"), (1.10, .05, 0), -8, "Idle", .34, smile=.3)
+        load(person("elder"), (1.84, -.05, 0), -14, "Talk", .5, smile=.6)
+        shoot("60_civilians", (0, -7.4, 1.18), (0, 0, .915), 60)
+    if "61" in jobs:                                                              # the teacher of the station asks when the next ship goes
         scene_for((.010, .014, .024))
         room_lamps.as_area(load(os.path.join(SET, "common_resolve_bridge.glb")))
         load(person("resident"), (.98, 1.98, 0), -72, "Talk", .27, smile=.15, viseme_E=.5)

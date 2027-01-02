@@ -12,7 +12,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 |---|---|
 | Starships, small craft, stations, civilian ships | Ready |
 | Derelicts, satellites, beacons, debris, asteroids | Ready |
-| Breakaway sections: starships, shuttlecraft and stations that come apart where they are hit | Ready for the Common Resolve. Each other starship has one fixed damaged model and one wreck until then |
+| Breakaway sections: starships, shuttlecraft and stations that come apart where they are hit | Ready for the Common Resolve and its shuttle Good Errand. Each other starship has one fixed damaged model and one wreck until then |
 | Scorch, dent and hole decals, shared by everyone (`effects/marks.json`) | Ready as shaders; untested in a game engine |
 | Shields, beams and torpedoes on shuttlecraft and stations, as `universe-guide.md` section 3 divides them | Beams on 3 shuttlecraft and 4 stations; no shields, no torpedoes |
 | Crew, civilians, spacesuits, equipment | Being raised |
@@ -22,7 +22,7 @@ Common Resolve captain and bridge. **Planned**: agreed, not started. **Missing**
 | Gestures for talking, for the upper body, on top of standing, sitting and walking (list below) | Missing |
 | Small things that hands hold in a scene: cup, tray, folder, letter, drawing, knitting | Missing; without an entry in the catalog nobody can hold or hand them over |
 | Player characters: a choice of faces, bodies, hair and clothes, so that two players on one ship look different | Partly: the people's kits |
-| Shuttlecraft cockpits that hold up in first person, with working controls | Missing; cabins are simple |
+| Shuttlecraft cockpits that hold up in first person, with working controls | Ready for the Good Errand. Missing for the others; their cabins are simple |
 | Bridge, medical bay, engine room | At the new standard on the Common Resolve; the other 12 ships are to follow |
 | Briefing room, security room | Ready on the Common Resolve; missing on the other 12 ships |
 | Officer's quarters, crew quarters | Ready on the Common Resolve; missing on the other 12 ships |
@@ -89,7 +89,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | Each people's and home world's own name, what others call it, and words that stay untranslated | Ready as a starting place. The same for capitals, stations and other worlds: missing |
 | Enough for a battle that goes on around a decision: different hits, shakes, sparks, smoke, failing lamps, ways to brace, stumble and call out, seen from every seat | Partly: effects and clips exist, and haven't been counted and tried together on the bridge |
 | Battles in the story format: who is there, what each side wants, the large orders, and the decisions in the middle | Missing |
-| Every ship, shuttlecraft and station checked from far, near and right at the hull (`universe-guide.md` section 13) | Missing. The Common Resolve comes first |
+| Every ship, shuttlecraft and station checked from far, near and right at the hull (`universe-guide.md` section 13) | Missing. Done for the Common Resolve and the Good Errand |
 | Signs, maps and chart tables with a people's own name first | Missing |
 | The sign that something was noted: a small page and the line | Ready as a screen (`ui/screens/noted.json`). Its sound: later |
 | The HUD at the helm, at the weapons and on a spacewalk: ring, bracket, arrow; the dot of a raised weapon; which way | Missing |
@@ -119,7 +119,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | The same names, clips and markers on everything of one kind | Ready |
 | A catalog of every asset that a game can read: name, kind, culture, files, size, markers, clips, values, text (`catalog/`) | Ready |
 | Templates and a check, so that somebody new can add a ship, item, person, place or mission | Partly: the guides and tools |
-| Plants and trees for gardens on ships and stations, city quarters and nature areas (`universe-guide.md`, section 21) | Ready in `plants/`: elm, birch, aspidistra, peace lily, pothos, tulips, African violet, daisies, periwinkle, fern, moss, lettuce, chard, basil, tomato, grass, hazel, a flowering cherry, cut branches, a huge climber, stones, driftwood, bed soil, pots, vases, a water bowl and a ration tin; the Oshene tallyfan and the Amarit nightpod. Missing: the plants of ten other peoples. The gardens of the Open Horizon and the Open Door still have posts with balls, and go with the rebuild |
+| Plants and trees for gardens on ships and stations, city quarters and nature areas (`universe-guide.md`, section 21) | Ready in `plants/`: elm, birch, aspidistra, peace lily, pothos, tulips, African violet, daisies, periwinkle, fern, moss, lettuce, chard, basil, tomato, grass, hazel, a flowering cherry, cut branches, a huge climber, stones, driftwood, bed soil, pots, vases, a water bowl and a ration tin; the Oshene tallyfan, the Amarit nightpod, the Selvane duskscroll, the Lorune margin moss, and the Hallin hearth lichen and lamp bean. Missing: the plants of seven other peoples. The gardens of the Open Horizon and the Open Door still have posts with balls, and go with the rebuild |
 | Loose cloth and hair that an engine can move by physics: bones `Sway_…` for hair, and how loose each point of the cloth is (`universe-guide.md`, section 10) | Partly: bones for hair on `human_nare_child` only, loose cloth on `officer_koskinen`, `officer_lindqvist`, `human_elder` and `human_nare_child`. Missing on everyone else, chin-length hair included. Folds come from a cloth simulation and follow the clips |
 | Lanes and holding places for ship traffic, and walking routes for people | Missing |
 | Collision shapes | On 276 of 737 files; check which of the rest need one |

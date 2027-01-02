@@ -150,8 +150,15 @@ layers.lay(finish(b, "Floor_Paint"), on=floor_)
 # ================================================================ the glass side: a wall to lean on, slim bars between the panes, and the ribs of the hall
 near_tube = lambda a, z: abs(math.cos(rad(a))) * 33.9 > 20 and min(math.hypot(33.9 * math.sin(rad(a)), z - 1.6 - t) for t in (9.4, -9.4)) < 6.1     # noqa: E731      where a berth's tube covers the outside
 b = bmesh.new()
-low = [(RW + .30, SILL + .012), (RW + .02, SILL + .012), (RW - .025, SILL + .006), (RW - .040, SILL - .020), (RW - .030, SILL - .050), (RW, SILL - .060), (RW, .62), (RW + .02, .60), (RW + .02, .585), (RW, .57), (RW, .16), (RW + .05, .14), (RW + .05, 0)]
-ring(b, low, [WOOD, WOOD, WOOD, WOOD, S, P, S, D, S, B, D, D])
+low = [(RW + .30, SILL + .012), (RW + .02, SILL + .012), (RW - .025, SILL + .006), (RW - .040, SILL - .020), (RW - .030, SILL - .050), (RW, SILL - .060), (RW + .022, SILL - .060), (RW + .022, .62), (RW, .62), (RW + .02, .60), (RW + .02, .585), (RW, .57), (RW + .022, .57), (RW + .022, .16), (RW + .05, .14), (RW + .05, 0)]
+ring(b, low, [WOOD, WORN, WORN, WOOD, S, D, D, D, S, D, S, D, D, D, D])
+pr = random.Random(29)
+for k in range(192):                             # panels a meter wide
+    flat_, w = outer(-180 + 1.875 * (k + .5), RW), rad(1.875) * RW
+    st.panel(b, flat_, -w / 2, w / 2, .622, SILL - .062, pr.choice(st.ENAMEL))
+    st.panel(b, flat_, -w / 2, w / 2, .165, .568, pr.choice(st.ENAMELB))
+    for x in (-w / 2 + .05, w / 2 - .05):
+        st.screw(b, flat_ @ st.facing_(x, .205), .0075)
 finish(b, "Glass_Wall", recalc=False)
 b = bmesh.new()
 PANE_ROWS = [SILL + (BROW - SILL) / 4 * j for j in range(5)]
@@ -364,13 +371,15 @@ for a0, a1 in zip(JOINTS, JOINTS[1:]):           # panels as in the other rooms 
                 st.panel(b, flat_, -w / 2, w / 2, z0, z1, pr.choice(mats_))
                 if w > .5 and z1 - z0 > .5 and z1 < 3:
                     for u in (-w / 2 + .045, w / 2 - .045):
+                        if any(abs((q0 + q1) / 2 + deg(u, RI) - q) < 1.8 or abs((q0 + q1) / 2 - deg(u, RI) - q) < 1.8 for q in BUTTRESS):
+                            continue             # a bulkhead's frame stands before it
                         for v in (z0 + .045, z1 - .045):
                             kit.fastener(b, flat_ @ st.facing_(u, v), .0065)
 up_ = [(RI, G), (RI - .03, G + .02), (RI - .03, G + .10), (RI, G + .12), (RI, G + 1.02), (RI + .015, G + 1.03), (RI + .015, G + 1.06), (RI, G + 1.07), (RI, TOP)]
 ring(b, up_, [D, D, D, S, BZ, BZ, BZ, L], -94.3, 94.3)
 finish(b, "Inner_Wall", recalc=False)
 b = bmesh.new()
-# along its foot a plinth with a line of light and a rail against trolleys, and higher up one to hold on to, wherever nothing stands before the wall
+# along its foot a plinth with a line of light and a rail against trolleys, wherever nothing stands before the wall
 BUSY = [(a - deg(w / 2 + .14, RI), a + deg(w / 2 + .14, RI)) for a, w in [*SHOPS.values()]] + [(q0 - .12, q1 + .12) for q0, q1 in cuts] + [(-73.2, -50.6), (7.4, 10.6), (33.6, 39.3), (-39.3, -35.7)]
 side = lambda prof: [(RI - y, z) for y, z in prof]                     # noqa: E731
 foot = [(.03, 0), (-.034, 0), (-.034, .046), (-.030, .046), (-.030, .056), (-.034, .056), (-.034, .086), (-.028, .094), (.03, .094)]
@@ -390,6 +399,7 @@ for a0, a1 in st.cut([(-94.1, 94.1)], BUSY):
             kit.fastener(b, inner(q) @ facing((0, -.0605, .275), -Y), .008)
     for q in (a0, a1):
         rounded(b, inner(q) @ T3(0, -.030, .275), (.030, .066, .100), BZ, .012, 3)
+for a0, a1 in ((-93.8, -87.2), (-50.4, -49), (-42.8, -39.5), (-35.6, -33.0), (-27.0, -25), (61.8, 65.5), (69.6, 73.1), (86.2, 93.8)):       # a rail to hold on to when the weight goes
     n = max(2, round(rad(a1 - a0) * RI / .5))
     sweep(b, [at(a0, RI - .02, .99), at(a0, RI + .045, .99), at(a0 + .03, RI + .073, .99), *[at(a0 + .12 + (a1 - a0 - .24) * i / n, RI + .085, .99) for i in range(n + 1)], at(a1 - .03, RI + .073, .99), at(a1, RI + .045, .99), at(a1, RI - .02, .99)], .019, E, 16)
     n = max(1, round(rad(a1 - a0) * RI / 1.3))
@@ -1204,13 +1214,8 @@ for F, w, z, n in MAPS:
     finish(bb, f"Map_{n:02d}_Here", o, (x, y, .0245))
 b.free()
 b = bmesh.new()
-for a0, a1 in ((-94, -87), (-71.0, -71.0), (-51.3, -49), (-43, -38.9), (-36.2, -32.6), (-27.4, -25), (7.9, 7.9), (32.9, 33.9), (49, 49.9), (61.6, 65.7), (69.4, 73.3), (86, 94)):       # a rail to hold on to when the weight goes
-    if a1 - a0 > 1:
-        sweep(b, [at(a, RI + .085, .99) for a in np.linspace(a0 + .2, a1 - .2, max(3, round((a1 - a0) / 1.5)))], .019, D, 12)
-        for a in np.linspace(a0 + .5, a1 - .5, max(2, round((a1 - a0) / 2.5))):
-            sweep(b, [at(a, RI + .01, .97), at(a, RI + .085, .985)], .010, BZ, 8)
 for a in (-88, -40, -27, 8.0, 41.5, 63.2, 72.3, 90):
-    kit.battery(b, inner(a) @ facing((0, 0, .32), -Y) @ T3(0, 0, .012), .36, .055)
+    kit.battery(b, inner(a) @ facing((0, 0, .62), -Y) @ T3(0, 0, .012), .36, .055)
 for x in (-18, -10.5, 11, 18.5):
     kit.battery(b, W0 @ facing((x, 0, 2.95), -Y) @ T3(0, 0, .012), .44, .06)
 finish(b, "Rails")

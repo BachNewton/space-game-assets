@@ -120,5 +120,31 @@
    0.06,
    0.045
   ]
- }
+ },
+ "wears": [
+  {
+   "what": "undercollar",
+   "color": [
+    0.1,
+    0.135,
+    0.045
+   ],
+   "high": 0.008,
+   "room": 0.62,
+   "kind": "knit",
+   "name": "Pullover_Collar"
+  },
+  {
+   "what": "undercollar",
+   "color": [
+    0.24,
+    0.28,
+    0.19
+   ],
+   "high": 0.021,
+   "room": 0.05,
+   "kind": "cloth",
+   "name": "Uniform_Collar"
+  }
+ ]
 }

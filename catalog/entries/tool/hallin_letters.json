@@ -3,7 +3,7 @@
  "kind": "tool",
  "culture": "hallin",
  "name": "Tied letters",
- "state": "planned",
+ "state": "ready",
  "short": "A winter's letter from one family, thirty-eight times.",
  "long": "The cord has been undone and tied so often that it has cut into the edges. The newest lies on top.",
  "model": "trade/keepsakes/hallin_letters.glb",

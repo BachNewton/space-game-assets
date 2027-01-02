@@ -389,8 +389,9 @@ def ship_values(e, got, files, B):
     if info:
         try:
             d = read_json(os.path.join(ROOT, info))["sections"]
-            total = sum(x.get("strength", 1) for x in d.values())
-            parts, core = {k: 100 * x.get("strength", 1) / total for k, x in d.items()}, [k for k, x in d.items() if x.get("core")]
+            if not all(x.get("hull") in parts for x in d.values()):      # else each of its sections says which of the five it counts toward
+                total = sum(x.get("strength", 1) for x in d.values())
+                parts, core = {k: 100 * x.get("strength", 1) / total for k, x in d.items()}, [k for k, x in d.items() if x.get("core")]
         except (OSError, ValueError, KeyError, AttributeError, ZeroDivisionError):
             notes.append(f"{e['id']}: {info} can't be read yet, so its hull has the five standard sections")
     out["hull"] = {"strength": r3(h), "stops_share": b["hull_stops_share"][v["build"]], "disabled_below": r3(h * b["disabled_at_hull_share"]), "core": core,
