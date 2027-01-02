@@ -18,9 +18,9 @@ What the first playable version needs (`game-design.md`). It goes before everyth
 | One star system with a place to land | Worlds and star from orbit | The place itself: ground, plants, weather, a landing spot with its flight path, something worth finding |
 | Walking, using and fighting, in first person | Basic movements | The player's own arms and hands; movements for using things, hand to hand fighting, shooting from cover, being wounded, carrying somebody |
 | Companions | The crew | Three or four people without a story of their own, ready for an away mission |
-| The other side in a fight | Hand weapons and their effects | Four Brannoc, dressed and armed |
+| The other side in a fight | Hand weapons and their effects | Five Brannoc, as `stories/the-fire-on-verity.md` describes them: Hadrek, Asta, Tyra, Gorm, Ruk |
 | One conversation | Halla Brandt, and a first draft (`stories/trial-conversation.md`) | Her gestures and looks; the voices |
-| Something to scan, and one away mission | The science tool | Texts of what one finds, what companions say about it, and how the mission goes |
+| Something to scan, and one away mission | The science tool; the mission in writing, `stories/the-fire-on-verity.md` | The things and movements that stand at its end, and the old forest warden |
 
 ## Seen
 

@@ -25,12 +25,13 @@ PLACES = {"head": ((.632, .172, .998, .866), True, (0, 0, 4096, 2160)), "hands":
           "arm_L": ((.626, .124, .754, .242), False, (1770, 3410, 744, 686)), "arm_R": ((.006, .124, .134, .242), False, (2530, 3410, 744, 686)),
           "neck": ((.10, .018, .67, .242), False, (0, 3410, 1746, 686)),
           "eyes": ((0, 0, 1, 1), False, (2480, 2184, 796, 796)), "teeth": ((0, 0, 1, 1), False, (3300, 2184, 796, 796))}
+ARMS = {"hands": ((.355, .792, .772, .998), False, (0, 0, 4096, 2023)), "arm_L": ((.500, .095, .760, .290), False, (0, 2040, 2000, 1500)), "arm_R": ((0, .095, .260, .290), False, (2080, 2040, 2000, 1500))}    # as in skin.py
 SWAY = 4                                         # bones in a tail of hair
 SCALP, LAYERS = (.632, .172, .868, .866), 8
 
 
-def move_uv(part, uv):
-    (l, t, r, b), turned, (x, y, w, h) = PLACES[part]
+def move_uv(part, uv, places=PLACES):
+    (l, t, r, b), turned, (x, y, w, h) = places[part]
     a, c = (uv[:, 0] - l) / (r - l), (1 - uv[:, 1] - t) / (b - t)
     if turned:
         a, c = c, a
@@ -472,6 +473,21 @@ SHAPES = {
     "look_left": {"eyeLookOutLeft": 1, "eyeLookInRight": 1}, "look_right": {"eyeLookInLeft": 1, "eyeLookOutRight": 1},
     "look_up": {"eyeLookUpLeft": 1, "eyeLookUpRight": 1}, "look_down": {"eyeLookDownLeft": 1, "eyeLookDownRight": 1}}
 LOOK = {"look_left": (24, 0), "look_right": (-24, 0), "look_up": (0, -18), "look_down": (0, 20)}      # degrees the eyeballs turn
+
+
+def arms_of(p, out):
+    """Writes arms.npz: both arms from the shoulder to the fingertips, smoothed twice, with their place in the picture that `skin.py ... arms` makes."""
+    full, body = Part(p.base), points(p.base)
+    col = [i for i, b in enumerate(p.bones) if b.split("_")[0] in ("upper", "forearm", "hand", *FINGERS, "little")]
+    groups = p.base.vertex_groups["body"].index
+    real = np.array([any(g.group == groups for g in v.groups) for v in p.base.data.vertices])
+    arm = p.weights[:, col].sum(1)
+    q = Part(p.base, [real[full.of[list(f)]].all() and arm[full.of[list(f)]].mean() > .30 for f in full.faces])
+    uv = [move_uv("hands" if u[:, 1].mean() < .4 else "arm_L" if u[:, 0].mean() > .4 else "arm_R", u, ARMS) for u in q.uv]
+    V, F, U, W = finer(body[q.of], q.faces, uv, p.weights[q.of])
+    V, F, U, W = finer(V, F, U, W)
+    np.savez(os.path.join(out, "arms.npz"), V=V, F=np.array(F), uv=np.array(U), W=W, bones=np.array(p.bones), joints=np.array([p.joints[b][0] for b in p.bones]))
+    print("ARMS", len(F) * 2, "triangles")
 
 
 def finer(V, faces, uv=None, weights=None):
@@ -1124,6 +1140,10 @@ if __name__ == "__main__":
     p = Person(who, os.path.join(out, "skin"))
     if "fit" in words:
         fit(p, out)
+        sys.exit()
+    if "arms" in words:                          # the arms from the shoulders on, fine enough to be seen from their owner's eyes: for first_person.py
+        fit(p, out)
+        arms_of(p, out)
         sys.exit()
     if "build" in words:
         fit(p, out)

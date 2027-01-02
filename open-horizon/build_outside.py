@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
 import layers  # noqa: E402
 import materials  # noqa: E402
+from small_colors import small_colors  # noqa: E402
 
 OUT = sys.argv[-1]
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -505,7 +506,7 @@ def fittings(k):
             M = facing(y, d, .02)
             near.tube([M @ Vector((0, 0, 0)), M @ Vector((0, 0, .22))], .022, "Bronze fittings", 6)
             near.lathe(M, [(.07, 0), (.07, .05), (.03, .06)], "Bronze fittings", 8)
-            near.lathe(M @ T(0, 0, .25) @ Matrix.Rotation(rad(90), 4, "X"), [(.055, -.012), (.055, .012), (.026, .012), (.026, -.012), (.055, -.012)], "Bronze fittings", 10)
+            near.lathe(M @ T(0, 0, .25) @ Matrix.Rotation(rad(90), 4, "X"), [(.058, -.012), (.058, .012), (.031, .012), (.031, -.012), (.058, -.012)], "Bronze fittings", 10)
     for side in (1, -1):                                         # the waist carries the garden's water, in tanks strapped to the hull
         for row, d in enumerate((42, 82)):
             for i in range(6):
@@ -543,7 +544,7 @@ def drive():
             break
         c = hoop(y, [skin(y, 360 * j / 54, -.13 - .05 * ring_gap(y)) for j in range(54)], .17, .10, "Bronze fittings")
         for j in range(6):                                       # spokes carry the hoop on the core
-            p = skin(y, 60 * j + 30, -.16)
+            p = skin(y, 60 * j + 30, -.13)
             b.tube([c + (p - c) * .34, p], .035, "Bare alloy", 6)
     for i in range(7):                                           # where the core is held
         y = TAIL + 2.7 + HOOPS * i
@@ -629,7 +630,7 @@ def shelf(k):
                 b.lathe(M, [(r - .005, -.06), (r + .03, -.04), (r + .03, .04), (r - .005, .06)], "Bare alloy", 10)
         side = Vector((s * .6, 0, -.8))                          # the gunwale: where the ground ends, and the glass begins
         b.beam([Vector((s * (SHELF + .02), y, -10.02)) for y in ys], side, .34, .34, "Hull white", .05)
-        b.beam([Vector((s * (SHELF + .02), y, -10.02)) + side * .335 for y in ys], side, .12, .03, "Marigold marking", .01)
+        b.beam([Vector((s * (SHELF + .02), y, -10.02)) + side * .335 for y in (ys[0] + .03, *ys[1:-1], ys[-1] - .03)], side, .12, .03, "Marigold marking", .01)
     return b
 
 
@@ -677,7 +678,7 @@ def garden(k):
                     d = Vector((math.cos(a), math.sin(a), 0))
                     w, up = Vector((-d.y, d.x, 0)) * h * .22, Vector((0, 0, h))
                     b.face([o + d * .02, o + d * h * .35 + w + up * .6, o + d * h * .75 + up * .8, o + d * h * .35 - w + up * .65], "Leaf pale" if kind == 1 else "Leaf")
-                    if kind == 3 and q < 2:
+                    if kind == 3 and q < 2 and abs(x) < 5:
                         b.box(Matrix.Translation(o + d * .1 + up * .9), (.07, .07, .04), "Blossom")
     for s in (1, -1):
         b.beam([Vector((s * 5.62, y, -G - .05)) for y in GARDEN], Vector((0, 0, 1)), .30, .50, "Weathered wood", .03)
@@ -785,7 +786,7 @@ def glass():
                 d = mid[min(i + 1, 8)] - mid[max(i - 1, 0)]
                 ups.append((spin(g).to_3x3() @ Vector((0, d.z, -d.y))).normalized())
             ups = [u if u.dot(spin(g).to_3x3() @ Vector((0, -1, -1))) > 0 else -u for u in ups]
-            fr.beam([p + u * .05 for p, u in zip(pts, ups)], ups, [.78 - .44 * i / 8 for i in range(9)], .26 if s else .34, "Hull white" if s else "Hull white worn", .04)
+            fr.beam([p + u * .065 for p, u in zip(pts, ups)], ups, [.78 - .44 * i / 8 for i in range(9)], .26 if s else .34, "Hull white" if s else "Hull white worn", .04)
         for i in (1, 4, 7):                                      # bands hold the planks of a stem
             p, u = spin(g) @ mid[i], ups[i]
             x = spin(g).to_3x3() @ Vector((1, 0, 0))
@@ -828,13 +829,14 @@ def middle():
                 if any((c - spin(g) @ Vector((-3.8, y, -G + 1.15))).length < 2.1 for g in range(3)):
                     continue                                     # the cabins' doors stay free
                 wide = rnd.uniform(.55, .95)
-                for e in range(44):
-                    o = seat(c + polar(rnd.uniform(0, 360), wide * 1.1 * math.sqrt(rnd.random()), 0))[0] + Vector((0, d * (.17 + .012 * e / 2 if e < 18 else (.28 + .008 * (e - 18))), 0))
-                    g, l = rnd.uniform(0, 6.28), rnd.uniform(.30, .44) if e < 18 else rnd.uniform(.15, .24)
-                    u, v = Vector((math.cos(g), d * rnd.uniform(-.3, .5), math.sin(g))) * l, Vector((-math.sin(g), 0, math.cos(g))) * l * .55
-                    b.face([o - u, o - v, o + u, o + v], "Leaf deep" if e < 18 else rnd.choice(("Leaf", "Leaf", "Leaf pale")))
+                for e in range(36):                              # large dark leaves behind, small pale ones before them, each a little nearer than the last
+                    back = e < 10
+                    o = seat(c + polar(rnd.uniform(0, 360), wide * 1.1 * math.sqrt(rnd.random()), 0))[0] + Vector((0, d * (.17 + .02 * e if back else .25 + .015 * e), 0))
+                    g, l = rnd.uniform(0, 6.28), rnd.uniform(.34, .48) if back else rnd.uniform(.16, .25)
+                    u, v = Vector((math.cos(g), d * rnd.uniform(-.2, .3), math.sin(g))) * l, Vector((-math.sin(g), 0, math.cos(g))) * l * .55
+                    b.face([o - u, o - v, o + u, o + v], "Leaf deep" if back else "Leaf" if e % 3 else "Leaf pale")
         for r in (7.9, 9.6, 11.2):
-            for run in clear_runs([polar(5 * i, r, y) for i in range(72)], True, .05):
+            for run in clear_runs([polar(5 * i, r, y + d * .03) for i in range(72)], True, .05):
                 b.beam(run, Vector((0, d, 0)), .09, .13, "Weathered wood")
         for i in range(12):
             b.beam([polar(30 * i, 1.25, y + .06), polar(30 * i, 6.1, y + .06)], Vector((0, d, 0)), .10, .14, "Rib wood")
@@ -1451,4 +1453,5 @@ bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "open_horizon.blend"))
 bpy.ops.object.select_all(action="DESELECT")
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, "open_horizon.glb"), export_format="GLB", export_extras=True, export_yup=True, export_animations=True, export_animation_mode="NLA_TRACKS",
                           export_vertex_color="MATERIAL", export_all_vertex_colors=False, export_image_format="AUTO")
+small_colors(os.path.join(OUT, "open_horizon.glb"))
 print("BUILT")

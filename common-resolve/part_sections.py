@@ -1,8 +1,9 @@
-"""Keeps the Common Resolve's breakaway sections from flickering.
+"""Keeps breakaway sections from flickering.
 
-    python part_sections.py <folder>      <folder>/common-resolve/damage/common_resolve_sections.glb, changed in place
+    python part_sections.py <file.glb>      changed in place
+    python part_sections.py <folder>        the same for <folder>/common-resolve/damage/common_resolve_sections.glb
 
-Run it after build_ship_sections.py. tools/zfight.py looks at everything in a file at once, but a section never shows its whole and its hurt
+Run it after build_ship_sections.py or build_shuttle_sections.py, and before tools/pack_sections.py. tools/zfight.py looks at everything in a file at once, but a section never shows its whole and its hurt
 surfaces together. So this parts each of the two looks by itself, in turns, until both pass: whole with all insides showing, as beside a gap, and hurt.
 Points move by a few millimeters. Names, clips and triangles stay as they are.
 """
@@ -180,4 +181,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    sys.exit(main(os.path.join(sys.argv[1], "common-resolve", "damage", "common_resolve_sections.glb")))
+    sys.exit(main(sys.argv[1] if sys.argv[1].endswith(".glb") else os.path.join(sys.argv[1], "common-resolve", "damage", "common_resolve_sections.glb")))

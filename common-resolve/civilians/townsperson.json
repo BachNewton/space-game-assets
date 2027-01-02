@@ -60,7 +60,7 @@
   "cut": {
    "kind": "jacket",
    "belt": false,
-   "hem": 0.15,
+   "hem": 0.235,
    "collar": 0.045,
    "ease": 1.4
   },
@@ -86,19 +86,6 @@
   ]
  },
  "wears": [
-  {
-   "what": "pockets",
-   "color": [
-    0.235,
-    0.092,
-    0.032
-   ],
-   "z": 0.06,
-   "half": 0.072,
-   "high": 0.135,
-   "at": 0.125,
-   "flap": true
-  },
   {
    "what": "buttons",
    "count": 6

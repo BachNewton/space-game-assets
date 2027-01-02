@@ -18,6 +18,16 @@ ARGS = json.load(open(sys.argv[sys.argv.index("--") + 1]))
 WIDE, HIGH, ANGLE = 1920, 1080, math.radians(85)
 FOCUS = WIDE / 2 / math.tan(ANGLE / 2)                                 # pixels that something as wide as it is far away fills
 
+FAINT = 2 ** -9                                                        # lights are measured this much fainter and exposed that much longer: EEVEE holds back bright samples, and would lose most of a lamp smaller than a pixel
+
+
+def stronger(by):
+    for m in bpy.data.materials:
+        for n in m.node_tree.nodes if m.use_nodes else ():
+            if n.type == "BSDF_PRINCIPLED":
+                n.inputs["Emission Strength"].default_value *= by
+
+
 for job in ARGS:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     try:
@@ -69,13 +79,15 @@ for job in ARGS:
                         cam.location = at + way * far + (side * shift * .37 + high * shift * .21) * far / FOCUS
                         sun.hide_render = not lit
                         sky[1].default_value = .04 if lit else 0
-                        sc.view_settings.exposure = 0 if lit else -math.log2(max(job["light"], 1))
+                        sc.view_settings.exposure = 0 if lit else -math.log2(max(job["light"], 1) * FAINT)
                         sc.eevee.taa_render_samples = samples
                         sc.render.filepath = os.path.join(job["folder"], f"{far}_{v}_{who}{label}.png")
                         bpy.ops.render.render(write_still=True)
                     shoot("", 0, 32)
                     if job["light"] > 0:
+                        stronger(FAINT)
                         shoot("_glow", 0, 32, False)
+                        stronger(1 / FAINT)
                     for k in range(job["frames"]):
                         shoot(f"_game{k}", k, 4)
                         shoot(f"_true{k}", k, 32)

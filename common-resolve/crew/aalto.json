@@ -129,22 +129,10 @@
     0.135,
     0.045
    ],
-   "high": 0.008,
-   "room": 0.62,
+   "high": 0.01,
+   "room": 0.55,
    "kind": "knit",
    "name": "Pullover_Collar"
-  },
-  {
-   "what": "undercollar",
-   "color": [
-    0.24,
-    0.28,
-    0.19
-   ],
-   "high": 0.021,
-   "room": 0.05,
-   "kind": "cloth",
-   "name": "Uniform_Collar"
   }
  ]
 }

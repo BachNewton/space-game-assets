@@ -110,6 +110,36 @@ def grow(name, state, far):
     return w
 
 
+def shore(w):
+    """Where water meets stone it climbs a little. That narrow slope catches the light and draws the line."""
+    nx, ny = 231, 136
+    x, y = np.linspace(-LONG / 2 + .002, LONG / 2 - .002, nx), np.linspace(-DEEP / 2 + .002, DEEP / 2 - .002, ny)
+    Z = relief(*np.meshgrid(x, y)) - WATER
+    A, B = [], []
+    for tri in (((0, 0), (0, 1), (1, 1)), ((0, 0), (1, 1), (1, 0))):   # in each half of each square the line runs straight from one side to another
+        P = [np.stack(np.broadcast_arrays(x[None, b:nx - 1 + b], y[a:ny - 1 + a, None]), -1).reshape(-1, 2) for a, b in tri]
+        z = [Z[a:ny - 1 + a, b:nx - 1 + b].reshape(-1) for a, b in tri]
+        hit, at = [], []
+        for i, j in ((0, 1), (1, 2), (2, 0)):
+            hit.append((z[i] > 0) != (z[j] > 0))
+            t = z[i] / np.where(hit[-1], z[i] - z[j], 1)
+            at.append(P[i] + (P[j] - P[i]) * t[:, None])
+        hit, at = np.array(hit), np.array(at)
+        k = np.flatnonzero(hit.sum(0) == 2)
+        A.append(at[hit[:, k].argmax(0), k]), B.append(at[2 - hit[::-1, k].argmax(0), k])
+    A, B, e = np.concatenate(A), np.concatenate(B), .0015
+    f = lambda p: relief(p[:, 0], p[:, 1])     # noqa: E731
+    G = [norm(np.c_[f(p + (e, 0)) - f(p - (e, 0)), f(p + (0, e)) - f(p - (0, e))] + 1e-12) for p in (A, B)]
+    n = len(A)
+    V = np.concatenate([np.c_[A + .0004 * G[0], np.full(n, WATER + .0010)], np.c_[B + .0004 * G[1], np.full(n, WATER + .0010)], np.c_[B - .0017 * G[1], np.full(n, WATER + .0001)], np.c_[A - .0017 * G[0], np.full(n, WATER + .0001)]])
+    N = np.concatenate([norm(np.c_[-G[0], np.full(n, .8)]), norm(np.c_[-G[1], np.full(n, .8)])] + [np.tile((0, 0, 1.), (2 * n, 1))])
+    i = np.arange(n)
+    F = np.r_[np.stack([i, i + n, i + 2 * n], 1), np.stack([i, i + 2 * n, i + 3 * n], 1)]
+    bad = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])[:, 2] < 0
+    F[bad] = F[bad][:, ::-1]
+    w.add(V, N, place(5, V[:, 0] * 0 + .5, V[:, 1] * 0 + .5), np.ones((4 * n, 4)), np.zeros((4 * n, 4)), F)
+
+
 def things(far):
     """The case: a tray of old wood, slate and water in it, and a glass that can be lifted off."""
     b, ground = Wood(), Wood()
@@ -124,6 +154,8 @@ def things(far):
     water = Wood()
     x, y = np.meshgrid(np.linspace(-LONG / 2 - .003, LONG / 2 + .003, 2), np.linspace(-DEEP / 2 - .003, DEEP / 2 + .003, 2))
     patch(water, np.stack([x, y, 0 * x + WATER], -1), np.array((0, 0, 1)), place(5, x, y), np.ones(3), np.zeros(4))
+    if not far:
+        shore(water)
     hood, glass, z0, z1 = Wood(), Wood(), BASE + .0318, .215            # the glass stands on the metal rim
     trough(hood, LONG + .020, DEEP + .020, .011, [(-.0048, z0), (-.0005, z0), (-.0005, z0 + .0045), (-.0015, z0 + .0052), (-.0042, z0 + .0052), (-.0048, z0 + .0045), (-.0048, z0)], 6)
     trough(hood, LONG + .020, DEEP + .020, .011, [(-.0048, z1 - .003), (-.0008, z1 - .003), (-.0006, z1), (-.0016, z1 + .0010), (-.0080, z1 + .0010), (-.0085, z1)], 6)

@@ -1,6 +1,6 @@
 """Makes the picture set of one realistic person from a MakeHuman skin: color, relief and roughness.
 
-    python tools/skin.py <person.json> <out folder>
+    python tools/skin.py <person.json> <out folder> [arms]        arms: the picture for the player's own arms (first_person.py), nothing else
 
 Only the head and hands show on a dressed person, so they get nearly all of the 4096 x 4096 picture, about 0.15 mm a pixel. The eyes and
 teeth share it. PLACES says where each part of the MakeHuman pictures went; person.py moves the UVs the same way.
@@ -29,6 +29,8 @@ PLACES = {"head": ("skin", (.632, .172, .998, .866), True, (0, 0, 4096, 2160)),
           "arm_R": ("skin", (.006, .124, .134, .242), False, (2530, 3410, 744, 686)),
           "eyes": ("eyes", (0, 0, 1, 1), False, (2480, 2184, 796, 796)),
           "teeth": ("teeth", (0, 0, 1, 1), False, (3300, 2184, 796, 796))}
+ARMS = {"hands": ("skin", (.355, .792, .772, .998), False, (0, 0, 4096, 2023)),            # a picture of the arms alone, for the player's own view: first_person.py
+        "arm_L": ("skin", (.500, .095, .760, .290), False, (0, 2040, 2000, 1500)), "arm_R": ("skin", (0, .095, .260, .290), False, (2080, 2040, 2000, 1500))}
 SCALP = (.632, .172, .868, .866)                 # the part of the skin where hair layers may grow
 LAYERS = 8
 
@@ -161,7 +163,7 @@ def recolor(path, to, out):
     Image.fromarray(b.clip(0, 255).astype("uint8")).save(out)
 
 
-def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="eyebrow012", brow_color=(.20, .19, .18), lashes="eyelashes02", hairline=None, cut=True, part=None, freckles=0.0, pores=1.0, young=0.0, lash_color=(.03, .025, .02), lips=1.0, beard=0.0, beard_kind="full", bald=False, back=False, beard_long=.0016):
+def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="eyebrow012", brow_color=(.20, .19, .18), lashes="eyelashes02", hairline=None, cut=True, part=None, freckles=0.0, pores=1.0, young=0.0, lash_color=(.03, .025, .02), lips=1.0, beard=0.0, beard_kind="full", bald=False, back=False, beard_long=.0016, places=None):
     """hairline: for hair that is combed, how much further down the forehead it starts. cut: it is clipped short at the sides and the nape, so it fades out there.
     part: where longer hair is parted, in meters to his left: the skin shows there. freckles: 0 to 1. pores: how coarse the skin is close up, 1 for an adult and about .35 for a child.
     young: 1 for a child's hairline, which runs round over the temples instead of drawing back there.
@@ -236,7 +238,7 @@ def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="e
     warm = torch.tensor(warm, device=D)[None, :, None, None]
     grey = torch.tensor(hair, device=D)[None, :, None, None]
     parting, cut_ = part, cut
-    for part, (pic, (l, t, r, b), turned, (px, py, w, h)) in PLACES.items():
+    for part, (pic, (l, t, r, b), turned, (px, py, w, h)) in (places or PLACES).items():
         P = src[pic]
         ph, pw = P.shape[2:]
         cut = lambda z: (lambda q: q.transpose(2, 3) if turned else q)(z[:, :, int(t * ph + .5):int(b * ph + .5), int(l * pw + .5):int(r * pw + .5)])
@@ -357,6 +359,8 @@ def make(skin, out, hair=(.42, .41, .40), eyes="brown", warm=(1, 1, 1), brows="e
     save(normal_of(height, .50) * .5 + .5, os.path.join(out, "normal.jpg"), quality=76, most=1.35)
     rough = torch.where(rough > .3, rough + .06, rough)          # skin is not wet
     save(F.interpolate(torch.cat([occ, rough.clamp(.05, 1), torch.zeros_like(rough)], 1), (2048, 2048), mode="area"), os.path.join(out, "orm.jpg"))
+    if places:
+        return
     # ---- short curly hair as eight layers: each one holds the curls that reach that high
     n, tall = 2048, 4096
     l, t, r, b = SCALP
@@ -419,6 +423,6 @@ if __name__ == "__main__":
     st = w.get("style") or {}
     make(w["skin"], sys.argv[2], w["hair"], w["eyes"], w["warm"], w["brows"], w["brow_color"], w["lashes"], st.get("hairline", 0) if st else None, not st or st["kind"] in ("short", "bald", "parted"),
          st["part"] * .055 if "part" in st and st["kind"] not in ("short", "parted") else None, w.get("freckles", 0), w.get("pores", 1), st.get("young", 0), w.get("lash_color", (.03, .025, .02)), w.get("lips", 1), (w.get("beard") or {}).get("roots", .8 if w.get("beard") else 0),
-         (w.get("beard") or {}).get("kind", "full"), st.get("kind") == "bald", st.get("kind") == "bun" or st.get("back", 0) > .5, min(.004, (w.get("beard") or {}).get("length", .002)))
-    if w.get("style"):
+         (w.get("beard") or {}).get("kind", "full"), st.get("kind") == "bald", st.get("kind") == "bun" or st.get("back", 0) > .5, min(.004, (w.get("beard") or {}).get("length", .002)), places=ARMS if "arms" in sys.argv[3:] else None)
+    if w.get("style") and "arms" not in sys.argv[3:]:
         strands(sys.argv[2], w["hair"])

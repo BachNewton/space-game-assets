@@ -64,7 +64,8 @@ def patch(w, V, face, U, tint, wind, sway=0.):
 
 def pipe(w, P, R, cell, tint, wind, sides=6, long=.12):
     """A round stalk along the points P with radii R."""
-    P, R = np.asarray(P, float), np.asarray(R, float)
+    P = np.asarray(P, float)
+    R = np.broadcast_to(np.asarray(R, float), len(P))
     D = norm(np.gradient(P, axis=0))
     a = np.cross(D[0], (.31, 1, .22))
     A = [a / np.linalg.norm(a)]
@@ -78,6 +79,32 @@ def pipe(w, P, R, cell, tint, wind, sides=6, long=.12):
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     tint = np.asarray(tint, float)
     patch(w, V, N, place(cell, np.arange(sides + 1) / sides, fold(s / long)[:, None]), tint if tint.ndim == 1 else tint[:, None], wind if np.ndim(wind) == 1 else np.asarray(wind)[:, None])
+
+
+def bow(a, b, lift, n):
+    """A curve from a to b that goes toward `lift` on its way."""
+    t = np.linspace(0, 1, n)[:, None]
+    return (1 - t) ** 2 * np.asarray(a, float) + 2 * t * (1 - t) * np.asarray(lift, float) + t ** 2 * np.asarray(b, float)
+
+
+def blade(w, P, half, side, cells, tint, wind, sway=.5, cup=0., wave=0., cols=3, skins=2, span=(0., 1.), thick=.0005):
+    """A leaf along the points P. half: its half width, side: where its left edge points when its front looks up, cup: how far its edges rise, as a share of the width, at each point. Both faces have their own light."""
+    P, n = np.asarray(P, float), len(P)
+    half, cup, wave = (np.broadcast_to(np.asarray(z, float), n) for z in (half, cup, wave))
+    D = norm(np.gradient(P, axis=0) + 1e-12)
+    R = np.broadcast_to(np.asarray(side, float), (n, 3))
+    R = norm(R - D * (R * D).sum(1, keepdims=True) + 1e-12)
+    up = np.cross(D, R)
+    a = np.linspace(-1, 1, cols)
+    V = P[:, None] + (a[None] * half[:, None] * np.cos(cup[:, None] * np.abs(a) * .8))[..., None] * R[:, None] + ((np.abs(a)[None] ** 1.5 * cup[:, None] + np.sign(a)[None] * np.abs(a)[None] * wave[:, None]) * half[:, None])[..., None] * up[:, None]
+    t = np.linspace(span[0], span[1], n)[:, None]
+    tint = np.asarray(tint, float)
+    tint = tint if tint.ndim == 1 else tint[:, None]
+    wind = np.asarray(wind, float)
+    wind = wind if wind.ndim == 1 else wind[:, None]
+    for k in range(skins):
+        s = 1 - 2 * k
+        patch(w, V - up[:, None] * thick * k, up[:, None] * s, place(cells[k], (a[None] + 1) / 2, t), tint, wind, sway * t)
 
 
 def rooms(P, most, gap, angles, soft=.0):
@@ -131,11 +158,11 @@ def lid(w, ring, z, cell, scale=.16, grow=0., up=1):
 
 
 GLASS = [dict(name="Clear glass", alphaMode="BLEND", pbrMetallicRoughness=dict(baseColorFactor=[.02, .026, .026, .05], metallicFactor=0, roughnessFactor=.03), extras=dict(edge=.75, edge_power=4)),
-         dict(name="Water", alphaMode="BLEND", pbrMetallicRoughness=dict(baseColorFactor=[.006, .009, .009, .30], metallicFactor=0, roughnessFactor=.02), extras=dict(edge=.65, edge_power=5))]
+         dict(name="Water", alphaMode="BLEND", pbrMetallicRoughness=dict(baseColorFactor=[.010, .015, .016, .42], metallicFactor=0, roughnessFactor=.02), extras=dict(edge=.85, edge_power=5))]
 
 
-def write(kind, shapes, states, grow, things=None, step=(.8, .6)):
-    """<kind>.glb and its lighter version. grow(shape, state, far) gives a Wood. things(far) gives {node: [(part, Wood, material, parent part or None)], markers {name: height}}."""
+def write(kind, shapes, states, grow, things=None, step=(.8, .6), stems=None):
+    """<kind>.glb and its lighter version. grow(shape, state, far) gives a Wood. things(far) gives {node: [(part, Wood, material, parent part or None)], markers {name: height or place}}. stems: for a shape the (x, y, radius, from, to) of what nobody can walk through."""
     for far in (False, True):
         g = Glb()
         g.j["materials"] = [leaf_material(g, kind)] + (GLASS if things else [])
@@ -143,12 +170,23 @@ def write(kind, shapes, states, grow, things=None, step=(.8, .6)):
         nodes = g.j["nodes"]
         nodes.append(dict(name=kind.title(), children=[]))
         for i, name in enumerate(shapes):
-            for y, state in enumerate(states):
+            for y, state in enumerate(states[name] if isinstance(states, dict) else states):
                 a = clean(*grow(name, state, far).all())
                 nodes[0]["children"].append(len(nodes))
                 nodes.append(dict(name=f"{name}_{state}", translation=[round(i * step[0], 2), 0, round(y * step[1], 2)], children=[len(nodes) + 1], extras=dict(kind=kind, state=state)))
                 nodes.append(dict(name=f"{name}_{state}_Leaves", mesh=g.mesh(f"{name}_{state}_Leaves", *a, 0)))
                 print(f"{name}_{state}{' far' if far else ''}: {len(a[5])} triangles, {np.ptp(a[0], 0).round(3)}, z {a[0][:, 2].min():.3f} to {a[0][:, 2].max():.3f}")
+        if stems and not far:
+            g.j["materials"].append(dict(name="Invisible helper", alphaMode="BLEND", pbrMetallicRoughness=dict(baseColorFactor=[1, .5, .1, 0], metallicFactor=0)))
+            for c in list(nodes[0]["children"]):
+                for m, (x, y, rad, lo, hi) in enumerate(stems.get(nodes[c]["name"].rsplit("_", 1)[0], ())):
+                    w, a = Wood(), np.arange(9) / 8 * 2 * math.pi
+                    ring = np.stack([x + rad * np.cos(a), y + rad * np.sin(a)], 1)
+                    V = np.array([np.c_[ring * k + (1 - k) * np.array((x, y)), np.full(9, z)] for k, z in ((0, lo), (1, lo), (1, hi), (0, hi))])
+                    patch(w, V, V - np.array((x, y, (lo + hi) / 2)), np.zeros((4, 9, 2)), np.ones(3), np.zeros(4))
+                    nodes[c]["children"].append(len(nodes))
+                    label = f"Collision_{nodes[c]['name']}_{m:02d}"
+                    nodes.append(dict(name=label, mesh=g.mesh(label, *clean(*w.all()), len(g.j["materials"]) - 1)))
         for i, (name, (parts, marks)) in enumerate((things(far) if things else {}).items()):
             top = dict(name=name, translation=[round((len(shapes) + i) * step[0], 2), 0, 0], children=[])
             nodes[0]["children"].append(len(nodes)), nodes.append(top)
@@ -160,5 +198,5 @@ def write(kind, shapes, states, grow, things=None, step=(.8, .6)):
                 nodes.append(dict(name=f"{name}_{part}", mesh=g.mesh(f"{name}_{part}", *a, m)))
                 print(f"{name}_{part}{' far' if far else ''}: {len(a[5])} triangles")
             for mark, z in marks.items():
-                top["children"].append(len(nodes)), nodes.append(dict(name=mark, translation=[0, z, 0]))
+                top["children"].append(len(nodes)), nodes.append(dict(name=mark, translation=[0, z, 0] if np.ndim(z) == 0 else [z[0], z[2], -z[1]]))
         g.write(os.path.join(HERE, kind, f"{kind}_LOD1.glb" if far else f"{kind}.glb"))

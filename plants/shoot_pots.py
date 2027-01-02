@@ -67,7 +67,7 @@ def plant(node):
     if kind not in MADE:
         path = os.path.join(HERE, kind, kind + ".glb")
         new, mats = load(path)
-        layers = [a.name for o in new if o.type == "MESH" and o.name.endswith("_Leaves") for a in o.data.color_attributes][:2]
+        layers = [a.name for o in new if o.type == "MESH" and len(o.data.color_attributes) > 1 for a in o.data.color_attributes][:2]
         for m in mats:
             if m.name.endswith("leaves"):
                 look.leaf_material(m, look.extras(path), layers)
@@ -133,6 +133,12 @@ if A[0] == "table":
     if SPLIT:
         box(-.03, .03, -.36, 1.0, .74, 3.0, wall)
     T = .74
+    for a in A[2:]:
+        if a.startswith("stowburr_") and "loose" not in a:             # the pipe that it grows round
+            x, y, z = (float(a.split("=")[1].split(",")[i]) for i in (0, 1, 4))
+            bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=.055, depth=3, location=(x, y, T + z), rotation=(0, math.pi / 2, 0))
+            bpy.ops.object.shade_smooth()
+            bpy.context.object.data.materials.append(flat("pipe", (.16, .17, .175), .38, .0004, 30))
     for a in A[2:]:
         node, where = a.split("=")
         x, y, *turn = where.split(",")

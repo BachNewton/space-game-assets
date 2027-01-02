@@ -211,19 +211,20 @@ def uniform(c, legs, J, bones, w):
     gf = 1.5 * np.pi
     none = lambda V: {n: np.zeros_like(V) for n in c.names}
     strap = lambda *a, **k: (lambda V, F, uv, W: turned_out(crisp(laid(c, V, F, uv, hung=(W, none(V)))), c))(*belt.strap(*a, **k))
-    out["Belt"] = [("Leather", join([strap(belt.ang, flat(-.004, .0042, .0205), close=True), strap(np.linspace(gf + .15, gf + .86, 20), flat(.0035, .0074, .0200), uv0=.31),
-                                     strap(np.linspace(gf + .40, gf + .475, 4), flat(.0035, .0096, .0235), uv0=.77)]))]
+    covered = "apron" in w.get("also", {})                                 # under an apron, buckle and loose end would only press through
+    out["Belt"] = [("Leather", join([strap(belt.ang, flat(-.004, .0042, .0205), close=True)] + ([] if covered else [strap(np.linspace(gf + .15, gf + .86, 20), flat(.0035, .0074, .0200), uv0=.31),
+                                     strap(np.linspace(gf + .40, gf + .475, 4), flat(.0035, .0096, .0235), uv0=.77)])))]
     front = belt.W[int(belt.m * .75)]
     plate = lambda q, lift: np.array([belt.c[0] + q[0], belt.c[1] - belt.rad[int(belt.m * .75)] - .0056 - lift + (q[0] / .05) ** 2 * .002, belt.z + belt.sag[int(belt.m * .75)] + q[1]])
     still = lambda shape: turned_out(crisp(laid(c, *shape, hung=(np.tile(front, (len(shape[0]), 1)), none(shape[0])))), c)
     buckle = [still(bevelled(rrect(.058, .048, .007), .0064, plate, .0012)), still(bevelled(arch(.0085, .0115, -.002), .0080, plate, .0006)),
               still(bevelled([(x, z - .0075) for x, z in rrect(.036, .003, .0014)], .0080, plate, .0006))]
-    if "apron" not in w.get("also", {}):                                   # under an apron it would only press through
+    if not covered:
         out["Buckle"] = [("Insignia", join(buckle))]
     rays = Rays(c.V, c.F)
     sits = lambda shape: turned_out(crisp(laid(c, *shape, soft=.008)), c)
     ez = J["upper_arm_L"][2] - .085
-    on = flat_on(rays, np.array([.56 * J["upper_arm_L"][0], -.1, ez]), np.array([.22, -1, .12]), np.array([.026, 0, 0]), np.array([0, 0, .016]), 85)
+    on = flat_on(rays, np.array([w.get("emblem", .56) * J["upper_arm_L"][0], -.1, ez]), np.array([.22, -1, .12]), np.array([.026, 0, 0]), np.array([0, 0, .016]), 85)
     out["Emblem"] = [("Insignia", join([sits(bevelled(arch(.0118, .0158), .0034, on)), sits(bevelled([(x, z - .0062) for x, z in bar(.052, .0040, .0019)], .0034, on))]))]
     for n in range(1, w.get("rank", 1) + 1):
         bars = []
@@ -271,7 +272,29 @@ def both_sides(P, W, moves, thick, tile, c, fold=None):
     return turned_out(laid(c, V, F, uv, hung=(both(W), {q: both(d) for q, d in moves.items()})), c)
 
 
-def apron(c, legs, J, bones, belt, cloth="Apron", low=.36, bib=.118, wide=.215, top=.150, tile=.72):
+def spanned(c, G, way, gap, laps=8, near=.010):
+    """A grid of points G lying on the cloth c as a second cloth does: on the highest folds under it, with the rest spanned between them. way: outward at each point."""
+    G = G.copy()
+    for lap in range(laps):
+        q = G.reshape(-1, 3)
+        d, i = c.tree.query(q, 40, distance_upper_bound=.022)
+        has = np.isfinite(d)
+        off = np.where(has[..., None], c.V[np.where(has, i, 0)] - q[:, None], 0)
+        up = (off * way.reshape(-1, 1, 3)).sum(2)
+        aside = np.sqrt(np.maximum((off ** 2).sum(2) - up ** 2, 0))
+        need = np.maximum(0, np.where(has & (aside < near), up, -1).max(1) + gap).reshape(G.shape[:2])
+        if lap < laps - 1:
+            for _ in range(3):
+                wide = np.pad(need, 1, mode="edge")
+                need = np.maximum(need, .5 * need + .125 * (wide[:-2, 1:-1] + wide[2:, 1:-1] + wide[1:-1, :-2] + wide[1:-1, 2:]))
+        G = G + way * need[..., None]
+        if lap < laps - 1:
+            G[1:-1] = (G[:-2] + 2 * G[1:-1] + G[2:]) / 4
+            G[:, 1:-1] = (G[:, :-2] + 2 * G[:, 1:-1] + G[:, 2:]) / 4
+    return G
+
+
+def apron(c, legs, J, bones, belt, cloth="Apron", low=.36, bib=.100, wide=.215, top=.150, tile=.06):
     """A long apron of thick cloth, tied round the waist, its strings hanging at the back. low: height of its hem above the ground against the knee's; bib, wide: half its width at the chest and below."""
     knee, chest = (J["shin_L"][2] + J["shin_R"][2]) / 2, J["upper_arm_L"][2] - top
     hem_ = knee * (1 - low) + .02
@@ -335,9 +358,9 @@ def apron(c, legs, J, bones, belt, cloth="Apron", low=.36, bib=.118, wide=.215, 
     parts = [both_sides(P, W, moves, .0022, tile, c)]
     strap = []
     gs = np.linspace(1.5 * np.pi + .75, 3.5 * np.pi - .75, 70)             # its strings round the waist, over the belt
-    V_, F_, uv_, W_ = belt.strap(gs, [(.0050, -.0110), (.0078, -.0095), (.0082, 0), (.0078, .0095), (.0050, .0110)])
-    strap.append(turned_out(laid(c, V_, F_, uv_ * 3, hung=(W_, {n: np.zeros_like(V_) for n in c.names})), c))
-    back = belt.at(np.array([.5 * np.pi]), .012, 0.)[0]
+    V_, F_, uv_, W_ = belt.strap(gs, [(.0025, .0270), (.0052, .0285), (.0056, .0380), (.0052, .0475), (.0025, .0490)])
+    strap.append(turned_out(laid(c, V_, F_, uv_ * 8, hung=(W_, {n: np.zeros_like(V_) for n in c.names})), c))
+    back = belt.at(np.array([.5 * np.pi]), .010, .038)[0]
     for s_, long, lean in ((1, .26, .16), (-1, .21, -.10)):                # and their ends
         u = np.linspace(0, 1, 16)
         q = np.stack([back[0] + s_ * .008 + lean * .2 * u + .004 * np.sin(u * 9), np.full(16, back[1]) + .004, back[2] - long * u], 1)
@@ -365,8 +388,8 @@ def apron(c, legs, J, bones, belt, cloth="Apron", low=.36, bib=.118, wide=.215, 
     on, n_ = c.surface(line)
     side = unit(np.cross(unit(np.gradient(line, axis=0)), n_))
     G = line[:, None] + side[:, None] * np.array([-.011, 0, .011])[None, :, None]
-    g = G.reshape(-1, 3)
-    strap.append(both_sides(G, *c.like(g, soft=.02), .0018, tile, c))
+    G = spanned(c, G, np.repeat(unit(n_)[:, None], 3, 1), .0026)
+    strap.append(both_sides(G, *c.like(G.reshape(-1, 3), soft=.02), .0018, tile, c))
     return {"Apron": [(cloth, join(parts + strap))]}
 
 
@@ -378,9 +401,9 @@ def band_knot(at, r):
     return V, grid_faces(n, m, True), grid_uv(np.arange(n) * .02, np.arange(m + 1) * .02, True)
 
 
-def shoulder_cloth(c, legs, J, bones, belt, cloth="Towel", side=-1, wide=.15, front=.27, back=.21, tile=.30):
+def shoulder_cloth(c, legs, J, bones, belt, cloth="Towel", side=-1, wide=.120, front=.170, back=.20, tile=.06):
     """A kitchen cloth folded once over the shoulder."""
-    x0 = side * abs(J["upper_arm_L"][0]) * .56
+    x0 = side * abs(J["upper_arm_L"][0]) * .47
     top = J["upper_arm_L"][2] + .05
     u = np.linspace(-1, 1, 54)
     path = np.stack([np.full(54, x0) + side * .012 * np.abs(u), J["upper_arm_L"][1] + np.where(u < 0, u * .13, u * .12), np.where(u < 0, top - (-u) ** 1.6 * front, top - u ** 1.6 * back)], 1)
@@ -395,8 +418,8 @@ def shoulder_cloth(c, legs, J, bones, belt, cloth="Towel", side=-1, wide=.15, fr
     on, n = c.surface(G.reshape(-1, 3), k=14, soft=.012)
     bump = (.0025 + .0035 * np.clip(np.sin(across * 6.1 + .7), 0, 1))[None, :, None]
     G = on.reshape(G.shape) + n.reshape(G.shape) * (.0050 + bump)
-    for _ in range(3):
-        G[1:-1] = (G[:-2] + 2 * G[1:-1] + G[2:]) / 4
+    way = unit(n).reshape(G.shape)
+    G = spanned(c, G, way, .0048)
     return {"Cloth": [(cloth, both_sides(G, *c.like(G.reshape(-1, 3), soft=.014), .0042, tile, c))]}
 
 
@@ -419,3 +442,243 @@ def sleeve_rolls(c, legs, J, bones, belt, at=.50, cloth="Tunic", turns=2):
         W, moves = c.carried(ids, np.repeat([n - 5.0 + r for r, _ in prof], m), np.tile(col, len(prof)))
         parts.append((cloth, turned_out(laid(c, V, F, uv, hung=(W, moves)), c)))
     return {"Tunic": parts}
+
+
+# ---------------------------------------------------------------- dressed for a fight
+
+def over(c, V):
+    """The garment c as it is once it has its thickness: what is worn over it lies on V."""
+    import copy
+    o = copy.copy(c)
+    o.V = V
+    o.N = o.normals()
+    o.tree = cKDTree(V[:o.n])
+    return o
+
+
+def strip(c, line, wide, thick=.0032, tile=.06, gap=.0024, soft=.012, rows=4, step=.008, hung=None):
+    """A strap along a line, lying on the highest folds under it."""
+    line = resampled(np.asarray(line, float), step)[0]
+    on, n = c.surface(line, k=14, soft=.02)
+    for _ in range(8):
+        n[1:-1] = unit(n[:-2] + 2 * n[1:-1] + n[2:])
+    side = unit(np.cross(unit(np.gradient(line, axis=0)), n))
+    G = on[:, None] + side[:, None] * (np.linspace(-.5, .5, rows) * wide)[None, :, None]
+    G = spanned(c, G, np.repeat(n[:, None], rows, 1), gap, near=.008)
+    W, moves = hung(G.reshape(-1, 3)) if hung else c.like(G.reshape(-1, 3), soft=soft)
+    return both_sides(G, W, moves, thick, tile, c), G, n, side
+
+
+def ring_buckle(c, at, go, n, wide, r=.0021):
+    """A frame of round wire over a strap, and its tongue."""
+    side = unit(np.cross(go, n))
+    a = np.linspace(0, 2 * np.pi, 28, endpoint=False)
+    box = np.clip(np.stack([np.cos(a), np.sin(a)], 1) * 1.32, -1, 1) * [.011, wide / 2 + .0045]
+    P = at + go * box[:, :1] + side * box[:, 1:] + n * (.0062 + .002 * (box[:, :1] / .011) ** 2)
+    P = np.concatenate([P, P[:1]])
+    from species_clothes import tube
+    out = [tube(P, r, k=7, ends=False), tube(at + go * np.linspace(-.011, .013, 6)[:, None] + n * np.array([.0068, .0085, .0088, .0086, .0082, .0070])[:, None], r * .7, k=6)]
+    return [turned_out(laid(c, *q, soft=.02), c) for q in out]
+
+
+def harness(c, legs, J, bones, belt, hide="Hide", iron="Iron", x=.088, wide=.034, cross=.30):
+    """Two straps over the shoulders from belt to belt, one across the chest, and a handle between the shoulder blades by which somebody can be pulled out."""
+    rays = Rays(c.V, c.F)
+    sh = J["upper_arm_L"]
+    top, yc = sh[2], float(J["chest"][1])
+    parts, metal, fronts = [], [], []
+    for sg in (1, -1):
+        line = []
+        C_ = np.array([sg * x, yc, top - .11])
+        for z in np.linspace(belt.z + .012, C_[2], 22):
+            line.append(rays.hit(np.array([sg * x * (1 + .12 * (z - belt.z)), -1., z]), np.array([0, 1., 0]), 2))
+        for t in np.radians(np.linspace(8, 172, 22)):
+            d = np.array([0, -np.cos(t), np.sin(t)])
+            line.append(rays.hit(C_ * [.86 + .14 * abs(np.cos(t)), 1, 1] + d * .5, -d, 1))
+        for z in np.linspace(C_[2], belt.z + .012, 22):
+            line.append(rays.hit(np.array([sg * x * (.72 + .28 * (z - C_[2]) ** 2 * 9), 1., z]), np.array([0, -1., 0]), 2))
+        line = np.array([q for q in line if q is not None])
+        for _ in range(4):
+            line[1:-1] = (line[:-2] + 2 * line[1:-1] + line[2:]) / 4
+        q, G, n, _ = strip(c, line, wide)
+        parts.append(q)
+        mid = G.mean(1)
+        i = int(np.argmin(np.abs(mid[: len(mid) // 2, 2] - (belt.z + .62 * (top - belt.z)))))
+        fronts.append((mid, n))
+        metal += ring_buckle(c, mid[i], unit(mid[i + 1] - mid[i - 1]), n[i], wide)
+        j = int(np.argmin(np.abs(mid[: len(mid) // 2, 2] - (belt.z + .22 * (top - belt.z)))))
+        metal += ring_buckle(c, mid[j], unit(mid[j + 1] - mid[j - 1]), n[j], wide)
+    z = belt.z + .44 * (top - belt.z)                                      # across the chest
+    line = np.array([rays.hit(np.array([a, -1., z]), np.array([0, 1., 0]), 2) for a in np.linspace(-x, x, 24)])
+    parts.append(strip(c, line, wide * .8, gap=.0020)[0])
+    zb = top - .075                                                        # and the handle at the back
+    line = np.array([rays.hit(np.array([a, 1., zb]), np.array([0, -1., 0]), 2) for a in np.linspace(-x * .74, x * .74, 20)])
+    u = np.linspace(-1, 1, 20)
+    line = line + np.array([0, 1, 0]) * (.030 * np.clip(1 - u ** 4, 0, 1))[:, None]
+    from species_clothes import tube
+    parts.append(turned_out(laid(c, *tube(line, .0095, tile=.06, k=10), soft=.04), c))
+    return {"Harness": [(hide, join(parts)), (iron, join(metal))]}
+
+
+def hearth_mark(c, legs, J, bones, belt, metal="Brass", size=1.0, x=.60, drop=.100):
+    """The open gate with a fire in it, in brass: the mark of the clans."""
+    rays = Rays(c.V, c.F)
+    o = np.array([x * J["upper_arm_L"][0], -.1, J["upper_arm_L"][2] - drop])
+    on = flat_on(rays, o, np.array([.22, -1, .10]), np.array([.022, 0, 0]), np.array([0, 0, .020]), 90)
+    w, h, t = .019 * size, .019 * size, .0026 * size
+    box = lambda x0, x1, z0, z1: rrect(x1 - x0, z1 - z0, .0009, 4)
+    put = lambda x0, x1, z0, z1: [(a + (x0 + x1) / 2, b + (z0 + z1) / 2) for a, b in box(x0, x1, z0, z1)]
+    bars = [put(-w, -w + 2 * t, -h, h), put(w - 2 * t, w, -h, h), put(-w + 1.6 * t, w - 1.6 * t, -h, -h + 2 * t), put(-t, t, -h * .30, h * 1.15)]
+    return {"Mark": [(metal, join([turned_out(crisp(laid(c, *bevelled(q, .0032, on, .0006), soft=.02)), c) for q in bars]))]}
+
+
+def leg_rays(legs, J, s, zs, ang, lift, squeeze=1.0):
+    """Rings round one leg, standing on the outermost cloth."""
+    sg = 1 if s == "L" else -1
+    V = legs.V[legs.V[:, 0] * sg > .004]
+    K, A = J["shin_" + s], J["foot_" + s]
+    G = np.zeros((len(zs), len(ang), 3))
+    for i, z in enumerate(zs):
+        on = V[np.abs(V[:, 2] - z) < .012]
+        m = (on[:, :2].max(0) + on[:, :2].min(0)) / 2
+        a, r = np.arctan2(on[:, 0] - m[0], -(on[:, 1] - m[1])), np.linalg.norm(on[:, :2] - m, axis=1)
+        far = np.array([r[np.abs((a - q + np.pi) % (2 * np.pi) - np.pi) < .16].max(initial=np.median(r)) for q in ang])
+        G[i, :, 0], G[i, :, 1], G[i, :, 2] = m[0] + (far * squeeze + lift) * np.sin(ang), m[1] - (far * squeeze + lift) * np.cos(ang), z
+    for _ in range(5):
+        G[1:-1] = (G[:-2] + 2 * G[1:-1] + G[2:]) / 4
+        G = (np.roll(G, 1, 1) + 2 * G + np.roll(G, -1, 1)) / 4 if np.ptp(ang) > 6 else G
+    return G
+
+
+def knee_guards(c, legs, J, bones, belt, hide="Hide"):
+    """Thick leather on both knees, quilted, sewn on."""
+    parts = []
+    for s in "LR":
+        K = J["shin_" + s]
+        a, b = np.linspace(-1, 1, 27), np.linspace(-1, 1, 25)
+        zs = K[2] + .012 - a * .088
+        G = leg_rays(legs, J, s, zs, b * .98, .0016)
+        A, B = np.meshgrid(a, b, indexing="ij")
+        e = np.maximum(np.abs(A), np.abs(B))                               # round corners: the outer rows are drawn in
+        mid = G[:, 12:13]
+        G = mid + (G - mid) * (1 - .30 * np.clip(np.abs(A) - .55, 0, 1) ** 2 * 2.4)[..., None]
+        N = unit(np.cross(np.gradient(G, axis=1), np.gradient(G, axis=0)))
+        N = N * np.sign((N * (G - G.mean((0, 1)) - [0, .05, 0])).sum(2, keepdims=True).mean())
+        puff = .0060 * np.abs(np.cos(A * np.pi * 2)) ** .5 * smooth(1, .72, e)
+        G = G + N * puff[..., None]
+        parts.append(both_sides(G, *legs.like(G.reshape(-1, 3), soft=.014), .0030, .06, c))
+    return {"Guards": [(hide, _out(join(parts), legs))]}
+
+
+def shin_guards(c, legs, J, bones, belt, hide="Hide", iron="Iron", plate=True):
+    """Gaiters of thick leather over shoe and trouser, each closed by three straps, with a plate down the front."""
+    parts, metal = [], []
+    for s in "LR":
+        K, A = J["shin_" + s], J["foot_" + s]
+        low = float(max(legs.V[legs.V[:, 0] * (1 if s == "L" else -1) > .004][:, 2].min() - .012, .055))
+        high = A[2] + (K[2] - A[2]) * .70
+        ang = np.linspace(-np.pi, np.pi, 41)
+        zs = np.linspace(high, low, 24)
+        G = leg_rays(legs, J, s, zs, ang[:-1], .0045)
+        G = np.concatenate([G, G[:, :1]], 1)
+        mid = G[:, :-1].mean(1, keepdims=True)
+        G = G + (G - mid) * (.05 * smooth(.85, 1, np.linspace(0, 1, 24)) + .025 * smooth(.08, 0, np.linspace(0, 1, 24)))[:, None, None]
+        calf = lambda P: _shin(P, bones, s, legs)                          # noqa: B023, E731
+        parts.append(both_sides(G, *calf(G.reshape(-1, 3)), .0034, .06, c))
+        out = unit((G - mid) * [1, 1, 0])
+        for row in (3, 11, 19):
+            g = np.stack([G[row] + np.array([0, 0, h]) + out[row] * .0042 for h in (.009, 0, -.009)])
+            parts.append(both_sides(g, *calf(g.reshape(-1, 3)), .0026, .06, c))
+            k = 20 + (9 if s == "L" else -9)
+            metal += [dict(q, **dict(zip(("W", "moves"), calf(q["V"])))) for q in ring_buckle(legs, G[row, k] + out[row, k] * .0030, unit(G[row, k + 1] - G[row, k - 1]), out[row, k], .018)]
+        if plate:
+            k = slice(14, 27)
+            b = np.linspace(-1, 1, 13)
+            g = G[1:22, k] + out[1:22, k] * (.0085 + .0060 * (1 - b ** 2))[None, :, None]
+            a = np.linspace(-1, 1, 21)[:, None]
+            c_ = g[:, 6:7]
+            g = c_ + (g - c_) * (1 - .35 * np.clip(np.abs(a) - .7, 0, 1) * 2)[..., None]
+            metal.append(crisp(both_sides(g, *calf(g.reshape(-1, 3)), .0032, .25, c)))
+    return {"Guards": [(hide, _out(join(parts), legs)), (iron, _out(join(metal), legs))]}
+
+
+def _shin(P, bones, s, legs):
+    """What is strapped to the shin moves with it alone; at the ankle a little with the foot."""
+    W = np.zeros((len(P), len(bones)))
+    W[:, bones.index("shin_" + s)] = 1
+    return W, {n: np.zeros_like(P) for n in legs.names}
+
+
+def _out(q, legs):
+    return q
+
+
+def belt_gear(c, legs, J, bones, belt, hide="Hide", iron="Iron", hammer="L", pouches=(.95, 2.3), roll=None):
+    """What hangs at the belt: a loop for the short hammer and pouches. hammer: the hip it hangs on. pouches: angles round the belt in radians from his left, over the back."""
+    hips = np.zeros((1, len(bones)))
+    hips[0, bones.index("hips")] = 1
+    stays = lambda P: (np.repeat(hips, len(P), 0), {n: np.zeros_like(P) for n in c.names})  # noqa: E731
+    parts, metal, rolls = [], [], []
+
+    def frame(g):
+        at, n = belt.at(np.array([g]), .012, 0.)[0], np.array([np.cos(g), np.sin(g), 0])
+        on, _ = c.surface(at[None], k=14, soft=.02)
+        at = at + n * max(0, ((on[0] - at) @ n) + .006)
+        return at, n, np.array([-np.sin(g), np.cos(g), 0])
+
+    def box(at, n, side, w, h, d, flap=True):
+        m = 32
+        a = np.linspace(0, 2 * np.pi, m, endpoint=False)
+        cs, sn = np.cos(a), np.sin(a)
+        sq = lambda e: np.stack([np.sign(cs) * np.abs(cs) ** e, np.sign(sn) * np.abs(sn) ** e], 1)  # noqa: E731
+        rows = []
+        for t, k in ((-1, .0), (-1, .55), (-.97, .88), (-.86, 1.0), (-.4, 1.05), (.2, 1.06), (.7, 1.0), (.95, .92), (1, .6), (1, .0)):
+            q = sq(.45) * k
+            rows.append(at + side * (q[:, :1] * w / 2) + n * (d / 2 + q[:, 1:] * d / 2 * (1 + .12 * (t < .3))) + np.array([0, 0, 1]) * (t * h / 2))
+        V = np.array(rows).reshape(-1, 3)
+        uv = grid_uv(np.linspace(0, h / .06, len(rows)), np.linspace(0, 2 * (w + d) / .06, m + 1), True)
+        parts.append(turned_out(laid(c, V, grid_faces(len(rows), m, True), uv, hung=stays(V)), c))
+        if flap:
+            b = np.linspace(-1, 1, 15)
+            pf = [(.004, h / 2 - .004), (d * .5, h / 2 + .0032), (d * .94, h / 2 + .0016), (d + .0062, h / 2 - .010), (d + .0078, h * .18), (d + .0080, -h * .06)]
+            G = np.array([[at + side * (x * w / 2 * (1.06 - .16 * max(0, (i - 3) / 2) ** 2 * abs(x))) + n * o_ + np.array([0, 0, z_ + (.010 * x * x if i == 5 else 0)]) for x in b] for i, (o_, z_) in enumerate(pf)])
+            G = np.array([[np.interp(np.linspace(0, 5, 16), np.arange(6), G[:, j, k]) for k in range(3)] for j in range(15)]).transpose(2, 0, 1)
+            parts.append(both_sides(G, *stays(G.reshape(-1, 3)), .0026, .06, c))
+            from species_clothes import tube
+            stud = at + n * (d + .0092) + np.array([0, 0, -h * .005])
+            q = tube(stud + n * np.array([-.002, .001, .0028, .0034])[:, None], np.array([.0058, .0060, .0045, .0006]), k=14, ends=False)
+            metal.append(dict(turned_out(laid(c, *q), c), **dict(zip(("W", "moves"), stays(q[0])))))
+
+    for g in pouches:
+        at, n, side = frame(g)
+        box(at + np.array([0, 0, -.022]), n, side, .078, .088, .036)
+    if hammer:
+        g = .10 if hammer == "L" else np.pi - .10
+        at, n, side = frame(g)
+        for z0 in (-.030,):                                                # a back of leather and the ring that the handle hangs in
+            b = np.linspace(-1, 1, 9)
+            G = np.array([[at + side * x * .026 * (1 - .25 * smooth(.7, 1, t)) + n * .003 + np.array([0, 0, .026 - .125 * t]) for x in b] for t in np.linspace(0, 1, 18)])
+            parts.append(both_sides(G, *stays(G.reshape(-1, 3)), .0040, .06, c))
+            from species_clothes import tube
+            a = np.linspace(0, 2 * np.pi, 33)
+            q = tube(at + n * .030 + np.array([0, 0, z0]) + side * (np.cos(a) * .0235)[:, None] + n * (np.sin(a) * .0235)[:, None], .0031, k=9, ends=False)
+            metal.append(dict(turned_out(laid(c, *q), c), **dict(zip(("W", "moves"), stays(q[0])))))
+        c.marks = {**getattr(c, "marks", {}), "Stow_Hip_" + hammer: ("hips", at + n * .030 + np.array([0, 0, -.145]), np.array([0, 0, 1.]), np.array([0, -1., 0]))}
+    if roll is not None:                                                   # bandages, rolled
+        from species_clothes import tube
+        at, n, side = frame(roll)
+        for k in (0, 1):
+            q = tube(at + n * .030 + np.array([0, 0, -.018 + .045 * k]) + side * np.linspace(-.045, .045, 9)[:, None], np.array([.012, .0225, .0235, .0235, .0235, .0235, .0235, .0225, .012]), tile=.06, k=22, ends=False)
+            rolls.append(dict(turned_out(laid(c, *q), c), **dict(zip(("W", "moves"), stays(q[0])))))
+    out = [(hide, join(parts)), (iron, join(metal))]
+    return {"Gear": out + ([("Linen", join(rolls))] if rolls else [])}
+
+
+def stow_back(c, legs, J, bones, belt, lean=.55, low=-.16):
+    """Where a long weapon hangs on the back: along a slanting line, its head over the left shoulder."""
+    rays = Rays(c.V, c.F)
+    top = J["upper_arm_L"][2]
+    at = rays.hit(np.array([0, 1., top - .10]), np.array([0, -1., 0]), 2)
+    up = unit(np.array([math.sin(lean), 0, math.cos(lean)]))
+    c.marks = {**getattr(c, "marks", {}), "Stow_Back": ("chest", at + np.array([0, .055, 0]) + up * low, up, np.array([math.cos(lean), 0, -math.sin(lean)]))}
+    return {}

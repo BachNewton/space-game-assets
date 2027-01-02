@@ -47,7 +47,7 @@ clothes, have the same say at the open hour, and never stand a watch.
 - **The elder** sailed on three voyages, and came home from the last with half the crew. Now teaches the ship's children
   to read charts, and what each mark on them cost. Long loose tunic, woven stole, felt shoes.
 
-Marowen skin runs from sand through amber and clay to umber, in every family and every trade. It says nothing about rank or work.
+Marowen skin runs from sea green to slate, lighter to pearl gray at chin and throat, in every family and every trade. It says nothing about rank or work.
 
 On the uniform the trim color shows the post: marigold for ship's hands, ember for engineers, lagoon for surveyors, heather for
 medics and teachers. The small brass bars under the emblem count long voyages, up to three. They are not a rank.

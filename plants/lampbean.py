@@ -52,7 +52,7 @@ def grow(name, state, far):
     X = np.array([((i + .5 * (j % 2)) * d, j * d * .87) for i in range(-9, 10) for j in range(-3, 4)]) + rng.normal(0, .0062, (133, 2))
     X = X[(np.abs(X[:, 0]) < L) & (np.abs(X[:, 1]) < D)]
     K = 9 if far else 24
-    an, reach = rooms(X, .034, .0016, K, .0007)
+    an, reach = rooms(X, .033, .0006, K, .0032)
     home = np.array([x for x, _ in q["plants"]])
     for x0 in home:                                                    # a swollen foot, half out of the soil
         t = np.linspace(0, 1, 4 if far else 9)
@@ -98,7 +98,10 @@ def grow(name, state, far):
         tint = np.ones(3) * (.76 + .24 * z[5]) * ((1, .95, .80) if state == "thirsty" else (1, 1, 1))
         N = patch(w, V, n, place(4 if dry else 6 if dark else 0, u, v), tint, W[-1] * (1, 1, 1, 0), rows[:, None] * .8)
         if not far:
+            m0 = len(w.N)
             patch(w, V - n * (.00045 * np.sin(math.pi * (.15 + .8 * rows)))[:, None, None], -n, place(4 if dry else 6 if dark else 1, u, v), tint * .9, W[-1] * (1, 1, 1, 0), rows[:, None] * .8)
+            if dark:                                                   # so thin that the light of the room comes through
+                w.N[m0] = norm(w.N[m0] * .35 + np.float32((0, -.35, .8)))
         hang.append((P, k, phase, i))
     per = {k: n for k, (_, n) in enumerate(q["plants"])}
     for P, k, phase, i in sorted(hang, key=lambda h: (h[0][-1][1], h[3])):      # beans: they hang below the roof, most of them where a hand reaches them

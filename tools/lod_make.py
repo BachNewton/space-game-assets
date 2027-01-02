@@ -1520,33 +1520,46 @@ def under_hair(m, T, C, which, P, n, tri, at, flip, px):
         k, o, d, left = k[on], o[on], d[on], left[on]
 
 
-def as_lit(m, s, P, area, glow, cell):
-    """How much to dim the light of each point, so that no place gives off more than the full model does there: one box that stands for a row of small lamps would shine all over."""
-    lum = np.array([.2126, .7152, .0722])
-    on = glow @ lum > 1e-4
+def as_lit(m, s, T, C, which, P, n, area, glow, cell):
+    """How much stronger or weaker the light of each point has to be, so that each place gives off as much as the full model does there. Only light that gets out counts:
+    lamps that lie deep and rooms behind windows change differently when they are made of fewer triangles."""
+    lum, ways, count = np.array([.2126, .7152, .0722]), directions(32), 40_000
     shine = np.array([max(x.get("emissiveFactor", [0])) * x.get("extensions", {}).get("KHR_materials_emissive_strength", {}).get("emissiveStrength", 1) for x in m.mats])[m.mat]
-    lit = np.nonzero(np.logical_or.reduce(list(s["tris"].values())) & (s["vis"] > 0) & (shine > 0))[0]
-    out = np.ones(len(P))
-    if not on.any() or not len(lit):
+    used = np.logical_or.reduce(list(s["tris"].values()))
+    lit, out = np.nonzero(used & (s["vis"] > 0) & (shine > 0) & ~m.alpha)[0], np.ones(len(P))
+    on = np.nonzero((glow @ lum > 1e-4) & (C[which] < 0))[0]
+    if not len(on) or not len(lit):
         return out
-    size = area_of(m.pos[lit])
-    n = int(np.clip(size.sum() / (cell / 4) ** 2, 20_000, 400_000))
-    at, of = scatter(m.pos[lit], n)
-    look = m.look(lit[of], barycentric(m.pos[lit[of]], at), 0, np.zeros(n, bool))
-    there, here = look["glow"] @ lum * size.sum() / n, glow[on] @ lum * area[on]
+
+    def gets_out(tree, at, face):
+        total = np.zeros(len(at))
+        for d in ways:
+            c = face @ d
+            for i in np.nonzero(c > .05)[0]:
+                if tree.ray_cast((at[i] + face[i] * m.size * 2e-6).tolist(), d.tolist())[0] is None:
+                    total[i] += c[i]
+        return total
+    at, of = scatter(m.pos[lit], count)
+    there = m.look(lit[of], barycentric(m.pos[lit[of]], at), 0, np.zeros(count, bool))["glow"] @ lum * area_of(m.pos[lit]).sum() / count
+    there *= gets_out(s["whole"], at, m.face[lit[of]])
+    power = glow[on] @ lum * area[on]
+    some = on[np.searchsorted(np.cumsum(power) / power.sum(), (np.arange(count) + .5) / count).clip(0, len(on) - 1)]
+    flat = unit(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]))
+    here = power.sum() / count * gets_out(bvh(T[C < 0]), P[some], flat[which[some]])
     lo = np.minimum(at.min(0), P[on].min(0)) - 2 * cell
     wide = np.ceil((np.maximum(at.max(0), P[on].max(0)) - lo) / cell).astype(np.int64) + 3
     key = lambda c: (c[:, 0] * wide[1] + c[:, 1]) * wide[2] + c[:, 2]
-    a, b = np.floor((at - lo) / cell).astype(np.int64), np.floor((P[on] - lo) / cell).astype(np.int64)
-    mine, back = np.unique(key(b), return_inverse=True)
+    place = lambda p: np.floor((p - lo) / cell).astype(np.int64)
+    mine, back = np.unique(key(place(P[on])), return_inverse=True)
     full, light = np.zeros(len(mine)), np.zeros(len(mine))
     for d in np.stack(np.meshgrid(*[(-1, 0, 1)] * 3), 3).reshape(-1, 3):
-        for c, w, total in ((a, there, full), (b, here, light)):
+        for c, w, total in ((place(at), there, full), (place(P[some]), here, light)):
             k = key(c + d)
             i = np.minimum(np.searchsorted(mine, k), len(mine) - 1)
             ok = mine[i] == k
             total += np.bincount(i[ok], w[ok], len(mine))
-    out[on] = np.minimum(1, 1.8 * full / np.maximum(light, 1e-12))[back]          # a single lamp may be drawn with a little more surface than it has
+    few = 5 * (there.sum() + here.sum()) / (2 * count)                 # a place with hardly any light in the sample stays as it is
+    out[on] = np.clip((full + few) / (light + few), .3, 3)[back]
     return out
 
 
@@ -1593,9 +1606,8 @@ def paint(m, s, T, N, Tn, sign, UV, G, C, E, R, over, px, steepest=None):
         e = np.array(x.get("emissiveFactor", [0, 0, 0]), float) * x.get("extensions", {}).get("KHR_materials_emissive_strength", {}).get("emissiveStrength", 1)
         if e.max() > 0:
             glow_ref[q] = np.maximum(e, 1e-4)
-    if look["glow"].max() > 0 and not m.skin and over < 6:
-        texels = np.bincount(which, minlength=len(T))
-        look["glow"] = look["glow"] * as_lit(m, s, P, (area_of(T) / np.maximum(texels, 1))[which], look["glow"], 8 * px)[:, None]
+    if m.relight and over < 6 and look["glow"].max() > 0:
+        look["glow"] = look["glow"] * as_lit(m, s, T, C, which, P, n, (area_of(T) / np.maximum(np.bincount(which, minlength=len(T)), 1))[which], look["glow"], 8 * px)[:, None]
     if m.tint is not None:                                             # what came out too dark or too light before: of people their hair, else everything
         hair = np.ones(len(C), bool) if not m.skin else np.array([x.get("alphaMode") == "MASK" for x in m.mats])[np.maximum(C, 0)] & (C >= 0)
         look["rgb"] = np.where(hair[which][:, None], look["rgb"] * m.tint, look["rgb"])
@@ -2038,7 +2050,7 @@ def make(job):
     m = Full(job["full"])
     say = lambda *a: print("LOD", os.path.basename(job["full"]), *a, flush=True)
     m.px1 = m.size / (SCREEN[1] * HEIGHT)
-    m.deep, m.tint = bool(job.get("deep")), None
+    m.deep, m.tint, m.relight = bool(job.get("deep")), None, bool(job.get("relight"))
     cutter = Cutter()
     say(f"{m.drawn} triangles, {m.size:.3g} m")
     info = dict(size=m.size, drawn=m.drawn)

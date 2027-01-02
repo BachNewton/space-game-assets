@@ -835,7 +835,7 @@ First ideas from `stories/lore-ideas.json`, and nothing decided.
 - `ombrey_crew:long` He can find the false figure in a page at a glance. Last year he found one in the House's own books, and he hasn't told anyone …
 - `ombrey_elder:long` She knows precisely what will happen if it fails, and to whom. She sleeps very little and signs very slowly.
 - `ombrey_resident:long` He knows forty ways to say that neither side trusts the other. Lately he has been asked to write one about medicine, and he keeps …
-- `ombrey_townsperson:long` It is her job to tell people what it costs. She has begun to tell some of them about a Pellin ship.
+- `ombrey_townsperson:long` He has refused bribes from two Houses, and lost a post for it once. He won't say which House paid better.
 
 **Places** (a world has several pieces, named here; its first one is shown)
 

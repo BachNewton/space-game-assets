@@ -16,6 +16,7 @@ After the talk, the player writes a name on the list beside the door, and can ch
 The player can always say nothing, which leads to where "Silent" points, or walk away. Then Halla goes on working, and the talk goes on from the same part when they come back.
 Some answers lead back to an earlier part. Then Halla doesn't say her lines there again, and an intent that was used isn't shown any more. There are never more than four at once: the later ones in a part wait until there is room.
 
+**How one sees it.** At every serious part stands a line that begins with "Seen". It says what her hands and eyes do as soon as the player has spoken, before she answers. Nothing is said about it. Most of it is one of four: she **stops**, **looks up**, **goes on faster**, or **turns toward** the player.
 **How Halla takes the tones.** Direct is how she talks herself. Friendly reaches her when she is tired, and makes her busy otherwise. Formal tells her that something is serious. Dry she takes by the word, because she doesn't joke at work, and notices it half a second later.
 
 ### hold
@@ -96,6 +97,8 @@ Only if: the same.
 - dry: I promised Davit to keep quiet. That went well. His daughter is aboard. She doesn't sleep when he's gone.
 Then: Davit will hear of it, and trusts the player less.
 
+Seen: friendly, she goes on faster and keeps her eyes on the coil; direct, she looks up and nods once; formal, she stops and straightens her back; dry, her hands stop, then go on.
+
 Silent -> herself_offers
 
 ### agreed
@@ -152,7 +155,21 @@ Halla *(takes the player's hand and lays it on a screw)*: You can share them. Bu
 
 ### ilse
 Halla: Ilse has had every night since spring. She'd say yes. She always says yes. Ask her, and then ask her again when her husband's sitting beside her.
--> log
+
+**Stay with Ilse, and ask her yourself** -> log
+- friendly: I'll ask her myself, then, and with her husband there. Ilse it is, if she still wants to.
+- direct: I'll ask her, both times. It stays Ilse.
+- formal: I'll speak to her in person, Chief, and once more with her husband. Until then it stays Ms. Koskinen.
+- dry: Then I'll ask her twice, and count the second yes. It stays Ilse.
+Then: Ilse is on the list, and the player has to ask her before it is hung up.
+
+**Take her back, and leave it open** -> others
+- friendly: Then no, not Ilse. Let her have her evenings. We'll find somebody else.
+- direct: Then not Ilse. It's open again.
+- formal: In that case I withdraw the suggestion, Chief. It remains open.
+- dry: Every night since spring? Then I haven't said anything. It's open again.
+
+Silent -> log
 
 ### train
 Halla *(has to think about it)*: Two pairs of ears, and one of them decides. Yes. Wen will hate it for a week. Do it.
@@ -185,6 +202,8 @@ Then: the player has promised to tell Davit tonight.
 - direct: Because you'd have solved it in a minute. He wanted to be asked first.
 - formal: He may have expected just this, Chief. A solution, before he had asked for one.
 - dry: You have a cabin for him already. I believe that's what he was afraid of.
+
+Seen: friendly, she turns toward the player; direct, she looks up; formal, she stops and lets go of the bag; dry, she looks up, and needs a moment.
 
 Silent -> herself_offers
 
@@ -234,14 +253,31 @@ Then: Halla is on the list for the nights. It can be changed until departure.
 - formal: I'll take note of it, Chief. I'll decide once I've spoken to everybody.
 - dry: That was quick. I'll be slower. I want to hear the others first.
 
+Seen: friendly, she looks away, at the chair; direct, she looks up and keeps looking; formal, she stops, both hands on the back of the chair; dry, she goes on moving the chair, and then stops.
+
 Silent -> open_
 
 ### note
 Halla *(caught)*: She kept that? I meant it. And if you ask me again, I'll say yes again.
--> others
+-> why_note
 
 ### note_friendly
 Halla *(doesn't know where to look)*: She kept that. Oduya read it, and then she gave me a hug, and then she put me down for the nights. All right. All right, then not.
+-> why_note
+
+### why_note
+Halla *(still has the chair in her hand)*
+
+**Ask her why she wrote it** -> on_paper
+- friendly: What made you write that, Halla?
+- direct: Why did you write it?
+- formal: May I ask what led you to put that in writing, Chief?
+- dry: Most people write down what they want. Why did you write that?
+
+Silent -> others
+
+### on_paper
+Halla *(puts the chair down)*: Because I say yes before I've heard the question. You've seen it. On paper I'm slower.
 -> others
 
 ### nights_hers
@@ -290,6 +326,8 @@ Only if: the player doesn't know about that day.
 - formal: Who keeps the log, Chief?
 - dry: I can read every word of it. I'd been warned about that. Who writes this?
 
+Seen: friendly, she turns toward the player, and then to the book; direct, she looks straight at the book; formal, she stops and wipes her hands; dry, she looks up quickly, to see whether it is a joke.
+
 Silent -> kept
 
 ### kept
@@ -326,6 +364,8 @@ Halla: I was asleep, wasn't I?
 - direct: When did you last sleep a whole night?
 - formal: I have to ask you that, Chief. When did you last have a full night's sleep?
 - dry: I'd rather ask when you're ever not here. When did you last sleep a whole night?
+
+Seen: friendly, she looks down at her hands; direct, she nods once, slowly; formal, she straightens her back; dry, she breathes out through the nose, and nearly smiles.
 
 Silent -> a_yes
 
@@ -377,6 +417,8 @@ Only if: the player has told her that it was Wen.
 - direct: I don't know. I don't know them well enough yet.
 - formal: I can't judge that, Chief. I haven't known them for long enough.
 - dry: I could guess, and I'd be wrong. I don't know them well enough yet.
+
+Seen: friendly, she turns toward the player; direct, she stops, and doesn't move at all; formal, she stops and looks at the door; dry, she puts the tool down, looks at it, and pushes it away.
 
 Silent -> spare_herself
 
@@ -434,6 +476,8 @@ Then: an hour of the evening passes.
 - direct: No. Good night.
 - formal: That was all, Chief. Good night.
 - dry: No. I'll go before I have to hold something. Good night.
+
+Seen: friendly, she turns toward the player, with the clamp in her hand; direct, she looks up and nods once; formal, she stops and stands up straight; dry, she goes on putting things away, and then looks up.
 
 Silent -> name
 

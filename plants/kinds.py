@@ -156,7 +156,14 @@ DUSKSCROLL = dict(name="duskscroll", leaf_color=(.200, .140, .180), back=(1, 1, 
 MARGINMOSS = dict(name="marginmoss", leaf_color=(.170, .190, .165), back=(1, 1, 1), through=(.95, 1., .85), share=.40, cells=(), solid=(3, 4, 5, 6, 7))
 HEARTHLICHEN = dict(name="hearthlichen", leaf_color=(.210, .175, .110), back=(1, 1, 1), through=(1, .85, .6), share=.10, cells=(), solid=(3, 4, 5, 6, 7))
 LAMPBEAN = dict(name="lampbean", leaf_color=(.060, .085, .040), back=(1, 1, 1), through=(1, 1, .7), share=.35, cells=(), solid=(3, 5, 7))
-KINDS = {"duskscroll": DUSKSCROLL, "marginmoss": MARGINMOSS, "hearthlichen": HEARTHLICHEN, "lampbean": LAMPBEAN, "nightpod": NIGHTPOD, "tallyfan": TALLYFAN, "climber": CLIMBER, "grass": GRASS, "hazel": HAZEL, "cherry": CHERRY, "elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
+MOORVINE = dict(name="moorvine", leaf_color=(.070, .085, .060), back=(1, 1, 1), through=(1.1, .95, .55), share=.34, cells=(), solid=(2, 3, 5, 6, 7))
+SALTREED = dict(name="saltreed", leaf_color=(.150, .150, .110), back=(1, 1, 1), through=(1, 1, .8), share=.16, cells=(), solid=(2, 3, 7))
+HOUSETREE = dict(name="housetree", leaf_color=(.050, .070, .055), back=(1, 1, 1), through=(1.2, .85, .45), share=.18, cells=(), solid=(3, 6, 7))
+IRONTHORN = dict(name="ironthorn", leaf_color=(.050, .052, .055), back=(1, 1, 1), through=(1, 1, 1), share=.0, cells=(), solid=(0, 1, 2, 3, 4, 5, 6, 7))
+PALEWARD = dict(name="paleward", leaf_color=(.400, .410, .360), back=(1, 1, 1), through=(.9, .95, .8), share=.35, cells=(), solid=(2, 3, 5, 6, 7))
+STOWBURR = dict(name="stowburr", leaf_color=(.130, .120, .060), back=(1, 1, 1), through=(1.3, .9, .5), share=.40, cells=(), solid=(0, 2, 3, 5, 7))
+DRYLEAF = dict(name="dryleaf", leaf_color=(.200, .130, .070), back=(1, 1, 1), through=(1, .8, .5), share=.25, cells=(), solid=(3, 7))
+KINDS = {"paleward": PALEWARD, "stowburr": STOWBURR, "dryleaf": DRYLEAF, "housetree": HOUSETREE, "ironthorn": IRONTHORN, "moorvine": MOORVINE, "saltreed": SALTREED, "duskscroll": DUSKSCROLL, "marginmoss": MARGINMOSS, "hearthlichen": HEARTHLICHEN, "lampbean": LAMPBEAN, "nightpod": NIGHTPOD, "tallyfan": TALLYFAN, "climber": CLIMBER, "grass": GRASS, "hazel": HAZEL, "cherry": CHERRY, "elm": ELM, "aspidistra": ASPIDISTRA, "lily": LILY, "pothos": POTHOS, "tulip": TULIP, "violet": VIOLET, "daisy": DAISY, "periwinkle": PERIWINKLE, "fern": FERN, "birch": BIRCH, "lettuce": LETTUCE, "chard": CHARD, "basil": BASIL, "tomato": TOMATO, "moss": MOSS}
 
 # A shape of a kind: its seed, its age and where its light comes from (x, y, z: toward the lamps). `set` changes single values of its kind for it alone
 SHAPES = {
@@ -188,6 +195,15 @@ SHAPES = {
     "marginmoss_band": dict(kind="marginmoss"), "marginmoss_case": dict(kind="marginmoss"),
     "hearthlichen_crust": dict(kind="hearthlichen"), "hearthlichen_stone": dict(kind="hearthlichen"),
     "lampbean_row": dict(kind="lampbean", plants=((-.185, 5), (.0, 6), (.185, 9)), long=.56), "lampbean_single": dict(kind="lampbean", plants=((0, 7),), long=.20), "lampbean_tray": dict(kind="lampbean"),
+    # strands: how many climb, over a width and up to a height; round: the radius of the post that they go round
+    "moorvine_net": dict(kind="moorvine", seed=5, strands=13, wide=1.50, high=2.20), "moorvine_post": dict(kind="moorvine", seed=9, strands=7, wide=.75, high=2.40, round=.12), "moorvine_young": dict(kind="moorvine", seed=14, strands=5, wide=.60, high=.85),
+    "saltreed_bank": dict(kind="saltreed", seed=3, size=(.42, .17), reeds=104, high=.92), "saltreed_clump": dict(kind="saltreed", seed=8, size=(.15, .12), reeds=42, high=.74),
+    "housetree_hall": dict(kind="housetree"), "housetree_retired": dict(kind="housetree"),
+    # stems: for each its direction, how far it leans and its share of the height
+    "ironthorn_bush": dict(kind="ironthorn", high=1.05, stems=((.3, .30, 1.0), (1.9, .50, .80), (3.3, .42, .92), (4.6, .62, .66), (5.5, .25, .55))), "ironthorn_bough": dict(kind="ironthorn"), "oathbeam": dict(kind="ironthorn"),
+    "paleward_row": dict(kind="paleward"), "fixings_wall": dict(kind="paleward"), "fixings_planter": dict(kind="paleward"),
+    "stowburr_pipe": dict(kind="stowburr", seed=5, long=.95, coils=5, burrs=21), "stowburr_young": dict(kind="stowburr", seed=8, long=.26, coils=2, burrs=4), "stowburr_loose": dict(kind="stowburr"),
+    "dryleaf_whole": dict(kind="dryleaf"), "dryleaf_kept": dict(kind="dryleaf"), "dryleaf_piece": dict(kind="dryleaf"),
     "nightpod_wall": dict(kind="nightpod"), "nightpod_patch": dict(kind="nightpod"),
     "tallyfan_row_a": dict(kind="tallyfan"), "tallyfan_row_b": dict(kind="tallyfan"), "tallyfan_single": dict(kind="tallyfan"), "tallyfan_tray": dict(kind="tallyfan"),
     # a climber that nobody has cut back for years. runs: where each stem goes, as x and z on the wall; the plant hangs on a wall .14 m behind it

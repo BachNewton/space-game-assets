@@ -77,14 +77,21 @@ def problems(text):
         if gone:
             bad.append(f"tells people to compare models with the catalog, but {m['file']} has no {', '.join(gone[:4])}: run tools/catalog.py")
         outside += any("uri" in b for b in j.get("buffers", []) + j.get("images", []))
+    for e in entries.values():                                            # not a model of their own, so models.json leaves them out
+        f = os.path.join(ROOT, e.get("files", {}).get("sections", "-"))
+        if os.path.exists(f):
+            j = header(f)
+            used |= set(j.get("extensionsUsed", []))
+            needed |= set(j.get("extensionsRequired", []))
     told = set(re.findall(r"`((?:KHR|EXT)_\w+)`", text))
     bad += [f"doesn't mention the extension {x}" for x in sorted(used - told)] + [f"mentions the extension {x}, which no model uses" for x in sorted(told - used)]
-    bad += [f"doesn't say that models require {x}" for x in sorted(needed - {"KHR_lights_punctual", "KHR_texture_transform"})]
+    bad += [f"doesn't say that models require {x}" for x in sorted(needed - {"KHR_lights_punctual", "KHR_texture_transform", "KHR_mesh_quantization"})]
     if outside:
         bad.append(f"says everything is inside the .glb, but {outside} models point to other files")
     table = text.split("## Names that mean something", 1)[1].split("\n## ", 1)[0]
     for w in sorted({w for row in re.findall(r"^\| (`.*?) \|", table, re.M) for w in re.findall(r"`([A-Z]\w+?)_?(?:nn|…)?`", row)}):
-        if not any(n == w or n.startswith(w + "_") for n in names):
+        like = re.compile(w.replace("_nn", r"_\d\d") + r"(_|$)")
+        if not any(like.match(n) for n in names):
             bad.append(f"explains the node name {w}, which no model has")
     for w in re.findall(r"`…(_\w+)`", text):
         if not any(w in c for c in clips):

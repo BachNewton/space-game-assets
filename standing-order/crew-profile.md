@@ -88,8 +88,8 @@ a little lighter or darker from person to person, and it says nothing about them
   read twice. Now and then she reads one wrong, and a family's belongings reach them. Blue work jacket with the sleeves
   rolled, load belt, boots.
 - **Townsperson**, `stelk_townsperson`: keeps a river lock in Meridine Court. He opens gates and notes water levels.
-  They have fallen every year he has worked there, and his reports come back stamped as received. Loose pale cotton for
-  the dry heat, tied with a reed-green sash.
+  They have fallen every year he has worked there, and his reports come back stamped as received. A straight coat of pale
+  drill for the dry heat, with a hard-wearing reed-green front, and the marks of a water gauge up the left forearm.
 - **Elder**, `stelk_elder`: a retired teacher in Meridine Court. She taught three generations to write a clear complaint
   and still helps neighbors with their appeals. Two of them have won. Long wool wrap, a stole, and slow, careful steps.
 

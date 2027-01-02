@@ -601,6 +601,8 @@ def cut_coat(c, w):
     V[c.n:] = c.V[c.n:] + N0[near] * L
     V = V + uncreased(V, c.F)[0]                                              # a thicker cloth closes the folds of the one that was hung
     c.moves = np.array([V + m + uncreased(V + m, c.F)[0] - V for m in c.moves], dtype=c.moves.dtype)
+    b.full = dict(zip(c.names, c.moves))
+    c.outer = V
     N = np.zeros_like(V)
     d = np.cross(V[c.F[:, 2]] - V[c.F[:, 0]], V[c.F[:, 3]] - V[c.F[:, 1]])
     for a in range(4):
@@ -876,6 +878,38 @@ def shoes(p, folder, trousers):
     return P, F[keep], uv[keep], W
 
 
+def plain_cloth(tmp, name, c, folder, kind, side=.06, size=512):
+    """Color, relief and roughness of a square of cloth, side meters long, cut from the picture of a garment where nothing is sewn, and mirrored so that it repeats. (species_uniform.py lays it with tile=side.)"""
+    from PIL import Image
+    f = c.F[:c.plain]
+    run = np.linalg.norm(c.V[f[:, 1]] - c.V[f[:, 0]], axis=1) / np.maximum(np.linalg.norm(c.uv[:c.plain, 1] - c.uv[:c.plain, 0], axis=1), 1e-9)
+    half = side / 2 / np.median(run)                                          # of the whole picture
+    relief = Image.open(os.path.join(folder, "wardrobe", kind + "_normal.jpg")).convert("RGB")
+    W, H = relief.size
+    low = np.abs(np.asarray(relief.resize((512, 512), Image.BOX), float)[..., :2] - 128).sum(2)
+    sheet = np.zeros((512, 512))
+    at = np.clip((c.uv[:c.plain].mean(1) * 512).astype(int), 0, 511)
+    sheet[at[:, 1], at[:, 0]] = 1
+    k = max(2, int(half * 512))
+    full = lambda a: np.cumsum(np.cumsum(np.pad(a, ((1, 0), (1, 0))), 0), 1)  # noqa: E731
+    box = lambda a: (lambda q: q[k:, k:] - q[:-k, k:] - q[k:, :-k] + q[:-k, :-k])(full(a)) / k ** 2  # noqa: E731
+    y, x = np.unravel_index(np.argmin(box(low) + 400 * (box(sheet) < .08)), (513 - k, 513 - k))
+    out = []
+    for what in ("color", "normal", "orm"):
+        im = Image.open(os.path.join(folder, "wardrobe", f"{kind}_{what}.jpg")).convert("RGB")
+        W, H = im.size
+        a = np.asarray(im.crop((int(x / 512 * W), int(y / 512 * H), int((x + k) / 512 * W), int((y + k) / 512 * H))).resize((size // 2, size // 2), Image.LANCZOS), float)
+        if what != "orm":
+            a = a - a.mean((0, 1)) + (a.mean((0, 1)) if what == "color" else (127.5, 127.5, 250))
+        turn = lambda q, n: q if what != "normal" else np.stack([255 - q[..., 0] if n == 0 else q[..., 0], 255 - q[..., 1] if n == 1 else q[..., 1], q[..., 2]], -1)  # noqa: E731, B023
+        a = np.concatenate([a, turn(a[:, ::-1], 0)], 1)
+        a = np.concatenate([a, turn(a[::-1], 1)], 0)
+        file = os.path.join(tmp, f"{name.lower()}_{what}.jpg")
+        Image.fromarray(a.round().clip(0, 255).astype("uint8")).save(file, quality=92)
+        out.append(file)
+    return out
+
+
 def dress(p, g, tmp, folder):
     """All clothes as meshes of the file g: coat or tunic, trousers and shoes."""
     import species as sp
@@ -887,7 +921,9 @@ def dress(p, g, tmp, folder):
     woven = lambda name, k, color, **more: g.material(name, *kit[k], factor=(*fac(color), 1), rough=1.0, **more)
     look = {}
     for name, m in w["cloths"].items():
-        if "like" in m:
+        if "plain" in m:                                                      # the weave alone, without seams: a piece of the same cloth that repeats
+            look[name] = g.material(name, *map(g.image, plain_cloth(tmp, name, cloth if m["plain"] == "tunic" else legs, folder, m["plain"])), factor=(*fac(m["color"]), 1), rough=1.0)
+        elif "like" in m:
             look[name] = woven(name, m["like"], m["color"])
         elif "stripes" in m:
             striped(tmp, name.lower(), m["stripes"])
@@ -910,6 +946,23 @@ def dress(p, g, tmp, folder):
         parts = []
     else:
         parts = MAKE[w["make"]](cloth, w)
+        if w.get("also"):
+            import species_uniform as su
+            outer = su.over(cloth, cloth.outer)
+            belt = su.Waist(outer, [i for i, b in enumerate(p.bones) if b.startswith(("upper_arm", "forearm", "hand"))])
+            more = {}
+            for name, how in w["also"].items():
+                for mesh, qs in getattr(su, name)(outer, legs, p.J, p.bones, belt, **how).items():
+                    more.setdefault(mesh, []).extend(qs)
+            for mesh, qs in more.items():
+                by = {}
+                for name, q in qs:
+                    by.setdefault(name, []).append(q)
+                by = {n: su.join(q) for n, q in by.items()}
+                still = all(np.abs(m).max() < 6e-4 for q in by.values() for m in q["moves"].values())
+                g.j["meshes"].append(dict(name=mesh, primitives=[g.prim(q["V"], q["N"], q["F"], q["uv"], look[n], q["W"], None if still else q["moves"], 6e-4) for n, q in by.items()],
+                                          **({} if still else dict(extras=dict(targetNames=cloth.names)))))
+            p.marks = getattr(outer, "marks", {})
     by = {}
     for name, q in parts:
         by.setdefault(name, []).append(q)

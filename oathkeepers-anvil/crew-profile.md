@@ -57,7 +57,7 @@ is docked, and the Warm Room keeps a seat for them. Three of the neighbors:
   May ask once, "Are you sure?", and has been refusing to write oaths of revenge. A quilted house robe, a wool shawl,
   indoor shoes.
 
-Every line on a chin is one oath sworn, to a hearth, a trade or a person. Skin runs from red and rust to iron and ochre in every
+An oath is sworn to a hearth, a trade or a person, and nobody wears it: one is expected to know. Skin runs from ochre, sulfur and rust to iron gray in every
 hold and every hearth, and nobody reads anything into it.
 
 ## Does the design match?

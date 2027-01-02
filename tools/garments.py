@@ -434,7 +434,7 @@ class Wear:
                 inner[i, j] = sr[near].max() if near.any() else edge[j] - .012
         for _ in range(3):
             inner = even(inner)
-        R_ = np.minimum(inner + .004 + room * np.maximum(edge - .006 - inner - .004, 0), edge - .0045)
+        R_ = np.minimum(inner + .004 + room * np.maximum(edge - .006 - inner - .004, 0), np.where(up[:, None] > -.006, np.maximum(edge - .0045, inner + .0025), edge - .0045))
         V = np.stack([R_ * np.sin(around), c[1] - R_ * np.cos(around), top + up[:, None]], -1).reshape(-1, 3)
         F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(k - 1) for j in range(n)]
         tile = materials.tile(kind)

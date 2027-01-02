@@ -616,7 +616,7 @@ def blender(script, jobs, tmp, *how):
 def make(files, at, to, tmp, more, deep=(), extra={}, lamps=(), tint={}):
     """Writes the lighter versions of one lot of models. Returns those that could not be made."""
     from zfight import fix as part                                     # here, because Blender's own Python can't load it
-    blender("lod_make.py", [dict(full=f, out=at[f], share=SHARE, least=(LEAST[0], ROCK) if kind_of(f) == "deposit" else LEAST, more=extra.get(f, (more, more)), rock=kind_of(f) == "deposit", deep=f in deep, lamps=f in lamps, tint=tint.get(f), far=kind_of(f) in CROWDS, upright=kind_of(f) in UPRIGHT) for f in files], tmp, "--shape")
+    blender("lod_make.py", [dict(full=f, out=at[f], share=SHARE, least=(LEAST[0], ROCK) if kind_of(f) == "deposit" else LEAST, more=extra.get(f, (more, more)), rock=kind_of(f) == "deposit", deep=f in deep, lamps=f in lamps, relight=kind_of(f) in ("ship", "station", "small craft"), tint=tint.get(f), far=kind_of(f) in CROWDS, upright=kind_of(f) in UPRIGHT) for f in files], tmp, "--shape")
     for f in files:
         if os.path.exists(at[f] + ".json"):
             for k in levels(kind_of(f)):

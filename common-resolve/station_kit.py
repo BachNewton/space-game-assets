@@ -451,16 +451,16 @@ def boards(bm, M, x0, x1, y0, y1, walked, rng, clip=None, w=.158, long_=2.4):
                     lo[lay].uv = q + off, p - u0 + shift
 
 
-def pad(bm, place_, w, l, h, mat, seed=0, piping=True, nu=9, nv=6):
+def pad(bm, place_, w, l, h, mat, seed=0, piping=True, nu=11, nv=8):
     """A sewn pad that is fixed to something: only what one sees of it. place_(x, y, z): where a point of it goes; z is 0 underneath."""
     us, vs = np.sin(np.linspace(-1, 1, nu) * math.pi / 2), np.sin(np.linspace(-1, 1, nv) * math.pi / 2)
-    rise = lambda u, v: h * (.42 + .58 * (max(0, 1 - abs(u) ** 2.6) * max(0, 1 - abs(v) ** 2.6)) ** .22 * (1 + .05 * math.sin(3.1 * u + seed) * math.cos(2.7 * v + 2 * seed)))            # noqa: E731
+    rise = lambda u, v: h * (.42 + .58 * (max(0, 1 - abs(u) ** 2.8) * max(0, 1 - abs(v) ** 2.8)) ** .46 * (1 + .05 * math.sin(3.1 * u + seed) * math.cos(2.7 * v + 2 * seed)))            # noqa: E731
     flat = lambda u, v: (w / 2 * u * (1 - .012 * (1 - v * v)), l / 2 * v * (1 - .012 * (1 - u * u)))         # noqa: E731
     loft(bm, [[Vector(place_(*flat(u, v), rise(u, v))) for v in vs] for u in us], mat, closed=False, cap=False)
     ring_ = [(u, -1) for u in us] + [(1, v) for v in vs[1:]] + [(u, 1) for u in us[-2::-1]] + [(-1, v) for v in vs[-2:0:-1]]
     out = lambda u, v, o, z: Vector(place_(flat(u, v)[0] + o * u * (abs(u) == 1), flat(u, v)[1] + o * v * (abs(v) == 1), z))           # noqa: E731
     e = h * .42
-    rows = [(0, e), (.0035, e + .0025), (.0055, e - .0015), (.0015, e - .005), (.0005, 0)] if piping else [(0, e), (0, 0)]
+    rows = [(0, e), (.0015, e + .0040), (.0065, e + .0030), (.0080, e - .0015), (.0045, e - .0055), (.0005, e - .0060), (.0005, 0)] if piping else [(0, e), (.002, e - .002), (.002, 0)]
     loft(bm, [[out(u, v, o, z) for u, v in ring_] for o, z in rows], mat, cap=False)
 
 
@@ -494,7 +494,7 @@ def settle(F, n=3, cloth=None):
             kit.cloth(b, [[shell(u * pinch(v), v) for v in vs] for u in us], .017, WOODP, .45)
             kit.cloth(b, [[shell(u * pinch(v) * .9985, v * .9985 + .00002, .0003) for v in (-.1555, .1885)] for u in us], .006, WOOD, 1.9)        # its middle ply shows at the edge
             for i, (v, high) in enumerate(((-.052, .155), (.098, .115))):
-                pad(b, lambda px, py, pz, v=v: shell(px, v + py, -.0088 - pz), .46, high, .034, cloth, k * 2 + i, False, 7, 5)
+                pad(b, lambda px, py, pz, v=v: shell(px, v + py, -.0088 - pz), .46, high, .034, cloth, k * 2 + i, False, 9, 6)
             for u in (-.15, .15):                # uprights behind it, in sleeves, and the screws that hold the back
                 sweep(b, kit.smooth([Vector((x + u, .215, .352)), Vector((x + u, .262, .375)), Vector((x + u, .296, .47)), Vector((x + u, .336, .68)), Vector((x + u, .355, .79))], 2), .0135, S, 8)
                 revolve(b, [(.021, 0), (.021, .034), (.016, .038)], S, Matrix.Translation((x + u, .290, .45)) @ Matrix.Rotation(-.20, 4, "X"), 9, closed=False)

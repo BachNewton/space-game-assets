@@ -70,6 +70,9 @@ def light_in(path):
     return float((c @ (.2126, .7152, .0722) * a[:, 3]).sum())
 
 
+FAINT = 2 ** -9                                                        # lights are measured this much fainter and exposed that much longer: EEVEE holds back bright samples, and would lose most of a lamp smaller than a pixel
+
+
 def stronger(objects, by):
     for m in {s.material for o in objects for s in o.material_slots if s.material}:
         for n in m.node_tree.nodes if m.use_nodes else ():
@@ -102,9 +105,11 @@ for job in ARGS:
             bpy.ops.render.render(write_still=True)
         for glow in ((True, False) if job["light"] > 0 else (False,)):
             sky.inputs[1].default_value = 0 if glow else 1
+            if job["light"] > 0:
+                stronger([o for obs in things.values() for o in obs], FAINT if glow else 1 / FAINT)
             for s in suns:
                 s.hide_render = glow
-            sc.view_settings.exposure = -math.log2(max(job["light"], 1)) if glow else 0
+            sc.view_settings.exposure = -math.log2(max(job["light"], 1) * FAINT) if glow else 0
             for k in job["levels"]:
                 for v, view in enumerate(job["views"]):
                     for who in ("full", "light"):

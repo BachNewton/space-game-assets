@@ -88,3 +88,7 @@ Its rooms are being planned. Facts so far are in `open-horizon/crew-profile.md`.
 - **The Register of the Missing** has a card for everybody lost, of any people. The Joined have almost none, the Kesh leave places open, and the Selvane give cards without names. Marit Soler's card could hang there, and somebody would have to say in which bay.
 - **The wall "Found"** is for those who came back. Someone stands before their own card and doesn't take it down.
 - **The lost things in Arrivals** hold one shoe. There is a height chart scratched into a post, and the last line is from a child who should have come by since.
+
+## Aboard and around the ship of the Ombrey
+
+- **The nurse by the door** works in the best hospital in known space. It is her job to tell people what it costs. She has begun to tell some of them about a Pellin ship.

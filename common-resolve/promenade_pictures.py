@@ -138,7 +138,7 @@ def draw(folder):
     lane = np.exp(-((v - 1.1) / .55) ** 2) + np.exp(-((v - 2.9) / .6) ** 2) + .5 * np.exp(-((v - 2.0) / .9) ** 2) + .55 * np.exp(-((v - 6.6) / .8) ** 2)
     wear = np.clip(lane * (.90 + .10 * noise(600, 3)), 0, 1.3)
     base *= 1 + wear * .42                       # feet take the dark off
-    base *= 1 + .03 * noise(600, 4) * (.4 + wear)
+    base *= 1 + .010 * noise(600, 4) * (.4 + wear)
     img = Image.fromarray(np.clip(base * 128, 0, 255).astype(np.uint8))
     marks = Image.new("L", (N, N), 128)
     d = ImageDraw.Draw(marks)

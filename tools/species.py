@@ -2377,6 +2377,12 @@ def build(name, out, age="adult", fast=False, clothes=None, **change):
         L = np.linalg.inv(G["hand_" + s_]) @ np.vstack([np.c_[gl(np.stack([x, y, z])).T, gl(at[None])[0]], [0, 0, 0, 1]])
         g.j["nodes"].append(dict(name="Hand_" + s_, translation=L[:3, 3].tolist(), rotation=[float(q) for q in quat(L[:3, :3])]))
         g.j["nodes"][ids["hand_" + s_]]["children"].append(len(g.j["nodes"]) - 1)
+    for n, (bone, at, y, z) in getattr(p, "marks", {}).items():           # where a stowed thing's grip lies, axes as on Hand_L and Hand_R
+        y = unit(y)
+        z = unit(z - y * (z @ y))
+        L = np.linalg.inv(G[bone]) @ np.vstack([np.c_[gl(np.stack([np.cross(y, z), y, z])).T, gl(np.asarray(at)[None])[0]], [0, 0, 0, 1]])
+        g.j["nodes"].append(dict(name=n, translation=L[:3, 3].tolist(), rotation=[float(q) for q in quat(L[:3, :3])]))
+        g.j["nodes"][ids[bone]]["children"].append(len(g.j["nodes"]) - 1)
     for q in g.j["nodes"]:
         if not q.get("children", 1):
             del q["children"]
@@ -2990,7 +2996,7 @@ def bearded(T):
     lips = np.hypot(np.maximum(x - .0235, 0), (z + .0665) * 1.25) + w * .5
     nose = np.hypot(np.maximum(x - .0095, 0), np.maximum(np.abs(z + .0430) - .0040, 0))
     on = np.maximum(np.maximum(cheek, chin), lip) * smooth(.0082, .0125, lips) * smooth(.0010, .0045, nose)
-    return on * smooth(.084, .076, y) * smooth(-.136, -.124, z + .20 * np.maximum(y - .03, 0)) * smooth(-.30, -.2, T[:, 2])
+    return on * smooth(.080, .070, y) * smooth(-.124, -.110, z + .55 * np.maximum(y - .015, 0)) * smooth(-.30, -.2, T[:, 2])
 
 
 def beard(p, hq, st, shapes, seed=23):
@@ -3320,15 +3326,16 @@ CLOTHES = dict(
                   dict(Coat=(.066, .078, .042), Oiled=(.045, .030, .022), First=(.110, .050, .028), Second=(.060, .070, .085), Copper=dict(color=(.48, .22, .11), rough=.45, metal=.5)), cut=dict(belt=True, hem=.28), legs=(.060, .058, .050)))
 for _n, _w in CLOTHES.items():
     PEOPLE[_n]["wears"] = _w
+PEOPLE["brannoc"]["wears"]["light"] = dict(all=206000)                     # leather, iron and a scarf take their share
 
 
 
-def _crew(row, post, name_cut=(), also=(), rank=1, cloths=(), **more):
+def _crew(row, post, name_cut=(), also=(), rank=1, cloths=(), emblem=.56, **more):
     """Somebody of this people in the uniform of the Common Resolve. post: the color of the cloth, by what they do aboard."""
     row = {k: v for k, v in row.items() if k != "wears"}
     row.update(more)
     color = dict(command=(.058, .0155, .046), science=(.055, .085, .022), rescue=(.058, .090, .135), engineering=(.200, .105, .022))[post]
-    row["wears"] = dict(make="uniform", name="Tunic", cut=dict(name_cut), fabric=dict(tunic="wool", trousers="twill"), rank=rank, trousers=(.020, .021, .026), leather=(.018, .014, .013), also=dict(also),
+    row["wears"] = dict(make="uniform", name="Tunic", cut=dict(name_cut), fabric=dict(tunic="wool", trousers="twill"), rank=rank, emblem=emblem, trousers=(.020, .021, .026), leather=(.018, .014, .013), also=dict(also),
                         cloths=dict(Tunic=dict(like="tunic", color=color), Trim=dict(color=(.42, .25, .12), rough=.55, metal=.35), Insignia=dict(color=(.62, .42, .22), rough=.30, metal=1.0),
                                     Leather=dict(like="leather", color=(.018, .014, .013)), **dict(cloths)))
     return row
@@ -3339,11 +3346,57 @@ PEOPLE["crew_cook"] = _crew(another(PEOPLE["brannoc"], {"head/head-age-incr": .2
                                                         "eyes/eye-corner2-up_both": .1, "eyes/eye-bag-incr_both": .5, "mouth/mouth-angles-up": .12, "mouth/mouth-laugh-lines-in": .35, "neck/neck-double-incr": .35},
                                     skin=dict(photo=["middleage_caucasian_male", "old_caucasian_male", "middleage_asian_male"], flush=.12, spots=.08),
                                     burns=dict(at=[(1, .085, 2.2, .020, .0050, .25), (1, .120, 1.5, .012, .0060, -.3), (-1, .070, 2.0, .026, .0042, -.15), (-1, .135, 2.6, .010, .0070, .4), (-1, .105, 1.2, .015, .0035, .6)])),
-                            "engineering", dict(sleeve=.46, ease=1.0), dict(sleeve_rolls={}, apron={}, shoulder_cloth={}), cloths=dict(Apron=dict(like="trousers", color=(.135, .125, .105)), Towel=dict(like="tunic", color=(.52, .50, .45))),
-                            people="brannoc", height=1.63, bare_arms=.17, brawn=1.0, lean=.70, body=dict(gender=1.0, age=.70, muscle=.60, weight=.84, proportions=.28, height=.15),
+                            "engineering", dict(sleeve=.46, ease=1.0), dict(sleeve_rolls={}, apron={}, shoulder_cloth={}), cloths=dict(Apron=dict(plain="trousers", color=(.135, .125, .105)), Towel=dict(plain="tunic", color=(.52, .50, .45))),
+                            emblem=.80, people="brannoc", height=1.63, bare_arms=.17, brawn=1.0, lean=.70, body=dict(gender=1.0, age=.70, muscle=.60, weight=.84, proportions=.28, height=.15),
                             brows={**PEOPLE["brannoc"]["brows"], "many": 420, "long": .0105, "thick": .00018, "high": .0058, "color": (.20, .165, .13)},
                             beard=dict(many=4600, long=.0110, width=.0038, lift=.0020, gray=.45, velvet=(.235, .205, .17), color=(.28, .25, .215), tips=(.37, .34, .30), white=(.42, .40, .37)),
                             hair=dict(kind="swept", color=(.30, .27, .235), length=.040, lift=.006, back=.75, wave=.0008, single=420, cards=800, fine=120, width=.0060, part=.5, nape=-.040, loose=.3))
+
+
+# ---------------------------------------------------------------- the other side in a fight on foot: four of one breaching hearth of the Oathkeeper's Anvil ("The four of the ninth hearth" in its crew profile)
+
+def _breacher(face, warp=(), skin=(), layers=(), **own):
+    row = another(PEOPLE["brannoc"], face, warp, skin, **dict(layers))
+    return {**row, "people": "brannoc", **own, "body": {**row["body"], **own.get("body", {})}, "hair": {**row["hair"], **own.get("hair", {})}, "brows": {**row["brows"], **own.get("brows", {})}}
+
+
+_BARE = {k: 0.0 for k in ("nose/nose-scale-horiz-decr", "nose/nose-volume-decr", "nose/nose-scale-vert-decr")}      # a man's nose keeps its size
+# Hadrun Voll, 34, the strongest of the hearth and so the first through the door
+PEOPLE["brannoc_fighter_01"] = _breacher({"head/head-square": .5, "chin/chin-width-incr": .45, "cheek/cheek-bones-incr_both": .35, "cheek/cheek-volume-incr_both": .35, "nose/nose-scale-depth-decr": .30, "mouth/mouth-scale-horiz-incr": .45, "mouth/mouth-angles-up": .22, "eyes/eye-height2-incr_both": .15},
+    skin=dict(photo=["middleage_caucasian_female", "middleage_asian_female", "young_caucasian_female"], base=(.116, .068, .056), blood=(.88, .58, .50), pale=(.26, .17, .135), spots=.02, folds=.8, flush=.10),
+    layers=dict(lived=dict(scars=[(.046, .040, .037, .013, .0010), (-.020, -.083, -.034, -.092, .0008)])),
+    height=1.63, brawn=1.15, lean=.85, body=dict(age=.56, muscle=.86, weight=.62), hair=dict(kind="bun", color=(.40, .34, .25), lift=.006, cards=420, fine=560, width=.0066, wave=0, nape=-.040, loose=.55))
+# Orm Tarrick, 45, who carries the long gun with its shield, and eleven people behind him
+PEOPLE["brannoc_fighter_02"] = _breacher({**_BARE, "nose/nose-scale-depth-decr": .15, "nose/nose-hump-decr": .3, "nose/nose-width3-decr": 0.0, "chin/chin-width-incr": .6, "chin/chin-bones-incr": .45, "head/head-age-incr": .15, "eyes/eye-bag-incr_both": .35, "mouth/mouth-laugh-lines-in": .3, "mouth/mouth-angles-up": .18, "neck/neck-double-incr": .15},
+    skin=dict(photo=["middleage_caucasian_male", "middleage_asian_male", "old_caucasian_male"], base=(.172, .128, .068), blood=(.88, .62, .50), pale=(.33, .26, .155), flush=.10, spots=.04),
+    height=1.70, brawn=1.05, lean=.75, body=dict(gender=1.0, age=.66, muscle=.80, weight=.74, proportions=.32, height=.20),
+    brows=dict(many=400, long=.0100, thick=.00018, high=.0056, color=(.17, .125, .085)), beard=dict(many=4200, long=.0095, width=.0038, lift=.0018, gray=.12, velvet=(.170, .130, .090), color=(.21, .165, .115), tips=(.27, .22, .16), white=(.38, .35, .31)),
+    hair=dict(color=(.235, .185, .13), length=.034, lift=.005, back=.8, wave=.0006, single=420, cards=800, fine=120, part=0, nape=-.036, loose=.35))
+# Yrsa Dunmark, 61, who has stood in the line for forty years and may call "hold"
+PEOPLE["brannoc_fighter_03"] = _breacher({"head/head-age-incr": .75, "cheek/cheek-volume-incr_both": 0.0, "cheek/cheek-volume-decr_both": .5, "cheek/cheek-bones-incr_both": .3, "eyes/eye-bag-incr_both": .55, "mouth/mouth-laugh-lines-in": .6, "mouth/mouth-angles-up": .30, "nose/nose-scale-depth-decr": .2, "nose/nose-hump-decr": .5, "neck/neck-scale-horiz-incr": .45},
+    skin=dict(photo=["old_caucasian_female", "old_caucasian_female", "old_asian_female"], base=(.118, .116, .116), folds=1.6, spots=.22), height=1.54, brawn=.95, lean=1.0, body=dict(age=.86, muscle=.66, weight=.44),
+    brows=dict(many=150, color=(.42, .40, .37)), hair=dict(color=(.60, .59, .56), length=.046, lift=.008, back=.7, wave=.0012, turns=.8, single=520, cards=760, fine=160, width=.0054, part=.4, nape=-.034, loose=.6))
+# Eskil Varn, 20, sworn in the spring. It is his first door
+PEOPLE["brannoc_fighter_04"] = _breacher({**_BARE, "head/head-square": .40, "chin/chin-width-incr": .40, "chin/chin-bones-incr": .45, "chin/chin-prominent-incr": .25, "cheek/cheek-volume-incr_both": .10, "cheek/cheek-bones-incr_both": .3, "nose/nose-scale-depth-decr": .15, "nose/nose-hump-decr": .5, "eyes/eye-height2-incr_both": .25, "eyebrows/eyebrows-trans-up": .30, "mouth/mouth-laugh-lines-in": 0.0, "mouth/mouth-angles-up": .12, "neck/neck-scale-horiz-incr": .45},
+    skin=dict(photo=["young_caucasian_male", "young_asian_male", "young_caucasian_male"], base=(.178, .152, .100), blood=(.88, .62, .52), pale=(.36, .32, .22), folds=.45, spots=0, flush=.14), layers=dict(freckles=dict(dark=1.0, size=.0030)),
+    height=1.62, brawn=.8, lean=1.0, body=dict(gender=1.0, age=.47, muscle=.60, weight=.46, proportions=.40, height=.12), brows=dict(many=420, long=.0095, thick=.00018, high=.0056, color=(.11, .07, .035)),
+    hair=dict(color=(.20, .135, .07), length=.050, lift=.009, back=.55, wave=.0016, turns=.8, single=520, cards=820, fine=180, part=.45, nape=-.034, loose=.6))
+
+
+def _breach(plan, cloths, cut=None, also=None, legs=(.040, .039, .040)):
+    """Clothes for a fight: a short padded jacket, the shoulders in the color of the hearth, leather where one kneels, falls and is struck."""
+    w = _wears("Coat", {**dict(quilt=(16, .0085, "rows"), yoke=("Yoke", 15, 20), close=[(0, 32), (2, 32)], trim=("Hide", .030), sash=dict(name="Hide", wide=.050, knot=None, ripples=0),
+                               buttons=dict(name="Brass", at=[.26, .50, .74], off=0, kind="bar", size=1.3)), **plan},
+               {**dict(Coat=(.046, .046, .050), Yoke=(.118, .022, .018), Hide=dict(like="leather", color=(.062, .034, .021)), Brass=dict(color=(.60, .40, .16), rough=.34, metal=1.0), Iron=dict(color=(.17, .17, .18), rough=.44, metal=1.0), Linen=dict(plain="tunic", color=(.42, .39, .33))), **cloths},
+               cut={**dict(belt=True, ease=1.35, hem=.150), **(cut or {})}, legs=legs, leather=(.040, .025, .018))
+    return {**w, "light": dict(all=208000), "also": {**dict(harness={}, hearth_mark={}, knee_guards={}, shin_guards={}, belt_gear={}, stow_back={}), **(also or {})}}
+
+
+PEOPLE["brannoc_fighter_01"]["wears"] = _breach(dict(bound=("Hide", 58, 90), rings=("Brass", 50, 53)), {}, also=dict(belt_gear=dict(hammer="L", pouches=(2.4,))))
+PEOPLE["brannoc_fighter_02"]["wears"] = _breach(dict(close=[(0, 14), (2, 14)], cuffs="Hide", panel=[("Hide", 14, 50, .30, .92)], rings=("Brass", 74, 77, 80), patches=[(("sleeve_R", 40, 44), (8, 7), "Yoke")]), dict(Coat=(.050, .047, .043)), also=dict(belt_gear=dict(hammer="R", pouches=(.9, 2.2)), harness=dict(x=.100)))
+PEOPLE["brannoc_fighter_03"]["wears"] = _breach(dict(close=[(0, 22), (.5, 16), (2, 16)], scarf=dict(name="Scarf", thick=.015, turns=1, tail=None), bound=("Scarf", 62, 90), patches=[(("sleeve_L", 44, 42), (8, 7), "Mend"), (("front", 34, 44), (9, 8), "Mend")]),
+                                                 dict(Coat=(.062, .060, .058), Yoke=(.140, .046, .036), Scarf=(.20, .185, .155), Mend=(.045, .050, .060)), cut=dict(hem=.19), also=dict(belt_gear=dict(hammer="L", pouches=(1.0,)), harness=dict(x=.080)))
+PEOPLE["brannoc_fighter_04"]["wears"] = _breach(dict(close=[(0, 42), (2, 42)], sleeves={"L": "Yoke", "R": "Yoke"}, cuffs="Hide"), dict(Coat=(.040, .041, .046)), also=dict(belt_gear=dict(hammer="R", pouches=(.85,), roll=2.2), harness=dict(x=.076)))
 
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in PEOPLE:
