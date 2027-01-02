@@ -19,12 +19,22 @@ What is still open stands at the end.
 
 Combat isn't the priority of the game.
 
-- **On foot:** hand to hand with fists and martial arts, with a melee weapon, and at a distance with a phaser-like weapon. The form is open: turn-based in the manner of XCOM, or in real time from a third-person view with cover.
+- **On foot:** hand to hand with fists and martial arts, with a melee weapon, and at a distance with a phaser-like weapon. Tactical, in the manner of XCOM, except that the player controls only themself.
+  Whether time stops while the player decides is open.
 - **Ship against ship,** in real time: the crew handles threats by itself. The player guides how, by orders and suggestions: what comes first, which targets, where resources go, and which tactics are used.
+- **Nobody else is ever controlled by the player,** on foot or aboard. They guide the others and set priorities. The others have a mind of their own: they judge the situation, act by themselves, and sometimes do what the player doesn't agree with.
+
+## Not the same game as Star Trek: Resurgence
+
+That game (Dramatic Labs, 2023) also puts the player in the post of first officer, newly aboard. It is a story of about ten hours with two playable characters, answers against the clock, a screen that shows what everybody thinks of the player, and short action parts that critics often found clunky.
+
+- **What keeps us apart:** an open world that waits, first person, one character, no clock, no tally of relations, a captain who trusts the player, a friend who can join, and peoples of our own.
+- **What we leave to it:** a quarrel of two peoples over mines that somebody unseen stirs up, with a famous mediator aboard; a reckless captain whom the player has to take sides for or against; a first officer replaced after an accident; crew members who are turned into enemies shortly before the end.
+- **What we learn from it:** critics praised the decisions and the spirit, and disliked key-press sequences and small games in between. So we have few mechanics, each used throughout the game.
 
 ## Still open
 
 - Whether the player ever flies a ship or shuttlecraft by hand.
-- The form of fighting on foot, and what happens when the player loses.
+- Whether time stops while the player decides in a fight on foot, and what happens when they lose.
 - What a scan gives the player, and what they do with it.
 - Which other guides have to change to match this file.

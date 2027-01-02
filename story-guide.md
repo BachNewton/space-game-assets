@@ -253,7 +253,7 @@ For both:
 - **A battle is about something other than winning:** someone to be got out, something to be stopped, time for others. Breaking off and talking are always possible, if the other side would do it.
 - **What it did stays.** Damage, the wounded and the dead are still there afterward, aboard and in what people say.
 - **Everybody has something that makes them stop,** our own ship included. The player can find out what it is: by asking, by scanning, by listening, or from an earlier story.
-- **An order is spoken to somebody at a post.** That person may object once, briefly, in their own voice, and then does it well.
+- **An order is spoken to somebody at a post.** That person may object once, briefly, in their own voice. Mostly they then do it well. Somebody who can't answer for it does something else, says so, and has a reason that fits who they are.
 - **The other side answers.** Each bold order brings something back: a word, a countermove, a call from the engine room. Without that it is a switch and not a battle.
 - **Leaving, doing nothing and losing are ends like the others.** Each has its consequences, and the story goes on after it.
 
