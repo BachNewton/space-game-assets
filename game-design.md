@@ -20,7 +20,9 @@ What is still open stands at the end.
 Combat isn't the priority of the game.
 
 - **On foot:** hand to hand with fists and martial arts, with a melee weapon, and at a distance with a phaser-like weapon. Tactical, in the manner of XCOM, except that the player controls only themself.
-  Whether time stops while the player decides is open.
+  - **Nothing moves forward until the player has decided, and it never looks frozen:** everybody keeps moving, ducking, calling and firing in a loop that changes nothing. Then everybody acts at once for a few seconds, the player, the crew and the other side.
+  - **The places come first, and never a grid.** Ships, stations and worlds are built as real places to walk through. A fight uses the furniture that is there: a table, a console, a doorway.
+    Proposed (Claude): spots with cover are found by a tool from the shapes that are there, and movement is free, without tiles.
 - **Ship against ship,** in real time: the crew handles threats by itself. The player guides how, by orders and suggestions: what comes first, which targets, where resources go, and which tactics are used.
 - **Nobody else is ever controlled by the player,** on foot or aboard. They guide the others and set priorities. The others have a mind of their own: they judge the situation, act by themselves, and sometimes do what the player doesn't agree with.
 
@@ -35,6 +37,7 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 ## Still open
 
 - Whether the player ever flies a ship or shuttlecraft by hand.
-- Whether time stops while the player decides in a fight on foot, and what happens when they lose.
+- From where one sees a fight on foot: through the player's eyes, over the shoulder, or from above.
+- What happens when the player loses a fight.
 - What a scan gives the player, and what they do with it.
 - Which other guides have to change to match this file.
