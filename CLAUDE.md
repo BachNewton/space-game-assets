@@ -74,7 +74,7 @@ New models and pictures in a culture's folder appear on the site by themselves. 
   Runs that render and bake nothing (building, converting, measuring) go with `--shape`: they have a line of their own and never wait
   for the graphics card, and go to our other computer when this one is busy. **Plain Python that computes for more than a moment goes the same way**: `--shape --python <script>`.
   Never start such a script directly, because then it stays here and nobody waits for it. Hold a turn only while something works. Long batches that nobody waits for go last: `LATER` in that file.
-  It also hands work to other computers by itself: checks and long batches to GitHub's free runners, and checks and pictures to another computer of ours, when
+  It also hands work to other computers by itself: checks and long batches to GitHub's free runners, and checks, shapes and pictures to another computer of ours, when
   `tools/slots/remote` names one and it answers. Among the arguments, `--here` keeps a run here, `--there` sends it to our other computer, and `--farm` to GitHub.
   Everything on GitHub can be read by anyone; `tools/farm.py` says how to fetch results when whoever waited for them is gone.
 - **Use the eGPU (an RTX 4070) when it is connected.** It is much faster, and Blender picks it by itself. Before a big batch, check
