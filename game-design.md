@@ -20,6 +20,7 @@ What is still open stands at the end.
 - **The player chooses who comes along,** as in Mass Effect. There are two kinds of people to choose from:
   - **Crew members with a story.** They are more skilled, a mission together builds the relationship, and if they die they are gone from every story.
   - **Crew members without a story.** They can die without any consequence for a story. They are less skilled and capable, and a mission with them builds no relationship.
+- **Some missions need certain people.** Then these have to come along, and the player chooses the rest.
 - **To prepare is to understand what one is going into:** by scanning, by diplomacy, and by talking to other cultures. Sometimes the player is underprepared and has to work it out on the spot.
 - **Little to manage.** Which gear can be chosen, if any, is decided later. It won't be much.
 
