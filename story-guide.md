@@ -152,19 +152,18 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 - **A first officer knows every station a little and owns none.** They can take the helm for an hour or hold a lamp in the engine room, and somebody else there is better at it. What only they can do is understand the whole, listen, guide, and help to decide.
 - **Story comes through what that person can see and hear.** No scene that the player isn't in. What happens elsewhere arrives by a voice, a face or a trace.
 
-## A friend comes: the visiting captain
+## A friend comes: a guest aboard
 
-**In their own world every player is the first officer. In a friend's world they are the captain of another ship.** They come when called, help from their own bridge, or go aboard the friend's ship and take part in the story there.
+**A second player is a close friend of the first officer, who visits them aboard and is swept up in the story.** They live in the guest quarters, know the first officer from before, and hold no rank on this ship.
 
-- **The world and its story belong to the host.** The visitor changes what happens in it by what they do, like anybody else who lives there.
-- **Nobody commands the other.** A captain stands above a first officer, and has nothing to say on somebody else's ship. The host's captain receives the visitor as an equal. That gives both players something the other lacks.
-- **From the outside:** the visitor's ship can tow, shield, search, carry people, stand between two sides, or be somewhere else at the same moment. It is their ship and their crew that they put at risk.
-- **Aboard as a guest:** the crew of the host talks to the visitor differently. They ask a strange captain for things that they wouldn't ask their own first officer, they are more polite, and some are less honest. Two players who compare what they heard know more than one.
-- **The visitor never fills a station** and is never needed for one. Every story works without them. With them it gets more roads, and not more of the same.
-- **What the two want may differ.** The visitor's ship has a crew, a people and orders of its own. A dilemma may put them on two sides, and then the other side has a voice and reasons. The game never makes them enemies, and never says who was right.
-- **Coming and going are part of the world:** a ship arrives and hails, a ship takes its leave. Nobody appears out of nothing, and nobody in the middle of a talk falls silent because a player has left.
-- **The host's time counts.** An evening passes when the host spends it, and the visitor is asked first.
-- **In talks** each speaks for themself, and nobody votes. Whoever was asked answers. What the other says at that table is heard by everyone there.
+- **The world and its story belong to the host.** Only the host saves, and the guest takes no progress home. What the guest does still counts in the host's world, and people remember it.
+- **In talks** the guest may speak wherever it makes sense that they do. Where a story needs a talk to be private, they listen in silence, and nobody in the scene takes notice of them.
+- **The crew treats them as a guest:** they tell the friend things that they wouldn't tell their first officer, ask how long the two have known each other, and are more polite. What they say differs, and so two players who compare notes know more than one.
+- **In a fight they are a partner.** They decide for themself, and everything waits until both have decided.
+- **They go along on away missions** like anybody else of the team, and their science tool adds to the picture.
+- **They are never needed.** Every story works without them. With them it gets more roads, and not more of the same.
+- **Coming and going are part of the world:** a shuttlecraft docks, somebody says goodbye at the lock, or the friend has gone to lie down. Nobody falls silent in the middle of a sentence because a player has left.
+- **The host's time counts.** An evening passes when the host spends it, and the guest is asked first.
 
 ## An open world: the story can wait
 

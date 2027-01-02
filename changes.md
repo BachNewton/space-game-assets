@@ -37,6 +37,10 @@ For engineers who already load these assets. The notes of release v3 come from t
   material of its own, `HairClose`. Cloth uses `KHR_materials_sheen`, and bone weights are 16-bit normalized numbers.
 - **The people of the first day** have their own models: `common-resolve/crew/officer_sarkis.glb`, `officer_brandt.glb`, `officer_koskinen.glb`, `officer_lindqvist.glb`, and `common-resolve/civilians/human_anton.glb` and `human_nare_child.glb`.
   `officer_ochre.glb` is Ruiz, with a built left hand (`Hand_Shell`, `Hand_Metal`, `Hand_Grip`). Hair is made of narrow strips and single hairs with alpha, up to 60,000 triangles a person.
+- **Everybody's stance** is new: `Idle` lasts 8 to 14 seconds and differs from person to person, with resting hands and feet under the hips. `Seated`, `Talk` and `Listen` follow it. Trousers fall in folds over the shoe. Slate's tunic is a grayer blue.
+- **New people**: `common-resolve/crew/officer_park.glb` (Joon Park) and `officer_aalto.glb` (Ines Aalto); `common-resolve/civilians/human_teen_child.glb`, `human_father.glb` (with a built right hand) and `human_nare_night_child.glb` (Nare in pajamas and socks).
+  `human_resident` and `human_townsperson` are made anew: the nodes of the apron, the cap and the arm bands are gone.
+- **New clips of single people**: `Kneel`, `Seated_Floor`, `Seated_Floor_Listen` and `Seated_Knit`, the last with `common-resolve/equipment/knitting.glb`. New nodes `Socks` and `Bandage_R` (`building-a-game.md`, "The body").
 - **Physics for what hangs loose**, where a person has it: bones `Sway_<what>_<nn>` with the numbers of `VRMC_springBone` 1.0 in their extras, capsules in `extras.sway_body` of the hips, and loose cloth in `TEXCOORD_1` with
   `extras.cloth`. It is optional: everything looks right without it (`building-a-game.md`, "Importing").
 - **Children** are a kind of their own: their files end in `_child.glb`, and they have every clip of an adult except fighting and weapons.
@@ -56,7 +60,7 @@ For engineers who already load these assets. The notes of release v3 come from t
   Shoal, Farthing and Skint. The moon Interest circles backward (`inclination_deg` 178.1). In `effects/weather.json`, Crucible has no air and Stillhammer no lightning. Sweetheart Deal, Tarn, Quench, Second Hand, Sealing
   and Brinewell have weather now.
 - **New culture** `idrin`, the administrators of the Mandate: planned, no model yet.
-- **Co-op:** a player who joins a friend's world is the captain of a different ship, and may come aboard the friend's ship.
+- **Co-op:** a player who joins a friend's world is a guest aboard the same ship. Only the host saves.
 - **Instruments have a `format`,** 2D or 3D, and the reason for it. `draw` says how an engine puts each on a pane, and `depth` how deep a 3D one is.
 - **Touch panels are instruments now:** `keys_<desk>` for eight desks, `sliders` and `door`, with one part for each key.
 - **Instruments drawn larger.** `ship` is the real outline of the Common Resolve, lying with her bow to the right, with the new parts `areas` (`sphere`, `petals`, `tanks`, `engines`, `coil`). `target` has `their_shield_port` and `their_shield_starboard`.

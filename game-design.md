@@ -46,8 +46,12 @@ What is still open stands at the end.
 
 ## Playing with a friend
 
-- **It is part of the game from the first version.** A friend comes as the captain of another ship (`story-guide.md`, "A friend comes: the visiting captain").
-- Proposed (Claude): a fight goes on once both have decided. A journey is skipped once both agree. Only the host saves and loads, because it is the host's world.
+- **It is part of the game from the first version.**
+- **The friend is a guest in the host's world:** a close friend of the first officer, who visits the ship and is swept up in the events of the story (`story-guide.md`, "A friend comes: a guest aboard").
+- **Only the host saves progress.** The guest keeps none.
+- **In conversations** the guest can take part wherever it makes sense. Where the story needs a talk to be private, they watch in silence.
+- **In combat** they are a partner, and the game waits until both players have decided.
+- Proposed (Claude): a journey is skipped once both agree.
 
 ## Combat
 
@@ -73,7 +77,7 @@ Combat isn't the priority of the game.
 
 That game (Dramatic Labs, 2023) also puts the player in the post of first officer, newly aboard. It is a story of about ten hours with two playable characters, answers against the clock, a screen that shows what everybody thinks of the player, and short action parts that critics often found clunky.
 
-- **What keeps us apart:** an open world that waits, first person, one character, no clock, no tally of relations, a captain who trusts the player, a friend who can join, and peoples of our own.
+- **What keeps us apart:** an open world that waits, first person, one character, no clock, no tally of relations, a captain who trusts the player, a friend who can join as a guest, and peoples of our own.
 - **What we leave to it:** a quarrel of two peoples over mines that somebody unseen stirs up, with a famous mediator aboard; a reckless captain whom the player has to take sides for or against; a first officer replaced after an accident; crew members who are turned into enemies shortly before the end.
 - **What we learn from it:** critics praised the decisions and the spirit, and disliked key-press sequences and small games in between. So we have few mechanics, each used throughout the game.
 
@@ -81,5 +85,5 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 - Whether gear is chosen before an away mission. Deferred.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
-- Whether a friend visits or plays the whole game along, and what they take home to their own world.
+- Who the player's character is: made by the player or given, and whether they speak aloud.
 - Which other guides have to change to match this file.

@@ -51,8 +51,8 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Write code for a kind, never for one ship.** All ships share their clips, kinds of markers and rooms, and so do all stations, people and weapons. Wire up
   one, then loop over the catalog. If you are typing the name of a ship into code, stop: read it from the entry.
 - **First person, always.** No camera behind the ship or the person. The HUD is small and holds only what the world can't say. The player flies from the seat at the helm (`Seat_nn`), reads the glass on the console, and hears the crew. `ui/style.md`, "Through your own eyes", says where each thing is shown.
-- **The player is the first officer.** They can help at any station and are responsible for none. A friend who joins is the captain of another ship: two bridges, two crews, and either can go aboard the other
-  (`story-guide.md`, "A friend comes"). The host's world and story count. Write down for each deed (`did`) which player did it.
+- **The player is the first officer.** They can help at any station and are responsible for none. A friend who joins is a guest aboard the same ship, a close friend of the first officer
+  (`story-guide.md`, "A friend comes"). The world, the story and the saved game are the host's. Write down for each deed (`did`) which player did it.
 - **Names depend on who speaks.** A people and its home world have a name of their own and names that others use (`language` of a `culture`, `names` of a `world`). Show the name that belongs to whoever drew the chart or made the sign. `say` is the pronunciation for voices.
 - **Not every people uses the transporter,** and some ships have no pads: `transporter` of a `culture` (`use`, `pads`). The room exists on every ship all the same.
 - **What a people thinks of changed genes and of implants:** `body` of a `culture` (`genes`, `implants`, each with `use` and `view`; `with_guests`, `doubt`, `seen`).
@@ -326,6 +326,9 @@ missing, play its cue in the middle of the line.
 **The body.**
 
 - Legs and hips play where somebody is: `Idle`, `Seated`, `Walk`. Gestures go on top, from `chest` to the fingers, neck and head, as the **difference** to the first pose of `Idle`, so that they also fit somebody seated. Blend the `Fold_…` shapes of the clothes by the same share.
+- **Clips of single people.** `Kneel` (on one knee, one hand on the other) and `Seated_Floor` (knees drawn up; the origin is the floor under the hips) loop. In `Seated_Floor_Listen` the left ear is at a wall. `Seated_Knit` is played on a `Seat_` marker:
+  hang `Work` of `common-resolve/equipment/knitting.glb` on `Hand_L` and its `Needle_R` on `Hand_R`. Look for the clip in the model and use `Seated` or `Crouch` when it isn't there.
+- **Parts to hide.** `Socks` are inside the shoes: hide `Shoes`, and lower the model by about 2 cm, for somebody in socks. `Bandage_R` on Ruiz covers a burned right hand: hide it when the hand is well.
 - **At a table.** Some people sit with a thing before them that their story needs. They have `Seated_Hand_Rest` (loops: the right hand lies flat on the thing), `Seated_Press` (the forefinger presses its key; begins and ends in the first pose of `Seated_Hand_Rest`) and `Seated_Listen` (loops: the head bows a little).
   In the person's movement file each of these clips says how high the table must be (`table_top_m`), where the thing stands, measured from the person's origin (`thing_xyz_m`, X to the person's left, Y to the back, Z up, as in Blender), how large it is, where its key is, and when it is pressed and let go (`presses_at_s`, `lets_go_at_s`). Play the thing's own `Press` clip then.
 - A gesture that has begun may end. To cut it short, fade out over about 0.3 s. If a hand holds something, only the other arm gestures.
