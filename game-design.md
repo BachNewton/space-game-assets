@@ -27,9 +27,11 @@ Combat isn't the priority of the game.
   - **The science tool shows where everybody is,** on its own screen in the player's hand. It scans for life. Aboard, the ship's sensors feed it, so as a rule the position of every enemy is known exactly.
     On an away mission there are no such sensors. There the tools of the whole team work together by themselves and work out positions from several places at once. So the more of them there are, and the further apart they stand, the better the picture.
     Proposed (Claude): while nothing moves forward, the player may lean out and look around without risk.
-  - **Death is final, for the player and for the crew.** So fights are very rare, and each is a great risk. When one goes badly, running is the better choice.
+  - **Whoever dies is dead, the player as well as the crew.** So fights are very rare, and each is a great risk. When one goes badly, running is the better choice.
+    But not every fight has a way out: sometimes the only way is through.
+  - **The player can save whenever they like, and go back to any save.** If the player's character dies, they load an earlier one. That makes preparing before a fight important.
   - **The wounded have to get to the medical bay.** To retreat and recover is better than to die.
-    Proposed (Claude): there is always a way to retreat and it can be seen from the start; somebody who goes down is wounded first, and dies only if nobody gets them out.
+  - **What happens to the wounded depends on whom one fights.** Some peoples use weapons set to stun and fight to stop a person. Others fight to kill, and some of them show no mercy to those who are down. It follows from their culture (`universe-guide.md` section 33).
 - **Ship against ship,** in real time: the crew handles threats by itself. The player guides how, by orders and suggestions: what comes first, which targets, where resources go, and which tactics are used.
 - **Nobody else is ever controlled by the player,** on foot or aboard. They guide the others and set priorities. The others have a mind of their own: they judge the situation, act by themselves, and sometimes do what the player doesn't agree with.
 
@@ -44,7 +46,7 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 ## Still open
 
 - Whether the player ever flies a ship or shuttlecraft by hand.
-- How the game goes on when the player's character dies.
+- How one prepares for a fight.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
 - What a scan gives the player, and what they do with it.
 - Which other guides have to change to match this file.

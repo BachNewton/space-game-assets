@@ -365,6 +365,9 @@ Melee_Guard_2H, Melee_Light_2H, Melee_Heavy_2H, Melee_Draw, Melee_Put_Away, Carr
 and `tools/retarget.py` then makes all of them from a library of natural movement (both are explained at the top of their files). Feet must not slide or sink.
 
 - People move composed, alert and economical: trained, and often under pressure. No bounce, no waving, no fidgeting. `Greeting` is a hand on the chest and a bow of the head.
+- **Everybody stands in their own way.** `Idle` is one shared base: the arms hang by their weight, the hands rest, the feet are under the hips, the weight moves from one leg to the other. Over it lies the person's `manner`,
+  an entry of `MANNERS` in `tools/retarget.py`: Brandt's hands look for something to do, Anton waits at a door, Lindqvist hardly stirs. For a new person, pick one or add a line, and name it under `movement` in the description.
+- **Clips that only some people need** are in `EXTRAS` of the same file: `Kneel`, `Seated_Floor`, `Seated_Floor_Listen` (an ear at the wall on the left), `Seated_Knit`, and three for a table. `also` under `movement` names them.
 - **Seats**: put the person on the `Seat_` marker, for `Sit`, `Seated` and `Stand_Up` alike. `<person>.movement.json` says how far in front of it `Sit` begins (`stand_in_front_m`).
 - **Beds**: put the person on the `Bed_` marker, which is on top of the mattress, for `Lying`.
 - **Without weight**: `Push_Off` ends in the pose of `Float`. `Catch_Grip` begins in it and ends holding on, and `Land` begins in it and ends standing. The engine moves the person.
@@ -939,3 +942,31 @@ Tenders, Likewise and Idrin have no starships of their own, and serve on those o
 - **Nobody stands for their people.** Somebody far from home has a reason to be there, and often disagrees with those who stayed.
 - **Crowds, beds and clothes follow the numbers.** Whoever fills a room takes the mix from `company`: `own_share`, and `others` with the most frequent first. A uniform keeps its cut and colors, and is made to fit each body.
 - **A station or a city is more mixed than a ship of the same people,** because others come there to trade, study or hide. Only the Selvane keep even that out of sight.
+
+## 33. To stop or to kill? How each people fights on foot, and what it does with the wounded
+
+**What happens to somebody who goes down depends on who stands over them.** Some peoples fight to stop a person, others to end them, and a player can know it beforehand: from the weapons, from a conversation, from those who came back. First draft; what single people do may differ.
+
+| People | They fight to | With an enemy who is down | If you give up | If you run |
+|---|---|---|---|---|
+| Human | Stop. Weapons start on stun | Treat them, after their own | Accepted, and you are fed | Let you go |
+| Marowen | Stop, with lines that hold | Pull them out, and talk | Accepted | Let you go |
+| Hallin | Get somebody out. They rarely begin | Carry them home with their own | Accepted | Let you go, and call after you that it is cold |
+| Tenders | Keep others off while people get away | Patch up whoever lies in reach | They wouldn't know what to do with you | Let you go |
+| Likewise | Stop, and hate every moment | Stay with them | Accepted | Let you go |
+| Oshene | Get away. Then one shot, and it kills | Leave a marker for others to find them | Accepted, with a witness | They were gone before you |
+| Lorune | Keep you out. Shots are for whoever crosses the line | Treat them, outside the archive | Accepted, and searched for pages | Let you go, without the page |
+| Pellin | Get away with what they came for | Leave them, and take the boots | Accepted, for a price | Relieved |
+| Stelk | Take you whole. Clamps and charges | Treated, entered, and held for trial | By the book, and for a long time | Pursue, by procedure |
+| Ombrey | End it at the lowest price, mostly by stunning | Treated if somebody will pay | Accepted. It is called a settlement | Let you go, and send a bill |
+| Brannoc | Break the line. Face to face, and it kills | Whoever stood their ground is spared and honored | Accepted, if you say so aloud and keep it | Hunt you: that is the one thing they despise |
+| Amarit | Hold until the last stranger is out, whatever it takes | No time for them, and they remember it | Accepted, unless you are of the Directorate. Then nobody can promise it | Let you go |
+| Selvane | Kill once, quietly. They don't hold a field | End whoever saw a face | Only if you know something | Nobody comes after you that you would notice |
+| Kesh | Reach the objective. Losses are planned, yours and theirs | End them: no order provides for prisoners | No order provides for it. A single Kesh may hesitate | Let you go, unless you are the objective |
+| The Joined | Lose nobody. Their weapons only still you | Take them in | Take you in | Follow without hurry |
+
+The Idrin don't fight. They wait until it is over, and read out what comes next.
+
+- **So losing means something else each time:** a cell, a bill, a bed among strangers, a voice that isn't one's own any more, or death. With the Kesh, the Selvane and sometimes the Brannoc, whoever is left behind is dead.
+- **The gentle peoples aren't harmless and the deadly ones aren't monsters.** Each way has a reason in what happened to them, and somebody among them who does otherwise.
+- **The player's side has a way too.** Whether their own weapons are set to stun is their decision, and others remember it.
