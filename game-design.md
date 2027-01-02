@@ -23,6 +23,11 @@ What is still open stands at the end.
 - **To prepare is to understand what one is going into:** by scanning, by diplomacy, and by talking to other cultures. Sometimes the player is underprepared and has to work it out on the spot.
 - **Little to manage.** Which gear can be chosen, if any, is decided later. It won't be much.
 
+## Relationships
+
+- **They grow through deeds, missions and time together.** Proposed (Claude): the player never sees a number for it.
+- **No romance for now.** It is hard to write, and a first officer can hardly have a relationship with somebody they command. Later it may become possible, most likely with a civilian aboard.
+
 ## Combat
 
 Combat isn't the priority of the game.
@@ -55,7 +60,6 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 - Whether the player ever flies a ship or shuttlecraft by hand.
 - Whether gear is chosen before an away mission. Deferred.
-- What relationships lead to, and whether romance is possible.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
 - What a scan gives the player, and what they do with it.
 - Which other guides have to change to match this file.
