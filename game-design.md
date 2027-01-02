@@ -44,6 +44,11 @@ What is still open stands at the end.
 - **They grow through deeds, missions and time together.** Proposed (Claude): the player never sees a number for it.
 - **No romance for now.** It is hard to write, and a first officer can hardly have a relationship with somebody they command. Later it may become possible, most likely with a civilian aboard.
 
+## Playing with a friend
+
+- **It is part of the game from the first version.** A friend comes as the captain of another ship (`story-guide.md`, "A friend comes: the visiting captain").
+- Proposed (Claude): a fight goes on once both have decided. A journey is skipped once both agree. Only the host saves and loads, because it is the host's world.
+
 ## Combat
 
 Combat isn't the priority of the game.
@@ -76,5 +81,5 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 - Whether gear is chosen before an away mission. Deferred.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
-- Whether the game can be played with a friend from the start.
+- Whether a friend visits or plays the whole game along, and what they take home to their own world.
 - Which other guides have to change to match this file.
