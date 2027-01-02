@@ -47,7 +47,8 @@ What is still open stands at the end.
 ## Playing with a friend
 
 - **It is part of the game from the first version.**
-- **The friend is a guest in the host's world:** a close friend of the first officer, who visits the ship and is swept up in the events of the story (`story-guide.md`, "A friend comes: a guest aboard").
+- **The friend is a guest in the host's world:** a close friend of the first officer, who visits the ship and is swept up in the events of the story (`story-guide.md`, "A friend comes: the visiting captain").
+- **They are a captain, and can have a ship of their own** if they like, with the last word on everything it does. It is mostly a vessel: no story happens on it.
 - **Only the host saves progress.** The guest keeps none.
 - **In conversations** the guest can take part wherever it makes sense. Where the story needs a talk to be private, they watch in silence.
 - **In combat** they are a partner, and the game waits until both players have decided.

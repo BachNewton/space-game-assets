@@ -152,17 +152,19 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 - **A first officer knows every station a little and owns none.** They can take the helm for an hour or hold a lamp in the engine room, and somebody else there is better at it. What only they can do is understand the whole, listen, guide, and help to decide.
 - **Story comes through what that person can see and hear.** No scene that the player isn't in. What happens elsewhere arrives by a voice, a face or a trace.
 
-## A friend comes: a guest aboard
+## A friend comes: the visiting captain
 
-**A second player is a close friend of the first officer, who visits them aboard and is swept up in the story.** They live in the guest quarters, know the first officer from before, and hold no rank on this ship.
+**A second player is a close friend of the first officer and captain of a ship of their own. They visit, and are swept up in the story.** They know the first officer from before. Aboard the host's ship they are a guest and command nobody.
 
 - **The world and its story belong to the host.** Only the host saves, and the guest takes no progress home. What the guest does still counts in the host's world, and people remember it.
+- **Their own ship is theirs alone.** If they want one, it travels along, and they have the last word on everything it does: where it goes, whether it fights, whom it takes aboard. It can tow, shield, search and carry people. Whoever would rather do without comes by shuttlecraft.
+- **No story happens on it.** It is a vessel with a crew that does its work and has no stories of its own. The stories are on the host's ship and out in the world.
 - **In talks** the guest may speak wherever it makes sense that they do. Where a story needs a talk to be private, they listen in silence, and nobody in the scene takes notice of them.
 - **The crew treats them as a guest:** they tell the friend things that they wouldn't tell their first officer, ask how long the two have known each other, and are more polite. What they say differs, and so two players who compare notes know more than one.
 - **In a fight they are a partner.** They decide for themself, and everything waits until both have decided.
 - **They go along on away missions** like anybody else of the team, and their science tool adds to the picture.
 - **They are never needed.** Every story works without them. With them it gets more roads, and not more of the same.
-- **Coming and going are part of the world:** a shuttlecraft docks, somebody says goodbye at the lock, or the friend has gone to lie down. Nobody falls silent in the middle of a sentence because a player has left.
+- **Coming and going are part of the world:** a ship arrives and hails, a ship takes its leave, somebody says goodbye at the lock, or the friend has gone to lie down. Nobody falls silent in the middle of a sentence because a player has left.
 - **The host's time counts.** An evening passes when the host spends it, and the guest is asked first.
 
 ## An open world: the story can wait

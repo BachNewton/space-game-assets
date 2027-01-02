@@ -60,7 +60,7 @@ For engineers who already load these assets. The notes of release v3 come from t
   Shoal, Farthing and Skint. The moon Interest circles backward (`inclination_deg` 178.1). In `effects/weather.json`, Crucible has no air and Stillhammer no lightning. Sweetheart Deal, Tarn, Quench, Second Hand, Sealing
   and Brinewell have weather now.
 - **New culture** `idrin`, the administrators of the Mandate: planned, no model yet.
-- **Co-op:** a player who joins a friend's world is a guest aboard the same ship. Only the host saves.
+- **Co-op:** a player who joins a friend's world is a guest aboard the same ship, and can have a ship of their own, of which they are the captain. Only the host saves.
 - **Instruments have a `format`,** 2D or 3D, and the reason for it. `draw` says how an engine puts each on a pane, and `depth` how deep a 3D one is.
 - **Touch panels are instruments now:** `keys_<desk>` for eight desks, `sliders` and `door`, with one part for each key.
 - **Instruments drawn larger.** `ship` is the real outline of the Common Resolve, lying with her bow to the right, with the new parts `areas` (`sphere`, `petals`, `tanks`, `engines`, `coil`). `target` has `their_shield_port` and `their_shield_starboard`.
