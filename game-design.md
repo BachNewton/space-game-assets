@@ -12,19 +12,19 @@ What is still open stands at the end.
 - **They look through a viewfinder**, which can show a camera on the outside of the ship.
 - **They look out of the windows.** Space, worlds from orbit, other celestial bodies and rare events in space are there to be enjoyed, and time is spent on it.
 - **They advise the captain:** where to go, what to decide, which missions to take on, and when.
+  The captain is easygoing, trusts them and does what they say. Now and then a story has the captain disagree and goes in a direction that the player can guide but not control, or has no say in at all.
 - **They explore:** with the starship and its scanners, and on away missions with a scanning tool in the hand.
 
 ## Combat
 
-Combat is in real time, and isn't the priority of the game.
+Combat isn't the priority of the game.
 
-- **On foot:** hand to hand with fists and martial arts, with a melee weapon, and at a distance with a phaser-like weapon.
-- **Ship against ship:** mostly automated. The player decides in real time where resources go, which targets come first, and which tactics are used.
+- **On foot:** hand to hand with fists and martial arts, with a melee weapon, and at a distance with a phaser-like weapon. The form is open: turn-based in the manner of XCOM, or in real time from a third-person view with cover.
+- **Ship against ship,** in real time: the crew handles threats by itself. The player guides how, by orders and suggestions: what comes first, which targets, where resources go, and which tactics are used.
 
 ## Still open
 
-- What happens when the captain disagrees with the player.
 - Whether the player ever flies a ship or shuttlecraft by hand.
-- How deep fighting on foot goes, and what happens when the player loses.
+- The form of fighting on foot, and what happens when the player loses.
 - What a scan gives the player, and what they do with it.
 - Which other guides have to change to match this file.
