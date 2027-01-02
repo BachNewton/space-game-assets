@@ -150,6 +150,11 @@ was done. Later stories ask for those facts. Small pieces that wait for the righ
 ## Who the player is
 
 - **One certain person,** with a name, a face, a species and a past, which the story can count on. What matters to them and what they decide is up to the player, so the past never decides it for them.
+- **Commander Tessa Moreau, 36** (first draft). Tall, a little stooped from years in low freight decks, with short dark curls and a nose that broke once and healed crooked. She stands still while others talk, and people take that for patience.
+  - She comes from a ferry harbor on {human_planet_3}, where her parents ran the night boat. For twelve years she was on the supply run, last as first officer of a freighter, and knew forty harbors, each for as long as it takes to unload. She came aboard with one bag.
+  - She took this post to stay somewhere long enough to see what becomes of what she decided.
+  - The crew has heard that she once held a whole convoy for a day because of one parcel. Nobody knows what was in it. They ask, and the player answers, lies, or keeps it to herself.
+  - Her old friend is **Captain Jonas Weir** (first draft), her bunkmate on the supply run, and the role of a second player. He got a ship of his own first, has asked her twice to join him, and teases her about her one bag.
 - **A first officer knows every station a little and owns none.** They can take the helm for an hour or hold a lamp in the engine room, and somebody else there is better at it. What only they can do is understand the whole, listen, guide, and help to decide.
 - **Story comes through what that person can see and hear.** No scene that the player isn't in. What happens elsewhere arrives by a voice, a face or a trace.
 

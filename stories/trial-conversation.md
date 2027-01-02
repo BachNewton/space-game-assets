@@ -1,28 +1,37 @@
 # A trial: one conversation by intent and tone
 
-Halla Brandt in the engine room, on the evening before departure. It tries out the form of conversation in `game-design.md`, with what `first_day_chief` and `first_day_chief_more` tell. First draft by Claude.
+Halla Brandt in the engine room of the Common Resolve, in the evening. She needs somebody to listen to a new drive coil at night for three weeks. First draft by Claude.
+
+**It stands alone.** It works in the sandbox with a captain of the player's own making, and for the first officer of the story. `{player_title}` and `{player_name}` are filled in. Whoever knows nothing beforehand can play it to its end. Three things that can be found before it open more:
+
+- **Davit Sarkis,** in the passage aft, when spoken to: "My daughter's here. Nare. She's eight. She doesn't sleep when I'm gone. Don't tell Halla, please. She'd start arranging things." The player promises it, or doesn't.
+- **Wen Ruiz,** on the ladder in the engine room: "The coil stopped once, in dock. I got it going again, on my own. It isn't in the log. Could you not mention that?" The player promises it, or doesn't.
+- **A slip of paper** on the board beside the engine room door: "Oduya: don't let me take the nights. Not even if I ask. H. B." Oduya had the player's post before.
+
+Whoever has made no promise gets the same intents without the words about the promise.
+After the talk, the player writes a name on the list beside the door, and can change it.
 
 **How to read it.** Each part has a name, what Halla says and does, and what the player can mean. Under each intent stand its four lines: friendly, direct, formal, dry. The player picks an intent and a tone, reads the line, and says it or picks again. The tone stays as it was last set.
 `->` says where it goes on. "If dry" and the like stand only where the tone matters to her. **Only if** says what the player must know or have done; otherwise the intent isn't shown. **Then** says what the game remembers.
 The player can always say nothing, which leads to where "Silent" points, or walk away. Then Halla goes on working, and the talk goes on from the same part when they come back.
-Some answers lead back to an earlier part. Then Halla doesn't say her lines there again, and an intent that was used isn't shown any more.
+Some answers lead back to an earlier part. Then Halla doesn't say her lines there again, and an intent that was used isn't shown any more. There are never more than four at once: the later ones in a part wait until there is room.
 
 **How Halla takes the tones.** Direct is how she talks herself. Friendly reaches her when she is tired, and makes her busy otherwise. Formal tells her that something is serious. Dry she takes by the word, because she doesn't joke at work, and notices it half a second later.
 
 ### hold
-Halla *(gives the player a clamp without looking up)*: Hold this. No, the other way up. Thank you. You're the new first officer. Halla Brandt.
+Halla *(gives the player a clamp without looking up)*: Hold this. No, the other way up. Thank you. You're the new one in charge. Halla Brandt.
 
 **Introduce yourself** -> coil
 - friendly: {player_name}. I've been looking forward to this engine room. What else can I hold?
 - direct: {player_name}. Go on, I'm listening.
-- formal: Commander {player_name}, Chief. I wanted to see your engine room before we leave.
+- formal: {player_title} {player_name}, Chief. I wanted to see your engine room for myself.
 - dry: {player_name}. People usually shake my hand first.
 
 **Ask what you are holding** -> holding
 - friendly: Gladly. And what is it that I've got here?
 - direct: What is this?
 - formal: Before I let go of it, Chief, I should like to know what it is.
-- dry: If this is what keeps us in the air, I'd like to be told.
+- dry: If this is what keeps us flying, I'd like to be told.
 
 Silent -> coil
 
@@ -34,7 +43,7 @@ Halla *(takes the clamp back and fastens it)*: A clamp. It held the old coil for
 Halla *(one hand on the housing)*: That's the new coil. It moves the ship. We run it in every night, a little harder each time, until it trips. Then it shuts itself off, and the drive stops. Don't lean on that.
 
 **Ask why it has to be at night** -> night
-- friendly: At night, of all times? You must all be worn out.
+- friendly: At night, of all times? Why is that?
 - direct: Why at night?
 - formal: Is there a reason for doing this at night, Chief?
 - dry: And the coil doesn't like daylight?
@@ -43,7 +52,7 @@ Halla *(one hand on the housing)*: That's the new coil. It moves the ship. We ru
 - friendly: That sounds unpleasant. What happens to us then?
 - direct: The drive stops. How bad is that?
 - formal: What does it mean for the ship when the drive stops?
-- dry: The drive stops. I'd been told that we wanted to get somewhere.
+- dry: The drive stops. And then, do we admire the view?
 
 Silent -> who
 
@@ -56,26 +65,21 @@ Halla: We drift until somebody has it running again. An hour. Or a whole day, if
 -> who
 
 ### who
-Halla *(stops working, for the first time)*: So I want somebody up here who knows it by ear. Davit Sarkis hears it before the instruments do. Ilse Koskinen can. I can. That's all there is. I'd take Davit.
+Halla *(stops working, for the first time)*: Three weeks, and one name on the list by the door. So I want somebody up here who knows it by ear. Davit Sarkis hears it before the instruments do. Ilse Koskinen can. I can. That's all there is. I'd take Davit.
 
-**Ask why she leaves out Wen Ruiz** -> wen
-- friendly: You haven't mentioned Wen, and I'm curious. Why not?
-- direct: Why not Wen Ruiz?
-- formal: Wen Ruiz is on your staff as well. Is there something against it?
-- dry: That's three names. I count four people down here.
+**Agree to Davit** -> agreed
+If the player knows about his daughter, the intent reads: Agree to Davit, and say nothing about his daughter.
+- friendly: Then let's take Davit. You know him, and that's good enough for me.
+- direct: Good. Davit has the nights.
+- formal: Agreed, Chief. I'll put Mr. Sarkis down for the nights.
+- dry: I had prepared for an argument. Davit, then.
+Then: Davit is on the list for the nights. It can be changed until the list is hung up.
 
-**Ask whether she would take the nights herself. Nothing is settled by it** -> herself
-- friendly: You said you can, too. Would you want to? I'm only asking.
-- direct: Would you do it yourself? I haven't decided anything.
-- formal: Would you be available for the nights yourself, Chief? It isn't an order.
-- dry: You named yourself last. Was that modesty, or an offer? I'm only asking.
-
-**Ask whether two people could share the nights** -> share
-Only if: she has answered about Wen.
-- friendly: Three weeks is a lot for one person. Could two of them share it?
-- direct: Could two people share the nights?
-- formal: Would it be possible to divide the nights between two people?
-- dry: Three weeks, and one person. Is that a rule of the coil's, or could two share?
+**Ask who else there is** -> others
+- friendly: Let's go through them together. Who else have we got?
+- direct: Who else is there?
+- formal: I'd like to hear the alternatives, Chief.
+- dry: And if Davit gets a cold? Who else is there?
 
 **Rule out Davit, and keep his reason to yourself, as you promised him** -> reason; if formal -> reason_formal
 Only if: Davit has told the player about his daughter, and the player promised to keep it.
@@ -86,29 +90,85 @@ Only if: Davit has told the player about his daughter, and the player promised t
 
 **Tell her that Davit's daughter is aboard, which you promised him to keep to yourself** -> daughter
 Only if: the same.
-- friendly: Davit would hate me for this, but you should know. Nare is aboard, and she doesn't sleep.
+- friendly: Davit asked me not to tell you, but I think you should know. His daughter is aboard. She doesn't sleep when he's gone.
 - direct: Davit's daughter is aboard. She doesn't sleep when he's gone. He asked me not to tell you.
-- formal: Chief, I'm breaking a promise. Mr. Sarkis's daughter is aboard, and she can't sleep without him.
-- dry: I promised Davit to keep quiet. That went well. His daughter is aboard, and she doesn't sleep.
+- formal: Chief, I'm breaking a promise. Mr. Sarkis's daughter is aboard, and she doesn't sleep when he is on duty.
+- dry: I promised Davit to keep quiet. That went well. His daughter is aboard. She doesn't sleep when he's gone.
 Then: Davit will hear of it, and trusts the player less.
 
 Silent -> herself_offers
 
+### agreed
+Halla *(lets her shoulders down)*: Davit. Good. Then I can sleep.
+-> log
+
+### others
+Halla *(counts on her fingers)*: Ilse. Me. Wen, some day.
+
+**Ask why not Wen Ruiz, now** -> wen
+- friendly: You said some day, for Wen. Why not now?
+- direct: Why not Wen, now?
+- formal: Wen Ruiz is on your staff as well. Is there something against it now?
+- dry: Some day. Wen is right up there on the ladder. Why not now?
+
+**Suggest Ilse, if she agrees** -> ilse
+- friendly: Then let's take Ilse. But only if she'd really like to.
+- direct: Ilse, then. If she says yes.
+- formal: I'd suggest Ms. Koskinen, provided that she agrees.
+- dry: Ilse, then. If she agrees, and not only because somebody has asked her.
+
+**Ask whether two people could share the nights** -> share
+- friendly: Three weeks is a lot for one person. Could two of them share it?
+- direct: Could two people share the nights?
+- formal: Would it be possible to divide the nights between two people?
+- dry: Three weeks, and one person. Is that a rule of the coil's, or could two share?
+
+**Ask whether she would take the nights herself. Nothing is settled by it** -> herself
+Only if: she hasn't offered it yet.
+- friendly: You said you can, too. Would you want to? I'm only asking.
+- direct: Would you do it yourself? I haven't decided anything.
+- formal: Would you be available for the nights yourself, Chief? It isn't an order.
+- dry: You named yourself rather quietly. Would you want to? I'm only asking.
+
+**Propose that Wen sits beside whoever has the nights, and learns it** -> train; if formal -> train_formal
+Only if: she has answered about Wen.
+- friendly: And if Wen sat beside them, and learned to hear it? Nobody is born with that.
+- direct: Put Wen beside whoever has the nights. To learn it.
+- formal: I propose to assign Wen Ruiz to the night watch as well, in training, beside whoever leads it.
+- dry: A year gets shorter if one starts. Put Wen beside whoever has the nights, to learn it.
+Then: Wen is on the list as the second person.
+
+As in `who`, as long as nothing is settled about Davit: **Rule out Davit, and keep his reason to yourself, as you promised him**
+
+Silent -> open_
+
 ### wen
 Halla *(nods toward Wen's boots, high up on the ladder)*: In a year. Wen's quicker than I am. I want somebody up here who has been wrong a few times.
--> who
+-> others
 
 ### share
-Halla *(takes the player's hand and lays it on a screw)*: You can share them. But its tone changes from night to night, and only somebody who heard it yesterday notices. Feel that? With two people, nobody does.
--> who
+Halla *(takes the player's hand and lays it on a screw)*: You can share them. But its tone changes from night to night, and only somebody who heard it yesterday notices. Like this screw. Feel that? It's looser than yesterday. You can't know that. I can.
+-> others
+
+### ilse
+Halla: Ilse has had every night since spring. She'd say yes. She always says yes. Ask her, and then ask her again when her husband's sitting beside her.
+-> log
+
+### train
+Halla *(has to think about it)*: Two pairs of ears, and one of them decides. Yes. Wen will hate it for a week. Do it.
+-> log
+
+### train_formal
+Halla *(has to think about it)*: Assign. Yes. Say it to Wen just like that. Then it's a post, and not school.
+-> log
 
 ### reason
 Halla *(looks at the player now)*: Is he ill? No. Don't tell me. I'll stop asking.
--> herself_offers
+-> others
 
 ### reason_formal
 Halla *(puts the tool down)*: In confidence. Then it's something bad. No, don't tell me. But if he needs anything, he's to come to me.
--> herself_offers
+-> others
 
 ### daughter
 Halla: Nare's here? He told me next year. There's a cabin beside the school, he can have other hours. I'll go and see him now. Why didn't he just *(Her hands have already packed the tools. Now they stop.)*
@@ -130,11 +190,11 @@ Silent -> herself_offers
 
 ### wait_for_him
 Halla *(unpacks one tool again)*: This evening. Good. I can wait. I'm good at that. I'll do the pump meanwhile.
--> herself_offers
+-> others
 
 ### solve_it
 Halla *(looks at her hands)*: I'd only have... There's a cabin standing empty. That's all it is. It's empty.
--> herself_offers
+-> others
 
 ### herself_offers
 Halla: Then it's me. That's all right. I'm here anyway.
@@ -152,7 +212,7 @@ Only if: the player has read Halla's note in Oduya's papers.
 - friendly: No, Halla. You asked Oduya not to let you, and I won't let you either.
 - direct: No. You wrote to Oduya that she shouldn't let you. I'm not letting you.
 - formal: No, Chief. You put it in writing that you weren't to be allowed to. I'll hold to that. That's an order.
-- dry: I've read your letter to Oduya. You warned her about yourself, very convincingly. So, no.
+- dry: I've read that slip by the door. You warned her about yourself, very convincingly. So, no.
 Then: Halla can't be put on the nights, unless the player takes the order back.
 
 **Give her the nights** -> nights_hers
@@ -169,7 +229,7 @@ Then: Halla is on the list for the nights. It can be changed until departure.
 - dry: And by day you'd do it all over again? Or is there somebody else?
 
 **Leave it open until you have talked to the others** -> open_
-- friendly: Let me talk to the others first. I don't want to take that from you too quickly.
+- friendly: Let me talk to the others first. I'll decide after that. You shouldn't have to offer.
 - direct: I'll decide later. I want to hear the others first.
 - formal: I'll take note of it, Chief. I'll decide once I've spoken to everybody.
 - dry: That was quick. I'll be slower. I want to hear the others first.
@@ -178,11 +238,11 @@ Silent -> open_
 
 ### note
 Halla *(caught)*: She kept that? I meant it. And if you ask me again, I'll say yes again.
--> log
+-> others
 
 ### note_friendly
 Halla *(doesn't know where to look)*: She kept that. Oduya read it, and then she gave me a hug, and then she put me down for the nights. All right. All right, then not.
--> log
+-> others
 
 ### nights_hers
 Halla: Me, then. All right. Then somebody has to do my days. Ilse, or Davit, and neither of them can say no to anybody. By Friday I won't have a spare part left.
@@ -190,10 +250,10 @@ Halla: Me, then. All right. Then somebody has to do my days. Ilse, or Davit, and
 
 ### day
 Halla *(counts on her fingers, and stops at two)*: Ilse, or Davit. Neither of them can say no to anybody. By Friday I won't have a spare part left. No. That's no good, is it?
--> log
+-> herself_choice
 
 ### open_
-Halla *(pushes the chair back against the wall)*: Good. Ask them. Ilse says yes to everything, so ask her twice.
+Halla: Ask them first. Yes. Ilse says yes to everything, so ask her twice.
 -> log
 
 ### log
@@ -212,14 +272,14 @@ Only if: the same.
 - friendly: It did trip. Wen got it going again, all alone, and didn't write it down. I was asked not to tell you.
 - direct: It did trip. Wen fixed it alone and didn't write it down. I was asked not to tell you.
 - formal: It tripped once, Chief. Wen Ruiz repaired it and didn't report it. Wen asked me not to tell you.
-- dry: It did trip. Wen repaired it alone, and the log is the only thing that's still broken. I was asked not to tell you.
+- dry: It did trip. Wen got it going alone, and only forgot to brag about it in the log. I was asked not to tell you.
 Then: Halla knows about the missing day, and from whom. Wen trusts the player less.
 
 **Take the log and say nothing of the day that is missing in it** -> kept
 Only if: the same.
 - friendly: Thank you. I'll read it tonight, from the first page on.
 - direct: Thanks. I'll read it.
-- formal: Thank you, Chief. I'll go through it before we leave.
+- formal: Thank you, Chief. I'll go through it tonight.
 - dry: Thank you. I'd wondered what I'd do with my free evening.
 Then: Halla doesn't know that the player knew.
 
@@ -255,11 +315,11 @@ Halla *(looks up the ladder; Wen has gone)*: Alone? At twenty-three? That's good
 ### asleep
 Halla: I was asleep, wasn't I?
 
-**Tell her that it is so** -> yes_; if friendly -> yes_friendly
-- friendly: Yes, Halla. You were asleep. You must have needed it.
-- direct: Yes.
-- formal: Yes, Chief. You were asleep.
-- dry: Yes. It was the first sensible thing that I've heard about that week.
+**Tell her that it looks that way** -> yes_; if friendly -> yes_friendly; if formal -> yes_formal
+- friendly: It looks that way, Halla. You must have needed it.
+- direct: It looks that way.
+- formal: It would seem so, Chief.
+- dry: It looks that way. It was the first sensible thing that I've heard about that week.
 
 **Ask her when she last slept a whole night** -> last_slept
 - friendly: When did you last sleep through, Halla? A whole night, I mean, in a bed.
@@ -281,6 +341,10 @@ Halla: Thank you. *(She shuts the log, and opens it again.)*
 Halla: Don't. Don't be nice about it. I might sit down. *(She sits down.)*
 -> why_not_wake
 
+### yes_formal
+Halla: Then it belongs in there. *(She writes it into the log herself, with the day, and signs it.)*
+-> why_not_wake
+
 ### last_slept
 Halla: On Sunday. No. Sunday was the pump. It's... I'd have to look it up in there.
 -> why_not_wake
@@ -288,11 +352,11 @@ Halla: On Sunday. No. Sunday was the pump. It's... I'd have to look it up in the
 ### why_not_wake
 Halla: They could have woken me. I'm five steps away. Why didn't they wake me?
 
-**Tell her that her people spare her, all of them** -> spare
-- friendly: Because they like you. They see how tired you are, and so they spare you. All of them, whenever something goes wrong.
-- direct: They're sparing you. All of them. When something goes wrong, you don't hear of it.
-- formal: My impression is that your people spare you, Chief. All of them. They don't report to you what goes wrong.
-- dry: Everybody down here knows what goes wrong, except for you. They spare you. All of them.
+**Tell her what you think: that her people spare her** -> spare; if direct -> spare_direct
+- friendly: I think they like you, and so they spare you, whenever something goes wrong.
+- direct: I think they're sparing you. When something goes wrong, you don't hear of it.
+- formal: My impression is that your people spare you, Chief. They don't report to you what goes wrong.
+- dry: It seems to me that everybody down here knows what goes wrong, except for you. I think they spare you.
 Then: Halla knows that her people keep things from her.
 
 **Tell her to ask them, and not to help them while they answer** -> ask_them
@@ -301,17 +365,32 @@ Then: Halla knows that her people keep things from her.
 - formal: I'd put that question to them, Chief. And I'd hear the answer out before doing anything about it.
 - dry: Ask them. And put the tool down first, or they'll get a repair instead of an answer.
 
+**Ask her to go easy on Wen** -> easy_on_wen
+Only if: the player has told her that it was Wen.
+- friendly: Ask them that. But please be kind to Wen. It took courage to tell me.
+- direct: Before you ask anybody: go easy on Wen.
+- formal: I'd ask you to be lenient with Wen Ruiz, Chief, when you speak about it.
+- dry: Before you go up that ladder: Wen has been punished enough by that coil. Go easy.
+
 **Say that you don't know them well enough yet** -> not_yet
-- friendly: I don't know. I've only met them today, and I'd like to be fair to them.
-- direct: I don't know. I've been here for three hours.
-- formal: I can't judge that yet, Chief. I came aboard this evening.
-- dry: I've been aboard for three hours. By tomorrow I'll have a wrong opinion about it.
+- friendly: I don't know them well enough yet, and I'd like to be fair to them.
+- direct: I don't know. I don't know them well enough yet.
+- formal: I can't judge that, Chief. I haven't known them for long enough.
+- dry: I could guess, and I'd be wrong. I don't know them well enough yet.
 
 Silent -> spare_herself
 
 ### spare
 Halla: Spare me. I'm the one who *(She hears it while she says it. The tool goes back to its place.)*
 -> last
+
+### spare_direct
+Halla *(nods several times)*: You're the first one who... All right. Good. Now I know it.
+-> last
+
+### easy_on_wen
+Halla: Easy? I'm going to thank Wen. And then I'll ask why... No. Only thank. That's hard enough.
+-> why_not_wake
 
 ### spare_herself
 Halla: They didn't want to... Because I looked tired. I always look tired! It's my face.
@@ -335,13 +414,13 @@ Halla *(takes the clamp, and looks for the place where it belongs)*: I've got th
 - dry: You'll hear the list from me before it's final. I've been told that things get lost on the way here.
 Then: if the list is hung up without a visit, she says so the next time.
 
-**Order her to leave the pump and go to bed** -> bed; if dry -> bed_dry
+**Order her to leave the pump and go to bed** -> bed; if dry -> bed_dry; if formal -> bed_formal
 Only if: she has heard that she was asleep that night.
 - friendly: Yes. Leave the pump, Halla, and go to bed. That's an order. I'll say good night to the pump for you.
 - direct: Yes. Leave the pump and go to bed. That's an order.
-- formal: Yes, Chief. You're off duty until tomorrow morning. The pump as well. That's an order.
+- formal: Yes, Chief. Leave the pump. You're off duty until morning, and that means bed. That's an order.
 - dry: Yes. The pump is to work alone tonight. You're going to bed, and that's an order.
-Then: one pump isn't repaired at departure. Halla is rested on the first day.
+Then: one pump isn't repaired in the morning. Halla is rested the next day.
 
 **Offer to hold the lamp for the pump, which will cost you part of the evening** -> lamp
 - friendly: Yes, a pump. Show me. I'll hold the lamp. I've got an hour.
@@ -368,6 +447,10 @@ Halla *(opens her mouth, and shuts it)*: The pump can wait, then. It has waited 
 
 ### bed_dry
 Halla: It can't work alone, it's broken. *(Half a second.)* Oh. To bed. Yes. All right.
+-> name
+
+### bed_formal
+Halla *(takes off her gloves, finger by finger)*: Off duty. Then Wen has the keys. Somebody has to tell Wen that Wen has the keys. No. I'll tell Wen, and then I'll go.
 -> name
 
 ### lamp
