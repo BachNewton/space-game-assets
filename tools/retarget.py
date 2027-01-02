@@ -1539,9 +1539,9 @@ class Body(mv.Mover):
         y = soft(self.front(p, np.full(p.F, z)), 6, True) - .150 * k
         for t, sd in SIDE.items():
             big = (1.0 if t == "R" else .3) * go
-            at = np.stack([sd * (.092 * k - .004 * np.cos(a) * big), y - .008 * np.sin(a) * big, z + .009 * np.cos(a) * big + .02 * rest], 1)
-            self.reach(p, t, at, vec(-sd * .80, -.52, -.12), vec(-sd * .25, .30, -.92), vec(sd * .8, .5, -.6))
-            p.curl(t, 34, self.s)
+            at = np.stack([sd * (.138 * k - .004 * np.cos(a) * big), y - .008 * np.sin(a) * big, z + .009 * np.cos(a) * big + .02 * rest], 1)
+            self.reach(p, t, at, vec(-sd * .22, -.90, -.38), vec(-sd * .62, .22, -.75), vec(sd * .8, .5, -.6))
+            p.curl(t, 52, self.s)
         return p, dict(note, place=note["place"] + "; the knitting hangs on Hand_L")
 
     def Seated_Floor(self, listen=0.0):
@@ -1555,7 +1555,7 @@ class Body(mv.Mover):
         look = curve([(0, 0), (.10, 0), (.20, 16), (.40, 14), (.50, 0), (.64, -12), (.82, -10), (.92, 0)], u, True) * e * (1 - listen)
         p = Pose(r, F)
         p.Q = {n: np.repeat(m, F, 0) for n, m in end.Q.items()}
-        p.root = np.repeat(vec(0, 0, .13 * r.size)[None], F, 0)
+        p.root = np.repeat(np.reshape(vec(0, 0, .13 * r.size), (1, 3)), F, 0)
         p.Q["hips"] = p.q("hips") @ rx(-10.0)
         for n, deg in (("spine", 9 - .6 * breath * e), ("chest", 9 - .9 * breath * e), ("neck", -2 + .4 * breath * e), ("head", 2 + .5 * breath * e - 4 * listen)):
             p.Q[n] = p.q(n) @ rx(np.broadcast_to(deg, (F,)))
@@ -1564,8 +1564,8 @@ class Body(mv.Mover):
         feet = {}
         for t, sd in SIDE.items():
             D, at = (m[0] for m in self.still.world(f"foot_{t}"))
-            D = rz(-sd * 4.0) @ D
-            feet[t] = dict(ankle=np.repeat(vec(sd * .105 * r.size, -.50 * r.leg, at[2])[None], F, 0), D=np.repeat(D[None], F, 0), Dt=np.repeat(D[None], F, 0), on=np.ones(F, bool), hinge=act(D, np.array([1., 0, 0])))
+            D = np.reshape(rz(-sd * 4.0) @ D, (1, 3, 3))
+            feet[t] = dict(ankle=np.repeat(np.reshape(vec(sd * .105 * r.size, -.50 * r.leg, at[2]), (1, 3)), F, 0), D=np.repeat(D, F, 0), Dt=np.repeat(D, F, 0), on=np.ones(F, bool), hinge=act(D, np.array([1., 0, 0])))
         for _ in range(2):
             self.walk_on(p, feet, False)
             self.rest_on_floor(p, True)
@@ -2690,16 +2690,16 @@ class Body(mv.Mover):
         for t, sd in SIDE.items():
             p.Q[f"shoulder_{t}"] = np.repeat(i.q(f"shoulder_{t}"), F, 0)
             if t == up:
-                knee, far = p.world(f"shin_{t}")[1], 0.0
+                at, far = p.world(f"shin_{t}")[1] * .62 + p.world(f"thigh_{t}")[1] * .38, 0.0      # on the thigh, short of the knee
                 for _ in range(8):
-                    self.reach(p, t, knee + vec(-sd * .01, .045, .065 + far) * r.size, vec(-sd * .22, -.80, -.45), vec(0, .45, -.89), vec(sd * .9, .4, -.3))
+                    self.reach(p, t, at + vec(-sd * .01, .045, .128 + far) * r.size, vec(-sd * .22, -.80, -.45), vec(0, .45, -.89), vec(sd * .9, .4, -.3))
                     self.rest_hand(p, t, 0)
                     if self.r.inside(p, self.r.armpart, 0.0).max() < .004:
                         break
                     far += .008
             else:
                 hip = p.world(f"thigh_{t}")[1]
-                self.reach(p, t, hip + vec(sd * .10, -.10, -.10) * r.size, vec(-sd * .15, -.45, -.88), vec(-sd * .95, .1, -.15), vec(sd * .7, .7, -.2))
+                self.reach(p, t, hip + vec(sd * .135, -.06, -.02) * r.size, vec(-sd * .10, -.50, -.86), vec(-sd * .95, .1, -.15), vec(sd * .8, .6, -.1))
                 self.rest_hand(p, t, 2)
         return p, dict(eye_height_m=round(float(p.world("head")[1][0, 2] + r.eye - r.p("head")[2]), 3))
 

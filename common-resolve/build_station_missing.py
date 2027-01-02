@@ -370,7 +370,7 @@ for x in (-1.25, 1.25):
 finish(b, "Table")
 hard("Table", T @ T3(0, 0, .375), (4.1, 1.45, .75))
 for s in (-1, 1):
-    for x in (-1.35, -.45, .45, 1.35):
+    for x in (-1.35, -.45, .45, 1.35)[s < 0:]:   # one place stays open, for whoever brings a seat of their own or needs none
         st.settle(T @ T3(x, s * 1.12) @ RZ(0 if s > 0 else 180), 1, kit.CLOTH)
 b = bmesh.new()                                  # a ring of light over it
 for r in (1.75,):
@@ -494,10 +494,10 @@ lamps = room_lamps.Lamps(root)
 WHITE, battery = (1, .94, .86), dict(color=(.70, .84, 1), normal="off", alert="off", power_loss="on")
 downward = lambda ps: [q for q in (p.side((0, 0, -1)) for p in ps) if q.area > .004]     # noqa: E731
 for p in downward(room_lamps.glowing("Card_Lights", "Cabin light")):
-    lamps.add("Cards", p, 24, color=WHITE, toward=-Z, sizes=(.3, 2.4), cone=150, alert="dim")
+    lamps.add("Cards", p, 16, color=WHITE, toward=-Z, sizes=(.3, 2.4), cone=150, alert="dim")
 for p in downward(room_lamps.glowing("Ceiling_Lights", "Cabin light")):
     lamps.add("Hall", p, 200, color=WHITE, toward=-Z, sizes=(.4, 2.0), cone=150, alert="dim")
-lamps.add("Table", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Table_Light", "Cabin light"))), 1, (MID.x + .6, MID.y + .2)), 130, color=(1, .84, .66), toward=-Z, sizes=(2.4, 2.4), cone=140, power_loss="dim")
+lamps.add("Table", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Table_Light", "Cabin light"))), 1, (MID.x + .6, MID.y + .2)), 116, color=(1, .84, .66), toward=-Z, sizes=(2.4, 2.4), cone=140, power_loss="dim")
 for p in downward(room_lamps.glowing("Window_Lights", "Cabin light")):
     lamps.add("Window", p, 32, color=(1, .84, .66), toward=-Z, sizes=(.3, 1.6), cone=130)
 for p in downward(room_lamps.glowing("Corner_Light", "Cabin light")):

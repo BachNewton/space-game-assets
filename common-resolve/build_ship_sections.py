@@ -2,8 +2,9 @@
 
     python tools/run_blender.py common-resolve/build_ship_sections.py <root folder>
 
-Writes damage/common_resolve_sections.glb and .json below <root folder>/common-resolve. The outside is the very same geometry as in the whole ship, which
-build_ship_heart.py makes, so swapping the two can't be seen. Each Section_nn_<what> holds:
+Writes damage/common_resolve_sections.glb and .json below <root folder>/common-resolve. The outside is the same as that of the whole ship, which
+build_ship_heart.py makes, only with coarser round parts and plainer handrails (S.LOOSE), so swapping the two can't be seen from 20 m on. Afterwards run
+part_sections.py with the same folder, then tools/pack_sections.py with the .glb. Each Section_nn_<what> holds:
     Section_nn_Hull            its outside. Below it Section_nn_Inside_Intact: what lies behind the plates and goes with them when they are hit
     Near_Section_nn            handrails, bolts, grips and signs, for whoever is near: visible_within_m says how near. Below Section_nn_Hull, _Intact: those that a hit tears away
     Section_nn_Lights          all that shines on it, painted rooms and drive light included
@@ -116,7 +117,7 @@ def rod(key, a, b, r, mat, seg=12):
     """A pipe or wire, closed where it ends: its start is always sunk in something."""
     a, b = Vector(a), Vector(b)
     L = (b - a).length
-    S.rev(key, [(r, 0), (r, L), (0, L)], frame(a, b - a), mat, -(5 if r < .05 else 7 if r < .12 else 10))
+    S.rev(key, [(r, 0), (r, L), (0, L)], frame(a, b - a), mat, -(4 if r < .05 else 6 if r < .12 else 8))
 
 
 def block(key, M, w, d, h, mat, c=0, r=0):
@@ -541,8 +542,8 @@ def hurt(parts, holes, name, mats, origin, rnd, center, dead):
         for q in frames:
             d = (v.co - q[0]).length / q[1]
             k, h = reach(v.co, q)
-            if d < 2.9:
-                t = max(0, min(1, (d - .75) / 2.1))
+            if d < 2.3:
+                t = max(0, min(1, (d - .75) / 1.55))
                 soot = min(soot, .05 + .95 * t ** .9 * (.9 + .1 * math.sin(v.co.x * 2.1 + v.co.y * 1.7 + v.co.z * 2.6)))
             if d < 1.5:                                                         # the plates around it are pushed in
                 v.co += q[3] * (1.5 - d) ** 2 * .55 * min(q[1] / 4, 1.2) * (1 + .5 * math.sin(v.co.x * 3 + v.co.z * 4))

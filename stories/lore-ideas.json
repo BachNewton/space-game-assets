@@ -25,6 +25,26 @@
   "ombrey:transporter": "Fits \"The perfect copy\": a beamed vase is no original, and a daughter is",
   "human:transporter": "Somebody aboard who always takes the shuttlecraft. Seen on the first landing, and asked about much later",
   "human_officer_b:long": "The drill in the dark, as something that the player takes part in",
-  "human:word.sisu": "Koskinen could say it about the coil, or about herself"
+  "human:word.sisu": "Koskinen could say it about the coil, or about herself",
+  "marowen:care": "A harbor bed of seeds that strangers left, each known by its giver",
+  "marowen:long": "Two empty places in a garden, for the two harbors that starved",
+  "amarit:care": "A seedling in a gold-mended pot, one for each person lost: somebody asks the player to keep it alive",
+  "amarit:long": "A fern that sprouts only in burned soil and marks where a house stood",
+  "lorune:long": "A shore reed whose roots show where the water once stood, against what the College wrote",
+  "lorune:economy": "A fern pressed as paper, which dates a page that is missing",
+  "hallin:care": "A bitter root from under the ice, shared after a rescue",
+  "pellin:long": "A bough from home tied to a pipe, and replaced after each visit",
+  "ombrey:economy": "A vine trained into the sign of a House, and cut back when the House fails",
+  "ombrey:care": "A still lily in a pool that nobody may touch",
+  "oshene:long": "A row of one plant, each a year older than the next, and one is younger than it is said to be",
+  "oshene:care": "A plant that bends hours before a flare: who is told?",
+  "brannoc:long": "Eleven stumps stand together and a twelfth apart, with fresh resin on it",
+  "selvane:long": "A bare branch is a message, and the player later sees it in an enemy's room",
+  "selvane:care": "A leaf with two halves; one half is taken away when a source has died",
+  "stelk:economy": "A counted crop has one plant too many",
+  "stelk:long": "Grass from the river grows on their gate: where did the water come from?",
+  "kesh:long": "A garden bed that failed, left by the ones who went away",
+  "kesh:care": "A sealed seed of the founders turns up in Idrin hands",
+  "joined:care": "A white growth that follows the light, and dies like a plant and is mourned"
  }
 }

@@ -1,0 +1,32 @@
+{
+ "id": "plant_tallyfan",
+ "kind": "plant",
+ "culture": "oshene",
+ "name": "Tallyfan",
+ "state": "ready",
+ "short": "A plant on thin stalks whose fans widen band by band.",
+ "long": "Every day adds a band to its fans. A day without water leaves a dark one that never fades, so two beds of the same age differ where one of their keepers missed a day.",
+ "model": "plants/tallyfan/tallyfan.glb",
+ "values": {
+  "form": "pot_plant",
+  "shapes": {
+   "tallyfan_row_a": {
+    "height_m": 0.9
+   },
+   "tallyfan_row_b": {
+    "height_m": 0.9
+   },
+   "tallyfan_single": {
+    "height_m": 0.78
+   },
+   "tallyfan_tray": {
+    "height_m": 0.12
+   }
+  },
+  "states": [
+   "fresh",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

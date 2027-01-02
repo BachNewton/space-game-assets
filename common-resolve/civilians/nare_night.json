@@ -1,0 +1,139 @@
+{
+ "species": "human",
+ "body": {
+  "gender": 0.2,
+  "age": 0.15,
+  "muscle": 0.45,
+  "weight": 0.5,
+  "height": 0.62,
+  "proportions": 0.5,
+  "cupsize": 0,
+  "firmness": 0.5
+ },
+ "origin": {
+  "asian": 0.1,
+  "caucasian": 0.78,
+  "african": 0.12
+ },
+ "skin": [
+  "young_asian_female",
+  "young_caucasian_female",
+  "young_african_female"
+ ],
+ "hair": [
+  0.15,
+  0.098,
+  0.064
+ ],
+ "style": {
+  "kind": "bun",
+  "lift": 0.012,
+  "cards": 370,
+  "width": 0.011,
+  "wave": 0.0055,
+  "turns": 3.2,
+  "knot": [
+   0.104,
+   -0.005,
+   0.02
+  ],
+  "tail": 0.17,
+  "hairline": 0.019,
+  "wisps": 260,
+  "locks": 185,
+  "young": 1,
+  "single": 900,
+  "stray": 26,
+  "bushy": 1.8,
+  "fall": 240
+ },
+ "brows": "eyebrow001",
+ "brow_color": [
+  0.2,
+  0.145,
+  0.105,
+  0.62
+ ],
+ "eyes": "brown",
+ "warm": [
+  0.98,
+  0.94,
+  0.88
+ ],
+ "lashes": "eyelashes01",
+ "face": {
+  "*head/head-round": 0.25,
+  "*mouth/mouth-upperlip-volume-decr": 0.7,
+  "*mouth/mouth-lowerlip-volume-decr": 0.75,
+  "*mouth/mouth-scale-horiz-decr": 0.1,
+  "cheek/cheek-volume-incr": 0.3
+ },
+ "shoes": "shoes01",
+ "uniform": {
+  "cut": {
+   "kind": "sweater",
+   "belt": false,
+   "hem": 0.15,
+   "collar": 0.016,
+   "ease": 1.45,
+   "loose": 0.03,
+   "fabric": "canvas",
+   "trouser_fabric": "canvas",
+   "leg": 0.066
+  },
+  "cloth": [
+   0.2,
+   0.27,
+   0.38
+  ],
+  "trousers": [
+   0.2,
+   0.27,
+   0.38
+  ],
+  "trim": [
+   0.42,
+   0.25,
+   0.12
+  ],
+  "leather": [
+   0.12,
+   0.055,
+   0.03
+  ]
+ },
+ "fine_hands": false,
+ "movement": {
+  "hem_fix": 0,
+  "stride": 0.95,
+  "cadence": 1.15,
+  "run_cadence": 1.1,
+  "bounce": 1.25,
+  "arm_swing": 1.1,
+  "sway": 1.0,
+  "greeting": true,
+  "stance_width": 0.8,
+  "manner": "restless",
+  "also": [
+   "Seated_Floor",
+   "Seated_Floor_Listen"
+  ]
+ },
+ "pores": 0.35,
+ "lash_color": [
+  0.24,
+  0.17,
+  0.13,
+  0.6
+ ],
+ "lash_length": 0.62,
+ "lips": 0.25,
+ "socks": {
+  "color": [
+   0.42,
+   0.13,
+   0.1
+  ],
+  "only": true
+ }
+}

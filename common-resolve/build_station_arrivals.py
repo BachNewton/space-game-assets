@@ -520,11 +520,11 @@ rows_ = {}
 for p in downward(room_lamps.glowing("Ceiling_Lights", "Cabin light")):
     rows_.setdefault((round(p.middle[1]), p.middle[0] > 2, p.middle[0] < -2), []).append(p)
 for ps in rows_.values():
-    lamps.add("Hall", room_lamps.joined(ps), 165 * len(ps), color=WHITE, toward=-Z, sizes=(.4, 6.5), cone=150, alert="dim")
+    lamps.add("Hall", room_lamps.joined(ps), (175 if ps[0].middle[1] < -20 else 145) * len(ps), color=WHITE, toward=-Z, sizes=(.4, 6.5), cone=150, alert="dim")
 for p in downward(room_lamps.glowing("Gates", "Cabin light")):
     lamps.add("Gate", p, 22, color=WHITE, toward=-Z, sizes=(.05, 1.4), cone=120, power_loss="dim")
 lamps.add("Desk", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Desk", "Cabin light"))), 1, (5.2, -13.4)), 95, color=WHITE, toward=-Z, sizes=(2.6, 2.6), cone=120, power_loss="dim")
-lamps.add("Tree", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Tree_Bed", "Cabin light"))), 1, (-5.4, -11.6)), 210, color=(1, .88, .72), toward=-Z, sizes=(3.6, 3.6), cone=130)
+lamps.add("Tree", room_lamps.round_(room_lamps.joined(downward(room_lamps.glowing("Tree_Bed", "Cabin light"))), 1, (-5.4, -11.6)), 270, color=(1, .88, .72), toward=-Z, sizes=(3.6, 3.6), cone=130)
 for p in downward(room_lamps.glowing("Pendants", "Cabin light")):
     lamps.add("Rest", p, 95, color=WARM, toward=-Z, sizes=(.46, .46), cone=150, alert="dim")
 for p in room_lamps.glowing("Signs", "Emergency light"):

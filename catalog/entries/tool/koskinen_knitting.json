@@ -1,0 +1,17 @@
+{
+ "id": "koskinen_knitting",
+ "kind": "tool",
+ "culture": "human",
+ "name": "Ilse's knitting",
+ "state": "ready",
+ "draft": true,
+ "short": "A dark red scarf on two needles, never finished.",
+ "long": "She knits without looking, and nobody has seen her wear one. Hang its node Work on Hand_L and Needle_R on Hand_R, and play Seated_Knit.",
+ "model": "common-resolve/equipment/knitting.glb",
+ "values": {
+  "use": "Something for the hands on a night watch.",
+  "price": 0.2,
+  "mass_kg": 0.3,
+  "worn": false
+ }
+}

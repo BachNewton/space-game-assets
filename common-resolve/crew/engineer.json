@@ -100,5 +100,6 @@
   "sway": 1.05,
   "manner": "steps"
  },
- "pores": 0.7
+ "pores": 0.7,
+ "bandage": "R"
 }

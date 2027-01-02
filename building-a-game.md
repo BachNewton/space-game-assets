@@ -89,7 +89,7 @@ The rest is for the people who make the assets. To see any model, open https://b
   models in one place, the importer, and not in each script.
 - **Depth:** use a reversed floating-point depth buffer. A ship is hundreds of meters long and its rails stand millimeters off the hull, so an ordinary one flickers from afar.
 - **Keep the node tree and the names.** Turn off any option that merges meshes, removes empty nodes or renames duplicates. Gameplay hangs on the empty nodes.
-- **Extensions used:** `KHR_materials_emissive_strength`, `KHR_materials_specular`, `KHR_materials_clearcoat`, `KHR_materials_sheen` (the soft edge of wool; without it cloth only looks a little plainer), and `KHR_lights_punctual`, which the files with real lamps require. The Common Resolve also requires `KHR_texture_transform`: its fine pictures repeat at a scale of their own.
+- **Extensions used:** `KHR_materials_emissive_strength`, `KHR_materials_specular`, `KHR_materials_clearcoat`, `KHR_materials_sheen` (the soft edge of wool; without it cloth only looks a little plainer), and `KHR_lights_punctual`, which the files with real lamps require. The Common Resolve also requires `KHR_texture_transform`: its fine pictures repeat at a scale of their own. Breakaway sections also require `KHR_mesh_quantization`: their normals and picture places are whole numbers, which takes half the memory. Load them with an importer that knows it, not with code of your own that expects floats.
 - **Node extras** hold what each lamp in a room does in an alert and in a power loss, and in rooms where people live also at `night`, in the same words. Everybody sleeps at other hours, so set `night` for one room and not for the ship. Many importers drop them. If yours does, read them from the `.glb` itself.
 - **Clips** use linear and step keys. Keep the steps. Some mirrored parts have a negative scale.
 - **Import blend shapes and their animation for people.** The body clips also move shapes named `Fold_…` on the clothes. Without them, cloth doesn't fold and thighs come through the
@@ -204,7 +204,7 @@ It is the first world with ground to walk on. Its catalog entry `anomaly_rogue_p
 **On a ship, more names switch what is drawn.** So far only the Common Resolve has most of them:
 
 - **Breakaway sections** (`<ship>/damage/<ship>_sections.glb`, with a `.json` beside it; so far only the Common Resolve has them): use this file in place of the whole ship
-  once it takes damage. Put together it looks the same. Show or hide a node with everything below it:
+  once it takes damage. Put together it looks the same from 20 m on; round parts and handrails are a little simpler. Show or hide a node with everything below it:
 
   | Section `nn` is | Shown | Hidden |
   |---|---|---|
@@ -292,6 +292,8 @@ A `thing` is what the player looks at and handles without a conversation. Show w
 - All but trees, shrubs, cut branches, stones, driftwood, pots and soil come as `<shape>_fresh`, `_thirsty` and `_dead`: show one. Who cares for a plant, and who has stopped, is a part of stories.
 - `COLOR_1` holds how far each part sways in moving air. Tell your importer to keep it, and keep the covered share of a leaf's cut-out the same in each mipmap. Light through leaves is `KHR_materials_diffuse_transmission`; where a leaf's picture holds stalks and fruit, its small picture lets none through.
 - Cut branches stand at the same place as `vase_tulip`, or at the node `Stand_bowl_dark` of the water bowl `bowl_dark`, whose lid `bowl_dark_Lid` can be left away. A sprout (`basil_sprout`) goes into `ration_tin`.
+- `nightpod` opens only in the dark: show `<shape>_shut` while a lamp burns near it and `<shape>_fresh` a while after the light is gone. `nightpod_wall_fresh` has a dark rectangle of shut pods, which a player sees only then.
+- `tallyfan_row_a` and `_row_b` are the same bed on two sides of a wall, and only `_row_b` shows a missed day. Each stands on the node `Soil_tallyfan_tray` of `tallyfan_tray`.
 - Trees and shrubs have `_LOD1` to `_LOD3`; ground cover, grass, food plants and the huge climber `_LOD1`, with the same nodes. Lay a bed with `soil_bed` of `plants/soil/soil.glb`, a tile of 1 x 1 m, and put the plants on it. Details: `plants/README.md`.
 
 ## Making people speak and move

@@ -206,6 +206,34 @@ def cut(T, V, N, shade, s, a, raw):
     return np.r_[T[~both], np.array(out, int).reshape(-1, 3)], V, N, shade, s, flat, raw
 
 
+def part(F, V, N, k):
+    """Cuts every triangle along the line where k, a number at each corner, changes its sign."""
+    k = np.where(np.abs(k) < 1e-5, 0, k)
+    g = np.sign(k[F])
+    both = (g.min(1) < 0) & (g.max(1) > 0)
+    new, made, out = [], {}, []
+
+    def at(i, j):
+        i, j = min(i, j), max(i, j)
+        if (i, j) not in made:
+            made[i, j] = len(V) + len(new)
+            f = k[i] / (k[i] - k[j])
+            new.append((V[i] * (1 - f) + V[j] * f, norm(N[i] * (1 - f) + N[j] * f)))
+        return made[i, j]
+    for t, e in zip(F[both], g[both]):
+        z = int(np.argmin(np.abs(e))) if (e == 0).any() else int(np.argmax(e == -np.sign(e.sum())))
+        o, p, q = t[z], t[(z + 1) % 3], t[(z + 2) % 3]
+        if e[z] == 0:
+            m = at(p, q)
+            out += [(o, p, m), (o, m, q)]
+        else:
+            m, n = at(o, p), at(q, o)
+            out += [(o, m, n), (m, p, q), (m, q, n)]
+    if not new:
+        return F, V, N
+    return np.r_[F[~both], np.array(out, int)], np.r_[V, [x for x, _ in new]], np.r_[N, [x for _, x in new]]
+
+
 def build(name):
     q = PIECES[name]
     lines = [curve(*r) for r in q["rods"]]
@@ -224,11 +252,22 @@ def build(name):
     for i in range(3):
         np.add.at(N, F[:, i], np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]))
     N = norm(N)
+    space = lambda: np.stack([(lambda a: a[1] - a[2])(near(V, l)) for l in lines], 1)     # noqa: E731
+    for i in range(len(lines)):                                        # the grain changes at the collar of a branch, along a clean line
+        for j in range(i):
+            gap = space()
+            other = np.delete(gap, (i, j), 1).min(1) if len(lines) > 2 else np.full(len(V), 9.)
+            on = (np.minimum(gap[:, i], gap[:, j]) < other + .01)[F].any(1)
+            T, V, N = part(F[on], V, N, gap[:, i] - gap[:, j])
+            F = np.r_[F[~on], T]
     at = [near(V, l) for l in lines]
     gap = np.stack([a[1] - a[2] for a in at], 1)
     who = gap[F].mean(1).argmin(1)
     w = Wood()
     shade = np.clip(.62 + .38 * step(-.01, .05, V[:, 2] + .02 * N[:, 2]) * (.72 + .28 * (N[:, 2] * .5 + .5)), 0, 1)
+    if len(lines) > 1:                                                 # wood folds and splits there, and dirt stays in it
+        two = np.sort(gap, 1)
+        shade = shade * (1 - .55 * np.exp(-((two[:, 1] - two[:, 0]) / .005) ** 2))
     V0, N0, shade0, hulls = V, N, shade, []
     for i, (s, r, R, a, raw, L) in enumerate(at):
         hulls.append(V0[np.unique(F[who == i])] - (0, 0, q["down"]))

@@ -1,0 +1,27 @@
+{
+ "id": "plant_nightpod",
+ "kind": "plant",
+ "culture": "amarit",
+ "name": "Nightpod",
+ "state": "ready",
+ "short": "A creeper that opens only in the dark.",
+ "long": "Under a lamp it is a grey crust. In the dark its pods open pale, except where it has grown for only a few years: there a wall shows what once hung on it.",
+ "model": "plants/nightpod/nightpod.glb",
+ "values": {
+  "form": "climber",
+  "shapes": {
+   "nightpod_wall": {
+    "height_m": 1.9
+   },
+   "nightpod_patch": {
+    "height_m": 0.65
+   }
+  },
+  "states": [
+   "fresh",
+   "shut",
+   "thirsty",
+   "dead"
+  ]
+ }
+}

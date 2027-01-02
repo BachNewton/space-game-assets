@@ -99,6 +99,8 @@ def fewer(V, N, U, more, F, most, care=None):
         e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
         e = np.unique(np.concatenate([e, e[:, ::-1]]), axis=0)             # every way along every edge
         e = e[~held[e[:, 0]]]
+        if not len(e):
+            break
         x = A[e[:, 1]]
         cost = np.empty(len(e))
         for s in range(0, len(e), 60000):
@@ -364,7 +366,7 @@ def slim(path, tris=None, sheets=None):
         m.own(p)
     # the cloth shares what head and hands leave; trousers say less than a coat, and small pieces keep all
     goal = lambda mesh, name, p: min(count(p), tris.get(mesh + "/" + name, tris.get(name, 1 << 30)))      # noqa: E731
-    cloth = {name: count(p) * (.75 if mesh == "Trousers" else 1) for mesh, name, p in m.prims() if mesh not in ("Head", "Hands") and name not in tris and count(p) > 7000}
+    cloth = {name: count(p) * (.75 if mesh == "Trousers" else 1) for mesh, name, p in m.prims() if mesh not in ("Head", "Hands") and name not in tris and count(p) > 10000}
     free = ALL - sum(goal(*q) for q in m.prims() if q[1] not in cloth)
     for name, k in cloth.items():
         tris[name] = int(k * free / sum(cloth.values()))
@@ -385,7 +387,8 @@ def slim(path, tris=None, sheets=None):
         care = np.ones(len(V))
         others = [m.at(q["attributes"]["POSITION"]) for o, n_, q in m.prims() if o == mesh and q is not p and mesh not in ("Head", "Hands") and "Lining" not in (name, n_)]
         if others:                                                         # one cloth must not come through another that lies on it
-            care += 400 * (cKDTree(np.concatenate(others)).query(V)[0] < .016)
+            under = count(p) == max(count(q) for o, _, q in m.prims() if o == mesh)
+            care += (400 if under else 90) * (cKDTree(np.concatenate(others)).query(V)[0] < .016)
         for t in p.get("targets", []):                                     # where a movement folds the surface it needs its points
             d = m.at(t["POSITION"])
             for a_, b_ in ((0, 1), (1, 2), (2, 0)):

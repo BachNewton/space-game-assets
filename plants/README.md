@@ -11,6 +11,8 @@ Trees and plants for ships, stations, city quarters and nature areas, grown by o
 | `aspidistra/aspidistra.glb` | `aspidistra_a`, `_b`, `_small` | Long upright leaves, 0.75, 0.6 and 0.45 m high. Lives in poor light |
 | `lily/lily.glb` | `lily_a`, `_b`, `_small` | Spathiphyllum: arching leaves and white flowers, 0.5, 0.35 and 0.25 m high. The first to hang when nobody waters |
 | `pothos/pothos.glb` | `pothos_a`, `_b`, `_hang` | Climber with heart-shaped, marbled leaves. Two on a wire, 1.2 and 1.1 m high; one that hangs 0.55 m down over an edge |
+| `tallyfan/tallyfan.glb` | `tallyfan_row_a`, `_row_b`, `_single`, `_tray` | Oshene. Thin stalks on stilts with fans that widen band by band. `_row_b` bears the dark band of one day without water at the same date on every fan; `_row_a` has none. The tray of raked sand is 0.92 m long |
+| `nightpod/nightpod.glb` | `nightpod_wall`, `_patch` | Amarit. A creeper for a wall at z 0, 1.9 m and 0.7 m high. `_shut` in the light, `_fresh` open in the dark. In the wall, pods in a rectangle 0.46 m wide and 0.30 m high, 1.02 m above the foot, never open: a plate hung there |
 | `climber/climber.glb` | `climber_wall`, `_pipe` | The same plant after years without a knife: 2.6 m up a wall and 3.3 m wide, and 2.8 m along a pipe with shoots that hang 1.2 m down. Bare stems below, dry leaves that nobody picked off |
 | `tulip/tulip.glb` | `tulip_a`, `_b` | Seven and five cut tulips for `vase_tulip`, 0.5 m high with the vase |
 | `violet/violet.glb` | `violet_a`, `_b` | African violets with thirteen and six flower stalks, 0.12 and 0.1 m high, for `pot_violet` |

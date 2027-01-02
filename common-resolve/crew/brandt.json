@@ -110,5 +110,12 @@
  ],
  "lash_length": 0.75,
  "lips": 0.6,
- "freckles": 0.2
+ "freckles": 0.2,
+ "socks": {
+  "color": [
+   0.055,
+   0.06,
+   0.085
+  ]
+ }
 }

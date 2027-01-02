@@ -413,6 +413,9 @@ def fit(p, out):
     data["shoes"], data["shoes_faces"], data["shoes_uv"] = P[q.of], F, np.concatenate(q.uv)
     data["shoes_weights"] = np.array([data["body_weights"][[i for _, i, _ in kd.find_n(v, 4)]].mean(0) for v in P[q.of]])
     bpy.data.objects.remove(shoe)
+    if p.who.get("socks", {}).get("only"):       # at home, without shoes
+        P, fs, uv, w = knit_foot(data, bones)
+        data["shoes"], data["shoes_faces"], data["shoes_uv"], data["shoes_weights"] = P, np.array([list(f) + [-1] * (4 - len(f)) for f in fs]), np.concatenate(uv), w
     np.savez(os.path.join(out, "fit.npz"), cut=json.dumps(p.who["uniform"].get("cut", {})), bones=np.array(bones), joint_names=np.array(bones), joints=np.array([joints[b][0] for b in bones]), tails=np.array([joints[b][1] for b in bones]), **data)
     print("FIT", len(bones), "bones")
 
@@ -589,6 +592,49 @@ def hems(V, F, uv, W, thick=.0026, deep=.022):
     return np.concatenate(V2), F2, uv2, np.concatenate(W2)
 
 
+def knit_foot(d, bones, off=.0018):
+    """A pair of socks, or anything else that follows the grown foot or hand like a stocking: from the body of fit.npz. The toes lie in it as one. Returns points, faces, texture coordinates, weights."""
+    V, F, W = d["body"], d["body_faces"], d["body_weights"]
+    on = W[:, [k for k, b in enumerate(bones) if b.startswith(("foot", "toes"))]].sum(1)
+    shin = W[:, [k for k, b in enumerate(bones) if b.startswith("shin")]].sum(1)
+    inside = (on > .25) | (shin > .3) & (V[:, 2] < .21)
+    fs = [[int(i) for i in f if i >= 0] for f in F]
+    fs = [f for f in fs if inside[f].all()]
+    used = np.unique(np.concatenate(fs))
+    new = np.full(len(V), -1)
+    new[used] = np.arange(len(used))
+    fs, P, w = [tuple(int(i) for i in new[f]) for f in fs], V[used].copy(), W[used]
+    E = np.unique(np.sort(np.array([(f[i], f[i - 1]) for f in fs for i in range(len(f))]), 1), axis=0)
+    deg = np.bincount(E.ravel(), minlength=len(P))[:, None]
+    toes = w[:, [k for k, b in enumerate(bones) if b.startswith("toes")]].sum(1)
+    hull = P.copy()
+    for side in (P[:, 0] > 0, P[:, 0] < 0):      # between the toes the knit goes straight across
+        tip = np.flatnonzero(side & (toes > .5))
+        if len(tip) < 8:
+            continue
+        for i in tip:
+            row = tip[np.abs(P[tip, 1] - P[i, 1]) < .006]
+            hull[i, 2] = P[i, 2] + .8 * (max(P[row, 2].max() - .25 * abs(P[i, 0] - P[row[P[row, 2].argmax()], 0]), P[i, 2]) - P[i, 2]) * (P[i, 2] > .012)
+    P = hull
+    for _ in range(14):
+        a = np.zeros_like(P)
+        np.add.at(a, E[:, 0], P[E[:, 1]])
+        np.add.at(a, E[:, 1], P[E[:, 0]])
+        k = np.clip(toes * 1.3, .06, 1)[:, None]
+        P = P + (a / deg - P) * .5 * k
+    n = np.zeros_like(P)
+    for f in fs:
+        for i in range(1, len(f) - 1):
+            c = np.cross(P[f[i]] - P[f[0]], P[f[i + 1]] - P[f[0]])
+            for q in (f[0], f[i], f[i + 1]):
+                n[q] += c
+    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    rib = np.clip((P[:, 2] - .10) / .02, 0, 1)
+    P = P + n * (off + .0008 * rib)[:, None]
+    uv = [np.stack([P[list(f)][:, 0] + P[list(f)][:, 1], P[list(f)][:, 2] - P[list(f)][:, 1] * .7], 1) / .064 for f in fs]
+    return P, fs, uv, w
+
+
 def bind(ob, rig, W, bones):
     """At most four bones a point."""
     W = W.copy()
@@ -749,8 +795,17 @@ def dress(p, folder, out):
     show = [k for k, f in enumerate(q.faces) if P[q.of][list(f)][:, 2].min() < .135]
     ob = mesh("Shoes", P[q.of], [q.faces[k] for k in show], [q.uv[k] for k in show], [leather])
     bind(ob, rig, np.array([bw[n].mean(0) for n in near]), bones)
-    made.append(ob)
+    socks = p.who.get("socks")
+    if not (socks or {}).get("only"):
+        made.append(ob)
+    else:
+        bpy.data.objects.remove(ob)
     bpy.data.objects.remove(shoe)
+    if socks:                                    # inside the shoes: a game that hides the node Shoes shows somebody in socks
+        sv, sf, su, sw = knit_foot(fitd, bones)
+        ob = mesh("Socks", sv, sf, su, [material("Socks", normal=shared_pic("weave.jpg"), flat=socks["color"], rough=.92)])
+        bind(ob, rig, sw, bones)
+        made.append(ob)
     belt_at = len(made)
     # belt: a strap that follows the draped waist, with its end drawn through a keeper, and loops of cloth that carry it
     TV, TF, td = cloth["tunic"]
@@ -986,6 +1041,36 @@ def dress(p, folder, out):
         v, w = np.concatenate([v[stay], bv]), np.concatenate([w[stay], bw_])
         which = [0] * len(keep) + [1 + k for k in bm]
         mats += [material("Hand_Grip", normal=shared_pic("leather_normal.jpg"), flat=ask["grip"], rough=.62, relief=.6), material("Hand_Shell", flat=ask["shell"], rough=.34), material("Hand_Metal", flat=ask["metal"], rough=.28, metal=1.0)]
+    if p.who.get("bandage"):                     # a strip of gauze round wrist and palm, in turns that overlap
+        t = p.who["bandage"]
+        by = {n: w[:, [k for k, b in enumerate(bones) if b == n + t]].sum(1) for n in ("hand_", "forearm_")}
+        at, way = J["hand_" + t], J["middle_01_" + t] - J["hand_" + t]
+        long = np.linalg.norm(way)
+        s_ = (v - at) @ way / long ** 2          # 0 at the wrist, 1 at the knuckles
+        on = (by["hand_"] + by["forearm_"] > .60) & (s_ > -.42) & (s_ < .86)
+        gf = [q for q in f if on[list(q)].all()]
+        keep_ = np.unique(np.concatenate([list(q) for q in gf]))
+        new = np.full(len(v), -1)
+        new[keep_] = np.arange(len(keep_))
+        gv, gf, gu, gw = finer(v[keep_], [tuple(int(new[i]) for i in q) for q in gf], [np.zeros((len(q), 2)) for q in gf], w[keep_])
+        n_ = np.zeros_like(gv)
+        for q in gf:
+            for i in range(1, len(q) - 1):
+                c = np.cross(gv[q[i]] - gv[q[0]], gv[q[i + 1]] - gv[q[0]])
+                for z_ in (q[0], q[i], q[i + 1]):
+                    n_[z_] += c
+        n_ /= np.linalg.norm(n_, axis=1, keepdims=True) + 1e-12
+        d_ = gv - at
+        ax = way / long
+        e1 = np.cross(ax, [0, 1, 0]) / np.linalg.norm(np.cross(ax, [0, 1, 0]))
+        e2 = np.cross(ax, e1)
+        ang_ = np.arctan2(d_ @ e2, d_ @ e1)
+        turn_ = (d_ @ ax / .011 + .55 * np.sin(ang_ + .6) + .25 * np.sin(2 * ang_)) % 1
+        gv = gv + n_ * (.0019 + .0011 * np.minimum(turn_ / .8, (1 - turn_) / .2))[:, None]
+        gu = [np.stack([gv[list(q)] @ e1 + gv[list(q)] @ e2, gv[list(q)] @ ax], 1) / .05 for q in gf]
+        ob = mesh("Bandage_" + t, gv, gf, gu, [material("Gauze", normal=shared_pic("weave.jpg"), flat=(.66, .62, .54), rough=.95, relief=1.3)])
+        bind(ob, rig, gw, bones)
+        made.append(ob)
     hands = mesh("Hands", v, f, u, mats, which)
     if len(mats) > 1:                            # the plates have edges, skin has none
         hands.data.set_sharp_from_angle(angle=math.radians(38))

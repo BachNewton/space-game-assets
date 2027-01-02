@@ -4,7 +4,7 @@
 
 A shot is a view, with the clip and the moment in it before it: "face", "Seated@0.5:elbow", "Walk@0.3:back". Without a clip the person stands as modeled.
 Light: soft (a room), side (one hard lamp beside the person and almost nothing else, which shows every fold and every flaw), or a room of ours with
-its real lamps, where the person is put on the marker `at`. "face=smile" adds a face shape. Pictures: <out prefix>_<light>_<clip>_<view>.png
+its real lamps, where the person is put on the marker `at`. "face=smile" adds a face shape, "hide=Shoes" leaves a part out, "held=<glb>:<node>@Hand_L,<node>@Hand_R" puts things into the hands. Pictures: <out prefix>_<light>_<clip>_<view>.png
 """
 import math
 import os
@@ -56,6 +56,18 @@ for o in new:
                     into[t.name.split(".")[0]] = t.strips[0]
     if o.type == "MESH" and o.data.shape_keys and opt.get("face", "") in o.data.shape_keys.key_blocks:
         o.data.shape_keys.key_blocks[opt["face"]].value = 1
+
+    if o.name.split(".")[0] in opt.get("hide", "").split(","):
+        o.hide_render = True
+if opt.get("held"):
+    path, parts = opt["held"].rsplit(":", 1)
+    before = set(sc.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    things = set(sc.objects) - before
+    for part in parts.split(","):
+        node, marker = part.split("@")
+        o = next(t for t in things if t.name.split(".")[0] == node)
+        o.parent, o.matrix_parent_inverse, o.matrix_basis = next(h for h in new if h.name.split(".")[0] == marker), Matrix(), Matrix()
 
 
 def pose(clip, at):

@@ -359,19 +359,19 @@ for a0, a1 in zip(JOINTS, JOINTS[1:]):           # panels as in the other rooms 
     free = st.cut([(a0, a1)], cuts)
     for z0, z1, mats_, spans in ((.10, .938, st.ENAMELB, free), (1.002, 2.28, st.ENAMEL, free), (2.28, 2.54, st.ENAMEL, free + [(max(a0, c0), min(a1, c1)) for c0, c1 in cuts if min(a1, c1) - max(a0, c0) > .1]), (2.54, G - .335, st.ENAMEL, [(a0, a1)])):
         for q0, q1 in spans:
-            w = rad(q1 - q0) * RI
+            w, flat_ = rad(q1 - q0) * RI, inner((q0 + q1) / 2, RI * math.cos(rad(q1 - q0) / 2))          # its two edges lie on the circle
             if w > .06:
-                st.panel(b, inner((q0 + q1) / 2), -w / 2, w / 2, z0, z1, pr.choice(mats_))
+                st.panel(b, flat_, -w / 2, w / 2, z0, z1, pr.choice(mats_))
                 if w > .5 and z1 - z0 > .5 and z1 < 3:
                     for u in (-w / 2 + .045, w / 2 - .045):
                         for v in (z0 + .045, z1 - .045):
-                            kit.fastener(b, inner((q0 + q1) / 2) @ st.facing_(u, v), .0065)
+                            kit.fastener(b, flat_ @ st.facing_(u, v), .0065)
 up_ = [(RI, G), (RI - .03, G + .02), (RI - .03, G + .10), (RI, G + .12), (RI, G + 1.02), (RI + .015, G + 1.03), (RI + .015, G + 1.06), (RI, G + 1.07), (RI, TOP)]
 ring(b, up_, [D, D, D, S, BZ, BZ, BZ, L], -94.3, 94.3)
 finish(b, "Inner_Wall", recalc=False)
 b = bmesh.new()
 # along its foot a plinth with a line of light and a rail against trolleys, and higher up one to hold on to, wherever nothing stands before the wall
-BUSY = [(a - deg(w / 2 + .14, RI), a + deg(w / 2 + .14, RI)) for a, w in [*SHOPS.values()]] + [(q0 - .12, q1 + .12) for q0, q1 in cuts] + [(-73.2, -50.6), (7.4, 10.6), (33.6, 36.8)]
+BUSY = [(a - deg(w / 2 + .14, RI), a + deg(w / 2 + .14, RI)) for a, w in [*SHOPS.values()]] + [(q0 - .12, q1 + .12) for q0, q1 in cuts] + [(-73.2, -50.6), (7.4, 10.6), (33.6, 39.3), (-39.3, -35.7)]
 side = lambda prof: [(RI - y, z) for y, z in prof]                     # noqa: E731
 foot = [(.03, 0), (-.034, 0), (-.034, .046), (-.030, .046), (-.030, .056), (-.034, .056), (-.034, .086), (-.028, .094), (.03, .094)]
 for a0, a1 in st.cut([(-94.1, 94.1)], BUSY):
@@ -395,8 +395,8 @@ for a0, a1 in st.cut([(-94.1, 94.1)], BUSY):
     n = max(1, round(rad(a1 - a0) * RI / 1.3))
     for i in range(n):
         q = inner(a0 + (a1 - a0) * (i + .5) / n)
-        sweep(b, kit.smooth([q @ Vector((0, -u, .99 + v)) for u, v in ((-.01, -.085), (.035, -.083), (.072, -.062), (.085, -.014))], 4), .0075, BZ, 10)
-        revolve(b, [(.022, -.012), (.022, .004), (.018, .007), (0, .007)], BZ, q @ facing((0, 0, .905), -Y), 20, closed=False)
+        sweep(b, kit.smooth([q @ Vector((0, -u, .99 + v)) for u, v in ((-.016, -.085), (.035, -.083), (.072, -.062), (.085, -.014))], 4), .0075, BZ, 10)
+        revolve(b, [(.022, -.018), (.022, .004), (.018, .007), (0, .007)], BZ, q @ facing((0, 0, .905), -Y), 20, closed=False)
 for a in (4.6, -4.6, 45.0, -24.5, 88.0, -88.5, 73.0):          # air for the walk, and covers over what is behind the wall
     st.outlet(b, inner(a), 0, 3.0, .90, .24, 6)
 ids = list(pics.PEOPLES)
@@ -621,7 +621,7 @@ turned = lambda a, r, t, z=0.0: looking(at(a, r, z), OUTW(a)) @ kit.RZ(t)     # 
 for a, r, t, kind in ((-20.4, 31.2, 8, "case"), (-20.9, 30.8, 70, "duffel"), (20.6, 31.3, -12, "chest"), (21.0, 31.25, 15, "bundle"), (43.2, 31.5, 4, "case"), (43.0, 30.85, 82, "case"), (49.6, 31.2, 20, "duffel"), (80.5, 31.3, 0, "trolley"),
                       (57.8, 30.75, 95, "bundle"), (-42.6, 31.3, -7, "chest"), (-80.4, 30.8, 60, "bundle"), (110, 31.3, 3, "case"), (128.2, 31.2, 75, "duffel"), (-118, 31.3, 0, "chest"),
                       (-134, 31.2, 18, "case"), (-142, 31.0, 80, "duffel"), (148.5, 23.1, 10, "bundle"), (154, 23.0, 0, "case"), (-154, 23.0, 78, "duffel"), (115.9, 22.95, 0, "chest"), (-116.1, 22.9, 86, "case"), (173.8, 31.3, 15, "case"), (174.6, 31.15, 100, "bundle")):
-    z = .449 if (a, kind) == (21.0, "bundle") else 0
+    z = .478 if (a, kind) == (21.0, "bundle") else 0
     bag(kind, turned(a if not z else 20.6, r, t, z))
 bag("case", turned(80.5, 31.3, 90, .19) @ T3(-.22, .0, 0))
 bag("duffel", turned(80.5, 31.3, 4, .19) @ T3(0, .22, 0))

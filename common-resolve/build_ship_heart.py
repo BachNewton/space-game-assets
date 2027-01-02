@@ -158,7 +158,9 @@ def rev(key, prof, M, mats, seg=32, part=(0, 1)):
     """Turns (radius, height) round the Z axis of M. The profile runs up the outside and in over the top."""
     full = part == (0, 1)
     wide = max(r for r, _ in prof) * M.to_scale().x
-    if seg < 0:                                  # exactly so many corners
+    if coarse(key) and wide < 1:
+        seg = 6
+    elif seg < 0:                                # exactly so many corners
         seg = -seg
     elif wide < 4 and full:                      # round enough that nobody sees a corner from half a meter: never more than 1 mm off the circle
         seg = min(112, max(seg if LOOSE == 1 else 6, math.ceil(math.pi / math.acos(1 - min((.001 if wide < .5 else .0015) * LOOSE / max(wide, .002), .9)))))
@@ -362,12 +364,16 @@ def tube(key, a, b, r, mat, seg=12):
 
 def head(key, M, r, h, mat, low=-.004):
     """A six-sided head without what nobody sees: its underside."""
+    if coarse(key):
+        return
     V = [M @ Vector((r * cos(T / 6 * i), r * sin(T / 6 * i), z)) for z in (low, h) for i in range(6)]
     add(key, V, [[i, (i + 1) % 6, 6 + (i + 1) % 6, 6 + i] for i in range(6)] + [list(range(6, 12))], mat)
 
 
 def bolt(key, M, r=.02, mat=GUN):
     """A hexagon bolt. r: half as wide as its head. From 2 cm up on a washer and with a recess for the driver."""
+    if coarse(key):
+        return rev(key, [(r, 0), (r, r), (0, r)], M, mat)
     if r < .02:
         return head(key, M, r, max(.7 * r, .0076), mat)
     rev(key, [(1.6 * r, -.004), (1.6 * r, .0076), (.85 * r, .0076)], M, mat, -16)
@@ -394,13 +400,17 @@ def grip(key, p, q, out, h=.10, r=.019, mat=HAZARD):
 def ring(key, at, out, along, mat=BRONZE):
     """A tether point: a steel ring that stands in a foot, wide enough for a suit's hook."""
     at, out, along = Vector(at), Vector(out).normalized(), Vector(along).normalized()
-    rev(key, [(.034, -.004), (.018, .034), (0, .034)], frame(at, out, along), GUN, -8)
     M, n, k, R_, r = frame(at + out * .062, along.cross(out), out), 10, 5, .040, .0075
+    if coarse(key):
+        n, k = 5, 3
+    else:
+        rev(key, [(.034, -.004), (.018, .034), (0, .034)], frame(at, out, along), GUN, -8)
     V = [M @ Vector(((R_ + r * cos(T * i / k)) * cos(a), (R_ + r * cos(T * i / k)) * sin(a), r * sin(T * i / k))) for a in (rad(215 * (2 * q / n - 1) * .72) for q in range(n + 1)) for i in range(k)]
     add(key, V, [[q * k + i, (q + 1) * k + i, (q + 1) * k + (i + 1) % k, q * k + (i + 1) % k] for q in range(n) for i in range(k)], mat)         # open where the foot hides it
 
 
 def torus(key, M, R_, r, mat, seg=32, n=10):
+    n = 4 if coarse(key) else n
     rev(key, [(R_ + r * cos(T * i / n), r * sin(T * i / n)) for i in range(n + 1)], M, mat, seg)
 
 

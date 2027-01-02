@@ -1,6 +1,6 @@
 """Sewn clothes for the peoples of species.py. tailor.py, drape.py and sew.py cut, hang and finish them on each body, as for the human officers; here they become what a people wears.
 
-    python tools/species_clothes.py <name> <work folder> <out.glb> [from=fit|hang|build|move|light]      everything, one step after another
+    python tools/species_clothes.py <name> <work folder> <out.glb> [from=fit|hang|build|move|clear|light]      everything, one step after another
 
 A people's row in species.py says it under "wears": the cut for tailor.py, cloths and colors, and "make", the name of a function below that turns the hung garment into that people's own.
 A garment made here follows the same cloth as the one it lies on, so it bends with it: every point takes its bones and its folds from the cloth nearest to it.
@@ -513,6 +513,15 @@ def thin_out(path):
         zfight.save(path, j, blob)
 
 
+def called(path, old, new):
+    """Gives a mesh of a finished file another name."""
+    import zfight
+    j, blob = zfight.load(path)
+    for m in j["meshes"]:
+        m["name"] = new if m["name"] == old else m["name"]
+    zfight.save(path, j, bytearray(blob))
+
+
 def cut_coat(c, w):
     """A garment put together as the row "plan" says:
     vest     the sleeves are the shirt's                          half      columns of the front and back in another cloth: (name, from, to)
@@ -868,7 +877,7 @@ if __name__ == "__main__":
     start = next((a[5:] for a in sys.argv[4:] if a.startswith("from=")), "fit")
     import species as sp
     row = sp.PEOPLE[who]
-    w, STEPS = row["wears"], ("fit", "hang", "build", "move", "light")
+    w, STEPS = row["wears"], ("fit", "hang", "build", "move", "clear", "light")
     os.makedirs(folder, exist_ok=True)
 
     def run(name, *a, how="--python"):
@@ -893,7 +902,7 @@ if __name__ == "__main__":
     if after("build"):
         run("species.py", who, bare, "clothes=" + folder, *(a for a in sys.argv[4:] if a == "fast"))
     import shutil
-    full = os.path.join(folder, "full.glb")
+    moved, full = (os.path.join(folder, n) for n in ("moved.glb", "full.glb"))
     if after("move"):
         shutil.copy(bare, out)
     if after("move") and "still" not in sys.argv:
@@ -902,7 +911,15 @@ if __name__ == "__main__":
         run("retarget.py", out, out, settings, "species=" + who.split("_")[0], how=None)
         run("folds.py", out, how=None)
     if after("move"):
-        shutil.copy(out, full)
+        shutil.copy(out, moved)
+    if after("clear") and "still" not in sys.argv:
+        shutil.copy(moved, full)
+        called(full, w.get("name", "Coat"), "Tunic")                       # the name by which clear.py and sway.py know what is worn over trousers
+        run("clear.py", full, how=None)
+        run("sway.py", full, how=None)
+        called(full, "Tunic", w.get("name", "Coat"))
+    elif after("clear"):
+        shutil.copy(moved, full)
     if "fast" not in sys.argv:
         shutil.copy(full, out)
         json.dump(w.get("light", {}), open(os.path.join(folder, "light.json"), "w"))

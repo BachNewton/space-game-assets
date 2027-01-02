@@ -38,6 +38,7 @@ SETTINGS (all optional; 1.0 means "as a person of this build would"; lengths sca
   fall_back 0    metres further behind the feet that Fall sits down; raise it when the hips or ankles bend too far
   greeting  false  true also makes Greeting: an open right hand raised beside the shoulder, with a nod
   manner    "plain" how somebody stands and what the hands do meanwhile: a name from MANNERS in retarget.py, which alone uses it
+  also      []      clips only this person needs: names from EXTRAS in retarget.py
   bones     {"thigh_L": "LeftUpLeg", ...}  shared name to your name, for skeletons named differently
   fingers   extra finger bones that curl, as {"thumb_L": 0.5}: share of finger_curl. Bones called finger*, fingertip*,
             thumb*, index*, middle*, ring* and little* are found without help. Use a negative share if one curls the wrong way.
@@ -76,7 +77,7 @@ DEFAULTS = dict(stride=1.0, cadence=1.0, run_stride=1.0, run_cadence=1.0, bounce
                 stoop=0.0, head_pitch=0.0, lean=0.0, crouch=0.0, stance_width=1.0, toe_out=6.0, toe_off=48.0, heel_strike=18.0,
                 foot_lift=1.0, elbow=14.0, arm_out=7.0, finger_curl=18.0, energy=1.0, gesture="open", gesture_size=1.0,
                 turn_deg=70.0, seat_height=None, console_height=None, console_seated=False, aim_hands=2, sole_fix=True,
-                hem_fix=0.0, greeting=False, fall_back=0.0, manner="plain", bones={}, fingers={}, extra=[], clips={})
+                hem_fix=0.0, greeting=False, fall_back=0.0, manner="plain", also=[], bones={}, fingers={}, extra=[], clips={})
 LIMITS = dict(knee=(-2, 155), elbow=(-2, 150), ankle=(-35, 60), hip=(-40, 130), wrist=(0, 80), neck=(0, 65), hand_roll=(-100, 110))
 C = np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])            # glTF (Y up) to the working frame (Z up, facing -Y)
 SIDE = {"L": 1.0, "R": -1.0}

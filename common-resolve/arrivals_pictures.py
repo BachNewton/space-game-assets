@@ -140,7 +140,7 @@ def floor(folder):
     """The hall's floor: blue before the gates, gray where they ask, and stone on the way through. Where people rest lie real boards."""
     import worn_floor
     box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]           # noqa: E731
-    gray = dict(color=(.120, .126, .134), worn=(.172, .171, .167), rough=.82, worn_rough=.36, tiles=(.60, .60))
+    gray = dict(color=(.092, .098, .106), worn=(.142, .141, .137), rough=.82, worn_rough=.36, tiles=(.60, .60))
     worn_floor.draw(os.path.join(folder, "arrivals_floor.jpg"), *FLOOR, [
         dict(outline=box(-12.1, -24.2, 12.1, -19.06), color=(.026, .052, .094), worn=(.060, .088, .124), rough=.82, worn_rough=.38, tiles=(.60, .60)), dict(outline=box(1.5, -19.06, 12.1, -4.9), **gray),
         dict(outline=box(-1.5, -24.2, 1.5, -4.9), color=(.128, .121, .110), worn=(.160, .150, .134), rough=.72, worn_rough=.34, tiles=(1.0, 1.0))],

@@ -3,8 +3,10 @@
 A room's script says  from room import *  and builds in the ship's own coordinates, so Ship_Origin stands at 0. Words for the look: form.py.
 The colors: frost white and slate carry the room, wood only where hands lie, coral red only where somebody must find something.
 """
+import json
 import os
 import random  # noqa: F401
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -39,13 +41,13 @@ PICTURES, CLIPS = {}, {}
 # ---------------------------------------------------------------- pictures of instruments on one sheet
 def sheet(keys, size=2048):
     """Puts pictures of ui/instruments on one sheet and makes the material Displays. keys: {id: (x, y, w, h)} in shares of the sheet."""
-    from PIL import Image
     path = os.path.join(bpy.app.tempdir, "panes.jpg")
-    out = Image.new("RGB", (size, size))
-    for k, (x, y, w, h) in keys.items():
-        im = Image.open(f"{ROOT}/ui/instruments/{k}.png").convert("RGB").resize((int(w * size), int(h * size)), Image.LANCZOS)
-        out.paste(im, (int(x * size), int(y * size)))
-    out.save(path, quality=92)
+    code = ("import sys, json; from PIL import Image; keys, size, root, path = json.loads(sys.argv[1]); out = Image.new('RGB', (size, size))\n"
+            "for k, (x, y, w, h) in keys.items():\n"
+            "    im = Image.open(f'{root}/ui/instruments/{k}.png').convert('RGB')\n"
+            "    out.paste(im.resize((int(w * size), int(h * size)), Image.LANCZOS), (int(x * size), int(y * size)))\n"
+            "out.save(path, quality=92)")
+    subprocess.run(["python", "-c", code, json.dumps([keys, size, ROOT, path])], check=True)           # Blender's own Python has no Pillow
     img = bpy.data.images.load(path)
     img.pack()
     k = add("Displays", (.006, .008, .010), 0, .16, 1.3)  # noqa: F405
@@ -423,7 +425,8 @@ def station(name, root, x, y, face, wide, z=0, panes=(), key=None, deep=.74, see
     for i in range(3):                                # cords of the desk run down its back in a sleeve
         pipe_run(bm, [m @ V((-.12 + i * .05, -deep / 2 + .03, top - .1)), m @ V((-.10 + i * .04, -deep / 2 + .0, .3)), m @ V((-.14 + i * .05, -deep / 2 + .02, .0))], .008, (RUBBER, CORD, RUBBER)[i], 6)
     w = sum(q for _, q in panes) + .035 * (len(panes) - 1)
-    t = m @ Matrix.Translation((0, -deep / 2 + .135, top + .015)) @ Matrix.Rotation(math.radians(90 - tilt), 4, "X")
+    turn = Matrix.Rotation(math.pi, 4, "Z")                                          # what lies on the desk is read from +Y
+    t = m @ Matrix.Translation((0, -deep / 2 + .135, top + .015)) @ turn @ Matrix.Rotation(math.radians(90 - tilt), 4, "X")
     rbox(bm, (0, high / 2, -.085), (w + .09, high + .09, .045), SLATE_IN, m=t, soft=.014)
     for s in (-1, 1):
         rbox(bm, (s * (w / 2 - .1), -deep / 2 + .10, top - .002), (.05, .14, .10), FRAME, m=m, soft=.01)
@@ -431,7 +434,7 @@ def station(name, root, x, y, face, wide, z=0, panes=(), key=None, deep=.74, see
     for id_, q in panes:
         pane(bm, t @ Matrix.Translation((a + q / 2, high / 2, 0)), q, high, id_)
         a += q + .035
-    u = m @ Matrix.Translation((0, .03, top + .022)) @ Matrix.Rotation(math.radians(7), 4, "X")
+    u = m @ Matrix.Translation((0, .03, top + .022)) @ turn @ Matrix.Rotation(math.radians(7), 4, "X")
     if key:
         pane(bm, u @ Matrix.Translation((-.17, .0, .018)), .24, .20, key)
         keys(bm, u @ Matrix.Translation((.13, .0, .006)), .30, .17, 4, 8, seed)
@@ -498,3 +501,10 @@ def write(path, root):
     lamp_priority.rank(path)
     n = sum(len(p.vertices) - 2 for o in root.children_recursive if o.type == "MESH" and not o.name.startswith(("Collision", "Trigger")) for p in o.data.polygons)
     print("WROTE", os.path.basename(path), f"{os.path.getsize(path) / 1e6:.1f} MB,", n, "triangles", flush=True)
+
+
+def potted(root, n, at, plant, pot="pot_small", turn=0):
+    """A pot and what grows in it: plant_in.py puts both there."""
+    soil = {"pot_small": .108, "pot_violet": .07, "pot_large": .228}[pot]
+    a, b = empty(f"Plant_Pot_{n:02d}", root, at, turn), empty(f"Plant_{plant.split('_')[0].title()}_{n:02d}", root, V(at) + V((0, 0, soil)), turn + 50)
+    a["plant"], b["plant"] = pot, plant

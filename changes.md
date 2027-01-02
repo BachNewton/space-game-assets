@@ -8,6 +8,7 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Plants** are new, a folder `plants/` and a kind `plant` of the catalog: an elm in four shapes with three lighter versions, aspidistra, lily, pothos, tulips, violets, daisies, periwinkle as ground cover, pots and vases;
   a birch in two shapes with three lighter versions, fern, moss, and lettuce, chard, basil and tomato at several ages, each with a lighter version; a flowering cherry and hazel shrubs; cut branches for a vase or a bowl; grass and turf; a huge climber for a wall or a pipe;
   stones, driftwood, and `soil_bed`, a tile of soil for beds. `pots/pots.glb` also holds a water bowl with a lid (`bowl_dark`) and a tin for a sprout (`ration_tin`).
+  the first two from other worlds, the Oshene `tallyfan` and the Amarit `nightpod`, which has a fourth state `_shut`.
   All but trees, shrubs, cut branches, stones and wood come fresh, thirsty and dead. Wind is in `COLOR_1`, and light goes through the leaves (`plants/README.md`).
 - **Rooms of the Common Resolve** (`common_resolve_bridge`, `_engine_room`, `_medical_bay`): new look. Every lamp carries its settings for three states in its extras:
   normal, `alert` and `power_loss` (`interior-standard.md`). Gone: in the bridge `Planters`, `Collision_Planter_P`, `Collision_Planter_S`; in the medical bay `Collision_Tub_P`,
@@ -104,7 +105,8 @@ For engineers who already load these assets. The notes of release v3 come from t
     `candela`. So a game can draw the ship as points of light from far away.
   - **Shield**: `effects/shield.glb` fits the new shape and has the blend shapes `Petals_Closed` and `Petals_Spread`.
   - **Damage**: `damage/common_resolve_sections.glb` and `.json` replace `common_resolve_damaged.glb` and `common_resolve_wreck.glb`, which are gone. 34 sections can be hurt or break
-    away; `states` in the `.json` holds the two old looks and one between them.
+    away; `states` in the `.json` holds the two old looks and one between them. The file requires the glTF extension `KHR_mesh_quantization`.
+  - **Shuttles arrive on a slope**: `Dock_01_Approach` and `Dock_02_Approach` lie 4.5 m above the ship's axis, `Dock_01_Hold` and `Dock_02_Hold` 13.4 m, so that a shuttle clears the sill of the hangar.
   - **At arm's length**: one connected handrail network leads from every airlock to the docking ports, hangars, beam turrets, launchers, tractor beams, tanks and the spine. Posts
     stand about 1.4 m apart, each with a ring for a tether. Every fifth has an amber sleeve, the marker `Grab_nn`, and mostly a sign with the way back to the airlock.
     The petals carry hooks for a tether and plate numbers, such as `3-12`: petal 3, plate 12. On their inside, lamps run along the ribs, and signs name each rib for whoever looks out of a window.

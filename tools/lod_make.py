@@ -1546,7 +1546,7 @@ def as_lit(m, s, P, area, glow, cell):
             i = np.minimum(np.searchsorted(mine, k), len(mine) - 1)
             ok = mine[i] == k
             total += np.bincount(i[ok], w[ok], len(mine))
-    out[on] = np.minimum(1, full / np.maximum(light, 1e-12))[back]
+    out[on] = np.minimum(1, 1.8 * full / np.maximum(light, 1e-12))[back]          # a single lamp may be drawn with a little more surface than it has
     return out
 
 

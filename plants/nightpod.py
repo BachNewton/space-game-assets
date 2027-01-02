@@ -1,7 +1,7 @@
 """The creeper of the garden that is never lit.  python nightpod.py
 
 It creeps over walls as flat forking cords with shut pods. Where it comes from, a broken moon fills the sky at night with its ring, and days are dry: so it opens in the dark, when dew falls and pale threads can catch it, and shuts in any stronger light.
-Shut, it is a grey crust and hides what it covers. Open, it is pale, and shows where it does not grow: `nightpod_wall` leaves out a plain rectangle, where a plate hung until somebody took it down.
+Growth of the last years does not open yet. So `nightpod_wall`, an even grey crust while a lamp burns, shows a dark rectangle among its pale pods once it is dark: a plate hung there until somebody took it down.
 """
 import math
 import os
@@ -46,19 +46,20 @@ def paint():
         C = mix(C, (.110, .050, .045), .6 * step(.86, .99, v + .03 * mid))
         put(cell, C, .00045 * plate * (1 + .4 * g) + .00008 * fine, .70 + .12 * mid, .03)
     for cell, dry in ((1, 0), (5, 1)):                                 # inside: pale flesh with veins that run from the hinge
+        lip = .935 + .05 * fbm(u, 0 * v + .5, 7, 1, 3, 3140 + cell) + .018 * fbm(u, 0 * v + .5, 40, 1, 2, 3150 + cell)
         vein = np.abs(fbm(u, v * .25, 34, 3, 3, 3120 + cell))
         C = flat((.600, .585, .500) if not dry else (.330, .265, .185)) * (1 + .10 * big + .06 * fine)[..., None]
         C = mix(C, (.330, .300, .330) if not dry else (.16, .12, .09), .55 * step(.09, .0, vein) * step(1., .3, v) + .25 * step(.30, .0, v))
-        C = mix(C, (.300, .130, .150) if not dry else (.14, .09, .06), .75 * step(.90, .99, v + .03 * mid))
-        put(cell, C, .00012 * step(.12, 0, vein) + .00004 * fine, .42 + .25 * dry + .06 * mid, .03)
+        C = mix(C, (.300, .130, .150) if not dry else (.14, .09, .06), .75 * step(.07, .0, lip - v))
+        put(cell, C, .00012 * step(.12, 0, vein) + .00004 * fine, .42 + .25 * dry + .06 * mid, .03, (v < lip).astype(np.float32))
     for cell, dry in ((2, 0), (6, 1)):                                 # threads that catch dew, each with a drop at its end
         rng, A, C = np.random.default_rng(7), np.zeros_like(u), flat((.640, .600, .420) if not dry else (.24, .18, .11))
-        for _ in range(17):
+        for _ in range(7):
             b, high, lean, curl = rng.uniform(.30, .70), rng.uniform(.55, .95), rng.normal(0, .26), rng.normal(0, .10)
             t = np.clip(v / high, 0, 1)
             c = b + lean * t + curl * np.sin(t * 5)
-            on = (np.abs(u - c) < .0085 * (1 - .4 * t)) & (v < high)
-            knob = np.hypot(u - (b + lean + curl * math.sin(5)), v - high) < .017 * (1 - .5 * dry)
+            on = (np.abs(u - c) < .0062 * (1 - .4 * t)) & (v < high)
+            knob = np.hypot(u - (b + lean + curl * math.sin(5)), v - high) < .014 * (1 - .5 * dry)
             A = np.maximum(A, on | knob)
             C[knob] = np.float32((.760, .740, .600)) if not dry else np.float32((.20, .14, .09))
         A[(u < .01) | (u > .99)] = 0
@@ -74,12 +75,11 @@ def spread(q):
     """Cords that fork and turn away from each other. On a wall: x and z. Returns each as its points with the time at which each was made."""
     rng, made = np.random.default_rng(q["seed"]), []
     h, W, H = .018, q["wide"], q["high"]
-    px, pz, pw, ph = PLATE
     near = np.zeros((int(W / GRID) + 40, int(H / GRID) + 40), int) - 1
     at = lambda p: (int((p[0] + W / 2) / GRID) + 18, int(p[1] / GRID) + 18)     # noqa: E731
     tips = [(np.array((W * (.72 * ((i + .5) / q["starts"] - .5)), .0)), math.pi / 2 + rng.normal() * .5, [], 0, .0) for i in range(q["starts"])] if q["plate"] else \
            [(np.array((0., H / 2)) + rng.normal(size=2) * .02, i / q["starts"] * 6.28, [], 0, 0.) for i in range(q["starts"])]
-    serial, done = len(tips), []
+    serial, again = len(tips), 0
     tips = [[p, a, [(*p, t)], n, i] for i, (p, a, _, n, t) in enumerate(tips)]
     for turn in range(400):
         grown = []
@@ -90,7 +90,7 @@ def spread(q):
                 f = p + h * np.array((math.cos(b), math.sin(b)))
                 f2 = p + 2.6 * h * np.array((math.cos(b), math.sin(b)))
                 edge = (f2[0] / (W / 2)) ** 2 + (((f2[1] - H * .42) / (H * .58)) ** 2 if q["plate"] else ((f2[1] - H / 2) / (H / 2)) ** 2)
-                if edge > 1 + .12 * math.sin(f2[0] * 9 + f2[1] * 7) or f2[1] < .0 or q["plate"] and abs(f2[0] - px) < pw / 2 and abs(f2[1] - pz) < ph / 2:
+                if edge > 1 + .12 * math.sin(f2[0] * 9 + f2[1] * 7) or f2[1] < .0:
                     continue
                 c = near[at(f2)]
                 if c not in (-1, me):
@@ -111,6 +111,14 @@ def spread(q):
             else:
                 grown.append([p, a, pts, n, me])
         tips = grown
+        if not tips and again < 260:                                   # where a bare place is left beside a cord, a sleeping bud wakes
+            old = [p for c in made for p in c[3::3]]
+            for i in rng.permutation(len(old))[:60]:
+                again += 1
+                p, b = np.array(old[i][:2]), rng.uniform(0, 6.28)
+                serial += 1
+                if all(near[at(p + m * h * np.array((math.cos(b), math.sin(b))))] in (-1, near[at(p)]) for m in (1, 2, 3, 4, 5)):
+                    tips.append([p, b, [(*p, turn)], 0, near[at(p)]])
         if not tips:
             break
     return [np.array(p) for p in made + [t[2] for t in tips] if len(p) > 2]
@@ -119,9 +127,9 @@ def spread(q):
 def pod(w, foot, along, out, size, opened, cells_, tint, wind, far, dry):
     """Two shells on one hinge, which lies on the cord. opened: how far each shell turns outward, in radians."""
     side = np.cross(out, along)
-    nu, nv = (3, 3) if far else (6, 4)
-    u, t = np.linspace(-1, 1, nu), np.linspace(0, 1, nv)
-    R = .36 * size * (1 - np.abs(u) ** 2.4) ** .62 * (1 + .12 * u) + .0002
+    nu, nv = (4, 2 if opened > .6 else 3) if far else (9, 3) if opened > .6 else (8, 4)
+    u, t = np.sin(np.linspace(-1, 1, nu) * math.pi / 2), np.linspace(0, 1, nv)
+    R = .34 * size * (1 - np.abs(u) ** 2.1) ** .62 * (1 + .14 * u) * (1 + .07 * np.sin(u * 9 + size * 3000)) + .0002
     for s in (-1, 1):
         th = t[:, None] * math.pi * (.985 - .30 * min(1, opened))
         x, z = R * np.sin(th) * .92, R * (1 - np.cos(th)) * .86
@@ -139,7 +147,7 @@ def pod(w, foot, along, out, size, opened, cells_, tint, wind, far, dry):
         P = V.reshape(-1, 3)
         if (np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]) * N.reshape(-1, 3)[F[:, 0]]).sum() < 0:
             F = F[:, ::-1]
-        sides = ((cells_[0], 1, 0.), (cells_[1], -1, .0007)) if opened > .15 else ((cells_[0], 1, 0.),)
+        sides = ((cells_[0], 1, 0.), (cells_[1], -1, .0007)) if .15 < opened < .6 else ((cells_[1], -1, 0.),) if opened > .15 else ((cells_[0], 1, 0.),)
         for cell, k, inside in sides:
             U = np.stack(np.broadcast_arrays((cell % 4 + .04 + .92 * (u + 1) / 2) / 4, (cell // 4 + 1 - .03 - .94 * t[:, None]) / 2), -1)
             col = np.ones((nu * nv, 4))
@@ -148,15 +156,18 @@ def pod(w, foot, along, out, size, opened, cells_, tint, wind, far, dry):
             Wd[:, 3] = np.broadcast_to(.25 * t[:, None], x.shape).reshape(-1)
             w.add(P - N.reshape(-1, 3) * inside, k * N.reshape(-1, 3), U.reshape(-1, 2), col, Wd, F if k > 0 else F[:, ::-1])
     if opened > .5 and not far:                                        # the threads
-        for a in (0.4, 2.0):
+        for a in (.2, 1.77, 3.34, 4.91):                               # each leans outward, so that one always looks at its front
             q = along * math.cos(a) + side * math.sin(a)
-            h, b = size * (1.05 if not dry else .6), size * .62
-            V = np.array([foot - q * b, foot + q * b, foot + q * b + out * h, foot - q * b + out * h]) + out * .002
+            lean = norm(np.cross(q, out) * .75 + out)
+            h, b = size * (.80 if not dry else .5), size * .50
+            V = np.array([foot - q * b, foot + q * b, foot + q * b + lean * h, foot - q * b + lean * h]) + out * .002
             c = cells_[2]
             U = np.array([(.01, .99), (.99, .99), (.99, .02), (.01, .02)]) + (c % 4, c // 4)
             Wd = np.tile(wind, (4, 1))
             Wd[2:, 3] = 1
-            w.add(V, np.tile(norm(out * .8 + np.cross(q, out) * .4), (4, 1)), U / (4, 2), np.ones((4, 4)), Wd, np.array([(0, 1, 2), (0, 2, 3)]))
+            F = np.array([(0, 1, 2), (0, 2, 3)])
+            F = F if np.dot(np.cross(V[1] - V[0], V[2] - V[0]), out) > 0 else F[:, ::-1]
+            w.add(V, np.tile(out, (4, 1)), U / (4, 2), np.ones((4, 4)), Wd, F)
 
 
 def grow(name, state, far):
@@ -164,10 +175,12 @@ def grow(name, state, far):
     rng, luck = np.random.default_rng(q["seed"] + 5), np.random.default_rng(q["seed"] + 6)
     cords, out, dry = spread(q), np.array((0, -1., 0)), state == "dead"
     last = max(c[-1, 2] for c in cords)
+    taken = np.zeros((0, 3))
     for n, c in enumerate(cords):
         young, L = c[:, 2] / last, len(c)
         P = np.stack([c[:, 0], np.zeros(L), c[:, 1]], 1)
-        P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4
+        for _ in range(4):
+            P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4
         r = .0036 - .0022 * young
         P[:, 1] = -.7 * r - .0012 * np.abs(np.sin(np.arange(L) * 1.3 + n))
         i = np.unique(np.r_[np.arange(0, L, 5 if far else 2), L - 1])
@@ -175,17 +188,23 @@ def grow(name, state, far):
         tube(w, P[i], r[i], dry, np.ones(3) * .95, np.tile(wind, (len(i), 1)), 3 if far else 5)
         for j in range(2, L, 2 if L < 9 else 3):
             e, z = rng.normal(size=4), luck.random(4)
-            if state == "dead" and z[0] < .40 or state == "thirsty" and z[0] < .12:
-                continue
             d = norm(P[min(L - 1, j + 1)] - P[j - 1])
             s = 1 if j % 2 else -1
             y = np.cross(out, d) * s
             along = norm(d * .55 + y * (.9 + .3 * e[0]) + .15 * e[1] * d)
-            size = (.052 - .024 * young[j]) * (1 + .22 * np.clip(e[2], -1.6, 1.6)) * (.75 if dry else 1)
+            size = (.052 - .024 * young[j]) * (1 + .22 * np.clip(e[2], -1.6, 1.6)) 
             o = norm(out + .22 * e[3] * d + .16 * e[1] * y)
             foot = P[j] + y * (.0015 + size * .50) + (0, 0, 0)
-            foot[1] = -.0022 - .0010 * (j % 4)                         # shells that overlap lie at different heights
-            opened = {"fresh": 1.18 + .22 * (z[1] - .5) - .95 * (z[2] < .07) - .5 * (young[j] > .93), "shut": .0, "thirsty": .28 * (z[1] < .4), "dead": .9 * (z[1] < .6)}[state]
+            if len(taken) and (np.hypot(taken[:, 0] - foot[0], taken[:, 1] - foot[2]) < .36 * (taken[:, 2] + size)).any():
+                continue                                               # no pod grows on top of another
+            taken = np.r_[taken, [(foot[0], foot[2], size)]]
+            foot[1] = -.0085 - .0012 * (j % 4)                         # above the cords; shells that overlap lie at different heights
+            if state == "dead" and z[0] < .40 or state == "thirsty" and z[0] < .12:
+                continue
+            size *= .75 if dry else 1
+            opened = {"fresh": 1.02 + .45 * (z[1] - .5) - .95 * (z[2] < .07) - .5 * (young[j] > .93), "shut": .0, "thirsty": .28 * (z[1] < .4), "dead": .9 * (z[1] < .6)}[state]
+            if q["plate"] and state == "fresh" and abs(foot[0] - PLATE[0]) < PLATE[2] / 2 and abs(foot[2] - PLATE[1]) < PLATE[3] / 2:
+                opened = 0                                             # grown since the plate was taken down, and too young to open
             tint = np.ones(3) * (.80 + .20 * z[3]) * ((1, .92, .84) if state == "thirsty" else (1, 1, 1))
             pod(w, foot, along, o, size, max(0., opened), (4, 5, 6) if dry else (0, 1, 2), tint, np.array((0, .03, (wind[2] + .01 * j) % 1, 0)), far, dry)
     a = clean(*w.all())
