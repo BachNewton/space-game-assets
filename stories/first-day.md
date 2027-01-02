@@ -1,6 +1,6 @@
 # The first day: the watch list
 
-The plan of the game's opening. It gives the whole story away. Rules: `story-guide.md`; ways of looking at it: `story-lenses.md`. Names are working names. The catalog holds the playable draft: `python tools/play.py`.
+The plan of the game's opening. It gives the whole story away. Rules: `story-guide.md`; ways of looking at it: `story-lenses.md`. Names are working names. `stories/old-form` holds the playable draft: `python tools/play.py`.
 
 **In one sentence:** the list can be filled in ten ways, and what can't be fixed with a list is that the people in the engine room don't tell their chief when something is wrong.
 

@@ -1,9 +1,8 @@
-"""Plays the story of catalog/catalog.json in the terminal, the way an engine reads it. It shows that the data is enough, and where it isn't.
+"""Plays the stories of stories/old-form in the terminal, until each is written as a script. It shows what the player can do in them, and where they get stuck.
 
 python tools/play.py                     play from the beginning. Type the number of what you do
 python tools/play.py --game my.json 3    one move in a game that is kept in a file, for whoever can't type into a running program. Without a number: where things stand
 python tools/play.py --all [walks]       walks through the story by itself, always the same way for the same number, and reports what is wrong
-  --entries    read the story from catalog/entries, as it is written right now, and not from catalog.json
   --plain      without what people do while they speak
 """
 import json
@@ -22,23 +21,22 @@ CALLED = {"Hallway_01": "the main street, where people live", "Hallway_02": "the
           "Room_Ice_Lock": "the airlock of the ice station", "Room_Ice_Common": "the common room of the ice station"}
 
 
-def load(raw):
+def load():
     with open(os.path.join(ROOT, "catalog", "catalog.json"), encoding="utf-8") as f:
         es = json.load(f)["entries"]
-    if raw:
-        import performance
-        es = {i: e for i, e in es.items() if e["kind"] not in STORY}
-        for kind in STORY:
-            folder = os.path.join(ROOT, "catalog", "entries", kind)
-            for n in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-                with open(os.path.join(folder, n), encoding="utf-8") as f:
-                    e = json.load(f)
-                es[e["id"]] = e
-        for i, e in es.items():
-            if e["kind"] in STORY:
-                es[i] = json.loads(fill(json.dumps(e, ensure_ascii=False), es))
-                if e["kind"] in ("dialogue", "scene", "quest", "character", "battle"):
-                    performance.ready(es[i])
+    import performance
+    es = {i: e for i, e in es.items() if e["kind"] not in STORY}
+    for kind in STORY:                                                 # the characters are in the catalog, as they live aboard without a story too
+        folder = os.path.join(ROOT, "catalog" if kind == "character" else "stories/old-form", "entries", kind)
+        for n in sorted(os.listdir(folder)):
+            with open(os.path.join(folder, n), encoding="utf-8") as f:
+                e = json.load(f)
+            es[e["id"]] = e
+    for i, e in es.items():
+        if e["kind"] in STORY:
+            es[i] = json.loads(fill(json.dumps(e, ensure_ascii=False), es))
+            if e["kind"] in ("dialogue", "scene", "quest", "character", "battle"):
+                performance.ready(es[i])
     return es
 
 
@@ -719,8 +717,8 @@ def walk_all(es, walks):
 def main(args):
     sys.stdout.reconfigure(encoding="utf-8")
     flag = lambda f: f in args and not args.remove(f)
-    raw, plain = flag("--entries"), flag("--plain")
-    es = load(raw)
+    plain = flag("--plain")
+    es = load()
     if args[:1] == ["--all"]:
         sys.exit(walk_all(es, int(args[1]) if len(args) > 1 else 9000))
     if args[:1] == ["--game"]:

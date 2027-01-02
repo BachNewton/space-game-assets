@@ -20,10 +20,8 @@ A release's zips hold only models and textures. The data, shaders, screens, font
 
 ## Read in this order
 
-1. **`contract.json`**: what every piece of content looks like and what an engine does with it. It is all that an engine's builder needs: it holds this guide, the other guides named here, the formats as
-   one JSON Schema, and an example of each kind. Its first lines, `start`, say what is where.
-   Then **`catalog/catalog.json`**, the content that follows the contract: one entry for every thing in the game, with its text, numbers, files, size, named points and clips. It is large, so query it with a script instead of reading it.
-   `catalog/README.md` explains each field.
+1. **`catalog/catalog.json`**: our inventory, one entry for every thing, with its text, files, size, named points and clips. It is large, so query it with a script instead of reading it. `catalog/README.md` explains each field.
+   It is no format that a game has to follow: take from it what you need, in the form that suits you. Its numbers for fights and flight are first guesses.
 2. **`animations.json`**: the clips that every asset of a kind has.
 3. The guide for what you are working on:
 
@@ -34,7 +32,7 @@ A release's zips hold only models and textures. The data, shaders, screens, font
 | Weapons, shields, damage, movement | `universe-guide.md`, sections 3, 11 and 10 |
 | People and crowds | `people-kits.md` |
 | Star systems: orbits, seasons, air, ground | `catalog/README.md` ("Planets and moons"), `catalog/schema/built/world.json` |
-| Quests, conversations, scenes, and saving what was decided and done | `catalog/README.md` ("Stories", with the diary of deeds), `catalog/schema/story.json` |
+| How the game plays, and what its stories and conversations are like | `game-design.md`, `stories/the-fire-on-verity.md`, `stories/trial-conversation.md` |
 | Worlds seen from orbit | `shared/ground/README.md` |
 | Stars, nebulae | `shared/sky/README.md` |
 | Black hole, pulsar and the other four anomalies: drawn by shaders. The rogue planet also has models: globe, moon and two places to land | `shared/sky/anomalies/README.md`, kind `anomaly` in the catalog (`surface` for the rogue planet) |
@@ -58,7 +56,7 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **What a people thinks of changed genes and of implants:** `body` of a `culture` (`genes`, `implants`, each with `use` and `view`; `with_guests`, `doubt`, `seen`).
 - **How a people treats the injured and the disabled:** `care` of a `culture`. `to_medical` says how somebody who can't walk gets to the medical bay: `beamed` straight there, `carried`, or `as_they_wrote` (beamed only if they agreed beforehand). `ships` says whether every room can be reached without stairs.
 - **Crews are mixed, more or less:** `company` of a `culture`. Fill a ship's rooms with `own_share` of its own people (0 to 1) and the rest from `others`, the most frequent first. Without `own_share` there is no such number: `mix` says why.
-- **Tell the player that something was noted, and never what follows.** After an answer with `noted: true`, or a deed from `noted_deeds` of the catalog, play the sound of a pen and add `note` to the player's notes.
+- **Tell the player that something was noted, and never what follows.** Play the sound of a pen, and add a line to the player's notes.
 - **Every plant in a room is a part of its own**, `Plant_<kind>_<nn>` (`Counsel_Plant_<kind>_<nn>` in the counselor's room), with its origin where it leaves the soil. Its extras name what stands there: `plant`, such as `lily_small_thirsty`, one of the shapes in
   `plants/<kind>/<kind>.glb`. Show another state there, or take the plant away, as a story needs. `Plant_lily_01` in the crew quarters is the thirsty one.
 - **Glass you can draw on.** In the bridge, the briefing room, the security room, the medical bay and the two quarters of the Common Resolve, each pane is a node `Screen_<station>_<nn>` (`Screen_PlotTable`, `Screen_Desk_nn`, `Screen_Bed_nn` beside `Bed_nn`, `Screen_Place_nn` before `Seat_nn` in the briefing room, `Screen_Cell_nn` inside a cell, `Screen_Medics_nn` on the medics' desk, `Screen_Door_nn`, `Screen_Wall_nn`). `shows` in its extras is an id of
@@ -75,9 +73,9 @@ The rest is for the people who make the assets. To see any model, open https://b
 - **Keys on a desk** are glass too: `keys_<desk>`, `sliders` and `door`. Each has one part for each key, and `shows` of that part says what the key does.
 - **No cursor.** Looking at a thing and pressing one button is the whole of it. On charts and targets each push of the stick jumps to the next thing (`ui/style.md`, "Controller first").
 - **The world never freezes, and nothing rushes the player.** People go about their day without end, also during a talk. The story moves only when the player decides something, never because time went by: its hours and days pass
-  through the effect `pass_hours`. No timers. Battles run in real time: the player gives a few large orders or takes the controls, and
+  only through what the player decides. No timers. Battles run in real time: the player gives a few large orders or takes the controls, and
   the crew handles the rest sensibly (`story-guide.md`, "Battles").
-- **Don't build an economy.** No stock, purse, yield, crafting or prices that add up. Goods and materials are states of the world that stories change: `catalog/README.md`, "Stories".
+- **Don't build an economy.** No stock, purse, yield, crafting or prices that add up. Goods and materials are states of the world that stories change: `story-guide.md`, "Trade and mining".
 - **Store only the catalog's `id`.** Names and file paths can change, and an id is never used again. Take paths from `files`, never build them yourself.
 - **Expect gaps.** An entry with the state `planned` has no model yet. A field that is missing doesn't exist for that thing. `model_lacks` and `model_faults`
   say what is unfinished or wrong in a model. Skip what is missing and log it, and don't fail. `picture` files aren't in a release.
@@ -257,40 +255,12 @@ A node whose `extras` hold `states` has them as its possible looks, and one with
 | `Cup_<person>`: `there`, `gone`, `turned` (Commons) | Everybody aboard has a cup on the wall. `gone`: hide it, its owner is drinking from it. `turned`: the owner has died. Set the rotation to `turned` and raise it by `turned_up_m`. Nobody explains it unless asked. `Cup_Place_First_Officer` is the empty place where the player's cup goes |
 | `Table_Two_Second`: `there`, `gone` (Commons) | The second place laid at the table for two |
 | `Load_Nobodys`, `Load_Broken_Seal` (cargo bay) | Two loads that raise questions, both hidden until a story uses them. With `Load_Broken_Seal`, hide `Field_06_Straps`, which lie in its place |
-| `Mouth_Shut_nn`, `Mouth_Field_nn` (cargo bay) | The signs beside the mouth. Show `Shut` while the bay doors are closed, `Field` while they are open and the field holds the air |
+| `Mouth_Shut_nn`, `Mouth_Field_nn` (cargo bay, shuttle bay) | The signs beside the mouth. Show `Shut` while the bay doors are closed, `Field` while they are open and the field holds the air |
 | `Field_nn` (cargo bay) | The six numbered places for loads, `size_m` large. 6 is kept free |
-| `Crane_Travel`, `Crane_Cross`, `Crane_Lower`, `Hoist_Raise` (cargo bay) | The crane's three movements, which may run at the same time, and the hoist up to the gallery. Hang a load on `Crane_Hook_Load` |
-
-## Seven ways in which a story holds the player
-
-Every quest says in `story` which it is. The fields are in `catalog/README.md`, "Stories", and `tools/play.py` is a small reader that does all of it.
-
-- **crossing**: once it has begun, close every way out of the place and keep other quests from starting, until it ends. Let the player save and stop at any moment.
-- **voyage**: let go of the player at every step without `holds`, and let somebody say the line in `back` when they return after a day or more.
-- **detour**: show no mark and no message before the player has found it.
-- **encounter**: bring it to the player. If they go on their way, end it with `if_passed`, and say nothing about it.
-- **bond**: move it only through hours that the player chooses to spend with that person.
-- **mystery**: write nothing down before `noticed_when` is true, and give no hint that there is something.
-- **echo**: begin it when one of `echo_of` is true, and leave it to the player to recognize what it comes from.
-
-What the first stories ask of a game:
-
-- Nobody can set a course before the fact `course_handed_over` is true. Afterward every world on the chart can be chosen, and arriving there is the deed `visited`. `the_listening_watch` begins with it.
-- A quest that asks for a `watch` of the day needs a way to let time go by, such as a chair or a bed.
-- People can be away from the ship: `appear` with `at` puts them beside the player there, and `appear` at their own `place` brings them home. Somebody in `with` of a dialogue who didn't come along isn't shown.
-- If the fact `third_clamp` is `player_held`, the player's right hand is in a bandage for three weeks.
-
-- `the_six` begins with the deed `visited` at the station `human_ice_station`, which has no model yet.
-
-**Battles in a story are a draft of ours** (`catalog/README.md`, "Battles"). The final format is yours to propose. What we need an engine to be able to do:
-
-- **Seven orders**, spoken to a person at a post from anywhere aboard, and seen at once in what the ship does: stand between, keep a distance, follow, tow, aim at a ship or a part of it, hold fire, break off. Without a new order the crew goes on with the last one.
-- **Three questions** that a story asks: how a ship's shield and hull are (in three words each), how near it is to another ship, and whether an order was given.
-- **One effect:** a named section of a ship is damaged, can be seen from outside and in its rooms, and stays so.
-- **Talk in the middle of it.** A dialogue runs while the battle goes on around the player, for as long as they think. Nothing is decided by how long that takes.
-- **No game over.** Leaving, doing nothing and losing each lead on.
-
-A `thing` is what the player looks at and handles without a conversation. Show what `looks` describes, with the words in `reads` really on it, and offer its `uses` only while the player is looking at it.
+| `Crane_Travel`, `Crane_Cross`, `Crane_Lower`, `Hoist_Raise` (cargo bay, shuttle bay) | The crane's three movements, which may run at the same time, and the hoist up to the gallery. Hang a load on `Crane_Hook_Load` |
+| `Pad_01`, `Stand_Board`, `Stand_Home` (shuttle bay) | Where the Good Errand stands, its nose to the mouth. The room comes without it: load `good_errand.glb` at the pad. A team gathers at `Stand_Board`, at the foot of the ramp, and comes back to `Stand_Home`, before the painted wall |
+| `Gantry_Roll`, `Boom_Swing` (shuttle bay) | The rolling stage and the boom with its hoses, moved up to the craft for service. Play them only while it is parked, and backward before it leaves |
+| `Locker_nn_Suit` (shuttle bay) | Works as in the airlock. `Locker_03_Suit` starts hidden, because that suit is being mended on the bench |
 
 ## Plants
 
@@ -304,11 +274,15 @@ A `thing` is what the player looks at and handles without a conversation. Show w
 - `marginmoss_band_<state>` goes to the same place as `marginmoss_case`. Its glass is the node `marginmoss_case_Lid`: move it up by 0.2 m to take it off.
 - `hearthlichen_crust_<state>` goes to the same place as `hearthlichen_stone`, with its crust (+Z) toward the fire.
 - `lampbean_row_<state>` stands on `Soil_lampbean_tray` of `lampbean_tray`. `_unlit` is a bed whose lamp has been out for days. The leaves reach 0.27 m above the foot of the tray, and 0.37 m without light.
+- `moorvine_post` stands round a post of 0.12 m radius, and `stowburr_pipe` and `_young` round a pipe of 0.055 m radius along X, with their origin in its middle. The game supplies the post and the pipe.
+- `housetree_hall` and `housetree_retired` come fresh, thirsty and dead too, and have a `Collision_` shape for the trunk.
+- `fixings_planter` hangs at `Stand_fixings_wall` of `fixings_wall`, and `paleward_row_<state>` stands on `Soil_fixings_planter`. Turn its front (+Z) to the lamp.
+- `ironthorn_bough`, `oathbeam`, `stowburr_loose` and the three shapes of `dryleaf` have no states. In `oathbeam`, the thorns are a node of their own, `oathbeam_Thorns`.
 - Trees and shrubs have `_LOD1` to `_LOD3`; ground cover, grass, food plants and the huge climber `_LOD1`, with the same nodes. Lay a bed with `soil_bed` of `plants/soil/soil.glb`, a tile of 1 x 1 m, and put the plants on it. Details: `plants/README.md`.
 
 ## Making people speak and move
 
-What is played when stands in the data (`catalog/README.md`, "Directing people"). `performance` in `catalog/catalog.json` holds the numbers named here. None has been tried in an engine, so change what looks wrong.
+What a person does while speaking stands in the script of each conversation (`stories/`). `performance` in `catalog/catalog.json` holds the numbers named here. None has been tried in an engine, so change what looks wrong.
 
 **The mouth.** Every head has 15 mouth shapes, `viseme_sil` to `viseme_U`.
 

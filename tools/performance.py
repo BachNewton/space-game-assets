@@ -1,6 +1,6 @@
 """How people are directed: checks the cues of dialogues, scenes and characters, and puts their marks into the lines.
 
-A cue is one thing that somebody does (catalog/README.md, "Directing people"). catalog.py and story_check.py call check() and ready(). What the faces are made of stands
+A cue is one thing that somebody does (stories/old-form/README.md, "Directing people"). catalog.py and story_check.py call check() and ready(). What the faces are made of stands
 in catalog/performance.json, and how lively each species is in the table CULTURE of tools/retarget.py, which manner() reads, so that no number is written twice.
 """
 import ast
@@ -201,8 +201,8 @@ def acts(i, v, cues, line, problem):
 
 
 def translations(lines, problem, note):
-    """Every translation has the marks of its line: catalog/text/<language>.json."""
-    folder = os.path.join(ROOT, "catalog", "text")
+    """Every translation has the marks of its line: stories/old-form/text/<language>.json."""
+    folder = os.path.join(ROOT, "stories", "old-form", "text")
     for f in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
         if f == "en.json" or not f.endswith(".json"):
             continue

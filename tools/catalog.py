@@ -1,6 +1,6 @@
-"""The catalog: one entry for everything in the game, so that new content is a new entry and not new code. catalog/README.md explains the format.
+"""The catalog: our inventory, with one entry for every thing there is for the game. catalog/README.md explains it.
 
-    python tools/catalog.py                    builds catalog/catalog.json, the file that a game reads, and checks everything
+    python tools/catalog.py                    builds catalog/catalog.json and checks everything, the stories in stories/old-form too
     python tools/catalog.py --check            only checks; writes nothing
     python tools/catalog.py --new <kind> <id>  starts a new entry with every field that its kind needs
     python tools/catalog.py --show <id>        prints one finished entry
@@ -21,13 +21,13 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lore  # noqa: E402
 import lore_told  # noqa: E402
-import contract  # noqa: E402
 import performance  # noqa: E402
 import story_check  # noqa: E402
 import world_facts  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(ROOT, "catalog")
+STORIES = os.path.join(ROOT, "stories", "old-form")          # conversations, quests and scenes that wait to be written as scripts. They are checked against the catalog, and aren't in it
 OUT, CACHE, VERSIONS = os.path.join(HOME, "catalog.json"), os.path.join(HOME, ".cache.json"), os.path.join(HOME, "versions.json")
 MEASURED = ("size_m", "center_m", "collision_m3", "triangles", "markers", "clips")
 MEASURE = 5                                              # raise it when measure() changes, so that every model is read again
@@ -238,11 +238,15 @@ def walk(end):
 
 
 # ================================================================ schemas: the part of JSON Schema that ours use
+def schema_of(name):
+    return read_json(next((p for p in (os.path.join(h, "schema", name) for h in (HOME, STORIES)) if os.path.exists(p)), os.path.join(HOME, "schema", name)))
+
+
 def resolve(ref, home, seen={}):
     name, _, path = ref.partition("#")
     name = name or home
     if name not in seen:
-        seen[name] = read_json(os.path.join(HOME, "schema", name))
+        seen[name] = schema_of(name)
     s = seen[name]
     for p in path.strip("/").split("/"):
         s = s[p] if p else s
@@ -477,9 +481,10 @@ def glance(e, v):
 
 
 # ================================================================ building
-def load_entries(of="entries"):
-    entries, folder = {}, os.path.join(HOME, of)
-    for a, ds, fs in os.walk(folder):
+def load_entries(of="entries", homes=(HOME, STORIES)):
+    """Everything that people wrote, by id. homes=(HOME,) leaves out the stories."""
+    entries = {}
+    for a, ds, fs in (w for h in homes for w in os.walk(os.path.join(h, of))):
         ds.sort()
         for f in sorted(fs):
             rel = os.path.relpath(os.path.join(a, f), ROOT).replace(os.sep, "/")
@@ -530,7 +535,6 @@ def related(e, entries, here):
     return out
 
 
-NEW_GAME = {"place": "human_ship", "room": "Room_Transporter", "marker": "Entry_01", "hour": 16}                               # where a new game begins
 PLAN_KIND = {"engine_room": "engine", "medical_bay": "medical"}                                                                # rooms that a floor plan calls something else
 
 
@@ -709,7 +713,7 @@ def build(entries, B, models, before):
         b.update({k: got[k] for k in MEASURED if got.get(k) and not (kind in ("world", "system") and k == "size_m")})
         b.pop("model", None)
         b["values"] = v
-        if os.path.exists(os.path.join(HOME, "schema", "built", f"{kind}.json")):             # what the game gets is checked too, not only what people wrote
+        if os.path.exists(os.path.join(HOME, "schema", "built", f"{kind}.json")):             # what the script worked out is checked too, not only what people wrote
             for t in conform(v, read_json(os.path.join(HOME, "schema", "built", f"{kind}.json")), f"built/{kind}.json"):
                 problem(i, f"in catalog.json {t}")
         if kind == "world":
@@ -751,7 +755,7 @@ def check(entries, B, models):
     for i, e in entries.items():
         kind = e.get("kind")
         try:
-            schema = read_json(os.path.join(HOME, "schema", f"{kind}.json"))
+            schema = schema_of(f"{kind}.json")
         except (OSError, ValueError):
             problem(i, f"there is no schema/{kind}.json that can be read")
             continue
@@ -816,11 +820,11 @@ def check(entries, B, models):
 
 
 def check_examples(examples, entries, built):
-    """catalog/examples shows how something is written. It is checked like everything else, and the game never gets it."""
+    """catalog/examples and stories/old-form/examples show how something is written. They are checked like everything else, and are never in catalog.json."""
     for i, e in examples.items():
         if i in entries:
             problem(i, "is an example and an entry. Delete the example, or give it another id")
-        for t in conform(e, read_json(os.path.join(HOME, "schema", f"{e['kind']}.json")), f"{e['kind']}.json"):
+        for t in conform(e, schema_of(f"{e['kind']}.json"), f"{e['kind']}.json"):
             problem(i, t)
     story_check.check({**entries, **examples}, built, problem, notes.append, set(examples))
 
@@ -863,7 +867,9 @@ def main(args):
     start = time.time()
     if args[:1] == ["--new"]:
         kind, i = args[1:3]
-        s = read_json(os.path.join(HOME, "schema", f"{kind}.json"))
+        if not os.path.exists(os.path.join(HOME, "schema", f"{kind}.json")):
+            sys.exit(f"The catalog has no kind {kind}. Stories are written as scripts: see stories/the-fire-on-verity.md")
+        s = schema_of(f"{kind}.json")
         path = os.path.join(HOME, "entries", kind, i + ".json")
         if os.path.exists(path) or i in load_entries():
             sys.exit(f"{i} exists already")
@@ -876,8 +882,8 @@ def main(args):
     except (OSError, ValueError, KeyError):
         old, before = {}, {}
     if args[:1] == ["--show"]:
-        found = before.get(args[1]) or load_entries("examples").get(args[1])
-        if found and args[1] not in before:                             # an example, as the game would read it
+        found = before.get(args[1]) or {**load_entries("examples"), **load_entries(homes=(STORIES,))}.get(args[1])
+        if found and args[1] not in before:                             # an example or a story, with its names filled in
             found = performance.ready({k: everywhere(x, lambda t: fill(t, before, args[1])) for k, x in found.items() if k != "notes"})
         print(json.dumps(found or "no such id in catalog.json", indent=1, ensure_ascii=False))
         return
@@ -902,7 +908,7 @@ def main(args):
         story_check.check(entries, built, problem, notes.append)
         check_examples(examples, entries, built)
         found, told, ideas = lore_told.check(entries, built, problem, notes.append)
-        noted_deeds = story_check.remembered(built)
+        story_check.remembered(built)                                   # marks the answers that a later story asks about
         for i, e in built.items():
             for n, x in [*e["values"].get("nodes", {}).items(), ("uses", {"answers": e["values"].get("uses", [])})] if e["kind"] in ("dialogue", "thing") else ():
                 for k, answer in enumerate(x.get("answers", []), 1):
@@ -912,12 +918,10 @@ def main(args):
                         problem(i, f"answer {k} of {n} has a note, and nothing ever asks about it: that promises something that won't come")
         performance.translations(story_check.lines(built), problem, notes.append)
     played = performance.table(problem, notes.append, old.get("performance", {}))
+    things = load_entries(homes=(HOME,))
     counts = {}
-    for e in entries.values():
+    for e in things.values():
         counts[e.get("kind")] = counts.get(e.get("kind"), 0) + 1
-    if built is not None:
-        for i, t in contract.broken(built):
-            problem(i, t)
     for n in notes:
         print("NOTE   ", n)
     for p in problems:
@@ -927,15 +931,15 @@ def main(args):
         wrote = "catalog.json was NOT written. "
     elif "--check" not in args and built is not None:
         models.save()
-        head = {"about": "Built by tools/catalog.py from catalog/entries. Don't edit it. Meters, seconds, kilograms, degrees Celsius; positions in the model's glTF axes (Y up).", "version": past["version"], "new_game": NEW_GAME,
-                "counts": dict(sorted(counts.items())), "retired": past["retired"], "marker_directions": MARKERS, "noted_deeds": noted_deeds, "performance": played}
-        text = json.dumps(head, ensure_ascii=False)[:-1] + ', "entries": {\n' + ",\n".join(f"{json.dumps(i)}: {json.dumps(built[i], ensure_ascii=False, separators=(',', ':'))}" for i in sorted(built)) + "\n}}\n"
-        write_json(os.path.join(HOME, "text", "en.json"), json.dumps({"about": "Every line of the story. Built by tools/catalog.py, so don't edit. A translation is a copy with the same ids: text/de.json", "lines": story_check.lines(built)}, indent=1, ensure_ascii=False) + "\n")
+        head = {"about": "Built by tools/catalog.py from catalog/entries. Don't edit it. Meters, seconds, kilograms, degrees Celsius; positions in the model's glTF axes (Y up).", "version": past["version"],
+                "counts": dict(sorted(counts.items())), "retired": past["retired"], "marker_directions": MARKERS, "performance": played}
+        text = json.dumps(head, ensure_ascii=False)[:-1] + ', "entries": {\n' + ",\n".join(f"{json.dumps(i)}: {json.dumps(built[i], ensure_ascii=False, separators=(',', ':'))}" for i in sorted(things)) + "\n}}\n"
+        write_json(os.path.join(STORIES, "text", "en.json"), json.dumps({"about": "Every line of the story. Built by tools/catalog.py, so don't edit. A translation is a copy with the same ids: text/de.json", "lines": story_check.lines(built)}, indent=1, ensure_ascii=False) + "\n")
         write_json(lore_told.LIST, lore_told.page(entries, found, told, ideas))
         wrote = "catalog.json written. " if write_json(OUT, text) else "catalog.json was up to date. "
     if built is not None:
         print(lore_told.summary(found, told))
-    print(f"{len(entries)} entries of {len(counts)} kinds, {models.read} models measured, {len(problems)} problems, {len(notes)} notes. {wrote}{time.time() - start:.1f} s")
+    print(f"{len(things)} entries of {len(counts)} kinds and {len(entries) - len(things)} of stories in the old form, {models.read} models measured, {len(problems)} problems, {len(notes)} notes. {wrote}{time.time() - start:.1f} s")
     sys.exit(1 if problems else 0)
 
 

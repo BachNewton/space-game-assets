@@ -12,7 +12,7 @@ What the first playable version needs (`game-design.md`). It goes before everyth
 
 | For | What we have | What is missing |
 |---|---|---|
-| The ship: Common Resolve | Hull, all twelve rooms, passages and lifts, captain and crew | The inside of the starboard cargo bay, where the shuttle starts and comes home; the sections in which it is hit, light enough to load |
+| The ship: Common Resolve | Hull, all twelve rooms, passages and lifts, captain and crew | The sections in which it is hit, light enough to load |
 | The shuttlecraft: Good Errand | Cockpit, hull | Its new shape in full detail, one walkable inside with seats for a team |
 | The station: Open Door | Outside, docking, Arrivals, Promenade, Register of the Missing | Medical ward, security room, cargo bay and a resident's home |
 | One star system with a place to land | Worlds and star from orbit | The place itself: ground, plants, weather, a landing spot with its flight path, something worth finding |
@@ -42,7 +42,7 @@ What the first playable version needs (`game-design.md`). It goes before everyth
 | Bridge, medical bay, engine room | At the new standard on the Common Resolve; the other 12 ships are to follow |
 | Briefing room, security room | Ready on the Common Resolve; missing on the other 12 ships |
 | Officer's quarters, crew quarters | Ready on the Common Resolve; missing on the other 12 ships |
-| Transporter room, airlock, science lab, commons, cargo bay, hallways, lifts and ladders | Ready on the Common Resolve, which can be walked from end to end; its starboard cargo bay still has the ship's own simple inside. Missing on the other 12 ships |
+| Transporter room, airlock, science lab, commons, cargo bay, hallways, lifts and ladders | Ready on the Common Resolve, which can be walked from end to end; its starboard cargo bay is the shuttle bay. Missing on the other 12 ships |
 | Walkable space stations, eleven rooms each (`interior-standard.md`) | *Open Door* is ready outside, with its Promenade, Arrivals and the Register of the Missing; its other rooms are to follow. The other 12 stations are planned, and their bays are not yet measured against the cargo bay rule |
 | Airlocks and handholds on the outside of stations | On *Quiet Address* (airlocks only) and *Returning Place*; missing on the other 11 |
 | Wall maps in each culture's style | Planned |
@@ -93,7 +93,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | Sound effects: ships, weapons, doors, consoles, footsteps, equipment, impacts | Later |
 | Background sound of every room, city, wild place and nebula | Later |
 | Music: a main theme, one for each culture, and calm, tense and battle versions | Later |
-| Voices: every line of the story, crew reports, computer voices, greetings, crowds. Spoken by a text-to-speech model, with one voice for each character. Every line already has an id, a speaker and the mark `spoken` in `catalog/text/en.json`. Still to do: choose the model and its license, give each character a voice, and write how the names are pronounced | Later |
+| Voices: every line of the story, crew reports, computer voices, greetings, crowds. Spoken by a text-to-speech model, with one voice for each character. Still to do: choose the model and its license, give each character a voice, and write how the names are pronounced | Later |
 | An accent of its own for each people, the same in every voice and every line | To explore later: can a text-to-speech model hold a made-up accent? Ways to try: a reference recording for each people, spelling out the sounds, a model trained on a few voices. Test one people with two voices and twenty lines, and listen for drift. `language` in `catalog/entries/culture/` already says how each people sounds (`sound`) and how its words are said (`say`) |
 
 ## On the screen
@@ -135,7 +135,7 @@ Sound will be part of this repo, but not yet: finish what is seen first.
 | The same names, clips and markers on everything of one kind | Ready |
 | A catalog of every asset that a game can read: name, kind, culture, files, size, markers, clips, values, text (`catalog/`) | Ready |
 | Templates and a check, so that somebody new can add a ship, item, person, place or mission | Partly: the guides and tools |
-| Plants and trees for gardens on ships and stations, city quarters and nature areas (`universe-guide.md`, section 21) | Ready in `plants/`: elm, birch, aspidistra, peace lily, pothos, tulips, African violet, daisies, periwinkle, fern, moss, lettuce, chard, basil, tomato, grass, hazel, a flowering cherry, cut branches, a huge climber, stones, driftwood, bed soil, pots, vases, a water bowl and a ration tin; the Oshene tallyfan, the Amarit nightpod, the Selvane duskscroll, the Lorune margin moss, and the Hallin hearth lichen and lamp bean. Missing: the plants of seven other peoples. The gardens of the Open Horizon and the Open Door still have posts with balls, and go with the rebuild |
+| Plants and trees for gardens on ships and stations, city quarters and nature areas (`universe-guide.md`, section 21) | Ready in `plants/`: elm, birch, aspidistra, peace lily, pothos, tulips, African violet, daisies, periwinkle, fern, moss, lettuce, chard, basil, tomato, grass, hazel, a flowering cherry, cut branches, a huge climber, stones, driftwood, bed soil, pots, vases, a water bowl and a ration tin; the Oshene tallyfan, the Amarit nightpod, the Selvane duskscroll, the Lorune margin moss, the Hallin hearth lichen and lamp bean, the Marowen moorvine and salt reed, the Ombrey house tree and its twin, the Brannoc ironthorn and oath beam, the Joined paleward and its wall of fixings, the Pellin stowburr, and the Kesh dry leaf. Missing: the sealed seeds of the Idrin. The gardens of the Open Horizon and the Open Door still have posts with balls, and go with the rebuild |
 | Loose cloth and hair that an engine can move by physics: bones `Sway_…` for hair, and how loose each point of the cloth is (`universe-guide.md`, section 10) | Partly: bones for hair on `human_nare_child` only, loose cloth on `officer_koskinen`, `officer_lindqvist`, `human_elder` and `human_nare_child`. Missing on everyone else, chin-length hair included. Folds come from a cloth simulation and follow the clips |
 | Lanes and holding places for ship traffic, and walking routes for people | Missing |
 | Collision shapes | On 276 of 737 files; check which of the rest need one |

@@ -316,7 +316,7 @@ For both:
 
 ## Directing people
 
-**Kyle and Claude write the words together. Claude then directs them:** face, voice, hands, looks and steps, from its reading of the scene and of what each person wants. The format is in `catalog/README.md`, "Directing people". A performance can be replaced at any time, and the words stay.
+**Kyle and Claude write the words together. Claude then directs them:** face, voice, hands, looks and steps, from its reading of the scene and of what each person wants. It stands beside the words in the script. A performance can be replaced at any time, and the words stay.
 
 - **Read before you direct.** For every line write down the `intent`: what they want from the other one, and what they keep back. If you can't, the line isn't understood yet, or isn't finished.
 - **Play what they want, and never the words.** "I'm fine" needs no sad face. Somebody who wants to be left alone looks at their work.
@@ -338,7 +338,7 @@ For both:
 
 - **The sign is their own hand.** The character makes a note: one soft stroke of a pen, a short tremble in the controller, and the line stands in their notes. It says what they did, in plain words: "Told Sarkis to stay off nights." Never what may come of it.
 - **After the choice, never before.** Nothing in an answer shows that it is an important one.
-- **It is never a lie.** `python tools/catalog.py` marks an answer as `noted` only if another story really asks about it, and lists the deeds for which that is so (`noted_deeds`). If nothing asks anymore, the sign is gone as well.
+- **It is never a lie.** A choice or a deed gets the sign only if another story really asks about it. If nothing asks anymore, the sign is gone as well.
 - **It is the same for all forks,** small or large, and doesn't say good or bad. Two roads that are both remembered both have it.
 - **Small talk has no sign:** how the player says hello, what they drink, what they hang in their quarters. People may react to it, warmly and at once.
 - **No tally.** The notes are a few lines by hand in the order in which things happened. They aren't counted, sorted or rated.
@@ -362,7 +362,7 @@ Ideas that wait for their turn are in `stories/ideas.md`.
 5. **A reader who doesn't know the plan** then reads the plan itself, and says where it doesn't hold.
 6. **Draft,** whole conversations at a time, each with `notes`: what it is meant to do, and where the writer doubts it. Notes stay in the entry and never reach the game.
 7. **The machine checks logic:** `python tools/catalog.py` finds dead ends, steps that can't be finished, facts that nobody asks for. It can't judge writing, and nobody should add a rule that tries.
-8. **Somebody fresh plays it on paper,** from `catalog/text/en.json` and the entries without notes, two or three times with different answers: where were you lost, which answers felt the same, what did you want to do and couldn't, whom
+8. **Somebody fresh plays it on paper,** from `stories/old-form/text/en.json` and the entries without notes, two or three times with different answers: where were you lost, which answers felt the same, what did you want to do and couldn't, whom
    did you believe?
 9. **Redraft what a scene does, reword what a sentence does.** Never fix a scene by adding a line to it. Argue for cuts.
 10. `draft` stays `true` until Kyle has accepted the words.

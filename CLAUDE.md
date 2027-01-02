@@ -31,7 +31,7 @@ Models, art and animations for a non-commercial space game: assets only, no game
    change to the shape, paint or movement makes them out of date. Only markers, collision and lamps don't. It also looks for holes in them,
    and publishing and releasing stop when a version has one that can be seen.
 3. **Look at it on the site's pages, on this computer**: `python tools/showcase/models.py`, `python tools/showcase/web.py --local`, then `python tools/showcase/serve.py`.
-4. **Put it in the catalog**: `python tools/catalog.py --new <kind> <id>` for a new thing, then `python tools/catalog.py`. It is what a game reads
+4. **Put it in the catalog**: `python tools/catalog.py --new <kind> <id>` for a new thing, then `python tools/catalog.py`. It is our inventory, and no format for the game
    (`catalog/README.md`). Names of things are written only there and on the site.
 5. **Commit and push** the scripts, notes and `interface.json`. Models, pictures and films are ignored by Git.
 6. **At a milestone**, release: `python tools/release.py v<next number>`. It saves the models themselves and updates the showcase site, which always

@@ -2,13 +2,14 @@
 
 For engineers who already load these assets. The notes of release v3 come from this list.
 
-- **The contract**: `contract.json` is the one file for whoever builds the engine: one JSON Schema for `catalog/catalog.json`, schemas for the other content files, the guides, and an example of each kind. Its number `contract` rises when a format changes. Everything in `catalog/catalog.json` is checked against it.
-- **New in the catalog**: `new_game` at the top says where a game begins. A room's `layout_rooms` names the rooms of the floor plan that its model fills, a station's `docks` says which dock is for a starship and which for shuttlecraft,
+- **The catalog holds things and no stories.** `catalog/catalog.json` is our inventory, and no format that a game has to follow. Conversations, quests and scenes are written as scripts in `stories/`; the old ones wait in `stories/old-form`.
+- **New in the catalog**: a room's `layout_rooms` names the rooms of the floor plan that its model fills, a station's `docks` says which dock is for a starship and which for shuttlecraft,
   and a culture's `trade_with` how it trades at the start. The order in which stories move on, docking step by step, doors, reach and eye height are written down (`catalog/README.md`, `docking-standard.md`, `building-a-game.md`).
 - **Plants** are new, a folder `plants/` and a kind `plant` of the catalog: an elm in four shapes with three lighter versions, aspidistra, lily, pothos, tulips, violets, daisies, periwinkle as ground cover, pots and vases;
   a birch in two shapes with three lighter versions, fern, moss, and lettuce, chard, basil and tomato at several ages, each with a lighter version; a flowering cherry and hazel shrubs; cut branches for a vase or a bowl; grass and turf; a huge climber for a wall or a pipe;
   stones, driftwood, and `soil_bed`, a tile of soil for beds. `pots/pots.glb` also holds a water bowl with a lid (`bowl_dark`) and a tin for a sprout (`ration_tin`).
-  from other worlds, the Oshene `tallyfan`, the Amarit `nightpod`, the Selvane `duskscroll`, the Lorune `marginmoss` in its case, and the Hallin `hearthlichen` on its stone and `lampbean`.
+  from other worlds, the Oshene `tallyfan`, the Amarit `nightpod`, the Selvane `duskscroll`, the Lorune `marginmoss` in its case, the Hallin `hearthlichen` on its stone and `lampbean`,
+  the Marowen `moorvine` and `saltreed`, the Ombrey `housetree` with its twin, the Brannoc `ironthorn` with the beam `oathbeam`, the Joined `paleward` with its wall `fixings_wall`, the Pellin `stowburr` and the Kesh `dryleaf`.
   `nightpod` and `duskscroll` have a fourth state `_shut`, and `lampbean` a fourth state `_unlit`.
   All but trees, shrubs, cut branches, stones and wood come fresh, thirsty and dead. Wind is in `COLOR_1`, and light goes through the leaves (`plants/README.md`).
 - **Rooms of the Common Resolve** (`common_resolve_bridge`, `_engine_room`, `_medical_bay`): new look. Every lamp carries its settings for three states in its extras:
@@ -53,9 +54,6 @@ For engineers who already load these assets. The notes of release v3 come from t
   new kind `anomaly`, with its dangers and what a player can find out. `star-map.json` has their places under `anomalies`. The Still Field's `values.field` is a rule of motion to program.
 - **The rogue planet can be landed on** (`shared/sky/anomalies/rogue_planet/`): a globe, a moon, a crack with a way down past the layers of ice to a vein of old salt, and a dark plain with a ridge of ice, each with lighter versions `_LOD1` and `_LOD2`.
   New to wire: `surface` in its catalog entry, `rogue_ground.glsl` for ice, salt, glow and vapor, and `ROGUE_VAPOR` in `rogue_planet.glsl`. The costs of all anomalies are given as counted work (triangles, draw calls, pixels, reads) instead of milliseconds.
-- **Story**: quests, conversations, scenes, characters and remembered facts have their format now, as kinds of the catalog with their schemas (`catalog/README.md`, section "Stories"). Every line of text has its own id
-  in `catalog/text/en.json`. There are no stories in it yet, so build the reader against the schemas.
-  Keep a diary of what the player does from the first minute (`did`, the table of deeds in `catalog/README.md`): stories ask for it much later.
 - **History**: every world has `lore` (history, people, geology, name_origin), and events that several worlds share are entries of the kind `event`.
 - **Worlds**: `surface` can hold `sulfur`, and a gas giant's `made_of` follows from its density. Eleven worlds locked to their star have no axial tilt any more: Pretext, Caveat, Pounce, Cinder, Soot, Slag, Cairn, Granted,
   Shoal, Farthing and Skint. The moon Interest circles backward (`inclination_deg` 178.1). In `effects/weather.json`, Crucible has no air and Stillhammer no lightning. Sweetheart Deal, Tarn, Quench, Second Hand, Sealing
@@ -69,17 +67,13 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Bridge of the Common Resolve**: every pane of glass is a node of its own, `Screen_<station>_<nn>`, with `shows`, `format`, `width_m` and `height_m` in its extras and its own `TEXCOORD_1` (`interior-standard.md`, "Glass that shows something").
   The material `Displays` is no longer part of the consoles, the wall fittings and the plot table. `surface` of a lamp can hold a `*`: `Screen_Helm_*/Displays` means all panes of that station.
   New: `DeskControls`, and `Stand_04` at the plot table. The chairs at the helm and at operations turn by 70 degrees, the others by 75.
-- **People are directed** (`catalog/README.md`, "Directing people"; `building-a-game.md`, "Making people speak and move"). In a dialogue, `clip` and `face` of a node are gone. New: `performance` (cues), `waiting`, `setting`, `if_left`, and `marked`, the line with its marks.
-  A scene has no `length_s` and no `at_s` any more: acts come in order, with `with`, `after` and `wait_s`, and a spoken act has an `id`, which is also the id of its line. `walk_to`, `play` and `look_at` are now one act, `cue`. `day` of a character says where they are by watch.
-  `performance` in `catalog.json` has expressions, mouth shapes by sound, limits for eyes and head, and how lively each species is.
-- **`noted`, `note` and `noted_deeds`:** what a later story asks about. The player gets a quiet sign for it.
+- **People speak and move**: `performance` in `catalog.json` has expressions, mouth shapes by sound, limits for eyes and head, and how lively each species is (`building-a-game.md`, "Making people speak and move").
 - **Transporters:** each `culture` says in `transporter` whether it uses them and who the pads are for. With `pads: none` the room `Room_Transporter` has no `Pad_nn`.
 - **Genes and implants:** each `culture` says in `body` what may be changed in a person, and how it shows.
 - **The injured and the disabled:** each `culture` says in `care` how they are treated, how somebody hurt gets to the medical bay, and whether its ships are built for everybody.
 - **Mixed crews:** each `culture` says in `company` how many of other peoples serve aboard, and which. A layout file can promise `carry` and `step_free`.
 - **Names and languages.** Each `culture` has `language` (sound, own name, names that others use, words that stay untranslated), and each home world has `names`.
-- **`meanwhile`** in a dialogue says what goes on around a decision, for as long as the player thinks.
-- **The world never freezes, and nothing rushes the player.** The story's hours pass only through the new effect `pass_hours`. No timers. Scenes have lost `view` and `camera`: everything is seen through the player's eyes.
+- **The world never freezes, and nothing rushes the player.** The story's hours pass only through what the player decides. No timers.
 - **First person only.** There is no camera behind the ship or the person, and the HUD is small (`ui/style.md`, "Through your own eyes"). Flight, battle, docking, scans, maps, cargo and trade have no screens:
   they happen in the world, on the glass of consoles, tables, wrists and beds (`ui/instruments/instruments.json`).
 - **Effects** (`effects/README.md`) and **menus, instruments, icons and fonts** (`ui/style.md`) are new. None has been tried in a game engine.
@@ -159,13 +153,8 @@ For engineers who already load these assets. The notes of release v3 come from t
 - **Lamps have a `priority`** and, where it is 1, `alone_cd`, in the hallways and these rooms: which lamps to keep when an engine can't burn them all, and how bright they are then (`interior-standard.md`).
 - **Floor plan of the Common Resolve:** `Door_01` is 2.12 m high and `Door_13` 2.15 m, as in the finished rooms. `Hallway_02` has its bays in the outline. `hull_changes` has the line for `View_Room_Cargo`.
 - **Wall maps** for any ship come from its floor plan: `tools/ship_map.py`.
-- **Contract:** `stand_in` of a `character` may be missing. Then the model in `person` is their own.
-- **The first stories** are in the catalog, all of them drafts. A new game begins with them, at 16:00 in the transporter room: `the_watch_list` (voyage), `the_kettle` (mystery), `the_day_that_is_missing` (detour) and `first_night` (crossing). Later come `the_tray` (detour), `the_second_call` (encounter),
-  `casting_on` (bond), `the_quiet_sheet`, `the_other_ship` and `the_two_tones` (echoes), and `the_listening_watch` (voyage), which begins when the player has set a course for the world `human_planet_6_moon_1`. `python tools/play.py` plays them in the terminal.
-  New in the format: the kind `thing`; `story` in every quest, with `holds`, `away` and `back`, `meets`, `if_passed`, `bond`, `noticed_when` and `echo_of`; `begins`, `branches` and `answers_of` in dialogues; an ending in a `branch` of a quest; `by_voice`; the conditions `speaks_to`, `talked` and `watch`;
-  the effect `pass_until`; the deed `nights_under_way`; `silent` facts; `stays` in `holds`, when the player can't leave the room either; an entry of `day` without `room`, when somebody is in their own cabin and not to be seen; `appear` at their own `place`, which brings somebody back into their `day`. What an engine does for each of the seven kinds of stories is in `building-a-game.md`.
-- **Battles in stories, as a draft:** the kind `battle`, the conditions `ship` (with `shield`, `hull` or `near`) and `ordered`, and the effect `damage`. `start` can begin a battle. What we need an engine to be able to do is in `building-a-game.md`, and the fields in `catalog/README.md`.
-- **Two more stories:** `the_six` (voyage), at the planned station `human_ice_station`, and `nine_days` (encounter) with the battle `the_gate`. `the_listening_watch` and `the_six` now wait to begin while another story holds the player, so their `starts_when` has an `all` around `visited`.
+- **New room**: `common_resolve_shuttle_bay`, the starboard hangar (`Room_Cargo_02`), where the Good Errand stands on `Pad_01`. Place it by `Ship_Origin` and hide `View_Room_Cargo_02` of the ship. Clips: `Crane_Travel`, `Crane_Cross`, `Crane_Lower`, `Hoist_Raise`,
+  `Gantry_Roll`, `Boom_Swing` and `Locker_01_Open` to `_04_Open`. Glass: `Screen_Bay_01` to `_05`. What to do with its parts is in `building-a-game.md`.
 - **The station Open Door is new** (`common-resolve/open_door.glb`): new shape, 728 m tall, two starship berths, a cargo bay with two pads, two airlocks, homes behind every window. Same path, origin and axes.
   Gone: `Berth_01` and `Berth_02` (use `PortMedium_01` and `_02`), `Hangar_*`, `HangarNodes_*`, `BayField_02`, `Dock_03` to `Dock_06` (`_Approach`, `_Hold`, `_Rest`; `Dock_01` and `Dock_02` stay, one for the starship at each berth), `Trigger_05`, `Trigger_06`, `Berth_*_Clamp_*_Jaw`, `Berth_*_ClampSocket_*`, `Berth_*_GangwayFrames`, `Berth_*_Tunnel`, `Berth_*_Boom`, `Garden*`, `Hull`, `HullFittings`, `Tower`, `Windows`, `RunningLights`, `Reactor`, and all old
   `Collision_*`. Gone materials: `Displays`, `Display force field`, `Leaves`.

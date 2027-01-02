@@ -202,7 +202,7 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     import catalog
     everything = catalog.load_entries()
-    every, done, hints = check(everything, catalog.read_json(catalog.OUT)["entries"], lambda i, t: print("PROBLEM", i, t), print)
+    every, done, hints = check(everything, {**everything, **catalog.read_json(catalog.OUT)["entries"]}, lambda i, t: print("PROBLEM", i, t), print)
     args = sys.argv[1:] or sys.exit(__doc__)
     for address, (people, words, _) in every.items():
         if address not in done and args[0] in (people, address.split(":")[0]) and all(w.lower() in words.lower() for w in args[1:]):

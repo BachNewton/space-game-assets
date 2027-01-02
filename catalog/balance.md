@@ -1,6 +1,6 @@
 # The balance on one page
 
-**All numbers are starting values.** They make a game that holds together on paper; only playing it will show what is fun. The base numbers are in
+**All numbers are first guesses, made before the game was designed.** They hold together on paper. The real ones come from playing the sandbox. The base numbers are in
 `balance.json`. Change one, run `python tools/catalog.py`, and every ship follows. Then run `python catalog/duels.py` and see what it did.
 
 ## Ships, craft and stations

@@ -1,0 +1,15 @@
+{
+ "id": "human_shuttle_bay",
+ "kind": "room",
+ "culture": "human",
+ "name": "Shuttle bay",
+ "state": "ready",
+ "short": "Where the Good Errand stands. A team dresses, boards and comes back here.",
+ "long": "Somebody paints a small shuttle on the wall each time it comes home. There is one gap in the rows, and nobody has filled it.",
+ "model": "common-resolve/common_resolve_shuttle_bay.glb",
+ "values": {
+  "place": "human_ship",
+  "room": "cargo",
+  "stations": 1
+ }
+}
