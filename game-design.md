@@ -15,6 +15,11 @@ What is still open stands at the end.
   The captain is easygoing, trusts them and does what they say. Now and then a story has the captain disagree and goes in a direction that the player can guide but not control, or has no say in at all.
 - **They explore:** with the starship and its scanners, and on away missions with a scanning tool in the hand.
 
+## Flying
+
+- **The starship and the shuttlecraft fly themselves.** Their computers can do all the piloting, as a mechanic of the game and in its world.
+- **Both can be flown by hand as well.** With a shuttlecraft there are more occasions on which that matters and the player will want to take over. With the starship it is always possible, and rarely needed.
+
 ## Away missions
 
 - **The player chooses who comes along,** as in Mass Effect. There are two kinds of people to choose from:
@@ -59,7 +64,7 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 ## Still open
 
-- Whether the player ever flies a ship or shuttlecraft by hand.
+- How travel between star systems plays.
 - Whether gear is chosen before an away mission. Deferred.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
 - What a scan gives the player, and what they do with it.
