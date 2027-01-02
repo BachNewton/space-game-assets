@@ -49,6 +49,14 @@ What is still open stands at the end.
 - **To prepare is to understand what one is going into:** by scanning, by diplomacy, and by talking to other cultures. Sometimes the player is underprepared and has to work it out on the spot.
 - **Little to manage.** Which gear can be chosen, if any, is decided later. It won't be much.
 
+## Conversations
+
+- **The player picks an intent and a tone,** and the character finds the words.
+- **The line is shown before it is said.** Nobody has to read every option, and whoever has picked one reads exactly what will be said, and can still change it.
+- Proposed (Claude): the intents, two to four, are written for the moment, and each names everything that one commits to: whoever would be giving an order or a promise sees that in the intent. Saying nothing and walking away are always possible.
+  Bringing up something that the player knows is an intent like the others.
+- Proposed (Claude): the tones are always the same four, in the same places: friendly, direct, formal and dry. A tone changes how something lands, and never what is meant. It stays as it was last set.
+
 ## Relationships
 
 - **They grow through deeds, missions and time together.** Proposed (Claude): the player never sees a number for it.
@@ -96,5 +104,6 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 - Whether gear is chosen before an away mission. Deferred.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
-- Whether the character of the story speaks aloud. Who they are is written by Claude as a first draft.
+- The tones and the way of choosing in a conversation, and whether the character of the story speaks aloud.
+- Who the character of the story is. Claude writes a first draft.
 - Which other guides have to change to match this file.
