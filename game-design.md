@@ -20,6 +20,11 @@ What is still open stands at the end.
 - **The starship and the shuttlecraft fly themselves.** Their computers can do all the piloting, as a mechanic of the game and in its world.
 - **Both can be flown by hand as well.** With a shuttlecraft there are more occasions on which that matters and the player will want to take over. With the starship it is always possible, and rarely needed.
 
+## Travel between stars
+
+- **Life aboard goes on.** A journey takes days in the story. Meanwhile the player walks about, talks to people, eats, reads, looks out of the windows and sleeps, and the wounded recover.
+- **The player can skip to the arrival at any time.** Nobody waits for real time to pass. The ship stops on the way only if something happens.
+
 ## Away missions
 
 - **The player chooses who comes along,** as in Mass Effect. There are two kinds of people to choose from:
@@ -64,7 +69,6 @@ That game (Dramatic Labs, 2023) also puts the player in the post of first office
 
 ## Still open
 
-- How travel between star systems plays.
 - Whether gear is chosen before an away mission. Deferred.
 - How stories go on when somebody who matters to them is dead. Every story has to be able to ask whether a person is still alive.
 - What a scan gives the player, and what they do with it.
