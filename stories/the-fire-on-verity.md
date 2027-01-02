@@ -493,27 +493,183 @@ End.
 
 It begins when the player takes the guard from Hadrek. The four make room without a word. Gorm says, "Somebody from outside. At that hatch," Tyra says, "They said somebody," and Asta says, "It gets cold around three. Ruk, give up your blanket."
 
-**What the player does.** They stay in the clearing until the sun comes up. They can sit, walk about, look at everything, scan, and talk to whom they brought along. **The fire needs wood three times,** and somebody has to split it, carry it and lay it on. Between the three times the sky turns, mist comes up from the stream, animals come close and go again. Nothing attacks. With a second player, one can keep the lookout; from up there one sees both the fire and the lights of a town, far away.
+**What the player does.** They stay in the clearing until the sun comes up. They can sit, walk about, look at everything, scan, and talk to whom they brought along. **The fire needs wood three times,** and each time it is something else. Nothing about it is a game of skill. Between the three times the sky turns, mist comes up from the stream, animals come close and go again. Nothing attacks. With a second player, one can keep the lookout; from up there one sees both the fire and the lights of a town, far away.
 Nobody has to wait for a clock. Each part begins when the wood has been laid on, and whoever wants to can let the time until the next one pass.
 
-**First wood: Ruk.** He brings an armful, although nobody has asked him, and stays standing.
-- Ruk: I can't sleep here. It's so loud. All that up there, in the trees. What is it?
-- Ruk: My sister's boy always asks where the sun goes. I said, to Hadrek. We all say that.
-- He waits to see if the player sits down. If so, he sits down, too, for a while.
+Each visitor says what they came to say. The player can answer once, or say nothing, and the visitor answers back once. Then it is quiet again.
 
-**Second wood: Hadrek and Asta.** The door of the hut opens. Hadrek stands there in his shirt, looks at the fire, sees that it burns, and doesn't know where to go.
-- Hadrek: I've slept. I think I've slept. For an hour!
-- Asta *(from the dark, where she has been sitting all the time)*: You snore. I had forgotten that.
-- Hadrek: You were five.
-- Asta: Yes.
-- He goes back in. She stays where she is. After a while she brings the player the blanket, and lays it down without coming close.
+**First wood: alone.** The player splits it and lays it on, and learns how from the wood itself: the first log is too thick and only smokes, and a thinner one catches. Nothing can go wrong, and nobody watches, or so it seems. When it burns, Ruk comes out from behind the woodpile. Nobody has asked him to.
 
-**Third wood: Gorm.** It is the cold hour. He has washed and put on a clean shirt.
-- Gorm: My father is on your list. Or on ours. One of them has him twice.
-- Gorm: They told them, when they left, that somebody would always keep a fire for them. I've got the words at home. So. That's all. I'm not stupid, I only remember it.
-- He lays one log on himself, on the far side, where the player's are lying crooked.
+### n_ruk
+Ruk *(stays standing)*: I can't sleep here. It's so loud. All that up there, in the trees. What is it?
+Ruk: My sister's boy always asks where the sun goes. I said, to Hadrek. We all say that.
 
-**Tyra** has meant to stay awake all night, and sleeps sitting up against her bag, with leaves in her hand. If she knows about the charge, she is awake at the third wood, and says: "I can hear it, too. It drips."
+**Tell him what one hears up there** -> n_ruk_loud
+- friendly: Wind, mostly. And birds that can't sleep, either. Sit down, if you like.
+- direct: Wind. And birds.
+- formal: That's the wind in the leaves, and a few birds. There's no danger in it.
+- dry: Leaves. There are a lot of them, and each has something to say. And birds.
+
+**Ask what he'll tell the boy now** -> n_ruk_boy
+- friendly: And what will you tell him when you get home?
+- direct: What will you tell him now?
+- formal: What do you intend to tell the boy, now that you've been here?
+- dry: Now you've seen where it goes. What will you tell him?
+
+Silent -> n_ruk_sits
+
+### n_ruk_loud
+Ruk *(listens, with his mouth open)*: Leaves. All of that is leaves?
+
+End.
+
+### n_ruk_boy
+Ruk: That it... I don't know. That it goes somewhere else from here, too.
+
+End.
+
+### n_ruk_sits
+Ruk *(sits down on the log that wobbles, and holds on to it)*: Oh. It does wobble.
+
+End.
+
+**Second wood: out of the light.** What lay beside the fire is used up. The rest is behind the hut, where the light doesn't reach, and it is wet on top. When the player feels about for dry logs, somebody is already holding some out to them from the dark: Asta, who has been sitting there all the time. She carries the other half to the fire. Then the door of the hut opens. Hadrek stands there in his shirt, sees that it burns, and doesn't know where to go.
+
+### n_asta
+Hadrek: I've slept. I think I've slept. For an hour!
+Asta: You snore. I had forgotten that.
+Hadrek: You were five.
+Asta: Yes.
+
+**Tell Hadrek that he can lie down again** -> n_back_to_bed
+- friendly: Go and lie down again, Hadrek. It's burning well.
+- direct: It's burning. Lie down again.
+- formal: All is well here, Hadrek. You may lie down again.
+- dry: We heard that you'd slept. You can lie down again.
+
+**Offer Asta the place by the fire** -> n_place
+- friendly: Come and sit by the fire, Asta. There's room.
+- direct: Asta. There's room here.
+- formal: There's a place free by the fire, Asta, if you'd like to have it.
+- dry: It's just as dark over here, Asta, but warmer. Sit down.
+
+Silent -> n_blanket
+
+### n_back_to_bed
+Hadrek: Yes. Yes, one can do that. *(He stays in the door a moment longer, and leaves it open a crack.)*
+-> n_blanket
+
+### n_place
+Asta: From back there I can see them both. *(She looks at the hut, and at Tyra's bag.)* Later.
+-> n_blanket
+
+### n_blanket
+Asta *(after a while she brings Ruk's blanket, lays it down within reach, and goes back)*
+
+End.
+
+**Third wood: Gorm's log.** It is the cold hour. Gorm has washed and put on a clean shirt, and he has brought a log of his own, a dark one from home. He stands in front of the fire with it. The player can go on sitting, and then he lays it on, on the far side, where theirs are lying crooked. Or they can stand up between him and the fire. Then he waits, nods, and lays it on the woodpile, and the player lays on one of theirs. He says the same either way.
+
+### n_gorm
+Gorm: They told them, when they left, that somebody would always keep a fire for them. My father was there. I've got the words at home.
+Gorm: So. That's all. I'm not stupid. I only remember it.
+
+**Ask what his father was called** -> n_gorm_father
+- friendly: What was your father called, Gorm?
+- direct: What was his name?
+- formal: May I ask your father's name?
+- dry: Somebody ought to say it out here, among all these leaves. What was his name?
+
+**Tell him that it is burning for him, too, tonight** -> n_gorm_tonight
+- friendly: Then it's burning for him tonight as well. I'm glad to do it.
+- direct: Tonight it's burning for him, too.
+- formal: Then I keep it for him as well, tonight.
+- dry: I've laid it on for whoever comes. So for him as well.
+
+Silent -> n_gorm_stays
+
+### n_gorm_father
+Gorm: Gorm. *(He rubs his hands over the fire.)* It saves thinking.
+
+End.
+
+### n_gorm_tonight
+Gorm: He'd have said that you lay it on crooked. *(He puts one of them straight.)* Good.
+
+End.
+
+### n_gorm_stays
+Gorm *(stays until his hands are warm, and goes without a word)*
+
+End.
+
+**Tyra** has meant to stay awake all night, and sleeps sitting up against her bag, with leaves in her hand. If she knows about the charge, she is awake.
+
+**One last word before the morning.** The sky is turning gray. If Tyra is awake, she comes to the fire (`n_tyra`). Otherwise Asta does (`n_last`), and sits down after all.
+
+### n_tyra
+Tyra: I can hear it, too. It drips. *(She holds out the leaves.)* These ones were green yesterday evening. Is that because of me?
+
+**Ask what she'll do if she can go wherever she likes** -> n_tyra_go
+- friendly: And if you could go wherever you like tomorrow? Where would that be?
+- direct: Where would you go, if you could?
+- formal: Suppose that you were free to go tomorrow. Where to?
+- dry: Your bag's packed already. Where to, if you could choose?
+
+**Give her something to do: the axe, until the sun is up** -> n_tyra_axe
+- friendly: Here, hold this for me until the sun's up. My arms are tired.
+- direct: Take the axe until the sun's up.
+- formal: Would you hold the axe for me until sunrise?
+- dry: This gets heavier the longer one has it. You hold it, until the sun's up.
+
+Silent -> n_tyra_sits
+
+### n_tyra_go
+Tyra: There. *(She points into the trees, at nothing in particular.)* And then a bit farther.
+
+End.
+
+### n_tyra_axe
+Tyra: Only hold it? *(She holds it with both hands, and looks to see if her mother saw it.)*
+
+End.
+
+### n_tyra_sits
+Tyra *(sits down, and puts one leaf after the other into the fire, to see what color each one burns)*
+
+End.
+
+### n_last
+Asta: She sleeps like that at home, too. With something in her hand. It used to be spoons.
+
+**Ask whether she ever wanted to come here before** -> n_asta_before
+- friendly: Did you ever want to come here, before now?
+- direct: Did you ever want to come here before?
+- formal: May I ask if you'd thought of coming earlier?
+- dry: Thirty-three years is a long way. Did you ever want to come sooner?
+
+**Tell her that Tyra can hear the two of you** -> n_asta_quiet
+- friendly: I think she's listening, Asta. Her hand moved.
+- direct: She's awake.
+- formal: I believe that she can hear us.
+- dry: For somebody asleep she's holding those leaves very tightly. She's awake.
+
+Silent -> n_asta_sits
+
+### n_asta_before
+Asta: Every year. Then somebody would have had to stay. *(She lays a hand on the ground beside the fire, and leaves it there.)* It's really warm.
+
+End.
+
+### n_asta_quiet
+Asta *(doesn't turn round)*: I know. *(And a little louder:)* She's had the big spoon since she was three.
+
+End.
+
+### n_asta_sits
+Asta *(sits there until the gray turns to yellow)*
+
+End.
 
 **Whoever came along with the player** says one thing in the night, by what kind of person they are:
 - Works with their hands: "I could fix that drain. I won't. I'm only saying."
@@ -585,14 +741,41 @@ Nobody tells the player what was right. The ship's log asks for one sentence abo
 - **The places that give cover:** the woodpile, the hut, the hull plate, boulders and trunks. The fire gives light to both sides.
 - **Whoever stood their ground and goes down is spared.** Asta's people lay them beside the fire. Nobody of the player's team is killed who is lying down.
 - **Giving up:** saying so aloud ends it. They take the weapons, lay them on the flat stone by the stream, and let everybody go on foot.
-- **Running:** they come after them, as far as the shuttle or the edge of the forest, and call what they think of it. Whoever of the player's team is down has to be carried, or stays behind and is spared. Being beamed out counts as running. Two things end it: reaching the ship, or Hadrek. If the player greeted him by name, and the fire is still burning, he calls from the clearing: "Let them go! They knew who I am." Then it is quiet behind them.
+- **Running:** they come after them, as far as the shuttle or the edge of the forest, and call what they think of it. Whoever of the player's team is down stays behind, unless somebody carries them (see "Who stayed behind"). Being beamed out counts as running. Two things end it: reaching the ship, or Hadrek. If the player greeted him by name, and the fire is still burning, he calls from the clearing: "Let them go! They knew who I am." Then it is quiet behind them.
 
 **Afterward:**
 
 - **The player has won.** Whoever of the four is hurt won't be beamed. They would rather be carried, and the player's medic may come to them. Hadrek says: "Who has it now? You?" The player can say so, and then the morning is theirs, as in section 9. If Tyra is still at the fire, he means her.
 - **The player has lost, and is alive.** They wake beside the fire under a blanket, and it is getting light. Ruk is holding a cup. "You stood. Gorm says you can have some."
-- **They got away.** The fire burns the next night. The flat stone by the stream is empty from then on, and there are more than one person's tracks around the hatch.
+- **They got away, all of them.** Running has cost them nothing but what the forest shows. The fire burns the next night. The flat stone by the stream is empty from then on, and there are more than one person's tracks around the hatch.
+- **They got away, and somebody stayed behind.** See below.
 - **Hadrek was beamed away.** He sits in the transporter room, and has his hands on his knees. "Somebody has to go back," he says. "It'll be out soon." If he is brought back, the four look past him. Only Tyra goes up to him and asks him his name. He says it aloud.
+
+**Who stayed behind.** Whoever of the player's people went down lies by the fire under a blanket, as do all who stood their ground. From the ship one sees them there, alive, and nobody guards them. They can't be fetched with the transporter: the hum is heard, Asta steps across them, and the ship can't tell the two apart.
+To get them back, somebody has to come on foot, with empty hands, and ask. With a weapon in the hand, it is the warning again. Ruk sees them from the lookout and doesn't call out.
+
+### b_ask
+Asta *(by the fire, sitting; she doesn't get up)*: You've come back.
+
+**Ask her to give you your people back** -> b_carried
+- friendly: Yes. Please let me have my people back, Asta.
+- direct: I want to ask for my people.
+- formal: I've come to ask you for my people, whom I left here.
+- dry: I've left something here that I can't do without. I'm asking you for my people.
+
+Silent -> b_waits
+
+### b_waits
+Asta: You have to say it. They've been asking about you.
+-> b_ask
+
+### b_carried
+Asta: Gorm, take the shield. Ruk, the other side. As far as the stream. *(To the player:)* They didn't run. You can tell them that I said so.
+
+End.
+
+They are carried to the stream on Gorm's shield and laid down in the grass, and there they can be beamed up. The four go back without turning round.
+**Whoever flies off without asking** finds them gone from the ship: a bed that is made, a place at a table, a post that somebody else has now. The crew knows why. Nobody reproaches the player with it. They stop talking when the player comes in, and go on a moment later. If the player comes back later, those left behind are still there, for as long as the fire burns, and the talk is the same.
 
 ## 11. For two players
 
